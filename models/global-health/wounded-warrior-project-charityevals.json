@@ -443,23 +443,11 @@
     },
     {
       "id": "vba_cost_per_claim",
-      "domain": "positive",
       "section": "adjustments",
       "label": "VA's cost of deciding a disability claim (US$)",
       "format": "usd",
-      "value": {
-        "low": 700,
-        "best": 1000,
-        "high": 1400
-      },
-      "kind": "judgment",
-      "explainer": "The Veterans Benefits Administration's General Operating Expenses account was $3,899M in 2025 (VA 2026 Budget in Brief) and it completed 3,001,734 disability compensation and pension claims in fiscal 2025 (VA's figure, reported by GovCIO): about $1,300 a claim. Part of the account pays for education, home loans and other benefits, so a disability claim's share is lower: $1,000 (700-1,400), the government staff time behind each award (Convention 2). Sources: https://department.va.gov/wp-content/uploads/2025/06/2026-Budget-in-Brief.pdf ; https://govciomedia.com/va-uses-automation-ai-to-process-record-benefits-claims/",
-      "source": {
-        "title": "US Department of Veterans Affairs (June 2025), 2026 Budget in Brief (General Operating Expenses, Veterans Benefits Administration)",
-        "url": "https://department.va.gov/wp-content/uploads/2025/06/2026-Budget-in-Brief.pdf",
-        "retrieved": "2026-11-14",
-        "quote": "General Operating Expenses, Veterans Benefits Administration 3,869 3,899 3,879"
-      }
+      "formula": "@veterans_benefits.vba_cost_per_claim",
+      "explainer": "The site's shared figure (facts/veterans_benefits.json): the VA's cost of deciding a disability claim, $1,000 (700-1,400), the government staff time behind each award (Convention 2)."
     },
     {
       "id": "ben_attribution_share",
@@ -1900,17 +1888,11 @@
     },
     {
       "id": "ben_queue_delay_months",
-      "domain": "positive",
       "section": "effect",
       "label": "Months other claimants' awards are delayed per claim WWP's help adds",
       "format": "number",
-      "value": {
-        "low": 0,
-        "best": 0.3,
-        "high": 1.5
-      },
-      "kind": "judgment",
-      "explainer": "Each claim added to the VA's queue delays others slightly; the VA's backlog of claims over 125 days varied between about 100,000 and 400,000 in 2022-2025 with its workload. A claim that wouldn't otherwise have been filed adds about a day of work for the system's claims staff; spread over the queue, it delays one other award by roughly 0.3 months (0-1.5)."
+      "formula": "@veterans_benefits.queue_delay_months",
+      "explainer": "The site's shared figure (facts/veterans_benefits.json): an added claim delays one other award by about 0.3 months (0-1.5)."
     },
     {
       "id": "ben_queue_uov",
@@ -1924,17 +1906,11 @@
     },
     {
       "id": "ben_delay_loss_share",
-      "domain": "share",
       "section": "effect",
       "label": "Share of a delayed award that is lost to the veteran (not repaid as back pay)",
       "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "explainer": "Back pay restores the money but not its use when needed: the cost of waiting is borrowing, arrears and missed spending, about 0.3 of the month's value (0.1-0.6)."
+      "formula": "@veterans_benefits.delay_loss_share",
+      "explainer": "The site's shared figure (facts/veterans_benefits.json): the part of a delayed month's award lost to the veteran despite back pay, 0.3 (0.1-0.6)."
     },
     {
       "id": "ben_uov",
