@@ -8,16 +8,20 @@
       "label": "VA's cost of deciding a disability compensation or pension claim (US$)",
       "unit": "US$",
       "format": "usd",
-      "value": {"low": 700, "best": 1000, "high": 1400},
+      "value": {
+        "low": 1000,
+        "best": 1350,
+        "high": 1800
+      },
       "kind": "judgment",
       "source": {
-        "title": "US Department of Veterans Affairs (June 2025), 2026 Budget in Brief (General Operating Expenses, Veterans Benefits Administration)",
+        "title": "US Department of Veterans Affairs (June 2025), 2026 Budget in Brief (General Operating Expenses, Veterans Benefits Administration, all funds; rating claims produced)",
         "url": "https://department.va.gov/wp-content/uploads/2025/06/2026-Budget-in-Brief.pdf",
-        "retrieved": "2026-11-14",
-        "quote": "General Operating Expenses, Veterans Benefits Administration 3,869 3,899 3,879",
-        "note": "One figure for every model that shares credit for VA awards with the VA's own cost of deciding them (Convention 2)."
+        "retrieved": "2026-11-27",
+        "quote": "General Operating Expenses, Veterans Benefits Administration 5,638 5,325 5,280",
+        "note": "One figure for every model that shares credit for VA awards with the VA's own cost of deciding them (Convention 2). The Toxic Exposures Fund table of the same document has 'General Operating Expenses, Veterans Benefits Administration 1,769 1,426 1,401'."
       },
-      "explainer": "The Veterans Benefits Administration's General Operating Expenses account was $3,899M in 2025 and it completed about 3.0 million disability compensation and pension claims in fiscal 2025 (VA's figure, reported by GovCIO): about $1,300 a claim. Part of the account pays for education, home loans and other benefits, so a disability claim's share is lower: $1,000 (700-1,400), the government staff time behind each award."
+      "explainer": "The Veterans Benefits Administration's operating expenses were $5,325M in 2025 from all funds: $3,899M of discretionary General Operating Expenses and $1,426M from the Cost of War Toxic Exposures Fund (2026 Budget in Brief). It produced about 2.96 million rating claims that year (2,660,726 compensation and 302,306 pension, survivors' and burial claims, same document): about $1,800 a claim. About a quarter of the account pays for education, home loans, insurance and other benefits, so a disability claim's share is about $1,350 (1,000-1,800), the government staff time behind each award."
     },
     {
       "id": "queue_delay_months",
@@ -25,7 +29,11 @@
       "label": "Months another claimant's award is delayed per added claim in the VA's queue",
       "unit": "months",
       "format": "number",
-      "value": {"low": 0, "best": 0.3, "high": 1.5},
+      "value": {
+        "low": 0,
+        "best": 0.3,
+        "high": 1.5
+      },
       "kind": "judgment",
       "source": {
         "title": "charityevals' judgment, anchored on the VA's backlog of claims pending over 125 days (Veterans Benefits Administration, Monday Morning Workload Reports, 2022-2025)",
@@ -40,7 +48,11 @@
       "label": "Share of a delayed VA award lost to the veteran (not made good by back pay)",
       "unit": "share",
       "format": "percent",
-      "value": {"low": 0.1, "best": 0.3, "high": 0.6},
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
       "kind": "judgment",
       "source": {
         "title": "charityevals' judgment",
@@ -48,6 +60,87 @@
         "retrieved": "2026-11-27"
       },
       "explainer": "Back pay restores the money but not its use when needed: the cost of waiting is borrowing, arrears and missed spending, about 0.3 of the month's value (0.1-0.6)."
+    },
+    {
+      "id": "earnings_response_per_dollar",
+      "domain": "share",
+      "label": "Fall in a veteran's earnings per dollar of VA disability compensation",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.26,
+        "high": 0.4
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Autor, Duggan, Greenberg and Lyle (2016), The Impact of Disability Benefits on Labor Supply: Evidence from the VA's Disability Compensation Program (American Economic Journal: Applied Economics 8(3); manuscript January 2016)",
+        "url": "https://web.stanford.edu/~mgduggan/assets/img/ADGL-manuscript-Jan-2016.pdf",
+        "retrieved": "2026-11-27",
+        "page": "pp. 26-28",
+        "quote": "a marginal propensity to reduce earnings per dollar of non-labor income of -0.26"
+      },
+      "explainer": "Vietnam-era veterans made newly eligible for compensation by the 2001 diabetes presumption earned $0.26 less for each dollar of compensation (Autor et al. 2016). Their own loss of pay is offset by the time it frees, so only the taxes on it count as a cost (to taxpayers). 0.26 (0.1-0.4: younger claimants respond differently)."
+    },
+    {
+      "id": "marginal_tax_rate_lost_earnings",
+      "domain": "share",
+      "label": "Taxes lost per dollar of earnings veterans give up (federal and state income and payroll taxes)",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.25,
+        "high": 0.35
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment, anchored on US combined marginal tax rates on labour income for middle earners (federal income tax 12-22%, payroll tax 15.3% of which half is the employer's, state income tax 0-6%)",
+        "retrieved": "2026-11-27",
+        "note": "One figure for models that net the taxes lost when a benefit reduces work."
+      },
+      "explainer": "A middle earner's marginal federal income tax of 12-22% plus payroll and state taxes, less phase-outs that don't apply here: 0.25 (0.15-0.35)."
+    },
+    {
+      "id": "va_care_per_dollar",
+      "domain": "positive",
+      "label": "Added VA health spending per dollar of new disability compensation",
+      "unit": "multiple",
+      "format": "multiple",
+      "value": {
+        "low": 0.1,
+        "best": 0.33,
+        "high": 0.5
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Autor, Duggan, Greenberg and Lyle (2016), manuscript January 2016",
+        "url": "https://web.stanford.edu/~mgduggan/assets/img/ADGL-manuscript-Jan-2016.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 27",
+        "quote": "a $3 billion increment to annual DC expenditures and … a corresponding increase of about $1 billion in VA health expenditures"
+      },
+      "explainer": "A service connection moves a veteran into a higher VA health care priority group: in Autor et al.'s natural experiment, each $3 of new compensation came with about $1 of added VA health spending. 0.33 (0.1-0.5)."
+    },
+    {
+      "id": "claimants_consumption_share",
+      "domain": "positive",
+      "label": "Consumption per person of the households of veterans filing VA disability claims, as a share of the US average",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.9,
+        "high": 1.2
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment, anchored on London, Landes and Wilmoth (2022), Service-connected disability and poverty among US veterans (Oxford Handbook of the Sociology of Disability; ACS 2019), and Consumer Expenditure Survey household size by age",
+        "url": "https://www.maxwell.syr.edu/research/article/service-connected-disability-and-poverty-among-us-veterans",
+        "retrieved": "2026-11-27",
+        "quote": "have the lowest rate of poverty relative to other groups of veterans, with and without SCD, and non-veterans"
+      },
+      "explainer": "Veterans' individual incomes are above non-veterans' (ACS), and veterans with a service-connected rating have lower poverty than non-veterans (London, Landes and Wilmoth 2022, ACS 2019), though those claiming are partly the ones whose disabilities cut their earnings. Many claimants are older (Vietnam-era claims under the PACT Act): households headed by someone 65 or older have about 1.7 people against 2.5 for all in the Consumer Expenditure Survey and spend about three-quarters as much, so per person about 1.1 of the average. Against that, claimants are measured before the award they seek and include working-age veterans with lower earnings. 0.9 of the average per person (0.6-1.2)."
     }
   ]
 }
