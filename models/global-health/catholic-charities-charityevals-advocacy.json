@@ -130,7 +130,7 @@
       "hc_attribution_share_shared": "What share of the coalition's work for the housing credit was Catholic Charities USA's?",
       "hc_counterfactual_adj": "How likely is it that the coalition's work made the housing credit expansion law?",
       "expansion_cost_vs_average": "What does a home funded by the expansion cost taxpayers, against the average credit home?",
-      "ucd_giver_vs_payer": "How well off are the givers who claim the new charitable deduction, against the taxpayers who pay for it?",
+      "ucd_recipient_vs_giver": "How poor are the people the extra gifts help, against the givers?",
       "tenant_vs_poorest_fifth": "How poor are the tenants of credit-funded homes?"
     },
     "steps": [
@@ -376,7 +376,7 @@
       "section": "reach",
       "label": "Money moved or raised for other charities in the year modelled (US$)",
       "format": "usd",
-      "explainer": "0: CCUSA's advocacy raises no money for other charities directly. The extra giving the charitable deduction it lobbied for brings is valued in that win's own rows (ucd_value_per_year), as the gain to those it helps less the givers' cost, since it goes to ordinary US charities, not to a set of destinations the shared money-moved rows value.",
+      "explainer": "0: CCUSA's advocacy raises no money for other charities directly. The extra giving the charitable deduction it lobbied for brings is valued in that win's own rows (ucd_recipient_ln_per_dollar) the way 2.8 values money given (what the gifts do, no cost to the givers), with a destination value built by 2.20's domestic rule, because the GiveWell destinations of moved_dollar_value don't fit US giving.",
       "formula": "0"
     },
     {
@@ -561,25 +561,37 @@
       "id": "ucd_years_in_window",
       "domain": "positive",
       "section": "effect",
-      "label": "Years of the deduction inside the 2025-2034 estimate (tax years 2026-2034)",
+      "label": "Tax years of the deduction whose cost falls inside the fiscal 2025-2034 estimate",
       "format": "number",
-      "unit": "years",
-      "value": 9,
-      "kind": "observed",
-      "source": {
-        "title": "Tax Foundation, Changes to Charitable Giving Under the One Big Beautiful Bill Act (2025)",
-        "url": "https://taxfoundation.org/blog/charitable-deduction-big-beautiful-bill/",
-        "retrieved": "2026-11-27",
-        "quote": "The OBBBA, however, creates a permanent deduction for charitable donations of $1,000 per filer who takes the standard deduction beginning in tax year 2026."
+      "value": {
+        "low": 8,
+        "best": 8.5,
+        "high": 9
       },
-      "explainer": "The deduction starts in tax year 2026, so the ten-year estimate holds nine years of it."
+      "kind": "judgment",
+      "explainer": "The estimate covers fiscal years 2025 to 2034; the deduction starts in tax year 2026 (Tax Foundation: \"beginning in tax year 2026\"), and a tax year's saving reaches the Treasury mostly when returns are filed the next spring, so the window holds about eight and a half tax years' cost. 8.5 (8-9).",
+      "unit": "years"
+    },
+    {
+      "id": "ucd_nominal_vs_2025",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Price level of the estimate's average year against 2025",
+      "format": "multiple",
+      "value": {
+        "low": 1.08,
+        "best": 1.12,
+        "high": 1.18
+      },
+      "kind": "judgment",
+      "explainer": "The $74 billion is a sum of nominal dollars over 2025-2034, centred near 2030; at the 2% to 3% a year of consumer-price inflation the federal budget projections assume, its average dollar is worth about 12% (8-18%) less than a 2025 dollar."
     },
     {
       "id": "ucd_revenue_per_year",
       "section": "effect",
-      "label": "Charitable deduction: givers' tax saving a year (US$)",
+      "label": "Charitable deduction: givers' tax saving a year, 2025 prices (US$)",
       "format": "usd",
-      "formula": "ucd_revenue_cost / ucd_years_in_window",
+      "formula": "ucd_revenue_cost / ucd_years_in_window / ucd_nominal_vs_2025",
       "explainer": "The revenue lost is the tax saved by non-itemisers who give, on gifts they would have made anyway and on the extra gifts."
     },
     {
@@ -596,12 +608,19 @@
       "label": "Givers who claim the deduction: consumption per person against the federal taxpayers who pay for it",
       "format": "number",
       "value": {
-        "low": 0.55,
-        "best": 0.8,
+        "low": 0.7,
+        "best": 0.85,
         "high": 1.05
       },
       "kind": "judgment",
-      "explainer": "The deduction goes to filers who take the standard deduction (about 86% of them in 2026, Tax Foundation) and give; its value is their marginal tax rate times gifts up to the cap, so it is zero for filers who owe no income tax and largest for the upper-middle brackets, a little above the average American (donors also have higher incomes than non-donors). Federal taxes fall on people richer still (the shared payer multiple, 1.4 times the average), and the givers are among those payers, so their consumption moves with it: 0.8 of the payers' (0.55-1.05)."
+      "source": {
+        "title": "Tax Policy Center, Congress's New Two-Tier Charitable Deduction: More Complexity, Weaker Incentives (McClelland, Steuerle and Airi, 2026)",
+        "url": "https://taxpolicycenter.org/sites/default/files/2026-10/CONGRESS-NEW-TWO-TIER-CHARITABLE-DEDUCTION-MORE-COMPLEXITY-WEAKER-INCENTIVES.pdf",
+        "retrieved": "2026-11-28",
+        "page": "pp. 3-4",
+        "quote": "Some 31.3 million taxpayers fall into this category, most of them in the top two income quintiles."
+      },
+      "explainer": "Weighted by tax saved, from the Tax Policy Center's microsimulation of the new deduction (McClelland, Steuerle and Airi, September 2026, TPC Tax Model 0524-1): 31.7 million givers below the $1,000/$2,000 cap, \"most of them in the bottom three income quintiles\", claim a few hundred dollars each at 10-12% rates, about $90 of tax saved each; 31.3 million above the cap, \"most of them in the top two income quintiles\", claim the full cap at 22-24% if they don't itemise, about $350 each. So about three-quarters of the saving goes to fourth- and lower-fifth-quintile filers, consuming about 1.2 to 1.3 times the average American per person, and a quarter to the bottom three quintiles (about 0.6 to 0.85 of the average per person: @united_states.ce_lowest_quintile_vs_all_2024, ce_second_ and ce_third_, per household, higher per person): about 1.1 to 1.25 of the average in all, against federal taxpayers' 1.4 (the shared payer multiple). 0.85 (0.7-1.05). The upper quintiles' per-person ratios are our judgment, as the site has no shared figure for them."
     },
     {
       "id": "ucd_giver_multiple",
@@ -611,18 +630,18 @@
       "formula": "ucd_giver_vs_payer * @public_funds.us_federal_payer_multiple"
     },
     {
-      "id": "ucd_recipient_value_vs_donor",
+      "id": "ucd_recipient_vs_giver",
       "domain": "positive",
       "section": "effect",
-      "label": "Value of a dollar of the extra giving to those it helps, against the same dollar in the donor's own consumption",
+      "label": "Those the extra gifts help: consumption per person against the givers'",
       "format": "number",
       "value": {
-        "low": 0.3,
-        "best": 1,
-        "high": 3
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1.1
       },
       "kind": "judgment",
-      "explainer": "Most US giving goes to congregations (the largest share, which benefit members of incomes like the donors'), human services (poorer people: more on the log scale), education, health and the arts (people as rich or richer); small gifts from middle-income donors lean to congregations and local services. About even: 1 (0.3-3)."
+      "explainer": "US giving goes mostly to congregations (the largest share; their members' incomes are like the givers'), then human services (poorer people), education, health, foundations, public-society causes, international aid (far poorer people) and the arts (Giving USA's yearly split), and small middle-income gifts lean to congregations and local services. On the log scale a dollar is worth the average of each recipient group's 1/consumption, so the poorer groups weigh more than their share of the money: about 0.8 of the givers' consumption in effect (0.5-1.1)."
     },
     {
       "id": "ucd_payer_ln_per_dollar",
@@ -635,17 +654,33 @@
     {
       "id": "ucd_giver_ln_per_dollar",
       "section": "effect",
-      "label": "Givers' ln(consumption) gain per dollar",
+      "label": "Givers' ln(consumption) gain per dollar of tax saved",
       "format": "small",
       "formula": "1 / (ucd_giver_multiple * @united_states.ce_expenditure_per_person_2024)"
+    },
+    {
+      "id": "services_vs_cash",
+      "section": "effect",
+      "label": "What a dollar of services given in kind is worth to the people served, against cash",
+      "format": "percent",
+      "formula": "@aid_value.inkind_services_vs_cash",
+      "explainer": "The site's shared figure: a charity dollar buys services for others (worship and community, human services, schooling, care), valued as services given in kind."
+    },
+    {
+      "id": "ucd_recipient_ln_per_dollar",
+      "section": "effect",
+      "label": "Value of a dollar of the extra giving to those it helps (ln consumption)",
+      "format": "small",
+      "formula": "services_vs_cash / (ucd_recipient_vs_giver * ucd_giver_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "A dollar given is worth what it buys for those it reaches, at their consumption, as every model values money given to charities (normalization.md 2.8: the destination's value per dollar, the givers under the mobiliser's share and never charged their gift). US giving's destinations aren't the shared rows' GiveWell charities, so their value per dollar is built here, as for public money won (2.20)."
     },
     {
       "id": "ucd_value_per_year",
       "section": "effect",
       "label": "Charitable deduction: net value a year of the law (units of value)",
       "format": "number",
-      "formula": "(ucd_revenue_per_year * (ucd_giver_ln_per_dollar - ucd_payer_ln_per_dollar) + ucd_extra_giving * ucd_giver_ln_per_dollar * (ucd_recipient_value_vs_donor - 1)) * $uov_per_ln_consumption",
-      "explainer": "The givers' tax saving less what it costs federal taxpayers, plus the extra gifts' value to those they help less what they cost the givers, on the site's one log scale (recipients' gain less payers' cost, as for public money won: normalization.md 2.20, 2.23).",
+      "formula": "(ucd_revenue_per_year * (ucd_giver_ln_per_dollar - ucd_payer_ln_per_dollar) + ucd_extra_giving * ucd_recipient_ln_per_dollar) * $uov_per_ln_consumption",
+      "explainer": "The givers' tax saving less what it costs federal taxpayers (2.23), plus the extra gifts at what they do for those they reach (2.8; the new money is all new, since the estimate is of extra giving).",
       "unit": "UoV"
     },
     {
@@ -904,7 +939,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "A think tank's revenue estimate (JCT's line for the provision isn't public in the sources found) and one study's estimate of extra giving, for a deduction most eligible filers may not know about. 0.85 (0.6-1)."
+      "explainer": "The revenue side is the Tax Foundation's $74 billion, which matches JCT's official estimate as reported ($73.75 billion: the Council on Foundations' tracker, not opened here); the extra giving is one study's estimate, for a deduction many eligible filers may not know about. 0.85 (0.6-1)."
     },
     {
       "id": "ucd_counterfactual_adj",
