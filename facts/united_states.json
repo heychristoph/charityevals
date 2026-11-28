@@ -248,6 +248,134 @@
       "explainer": "What a night's roof is worth to a person who would otherwise go without or pay for it: what the poorest fifth of US households spend on shelter and utilities, per person-night (BLS Consumer Expenditure Survey 2024), $20.74 (10-40). Never the cost of running a shelter bed, which the person would never pay. Read by every US model that values shelter nights."
     },
     {
+      "id": "preterm_dalys_2023",
+      "domain": "positive",
+      "label": "DALYs from preterm birth complications, United States, 2023",
+      "unit": "DALYs / year",
+      "format": "integer",
+      "value": 1014040,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "page": "API row for USA, 2023, all ages (DIM_AGEGROUP_CODE TOTAL), both sexes, field VAL_DALY_COUNT_NUMERIC",
+        "note": "United States, all ages, both sexes, 2023: DALYs 1,014,040 (YLL 549,467, YLD 464,573), deaths 5,936.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The US burden of preterm birth: almost half is illness in survivors (cerebral palsy, chronic lung disease, developmental delay), which WHO counts as lifelong. Read by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "maternal_dalys_2023",
+      "domain": "positive",
+      "label": "DALYs from maternal conditions, United States, 2023",
+      "unit": "DALYs / year",
+      "format": "integer",
+      "value": 56929,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, maternal conditions (GHE cause 420), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20420%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "page": "API row for USA, 2023, all ages (DIM_AGEGROUP_CODE TOTAL), both sexes, field VAL_DALY_COUNT_NUMERIC",
+        "note": "United States, all ages, both sexes, 2023: DALYs 56,929 (YLL 38,167, YLD 18,762), deaths 641.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The US burden of maternal conditions (haemorrhage, hypertensive disorders, sepsis and the rest). Read by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "under1_population_2023",
+      "domain": "positive",
+      "label": "Population under one year old, United States, 2023 (about a year's births)",
+      "unit": "people",
+      "format": "integer",
+      "value": 3701205,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, neonatal conditions (GHE cause 490), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20490%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "page": "API row for USA, 2023, age group Y0T1, both sexes, field ATTR_POPULATION_NUMERIC",
+        "note": "Population under one year, United States, 2023: 3,701,205 (WHO's population attribute on the GHE rows).",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "WHO's population under one, close to a year's births (CDC counts about 3.6 million): the denominator for the US perinatal burden per birth, in the same source as the DALYs."
+    },
+    {
+      "id": "stillbirths_2023",
+      "domain": "positive",
+      "label": "Stillbirths at 28 weeks or later, United States, 2023",
+      "unit": "stillbirths / year",
+      "format": "integer",
+      "value": 9830,
+      "kind": "observed",
+      "source": {
+        "title": "UN Inter-agency Group for Child Mortality Estimation (UN IGME), stillbirths, United States, via UNICEF's SDMX data API (dataflow CME, indicator CME_SB)",
+        "url": "https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,CME,1.0/USA.CME_SBR+CME_SB..?format=csv&startPeriod=2020",
+        "quote": "USA,CME_SB,_T,_T,UN_IGME,,STILLBIRTHS,2023,9830,,9122,10583,A",
+        "note": "UN IGME's estimate (90% bounds 9,122 to 10,583); 2.68 stillbirths per 1,000 total births. The international definition (28 weeks or more); CDC's count at 20 weeks or more is about twice as large.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Late stillbirths, which WHO's DALYs leave out: models value each averted at the site's one value (@givewell_shared.uov_per_stillbirth × $life_value_multiplier). Over @united_states.under1_population_2023 it gives stillbirths per birth. Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "aspirin_covered_burden_share",
+      "domain": "share",
+      "label": "Share of the US preterm-birth and maternal burden in pregnancies the low-dose aspirin guideline covers (judgment)",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Wheeler et al. (2022), Estimated Prevalence of Risk Factors for Preeclampsia Among Individuals Giving Birth in the US in 2019, JAMA Network Open (abstract, Europe PMC)",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC8728614&resultType=core&format=json",
+        "quote": "Based on 2021 criteria (a single high- or moderate-risk factors for preeclampsia), 3 166 241 pregnant patients (85.7%) were eligible for LDA.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The US Preventive Services Task Force recommends low-dose aspirin from 12 weeks for anyone with a high-risk factor or more than one moderate-risk factor, and has it considered with one; 85.7% of 2019 births had at least one factor and the guideline covers 92.3% of pregnancies diagnosed with pregnancy-related hypertension (Wheeler et al. 2022). Those recommended (high risk, or several moderate factors) are fewer, but carry more of the preterm and maternal burden. 60%, 40% to 85%. Shared by every model that values aspirin promotion in the US (charityevals' March of Dimes models); also used for stillbirths."
+    },
+    {
+      "id": "aspirin_preterm_maternal_rrr",
+      "domain": "share",
+      "label": "Share of a covered pregnancy's preterm-birth and maternal burden low-dose aspirin averts",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.15,
+        "high": 0.25
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "US Preventive Services Task Force (2021), Low-Dose Aspirin Use for the Prevention of Morbidity and Mortality From Preeclampsia: Preventive Medication, recommendation statement",
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/low-dose-aspirin-use-for-the-prevention-of-morbidity-and-mortality-from-preeclampsia-preventive-medication",
+        "quote": "The USPSTF found evidence of a reduction in risk for preterm birth (pooled relative risk [RR], 0.80 [95% CI, 0.67-0.95]; 13 studies;",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "In trials of women at increased risk, aspirin cut preterm birth by 20% (RR 0.80, 0.67 to 0.95), perinatal deaths by 21% (RR 0.79) and preeclampsia by 15% (RR 0.85); it doesn't touch maternal haemorrhage, sepsis or the other maternal conditions. 15% of the covered burden, 5% to 25%."
+    },
+    {
+      "id": "aspirin_perinatal_death_rrr",
+      "domain": "share",
+      "label": "Share of perinatal deaths (stillbirths included) low-dose aspirin averts in covered pregnancies",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.04,
+        "best": 0.21,
+        "high": 0.34
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "US Preventive Services Task Force (2021), Low-Dose Aspirin Use for the Prevention of Morbidity and Mortality From Preeclampsia: Preventive Medication, recommendation statement",
+        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/low-dose-aspirin-use-for-the-prevention-of-morbidity-and-mortality-from-preeclampsia-preventive-medication",
+        "quote": "There was also a reduction in perinatal mortality (pooled RR, 0.79 [95% CI, 0.66-0.96]; 11 studies;",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "The trials' pooled perinatal mortality (stillbirths and newborn deaths) RR 0.79, 0.66 to 0.96: a 21% cut, 4% to 34%. Applied to stillbirths, which WHO's DALYs leave out; the newborn deaths are in the preterm burden already."
+    },
+    {
       "id": "suicide_rate_15_24",
       "domain": "share",
       "label": "Yearly suicide rate of young people aged 15 to 24, United States (deaths per person)",
