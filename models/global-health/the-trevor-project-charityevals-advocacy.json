@@ -21,7 +21,7 @@
     "sentence": "$1,000 pays for research and campaigning against anti-transgender bills in states where **{1000 * people_affected_per_year / cost_total} transgender and nonbinary young people** live, and trains **{1000 * trn_adults / cost_total} adults** who work with young people.",
     "questions": {
       "law_counterfactual_adj": "How many of the defeated bills would have become law without the campaigns?",
-      "law_attribution_share_shared": "How big is The Trevor Project's share of the campaigning?",
+      "coal_state_policy_share": "How much of the big national LGBTQ+ groups' work goes on fighting state bills?",
       "law_attempt_increase": "How much do anti-transgender laws raise suicide attempts among young people?",
       "ls_gain_per_person_year": "How much do such laws weigh on young people's wellbeing?",
       "trn_youth_per_adult": "How many LGBTQ+ young people does each trained adult work with?",
@@ -93,7 +93,19 @@
       "title": "The Trevor Project (2024), U.S. National Survey on the Mental Health of LGBTQ+ Young People",
       "url": "https://www.thetrevorproject.org/survey-2024/",
       "type": "charity",
-      "note": "Suicide attempts among transgender and nonbinary young people."
+      "note": "Suicide attempts and depression among transgender and nonbinary young people."
+    },
+    {
+      "title": "Erlangsen, Jacobsen, Ranning, Delamare, Nordentoft and Frisch (2023), Transgender identity and suicide attempts and mortality in Denmark, JAMA 329(24)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37367977/",
+      "type": "study",
+      "note": "Transgender people's suicide rate against others'."
+    },
+    {
+      "title": "The Trevor Project (26 September 2024), Anti-transgender laws cause up to 72% increase in suicide attempts among transgender and nonbinary youth, study shows",
+      "url": "https://www.thetrevorproject.org/blog/anti-transgender-laws-cause-up-to-72-increase-in-suicide-attempts-among-transgender-and-nonbinary-youth-study-shows/",
+      "type": "charity",
+      "note": "The study's estimate for all 13-24-year-olds."
     }
   ],
   "sections": [
@@ -405,71 +417,76 @@
       "explainer": "Includes the training of California's general 988 counselors in LGBTQ+ cultural competency after the federal option closed (p. 16)."
     },
     {
-      "id": "tgnb_attempt_rate",
-      "domain": "share",
+      "id": "youth_suicide_rate",
       "section": "effect",
-      "label": "Past-year suicide attempts among transgender and nonbinary young people",
-      "format": "percent",
-      "value": 0.14,
-      "kind": "observed",
-      "source": {
-        "title": "The Trevor Project (2024), U.S. National Survey on the Mental Health of LGBTQ+ Young People",
-        "url": "https://www.thetrevorproject.org/survey-2024/",
-        "retrieved": "2026-11-27",
-        "page": "Suicide risk",
-        "quote": "12% of LGBTQ+ young people attempted suicide in the past year including 14% of transgender and nonbinary young people and 7% of cisgender young people."
+      "label": "Yearly suicide rate of young people aged 15 to 24 in the US",
+      "format": "small",
+      "formula": "@united_states.suicide_rate_15_24",
+      "explainer": "The shared US figure (14 per 100,000), the one charityevals' crisis model of Trevor reads too."
+    },
+    {
+      "id": "tgnb_suicide_rr",
+      "domain": "ratio",
+      "section": "effect",
+      "label": "Relative rate of suicide for transgender people against others",
+      "format": "multiple",
+      "value": {
+        "low": 2.0,
+        "best": 3.5,
+        "high": 6.3
       },
-      "explainer": "Trevor's own online survey of 18,663 LGBTQ+ young people (recruited through social media ads), self-reported; the same survey design as Lee et al.'s data."
+      "kind": "estimate",
+      "source": {
+        "title": "Erlangsen, Jacobsen, Ranning, Delamare, Nordentoft and Frisch (2023), Transgender identity and suicide attempts and mortality in Denmark, JAMA 329(24)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37367977/",
+        "retrieved": "2026-11-27",
+        "page": "abstract",
+        "quote": "Standardized suicide mortality rates per 100 000 person-years were 75 for transgender vs 21 for nontransgender individuals (aIRR, 3.5; 95% CI, 2.0-6.3)."
+      },
+      "explainer": "Denmark's national registers, 1980-2021, people identified as transgender through hospital and legal records (median age 22): 3.5 times the suicide rate of others, 2.8 in the most recent periods. Cross-check: Trevor's own survey finds 14% of transgender and nonbinary young people attempted suicide in the past year (2024 survey), against about 1 in 15 high-school students overall (youth.gov), a ratio of about 2."
     },
     {
       "id": "law_attempt_increase",
       "domain": "positive",
       "section": "effect",
-      "label": "Relative increase in suicide attempts after a state enacts anti-transgender laws",
+      "label": "Relative increase in suicide attempts among transgender and nonbinary 13-24-year-olds after a state enacts anti-transgender laws",
       "format": "percent",
       "value": {
         "low": 0.07,
-        "best": 0.25,
+        "best": 0.33,
         "high": 0.72
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "Lee, Hobbs, Hobaica, DeChants, Price and Nath (2024), State-level anti-transgender laws increase past-year suicide attempts among transgender and non-binary young people in the USA, Nature Human Behaviour 8(11)",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/39327480/",
-        "retrieved": "2026-11-27",
-        "page": "abstract",
-        "quote": "Enacting state-level anti-transgender laws increased incidents of past-year suicide attempts among TGNB young people by 7-72%."
-      },
-      "explainer": "A difference-in-differences study of 48 laws in 19 states, 2018-2022, by Trevor's own researchers on its survey data: no rise before the laws, significant rises from the first year after for 13-17-year-olds and the second for all. The range spans the years after enactment and the age groups; 25% is taken as the average over the years a law counts (7 to 72%)."
-    },
-    {
-      "id": "deaths_per_attempt",
-      "domain": "share",
-      "section": "effect",
-      "label": "Suicide deaths per self-reported attempt, young people",
-      "format": "small",
-      "value": {
-        "low": 0.0025,
-        "best": 0.005,
-        "high": 0.01
       },
       "kind": "judgment",
       "source": {
-        "title": "youth.gov (US interagency working group on youth programs), Youth suicide prevention",
-        "url": "https://youth.gov/youth-topics/youth-suicide-prevention",
+        "title": "The Trevor Project (26 September 2024), Anti-transgender laws cause up to 72% increase in suicide attempts among transgender and nonbinary youth, study shows",
+        "url": "https://www.thetrevorproject.org/blog/anti-transgender-laws-cause-up-to-72-increase-in-suicide-attempts-among-transgender-and-nonbinary-youth-study-shows/",
         "retrieved": "2026-11-27",
-        "page": "Youth suicide prevention",
-        "quote": "For each suicide death among young people, there may be as many as 100 to 200 suicide attempts."
+        "page": "Findings",
+        "quote": "Across the full sample of transgender and nonbinary young people ages 13-24, an increase in suicide attempt rates of 38% to 44% was observed."
       },
-      "explainer": "Among young people there are 100 to 200 attempts for each death (youth.gov, the American Association of Suicidology's figure); attempts reported in an online survey include many of low lethality, so 1 in 200 (1 in 400 to 1 in 100)."
+      "explainer": "Lee et al. (2024), a difference-in-differences study of 48 laws in 19 states, 2018-2022, by Trevor's own researchers on its survey data: no rise before the laws; for under-18s rises of 7% to 72% from the first year after enactment, for the full 13-24 sample 38% to 44% from the second year. Averaged over the years a law counts, with no effect in the first year for those 18 and over: 33%. The range keeps the paper's 7-72% for the spread over ages and years (the top end rests on few states)."
+    },
+    {
+      "id": "deaths_follow_attempts",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the rise in attempts that carries through to suicide deaths",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Lee et al. measured self-reported attempts, not deaths; a law's stress may add more low-lethality attempts than deaths. 0.8 (0.5 to 1)."
     },
     {
       "id": "law_deaths_per_person_year",
       "section": "effect",
       "label": "Suicides per person-year caused by a new anti-transgender law",
       "format": "small",
-      "formula": "tgnb_attempt_rate * law_attempt_increase * deaths_per_attempt",
-      "explainer": "Assumes deaths rise in proportion to attempts; Lee et al. measured attempts only."
+      "formula": "youth_suicide_rate * tgnb_suicide_rr * law_attempt_increase * deaths_follow_attempts",
+      "explainer": "The young people's suicide rate (the US youth rate × transgender people's relative rate) × the rise a law causes, carried through to deaths."
     },
     {
       "id": "share_minors",
@@ -494,9 +511,9 @@
       "label": "Life satisfaction spared per person-year without a new anti-transgender law (points, 0-10)",
       "format": "number",
       "value": {
-        "low": 0.02,
-        "best": 0.08,
-        "high": 0.25
+        "low": 0.03,
+        "best": 0.15,
+        "high": 0.5
       },
       "kind": "judgment",
       "source": {
@@ -506,7 +523,7 @@
         "page": "abstract",
         "quote": "any mood disorder (36.6% increase), generalized anxiety disorder (248.2% increase), any alcohol use disorder (41.9% increase)"
       },
-      "explainer": "Reference class: lesbian, gay and bisexual adults in states that banned same-sex marriage in 2004-05 had more mood disorders (up 37%) and generalized anxiety (more than tripled) than before, with no such rise in other states (Hatzenbuehler et al. 2010). A rise of that size in depression among a group where about a fifth are depressed, at roughly 1.5 points of life satisfaction per depressed person, is about 0.1 points; 90% of Trevor's surveyed young people said politics hurt their wellbeing (Annual Report FY2025, p. 6). The suicides are counted separately; 0.08 points (0.02 to 0.25)."
+      "explainer": "Reference class: lesbian, gay and bisexual adults in states that banned same-sex marriage in 2004-05 had more mood disorders (up 37%) and generalized anxiety (more than tripled) than before, with no such rise in other states (Hatzenbuehler et al. 2010). Of transgender and nonbinary young people, 59% report recent symptoms of depression (Trevor 2024 survey); diagnosable depression is perhaps a quarter of them. A 37% relative rise on a 15% base is about 5 more in 100 depressed; at the site's calibration a year of moderate depression is worth its GBD weight (@depression.dw_moderate, 0.40) over the WELLBY's value in healthy years, about 6 points, and many episodes are milder, so about 3: 0.15 points (0.03 to 0.5). The suicides are counted separately."
     },
     {
       "id": "dalys_per_person_year",
@@ -514,7 +531,7 @@
       "label": "Illness averted per person-year (DALYs)",
       "format": "small",
       "formula": "0",
-      "explainer": "0: the distress a law causes is in the life-satisfaction gain and the deaths are valued in units of value; counting illness again would count it twice."
+      "explainer": "0: the distress a law causes is in the life-satisfaction gain and the deaths are valued in units of value; counting illness again would count it twice. Kept at 0, so it needs no adjustment (outcome_total applies the law branch's adjustments to it all the same)."
     },
     {
       "id": "ln_gain_per_person_year",
@@ -616,7 +633,7 @@
         "high": 20
       },
       "kind": "judgment",
-      "explainer": "Trevor estimates its trainings reached 1.7 million young people (Annual Report FY2025, p. 20), about 250 per trainee: everyone in the trainees' organisations. Teachers and youth workers see dozens of young people a year, of whom roughly one in ten is LGBTQ+, and corporate trainees see few: 5 (1 to 20)."
+      "explainer": "Trevor estimated its trainings 'impacted' 1.7 million young people in fiscal 2024 (Annual Report FY2025, p. 20): everyone in the trainees' organisations, not those each trainee works with. Teachers and youth workers see dozens of young people a year, of whom roughly one in ten is LGBTQ+, and corporate trainees see few: 5 (1 to 20)."
     },
     {
       "id": "trn_ls_gain",
@@ -677,40 +694,186 @@
       "label": "Evidence adjustment: laws defeated",
       "format": "multiple",
       "value": {
-        "low": 0.35,
-        "best": 0.6,
-        "high": 0.85
+        "low": 0.45,
+        "best": 0.75,
+        "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "The effect comes from one difference-in-differences study by Trevor's own researchers, on self-reported attempts in an online convenience sample (0.75); deaths are assumed to follow attempts, unmeasured (0.8). 0.6 (0.35 to 0.85)."
+      "explainer": "The suicide effect comes from one difference-in-differences study by Trevor's own researchers, on self-reported attempts in an online convenience sample, and the wellbeing effect from one prospective study of marriage bans in adults: 0.75 (0.45 to 0.95). Whether deaths follow attempts is asked once, in deaths_follow_attempts."
     },
     {
       "id": "law_counterfactual_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Share of the year's defeats that kept a law off that would otherwise have passed for good",
+      "label": "Share of the year's defeated bills that would have become law that session without the campaigns",
       "format": "percent",
       "value": {
-        "low": 0.01,
-        "best": 0.04,
-        "high": 0.12
+        "low": 0.02,
+        "best": 0.08,
+        "high": 0.24
       },
       "kind": "judgment",
-      "explainer": "Most bills die in any legislature whoever opposes them: in 2025 most anti-LGBTQ+ bills tracked failed, as in earlier years, and the 15% Trevor did not help defeat became law where majorities wanted them. Opposition campaigns change the outcome for a few bills in a few states, and a bill defeated one session often returns the next (the years a defeat counts are the site's shared figure, so a defeat that would have been overturned soon counts here as a smaller share). Judged at 4% (1 to 12%) of the young people in contested states spared a law because of the year's campaigning by everyone."
+      "source": {
+        "title": "The Trevor Project, Annual Report fiscal year 2025 (1 August 2024 to 31 July 2025)",
+        "url": "https://storage.googleapis.com/trevor-web-public/2026/08/903d573e-ttp_fy2025_annualreport.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 16, Advocacy",
+        "quote": "Defeated 85% of tracked anti-LGBTQ+ bills, many of which targeted transgender and nonbinary youth"
+      },
+      "explainer": "Of the anti-LGBTQ+ bills Trevor tracked, 15% became law, where legislative majorities wanted them; most of the rest died as most bills do, whoever opposes them. Without the opposition campaigns some more would have passed: if passage had risen from 15% to about 22%, that is 7 in 85, about 8% of the bills defeated (2 to 24%: passage of 17% to 35%). Only this session is asked: whether and when such a law would have come later is the years a defeat counts, the site's shared figure ($win_years_counted)."
+    },
+    {
+      "id": "coal_hrc_programme",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Human Rights Campaign (c4): programme service expenses (year to March 2025)",
+      "format": "usd",
+      "value": 36427779,
+      "kind": "observed",
+      "source": {
+        "title": "Human Rights Campaign (c4), Form 990 (year to March 2025), IRS e-file",
+        "url": "https://projects.propublica.org/nonprofits/organizations/521243457",
+        "retrieved": "2026-11-27",
+        "page": "Part I line 18 and Part IX line 25, column B (programme service expenses)",
+        "note": "Read from the IRS TEOS e-file XML with scripts/irs-990.py 521243457 --summary: programme service expenses 36,427,779."
+      }
+    },
+    {
+      "id": "coal_hrcf_programme",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Human Rights Campaign Foundation: programme service expenses (year to March 2025)",
+      "format": "usd",
+      "value": 18259803,
+      "kind": "observed",
+      "source": {
+        "title": "Human Rights Campaign Foundation, Form 990 (year to March 2025), IRS e-file",
+        "url": "https://projects.propublica.org/nonprofits/organizations/521481896",
+        "retrieved": "2026-11-27",
+        "page": "Part I line 18 and Part IX line 25, column B (programme service expenses)",
+        "note": "Read from the IRS TEOS e-file XML with scripts/irs-990.py 521481896 --summary: programme service expenses 18,259,803."
+      }
+    },
+    {
+      "id": "coal_lambda_programme",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Lambda Legal Defense and Education Fund: programme service expenses (year to December 2025)",
+      "format": "usd",
+      "value": 19212491,
+      "kind": "observed",
+      "source": {
+        "title": "Lambda Legal Defense and Education Fund, Form 990 (year to December 2025), IRS e-file",
+        "url": "https://projects.propublica.org/nonprofits/organizations/237395681",
+        "retrieved": "2026-11-27",
+        "page": "Part I line 18 and Part IX line 25, column B (programme service expenses)",
+        "note": "Read from the IRS TEOS e-file XML with scripts/irs-990.py 237395681 --summary: programme service expenses 19,212,491."
+      }
+    },
+    {
+      "id": "coal_eqfed_programme",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Equality Federation: programme service expenses (year to December 2025)",
+      "format": "usd",
+      "value": 532086,
+      "kind": "observed",
+      "source": {
+        "title": "Equality Federation, Form 990 (year to December 2025), IRS e-file",
+        "url": "https://projects.propublica.org/nonprofits/organizations/810670152",
+        "retrieved": "2026-11-27",
+        "page": "Part I line 18 and Part IX line 25, column B (programme service expenses)",
+        "note": "Read from the IRS TEOS e-file XML with scripts/irs-990.py 810670152 --summary: programme service expenses 532,086."
+      }
+    },
+    {
+      "id": "coal_efi_programme",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Equality Federation Institute: programme service expenses (year to December 2025)",
+      "format": "usd",
+      "value": 4250252,
+      "kind": "observed",
+      "source": {
+        "title": "Equality Federation Institute, Form 990 (year to December 2025), IRS e-file",
+        "url": "https://projects.propublica.org/nonprofits/organizations/810670151",
+        "retrieved": "2026-11-27",
+        "page": "Part I line 18 and Part IX line 25, column B (programme service expenses)",
+        "note": "Read from the IRS TEOS e-file XML with scripts/irs-990.py 810670151 --summary: programme service expenses 4,250,252."
+      }
+    },
+    {
+      "id": "coal_glad_programme",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "GLBTQ Legal Advocates & Defenders (GLAD Law): programme service expenses (year to March 2026)",
+      "format": "usd",
+      "value": 7866224,
+      "kind": "observed",
+      "source": {
+        "title": "GLBTQ Legal Advocates & Defenders (GLAD Law), Form 990 (year to March 2026), IRS e-file",
+        "url": "https://projects.propublica.org/nonprofits/organizations/042660498",
+        "retrieved": "2026-11-27",
+        "page": "Part I line 18 and Part IX line 25, column B (programme service expenses)",
+        "note": "Read from the IRS TEOS e-file XML with scripts/irs-990.py 042660498 --summary: programme service expenses 7,866,224."
+      }
+    },
+    {
+      "id": "coal_state_policy_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the national co-advocates' programmes spent fighting state anti-transgender bills",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "HRC's programmes include state legislative campaigns, its Foundation corporate and health-care programmes; Lambda Legal and GLAD Law litigate laws once passed as well as testify against bills; the Equality Federation Institute supports the state groups that lead at the statehouses. A quarter (10 to 40%)."
+    },
+    {
+      "id": "coal_others",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Other co-advocates' spending against state anti-transgender bills",
+      "format": "usd",
+      "value": {
+        "low": 5000000,
+        "best": 15000000,
+        "high": 40000000
+      },
+      "kind": "judgment",
+      "explainer": "Those without a 990 read here: the state equality groups that lead at the statehouses, the ACLU's LGBTQ & HIV Project and state affiliates, the National Center for Lesbian Rights, medical associations and parents' groups. $15M ($5M to $40M)."
+    },
+    {
+      "id": "trevor_policy_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of Trevor's advocacy and education column (less donated legal work) spent on advocacy",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "The column also pays for the 130 trainings and public education; the accounts don't split it. Half (30 to 70%)."
+    },
+    {
+      "id": "trevor_policy_spend",
+      "section": "adjustments",
+      "label": "Trevor's own spending on state and federal advocacy",
+      "format": "usd",
+      "formula": "(adv_spend - adv_legal * inkind_legal_share) * trevor_policy_share"
     },
     {
       "id": "law_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "Trevor's share among the organisations campaigning against these bills",
       "format": "percent",
-      "value": {
-        "low": 0.01,
-        "best": 0.03,
-        "high": 0.08
-      },
-      "kind": "judgment",
-      "explainer": "Trevor's advocacy team (part of the $2.9M advocacy and education column, which also pays for the training) works alongside the ACLU, the Human Rights Campaign, Lambda Legal, the Equality Federation and its state groups, GLAD Law, the National Center for Lesbian Rights, medical associations, parents' groups and local coalitions, whose state policy spending runs to many tens of millions; donated legal work for Trevor counts on the others' side. Its research gives testimony weight beyond its spending. 3% (1 to 8%)."
+      "formula": "trevor_policy_spend / (trevor_policy_spend + adv_legal * inkind_legal_share + coal_state_policy_share * (coal_hrc_programme + coal_hrcf_programme + coal_lambda_programme + coal_eqfed_programme + coal_efi_programme + coal_glad_programme) + coal_others)",
+      "explainer": "Trevor's advocacy spending against everyone's (rights-advocacy, Coalitions): the national co-advocates' 990 programme spending × the share on state bills, the others judged, and the pro bono legal work donated to Trevor on the others' side (Convention 2). Its research gives testimony weight beyond its spending, which isn't counted here."
     },
     {
       "id": "mobiliser_share",
@@ -736,12 +899,12 @@
       "label": "Share of a defeated law's effect that would have applied",
       "format": "percent",
       "value": {
-        "low": 0.8,
-        "best": 0.95,
+        "low": 0.85,
+        "best": 0.97,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Lee et al. measured laws as enacted, some later blocked in court, so their effect already averages over enforcement; a few defeated bills were symbolic or duplicated laws already in force: 95% (80 to 100%)."
+      "explainer": "Lee et al. measured laws as enacted, some later blocked in court, so their effect already averages over enforcement; a few defeated bills were symbolic. (States with such laws already in force are left out in contested_share.) 97% (85 to 100%)."
     },
     {
       "id": "trn_evidence_adj",
@@ -899,7 +1062,7 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Trevor's surveys and papers (the Nature Human Behaviour study, the 50-state report) are cited by other advocates, clinicians and journalists, and inform services beyond Trevor's: +10% (0 to 30%) of what the campaigns and trainings do.",
+      "explainer": "Trevor's surveys and papers (the Nature Human Behaviour study, the 50-state report) are cited by other advocates, lawmakers, clinicians and journalists beyond Trevor's own campaigns: +10% (0 to 30%) of what the law branch does.",
       "side_effect": "added"
     },
     {
@@ -922,16 +1085,17 @@
       "section": "adjustments",
       "label": "Benefits and harms not modelled, as a share of modelled value",
       "format": "percent",
-      "formula": "res_others_share + backlash_share",
-      "explainer": "The signed side effects above. The campaign to keep 988's option for LGBTQ+ youth (53,000 petition signatures, letters from more than 100 members of Congress) failed: nothing is counted for it."
+      "formula": "backlash_share",
+      "explainer": "Backlash, on everything. Others' use of the research is mobilised (docs/normalization.md 2.24), so it is counted inside the law branch (uov_bridged and wellbys_bridged), which already carries the mobiliser's share once, never on the training. The campaign to keep 988's option for LGBTQ+ youth (53,000 petition signatures, letters from more than 100 members of Congress) failed: nothing is counted for it."
     },
     {
       "id": "uov_bridged",
       "section": "bridges",
       "label": "Suicides averted and income, in units of value, adjusted",
       "format": "number",
-      "formula": "(people_affected_per_year * ln_gain_per_person_year * $uov_per_ln_consumption * p_success * discounted_years + law_uov_unadjusted) * law_total_adj",
-      "unit": "units of value"
+      "formula": "(people_affected_per_year * ln_gain_per_person_year * $uov_per_ln_consumption * p_success * discounted_years + law_uov_unadjusted) * law_total_adj * (1 + res_others_share)",
+      "unit": "units of value",
+      "explainer": "The law branch after its adjustments, with others' use of the research (res_others_share)."
     },
     {
       "id": "dalys_from_uov",
@@ -946,8 +1110,9 @@
       "section": "bridges",
       "label": "WELLBYs, adjusted",
       "format": "number",
-      "formula": "law_wellbys_unadjusted * law_total_adj + trn_wellbys_unadjusted * trn_total_adj + released_people * released_value",
-      "unit": "WELLBYs"
+      "formula": "law_wellbys_unadjusted * law_total_adj * (1 + res_others_share) + trn_wellbys_unadjusted * trn_total_adj + released_people * released_value",
+      "unit": "WELLBYs",
+      "explainer": "Each branch after its own adjustments. The casework term stays 0: Trevor does no casework."
     },
     {
       "id": "dalys_from_wellby",
@@ -1000,7 +1165,7 @@
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj)",
+      "formula": "(dalys_direct * law_total_adj + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj)",
       "explainer": "Both branches, each after its own adjustments, plus the side effects."
     },
     {

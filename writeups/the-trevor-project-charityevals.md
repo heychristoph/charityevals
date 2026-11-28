@@ -21,12 +21,12 @@ The advocacy works through laws: Trevor's own study found that state anti-transg
 The crisis model follows the site's wellbeing template:
 
 - **Cost**: the crisis services column less its donated services, with its share of management and fundraising: {{row:cost_total}}.
-- **Reach**: 390,000 contacts, at a judged {{row:contacts_per_person}} contacts per young person ({{row:people_reached}} young people); 32,000 TrevorSpace users.
+- **Reach**: 390,000 contacts, at a judged {{row:contacts_per_person}} contacts per young person ({{row:people_reached}} young people), anchored on Trevor's own count of the young people its volunteers supported; each repeat contact adds a quarter of a first contact's effect. 32,000 TrevorSpace users.
 - **Effect**: {{row:initial_effect_sd}} standard deviations of distress just after a contact, fading over about five months, from 50 trials of single-session help for young people (0.19 for adolescents, 0.14 against active controls), turned into WELLBYs at the site's rate, with the site's household share. TrevorSpace gets a third of that effect, judged.
 - **Suicides**: the young people's suicide rate (14 per 100,000 a year at 15 to 24), ten times higher for those reaching out, a tenth of the excess removed while the contact's effect lasts; valued at GiveWell's weights for ages 15 to 24.
-- **Adjustments**: trust in borrowed evidence (0.6); what would have happened anyway, from Trevor's survey of its users (26% would not have contacted another line, 48% were unsure) and a general line's judged effect for the rest; Trevor's share of the resources against volunteers' hours, donated services and the 988 network's own costs; the share of answered contacts that are real conversations; the wait before a gift is spent; the site's missing-data discount on both branches.
+- **Adjustments**: trust in single-session trials, for publication and small-study bias ({{row:cri_evidence_adj}}; the step from a structured session to a crisis conversation is taken once, in the effect size); what would have happened anyway, from a survey of Trevor's users (26% would not have contacted another line, 48% were unsure) and a general line's judged effect for the rest; Trevor's share of the resources against volunteers' hours and donated services; the share of answered contacts that are real conversations; the wait before a gift is spent; the site's missing-data discount on both branches. The suicides take every step but the trust in single-session trials, since they rest on the mortality studies instead.
 
-The advocacy model follows the rights-advocacy template as a past average: the year's spending against the year's results, then the next dollar's share of that average (Trevor's own figure: room, use and how it's run). Its branches are the anti-transgender bills defeated (about 1.55 million transgender and nonbinary young people aged 13 to 24 by the Williams Institute's counts, 60% in states where bills were fought and defeated, 4% of them spared a law by the year's campaigning, Trevor's share of the campaigners 3%) and the adults trained (5 LGBTQ+ young people each, a small wellbeing gain for a year).
+The advocacy model follows the rights-advocacy template as a past average: the year's spending against the year's results, then the next dollar's share of that average (Trevor's own figure: room, use and how it's run). Its first branch is the anti-transgender bills defeated: the transgender and nonbinary young people in states where bills were fought and defeated, the share of defeated bills that would have become law that session without the campaigns (anchored on the share of tracked bills that passed), and Trevor's share of the campaigners' spending from the co-advocates' Form 990s; the harm spared is the rise in suicides (the youth suicide rate the crisis model reads, transgender people's higher rate from Danish registers, and the rise in attempts Trevor's study found) and in distress. Its second branch is the adults trained, each working with a few LGBTQ+ young people.
 
 ### What drives the result
 
@@ -34,7 +34,7 @@ The advocacy model follows the rights-advocacy template as a past average: the y
 - **How long a contact's effect lasts** (two months to a year) and **how large it is** (0.05 to 0.3 standard deviations).
 - **The WELLBY's value in healthy years**, a shared slider.
 - **How many times each young person reaches out** (1.5 to 5 contacts).
-- **Whether contacts avert suicides**: the contacters' risk and the share a conversation removes each move the result by about half.
+- **Whether contacts avert suicides**: the contacters' risk and the share a conversation removes each move the result by up to about half upward and a fifth downward.
 - For the advocacy model, **how many defeats the campaigns caused** and **Trevor's share of the campaigning**, each spanning about tenfold.
 
 ### Biggest uncertainties
@@ -52,7 +52,7 @@ Referrals followed into ongoing care, against emergency rescues some young peopl
 
 ### How this model was checked
 
-The models pass the site's mechanical preflight (lint, invariants, units, simulation, sources, shared figures). The independent audit rounds the build process calls for have not yet been run on them.
+The models pass the site's mechanical preflight (lint, invariants, units, simulation, sources, shared figures). Round 1 of the independent audit (one auditor per model) found 2 high, 1 medium and 6 low issues in the crisis model and 2 high, 2 medium and 7 low in the advocacy model. In the crisis model: the doubt that a crisis conversation is not a structured session is now taken once (the evidence step is publication bias only); contacts per young person are anchored on Trevor's count of the young people its volunteers supported (4, not 2.5), with a repeat contact credited a share of a first one; the suicides no longer take the wellbeing evidence step; the wait before a gift is spent follows the reserves (0.4 years, the later $45M gift noted); the 988 network's resources no longer cut the credit for contacts on Trevor's own lines. In the advocacy model: the counterfactual asks only whether a bill would have passed that session, since the years a defeat counts are the site's figure; the suicides start from the measured youth suicide rate the crisis model reads, times transgender people's relative rate; the study's estimate for all 13- to 24-year-olds anchors the rise; Trevor's share of the campaigning comes from the co-advocates' 990s; others' use of the research counts on the law branch only. A verification round follows.
 
 ### Sources
 
@@ -66,6 +66,7 @@ The models pass the site's mechanical preflight (lint, invariants, units, simula
 - Marcotte (2026), [The 988 Suicide and Crisis Lifeline and suicide](https://docs.iza.org/dp19038.pdf), IZA Discussion Paper 19038.
 - Patel, Liu and Jena (2026), Suicide mortality among adolescents and young adults after launch of a suicide and crisis lifeline, *JAMA* 335(19), [summarised by The Policy Scientist](https://www.thepolicyscientist.com/post/did-the-introduction-of-the-988-suicide-and-crisis-lifeline-lead-to-fewer-suicides-among-adolescents).
 - Green, Goldbach and Rhoades (2019), [Is there a need for LGBT-specific suicide crisis services?](https://sswr.confex.com/sswr/2019/webprogram/Paper35449.html), Society for Social Work and Research.
+- Erlangsen et al. (2023), [Transgender identity and suicide attempts and mortality in Denmark](https://pubmed.ncbi.nlm.nih.gov/37367977/), *JAMA*.
 - Erlangsen et al. (2025), [Use of suicide prevention helpline services by first-time, frequent, and daily callers](https://pubmed.ncbi.nlm.nih.gov/40842143/), *Australian and New Zealand Journal of Psychiatry*.
 - Lee et al. (2024), [State-level anti-transgender laws increase past-year suicide attempts among transgender and non-binary young people in the USA](https://pubmed.ncbi.nlm.nih.gov/39327480/), *Nature Human Behaviour*.
 - Williams Institute (2025), [How many adults and youth identify as transgender in the United States?](https://williamsinstitute.law.ucla.edu/publications/trans-adults-united-states/)

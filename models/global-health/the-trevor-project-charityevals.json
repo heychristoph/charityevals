@@ -294,19 +294,19 @@
       "label": "Contacts per young person in the year",
       "format": "number",
       "value": {
-        "low": 1.5,
-        "best": 2.5,
-        "high": 5
+        "low": 2.7,
+        "best": 4,
+        "high": 8
       },
       "kind": "judgment",
       "source": {
-        "title": "Erlangsen et al. (2025), Use of suicide prevention helpline services by first-time, frequent, and daily callers: a national cohort study, Aust N Z J Psychiatry 59(10)",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/40842143/",
+        "title": "The Trevor Project, Annual Report fiscal year 2025 (1 August 2024 to 31 July 2025)",
+        "url": "https://storage.googleapis.com/trevor-web-public/2026/08/903d573e-ttp_fy2025_annualreport.pdf",
         "retrieved": "2026-11-27",
-        "page": "abstract",
-        "quote": "Overall, 526,533 calls were made by 31,317 individuals, and 131,621 unique calls were identified"
+        "page": "p. 9, Volunteers",
+        "quote": "The Trevor Project's highly trained volunteer crisis counselors engaged with 35% of crisis conversations in the U.S. and 40% in Mexico. A total of 1K+ volunteers contributed 77K+ hours of service, supporting 51K+ youth."
       },
-      "explainer": "Trevor publishes contacts, not people. Crisis lines are used repeatedly: Denmark's national suicide helpline had 4.2 unique calls per caller a year, its few daily callers making most of the calls (Erlangsen et al. 2025); a youth text and chat service answered once per conversation has fewer, and many young people reach out once in a crisis. Judgment 2.5 contacts per person (1.5 to 5)."
+      "explainer": "Trevor publishes contacts, not people, except for its volunteers: they took about 35% of the 390,000 conversations (about 137,000) and supported 51,000 young people, 2.7 conversations each. That is a floor for all contacts, since young people who reach out often also reach staff; if conversations fell to volunteers at random, it would be about 7 a person. Crisis lines are used repeatedly: Denmark's national suicide helpline had 526,533 calls from 31,317 callers over three and a half years, a few daily callers making 62% of them (Erlangsen et al. 2025). Judgment 4 contacts per young person (2.7 to 8)."
     },
     {
       "id": "people_reached",
@@ -331,7 +331,7 @@
         "page": "p. 18, TrevorSpace",
         "quote": "Across 180+ countries, TrevorSpace united 32K+ users as part of a growing community of peers"
       },
-      "explainer": "TrevorSpace is Trevor's moderated social network for LGBTQ+ people aged 13 to 24 (53,000 users in fiscal 2024). Users, not active members: how many engaged beyond a visit is in spc_implementation_adj."
+      "explainer": "TrevorSpace is Trevor's moderated social network for LGBTQ+ people aged 13 to 24 (53,000 users in fiscal 2024). Users, not active members: how many engaged beyond a visit is in spc_implementation_adj. Users are in 180+ countries; most are taken to be in the US, valued with the US household size, a small simplification for a small branch."
     },
     {
       "id": "cost_per_person",
@@ -391,7 +391,29 @@
         "page": "abstract",
         "quote": "follow-up lengths, with smaller ESs for follow-ups exceeding 13 weeks"
       },
-      "explainer": "Single-session effects shrink after about three months (Schleider and Weisz 2017), and the uncontrolled crisis-line follow-ups stop at three weeks (Gould et al. 2007). Linear fade to zero over about five months: 0.4 years (two months to a year). Repeat contacts are counted per person above, so a young person who calls again is not given a second fade."
+      "explainer": "Single-session effects shrink after about three months (Schleider and Weisz 2017), and the uncontrolled crisis-line follow-ups stop at three weeks (Gould et al. 2007). Linear fade to zero over about five months: 0.4 years (two months to a year). Repeat contacts each add a share of a fresh fade (repeat_contact_credit)."
+    },
+    {
+      "id": "repeat_contact_credit",
+      "domain": "share",
+      "section": "effect",
+      "label": "Effect of each repeat contact, as a share of a first contact's",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.25,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "A young person who reaches out again is often in a new crisis, and single-session trials show one session's effect on its own; but a repeat contact inside the fade of the last one adds less than a fresh start, and frequent contacters gain least from each (Erlangsen et al. 2025: the few daily callers often hung up). A quarter of a first contact's effect (0 to 60%)."
+    },
+    {
+      "id": "contact_episodes_per_person",
+      "section": "effect",
+      "label": "Contact effects per young person in the year, in first-contact equivalents",
+      "format": "number",
+      "formula": "1 + (contacts_per_person - 1) * repeat_contact_credit",
+      "explainer": "The first contact's full effect plus each repeat's share; read by both the wellbeing effect and the suicides averted."
     },
     {
       "id": "effect_decay_sd_per_year",
@@ -423,8 +445,8 @@
       "section": "effect",
       "label": "Total effect per person (SD-years, discounted)",
       "format": "number",
-      "formula": "0.5 * initial_effect_sd * effect_duration_years * discount_factor",
-      "explainer": "Area of the triangle: linear decay from the initial effect to zero, discounted."
+      "formula": "0.5 * initial_effect_sd * effect_duration_years * discount_factor * contact_episodes_per_person",
+      "explainer": "Area of the triangle (linear decay from the initial effect to zero, discounted), for each contact effect the young person gets in the year."
     },
     {
       "id": "wellbys_per_person",
@@ -511,12 +533,12 @@
       "label": "Evidence adjustment: crisis contacts",
       "format": "multiple",
       "value": {
-        "low": 0.3,
-        "best": 0.6,
-        "high": 0.9
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "Two doubts multiply. The effect is borrowed from structured single-session trials, often in schools, measured on validated scales soon after; a crisis conversation is unscripted and its young people are in acute distress, which could make the gain larger or smaller (0.75). Single-session trials are small and published ones overstate effects (0.8). 0.6 (0.3 to 0.9): implied multiple of the 0.19 adolescent effect after this step, about half."
+      "explainer": "Publication and small-study bias only: Schleider and Weisz (2017) pool 50 trials, many small, and published single-session effects overstate what replications find. The transfer from structured single-session programmes to an unscripted crisis conversation is asked once, in initial_effect_sd (0.15 against the adolescents' 0.19). 0.8 (0.5 to 1): after this step the effect is 0.12 SD, about 0.63 of the adolescent figure. It applies to the wellbeing effect only; the suicides take their evidence doubt in share_excess_removed's range."
     },
     {
       "id": "spc_evidence_adj",
@@ -551,7 +573,7 @@
         "page": "Results",
         "quote": "Most respondents indicated they either would not have contacted another help line (26%) or are not sure (48%)."
       },
-      "explainer": "Of 657 young people surveyed after contacting Trevor (2015-17), 26% would not have contacted another line and 48% were unsure. Since 988 launched in 2022 a general three-digit line is better known; its LGBTQ+ youth option closed on 17 July 2025, so the general line is the other choice now. Those unsure split about evenly: 45% (25 to 70%)."
+      "explainer": "Of 657 young people surveyed after contacting an LGBT-specific national crisis service, Trevor (Green, Goldbach and Rhoades 2019), 26% would not have contacted another line and 48% were unsure. Since 988 launched in 2022 a general three-digit line is better known; its LGBTQ+ youth option closed on 17 July 2025, so the general line is the other choice now. Those unsure split about evenly: 45% (25 to 70%)."
     },
     {
       "id": "other_line_effect_vs_trevor",
@@ -624,17 +646,11 @@
     },
     {
       "id": "network_988_share",
-      "domain": "share",
       "section": "adjustments",
-      "label": "Others' resources behind the 988-routed contacts, as a share of the crisis services' cost",
+      "label": "988 network resources behind contacts on Trevor's own lines, as a share of cost",
       "format": "percent",
-      "value": {
-        "low": 0.01,
-        "best": 0.04,
-        "high": 0.1
-      },
-      "kind": "judgment",
-      "explainer": "Contacts reached Trevor through the national 988 network, whose administrator (Vibrant Emotional Health), routing and national promotion were paid by SAMHSA outside Trevor's accounts. Of the network's roughly $50M a year for LGBTQ+ youth services, an estimated $25M went to Trevor (Annual Report FY2025, pp. 2 and 26); the network's shared costs behind Trevor's share are judged at 4% (1 to 10%) of Trevor's crisis cost."
+      "formula": "0",
+      "explainer": "0: the 988 network's administrator, routing and national promotion (paid by SAMHSA outside Trevor's accounts) stood behind the 988-routed contacts of fiscal 2025, but the network's LGBTQ+ youth option closed on 17 July 2025. The counterfactual is framed on the contact the next dollar buys, on Trevor's own lines, and so is the credit: none of the network's resources sit behind those."
     },
     {
       "id": "attribution_share_shared",
@@ -642,7 +658,7 @@
       "label": "Trevor's share of the resources behind the crisis contacts",
       "format": "percent",
       "formula": "cost_total / (cost_total + crisis_inkind_with_support + volunteer_value + network_988_share * cost_total)",
-      "explainer": "Trevor's own spending against everyone's: the volunteers' unpaid hours, the donated services and the 988 network's shared costs (Convention 2)."
+      "explainer": "Trevor's own spending against everyone's: the volunteers' unpaid hours and the donated services (Convention 2)."
     },
     {
       "id": "attribution_share",
@@ -664,7 +680,7 @@
         "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "Answered contacts include young people who leave early, test contacts, and adults or others outside the service's scope; Denmark's helpline found most calls by its few daily callers ended in hang-ups (Erlangsen et al. 2025). Repeat contacts are already counted per person. 85% (70 to 95%)."
+      "explainer": "Answered contacts include young people who leave early, test contacts, and adults or others outside the service's scope; on Denmark's helpline the few daily callers hung up on about half (49%) of their calls (Erlangsen et al. 2025). Repeat contacts are credited in repeat_contact_credit. 85% (70 to 95%)."
     },
     {
       "id": "spc_implementation_adj",
@@ -687,19 +703,19 @@
       "label": "Years a gift waits before it is spent",
       "format": "number",
       "value": {
-        "low": 0.1,
-        "best": 0.25,
-        "high": 0.6
+        "low": 0.13,
+        "best": 0.4,
+        "high": 0.7
       },
       "kind": "judgment",
       "source": {
         "title": "The Trevor Project, Inc. and subsidiaries, audited consolidated financial statements, year ended 31 July 2025",
         "url": "https://storage.googleapis.com/trevor-web-public/2026/08/0b8bc890-fs-thetrevorproject-073125-short-final-signed.pdf",
         "retrieved": "2026-11-27",
-        "page": "p. 14, note 8",
-        "quote": "Undesignated $ 5,288,291 Board Designated Operating Reserve 15,500,000"
+        "page": "p. 3; notes 8, 9, 13 and 14",
+        "quote": "FINANCIAL ASSETS AVAILABLE TO MEET GENERAL EXPENDITURES WITHIN ONE YEAR $ 9,136,527"
       },
-      "explainer": "Undesignated net assets of $5.3M at 31 July 2025 are under a month of spending, and the $12.9M restricted to the emergency appeal after the 988 cut was for the following year's crisis lines; the board's $15.5M operating reserve (about three months) is held, not spent. A quarter of a year (a month to seven months)."
+      "explainer": "Unspent funds over yearly spending (templates.md, waits): net assets of $39.7M at 31 July 2025, $24.2M without the board's $15.5M operating reserve, against $70.8M of spending less donated services: 0.34 to 0.56 years. The low end is the assets available within a year (note 13: $9.1M); the high end all net assets. After the year Trevor received a one-time $45M gift from MacKenzie Scott (note 14), which lengthens the wait for later gifts if held; 0.4 years (0.13 to 0.7)."
     },
     {
       "id": "wait_discount",
@@ -730,6 +746,14 @@
       "label": "All adjustments combined: crisis contacts",
       "format": "multiple",
       "formula": "cri_evidence_adj * cri_counterfactual_adj * attribution_share * cri_implementation_adj * wait_discount * cri_missing_data_adj"
+    },
+    {
+      "id": "deaths_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments to the suicides averted",
+      "format": "multiple",
+      "formula": "cri_counterfactual_adj * attribution_share * cri_implementation_adj * wait_discount * cri_missing_data_adj",
+      "explainer": "The crisis branch's adjustments without its evidence step, which is about the single-session trials behind the wellbeing effect; the suicides rest on the mortality studies, whose doubt is in share_excess_removed's range."
     },
     {
       "id": "spc_total_adj",
@@ -797,24 +821,11 @@
     },
     {
       "id": "youth_suicide_rate",
-      "domain": "share",
       "section": "deaths",
       "label": "Yearly suicide rate of young people aged 15 to 24 in the US",
       "format": "small",
-      "value": {
-        "low": 0.00011,
-        "best": 0.00014,
-        "high": 0.00016
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "Marcotte (2026), The 988 Suicide and Crisis Lifeline and Suicide, IZA Discussion Paper 19038",
-        "url": "https://docs.iza.org/dp19038.pdf",
-        "retrieved": "2026-11-27",
-        "page": "p. 20 and Table 1",
-        "quote": "the average (annualized) suicide rate for youth 15-24 years old was 14 per 100,000"
-      },
-      "explainer": "Per person per year, the average of US states and months in the paper's 2018-2024 panel; 8,800 deaths at 15 to 24 in 2024 (p. 1). Trevor's users are 13 to 24 (13- and 14-year-olds die by suicide less often) and a few are in Mexico: 14 per 100,000 (11 to 16). Their being LGBTQ+ and in crisis is in contacter_suicide_rr."
+      "formula": "@united_states.suicide_rate_15_24",
+      "explainer": "The shared US figure, 14 per 100,000 (11 to 16), read by both Trevor models. A few users are in Mexico; their being LGBTQ+ and in crisis is in contacter_suicide_rr."
     },
     {
       "id": "contacter_suicide_rr",
@@ -856,15 +867,15 @@
         "page": "abstract",
         "quote": "these operational gains did not translate into detectable reductions in suicide mortality. The mortality estimates are precise enough to rule out even modest short-run reductions"
       },
-      "explainer": "The evidence pulls both ways. Two difference-in-differences studies of 988's rollout find that states where more calls came to be answered saw no detectable fall in suicide (Hansen, Kannan and Zhang 2026; Marcotte 2026), though they measure extra capacity at the margin, not a line's existence. A trend comparison finds youth suicides (15 to 34) 11% lower than expected from July 2022 to December 2024, more where 988 was used more (Patel, Liu and Jena 2026, JAMA, summarised by The Policy Scientist), but it cannot separate 988 from other changes. Among suicidal callers followed up three weeks later, many said the call had helped stop them harming themselves (Gould et al. 2007; self-report, a third followed up). 10% (2 to 30%)."
+      "explainer": "This range carries the evidence doubt for the suicides (no separate evidence step applies to them). The evidence pulls both ways. Two difference-in-differences studies of 988's rollout find that states where more calls came to be answered saw no detectable fall in suicide (Hansen, Kannan and Zhang 2026; Marcotte 2026), though they measure extra capacity at the margin, not a line's existence. A trend comparison finds youth suicides (15 to 34) 11% lower than expected from July 2022 to December 2024, more where 988 was used more (Patel, Liu and Jena 2026, JAMA, summarised by The Policy Scientist), but it cannot separate 988 from other changes. Among suicidal callers followed up three weeks later, many said the call had helped stop them harming themselves (Gould et al. 2007; self-report, a third followed up). 10% (2 to 30%)."
     },
     {
       "id": "deaths_averted_per_person",
       "section": "deaths",
       "label": "Suicides averted per young person reached (before adjustments)",
       "format": "small",
-      "formula": "youth_suicide_rate * (contacter_suicide_rr - 1) * share_excess_removed * 0.5 * effect_duration_years * discount_factor",
-      "explainer": "The site's recipe (templates.md, wellbeing): the young people's yearly suicide rate × their excess relative risk × the share of the excess removed, over the effect's months as it fades, discounted like the WELLBYs."
+      "formula": "youth_suicide_rate * (contacter_suicide_rr - 1) * share_excess_removed * 0.5 * effect_duration_years * discount_factor * contact_episodes_per_person",
+      "explainer": "The site's recipe (templates.md, wellbeing): the young people's yearly suicide rate × their excess relative risk × the share of the excess removed, over the effect's months as it fades, discounted like the WELLBYs, for each contact effect the young person gets in the year."
     },
     {
       "id": "share_minors",
@@ -894,7 +905,7 @@
       "section": "deaths",
       "label": "Deaths averted, in units of value",
       "format": "number",
-      "formula": "people_reached * deaths_averted_per_person * cri_total_adj * value_per_death",
+      "formula": "people_reached * deaths_averted_per_person * deaths_total_adj * value_per_death",
       "unit": "units of value",
       "explainer": "TrevorSpace's users are not reached in a crisis and no evidence ties it to suicide: no deaths are counted for it."
     },
