@@ -2,7 +2,7 @@
 
 Heifer International helps smallholder farming households in Africa, Asia and the Americas earn more from farming, with livestock, seeds, training, cooperatives and links to buyers. Our own model of its two field programmes in its fiscal year 2025 (July 2024 to June 2025) comes to **{{result}} years of healthy life per $1,000**.
 
-Heifer publishes no controlled measure of what its current programme does to incomes, so the gain is the site's shared figure for livelihood programmes abroad, and the result is counted at the shared missing-data discount. Heifer's own studies point both ways: a randomised trial of its older goat programme in Nepal found no detectable effect on total household income, and a non-randomised study of its Zambia livestock programme found consumption 20-30% higher. Its third programme, education and awareness in the United States, has its own model ({{result:heifer-international-charityevals-education}} years per $1,000).
+Heifer publishes no controlled measure of what its current programme does to incomes, so the gain is the site's shared figure for livelihood programmes abroad, and the result is counted at the shared missing-data discount. Heifer's own studies point both ways: a randomised trial of its older goat programme in Nepal found no detectable effect on total household income, and a non-randomised study of its Zambia livestock programme found consumption about 25% higher. Its third programme, education and awareness in the United States, has its own model ({{result:heifer-international-charityevals-education}} years per $1,000).
 
 ### What the charity does
 
@@ -12,33 +12,35 @@ In fiscal year 2025, 1.39 million households took part in its projects (858,000 
 
 ### How the impact happens
 
-A household in a project for several years builds a small farm business: more animals and better yields, more to sell and better prices through its cooperative. The extra income lets it spend a little more, eat better (more milk and eggs) and cope with shocks. The animals breed and keep paying after Heifer's support ends, though gains from livelihood programmes tend to shrink without support. The added animals also have costs: their methane warms the planet, and the chickens' lives on small farms include disease and predators.
+A household in a project for several years builds a small farm business: more animals and better yields, more to sell and better prices through its cooperative. The extra income lets it spend a little more, eat better (more milk and eggs) and cope with shocks. Trials of livelihood programmes find such gains a few years after they start, smaller at later follow-ups; the animals breed, so part of the gain may last longer. The added animals also have costs: their methane warms the planet, and the chickens' lives on small farms include disease and predators.
 
 ### How the model works
 
 - **Cost.** The two field programmes' spending, with their share of management and fundraising: {{row:cost_total}}.
 - **Households.** Heifer's count of active participant households, divided by the years a household takes part in a project (a judgment, {{row:participation_years}} years from the projects in its annual report), gives the households completing a package each year, {{row:households}}, at {{row:cost_per_household}} each. We judge that {{row:implementation_adj}} of the counted households get a package like the ones the evidence describes; the rest are reached lightly.
-- **Gain.** The site's shared figure for a livelihood programme's consumption gain, {{row:gain_ratio}}, held while the household is in the project and for the shared {{row:post_support_years}} years after, then fading (a judgment, since a herd is a lasting asset). Valued on the site's log scale for every person in the household.
+- **Gain.** The site's shared figure for a livelihood programme's consumption gain, {{row:gain_ratio}}, held for the shared {{row:gain_years}} years from the start of the household's package, as in every livelihood model on the site. Valued on the site's log scale for every person in the household. Whether long packages that leave a herd should count longer is put to the site as a proposal for all livelihood models.
 - **Adjustments.** The fit of the evidence to Heifer ({{row:evidence_adj}}), its share of the resources beside governments, companies and partners ({{row:attribution_share_shared}}), the wait until the gain starts, and the shared missing-data discount ({{row:missing_data_adj}}): Heifer's current programme has no controlled evaluation.
 - **Side effects.** Neighbours' gains ({{row:spillover_ratio}} of the participants'), other benefits and harms ({{row:unmodelled_benefits_adj}} net). The added animals' methane (IPCC's default emissions per head) and the added chickens' suffering (the site's suffering figures for farmed chickens, scaled for small farms) are subtracted through the site's shared conversions. Goats', cattle's and sheep's own welfare is not counted, for want of a figure.
 
 ### What drives the result
 
-The size of the consumption gain matters most: at its low end (0.5%) the result falls about sixfold, at its high end (8%) it more than doubles. Next come the missing-data discount, the value of a healthy year against a doubled income, and the share of counted households that get a full package. The animals' warming and suffering take less than 1% off at the default settings, as one person's suffering counts as much as 10,000 chickens'; with animals weighted more heavily they matter more.
+The size of the consumption gain matters most (the shared figure's own range). Next come the missing-data discount, the value of a healthy year against a doubled income, the shared years the gain lasts, the fit of the evidence to Heifer, the years a household takes part (more years, fewer households for the same money) and the share of counted households that get a full package. The animals' warming and suffering take less than 1% off at the default settings, as one person's suffering counts for far more than a chicken's; with animals weighted more heavily they matter more.
 
 ### Biggest uncertainties
 
 - **Whether today's programme raises incomes.** The one randomised trial of a Heifer programme (Nepal goats, 2014-2018) found herds and goat sales up but no detectable change in total income, as goats were 2% of income. The Zambia study found a large gain, but compared served and not-yet-served communities, without randomisation, and its high-touch package (a dairy cow or seven goats) costs more than today's average.
 - **How many of the 1.39 million households get a real package.** Heifer's count is its own and includes households reached through cooperatives, platforms and partners.
-- **How long gains last.** Herds persist, but the evidence on livelihood gains after support ends is short.
+- **How long gains last.** The shared figure is anchored on savings-group and livelihood trials with short follow-ups; herds persist, and graduation programmes' gains have lasted far longer.
 
 ### What isn't modelled
 
-Women's control over household money (the Nepal trial found large gains), better diets for children, and coping with shocks are a small positive share. Animal disease, manure near water and feed taken from crops are a small negative share. The improved care of animals households already keep, and the lives of goats, cattle and sheep, are not counted.
+Women's control over household money (in the Nepal trial, over livestock income and goat decisions), better diets for children, and coping with shocks are a small positive share. Animal disease, manure near water and feed taken from crops are a small negative share. The improved care of animals households already keep, and the lives of goats, cattle and sheep, are not counted.
 
 ### How this model was checked
 
-The mechanical checks (lint, units, the site's invariants and the simulation) pass. This build ran without the independent audit rounds: no reviewer subagent was available, so the model awaits its first audit before publication.
+The mechanical checks (lint, units, the site's invariants and the simulation) passed before review.
+
+- **Round 1:** 1 high, 3 medium and 6 low findings, all fixed. The high: the shared years a livelihood gain lasts had been counted from the end of Heifer's support, with the whole project at the full gain before them and a judged fading tail after; they are now counted from the start of the package, as in every livelihood model, and the herd-persistence question went to the site as a proposal. The evidence step now weighs Heifer's own randomised trial in Nepal above the Zambia study (0.85 to 0.7); the share of counted households getting a full package names the light-touch reach in the annual report (75% to 65%); the years a household takes part were corrected to the Nepal package's 2.5 years and median project lives (4 to 3.5). Lows: the Zambia figure and its press summary, the Nepal decision figures, the methane warming potential as a shared fact, the cattle-suffering wording, quantified co-funding, and this write-up's numbers. The result went from 0.37 to 0.096 years per $1,000.
 
 ### Sources
 

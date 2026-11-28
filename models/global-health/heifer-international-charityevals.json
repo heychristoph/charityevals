@@ -28,7 +28,7 @@
   "estimate_basis": "unit_cost",
   "charity": "heifer-international",
   "owner": "charityevals",
-  "summary": "Heifer International helps smallholder farming households in Africa, Asia and the Americas raise their incomes with livestock, seeds, training, cooperatives and links to markets: {{row:active_households}} households took part in its projects in its fiscal year 2025, when its field programmes cost {{row:cost_total}} with overhead. With no controlled evaluation of its current programme, the gain is the site's shared figure for livelihood programmes ({{row:gain_ratio}} more consumption while households are supported and for a few years after), discounted for missing data; Heifer's own randomised trial of its older goat programme in Nepal found no detectable effect on total income, its Zambia study a large one. Less the warming and suffering of the animals added, the result is {{result}} years of healthy life per 1,000 dollars; the biggest uncertainties are the size of the gain and how many of the counted households get a full package.",
+  "summary": "Heifer International helps smallholder farming households in Africa, Asia and the Americas raise their incomes with livestock, seeds, training, cooperatives and links to markets: {{row:active_households}} households took part in its projects in its fiscal year 2025, when its field programmes cost {{row:cost_total}} with overhead. With no controlled evaluation of its current programme, the gain is the site's shared figure for livelihood programmes ({{row:gain_ratio}} more consumption for {{row:gain_years}} years from the start of a household's package), discounted for missing data; Heifer's own randomised trial of its older goat programme in Nepal found no detectable effect on total income, its Zambia study a large one. Less the warming and suffering of the animals added, the result is {{result}} years of healthy life per 1,000 dollars; the biggest uncertainties are the size of the gain and how many of the counted households get a full package.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Heifer International's livelihood programmes, fiscal year 2025",
@@ -61,6 +61,11 @@
       "title": "Kafle, Winter-Nelson and Goldsmith (2016), Does 25 cents more per day make a difference? The impact of livestock transfer and development in rural Zambia, Food Policy 63:62-72 (abstract, EconPapers)",
       "url": "https://econpapers.repec.org/RePEc:eee:jfpoli:v:63:y:2016:i:c:p:62-72",
       "type": "evaluation"
+    },
+    {
+      "title": "University of Illinois ACES, 'Livestock donations to Zambian households yield higher income, improved diet' (ScienceDaily, 17 February 2016), on Kafle, Winter-Nelson and Goldsmith",
+      "url": "https://sciencedaily.com/releases/2016/02/160216143614.htm",
+      "type": "evaluation"
     }
   ],
   "story": {
@@ -70,7 +75,7 @@
       "evidence_adj": "How far does the evidence on livelihood programmes fit Heifer's work?",
       "attribution_share_shared": "What share of the resources behind the gain are Heifer's?",
       "gain_ratio": "How much more does a household spend with Heifer's help, as a share of what it spent before?",
-      "post_support_years": "How many years does the gain last once Heifer's support ends?"
+      "participation_years": "How many years does a household take part in a project?"
     },
     "steps": [
       {
@@ -310,11 +315,11 @@
       "unit": "years",
       "value": {
         "low": 2.5,
-        "best": 4,
+        "best": 3.5,
         "high": 6
       },
       "kind": "judgment",
-      "explainer": "Heifer's projects in the annual report run three to ten years: Rwanda's dairy mechanisation three, Bangladesh's women farmers five, Uganda's youth agribusiness project five, Ecuador's Future of Food seven, Nepal's Milky Way ten (pp. 8-17); the Nepal goat programme its trial studied took about three and a half years from group formation to the end of support (Nepal report, project timeline). Households join projects in waves and many get a shorter package than the project's life. Our judgment, 4 years (2.5-6). Longer participation means fewer new households a year but a longer gain each, so the result moves little with it."
+      "explainer": "How long one household takes part, not how long a project runs. The one measured household package, the Nepal goat programme its trial studied, lasted about 2.5 years: the report's 3.5-year mark is 'one year after the end of the program' (Nepal report p. 3). The projects in the annual report run three to ten years (Rwanda's dairy mechanisation three, Bangladesh's women farmers five, Uganda's youth agribusiness five, Ecuador's Future of Food seven, Nepal's Milky Way ten, pp. 8-17; median five), and households join them in waves. Our judgment, 3.5 years (2.5-6), between the measured package and the median project life, with project lives as the high end. The result is inversely proportional to it: longer participation means fewer households a year for the same spending."
     },
     {
       "id": "households",
@@ -347,12 +352,12 @@
       "label": "Share of counted households that get a livelihood package like the ones studied",
       "format": "percent",
       "value": {
-        "low": 0.5,
-        "best": 0.75,
-        "high": 0.95
+        "low": 0.4,
+        "best": 0.65,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Heifer's count is its own, with no independent check, and includes households reached lightly: farmers whose cooperatives get a market link or an app, members of value-chain platforms (Nepal's Milky Way aims at 500,000 families through a national dairy programme; the Rwanda mechanisation project's farmers rent tractors). Most participants are in self-help groups with training, inputs or animals for several years. Our judgment, 75% (50-95%) get a package comparable to the livelihood programmes the gain below is drawn from."
+      "explainer": "Heifer's count is its own, with no independent check, and it names light-touch reach large enough to matter: through Heifer's partnership ThriveAgric gave 269,000 smallholder farmers in Nigeria payment cards and digital identities (annual report p. 16), 31% of the Africa count and 19% of the total if they are counted as participants (Heifer's active partners include 'privately owned hubs ... service providers', p. 6); Nepal's Milky Way reaches its 500,000 families 'with information, technology and genetic materials' (p. 13); Rwanda's mechanisation farmers rent tractors (p. 12). The full-package reference class is the self-help-group projects: Bangladesh's women farmers (16,900 targeted, p. 9), Ecuador's Future of Food (2,628 households with local promoters, p. 10), Uganda's youth agribusiness project (54,000 youth reached, p. 17). Our judgment, 65% (40-90%) get a package comparable to the livelihood programmes the gain is drawn from; ThriveAgric's share bounds the light-touch part from below."
     },
     {
       "id": "survey_mean_ppp",
@@ -390,83 +395,24 @@
       "label": "Consumption gain from a livelihood package, as a share of consumption",
       "format": "percent",
       "formula": "@relief_development.livelihood_package_consumption_gain",
-      "explainer": "The site's one figure for a livelihood programme abroad that publishes no controlled measure of its own current work: 3% (0.5-8%), from the savings-group meta-analysis and the graduation trials. Heifer's own two studies of its older livestock-transfer model sit at both ends: the randomised trial of its goat programme in Nepal (2014-2018) found bigger herds and goat revenue up $66 a year, but 'considering that goats contributed 2 percent of total household income, the impact on total household income was not detectable' (Nepal report, p. 2); the University of Illinois study of its Zambia programme (dairy cows, draft cattle or seven goats a household, five rounds over three years, three programme and two not-yet-served communities, not randomised) found consumption 20-30% higher, about $0.25 a person a day (Kafle et al. 2016; press summary). Heifer's package today, about {{row:cost_per_household}} a household with overhead, is lighter than the Zambia one and centred on cooperatives and markets."
+      "explainer": "The site's one figure for a livelihood programme abroad that publishes no controlled measure of its own current work: 3% (0.5-8%), from the savings-group meta-analysis and the graduation trials. Heifer's own two studies of its older livestock-transfer model sit at both ends: the randomised trial of its goat programme in Nepal (2014-2018) found bigger herds and goat revenue up $66 a year, but 'considering that goats contributed 2 percent of total household income, the impact on total household income was not detectable' (Nepal report, p. 2); the University of Illinois study of its Zambia programme (dairy cows, draft cattle or seven goats a household, five rounds over three years, three programme and two not-yet-served communities, not randomised) found consumption about 25% higher, $1.25 a person a day rather than $1 (press summary of Kafle et al. 2016). Heifer's package today, about {{row:cost_per_household}} a household with overhead, is lighter than the Zambia one and centred on cooperatives and markets."
     },
     {
-      "id": "y1_share",
-      "domain": "share",
+      "id": "gain_years",
       "section": "effect",
-      "label": "Share of the first year with the gain",
-      "format": "percent",
-      "value": {
-        "low": 0.25,
-        "best": 0.5,
-        "high": 0.75
-      },
-      "kind": "judgment",
-      "explainer": "Animals, training and market links arrive over the first months and the gain builds: in Zambia consumption rose within six months of the animals (Kafle et al. 2016, abstract), and goats take longer to pay than dairy cows (press summary). Our judgment, half of the first year, 25-75%."
-    },
-    {
-      "id": "post_support_years",
-      "section": "effect",
-      "label": "Years the gain lasts after Heifer's support ends",
+      "label": "Years the gain lasts (the shared figure for livelihood programmes)",
       "format": "number",
       "unit": "years",
       "formula": "@relief_development.livelihood_gain_years",
-      "explainer": "The site's one figure for how long a livelihood programme's gain lasts once support stops (2 years, 1-4): savings-group and livelihood trials find gains 2-3 years on and smaller at later follow-ups. Counted from the end of Heifer's support, as its field staff and groups keep working with households through the project."
-    },
-    {
-      "id": "measured_years",
-      "section": "effect",
-      "label": "Further years at the full gain (rest of the project, then after support)",
-      "format": "number",
-      "unit": "years",
-      "formula": "participation_years - 1 + post_support_years",
-      "explainer": "The years after the first while the household is in the project, then the shared years the gain lasts after support. Not measured for Heifer's current programme: this branch is thin."
-    },
-    {
-      "id": "fade_rate",
-      "domain": "share",
-      "section": "effect",
-      "label": "Yearly fade of the gain after that",
-      "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "explainer": "Livestock is a durable asset that breeds: in the Nepal trial the herd gain (2.7 more goats) held a year after the programme ended (Nepal report, p. 3), and in Zambia consumption stayed higher through the 18 months after the transfer that the study followed (Kafle et al. 2016, abstract). Without support, gains from livelihood packages shrink (the shared figure above). Our judgment: a fading tail at 30% a year (10-60%) beyond the shared years."
-    },
-    {
-      "id": "tail_years",
-      "domain": "positive",
-      "section": "effect",
-      "label": "Years the fading gain is counted",
-      "format": "number",
-      "unit": "years",
-      "value": {
-        "low": 0,
-        "best": 3,
-        "high": 8
-      },
-      "kind": "judgment",
-      "explainer": "How long the fading tail of a herd's income is counted: 3 years (0, none beyond the shared figure, to 8, as graduation programmes' livestock gains in India lasted ten years, Banerjee, Duflo and Sharma 2021). Our judgment."
-    },
-    {
-      "id": "measured_ln_gain_per_person",
-      "section": "effect",
-      "label": "Total ln(consumption) gain per person",
-      "format": "number",
-      "formula": "ln(1 + gain_ratio) * (y1_share + pv_annuity_due(1, $discount_rate, measured_years) / (1 + $discount_rate) + (1 - fade_rate) / (1 + $discount_rate) ^ (1 + measured_years) * pv_annuity_due(1, (1 + $discount_rate) / (1 - fade_rate) - 1, tail_years))",
-      "explainer": "Part of the first year, the full years and a fading tail, each discounted at the shared rate from the start of the household's package (the wait before it is wait_discount)."
+      "explainer": "The site's one figure for how long a livelihood programme's consumption gain lasts, counted from the start of the household's package as in every livelihood model of ours (2 years, 1-4): savings-group and livelihood trials find gains 2-3 years after groups began and smaller at later follow-ups. Its high end is for work that keeps paying longer, such as a herd that breeds. Heifer's packages run longer than most and leave a lasting asset; whether that should lengthen the shared figure is a question for every livelihood model at once, put as a proposal (templates/proposals/2026-11-28-livelihood-gain-years-by-package.md), not answered here."
     },
     {
       "id": "ln_gain_per_person",
       "section": "effect",
       "label": "Total ln(consumption) gain per person",
       "format": "number",
-      "formula": "measured_ln_gain_per_person"
+      "formula": "ln(1 + gain_ratio) * pv_annuity_due(1, $discount_rate, gain_years)",
+      "explainer": "The shared gain held for the shared years from the start of the package, each year discounted at the shared rate (the wait before the package starts is wait_discount)."
     },
     {
       "id": "gain_years_pv",
@@ -474,8 +420,8 @@
       "label": "Discounted years with the gain (and with the added animals)",
       "format": "number",
       "unit": "years",
-      "formula": "measured_ln_gain_per_person / ln(1 + gain_ratio)",
-      "explainer": "The time profile above on its own: the years the household keeps the gain, and the animals behind it, discounted. Read by the animal and climate rows below."
+      "formula": "pv_annuity_due(1, $discount_rate, gain_years)",
+      "explainer": "The gain's discounted years on their own, read by the animal and climate rows below: the added animals are counted for as long as the gain they bring."
     },
     {
       "id": "spillover_ratio",
@@ -521,12 +467,12 @@
       "label": "Evidence adjustment (how far the gain figure fits Heifer), a multiplier",
       "format": "multiple",
       "value": {
-        "low": 0.6,
-        "best": 0.85,
+        "low": 0.4,
+        "best": 0.7,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "The shared gain figure comes from savings-group and graduation trials. Heifer's own randomised trial found no detectable effect on total household income in Nepal, while its non-randomised Zambia study found a large one; the trial is the stronger design but studied goats in a weak market and an older model. Our judgment, 0.85 (0.6-1)."
+      "explainer": "Two parts. First, Heifer's own evidence against the shared gain: its randomised trial in Nepal, the stronger design, found annual gross goat revenue up $66 for direct beneficiaries, about 2% of a household income of roughly $3,100 (goats were 2% of income, $62, Nepal report p. 3), less net of the higher costs of better practices (p. 3), with no detectable effect on total income (p. 2) and a benefit-cost ratio of 0.73 for direct beneficiaries (p. 6): about two thirds of the shared 3% or less. The non-randomised Zambia study's consumption about 25% higher (press summary) came from a heavier package (a dairy cow or seven goats) and the weaker design, so it counts for less. Second, publication and self-report bias in the studies behind the shared figure. Our judgment, 0.7 (0.4-1)."
     },
     {
       "id": "counterfactual_adj",
@@ -554,7 +500,7 @@
         "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "Grants Heifer spends (Mastercard Foundation's $47.8M youth project in Uganda, others' grants, $23M in 2025) are in its own costs. Others bring their own: local governments (Nepal's National Dairy Development Board and municipal funds, Rwanda's ministry), companies (Hello Tractor's tractors, ThriveAgric's finance, Cargill and TechnoServe in poultry), consortium partners, South Korea's gift of Holstein cows and nearly 300 community promoters in Ecuador (annual report pp. 9-25). Our judgment, 80% (60-95%) of the resources are Heifer's."
+      "explainer": "Grants Heifer spends (Mastercard Foundation's $47.8M youth project in Uganda, others' grants, $23M in 2025) are in its own costs. Others bring their own: local governments (Nepal's National Dairy Development Board; Dudhulai municipality's NPR 8.5 million, about $60,520, which took one project from 5,000 to 16,000 households, annual report p. 25; Rwanda's ministry), companies and lenders (Hello Tractor's tractors, ThriveAgric's finance, Cargill and TechnoServe in poultry, Honduran partner firms' nearly 2 million lempiras, about $76,000, for a savings and credit bank, p. 24), consortium partners, South Korea's gift of Holstein cows and nearly 300 community promoters in Ecuador (pp. 9-25). The quantified cases are small beside Heifer's own project budgets, but most partners' resources are not quantified. Our judgment, 80% (60-95%) of the resources are Heifer's."
     },
     {
       "id": "attribution_share",
@@ -655,7 +601,7 @@
       },
       "kind": "judgment",
       "side_effect": "added",
-      "explainer": "Benefits: women's say over household money (Nepal trial: 14 points more likely to control livestock income, 22-24 points on other decisions, p. 5) and better diets (Zambia, Rwanda), and coping with shocks (Nepal participants coped better after the 2015 earthquake, p. 6): +8%. Harms: animal disease and zoonoses, manure near water and land and feed taken from crops (press summary): -3%. Net +5% (-5% to +15%). Animals' own welfare and the herds' methane are rows of their own below."
+      "explainer": "Benefits: in the Nepal trial women were 14 points more likely to control livestock income and 22-24 points more likely to decide on goat care and sales; the wider empowerment gains at the end of the programme were smaller a year on, as the control group caught up (pp. 4-5); better diets (Zambia, Rwanda); and coping with shocks (Nepal participants coped better after the 2015 earthquake, by a matched comparison, p. 6): +8%. Harms: animal disease and zoonoses, manure near water and land and feed taken from crops (press summary): -3%. Net +5% (-5% to +15%). Animals' own welfare and the herds' methane are rows of their own below."
     },
     {
       "id": "uov_consumption",
@@ -727,20 +673,11 @@
     },
     {
       "id": "ch4_gwp100",
-      "domain": "positive",
       "section": "effect",
       "label": "Warming of a tonne of biogenic methane, in tonnes of CO2 (100 years)",
       "format": "number",
-      "value": 27,
-      "kind": "observed",
-      "source": {
-        "title": "IPCC AR6 WG1 (2021), Chapter 7, Table 7.15: global warming potentials",
-        "url": "https://www.ipcc.ch/report/ar6/wg1/chapter/chapter-7/",
-        "retrieved": "2026-11-27",
-        "page": "Table 7.15",
-        "quote": "CH4-non fossil ... GWP-100 27.0"
-      },
-      "explainer": "IPCC AR6's 100-year global warming potential for methane from non-fossil sources, so the tonnes are CO2-equivalent; the site's climate conversion then values methane by its own timing (methane_share below)."
+      "explainer": "The site's 100-year global warming potential for methane from non-fossil sources (IPCC AR6), so the tonnes are CO2-equivalent; the site's climate conversion then values methane by its own timing (methane_share below).",
+      "formula": "@climate.gwp100_methane_non_fossil"
     },
     {
       "id": "tco2e_added",
@@ -828,7 +765,7 @@
       "format": "number",
       "unit": "ced",
       "formula": "0",
-      "explainer": "None counted: the site has no sourced figure for the suffering in a smallholder goat's, cow's or sheep's life (docs/normalization.md 2.25), and the pig figure is for intensive farms. Heifer's training also improves the care of animals households already keep (the Nepal trial: improved pens 51 points more likely, manure removed weekly 37 points, animal-health visits 37 points, p. 3), a good this leaves out too."
+      "explainer": "None counted. The site's one cattle figure, about 15 suffering-adjusted days a cow-year, is a judgment for confined dairy cows (inside @sad_factors.sads_per_dairy_meal_replaced); smallholder herds' housing, grazing and care differ, and the site has no figure for goats or sheep, so none is counted for Heifer's herds (docs/normalization.md 2.25). Heifer's training also improves the care of animals households already keep (the Nepal trial: improved pens 51 points more likely, manure removed weekly 37 points, animal-health visits 37 points, p. 3), a good this leaves out too."
     },
     {
       "id": "ced_added",
