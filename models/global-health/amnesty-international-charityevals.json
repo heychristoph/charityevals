@@ -296,12 +296,34 @@
       "explainer": "Two years before, from the 2022 accounts' comparative column."
     },
     {
-      "id": "average_spend_vs_year",
+      "id": "spend_avg_3yr",
       "section": "cost",
       "label": "Average real spending over 2021-2023 (2023 prices) against 2023's",
       "format": "multiple",
       "formula": "avg(ail_expenditure_gbp_2021 * @cpi.gbr_2023 / @cpi.gbr_2021, ail_expenditure_gbp_2022 * @cpi.gbr_2023 / @cpi.gbr_2022, ail_expenditure_gbp_2023) / ail_expenditure_gbp_2023",
-      "explainer": "Convention 11: the outcomes reported in 2023 draw on the work of the two to four years before them (research, then campaigning, then the change). The middle of that, three years, is used: 2021-2023's average real spending, in UK consumer prices, against 2023's. Two years would give 0.93 and four about 0.83."
+      "explainer": "Convention 11: the outcomes reported in 2023 draw on the work of the two to four years before them (research, then campaigning, then the change). The middle of that, three years, is used: 2021-2023's average real spending, in UK consumer prices, against 2023's. Two or four years: spend_window_adj."
+    },
+    {
+      "id": "spend_window_adj",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Adjustment for the years of work behind the outcomes (two to four, against three)",
+      "format": "multiple",
+      "value": {
+        "low": 0.95,
+        "best": 1,
+        "high": 1.06
+      },
+      "kind": "judgment",
+      "explainer": "Two years' average real spending (2022-2023) is 1.06 times the three-year one; four years, adding a year of spending at about 2021's real level or lower, about 0.95 (judged: 2020's total isn't in the accounts read). The middle, three years, is the best guess."
+    },
+    {
+      "id": "average_spend_vs_year",
+      "section": "cost",
+      "label": "Average real spending over the years behind the outcomes, against 2023's",
+      "format": "multiple",
+      "formula": "spend_avg_3yr * spend_window_adj",
+      "explainer": "The three-year average, adjusted for the window's length."
     },
     {
       "id": "program_spend",
@@ -389,31 +411,31 @@
       "label": "People an average change directly affects a year (mean over the changes named in the accounts)",
       "format": "integer",
       "value": {
-        "low": 46800,
-        "best": 245000,
-        "high": 572000
+        "low": 23500,
+        "best": 179000,
+        "high": 468000
       },
-      "kind": "estimate",
+      "kind": "judgment",
       "interval": 0.9,
       "source": {
         "title": "Amnesty International Limited, Report and financial statements for the year ended 31 December 2023 (consolidated, including Amnesty International Charity; audited by BDO LLP)",
         "url": "https://www.amnesty.org/en/wp-content/uploads/2024/11/FIN4087232024ENGLISH.pdf",
         "retrieved": "2026-11-27",
-        "page": "PDF pp. 9-20, Achievements and Performance; tabulated in audits/amnesty-international-charityevals/outcomes-2023.md",
+        "page": "PDF pp. 7-26, Achievements and Performance; tabulated in audits/amnesty-international-charityevals/outcomes-2023.md",
         "quote": "The authentication of the first amendment of the Nepal Citizenship Act granted access to citizenship to hundreds of thousands of Nepali people previously excluded"
       },
-      "explainer": "The average over changes, since the row is multiplied by the number of changes. The 48 concrete changes in law, policy and practice the 2023 accounts name (pp. 9-20; individual cases, commitments and drafts left out; international norms and mechanisms at 0 people, their effect coming through national changes) are tabulated with the people each directly affects a year: the detainees, protesters, women, migrants or evicted families the change is about, not everyone a law governs. The people are order-of-magnitude judgments except where the accounts give them (Nepal's citizenship amendment, hundreds of thousands; Lithuania, 2,500 to 2,700 released). Mean 245,000, median 2,500: a few large changes (Ghana's tax on menstrual products, Kenya's health insurance, Sierra Leone's gender equality law, Canada's employment equity, Nepal) carry most of the people. Range: a bootstrap 90% interval of the mean, 46,800 to 572,000."
+      "explainer": "A judgment anchored on a table of the 59 concrete changes in law, policy and practice the 2023 accounts name (pp. 7-26; individual cases, commitments, drafts and bills on hold left out; international norms and mechanisms at 0 people, their effect coming through national changes), each with the people it directly affects a year: the detainees, protesters, women, migrants or evicted families the change is about, not everyone a law governs. The people are our order-of-magnitude judgments except where the accounts give them: Nepal's citizenship amendment (hundreds of thousands), US Temporary Protected Status for Cameroonians (about 21,000), Lithuania (2,500 to 2,700 released), the Afghan families resettled in Australia. The mean is used, as the row is multiplied by the number of changes: 179,000, against a median of 1,500, as a few broad laws (Ghana's tax on menstrual products, Sierra Leone's gender equality law, Nepal) carry most of the people. Range: the bootstrap 90% interval of the table's mean people × effect, over the people-weighted effect, 23,500 to 468,000, so it carries the chance that a change as large as Nepal's is in a year's sample."
     },
     {
       "id": "pol_named_vs_all",
       "domain": "positive",
       "section": "reach",
-      "label": "People per change of all the movement's changes, against the changes the accounts name",
+      "label": "People × effect of all the movement's changes, against the average of the changes the accounts name",
       "format": "multiple",
       "value": {
         "low": 0.2,
-        "best": 0.5,
-        "high": 1
+        "best": 0.31,
+        "high": 0.7
       },
       "kind": "judgment",
       "source": {
@@ -423,7 +445,7 @@
         "page": "PDF p. 6, Limitations of the analysis",
         "quote": "Amnesty entities were asked to report only on the most significant outcomes they achieved rather than describing all the changes that may have resulted from their work."
       },
-      "explainer": "The accounts name the year's highlights, about a tenth of the changes, and highlights are chosen for their size; the rest of the reported outcomes are the movement's most significant too, but smaller on average. 0.5 (0.2 to 1)."
+      "explainer": "Anchored on the table: the accounts name about one in seven of the year's changes (59 of the counted changes), and they are highlights, so a change as large as Nepal's citizenship amendment (81% of the named changes' people × effect) would very likely have been named. The unnamed changes are taken to be like the named ones without their largest, 0.20 of the named mean. Together: 0.14 + 0.86 × 0.20 = 0.31. Range 0.2 (the unnamed changes smaller still) to 0.7 (other large changes among them)."
     },
     {
       "id": "people_affected_per_year",
@@ -596,20 +618,20 @@
       "label": "What an average change does for the people it affects, against the anchor (people-weighted)",
       "format": "multiple",
       "value": {
-        "low": 0.015,
-        "best": 0.041,
-        "high": 0.12
+        "low": 0.017,
+        "best": 0.047,
+        "high": 0.14
       },
       "kind": "judgment",
       "shape": "lognormal",
       "source": {
-        "title": "Biggs et al. (2017), Women's Mental Health and Well-being 5 Years After Receiving or Being Denied an Abortion, JAMA Psychiatry 74(2): 169-178 (abstract)",
-        "url": "https://doi.org/10.1001/jamapsychiatry.2016.3478",
+        "title": "Venkataramani et al. (2017), Health consequences of the US Deferred Action for Childhood Arrivals (DACA) immigration programme: a quasi-experimental study, Lancet Public Health 2: e175-81 (open-access copy)",
+        "url": "https://discovery.ucl.ac.uk/10040450/1/1-s2.0-S2468266717300476-main.pdf",
         "retrieved": "2026-11-27",
-        "page": "abstract, Results and Conclusions",
-        "quote": "being denied an abortion may be associated with greater risk of initially experiencing adverse psychological outcomes. Psychological well-being improved over time so that both groups of women eventually converged."
+        "page": "abstract, Findings",
+        "quote": "DACA-eligible individuals experienced a reduction in K6 score compared with DACA-ineligible individuals (adjusted incident risk ratio 0·78, 95% CI 0·56–0·95, p=0·020)"
       },
-      "explainer": "The people-weighted average of each named change's effect against the anchor (audits/amnesty-international-charityevals/outcomes-2023.md), each a judgment by kind: ending detention 1 to 2 times the anchor (the shared loss of a year in prison, 1.2 points, is about four times the anchor's gain); citizenship and legal status about 1; abortion access, which the Turnaway Study found mattered for wellbeing at first with the groups converging later, 0.02 to 1 depending on how much it widens access; anti-discrimination, quota and recognition laws 0.01 to 0.3, as studies of same-sex marriage laws disagree on any effect on young people's suicide attempts (Raifman et al. 2017, JAMA Pediatrics, a 7% fall; Anderson et al. 2021, Journal of Law and Economics, none); a tax or benefit change about 0.002. The large changes are mostly the weak kinds, so the weighted average is 0.041; the range (0.015 to 0.12) is for the judged multiples, which move together."
+      "explainer": "The people-weighted average of each named change's effect against the anchor (audits/amnesty-international-charityevals/outcomes-2023.md), each a judgment by kind. 81% of the weight is Nepal's citizenship amendment, judged at the anchor (1) as a comparable change in legal status, and the US protected status for Cameroonians likewise. Ending detention counts by how long the detention would have lasted (the shared loss of a year in prison, 1.2 points, is about four times the anchor's yearly gain): France's child detentions last days (0.02), Lithuania's months (0.6). Abortion access, which the Turnaway Study found mattered for wellbeing at first with the groups converging later (Biggs et al. 2017, JAMA Psychiatry, https://doi.org/10.1001/jamapsychiatry.2016.3478), 0.02 to 1 depending on how much it widens access; anti-discrimination, quota and recognition laws 0.01 to 0.3, as studies of same-sex marriage laws disagree on any effect on young people's suicide attempts (Raifman et al. 2017, JAMA Pediatrics, a 7% fall; Anderson et al. 2021, Journal of Law and Economics, none); a tax or benefit change about 0.002. Weighted average 0.047; the range (0.017 to 0.14) is for the judged multiples, which move together."
     },
     {
       "id": "ls_gain_per_person_year",
@@ -787,8 +809,9 @@
       "section": "effect",
       "label": "Value of the relief grants (units of value, before adjustments)",
       "format": "number",
-      "formula": "rel_spend_gbp * @fx.usd_per_gbp_2023 * rel_vs_cash * @cash.uov_per_dollar",
-      "unit": "UoV"
+      "formula": "rel_spend_gbp * @fx.usd_per_gbp_2023 * rel_vs_cash * @cash.uov_per_dollar / average_spend_vs_year",
+      "unit": "UoV",
+      "explainer": "Relief is a year's flow, not the fruit of several years' work: 2023's grants are set against 2023's cost, so they are scaled up by the cost's averaging (Convention 11)."
     },
     {
       "id": "pol_evidence_adj",
@@ -901,7 +924,7 @@
         "title": "Pérez-Liñán, Schenoni and Morrison, Compliance in Time: Lessons from the Inter-American Court of Human Rights, International Studies Review 24(4), 2022 (accepted manuscript)",
         "url": "https://discovery.ucl.ac.uk/id/eprint/10166821/1/ComplianceInTime_20210920.pdf",
         "retrieved": "2026-11-27",
-        "page": "p. 14",
+        "page": "p. 15",
         "quote": "Only about 37% of all reparation measures have met full compliance to this day."
       },
       "explainer": "Concrete measures are applied in part. Of every reparation measure the Inter-American Court of Human Rights ordered from 1989 to 2019, about 37% has been carried out in full, with many more in part: states comply \"à la carte\", some measures and not others. Releases, rulings already applied and repealed restrictions apply in full; new laws and programmes (gender-based violence, quotas, health insurance) depend on enforcement and budgets. 50% (25% to 75%). The changes mostly lift restrictions or protect people, at small public cost, so no compliance cost is counted."
