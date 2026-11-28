@@ -26,11 +26,11 @@
   "estimate_basis": "unit_cost",
   "charity": "oxfam",
   "owner": "charityevals",
-  "summary": "Oxfam GB, the largest of the 21 Oxfam affiliates, spent £124 million ($158 million) on humanitarian response in the year to March 2025, reaching 8.05 million people by its own count: World Food Programme food distributions in South Sudan, water, sanitation and hygiene after the Syria earthquake and in camps in Jordan, Bangladesh and Ethiopia, and cash, shelter and protection in Ukraine, Lebanon, Gaza, Yemen and the DRC. Oxfam GB publishes no split of the spending or the people by sector and no controlled evaluation of its responses, so every branch is built from the research on its kind of work and counted at half by the shared missing-data slider. It comes to about {{result}} years of healthy life per $1,000 (plausible range {{range}}); the biggest uncertainties are how much of a crisis's excess deaths food rations avert and how the 8.05 million people divide between food, water and other help.",
+  "summary": "Oxfam GB, the largest of the 21 Oxfam affiliates, spent {{row:program_spend}} of its own on humanitarian response in the year to March 2025, and distributed £24.2 million of food donated by the World Food Programme, reaching 8.05 million people by its own count: food distributions in South Sudan, water, sanitation and hygiene after the Syria earthquake and in camps in Jordan, Bangladesh and Ethiopia, and cash, shelter and protection in Ukraine, Lebanon, Gaza, Yemen and the DRC. Oxfam GB publishes no split of the spending or the people by sector and no controlled evaluation of its responses, so every branch is built from the research on its kind of work and discounted by the shared missing-data slider. It comes to about {{result}} years of healthy life per $1,000 (plausible range {{range}}); the biggest uncertainties are how the money and the 8.05 million people divide between food, water and other help, and how much of a crisis's excess deaths food rations avert.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Oxfam GB, humanitarian response (2024/25)",
-    "url": "https://charityevals.org/oxfam",
+    "url": "https://charityevals.org/oxfam/oxfam-charityevals",
     "published": "2026-11-27",
     "retrieved": "2026-11-27"
   },
@@ -54,6 +54,21 @@
       "title": "Charity Commission for England and Wales, Oxfam (202918): accounts and annual returns",
       "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/202918/accounts-and-annual-returns",
       "type": "other"
+    },
+    {
+      "title": "OCHA Financial Tracking Service API, South Sudan Humanitarian Response Plan 2024 (plan 1157)",
+      "url": "https://api.hpc.tools/v1/public/fts/flow?planId=1157&groupby=plan",
+      "type": "other"
+    },
+    {
+      "title": "Haileselassie et al. (2024), Starvation remains the leading cause of death in Tigray, northern Ethiopia, after the Pretoria deal, BMC Public Health 24:3508, doi:10.1186/s12889-024-20932-9",
+      "url": "https://doi.org/10.1186/s12889-024-20932-9",
+      "type": "study"
+    },
+    {
+      "title": "Renzaho (2006), Mortality, malnutrition and the humanitarian response to the food crises in Lesotho, Australasian Journal of Paramedicine 4(4), doi:10.33151/ajp.4.4.395",
+      "url": "https://doi.org/10.33151/ajp.4.4.395",
+      "type": "study"
     }
   ],
   "sections": [
@@ -98,12 +113,12 @@
   "story": {
     "sentence": "$1,000 reaches **{1000 * people_reached * donor_cost_share / cost_total} people** in crises with food, clean water and sanitation, cash and shelter.",
     "questions": {
-      "wsh_years": "How long does Oxfam's water and sanitation work keep serving people?",
+      "wsh_rehab_share": "How much of Oxfam's water and sanitation work repairs systems that last for years?",
       "baseline_consumption": "How much do the people Oxfam reaches in crises live on each year?",
       "fod_counterfactual_adj": "How much of Oxfam's food aid would another agency have delivered anyway?",
-      "attribution_share_shared": "How much of the resources behind the aid are Oxfam GB's own?",
+      "share_excess_averted": "How many of a hunger crisis's extra deaths do food rations prevent?",
       "goods_share": "How much of the spending reaches people as food, cash or goods?",
-      "fod_share": "How much of Oxfam's humanitarian money goes on food?"
+      "fod_ration_value_per_day": "How much food does a person get for each day of assistance?"
     },
     "steps": [
       {
@@ -112,7 +127,7 @@
       },
       {
         "op": "÷ {cost_total / (people_reached * donor_cost_share)|$}",
-        "text": "per person reached, across food, water and other help"
+        "text": "per person reached, across food, water and other help, at Oxfam GB's own cost"
       },
       {
         "total": "1000 * people_reached * donor_cost_share / cost_total",
@@ -145,49 +160,39 @@
         "quote": "Humanitarian* 30.2 93.8 124.0",
         "retrieved": "2026-11-27"
       },
-      "explainer": "Oxfam GB's humanitarian charitable activities in the year to 31 March 2025, with their share of support costs: emergency food and cash (above all World Food Programme general food distributions in Jonglei and Upper Nile, South Sudan), water, sanitation and hygiene (the Syria earthquake response, Za'atari camp in Jordan, Gaza, Cox's Bazar, Gambella), multipurpose cash, shelter and protection (Ukraine, Lebanon, the DRC, Yemen). Down from £131.4m as the Ukraine, Türkiye and Syria appeals were spent down (p. 54). Includes £24.2m of food donated by the World Food Programme and distributed by Oxfam."
+      "explainer": "Oxfam GB's humanitarian charitable activities in the year to 31 March 2025, with their share of support costs: emergency food and cash (above all World Food Programme general food distributions in Jonglei and Upper Nile, South Sudan), water, sanitation and hygiene (the Syria earthquake response, Za'atari camp in Jordan, Gaza, Cox's Bazar, Gambella), multipurpose cash, shelter and protection (Ukraine, Lebanon, the DRC, Yemen). Down from £131.4m as the Ukraine, Türkiye and Syria appeals were spent down (p. 54). Includes £24.2m of food donated by the World Food Programme (@oxfam.donated_food_gbp_2024), which comes out of cost below."
     },
     {
-      "id": "donated_food_gbp",
-      "domain": "positive",
+      "id": "donated_food_usd",
       "section": "cost",
-      "label": "Food donated by the World Food Programme and distributed, year to 31 March 2025 (pounds)",
-      "format": "number",
-      "value": 24200000,
-      "kind": "observed",
-      "unit": "GBP",
-      "source": {
-        "title": "Oxfam GB, Annual Report and Accounts 2024/25 (year to 31 March 2025, audited)",
-        "url": "https://www.oxfam.org.uk/documents/1077/Oxfam__GB_Annual_Report_2024-2025.pdf",
-        "page": "note 3b, p. 76",
-        "quote": "* Humanitarian includes £24.2m (2023/24: £23.7m) in respect of donated goods distributed to beneficiaries.",
-        "retrieved": "2026-11-27"
-      },
-      "explainer": "Food the World Food Programme gave Oxfam GB to distribute (mainly in South Sudan, p. 54), valued in the accounts and counted on both sides (income and humanitarian spending)."
+      "label": "Food donated by the World Food Programme and distributed (US$)",
+      "format": "usd",
+      "formula": "@oxfam.donated_food_gbp_2024 * @fx.usd_per_gbp_2024",
+      "explainer": "The shared Oxfam GB figure (facts/oxfam.json), £24.2m at the 2024 rate. A co-funder's goods (Convention 2): out of cost and off both sides of the overhead ratio, and counted in the food branch's credit share (fod_resource_share)."
     },
     {
       "id": "program_spend",
       "section": "cost",
-      "label": "Spending on the modelled programme, year to 31 March 2025 (US$)",
+      "label": "Oxfam GB's own humanitarian spending, year to 31 March 2025 (US$)",
       "format": "usd",
-      "formula": "hum_spend_gbp * @fx.usd_per_gbp_2024",
-      "explainer": "The humanitarian line at the IRS's 2024 yearly average rate (facts/fx.json usd_per_gbp_2024; the year runs April 2024 to March 2025, mostly in 2024). Oxfam GB's development line and its campaigning line are charityevals' other two Oxfam models (oxfam-charityevals-development, oxfam-charityevals-campaigns). About 29% of all charitable spending went as grants to local partners and other Oxfam affiliates (£67.3m, note 3b); grants count as the work they fund."
+      "formula": "(hum_spend_gbp - @oxfam.donated_food_gbp_2024) * @fx.usd_per_gbp_2024",
+      "explainer": "The humanitarian line less the World Food Programme's donated food, £99.8m, at the IRS's 2024 yearly average rate (facts/fx.json usd_per_gbp_2024; the year runs April 2024 to March 2025, mostly in 2024). Oxfam GB's development line and its campaigning line are charityevals' other two Oxfam models (oxfam-charityevals-development, oxfam-charityevals-campaigns). About 29% of all charitable spending went as grants to local partners and other Oxfam affiliates (£67.3m, note 3b); grants count as the work they fund."
     },
     {
       "id": "total_expenses",
       "section": "cost",
-      "label": "Oxfam GB's spending other than the shops, year to 31 March 2025 (US$)",
+      "label": "Oxfam GB's spending other than the shops and the donated food, year to 31 March 2025 (US$)",
       "format": "usd",
-      "formula": "@oxfam.total_expenditure_ex_trading_gbp_2024 * @fx.usd_per_gbp_2024",
-      "explainer": "The shared Oxfam GB figure (facts/oxfam.json): charitable activities, fundraising, investment management and pension costs, £269.5m; the shops' trading costs are left out because the shops pay for themselves (sales £99.5m against costs £93.1m)."
+      "formula": "(@oxfam.total_expenditure_ex_trading_gbp_2024 - @oxfam.donated_food_gbp_2024) * @fx.usd_per_gbp_2024",
+      "explainer": "The shared Oxfam GB figures (facts/oxfam.json): charitable activities, fundraising, investment management and pension costs, £269.5m, less the donated food, £245.3m. The shops' trading costs are left out because the shops pay for themselves (sales £99.5m against costs £93.1m)."
     },
     {
       "id": "program_expenses",
       "section": "cost",
-      "label": "Oxfam GB's charitable activities, year to 31 March 2025 (US$)",
+      "label": "Oxfam GB's charitable activities less the donated food, year to 31 March 2025 (US$)",
       "format": "usd",
-      "formula": "@oxfam.charitable_activities_gbp_2024 * @fx.usd_per_gbp_2024",
-      "explainer": "The shared Oxfam GB figure (facts/oxfam.json), £239.0m."
+      "formula": "(@oxfam.charitable_activities_gbp_2024 - @oxfam.donated_food_gbp_2024) * @fx.usd_per_gbp_2024",
+      "explainer": "The shared Oxfam GB figures (facts/oxfam.json), £239.0m less the donated food, £214.8m."
     },
     {
       "id": "overhead_ratio",
@@ -195,7 +200,7 @@
       "label": "Overhead multiplier",
       "format": "multiple",
       "formula": "total_expenses / program_expenses",
-      "explainer": "Spreads fundraising (£29.9m) and the small investment and pension costs over every charitable line in proportion to its cost: about {{row:overhead_ratio}}. Management, programme support and country-office costs are already inside each line (support costs £25.0m, note 3b)."
+      "explainer": "Spreads fundraising (£29.9m) and the small investment and pension costs over Oxfam GB's own charitable spending in proportion to its cost: about {{row:overhead_ratio}}. Management, programme support and country-office costs are already inside each line (support costs £25.0m, note 3b)."
     },
     {
       "id": "cost_total",
@@ -208,34 +213,40 @@
       "id": "fod_share",
       "domain": "share",
       "section": "cost",
-      "label": "Food assistance's share of humanitarian spending",
+      "label": "Food assistance's share of Oxfam GB's own humanitarian spending",
       "format": "percent",
       "value": {
-        "low": 0.38,
-        "best": 0.5,
-        "high": 0.6
+        "low": 0.25,
+        "best": 0.38,
+        "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "Judgment 50% (38-60%): the accounts don't split the line by sector. Anchors: the World Food Programme's donated food is £24.2m (20% of the line) and Oxfam GB's three WFP food-security projects in South Sudan spent $41.8m (about £33m, 26%) in the year by its IATI data, the largest humanitarian activities it publishes; food security and cash for food in Yemen, Syria, Kenya and the DRC add more."
+      "explainer": "Judgment 38% (25-50%) of the £99.8m Oxfam GB spent itself: the accounts don't split the line by sector. Anchors: its three World Food Programme food-security projects in South Sudan spent $41.8m (about £33m, a third of it) in the year by its IATI data, the largest humanitarian activities it publishes, though part of that is the projects' livelihood and nutrition work; food security and cash for food in Yemen, Syria, Kenya and the DRC add more.",
+      "source": {
+        "title": "IATI data published by Oxfam GB (GB-CHC-202918), via d-portal: disbursements and expenditure 1 April 2024 to 31 March 2025, by activity",
+        "url": "https://d-portal.org/q.json?from=act,trans&limit=-1&select=aid,title,sum_of_percent_of_trans_usd&groupby=aid,title&reporting_ref=GB-CHC-202918&trans_code=D|E&trans_day_gteq=2024-04-01&trans_day_lt=2025-04-01",
+        "quote": "SDXB83 27.54, SDXB84 7.20, SDXB85 7.01 ($m: WFP integrated food security projects, South Sudan)",
+        "retrieved": "2026-11-27"
+      }
     },
     {
       "id": "wsh_share",
       "domain": "share",
       "section": "cost",
-      "label": "Water, sanitation and hygiene's share of humanitarian spending",
+      "label": "Water, sanitation and hygiene's share of Oxfam GB's own humanitarian spending",
       "format": "percent",
       "value": {
-        "low": 0.2,
-        "best": 0.3,
-        "high": 0.38
+        "low": 0.25,
+        "best": 0.37,
+        "high": 0.47
       },
       "kind": "judgment",
-      "explainer": "Judgment 30% (20-38%): water, sanitation and hygiene is Oxfam's specialism in emergencies (it reaches about two thirds of the confederation's humanitarian participants, below) and runs through the Syria earthquake response ($12.2m in the IATI data), Za'atari's solid-waste management ($4.2m), Gaza, Cox's Bazar and Gambella; its works cost less per person than food rations."
+      "explainer": "Judgment 37% (25-47%): water, sanitation and hygiene is Oxfam's specialism in emergencies (it reaches about two thirds of the confederation's humanitarian participants, below) and runs through the Syria earthquake response ($12.2m in the IATI data), Za'atari's solid-waste management ($4.2m), Gaza, Cox's Bazar and Gambella."
     },
     {
       "id": "fod_spend",
       "section": "cost",
-      "label": "Food assistance: spending (US$)",
+      "label": "Food assistance: Oxfam GB's own spending (US$)",
       "format": "usd",
       "formula": "program_spend * fod_share"
     },
@@ -255,26 +266,55 @@
       "explainer": "The rest of the line: multipurpose cash in Ukraine, Poland and Lebanon, cash for work and livelihood grants after the Syria earthquake, shelter, protection and gender-based-violence services, preparedness and the Catastrophe Fund's transfers to other affiliates."
     },
     {
+      "id": "shl_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Shelter's share of the cash, shelter and protection spending",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 25% (10-40%): shelter materials, repairs and winterisation after the Syria and Türkiye earthquakes and in Ukraine, beside multipurpose cash, cash for work and protection; the accounts don't split it."
+    },
+    {
       "id": "people_reached",
       "section": "reach",
       "label": "People supported by the humanitarian response, year to 31 March 2025",
       "format": "integer",
       "formula": "@oxfam.humanitarian_people_2024",
-      "explainer": "Oxfam GB's own count (facts/oxfam.json): 8.05 million people where it is the executing affiliate, with partners. No independent check and no split by sector, so the branches' shares below are judgments and delivery shortfalls are in implementation_adj."
+      "explainer": "Oxfam GB's own count (facts/oxfam.json): 8.05 million people in the countries where it is the executing affiliate, with partners. No independent check and no split by sector, so the branches' reach is judged and delivery shortfalls are in implementation_adj. People reached through Oxfam GB's grants to other affiliates (part of £22.3m, note 3b) are outside the count, so the deaths and WASH branches are slightly low; the goods are valued at their cost either way."
+    },
+    {
+      "id": "fod_ration_value_per_day",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Food assistance: value of food and cash a person gets per day of assistance (US$)",
+      "format": "usd",
+      "value": {
+        "low": 0.2,
+        "best": 0.35,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $0.35 a person-day ($0.20-0.60): a full general ration (about 450 g of cereal, 50 g of pulses and 30 g of oil, 2,100 kcal) is worth roughly $0.40-0.60 a day in East African markets, and South Sudan's rations were often cut to half or 70% in 2024 for lack of funds; cash for food elsewhere is set at a similar share of the food basket."
+    },
+    {
+      "id": "fod_people",
+      "section": "reach",
+      "label": "Food assistance: people reached",
+      "format": "integer",
+      "formula": "(fod_spend * goods_share + donated_food_usd) / (fod_ration_value_per_day * years_exposed * 365)",
+      "explainer": "The food and cash handed out (Oxfam GB's own goods and transfers plus the World Food Programme's food) over what one person gets for the months covered: about {{row:fod_people}} people, against 'several hundred thousand' a year in the three WFP projects plus the smaller food-security projects. No published count by branch."
     },
     {
       "id": "fod_reach_share",
-      "domain": "share",
       "section": "reach",
-      "label": "Share of the people reached who got food assistance",
+      "label": "Food assistance: share of the people reached, for reading only",
       "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.2,
-        "high": 0.35
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 20% (10-35%), about 1.6 million people: the WFP projects in Uror, Nyirol, Akobo, Duk and Bor counties serve several hundred thousand people a year with monthly rations, and food security and cash for food in Yemen, Syria, Kenya and the DRC add more. At the best guesses this is about {{row:fod_cost_per_person}} a person, in line with a few months of rations and their delivery."
+      "formula": "fod_people / people_reached"
     },
     {
       "id": "wsh_reach_share",
@@ -300,7 +340,7 @@
       "id": "oth_reach_share",
       "domain": "share",
       "section": "reach",
-      "label": "Share of the people reached who got cash, shelter, protection or other relief",
+      "label": "Share of the people reached who got cash, shelter or other relief",
       "format": "percent",
       "value": {
         "low": 0.1,
@@ -308,14 +348,21 @@
         "high": 0.35
       },
       "kind": "judgment",
-      "explainer": "Judgment 20% (10-35%): in the confederation's 2023-24 count, 1.76 million (15%) got livelihood support and 1.15 million (10%) protection services; multipurpose cash in Ukraine and Lebanon adds to Oxfam GB's."
+      "explainer": "Judgment 20% (10-35%): in the confederation's 2023-24 count, 1.76 million (15%) got livelihood support; multipurpose cash in Ukraine and Lebanon and shelter after the earthquakes add to Oxfam GB's."
     },
     {
-      "id": "fod_people",
+      "id": "prt_reach_share",
+      "domain": "share",
       "section": "reach",
-      "label": "Food assistance: people reached",
-      "format": "integer",
-      "formula": "people_reached * fod_reach_share"
+      "label": "Share of the people reached who got protection services",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.1,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 10% (5-15%): in the confederation's 2023-24 count, 1.15 million of 12.03 million (10%) got protection services (Oxfam annual report 2023-24)."
     },
     {
       "id": "wsh_people",
@@ -327,9 +374,16 @@
     {
       "id": "oth_people",
       "section": "reach",
-      "label": "Cash, shelter and protection: people reached",
+      "label": "Cash and shelter: people reached",
       "format": "integer",
       "formula": "people_reached * oth_reach_share"
+    },
+    {
+      "id": "prt_people",
+      "section": "reach",
+      "label": "Protection: people reached",
+      "format": "integer",
+      "formula": "people_reached * prt_reach_share"
     },
     {
       "id": "cost_per_person",
@@ -337,12 +391,12 @@
       "label": "Cost per person reached (US$)",
       "format": "usd",
       "formula": "cost_total / people_reached",
-      "explainer": "Context: about {{row:cost_per_person}} a person across the line."
+      "explainer": "Context: about {{row:cost_per_person}} a person across the line, at Oxfam GB's own cost."
     },
     {
       "id": "fod_cost_per_person",
       "section": "reach",
-      "label": "Food assistance: cost per person reached (US$)",
+      "label": "Food assistance: Oxfam GB's cost per person reached (US$)",
       "format": "usd",
       "formula": "fod_spend * overhead_ratio / fod_people",
       "explainer": "Context only."
@@ -377,12 +431,18 @@
       "label": "Share of the crisis's excess deaths that food assistance averts for the people reached",
       "format": "percent",
       "value": {
-        "low": 0.01,
-        "best": 0.03,
-        "high": 0.08
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "Judgment 3% (1-8%): general food rations and cash for food raise consumption in a lean season and some excess deaths are from hunger and the infections it worsens, but most are from violence, disease outbreaks and lack of health care, which food does not treat; Oxfam runs no nutrition treatment or clinics. Reference class: excess-mortality studies of food crises (Somalia 2011, where most deaths were among children under five from disease with malnutrition) and the share of crisis deaths attributable to food insecurity."
+      "explainer": "Judgment 10% (3-25%). Anchors: in hunger crises starvation and malnutrition-related illness are a large share of deaths (49% of verified deaths in Tigray in 2022-23 were from starvation, Haileselassie et al. 2024), and in Lesotho's food crisis food-aid recipients died at half the rate of non-recipients (0.68 against 1.42 per 10,000 a day; Renzaho 2006, an uncontrolled comparison of targeted households). A general ration, often cut to half or 70%, for the months it covers removes part of the hunger-related excess; violence, epidemics and lack of health care, which food does not treat, cause the rest.",
+      "source": {
+        "title": "Haileselassie et al. (2024), Starvation remains the leading cause of death in Tigray, northern Ethiopia, after the Pretoria deal, BMC Public Health 24:3508, doi:10.1186/s12889-024-20932-9",
+        "url": "https://doi.org/10.1186/s12889-024-20932-9",
+        "quote": "Starvation was the predominant cause of death across all ages (49.3%, n = 1329).",
+        "retrieved": "2026-11-27"
+      }
     },
     {
       "id": "years_exposed",
@@ -397,7 +457,7 @@
       },
       "kind": "judgment",
       "unit": "years",
-      "explainer": "Judgment half a year (3-12 months): WFP's general food distributions in South Sudan run through the lean season, and cash for food usually covers a few months."
+      "explainer": "Judgment half a year (3-12 months): WFP's general food distributions in South Sudan run through the lean season, and cash for food usually covers a few months. With fod_ration_value_per_day it sets how many people the food reaches."
     },
     {
       "id": "deaths_averted_per_person",
@@ -409,39 +469,27 @@
     },
     {
       "id": "share_under5",
-      "domain": "share",
       "section": "effect",
       "label": "Share of the deaths averted that are of children under five",
       "format": "percent",
-      "value": {
-        "low": 0.3,
-        "best": 0.45,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 45% (30-60%): in mortality surveys of food crises the under-five death rate runs about twice the crude rate and children under five are about a fifth of these populations, so they are 35-40% of all deaths and more of the hunger-related excess."
+      "formula": "@death_ages.diarrhoea_ssa_share_under5",
+      "explainer": "A named stand-in: the site's WHO Global Health Estimates split of diarrhoeal deaths in Sub-Saharan Africa (facts/death_ages.json), for excess crisis deaths, which are mostly hunger-worsened infections: {{row:share_under5}} under five."
     },
     {
       "id": "share_5_14_of_over5",
       "section": "effect",
       "label": "Of deaths at five or older, share aged 5 to 14",
       "format": "percent",
-      "formula": "@death_ages.crisis_share_5_14_of_over5",
-      "explainer": "The relief models' shared figure (@death_ages.crisis_share_5_14_of_over5)."
+      "formula": "@death_ages.diarrhoea_ssa_share_5_14 / (1 - @death_ages.diarrhoea_ssa_share_under5)",
+      "explainer": "From the same stand-in split (diarrhoeal deaths in Sub-Saharan Africa, WHO GHE)."
     },
     {
       "id": "share_15_49_of_over15",
-      "domain": "share",
       "section": "effect",
       "label": "Of deaths at 15 or older, share aged 15 to 49",
       "format": "percent",
-      "value": {
-        "low": 0.3,
-        "best": 0.5,
-        "high": 0.7
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 50% (30-70%): adult deaths in food crises are split between working-age adults and older people; the rest at 50 and over, valued at GiveWell's 50-74 weight."
+      "formula": "@death_ages.diarrhoea_ssa_share_15_49 / (@death_ages.diarrhoea_ssa_share_15_49 + @death_ages.diarrhoea_ssa_share_50plus)",
+      "explainer": "From the same stand-in split; the rest valued at GiveWell's 50-74 weight."
     },
     {
       "id": "value_per_death",
@@ -471,7 +519,7 @@
       "id": "goods_share",
       "domain": "share",
       "section": "effect",
-      "label": "Share of a branch's spending that reaches people as food, cash or goods",
+      "label": "Share of a branch's own spending that reaches people as food, cash or goods",
       "format": "percent",
       "value": {
         "low": 0.45,
@@ -479,23 +527,15 @@
         "high": 0.75
       },
       "kind": "judgment",
-      "explainer": "Judgment 60% (45-75%): the donated food alone is 39% of the food branch at the best guesses; the rest of each branch pays for staff, logistics, monitoring and partners' delivery costs. Oxfam GB's charitable spending was 61% activities it ran itself, 28% grants and 10% support costs (note 3b), and a large share of the activities is goods and transfers."
-    },
-    {
-      "id": "fod_inkind_share",
-      "section": "effect",
-      "label": "Food assistance: share of the food and cash handed out that is food in kind",
-      "format": "percent",
-      "formula": "min(1, donated_food_gbp * @fx.usd_per_gbp_2024 / (fod_spend * goods_share))",
-      "explainer": "The World Food Programme's donated food over all the food and cash the branch hands out; the rest is cash and vouchers."
+      "explainer": "Judgment 60% (45-75%): the rest of each branch pays for staff, logistics, monitoring and partners' delivery costs. Oxfam GB's charitable spending was 61% activities it ran itself, 28% grants and 10% support costs (note 3b), and a large share of the activities is goods and transfers."
     },
     {
       "id": "value_delivered_per_person",
       "section": "effect",
       "label": "Food assistance: value of food and cash delivered per person (US$)",
       "format": "usd",
-      "formula": "fod_spend * goods_share * (fod_inkind_share * @aid_value.inkind_food_vs_cash + 1 - fod_inkind_share) / fod_people",
-      "explainer": "What reaches each person, with food in kind at what it is worth to the household against cash (@aid_value.inkind_food_vs_cash). Counted in full as consumption: the deaths averted are a small share of the excess deaths, so the overlap with the deaths' value is small."
+      "formula": "(fod_spend * goods_share + donated_food_usd * @aid_value.inkind_food_vs_cash) / fod_people",
+      "explainer": "Oxfam GB's own food, vouchers and cash at their cost, and the World Food Programme's food at what food in kind is worth to a household against cash (@aid_value.inkind_food_vs_cash), per person: about {{row:value_delivered_per_person}}. Counted in full as consumption: the deaths averted are a small share of the value, so the overlap with the deaths' value is small."
     },
     {
       "id": "cpi_2017_vs_2024",
@@ -517,7 +557,7 @@
       "id": "baseline_consumption",
       "domain": "positive",
       "section": "effect",
-      "label": "Consumption per person a year of the people reached (US$ PPP, 2017)",
+      "label": "Consumption per person a year of the people the food reaches (US$ PPP, 2017)",
       "format": "usd",
       "value": {
         "low": 400,
@@ -525,7 +565,7 @@
         "high": 1200
       },
       "kind": "judgment",
-      "explainer": "Judgment $700 PPP a year ($400-1,200): displaced and crisis-hit households in low-income countries, around the extreme-poverty line ($2.15 a day, $785 a year); South Sudan's households in the food projects are among the poorest."
+      "explainer": "Judgment $700 PPP a year ($400-1,200): displaced and crisis-hit households in low-income countries, around the extreme-poverty line ($2.15 a day, $785 a year); South Sudan's households in the food projects are among the poorest. Also used for the DRC's share of the cash and shelter branch."
     },
     {
       "id": "ln_gain_per_person",
@@ -575,27 +615,70 @@
       "explainer": "GiveWell's shared ratio for water treatment."
     },
     {
-      "id": "wsh_years",
+      "id": "wsh_rehab_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "WASH: share of spending on rehabilitated water and sanitation systems",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 40% (20-60%): Oxfam GB's largest WASH activity in its IATI data is the Syria earthquake response ($12.2m, much of it repair of water systems), with system rehabilitation in Syria's Daraa and rural Damascus and flood-proofed supplies in Nepal; Za'atari's solid-waste service ($4.2m), water trucking and hygiene kits in Gaza, Cox's Bazar and Gambella are yearly flows.",
+      "source": {
+        "title": "IATI data published by Oxfam GB (GB-CHC-202918), via d-portal: disbursements and expenditure 1 April 2024 to 31 March 2025, by activity",
+        "url": "https://d-portal.org/q.json?from=act,trans&limit=-1&select=aid,title,sum_of_percent_of_trans_usd&groupby=aid,title&reporting_ref=GB-CHC-202918&trans_code=D|E&trans_day_gteq=2024-04-01&trans_day_lt=2025-04-01",
+        "quote": "SYRB13 12.22 Emergency Earthquake Response in Syria; JORA82 4.20 Solid Waste Management for Za'atari Camp ($m)",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "wsh_rehab_years",
       "domain": "positive",
       "section": "effect",
-      "label": "WASH: years the service lasts per person reached",
+      "label": "WASH: years a rehabilitated system keeps serving people",
       "format": "number",
       "value": {
-        "low": 0.5,
-        "best": 1,
-        "high": 3
+        "low": 3,
+        "best": 4,
+        "high": 5
       },
       "kind": "judgment",
       "unit": "years",
-      "explainer": "Judgment a year (6 months to 3 years): water trucking and hygiene kits last months; rehabilitated water systems (Syria's earthquake zone, Nepal) and camp waste management last years."
+      "explainer": "Judgment 4 years (3-5): repaired pumping stations, pipes and latrines last years but need upkeep that crisis-hit utilities often can't pay for."
+    },
+    {
+      "id": "wsh_flow_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "WASH: years trucking, hygiene kits and camp services cover per person reached",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Judgment half a year (3-12 months): water trucking, hygiene kits and a year's camp service count once for the months they cover."
     },
     {
       "id": "wsh_years_pv",
       "section": "effect",
       "label": "WASH: discounted years of service",
       "format": "number",
-      "formula": "pv_annuity_due(1, $discount_rate, wsh_years)",
-      "explainer": "Each year's benefit at the shared discount rate."
+      "formula": "wsh_rehab_share * pv_annuity_due(1, $discount_rate, wsh_rehab_years) + (1 - wsh_rehab_share) * pv_annuity_due(1, $discount_rate, wsh_flow_years)",
+      "explainer": "The spending-weighted mix of the two kinds of work, each year's benefit at the shared discount rate."
+    },
+    {
+      "id": "wsh_years",
+      "section": "effect",
+      "label": "WASH: average years of service, for reading only",
+      "format": "number",
+      "formula": "wsh_rehab_share * wsh_rehab_years + (1 - wsh_rehab_share) * wsh_flow_years",
+      "unit": "years"
     },
     {
       "id": "wsh_value_per_death",
@@ -655,16 +738,16 @@
     {
       "id": "oth_value_per_person",
       "section": "effect",
-      "label": "Cash, shelter and protection: value delivered per person (US$)",
+      "label": "Cash and shelter: value delivered per person (US$)",
       "format": "usd",
       "formula": "oth_spend * goods_share / oth_people",
-      "explainer": "The branch's spending that reaches people as cash, shelter materials and items, per person reached; protection's counselling and referrals are left to unmodelled_benefits_adj."
+      "explainer": "The branch's spending that reaches people as cash, shelter materials and items, per person reached: about {{row:oth_value_per_person}}."
     },
     {
       "id": "oth_ukr_share",
       "domain": "share",
       "section": "effect",
-      "label": "Cash, shelter and protection: share in Ukraine and Poland",
+      "label": "Cash and shelter: share in Ukraine and Poland",
       "format": "percent",
       "value": {
         "low": 0.15,
@@ -672,7 +755,7 @@
         "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "Judgment 30% (15-50%): Oxfam GB's Ukraine and Poland responses spent $10.3m in the year by its IATI data, against about $30m for the whole branch at the best guesses; the rest is Lebanon, Syria, the DRC, Yemen and Gaza.",
+      "explainer": "Judgment 30% (15-50%): Oxfam GB's Ukraine and Poland responses spent $10.3m in the year by its IATI data, against about $25m for the whole branch at the best guesses; the rest is Lebanon, Syria, the DRC, Yemen and Gaza.",
       "source": {
         "title": "IATI data published by Oxfam GB (GB-CHC-202918), via d-portal: disbursements and expenditure 1 April 2024 to 31 March 2025, by country",
         "url": "https://d-portal.org/q.json?from=act,trans,country&limit=-1&select=country_code,sum_of_percent_of_trans_usd&groupby=country_code&reporting_ref=GB-CHC-202918&trans_code=D|E&trans_day_gteq=2024-04-01&trans_day_lt=2025-04-01",
@@ -683,26 +766,132 @@
     {
       "id": "ukr_consumption",
       "section": "effect",
-      "label": "Consumption per person of war-affected aid recipients in Ukraine (US$)",
+      "label": "Consumption per person of war-affected aid recipients in Ukraine, survey scale (US$)",
       "format": "usd",
-      "formula": "@ukraine.consumption_per_person_2024 * @ukraine.war_affected_aid_recipients_consumption_share",
-      "explainer": "The shared Ukrainian figures: national consumption per person times the share for war-affected aid recipients."
+      "formula": "@ukraine.consumption_per_person_2024 * @survey_consumption.survey_to_na_ukr * @ukraine.war_affected_aid_recipients_consumption_share",
+      "explainer": "Ukraine's household consumption per person from the national accounts, put on the household-survey scale by the site's shared ratio (@survey_consumption.survey_to_na_ukr), times the shared share for war-affected aid recipients."
     },
     {
-      "id": "oth_ppp_factor",
+      "id": "oth_me_share",
+      "domain": "share",
       "section": "effect",
-      "label": "Purchasing power of a dollar outside Ukraine in this branch (PPP factor)",
-      "format": "multiple",
-      "formula": "avg(@lebanon.ppp_factor_2017, @palestine.ppp_factor_2017, @drc.ppp_factor_2017)",
-      "explainer": "The shared factors of Lebanon, the Palestinian territories and the DRC (Syria and Yemen have none in the site's facts)."
+      "label": "Cash and shelter outside Ukraine: share in the Middle East",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.55,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 55% (35-75%) of the branch outside Ukraine and Poland: Lebanon ($5.3m), Syria ($21.2m, much of it WASH), Yemen ($4.1m) and Gaza against the DRC ($10.5m), Kenya and Bangladesh in Oxfam GB's IATI data for the year.",
+      "source": {
+        "title": "IATI data published by Oxfam GB (GB-CHC-202918), via d-portal: disbursements and expenditure 1 April 2024 to 31 March 2025, by country",
+        "url": "https://d-portal.org/q.json?from=act,trans,country&limit=-1&select=country_code,sum_of_percent_of_trans_usd&groupby=country_code&reporting_ref=GB-CHC-202918&trans_code=D|E&trans_day_gteq=2024-04-01&trans_day_lt=2025-04-01",
+        "quote": "SY 21.2, CD 10.5, LB 5.3, YE 4.1, PS 0.5 ($m)",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "me_recipients_consumption_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Consumption of the Middle East's crisis-hit aid recipients, as a share of their countries' average",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 40% (20-70%): Syrians displaced in Lebanon and Syria's earthquake-hit households, Yemenis and Gazans who get cash are far below their countries' averages; about nine in ten Syrian refugee households in Lebanon were below the extreme-poverty line in 2023 (UNHCR, UNICEF and WFP's Vulnerability Assessment of Syrian Refugees)."
+    },
+    {
+      "id": "me_consumption",
+      "section": "effect",
+      "label": "Consumption per person of the Middle East's crisis-hit aid recipients, survey scale (US$)",
+      "format": "usd",
+      "formula": "avg(@lebanon.consumption_per_person_2024, @survey_consumption.egy_na_consumption_per_person_2024) * @survey_consumption.survey_to_na_world_median * me_recipients_consumption_share",
+      "explainer": "Lebanon's national-accounts consumption per person and Egypt's as a stand-in for Syria and Yemen (which have none in the site's facts), averaged, put on the survey scale by the shared world-median ratio, times the recipients' share."
     },
     {
       "id": "oth_ln_gain_per_person",
       "section": "effect",
-      "label": "Cash, shelter and protection: gain in log consumption per person",
+      "label": "Cash: gain in log consumption per person",
       "format": "number",
-      "formula": "years_exposed * (oth_ukr_share * ln(1 + oth_value_per_person / (ukr_consumption * years_exposed)) + (1 - oth_ukr_share) * ln(1 + oth_value_per_person * cpi_2017_vs_2024 * oth_ppp_factor / (baseline_consumption * years_exposed)))",
-      "explainer": "Each group's log gain at its own consumption over the months the cash covers (the template's t × ln(1 + v ÷ (b × t)))."
+      "formula": "years_exposed * (oth_ukr_share * ln(1 + oth_value_per_person / (ukr_consumption * years_exposed)) + (1 - oth_ukr_share) * (oth_me_share * ln(1 + oth_value_per_person / (me_consumption * years_exposed)) + (1 - oth_me_share) * ln(1 + oth_value_per_person * cpi_2017_vs_2024 * @drc.ppp_factor_2017 / (baseline_consumption * years_exposed))))",
+      "explainer": "Each group's log gain at its own consumption over the months the cash covers (the template's t × ln(1 + v ÷ (b × t))): Ukraine and the Middle East in market dollars on the survey scale, the DRC and the rest of Africa at $700 PPP."
+    },
+    {
+      "id": "shl_years",
+      "section": "effect",
+      "label": "Shelter: years the shelter or repair is used",
+      "format": "number",
+      "formula": "@humanitarian_response.shelter_years_used",
+      "explainer": "The shared figure for a crisis shelter programme's mix (@humanitarian_response.shelter_years_used, {{row:shl_years}} years).",
+      "unit": "years"
+    },
+    {
+      "id": "shl_ln_gain_per_person",
+      "section": "effect",
+      "label": "Shelter: gain in log consumption per person",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, shl_years) * (oth_ukr_share * ln(1 + oth_value_per_person * @aid_value.inkind_housing_vs_cash / shl_years / ukr_consumption) + (1 - oth_ukr_share) * (oth_me_share * ln(1 + oth_value_per_person * @aid_value.inkind_housing_vs_cash / shl_years / me_consumption) + (1 - oth_me_share) * ln(1 + oth_value_per_person * @aid_value.inkind_housing_vs_cash / shl_years * cpi_2017_vs_2024 * @drc.ppp_factor_2017 / baseline_consumption)))",
+      "explainer": "Shelter's value at what housing in kind is worth against cash (@aid_value.inkind_housing_vs_cash), spread over its years of use, each year's log gain at the group's consumption, discounted at the shared rate."
+    },
+    {
+      "id": "shl_dalys_illness_per_person",
+      "section": "effect",
+      "label": "Shelter: years of healthy life lost to illness averted per person",
+      "format": "small",
+      "formula": "@humanitarian_response.shelter_illness_episodes_averted * episode_years * @gbd_disability_weights.infectious_acute_moderate",
+      "explainer": "The shared episodes averted by shelter (@humanitarian_response.shelter_illness_episodes_averted) × their length × GBD's weight for a moderate acute infection."
+    },
+    {
+      "id": "share_distressed",
+      "section": "effect",
+      "label": "Share of people in conflict-affected populations with a mental disorder",
+      "format": "percent",
+      "formula": "@humanitarian_response.conflict_mental_disorder_prevalence",
+      "explainer": "The shared WHO prevalence in conflict settings (@humanitarian_response.conflict_mental_disorder_prevalence)."
+    },
+    {
+      "id": "prt_effect_sd",
+      "section": "effect",
+      "label": "Protection: improvement in mental health for participants with a disorder (SD)",
+      "format": "number",
+      "formula": "@humanitarian_response.protection_mental_health_effect_sd",
+      "explainer": "The shared figure for broad protection work (@humanitarian_response.protection_mental_health_effect_sd): Oxfam's is mostly gender-based-violence services, psychosocial support, referrals and community protection committees."
+    },
+    {
+      "id": "prt_effect_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Protection: years the gain lasts",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Judgment a year (6 months to 2 years), fading linearly: psychosocial and case-management support in crises is short."
+    },
+    {
+      "id": "linear_fade_share",
+      "section": "effect",
+      "label": "Average share of a linearly fading gain",
+      "format": "percent",
+      "formula": "0.5",
+      "explainer": "A gain that falls in a straight line from its first size to zero averages half its first size over those years."
+    },
+    {
+      "id": "prt_wellbys_per_person",
+      "section": "effect",
+      "label": "Protection: WELLBYs per person reached",
+      "format": "number",
+      "formula": "share_distressed * prt_effect_sd * prt_effect_years * linear_fade_share * @wellby_factors.wellbys_per_sd_year",
+      "explainer": "Participants with a disorder × the gain in SD × its years, fading, × the shared WELLBYs per SD-year. Within about a year, so not discounted; participants without a disorder and violence averted are in unmodelled_benefits_adj."
     },
     {
       "id": "fod_evidence_adj",
@@ -725,12 +914,18 @@
       "label": "Food assistance: share of the outcome others wouldn't have delivered",
       "format": "percent",
       "value": {
-        "low": 0.35,
-        "best": 0.6,
-        "high": 0.85
+        "low": 0.3,
+        "best": 0.55,
+        "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Judgment 60% (35-85%): South Sudan's 2024 response plan was about 60% funded and the 2025 appeals only about a third (OCHA's Financial Tracking Service; ALNAP 2026), so cut rations and unserved counties are common; but the World Food Programme picks its cooperating partners, and another agency could have distributed part of the food."
+      "explainer": "Judgment 55% (30-80%): South Sudan's 2024 response plan was 72% funded ($1,289m of $1,789m, OCHA's Financial Tracking Service) and the 2025 appeals worldwide only about a third (ALNAP 2026), so cut rations and unserved counties were common; but the World Food Programme picks its cooperating partners, and another agency could have distributed part of the food.",
+      "source": {
+        "title": "OCHA Financial Tracking Service API, South Sudan Humanitarian Response Plan 2024 (plan 1157)",
+        "url": "https://api.hpc.tools/v1/public/fts/flow?planId=1157&groupby=plan",
+        "quote": "\"totalRevisedReqs\": 1788817122 ... \"totalFunding\": 1289311491",
+        "retrieved": "2026-11-27"
+      }
     },
     {
       "id": "wsh_evidence_adj",
@@ -763,10 +958,24 @@
     {
       "id": "oth_evidence_adj",
       "section": "adjustments",
-      "label": "Cash, shelter and protection: trust in the effect",
+      "label": "Cash and shelter: trust in the value",
       "format": "multiple",
       "formula": "1",
       "explainer": "1: cash and goods are valued at what they deliver, with no effect estimate to trust or doubt (the family's rule for goods valued at cost)."
+    },
+    {
+      "id": "shl_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Shelter: trust in the illness averted",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 0.75,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.75 (0.5-1): the health effects of emergency shelter are judgments without trials (Maynard, Parker and Twigg 2017 rate the evidence as limited)."
     },
     {
       "id": "oth_counterfactual_adj",
@@ -783,26 +992,98 @@
       "explainer": "Judgment 70% (45-90%): Ukraine's cash response was the best funded of the year's crises and others would have reached part of these people; Lebanon's, Syria's and Yemen's were badly underfunded."
     },
     {
+      "id": "prt_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Protection: trust in the effect",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.6 (0.3-0.9): the effect is the shared figure from psychosocial trials of more focused programmes than broad protection work."
+    },
+    {
+      "id": "prt_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Protection: share of the outcome others wouldn't have delivered",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.85,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 85% (60-100%): protection and gender-based-violence services are among the least funded parts of the responses, so few others would have reached these people."
+    },
+    {
       "id": "attribution_share_shared",
       "domain": "share",
       "section": "adjustments",
-      "label": "Oxfam GB's share of the resources behind the outcome",
+      "label": "Oxfam GB's share of the resources behind the deaths, illness and mental health outcomes",
       "format": "percent",
       "value": {
-        "low": 0.65,
-        "best": 0.8,
+        "low": 0.7,
+        "best": 0.85,
         "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "Judgment 80% (65-95%), Convention 2: Oxfam GB's cost includes its grants to 426 partners and the World Food Programme's donated food, but WFP's own buying, shipping and storage of that food, UN agencies' supplies, other affiliates' staff and communities' labour on water works are outside it."
+      "explainer": "Judgment 85% (70-95%), Convention 2, without the World Food Programme's food (which the food branch's own share takes): UN agencies' supplies (chlorine, pipes, hygiene kits from UNICEF's pipeline), other affiliates' staff, government water boards and communities' labour on water works are outside Oxfam GB's cost; its grants to 426 partners are inside it."
     },
     {
-      "id": "attribution_share",
+      "id": "goods_attribution_share",
+      "domain": "share",
       "section": "adjustments",
-      "label": "Share of credit used",
+      "label": "Oxfam GB's share of the resources behind the goods and cash it hands out",
       "format": "percent",
-      "formula": "attribution_share_shared",
-      "explainer": "Oxfam GB's share of the resources behind the outcome, applied to every branch."
+      "value": {
+        "low": 0.85,
+        "best": 0.95,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 95% (85-100%): goods and cash valued at their cost need only others' delivery work beside them (the family's rule, families/humanitarian-relief.md)."
+    },
+    {
+      "id": "wfp_logistics_ratio",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "World Food Programme's own costs of buying, shipping and storing the food, per dollar of the food",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 30% (15-60%): WFP's in-kind food comes with its own costs before a cooperating partner takes it (procurement, external transport, landside transport, storage and handling); South Sudan's barges, road convoys and airdrops in the rainy season put them at the high end of its operations. Outside Oxfam GB's accounts, so a co-funder's resource."
+    },
+    {
+      "id": "fod_resource_share",
+      "section": "adjustments",
+      "label": "Food assistance: Oxfam GB's share of the branch's resources",
+      "format": "percent",
+      "formula": "fod_spend * overhead_ratio / (fod_spend * overhead_ratio + donated_food_usd * (1 + wfp_logistics_ratio))",
+      "explainer": "Oxfam GB's own cost of the branch with its overhead over that plus the World Food Programme's food and its own costs of getting it there (Convention 2): about {{row:fod_resource_share}}."
+    },
+    {
+      "id": "fod_attribution_share",
+      "section": "adjustments",
+      "label": "Food assistance: share of credit for the deaths and illness",
+      "format": "percent",
+      "formula": "fod_resource_share * attribution_share_shared",
+      "explainer": "Oxfam GB's share of the branch's resources, times its share of the rest (partners, supplies, communities)."
+    },
+    {
+      "id": "fodg_attribution_share",
+      "section": "adjustments",
+      "label": "Food assistance: share of credit for the food's value",
+      "format": "percent",
+      "formula": "fod_resource_share * goods_attribution_share",
+      "explainer": "Oxfam GB's share of the branch's resources, times its share of the delivery work."
     },
     {
       "id": "implementation_adj",
@@ -838,7 +1119,7 @@
       "label": "Food assistance: missing-data discount",
       "format": "percent",
       "formula": "$missing_data_discount",
-      "explainer": "Thin: the share of reach is judged and the deaths averted rest on no trial of Oxfam's or anyone's general food distribution. So it is counted less by the shared slider, the same way in every model (docs/normalization.md 2.12)."
+      "explainer": "Thin: the people reached are judged from the food's value and a judged ration, and the deaths averted rest on no trial of Oxfam's or anyone's general food distribution. So it is counted less by the shared slider, the same way in every model (docs/normalization.md 2.12)."
     },
     {
       "id": "wsh_missing_data_adj",
@@ -851,17 +1132,25 @@
     {
       "id": "oth_missing_data_adj",
       "section": "adjustments",
-      "label": "Cash, shelter and protection: missing-data discount",
+      "label": "Cash and shelter: missing-data discount",
       "format": "percent",
       "formula": "$missing_data_discount",
       "explainer": "Thin: the share of reach and the value delivered are judgments, with no count of this branch's people. So it is counted less by the shared slider, the same way in every model (docs/normalization.md 2.12)."
+    },
+    {
+      "id": "prt_missing_data_adj",
+      "section": "adjustments",
+      "label": "Protection: missing-data discount",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the share of reach is judged and the effect is from other programmes' trials. So it is counted less by the shared slider, the same way in every model (docs/normalization.md 2.12)."
     },
     {
       "id": "fod_total_adj",
       "section": "adjustments",
       "label": "Food assistance: all adjustments to the deaths and illness",
       "format": "multiple",
-      "formula": "fod_evidence_adj * fod_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * fod_missing_data_adj",
+      "formula": "fod_evidence_adj * fod_counterfactual_adj * fod_attribution_share * implementation_adj * leverage_funging_adj * fod_missing_data_adj",
       "explainer": "The product of the branch's adjustments."
     },
     {
@@ -869,23 +1158,39 @@
       "section": "adjustments",
       "label": "Food assistance: all adjustments to the food's value",
       "format": "multiple",
-      "formula": "fod_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * fod_missing_data_adj",
-      "explainer": "As the deaths' adjustments without the evidence step: food valued at what it delivers needs no effect estimate."
+      "formula": "fod_counterfactual_adj * fodg_attribution_share * implementation_adj * leverage_funging_adj * fod_missing_data_adj",
+      "explainer": "As the deaths' adjustments without the evidence step, with the goods' credit share: food valued at what it delivers needs no effect estimate."
     },
     {
       "id": "wsh_total_adj",
       "section": "adjustments",
       "label": "WASH: all adjustments",
       "format": "multiple",
-      "formula": "wsh_evidence_adj * wsh_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wsh_missing_data_adj",
+      "formula": "wsh_evidence_adj * wsh_counterfactual_adj * attribution_share_shared * implementation_adj * leverage_funging_adj * wsh_missing_data_adj",
       "explainer": "The product of the branch's adjustments."
     },
     {
       "id": "oth_total_adj",
       "section": "adjustments",
-      "label": "Cash, shelter and protection: all adjustments",
+      "label": "Cash and shelter: all adjustments to the value",
       "format": "multiple",
-      "formula": "oth_evidence_adj * oth_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * oth_missing_data_adj",
+      "formula": "oth_evidence_adj * oth_counterfactual_adj * goods_attribution_share * implementation_adj * leverage_funging_adj * oth_missing_data_adj",
+      "explainer": "The product of the branch's adjustments, with the goods' credit share."
+    },
+    {
+      "id": "shl_illness_total_adj",
+      "section": "adjustments",
+      "label": "Shelter: all adjustments to the illness averted",
+      "format": "multiple",
+      "formula": "shl_evidence_adj * oth_counterfactual_adj * attribution_share_shared * implementation_adj * leverage_funging_adj * oth_missing_data_adj",
+      "explainer": "The product of the branch's adjustments."
+    },
+    {
+      "id": "prt_total_adj",
+      "section": "adjustments",
+      "label": "Protection: all adjustments",
+      "format": "multiple",
+      "formula": "prt_evidence_adj * prt_counterfactual_adj * attribution_share_shared * implementation_adj * leverage_funging_adj * prt_missing_data_adj",
       "explainer": "The product of the branch's adjustments."
     },
     {
@@ -893,7 +1198,7 @@
       "section": "adjustments",
       "label": "Evidence: outcome-weighted average of the branches, for reading only",
       "format": "multiple",
-      "formula": "(fodd_dalys_unadjusted * fod_evidence_adj + fodg_dalys_unadjusted + wsh_dalys_unadjusted * wsh_evidence_adj + oth_dalys_unadjusted * oth_evidence_adj) / (fodd_dalys_unadjusted + fodg_dalys_unadjusted + wsh_dalys_unadjusted + oth_dalys_unadjusted)",
+      "formula": "(fodd_dalys_unadjusted * fod_evidence_adj + fodg_dalys_unadjusted * 1 + wsh_dalys_unadjusted * wsh_evidence_adj + oth_dalys_unadjusted * oth_evidence_adj + shli_dalys_unadjusted * shl_evidence_adj + prt_dalys_unadjusted * prt_evidence_adj) / (fodd_dalys_unadjusted + fodg_dalys_unadjusted + wsh_dalys_unadjusted + oth_dalys_unadjusted + shli_dalys_unadjusted + prt_dalys_unadjusted)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row, weighted by its outcome before adjustments in healthy years (each through its unit's fixed bridge)."
     },
     {
@@ -901,7 +1206,15 @@
       "section": "adjustments",
       "label": "Counterfactual: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "((fodd_dalys_unadjusted + fodg_dalys_unadjusted) * fod_counterfactual_adj + wsh_dalys_unadjusted * wsh_counterfactual_adj + oth_dalys_unadjusted * oth_counterfactual_adj) / (fodd_dalys_unadjusted + fodg_dalys_unadjusted + wsh_dalys_unadjusted + oth_dalys_unadjusted)",
+      "formula": "(fodd_dalys_unadjusted * fod_counterfactual_adj + fodg_dalys_unadjusted * fod_counterfactual_adj + wsh_dalys_unadjusted * wsh_counterfactual_adj + oth_dalys_unadjusted * oth_counterfactual_adj + shli_dalys_unadjusted * oth_counterfactual_adj + prt_dalys_unadjusted * prt_counterfactual_adj) / (fodd_dalys_unadjusted + fodg_dalys_unadjusted + wsh_dalys_unadjusted + oth_dalys_unadjusted + shli_dalys_unadjusted + prt_dalys_unadjusted)",
+      "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row, weighted by its outcome before adjustments in healthy years (each through its unit's fixed bridge)."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used: outcome-weighted average of the branches, for reading only",
+      "format": "percent",
+      "formula": "(fodd_dalys_unadjusted * fod_attribution_share + fodg_dalys_unadjusted * fodg_attribution_share + wsh_dalys_unadjusted * attribution_share_shared + oth_dalys_unadjusted * goods_attribution_share + shli_dalys_unadjusted * attribution_share_shared + prt_dalys_unadjusted * attribution_share_shared) / (fodd_dalys_unadjusted + fodg_dalys_unadjusted + wsh_dalys_unadjusted + oth_dalys_unadjusted + shli_dalys_unadjusted + prt_dalys_unadjusted)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row, weighted by its outcome before adjustments in healthy years (each through its unit's fixed bridge)."
     },
     {
@@ -909,7 +1222,7 @@
       "section": "adjustments",
       "label": "Missing-data discount: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "((fodd_dalys_unadjusted + fodg_dalys_unadjusted) * fod_missing_data_adj + wsh_dalys_unadjusted * wsh_missing_data_adj + oth_dalys_unadjusted * oth_missing_data_adj) / (fodd_dalys_unadjusted + fodg_dalys_unadjusted + wsh_dalys_unadjusted + oth_dalys_unadjusted)",
+      "formula": "(fodd_dalys_unadjusted * fod_missing_data_adj + fodg_dalys_unadjusted * fod_missing_data_adj + wsh_dalys_unadjusted * wsh_missing_data_adj + oth_dalys_unadjusted * oth_missing_data_adj + shli_dalys_unadjusted * oth_missing_data_adj + prt_dalys_unadjusted * prt_missing_data_adj) / (fodd_dalys_unadjusted + fodg_dalys_unadjusted + wsh_dalys_unadjusted + oth_dalys_unadjusted + shli_dalys_unadjusted + prt_dalys_unadjusted)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row, weighted by its outcome before adjustments in healthy years (each through its unit's fixed bridge)."
     },
     {
@@ -917,7 +1230,7 @@
       "section": "adjustments",
       "label": "All adjustments combined: outcome-weighted average of the branches, for reading only",
       "format": "multiple",
-      "formula": "(fodd_dalys_unadjusted * fod_total_adj + fodg_dalys_unadjusted * fod_goods_total_adj + wsh_dalys_unadjusted * wsh_total_adj + oth_dalys_unadjusted * oth_total_adj) / (fodd_dalys_unadjusted + fodg_dalys_unadjusted + wsh_dalys_unadjusted + oth_dalys_unadjusted)",
+      "formula": "(fodd_dalys_unadjusted * fod_total_adj + fodg_dalys_unadjusted * fod_goods_total_adj + wsh_dalys_unadjusted * wsh_total_adj + oth_dalys_unadjusted * oth_total_adj + shli_dalys_unadjusted * shl_illness_total_adj + prt_dalys_unadjusted * prt_total_adj) / (fodd_dalys_unadjusted + fodg_dalys_unadjusted + wsh_dalys_unadjusted + oth_dalys_unadjusted + shli_dalys_unadjusted + prt_dalys_unadjusted)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row, weighted by its outcome before adjustments in healthy years (each through its unit's fixed bridge)."
     },
     {
@@ -932,7 +1245,7 @@
         "high": 0.2
       },
       "kind": "judgment",
-      "explainer": "Not modelled, with signs: protection and gender-based-violence services, psychosocial support and shelter's illness averted, preparedness and anticipatory work, Oxfam GB's support to local partners' capacity and to the cash-learning network CaLP (+); tension between displaced and host communities, aid diverted in conflict beyond implementation_adj, and funging inside the response (-). Judgment +5% (-10% to +20%).",
+      "explainer": "Not modelled, with signs: protection's gains for participants without a disorder and violence averted, preparedness and anticipatory work, people reached through grants to other affiliates (outside the count), Oxfam GB's support to local partners' capacity and to the cash-learning network CaLP (+); tension between displaced and host communities, aid diverted in conflict beyond implementation_adj, and funging inside the response (-). Judgment +5% (-10% to +20%).",
       "side_effect": "added"
     },
     {
@@ -962,10 +1275,19 @@
     {
       "id": "oth_uov_raw",
       "section": "bridges",
-      "label": "Cash, shelter and protection: value delivered, in units of value (before adjustments)",
+      "label": "Cash and shelter: value delivered, in units of value (before adjustments)",
       "format": "number",
-      "formula": "oth_people * oth_ln_gain_per_person * $uov_per_ln_consumption",
+      "formula": "oth_people * ((1 - shl_share) * oth_ln_gain_per_person + shl_share * shl_ln_gain_per_person) * $uov_per_ln_consumption",
+      "explainer": "The branch's people at the cash and shelter mix of its spending.",
       "unit": "UoV"
+    },
+    {
+      "id": "prt_wellbys_raw",
+      "section": "bridges",
+      "label": "Protection: WELLBYs (before adjustments)",
+      "format": "number",
+      "formula": "prt_people * prt_wellbys_per_person",
+      "unit": "WELLBY"
     },
     {
       "id": "uov_bridged",
@@ -987,10 +1309,11 @@
     {
       "id": "wellbys_bridged",
       "section": "bridges",
-      "label": "Outcomes in WELLBYs",
+      "label": "Outcomes in WELLBYs (adjusted)",
       "format": "number",
-      "formula": "0",
-      "explainer": "No outcome is counted in WELLBYs."
+      "formula": "prt_wellbys_raw * prt_total_adj",
+      "explainer": "Protection's mental-health gain, after its adjustments.",
+      "unit": "WELLBY"
     },
     {
       "id": "dalys_from_wellby",
@@ -1065,12 +1388,36 @@
       "explainer": "The branch's outcome through the fixed bridge, plus illness in healthy years, for the branch weights only."
     },
     {
+      "id": "shli_dalys_unadjusted",
+      "section": "bridges",
+      "label": "Shelter's illness averted before its adjustments, for the averages only",
+      "format": "number",
+      "formula": "oth_people * shl_share * shl_dalys_illness_per_person",
+      "explainer": "In healthy years already; for the branch weights only."
+    },
+    {
+      "id": "prt_dalys_from_wellby",
+      "section": "bridges",
+      "label": "Protection's outcome in healthy years before its adjustments, through the fixed bridge",
+      "format": "number",
+      "formula": "prt_wellbys_raw * ($daly_per_wellby * $uov_per_daly) / ($uov_per_daly)",
+      "explainer": "The fixed bridge from WELLBYs, for the branch weights only."
+    },
+    {
+      "id": "prt_dalys_unadjusted",
+      "section": "bridges",
+      "label": "Protection's outcome before its adjustments, for the averages only",
+      "format": "number",
+      "formula": "prt_dalys_from_wellby",
+      "explainer": "For the branch weights only."
+    },
+    {
       "id": "dalys_direct",
       "section": "outcome",
       "label": "Illness averted, in healthy years (adjusted)",
       "format": "number",
-      "formula": "fod_people * dalys_illness_per_person * fod_total_adj + wsh_people * wsh_dalys_illness_per_person * wsh_total_adj",
-      "explainer": "Illness averted by food assistance and WASH, each after its branch's adjustments."
+      "formula": "fod_people * dalys_illness_per_person * fod_total_adj + wsh_people * wsh_dalys_illness_per_person * wsh_total_adj + oth_people * shl_share * shl_dalys_illness_per_person * shl_illness_total_adj",
+      "explainer": "Illness averted by food assistance, WASH and shelter, each after its branch's adjustments."
     },
     {
       "id": "outcome_total",
@@ -1092,8 +1439,8 @@
       "section": "donor",
       "label": "Staff pay as a share of cost",
       "format": "percent",
-      "formula": "(@oxfam.staff_costs_gbp_2024 - @oxfam.retail_staff_costs_gbp_2024) / @oxfam.total_expenditure_ex_trading_gbp_2024",
-      "explainer": "Oxfam GB's own share from its accounts (Convention 1): staff costs less the shops' staff (facts/oxfam.json) over spending other than the shops, about {{row:staff_cost_share}}; partners' staff are paid from grants and aren't Oxfam GB's own."
+      "formula": "(@oxfam.staff_costs_gbp_2024 - @oxfam.retail_staff_costs_gbp_2024) / (@oxfam.total_expenditure_ex_trading_gbp_2024 - @oxfam.donated_food_gbp_2024)",
+      "explainer": "Oxfam GB's own share from its accounts (Convention 1): staff costs less the shops' staff (facts/oxfam.json) over its own spending other than the shops and the donated food, about {{row:staff_cost_share}}; partners' staff are paid from grants and aren't Oxfam GB's own."
     },
     {
       "id": "salary_gap",

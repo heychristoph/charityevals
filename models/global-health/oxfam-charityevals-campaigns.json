@@ -3,31 +3,13 @@
   "name": "Oxfam GB: campaigning and advocacy (charityevals' estimate)",
   "kind": "charity",
   "cause": "global-health",
-  "beneficiaries": {
-    "GBR": 0.111,
-    "SSD": 0.341,
-    "SYR": 0.158,
-    "COD": 0.078,
-    "UKR": 0.07,
-    "KEN": 0.032,
-    "BGD": 0.025,
-    "LBN": 0.039,
-    "IRQ": 0.018,
-    "JOR": 0.032,
-    "YEM": 0.031,
-    "ETH": 0.022,
-    "TUR": 0.013,
-    "TCD": 0.01,
-    "CAF": 0.009,
-    "POL": 0.007,
-    "PSE": 0.004
-  },
-  "beneficiaries_note": "Our build: shares of the result by branch at the defaults: the private-jet tax (about 11%) in the United Kingdom; the humanitarian funding kept or added (the rest, with the other campaigns) spread like Oxfam GB's humanitarian responses by spending (Oxfam GB's IATI data (d-portal, disbursements and expenditure April 2024 to March 2025, $169m by country)), as a stand-in for the crises the appeals fund; a judgment.",
+  "beneficiaries": {"GBR":0.2,"SSD":0.309,"SYR":0.142,"COD":0.07,"UKR":0.063,"KEN":0.029,"BGD":0.023,"LBN":0.035,"IRQ":0.016,"JOR":0.029,"YEM":0.027,"ETH":0.019,"TUR":0.012,"TCD":0.009,"CAF":0.008,"POL":0.006,"PSE":0.003},
+  "beneficiaries_note": "Our build: shares of the result by branch at the defaults: the private-jet tax (about 20%) in the United Kingdom; the humanitarian funding kept or added (the rest, with the other campaigns) spread like Oxfam GB's humanitarian responses by spending (Oxfam GB's IATI data (d-portal, disbursements and expenditure April 2024 to March 2025, $169m by country)), as a stand-in for the crises the appeals fund; a judgment.",
   "template": "policy-research-meta",
   "estimate_basis": "past_average",
   "charity": "oxfam",
   "owner": "charityevals",
-  "summary": "Oxfam GB spent £4.4 million ($5.6 million) on campaigning and advocacy in the year to March 2025: on Gaza, UK aid, climate justice, inequality and tax, and women's unpaid work. Two results are modelled: its share of the humanitarian NGOs' joint advocacy that keeps or adds aid funding, and the 50% rise in the private-jet rate of Air Passenger Duty in the October 2024 budget, which Oxfam campaigned for; the rest of its campaigning is a judged share on top. Both are judgments with no measured effect, counted at half by the shared missing-data slider. It comes to about {{result}} years of healthy life per $1,000 (plausible range {{range}}); the biggest uncertainty is what the unmodelled campaigns achieve.",
+  "summary": "Oxfam GB spent £4.4 million ({{row:program_spend}}) on campaigning and advocacy in the year to March 2025: on Gaza, UK aid, climate justice, inequality and tax, and women's unpaid work. Two results are modelled: its share of the humanitarian NGOs' joint advocacy that keeps or adds aid funding, and the 50% rise in the private-jet rate of Air Passenger Duty in the October 2024 budget, which Oxfam campaigned for; the rest of its campaigning is a judged share on top. Both are judgments with no measured effect, discounted by the shared missing-data slider. It comes to about {{result}} years of healthy life per $1,000 (plausible range {{range}}); the biggest uncertainties are how much funding the NGOs' joint advocacy keeps or adds and Oxfam GB's share of it, then what the unmodelled campaigns achieve.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Oxfam GB, campaigning and advocacy (2024/25)",
@@ -63,7 +45,7 @@
     "sentence": "$1,000 helps keep **{1000 * donor_cost_share * marginal_vs_past_average * aid_received_usd * fund_aid_moved_share * (1 - fund_displaced_share) * fund_total_adj / cost_total|$} of emergency aid** coming through aid groups' joint campaigns for funding, and helped win a higher tax on private jets.",
     "questions": {
       "fund_attribution_share_shared": "How much of the aid groups' joint funding campaigns is down to Oxfam GB?",
-      "cam_other_wins_ratio": "How much do Oxfam's other campaigns, on Gaza, inequality and climate, add?",
+      "cam_other_value_vs_modelled": "How much do Oxfam's other campaigns, on Gaza, inequality and women's work, achieve per pound?",
       "apd_revenue_gbp": "How much does the higher private-jet tax raise each year?"
     },
     "steps": [
@@ -80,8 +62,16 @@
         "text": "of humanitarian aid kept or added, credited to Oxfam GB"
       },
       {
-        "op": "× {result / (1000 * donor_cost_share * marginal_vs_past_average * aid_received_usd * fund_aid_moved_share * (1 - fund_displaced_share) * fund_total_adj / cost_total)}",
-        "text": "years of healthy life per dollar of that aid, with the private-jet tax and the other campaigns"
+        "op": "× {result * fund_value_per_year * fund_total_adj / (fund_value_per_year * fund_total_adj + downstream_value * apd_total_adj) / (1000 * donor_cost_share * marginal_vs_past_average * aid_received_usd * fund_aid_moved_share * (1 - fund_displaced_share) * fund_total_adj / cost_total)}",
+        "text": "years of healthy life per dollar of that aid, with the other campaigns' share"
+      },
+      {
+        "total": "result * fund_value_per_year * fund_total_adj / (fund_value_per_year * fund_total_adj + downstream_value * apd_total_adj)|y",
+        "text": "years of healthy life from the funding advocacy"
+      },
+      {
+        "op": "+ {result * downstream_value * apd_total_adj / (fund_value_per_year * fund_total_adj + downstream_value * apd_total_adj)|y}",
+        "text": "from the higher tax on private jets, with the other campaigns' share"
       },
       {
         "total": "result|y",
@@ -164,18 +154,18 @@
     {
       "id": "total_expenses",
       "section": "cost",
-      "label": "Oxfam GB's spending other than the shops, year to 31 March 2025 (US$)",
+      "label": "Oxfam GB's spending other than the shops and the donated food, year to 31 March 2025 (US$)",
       "format": "usd",
-      "formula": "@oxfam.total_expenditure_ex_trading_gbp_2024 * @fx.usd_per_gbp_2024",
-      "explainer": "The shared Oxfam GB figure (facts/oxfam.json), £269.5m."
+      "formula": "(@oxfam.total_expenditure_ex_trading_gbp_2024 - @oxfam.donated_food_gbp_2024) * @fx.usd_per_gbp_2024",
+      "explainer": "The shared Oxfam GB figures (facts/oxfam.json): spending other than the shops, £269.5m, less the World Food Programme's donated food (£24.2m), a co-funder's resource that comes off both sides of the overhead ratio (Convention 2); the shops pay for themselves and are left out."
     },
     {
       "id": "program_expenses",
       "section": "cost",
-      "label": "Oxfam GB's charitable activities, year to 31 March 2025 (US$)",
+      "label": "Oxfam GB's charitable activities less the donated food, year to 31 March 2025 (US$)",
       "format": "usd",
-      "formula": "@oxfam.charitable_activities_gbp_2024 * @fx.usd_per_gbp_2024",
-      "explainer": "The shared Oxfam GB figure (facts/oxfam.json), £239.0m."
+      "formula": "(@oxfam.charitable_activities_gbp_2024 - @oxfam.donated_food_gbp_2024) * @fx.usd_per_gbp_2024",
+      "explainer": "The shared Oxfam GB figures (facts/oxfam.json), £239.0m less the donated food, £214.8m."
     },
     {
       "id": "overhead_ratio",
@@ -216,12 +206,30 @@
       "explainer": "Dollars of revenue a year, the unit the value per unit-year below applies to."
     },
     {
+      "id": "fy_share_2024",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of Oxfam GB's financial year in calendar 2024",
+      "format": "percent",
+      "value": 0.75,
+      "kind": "observed",
+      "unit": "share",
+      "source": {
+        "title": "Oxfam GB, Annual Report and Accounts 2024/25 (year to 31 March 2025, audited)",
+        "url": "https://www.oxfam.org.uk/documents/1077/Oxfam__GB_Annual_Report_2024-2025.pdf",
+        "page": "Consolidated statement of financial activities, p. 64",
+        "quote": "Year to 31 March 2025",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The financial year runs 1 April 2024 to 31 March 2025: April to December 2024 is nine of its twelve months, January to March 2025 the other three."
+    },
+    {
       "id": "aid_received_usd",
       "section": "reach",
-      "label": "Humanitarian appeals funding received, 2025 (US$)",
+      "label": "Humanitarian appeals funding received over Oxfam GB's financial year (US$)",
       "format": "usd",
-      "formula": "@humanitarian_response.appeals_funding_received_2025_usd",
-      "explainer": "Funding received against the UN-coordinated appeals (@humanitarian_response.appeals_funding_received_2025_usd)."
+      "formula": "fy_share_2024 * @humanitarian_response.appeals_funding_received_2024_usd + (1 - fy_share_2024) * @humanitarian_response.appeals_funding_received_2025_usd",
+      "explainer": "Funding received against the UN-coordinated appeals, weighted by the months of the financial year (April 2024 to March 2025) in each calendar year: 2024's $23.27bn (@humanitarian_response.appeals_funding_received_2024_usd) and 2025's $16.6bn (@humanitarian_response.appeals_funding_received_2025_usd), so cost and wins cover the same period (Convention 11). The shared share of funding moved by the NGOs' advocacy is the site's one figure for any year."
     },
     {
       "id": "money_moved",
@@ -282,7 +290,7 @@
       "label": "Private-jet tax: net value of a dollar of revenue (UoV)",
       "format": "small",
       "formula": "public_recipient_uov_per_dollar - public_payer_uov_per_dollar",
-      "explainer": "Those the money reaches gain, those who pay lose, both on the survey scale (docs/normalization.md 2.20); the fewer private flights it brings are left to unmodelled benefits."
+      "explainer": "Those the money reaches gain, those who pay lose, both on the survey scale (docs/normalization.md 2.20). The fewer private flights the higher rate brings are left out: the Treasury's costing allows only a small behavioural response, and a few thousand tonnes of CO2 a year at the site's climate values would add only a few percent to this branch, under 1% of the result."
     },
     {
       "id": "p_success",
@@ -372,18 +380,40 @@
       "unit": "UoV"
     },
     {
-      "id": "cam_other_wins_ratio",
+      "id": "cam_other_spend_ratio",
       "domain": "positive",
       "section": "effect",
-      "label": "Other campaigns' value, as a share of the two modelled wins",
+      "label": "Other campaigns' spending, as a multiple of the two modelled campaigns'",
+      "format": "multiple",
+      "value": {
+        "low": 0.7,
+        "best": 1.5,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 1.5 times (0.7-3): the accounts don't split the £4.4m. Of the year's campaigns the report describes (pp. 11-12, 19, 24), funding and aid (UK aid, UNRWA, aid into Gaza) and 'Polluter Pays' (whose private-jet ask is modelled) are two of five or so; the Gaza ceasefire and arms-sales campaign, inequality and tax, and valuing women's work are the rest, Gaza the largest by public actions (340,000)."
+    },
+    {
+      "id": "cam_other_value_vs_modelled",
+      "domain": "share",
+      "section": "effect",
+      "label": "Other campaigns: value per pound, as a share of the modelled campaigns'",
       "format": "percent",
       "value": {
         "low": 0,
-        "best": 0.5,
-        "high": 2
+        "best": 0.3,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "Judgment 50% (0-200%) of the modelled wins: the year's other work has no measured result: the Gaza campaign (340,000 actions; evidence to the High Court case over F-35 parts; the UK suspended about 30 arms export licences in September 2024), inequality and tax research that sets terms in public debate (the Davos reports), 'Beyond GDP' and time-use data on women's unpaid work (Zambia added questions to its labour force survey), Scotland's tax-justice campaign and loss-and-damage finance. Wide because a single policy shift moved by this work could be worth more than both modelled wins."
+      "explainer": "Judgment 30% (0-100%): most campaigns' asks in a year are not won (the UK went ahead with its aid cut; Gaza's ceasefire and full arms embargo were not won, though the UK suspended about 30 arms export licences in September 2024), and their wins, when they come, are rarely attributable; but inequality and tax research sets terms in public debate (the Davos reports), and Zambia added time-use questions to its labour force survey after Oxfam's work (p. 19). 1 if they do as well per pound as the modelled two."
+    },
+    {
+      "id": "cam_other_wins_ratio",
+      "section": "effect",
+      "label": "Other campaigns' value, as a share of the two modelled wins",
+      "format": "percent",
+      "formula": "cam_other_spend_ratio * cam_other_value_vs_modelled",
+      "explainer": "Their spending relative to the modelled campaigns' times their value per pound relative to theirs (Convention 7): about {{row:cam_other_wins_ratio}}."
     },
     {
       "id": "value_global_health",
@@ -563,12 +593,12 @@
       "label": "Funding: Oxfam GB's share of the NGOs' collective funding advocacy",
       "format": "percent",
       "value": {
-        "low": 0.01,
-        "best": 0.025,
-        "high": 0.06
+        "low": 0.004,
+        "best": 0.01,
+        "high": 0.025
       },
       "kind": "judgment",
-      "explainer": "Judgment 2.5% (1-6%), anchored on a count: Oxfam GB's income, $433m (£339.4m), is about 2.6% of the $16.6bn the 2025 appeals received, a measure of its weight in the humanitarian system; its UK campaigning voice (co-chairing BOND's NGO group on Gaza, p. 11) is larger than its budget share, but the funding advocacy is shared with hundreds of NGOs and other Oxfam affiliates."
+      "explainer": "Judgment 1% (0.4-2.5%), anchored on a count, as the other humanitarian advocacy models anchor theirs: Oxfam GB's humanitarian spending, $158m (£124.0m with the donated food, × @fx.usd_per_gbp_2024), is about 0.7% of the {{row:aid_received_usd}} the appeals received over its financial year, a measure of its weight in the humanitarian system; its UK campaigning voice (co-chairing BOND's NGO group on Gaza, p. 11) is a little larger than its budget share, and the advocacy is shared with hundreds of NGOs and other Oxfam affiliates."
     },
     {
       "id": "fund_attribution_share",
@@ -679,16 +709,16 @@
       "section": "donor",
       "label": "Staff pay as a share of cost",
       "format": "percent",
-      "formula": "(@oxfam.staff_costs_gbp_2024 - @oxfam.retail_staff_costs_gbp_2024) / @oxfam.total_expenditure_ex_trading_gbp_2024",
-      "explainer": "Oxfam GB's own share from its accounts (Convention 1): staff costs less the shops' staff (facts/oxfam.json) over spending other than the shops, about {{row:staff_cost_share}}, as in its other two models; partners' staff are paid from grants and aren't Oxfam GB's own."
+      "formula": "(@oxfam.staff_costs_gbp_2024 - @oxfam.retail_staff_costs_gbp_2024) / (@oxfam.total_expenditure_ex_trading_gbp_2024 - @oxfam.donated_food_gbp_2024)",
+      "explainer": "Oxfam GB's own share from its accounts (Convention 1): staff costs less the shops' staff (facts/oxfam.json) over its own spending other than the shops and the donated food, about {{row:staff_cost_share}}, as in its other two models; partners' staff are paid from grants and aren't Oxfam GB's own."
     },
     {
       "id": "salary_gap",
       "section": "donor",
       "label": "Pay gap of Oxfam GB's staff against comparable jobs",
       "format": "percent",
-      "formula": "((@oxfam.staff_costs_gbp_2024 - @oxfam.retail_staff_costs_gbp_2024 - @oxfam.overseas_staff_costs_gbp_2024) * @staff_pay.gap_advocacy + @oxfam.overseas_staff_costs_gbp_2024 * @staff_pay.gap_advocacy) / (@oxfam.staff_costs_gbp_2024 - @oxfam.retail_staff_costs_gbp_2024)",
-      "explainer": "The shared gaps weighted by pay: @staff_pay.gap_advocacy for the UK payroll outside the shops, @staff_pay.gap_advocacy for the overseas payroll."
+      "formula": "@staff_pay.gap_advocacy",
+      "explainer": "The shared gap for campaigners and negotiators (@staff_pay.gap_advocacy): the campaigning line is run by Oxfam GB's UK-based campaign and policy staff."
     },
     {
       "id": "salary_sacrifice",
