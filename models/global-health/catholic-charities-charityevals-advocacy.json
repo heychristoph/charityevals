@@ -6,12 +6,12 @@
   "beneficiaries": {
     "USA": 1
   },
-  "beneficiaries_note": "Our build: Catholic Charities USA's US social policy advocacy (affordable housing credits).",
+  "beneficiaries_note": "Our build: Catholic Charities USA's US social policy advocacy (the housing credit and the charitable deduction for non-itemisers).",
   "template": "policy-research-meta",
   "estimate_basis": "past_average",
   "charity": "catholic-charities",
   "owner": "charityevals",
-  "summary": "Catholic Charities USA's social policy office ({{row:spend_fy2025}} in the year to June 2025, {{row:program_spend}} a year on average over the five years to then in 2025 prices) lobbies Congress for the Catholic Charities network on housing, food aid, immigration and poverty. Counted as a past average, its clearest win is the 2025 expansion of the housing tax credit (a permanent 12% increase in allocations and a lower bond test), expected to finance about {{row:lihtc_homes}} more affordable rental homes over ten years; valued as tenants' rent savings, at the value of housing given in kind, net of what the credits cost taxpayers, with a {{row:counterfactual_adj}} chance that the coalition's work made it law, CCUSA {{row:attribution_share_shared}} of the coalition and its next dollar at {{row:marginal_vs_past_average}} of the average, a dollar does about {{result}} years of healthy life per $1,000. It is low because the net gain is a small difference between tenants' savings and taxpayers' cost, and CCUSA is one small voice among many; the result is mostly uncertainty, can be a net loss, and is discounted for missing data.",
+  "summary": "Catholic Charities USA's social policy office ({{row:spend_fy2025}} in the year to June 2025, {{row:program_spend}} a year on average over the five years to then in 2025 prices) lobbies Congress for the Catholic Charities network on housing, food aid, immigration, charitable giving and poverty. Counted as a past average, two wins carry its value, both in the 2025 tax law: the expansion of the housing tax credit (a permanent 12% increase in allocations and a lower bond test), about {{row:lihtc_homes}} more affordable rental homes over ten years at the official cost estimate, valued as tenants' rent savings at the value of housing given in kind, net of what the credits cost taxpayers; and the permanent charitable deduction for people who don't itemise, valued as givers' tax savings and the extra gifts' worth, net of their cost to taxpayers. With the coalitions' work credited with a share of each, CCUSA a small share of each coalition by lobbying spending and its next dollar at {{row:marginal_vs_past_average}} of the average, a dollar does about {{result}} years of healthy life per $1,000. It is low and can be a net loss because both wins are mostly transfers among Americans whose value is a small difference between recipients' gains and taxpayers' cost, and CCUSA is one small voice among many; the result is discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Catholic Charities USA, social policy advocacy",
@@ -127,10 +127,10 @@
   "story": {
     "sentence": "$1,000 pays for a share of Catholic Charities USA's lobbying for the 2025 expansion of the housing tax credit, which finances **{lihtc_homes / lihtc_window_years} more affordable homes** a year.",
     "questions": {
-      "attribution_share_shared": "What share of the coalition's work for the housing credit was Catholic Charities USA's?",
-      "counterfactual_adj": "How much of the housing credit expansion did the coalition's advocacy cause?",
+      "hc_attribution_share_shared": "What share of the coalition's work for the housing credit was Catholic Charities USA's?",
+      "hc_counterfactual_adj": "How likely is it that the coalition's work made the housing credit expansion law?",
       "expansion_cost_vs_average": "What does a home funded by the expansion cost taxpayers, against the average credit home?",
-      "homes_jct_weight": "How much weight should the homes count implied by the official cost estimate get?",
+      "ucd_giver_vs_payer": "How well off are the givers who claim the new charitable deduction, against the taxpayers who pay for it?",
       "tenant_vs_poorest_fifth": "How poor are the tenants of credit-funded homes?"
     },
     "steps": [
@@ -152,19 +152,27 @@
       },
       {
         "total": "1000 / cost_total * units_affected_per_year * p_success * discounted_years",
-        "text": "affordable homes' worth of the win"
+        "text": "affordable homes' worth of the housing credit win"
       },
       {
-        "op": "× {total_adj|%}",
+        "op": "× {hc_total_adj|%}",
         "text": "the share credited to Catholic Charities USA, after what would have happened anyway and missing data"
       },
       {
-        "total": "1000 / cost_total * units_affected_per_year * p_success * discounted_years * total_adj",
+        "total": "1000 / cost_total * units_affected_per_year * p_success * discounted_years * hc_total_adj",
         "text": "homes credited"
       },
       {
-        "op": "× {result / (1000 / cost_total * units_affected_per_year * p_success * discounted_years * total_adj)}",
+        "op": "× {result * (downstream_value * hc_total_adj / (downstream_value * hc_total_adj + ucd_downstream_value * ucd_total_adj)) / (1000 / cost_total * units_affected_per_year * p_success * discounted_years * hc_total_adj)}",
         "text": "years of healthy life per home, net of what it costs taxpayers, with your values"
+      },
+      {
+        "total": "result * (downstream_value * hc_total_adj / (downstream_value * hc_total_adj + ucd_downstream_value * ucd_total_adj))|y",
+        "text": "years of healthy life from the housing credit"
+      },
+      {
+        "op": "+ {result * (1 - (downstream_value * hc_total_adj / (downstream_value * hc_total_adj + ucd_downstream_value * ucd_total_adj)))|y}",
+        "text": "from the charitable deduction for people who don't itemise"
       },
       {
         "total": "result|y",
@@ -260,7 +268,7 @@
       "label": "Additional affordable rental homes the 2025 housing credit expansion is expected to finance, 2026-2035 (Novogradac)",
       "format": "integer",
       "formula": "@united_states.lihtc_obbba_additional_homes_2026_2035",
-      "explainer": "The One Big Beautiful Bill Act (signed 4 July 2025) made permanent a 12% increase in 9% housing credit allocations and lowered the bond-financing test from 50% to 25%, two provisions of the Affordable Housing Credit Improvement Act that CCUSA has lobbied for among the national coalition for it. Novogradac's count assumes states use all the bond cap the lower test frees."
+      "explainer": "The One Big Beautiful Bill Act (signed 4 July 2025) made permanent a 12% increase in 9% housing credit allocations and lowered the bond-financing test from 50% to 25%, two provisions of the Affordable Housing Credit Improvement Act that CCUSA has lobbied for among the national coalition for it. Novogradac's count assumes states use all the bond cap the lower test frees. For reading: a cross-check on the JCT-based count below."
     },
     {
       "id": "jct_cost",
@@ -288,29 +296,24 @@
       "section": "reach",
       "label": "Additional homes implied by JCT's cost at this model's public cost per home",
       "format": "integer",
-      "formula": "jct_cost / (expansion_cost_per_home * jct_window_credit_share)",
-      "explainer": "The scored cost over the part of each home's credits inside the window: the homes count JCT's score is consistent with, on this model's own cost per home."
+      "formula": "lihtc_lifetime_public_cost / expansion_cost_per_home",
+      "explainer": "The scored lifetime cost over the structural cost per home: the homes count JCT's score is consistent with."
     },
     {
-      "id": "homes_jct_weight",
-      "domain": "share",
+      "id": "lihtc_lifetime_public_cost",
       "section": "reach",
-      "label": "Weight on the JCT-implied homes count against Novogradac's",
-      "format": "percent",
-      "value": {
-        "low": 0.2,
-        "best": 0.5,
-        "high": 0.8
-      },
-      "kind": "judgment",
-      "explainer": "Novogradac's industry estimate assumes the freed bond cap is fully used; JCT's score is the official estimate but doesn't publish its homes, and the implied count rests on this model's cost per home and timing. Equal weight (20-80%)."
+      "label": "Lifetime public cost of the expansion's homes implied by JCT's score (US$)",
+      "format": "usd",
+      "formula": "jct_cost / jct_window_credit_share",
+      "explainer": "JCT's ten-year cost over the share of the homes' credits that falls inside its window: the whole cost of the credits for the homes the expanded credit funds over 2026-2035."
     },
     {
       "id": "lihtc_homes",
       "section": "reach",
-      "label": "Additional affordable rental homes expected, 2026-2035 (blend of the two counts)",
+      "label": "Additional affordable rental homes expected, 2026-2035 (on JCT's score)",
       "format": "integer",
-      "formula": "homes_jct_weight * jct_implied_homes + (1 - homes_jct_weight) * lihtc_homes_novogradac"
+      "formula": "jct_implied_homes",
+      "explainer": "Homes and cost on one basis: the public cost fixed by JCT's official score, the homes it buys at the structural cost per home (option (a) of the round-2 audit). Chosen over Novogradac's 1.22 million because building costs are above the 1995-2018 average behind the cost per home, so a cheaper home is the less likely error; Novogradac's count, which assumes states use all the bond cap the lower test frees, is the cross-check in the evidence step."
     },
     {
       "id": "lihtc_window_years",
@@ -358,7 +361,7 @@
         "high": 6
       },
       "kind": "judgment",
-      "explainer": "The win came at the end of the five fiscal years whose average spending is the cost (2021-2025); CCUSA's lobbying reports name the housing credit in every quarter from the third of 2021 to the end of 2025, and the coalition's push for the Act ran longer. 5 (4-6). The whole social policy cost is kept against this one win: the other campaigns aren't credited (see the share for effects not modelled)."
+      "explainer": "The win came at the end of the five fiscal years whose average spending is the cost (2021-2025); CCUSA's lobbying reports name the housing credit in every quarter from the third of 2021 to the end of 2025, and the coalition's push for the Act ran longer. 5 (4-6). The whole social policy cost is kept against the two wins counted, the housing credit and the charitable deduction (see the share for effects not modelled for the rest)."
     },
     {
       "id": "units_affected_per_year",
@@ -373,7 +376,7 @@
       "section": "reach",
       "label": "Money moved or raised for other charities in the year modelled (US$)",
       "format": "usd",
-      "explainer": "0: CCUSA's advocacy raises no money for other charities directly. Its lobbying for a charitable deduction for people who don't itemise (enacted in 2025, from 2026) would move money to charities, but how much extra giving a small deduction brings, where it goes and CCUSA's share of the charities' coalition for it are not estimated here, so it is not counted; the result is lower for it.",
+      "explainer": "0: CCUSA's advocacy raises no money for other charities directly. The extra giving the charitable deduction it lobbied for brings is valued in that win's own rows (ucd_value_per_year), as the gain to those it helps less the givers' cost, since it goes to ordinary US charities, not to a set of destinations the shared money-moved rows value.",
       "formula": "0"
     },
     {
@@ -514,7 +517,7 @@
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "About 1.14 million of Novogradac's 1.22 million homes come from the lower bond test, which funds homes with the 4% credit (about 30% of a building's qualified cost in present value, against about 70% for the 9% credit); the average credit home mixes the two, so a 4% home costs roughly 0.6 of the average and a 9% home about 1.4 of it. Weighted: 0.65 (0.45-0.9)."
+      "explainer": "About 1.14 million of Novogradac's 1.22 million homes come from the lower bond test, which funds homes with the 4% credit (about 30% of a building's qualified cost in present value, against about 70% for the 9% credit: 26 U.S.C. §42(b)). Taking the average credit home as about half of each kind (our judgment of the historical mix; bond-financed homes' share has grown), a 4% home costs roughly 0.6 of the average and a 9% home about 1.4 of it; weighted by the two provisions' homes, 0.65 (0.45-0.9). The tax-exempt bonds' forgone tax is not added: the law doesn't raise the private-activity bond cap, so the lower test lets the same bonds fund more projects rather than adding bonds. With homes now set by JCT's cost, this row sets how many homes the cost buys, not the cost."
     },
     {
       "id": "expansion_cost_per_home",
@@ -545,7 +548,135 @@
       "label": "Chance the policy is won",
       "format": "percent",
       "formula": "1",
-      "explainer": "1: the expansion is law."
+      "explainer": "1: both the housing credit expansion and the charitable deduction are law."
+    },
+    {
+      "id": "ucd_revenue_cost",
+      "section": "effect",
+      "label": "Charitable deduction for non-itemisers: revenue cost, 2025-2034 (US$)",
+      "format": "usd",
+      "formula": "@united_states.ucd_revenue_cost_2025_2034"
+    },
+    {
+      "id": "ucd_years_in_window",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years of the deduction inside the 2025-2034 estimate (tax years 2026-2034)",
+      "format": "number",
+      "unit": "years",
+      "value": 9,
+      "kind": "observed",
+      "source": {
+        "title": "Tax Foundation, Changes to Charitable Giving Under the One Big Beautiful Bill Act (2025)",
+        "url": "https://taxfoundation.org/blog/charitable-deduction-big-beautiful-bill/",
+        "retrieved": "2026-11-27",
+        "quote": "The OBBBA, however, creates a permanent deduction for charitable donations of $1,000 per filer who takes the standard deduction beginning in tax year 2026."
+      },
+      "explainer": "The deduction starts in tax year 2026, so the ten-year estimate holds nine years of it."
+    },
+    {
+      "id": "ucd_revenue_per_year",
+      "section": "effect",
+      "label": "Charitable deduction: givers' tax saving a year (US$)",
+      "format": "usd",
+      "formula": "ucd_revenue_cost / ucd_years_in_window",
+      "explainer": "The revenue lost is the tax saved by non-itemisers who give, on gifts they would have made anyway and on the extra gifts."
+    },
+    {
+      "id": "ucd_extra_giving",
+      "section": "effect",
+      "label": "Charitable deduction: extra giving a year (US$)",
+      "format": "usd",
+      "formula": "@united_states.ucd_extra_giving_per_year"
+    },
+    {
+      "id": "ucd_giver_vs_payer",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Givers who claim the deduction: consumption per person against the federal taxpayers who pay for it",
+      "format": "number",
+      "value": {
+        "low": 0.55,
+        "best": 0.8,
+        "high": 1.05
+      },
+      "kind": "judgment",
+      "explainer": "The deduction goes to filers who take the standard deduction (about 86% of them in 2026, Tax Foundation) and give; its value is their marginal tax rate times gifts up to the cap, so it is zero for filers who owe no income tax and largest for the upper-middle brackets, a little above the average American (donors also have higher incomes than non-donors). Federal taxes fall on people richer still (the shared payer multiple, 1.4 times the average), and the givers are among those payers, so their consumption moves with it: 0.8 of the payers' (0.55-1.05)."
+    },
+    {
+      "id": "ucd_giver_multiple",
+      "section": "effect",
+      "label": "Givers who claim the deduction: consumption per person against the US average",
+      "format": "multiple",
+      "formula": "ucd_giver_vs_payer * @public_funds.us_federal_payer_multiple"
+    },
+    {
+      "id": "ucd_recipient_value_vs_donor",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Value of a dollar of the extra giving to those it helps, against the same dollar in the donor's own consumption",
+      "format": "number",
+      "value": {
+        "low": 0.3,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "Most US giving goes to congregations (the largest share, which benefit members of incomes like the donors'), human services (poorer people: more on the log scale), education, health and the arts (people as rich or richer); small gifts from middle-income donors lean to congregations and local services. About even: 1 (0.3-3)."
+    },
+    {
+      "id": "ucd_payer_ln_per_dollar",
+      "section": "effect",
+      "label": "Federal taxpayers' ln(consumption) loss per dollar of revenue",
+      "format": "small",
+      "formula": "@public_funds.mcpf / (@public_funds.us_federal_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "Public money netted against what it costs its payers (normalization.md 2.23), on the survey scale."
+    },
+    {
+      "id": "ucd_giver_ln_per_dollar",
+      "section": "effect",
+      "label": "Givers' ln(consumption) gain per dollar",
+      "format": "small",
+      "formula": "1 / (ucd_giver_multiple * @united_states.ce_expenditure_per_person_2024)"
+    },
+    {
+      "id": "ucd_value_per_year",
+      "section": "effect",
+      "label": "Charitable deduction: net value a year of the law (units of value)",
+      "format": "number",
+      "formula": "(ucd_revenue_per_year * (ucd_giver_ln_per_dollar - ucd_payer_ln_per_dollar) + ucd_extra_giving * ucd_giver_ln_per_dollar * (ucd_recipient_value_vs_donor - 1)) * $uov_per_ln_consumption",
+      "explainer": "The givers' tax saving less what it costs federal taxpayers, plus the extra gifts' value to those they help less what they cost the givers, on the site's one log scale (recipients' gain less payers' cost, as for public money won: normalization.md 2.20, 2.23).",
+      "unit": "UoV"
+    },
+    {
+      "id": "ucd_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Charitable deduction: years from the law to the tax savings",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "explainer": "Signed in July 2025, from tax year 2026, the savings arrive with 2026 giving and returns filed in early 2027: 1 year (0.5-1.5)."
+    },
+    {
+      "id": "ucd_wait_discount",
+      "section": "effect",
+      "label": "Charitable deduction: discount for the wait",
+      "format": "multiple",
+      "formula": "(1 + $discount_rate) ^ -ucd_years_until_effect"
+    },
+    {
+      "id": "ucd_downstream_value",
+      "section": "effect",
+      "label": "Charitable deduction: value of the win per year of CCUSA's spending (before adjustments)",
+      "format": "number",
+      "formula": "ucd_value_per_year / campaign_years * p_success * discounted_years * ucd_wait_discount",
+      "explainer": "A year of the law's value, spread over the years of spending the win is credited to (CCUSA's lobbying reports name the charitable deduction in every quarter of 2021-2025), over the years the win counts, after the wait.",
+      "unit": "UoV"
     },
     {
       "id": "years_of_impact",
@@ -705,10 +836,10 @@
       "unit": "units of value"
     },
     {
-      "id": "evidence_adj",
+      "id": "hc_evidence_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Trust in the homes count and the value per home",
+      "label": "Housing credit: trust in the homes count and the value per home",
       "format": "multiple",
       "value": {
         "low": 0.7,
@@ -716,13 +847,13 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "The homes count already blends Novogradac's estimate (which assumes states use all the bond cap the lower test frees) with the count JCT's cost implies; what is left is doubt about the rent saving's persistence and the average cost per home (from a 1995-2018 average and a 2021 tax expenditure). 0.9 (0.7-1). Crowd-out of private rental building (Eriksen and Rosenthal, Journal of Public Economics 2010) doesn't change the value per credit home, which is the tenants' saving against its cost."
+      "explainer": "The homes come from JCT's score at the structural cost per home; Novogradac's 1.22 million (the cross-check, assuming full use of the freed bond cap) is about two-thirds more, which the cost-per-home range spans. What is left is doubt about the rent saving's persistence and the cost per home (a 1995-2018 average and a 2021 tax expenditure). 0.9 (0.7-1). Crowd-out of private rental building (Eriksen and Rosenthal, Journal of Public Economics 2010) doesn't change the value per credit home, which is the tenants' saving against its cost."
     },
     {
-      "id": "counterfactual_adj",
+      "id": "hc_counterfactual_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Chance the coalition's work made the provisions part of the 2025 law",
+      "label": "Housing credit: chance the coalition's work made the provisions part of the 2025 law",
       "format": "percent",
       "value": {
         "low": 0.1,
@@ -733,10 +864,10 @@
       "explainer": "The credit has had bipartisan support for decades and the tax bill's writers wanted housing provisions, so the bill might have carried them anyway; the coalition (the ACTION Campaign's 2,000-plus members: state housing agencies, developers, investors, lenders and nonprofits) kept the Affordable Housing Credit Improvement Act before Congress for nearly a decade and pressed for its inclusion. 0.3 (0.1-0.6); how many years the win brought the change forward is the shared slider's."
     },
     {
-      "id": "attribution_share_shared",
+      "id": "hc_attribution_share_shared",
       "domain": "share",
       "section": "adjustments",
-      "label": "CCUSA's share among those who worked for the win",
+      "label": "Housing credit: CCUSA's share among those who worked for the win",
       "format": "percent",
       "value": {
         "low": 0.0015,
@@ -751,7 +882,110 @@
         "page": "LD-2 quarterly reports, income and the TAX issue line",
         "quote": "Charitable giving tax deduction generally Low Income Housing Tax Credit generally Child care tax credit generally"
       },
-      "explainer": "Anchored on federal lobbying reports (Lobbying Disclosure Act filings, 2021-2025, lda.gov): CCUSA paid its outside firm $600,000 over the five years, about $175,000 of it on report lines naming the housing credit (each report's spending split over its issue lines); fourteen other housing and real-estate groups' reports put about $20 million on lines naming the credit (the National Apartment Association, National Multifamily Housing Council, Affordable Housing Tax Credit Coalition, Mortgage Bankers Association, National Association of Home Builders, Enterprise and others), and $46 million with the National Association of Realtors' broad tax lines: CCUSA's share 0.4% to 0.9%. Lobbying reports leave out policy staff's other work and many coalition members (state housing agencies, developers, investors), which cuts both ways. 0.5% (0.15-1.5%)."
+      "explainer": "Anchored on federal lobbying reports (Lobbying Disclosure Act filings, 2021-2025, lda.gov): CCUSA paid its outside firm $600,000 over the five years, about $175,000 of it on report lines naming the housing credit (each report's spending split over its issue lines); fourteen other housing and real-estate groups' reports put about $20 million on lines naming the credit (the National Apartment Association, National Multifamily Housing Council, Affordable Housing Tax Credit Coalition, Mortgage Bankers Association, National Association of Home Builders, Enterprise and others), and $46 million with the National Association of Realtors' broad tax lines: CCUSA's share 0.4% to 0.9%. CCUSA isn't an in-house lobbying registrant, so its own policy staff's work is outside its figure, while most of the others' figures include their staff's lobbying; but the others' non-lobbying work (research, state housing agencies' and developers' advocacy, which aren't in the filings) is outside theirs, so the two omissions are taken to roughly offset. 0.5% (0.15-1.5%)."
+    },
+    {
+      "id": "hc_attribution_share",
+      "section": "adjustments",
+      "label": "Housing credit: CCUSA's share used",
+      "format": "percent",
+      "formula": "hc_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with Congress, which enacted it (docs/normalization.md 2.24)."
+    },
+    {
+      "id": "ucd_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Charitable deduction: trust in the cost and giving estimates",
+      "format": "multiple",
+      "value": {
+        "low": 0.6,
+        "best": 0.85,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "A think tank's revenue estimate (JCT's line for the provision isn't public in the sources found) and one study's estimate of extra giving, for a deduction most eligible filers may not know about. 0.85 (0.6-1)."
+    },
+    {
+      "id": "ucd_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Charitable deduction: chance the charities' work made it part of the 2025 law",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "The House-passed bill had a smaller, temporary deduction for non-itemisers; the Senate made it $1,000 ($2,000 for joint filers) and permanent, as the charities' coalition had asked in the Charitable Act. The sector lobbied for little else in the bill, and without it the provision would likely have stayed small or lapsed. 0.4 (0.15-0.7)."
+    },
+    {
+      "id": "ucd_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Charitable deduction: CCUSA's share among those who worked for it",
+      "format": "percent",
+      "value": {
+        "low": 0.0025,
+        "best": 0.007,
+        "high": 0.015
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Lobbying Disclosure Act filings, client Catholic Charities USA, 2021-2025 (registrant ArentFox Schiff LLP)",
+        "url": "https://lda.gov/api/v1/filings/?client_name=Catholic%20Charities%20USA&filing_year=2024",
+        "retrieved": "2026-11-28",
+        "page": "LD-2 quarterly reports, the TAX issue line",
+        "quote": "Charitable giving tax deduction generally Low Income Housing Tax Credit generally Child care tax credit generally"
+      },
+      "explainer": "Lobbying Disclosure Act filings, 2021-2025 (lda.gov), each report's spending split over its issue lines: CCUSA about $195,000 on lines naming the charitable deduction; fifteen other charities and sector groups about $16 million (the American Cancer Society, The Nature Conservancy, Philanthropy Roundtable, Independent Sector, Council on Foundations, Feeding America, the Jewish Federations, the YMCA and others): 1.2%. Universities, congregations' bodies and many charities not checked lobby on it too, so less: 0.7% (0.25-1.5%). The same offset of CCUSA's in-house staff against others' non-lobbying work as for the housing credit."
+    },
+    {
+      "id": "ucd_attribution_share",
+      "section": "adjustments",
+      "label": "Charitable deduction: CCUSA's share used",
+      "format": "percent",
+      "formula": "ucd_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among co-advocates times the mobiliser's share (docs/normalization.md 2.24)."
+    },
+    {
+      "id": "hc_total_adj",
+      "section": "adjustments",
+      "label": "Housing credit: all adjustments",
+      "format": "multiple",
+      "formula": "hc_evidence_adj * hc_counterfactual_adj * hc_attribution_share * missing_data_adj"
+    },
+    {
+      "id": "ucd_total_adj",
+      "section": "adjustments",
+      "label": "Charitable deduction: all adjustments",
+      "format": "multiple",
+      "formula": "ucd_evidence_adj * ucd_counterfactual_adj * ucd_attribution_share * missing_data_adj"
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment: weighted average of the two wins, for reading only",
+      "format": "multiple",
+      "formula": "(abs(downstream_value) * hc_evidence_adj + abs(ucd_downstream_value) * ucd_evidence_adj) / (abs(downstream_value) + abs(ucd_downstream_value))",
+      "explainer": "The outcome-weighted average of the branches, for reading only (weighted by the size of each win's value before adjustments): each win applies its own row (hc_evidence_adj, ucd_evidence_adj)."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Counterfactual adjustment: weighted average of the two wins, for reading only",
+      "format": "percent",
+      "formula": "(abs(downstream_value) * hc_counterfactual_adj + abs(ucd_downstream_value) * ucd_counterfactual_adj) / (abs(downstream_value) + abs(ucd_downstream_value))",
+      "explainer": "The outcome-weighted average of the branches, for reading only (weighted by the size of each win's value before adjustments): each win applies its own row (hc_counterfactual_adj, ucd_counterfactual_adj)."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "CCUSA's share among co-advocates: weighted average of the two wins, for reading only",
+      "format": "percent",
+      "formula": "(abs(downstream_value) * hc_attribution_share_shared + abs(ucd_downstream_value) * ucd_attribution_share_shared) / (abs(downstream_value) + abs(ucd_downstream_value))",
+      "explainer": "The outcome-weighted average of the branches, for reading only (weighted by the size of each win's value before adjustments): each win applies its own row (hc_attribution_share_shared, ucd_attribution_share_shared)."
     },
     {
       "id": "attribution_share",
@@ -760,7 +994,7 @@
       "format": "percent",
       "formula": "attribution_share_shared * mobiliser_share",
       "credit": "win",
-      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with those who carry out the result (docs/normalization.md 2.24). For a branch of the charity's own services, grants or purchases, drop mobiliser_share from the formula and set \"credit\": \"delivery\"."
+      "explainer": "The outcome-weighted average of the branches, for reading only: the weighted share among co-advocates times the mobiliser's share; each win uses its own (hc_attribution_share, ucd_attribution_share)."
     },
     {
       "id": "missing_data_adj",
@@ -773,15 +1007,16 @@
     {
       "id": "total_adj",
       "section": "adjustments",
-      "label": "All adjustments",
+      "label": "All adjustments: weighted average of the two wins, for reading only",
       "format": "multiple",
-      "formula": "evidence_adj * counterfactual_adj * attribution_share * missing_data_adj"
+      "formula": "(abs(downstream_value) * hc_total_adj + abs(ucd_downstream_value) * ucd_total_adj) / (abs(downstream_value) + abs(ucd_downstream_value))",
+      "explainer": "The outcome-weighted average of the branches, for reading only (weighted by the size of each win's value before adjustments): each win applies its own (hc_total_adj, ucd_total_adj)."
     },
     {
       "id": "unmodelled_benefits_adj",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Support for agencies' state and local advocacy, as a share of the housing win's net value",
+      "label": "Support for agencies' state and local advocacy, as a share of the two wins' net value",
       "format": "percent",
       "value": {
         "low": -0.05,
@@ -789,7 +1024,7 @@
         "high": 0.2
       },
       "kind": "judgment",
-      "explainer": "CCUSA's social policy office also supports diocesan agencies' state and local advocacy (note 1) and convened six homelessness forums and a national summit (2025 annual report, p. 7), whose results aren't published: +5% (-5% to +20%) of the modelled win, the low end for time that does no good. Its other federal campaigns are not counted, each for its reason: the charitable deduction for non-itemisers was won but its money moved isn't estimated (money_moved); SNAP was cut in 2025 and refugee admissions suspended, so there is no gain to credit; emergency food and shelter and child-care credits have no won change in these years tied to the coalition.",
+      "explainer": "CCUSA's social policy office also supports diocesan agencies' state and local advocacy (note 1) and convened six homelessness forums and a national summit (2025 annual report, p. 7), whose results aren't published: +5% (-5% to +20%) of the modelled wins, the low end for time that does no good. Its other federal campaigns are not counted, each for its reason: SNAP was cut in 2025 and refugee admissions suspended, so there is no gain to credit; emergency food and shelter and child-care credits have no won change in these years tied to the coalition.",
       "side_effect": "added"
     },
     {
@@ -797,9 +1032,9 @@
       "section": "outcome",
       "label": "Total value (units of value)",
       "format": "number",
-      "formula": "downstream_value * total_adj * (1 + unmodelled_benefits_adj) + moved_value + careers_value",
+      "formula": "(downstream_value * hc_total_adj + ucd_downstream_value * ucd_total_adj) * (1 + unmodelled_benefits_adj) + moved_value + careers_value",
       "unit": "units of value",
-      "explainer": "The housing win's net value after its adjustments, with the share for state and local advocacy support, plus money moved and careers (both 0)."
+      "explainer": "Each win's net value after its own adjustments, with the share for state and local advocacy support, plus money moved and careers (both 0)."
     },
     {
       "id": "uov_per_dollar",

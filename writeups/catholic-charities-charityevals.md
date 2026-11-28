@@ -57,6 +57,7 @@ The affordable-housing gap loans (about $1 million of new low-interest loans in 
 Built on 28 November 2026 from CCUSA's audited fiscal 2025 statements (the single audit in the Federal Audit Clearinghouse), its 2024 and 2025 annual reports and its Helene and Milton report, and passed the site's preflight checks.
 
 - **Round 1** (1 high, 2 medium, 4 low): the disaster help paid for households, the food grants and the immigration grants now read the site's shared in-kind values (housing, goods, food, services) instead of typed figures, with near-cash payments, SNAP enrolment and legal help as their own ranged rows; the share for effects not modelled is now five valued rows (gap loans, claims, training, stress, weaker programmes); the disaster counterfactual is anchored on FEMA's Helene and Milton assistance per household, the agencies' added resources on the federal 15% indirect-cost rate, and the share of grants paid to households on case managers' cost; the gift's wait leaves out the donor-advised fund's assets; sources and wording corrected. The result moved from 0.0039 to 0.0038.
+- **Round 2** (0 high, 0 medium, 3 low): passed; the counterfactual's reasoning, the case managers' cost and the gap-loan share's basis reworded, the result unchanged.
 
 ### Sources
 
