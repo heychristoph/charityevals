@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "aclu",
   "owner": "charityevals",
-  "summary": "The ACLU Foundation, the tax-deductible 501(c)(3) arm of the American Civil Liberties Union (the 501(c)(4), which lobbies, is left out), spent $246 million of its own money in the year to March 2025, beside $42.7 million of donated legal work left with the law firms, on litigation, public education and grants to its state affiliates across civil rights and liberties. The accounts split spending by function, not issue, so the year's donor-restricted spending by project sets judged issue shares, each valued as charityevals' other rights models are: its share of the US pro-democracy field's cut in the risk of a democratic slide and of the voting-reform movement's wins; its share of the reform field's part in the fall in incarceration; a share of the birthright citizenship litigation it began in January 2025 and won in the Supreme Court in June 2026 (children kept citizens, the largest single branch); and all other work (other immigration cases, reproductive freedom, LGBTQ rights, speech and privacy) at a judged half of the modelled branches' rate per dollar. With its next dollar at {{row:marginal_vs_past_average}} of the average (about 15 months of spending held in cash and liquid investments), it comes to about {{result}} years of healthy life per 1,000 dollars. The result is mostly judgment (the years a won case counts, the share credited to those who mobilise others, what the other work does against the modelled branches, the split by issue), and every branch is discounted by the shared missing-data slider.",
+  "summary": "The ACLU Foundation, the tax-deductible arm of the American Civil Liberties Union (the 501(c)(4), which lobbies, is left out), spent $246 million of its own money in the year to March 2025, beside $42.7 million of donated legal work left with the law firms, on litigation, public education and grants to its state affiliates. Its spending is split by judged issue shares, anchored on the year's donor-restricted and pro bono work by project, and each issue is valued by its own wins: shares of the US pro-democracy, voting-reform and decarceration fields' results at the site's shared figures, the birthright citizenship case it began in January 2025 and won in the Supreme Court in June 2026, Texas's deportation law, Utah's abortion ban and two states' bans on care for transgender youth held off through the year, and other civil-liberties wins against a cross-country measure of freedom and life satisfaction. With its next dollar at {{row:marginal_vs_past_average}} of the average (about 15 months of spending held in cash and liquid investments), it comes to about {{result}} years of healthy life per 1,000 dollars. The result is mostly judgment (the years a won case counts, the share credited to those who mobilise others, the issue split, and each issue's judged rates and shares of credit), and every branch is discounted by the shared missing-data slider.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: ACLU Foundation",
@@ -42,6 +42,41 @@
       "type": "charity",
       "title": "ACLU, Supreme Court Rules to Protect Birthright Citizenship in Landmark Case (30 June 2026, updated November 2026)",
       "url": "https://www.aclu.org/news/immigrants-rights/supreme-court-rules-to-protect-birthright-citizenship-in-landmark-case"
+    },
+    {
+      "type": "data",
+      "title": "MACPAC, MACStats Exhibit 22: Medicaid benefit spending per full-year equivalent enrollee, FY 2023",
+      "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-22.-Medicaid-Benefit-Spending-Per-Full-Year-Equivalent-FYE-Enrollee-by-State-and-Eligibility-Group-FY-2023.pdf"
+    },
+    {
+      "type": "data",
+      "title": "USDA FNS, SNAP national level annual summary",
+      "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-annualsummary-5.pdf"
+    },
+    {
+      "type": "other",
+      "title": "Pew Research Center, U.S. Unauthorized Immigrant Population Reached a Record 14 Million in 2023",
+      "url": "https://www.pewresearch.org/race-and-ethnicity/2025/08/21/u-s-unauthorized-immigrant-population-reached-a-record-14-million-in-2023/"
+    },
+    {
+      "type": "other",
+      "title": "Dench, Pineda-Torres and Myers, The Effects of Post-Dobbs Abortion Bans on Fertility (slides)",
+      "url": "https://conference.nber.org/conf_papers/f197619/f197619.slides.pdf"
+    },
+    {
+      "type": "other",
+      "title": "Charlotte Lozier Institute, Abortion Reporting: Utah (2024)",
+      "url": "https://lozierinstitute.org/abortion-reporting-utah-2024/"
+    },
+    {
+      "type": "other",
+      "title": "Williams Institute, Anti-Trans Legislation in 2025 (January 2026)",
+      "url": "https://williamsinstitute.law.ucla.edu/wp-content/uploads/2025-Anti-Trans-Legislation-Jan-2026.pdf"
+    },
+    {
+      "type": "other",
+      "title": "World Happiness Report 2025, chapter 2",
+      "url": "https://files.worldhappiness.report/WHR25_Ch02.pdf"
     },
     {
       "type": "other",
@@ -112,10 +147,10 @@
     "sentence": "$1,000 funds lawsuits, public education and state affiliates' work for civil rights and liberties across the United States. Every **{1 / dalys_per_donor_dollar|$}** adds a year of healthy life.",
     "questions": {
       "years_of_impact": "How many years sooner does a won case or reform bring the change?",
-      "oth_relative_effect": "How much does a dollar of its other work do, against its democracy and prison work?",
       "bc_attribution_share_shared": "How much of the fight against the birthright citizenship order was the ACLU's?",
-      "bc_child_gain_share": "How much does a child lose each year without citizenship?",
-      "bc_cost_year_share": "How much of the birthright case's work fell in this year?"
+      "bc_cost_year_share": "How much of the birthright case's work fell in this year?",
+      "bc_medicaid_takeup": "How many of the babies would have been on Medicaid as citizens?",
+      "civ_freedom_gain": "How many people does a year of civil-liberties wins make secure in their freedom?"
     },
     "steps": [
       {
@@ -131,11 +166,11 @@
         "text": "years of healthy life from babies kept citizens"
       },
       {
-        "op": "+ {oth_dalys / outcome_total * result|y}",
-        "text": "from its other work: immigration, reproductive freedom, LGBTQ rights, speech, privacy"
+        "op": "+ {(imm2_dalys + rep_dalys + lgb_dalys + civ_dalys) / outcome_total * result|y}",
+        "text": "from Texas's deportation law, Utah's abortion ban and care bans held off, and other civil liberties"
       },
       {
-        "total": "(bc_dalys + oth_dalys) / outcome_total * result|y",
+        "total": "(bc_dalys + imm2_dalys + rep_dalys + lgb_dalys + civ_dalys) / outcome_total * result|y",
         "text": "years of healthy life from its rights work"
       },
       {
@@ -143,7 +178,7 @@
         "text": "from fewer people in prison"
       },
       {
-        "total": "(bc_dalys + oth_dalys + jus_dalys) / outcome_total * result|y",
+        "total": "(bc_dalys + imm2_dalys + rep_dalys + lgb_dalys + civ_dalys + jus_dalys) / outcome_total * result|y",
         "text": "years of healthy life from rights and prison work"
       },
       {
@@ -172,7 +207,7 @@
         "page": "p. 7, consolidated statement of activities, year ended March 31, 2025",
         "quote": "Total Operating Expenses 288,617,996 - 288,617,996"
       },
-      "explainer": "Everything the ACLU Foundation, the 501(c)(3) arm, spent in its fiscal year April 2024 to March 2025, the latest audited year. The American Civil Liberties Union, Inc., the 501(c)(4) arm that lobbies, keeps its own accounts and is left out: gifts to it aren't tax-deductible, and its $193 million of spending (the consolidated total less the Foundation's) is lobbying the Foundation can't do. The Foundation's figure already includes $35.6 million of shared staff costs the Union paid and allocated to it (p. 19). The state affiliates are separate organisations with their own accounts; the Foundation's grants and shared gifts to them (affiliate support) are counted here as the work they fund."
+      "explainer": "Everything the ACLU Foundation, the 501(c)(3) arm, spent in its fiscal year April 2024 to March 2025, the latest audited year. The American Civil Liberties Union, Inc., the 501(c)(4) arm that lobbies, keeps its own accounts and is left out: gifts to it aren't tax-deductible, and its $193 million of spending (the two organisations' consolidated $481.8 million, 2025 annual report p. 23, less the Foundation's) is lobbying the Foundation can't do. The Foundation's figure already includes $35.6 million of shared staff costs the Union paid and allocated to it (p. 19). The state affiliates are separate organisations with their own accounts; the Foundation's grants and shared gifts to them (affiliate support) are counted here as the work they fund."
     },
     {
       "id": "donated_legal_services",
@@ -260,7 +295,7 @@
         "high": 0.28
       },
       "kind": "judgment",
-      "explainer": "The accounts give no split by issue; the only one is the donor-restricted money spent in the year. Releases from donor restrictions in the year, by project (note 14): Voting Rights $9,736,187, Defending Democracy $396,821, Battleground States Initiative $479,464 and Get Out Vote $3,499,192 (democracy, $14.1 million, 18% of the $79.3 million released); Capital Punishment $1,650,000, National Prison $3,176,524 and Criminal Law Reform and Smart Justice $3,066,375 (criminal law, $7.9 million, 10%); Immigrants' Rights $10,793,717 (14%); Reproductive Freedom $8,688,147, LGBT $6,509,907, Racial Justice $5,022,815, National Security $1,548,057, Disability Rights $1,319,187 and Women's Rights $936,048; and $22.5 million (28%) not tied to one issue (Southern Collective $11,961,663, Advocacy Institute $1,957,610, other special projects $8,569,717). Democracy is 18% of all released money and 25% of the part tied to an issue; restricted gifts follow donors' interests, and the speech, privacy and technology work, funded from unrestricted money, appears nowhere in the list. Judged 20% (12% to 28%)."
+      "explainer": "The accounts give no split by issue of the Foundation's own spending; the nearest is the donor-restricted money spent in the year. Releases from donor restrictions in the year, by project (note 14): Voting Rights $9,736,187, Defending Democracy $396,821, Battleground States Initiative $479,464 and Get Out Vote $3,499,192 (democracy, $14.1 million, 18% of the $79.3 million released); Capital Punishment $1,650,000, National Prison $3,176,524 and Criminal Law Reform and Smart Justice $3,066,375 (criminal law, $7.9 million, 10%); Immigrants' Rights $10,793,717 (14%); Reproductive Freedom $8,688,147, LGBT $6,509,907, Racial Justice $5,022,815, National Security $1,548,057, Disability Rights $1,319,187 and Women's Rights $936,048; and $22.5 million (28%) not tied to one issue (Southern Collective $11,961,663, Advocacy Institute $1,957,610, other special projects $8,569,717). Democracy is 18% of all released money and 25% of the part tied to an issue; restricted gifts follow donors' interests, and the speech, privacy and technology work, funded from unrestricted money, appears nowhere in the list. A second split, the pro bono work by project (note on contributions of non-financial assets, p. 18): Voting Rights Project $11,555,667 (27% of $42.65 million), criminal law (Criminal Law Reform $4,779,891, National Prison $1,103,944, Capital Punishment $908,768: 16%), LGBT $7,272,380 (17%), Reproductive Freedom $4,925,244 and Abortion Criminal Defense $232,638 (12%), Immigration Rights $3,922,119 (9%), National Security $1,923,804, Freedom of Religion $1,797,458, Speech Privacy and Technology $1,313,931. Judged 20% (12% to 28%)."
     },
     {
       "id": "jus_share",
@@ -274,7 +309,7 @@
         "high": 0.18
       },
       "kind": "judgment",
-      "explainer": "From the same releases: capital punishment, the National Prison Project and criminal law reform with Smart Justice are 10% of the released money and 14% of the part tied to an issue; affiliates' police and jail work adds to it. Judged 12% (7% to 18%)."
+      "explainer": "From the same releases: capital punishment, the National Prison Project and criminal law reform with Smart Justice are 10% of the released money and 14% of the part tied to an issue; the pro bono split gives 16%; affiliates' police and jail work adds to it. Judged 12% (7% to 18%)."
     },
     {
       "id": "imm_share",
@@ -288,7 +323,35 @@
         "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "From the same releases: 14% of the released money and 19% of the part tied to an issue. From January 2025 the share rose: the 2025 annual report (p. 10) says 40% of the legal actions against the administration addressed immigrants' rights, but that is mostly the following year. Judged 16% (10% to 25%)."
+      "explainer": "From the same releases: 14% of the released money and 19% of the part tied to an issue (the pro bono split, 9%). From January 2025 the share rose: the 2025 annual report (p. 10) says 40% of the legal actions against the administration addressed immigrants' rights, but that is mostly the following year. Judged 16% (10% to 25%). Context (shown for reference, a cross-check): the immigration branches are valued by their wins and the ACLU's share of each, not by their cost."
+    },
+    {
+      "id": "rep_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the spending on reproductive freedom",
+      "format": "percent",
+      "value": {
+        "low": 0.07,
+        "best": 0.11,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "explainer": "From the same releases: Reproductive Freedom is 11% of the released money and 15% of the part tied to an issue; the pro bono split gives 12%. Judged 11% (7% to 15%). Context (shown for reference, a cross-check): the branch is valued by its win and the ACLU's share of it, not by its cost."
+    },
+    {
+      "id": "lgb_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the spending on LGBTQ rights",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.08,
+        "high": 0.12
+      },
+      "kind": "judgment",
+      "explainer": "From the same releases: LGBT is 8% of the released money and 11% of the part tied to an issue; the pro bono split gives 17% (the L.W. v. Skrmetti year). Judged 8% (5% to 12%). Context (shown for reference, a cross-check): the branch is valued by its wins and the ACLU's share of them, not by its cost."
     },
     {
       "id": "bc_imm_share",
@@ -302,7 +365,7 @@
         "high": 0.12
       },
       "kind": "judgment",
-      "explainer": "The case ran only from 20 January 2025 in this year, beside dozens of immigration cases (state deportation laws, detention, the family separation settlement, asylum rules): judged 5% (2% to 12%) of the immigration spending. It is carved out of the other work so that the case is not also counted at the other work's rate."
+      "explainer": "The case ran only from 20 January 2025 in this year, beside dozens of immigration cases (state deportation laws, detention, the family separation settlement, asylum rules): judged 5% (2% to 12%) of the immigration spending. Context (shown for reference, a cross-check): the case is credited by its share of the coalition's work, not by this cost."
     },
     {
       "id": "dem_direct_share",
@@ -346,15 +409,36 @@
       "label": "Cost of the birthright citizenship case in the year",
       "format": "usd",
       "formula": "cost_total * imm_share * bc_imm_share",
-      "explainer": "Used only to carve the case out of the other work; the case's credit is its share of the coalition's work below, not this cost over a field's."
+      "explainer": "For reading: the case's credit is its share of the coalition's work, not this cost over a field's."
     },
     {
-      "id": "oth_cost",
+      "id": "imm2_cost",
       "section": "cost",
-      "label": "Cost of all other work (other immigrants' rights work, reproductive freedom, LGBTQ rights, speech, privacy, racial justice and more)",
+      "label": "Cost of the other immigrants' rights work",
       "format": "usd",
-      "formula": "cost_total * (1 - vot_share - jus_share - imm_share * bc_imm_share)",
-      "explainer": "Everything not in a branch valued one by one: the rest of the immigration work, reproductive freedom, LGBTQ rights, free speech, privacy and technology, racial justice, national security, disability and women's rights, religious liberty."
+      "formula": "cost_total * imm_share * (1 - bc_imm_share)"
+    },
+    {
+      "id": "rep_cost",
+      "section": "cost",
+      "label": "Cost of the reproductive freedom work",
+      "format": "usd",
+      "formula": "cost_total * rep_share"
+    },
+    {
+      "id": "lgb_cost",
+      "section": "cost",
+      "label": "Cost of the LGBTQ rights work",
+      "format": "usd",
+      "formula": "cost_total * lgb_share"
+    },
+    {
+      "id": "civ_cost",
+      "section": "cost",
+      "label": "Cost of the other civil liberties and civil rights work (speech, privacy, racial justice, religion, disability, women's rights, national security)",
+      "format": "usd",
+      "formula": "cost_total * (1 - vot_share - jus_share - imm_share - rep_share - lgb_share)",
+      "explainer": "Everything else: free speech, privacy and technology, racial justice, national security, disability and women's rights, religious liberty."
     },
     {
       "id": "us_population",
@@ -401,15 +485,66 @@
         "page": "list under 'This includes'",
         "quote": "About 245,000 babies born to mothers who were unauthorized immigrants and fathers who were not citizens or lawful permanent residents"
       },
-      "explainer": "Pew's count for 2023 births: about 260,000 babies would not have qualified, 245,000 of them to unauthorized mothers (the 15,000 to mothers with temporary status mostly leave the US, Pew notes, so they are left out). The Migration Policy Institute's projection is about 255,000 a year. Low 180,000: arrivals and the unauthorized population fell from 2025, so births may be lower in the years the order would have run."
+      "explainer": "Pew's count for 2023 births: about 260,000 babies would not have qualified, 245,000 of them to unauthorized mothers (the 15,000 to mothers with temporary status mostly leave the US, Pew notes, so they are left out). The Migration Policy Institute's projection is about 255,000 a year. Low 180,000: arrivals and the unauthorized population fell from 2025, so births may be lower in the years the order would have run (Pew counts 215,000 births to unauthorized mothers in 2019)."
+    },
+    {
+      "id": "imm2_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Unauthorized immigrants in Texas, under the state's deportation law (SB 4) had it been enforced",
+      "format": "integer",
+      "value": 2100000,
+      "kind": "observed",
+      "source": {
+        "title": "Pew Research Center, U.S. Unauthorized Immigrant Population Reached a Record 14 Million in 2023 (21 August 2025)",
+        "url": "https://www.pewresearch.org/race-and-ethnicity/2025/08/21/u-s-unauthorized-immigrant-population-reached-a-record-14-million-in-2023/",
+        "retrieved": "2026-11-28",
+        "page": "'What states do unauthorized immigrants live in?'",
+        "quote": "Texas (2.1 million)"
+      },
+      "explainer": "Texas's SB 4 (2023) made illegal entry a state crime and let state judges order people to leave for Mexico; it has been blocked since early 2024 in the ACLU's Las Americas Immigrant Advocacy Center v. McCraw (with the Texas Civil Rights Project) and the Justice Department's parallel suit, which the Justice Department dropped in March 2025. Similar laws in Iowa and Oklahoma, blocked in June 2024 in suits the ACLU brought or joined, are a side effect below. Everyone in Texas without status is counted; the share who would have been removed is the next row."
+    },
+    {
+      "id": "rep_abortions",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Abortions a year in Utah, where the ACLU's case keeps the state's near-total ban blocked",
+      "format": "integer",
+      "value": 4286,
+      "kind": "observed",
+      "source": {
+        "title": "Charlotte Lozier Institute, Abortion Reporting: Utah (2024 data), from the Utah Department of Health and Human Services' abortion dashboard",
+        "url": "https://lozierinstitute.org/abortion-reporting-utah-2024/",
+        "retrieved": "2026-11-28",
+        "page": "'Statistics and Changes in Utah Abortions, 2023-2024'",
+        "quote": "Utah reported 4,286 abortions in 2024, up 5% from the previous year when 4,080 abortions occurred in Utah."
+      },
+      "explainer": "Utah's 2020 trigger ban (SB 174) has been blocked since July 2022 in Planned Parenthood Association of Utah v. State, the ACLU of Utah co-counsel; the Utah Supreme Court upheld the injunction in August 2024, in this fiscal year. The state's count for calendar 2024 (state data via the source named, an anti-abortion research group; the state's own published report for 2021 gives 3,127). Ohio, where the ACLU's case struck down the six-week ban in October 2024, is a side effect: the 2023 constitutional amendment would have ended that ban anyway."
+    },
+    {
+      "id": "lgb_youth",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Transgender youth (13-17) in Arkansas and Montana, where the ACLU's cases kept the care bans blocked in the year",
+      "format": "integer",
+      "value": 9700,
+      "kind": "observed",
+      "source": {
+        "title": "Williams Institute, Anti-Trans Legislation in 2025 (January 2026), Table 1",
+        "url": "https://williamsinstitute.law.ucla.edu/wp-content/uploads/2025-Anti-Trans-Legislation-Jan-2026.pdf",
+        "retrieved": "2026-11-28",
+        "page": "Table 1, States that have enacted a ban or restriction on gender-affirming care for minors",
+        "quote": "Arkansas 7,200"
+      },
+      "explainer": "Arkansas 7,200 and Montana 2,500 ('2,500 transgender youth live in Montana, where the state's gender-affirming care ban cannot currently be enforced due to a court order'). Arkansas's ban was blocked from 2021 in the ACLU's Brandt v. Griffin until the Eighth Circuit reversed in August 2025, after this year; Montana's in Cross v. State (ACLU of Montana, Lambda Legal), upheld by the state supreme court in December 2024. Ohio's ban was struck down only on 18 March 2025, two weeks before the year's end."
     },
     {
       "id": "people_affected_per_year",
       "section": "reach",
-      "label": "People the year's work affects (all US residents, people kept out of prison, babies kept citizens)",
+      "label": "People the year's work affects (all US residents, people kept out of prison, babies kept citizens, youth, patients)",
       "format": "integer",
       "formula": "us_population + jus_people + bc_births_per_year",
-      "explainer": "Everyone in the US for the democracy branches, plus the criminal law branch's people a year out of prison and the birthright case's babies a year; the reform branch's people are the redistricting movement's, scaled."
+      "explainer": "Everyone in the US for the democracy and civil-liberties branches, plus the criminal law branch's people a year out of prison and the birthright case's babies a year (the Texas, Utah and care-ban branches' people live in the US already)."
     },
     {
       "id": "released_people",
@@ -750,35 +885,131 @@
       "unit": "UoV"
     },
     {
-      "id": "bc_ln_gain_adult",
+      "id": "bc_medicaid_per_child",
+      "domain": "positive",
       "section": "effect",
-      "label": "Gain in ln(consumption) a year from legal status (the shared figure, for an adult)",
-      "format": "small",
-      "formula": "@united_states.legal_status_ln_consumption_gain",
-      "explainer": "The shared figure for an immigrant who would otherwise stay in the US undocumented (facts/united_states.json, Kossoudji and Cobb-Clark 2002): wages, work authorisation and access to benefits.",
-      "unit": "ln / year"
+      "label": "Medicaid spending per child enrollee a year (federal and state, FY2023)",
+      "format": "usd",
+      "value": 4040,
+      "kind": "observed",
+      "source": {
+        "title": "MACPAC, MACStats: Medicaid and CHIP Data Book, Exhibit 22, Medicaid benefit spending per full-year equivalent enrollee by state and eligibility group, FY 2023",
+        "url": "https://www.macpac.gov/wp-content/uploads/2026/01/EXHIBIT-22.-Medicaid-Benefit-Spending-Per-Full-Year-Equivalent-FYE-Enrollee-by-State-and-Eligibility-Group-FY-2023.pdf",
+        "retrieved": "2026-11-28",
+        "page": "Total row, Child columns (all enrollees, full-benefit enrollees)",
+        "quote": "Total $9,255 $9,859 $4,040 $4,057"
+      },
+      "explainer": "What Medicaid spends a year on a child enrollee (the first of the two child columns, all enrollees), the coverage a child born a citizen to unauthorized parents can get in its own name and would lose without citizenship."
     },
     {
-      "id": "bc_child_gain_share",
+      "id": "bc_medicaid_value_per_dollar",
       "domain": "share",
       "section": "effect",
-      "label": "Share of that gain a child born without citizenship loses each year",
-      "format": "percent",
+      "label": "What a dollar of Medicaid is worth to the family that gets it",
+      "format": "multiple",
       "value": {
         "low": 0.2,
-        "best": 0.5,
-        "high": 1
+        "best": 0.3,
+        "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "A baby or young child loses no wages: what a child without citizenship loses while young is its family's access to Medicaid, CHIP and food aid in its name, a Social Security number and passport, and safety from removal with its parents (the ACLU's filing: 'denial of critical early-life nutrition and health care'). Judged half the adult gain (20% to 100%); the removal risk itself is a side effect below."
+      "explainer": "Finkelstein, Hendren and Luttmer (2019, Journal of Political Economy), from the Oregon Health Insurance Experiment, put low-income recipients' willingness to pay for Medicaid at about $0.2 to $0.4 per dollar spent, because the uninsured get much care unpaid: judged 0.3 (0.2 to 0.5, children's care being more preventive)."
+    },
+    {
+      "id": "bc_medicaid_takeup",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of these children who would be enrolled in Medicaid or CHIP as citizens",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "US-born children of unauthorized parents are mostly in low-income households and eligible; enrollment among eligible citizen children with immigrant parents runs below that of other children (fear of immigration consequences): judged 60% (40% to 80%)."
+    },
+    {
+      "id": "bc_snap_per_person_month",
+      "domain": "positive",
+      "section": "effect",
+      "label": "SNAP benefit per person a month (FY2024)",
+      "format": "usd",
+      "value": 186.78,
+      "kind": "observed",
+      "source": {
+        "title": "USDA Food and Nutrition Service, SNAP Data Tables: national level annual summary (participation and costs, 1969-2025)",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/snap-annualsummary-5.pdf",
+        "retrieved": "2026-11-28",
+        "page": "fiscal year 2024 row (persons in thousands, average benefit per person, total benefits)",
+        "quote": "2024 41,452 186.78 92,910.02 6,608.43 99,518.45"
+      },
+      "explainer": "The average monthly benefit per participant: a citizen child in a mixed-status household is counted in the household's allotment; without citizenship the child's share is lost."
+    },
+    {
+      "id": "bc_snap_takeup",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of these children whose households would get SNAP for them",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Most of these households are poor enough to be eligible, but participation among eligible mixed-status households is low: judged 50% (30% to 70%)."
+    },
+    {
+      "id": "bc_benefit_cost",
+      "section": "effect",
+      "label": "Public money a year spent on these benefits per child (Medicaid and SNAP)",
+      "format": "usd",
+      "formula": "bc_medicaid_per_child * bc_medicaid_takeup + bc_snap_per_person_month * 12 * bc_snap_takeup",
+      "explainer": "What the child's citizenship costs the public a year in these two programmes (about {{row:bc_benefit_cost}}); the order would have saved it, and its payers' loss is netted below (docs/normalization.md 2.23)."
+    },
+    {
+      "id": "bc_benefit_value",
+      "section": "effect",
+      "label": "What these benefits are worth to the family a year, per child",
+      "format": "usd",
+      "formula": "bc_medicaid_per_child * bc_medicaid_value_per_dollar * bc_medicaid_takeup + bc_snap_per_person_month * 12 * bc_snap_takeup",
+      "explainer": "SNAP at face value (it is spent on food the household buys anyway), Medicaid at the recipients' valuation."
+    },
+    {
+      "id": "bc_household_consumption",
+      "section": "effect",
+      "label": "Consumption per person in these households (US$ a year)",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024 * @irap.destination_consumption_share",
+      "explainer": "US household-survey spending per person (Consumer Expenditure Survey 2024) times the share poor immigrant newcomers consume (@irap.destination_consumption_share, the lowest fifth's): about {{row:bc_household_consumption}}."
     },
     {
       "id": "bc_ln_gain",
       "section": "effect",
       "label": "Gain in ln(consumption) per child-year of citizenship kept",
       "format": "small",
-      "formula": "bc_ln_gain_adult * bc_child_gain_share",
+      "formula": "ln(1 + bc_benefit_value / bc_household_consumption)",
+      "explainer": "The benefits over the family's consumption per person, on the log scale (to first order the same whether the gain is the child's or spread over the household). Long-run gains of early-life food aid and health cover (Hoynes, Schanzenbach and Almond 2016) are a side effect below.",
       "unit": "ln / year"
+    },
+    {
+      "id": "bc_public_payer_uov_per_dollar",
+      "section": "effect",
+      "label": "Value lost by taxpayers per dollar of these benefits",
+      "format": "small",
+      "formula": "@public_funds.mcpf * $uov_per_ln_consumption / (@public_funds.us_federal_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "The shared cost of public funds on the log scale of the payers' consumption (docs/normalization.md 2.23), at the federal taxpayers' figure (SNAP is federal, Medicaid about two thirds federal).",
+      "unit": "UoV / $"
+    },
+    {
+      "id": "bc_net_uov_per_child_year",
+      "section": "effect",
+      "label": "Net value per child-year of citizenship kept, in units of value",
+      "format": "small",
+      "formula": "bc_ln_gain * $uov_per_ln_consumption - bc_benefit_cost * bc_public_payer_uov_per_dollar",
+      "explainer": "The family's gain less the taxpayers' cost.",
+      "unit": "UoV"
     },
     {
       "id": "bc_child_years",
@@ -807,7 +1038,7 @@
     {
       "id": "bc_wait_discount",
       "section": "effect",
-      "label": "Discount for the wait",
+      "label": "Discount for the wait (birthright case)",
       "format": "percent",
       "formula": "(1 + $discount_rate) ^ (0 - bc_years_until_effect)"
     },
@@ -818,68 +1049,397 @@
       "label": "Share of the case's work done in this fiscal year",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.2,
-        "high": 0.35
+        "low": 0.08,
+        "best": 0.15,
+        "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "The case ran from 20 January 2025 (the suit, NHICS v. Trump, filed within two hours of the order, and the preliminary injunction weeks later) to the Supreme Court's ruling of 30 June 2026 in Trump v. Barbara, the class action the same team filed after Trump v. CASA (June 2025), argued on 1 April 2026 by the ACLU's legal director. Ten of its eighteen months fall after this year, but the complaint and the first injunction were front-loaded: judged 20% (10% to 35%) of the work."
+      "explainer": "The case ran from 20 January 2025 (the suit, NHICS v. Trump, filed within two hours of the order, and the preliminary injunction weeks later) to the Supreme Court's ruling of 30 June 2026 in Trump v. Barbara, the class action the same team filed after Trump v. CASA (June 2025), argued on 1 April 2026 by the ACLU's legal director. About 2.4 of the case's 17 months fall in this year (14%); the complaint and first injunction were front-loaded, but the class action, certiorari and merits stage came later: judged 15% (8% to 30%)."
     },
     {
       "id": "bc_p_success",
       "section": "effect",
-      "label": "Probability the win happens because of this work",
+      "label": "Probability the win happens because of this work (birthright case)",
       "format": "percent",
       "formula": "1",
-      "explainer": "1: the win is in (the Supreme Court struck the order down on 30 June 2026); the ACLU's share of the coalition and of the case's years is below and above."
+      "explainer": "1: the win is in (the Supreme Court struck the order down on 30 June 2026); the ACLU's share of the coalition and of the case's months are separate rows."
+    },
+    {
+      "id": "bc_discounted_years",
+      "section": "effect",
+      "label": "Birthright case's discounted child-years per cohort",
+      "format": "number",
+      "formula": "bc_child_years * bc_wait_discount",
+      "unit": "years"
     },
     {
       "id": "bc_uov",
       "section": "effect",
       "label": "Citizenship kept for babies born under the order, in units of value (before adjustments)",
       "format": "number",
-      "formula": "bc_births_per_year * bc_ln_gain * $uov_per_ln_consumption * bc_child_years * bc_wait_discount * bc_cost_year_share * bc_p_success",
+      "formula": "bc_births_per_year * bc_net_uov_per_child_year * bc_discounted_years * bc_cost_year_share * bc_p_success",
       "unit": "UoV"
     },
     {
-      "id": "oth_relative_effect",
-      "domain": "positive",
+      "id": "imm2_removal_rate",
+      "domain": "share",
       "section": "effect",
-      "label": "A dollar of the other work against a dollar of the modelled democracy and criminal law work",
-      "format": "multiple",
+      "label": "Share of them a year the state would have removed under SB 4",
+      "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.5,
-        "high": 1.5
+        "low": 0.0005,
+        "best": 0.003,
+        "high": 0.015
       },
       "kind": "judgment",
-      "explainer": "The other work has no field figure to value it by. It is valued at the modelled democracy and criminal law branches' own rate per dollar (before the missing-data step), times this judgment, as the site values other democracy reforms against the redistricting movement (@democracy.other_reform_relative_effect, a quarter). The year's record is mixed: wins such as the Alien Enemies Act order of 15 March 2025, injunctions against state deportation laws in Texas, Iowa and Oklahoma, care bans blocked in several states and abortion bans held off in Ohio and Utah, against Supreme Court losses in L.W. v. Skrmetti and Free Speech Coalition v. Paxton (annual reports 2024 and 2025). Judged half (10% to 150%).",
-      "shape": "lognormal"
+      "explainer": "Texas's own fiscal notes could not size the law ('a lack of data to estimate the prevalence of conduct'); the state's border operation arrested tens of thousands of migrants a year on state charges before SB 4. Judged 0.3% a year (0.05% to 1.5%), mostly recent entrants near the border."
     },
     {
-      "id": "oth_uov_rate",
+      "id": "imm2_origin_consumption",
       "section": "effect",
-      "label": "Units of value per dollar of the modelled branches, before the missing-data step",
-      "format": "small",
-      "formula": "(dem_uov_adj / dem_missing_data_adj + ref_uov_adj / ref_missing_data_adj + jus_uov_adj / jus_missing_data_adj) / (dem_slide_cost + ref_cost + jus_cost)",
-      "explainer": "With every adjustment of those branches (their shares of their fields, the mobiliser's share, side effects) except the missing-data step, which the other work takes itself.",
-      "unit": "UoV / $"
+      "label": "Consumption per person after removal to Mexico (US$ a year, 2024 prices)",
+      "format": "usd",
+      "formula": "@survey_consumption.mex_survey_mean_2021ppp_day * imm2_returnee_vs_mean * 365 * @cpi.usa_2024 / @cpi.usa_2021",
+      "explainer": "Mexico's survey mean (@survey_consumption, 2021 PPP dollars a day) times returnees' share of it, over the year, in 2024 US prices so it compares with the US figure: about {{row:imm2_origin_consumption}}."
     },
     {
-      "id": "oth_wellby_rate",
+      "id": "imm2_returnee_vs_mean",
+      "domain": "share",
       "section": "effect",
-      "label": "WELLBYs per dollar of the modelled branches, before the missing-data step",
+      "label": "Consumption of people removed to Mexico, as a share of Mexico's survey mean",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Those removed under the law would be mostly recent, poor migrants, many not Mexican, put across the border with nothing: judged 60% of the mean (35% to 100%), the same share charityevals uses for returned Central American families (@kind.client_consumption_vs_mean)."
+    },
+    {
+      "id": "imm2_destination_consumption",
+      "section": "effect",
+      "label": "Consumption per person of unauthorized newcomers in the US (US$ a year)",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024 * @irap.destination_consumption_share"
+    },
+    {
+      "id": "imm2_ln_gain",
+      "section": "effect",
+      "label": "Gain in ln(consumption) a year from staying in the US rather than being removed",
       "format": "small",
-      "formula": "(jus_wellbys * jus_total_adj * (1 + jus_unmodelled_benefits_adj) / jus_missing_data_adj) / (dem_slide_cost + ref_cost + jus_cost)",
-      "unit": "WELLBYs / $"
+      "formula": "ln(imm2_destination_consumption / imm2_origin_consumption)",
+      "explainer": "About {{row:imm2_ln_gain}}.",
+      "unit": "ln / year"
+    },
+    {
+      "id": "imm2_years_stayed",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years a person not removed by the state stays in the US before federal removal or leaving",
+      "format": "number",
+      "value": {
+        "low": 1.5,
+        "best": 4,
+        "high": 10
+      },
+      "kind": "judgment",
+      "explainer": "Federal enforcement rose sharply from January 2025, and many would leave or be removed by the federal government anyway: judged 4 years (1.5 to 10).",
+      "unit": "years"
+    },
+    {
+      "id": "imm2_discounted_years",
+      "section": "effect",
+      "label": "Discounted years in the US per removal averted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, imm2_years_stayed)",
+      "explainer": "A person's own years, discounted at the shared rate; the year's injunction counts the year's removals averted (a flow, Convention 3).",
+      "unit": "years"
+    },
+    {
+      "id": "imm2_p_success",
+      "section": "effect",
+      "label": "Probability the win happens because of this work (state laws)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the laws were blocked throughout the year; the share of the credit is below."
+    },
+    {
+      "id": "imm2_uov",
+      "section": "effect",
+      "label": "State removals averted, in units of value (before adjustments)",
+      "format": "number",
+      "formula": "imm2_people * imm2_removal_rate * imm2_ln_gain * $uov_per_ln_consumption * imm2_discounted_years * imm2_p_success",
+      "unit": "UoV"
+    },
+    {
+      "id": "rep_prevented_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of people seeking abortions a ban would prevent from getting one",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.23,
+        "high": 0.35
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Dench, Pineda-Torres and Myers, The Effects of Post-Dobbs Abortion Bans on Fertility (NBER conference slides; Journal of Public Economics 2024)",
+        "url": "https://conference.nber.org/conf_papers/f197619/f197619.slides.pdf",
+        "retrieved": "2026-11-28",
+        "page": "summary slide",
+        "quote": "∼ 23% of people seeking abortions may have been prevented from obtaining care"
+      },
+      "explainer": "Births rose 2.3% in states enforcing bans in the first half of 2023, about a fifth to a quarter of those seeking abortions; the rest travelled or got pills by mail. Utah borders states with access (Colorado, Nevada), so the low end is 10%."
+    },
+    {
+      "id": "rep_births",
+      "section": "effect",
+      "label": "Unwanted births a year the ban would have caused",
+      "format": "number",
+      "formula": "rep_abortions * rep_prevented_share",
+      "unit": "births"
+    },
+    {
+      "id": "rep_birth_ln_loss",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Loss in ln(consumption) a year for a woman denied an abortion",
+      "format": "small",
+      "value": {
+        "low": 0.01,
+        "best": 0.05,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "explainer": "The Turnaway Study found women denied an abortion had more debt, more evictions and bankruptcies (Miller, Wherry and Foster 2023, American Economic Journal: Economic Policy) and more household poverty for years (Foster et al. 2018); a child's costs in a low-income household are a fifth or more of its spending. Judged 0.05 a year (0.01 to 0.15), her own; her later life satisfaction converged with women who had abortions, so no separate wellbeing loss.",
+      "unit": "ln / year"
+    },
+    {
+      "id": "rep_birth_loss_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years the financial loss lasts",
+      "format": "number",
+      "value": {
+        "low": 3,
+        "best": 5,
+        "high": 10
+      },
+      "kind": "judgment",
+      "explainer": "The Turnaway Study followed women five years and found the financial gap lasting through it: judged 5 years (3 to 10).",
+      "unit": "years"
+    },
+    {
+      "id": "rep_travel_cost",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Cost of travelling out of state for an abortion (US$ per abortion)",
+      "format": "usd",
+      "value": {
+        "low": 300,
+        "best": 800,
+        "high": 2000
+      },
+      "kind": "judgment",
+      "explainer": "Travel, lodging, time off work and childcare for a trip to Colorado or Nevada, and later, costlier procedures from the delay: judged $800 ($300 to $2,000)."
+    },
+    {
+      "id": "rep_consumption",
+      "section": "effect",
+      "label": "Consumption per person of abortion patients' households (US$ a year)",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024 * @united_states.ce_lowest_quintile_vs_all_2024",
+      "explainer": "Most abortion patients have low incomes: the lowest-income fifth's spending against the average (@united_states.ce_lowest_quintile_vs_all_2024) times US spending per person."
+    },
+    {
+      "id": "rep_discounted_years",
+      "section": "effect",
+      "label": "Discounted years of the financial loss",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, rep_birth_loss_years)",
+      "unit": "years"
+    },
+    {
+      "id": "rep_p_success",
+      "section": "effect",
+      "label": "Probability the win happens because of this work (Utah)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the ban stayed blocked throughout the year; the share of the credit is below."
+    },
+    {
+      "id": "rep_uov",
+      "section": "effect",
+      "label": "Unwanted births and travel averted in Utah, in units of value (before adjustments)",
+      "format": "number",
+      "formula": "(rep_births * rep_birth_ln_loss * rep_discounted_years + rep_abortions * (1 - rep_prevented_share) * rep_travel_cost / rep_consumption) * $uov_per_ln_consumption * rep_p_success",
+      "explainer": "The year's injunction counts the year's abortions (a flow, Convention 3): the births it averts (each mother's loss over its years) plus the travel it spares the rest (a one-off cost over a year's consumption).",
+      "unit": "UoV"
+    },
+    {
+      "id": "rep_lives_not_started",
+      "section": "effect",
+      "label": "Healthy years of the lives the births would have started (never started, before adjustments)",
+      "format": "number",
+      "formula": "0 - rep_births * $lives_added * $newborn_healthy_years_high_income * (1 + $descendants_high_income)",
+      "explainer": "Births averted are lives that never start (docs/normalization.md 2.25): their healthy years and their descendants' (with the shared switch for the lives a result adds, $lives_added), counted at 'Lives that never start count … %' ($never_started_weight, 0% by default), a loss against the mothers' gains.",
+      "unit": "DALYs",
+      "never_started": true
+    },
+    {
+      "id": "lgb_care_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of them who would get puberty blockers or hormones while the ban is blocked",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Studies of insurance claims find only a small minority of adolescents who identify as transgender get puberty blockers or hormones: judged 10% (3% to 25%)."
+    },
+    {
+      "id": "lgb_effect_sd",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Fall in depression per youth treated (standard deviations)",
+      "format": "number",
+      "value": {
+        "low": 0.05,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Tordoff et al. (2022, JAMA Network Open) found 60% lower odds of moderate or severe depression after a year of care; systematic reviews (NICE 2020, the Cass Review 2024) rate the evidence low-certainty. Judged 0.3 SD (0.05 to 0.6).",
+      "unit": "SD"
+    },
+    {
+      "id": "lgb_wellbys_per_youth",
+      "section": "effect",
+      "label": "WELLBYs a year per youth treated",
+      "format": "number",
+      "formula": "lgb_effect_sd * @wellby_factors.wellbys_per_sd_year",
+      "unit": "WELLBYs"
+    },
+    {
+      "id": "lgb_p_success",
+      "section": "effect",
+      "label": "Probability the win happens because of this work (care bans)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the bans stayed blocked throughout the year; the share of the credit is below."
+    },
+    {
+      "id": "lgb_wellbys",
+      "section": "effect",
+      "label": "Care kept for transgender youth, in WELLBYs (before adjustments)",
+      "format": "number",
+      "formula": "lgb_youth * lgb_care_share * lgb_wellbys_per_youth * lgb_p_success",
+      "explainer": "The year of care the injunctions kept (a flow, Convention 3).",
+      "unit": "WELLBYs"
+    },
+    {
+      "id": "civ_freedom_coef",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Life satisfaction per unit of the share of people satisfied with their freedom (points, 0-10)",
+      "format": "number",
+      "value": {
+        "low": 0.94,
+        "best": 1.518,
+        "high": 2.1
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "World Happiness Report 2025, chapter 2, Table 2.1: Regressions to explain average happiness across countries",
+        "url": "https://files.worldhappiness.report/WHR25_Ch02.pdf",
+        "retrieved": "2026-11-28",
+        "page": "Table 2.1, first column (Cantril ladder)",
+        "quote": "Freedom to make life choices 1.518 0.381 -0.089 0.694 (0.295)***"
+      },
+      "explainer": "Across 155 countries a move from no one to everyone satisfied with their freedom to choose what they do with their life goes with 1.5 more points of life satisfaction, other things equal; the range is the estimate ± 1.96 standard errors (0.295). Cross-country, not causal: in the evidence adjustment.",
+      "unit": "points"
+    },
+    {
+      "id": "civ_freedom_gain",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of people in the US a year's civil-liberties wins make newly secure in their freedom",
+      "format": "small",
+      "value": {
+        "low": 1e-05,
+        "best": 0.0001,
+        "high": 0.001
+      },
+      "kind": "judgment",
+      "explainer": "The year's wins (the Detroit facial-recognition settlement, Arkansas's library censorship law struck down, the Florida students' group kept on campus, NRA v. Vullo, prisoners' and disabled voters' rights; annual report 2024) each change rights for a group, from a city's residents to a state's students: judged one person in 10,000 in the country (one in 100,000 to one in 1,000), for the whole field's year of wins."
+    },
+    {
+      "id": "civ_ls_gain",
+      "section": "effect",
+      "label": "Wellbeing gained per person in the US a year (points, 0-10)",
+      "format": "small",
+      "formula": "civ_freedom_coef * civ_freedom_gain",
+      "unit": "points"
+    },
+    {
+      "id": "civ_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from the year's work until the wins take effect",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0.5,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "Rulings and settlements take effect within months: 0.5 years (0 to 2).",
+      "unit": "years"
+    },
+    {
+      "id": "civ_wait_discount",
+      "section": "effect",
+      "label": "Discount for the wait (civil liberties)",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ (0 - civ_years_until_effect)"
+    },
+    {
+      "id": "civ_discounted_years",
+      "section": "effect",
+      "label": "Discounted years of the civil-liberties wins",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * civ_wait_discount",
+      "explainer": "A won ruling counts $win_years_counted years, discounted.",
+      "unit": "years"
+    },
+    {
+      "id": "civ_p_success",
+      "section": "effect",
+      "label": "Probability the win happens because of this work (civil liberties)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the gain is the field's year of wins already in; the ACLU's share is below."
+    },
+    {
+      "id": "civ_wellbys",
+      "section": "effect",
+      "label": "Civil liberties secured, in WELLBYs (before adjustments)",
+      "format": "number",
+      "formula": "us_population * civ_ls_gain * civ_discounted_years * civ_p_success",
+      "unit": "WELLBYs"
     },
     {
       "id": "ls_gain_per_person_year",
       "section": "effect",
       "label": "Wellbeing gained per person affected per year (points, 0-10), for reading only",
       "format": "number",
-      "formula": "jus_people * jus_ls_gain / people_affected_per_year",
-      "explainer": "The criminal law branch's gain spread over everyone counted; each branch uses its own.",
+      "formula": "(jus_people * jus_ls_gain + us_population * civ_ls_gain) / people_affected_per_year",
+      "explainer": "The criminal law and civil-liberties branches' gains spread over everyone counted; each branch uses its own.",
       "unit": "points"
     },
     {
@@ -910,11 +1470,68 @@
       "unit": "years"
     },
     {
+      "id": "imm2_years_until_effect",
+      "section": "effect",
+      "label": "Years until the state-law branch takes effect",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: the year's injunctions held in the year.",
+      "unit": "years"
+    },
+    {
+      "id": "imm2_wait_discount",
+      "section": "effect",
+      "label": "Discount for the wait (state laws)",
+      "format": "percent",
+      "formula": "1"
+    },
+    {
+      "id": "rep_years_until_effect",
+      "section": "effect",
+      "label": "Years until the Utah branch takes effect",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: the injunction held in the year.",
+      "unit": "years"
+    },
+    {
+      "id": "rep_wait_discount",
+      "section": "effect",
+      "label": "Discount for the wait (Utah)",
+      "format": "percent",
+      "formula": "1"
+    },
+    {
+      "id": "lgb_years_until_effect",
+      "section": "effect",
+      "label": "Years until the care-ban branch takes effect",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: the injunctions held in the year.",
+      "unit": "years"
+    },
+    {
+      "id": "lgb_wait_discount",
+      "section": "effect",
+      "label": "Discount for the wait (care bans)",
+      "format": "percent",
+      "formula": "1"
+    },
+    {
+      "id": "lgb_discounted_years",
+      "section": "effect",
+      "label": "Years counted (care bans)",
+      "format": "number",
+      "formula": "1",
+      "explainer": "The year the bans stayed blocked.",
+      "unit": "years"
+    },
+    {
       "id": "years_until_effect",
       "section": "effect",
       "label": "Years until the wins take effect (outcome-weighted average, for reading only)",
       "format": "number",
-      "formula": "(dem_raw * dem_years_until_effect + ref_raw * ref_years_until_effect + jus_raw * jus_years_until_effect + bc_raw * bc_years_until_effect) / raw_total",
+      "formula": "(dem_raw * dem_years_until_effect + ref_raw * ref_years_until_effect + jus_raw * jus_years_until_effect + bc_raw * bc_years_until_effect + imm2_raw * imm2_years_until_effect + rep_raw * rep_years_until_effect + lgb_raw * lgb_years_until_effect + civ_raw * civ_years_until_effect) / raw_total",
       "unit": "years"
     },
     {
@@ -922,7 +1539,7 @@
       "section": "effect",
       "label": "Discount for the wait (outcome-weighted average, for reading only)",
       "format": "percent",
-      "formula": "(dem_raw * dem_wait_discount + ref_raw * ref_wait_discount + jus_raw * jus_wait_discount + bc_raw * bc_wait_discount) / raw_total"
+      "formula": "(dem_raw * dem_wait_discount + ref_raw * ref_wait_discount + jus_raw * jus_wait_discount + bc_raw * bc_wait_discount + imm2_raw * imm2_wait_discount + rep_raw * rep_wait_discount + lgb_raw * lgb_wait_discount + civ_raw * civ_wait_discount) / raw_total"
     },
     {
       "id": "dem_discounted_years",
@@ -934,20 +1551,12 @@
       "unit": "years"
     },
     {
-      "id": "bc_discounted_years",
-      "section": "effect",
-      "label": "Birthright case's discounted child-years per cohort",
-      "format": "number",
-      "formula": "bc_child_years * bc_wait_discount",
-      "unit": "years"
-    },
-    {
       "id": "discounted_years",
       "section": "effect",
       "label": "Discounted years of impact (outcome-weighted average, for reading only)",
       "format": "number",
-      "formula": "(dem_raw * dem_discounted_years + ref_raw * ref_discounted_years + jus_raw * jus_discounted_years + bc_raw * bc_discounted_years) / raw_total",
-      "explainer": "Each branch discounts its own years at the shared rate ($discount_rate): the slide's shifted ramp, the reform's ramp, the prison years, the birthright cohorts.",
+      "formula": "(dem_raw * dem_discounted_years + ref_raw * ref_discounted_years + jus_raw * jus_discounted_years + bc_raw * bc_discounted_years + imm2_raw * imm2_discounted_years + rep_raw * rep_discounted_years + lgb_raw * lgb_discounted_years + civ_raw * civ_discounted_years) / raw_total",
+      "explainer": "Each branch discounts its own years at the shared rate ($discount_rate): the slide's shifted ramp, the reform's ramp, the prison years, the birthright cohorts, the years removed people would have stayed, the mothers' years of loss, the rulings' years.",
       "unit": "years"
     },
     {
@@ -955,7 +1564,7 @@
       "section": "effect",
       "label": "Probability the wins happen because of this work (outcome-weighted average, for reading only)",
       "format": "percent",
-      "formula": "(dem_raw * dem_p_success + ref_raw * ref_p_success + jus_raw * jus_p_success + bc_raw * bc_p_success) / raw_total"
+      "formula": "(dem_raw * dem_p_success + ref_raw * ref_p_success + jus_raw * jus_p_success + bc_raw * bc_p_success + imm2_raw * imm2_p_success + rep_raw * rep_p_success + lgb_raw * lgb_p_success + civ_raw * civ_p_success) / raw_total"
     },
     {
       "id": "released_years",
@@ -1010,7 +1619,7 @@
     {
       "id": "dem_field_spending",
       "section": "adjustments",
-      "label": "The pro-democracy field's resources in the year, weighted by their effect on a slide, in 2025 prices",
+      "label": "The pro-democracy field's resources in the year, weighted by their effect on a slide, in 2024 prices",
       "format": "usd",
       "formula": "@democracy.us_democracy_philanthropy_per_year * dem_field_beyond_institutional * (dem_field_direct_share + (1 - dem_field_direct_share) * dem_indirect_relative_effect) * @cpi.usa_2024 / @cpi.usa_2022",
       "explainer": "Institutional philanthropy for democracy (2021-2022, the shared figure) × the whole field against it × the direct share plus the rest at its relative effect, in 2024 prices (Convention 8; nine of the fiscal year's twelve months fall in 2024): the field whose year of work the cut in risk belongs to."
@@ -1018,7 +1627,7 @@
     {
       "id": "dem_attribution_share_shared",
       "section": "adjustments",
-      "label": "The Campaign Legal Center's share of the field's resources",
+      "label": "The ACLU Foundation's share of the field's resources",
       "format": "percent",
       "formula": "dem_slide_cost / dem_field_spending",
       "explainer": "Its direct cost (dem_slide_cost) over the field's effect-weighted resources (Convention 2, the same denominator as the other models of the field): about {{row:dem_attribution_share_shared}}. Only direct work against a slide counts here; its reform work is valued in the reform branch alone."
@@ -1034,7 +1643,7 @@
     {
       "id": "dem_attribution_share",
       "section": "adjustments",
-      "label": "Share of credit used: the Campaign Legal Center's share of the field's resources",
+      "label": "Share of credit used: the ACLU Foundation's share of the field's resources",
       "credit": "win",
       "format": "percent",
       "formula": "dem_attribution_share_shared * mobiliser_share",
@@ -1126,23 +1735,23 @@
     {
       "id": "ref_movement_real",
       "section": "adjustments",
-      "label": "The redistricting movement's yearly spending in 2025 prices",
+      "label": "The redistricting movement's yearly spending in 2024 prices",
       "format": "usd",
-      "formula": "@democracy.redistricting_movement_resources * @cpi.usa_2024 / @cpi.usa_2024",
+      "formula": "@democracy.redistricting_movement_resources",
       "explainer": "The shared movement figure, already in 2024 prices, the prices of most of this fiscal year."
     },
     {
       "id": "ref_attribution_share_shared",
       "section": "adjustments",
-      "label": "The Campaign Legal Center's reform spending as a share of the redistricting movement's yearly spending",
+      "label": "The ACLU Foundation's reform spending as a multiple of the redistricting movement's yearly spending",
       "format": "multiple",
       "formula": "ref_cost / ref_movement_real",
-      "explainer": "Reform value scales with dollars (Convention 2, the shared movement figure): the ACLU's reform spending is about {{row:ref_attribution_share_shared}} of the movement's yearly spending, and each reform dollar is credited a quarter of a movement dollar's effect (ref_relative_effect). Diminishing returns to a larger programme are not modelled."
+      "explainer": "Reform value scales with dollars (Convention 2, the shared movement figure): the ACLU's reform spending is about {{row:ref_attribution_share_shared}} the movement's yearly spending. A value above 1 means its dollars are counted at the movement's rate per dollar, each credited a quarter of a movement dollar's effect (ref_relative_effect). Diminishing returns to a larger programme are not modelled."
     },
     {
       "id": "ref_attribution_share",
       "section": "adjustments",
-      "label": "Share of credit used: the Campaign Legal Center's reform spending as a share of the redistricting movement's yearly spending",
+      "label": "Share of credit used: the ACLU Foundation's reform spending against the redistricting movement's yearly spending",
       "credit": "win",
       "format": "multiple",
       "formula": "ref_attribution_share_shared * mobiliser_share",
@@ -1232,7 +1841,7 @@
     {
       "id": "jus_field_spending",
       "section": "adjustments",
-      "label": "Spending by the US criminal-justice reform field in a year, 2013-2019, in 2025 prices",
+      "label": "Spending by the US criminal-justice reform field in a year, 2013-2019, in 2024 prices",
       "format": "usd",
       "formula": "jus_field_2019 * jus_field_scale * @cpi.usa_2024 / @cpi.usa_2019",
       "explainer": "The field's spending in the years the decline comes from (Convention 11), in 2024 prices (Convention 8), so the ACLU's year of criminal law work is credited at the field's past rate of achievement per dollar. The ACLU is itself part of that field: its Smart Justice campaign set out in 2017 to halve incarceration."
@@ -1240,7 +1849,7 @@
     {
       "id": "jus_attribution_share_shared",
       "section": "adjustments",
-      "label": "The Brennan Center's share of the reform field's resources",
+      "label": "The ACLU Foundation's share of the reform field's resources",
       "format": "percent",
       "formula": "jus_cost / jus_field_spending",
       "explainer": "Its criminal law cost over the field's spending (Convention 2): about {{row:jus_attribution_share_shared}}."
@@ -1248,7 +1857,7 @@
     {
       "id": "jus_attribution_share",
       "section": "adjustments",
-      "label": "Share of credit used: the Brennan Center's share of the reform field's resources",
+      "label": "Share of credit used: the ACLU Foundation's share of the reform field's resources",
       "credit": "win",
       "format": "percent",
       "formula": "jus_attribution_share_shared * mobiliser_share",
@@ -1256,17 +1865,11 @@
     },
     {
       "id": "jus_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment for the justice branch",
       "format": "percent",
-      "value": {
-        "low": 0.35,
-        "best": 0.6,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "explainer": "The health effect is one observational cohort and the wellbeing gap a small Dutch sample: 0.6, from 0.35 to 0.9."
+      "explainer": "The shared figure (facts/incarceration.json), read by every model that credits a share of the US reform field's fall in incarceration.",
+      "formula": "@incarceration.decarceration_evidence_adj"
     },
     {
       "id": "jus_counterfactual_adj",
@@ -1359,35 +1962,12 @@
       "explainer": "The five shares above, each with its sign, applied in the criminal law branch only."
     },
     {
-      "id": "bc_attribution_share_shared",
-      "domain": "share",
-      "section": "adjustments",
-      "label": "The ACLU's share among the plaintiffs and counsel who fought the order",
-      "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.25,
-        "high": 0.45
-      },
-      "kind": "judgment",
-      "explainer": "At least five other suits followed within days (the ACLU's account: 'within days, other legal challenges followed and several judges issued injunctions'), two of them by 22 states' attorneys general, and the ACLU's own team included the Legal Defense Fund, the Asian Law Caucus and Democracy Defenders Fund. But after Trump v. CASA ended universal injunctions it was the ACLU's class action that blocked the order for every baby and that the Supreme Court decided. By the coalition's lawyers and time, judged 25% (10% to 45%) (Convention 2)."
-    },
-    {
-      "id": "bc_attribution_share",
-      "section": "adjustments",
-      "label": "Share of credit used (birthright case)",
-      "format": "percent",
-      "formula": "bc_attribution_share_shared * mobiliser_share",
-      "explainer": "The share among co-litigants times the mobiliser's share: the courts that ruled keep the rest (docs/normalization.md 2.24).",
-      "credit": "win"
-    },
-    {
       "id": "bc_evidence_adj",
       "section": "adjustments",
       "label": "Evidence adjustment (birthright case)",
-      "format": "multiple",
+      "format": "percent",
       "formula": "1",
-      "explainer": "1: the gain is the shared judgment for legal status, scaled for a child in bc_child_gain_share; not asked twice."
+      "explainer": "1: the effect is built from what the child loses (benefits and their cost), with the uncertainty in those rows; not asked twice."
     },
     {
       "id": "bc_counterfactual_adj",
@@ -1406,12 +1986,35 @@
       "explainer": "1: the order never took effect; courts blocked it throughout."
     },
     {
+      "id": "bc_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "The ACLU's share among those who worked for the result (birthright case)",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "explainer": "The ACLU and its New Hampshire, Maine and Massachusetts affiliates are about 13 of the 22 counsel on the respondents' merits brief in Trump v. Barbara, the only case the Court decided (with the Legal Defense Fund, the Asian Law Caucus and Democracy Defenders Fund); before Trump v. CASA (June 2025) the parallel suits, two of them by 22 states' attorneys general, shared the blocking ('within days, other legal challenges followed and several judges issued injunctions', the ACLU's account). About a quarter overall: judged 25% (10% to 45%) (Convention 2)."
+    },
+    {
+      "id": "bc_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (birthright case)",
+      "format": "percent",
+      "formula": "bc_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among co-litigants times the mobiliser's share: the courts and governments that carry the result out keep the rest (docs/normalization.md 2.24).",
+      "credit": "win"
+    },
+    {
       "id": "bc_missing_data_adj",
       "section": "adjustments",
       "label": "Counted less where the outcome isn't measured (birthright case)",
       "format": "percent",
       "formula": "$missing_data_discount",
-      "explainer": "Thin: what a child loses without citizenship is a judgment from studies of adults' legal status, and the ACLU's share of the coalition is judged (Convention 12)."
+      "explainer": "Thin: what a child loses without citizenship is built from programme averages and judged take-up, and the ACLU's share of the coalition is judged (Convention 12)."
     },
     {
       "id": "bc_total_adj",
@@ -1432,14 +2035,29 @@
         "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "Children born without citizenship could be removed with their parents, and some would have had no nationality at all (parents from countries that don't pass on citizenship abroad): judged +20% (0 to +60%) of the branch's income value.",
+      "explainer": "Children born without citizenship could be removed with their parents, and some would have had no nationality at all (parents from countries that don't pass on citizenship abroad): judged +20% (0 to +60%) of the branch's value.",
+      "side_effect": "added"
+    },
+    {
+      "id": "bc_ue_longrun",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: long-run gains of early-life food aid and health cover",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.2,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Hoynes, Schanzenbach and Almond (2016, American Economic Review) find that access to food stamps in early childhood improved adult health and, for women, economic self-sufficiency; Medicaid in childhood has similar findings: judged +20% (0 to +50%) of the branch's value, beyond the years counted.",
       "side_effect": "added"
     },
     {
       "id": "bc_ue_rollback",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Side effect: new orders against birthright citizenship",
+      "label": "Side effect: a new order against birthright citizenship",
       "format": "percent",
       "value": {
         "low": -0.1,
@@ -1447,7 +2065,7 @@
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "The president signed two new orders on 6 August 2026; a district court blocked them in November 2026 citing the Supreme Court's ruling (the ACLU's update): judged -2% (-10% to 0).",
+      "explainer": "A new executive order against birthright citizenship followed in summer 2026; a district court blocked it in November 2026 in Nathan v. Trump, citing Trump v. Barbara (the ACLU's press release): judged -2% (-10% to 0).",
       "side_effect": "added"
     },
     {
@@ -1455,103 +2073,481 @@
       "section": "adjustments",
       "label": "Benefits and harms not modelled (birthright case)",
       "format": "percent",
-      "formula": "bc_ue_removal + bc_ue_rollback"
+      "formula": "bc_ue_removal + bc_ue_longrun + bc_ue_rollback",
+      "explainer": "The shares above, each with its sign, applied in this branch only."
     },
     {
-      "id": "oth_missing_data_adj",
+      "id": "imm2_evidence_adj",
       "section": "adjustments",
-      "label": "Counted less where the outcome isn't measured (other work)",
+      "label": "Evidence adjustment (state deportation laws)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the gain is the measured consumption gap; the uncertain parts are judged rows above."
+    },
+    {
+      "id": "imm2_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share that wouldn't have happened anyway (state deportation laws)",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Many of those the state would have removed would have been removed by the federal government or left within the year anyway, more so from January 2025: judged half (20% to 80%) are removals that wouldn't have happened."
+    },
+    {
+      "id": "imm2_implementation_adj",
+      "section": "adjustments",
+      "label": "Share of the win enforced (state deportation laws)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the law was blocked; nobody was removed under it."
+    },
+    {
+      "id": "imm2_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "The ACLU's share among those who worked for the result (state deportation laws)",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.35,
+        "high": 0.55
+      },
+      "kind": "judgment",
+      "explainer": "In Texas the ACLU's case was consolidated with the Justice Department's (until March 2025) and El Paso County's, the ACLU co-counsel with the Texas Civil Rights Project: judged 35% (15% to 55%) of the plaintiffs' work."
+    },
+    {
+      "id": "imm2_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (state deportation laws)",
+      "format": "percent",
+      "formula": "imm2_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among co-litigants times the mobiliser's share: the courts and governments that carry the result out keep the rest (docs/normalization.md 2.24).",
+      "credit": "win"
+    },
+    {
+      "id": "imm2_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (state deportation laws)",
       "format": "percent",
       "formula": "$missing_data_discount",
-      "explainer": "Thin: no outcome of this work is measured; its value is a judgment against the other branches (Convention 12)."
+      "explainer": "Thin: no count of removals the law would have caused exists; the rate and the counterfactual are judged (Convention 12)."
     },
     {
-      "id": "oth_total_adj",
+      "id": "imm2_total_adj",
       "section": "adjustments",
-      "label": "All adjustments combined (other work)",
+      "label": "All adjustments combined (state deportation laws)",
       "format": "multiple",
-      "formula": "oth_missing_data_adj",
-      "explainer": "Only the missing-data step: the rate it borrows already carries the modelled branches' credit shares and side effects."
+      "formula": "imm2_evidence_adj * imm2_counterfactual_adj * imm2_attribution_share * imm2_implementation_adj * imm2_missing_data_adj"
+    },
+    {
+      "id": "imm2_ue_other",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: the other immigration wins of the year not modelled one by one",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.3,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Iowa's and Oklahoma's deportation laws blocked (June 2024), the Alien Enemies Act order of 15 March 2025 against removals to a Salvadoran prison, detention and asylum cases and the family separation settlement's enforcement (annual reports 2024 and 2025): judged +30% (0 to +100%) of the Texas branch's value.",
+      "side_effect": "added"
+    },
+    {
+      "id": "imm2_ue_harm_avoided",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: violence and family separation avoided by those not removed",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "explainer": "Removal separates families and exposes some to violence in Mexican border towns: judged +10% (0 to +30%).",
+      "side_effect": "added"
+    },
+    {
+      "id": "imm2_unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled (state deportation laws)",
+      "format": "percent",
+      "formula": "imm2_ue_other + imm2_ue_harm_avoided",
+      "explainer": "The shares above, each with its sign, applied in this branch only."
+    },
+    {
+      "id": "rep_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Evidence adjustment (Utah)",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "The births effect comes from bans across the South in 2023, where travel was further; Utah's neighbours are close: 0.8 (0.5 to 1)."
+    },
+    {
+      "id": "rep_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share that wouldn't have happened anyway (Utah)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: without the case the trigger ban would have been in force; nobody else sued."
+    },
+    {
+      "id": "rep_implementation_adj",
+      "section": "adjustments",
+      "label": "Share of the win enforced (Utah)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the ban was blocked; abortions continued under Utah's earlier 18-week law."
+    },
+    {
+      "id": "rep_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "The ACLU's share among those who worked for the result (Utah)",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Planned Parenthood Association of Utah is the plaintiff, represented by its national lawyers and the ACLU of Utah: judged 40% (20% to 60%)."
+    },
+    {
+      "id": "rep_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (Utah)",
+      "format": "percent",
+      "formula": "rep_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among co-litigants times the mobiliser's share: the courts and governments that carry the result out keep the rest (docs/normalization.md 2.24).",
+      "credit": "win"
+    },
+    {
+      "id": "rep_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (Utah)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the births a ban would cause in Utah are inferred from other states; the losses are judged from the Turnaway Study (Convention 12)."
+    },
+    {
+      "id": "rep_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (Utah)",
+      "format": "multiple",
+      "formula": "rep_evidence_adj * rep_counterfactual_adj * rep_attribution_share * rep_implementation_adj * rep_missing_data_adj"
+    },
+    {
+      "id": "rep_ue_maternal",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: maternal deaths and complications averted",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "explainer": "US maternal mortality is far higher for births than for abortions: judged +10% (0 to +30%) of the branch's value.",
+      "side_effect": "added"
+    },
+    {
+      "id": "rep_ue_other",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: the other reproductive freedom wins of the year not modelled one by one",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.3,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Ohio's six-week ban struck down, the travel-ban rulings in Idaho and Alabama, the Alabama birth-centre case, the Abortion Criminal Defense Initiative (annual report 2024, pp. 10-11): judged +30% (0 to +100%).",
+      "side_effect": "added"
+    },
+    {
+      "id": "rep_unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled (Utah)",
+      "format": "percent",
+      "formula": "rep_ue_maternal + rep_ue_other",
+      "explainer": "The shares above, each with its sign, applied in this branch only."
+    },
+    {
+      "id": "lgb_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Evidence adjustment (care bans)",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "The evidence on care's effect on mental health is observational and rated low-certainty: 0.5 (0.25 to 0.8)."
+    },
+    {
+      "id": "lgb_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share that wouldn't have happened anyway (care bans)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: without the cases the bans would have been in force."
+    },
+    {
+      "id": "lgb_implementation_adj",
+      "section": "adjustments",
+      "label": "Share of the win enforced (care bans)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the bans were blocked."
+    },
+    {
+      "id": "lgb_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "The ACLU's share among those who worked for the result (care bans)",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "The ACLU led Brandt with its Arkansas affiliate and pro bono counsel; Montana's case was the ACLU of Montana's with Lambda Legal: judged 50% (30% to 80%)."
+    },
+    {
+      "id": "lgb_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (care bans)",
+      "format": "percent",
+      "formula": "lgb_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among co-litigants times the mobiliser's share: the courts and governments that carry the result out keep the rest (docs/normalization.md 2.24).",
+      "credit": "win"
+    },
+    {
+      "id": "lgb_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (care bans)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no measure of these youths' outcomes exists; the take-up and effect are judged from studies elsewhere (Convention 12)."
+    },
+    {
+      "id": "lgb_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (care bans)",
+      "format": "multiple",
+      "formula": "lgb_evidence_adj * lgb_counterfactual_adj * lgb_attribution_share * lgb_implementation_adj * lgb_missing_data_adj"
+    },
+    {
+      "id": "lgb_ue_skrmetti",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: the L.W. v. Skrmetti loss",
+      "format": "percent",
+      "value": {
+        "low": -0.6,
+        "best": -0.2,
+        "high": 0
+      },
+      "kind": "judgment",
+      "explainer": "The ACLU took Tennessee's ban to the Supreme Court and lost in June 2025; the ruling ended most federal challenges, Arkansas's included: judged -20% (-60% to 0), as the case would probably have reached the Court anyway.",
+      "side_effect": "added"
+    },
+    {
+      "id": "lgb_ue_other",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: the other LGBTQ wins of the year not modelled one by one",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.2,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Drag bans blocked, pride events defended, identity documents, prison care (annual report 2024, p. 15): judged +20% (0 to +60%).",
+      "side_effect": "added"
+    },
+    {
+      "id": "lgb_unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled (care bans)",
+      "format": "percent",
+      "formula": "lgb_ue_skrmetti + lgb_ue_other",
+      "explainer": "The shares above, each with its sign, applied in this branch only."
+    },
+    {
+      "id": "civ_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Evidence adjustment (civil liberties)",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "A cross-country association, not an effect of rulings: 0.5 (0.25 to 0.8)."
+    },
+    {
+      "id": "civ_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share that wouldn't have happened anyway (civil liberties)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the gain is the field's wins, which would not have come without the litigation; the years counted say they would some day."
+    },
+    {
+      "id": "civ_implementation_adj",
+      "section": "adjustments",
+      "label": "Share of the win enforced (civil liberties)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the gain is counted after enforcement."
+    },
+    {
+      "id": "civ_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "The ACLU's share among those who worked for the result (civil liberties)",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "explainer": "The ACLU is the largest US civil-liberties litigator beside the Foundation for Individual Rights and Expression, the Electronic Frontier Foundation, the Knight First Amendment Institute, the Legal Defense Fund and religious-liberty firms: judged 25% (10% to 45%) of the field's wins."
+    },
+    {
+      "id": "civ_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (civil liberties)",
+      "format": "percent",
+      "formula": "civ_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among co-litigants times the mobiliser's share: the courts and governments that carry the result out keep the rest (docs/normalization.md 2.24).",
+      "credit": "win"
+    },
+    {
+      "id": "civ_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (civil liberties)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no measure of these wins' effect on anyone's wellbeing exists; the gain is judged against a cross-country association (Convention 12)."
+    },
+    {
+      "id": "civ_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (civil liberties)",
+      "format": "multiple",
+      "formula": "civ_evidence_adj * civ_counterfactual_adj * civ_attribution_share * civ_implementation_adj * civ_missing_data_adj"
+    },
+    {
+      "id": "civ_ue_losses",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: precedents lost (Free Speech Coalition v. Paxton, Mahmoud v. Taylor)",
+      "format": "percent",
+      "value": {
+        "low": -0.3,
+        "best": -0.1,
+        "high": 0
+      },
+      "kind": "judgment",
+      "explainer": "Supreme Court losses in its cases narrow the rights for everyone: judged -10% (-30% to 0).",
+      "side_effect": "added"
+    },
+    {
+      "id": "civ_unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled (civil liberties)",
+      "format": "percent",
+      "formula": "civ_ue_losses",
+      "explainer": "The shares above, each with its sign, applied in this branch only."
     },
     {
       "id": "evidence_adj",
       "section": "adjustments",
       "label": "Evidence adjustment (outcome-weighted average of the branches, for reading only)",
       "format": "multiple",
-      "formula": "(dem_raw * dem_evidence_adj + ref_raw * ref_evidence_adj + jus_raw * jus_evidence_adj + bc_raw * bc_evidence_adj) / raw_total",
-      "explainer": "The outcome-weighted average of the four modelled branches, for reading only: every branch applies its own, and the other work borrows their rate with its own missing-data step."
+      "formula": "(dem_raw * dem_evidence_adj + ref_raw * ref_evidence_adj + jus_raw * jus_evidence_adj + bc_raw * bc_evidence_adj + imm2_raw * imm2_evidence_adj + rep_raw * rep_evidence_adj + lgb_raw * lgb_evidence_adj + civ_raw * civ_evidence_adj) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only: every branch applies its own."
     },
     {
       "id": "counterfactual_adj",
       "section": "adjustments",
       "label": "Share that wouldn't have happened anyway (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(dem_raw * dem_counterfactual_adj + ref_raw * ref_counterfactual_adj + jus_raw * jus_counterfactual_adj + bc_raw * bc_counterfactual_adj) / raw_total",
-      "explainer": "The outcome-weighted average of the four modelled branches, for reading only: every branch applies its own, and the other work borrows their rate with its own missing-data step."
+      "formula": "(dem_raw * dem_counterfactual_adj + ref_raw * ref_counterfactual_adj + jus_raw * jus_counterfactual_adj + bc_raw * bc_counterfactual_adj + imm2_raw * imm2_counterfactual_adj + rep_raw * rep_counterfactual_adj + lgb_raw * lgb_counterfactual_adj + civ_raw * civ_counterfactual_adj) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only: every branch applies its own."
     },
     {
       "id": "attribution_share_shared",
       "section": "adjustments",
-      "label": "This charity's share among those who worked for the results (outcome-weighted average of the branches, for reading only)",
+      "label": "The ACLU Foundation's share among those who worked for the results (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(dem_raw * dem_attribution_share_shared + ref_raw * ref_attribution_share_shared + jus_raw * jus_attribution_share_shared + bc_raw * bc_attribution_share_shared) / raw_total",
-      "explainer": "The outcome-weighted average of the four modelled branches, for reading only: every branch applies its own, and the other work borrows their rate with its own missing-data step."
+      "formula": "(dem_raw * dem_attribution_share_shared + ref_raw * ref_attribution_share_shared + jus_raw * jus_attribution_share_shared + bc_raw * bc_attribution_share_shared + imm2_raw * imm2_attribution_share_shared + rep_raw * rep_attribution_share_shared + lgb_raw * lgb_attribution_share_shared + civ_raw * civ_attribution_share_shared) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only: every branch applies its own."
     },
     {
       "id": "attribution_share",
       "section": "adjustments",
       "label": "Share of credit used (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(dem_raw * dem_attribution_share + ref_raw * ref_attribution_share + jus_raw * jus_attribution_share + bc_raw * bc_attribution_share) / raw_total",
-      "explainer": "The outcome-weighted average of the four modelled branches, for reading only: every branch applies its own, and the other work borrows their rate with its own missing-data step."
+      "formula": "(dem_raw * dem_attribution_share + ref_raw * ref_attribution_share + jus_raw * jus_attribution_share + bc_raw * bc_attribution_share + imm2_raw * imm2_attribution_share + rep_raw * rep_attribution_share + lgb_raw * lgb_attribution_share + civ_raw * civ_attribution_share) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only: every branch applies its own."
     },
     {
       "id": "implementation_adj",
       "section": "adjustments",
       "label": "Share of the wins enforced (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(dem_raw * dem_implementation_adj + ref_raw * ref_implementation_adj + jus_raw * jus_implementation_adj + bc_raw * bc_implementation_adj) / raw_total",
-      "explainer": "The outcome-weighted average of the four modelled branches, for reading only: every branch applies its own, and the other work borrows their rate with its own missing-data step."
+      "formula": "(dem_raw * dem_implementation_adj + ref_raw * ref_implementation_adj + jus_raw * jus_implementation_adj + bc_raw * bc_implementation_adj + imm2_raw * imm2_implementation_adj + rep_raw * rep_implementation_adj + lgb_raw * lgb_implementation_adj + civ_raw * civ_implementation_adj) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only: every branch applies its own."
     },
     {
       "id": "missing_data_adj",
       "section": "adjustments",
       "label": "Counted less where the outcome isn't measured (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(dem_raw * dem_missing_data_adj + ref_raw * ref_missing_data_adj + jus_raw * jus_missing_data_adj + bc_raw * bc_missing_data_adj) / raw_total",
-      "explainer": "The outcome-weighted average of the four modelled branches, for reading only: every branch applies its own, and the other work borrows their rate with its own missing-data step."
+      "formula": "(dem_raw * dem_missing_data_adj + ref_raw * ref_missing_data_adj + jus_raw * jus_missing_data_adj + bc_raw * bc_missing_data_adj + imm2_raw * imm2_missing_data_adj + rep_raw * rep_missing_data_adj + lgb_raw * lgb_missing_data_adj + civ_raw * civ_missing_data_adj) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only: every branch applies its own."
     },
     {
       "id": "total_adj",
       "section": "adjustments",
       "label": "All adjustments combined (outcome-weighted average of the branches, for reading only)",
       "format": "multiple",
-      "formula": "(dem_raw * dem_total_adj + ref_raw * ref_total_adj + jus_raw * jus_total_adj + bc_raw * bc_total_adj) / raw_total",
-      "explainer": "The outcome-weighted average of the four modelled branches, for reading only: every branch applies its own, and the other work borrows their rate with its own missing-data step."
+      "formula": "(dem_raw * dem_total_adj + ref_raw * ref_total_adj + jus_raw * jus_total_adj + bc_raw * bc_total_adj + imm2_raw * imm2_total_adj + rep_raw * rep_total_adj + lgb_raw * lgb_total_adj + civ_raw * civ_total_adj) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only: every branch applies its own."
     },
     {
       "id": "unmodelled_benefits_adj",
       "section": "adjustments",
       "label": "Benefits and harms not modelled (outcome-weighted average, for reading only)",
       "format": "percent",
-      "formula": "(dem_raw * dem_total_adj * dem_unmodelled_benefits_adj + ref_raw * ref_total_adj * ref_unmodelled_benefits_adj + jus_raw * jus_total_adj * jus_unmodelled_benefits_adj + bc_raw * bc_total_adj * bc_unmodelled_benefits_adj) / (dem_raw * dem_total_adj + ref_raw * ref_total_adj + jus_raw * jus_total_adj + bc_raw * bc_total_adj)",
+      "formula": "(dem_raw * dem_total_adj * dem_unmodelled_benefits_adj + ref_raw * ref_total_adj * ref_unmodelled_benefits_adj + jus_raw * jus_total_adj * jus_unmodelled_benefits_adj + bc_raw * bc_total_adj * bc_unmodelled_benefits_adj + imm2_raw * imm2_total_adj * imm2_unmodelled_benefits_adj + rep_raw * rep_total_adj * rep_unmodelled_benefits_adj + lgb_raw * lgb_total_adj * lgb_unmodelled_benefits_adj + civ_raw * civ_total_adj * civ_unmodelled_benefits_adj) / (dem_raw * dem_total_adj + ref_raw * ref_total_adj + jus_raw * jus_total_adj + bc_raw * bc_total_adj + imm2_raw * imm2_total_adj + rep_raw * rep_total_adj + lgb_raw * lgb_total_adj + civ_raw * civ_total_adj)",
       "explainer": "The outcome-weighted average of the branches, for reading only: each branch adds its own side effects in its bridge row, so outcome_total doesn't apply this again."
-    },
-    {
-      "id": "oth_uov",
-      "section": "bridges",
-      "label": "Other work, in units of value (after adjustments)",
-      "format": "number",
-      "formula": "oth_cost * oth_uov_rate * oth_relative_effect * oth_total_adj",
-      "unit": "UoV"
-    },
-    {
-      "id": "oth_wellbys",
-      "section": "bridges",
-      "label": "Other work, in WELLBYs (after adjustments)",
-      "format": "number",
-      "formula": "oth_cost * oth_wellby_rate * oth_relative_effect * oth_total_adj",
-      "unit": "WELLBYs"
     },
     {
       "id": "dem_uov_adj",
@@ -1594,11 +2590,43 @@
       "unit": "UoV"
     },
     {
+      "id": "imm2_uov_adj",
+      "section": "bridges",
+      "label": "State deportation laws, in units of value (after adjustments)",
+      "format": "number",
+      "formula": "imm2_uov * imm2_total_adj * (1 + imm2_unmodelled_benefits_adj)",
+      "unit": "UoV"
+    },
+    {
+      "id": "rep_uov_adj",
+      "section": "bridges",
+      "label": "Utah's ban, in units of value (after adjustments)",
+      "format": "number",
+      "formula": "rep_uov * rep_total_adj * (1 + rep_unmodelled_benefits_adj)",
+      "unit": "UoV"
+    },
+    {
+      "id": "lgb_wellbys_adj",
+      "section": "bridges",
+      "label": "Care bans, in WELLBYs (after adjustments)",
+      "format": "number",
+      "formula": "lgb_wellbys * lgb_total_adj * (1 + lgb_unmodelled_benefits_adj)",
+      "unit": "WELLBYs"
+    },
+    {
+      "id": "civ_wellbys_adj",
+      "section": "bridges",
+      "label": "Civil liberties, in WELLBYs (after adjustments)",
+      "format": "number",
+      "formula": "civ_wellbys * civ_total_adj * (1 + civ_unmodelled_benefits_adj)",
+      "unit": "WELLBYs"
+    },
+    {
       "id": "uov_bridged",
       "section": "bridges",
       "label": "Income and lives, in GiveWell units of value (after each branch's adjustments)",
       "format": "number",
-      "formula": "dem_uov_adj + ref_uov_adj + jus_uov_adj + bc_uov_adj + oth_uov",
+      "formula": "dem_uov_adj + ref_uov_adj + jus_uov_adj + bc_uov_adj + imm2_uov_adj + rep_uov_adj",
       "unit": "UoV"
     },
     {
@@ -1615,7 +2643,7 @@
       "section": "bridges",
       "label": "Wellbeing gained, in WELLBYs (after each branch's adjustments)",
       "format": "number",
-      "formula": "jus_wellbys_adj + oth_wellbys + released_people * released_value",
+      "formula": "jus_wellbys_adj + lgb_wellbys_adj + civ_wellbys_adj + released_people * released_value",
       "unit": "WELLBYs"
     },
     {
@@ -1660,11 +2688,44 @@
       "unit": "DALYs"
     },
     {
-      "id": "oth_dalys",
+      "id": "imm2_dalys",
       "section": "outcome",
-      "label": "Other work, in healthy years",
+      "label": "State deportation laws, in healthy years",
       "format": "number",
-      "formula": "dalys_from_uov * oth_uov / uov_bridged + dalys_from_wellby * oth_wellbys / wellbys_bridged",
+      "formula": "dalys_from_uov * imm2_uov_adj / uov_bridged",
+      "unit": "DALYs"
+    },
+    {
+      "id": "rep_lives_adj",
+      "section": "outcome",
+      "label": "Lives not started, in healthy years (after adjustments)",
+      "format": "number",
+      "formula": "rep_lives_not_started * rep_total_adj",
+      "explainer": "The births averted's own healthy years, at the never-started weight, with the branch's adjustments (none of its side effects).",
+      "unit": "DALYs"
+    },
+    {
+      "id": "rep_dalys",
+      "section": "outcome",
+      "label": "Utah's ban, in healthy years",
+      "format": "number",
+      "formula": "dalys_from_uov * rep_uov_adj / uov_bridged + rep_lives_adj",
+      "unit": "DALYs"
+    },
+    {
+      "id": "lgb_dalys",
+      "section": "outcome",
+      "label": "Care bans, in healthy years",
+      "format": "number",
+      "formula": "dalys_from_wellby * lgb_wellbys_adj / wellbys_bridged",
+      "unit": "DALYs"
+    },
+    {
+      "id": "civ_dalys",
+      "section": "outcome",
+      "label": "Civil liberties, in healthy years",
+      "format": "number",
+      "formula": "dalys_from_wellby * civ_wellbys_adj / wellbys_bridged",
       "unit": "DALYs"
     },
     {
@@ -1700,20 +2761,53 @@
       "unit": "DALYs"
     },
     {
+      "id": "imm2_raw",
+      "section": "outcome",
+      "label": "State deportation laws branch before its adjustments, in healthy years (weights for the averages)",
+      "format": "number",
+      "formula": "imm2_dalys / (imm2_total_adj * (1 + imm2_unmodelled_benefits_adj))",
+      "unit": "DALYs"
+    },
+    {
+      "id": "rep_raw",
+      "section": "outcome",
+      "label": "Utah branch before its adjustments, in healthy years (weights for the averages)",
+      "format": "number",
+      "formula": "(dalys_from_uov * rep_uov_adj / uov_bridged) / (rep_total_adj * (1 + rep_unmodelled_benefits_adj)) + rep_lives_adj / rep_total_adj",
+      "unit": "DALYs"
+    },
+    {
+      "id": "lgb_raw",
+      "section": "outcome",
+      "label": "Care bans branch before its adjustments, in healthy years (weights for the averages)",
+      "format": "number",
+      "formula": "lgb_dalys / (lgb_total_adj * (1 + lgb_unmodelled_benefits_adj))",
+      "unit": "DALYs"
+    },
+    {
+      "id": "civ_raw",
+      "section": "outcome",
+      "label": "Civil liberties branch before its adjustments, in healthy years (weights for the averages)",
+      "format": "number",
+      "formula": "civ_dalys / (civ_total_adj * (1 + civ_unmodelled_benefits_adj))",
+      "unit": "DALYs"
+    },
+    {
       "id": "raw_total",
       "section": "outcome",
-      "label": "The four modelled branches before adjustments, in healthy years",
+      "label": "All branches before adjustments, in healthy years",
       "format": "number",
-      "formula": "dem_raw + ref_raw + jus_raw + bc_raw",
-      "explainer": "The weights of the canonical averages below; the other work borrows these branches' rate, so it is not a weight of its own.",
+      "formula": "dem_raw + ref_raw + jus_raw + bc_raw + imm2_raw + rep_raw + lgb_raw + civ_raw",
+      "explainer": "The weights of the canonical averages below.",
       "unit": "DALYs"
     },
     {
       "id": "dalys_direct",
       "section": "outcome",
-      "label": "Healthy years counted directly (before adjustments)",
+      "label": "Healthy years counted directly (after adjustments): the lives not started",
       "format": "number",
-      "formula": "people_affected_per_year * dalys_per_person_year * discounted_years",
+      "formula": "people_affected_per_year * dalys_per_person_year * discounted_years + rep_lives_adj",
+      "explainer": "Only the lives the Utah births would have started, at the never-started weight (0 by default).",
       "unit": "DALYs"
     },
     {

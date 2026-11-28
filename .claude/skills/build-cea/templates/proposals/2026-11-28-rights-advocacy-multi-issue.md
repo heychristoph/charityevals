@@ -4,14 +4,10 @@
 (models/global-health/aclu-charityevals.json).
 
 1. **A multi-issue organisation whose accounts split by function** (legal, public education, affiliate
-   support), not by issue: judged issue shares anchored on the year's donor-restricted releases by project
-   (the only issue split most US accounts give), each issue on its family chain where a field figure exists
-   (democracy, voting reform, decarceration) or one case where the win is large and dated. The rest of the
-   work, with no field figure, is one branch `oth_` valued at the modelled branches' own rate per dollar
-   **before their missing-data step** (`<b>_uov_adj / <b>_missing_data_adj` summed over the cost of those
-   branches) × a ranged `oth_relative_effect`, then its own `$missing_data_discount`; it is not a weight of
-   the canonical averages (it borrows their rate). The anchor is the site's existing pattern for "other
-   reforms against a measured reform" (`@democracy.other_reform_relative_effect`).
+   support), not by issue: judged issue shares anchored on the year's donor-restricted releases and pro bono
+   work by project (the only issue splits most US accounts give), each issue on the wins chain from its own
+   named wins of the year (people covered × gain × years × the charity's share of co-counsel), its other
+   wins as a positive `unmodelled_benefits_adj` share. Never one branch at other branches' rate.
 2. **A blocked rule that would have denied a status to each year's births or arrivals** (birthright
    citizenship, a registration rule): the harm is a growing stock, cohorts accumulating until the change
    comes anyway after `$win_years_counted` years. Child-years per yearly cohort, mid-year births,
@@ -19,9 +15,7 @@
    with r = `$discount_rate`, N = `years_of_impact` (an increasing annuity less half a level one); never a
    level annuity, which undercounts a stock by about half at N = 5.
 
-**Why.** Without (1) a large rights organisation's unmodelled issues either get no value (a zero branch
-for most of the spending) or a borrowed figure from another model (forbidden); with it they get a
-transparent, ranged judgment against the charity's own measured branches. Without (2) a stock-building
+**Why.** Without (1) builders of large rights organisations tend to value unmodelled issues at other branches' rate (rejected in audit, Convention 12). Without (2) a stock-building
 harm is valued as a flow.
 
 **Diff** (references/families/rights-advocacy.md, after "## Pitfalls"):
@@ -32,10 +26,8 @@ harm is valued as a flow.
 +- Issue shares from the year's donor-restricted releases by project (ranged judgments: restricted gifts
 +  follow donors, and unrestricted-only programmes don't appear), each issue on its chain where a field
 +  figure exists.
-+- Work with no field figure: one `oth_` branch at the modelled branches' rate per dollar before their
-+  missing-data step × a ranged `oth_relative_effect` (anchored like
-+  `@democracy.other_reform_relative_effect`), then its own missing-data step; not a weight of the
-+  canonical averages.
++- Each issue on the wins chain from its own named wins of the year; its other wins as a positive
++  `unmodelled_benefits_adj` share; never one branch at other branches' rate.
 +- A blocked rule that would deny a status to each year's births or arrivals builds a stock: count
 +  child-years per cohort with the increasing annuity `(pv_annuity_due(1, r, N) - N*(1+r)^(-N)) /
 +  (1 - 1/(1+r)) - 0.5*pv_annuity_due(1, r, N)`, N = `years_of_impact`.

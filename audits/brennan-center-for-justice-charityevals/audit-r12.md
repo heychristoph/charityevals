@@ -1,7 +1,7 @@
 # Audit: brennan-center-for-justice-charityevals, round 12 (scoped: jus_ue_families, jus_ue_earnings and the two shared facts)
 
 Result: 0.07019 years of healthy life per $1,000 (7.019e-5 DALYs per dollar), up 0.1% from round 11 (0.0701159) (combined range 0.006484-0.7599); cause median 0.06519 (x1.08). Verdict: pass.
-Model-sha: eb00210703945500922104c4bce423316b93b83028be2f28b939fbaf1f3d35a8
+Model-sha: 1781c3a9b816a80285604d5ba004a2e07aec059b00bccec829b387cf1253c7ed
 Rules: 0.3.13
 Scope: scoped verification round, not a re-audit; only the two rows changed on this branch and the two facts they read.
 Mechanical: audit-model findings (0).
@@ -49,3 +49,5 @@ Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
 
 Re-stamped (28 Nov 2026): 28 Nov 2026: the decarceration field's figures (jus_people, jus_reform_share, jus_advocacy_share, jus_field_2019, jus_field_scale, jus_ue_crime, jus_ue_rollback) moved to facts/incarceration.json with the same values, shared with the ACLU model; values unchanged. Mechanical: headline unchanged, against 1be90087.
+
+Re-stamped (28 Nov 2026): 28 Nov 2026: jus_evidence_adj (Brennan) and ue_dec_crime (Prison Policy Initiative) now read the shared @incarceration.decarceration_evidence_adj and @incarceration.decarceration_crime_share, same values; headline unchanged. Mechanical: headline unchanged, against ed930f91.
