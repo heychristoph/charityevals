@@ -45,6 +45,8 @@ Protection, dignity and the reduced use of harmful coping (selling assets, takin
 
 An independent audit (audits/world-food-programme-charityevals/audit-r1.md) found the food and cash discounted for missing data although WFP counts them and they are valued at cost; they are now counted as measured, with the discount kept on the deaths averted and the services, which raised the result by about four fifths. It also moved the baseline onto the household-survey scale with the site's shared share for crisis-affected people, valued commodity vouchers like food in kind, took the second counterfactual and credit off the services (the shared value of a dollar of relief already carries them), added Lebanon's and Bangladesh's death rates and named a mortality survey behind the crisis death rate.
 
+Round 2 passed this model and the school meals and resilience model, with lows only. One low stays open on the latter: its consumption baseline stands in Uganda's and Malawi's household surveys for the Sahel, Sudan and South Sudan, but the World Bank's PIP does have surveys for Niger, Mali, Chad and South Sudan; using them would change its result, so it waits for the next revision. The nutrition model's crisis-area excess mortality is now anchored on a compilation of 1,759 emergency mortality surveys, and the capacity-strengthening model's summary says its result is mostly uncertainty.
+
 ### Sources
 
 - [WFP, Audited annual accounts 2025 (WFP/EB.A/2026/6-A/1)](https://executiveboard.wfp.org/document_download/WFP-0000173331)

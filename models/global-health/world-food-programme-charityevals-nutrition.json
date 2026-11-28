@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "world-food-programme",
   "owner": "charityevals",
-  "summary": "The World Food Programme's nutrition programmes in 2025: specialised foods to treat moderate acute malnutrition for 13 million children and pregnant and breastfeeding women, and to prevent it for 11 million more, mostly in crisis countries such as South Sudan, Sudan, Chad, Somalia, the DRC, Afghanistan and Yemen, about a tenth of its programme money. The model counts the deaths of moderately wasted children that treatment averts (from cohort studies of wasting's mortality and an expert panel's view of treatment), the child deaths prevention averts (a meta-analysis of supplement trials) and the stillbirths and newborn deaths that supplementing pregnant women averts (a Cochrane review): about {{result}} years of healthy life per 1,000 dollars (plausible range {{range}}). The biggest uncertainties are how much of a wasted child's risk treatment removes and how long prevention's effect lasts; WFP measures recovery but not deaths averted against a comparison, so both branches are discounted for missing data.",
+  "summary": "The World Food Programme's nutrition programmes in 2025: specialised foods to treat moderate acute malnutrition for 13 million children and pregnant and breastfeeding women, and to prevent it for 11 million more, mostly in crisis countries such as South Sudan, Sudan, Chad, Somalia, the DRC, Afghanistan and Yemen, about a tenth of its programme money. The model counts the deaths of moderately wasted children that treatment averts (from cohort studies of wasting's mortality and an expert panel's view of treatment), the child deaths prevention averts (a meta-analysis of supplement trials) and the stillbirths and newborn deaths that supplementing pregnant women averts (a Cochrane review): about {{result}} years of healthy life per 1,000 dollars (plausible range {{range}}). The biggest uncertainties are how long an untreated episode of wasting lasts (which sets how much risk treatment removes), how much wasting raises the risk of death, and how much higher child deaths run in the crisis areas served; WFP measures recovery but not deaths averted against a comparison, so both branches are discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: World Food Programme's treatment and prevention of malnutrition (2025)",
@@ -380,7 +380,7 @@
       "format": "small",
       "formula": "avg(@south_sudan.deaths_1_59m_per_birth_2023, @sudan.deaths_1_59m_per_birth_2023, @afghanistan.deaths_1_59m_per_birth_2023, @drc.deaths_1_59m_per_birth_2023, @ethiopia.deaths_1_59m_per_birth_2023, @somalia.deaths_1_59m_per_birth_2023, @yemen.deaths_1_59m_per_birth_2023, @chad.deaths_1_59m_per_birth_2023, @nigeria.deaths_1_59m_per_birth_2023, @pakistan.deaths_1_59m_per_birth_2023, @haiti.deaths_1_59m_per_birth_2023, @niger.deaths_1_59m_per_birth_2023, @mali.deaths_1_59m_per_birth_2023) / u5_years_at_risk",
       "unit": "deaths / child-year",
-      "explainer": "The shared UN IGME 2023 figures (under-five less neonatal mortality per live birth, facts/<country>.json) of the 13 countries where WFP's nutrition spending is largest, equally weighted for want of a published split, spread over the years at risk. They average about the sub-Saharan figure: Somalia, Chad, Nigeria, Niger and the DRC are among the world's highest, Afghanistan, Pakistan, Yemen and Haiti far lower."
+      "explainer": "The shared UN IGME 2023 figures (under-five less neonatal mortality per live birth, facts/<country>.json) of the 13 countries where WFP's nutrition spending is largest, equally weighted: WFP publishes no split, and the page's country shares are themselves our judgment, no better than equal weights, spread over the years at risk. They average about the sub-Saharan figure: Somalia, Chad, Nigeria, Niger and the DRC are among the world's highest, Afghanistan, Pakistan, Yemen and Haiti far lower."
     },
     {
       "id": "crisis_area_excess",
@@ -390,18 +390,18 @@
       "format": "multiple",
       "value": {
         "low": 1,
-        "best": 1.3,
-        "high": 2
+        "best": 1.5,
+        "high": 2.5
       },
       "kind": "judgment",
       "source": {
-        "title": "MSF, 'Sudan: alarming death rates and malnutrition crisis in North Darfur' (press release, February 2024)",
-        "url": "https://www.msf.org.za/news-and-resources/press-release/sudan-alarming-death-rates-and-malnutrition-crisis-north-darfur",
-        "page": "Preventing death rates in Sudan",
-        "quote": "We estimate that at least one child is dying every two hours in the camp. Our current estimate is that there are around 13 child deaths each day.",
+        "title": "Heudtlass, Speybroeck and Guha-Sapir, 'Excess mortality in refugees, internally displaced persons and resident populations in complex humanitarian emergencies (1998-2012) - insights from operational data', Conflict and Health 10: 15 (2016)",
+        "url": "https://europepmc.org/article/MED/27441038",
+        "page": "Abstract, results",
+        "quote": "We found significant excess mortality in IDPs (median DRR: 2.5; 95 % CI: [2.2, 2.93]) and residents (median DDR: 1.51; 95 % CI: [1.47, 1.58]).",
         "retrieved": "2026-11-27"
       },
-      "explainer": "Judgment 1.3 (1-2): 23 of WFP's 25 million nutrition beneficiaries are in nutrition-crisis countries (APR para. 89), and within them in the districts with the most acute malnutrition, conflict and displacement, where child deaths run above the national averages. The worst places are far above: in Zamzam camp, North Darfur, MSF estimated 13 child deaths a day in early 2024 and a crude death rate of 2.5 per 10,000 a day, several times Sudan's national rate. But most treatment sites are in districts nearer the national average, so a modest excess on average, up to double."
+      "explainer": "Judgment 1.5 (1-2.5), anchored on Heudtlass, Speybroeck and Guha-Sapir's compilation of 1,759 crude death rates from aid agencies' emergency assessments (CE-DAT, 1998-2012) against the countries' baseline rates: median ratio 1.51 (1.47-1.58) for resident populations, 2.5 (2.2-2.93) for the internally displaced and 0.94 for refugees. Most of WFP's nutrition beneficiaries are residents of crisis-affected districts (23 of its 25 million in nutrition-crisis countries, APR para. 89), some displaced; the camps refugees live in are near their host country's rate. All ages, applied to young children, whose deaths rise at least as much in crises."
     },
     {
       "id": "baseline_mortality_rate",
@@ -746,12 +746,12 @@
       "label": "Evidence adjustment for treatment (internal and external validity)",
       "format": "multiple",
       "value": {
-        "low": 0.4,
-        "best": 0.7,
+        "low": 0.45,
+        "best": 0.75,
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "0.7 (0.4-0.9): the cohort hazard ratio mixes wasting with the illnesses that cause it (Olofin et al.'s maximal adjustment moved it little, but residual confounding remains), the expert panel's recovery rate did not reach consensus (Lenters et al. 2013), and some children admitted by arm circumference are small rather than at risk. That no trial compares treatment with none is the missing-data step's question, not this one's."
+      "explainer": "0.75 (0.45-0.9): the cohort hazard ratio mixes wasting with the illnesses that cause it (Olofin et al.'s maximal adjustment moved it little, but residual confounding remains), and some children admitted by arm circumference are small rather than at risk. The recovery rate's uncertainty is in its own range. That no trial compares treatment with none is the missing-data step's question, not this one's."
     },
     {
       "id": "prev_evidence_adj",
@@ -894,7 +894,7 @@
       "label": "Counted less where the outcome isn't measured for WFP (prevention)",
       "format": "percent",
       "formula": "$missing_data_discount",
-      "explainer": "The shared missing-data step: WFP counts the people reached, but no controlled evaluation of its prevention programmes measures deaths; the effect is one trial elsewhere, so the branch is thin."
+      "explainer": "The shared missing-data step: WFP counts the people reached, but no controlled evaluation of its prevention programmes measures deaths; the effect comes from trials of lipid supplements elsewhere (Stewart et al. 2020), so the branch is thin."
     },
     {
       "id": "trt_total_adj",
