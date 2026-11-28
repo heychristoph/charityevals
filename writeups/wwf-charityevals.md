@@ -2,12 +2,12 @@
 
 WWF-US (World Wildlife Fund, Inc.), the US member of the WWF network, pays for long-term financing deals for protected areas in the Amazon, the Andes and Bhutan. It also runs WWF's offices in Latin America, Bhutan, Namibia and Nepal, and works with ranchers, companies and governments on forests, grasslands and climate. Our model of its fiscal year 2025 comes to **{{result}} years of healthy life per $1,000**.
 
-That is low, for two reasons:
+Two things shape this figure:
 
 - Most of WWF-US's work keeps carbon in forests and grassland. On the site's scale, a tonne of CO₂ kept out of the air is worth little in healthy years.
 - WWF-US is one of many parties behind the deals, policies and company programmes. Governments, donors, companies and communities carry out the work and pay for most of it.
 
-About half of the result comes from the permanence deals (Project Finance for Permanence), and most of that from their least grounded step: a small cut in pandemic risk from the forest kept. Grassland kept on ranches in the Great Plains, companies' forests, local incomes and mangroves give most of the rest.
+The permanence deals (Project Finance for Permanence) give about a quarter of the result, most of it through their least grounded step: a small cut in pandemic risk from the forest kept. The incomes of the 300,000 people WWF's mangrove project supports give another quarter, and grassland kept on Great Plains ranches about a fifth. Protection policy, companies' forests, the deals' and conservancies' local incomes, mangrove carbon and clean energy give the rest.
 
 Every programme is modelled from the research on that kind of work, using WWF-US's own spending and the reach it reports. None is measured against a comparison group, so every branch takes the site's missing-data discount, and the result is mostly uncertainty.
 
@@ -21,15 +21,15 @@ WWF-US spent $367.0 million in its fiscal year 2025 (July 2024 to June 2025), $2
 - **Public education ($37.2 million):** the members' magazine, school curricula (Food Waste Warriors, Wild Classroom), public service announcements and Earth Hour.
 - **Market transformation ($30.0 million):** work with companies on the commodities that drive habitat loss, including the Forests Forward programme.
 
-We model WWF-US rather than WWF International. WWF-US is a separate charity with its own board, audited accounts and donors, and a US donation goes to it. Its grants to WWF offices abroad ($86.3 million in all, Schedule F) count as the work they fund.
+We model WWF-US rather than WWF International. WWF-US is a separate charity with its own board, audited accounts and donors, and a US donation goes to it. Its grants to WWF offices abroad ($87.5 million in all, Form 990 Part IX line 3) count as the work they fund.
 
 ### How the impact happens
 
-Each programme's work becomes one or more of eight branches. Each branch counts its outcomes in their own unit, and the site's bridges turn them into healthy years:
+Each programme's work becomes one or more of nine branches (the mangrove project's carbon and its livelihoods are two). Each branch counts its outcomes in their own unit, and the site's bridges turn them into healthy years:
 
-- **Permanence deals:** WWF led five deals in 2014-2025 that fund a country's protected areas until the government can pay for them: ARPA for Life (Brazil, 2014), Bhutan for Life (2017), Patrimonio del Perú (2019), Herencia Colombia (2022) and ARPA Comunidades (Brazil, announced November 2025). A year's spending is set against a twelfth of these deals' hectares. New protected areas count in full, existing ones at a quarter, for better management. The forest that would otherwise be cleared keeps its carbon, and less clearing slightly lowers the chance of a new pandemic.
-- **Livelihoods:** incomes of the people in the deals' reserves and WWF-US's community conservancies (Namibia, Nepal, Bhutan).
-- **Mangroves:** WWF's Mangroves for Community and Climate project protected and restored 2.4 million acres and supports 300,000 people's livelihoods.
+- **Permanence deals:** WWF led five deals in 2014-2025 that fund a country's protected areas until the government can pay for them: ARPA for Life (Brazil, 2014), Bhutan for Life (2017), Patrimonio del Perú (2019), Herencia Colombia (2022) and ARPA Comunidades (Brazil, announced November 2025). A year's spending is set against a thirteenth of these deals' hectares (2013-2025, the years of the work). New protected areas count in full, existing ones at a quarter, for better management; ARPA Comunidades' reserves count only the part not already under ARPA for Life. The forest that would otherwise be cleared keeps its carbon, and less clearing slightly lowers the chance of a new pandemic.
+- **Livelihoods:** incomes of the people in the deals' reserves (for the years a won deal counts, weighted like existing reserves' forest) and in WWF-US's community conservancies (Namibia, Nepal, Bhutan; one year of the year's work).
+- **Mangroves:** WWF's Mangroves for Community and Climate project protected and restored 2.4 million acres (the carbon branch) and supports 300,000 people's livelihoods each year (its own branch, credited without the forest-loss counterfactual, which is the carbon's question).
 - **Protection policy and other landscapes:** public affairs and the country programmes' work beyond the deals, counted as tropical forest whose protection the work advances.
 - **Great Plains grasslands:** ranchers in WWF-US's grazing network commit not to plough for ten years (1.3 million acres over five years), and the year's 10,000 acres of restored grassland take up carbon.
 - **Companies' forests:** Forests Forward covers 10 million acres of forest that companies own, manage or buy from.
@@ -40,7 +40,7 @@ Each programme's work becomes one or more of eight branches. Each branch counts 
 
 The cost is all of WWF-US's programme spending with its overhead, {{row:cost_total}}. Each branch's outcome is for its whole line's work, set against that one cost.
 
-- **Forest at risk:** the hectares × a yearly loss rate on comparable unprotected land (a judgment, anchored on the tropics' 0.4% a year) × the tropics' CO₂ per hectare lost (shared: 2.4 billion tonnes over 3.7 million hectares).
+- **Forest at risk:** the hectares × a yearly loss rate on comparable unprotected land (a judgment: for the deals 0.1%, set so the rows match ARPA's own estimate of the CO₂ it avoided; for the policy work 0.35%, nearer the tropics' 0.4%) × the tropics' CO₂ per hectare lost (shared: 2.4 billion tonnes over 3.7 million hectares).
 - **Share prevented:** the shared protected-area effect, deforestation 41% lower than on matched unprotected land (Wolf et al. 2021).
 - **Years counted:** the shared years a won deal or policy counts, after a wait, discounted.
 - **Pandemic risk:** the shared chain the family's forest models use. The yearly chance of a COVID-scale pandemic × the share of new diseases from land-use change × the share of that which scales with tropical clearing, per hectare of the tropics' yearly loss.
@@ -50,12 +50,12 @@ The cost is all of WWF-US's programme spending with its overhead, {{row:cost_tot
 
 ### What drives the result
 
-At the defaults the permanence deals give about half of the result, most of it through pandemic risk. Grasslands, companies' forests, local incomes and mangroves give about a tenth each, protection policy less, and clean energy and the schools almost nothing.
+At the defaults the permanence deals give about a quarter of the result (most of it pandemic risk), the mangrove project's livelihoods another quarter and the Great Plains grasslands about a fifth. Protection policy and companies' forests give under a tenth each; mangrove carbon, the deals' and conservancies' incomes and clean energy a few percent each; the schools almost nothing.
 
 The biggest swings:
 
-- **Shared settings:** the mobiliser's share, the missing-data discount, the discount rate, the years a win counts and the value of a healthy year.
-- **Local incomes:** the gain is a judgment from a wide range that runs from a loss to a gain. At its ends it moves the result about fivefold.
+- **Local incomes:** the gain is a judgment whose range runs from a loss to a gain. At its ends the result runs from below zero to about three times the best guess. This is why about a tenth of the simulation's draws fall at or below zero.
+- **Shared settings:** the missing-data discount, the mobiliser's share, the discount rate, the years a win counts and the next-dollar figure.
 - **The deals' inputs:** the forest loss rate without protection, WWF-US's share of the credit, and the share of land-use disease risk that scales with tropical clearing.
 
 ### Where we differ
@@ -65,7 +65,8 @@ There is no evaluator model of WWF-US to differ from. WWF's own reports count ac
 ### Biggest uncertainties
 
 - **Pandemic risk.** We assume the risk falls in proportion to tropical forest kept. No study has measured that, and it carries most of the deals' result.
-- **How much forest the deals save.** The deals mostly fund existing protected areas, valued at a judged quarter of a new protection. The loss rate their forests would face is a judgment. ARPA's own estimate, 104 million tonnes of CO₂ avoided over about two decades, is close to what our rows imply for a new hectare.
+- **How much forest the deals save.** The deals mostly fund existing protected areas, valued at a judged quarter of a new protection. The loss rate their forests would face is a judgment, set so that on ARPA's own mix of new and existing areas our rows give ARPA's own estimate (104 million tonnes of CO₂ avoided over about two decades on some 60 million hectares, about 0.09 tonnes a hectare a year). That estimate is ARPA's, not an independent evaluation.
+- **The mangrove project's people.** The 300,000 people supported each year are WWF's own count, and how much their incomes change is a judgment.
 - **WWF-US's share.** Donors, the funds that run the deals, other NGOs and WWF's other offices share the work, and governments carry it out.
 - **The reach of the unreported work.** The policy work, community conservancies and livelihoods publish no counts, so their hectares and people are judgments.
 
@@ -78,7 +79,13 @@ There is no evaluator model of WWF-US to differ from. WWF's own reports count ac
 
 ### How this model was checked
 
-Built with the build-cea skill on 2026-11-27 as one item of a parallel batch, in a session that could not start subagents. The research was done by the builder, and the model passed the mechanical preflight (`scripts/preflight.ts`). The independent audit rounds (audit-cea in fresh subagents) have not run yet; this section will list them when they do.
+Built with the build-cea skill on 2026-11-27 as one item of a parallel batch, in a session that could not start subagents. The research was done by the builder, and the model passed the mechanical preflight (`scripts/preflight.ts`). An independent audit (audit-cea, round 1, audits/wwf-charityevals/audit-r1.md) found 1 high, 3 medium and 7 low findings, all fixed:
+
+- **High:** the deals' forest loss rate rested on a cross-check with ARPA's own estimate that was miscalculated by about ten times. It is now 0.1% (0.05-0.4%), anchored on that estimate with the arithmetic shown.
+- **Medium:** the mangrove project's livelihoods were cut by the forest-loss counterfactual; they now have their own credit. WWF-US's next-dollar figure used a below-neutral factor without evidence; it now uses the neutral one (35%). The charity record mapped the model to only the first of five programme lines; it now has one line covering all five.
+- **Low:** the companies' forests' pandemic risk counts only their tropical share; ARPA Comunidades' new areas are no longer counted twice, and its reserves count only the part outside ARPA; the period counts the 13 years of the work; the deals' people count like their reserves' forest and the conservancies' for one year; the story splits carbon, pandemic risk and incomes; the grassland loss rate has a range; wording fixes.
+
+Together these moved the result from 1.7e-4 to 1.2e-4 years per $1,000.
 
 The build added two shared facts that every forest-protection model now reads: the protected-area effect (`climate.protected_area_forest_loss_cut`) and the weight of better management of an existing protected area (`climate.improved_management_weight`).
 

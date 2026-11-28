@@ -3,13 +3,13 @@
   "name": "WWF (World Wildlife Fund)",
   "kind": "charity",
   "cause": "climate",
-  "beneficiaries": {"world":0.835,"BRA":0.042,"COL":0.0308,"NAM":0.021,"PER":0.0158,"MEX":0.015,"MDG":0.015,"MOZ":0.015,"NPL":0.0052,"BTN":0.0052},
-  "beneficiaries_note": "Our build: by share of the result at the defaults. Forest, mangrove and grassland carbon, power displaced and the forest branches' pandemic risk, spread by world population (84%); the permanence deals' and community conservancies' local incomes (10%: Brazil 40%, Namibia 20%, Peru and Colombia 15% each, Nepal and Bhutan 5% each, a judgment by the people in the deals' reserves and the conservancies); the mangrove project's livelihoods (6%, equally over Mexico, Colombia, Madagascar and Mozambique, the countries WWF-US's report names, a judgment).",
+  "beneficiaries": {"world":0.704,"COL":0.0696,"MEX":0.063,"MDG":0.063,"MOZ":0.063,"BRA":0.0176,"NAM":0.0088,"PER":0.0066,"NPL":0.0022,"BTN":0.0022},
+  "beneficiaries_note": "Our build: by share of the result at the defaults. Forest, mangrove and grassland carbon, power displaced and the forest branches' pandemic risk, spread by world population (70%); the mangrove project's livelihoods (25%, equally over Mexico, Colombia, Madagascar and Mozambique, the countries WWF-US's report names, a judgment); the permanence deals' and community conservancies' local incomes (4%: Brazil 40%, Namibia 20%, Peru and Colombia 15% each, Nepal and Bhutan 5% each, a judgment by the people in the deals' reserves and the conservancies).",
   "template": "conservation",
   "estimate_basis": "past_average",
   "charity": "wwf",
   "owner": "charityevals",
-  "summary": "WWF-US (World Wildlife Fund, Inc.), the US member of the WWF network, funds long-term financing deals for protected areas in the Amazon, the Andes and Bhutan, runs WWF's offices in Latin America, Bhutan, Namibia and Nepal, and works with ranchers, companies and governments on forests, grasslands and climate. We model all five programme lines of its fiscal year 2025 (July 2024 to June 2025: $289.6 million of programmes, $367.0 million in all) as eight branches and get {{result}} years of healthy life per $1,000. Most of the result is carbon kept in forests and grassland and a small cut in pandemic risk from forest kept, resting on the protected-area literature and our judgments rather than on WWF's own measurement: how much forest the deals really save, and WWF-US's share of the credit for them, are the biggest uncertainties. No branch is measured against a comparison group, so every one takes the missing-data discount.",
+  "summary": "WWF-US (World Wildlife Fund, Inc.), the US member of the WWF network, funds long-term financing deals for protected areas in the Amazon, the Andes and Bhutan, runs WWF's offices in Latin America, Bhutan, Namibia and Nepal, and works with ranchers, companies and governments on forests, grasslands and climate. We model all five programme lines of its fiscal year 2025 (July 2024 to June 2025: $289.6 million of programmes, $367.0 million in all) as nine branches and get {{result}} years of healthy life per $1,000. Most of the result is carbon kept in forests and grassland, a small cut in pandemic risk from forest kept, and the incomes of the people WWF's mangrove project supports, resting on the protected-area literature and our judgments rather than on WWF's own measurement: how much local incomes change, how much forest the deals really save and WWF-US's share of the credit are the biggest uncertainties. No branch is measured against a comparison group, so every one takes the missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: WWF (World Wildlife Fund, US)",
@@ -74,7 +74,7 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 helps protect forests, mangroves and grasslands. Its climate work alone keeps **one tonne of carbon dioxide** out of the air for every **{1000 / (1000 * tco2e_bridged / cost_total)|$}**.",
+    "sentence": "$1,000 helps protect forests, mangroves and grasslands. The carbon its work keeps out of the air comes to **one tonne of carbon dioxide** for every **{1000 / (1000 * tco2e_bridged / cost_total)|$}**.",
     "questions": {
       "ln_gain_per_person_year": "How much do the incomes of people living in or beside the protected areas change each year?",
       "pfp_loss_rate": "What share of the deals' forests would be cleared each year without protection?",
@@ -102,11 +102,19 @@
       },
       {
         "total": "dalys_from_tco2e * leverage_funging_adj / outcome_total * result|y",
-        "text": "years of healthy life from the climate work"
+        "text": "years of healthy life from the carbon kept"
       },
       {
-        "op": "+ {(1 - dalys_from_tco2e * leverage_funging_adj / outcome_total) * result|y}",
-        "text": "from local incomes, a lower pandemic risk and its other work"
+        "op": "+ {(pfp_uov_pandemic * pfp_credit + pol_uov_pandemic * pol_credit + mkt_uov_pandemic * mkt_credit) * uov_value_here * leverage_funging_adj / outcome_total * result|y}",
+        "text": "from a lower chance of a new pandemic"
+      },
+      {
+        "total": "(dalys_from_tco2e + (pfp_uov_pandemic * pfp_credit + pol_uov_pandemic * pol_credit + mkt_uov_pandemic * mkt_credit) * uov_value_here) * leverage_funging_adj / outcome_total * result|y",
+        "text": "years of healthy life from the carbon and the pandemic risk"
+      },
+      {
+        "op": "+ {(1 - (dalys_from_tco2e + (pfp_uov_pandemic * pfp_credit + pol_uov_pandemic * pol_credit + mkt_uov_pandemic * mkt_credit) * uov_value_here) * leverage_funging_adj / outcome_total) * result|y}",
+        "text": "from local incomes"
       },
       {
         "total": "result|y",
@@ -130,7 +138,7 @@
         "page": "Part III line 4a",
         "quote": "ExpenseAmt 83555567 (GLOBAL CONSERVATION), of which GrantAmt 50504848"
       },
-      "explainer": "WWF-US's largest programme line in WWF-US's fiscal year 2025 (July 2024 to June 2025): forests, oceans, wildlife, fresh water, food and climate work in the US and abroad, including $50.5 million of grants, mostly to WWF offices abroad (Schedule F: $86.3 million of grants outside the US in all, $23.5 million of it to Europe, where WWF International sits). Grants to sister organisations count as the activities they fund, so they are in the branches below: Project Finance for Permanence deals (pfp_), livelihoods (liv_), mangroves (mang_), wildlife and landscapes (pol_), US grasslands (ranch_) and climate (clim_)."
+      "explainer": "WWF-US's largest programme line in WWF-US's fiscal year 2025 (July 2024 to June 2025): forests, oceans, wildlife, fresh water, food and climate work in the US and abroad, including $50.5 million of grants, mostly to WWF offices abroad (Part IX line 3: $87.5 million of grants outside the US in all; Schedule F puts $23.5 million of it in Europe, where WWF International sits). Grants to sister organisations count as the activities they fund, so they are in the branches below: Project Finance for Permanence deals (pfp_), livelihoods (liv_), mangroves (mang_), wildlife and landscapes (pol_), US grasslands (ranch_) and climate (clim_)."
     },
     {
       "id": "country_programs",
@@ -449,18 +457,15 @@
       "id": "pfp_period_years",
       "domain": "positive",
       "section": "reach",
-      "label": "Years of WWF-led permanence deals counted (2014 to 2025)",
-      "format": "integer",
-      "value": 12,
-      "kind": "observed",
-      "source": {
-        "title": "Cabrera, Planitzer, Yudelman and Tua (2021), Securing Sustainable Financing for Conservation Areas: A Guide to Project Finance for Permanence (World Bank Amazon Sustainable Landscapes Program and WWF)",
-        "url": "https://documents1.worldbank.org/curated/en/438031638766355288/text/Securing-Sustainable-Financing-for-Conservation-Areas-A-Guide-to-Project-Finance-for-Permanence.txt",
-        "retrieved": "2026-11-27",
-        "page": "Section 3.1",
-        "quote": "ARPA for Life ... in May 2014 and it is scheduled to be implemented over a 25-year period"
+      "label": "Years of work behind the WWF-led permanence deals counted (2013 to 2025)",
+      "format": "number",
+      "value": {
+        "low": 12,
+        "best": 13,
+        "high": 14
       },
-      "explainer": "From ARPA for Life (May 2014) to ARPA Comunidades (November 2025), counting both years: the five WWF-led deals of the period (ARPA for Life 2014, Bhutan for Life 2017, Patrimonio del Perú 2019, Herencia Colombia 2022, ARPA Comunidades 2025). A deal takes several years of work, so a year's spending is set against a twelfth of the period's deals: a past average (Convention 11). The deals WWF joined but others led (Costa Rica's, Canada's) are left out.",
+      "kind": "judgment",
+      "explainer": "The five WWF-led deals of the period: ARPA for Life (its new memorandum signed in May 2014, after the restructuring of ARPA's second phase: the guide's section 3.1, \"Phase III was the result of the program's restructuring and the signing of a new MoU in 2014\"), Bhutan for Life 2017, Patrimonio del Perú 2019, Herencia Colombia 2022 and ARPA Comunidades (announced November 2025, worked out in WWF-US's fiscal years 2024 and 2025). The years are those of the work: from 2013, when ARPA for Life was being prepared, to 2025, counting both, 13 (12-14). A year's spending is set against a thirteenth of the period's deals: a past average (Convention 11). The deals WWF joined but others led (Costa Rica's, Canada's) are left out.",
       "unit": "years"
     },
     {
@@ -476,9 +481,23 @@
       "section": "reach",
       "label": "Permanence deals: existing protected hectares better managed a year (period average)",
       "format": "number",
-      "formula": "(pfp_arpa_ha - pfp_arpa_new_ha + pfp_bhutan_ha + pfp_peru_ha + pfp_colombia_ha * pfp_colombia_land_share - pfp_colombia_new_ha + pfp_arpac_acres * ha_per_acre) / pfp_period_years",
+      "formula": "(pfp_arpa_ha - pfp_arpa_new_ha + pfp_bhutan_ha + pfp_peru_ha + pfp_colombia_ha * pfp_colombia_land_share - pfp_colombia_new_ha + (pfp_arpac_acres - pfp_arpac_new_acres) * ha_per_acre * pfp_arpac_not_in_arpa_share) / pfp_period_years",
       "unit": "hectares",
-      "explainer": "The deals' existing protected land, a twelfth of it a year. ARPA Comunidades' reserves overlap ARPA's; they are counted again because the later deal funds different work in them (community management), at the same better-management weight."
+      "explainer": "The deals' existing protected land, a thirteenth of it a year, without the new areas each deal adds (counted in full above). ARPA Comunidades' reserves count only the share not already under ARPA for Life: a second layer of management on a reserve ARPA already funds prevents little more forest loss (improved_management_weight's own logic: better management closes part of a remaining gap)."
+    },
+    {
+      "id": "pfp_arpac_not_in_arpa_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "ARPA Comunidades: share of its existing reserves' hectares not already under ARPA for Life",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: ARPA covers both strict and sustainable-use units across the Brazilian Amazon, and ARPA Comunidades builds on it in 60 sustainable-use reserves (fundsforNGOs: \"ARPA Comunidades builds on the two-decade legacy of the Amazon Region Protected Areas (ARPA) program\"), so most of its hectares are already in ARPA: 30% (10-70%) outside it."
     },
     {
       "id": "pfp_ha",
@@ -489,18 +508,40 @@
       "unit": "hectares"
     },
     {
-      "id": "livelihood_people",
+      "id": "liv_deal_people",
       "domain": "positive",
+      "section": "reach",
+      "label": "Livelihoods: people in the reserves of the year's share of the permanence deals",
+      "format": "integer",
+      "value": {
+        "low": 8000,
+        "best": 25000,
+        "high": 100000
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: ARPA Comunidades names more than 130,000 people in its reserves (fundsforNGOs: \"the program will support more than 130,000 people\"), and the earlier deals' reserves hold more; a thirteenth of the period's deals gives about 25,000 people a year (8,000-100,000). Their gain counts for the years a won deal counts."
+    },
+    {
+      "id": "liv_conservancy_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Livelihoods: people whose incomes the year's community conservation work changes",
+      "format": "integer",
+      "value": {
+        "low": 20000,
+        "best": 75000,
+        "high": 300000
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: WWF-US supports communal conservancies in Namibia (where conservancies are home to a few hundred thousand people), community forests and buffer zones in Nepal and Bhutan, and community resource groups in Latin America; the share its year's work reaches is about 75,000 people (20,000-300,000). An ongoing programme's flow: one year (Convention 3)."
+    },
+    {
+      "id": "livelihood_people",
       "section": "reach",
       "label": "Livelihoods: people whose incomes the year's deals and community conservation change",
       "format": "integer",
-      "value": {
-        "low": 30000,
-        "best": 100000,
-        "high": 400000
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: ARPA Comunidades names more than 130,000 people in its reserves (fundsforNGOs: \"the program will support more than 130,000 people\"), and the earlier deals' areas and WWF-US's community conservancies (Namibia, Nepal, Bhutan) hold more; a twelfth of the period's deals plus the year's community work gives about 100,000 people a year (30,000-400,000). The mangrove project's people are in the mang_ branch."
+      "formula": "liv_deal_people + liv_conservancy_people",
+      "explainer": "The deals' and the conservancies' people. The mangrove project's people are in the mangrove rows."
     },
     {
       "id": "mang_acres",
@@ -726,7 +767,7 @@
     {
       "id": "health_people",
       "section": "reach",
-      "label": "People whose health the protection changes directly (counted in PRANA instead)",
+      "label": "People whose health the protection changes directly (none counted; pandemic risk is in the forest branches)",
       "format": "integer",
       "formula": "0",
       "explainer": "0: none of WWF-US's programmes reports a health effect with a dose. Water and air quality from intact forest and grassland are positive shares in the branches' unmodelled-benefits rows; pandemic risk is counted in the forest branches."
@@ -830,12 +871,12 @@
       "label": "Permanence deals: yearly forest loss rate on comparable unprotected land",
       "format": "percent",
       "value": {
-        "low": 0.001,
-        "best": 0.0025,
-        "high": 0.008
+        "low": 0.0005,
+        "best": 0.001,
+        "high": 0.004
       },
       "kind": "judgment",
-      "explainer": "The rate the deals' forests would lose a year without protection, on land like them (the protected-area effect is measured against matched unprotected land). Anchors: the tropics lose about 3.7 million hectares of primary forest a year ({{row:tropical_loss_2023}}) out of roughly a billion, about 0.4%; the deals' areas are large and mostly remote, so less. 0.25% (0.1-0.8%). Cross-check: ARPA's own estimate is 104 million tonnes of CO₂ avoided over about two decades on some 60 million hectares (fundsforNGOs: \"avoided an estimated 104 million tons of CO₂ emissions\"), roughly 0.08 tonnes a hectare a year; this row with the tropics' CO₂ per hectare and the 41% protection effect gives about 0.07 for a new hectare."
+      "explainer": "The rate the deals' forests would lose a year without protection, on land like them (the protected-area effect is measured against matched unprotected land). Anchor: ARPA's own estimate, 104 million tonnes of CO₂ avoided (fundsforNGOs: \"avoided an estimated 104 million tons of CO₂ emissions\") over about 20 years on about 60 million hectares, 0.087 tonnes a hectare a year. At 0.1% a year this row gives 0.001 × {{row:forest_tco2_per_ha_lost}} tonnes a hectare × 41% = 0.27 tonnes a year for a new hectare and 0.066 for an existing one at the better-management weight, so on ARPA's own mix (6 of 60 million hectares new) 0.087, the same. ARPA's figure is its own and may be high, so the range runs low (0.05%); its top, 0.4%, is the tropics' primary-forest loss of about 3.7 million hectares a year out of roughly a billion, for frontier land. 0.1% (0.05-0.4%)."
     },
     {
       "id": "pfp_at_risk_ha_per_year",
@@ -880,15 +921,16 @@
       },
       "kind": "judgment",
       "unit": "ln / year",
-      "explainer": "Our judgment, anchored on the largest matched study, Naidoo et al. (2019, Science Advances, doi 10.1126/sciadv.aav3006: more than 60,000 households near or far from 600 protected areas in 34 countries): households near protected areas with tourism had a 17% higher wealth index and were 16% less likely to be poor, with no evidence of harm on average, though protection sometimes cuts people off from land and fish. A wealth index isn't consumption, the deals' reserves and the mangrove coasts bring little tourism, and gains build slowly, so a small gain, 0.5% of consumption a year (ln 0.005), with a range from a 2% loss to a 4% gain. The same judgment as the family's other model of a land-protection charity."
+      "explainer": "Our judgment, anchored on the largest matched study, Naidoo et al. (2019, Science Advances, doi 10.1126/sciadv.aav3006: more than 60,000 households near or far from 600 protected areas in 34 countries): households near protected areas with tourism had a 17% higher wealth index and were 16% less likely to be poor, with no evidence of harm on average, though protection sometimes cuts people off from land and fish. A wealth index isn't consumption, the deals' reserves and the mangrove coasts bring little tourism, and gains build slowly, so a small gain, 0.5% of consumption a year (ln 0.005), with a range from a 2% loss to a 4% gain."
     },
     {
       "id": "liv_uov",
       "section": "effect",
-      "label": "Livelihoods: units of value over the years counted, discounted",
+      "label": "Livelihoods: units of value, the deals' people over the years counted and the conservancies' for one year, discounted",
       "format": "number",
-      "formula": "livelihood_people * ln_gain_per_person_year * protection_years * $uov_per_ln_consumption",
-      "unit": "UoV"
+      "formula": "(liv_deal_people * protection_years * improved_management_weight + liv_conservancy_people) * ln_gain_per_person_year * $uov_per_ln_consumption",
+      "unit": "UoV",
+      "explainer": "The income gain is Naidoo et al.'s effect of a protected area existing; most of the deals' people live in reserves that already existed, so their gain is weighted like those reserves' forest (improved_management_weight), a little low for the new areas' people. The conservancies' people count one year of the year's work."
     },
     {
       "id": "mang_loss_rate",
@@ -930,7 +972,7 @@
     {
       "id": "mang_uov",
       "section": "effect",
-      "label": "Mangroves: livelihoods, units of value for one year of the project's support",
+      "label": "Mangrove livelihoods: units of value for one year of the project's support",
       "format": "number",
       "formula": "mang_people * ln_gain_per_person_year * $uov_per_ln_consumption",
       "unit": "UoV",
@@ -972,16 +1014,20 @@
       "section": "effect",
       "label": "Grasslands: yearly loss of grassland to cropland, Northern Great Plains",
       "format": "percent",
-      "value": 0.0055,
-      "kind": "observed",
+      "value": {
+        "low": 0.004,
+        "best": 0.0055,
+        "high": 0.008
+      },
+      "kind": "estimate",
+      "explainer": "WWF's own satellite analysis of the region where the ranches are: 0.55% in 2016 and 0.75% in 2015 (the source's quote). Later reports count 1.6-1.9 million acres a year across the whole Great Plains (2021-2022), a similar or lower rate. 0.55% (0.4-0.8%), the range across years.",
       "source": {
         "title": "World Wildlife Fund, 2017 Plowprint Report (copy hosted by the South Dakota Grassland Coalition)",
         "url": "https://sdgrass.org/wp-content/uploads/2017/10/plowprint_AnnualReport_2017_revWEB_FINAL.pdf",
         "retrieved": "2026-11-27",
         "page": "Northern Great Plains Overview",
         "quote": "Over 700,000 acres of grassland were lost to cropland in the Northern Great Plains in 2016. Similar to the GP region, this represents a decrease in the annual loss rate to 0.55%, as compared to 0.75% in 2015."
-      },
-      "explainer": "WWF's own satellite analysis of the region where the ranches are. Later reports count 1.6-1.9 million acres a year across the whole Great Plains (2021-2022), a similar rate."
+      }
     },
     {
       "id": "ranch_site_vs_regional",
@@ -1141,19 +1187,42 @@
       "explainer": "Our judgment, anchored on studies of forest certification and supply-chain standards: Blackman, Goff and Rivera Planter (2018, Journal of Environmental Economics and Management) found no significant effect of FSC certification on deforestation in Mexico; Carlson et al. (2018, PNAS) found certified oil-palm estates cleared about a third less forest, on estates with little forest left; Heilmayr and Lambin (2016, PNAS) found small effects of Chile's certification and zero-deforestation pledges. 10% (0-30%)."
     },
     {
-      "id": "mkt_tco2_per_ha_lost",
+      "id": "mkt_tropical_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Companies' forests: share that is tropical",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: Forests Forward works with companies whose forests and sourcing areas are mostly temperate working forests in North America, Europe and Chile, with tropical concessions and sourcing regions (Brazil, Indonesia, Central Africa) a minority: 30% (10-70%)."
+    },
+    {
+      "id": "mkt_temperate_tco2_per_ha_lost",
       "domain": "positive",
       "section": "effect",
-      "label": "Companies' forests: CO₂ released per hectare lost",
+      "label": "Companies' forests: CO₂ released per hectare of temperate working forest lost",
       "format": "number",
       "value": {
         "low": 150,
-        "best": 350,
-        "high": 650
+        "best": 220,
+        "high": 300
       },
       "kind": "judgment",
-      "explainer": "Our judgment: the programme's forests are a mix of temperate working forests (about 150-300 tonnes of CO₂ a hectare) and tropical ones (the tropics' average, {{row:forest_tco2_per_ha_lost}}): 350 (150-650).",
+      "explainer": "Our judgment: temperate managed forests hold roughly 150-300 tonnes of CO₂ a hectare in their trees and litter (less than the tropics' primary forest, {{row:forest_tco2_per_ha_lost}}), being cut and regrown: 220 (150-300).",
       "unit": "t CO₂ / ha"
+    },
+    {
+      "id": "mkt_tco2_per_ha_lost",
+      "section": "effect",
+      "label": "Companies' forests: CO₂ released per hectare lost",
+      "format": "number",
+      "formula": "mkt_tropical_share * forest_tco2_per_ha_lost + (1 - mkt_tropical_share) * mkt_temperate_tco2_per_ha_lost",
+      "unit": "t CO₂ / ha",
+      "explainer": "The tropics' average for the tropical share and the temperate figure for the rest."
     },
     {
       "id": "mkt_at_risk_ha_per_year",
@@ -1535,9 +1604,10 @@
     {
       "id": "mkt_risk_years",
       "section": "effect",
-      "label": "Catastrophic risk: companies' forests' cut in the yearly pandemic chance × one year",
+      "label": "Catastrophic risk: companies' tropical forests' cut in the yearly pandemic chance × one year",
       "format": "small",
-      "formula": "mkt_at_risk_ha_per_year * risk_per_ha_year"
+      "formula": "mkt_at_risk_ha_per_year * mkt_tropical_share * risk_per_ha_year",
+      "explainer": "Only the tropical share: the pandemic-risk chain is per hectare of the tropics' forest loss."
     },
     {
       "id": "mkt_uov_pandemic",
@@ -1850,7 +1920,7 @@
         "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "Positive: coastal protection from storms and fish nurseries (not counted); negative: leakage of cutting to other coasts. Net +10% (−30% to +50%).",
+      "explainer": "Positive: the coasts' storm protection and the carbon of the project's restored stands (not counted); negative: leakage of cutting to other coasts. Net +10% (−30% to +50%).",
       "side_effect": "added"
     },
     {
@@ -1859,7 +1929,7 @@
       "label": "Mangroves: missing-data discount",
       "format": "percent",
       "formula": "$missing_data_discount",
-      "explainer": "Thin (Convention 12): WWF's acres and people are its own counts, with no comparison group; the loss rate and carbon are judgments. So the branch takes the shared discount for results nobody measured."
+      "explainer": "Thin (Convention 12): WWF's acres are its own count, with no comparison group; the loss rate and carbon are judgments. So the branch takes the shared discount for results nobody measured."
     },
     {
       "id": "mang_total_adj",
@@ -1875,6 +1945,85 @@
       "format": "multiple",
       "formula": "mang_total_adj * (1 + mang_unmodelled_benefits_adj) * marginal_vs_past_average",
       "explainer": "The branch's adjustments × (1 + its unmodelled effects) × the next-dollar figure: this branch's outcome is a won deal, rule, policy or company programme set against a year's spending, a past average (Convention 11)."
+    },
+    {
+      "id": "mliv_evidence_adj",
+      "section": "adjustments",
+      "label": "Mangrove livelihoods: evidence adjustment",
+      "format": "multiple",
+      "formula": "mang_evidence_adj",
+      "explainer": "As for the mangroves' carbon: WWF's own count of people and acres, a varied set of coasts."
+    },
+    {
+      "id": "mliv_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Mangrove livelihoods: share of the outcome that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the gain is already a difference from comparable households (Naidoo et al. 2019), so nothing more is netted out; the forest-loss counterfactual (protection_effect) is the mangroves' carbon question, not this one (Convention 5)."
+    },
+    {
+      "id": "mliv_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Mangrove livelihoods: WWF-US's share among those who paid for or did the same work",
+      "format": "percent",
+      "formula": "mang_attribution_share_shared",
+      "explainer": "The mangrove project's share: the same parties stand behind its livelihood work as behind its mangroves."
+    },
+    {
+      "id": "mliv_attribution_share",
+      "section": "adjustments",
+      "label": "Mangrove livelihoods: share of credit used",
+      "format": "percent",
+      "formula": "mliv_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among those who paid for or did the same work, times the mobiliser's share: the rest of the credit stays with the governments and communities that carry out the result (docs/normalization.md 2.24).",
+      "credit": "win"
+    },
+    {
+      "id": "mliv_implementation_adj",
+      "section": "adjustments",
+      "label": "Mangrove livelihoods: share delivered",
+      "format": "percent",
+      "formula": "mang_implementation_adj",
+      "explainer": "As for the mangroves: the share of the project's sites whose community management holds."
+    },
+    {
+      "id": "mliv_unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Mangrove livelihoods: effects not modelled, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": -0.1,
+        "best": 0.1,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "Positive: fish nurseries that raise catches beyond the project's own livelihood work, and storm protection of homes and fields; negative: access lost to cut mangroves. Net +10% (−10% to +40%).",
+      "side_effect": "added"
+    },
+    {
+      "id": "mliv_missing_data_adj",
+      "section": "adjustments",
+      "label": "Mangrove livelihoods: missing-data discount",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin (Convention 12): the 300,000 people are WWF's own count, and no study measured the project's effect on their incomes; the gain is the shared judgment anchored on Naidoo et al. (2019). So the branch takes the shared discount for results nobody measured."
+    },
+    {
+      "id": "mliv_total_adj",
+      "section": "adjustments",
+      "label": "Mangrove livelihoods: product of the adjustments",
+      "format": "multiple",
+      "formula": "mliv_evidence_adj * mliv_counterfactual_adj * mliv_attribution_share * mliv_implementation_adj * mliv_missing_data_adj"
+    },
+    {
+      "id": "mliv_credit",
+      "section": "adjustments",
+      "label": "Mangrove livelihoods: share of the branch's outcome credited to the year's dollar",
+      "format": "multiple",
+      "formula": "mliv_total_adj * (1 + mliv_unmodelled_benefits_adj) * marginal_vs_past_average",
+      "explainer": "The branch's adjustments × (1 + its unmodelled effects) × the next-dollar figure, as for the mangroves' carbon (a won management plan set against a year's spending)."
     },
     {
       "id": "pol_evidence_adj",
@@ -2416,7 +2565,15 @@
       "section": "adjustments",
       "label": "For reading: mangroves, healthy years before adjustments",
       "format": "number",
-      "formula": "mang_tco2e * tco2e_value_here + mang_uov * uov_value_here",
+      "formula": "mang_tco2e * tco2e_value_here",
+      "explainer": "The branch's outcomes before its adjustments, in healthy years: the weight of the branch in the averages below."
+    },
+    {
+      "id": "mliv_dalys_raw",
+      "section": "adjustments",
+      "label": "For reading: mangrove livelihoods, healthy years before adjustments",
+      "format": "number",
+      "formula": "mang_uov * uov_value_here",
       "explainer": "The branch's outcomes before its adjustments, in healthy years: the weight of the branch in the averages below."
     },
     {
@@ -2464,7 +2621,7 @@
       "section": "adjustments",
       "label": "Evidence adjustment: weighted average of the branches",
       "format": "multiple",
-      "formula": "(pfp_dalys_raw * pfp_evidence_adj + liv_dalys_raw * liv_evidence_adj + mang_dalys_raw * mang_evidence_adj + pol_dalys_raw * pol_evidence_adj + ranch_dalys_raw * ranch_evidence_adj + mkt_dalys_raw * mkt_evidence_adj + clim_dalys_raw * clim_evidence_adj + edu_dalys_raw * edu_evidence_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
+      "formula": "(pfp_dalys_raw * pfp_evidence_adj + liv_dalys_raw * liv_evidence_adj + mang_dalys_raw * mang_evidence_adj + mliv_dalys_raw * mliv_evidence_adj + pol_dalys_raw * pol_evidence_adj + ranch_dalys_raw * ranch_evidence_adj + mkt_dalys_raw * mkt_evidence_adj + clim_dalys_raw * clim_evidence_adj + edu_dalys_raw * edu_evidence_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + mliv_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row (Convention 4), weighted by the branch's healthy years before adjustments."
     },
     {
@@ -2472,7 +2629,7 @@
       "section": "adjustments",
       "label": "Counterfactual: weighted average of the branches",
       "format": "percent",
-      "formula": "(pfp_dalys_raw * pfp_counterfactual_adj + liv_dalys_raw * liv_counterfactual_adj + mang_dalys_raw * mang_counterfactual_adj + pol_dalys_raw * pol_counterfactual_adj + ranch_dalys_raw * ranch_counterfactual_adj + mkt_dalys_raw * mkt_counterfactual_adj + clim_dalys_raw * clim_counterfactual_adj + edu_dalys_raw * edu_counterfactual_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
+      "formula": "(pfp_dalys_raw * pfp_counterfactual_adj + liv_dalys_raw * liv_counterfactual_adj + mang_dalys_raw * mang_counterfactual_adj + mliv_dalys_raw * mliv_counterfactual_adj + pol_dalys_raw * pol_counterfactual_adj + ranch_dalys_raw * ranch_counterfactual_adj + mkt_dalys_raw * mkt_counterfactual_adj + clim_dalys_raw * clim_counterfactual_adj + edu_dalys_raw * edu_counterfactual_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + mliv_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row (Convention 4), weighted by the branch's healthy years before adjustments."
     },
     {
@@ -2480,7 +2637,7 @@
       "section": "adjustments",
       "label": "Share among those who paid for or did the same work: weighted average of the branches",
       "format": "percent",
-      "formula": "(pfp_dalys_raw * pfp_attribution_share_shared + liv_dalys_raw * liv_attribution_share_shared + mang_dalys_raw * mang_attribution_share_shared + pol_dalys_raw * pol_attribution_share_shared + ranch_dalys_raw * ranch_attribution_share_shared + mkt_dalys_raw * mkt_attribution_share_shared + clim_dalys_raw * clim_attribution_share_shared + edu_dalys_raw * edu_attribution_share_shared) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
+      "formula": "(pfp_dalys_raw * pfp_attribution_share_shared + liv_dalys_raw * liv_attribution_share_shared + mang_dalys_raw * mang_attribution_share_shared + mliv_dalys_raw * mliv_attribution_share_shared + pol_dalys_raw * pol_attribution_share_shared + ranch_dalys_raw * ranch_attribution_share_shared + mkt_dalys_raw * mkt_attribution_share_shared + clim_dalys_raw * clim_attribution_share_shared + edu_dalys_raw * edu_attribution_share_shared) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + mliv_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row (Convention 4), weighted by the branch's healthy years before adjustments."
     },
     {
@@ -2488,7 +2645,7 @@
       "section": "adjustments",
       "label": "Share of credit used: weighted average of the branches",
       "format": "percent",
-      "formula": "(pfp_dalys_raw * pfp_attribution_share + liv_dalys_raw * liv_attribution_share + mang_dalys_raw * mang_attribution_share + pol_dalys_raw * pol_attribution_share + ranch_dalys_raw * ranch_attribution_share + mkt_dalys_raw * mkt_attribution_share + clim_dalys_raw * clim_attribution_share + edu_dalys_raw * edu_attribution_share) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
+      "formula": "(pfp_dalys_raw * pfp_attribution_share + liv_dalys_raw * liv_attribution_share + mang_dalys_raw * mang_attribution_share + mliv_dalys_raw * mliv_attribution_share + pol_dalys_raw * pol_attribution_share + ranch_dalys_raw * ranch_attribution_share + mkt_dalys_raw * mkt_attribution_share + clim_dalys_raw * clim_attribution_share + edu_dalys_raw * edu_attribution_share) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + mliv_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row (Convention 4), weighted by the branch's healthy years before adjustments."
     },
     {
@@ -2496,7 +2653,7 @@
       "section": "adjustments",
       "label": "Share delivered: weighted average of the branches",
       "format": "percent",
-      "formula": "(pfp_dalys_raw * pfp_implementation_adj + liv_dalys_raw * liv_implementation_adj + mang_dalys_raw * mang_implementation_adj + pol_dalys_raw * pol_implementation_adj + ranch_dalys_raw * ranch_implementation_adj + mkt_dalys_raw * mkt_implementation_adj + clim_dalys_raw * clim_implementation_adj + edu_dalys_raw * edu_implementation_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
+      "formula": "(pfp_dalys_raw * pfp_implementation_adj + liv_dalys_raw * liv_implementation_adj + mang_dalys_raw * mang_implementation_adj + mliv_dalys_raw * mliv_implementation_adj + pol_dalys_raw * pol_implementation_adj + ranch_dalys_raw * ranch_implementation_adj + mkt_dalys_raw * mkt_implementation_adj + clim_dalys_raw * clim_implementation_adj + edu_dalys_raw * edu_implementation_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + mliv_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row (Convention 4), weighted by the branch's healthy years before adjustments."
     },
     {
@@ -2504,7 +2661,7 @@
       "section": "adjustments",
       "label": "Missing-data discount: weighted average of the branches",
       "format": "percent",
-      "formula": "(pfp_dalys_raw * pfp_missing_data_adj + liv_dalys_raw * liv_missing_data_adj + mang_dalys_raw * mang_missing_data_adj + pol_dalys_raw * pol_missing_data_adj + ranch_dalys_raw * ranch_missing_data_adj + mkt_dalys_raw * mkt_missing_data_adj + clim_dalys_raw * clim_missing_data_adj + edu_dalys_raw * edu_missing_data_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
+      "formula": "(pfp_dalys_raw * pfp_missing_data_adj + liv_dalys_raw * liv_missing_data_adj + mang_dalys_raw * mang_missing_data_adj + mliv_dalys_raw * mliv_missing_data_adj + pol_dalys_raw * pol_missing_data_adj + ranch_dalys_raw * ranch_missing_data_adj + mkt_dalys_raw * mkt_missing_data_adj + clim_dalys_raw * clim_missing_data_adj + edu_dalys_raw * edu_missing_data_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + mliv_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row (Convention 4). Every branch is thin, so it equals the shared discount."
     },
     {
@@ -2512,7 +2669,7 @@
       "section": "adjustments",
       "label": "Product of the adjustments: weighted average of the branches",
       "format": "multiple",
-      "formula": "(pfp_dalys_raw * pfp_total_adj + liv_dalys_raw * liv_total_adj + mang_dalys_raw * mang_total_adj + pol_dalys_raw * pol_total_adj + ranch_dalys_raw * ranch_total_adj + mkt_dalys_raw * mkt_total_adj + clim_dalys_raw * clim_total_adj + edu_dalys_raw * edu_total_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
+      "formula": "(pfp_dalys_raw * pfp_total_adj + liv_dalys_raw * liv_total_adj + mang_dalys_raw * mang_total_adj + mliv_dalys_raw * mliv_total_adj + pol_dalys_raw * pol_total_adj + ranch_dalys_raw * ranch_total_adj + mkt_dalys_raw * mkt_total_adj + clim_dalys_raw * clim_total_adj + edu_dalys_raw * edu_total_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + mliv_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row (Convention 4), weighted by the branch's healthy years before adjustments."
     },
     {
@@ -2520,7 +2677,7 @@
       "section": "adjustments",
       "label": "Effects not modelled: weighted average of the branches",
       "format": "percent",
-      "formula": "(pfp_dalys_raw * pfp_unmodelled_benefits_adj + liv_dalys_raw * liv_unmodelled_benefits_adj + mang_dalys_raw * mang_unmodelled_benefits_adj + pol_dalys_raw * pol_unmodelled_benefits_adj + ranch_dalys_raw * ranch_unmodelled_benefits_adj + mkt_dalys_raw * mkt_unmodelled_benefits_adj + clim_dalys_raw * clim_unmodelled_benefits_adj + edu_dalys_raw * edu_unmodelled_benefits_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
+      "formula": "(pfp_dalys_raw * pfp_unmodelled_benefits_adj + liv_dalys_raw * liv_unmodelled_benefits_adj + mang_dalys_raw * mang_unmodelled_benefits_adj + mliv_dalys_raw * mliv_unmodelled_benefits_adj + pol_dalys_raw * pol_unmodelled_benefits_adj + ranch_dalys_raw * ranch_unmodelled_benefits_adj + mkt_dalys_raw * mkt_unmodelled_benefits_adj + clim_dalys_raw * clim_unmodelled_benefits_adj + edu_dalys_raw * edu_unmodelled_benefits_adj) / (pfp_dalys_raw + liv_dalys_raw + mang_dalys_raw + mliv_dalys_raw + pol_dalys_raw + ranch_dalys_raw + mkt_dalys_raw + clim_dalys_raw + edu_dalys_raw)",
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row (Convention 4), weighted by the branch's healthy years before adjustments."
     },
     {
@@ -2545,11 +2702,11 @@
       "format": "percent",
       "value": {
         "low": 0.01,
-        "best": 0.05,
-        "high": 0.2
+        "best": 0.07,
+        "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "Only the clean-energy branch's tonnes displace fossil power (and its air pollution); the rest are land carbon and the schools' food. Their share of the credited tonnes is about 5% at the defaults (the clean-energy tonnes after their adjustments over all the credited tonnes; the row can't compute it from the branches, since a conversion row may not read the shared sliders those carry, normalization.md 2.5), 1-20% across the ranges (the clean-energy branch's credit is its most uncertain)."
+      "explainer": "Only the clean-energy branch's tonnes displace fossil power (and its air pollution); the rest are land carbon and the schools' food. Their share of the credited tonnes is about 7% at the defaults (the clean-energy tonnes after their adjustments over all the credited tonnes; the row can't compute it from the branches, since a conversion row may not read the shared sliders those carry, normalization.md 2.5), 1-25% across the ranges (the clean-energy branch's credit is its most uncertain)."
     },
     {
       "id": "fuel_smoke_factor",
@@ -2586,7 +2743,7 @@
         "high": 0.001
       },
       "kind": "judgment",
-      "explainer": "Only the schools' food waste carries methane (landfilled food, part of its footprint), and it is about 0.03% of the credited tonnes at the defaults, of which at most a quarter is methane: 0.01% (0-0.1%). A typed share, like fuel_share: the row can't compute it from the branches (normalization.md 2.5)."
+      "explainer": "Only the schools' food waste carries methane (landfilled food, part of its footprint), and it is about 0.04% of the credited tonnes at the defaults, of which at most a quarter is methane: 0.01% (0-0.1%). A typed share, like fuel_share: the row can't compute it from the branches (normalization.md 2.5)."
     },
     {
       "id": "tco2e_bridged",
@@ -2611,9 +2768,9 @@
       "section": "bridges",
       "label": "Income and deaths: units of value credited, all branches",
       "format": "number",
-      "formula": "pfp_uov_pandemic * pfp_credit + liv_uov * liv_credit + mang_uov * mang_credit + pol_uov_pandemic * pol_credit + mkt_uov_pandemic * mkt_credit",
+      "formula": "pfp_uov_pandemic * pfp_credit + liv_uov * liv_credit + mang_uov * mliv_credit + pol_uov_pandemic * pol_credit + mkt_uov_pandemic * mkt_credit",
       "unit": "UoV",
-      "explainer": "Each branch's units of value (local incomes, the pandemic risk cut by the forest branches) × that branch's credit."
+      "explainer": "Each branch's units of value (local incomes in the deals' reserves, the conservancies and the mangrove coasts; the pandemic risk cut by the forest branches) × that branch's credit."
     },
     {
       "id": "dalys_from_uov",
