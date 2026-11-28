@@ -4,18 +4,18 @@
   "kind": "charity",
   "cause": "global-health",
   "beneficiaries": {"USA":1},
-  "beneficiaries_note": "Our build: NICU families, mobile clinic patients and pregnant people reached by local partners in the US.",
+  "beneficiaries_note": "Our build: NICU families, mobile clinic patients, and the people given care, goods or classes by local partners in the US.",
   "template": "domestic-services",
   "estimate_basis": "unit_cost",
   "charity": "march-of-dimes",
   "owner": "charityevals",
-  "summary": "Most of March of Dimes' programme spending ($44m of community services, plus the medical-support part of its research and medical support line, about {{row:program_spend}} in 2025) goes to its own staff and partners in US communities and hospitals: NICU Family Support (52,075 families in partner hospitals' neonatal units), seven Mom & Baby Mobile Health Centers (5,259 visits) and local partnerships (collective-impact coalitions, micro-grants to doula and Healthy Start partners, group prenatal care). NICU support is valued as parents' lower distress during the stay, in WELLBYs; the clinics and partnerships as a few percent of the preterm-birth and maternal burden of the pregnancies they reach, with the deaths valued by age. The result, about {{result}} years of healthy life per $1,000, is low because the counted reach is small for the spending (about {{row:cost_per_person}} per family), the support is light against what hospitals and Medicaid already give, and no branch measures outcomes against a comparison group (each is discounted for missing data). The research, advocacy and education are a separate model.",
+  "summary": "Most of March of Dimes' programme spending (its community services line, {{row:cs_spend}}, plus the medical-support part of its research and medical support line, about {{row:program_spend}} in 2025) goes to its own staff and partners in US communities and hospitals: NICU Family Support ({{row:nicu_families}} families in partner hospitals' neonatal units), seven Mom & Baby Mobile Health Centers ({{row:mhc_visits}} visits), and community programmes that gave {{row:goods_people}} people basic needs items, blood pressure cuffs or vitamins, educated {{row:cedu_people}} in person and fund local doula, Healthy Start and group-care partners. NICU support is valued as parents' lower distress during the stay, in WELLBYs; the clinics, partners, cuffs and classes as a few percent of the preterm-birth and maternal burden (and stillbirths) of the pregnancies they reach, with the deaths valued by age; the goods also by their worth to low-income families. The result, about {{result}} years of healthy life per $1,000, is mostly judgment (its own ranges together span about three orders of magnitude): it is low because the counted reach is small for the spending (about {{row:cost_per_household}} per family), the support is light against what hospitals and Medicaid already give, and no branch measures outcomes against a comparison group (each is discounted for missing data). The research, advocacy and education are a separate model.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: March of Dimes: NICU Family Support, mobile health centres and community programmes (charityevals, 2025)",
     "url": "https://charityevals.org/march-of-dimes",
     "published": "2026-11-27",
-    "retrieved": "2026-11-27"
+    "retrieved": "2026-11-28"
   },
   "resources": [
     {
@@ -28,13 +28,19 @@
       "title": "March of Dimes Inc., Form 990 for 2025",
       "url": "https://www.marchofdimes.org/sites/default/files/2026-09/MOD_2025_Form_990_Public_Final.pdf",
       "type": "charity",
-      "note": "Part III line 4a (community collaboration, $43.8m, $1.6m of grants) and 4b; Part IX staff pay."
+      "note": "Part III line 4a and Schedule O p. 51 (community collaboration, $43.8m, $1.6m of grants: 22,000 people given goods or a service, 7,900 educated directly) and 4b; Part IX staff pay."
     },
     {
       "title": "Cooper et al. (2007), Impact of a family-centered care initiative on NICU care, staff and families, Journal of Perinatology 27:S32-S37",
       "url": "https://www.nature.com/articles/7211840.pdf",
       "type": "study",
       "note": "March of Dimes-funded evaluation of NICU Family Support at eight sites: a survey after the programme, no comparison group."
+    },
+    {
+      "title": "Cheng et al. (2021), Evaluating the effect of Family Integrated Care on maternal stress and anxiety in neonatal intensive care units, Journal of Reproductive and Infant Psychology",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31502862&resultType=core&format=json",
+      "type": "study",
+      "note": "The FICare cluster-randomised trial's maternal stress and anxiety results at day 21."
     },
     {
       "title": "van Wyk et al. (2024), Psychological distress in the neonatal intensive care unit: a meta-review, Pediatric Research",
@@ -83,13 +89,13 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 supports **NICU Family Support, mobile prenatal clinics and local partnerships for mothers and babies**, which spend about **{cost_total / households_reached|$}** for each **family they reach**.",
+    "sentence": "$1,000 supports **NICU Family Support, mobile prenatal clinics, and local partners' care, goods and classes for mothers and babies**, which spend about **{cost_total / households_reached|$}** for each **family they reach**.",
     "questions": {
-      "nicu_sd_gain": "How much less distressed are parents in the NICU with March of Dimes' support?",
+      "nicu_sd_gain": "How much less distressed are mothers in the NICU with March of Dimes' support?",
       "ls_effect_years": "How long does that relief last, in years?",
-      "nicu_counterfactual_adj": "How much of that support would parents not get from the hospital anyway?",
-      "implementation_adj": "What share of the families counted use the programme?",
-      "comm_people": "How many pregnant people do the local partnerships reach in a year?"
+      "nicu_implementation_adj": "What share of the families counted use the programme?",
+      "nicu_attribution_share": "How much of the programme's resources does March of Dimes provide, rather than the hospitals?",
+      "goods_value_per_household": "What are the goods a family receives worth, in dollars?"
     },
     "steps": [
       {
@@ -118,7 +124,7 @@
       },
       {
         "op": "+ {(1 - (dalys_from_wellby / (outcome_total / (1 + unmodelled_benefits_adj))) - ((mhc_illness_credited + mhc_uov_credited * dalys_from_uov / uov_bridged) / (outcome_total / (1 + unmodelled_benefits_adj)))) * result|y}",
-        "text": "from the local partnerships"
+        "text": "from the local partners' care, goods and classes"
       },
       {
         "total": "result|y",
@@ -222,7 +228,7 @@
         "quote": "In 2025, our NICU Family Support program served 52,075 families in hospitals nationwide.",
         "retrieved": "2026-11-27"
       },
-      "explainer": "March of Dimes' own count across its partner hospitals' neonatal intensive care units (about 70 sites in 2024): family education, comfort and connection with a March of Dimes family support specialist or the unit's own staff trained by March of Dimes. It counts the families in the units, not those who used the service (implementation_adj).",
+      "explainer": "March of Dimes' own count across its partner hospitals' neonatal intensive care units (about 70 sites in 2024): family education, comfort and connection with a March of Dimes family support specialist or the unit's own staff trained by March of Dimes. It counts the families in the units, not those who used the service (nicu_implementation_adj).",
       "unit": "families"
     },
     {
@@ -288,24 +294,62 @@
       "explainer": "The units provide prenatal and postpartum care first, and also primary care for women and newborn care (2025 Annual Report, p. 13); no split is published. 70%, 40% to 90%."
     },
     {
-      "id": "comm_people",
+      "id": "goods_people",
       "domain": "positive",
       "section": "reach",
-      "label": "Community programmes: pregnant people reached by local partnerships a year",
+      "label": "Community programmes: people given goods or a service directly, 2025",
       "format": "integer",
+      "value": 22000,
+      "kind": "observed",
+      "source": {
+        "title": "March of Dimes Inc., Form 990 for 2025, Schedule O: Part III line 4a, community collaboration",
+        "url": "https://www.marchofdimes.org/sites/default/files/2026-09/MOD_2025_Form_990_Public_Final.pdf",
+        "page": "p. 51",
+        "quote": "ADDITIONALLY, MORE THAN 22,000 INDIVIDUALS RECEIVED A DIRECT GOOD OR SERVICE SUCH AS BASIC NEEDS ITEMS, BLOOD PRESSURE CUFFS, AND VITAMINS.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "March of Dimes' own count for the community services line in 2025: basic needs items (diapers, baby care kits), blood pressure cuffs and vitamins, given at community events and through local partners. Each counted as one household.",
+      "unit": "people"
+    },
+    {
+      "id": "cedu_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Community programmes: consumers educated directly through collective impact, 2025",
+      "format": "integer",
+      "value": 7900,
+      "kind": "observed",
+      "source": {
+        "title": "March of Dimes Inc., Form 990 for 2025, Schedule O: Part III line 4a, community collaboration",
+        "url": "https://www.marchofdimes.org/sites/default/files/2026-09/MOD_2025_Form_990_Public_Final.pdf",
+        "page": "p. 51",
+        "quote": "MARCH OF DIMES REACHED NEARLY 7,400 PROFESSIONALS AND MORE THAN 17,000 CONSUMERS, INCLUDING DIRECTLY EDUCATING 7,900 AND DISTRIBUTING MATERIALS TO OVER 9,300, THROUGH COLLECTIVE IMPACT (CI), A MODEL FOR SOLVING COMPLEX SOCIAL PROBLEMS.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "The people educated in person through the collective-impact coalitions in 2025. The 9,300 given materials only and the 7,400 professionals reached are left in unmodelled_benefits_adj (a leaflet's effect is a small fraction of a session's; the professionals' training is the education branch of the research-and-advocacy model's kind).",
+      "unit": "people"
+    },
+    {
+      "id": "comm_grant_cost_per_client",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Community programmes: grant money per client of the funded partners (US$)",
+      "format": "usd",
       "value": {
-        "low": 2000,
-        "best": 6000,
-        "high": 20000
+        "low": 200,
+        "best": 500,
+        "high": 1500
       },
       "kind": "judgment",
-      "source": {
-        "title": "March of Dimes Inc., Form 990 for 2024, Part III line 4a (IRS e-file XML)",
-        "url": "https://www.marchofdimes.org/sites/default/files/2025-09/MOD_2024-Form-990_PD.pdf",
-        "quote": "MORE THAN 200 LOCAL ORGANIZATIONS REACHED OVER 3,000 PEOPLE THROUGH COLLECTIVE IMPACT (CI), A MODEL FOR SOLVING COMPLEX SOCIAL PROBLEMS.",
-        "retrieved": "2026-11-27"
-      },
-      "explainer": "The only count of people the community work reaches is the 2024 return's: over 3,000 people through collective-impact coalitions. Add the patients of the doula centres, Healthy Start coalitions and community groups its micro-grants fund ($1.6m in 2025) and of the group prenatal care sites it supports (Supportive Pregnancy Care, 45 sites in 2022). 6,000 pregnant people, 2,000 to 20,000. The Mom and Baby Action Network's partner meetings, volunteer engagement and the mission share of the events reach no one with care and are counted as cost only.",
+      "explainer": "The micro-grants ($1.6m in 2025) fund doula centres, Healthy Start coalitions, community groups and group prenatal care sites. Reference class: Medicaid pays doulas about $1,000 to $1,500 for a pregnancy's support in the states that cover it, and a grant usually pays part of a partner's cost, part for events and staff. $500 of grant per client served, $200 to $1,500."
+    },
+    {
+      "id": "comm_people",
+      "section": "reach",
+      "label": "Community programmes: pregnant people supported by the grant-funded partners",
+      "format": "integer",
+      "formula": "@march_of_dimes.community_grants_2025 / comm_grant_cost_per_client",
+      "explainer": "The year's community grants over the grant money per client. These clients may overlap the goods recipients (partners hand out the goods too); the overlap only matters for the small health effects, which come from different help (a doula or group care against a cuff or a kit). The Mom and Baby Action Network's partner meetings, volunteer engagement and the mission share of the events reach no one with care and are counted as cost only.",
       "unit": "people"
     },
     {
@@ -313,55 +357,85 @@
       "section": "reach",
       "label": "Families reached",
       "format": "integer",
-      "formula": "nicu_families + mhc_patients + comm_people",
-      "explainer": "NICU families, mobile clinic patients and pregnant people reached by local partners, each one household.",
+      "formula": "nicu_families + mhc_patients + comm_people + goods_people + cedu_people",
+      "explainer": "NICU families, mobile clinic patients, the grant-funded partners' clients, goods recipients and people educated directly, each one household (some overlap; see comm_people).",
       "unit": "households"
     },
     {
       "id": "household_size",
       "section": "reach",
-      "label": "Household size, United States (for reading)",
+      "label": "Household size, United States",
       "format": "number",
       "formula": "@household_size.united_states",
-      "explainer": "The site's US figure. For reading only: each branch counts its own people (the NICU branch two parents or fewer per family, the health branches the mother and baby through the burden per birth)."
+      "explainer": "The site's US figure: the goods are shared by the household. The NICU branch counts parents itself, the health branches the mother and baby through the burden per birth."
     },
     {
       "id": "people_reached",
       "section": "reach",
-      "label": "People in the households reached (for reading)",
+      "label": "People in the households reached",
       "format": "integer",
       "formula": "households_reached * household_size",
-      "explainer": "For reading.",
+      "explainer": "For reading, and for the template's cost per person.",
       "unit": "people"
     },
     {
       "id": "cost_per_person",
       "section": "reach",
-      "label": "Cost per household reached (for reading)",
+      "label": "Cost per person reached (for reading)",
+      "format": "usd",
+      "formula": "cost_total / people_reached",
+      "explainer": "Context: the template's figure, the full cost over everyone in the households reached."
+    },
+    {
+      "id": "cost_per_household",
+      "section": "reach",
+      "label": "Cost per family reached (for reading)",
       "format": "usd",
       "formula": "cost_total / households_reached",
       "explainer": "Context: the full cost over every family reached."
     },
     {
-      "id": "nicu_parents_per_family",
-      "domain": "positive",
+      "id": "nicu_two_parent_share",
+      "domain": "share",
       "section": "effect",
-      "label": "NICU: parents per family",
-      "format": "number",
+      "label": "NICU: share of families with a second parent involved",
+      "format": "percent",
       "value": {
-        "low": 1.3,
-        "best": 1.7,
-        "high": 2
+        "low": 0.55,
+        "best": 0.75,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Most NICU babies have two parents involved; some have one. 1.7, 1.3 to 2.",
+      "explainer": "No national count of parents' presence in US NICUs exists. Reference class: about 60% of US births are to married mothers and many more to cohabiting parents, and NICU programmes report fathers or partners taking part in most families but less often than mothers. 75%, 55% to 90%."
+    },
+    {
+      "id": "nicu_father_effect_ratio",
+      "domain": "positive",
+      "section": "effect",
+      "label": "NICU: second parent's gain against the mother's",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "The trials' effects are measured mostly in mothers (the FICare trial's stress and anxiety results are mothers', Cheng et al. 2021); fathers report less NICU stress than mothers and spend less time in the unit, so a given programme moves them less. 0.6, 0.3 to 1."
+    },
+    {
+      "id": "nicu_parents_per_family",
+      "section": "effect",
+      "label": "NICU: parents per family, weighted by their gain",
+      "format": "number",
+      "formula": "1 + nicu_two_parent_share * nicu_father_effect_ratio",
+      "explainer": "The mother at the measured effect plus a second parent where there is one, at a share of it.",
       "unit": "people"
     },
     {
       "id": "nicu_sd_gain",
       "domain": "positive",
       "section": "effect",
-      "label": "NICU: improvement in parents' distress (standard deviations)",
+      "label": "NICU: improvement in mothers' distress (standard deviations)",
       "format": "number",
       "value": {
         "low": 0.01,
@@ -370,12 +444,12 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "van Wyk et al. (2024), Psychological distress in the neonatal intensive care unit: a meta-review, Pediatric Research",
-        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11624136/fullTextXML",
-        "quote": "Parental education and information programmes including videos, pamphlets, books, discussions (both groups and on-on-one sessions) regarding the NICU environment and activities, infant demonstrations and feedback from professionals regarding their infant. These programmes showed inconsistent effects on stress, depression and anxiety in parents.",
-        "retrieved": "2026-11-27"
+        "title": "Cheng et al. (2021), Evaluating the effect of Family Integrated Care on maternal stress and anxiety in neonatal intensive care units, Journal of Reproductive and Infant Psychology (abstract, Europe PMC)",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A31502862&resultType=core&format=json",
+        "quote": "The mean PSS:NICU and STAI scores at day 21 were significantly lower in the FICare mothers than controls (PSS:NICU mean [standard deviation] FICare 2.32 [0.75], control 2.48 [0.78], p = 0.0005; STAI FICare 70.8 [20.0], control 74.2 [19.6], p = 0.0004).",
+        "retrieved": "2026-11-28"
       },
-      "explainer": "Reference class: trials of NICU support for parents. Full family-integrated care (parents trained and caring for their baby daily, peer support) lowers parents' stress and anxiety by about 0.2 to 0.4 standard deviations in trials (Ding et al. 2019, a meta-analysis of randomised trials; the FICare trial, O'Brien et al. 2018); education and information programmes alone have inconsistent effects (van Wyk et al. 2024). NICU Family Support is mostly the second kind: materials, classes, a family support specialist in some units and training for the unit's staff. Its own evaluation (Cooper et al. 2007, eight sites, a survey after the programme with no comparison group) reported lower stress and more confidence. 0.05 SD, 0.01 to 0.15."
+      "explainer": "Reference class: trials of NICU support for parents. Full family-integrated care (parents trained to care for their baby at least 6 hours a day, education sessions, peer support) lowered mothers' stress by about 0.2 standard deviations and anxiety by about 0.17 at day 21 against standard care in the FICare cluster-randomised trial (26 units; Cheng et al. 2021, from O'Brien et al. 2018); education and information programmes alone have inconsistent effects (van Wyk et al. 2024, a meta-review). NICU Family Support is mostly the second kind: materials, classes, a family support specialist in some units and training for the unit's staff. Its own evaluation (Cooper et al. 2007, eight sites, a survey after the programme with no comparison group) reported lower stress and more confidence. A quarter of FICare's effect: 0.05 SD, 0.01 to 0.15."
     },
     {
       "id": "ls_effect_years",
@@ -389,7 +463,7 @@
         "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "The support lasts the NICU stay (two to six weeks for most preterm babies, months for the smallest) and distress usually eases after discharge; the trials measure at discharge or a few weeks later. 3 months, 5 weeks to 6 months.",
+      "explainer": "The support lasts the NICU stay (two to six weeks for most preterm babies, months for the smallest) and distress usually eases after discharge; the trials measure at discharge or a few weeks later (FICare at day 21). 3 months, 5 weeks to 6 months.",
       "unit": "years"
     },
     {
@@ -407,7 +481,7 @@
       "label": "NICU: WELLBYs before adjustments",
       "format": "number",
       "formula": "nicu_families * nicu_parents_per_family * nicu_wellbys_per_parent",
-      "explainer": "Every parent of every family counted.",
+      "explainer": "Every family counted, its parents weighted by their gain.",
       "unit": "WELLBYs"
     },
     {
@@ -425,31 +499,61 @@
       "label": "Consumption per person, United States (survey)",
       "format": "usd",
       "formula": "@united_states.ce_expenditure_per_person_2024",
-      "explainer": "The site's survey consumption (Consumer Expenditure Survey); for reading, since no branch counts money."
+      "explainer": "The site's survey consumption (Consumer Expenditure Survey)."
     },
     {
       "id": "recipients_consumption_share",
       "section": "effect",
-      "label": "Families' consumption against the average (for reading)",
+      "label": "Goods recipients' consumption against the average",
       "format": "percent",
       "formula": "@united_states.ce_lowest_quintile_vs_all_2024",
-      "explainer": "The mobile clinics and community partners serve mostly low-income families: the poorest fifth's spending against the average, the site's anchor. For reading, since no branch counts money."
+      "explainer": "The goods go to low-income families at community events and through partners: the poorest fifth's spending against the average household's, the site's anchor (per person the share is a little higher, since poorer households are smaller, which the range of the goods' value covers)."
     },
     {
       "id": "baseline_consumption",
       "section": "effect",
-      "label": "Families' consumption per person (for reading)",
+      "label": "Goods recipients' consumption per person",
       "format": "usd",
       "formula": "consumption_mean * recipients_consumption_share",
       "explainer": "On the site's one log scale."
     },
     {
+      "id": "goods_value_per_household",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Goods: retail value of what a recipient household gets (US$)",
+      "format": "usd",
+      "value": {
+        "low": 20,
+        "best": 50,
+        "high": 150
+      },
+      "kind": "judgment",
+      "explainer": "No value or mix is published. A pack of diapers and wipes or a baby care kit costs $20 to $40 at retail, a validated home blood pressure cuff $30 to $50, a month of prenatal vitamins about $10. $50 a household, $20 to $150."
+    },
+    {
+      "id": "goods_cash_equivalent",
+      "section": "effect",
+      "label": "Goods: worth to the family against cash",
+      "format": "percent",
+      "formula": "@aid_value.inkind_goods_vs_cash",
+      "explainer": "The site's shared figure for goods given in kind: some are things the family wouldn't have bought, and some go unused."
+    },
+    {
+      "id": "goods_ln_gain_per_person",
+      "section": "effect",
+      "label": "Goods: income gain per person on the log scale",
+      "format": "number",
+      "formula": "ln(1 + goods_value_per_household * goods_cash_equivalent / household_size / baseline_consumption)",
+      "explainer": "The goods' cash worth, shared by the household, on the site's one log scale over the year. The vitamins' health effect is left at 0: folic acid is in US flour since 1998 and multivitamins show no clear effect on preterm birth or stillbirth in rich countries; their money's worth is in this row."
+    },
+    {
       "id": "ln_gain_per_person",
       "section": "effect",
-      "label": "Income gain on the log scale",
+      "label": "Income gain on the log scale, per person reached (for reading)",
       "format": "number",
-      "formula": "0",
-      "explainer": "0: the services are free, but they replace care these families would mostly get free elsewhere (pregnancy Medicaid covers about two in five US births and uninsured pregnant women qualify in every state) or not at all; their worth is counted as health and wellbeing, not money."
+      "formula": "goods_people * household_size * goods_ln_gain_per_person / people_reached",
+      "explainer": "Only the goods count as money; the care branches replace care these families would mostly get free elsewhere (pregnancy Medicaid covers about two in five US births) or not at all, so their worth is counted as health and wellbeing."
     },
     {
       "id": "dalys_per_birth",
@@ -459,6 +563,23 @@
       "formula": "(@united_states.preterm_dalys_2023 + @united_states.maternal_dalys_2023) / @united_states.under1_population_2023",
       "explainer": "WHO GHE 2023 over the year's births: the burden one pregnancy carries on average.",
       "unit": "DALYs"
+    },
+    {
+      "id": "maternal_dalys_per_birth",
+      "section": "effect",
+      "label": "US maternal DALYs per birth",
+      "format": "small",
+      "formula": "@united_states.maternal_dalys_2023 / @united_states.under1_population_2023",
+      "explainer": "WHO GHE 2023: the mother's part of the burden, which home blood pressure monitoring acts on.",
+      "unit": "DALYs"
+    },
+    {
+      "id": "stillbirths_per_birth",
+      "section": "effect",
+      "label": "US late stillbirths per birth",
+      "format": "small",
+      "formula": "@united_states.stillbirths_2023 / @united_states.under1_population_2023",
+      "explainer": "UN IGME 2023 (28 weeks or later) over the year's births: outside WHO's DALYs, so counted at the site's one value of a stillbirth."
     },
     {
       "id": "mhc_burden_rrr",
@@ -472,7 +593,7 @@
         "high": 0.15
       },
       "kind": "judgment",
-      "explainer": "No controlled study of mobile prenatal care exists. Reference class: trials of prenatal care schedules in rich countries find fewer visits make no difference to perinatal deaths (Cochrane, Dowswell et al. 2015), while women with no prenatal care have two to three times the infant mortality in observational data, much of it confounded. For women who would otherwise get late or little care, the care's own effect is a few percent of the burden: 5%, 1% to 15% (whether they would have got care elsewhere is mhc_counterfactual_adj)."
+      "explainer": "No controlled study of mobile prenatal care exists. Reference class: trials of prenatal care schedules in rich countries find fewer visits make no difference to perinatal deaths (Cochrane, Dowswell et al. 2015), while women with no prenatal care have two to three times the infant mortality in observational data, much of it confounded. For women who would otherwise get late or little care, the care's own effect is a few percent of the burden: 5%, 1% to 15% (whether they would have got care elsewhere is mhc_counterfactual_adj). The same share is applied to stillbirths."
     },
     {
       "id": "mhc_dalys",
@@ -484,10 +605,19 @@
       "unit": "DALYs"
     },
     {
+      "id": "mhc_stillbirths",
+      "section": "effect",
+      "label": "Mobile clinics: stillbirths averted before adjustments",
+      "format": "number",
+      "formula": "mhc_patients * mhc_pregnant_share * stillbirths_per_birth * mhc_burden_rrr",
+      "explainer": "Pregnant patients times stillbirths per birth times the same share averted.",
+      "unit": "stillbirths"
+    },
+    {
       "id": "comm_burden_rrr",
       "domain": "share",
       "section": "effect",
-      "label": "Community programmes: share of a pregnancy's preterm and maternal burden averted",
+      "label": "Community partners: share of a pregnancy's preterm and maternal burden averted",
       "format": "percent",
       "value": {
         "low": 0.005,
@@ -495,16 +625,120 @@
         "high": 0.08
       },
       "kind": "judgment",
-      "explainer": "Reference class: the care the partners give. Continuous support in labour by doulas lowers caesareans and instrumental births but shows no clear effect on preterm birth or perinatal deaths (Cochrane, Bohren et al. 2017); group prenatal care shows no clear difference in preterm birth against individual care (Cochrane, Catling et al. 2015: RR 0.75, 0.33 to 1.70); Healthy Start's evaluations find lower infant mortality among participants than among non-participants, who differ from them. 3%, 0.5% to 8%."
+      "explainer": "Reference class: the care the funded partners give. Continuous support in labour by doulas lowers caesareans and instrumental births but shows no clear effect on preterm birth or perinatal deaths (Cochrane, Bohren et al. 2017); group prenatal care shows no clear difference in preterm birth against individual care (Cochrane, Catling et al. 2015: RR 0.75, 0.33 to 1.70); Healthy Start's evaluations find lower infant mortality among participants than among non-participants, who differ from them. 3%, 0.5% to 8%; the same share is applied to stillbirths."
     },
     {
       "id": "comm_dalys",
       "section": "effect",
-      "label": "Community programmes: DALYs averted before adjustments",
+      "label": "Community partners: DALYs averted before adjustments",
       "format": "number",
       "formula": "comm_people * dalys_per_birth * comm_burden_rrr",
-      "explainer": "People reached times the burden per birth times the share averted.",
+      "explainer": "Clients times the burden per birth times the share averted.",
       "unit": "DALYs"
+    },
+    {
+      "id": "comm_stillbirths",
+      "section": "effect",
+      "label": "Community partners: stillbirths averted before adjustments",
+      "format": "number",
+      "formula": "comm_people * stillbirths_per_birth * comm_burden_rrr",
+      "explainer": "Clients times stillbirths per birth times the same share averted.",
+      "unit": "stillbirths"
+    },
+    {
+      "id": "goods_cuff_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Goods: share of recipients given a blood pressure cuff",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.15,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "The return names cuffs among the goods but gives no count; most of the 22,000 got basic needs items. 15%, 5% to 40%."
+    },
+    {
+      "id": "goods_cuff_rrr",
+      "domain": "share",
+      "section": "effect",
+      "label": "Goods: share of a pregnancy's maternal burden a home blood pressure cuff averts",
+      "format": "percent",
+      "value": {
+        "low": 0.005,
+        "best": 0.03,
+        "high": 0.1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Implementation of a text-based postpartum blood pressure monitoring program at 3 different academic sites, American Journal of Obstetrics & Gynecology MFM (2021), abstract (Europe PMC, PMID 34329800)",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A34329800&resultType=core&format=json",
+        "quote": "A previous randomized controlled trial demonstrated that remote blood pressure monitoring programs led to an increase in the number of blood pressure measurements obtained and increased compliance with clinical guidelines regarding the monitoring of patients for persistent or worsening postpartum hypertension.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Hypertensive disorders cause a large share of US pregnancy-related deaths and severe illness, many of them after discharge. Home monitoring with a validated cuff (Hirshberg et al. 2018's text-based trial and the programmes since) gets more blood pressures measured and treated in time; no trial measures deaths or strokes averted, and a cuff alone, without a clinician watching the readings, does less. 3% of the maternal burden, 0.5% to 10%."
+    },
+    {
+      "id": "goods_dalys",
+      "section": "effect",
+      "label": "Goods: maternal DALYs the cuffs avert before adjustments",
+      "format": "number",
+      "formula": "goods_people * goods_cuff_share * maternal_dalys_per_birth * goods_cuff_rrr",
+      "explainer": "Cuff recipients times the maternal burden per birth times the share averted.",
+      "unit": "DALYs"
+    },
+    {
+      "id": "cedu_pregnant_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Education: share of those educated who are pregnant or will be within a year",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "The coalitions' sessions are for pregnant people and parents, with partners and family members also attending; no split is published. 50%, 20% to 80%."
+    },
+    {
+      "id": "cedu_uptake_gain",
+      "domain": "share",
+      "section": "effect",
+      "label": "Education: rise in aspirin use among the covered pregnant people educated",
+      "format": "percent",
+      "value": {
+        "low": 0.01,
+        "best": 0.05,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Muoser et al. (2026), Implementation of an Aspirin Utilization Program in an Early Pregnancy Access Center, American Journal of Perinatology (abstract, Europe PMC, PMID 42161289)",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A42161289&resultType=core&format=json",
+        "quote": "Standardizing the screening process, increasing patient knowledge, and enhancing contact with the health care system may improve utilization rates.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "The site's chain for aspirin education (the reference class of the research-and-advocacy model's education branch, not its result), for people taught in person. Clinic programmes that screen, prescribe and educate raise the share starting aspirin by many points; a community session without a prescriber does much less, and covers other topics too (the aspirin chain stands for all of them). 5 points, 1 to 15."
+    },
+    {
+      "id": "cedu_dalys",
+      "section": "effect",
+      "label": "Education: DALYs the rise in aspirin use averts before adjustments",
+      "format": "number",
+      "formula": "cedu_people * cedu_pregnant_share * dalys_per_birth * @united_states.aspirin_covered_burden_share * cedu_uptake_gain * @united_states.aspirin_preterm_maternal_rrr",
+      "explainer": "Pregnant people educated, times the burden per birth, the covered share of it (shared), the rise in use and aspirin's effect in trials (shared).",
+      "unit": "DALYs"
+    },
+    {
+      "id": "cedu_stillbirths",
+      "section": "effect",
+      "label": "Education: stillbirths the rise in aspirin use averts before adjustments",
+      "format": "number",
+      "formula": "cedu_people * cedu_pregnant_share * stillbirths_per_birth * @united_states.aspirin_covered_burden_share * cedu_uptake_gain * @united_states.aspirin_perinatal_death_rrr",
+      "explainer": "As the DALYs, with aspirin's cut in perinatal deaths in trials (RR 0.79, shared).",
+      "unit": "stillbirths"
     },
     {
       "id": "usa_preterm_share",
@@ -547,19 +781,43 @@
       "explainer": "Babies at GiveWell's neonatal and infant weights, mothers at the 15-49 weight, times the value-of-a-life slider (docs/normalization.md, decision 2026-10-31 #4)."
     },
     {
+      "id": "maternal_value_per_death",
+      "section": "effect",
+      "label": "Value of a mother's death averted (units of value)",
+      "format": "number",
+      "formula": "@moral_weights.uov_per_death_age_15_49 * $life_value_multiplier",
+      "explainer": "Every maternal death falls at 15 to 49, valued at that band's weight times the value-of-a-life slider; for the cuffs, which act on mothers only."
+    },
+    {
+      "id": "stillbirth_value",
+      "section": "effect",
+      "label": "Value of a stillbirth averted (units of value)",
+      "format": "number",
+      "formula": "@givewell_shared.uov_per_stillbirth * $life_value_multiplier",
+      "explainer": "The site's one value of a stillbirth (GiveWell's), times the value-of-a-life slider."
+    },
+    {
+      "id": "preterm_yld_pv_usa",
+      "section": "effect",
+      "label": "Preterm birth's illness: present value of a year of it spread over survivors' lives (US)",
+      "format": "percent",
+      "formula": "@death_ages.preterm_yld_share_under5_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_under5 + @death_ages.preterm_yld_share_5_14_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_5_14 + @death_ages.preterm_yld_share_15_29_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_15_29 + @death_ages.preterm_yld_share_30_49_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_30_49 + @death_ages.preterm_yld_share_50_69_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_50_69 + @death_ages.preterm_yld_share_70plus_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_70plus",
+      "explainer": "WHO counts preterm birth's illness in the year each survivor lives it, at every age (facts: death_ages, preterm_yld_share_<band>), so the healthy years a birth cohort gains come over decades. Each band's share is discounted at the shared rate to its midpoint (2.5, 10, 22.5, 40, 60 and 77.5 years after the birth; facts: age_band_midpoint_<band>). Maternal illness falls at the mothers' age of the event and needs no such step."
+    },
+    {
       "id": "usa_yld_share",
       "section": "effect",
-      "label": "US: share of the DALYs that are illness",
+      "label": "US: share of the DALYs that are illness, discounted over survivors' lives",
       "format": "percent",
-      "formula": "usa_preterm_share * @death_ages.preterm_yld_share_usa + (1 - usa_preterm_share) * @death_ages.maternal_yld_share_usa",
-      "explainer": "Kept as DALYs; about half in the US, where most very preterm babies survive with lasting conditions."
+      "formula": "usa_preterm_share * @death_ages.preterm_yld_share_usa * preterm_yld_pv_usa + (1 - usa_preterm_share) * @death_ages.maternal_yld_share_usa",
+      "explainer": "Kept as DALYs; about half of the US burden before discounting, where most very preterm babies survive with lasting conditions. The preterm part is discounted by its age profile (preterm_yld_pv_usa)."
     },
     {
       "id": "deaths_averted_per_person",
       "section": "effect",
       "label": "Deaths averted per person reached, before adjustments (for reading)",
       "format": "small",
-      "formula": "(mhc_dalys + comm_dalys) * usa_deaths_per_daly / people_reached",
+      "formula": "((mhc_dalys + comm_dalys + cedu_dalys) * usa_deaths_per_daly + goods_dalys * @death_ages.maternal_deaths_per_daly_usa) / people_reached",
       "explainer": "For reading; the branches count their own."
     },
     {
@@ -567,7 +825,7 @@
       "section": "effect",
       "label": "Illness averted per person reached, before adjustments (for reading)",
       "format": "small",
-      "formula": "(mhc_dalys + comm_dalys) * usa_yld_share / people_reached",
+      "formula": "((mhc_dalys + comm_dalys + cedu_dalys) * usa_yld_share + goods_dalys * @death_ages.maternal_yld_share_usa) / people_reached",
       "explainer": "For reading; the branches count their own.",
       "unit": "DALYs"
     },
@@ -592,12 +850,12 @@
       "label": "NICU: counterfactual",
       "format": "percent",
       "value": {
-        "low": 0.35,
-        "best": 0.6,
-        "high": 0.85
+        "low": 0.7,
+        "best": 0.85,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "Hospitals give parents support of their own (social workers, family-centred care policies, other charities' parent programmes), more so in the large units March of Dimes partners with. 60%, 35% to 85%."
+      "explainer": "One question: would these units' parents get a comparable parent-support programme from someone else without March of Dimes? The trials' effect is already net of usual NICU care (social workers, the unit's family-centred policies), so those don't count here. Other providers: parent-to-parent peer support from charities such as Hand to Hold and Graham's Foundation, and the few US units that run family-integrated care of their own; no national count exists, and they reach a minority of families. 85%, 70% to 100%."
     },
     {
       "id": "nicu_attribution_share",
@@ -677,7 +935,7 @@
       "id": "comm_evidence_adj",
       "domain": "positive",
       "section": "adjustments",
-      "label": "Community programmes: evidence",
+      "label": "Community partners: evidence",
       "format": "multiple",
       "value": {
         "low": 0.25,
@@ -691,7 +949,7 @@
       "id": "comm_counterfactual_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Community programmes: counterfactual",
+      "label": "Community partners: counterfactual",
       "format": "percent",
       "value": {
         "low": 0.4,
@@ -699,13 +957,13 @@
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "The people reached are mostly low-income and underserved, so much of this support they wouldn't otherwise get; some would get similar help from Healthy Start or Medicaid doula benefits. 70%, 40% to 90%."
+      "explainer": "The clients are mostly low-income and underserved, so much of this support they wouldn't otherwise get; some would get similar help from Healthy Start or Medicaid doula benefits. 70%, 40% to 90%."
     },
     {
       "id": "comm_attribution_share",
       "domain": "share",
       "section": "adjustments",
-      "label": "Community programmes: March of Dimes' share of the resources",
+      "label": "Community partners: March of Dimes' share of the resources",
       "format": "percent",
       "value": {
         "low": 0.2,
@@ -713,19 +971,121 @@
         "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "The coalitions' partners (over 200 local organisations) do most of the work; March of Dimes convenes them and gives micro-grants. 40%, 20% to 70%.",
+      "explainer": "The partners raise most of their own budgets and do the work; March of Dimes' micro-grants pay part. 40%, 20% to 70%.",
       "credit": "delivery"
     },
     {
       "id": "comm_missing_data_adj",
       "section": "adjustments",
-      "label": "Community programmes: missing data",
+      "label": "Community partners: missing data",
       "format": "percent",
       "formula": "$missing_data_discount",
       "explainer": "Thin: March of Dimes counts families, visits or people reached but measures no outcome against a comparison group; the effect is judged from studies of similar care (Convention 12)."
     },
     {
-      "id": "implementation_adj",
+      "id": "goods_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Goods: evidence",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "The goods' value and the cuffs' effect are both judged without data on what was given; the cuffs' effect rests on monitoring trials whose outcomes are measurements, not deaths. 0.7, 0.4 to 0.95."
+    },
+    {
+      "id": "goods_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Goods: counterfactual",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Some recipients would get similar items elsewhere: diaper banks, WIC, and Medicaid in the states that now cover home blood pressure cuffs in pregnancy. 80%, 50% to 95%."
+    },
+    {
+      "id": "goods_attribution_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Goods: March of Dimes' share of the resources",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Some goods are donated in kind or handed out by partners' staff (March of Dimes recorded $0.5m of noncash gifts in 2025, Form 990 Part VIII). 80%, 50% to 100%.",
+      "credit": "delivery"
+    },
+    {
+      "id": "goods_missing_data_adj",
+      "section": "adjustments",
+      "label": "Goods: missing data",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: March of Dimes counts families, visits or people reached but measures no outcome against a comparison group; the effect is judged from studies of similar care (Convention 12)."
+    },
+    {
+      "id": "cedu_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Education: evidence",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Aspirin's effect is from placebo-controlled trials, but people who start it after a session take it less regularly than trial participants. 0.7, 0.4 to 0.95."
+    },
+    {
+      "id": "cedu_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Education: counterfactual",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Many of those educated would hear about aspirin from their own clinician, who now screens for it more often after the 2021 guideline. 50%, 25% to 75%."
+    },
+    {
+      "id": "cedu_attribution_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Education: March of Dimes' share of the resources",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "The sessions run through the coalitions' partners (over 200 local organisations), who give their staff's time and venues. 50%, 25% to 80%.",
+      "credit": "delivery"
+    },
+    {
+      "id": "cedu_missing_data_adj",
+      "section": "adjustments",
+      "label": "Education: missing data",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: March of Dimes counts families, visits or people reached but measures no outcome against a comparison group; the effect is judged from studies of similar care (Convention 12)."
+    },
+    {
+      "id": "nicu_implementation_adj",
       "domain": "share",
       "section": "adjustments",
       "label": "NICU: share of the families counted who use the programme",
@@ -736,7 +1096,7 @@
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "March of Dimes counts the families in the units it serves; some families get only a welcome kit or none of the classes and specialist time. Applied to the NICU branch only (the mobile clinics count visits and the community count is people reached). 70%, 40% to 90%."
+      "explainer": "March of Dimes counts the families in the units it serves; some families get only a welcome kit or none of the classes and specialist time. 70%, 40% to 90%."
     },
     {
       "id": "leverage_funging_adj",
@@ -750,23 +1110,23 @@
         "high": 1.05
       },
       "kind": "judgment",
-      "explainer": "Corporate sponsors and hospitals fund parts of these programmes (Pampers, CVS Health Foundation, health systems), some of whom would fund similar work elsewhere; little leverage. 0.95, 0.85 to 1.05."
+      "explainer": "Corporate sponsors' restricted gifts (Pampers, CVS Health Foundation) pay for parts of these programmes, and some would fund similar work elsewhere; inside March of Dimes, unrestricted money given for these programmes may free restricted money for others. Little leverage. 0.95, 0.85 to 1.05. Hospitals' and health systems' own resources are in the branches' attribution shares, not here."
     },
     {
       "id": "nicu_total_adj",
       "section": "adjustments",
       "label": "NICU: all adjustments combined",
       "format": "multiple",
-      "formula": "nicu_evidence_adj * nicu_counterfactual_adj * nicu_attribution_share * implementation_adj * leverage_funging_adj * nicu_missing_data_adj",
+      "formula": "nicu_evidence_adj * nicu_counterfactual_adj * nicu_attribution_share * nicu_implementation_adj * leverage_funging_adj * nicu_missing_data_adj",
       "explainer": "The branch's product of adjustments."
     },
     {
       "id": "mhc_uov_raw",
       "section": "adjustments",
-      "label": "Mobile clinics: deaths averted, valued by age, before adjustments (units of value)",
+      "label": "Mobile clinics: deaths and stillbirths in units of value, before adjustments",
       "format": "number",
-      "formula": "mhc_dalys * usa_deaths_per_daly * value_per_death",
-      "explainer": "For the reading averages.",
+      "formula": "mhc_dalys * usa_deaths_per_daly * value_per_death + mhc_stillbirths * stillbirth_value",
+      "explainer": "The deaths inside the branch's DALYs, valued by age, plus the stillbirths averted.",
       "unit": "UoV"
     },
     {
@@ -789,25 +1149,25 @@
     {
       "id": "mhc_uov_credited",
       "section": "adjustments",
-      "label": "Mobile clinics: deaths averted, valued by age, credited (units of value)",
+      "label": "Mobile clinics: units of value, credited",
       "format": "number",
-      "formula": "mhc_dalys * usa_deaths_per_daly * value_per_death * mhc_total_adj",
-      "explainer": "The deaths inside the branch's DALYs, valued by age, after its adjustments.",
+      "formula": "mhc_uov_raw * mhc_total_adj",
+      "explainer": "The branch's units of value after its adjustments.",
       "unit": "UoV"
     },
     {
       "id": "comm_uov_raw",
       "section": "adjustments",
-      "label": "Community programmes: deaths averted, valued by age, before adjustments (units of value)",
+      "label": "Community partners: deaths and stillbirths in units of value, before adjustments",
       "format": "number",
-      "formula": "comm_dalys * usa_deaths_per_daly * value_per_death",
-      "explainer": "For the reading averages.",
+      "formula": "comm_dalys * usa_deaths_per_daly * value_per_death + comm_stillbirths * stillbirth_value",
+      "explainer": "The deaths inside the branch's DALYs, valued by age, plus the stillbirths averted.",
       "unit": "UoV"
     },
     {
       "id": "comm_total_adj",
       "section": "adjustments",
-      "label": "Community programmes: all adjustments combined",
+      "label": "Community partners: all adjustments combined",
       "format": "multiple",
       "formula": "comm_evidence_adj * comm_counterfactual_adj * comm_attribution_share * leverage_funging_adj * comm_missing_data_adj",
       "explainer": "The branch's product of adjustments."
@@ -815,7 +1175,7 @@
     {
       "id": "comm_illness_credited",
       "section": "adjustments",
-      "label": "Community programmes: illness averted, credited (DALYs)",
+      "label": "Community partners: illness averted, credited (DALYs)",
       "format": "number",
       "formula": "comm_dalys * usa_yld_share * comm_total_adj",
       "explainer": "The illness part of the branch's DALYs, after its adjustments.",
@@ -824,10 +1184,80 @@
     {
       "id": "comm_uov_credited",
       "section": "adjustments",
-      "label": "Community programmes: deaths averted, valued by age, credited (units of value)",
+      "label": "Community partners: units of value, credited",
       "format": "number",
-      "formula": "comm_dalys * usa_deaths_per_daly * value_per_death * comm_total_adj",
-      "explainer": "The deaths inside the branch's DALYs, valued by age, after its adjustments.",
+      "formula": "comm_uov_raw * comm_total_adj",
+      "explainer": "The branch's units of value after its adjustments.",
+      "unit": "UoV"
+    },
+    {
+      "id": "goods_uov_raw",
+      "section": "adjustments",
+      "label": "Goods: deaths and income in units of value, before adjustments",
+      "format": "number",
+      "formula": "goods_dalys * @death_ages.maternal_deaths_per_daly_usa * maternal_value_per_death + goods_people * household_size * goods_ln_gain_per_person * $uov_per_ln_consumption",
+      "explainer": "The deaths inside the branch's DALYs, valued by age, plus the goods' worth on the log scale.",
+      "unit": "UoV"
+    },
+    {
+      "id": "goods_total_adj",
+      "section": "adjustments",
+      "label": "Goods: all adjustments combined",
+      "format": "multiple",
+      "formula": "goods_evidence_adj * goods_counterfactual_adj * goods_attribution_share * leverage_funging_adj * goods_missing_data_adj",
+      "explainer": "The branch's product of adjustments."
+    },
+    {
+      "id": "goods_illness_credited",
+      "section": "adjustments",
+      "label": "Goods: illness averted, credited (DALYs)",
+      "format": "number",
+      "formula": "goods_dalys * @death_ages.maternal_yld_share_usa * goods_total_adj",
+      "explainer": "The illness part of the branch's DALYs, after its adjustments.",
+      "unit": "DALYs"
+    },
+    {
+      "id": "goods_uov_credited",
+      "section": "adjustments",
+      "label": "Goods: units of value, credited",
+      "format": "number",
+      "formula": "goods_uov_raw * goods_total_adj",
+      "explainer": "The branch's units of value after its adjustments.",
+      "unit": "UoV"
+    },
+    {
+      "id": "cedu_uov_raw",
+      "section": "adjustments",
+      "label": "Education: deaths and stillbirths in units of value, before adjustments",
+      "format": "number",
+      "formula": "cedu_dalys * usa_deaths_per_daly * value_per_death + cedu_stillbirths * stillbirth_value",
+      "explainer": "The deaths inside the branch's DALYs, valued by age, plus the stillbirths averted.",
+      "unit": "UoV"
+    },
+    {
+      "id": "cedu_total_adj",
+      "section": "adjustments",
+      "label": "Education: all adjustments combined",
+      "format": "multiple",
+      "formula": "cedu_evidence_adj * cedu_counterfactual_adj * cedu_attribution_share * leverage_funging_adj * cedu_missing_data_adj",
+      "explainer": "The branch's product of adjustments."
+    },
+    {
+      "id": "cedu_illness_credited",
+      "section": "adjustments",
+      "label": "Education: illness averted, credited (DALYs)",
+      "format": "number",
+      "formula": "cedu_dalys * usa_yld_share * cedu_total_adj",
+      "explainer": "The illness part of the branch's DALYs, after its adjustments.",
+      "unit": "DALYs"
+    },
+    {
+      "id": "cedu_uov_credited",
+      "section": "adjustments",
+      "label": "Education: units of value, credited",
+      "format": "number",
+      "formula": "cedu_uov_raw * cedu_total_adj",
+      "explainer": "The branch's units of value after its adjustments.",
       "unit": "UoV"
     },
     {
@@ -842,7 +1272,7 @@
     {
       "id": "mhc_raw",
       "section": "bridges",
-      "label": "Mobile clinics' deaths in healthy years before adjustments (for the reading averages)",
+      "label": "Mobile clinics: units of value in healthy years before adjustments (for the reading averages)",
       "format": "number",
       "formula": "mhc_uov_raw / ($uov_per_daly)",
       "explainer": "For the reading averages only.",
@@ -851,9 +1281,27 @@
     {
       "id": "comm_raw",
       "section": "bridges",
-      "label": "Community programmes' deaths in healthy years before adjustments (for the reading averages)",
+      "label": "Community partners: units of value in healthy years before adjustments (for the reading averages)",
       "format": "number",
       "formula": "comm_uov_raw / ($uov_per_daly)",
+      "explainer": "For the reading averages only.",
+      "unit": "DALYs"
+    },
+    {
+      "id": "goods_raw",
+      "section": "bridges",
+      "label": "Goods: units of value in healthy years before adjustments (for the reading averages)",
+      "format": "number",
+      "formula": "goods_uov_raw / ($uov_per_daly)",
+      "explainer": "For the reading averages only.",
+      "unit": "DALYs"
+    },
+    {
+      "id": "cedu_raw",
+      "section": "bridges",
+      "label": "Education: units of value in healthy years before adjustments (for the reading averages)",
+      "format": "number",
+      "formula": "cedu_uov_raw / ($uov_per_daly)",
       "explainer": "For the reading averages only.",
       "unit": "DALYs"
     },
@@ -862,7 +1310,7 @@
       "section": "adjustments",
       "label": "evidence adj (outcome-weighted average of the branches, for reading only)",
       "format": "multiple",
-      "formula": "(nicu_raw * nicu_evidence_adj + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_evidence_adj + (comm_dalys * usa_yld_share + comm_raw) * comm_evidence_adj) / (nicu_raw + mhc_dalys * usa_yld_share + mhc_raw + comm_dalys * usa_yld_share + comm_raw)",
+      "formula": "(nicu_raw * nicu_evidence_adj + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_evidence_adj + (comm_dalys * usa_yld_share + comm_raw) * comm_evidence_adj + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) * goods_evidence_adj + (cedu_dalys * usa_yld_share + cedu_raw) * cedu_evidence_adj) / (nicu_raw + (mhc_dalys * usa_yld_share + mhc_raw) + (comm_dalys * usa_yld_share + comm_raw) + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) + (cedu_dalys * usa_yld_share + cedu_raw))",
       "explainer": "Outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -870,7 +1318,7 @@
       "section": "adjustments",
       "label": "counterfactual adj (outcome-weighted average of the branches, for reading only)",
       "format": "multiple",
-      "formula": "(nicu_raw * nicu_counterfactual_adj + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_counterfactual_adj + (comm_dalys * usa_yld_share + comm_raw) * comm_counterfactual_adj) / (nicu_raw + mhc_dalys * usa_yld_share + mhc_raw + comm_dalys * usa_yld_share + comm_raw)",
+      "formula": "(nicu_raw * nicu_counterfactual_adj + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_counterfactual_adj + (comm_dalys * usa_yld_share + comm_raw) * comm_counterfactual_adj + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) * goods_counterfactual_adj + (cedu_dalys * usa_yld_share + cedu_raw) * cedu_counterfactual_adj) / (nicu_raw + (mhc_dalys * usa_yld_share + mhc_raw) + (comm_dalys * usa_yld_share + comm_raw) + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) + (cedu_dalys * usa_yld_share + cedu_raw))",
       "explainer": "Outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -878,7 +1326,7 @@
       "section": "adjustments",
       "label": "attribution share shared (outcome-weighted average of the branches, for reading only)",
       "format": "multiple",
-      "formula": "(nicu_raw * nicu_attribution_share + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_attribution_share + (comm_dalys * usa_yld_share + comm_raw) * comm_attribution_share) / (nicu_raw + mhc_dalys * usa_yld_share + mhc_raw + comm_dalys * usa_yld_share + comm_raw)",
+      "formula": "(nicu_raw * nicu_attribution_share + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_attribution_share + (comm_dalys * usa_yld_share + comm_raw) * comm_attribution_share + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) * goods_attribution_share + (cedu_dalys * usa_yld_share + cedu_raw) * cedu_attribution_share) / (nicu_raw + (mhc_dalys * usa_yld_share + mhc_raw) + (comm_dalys * usa_yld_share + comm_raw) + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) + (cedu_dalys * usa_yld_share + cedu_raw))",
       "explainer": "Outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -886,7 +1334,7 @@
       "section": "adjustments",
       "label": "attribution share (outcome-weighted average of the branches, for reading only)",
       "format": "multiple",
-      "formula": "(nicu_raw * nicu_attribution_share + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_attribution_share + (comm_dalys * usa_yld_share + comm_raw) * comm_attribution_share) / (nicu_raw + mhc_dalys * usa_yld_share + mhc_raw + comm_dalys * usa_yld_share + comm_raw)",
+      "formula": "(nicu_raw * nicu_attribution_share + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_attribution_share + (comm_dalys * usa_yld_share + comm_raw) * comm_attribution_share + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) * goods_attribution_share + (cedu_dalys * usa_yld_share + cedu_raw) * cedu_attribution_share) / (nicu_raw + (mhc_dalys * usa_yld_share + mhc_raw) + (comm_dalys * usa_yld_share + comm_raw) + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) + (cedu_dalys * usa_yld_share + cedu_raw))",
       "explainer": "Outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -894,7 +1342,7 @@
       "section": "adjustments",
       "label": "missing data adj (outcome-weighted average of the branches, for reading only)",
       "format": "multiple",
-      "formula": "(nicu_raw * nicu_missing_data_adj + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_missing_data_adj + (comm_dalys * usa_yld_share + comm_raw) * comm_missing_data_adj) / (nicu_raw + mhc_dalys * usa_yld_share + mhc_raw + comm_dalys * usa_yld_share + comm_raw)",
+      "formula": "(nicu_raw * nicu_missing_data_adj + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_missing_data_adj + (comm_dalys * usa_yld_share + comm_raw) * comm_missing_data_adj + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) * goods_missing_data_adj + (cedu_dalys * usa_yld_share + cedu_raw) * cedu_missing_data_adj) / (nicu_raw + (mhc_dalys * usa_yld_share + mhc_raw) + (comm_dalys * usa_yld_share + comm_raw) + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) + (cedu_dalys * usa_yld_share + cedu_raw))",
       "explainer": "Outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -902,8 +1350,16 @@
       "section": "adjustments",
       "label": "total adj (outcome-weighted average of the branches, for reading only)",
       "format": "multiple",
-      "formula": "(nicu_raw * nicu_total_adj + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_total_adj + (comm_dalys * usa_yld_share + comm_raw) * comm_total_adj) / (nicu_raw + mhc_dalys * usa_yld_share + mhc_raw + comm_dalys * usa_yld_share + comm_raw)",
+      "formula": "(nicu_raw * nicu_total_adj + (mhc_dalys * usa_yld_share + mhc_raw) * mhc_total_adj + (comm_dalys * usa_yld_share + comm_raw) * comm_total_adj + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) * goods_total_adj + (cedu_dalys * usa_yld_share + cedu_raw) * cedu_total_adj) / (nicu_raw + (mhc_dalys * usa_yld_share + mhc_raw) + (comm_dalys * usa_yld_share + comm_raw) + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) + (cedu_dalys * usa_yld_share + cedu_raw))",
       "explainer": "Outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Share of the reach that gets the service (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(nicu_raw * nicu_implementation_adj + (mhc_dalys * usa_yld_share + mhc_raw) + (comm_dalys * usa_yld_share + comm_raw) + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) + (cedu_dalys * usa_yld_share + cedu_raw)) / (nicu_raw + (mhc_dalys * usa_yld_share + mhc_raw) + (comm_dalys * usa_yld_share + comm_raw) + (goods_dalys * @death_ages.maternal_yld_share_usa + goods_raw) + (cedu_dalys * usa_yld_share + cedu_raw))",
+      "explainer": "Outcome-weighted average, for reading only: the NICU branch applies nicu_implementation_adj; the other branches are 1 (the mobile clinics count visits, the partners' clients are their grants' clients, and the goods and education counts are of people given or taught something)."
     },
     {
       "id": "unmodelled_benefits_adj",
@@ -917,22 +1373,22 @@
         "high": 0.4
       },
       "kind": "judgment",
-      "explainer": "Not counted: babies' own outcomes from family-centred NICU care (better weight gain and more breastfeeding in the family-integrated care trials), the NICU staff training's effect on later families, the mobile clinics' primary and newborn care beyond pregnancy, and the wellbeing of the community partners' clients beyond health. Harms: none known; staff time spent on events and partner meetings is cost, not harm. 15%, -5% to 40%.",
+      "explainer": "Not counted: babies' own outcomes from family-centred NICU care (better weight gain and more breastfeeding in the family-integrated care trials), the NICU staff training's effect on later families, the mobile clinics' primary and newborn care beyond pregnancy, the 9,300 people given materials and the 7,400 professionals reached through the coalitions, and the partners' clients' wellbeing beyond health. Harms: none known; staff time spent on events and partner meetings is cost, not harm. 15%, -5% to 40%.",
       "side_effect": "added"
     },
     {
       "id": "uov_bridged",
       "section": "bridges",
-      "label": "Deaths averted, in units of value",
+      "label": "Deaths, stillbirths and income, in units of value",
       "format": "number",
-      "formula": "mhc_uov_credited + comm_uov_credited + people_reached * ln_gain_per_person * $uov_per_ln_consumption",
-      "explainer": "Each health branch's deaths valued by age, already adjusted branch by branch; no income branch (ln_gain_per_person is 0).",
+      "formula": "mhc_uov_credited + comm_uov_credited + goods_uov_credited + cedu_uov_credited",
+      "explainer": "Each branch's deaths valued by age, stillbirths at the site's value and the goods' worth on the log scale ($uov_per_ln_consumption), already adjusted branch by branch.",
       "unit": "UoV"
     },
     {
       "id": "dalys_from_uov",
       "section": "bridges",
-      "label": "Deaths averted, in healthy years",
+      "label": "Deaths, stillbirths and income, in healthy years",
       "format": "number",
       "formula": "uov_bridged / ($uov_per_daly)",
       "explainer": "The bridge from UoV into healthy years (docs/normalization.md 2.6): fixed, don't edit.",
@@ -970,7 +1426,7 @@
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "(mhc_illness_credited + comm_illness_credited + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj)",
+      "formula": "(mhc_illness_credited + comm_illness_credited + goods_illness_credited + cedu_illness_credited + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj)",
       "explainer": "Each branch through its own unit and adjustments (Convention 4), times the unmodelled share.",
       "unit": "DALYs"
     },

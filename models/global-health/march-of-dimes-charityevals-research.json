@@ -3,13 +3,13 @@
   "name": "March of Dimes: maternal and infant health research, advocacy and education (charityevals, 2025)",
   "kind": "charity",
   "cause": "global-health",
-  "beneficiaries": {"world":0.49,"USA":0.51},
-  "beneficiaries_note": "Our build: research valued as a share of the world's preterm-birth and maternal burden (49% of the result at the defaults, spread by world population), US policy wins and US aspirin education (51%).",
+  "beneficiaries": {"world":0.48,"USA":0.52},
+  "beneficiaries_note": "Our build: research valued as a share of the world's preterm-birth and maternal burden (48% of the result at the defaults, spread by world population), US policy wins and US aspirin education (52%).",
   "template": "medical-research",
   "estimate_basis": "past_average",
   "charity": "march-of-dimes",
   "owner": "charityevals",
-  "summary": "March of Dimes funds research on preterm birth and mothers' health (about {{row:research_spend}} in 2025: six Prematurity Research Centers and grants to scientists), campaigns for federal and state maternal and infant health programmes and coverage, and educates clinicians and parents (both in its $3.1m public and professional education line, including the Low Dose, Big Benefits aspirin campaign). Research is valued as March of Dimes' share (about {{row:research_attribution_share_shared}}) of the world preterm-birth and maternal burden a year of the field's research averts sooner; advocacy as its share of the US burden a typical year's wins avert; education as its share of the yearly rise in aspirin use among those it is recommended for, which cuts preterm birth by a fifth in trials. The deaths inside every branch's DALYs are valued by age, babies at GiveWell's newborn weights. The result, about {{result}} years of healthy life per $1,000, is dominated by judgment (the share of the burden a year of research averts, the share the year's policy wins avert, the rise in aspirin use and March of Dimes' shares of the credit), and every branch is discounted for missing data, since March of Dimes measures no health outcome of its own spending. NICU Family Support, the mobile health centres and community services, most of the spending, are the main March of Dimes model.",
+  "summary": "March of Dimes funds research on preterm birth and mothers' health (about {{row:research_spend}} in 2025: six Prematurity Research Centers and grants to scientists), campaigns for federal and state maternal and infant health programmes and coverage, and educates clinicians and parents (both in its {{row:ppe_spend}} public and professional education line, including the Low Dose, Big Benefits aspirin campaign). Research is valued as March of Dimes' share (about {{row:research_attribution_share_shared}}) of the world preterm-birth and maternal burden a year of the field's research averts sooner; advocacy as its share of the US burden a typical year's wins avert; education as its share of the yearly rise in aspirin use among those it is recommended for, which cuts preterm birth by a fifth in trials. The deaths inside every branch's DALYs are valued by age, babies at GiveWell's newborn weights. The result, about {{result}} years of healthy life per $1,000, is dominated by judgment (the share of the burden a year of research averts, the share the year's policy wins avert, the rise in aspirin use and March of Dimes' shares of the credit), and every branch is discounted for missing data, since March of Dimes measures no health outcome of its own spending. NICU Family Support, the mobile health centres and community services, most of the spending, are the main March of Dimes model.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: March of Dimes: maternal and infant health research, advocacy and education (charityevals, 2025)",
@@ -320,7 +320,7 @@
         "high": 0.005
       },
       "kind": "judgment",
-      "explainer": "One judgment, the product of how much of the burden the kind of advances funded address and the chance a year's portfolio delivers one (split below for reading). Worked out: newborn deaths worldwide have fallen about 2% a year since 2000, almost all from wider use of known care (births in facilities, antenatal steroids, kangaroo care, antibiotics) rather than new research, and the US preterm birth rate has not fallen in 15 years. Perinatal research's record of new tools is thin: antenatal steroids and surfactant (which March of Dimes funded) date from the 1970s to 1990s, low-dose aspirin's trials from the 2010s, and the one preterm-prevention drug approved in the US (17-OHPC, Makena) was withdrawn in 2023 after its confirmatory trial failed. So below the 0.25% we judge for cancer research: 0.15%, 0.03% to 0.5%."
+      "explainer": "One judgment, the product of how much of the burden the kind of advances funded address and the chance a year's portfolio delivers one (split below for reading). Reference class: the returns-to-research studies (Glover et al. 2014: a 10% health-gain return on UK cancer research after a 15-year lag). At 0.15% the chain gives {{row:research_dalys_per_gbp_credited}} healthy years per pound of March of Dimes research after evidence and credit, against {{row:ref_dalys_per_gbp}} the reference class implies, so the judgment sits at about the reference class. The perinatal record argues against going higher: newborn deaths worldwide have fallen about 2% a year since 2000, almost all from wider use of known care (births in facilities, antenatal steroids, kangaroo care, antibiotics) rather than new research; the US preterm birth rate has not fallen in 15 years; and the one preterm-prevention drug approved in the US (17-OHPC, Makena) was withdrawn in 2023 after its confirmatory trial failed. 0.15%, 0.03% to 0.5%."
     },
     {
       "id": "share_burden_addressable",
@@ -438,12 +438,20 @@
       "explainer": "Every death the site counts is valued by the age it happens at (docs/normalization.md, decision 2026-10-31 #4): babies at GiveWell's neonatal and infant weights, mothers at the 15-49 weight (every maternal death falls in it), times the value-of-a-life slider."
     },
     {
+      "id": "preterm_yld_pv_world",
+      "section": "effect",
+      "label": "Preterm birth's illness: present value of a year of it spread over survivors' lives (world)",
+      "format": "percent",
+      "formula": "@death_ages.preterm_yld_share_under5_world * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_under5 + @death_ages.preterm_yld_share_5_14_world * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_5_14 + @death_ages.preterm_yld_share_15_29_world * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_15_29 + @death_ages.preterm_yld_share_30_49_world * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_30_49 + @death_ages.preterm_yld_share_50_69_world * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_50_69 + @death_ages.preterm_yld_share_70plus_world * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_70plus",
+      "explainer": "WHO counts preterm birth's illness in the year each survivor lives it, at every age (facts: death_ages, preterm_yld_share_<band>), so the healthy years a birth cohort gains come over decades. Each band's share is discounted at the shared rate to its midpoint (2.5, 10, 22.5, 40, 60 and 77.5 years after the birth; facts: age_band_midpoint_<band>). Maternal illness falls at the mothers' age of the event and needs no such step."
+    },
+    {
       "id": "research_yld_share",
       "section": "effect",
-      "label": "Research: share of the DALYs that are illness (world)",
+      "label": "Research: share of the DALYs that are illness (world), discounted over survivors' lives",
       "format": "percent",
-      "formula": "research_preterm_share * @death_ages.preterm_yld_share_world + (1 - research_preterm_share) * @death_ages.maternal_yld_share_world",
-      "explainer": "Kept as DALYs; the rest of each DALY is deaths."
+      "formula": "research_preterm_share * @death_ages.preterm_yld_share_world * preterm_yld_pv_world + (1 - research_preterm_share) * @death_ages.maternal_yld_share_world",
+      "explainer": "Kept as DALYs; the rest of each DALY is deaths. The preterm part is discounted by its age profile (preterm_yld_pv_world)."
     },
     {
       "id": "research_dalys",
@@ -513,7 +521,7 @@
       "label": "The chain's healthy years per £ of March of Dimes research, after evidence and attribution (for reading)",
       "format": "small",
       "formula": "research_dalys * research_evidence_adj * research_attribution_share_shared / (research_spend / @fx.usd_per_gbp_2025)",
-      "explainer": "In GBD-style DALYs before the deaths are valued by age, the reference's units. Against ref_dalys_per_gbp the chain gives several times more per pound, because the burden per research dollar is much larger here: preterm birth and maternal conditions carry 110 million DALYs a year on perhaps $1.5bn of research, cancer 261 million on $60-80bn. The reference's return is for UK cancer and heart research, whose gains reach a rich country's patients; ours reach the world's babies at the low uptake share_burden_averted_per_research_year allows for. We keep the chain, the site's one way for research funders."
+      "explainer": "In GBD-style DALYs before the deaths are valued by age, the reference's units. At the defaults the chain gives about the reference class's figure ({{row:research_dalys_per_gbp_credited}} against {{row:ref_dalys_per_gbp}}), the check share_burden_averted_per_research_year is anchored on."
     },
     {
       "id": "adv_people_affected_per_year",
@@ -545,7 +553,7 @@
         "high": 0.004
       },
       "kind": "judgment",
-      "explainer": "The year's wins: the PREEMIE Act and the Preventing Maternal Deaths Act reauthorised in the Consolidated Appropriations Act (CDC's preterm-birth research and surveillance, and grants to state maternal mortality review committees), federal programmes kept from the cuts proposed for 2026 (CDC's Safe Motherhood Initiative and PRAMS, HRSA's Healthy Start), and state bills on doula and midwife coverage, postpartum Medicaid and rural telehealth (more than 65 bills, enacted or defeated). Worked out: review committees find that most US pregnancy-related deaths are preventable, but there is no controlled evidence that they reduce them; Healthy Start evaluations find lower infant mortality among participants than non-participants, a small share of US births; postpartum Medicaid was already extended in nearly every state. A typical year's wins of this kind avert perhaps 0.1% of the burden: 0.02% to 0.4%."
+      "explainer": "The year's wins: the PREEMIE Act and the Preventing Maternal Deaths Act reauthorised in the Consolidated Appropriations Act (CDC's preterm-birth research and surveillance, and grants to state maternal mortality review committees), federal programmes kept from the cuts proposed for 2026 (CDC's Safe Motherhood Initiative and PRAMS, HRSA's Healthy Start), and state bills on doula and midwife coverage, postpartum Medicaid and rural telehealth (more than 65 bills, enacted or defeated). Worked out: review committees find that most US pregnancy-related deaths are preventable, but there is no controlled evidence that they reduce them; Healthy Start evaluations find lower infant mortality among participants than non-participants, a small share of US births; postpartum Medicaid was already extended in nearly every state. A typical year's wins of this kind avert perhaps 0.1% of the burden: 0.02% to 0.4%. No compliance cost is counted (normalization.md 2.21): the wins are public spending and coverage, not rules others must comply with; and public money in health-policy wins is not netted under the site's rules (2.24, deferred)."
     },
     {
       "id": "adv_years_until_health",
@@ -661,32 +669,28 @@
       "explainer": "Babies at GiveWell's neonatal and infant weights, mothers at the 15-49 weight, times the value-of-a-life slider (docs/normalization.md, decision 2026-10-31 #4)."
     },
     {
+      "id": "preterm_yld_pv_usa",
+      "section": "effect",
+      "label": "Preterm birth's illness: present value of a year of it spread over survivors' lives (US)",
+      "format": "percent",
+      "formula": "@death_ages.preterm_yld_share_under5_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_under5 + @death_ages.preterm_yld_share_5_14_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_5_14 + @death_ages.preterm_yld_share_15_29_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_15_29 + @death_ages.preterm_yld_share_30_49_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_30_49 + @death_ages.preterm_yld_share_50_69_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_50_69 + @death_ages.preterm_yld_share_70plus_usa * (1 + $discount_rate) ^ -@death_ages.age_band_midpoint_70plus",
+      "explainer": "WHO counts preterm birth's illness in the year each survivor lives it, at every age (facts: death_ages, preterm_yld_share_<band>), so the healthy years a birth cohort gains come over decades. Each band's share is discounted at the shared rate to its midpoint (2.5, 10, 22.5, 40, 60 and 77.5 years after the birth; facts: age_band_midpoint_<band>). Maternal illness falls at the mothers' age of the event and needs no such step."
+    },
+    {
       "id": "usa_yld_share",
       "section": "effect",
-      "label": "US: share of the DALYs that are illness",
+      "label": "US: share of the DALYs that are illness, discounted over survivors' lives",
       "format": "percent",
-      "formula": "usa_preterm_share * @death_ages.preterm_yld_share_usa + (1 - usa_preterm_share) * @death_ages.maternal_yld_share_usa",
-      "explainer": "Kept as DALYs. Large in the US (about half), where most very preterm babies survive with lasting conditions."
+      "formula": "usa_preterm_share * @death_ages.preterm_yld_share_usa * preterm_yld_pv_usa + (1 - usa_preterm_share) * @death_ages.maternal_yld_share_usa",
+      "explainer": "Kept as DALYs. Large in the US (about half of the burden before discounting), where most very preterm babies survive with lasting conditions; the preterm part is discounted by its age profile (preterm_yld_pv_usa)."
     },
     {
       "id": "edu_eligible_burden_share",
-      "domain": "share",
       "section": "effect",
-      "label": "Education: share of the US burden in pregnancies the aspirin guideline covers",
+      "label": "Education: share of the US burden in pregnancies the aspirin guideline covers (shared judgment)",
       "format": "percent",
-      "value": {
-        "low": 0.4,
-        "best": 0.6,
-        "high": 0.85
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Wheeler et al. (2022), Estimated Prevalence of Risk Factors for Preeclampsia Among Individuals Giving Birth in the US in 2019, JAMA Network Open (abstract, Europe PMC)",
-        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMCID:PMC8728614&resultType=core&format=json",
-        "quote": "Based on 2021 criteria (a single high- or moderate-risk factors for preeclampsia), 3 166 241 pregnant patients (85.7%) were eligible for LDA.",
-        "retrieved": "2026-11-27"
-      },
-      "explainer": "The US Preventive Services Task Force recommends low-dose aspirin from 12 weeks for anyone with a high-risk factor or more than one moderate-risk factor, and has it considered with one; 85.7% of 2019 births had at least one factor and the guideline covers 92.3% of pregnancies diagnosed with pregnancy-related hypertension (Wheeler et al. 2022). Those recommended (high risk, or several moderate factors) are fewer, but carry more of the preterm and maternal burden. 60%, 40% to 85%."
+      "formula": "@united_states.aspirin_covered_burden_share",
+      "explainer": "The shared figure (facts: united_states): the guideline covers most pregnancies with any risk factor (85.7% of 2019 births had one, Wheeler et al. 2022), and those recommended carry more of the burden. One number for every model of aspirin promotion."
     },
     {
       "id": "edu_coverage_gain",
@@ -695,9 +699,9 @@
       "label": "Education: yearly rise in aspirin use among those it is recommended for",
       "format": "percent",
       "value": {
-        "low": 0.005,
-        "best": 0.02,
-        "high": 0.05
+        "low": 0.01,
+        "best": 0.03,
+        "high": 0.06
       },
       "kind": "judgment",
       "source": {
@@ -706,27 +710,15 @@
         "quote": "Of 249 total patients considered at risk for preeclampsia, only 39% received an aspirin prescription.",
         "retrieved": "2026-11-27"
       },
-      "explainer": "Use is far below the guideline (39% of those at risk prescribed aspirin in a network of community health centres, 2019-2020; 27% of those with only moderate-risk factors) and rising since the 2014 and 2021 recommendations; no national series measures the rise. About 2 points a year, 0.5 to 5; the part due to promotion rather than the guideline itself is in edu_counterfactual_adj."
+      "explainer": "No published series gives the national rate of rise. Anchors: the US recommendation dates from 2014 (USPSTF 2021: 'consistent with the 2014 USPSTF recommendation'), and by 2019-2020 39% of those at risk in a network of community health centres were prescribed aspirin (Singh et al. 2023; 27% of patients with two or more moderate-risk factors without high-risk factors). If use started near nil, that is about 6 points a year, an upper end, slowing as use rises; a national inpatient study finds use rising in every risk group from 2016 to 2021 but still low among moderate-risk women (Mogos et al. 2026, Journal of Women's Health). 3 points a year, 1 to 6; the part due to promotion rather than the guideline itself is in edu_counterfactual_adj."
     },
     {
       "id": "edu_burden_rrr",
-      "domain": "share",
       "section": "effect",
-      "label": "Education: share of a covered pregnancy's preterm and maternal burden aspirin averts",
+      "label": "Education: share of a covered pregnancy's preterm and maternal burden aspirin averts (shared)",
       "format": "percent",
-      "value": {
-        "low": 0.05,
-        "best": 0.15,
-        "high": 0.25
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "US Preventive Services Task Force (2021), Low-Dose Aspirin Use for the Prevention of Morbidity and Mortality From Preeclampsia: Preventive Medication, recommendation statement",
-        "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/low-dose-aspirin-use-for-the-prevention-of-morbidity-and-mortality-from-preeclampsia-preventive-medication",
-        "quote": "The USPSTF found evidence of a reduction in risk for preterm birth (pooled relative risk [RR], 0.80 [95% CI, 0.67-0.95]; 13 studies;",
-        "retrieved": "2026-11-27"
-      },
-      "explainer": "In trials of women at increased risk, aspirin cut preterm birth by 20% (RR 0.80, 0.67 to 0.95), perinatal deaths by 21% (RR 0.79) and preeclampsia by 15% (RR 0.85); it doesn't touch maternal haemorrhage, sepsis or the other maternal conditions. 15% of the covered burden, 5% to 25%."
+      "formula": "@united_states.aspirin_preterm_maternal_rrr",
+      "explainer": "The shared figure (facts: united_states), from the US Preventive Services Task Force's pooled trials: preterm birth RR 0.80, perinatal deaths 0.79, preeclampsia 0.85; no effect on haemorrhage, sepsis or the other maternal conditions."
     },
     {
       "id": "edu_years_counted",
@@ -768,6 +760,15 @@
       "unit": "years"
     },
     {
+      "id": "edu_stillbirths",
+      "section": "effect",
+      "label": "Education: stillbirths the rise in aspirin use averts (before adjustments)",
+      "format": "number",
+      "formula": "@united_states.stillbirths_2023 * @united_states.aspirin_covered_burden_share * edu_coverage_gain * @united_states.aspirin_perinatal_death_rrr * edu_discounted_years",
+      "explainer": "WHO's DALYs leave stillbirths out. The US's late stillbirths (UN IGME 2023) in covered pregnancies (the covered share of the burden stands in for their share of stillbirths), times the rise in use and aspirin's cut in perinatal deaths in trials (RR 0.79), for the years counted. Valued at the site's one value of a stillbirth.",
+      "unit": "stillbirths"
+    },
+    {
       "id": "edu_dalys",
       "section": "effect",
       "label": "Education: DALYs the rise in aspirin use averts (before adjustments)",
@@ -791,24 +792,58 @@
       "explainer": "The research chain rests on judgments calibrated to returns-to-research studies, which their authors call best-case estimates. 0.7; the range runs to face value."
     },
     {
-      "id": "research_field_spend",
+      "id": "nih_preterm_newborn_research",
       "domain": "positive",
       "section": "adjustments",
-      "label": "Research: all funders' spending a year on preterm-birth, newborn and maternal health research (US$)",
+      "label": "Research: NIH spending on preterm-birth and newborn research, FY2020 (US$)",
       "format": "usd",
-      "value": {
-        "low": 800000000,
-        "best": 1500000000,
-        "high": 3000000000
-      },
-      "kind": "judgment",
+      "value": 444000000,
+      "kind": "observed",
       "source": {
         "title": "Bremer et al. (2021), World Prematurity Day: it takes an NIH village to prevent preterm birth and improve treatments for preterm infants, American Journal of Physiology - Lung (PMC)",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8616612/",
         "quote": "In fiscal year (FY) 2020, total NIH expenditures on preterm birth and newborn health research were approximately $444 million.",
         "retrieved": "2026-11-27"
       },
-      "explainer": "The US National Institutes of Health alone spent about $444m on preterm-birth and newborn research in 2020 (up from $214m in 2011), before its maternal-health research; other governments (the UK, Canada, the EU, China, Japan, India), the Gates Foundation's maternal and newborn health work, Wellcome and other charities add about as much again, and drug companies little (pregnancy is one of the least studied areas for medicines). $1.5bn a year, $0.8bn to $3bn."
+      "explainer": "All NIH institutes, up from $214m in 2011; NICHD funds $159m of it."
+    },
+    {
+      "id": "nih_maternal_research",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Research: NIH base funding for maternal morbidity and mortality research (US$)",
+      "format": "usd",
+      "value": 223000000,
+      "kind": "observed",
+      "source": {
+        "title": "NICHD, Accelerating Research to Prevent Maternal Morbidity and Mortality (MMM)",
+        "url": "https://www.nichd.nih.gov/health/topics/maternal-mortality/accelerating-research",
+        "quote": "In the past year, with base funding of $223 million, NIH has worked across its Institutes, Centers, and Offices (ICOs) and with federal and community partners to support research to reduce preventable causes of maternal deaths",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "The NIH's maternal-health research, the other half of the burden the research branch divides by (the page describes fiscal 2020 investments)."
+    },
+    {
+      "id": "research_non_nih_ratio",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Research: other funders' spending on the field against the NIH's",
+      "format": "multiple",
+      "value": {
+        "low": 0.6,
+        "best": 1.25,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "No funder database totals preterm-birth and maternal research worldwide, so a judgment. The NIH is the largest single funder of health research, about half of all public and philanthropic health research money worldwide by most counts; in this field the Gates Foundation's maternal and newborn health work (discovery, diagnostics, trials in low-income countries), Wellcome, the UK's NIHR and MRC, Canada's CIHR, the EU, China, Japan and India and other charities (March of Dimes among them) add to it, and drug companies little (pregnancy is one of the least studied areas for medicines). 1.25 times the NIH's, 0.6 to 3."
+    },
+    {
+      "id": "research_field_spend",
+      "section": "adjustments",
+      "label": "Research: all funders' spending a year on preterm-birth, newborn and maternal health research (US$)",
+      "format": "usd",
+      "formula": "(nih_preterm_newborn_research + nih_maternal_research) * (1 + research_non_nih_ratio)",
+      "explainer": "The NIH's preterm, newborn and maternal research times one plus the other funders' ratio to it: about $1.5bn a year."
     },
     {
       "id": "research_attribution_share_shared",
@@ -952,7 +987,7 @@
       "label": "Education: attribution share",
       "format": "percent",
       "formula": "edu_attribution_share_shared",
-      "explainer": "Its share of the resources behind the outcome (Convention 2).",
+      "explainer": "Its share of the resources behind the outcome (Convention 2). Delivery, not mobilised: what is credited is patients' and clinicians' own use of a cheap, already-recommended drug sold over the counter; no adopter's budget or spending is committed.",
       "credit": "delivery"
     },
     {
@@ -985,7 +1020,7 @@
       "section": "adjustments",
       "label": "Research: deaths averted, valued by age, credited (units of value)",
       "format": "number",
-      "formula": "research_dalys * research_deaths_per_daly * research_value_per_death * research_total_adj",
+      "formula": "(research_dalys * research_deaths_per_daly * research_value_per_death) * research_total_adj",
       "explainer": "The deaths inside the branch's DALYs, valued by age, after its adjustments.",
       "unit": "UoV"
     },
@@ -1011,7 +1046,7 @@
       "section": "adjustments",
       "label": "Advocacy: deaths averted, valued by age, credited (units of value)",
       "format": "number",
-      "formula": "advocacy_dalys * usa_deaths_per_daly * usa_value_per_death * adv_total_adj",
+      "formula": "(advocacy_dalys * usa_deaths_per_daly * usa_value_per_death) * adv_total_adj",
       "explainer": "The deaths inside the branch's DALYs, valued by age, after its adjustments.",
       "unit": "UoV"
     },
@@ -1037,8 +1072,8 @@
       "section": "adjustments",
       "label": "Education: deaths averted, valued by age, credited (units of value)",
       "format": "number",
-      "formula": "edu_dalys * usa_deaths_per_daly * usa_value_per_death * edu_total_adj",
-      "explainer": "The deaths inside the branch's DALYs, valued by age, after its adjustments.",
+      "formula": "(edu_dalys * usa_deaths_per_daly * usa_value_per_death + edu_stillbirths * @givewell_shared.uov_per_stillbirth * $life_value_multiplier) * edu_total_adj",
+      "explainer": "The deaths inside the branch's DALYs, valued by age, after its adjustments. Plus the stillbirths averted, at the site's one value of a stillbirth (@givewell_shared.uov_per_stillbirth) times the value-of-a-life slider.",
       "unit": "UoV"
     },
     {
@@ -1097,11 +1132,11 @@
       "format": "percent",
       "value": {
         "low": -0.05,
-        "best": 0.1,
-        "high": 0.3
+        "best": 0.08,
+        "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "Benefits not counted: the rest of the education line (the Report Card and PeriStats data that health departments use, professional training on maternal mental health and bias, consumer information on vaccines and doulas), stillbirths the research and aspirin may avert (not in WHO's DALYs), the Innovation Fund's companies (two investments in 2025, any returns recycled into the fund) and the researchers the centres train. Harms: aspirin's bleeding risk (the trials found no significant rise in postpartum haemorrhage or placental abruption) and research effort drawn from other fields. 10%, -5% to 30%.",
+      "explainer": "Benefits not counted: the rest of the education line (the Report Card and PeriStats data that health departments use, professional training on maternal mental health and bias, consumer information on vaccines and doulas), stillbirths the research may avert (not in WHO's DALYs; the research is about preterm birth and preeclampsia, whose effect on stillbirths no reference class measures, so they are left in this share), the Innovation Fund's companies (two investments in 2025, any returns recycled into the fund) and the researchers the centres train. Harms: aspirin's bleeding risk (the trials found no significant rise in postpartum haemorrhage or placental abruption) and research effort drawn from other fields. 8%, -5% to 25% (aspirin's stillbirths are now a row of the education branch).",
       "side_effect": "added"
     },
     {
@@ -1154,8 +1189,8 @@
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "(research_illness_credited + adv_illness_credited + edu_illness_credited + dalys_from_uov + dalys_from_wellby * total_adj) * (1 + unmodelled_benefits_adj)",
-      "explainer": "Each branch's illness with its own adjustments, plus the deaths through the bridge (already adjusted branch by branch, Convention 4), times the unmodelled share.",
+      "formula": "(research_illness_credited + adv_illness_credited + edu_illness_credited + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj)",
+      "explainer": "Each branch's illness with its own adjustments, plus the deaths and stillbirths through the bridge (already adjusted branch by branch, Convention 4), times the unmodelled share.",
       "unit": "DALYs"
     },
     {
