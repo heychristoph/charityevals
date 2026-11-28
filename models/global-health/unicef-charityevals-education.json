@@ -3,13 +3,13 @@
   "name": "UNICEF: education (charityevals' estimate)",
   "kind": "charity",
   "cause": "global-health",
-  "beneficiaries": {"AFG":0.142,"NGA":0.081,"COD":0.061,"ETH":0.061,"SDN":0.061,"PAK":0.061,"YEM":0.051,"SOM":0.04,"BGD":0.051,"IND":0.04,"SYR":0.051,"LBN":0.04,"PSE":0.04,"UKR":0.04,"TCD":0.03,"NER":0.03,"MLI":0.03,"BFA":0.03,"MMR":0.03,"SSD":0.03},
-  "beneficiaries_note": "Our build: UNICEF publishes expenses by country only for its 20 largest programmes (59% of its spending, Afghanistan the largest) and no split of each goal area's reach; spread over the countries its 2025 results reports name for this work, weighted to the largest crisis programmes, a judgment. Education: Afghanistan ($190 million, the largest), the Middle East (Syria, Lebanon, the State of Palestine), Ukraine, Nigeria, Ethiopia, the Sahel and Bangladesh.",
+  "beneficiaries": {"AFG":0.095,"LBN":0.09,"SDN":0.086,"ETH":0.081,"UKR":0.076,"PAK":0.071,"BGD":0.067,"SYR":0.062,"TUR":0.057,"MMR":0.052,"YEM":0.048,"PSE":0.043,"NGA":0.038,"TCD":0.033,"COD":0.029,"MOZ":0.024,"RWA":0.019,"BDI":0.014,"BFA":0.01,"JOR":0.005},
+  "beneficiaries_note": "Our build: the 20 countries with the most spending on this goal area in UNICEF's 2025 results report (Goal Area 2 report's figure A6, Global Annual Results Report 2025), weighted by their rank (the figure's bars give no numbers in the text), the largest first; the rest of the spending, in over a hundred other countries, is left out. A judgment.",
   "template": "cash-income",
   "estimate_basis": "unit_cost",
   "charity": "unicef",
   "owner": "charityevals",
-  "summary": "UNICEF's education work in 2025 ({{row:program_spend}}): getting out-of-school children into school or alternative learning (27.8 million children, a third in crises), and learning materials, teacher training, digital learning and assessment for children already in school (24.5 million given learning materials). Valued as the learning gained, carried into adult earnings at the site's shared figures, at UNICEF's share of the cost, it comes to about {{result}} years of healthy life per $1,000 given through UNICEF USA. UNICEF publishes counts but no controlled evaluation of its education work, so both branches use research on other programmes and are discounted for missing data; the biggest uncertainties are how much a child supported to attend learns that it otherwise wouldn't and how much of that lasts into adult life.",
+  "summary": "UNICEF's education work in 2025 ({{row:program_spend}}): getting out-of-school children into school or alternative learning (27.8 million children, a third in crises), and learning materials, teacher training, digital learning and assessment for children already in school (24.5 million given learning materials). Valued as the learning gained, carried into adult earnings at the site's shared figures, at UNICEF's share of the cost, it comes to about {{result}} years of healthy life per $1,000 given through UNICEF USA. UNICEF publishes counts but no controlled evaluation of its education work, so both branches use research on other programmes and are discounted for missing data; the biggest uncertainties are how much of a school year the children supported get, how many would have been in school anyway, and how much of the learning lasts into adult life.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: UNICEF, education (2025)",
@@ -41,6 +41,16 @@
     {
       "title": "Evans & Yuan (2019), Equivalent Years of Schooling: A Metric to Communicate Learning Gains in Concrete Terms, World Bank Policy Research Working Paper 8752",
       "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/123371550594320297",
+      "type": "study"
+    },
+    {
+      "title": "Burde & Linden (2013), Bringing Education to Afghan Girls: A Randomized Controlled Trial of Village-Based Schools, American Economic Journal: Applied Economics 5(3)",
+      "url": "https://doi.org/10.1257/app.5.3.27",
+      "type": "study"
+    },
+    {
+      "title": "Glewwe, Kremer & Moulin (2009), Many Children Left Behind? Textbooks and Test Scores in Kenya, American Economic Journal: Applied Economics 1(1)",
+      "url": "https://doi.org/10.1257/app.1.1.112",
       "type": "study"
     }
   ],
@@ -87,12 +97,12 @@
     }
   },
   "story": {
-    "sentence": "$1,000 given through UNICEF USA pays UNICEF's share of schooling for **{1000 * (acc_children * acc_attribution_share + lrn_children * lrn_attribution_share) / cost_total} children** for a year, most of them out of school before.",
+    "sentence": "$1,000 given through UNICEF USA pays UNICEF's share of a year's schooling or learning support for **{1000 * (acc_children * acc_attribution_share + lrn_children * lrn_attribution_share) / cost_total} children**, about half of them out of school before.",
     "questions": {
       "acc_learning_gain_sd": "How much does a child supported to attend learn in a year?",
       "acc_counterfactual_adj": "How many of these children would have been learning anyway?",
       "acc_attribution_share": "What share of the cost of their schooling does UNICEF pay?",
-      "acc_evidence_adj": "How far can we trust the learning effect?"
+      "acc_implementation_adj": "How much of a full school year do the children get?"
     },
     "steps": [
       {
@@ -101,11 +111,11 @@
       },
       {
         "op": "÷ {cost_total / (acc_children * acc_attribution_share + lrn_children * lrn_attribution_share)|$}",
-        "text": "per child's year of schooling, at UNICEF's share of the cost"
+        "text": "per child's year of schooling or learning support, at UNICEF's share of the cost"
       },
       {
         "total": "1000 * (acc_children * acc_attribution_share + lrn_children * lrn_attribution_share) / cost_total",
-        "text": "children's years of schooling"
+        "text": "children's years of schooling or learning support"
       },
       {
         "op": "× {result / (1000 * (acc_children * acc_attribution_share + lrn_children * lrn_attribution_share) / cost_total)}",
@@ -137,10 +147,10 @@
     {
       "id": "national_committee_cost_ratio",
       "section": "cost",
-      "label": "Cost of the route a gift takes: UNICEF USA's spending per dollar it passes to UNICEF",
+      "label": "Cost of the route a gift takes: UNICEF USA's revenue per dollar of it that reaches UNICEF",
       "format": "multiple",
-      "formula": "@unicef.uusa_total_expenses_fy2025 / @unicef.uusa_grants_to_unicef_fy2025",
-      "explainer": "A donor in the United States who gives on unicef.org is sent to UNICEF USA (the US Fund for UNICEF), a separate US charity that raises money for UNICEF and passes it on as grants; most rich countries have such a National Committee. Its own fundraising, management, US public information and US grants cost about {{row:national_committee_cost_ratio}} dollars for each dollar it wires to UNICEF (Form 990, year to June 2025). We count the donor's dollar at UNICEF's programmes, so this cost is added on top of UNICEF's own overhead. A gift made straight to UNICEF from a country with no committee skips it (a ratio of 1); other committees may keep up to a quarter of what they raise (up to 1.33)."
+      "formula": "@unicef.uusa_revenue_fy2025 / (@unicef.uusa_revenue_fy2025 - (@unicef.uusa_total_expenses_fy2025 - @unicef.uusa_grants_to_unicef_fy2025))",
+      "explainer": "A donor in the United States who gives on unicef.org is sent to UNICEF USA (the US Fund for UNICEF), a separate US charity that raises money for UNICEF and passes it on as grants; most rich countries have such a National Committee. Of each dollar it raised in its year to June 2025, its own spending other than grants to UNICEF (fundraising, management, US public information, advocacy and grants to US groups) used a part, and the rest reaches UNICEF, that year or later (the later part's wait is in gift_to_grant_years, so the cost is charged per dollar raised, not per dollar wired that year): about {{row:national_committee_cost_ratio}} dollars given per dollar that reaches UNICEF. UNICEF USA's US programmes are counted as part of the route's cost, since they are paid from the same gifts and their good isn't valued in these models. We count the donor's dollar at UNICEF's programmes, so this cost is added on top of UNICEF's own overhead. A gift made straight to UNICEF from a country with no committee skips it (a ratio of 1); other committees may keep up to a quarter of what they raise (up to 1.33). The prior year's Form 990 reports grants only in total (US and foreign together), so one year is used."
     },
     {
       "id": "overhead_ratio",
@@ -216,7 +226,7 @@
         "quote": "Across 90 countries, 27.8 million out‑of‑school children, including adolescents (nearly half in sub-Saharan Africa and 51 per cent girls) were supported with access to education",
         "retrieved": "2026-11-27"
       },
-      "explainer": "UNICEF's own count across 90 countries, nearly half in sub-Saharan Africa, 51% girls, a third in humanitarian settings (9.1 million in emergencies): children enrolled or re-enrolled in school, community-based classes, temporary learning spaces or accelerated learning with UNICEF's support."
+      "explainer": "UNICEF's own count across 90 countries, nearly half in sub-Saharan Africa, 51% girls, a third in humanitarian settings (9.1 million in emergencies): children enrolled or re-enrolled in school, community-based classes, temporary learning spaces or accelerated learning with UNICEF's support. Two thirds accessed primary education; the report doesn't say whether the 2.4 million children UNICEF helped into pre-primary education are in the count; if they are, their later start of work is inside years_until_work's range (6-15 years)."
     },
     {
       "id": "lrn_children",
@@ -255,15 +265,36 @@
       "id": "acc_learning_gain_sd",
       "domain": "positive",
       "section": "effect",
-      "label": "Access: learning gained by a child supported to attend, in a year (SD)",
+      "label": "Access: learning gained by a child supported to attend, in a full year (SD)",
       "format": "number",
       "value": {
-        "low": 0.05,
-        "best": 0.15,
-        "high": 0.3
+        "low": 0.1,
+        "best": 0.18,
+        "high": 0.21
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.15 SD (0.05-0.3): a year of school in low- and middle-income countries adds about 0.15-0.25 standard deviations of test scores (Evans & Yuan 2019, equivalent years of schooling); alternative and accelerated programmes for out-of-school children in crises run shorter, with untrained teachers and frequent interruptions, so less, and pupils who would have learned a little at home gain less."
+      "source": {
+        "title": "Evans & Yuan (2019), Equivalent Years of Schooling, World Bank Policy Research Working Paper 8752",
+        "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/123371550594320297",
+        "page": "abstract",
+        "quote": "over the course of a business-as-usual school year, students learn between 0.15 and 0.21 standard deviation of literacy ability",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Judgment 0.18 SD (0.1-0.21): a business-as-usual school year in low- and middle-income countries adds 0.15-0.21 standard deviations of literacy (Evans & Yuan 2019); the middle of that for a full year. The low end is for weaker classes (untrained community teachers, crowded temporary learning spaces). Shorter and interrupted attendance is in acc_implementation_adj only."
+    },
+    {
+      "id": "acc_later_years_enrolled",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Access: further years of schooling a supported child gets that it otherwise wouldn't",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0.3,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.3 years (0-1): accelerated and non-formal programmes aim to move children into formal school, and in Burde & Linden's trial enrolment continued into the following winter; a child re-enrolled who stays in school the next year is no longer counted as out of school, so that year isn't in UNICEF's count. Transition rates from accelerated education to formal school vary widely, and some would have entered school later anyway."
     },
     {
       "id": "lrn_learning_gain_sd",
@@ -271,7 +302,7 @@
       "label": "Learning programmes: learning gained per child reached (SD)",
       "format": "number",
       "formula": "@education.learning_gain_sd_median_rct_lmic",
-      "explainer": "The site's figure for a typical education programme in low- and middle-income countries (@education.learning_gain_sd_median_rct_lmic, the median of randomised evaluations, Evans & Yuan 2022). Materials alone do less (textbook trials find little), teacher training and structured pedagogy more; lrn_evidence_adj carries the gap."
+      "explainer": "The site's figure for a typical education programme in low- and middle-income countries (@education.learning_gain_sd_median_rct_lmic, the median of randomised evaluations, Evans & Yuan 2022). Materials alone do less (Glewwe, Kremer & Moulin 2009), teacher training and structured pedagogy more; lrn_evidence_adj carries the gap."
     },
     {
       "id": "edu_earnings_per_sd",
@@ -318,8 +349,8 @@
       "section": "effect",
       "label": "Access: discounted later earnings gain per child (ln consumption)",
       "format": "small",
-      "formula": "ln(1 + acc_learning_gain_sd * edu_earnings_per_sd * edu_persistence) * pv_annuity_due(1, $discount_rate, working_years) * (1 + $discount_rate) ^ (0 - years_until_work) * resource_sharing_multiplier",
-      "explainer": "ln(1 + learning gain × earnings per SD × share lasting) in each working year, discounted to today from when work starts, shared in the household."
+      "formula": "ln(1 + acc_learning_gain_sd * edu_earnings_per_sd * edu_persistence) * (1 + acc_later_years_enrolled * (1 + $discount_rate) ^ -1) * pv_annuity_due(1, $discount_rate, working_years) * (1 + $discount_rate) ^ (0 - years_until_work) * resource_sharing_multiplier",
+      "explainer": "ln(1 + learning gain × earnings per SD × share lasting) in each working year, plus the further years of schooling a year later, discounted to today from when work starts, shared in the household."
     },
     {
       "id": "lrn_ln_gain_per_child",
@@ -373,12 +404,12 @@
       "label": "Access: trust in the learning effect",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.6,
-        "high": 0.9
+        "low": 0.5,
+        "best": 0.75,
+        "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.6 (0.3-0.9): the year-of-schooling figure is from observational comparisons of schooling and test scores; alternative learning in crises (Afghanistan, Sudan, the Sahel) has few evaluations, and UNICEF's count of children 'supported with access' includes short programmes and children who attend irregularly."
+      "explainer": "Judgment 0.75 (0.5-0.95), validity only: the year-of-schooling figure is an association of schooling with literacy across countries' surveys; the causal effect of attending is confirmed by the randomised trial of the closest programme, Afghanistan's village-based schools, where children caused to attend gained 1.2 standard deviations in a year (Burde & Linden 2013), but on tests made for the young children in that trial. How much of a year the children get is in acc_implementation_adj."
     },
     {
       "id": "lrn_evidence_adj",
@@ -392,21 +423,21 @@
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.5 (0.2-0.9): the median comes from evaluations of smaller programmes, whose effects are about three times those of the largest (Evans & Yuan 2022); UNICEF's reach is national scale and largely learning materials, whose trials show little effect alone."
+      "explainer": "Judgment 0.5 (0.2-0.9): the median comes from evaluations of programmes mostly smaller than UNICEF's, and 'effects are larger and demonstrate higher variance for small-scale studies than for large-scale studies' (Evans & Yuan 2022); UNICEF's reach is national scale and largely learning materials, and textbooks alone had no average effect in Kenya's randomised trial (Glewwe, Kremer & Moulin 2009)."
     },
     {
       "id": "acc_counterfactual_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Access: share of the children who wouldn't have been learning anyway",
+      "label": "Access: share of the children who wouldn't have been in school anyway",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.55,
+        "low": 0.35,
+        "best": 0.6,
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Judgment 55% (30-80%): the children are counted as out of school, but some would have enrolled later or in another programme (Education Cannot Wait, NGOs, government drives), and children 'supported' in schools that UNICEF helps reopen after a crisis would mostly have gone back."
+      "explainer": "Judgment 60% (35-80%), anchored on Burde & Linden (2013): village schools raised formal enrolment by 42 percentage points over a control rate of 27, so about 61% (42 of 69) of the children in them would not otherwise have been enrolled. Lower where the support is a back-to-school drive or reopens schools after a crisis, where most would have returned; higher for children with no school at all nearby."
     },
     {
       "id": "lrn_counterfactual_adj",
@@ -435,7 +466,7 @@
       },
       "kind": "judgment",
       "credit": "delivery",
-      "explainer": "Judgment 45% (25-70%), Convention 2: UNICEF spends about {{row:acc_cost_per_child}} per child supported; a year of basic schooling costs $50-150 a pupil in low-income countries (UNESCO), paid mostly by governments (teachers' salaries) and families, with community volunteers and other donors in crises."
+      "explainer": "Judgment 45% (25-70%), Convention 2: UNICEF spends about {{row:acc_cost_per_child_all_in}} per child supported, overhead included; governments in low-income countries spend about $50 a year per school-age child (World Bank and UNESCO, Education Finance Watch 2022), and households add school costs, with community volunteers and other donors (Education Cannot Wait, GPE) in crises."
     },
     {
       "id": "acc_cost_per_child",
@@ -445,33 +476,40 @@
       "formula": "acc_spend / acc_children"
     },
     {
+      "id": "acc_cost_per_child_all_in",
+      "section": "adjustments",
+      "label": "Access: UNICEF's spending per child supported, overhead included",
+      "format": "usd",
+      "formula": "acc_spend * overhead_ratio / acc_children"
+    },
+    {
       "id": "lrn_attribution_share",
       "domain": "share",
       "section": "adjustments",
       "label": "Learning programmes: UNICEF's share of the resources behind the gain",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.5,
-        "high": 0.8
+        "low": 0.5,
+        "best": 0.75,
+        "high": 0.9
       },
       "kind": "judgment",
       "credit": "delivery",
-      "explainer": "Judgment 50% (30-80%), Convention 2: teachers' time and schools are governments'; UNICEF pays for materials, training and technical support."
+      "explainer": "Judgment 75% (50-90%), Convention 2: teachers' regular time and the schools are in both arms of the trials the effect comes from, so they are not co-funding of the gain; what others add to the same work is governments' co-financing of textbook printing and training days, other donors' parallel materials and teachers' extra training time at local pay."
     },
     {
       "id": "acc_implementation_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Access: children who get a full year of learning",
+      "label": "Access: share of a full school year the children get",
       "format": "percent",
       "value": {
-        "low": 0.5,
+        "low": 0.4,
         "best": 0.7,
-        "high": 0.9
+        "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "Judgment 70% (50-90%): attendance in crisis settings is irregular, many programmes run less than a school year, and closures (Gaza, Sudan, Afghanistan's ban on girls' secondary schooling) cut some short."
+      "explainer": "Judgment 70% (40-95%): UNICEF publishes no attendance or completion figure for the children it supports, so the range is wide: attendance in crisis settings is irregular, many alternative programmes run less than a school year, and closures (Gaza, Sudan, Afghanistan's ban on girls' secondary schooling) cut some short; children back in regular school get most of a year."
     },
     {
       "id": "lrn_implementation_adj",
@@ -619,13 +657,13 @@
       "label": "Effects not modelled (net)",
       "format": "percent",
       "value": {
-        "low": -0.1,
-        "best": 0.08,
-        "high": 0.25
+        "low": -0.08,
+        "best": 0.05,
+        "high": 0.2
       },
       "kind": "judgment",
       "side_effect": "added",
-      "explainer": "Judgment +8% (-10% to +25%). Not modelled (+): schooling's other benefits beyond earnings (later marriage and childbearing for girls, better health of their own children), protection and meals children get at school in crises, school-based mental health support, and system work (assessments, curricula) reaching children not counted. Against them (-): classes funded in place of what governments would have paid for, and aid diverted in conflict settings."
+      "explainer": "Judgment +5% (-8% to +20%). Not modelled (+): schooling's other benefits beyond earnings (later marriage and childbearing for girls, better health of their own children), and the protection, meals and school-based mental health support children get at school in crises. Against them (-): aid diverted in conflict settings. Children not counted are in spillover_ratio and governments' substitution in the counterfactual rows, so neither is here."
     },
     {
       "id": "acc_uov_unadj",

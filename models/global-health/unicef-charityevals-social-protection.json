@@ -3,13 +3,13 @@
   "name": "UNICEF: social protection and child poverty (charityevals' estimate)",
   "kind": "charity",
   "cause": "global-health",
-  "beneficiaries": {"YEM":0.12,"AFG":0.1,"UKR":0.08,"SDN":0.06,"COD":0.06,"PSE":0.06,"LBN":0.05,"SYR":0.05,"ETH":0.05,"SOM":0.05,"NGA":0.05,"BGD":0.04,"PAK":0.04,"MLI":0.03,"BFA":0.03,"TCD":0.03,"KEN":0.03,"BEN":0.03,"HTI":0.02,"MOZ":0.02},
-  "beneficiaries_note": "Our build: UNICEF publishes expenses by country only for its 20 largest programmes (59% of its spending, Afghanistan the largest) and no split of each goal area's reach; spread over the countries its 2025 results reports name for this work, weighted to the largest crisis programmes, a judgment. Humanitarian cash and social protection: Yemen, Afghanistan, Ukraine, Sudan, the DRC, the State of Palestine and Lebanon.",
+  "beneficiaries": {"UKR":0.095,"PSE":0.09,"SDN":0.086,"AFG":0.081,"YEM":0.076,"ETH":0.071,"JOR":0.067,"SOM":0.062,"MLI":0.057,"LBN":0.052,"TUN":0.048,"MOZ":0.043,"BEN":0.038,"TUR":0.033,"MDG":0.029,"MRT":0.024,"SYR":0.019,"MWI":0.014,"NER":0.01,"COD":0.005},
+  "beneficiaries_note": "Our build: the 20 countries with the most spending on this goal area in UNICEF's 2025 results report (Goal Area 5 report's figure A6, Global Annual Results Report 2025), weighted by their rank (the figure's bars give no numbers in the text), the largest first; the rest of the spending, in over a hundred other countries, is left out. A judgment.",
   "template": "cash-income",
   "estimate_basis": "unit_cost",
   "charity": "unicef",
   "owner": "charityevals",
-  "summary": "UNICEF's social-protection and child-poverty work in 2025 ({{row:program_spend}}): humanitarian cash transfers to about 0.9 million households in crises ($322 million handed out), and support to governments' cash-transfer, child-benefit and social-service systems and budgets, which reached almost 70 million households. The cash is valued as the consumption it buys on the site's log scale, with its later gains and the child deaths higher incomes avert; the systems and policy work, which publishes no outcome UNICEF's share of could be measured, at the site's shared value of development aid. It comes to about {{result}} years of healthy life per $1,000 given through UNICEF USA. Both branches are discounted for missing data; the biggest uncertainties are how much of the cash is booked in this goal area and what the systems work adds.",
+  "summary": "UNICEF's social-protection and child-poverty work in 2025 ({{row:program_spend}}): humanitarian cash transfers (most of the $322 million UNICEF handed to about 0.9 million households in crises), and support to governments' cash-transfer, child-benefit and social-service systems and budgets, which reached almost 70 million households. The cash is valued as the consumption it buys on the site's log scale, with its later gains and the child deaths higher incomes avert; the systems and policy work, which publishes no outcome UNICEF's share of could be measured, at the site's shared value of development aid. It comes to about {{result}} years of healthy life per $1,000 given through UNICEF USA. The systems work is discounted for missing data; the cash, counted and handed out, is not. The biggest uncertainties are what the systems work adds, how poor the families given cash are, and how much of the cash is booked in this goal area.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: UNICEF, social protection and child poverty (2025)",
@@ -35,7 +35,7 @@
     },
     {
       "title": "Doocy & Tappis (2017), Cash-based approaches in humanitarian emergencies: a systematic review, Campbell Systematic Reviews",
-      "url": "https://doi.org/10.4073/csr.2017.17",
+      "url": "https://onlinelibrary.wiley.com/doi/10.4073/csr.2017.17",
       "type": "study"
     }
   ],
@@ -84,7 +84,7 @@
   "story": {
     "sentence": "$1,000 given through UNICEF USA puts **{1000 * hct_transfers / cost_total|$}** of cash in the hands of families in crises and pays for support to governments' child benefits.",
     "questions": {
-      "hct_ga5_share": "How much of UNICEF's humanitarian cash is paid from this programme?",
+      "evidence_adj": "How much of the cash goes on the family's own needs?",
       "baseline_consumption": "How poor are the families given cash?",
       "counterfactual_adj": "How much of the cash would families have got from others anyway?"
     },
@@ -102,8 +102,16 @@
         "text": "of cash to families in crises"
       },
       {
-        "op": "× {result / (1000 * hct_transfers / cost_total)}",
-        "text": "years of healthy life per dollar of cash, with the systems work"
+        "op": "× {result * (uov_consumption + uov_spillovers + uov_mortality) / (uov_consumption + uov_spillovers + uov_mortality + uov_sys) / (1000 * hct_transfers / cost_total)}",
+        "text": "years of healthy life per dollar of cash"
+      },
+      {
+        "total": "result * (uov_consumption + uov_spillovers + uov_mortality) / (uov_consumption + uov_spillovers + uov_mortality + uov_sys)|y",
+        "text": "years of healthy life from the cash"
+      },
+      {
+        "op": "+ {result * uov_sys / (uov_consumption + uov_spillovers + uov_mortality + uov_sys)|y}",
+        "text": "from support to governments' child benefits and cash-transfer systems"
       },
       {
         "total": "result|y",
@@ -131,10 +139,10 @@
     {
       "id": "national_committee_cost_ratio",
       "section": "cost",
-      "label": "Cost of the route a gift takes: UNICEF USA's spending per dollar it passes to UNICEF",
+      "label": "Cost of the route a gift takes: UNICEF USA's revenue per dollar of it that reaches UNICEF",
       "format": "multiple",
-      "formula": "@unicef.uusa_total_expenses_fy2025 / @unicef.uusa_grants_to_unicef_fy2025",
-      "explainer": "A donor in the United States who gives on unicef.org is sent to UNICEF USA (the US Fund for UNICEF), a separate US charity that raises money for UNICEF and passes it on as grants; most rich countries have such a National Committee. Its own fundraising, management, US public information and US grants cost about {{row:national_committee_cost_ratio}} dollars for each dollar it wires to UNICEF (Form 990, year to June 2025). We count the donor's dollar at UNICEF's programmes, so this cost is added on top of UNICEF's own overhead. A gift made straight to UNICEF from a country with no committee skips it (a ratio of 1); other committees may keep up to a quarter of what they raise (up to 1.33)."
+      "formula": "@unicef.uusa_revenue_fy2025 / (@unicef.uusa_revenue_fy2025 - (@unicef.uusa_total_expenses_fy2025 - @unicef.uusa_grants_to_unicef_fy2025))",
+      "explainer": "A donor in the United States who gives on unicef.org is sent to UNICEF USA (the US Fund for UNICEF), a separate US charity that raises money for UNICEF and passes it on as grants; most rich countries have such a National Committee. Of each dollar it raised in its year to June 2025, its own spending other than grants to UNICEF (fundraising, management, US public information, advocacy and grants to US groups) used a part, and the rest reaches UNICEF, that year or later (the later part's wait is in gift_to_grant_years, so the cost is charged per dollar raised, not per dollar wired that year): about {{row:national_committee_cost_ratio}} dollars given per dollar that reaches UNICEF. UNICEF USA's US programmes are counted as part of the route's cost, since they are paid from the same gifts and their good isn't valued in these models. We count the donor's dollar at UNICEF's programmes, so this cost is added on top of UNICEF's own overhead. A gift made straight to UNICEF from a country with no committee skips it (a ratio of 1); other committees may keep up to a quarter of what they raise (up to 1.33). The prior year's Form 990 reports grants only in total (US and foreign together), so one year is used."
     },
     {
       "id": "overhead_ratio",
@@ -205,12 +213,12 @@
       "label": "Share of the humanitarian cash booked in social protection",
       "format": "percent",
       "value": {
-        "low": 0.5,
-        "best": 0.75,
-        "high": 1
+        "low": 0.45,
+        "best": 0.65,
+        "high": 0.76
       },
       "kind": "judgment",
-      "explainer": "Judgment 75% (50-100%): UNICEF publishes no split; humanitarian cash is run by the social-policy teams through social-protection systems and is mostly multi-purpose, but some is booked as cash for nutrition, education or protection in other goal areas. Social protection's emergency funding ($195 million) and its access result area ($462 million) bound it."
+      "explainer": "Judgment 65% (45-76%): UNICEF publishes no split; humanitarian cash is run by the social-policy teams through social-protection systems and is mostly multi-purpose, but some is booked as cash for nutrition, education or protection in other goal areas. The top is set by the goal area's humanitarian action, $0.30 billion (E/ICEF/2026/10, paragraph 61): at 82 cents of cash per dollar, at most 76% of the $322 million fits in it."
     },
     {
       "id": "hct_transfer_share_of_cost",
@@ -224,7 +232,7 @@
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Judgment 82% (70-90%): humanitarian cash programmes deliver about 75-90 cents of each dollar to recipients after targeting, payment fees, monitoring and staff (cash-transfer cost-efficiency studies); UNICEF pays through government systems and mobile money."
+      "explainer": "Judgment 82% (70-90%): cost-efficiency analyses of humanitarian cash put delivery costs at about 10-30 cents per dollar transferred (Margolies & Hoddinott 2015 for cash against food transfers; the International Rescue Committee's cost-efficiency analyses of its cash programmes), country-office programme support included; UNICEF pays through government systems and mobile money, at the efficient end for large caseloads."
     },
     {
       "id": "hct_transfers",
@@ -326,17 +334,40 @@
       "explainer": "The shared 2017 PPP factors of three of the crisis countries where UNICEF gives cash (the DRC, Sudan, the State of Palestine)."
     },
     {
+      "id": "cpi_2017_vs_2025",
+      "section": "reach",
+      "label": "US prices in 2017 against 2025",
+      "format": "number",
+      "formula": "@cpi.usa_2017 / @cpi.usa_2025",
+      "explainer": "Puts 2025 dollars into 2017 prices, the year of the PPP factors and the baselines (@cpi, Convention 8)."
+    },
+    {
+      "id": "cpi_2024_vs_2025",
+      "section": "reach",
+      "label": "US prices in 2024 against 2025",
+      "format": "number",
+      "formula": "@cpi.usa_2024 / @cpi.usa_2025",
+      "explainer": "Puts 2025 dollars into 2024 prices, the year of Ukraine's consumption figure."
+    },
+    {
+      "id": "transfer_per_person",
+      "section": "reach",
+      "label": "Cash per person (2025 US$)",
+      "format": "usd",
+      "formula": "transfer_per_household / household_size"
+    },
+    {
       "id": "transfer_per_person_ppp",
       "section": "reach",
-      "label": "Cash per person (PPP $)",
+      "label": "Cash per person outside Ukraine (2017 PPP $)",
       "format": "usd",
-      "formula": "transfer_per_household * ppp_factor / household_size"
+      "formula": "transfer_per_person * cpi_2017_vs_2025 * ppp_factor"
     },
     {
       "id": "baseline_consumption",
       "domain": "positive",
       "section": "effect",
-      "label": "Consumption per person of the households given cash (PPP $ a year)",
+      "label": "Consumption per person of the households given cash outside Ukraine (2017 PPP $ a year)",
       "format": "usd",
       "value": {
         "low": 400,
@@ -344,7 +375,43 @@
         "high": 1200
       },
       "kind": "judgment",
-      "explainer": "Judgment $700 PPP a year ($400-1,200): households targeted in crises are among the poorest (displaced, female-headed, with young children), around the extreme-poverty line of $2.15 a day ($785 a year); no household survey of these recipients is published."
+      "explainer": "Judgment $700 PPP a year ($400-1,200): households targeted in crises are among the poorest (displaced, female-headed, with young children), around the extreme-poverty line of $2.15 a day in 2017 PPP ($785 a year); no household survey of these recipients is published."
+    },
+    {
+      "id": "hct_ukr_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the cash given in Ukraine",
+      "format": "percent",
+      "value": {
+        "low": 0.08,
+        "best": 0.15,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 15% (8-25%): Ukraine was the goal area's largest spender ($60 million, GARR GA5 figure A6) and humanitarian cash was 'a primary response modality' there and in the State of Palestine (p. 19); UNICEF gave cash to 217,000 people in Ukraine in 2025 (E/ICEF/2026/13), about a twentieth of the 0.9 million households' members, at larger payments per person. The same share of people is assumed, as one figure per person is all UNICEF publishes."
+    },
+    {
+      "id": "ukr_consumption",
+      "section": "effect",
+      "label": "Consumption per person of cash recipients in Ukraine (2024 US$ a year)",
+      "format": "usd",
+      "formula": "@ukraine.consumption_per_person_2024 * @survey_consumption.survey_to_na_ukr * @ukraine.war_affected_aid_recipients_consumption_share",
+      "explainer": "Ukraine's household consumption per person from the national accounts, put on the household-survey scale by the site's shared ratio, times the shared share for displaced and frontline cash recipients (@ukraine.war_affected_aid_recipients_consumption_share)."
+    },
+    {
+      "id": "hct_years_covered",
+      "domain": "share",
+      "section": "effect",
+      "label": "Humanitarian cash: years of needs the payments cover",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.4,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.4 years (0.25-0.75): UNICEF's humanitarian cash is paid monthly over three to six months (Ukraine's top-ups for three months; Somalia's monthly transfers, GARR GA5 p. 20); the humanitarian-relief rule counts goods used up over t years as t × ln(1 + v ÷ (b × t))."
     },
     {
       "id": "share_consumed_y1",
@@ -363,9 +430,10 @@
     {
       "id": "y1_ln_gain",
       "section": "effect",
-      "label": "Gain in ln consumption in the year",
+      "label": "Gain in ln consumption over the months covered",
       "format": "small",
-      "formula": "ln(1 + share_consumed_y1 * transfer_per_person_ppp / baseline_consumption)"
+      "formula": "hct_years_covered * (hct_ukr_share * ln(1 + share_consumed_y1 * transfer_per_person * cpi_2024_vs_2025 / (ukr_consumption * hct_years_covered)) + (1 - hct_ukr_share) * ln(1 + share_consumed_y1 * transfer_per_person_ppp / (baseline_consumption * hct_years_covered)))",
+      "explainer": "Each group's log gain at its own consumption over the months the payments cover: Ukraine's recipients, far richer, at their own consumption in 2024 dollars; the rest in 2017 PPP dollars."
     },
     {
       "id": "later_gain_share_per_year",
@@ -441,12 +509,12 @@
       "label": "Humanitarian cash: trust in the effect",
       "format": "percent",
       "value": {
-        "low": 0.7,
-        "best": 0.85,
+        "low": 0.75,
+        "best": 0.9,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.85 (0.7-1): the gain is the cash's own value on the log scale, which needs no trial; left is whether consumption rises by the cash (some is shared beyond the household or pays debts), which reviews of humanitarian cash broadly support (Doocy & Tappis 2017)."
+      "explainer": "Judgment 0.9 (0.75-1): the gain is the cash's own value on the log scale, which needs no trial; cash is spent mostly on food and essentials (Doocy & Tappis 2017), and cash shared with other poor households or used to repay debts is still consumption. Left is the chance some is lost or taxed on the way."
     },
     {
       "id": "counterfactual_adj",
@@ -524,12 +592,33 @@
       "explainer": "Every wait is discounted at the shared rate."
     },
     {
+      "id": "sys_delay_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Systems and policy: years from the support to households' benefit",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1.5,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 1.5 years (0.5-3): coverage expansions and new child benefits follow policy and systems support after budgets and registries are in place (the GA5 report's examples: Benin's Cash Plus Care, budget increases in 93 countries)."
+    },
+    {
+      "id": "sys_wait_discount",
+      "section": "adjustments",
+      "label": "Systems and policy: discount for the waits",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + sys_delay_years)"
+    },
+    {
       "id": "hct_missing_data_adj",
       "section": "adjustments",
       "label": "Missing-data discount, humanitarian cash",
       "format": "number",
-      "formula": "$missing_data_discount",
-      "explainer": "Thin: the households and cash are UNICEF's counts, but the share booked in this goal area, the recipients' consumption and the cost of delivery are judgments, with no evaluation of UNICEF's cash."
+      "formula": "1",
+      "explainer": "Measured: UNICEF's own count of 0.9 million households reached meets the $322 million it transferred (E/ICEF/2026/10, paragraph 67; GARR GA5 p. 19); cash is valued at what families receive, which needs no effect study (docs/normalization.md 2.12). The judged share booked in this goal area scales households and cash alike, and judged consumption and delivery cost never make a branch thin."
     },
     {
       "id": "sys_missing_data_adj",
@@ -551,7 +640,7 @@
       "section": "adjustments",
       "label": "Systems and policy: all adjustments",
       "format": "small",
-      "formula": "leverage_funging_adj * wait_discount * sys_missing_data_adj",
+      "formula": "leverage_funging_adj * sys_wait_discount * sys_missing_data_adj",
       "explainer": "The aid figure already allows for delivery, others' shares and what would have happened anyway; only the gift's wait, funging and the missing-data step are added."
     },
     {
@@ -583,7 +672,7 @@
       },
       "kind": "judgment",
       "side_effect": "added",
-      "explainer": "Judgment +5% (-10% to +20%). Not modelled (+): children kept in school and out of work or early marriage by cash (Benin's Cash Plus Care for 148,000 girls), cash plus services (nutrition, referrals). Against them (-): cash diverted or taxed by armed groups, local price rises where markets are thin (part is in the spillover share), and support that replaces governments' own effort."
+      "explainer": "Judgment +5% (-10% to +20%), both branches. Not modelled (+): children kept in school and out of work or early marriage by cash (Benin's Cash Plus Care for 148,000 girls) and cash plus services (nutrition, referrals); for the systems work, child-poverty data used in 44 national plans and social-sector budgets strengthened in 93 countries beyond what the development-aid figure holds. Against them (-): cash diverted or taxed by armed groups, local price rises where markets are thin (part is in the spillover share), and support that replaces governments' own effort."
     },
     {
       "id": "uov_cash_unadj",
