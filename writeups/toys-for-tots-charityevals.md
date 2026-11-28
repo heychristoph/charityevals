@@ -16,8 +16,8 @@ A toy or book given to a low-income family is a present the parents don't have t
 
 - **Cost**: the Foundation's programme spending in its own cash in 2025: the programme expenses of its Form 990 less the donated toys handed out and the donated collection boxes, plus its share of management and fundraising, {{row:cost_total}}. The donated toys handed out are estimated from the donated toys received over all toys acquired (the toys handed out plus the growth in stock), since the accounts don't split them.
 - **Reach**: {{row:children_served}} children, in families of about {{row:children_per_family}} children served and {{row:household_size}} people.
-- **Value**: the toys handed out at market value (the donated ones at the shared ratio of market value to recorded value for donated goods, the bought ones at cost), times the shared in-kind ratio for goods given in kind ({{row:inkind_cash_equivalence}}), spread over everyone in the families, at the shared consumption of people on US food aid, whom the campaigns' referral rules match ({{row:recipients_consumption_share}} of the US average per person), for one year.
-- **Adjustments**: {{row:counterfactual_adj}} of the gifts not replaced by other toy drives or relatives; the Foundation's share of the resources behind the gifts, {{row:attribution_share_shared}} (its cash against the donated toys at market value, donated services, the volunteers' and Marines' hours at the US volunteer wage and the partner agencies' cost); {{row:implementation_adj}} of the counted children reached once and in need; {{row:evidence_adj}} for the toys' recorded value; a short wait before a gift is spent; and the shared missing-data discount, since what the gifts are worth to the families is not measured.
+- **Value**: the toys handed out at market value (the donated ones at the shared ratio of market value to recorded value for new toys the public gives, the bought ones at cost), times the shared in-kind ratio for goods given in kind ({{row:inkind_cash_equivalence}}), spread over everyone in the families, at the shared consumption of people on US food aid, whom the campaigns' referral rules match ({{row:recipients_consumption_share}} of the US average per person), for one year.
+- **Adjustments**: {{row:counterfactual_adj}} of the gifts not replaced by other toy drives or relatives; the Foundation's share of the resources behind the gifts, {{row:attribution_share_shared}} (its cash against the donated toys at market value, donated services, the volunteers' and Marines' hours at the US volunteer wage and the partner agencies' cost); {{row:implementation_adj}} of the toys reaching a child at all; a short wait before a gift is spent (longer for the share the board moves into the endowment); and the shared missing-data discount, since what the gifts are worth to the families is not measured.
 
 ### What drives the result
 
@@ -25,9 +25,9 @@ The missing-data discount and the value of a healthy year against income, as for
 
 ### Biggest uncertainties
 
-- How many of the gifts would have come from other toy drives, churches or relatives without Toys for Tots ({{range:counterfactual_adj}}).
+- How many of the gifts would have come from other toy drives, churches or relatives without Toys for Tots ({{range:counterfactual_adj}}): about a third of US children live in low-income families and Toys for Tots reaches roughly two fifths of them, while the next largest drive, the Salvation Army's Angel Tree, counts a few million holiday touchpoints.
 - How poor the families are: the model takes the people served by US food aid, at {{row:recipients_consumption_share}} of average consumption (the shared figure for them).
-- The recorded value of the donated toys, which moved from about $23 an item in 2024 to about $14 in 2025 on the Foundation's Form 990s.
+- The recorded value of the donated toys, which moved from about $23 an item in 2024 to about $14 in 2025 on the Foundation's Form 990s; the model takes the booked value as about their shop price, with a range.
 - The Marines' and volunteers' hours, which are judgments: no total is published.
 
 ### What isn't modelled
@@ -40,9 +40,15 @@ The missing-data discount and the value of a healthy year against income, as for
 
 Built from the Foundation's 2025 Form 990 (IRS e-file data) and the BBB Wise Giving Alliance's summary of its 2025 audited statements; the Foundation's own site, which hosts the audited statements and annual report, could not be reached from our build environment, so its figures are taken from those two. The model passed the site's mechanical preflight (lint, invariants, units, simulation, sources) before its independent audit.
 
+Audit round 1 (0 high, 3 medium, 5 low): the evidence adjustment no longer repeats the shared market-value and in-kind ratios (now 1, low 0.9); the delivery adjustment counts only toys that reach no one (duplicate sign-ups change the value per person, not the total; income limits are in the families' consumption); the counterfactual is anchored on the share of low-income children Toys for Tots reaches and the size of the other drives; donated toys are valued with a new shared ratio for new toys the public gives; the wait counts the share of gifts moved into the endowment, as a range; and the campaigns' published income rules, the audited statements and the annual report are cited.
+
 ### Sources
 
 - Marine Toys for Tots Foundation, Form 990 for 2025 (IRS e-file XML, object 202621179349301422): https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip
 - BBB Wise Giving Alliance, charity review of Marine Toys for Tots Foundation (May 2026, from the 2025 audited statements): https://give.org/charity-reviews/children-and-youth/marine-toys-for-tots-foundation-in-triangle-va-1599
 - Marine Toys for Tots Foundation, financial documents: https://www.toysfortots.org/about-marine-corps-toys-for-tots/financial-documents
+- Marine Toys for Tots Foundation, audited financial statements for 2025: https://www.toysfortots.org/wp-content/uploads/2026/04/Marine-Toys-for-Tots-Foundation_25-FS_Final.pdf
+- Marine Toys for Tots Foundation, 2025 annual report: https://www.toysfortots.org/wp-content/uploads/2026/05/WEBFnl_2025-AnnRpt.pdf
+- National Center for Children in Poverty, fact sheet on children in low-income families (March 2025): https://www.nccp.org/wp-content/uploads/2025/03/NCCP_FactSheets_Under-9-Years_2025_031425.pdf
+- Madison365, "Madison Toys For Tots now requires 2 forms of ID for each child, in-person pre-registration" (12 October 2017): https://madison365.com/toys-tots-now-requires-person-preregistration-two-forms-id-child/
 - Waldfogel, "The Deadweight Loss of Christmas", American Economic Review 83(5), 1993: https://www.jstor.org/stable/2117583

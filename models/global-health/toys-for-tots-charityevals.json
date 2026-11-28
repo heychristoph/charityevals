@@ -34,6 +34,21 @@
       "url": "https://www.toysfortots.org/about-marine-corps-toys-for-tots/financial-documents"
     },
     {
+      "type": "data",
+      "title": "Marine Toys for Tots Foundation, audited financial statements for 2025",
+      "url": "https://www.toysfortots.org/wp-content/uploads/2026/04/Marine-Toys-for-Tots-Foundation_25-FS_Final.pdf"
+    },
+    {
+      "type": "charity",
+      "title": "Marine Toys for Tots Foundation, 2025 annual report",
+      "url": "https://www.toysfortots.org/wp-content/uploads/2026/05/WEBFnl_2025-AnnRpt.pdf"
+    },
+    {
+      "type": "data",
+      "title": "National Center for Children in Poverty, fact sheet on children in low-income families (March 2025)",
+      "url": "https://www.nccp.org/wp-content/uploads/2025/03/NCCP_FactSheets_Under-9-Years_2025_031425.pdf"
+    },
+    {
       "type": "study",
       "title": "Waldfogel, 'The Deadweight Loss of Christmas', American Economic Review 83(5), 1993",
       "url": "https://www.jstor.org/stable/2117583"
@@ -396,8 +411,8 @@
       "section": "effect",
       "label": "Toys handed out, at what they would cost in a shop",
       "format": "usd",
-      "formula": "donated_toys_distributed * @united_states.donated_goods_value_vs_recorded + (toys_distributed - donated_toys_distributed)",
-      "explainer": "The donated toys at the shared ratio of market value to recorded value for donated goods (@united_states.donated_goods_value_vs_recorded): the Foundation books them at a statistical average per toy, which moved from about $23 an item in 2024 (Schedule M of the 2024 Form 990) to about $14 in 2025, so their recorded value is uncertain. The toys the Foundation bought at their cost."
+      "formula": "donated_toys_distributed * @united_states.donated_new_toys_value_vs_recorded + (toys_distributed - donated_toys_distributed)",
+      "explainer": "The donated toys at the shared ratio of market value to recorded value for new toys the public gives (@united_states.donated_new_toys_value_vs_recorded, 1, range 0.75 to 1.1): they are bought in shops shortly before they are given, and the Foundation books them at a statistical average per toy, about $14 an item in 2025 and $23 in 2024 (Schedule M of each year's Form 990). The toys the Foundation bought at their cost."
     },
     {
       "id": "inkind_cash_equivalence",
@@ -435,7 +450,7 @@
       "section": "effect",
       "label": "The people served's consumption per person, as a share of the average",
       "format": "percent",
-      "explainer": "The shared figure for people getting US food aid (@united_states.food_aid_recipients_consumption_share, range 20-50%): local campaigns take families referred by social-service agencies, schools and churches, most of them on SNAP, WIC or Medicaid or below a similar income limit, the same people food pantries serve.",
+      "explainer": "The shared figure for people getting US food aid (@united_states.food_aid_recipients_consumption_share, range 20-50%): local campaigns set their own rules, take families referred by social-service agencies, schools and churches, and those that publish a rule use limits like food aid's: Madison's campaign uses the WIC income standards (185% of the poverty line; a family of four under $45,510 in 2017) and asks for proof of income such as WIC papers (Madison365, 12 October 2017, https://madison365.com/toys-tots-now-requires-person-preregistration-two-forms-id-child/, retrieved 2026-11-28), and Nebraska 211's listings for the Omaha and Lincoln campaigns accept a Medicaid letter or food-stamp card as proof (search.ne211.org). So the same people food pantries and SNAP serve.",
       "formula": "@united_states.food_aid_recipients_consumption_share"
     },
     {
@@ -519,12 +534,12 @@
       "label": "Evidence adjustment (how far the toys' value can be trusted), a multiplier",
       "format": "multiple",
       "value": {
-        "low": 0.7,
-        "best": 0.9,
+        "low": 0.9,
+        "best": 1,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Our judgment. The toys handed out are audited, and a gift's value to a family is its price times the in-kind ratio above; the doubts left are the statistical valuation of the donated toys beyond the shared market-value ratio (books and small items mixed with larger toys) and whether every toy suits the child it goes to. No study measures what the toys are worth to the families. 0.9, range 0.7 to 1."
+      "explainer": "Our judgment. The toys handed out are audited; their valuation is the shared market-value ratio for donated new toys (toys_market_value), and how well a gift chosen by someone else suits the child is the shared in-kind ratio (inkind_cash_equivalence), so neither is asked again here (Convention 5). 1, low 0.9 for items booked above any shop price (books and small items averaged with larger toys)."
     },
     {
       "id": "counterfactual_adj",
@@ -538,7 +553,7 @@
         "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "Our judgment. Without Toys for Tots, some of the public's toys would go to other holiday drives (Angel Tree, churches, fire departments, schools) and some families would get presents from those or from relatives; the program is by far the largest of its kind, and in many small towns the only one, so most of its gifts would not be replaced. What parents would have bought themselves is not here: the gift frees that money, counted above. 60%, range 35% to 85%."
+      "explainer": "Our judgment, anchored on the other drives' size against the need. About 35% of US children under 18 live in low-income families, below twice the poverty line (National Center for Children in Poverty, fact sheet of March 2025, https://www.nccp.org/wp-content/uploads/2025/03/NCCP_FactSheets_Under-9-Years_2025_031425.pdf, p. 1), about 25 million of roughly 73 million children, and Toys for Tots reaches 10.7 million of them; the next largest drive, The Salvation Army's Angel Tree, counts 2,562,029 holiday-assistance touchpoints, gifts and meals together (The Salvation Army USA, 2026 National Annual Report, p. 21, https://dam.redshieldtoolkit.org/asset/3f64b200-2662-4124-b458-e21cb70e49cc/2026-National-Annual-Report.pdf), and churches, schools and fire departments run smaller drives. Some campaigns turn away families signed up with any similar programme (Madison365, 12 October 2017), so the two mostly serve different families. Without Toys for Tots, the other drives could take on a fraction of its 10.7 million children, more if the public's toys moved to them, and relatives would give some families more: 60% of the gifts not replaced, range 35% (the public's toys and drives mostly move over) to 85% (the other drives stay their size). What parents would have bought themselves is not here: the gift frees that money, counted above."
     },
     {
       "id": "volunteers",
@@ -629,7 +644,7 @@
       "section": "adjustments",
       "label": "Donated toys at market value (others' resources)",
       "format": "usd",
-      "formula": "donated_toys_distributed * @united_states.donated_goods_value_vs_recorded",
+      "formula": "donated_toys_distributed * @united_states.donated_new_toys_value_vs_recorded",
       "explainer": "The same market value the effect uses, as Convention 2 asks."
     },
     {
@@ -660,15 +675,15 @@
       "id": "implementation_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Share of the reported gifts that reach a child in need",
+      "label": "Share of the toys handed out that reach a child at all",
       "format": "percent",
       "value": {
-        "low": 0.75,
-        "best": 0.9,
-        "high": 0.98
+        "low": 0.95,
+        "best": 0.98,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "Our judgment: the children are counted by each campaign, and some families sign up with several campaigns or with the Foundation's year-round programmes as well (double counting); some toys go to families above the income limits or are given away unopened. 90%, range 75% to 98%."
+      "explainer": "Our judgment: only toys that reach no one (damaged, lost or thrown away before use) are a loss here. A family signed up with several campaigns still gets the value of the toys it is given, so duplicate counting of children changes the value per person, not the total (and barely moves it); families above the income limits are in recipients_consumption_share; and a toy given away unopened still reaches someone, its loss priced in the in-kind ratio. 98%, range 95% to 100%."
     },
     {
       "id": "leverage_funging_adj",
@@ -717,12 +732,58 @@
       "explainer": "Board-designated quasi-endowment whose earnings pay staff and support costs (Schedule D Part XIII): a new gift for the campaign doesn't wait behind it."
     },
     {
+      "id": "endowment_additions",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Money added to the endowment in 2025",
+      "format": "usd",
+      "value": 20788646,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Schedule D Part V line 1b, column (a), contributions: 20,788,646"
+      },
+      "explainer": "What the board moved into the endowment in the year, from the year's gifts or surplus. Context: the anchor of endowment_share_of_gifts, shown for reference."
+    },
+    {
+      "id": "cash_contributions",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Cash gifts received in 2025",
+      "format": "usd",
+      "value": 90116888,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Part VIII line 1h, total contributions 426,024,103, less line 1g, noncash contributions 335,907,215"
+      },
+      "explainer": "Gifts of money in the year, the toys and boxes given in kind left out. Context: the anchor of endowment_share_of_gifts, shown for reference."
+    },
+    {
+      "id": "endowment_share_of_gifts",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of a new gift that goes into the endowment",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.23,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, anchored on 2025: the board moved {{row:endowment_additions}} into the endowment, about 23% of the year's cash gifts (endowment_additions / cash_contributions). Low 0 (a gift for the campaign is spent in the season), high 1 (every new dollar ends up behind the endowment)."
+    },
+    {
       "id": "gift_to_grant_years",
       "section": "adjustments",
       "label": "Years from a gift to its use",
       "format": "number",
-      "formula": "(net_assets - endowment) / total_expenses",
-      "explainer": "Money available for operations over a year's cash spending: a gift is spent within the year's campaign.",
+      "formula": "(net_assets - endowment) / total_expenses + endowment_share_of_gifts * endowment / total_expenses",
+      "explainer": "Money available for operations over a year's cash spending (a gift spent within the campaign), plus, for the share of a gift that goes into the endowment, the endowment over a year's cash spending. The endowment pays the staff and support costs (Schedule D), and spends about 2% of itself a year.",
       "unit": "years"
     },
     {
