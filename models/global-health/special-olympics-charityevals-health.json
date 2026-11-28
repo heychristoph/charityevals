@@ -9,7 +9,7 @@
  "estimate_basis": "unit_cost",
  "charity": "special-olympics",
  "owner": "charityevals",
- "summary": "Special Olympics, Inc. spends nearly a quarter of its programme money on health: free Healthy Athletes screenings at games (105,486 in 2025), with glasses and referrals for what they find, plus training of health workers and fitness programmes, mostly paid for by a CDC agreement in the US. Valuing the glasses by the sight they restore and urgent referrals by the care that follows, with the training and fitness work as a share on top, it comes to about {{result}} years of healthy life per $1,000 in 2025: each screening costs SOI several hundred dollars and few find a problem worth much in healthy years. The biggest uncertainties are what the training of health workers is worth and how many glasses are worn; no controlled study measures what a screening does, so the result is discounted for missing data.",
+ "summary": "Special Olympics, Inc. spends nearly a quarter of its programme money on health, mostly through a CDC agreement in the US. This model covers the part spent on free Healthy Athletes screenings at games (105,486 in 2025), with glasses and referrals for what they find, and on training health workers to care for people with intellectual disabilities; its fitness and family health programmes are in the sport model. Valuing the glasses by the sight they restore, referrals by the care that follows and the training by better care for later patients, it comes to about {{result}} years of healthy life per $1,000 in 2025: few screenings find a problem worth much in healthy years, and the training's value is unmeasured. The range is wide because nearly every step is a judgment; no controlled study measures what a screening or a course does, so the result is discounted for missing data.",
  "source": {
   "publisher": "charityevals",
   "title": "charityevals' estimate: Special Olympics health programme",
@@ -60,6 +60,16 @@
   },
   {
    "type": "study",
+   "title": "Salomon and others (2015), Disability weights for the Global Burden of Disease 2013 study, Lancet Global Health",
+   "url": "https://doi.org/10.1016/S2214-109X(15)00069-8"
+  },
+  {
+   "type": "study",
+   "title": "Morin and others (2024), Impact of participation in Special Olympics Healthy Athletes on attitudes of health professionals, International Journal of Developmental Disabilities",
+   "url": "https://europepmc.org/article/PMC/PMC11660289"
+  },
+  {
+   "type": "study",
    "title": "Spicer (2026), Referral coordination to address health disparities in Special Olympics athletes with intellectual and developmental disabilities, American Journal of Public Health",
    "url": "https://doi.org/10.2105/AJPH.2026.308503"
   }
@@ -104,12 +114,13 @@
   }
  ],
  "story": {
-  "sentence": "$1,000 pays for **{1000 * people_reached / cost_total} health screenings** of athletes with intellectual disabilities, with glasses and referrals for what they find.",
+  "sentence": "$1,000 pays for **{1000 * people_reached / cost_total} health screenings** of athletes with intellectual disabilities, with glasses and referrals for what they find, and training for the health workers who will treat them.",
   "questions": {
-   "other_unmodelled_share": "How much are the training of health workers and the fitness programmes worth, against the screenings?",
    "glasses_share_moderate": "How many of the athletes given glasses could barely see across a room without them?",
    "glasses_wear_share": "How many of the glasses get worn?",
    "glasses_counterfactual_adj": "How many would have got glasses anyway?",
+   "glasses_years": "How long does a pair of glasses last?",
+   "train_practice_change_share": "How many of the health workers trained change how they care for people with intellectual disabilities?",
    "dalys_per_urgent_case": "How much does treating an urgent problem found at a screening help?"
   },
   "steps": [
@@ -119,7 +130,7 @@
    },
    {
     "op": "÷ {cost_total / people_reached|$}",
-    "text": "per screening, SOI's health work and overhead included"
+    "text": "per screening, training of health workers and overhead included"
    },
    {
     "total": "1000 * people_reached / cost_total",
@@ -139,10 +150,10 @@
   {
    "id": "program_spend",
    "section": "cost",
-   "label": "Health spending in 2025: the CDC agreement and other health cash (US$)",
+   "label": "Health spending in 2025 on screenings and on training health workers (US$)",
    "format": "usd",
-   "formula": "@special_olympics.cdc_expended_2025 + @special_olympics.health_other_cash_2025",
-   "explainer": "SOI's cash spending on Special Olympics Health in 2025: the CDC cooperative agreement ($23.2 million spent, single audit) and our judgment of other health money ($8 million: Golisano-funded Healthy Communities outside the US and the cash match). Booked in programme assistance; the split is ours, read from shared facts so the sport model takes the rest. Donated clinicians and supplies are not in it: they are others' resources (attribution_share_shared)."
+   "formula": "(@special_olympics.cdc_expended_2025 + @special_olympics.health_other_cash_2025) * (@special_olympics.health_screening_share_2025 + @special_olympics.health_training_share_2025)",
+   "explainer": "SOI's cash spending on Special Olympics Health in 2025 (the CDC cooperative agreement, $23.2 million spent, single audit, and our judgment of other health money, $8 million) times the shares spent on Healthy Athletes screenings and follow-up (about half) and on training health workers and health-system work (about a fifth): shared judgments, since SOI publishes no budget by activity. The rest (fitness, Young Athletes' health work, family health forums) is the sport model's fitness branch. Donated clinicians and supplies are not in it: they are others' resources (attribution_share_shared)."
   },
   {
    "id": "total_expenses",
@@ -195,7 +206,7 @@
   {
    "id": "cost_per_person",
    "section": "reach",
-   "label": "SOI's health cost per screening (all its health work, overhead included)",
+   "label": "SOI's cost per screening (screenings and health-worker training, overhead included)",
    "format": "usd",
    "formula": "cost_total / people_reached",
    "explainer": "Context: compare with the charity's own figure and with other models of the family."
@@ -359,7 +370,7 @@
     "retrieved": "2026-11-28",
     "quote": "In 2024, globally, 95,986 screenings were conducted with 69,500+ individual digital records captured"
    },
-   "explainer": "The year whose spectacles and referrals are published; 2025's rates are taken to be the same."
+   "explainer": "The year whose spectacles and referrals are published; 2025's rates are taken to be the same. The Form 990 for 2024 (Schedule O) gives 98,619 screenings for the same year; we keep the annual report's figure, from the same page as the glasses and referrals (the ratio moves 3%)."
   },
   {
    "id": "glasses_2024",
@@ -389,7 +400,7 @@
    "id": "glasses_share_moderate",
    "domain": "share",
    "section": "effect",
-   "label": "Share of athletes given glasses whose uncorrected sight is moderately impaired or worse",
+   "label": "Share of athletes given glasses whose uncorrected distance sight is moderately impaired or worse",
    "format": "percent",
    "value": {
     "low": 0.15,
@@ -397,16 +408,30 @@
     "high": 0.6
    },
    "kind": "judgment",
-   "explainer": "Our judgment: among athletes screened by Opening Eyes, 31% of US athletes at national games saw 20/40 or worse (Yuen and Block 2022, 1,427 screenings), 13% of athletes screened in Portugal had moderate impairment (worse than 6/18), cut to 3.7% with their refractive error corrected (Serra and others 2020), and 32% of athletes screened in India had low vision with 21% needing a first or new prescription (Gothwal and others 2017). Most of those given glasses therefore had mild impairment or near-vision needs, whose weights are far smaller (0.003 for mild: they are left out). 35%, from 15% to 60%."
+   "explainer": "Our judgment. Anchors, each with its threshold and denominator: in Portugal 13% of all athletes screened had moderate impairment (worse than 6/18), cut to 3.7% with their refractive error corrected (Serra and others 2020), so about 9% of those screened had moderate impairment that glasses fix; in India 21% of athletes screened needed a first or new prescription (Gothwal and others 2017; its 32% with low vision includes the 28% whose loss was from eye disease glasses don't fix). Those given glasses are roughly the athletes with uncorrected refractive error, so about 9% over 21%, some 0.4; in the US, 31% of athletes saw 20/40 or worse (Yuen and Block 2022), GBD's threshold for mild impairment, not moderate. 35%, from 15% to 60%. The rest are valued at the mild and near-vision weights (glasses_dw_gain)."
+  },
+  {
+   "id": "glasses_share_near",
+   "domain": "share",
+   "section": "effect",
+   "label": "Of the other glasses, share given for near vision only",
+   "format": "percent",
+   "value": {
+    "low": 0.1,
+    "best": 0.25,
+    "high": 0.5
+   },
+   "kind": "judgment",
+   "explainer": "Our judgment: the athletes screened are young (mean age 30 in the US national games, Yuen and Block 2022), so presbyopia is uncommon, but near misalignment (17%) and poor focusing in people with Down syndrome (Satgunam and others 2019) lead to reading glasses. 25%, from 10% to 50%."
   },
   {
    "id": "glasses_dw_gain",
    "section": "effect",
    "label": "Disability weight lifted per pair worn",
    "format": "number",
-   "formula": "glasses_share_moderate * @gbd_disability_weights.vision_impairment_moderate",
+   "formula": "glasses_share_moderate * @gbd_disability_weights.vision_impairment_moderate + (1 - glasses_share_moderate) * ((1 - glasses_share_near) * @gbd_disability_weights.vision_impairment_mild + glasses_share_near * @gbd_disability_weights.near_vision_loss)",
    "unit": "disability weight",
-   "explainer": "The share with moderate impairment times its GBD weight (0.031): glasses correct refractive error to near-normal sight."
+   "explainer": "Each pair lifts the GBD weight of the impairment it corrects: moderate distance impairment (0.031), mild distance impairment (0.003) or near-vision loss (0.011); glasses correct refractive error to near-normal sight."
   },
   {
    "id": "glasses_wear_share",
@@ -510,12 +535,52 @@
    "explainer": "Our judgment: typical urgent findings are dental abscesses and painful caries (GBD's weight for symptomatic caries is about 0.01 and for severe tooth loss 0.07), wax impaction and ear infections causing hearing loss (moderate hearing loss 0.027: @gbd_disability_weights.hearing_loss_moderate) and foot infections, mostly lasting months to a few years untreated; treatment removes most of it. 0.02 healthy years a case, from 0.005 to 0.08 (some serious undiagnosed conditions)."
   },
   {
+   "id": "nonurgent_referrals_2024",
+   "domain": "positive",
+   "section": "effect",
+   "label": "Non-urgent referrals from Healthy Athletes screenings in 2024",
+   "format": "integer",
+   "value": 18967,
+   "kind": "observed",
+   "source": {
+    "title": "Special Olympics, Annual Report 2024",
+    "url": "https://media.specialolympics.org/resources/reports/annual-reports/2024-Special-Olympics-Annual-Report.pdf",
+    "page": "p. 15 (PDF p. 8), Assessment",
+    "retrieved": "2026-11-28",
+    "quote": "Healthy Athletes® screenings resulted in 4,039 urgent and 18,967 non-urgent referrals."
+   },
+   "explainer": "Conditions to see a clinician about but not urgently: caries without pain, mild hearing loss, foot problems, raised blood pressure or weight."
+  },
+  {
+   "id": "nonurgent_per_screening",
+   "section": "effect",
+   "label": "Non-urgent referrals per screening",
+   "format": "percent",
+   "formula": "nonurgent_referrals_2024 / screenings_2024"
+  },
+  {
+   "id": "dalys_per_nonurgent_case",
+   "domain": "positive",
+   "section": "effect",
+   "label": "Healthy years gained per non-urgent case treated",
+   "format": "small",
+   "value": {
+    "low": 0.001,
+    "best": 0.003,
+    "high": 0.008
+   },
+   "kind": "judgment",
+   "unit": "DALYs",
+   "explainer": "Our judgment: GBD's weights for symptomatic caries (about 0.01) and mild hearing loss (about 0.01) for the months to a year treatment brings forward, many cases with no symptoms yet. 0.003, from 0.001 to 0.008."
+  },
+  {
    "id": "referral_dalys_per_screening",
    "section": "effect",
    "label": "Referrals: healthy years per screening (before adjustments)",
    "format": "small",
-   "formula": "urgent_per_screening * care_received_share * dalys_per_urgent_case",
-   "unit": "DALYs"
+   "formula": "(urgent_per_screening * dalys_per_urgent_case + nonurgent_per_screening * dalys_per_nonurgent_case) * care_received_share",
+   "unit": "DALYs",
+   "explainer": "Urgent and non-urgent referrals, each times the share confirmed to get care."
   },
   {
    "id": "dalys_illness_averted_per_person",
@@ -591,6 +656,118 @@
    "explainer": "Our judgment: urgent conditions tend to come to notice eventually (pain, carers), so the screening mainly brings care forward; Special Olympics' referral coordinators find the barriers to care are cost and finding providers (Spicer 2026, 580 athletes). 50%, from 25% to 80%."
   },
   {
+   "id": "health_workers_trained",
+   "domain": "positive",
+   "section": "adjustments",
+   "label": "Health workers and students trained, 2025",
+   "format": "integer",
+   "value": 165985,
+   "kind": "observed",
+   "source": {
+    "title": "Special Olympics, 2025 Global Reach Report",
+    "url": "https://media.specialolympics.org/resources/reports/reach-reports/2025-Global-Reach-Report-External.pdf",
+    "page": "Health panel",
+    "quote": "HEALTH CARE WORKERS TRAINED 165,985",
+    "retrieved": "2026-11-28"
+   },
+   "explainer": "The movement's count, online courses included (in 2024, 7,010 clinicians and 12,122 students at screenings and 29,176 more online: annual report 2024, p. 16; the 2025 count is far higher, so mostly short online courses)."
+  },
+  {
+   "id": "train_practice_change_share",
+   "domain": "share",
+   "section": "adjustments",
+   "label": "Training: share of those trained whose care of people with intellectual disabilities improves",
+   "format": "percent",
+   "value": {
+    "low": 0.01,
+    "best": 0.05,
+    "high": 0.2
+   },
+   "kind": "judgment",
+   "explainer": "Our judgment: most of the training is a short online module or a day at a screening; volunteering at Healthy Athletes improved health professionals' attitudes towards people with intellectual disabilities (Morin and others 2024), but no study follows their patients. Many trained are students not yet in practice. 5%, from 1% to 20%."
+  },
+  {
+   "id": "train_patients_per_year",
+   "domain": "positive",
+   "section": "adjustments",
+   "label": "Training: patients with intellectual disabilities a changed clinician sees a year",
+   "format": "number",
+   "value": {
+    "low": 1,
+    "best": 4,
+    "high": 15
+   },
+   "kind": "judgment",
+   "unit": "patients",
+   "explainer": "Our judgment: about 1% of people have an intellectual disability; a primary-care clinician sees some hundreds to two thousand people a year, a dentist or optometrist fewer, and many of those trained are not clinicians. 4, from 1 to 15."
+  },
+  {
+   "id": "train_dalys_per_patient_year",
+   "domain": "positive",
+   "section": "adjustments",
+   "label": "Training: healthy years gained per patient-year of better care",
+   "format": "small",
+   "value": {
+    "low": 0.0005,
+    "best": 0.003,
+    "high": 0.01
+   },
+   "kind": "judgment",
+   "unit": "DALYs",
+   "explainer": "Our judgment: better communication, fewer missed diagnoses and less sedation for dental care: GBD's weights for the conditions involved (caries, hearing loss, mild vision loss, about 0.003 to 0.03) for a share of patients. 0.003, from 0.0005 to 0.01."
+  },
+  {
+   "id": "train_years",
+   "domain": "positive",
+   "section": "adjustments",
+   "label": "Training: years the change in practice lasts",
+   "format": "number",
+   "value": {
+    "low": 1,
+    "best": 3,
+    "high": 6
+   },
+   "kind": "judgment",
+   "unit": "years",
+   "explainer": "Our judgment: skills from short training fade without practice. 3 years, from 1 to 6."
+  },
+  {
+   "id": "train_dalys_raw",
+   "section": "adjustments",
+   "label": "Training: healthy years before adjustments",
+   "format": "number",
+   "formula": "health_workers_trained * train_practice_change_share * train_patients_per_year * train_dalys_per_patient_year * pv_annuity_due(1, $discount_rate, train_years)",
+   "unit": "DALYs"
+  },
+  {
+   "id": "train_evidence_adj",
+   "domain": "share",
+   "section": "adjustments",
+   "label": "Training: evidence adjustment, a multiplier",
+   "format": "multiple",
+   "value": {
+    "low": 0.25,
+    "best": 0.5,
+    "high": 0.8
+   },
+   "kind": "judgment",
+   "explainer": "Our judgment: the chain from a course to patients' health is unmeasured (attitude studies only). 0.5, from 0.25 to 0.8."
+  },
+  {
+   "id": "train_counterfactual_adj",
+   "domain": "share",
+   "section": "adjustments",
+   "label": "Training: share that wouldn't have happened anyway",
+   "format": "percent",
+   "value": {
+    "low": 0.4,
+    "best": 0.7,
+    "high": 0.9
+   },
+   "kind": "judgment",
+   "explainer": "Our judgment: few health curricula teach care of people with intellectual disabilities; some of those trained would learn it on the job anyway. 70%, from 40% to 90%."
+  },
+  {
    "id": "glasses_dalys_raw",
    "section": "adjustments",
    "label": "Glasses: healthy years before adjustments",
@@ -611,7 +788,7 @@
    "section": "adjustments",
    "label": "Share that wouldn't have happened anyway (outcome-weighted average of the branches, for reading only)",
    "format": "percent",
-   "formula": "(glasses_dalys_raw * glasses_counterfactual_adj + referral_dalys_raw * referral_counterfactual_adj) / (glasses_dalys_raw + referral_dalys_raw)",
+   "formula": "(glasses_dalys_raw * glasses_counterfactual_adj + referral_dalys_raw * referral_counterfactual_adj + train_dalys_raw * train_counterfactual_adj) / (glasses_dalys_raw + referral_dalys_raw + train_dalys_raw)",
    "explainer": "Convention 4: for reading only."
   },
   {
@@ -632,7 +809,7 @@
   {
    "id": "attribution_share_shared",
    "section": "adjustments",
-   "label": "SOI's share of the resources behind the screenings",
+   "label": "SOI's share of the resources behind the screenings and training",
    "format": "percent",
    "formula": "program_spend / (program_spend + @special_olympics.inkind_health_2025 + programmes_health_spend)",
    "explainer": "Convention 2: SOI's health cash over itself plus the donated clinicians and supplies it books ($9.5 million, valued at market rates) and the Programmes' and partners' own spending."
@@ -647,17 +824,11 @@
   },
   {
    "id": "implementation_adj",
-   "domain": "share",
    "section": "adjustments",
-   "label": "Share of counted screenings done as intended",
+   "label": "Delivery adjustment",
    "format": "percent",
-   "value": {
-    "low": 0.75,
-    "best": 0.9,
-    "high": 1
-   },
-   "kind": "judgment",
-   "explainer": "Our judgment: the count is the movement's own; since 2024 most screenings have digital records (69,500 records for 95,986 screenings), but some events are shortened or done without all equipment. 0.9, from 0.75 to 1."
+   "formula": "1",
+   "explainer": "1: the glasses and referrals are counted per screening as given and made; their use is in glasses_wear_share and care_received_share, and the training's in train_practice_change_share."
   },
   {
    "id": "leverage_funging_adj",
@@ -675,18 +846,12 @@
   },
   {
    "id": "gift_to_grant_years",
-   "domain": "positive",
    "section": "adjustments",
    "label": "Years a donation waits before the charity spends it",
    "format": "number",
-   "value": {
-    "low": 0,
-    "best": 0.2,
-    "high": 0.5
-   },
-   "kind": "judgment",
+   "formula": "@special_olympics.gift_to_grant_years_2025",
    "unit": "years",
-   "explainer": "Our judgment from the 2025 balance sheet: cash and other investments of $52.4 million (the designated Christmas Records Trust, $63.2 million, is an endowment, not waiting gifts) against $174 million of yearly spending is about 0.3 years, but much of it is pledged restricted money and working capital. 0.2, from 0 to 0.5."
+   "explainer": "The shared judgment from SOI's 2025 balance sheet, read by both Special Olympics models."
   },
   {
    "id": "delay_years",
@@ -726,7 +891,7 @@
    "label": "Counted less where the outcome isn't measured for this charity",
    "format": "percent",
    "formula": "$missing_data_discount",
-   "explainer": "Thin (Convention 12): the screenings and glasses are counted by the movement, but no controlled evaluation measures what athletes gain from a screening (the one before-and-after study found none in oral health); the effect is built from the disability weights and our judgments. Both branches take the shared discount."
+   "explainer": "Thin (Convention 12): the screenings, glasses and people trained are counted by the movement, but no controlled evaluation measures what athletes gain from a screening (the one before-and-after study found none in oral health) or what patients gain from the training; the effects are built from the disability weights and our judgments. All three branches take the shared discount."
   },
   {
    "id": "glasses_total_adj",
@@ -743,11 +908,18 @@
    "formula": "evidence_adj * referral_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * missing_data_adj"
   },
   {
+   "id": "train_total_adj",
+   "section": "adjustments",
+   "label": "Training: all adjustments combined",
+   "format": "multiple",
+   "formula": "train_evidence_adj * train_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * missing_data_adj"
+  },
+  {
    "id": "total_adj",
    "section": "adjustments",
    "label": "All adjustments combined (outcome-weighted average of the branches, for reading only)",
    "format": "multiple",
-   "formula": "(glasses_dalys_raw * glasses_total_adj + referral_dalys_raw * referral_total_adj) / (glasses_dalys_raw + referral_dalys_raw)",
+   "formula": "(glasses_dalys_raw * glasses_total_adj + referral_dalys_raw * referral_total_adj + train_dalys_raw * train_total_adj) / (glasses_dalys_raw + referral_dalys_raw + train_dalys_raw)",
    "explainer": "Convention 4: for reading only."
   },
   {
@@ -782,11 +954,11 @@
    "format": "percent",
    "value": {
     "low": -0.05,
-    "best": 0.3,
-    "high": 0.9
+    "best": 0.05,
+    "high": 0.2
    },
    "kind": "judgment",
-   "explainer": "Our judgment, each with its sign: the 50,000 or so health professionals and students trained each year (7,010 clinicians and 12,122 students at screenings in 2024, 29,176 more online) and the 124 universities using the Inclusive Health curriculum, who may treat people with intellectual disabilities better later (+, the largest and least certain; Morin and others 2024 found better attitudes after volunteering); fitness programmes (300,000 participants in 2024), family health forums and Healthy Communities' health-system work (+); hearing aids (140 in 2024) and non-urgent referrals (+, small); the cost of the induced care to payers and families (−). +30%, from −5% to +90%."
+   "explainer": "Our judgment, each with its sign: hearing aids (140 in 2024) and the mental-health screening of Healthy Athletes 2.0 (+, small); the health data set's use in research and advocacy (+); the cost of the induced care to payers and families (−). +5%, from −5% to +20%. Fitness and family health programmes are the sport model's fitness branch; training is its own branch here."
   },
   {
    "id": "unmodelled_benefits_adj",
@@ -853,7 +1025,7 @@
    "section": "bridges",
    "label": "Illness averted, in healthy years (after each branch's adjustments)",
    "format": "number",
-   "formula": "glasses_dalys_raw * glasses_total_adj + referral_dalys_raw * referral_total_adj",
+   "formula": "glasses_dalys_raw * glasses_total_adj + referral_dalys_raw * referral_total_adj + train_dalys_raw * train_total_adj",
    "unit": "DALYs"
   },
   {
