@@ -11,7 +11,7 @@
   "estimate_basis": "past_average",
   "charity": "catholic-charities",
   "owner": "charityevals",
-  "summary": "Catholic Charities USA's social policy office ($2.2 million in the year to June 2025, $2.1 million a year on average over the five years to then in 2025 prices) lobbies Congress for the Catholic Charities network on housing, food aid, immigration and poverty. Counted as a past average, its clearest win is the 2025 expansion of the housing tax credit (a permanent 12% increase in allocations and a lower bond test), expected to finance about 1.2 million more affordable rental homes over ten years; valued as tenants' rent savings net of what the credits cost taxpayers, with the coalition causing about a third of it, CCUSA a small share of the coalition and its next dollar at {{row:marginal_vs_past_average}} of the average, a dollar does about {{result}} years of healthy life per $1,000. It is low because the net gain is a small difference between tenants' savings and taxpayers' cost, and CCUSA is one small voice among many; the result is mostly uncertainty and is discounted for missing data.",
+  "summary": "Catholic Charities USA's social policy office ({{row:spend_fy2025}} in the year to June 2025, {{row:program_spend}} a year on average over the five years to then in 2025 prices) lobbies Congress for the Catholic Charities network on housing, food aid, immigration and poverty. Counted as a past average, its clearest win is the 2025 expansion of the housing tax credit (a permanent 12% increase in allocations and a lower bond test), expected to finance about {{row:lihtc_homes}} more affordable rental homes over ten years; valued as tenants' rent savings, at the value of housing given in kind, net of what the credits cost taxpayers, with a {{row:counterfactual_adj}} chance that the coalition's work made it law, CCUSA {{row:attribution_share_shared}} of the coalition and its next dollar at {{row:marginal_vs_past_average}} of the average, a dollar does about {{result}} years of healthy life per $1,000. It is low because the net gain is a small difference between tenants' savings and taxpayers' cost, and CCUSA is one small voice among many; the result is mostly uncertainty, can be a net loss, and is discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Catholic Charities USA, social policy advocacy",
@@ -130,7 +130,7 @@
       "attribution_share_shared": "What share of the coalition's work for the housing credit was Catholic Charities USA's?",
       "counterfactual_adj": "How much of the housing credit expansion did the coalition's advocacy cause?",
       "expansion_cost_vs_average": "What does a home funded by the expansion cost taxpayers, against the average credit home?",
-      "unmodelled_benefits_adj": "How much do its other campaigns add, as a share of the housing win?",
+      "homes_jct_weight": "How much weight should the homes count implied by the official cost estimate get?",
       "tenant_vs_poorest_fifth": "How poor are the tenants of credit-funded homes?"
     },
     "steps": [
@@ -255,12 +255,62 @@
       "formula": "program_spend * overhead_ratio"
     },
     {
-      "id": "lihtc_homes",
+      "id": "lihtc_homes_novogradac",
       "section": "reach",
-      "label": "Additional affordable rental homes the 2025 housing credit expansion is expected to finance, 2026-2035",
+      "label": "Additional affordable rental homes the 2025 housing credit expansion is expected to finance, 2026-2035 (Novogradac)",
       "format": "integer",
       "formula": "@united_states.lihtc_obbba_additional_homes_2026_2035",
-      "explainer": "The One Big Beautiful Bill Act (signed 4 July 2025) made permanent a 12% increase in 9% housing credit allocations and lowered the bond-financing test from 50% to 25%, two provisions of the Affordable Housing Credit Improvement Act that CCUSA has backed for years among the national coalition for it."
+      "explainer": "The One Big Beautiful Bill Act (signed 4 July 2025) made permanent a 12% increase in 9% housing credit allocations and lowered the bond-financing test from 50% to 25%, two provisions of the Affordable Housing Credit Improvement Act that CCUSA has lobbied for among the national coalition for it. Novogradac's count assumes states use all the bond cap the lower test frees."
+    },
+    {
+      "id": "jct_cost",
+      "section": "reach",
+      "label": "Joint Committee on Taxation's cost of the housing credit provisions, ten-year budget window (US$)",
+      "format": "usd",
+      "formula": "@united_states.lihtc_obbba_jct_cost_2025_2034"
+    },
+    {
+      "id": "jct_window_credit_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of the extra homes' lifetime credits that falls inside JCT's ten-year window",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.32,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "explainer": "Allocations rise from 2026 and homes are placed in service a year or two later, each claiming its credits over ten years; spreading ten yearly cohorts placed from about mid-2027 over a window ending in 2034, about a third of their credits fall inside it (7.5 years of the first cohort's ten, none of the last ones'). 32% (20-45%)."
+    },
+    {
+      "id": "jct_implied_homes",
+      "section": "reach",
+      "label": "Additional homes implied by JCT's cost at this model's public cost per home",
+      "format": "integer",
+      "formula": "jct_cost / (expansion_cost_per_home * jct_window_credit_share)",
+      "explainer": "The scored cost over the part of each home's credits inside the window: the homes count JCT's score is consistent with, on this model's own cost per home."
+    },
+    {
+      "id": "homes_jct_weight",
+      "domain": "share",
+      "section": "reach",
+      "label": "Weight on the JCT-implied homes count against Novogradac's",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Novogradac's industry estimate assumes the freed bond cap is fully used; JCT's score is the official estimate but doesn't publish its homes, and the implied count rests on this model's cost per home and timing. Equal weight (20-80%)."
+    },
+    {
+      "id": "lihtc_homes",
+      "section": "reach",
+      "label": "Additional affordable rental homes expected, 2026-2035 (blend of the two counts)",
+      "format": "integer",
+      "formula": "homes_jct_weight * jct_implied_homes + (1 - homes_jct_weight) * lihtc_homes_novogradac"
     },
     {
       "id": "lihtc_window_years",
@@ -308,7 +358,7 @@
         "high": 6
       },
       "kind": "judgment",
-      "explainer": "The win came at the end of the five fiscal years whose average spending is the cost (2021-2025); the coalition's push for the Act ran longer, and a share of CCUSA's policy staff time went to other issues (counted in the share for effects not modelled). 5 (4-6)."
+      "explainer": "The win came at the end of the five fiscal years whose average spending is the cost (2021-2025); CCUSA's lobbying reports name the housing credit in every quarter from the third of 2021 to the end of 2025, and the coalition's push for the Act ran longer. 5 (4-6). The whole social policy cost is kept against this one win: the other campaigns aren't credited (see the share for effects not modelled)."
     },
     {
       "id": "units_affected_per_year",
@@ -323,7 +373,7 @@
       "section": "reach",
       "label": "Money moved or raised for other charities in the year modelled (US$)",
       "format": "usd",
-      "explainer": "0: CCUSA's advocacy raises no money for other charities; the public money the housing credit win brings is valued below as what it does for tenants, net of what it costs taxpayers. Its push for a charitable deduction for people who don't itemise (enacted in 2025 from 2026) is in the share for effects not modelled.",
+      "explainer": "0: CCUSA's advocacy raises no money for other charities directly. Its lobbying for a charitable deduction for people who don't itemise (enacted in 2025, from 2026) would move money to charities, but how much extra giving a small deduction brings, where it goes and CCUSA's share of the charities' coalition for it are not estimated here, so it is not counted; the result is lower for it.",
       "formula": "0"
     },
     {
@@ -340,6 +390,22 @@
       "label": "Rent saving per credit-funded home a year (US$)",
       "format": "usd",
       "formula": "@united_states.lihtc_rent_saving_month * 12"
+    },
+    {
+      "id": "housing_vs_cash",
+      "section": "effect",
+      "label": "What a dollar of housing given in kind is worth to the household, against cash",
+      "format": "percent",
+      "formula": "@aid_value.inkind_housing_vs_cash",
+      "explainer": "The site's shared figure: a below-market rent is housing given in kind, worth less to the tenant than the same money in cash."
+    },
+    {
+      "id": "rental_assistance_share",
+      "section": "effect",
+      "label": "Share of credit households that also get rental assistance",
+      "format": "percent",
+      "formula": "@united_states.lihtc_tenants_rental_assistance_share",
+      "explainer": "For these tenants the rent is set by their income and the voucher or project subsidy pays the rest, so a lower credit rent mostly lowers the subsidy: a saving to federal payers, not to the tenant."
     },
     {
       "id": "tenant_household_size",
@@ -369,7 +435,14 @@
         "high": 1.3
       },
       "kind": "judgment",
-      "explainer": "Credit homes are for households at or below 60% of the area median income (most are far below: HUD's tenant data put the median credit household's income near $20,000), the poorest fifth's range. 1 (0.8-1.3)."
+      "source": {
+        "title": "HUD Office of Policy Development and Research, Data on Tenants in LIHTC Units as of December 31, 2023 (tenant tables)",
+        "url": "https://www.huduser.gov/portal/Datasets/lihtc/2023-LIHTC-Tenant-Tables.pdf",
+        "retrieved": "2026-11-28",
+        "page": "Table 8: Distribution of Annual Household Income, Total row",
+        "quote": "Total 63.9 80.9 18,600 13.9 5.5 20.6 11.6 48.3 100.0"
+      },
+      "explainer": "Credit homes are for households at or below 60% of the area median income, and most are far below: the median credit household reported an annual income of $18,600 at the end of 2023 (HUD, 2023 LIHTC tenant tables, Table 8, all states), an income in the poorest fifth's range. 1 (0.8-1.3)."
     },
     {
       "id": "tenant_consumption",
@@ -418,8 +491,8 @@
       "section": "effect",
       "label": "Tenants' ln(consumption) gain per home over its affordable life, discounted",
       "format": "number",
-      "formula": "tenant_household_size * ln(1 + rent_saving_year / (tenant_household_size * tenant_consumption)) * pv_annuity_due(1, $discount_rate, affordability_years) * wait_discount",
-      "explainer": "The household's people times the log gain of the rent saving at their consumption, over the years it lasts, after the wait."
+      "formula": "(1 - rental_assistance_share) * tenant_household_size * ln(1 + rent_saving_year * housing_vs_cash / (tenant_household_size * tenant_consumption)) * pv_annuity_due(1, $discount_rate, affordability_years) * wait_discount",
+      "explainer": "The unassisted households' people times the log gain of the rent saving, at the shared in-kind housing value and their consumption, over the years it lasts, after the wait."
     },
     {
       "id": "lihtc_average_cost_per_home",
@@ -436,20 +509,27 @@
       "label": "Public cost per home of the expansion, against the average credit home",
       "format": "number",
       "value": {
-        "low": 0.5,
-        "best": 0.8,
-        "high": 1.2
+        "low": 0.45,
+        "best": 0.65,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Most of the expected homes come from the lower bond test, which funds homes with the 4% credit (worth about 40% of the 9% credit per dollar of cost) plus tax-exempt bonds, whose forgone interest tax is a public cost too; the 12% allocation increase funds 9% homes at the full cost. 0.8 (0.5-1.2) of the average."
+      "explainer": "About 1.14 million of Novogradac's 1.22 million homes come from the lower bond test, which funds homes with the 4% credit (about 30% of a building's qualified cost in present value, against about 70% for the 9% credit); the average credit home mixes the two, so a 4% home costs roughly 0.6 of the average and a 9% home about 1.4 of it. Weighted: 0.65 (0.45-0.9)."
+    },
+    {
+      "id": "expansion_cost_per_home",
+      "section": "effect",
+      "label": "Public cost per home of the expansion (US$)",
+      "format": "usd",
+      "formula": "lihtc_average_cost_per_home * expansion_cost_vs_average"
     },
     {
       "id": "payer_ln_per_home",
       "section": "effect",
-      "label": "Taxpayers' ln(consumption) loss per home, discounted",
+      "label": "Taxpayers' net ln(consumption) loss per home, discounted",
       "format": "number",
-      "formula": "lihtc_average_cost_per_home * expansion_cost_vs_average / credit_period_years * pv_annuity_due(1, $discount_rate, credit_period_years) * wait_discount * @public_funds.mcpf / (@public_funds.us_federal_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
-      "explainer": "Public money netted against what it costs its payers (normalization.md 2.23): the credits, claimed over ten years once a home is in service, times the cost of public funds, on the log scale at federal taxpayers' consumption on the survey scale. Developers' and investors' share of the subsidy is not counted as anyone's gain."
+      "formula": "(expansion_cost_per_home / credit_period_years * pv_annuity_due(1, $discount_rate, credit_period_years) - rental_assistance_share * rent_saving_year * pv_annuity_due(1, $discount_rate, affordability_years)) * wait_discount * @public_funds.mcpf / (@public_funds.us_federal_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "Public money netted against what it costs its payers (normalization.md 2.23): the credits, claimed over ten years once a home is in service, less the rental-assistance subsidy saved on assisted tenants' homes, times the cost of public funds, on the log scale at federal taxpayers' consumption on the survey scale. Developers' and investors' share of the subsidy is not counted as anyone's gain."
     },
     {
       "id": "value_per_unit_year",
@@ -457,14 +537,7 @@
       "label": "Net value per additional home financed (units of value)",
       "format": "small",
       "formula": "(tenant_ln_per_home - payer_ln_per_home) * $uov_per_ln_consumption",
-      "explainer": "Tenants' gain less taxpayers' cost, on the site's one log scale."
-    },
-    {
-      "id": "gross_value_per_unit_year",
-      "section": "effect",
-      "label": "Tenants' gross value per home (units of value, for the unmodelled share)",
-      "format": "small",
-      "formula": "tenant_ln_per_home * $uov_per_ln_consumption"
+      "explainer": "Tenants' gain less taxpayers' net cost, on the site's one log scale."
     },
     {
       "id": "p_success",
@@ -498,13 +571,6 @@
       "label": "Expected value of the policy or research (before adjustments)",
       "format": "number",
       "formula": "units_affected_per_year * value_per_unit_year * p_success * discounted_years"
-    },
-    {
-      "id": "gross_value",
-      "section": "effect",
-      "label": "Tenants' gross value of the win (before adjustments)",
-      "format": "number",
-      "formula": "units_affected_per_year * gross_value_per_unit_year * p_success * discounted_years"
     },
     {
       "id": "moved_value",
@@ -642,21 +708,21 @@
       "id": "evidence_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Trust in the homes estimate and their value",
+      "label": "Trust in the homes count and the value per home",
       "format": "multiple",
       "value": {
-        "low": 0.6,
-        "best": 0.8,
+        "low": 0.7,
+        "best": 0.9,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "The homes figure is an industry estimate (Novogradac's), and credit homes partly crowd out private rental building (Eriksen and Rosenthal, Journal of Public Economics 2010, found substantial crowd-out; Baum-Snow and Marion, Journal of Public Economics 2009, less in poorer neighbourhoods): the tenants' rent saving still counts, but fewer extra homes are built. 0.8 (0.6-1)."
+      "explainer": "The homes count already blends Novogradac's estimate (which assumes states use all the bond cap the lower test frees) with the count JCT's cost implies; what is left is doubt about the rent saving's persistence and the average cost per home (from a 1995-2018 average and a 2021 tax expenditure). 0.9 (0.7-1). Crowd-out of private rental building (Eriksen and Rosenthal, Journal of Public Economics 2010) doesn't change the value per credit home, which is the tenants' saving against its cost."
     },
     {
       "id": "counterfactual_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Share of the win the coalition's advocacy caused",
+      "label": "Chance the coalition's work made the provisions part of the 2025 law",
       "format": "percent",
       "value": {
         "low": 0.1,
@@ -664,7 +730,7 @@
         "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "The credit has had bipartisan support for decades, and the tax bill's writers wanted housing provisions; the coalition (the ACTION Campaign's 2,000-plus members: state housing agencies, developers, investors, lenders and nonprofits) kept the Affordable Housing Credit Improvement Act on the table for nearly a decade and pressed for its inclusion. A third or so of the win is plausibly theirs, the rest would have come with the bill anyway within the years counted: 0.3 (0.1-0.6)."
+      "explainer": "The credit has had bipartisan support for decades and the tax bill's writers wanted housing provisions, so the bill might have carried them anyway; the coalition (the ACTION Campaign's 2,000-plus members: state housing agencies, developers, investors, lenders and nonprofits) kept the Affordable Housing Credit Improvement Act before Congress for nearly a decade and pressed for its inclusion. 0.3 (0.1-0.6); how many years the win brought the change forward is the shared slider's."
     },
     {
       "id": "attribution_share_shared",
@@ -673,12 +739,19 @@
       "label": "CCUSA's share among those who worked for the win",
       "format": "percent",
       "value": {
-        "low": 0.001,
+        "low": 0.0015,
         "best": 0.005,
-        "high": 0.02
+        "high": 0.015
       },
       "kind": "judgment",
-      "explainer": "The coalition spends tens of millions a year on lobbying and research (the largest members are national housing finance groups, developers and syndicators); CCUSA spends about $2 million a year on all its social policy, of which housing is one of several priorities, though as a large provider of affordable housing (its agencies own and run thousands of homes) its voice with legislators carries more than its spending. 0.5% (0.1-2%)."
+      "source": {
+        "title": "Lobbying Disclosure Act filings, client Catholic Charities USA, 2021-2025 (registrant ArentFox Schiff LLP)",
+        "url": "https://lda.gov/api/v1/filings/?client_name=Catholic%20Charities%20USA&filing_year=2024",
+        "retrieved": "2026-11-28",
+        "page": "LD-2 quarterly reports, income and the TAX issue line",
+        "quote": "Charitable giving tax deduction generally Low Income Housing Tax Credit generally Child care tax credit generally"
+      },
+      "explainer": "Anchored on federal lobbying reports (Lobbying Disclosure Act filings, 2021-2025, lda.gov): CCUSA paid its outside firm $600,000 over the five years, about $175,000 of it on report lines naming the housing credit (each report's spending split over its issue lines); fourteen other housing and real-estate groups' reports put about $20 million on lines naming the credit (the National Apartment Association, National Multifamily Housing Council, Affordable Housing Tax Credit Coalition, Mortgage Bankers Association, National Association of Home Builders, Enterprise and others), and $46 million with the National Association of Realtors' broad tax lines: CCUSA's share 0.4% to 0.9%. Lobbying reports leave out policy staff's other work and many coalition members (state housing agencies, developers, investors), which cuts both ways. 0.5% (0.15-1.5%)."
     },
     {
       "id": "attribution_share",
@@ -708,15 +781,15 @@
       "id": "unmodelled_benefits_adj",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Other advocacy not modelled, as a share of the tenants' gross value",
+      "label": "Support for agencies' state and local advocacy, as a share of the housing win's net value",
       "format": "percent",
       "value": {
-        "low": -0.1,
-        "best": 0.3,
-        "high": 1
+        "low": -0.05,
+        "best": 0.05,
+        "high": 0.2
       },
       "kind": "judgment",
-      "explainer": "Not modelled, with signs: CCUSA's work in the same years on SNAP (the 2025 budget law cut less than the House had passed), the charitable deduction for people who don't itemise, emergency food and shelter money, refugee and immigration policy (mostly lost in 2025) and homelessness programmes, each in large coalitions (+); support for agencies' state and local advocacy (+); advocacy for spending whose cost to taxpayers outweighs its value (-). +30% (-10% to +100%) of the housing win's gross value.",
+      "explainer": "CCUSA's social policy office also supports diocesan agencies' state and local advocacy (note 1) and convened six homelessness forums and a national summit (2025 annual report, p. 7), whose results aren't published: +5% (-5% to +20%) of the modelled win, the low end for time that does no good. Its other federal campaigns are not counted, each for its reason: the charitable deduction for non-itemisers was won but its money moved isn't estimated (money_moved); SNAP was cut in 2025 and refugee admissions suspended, so there is no gain to credit; emergency food and shelter and child-care credits have no won change in these years tied to the coalition.",
       "side_effect": "added"
     },
     {
@@ -724,9 +797,9 @@
       "section": "outcome",
       "label": "Total value (units of value)",
       "format": "number",
-      "formula": "downstream_value * total_adj + unmodelled_benefits_adj * gross_value * total_adj + moved_value + careers_value",
+      "formula": "downstream_value * total_adj * (1 + unmodelled_benefits_adj) + moved_value + careers_value",
       "unit": "units of value",
-      "explainer": "The housing win's net value after its adjustments, plus the unmodelled share of the tenants' gross value, money moved and careers (both 0)."
+      "explainer": "The housing win's net value after its adjustments, with the share for state and local advocacy support, plus money moved and careers (both 0)."
     },
     {
       "id": "uov_per_dollar",

@@ -215,7 +215,7 @@
       "label": "Disaster grants to diocesan agencies, fiscal 2025",
       "format": "usd",
       "formula": "@catholic_charities.disaster_grants_fy2025",
-      "explainer": "Mostly Hurricanes Helene and Milton (CCUSA reported $11 million or more sent to the affected agencies by April 2025) and the Los Angeles wildfires ($2.4 million to Catholic Charities of Los Angeles), with smaller grants for other floods, fires and storms."
+      "explainer": "Mostly Hurricanes Helene and Milton (CCUSA reported $11 million or more sent to the affected agencies by April 2025) and the Los Angeles wildfires ($2.4 million to Catholic Charities of Los Angeles), with smaller grants for other floods, fires and storms. The 2025 annual report's \"$14.6 million in disaster recovery assistance\" to 30 agencies for 42 disasters (p. 10) is for its own \"past year\", apparently calendar 2025 (it includes the July 2025 Texas floods, after this fiscal year ended, and so would leave out the Helene and Milton grants of late 2024); the audited fiscal-year figure is used."
     },
     {
       "id": "donated_products",
@@ -265,7 +265,7 @@
         "page": "pp. 2 and 6",
         "quote": "50,000 Individuals served throughout the Southeast"
       },
-      "explainer": "CCUSA publishes no count of the people its disaster grants reached. The anchor is its own Helene and Milton report: more than $11 million of funds and $12.5 million of goods for 50,000 people served across the Southeast (pp. 2 and 6), about $470 a person. Those 50,000 include people helped with agencies' own money, so CCUSA's share per person could be higher; long-term recovery grants (repairs, rent, vehicles) are larger per household than the first weeks' relief, and Catholic Charities of Los Angeles's wildfire grants ran from $300 to $2,500 a household (newsletter, May 2025). $470 (250-1,000). On the log scale a gift spread over more or fewer people changes the result little."
+      "explainer": "CCUSA publishes no count of the people its disaster grants reached. The anchor is its own Helene and Milton report: more than $11 million of funds and $12.5 million of goods for 50,000 people served across the Southeast (pp. 2 and 6), about $470 a person. Those 50,000 include people helped with agencies' own money, so CCUSA's share per person could be higher; long-term recovery grants (repairs, rent, vehicles) are larger per household than the first weeks' relief, while Catholic Charities of Los Angeles gave $400 gift cards for essentials to 360 wildfire-affected families (newsletter, May 2025, p. 2), a low-end anchor. $470 (250-1,000). On the log scale a gift spread over more or fewer people changes the result little."
     },
     {
       "id": "dis_people",
@@ -429,26 +429,70 @@
       "label": "Share of the disaster grants paid out as help to households (not agency staff)",
       "format": "percent",
       "value": {
-        "low": 0.5,
-        "best": 0.7,
+        "low": 0.4,
+        "best": 0.65,
         "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "The agencies spend the grants on rent and hotel nights, home repairs, furniture and appliances, vehicles, groceries and supplies, and on disaster case managers (Helene report p. 3; the Los Angeles grants paid hotel rooms, groceries, household items, clothing and vehicles: 2025 annual report, p. 10). Case management is usually the larger part of long-term recovery budgets after the first months. 70% (50-85%) paid to or for households."
+      "explainer": "No agency budget for the grants is published. The agencies spend them on rent and hotel nights, home repairs, furniture and appliances, vehicles, groceries and supplies, and on disaster case managers (Helene report pp. 3-6; the Los Angeles grants offered emergency relief, property, rebuilding and recovery assistance: Catholic Charities of Los Angeles newsletter, May 2025, p. 1). Case managers cost about $60,000 to $80,000 a year each and carry a few dozen households at a time, so a year of case management costs some $1,500 to $3,000 a household, against direct help of a few hundred to a few thousand dollars (Helping Hands' $1,400 a household; Los Angeles's $400 gift cards); Catholic Charities of East Tennessee hired three case managers and bought a truck with its CCUSA funds while paying housing, utility and fuel bills. About two-thirds to households: 65% (40-85%)."
     },
     {
-      "id": "dis_assistance_value",
+      "id": "dis_cashlike_share",
       "domain": "share",
       "section": "effect",
-      "label": "What a dollar of disaster help paid for households is worth to them, against cash",
+      "label": "Of the help paid for households, share paid as rent, bills, gift cards and other near-cash payments",
       "format": "percent",
       "value": {
-        "low": 0.75,
-        "best": 0.9,
+        "low": 0.25,
+        "best": 0.4,
+        "high": 0.55
+      },
+      "kind": "judgment",
+      "explainer": "The Helene and Milton report lists rent and utility assistance, hotel nights, moving and relocation costs, furniture, tents, vehicle and fence repair, home repairs and rebuilds and financial assistance (pp. 3, 6); the Los Angeles grants paid hotel rooms and short-term rentals, groceries, household items, clothing and partial payments for vehicles lost (2025 annual report, p. 10). Rent, utilities, gift cards and vehicle payments are close to cash: about 40% (25-55%)."
+    },
+    {
+      "id": "dis_cashlike_value",
+      "domain": "share",
+      "section": "effect",
+      "label": "What a dollar of rent, bill and gift-card help is worth to a household, against cash",
+      "format": "percent",
+      "value": {
+        "low": 0.85,
+        "best": 0.93,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Rent, repairs and replacements paid to landlords and vendors on a household's behalf are close to cash for a family that has lost its home or goods, but not quite: the agency chooses what is paid. 90% (75-100%)."
+      "explainer": "Paid to a landlord or utility, or as a store card, on bills the household would pay anyway: nearly cash, a little less because the agency picks the bill and gift cards bind to one store. 93% (85-100%). No shared figure covers near-cash payments."
+    },
+    {
+      "id": "dis_housing_of_rest",
+      "domain": "share",
+      "section": "effect",
+      "label": "Of the rest of the help, share that is housing (hotel nights, short-term rentals, repairs, relocation)",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Hotel and rental nights, home repairs and rebuilds and moving costs against furniture, appliances, clothing, vehicles and household items (same lists). 60% (40-80%)."
+    },
+    {
+      "id": "housing_vs_cash",
+      "section": "effect",
+      "label": "What a dollar of housing, shelter or repairs given in kind is worth to the household, against cash",
+      "format": "percent",
+      "formula": "@aid_value.inkind_housing_vs_cash",
+      "explainer": "The site's shared figure for housing given in kind."
+    },
+    {
+      "id": "dis_assistance_value",
+      "section": "effect",
+      "label": "What a dollar of disaster help paid for households is worth to them, against cash",
+      "format": "percent",
+      "formula": "dis_cashlike_share * dis_cashlike_value + (1 - dis_cashlike_share) * (dis_housing_of_rest * housing_vs_cash + (1 - dis_housing_of_rest) * goods_vs_cash)",
+      "explainer": "Near-cash payments at their own value, housing at the shared in-kind housing value and furniture, vehicles and other goods at the shared in-kind goods value."
     },
     {
       "id": "services_vs_cash",
@@ -596,32 +640,76 @@
       "explainer": "Rent, utility and car-repair payments and the farmworkers' $600 checks reach households almost as cash; the agencies keep a share for intake and administration (typically 5% to 15% of an emergency-assistance budget). 88% (75-95%)."
     },
     {
-      "id": "aid_food_vpd",
-      "domain": "positive",
+      "id": "aid_food_delivered_share",
+      "domain": "share",
       "section": "effect",
-      "label": "Food and SNAP enrolment: value to households per grant dollar",
-      "format": "number",
+      "label": "Food grants: share of each dollar that puts food on shelves",
+      "format": "percent",
       "value": {
-        "low": 0.4,
-        "best": 0.8,
-        "high": 1.5
+        "low": 0.7,
+        "best": 0.85,
+        "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "Grants to redesign pantries as client-choice markets and buy food are worth about the shared in-kind food value (0.8 a dollar: @aid_value.inkind_food_vs_cash) of the food they put on shelves, less the agency's staff time; grants for SNAP enrolment help can unlock several dollars of benefits per dollar of outreach, but SNAP is public money whose cost to taxpayers nets out much of it, and most enrolees would have applied later anyway. 0.8 (0.4-1.5)."
+      "explainer": "Grants to redesign pantries as client-choice markets and buy food pay for the food and some agency staff time and fittings. 85% (70-95%)."
+    },
+    {
+      "id": "aid_snap_uplift",
+      "domain": "positive",
+      "section": "effect",
+      "label": "SNAP enrolment: extra value to households per food-grant dollar, net of taxpayers' cost",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0.1,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Part of the SNAP enrolment and pantry redesign grants ($1.37 million) pays for application help. Assisted applications unlock benefits worth several times the help's cost, but SNAP is public money whose cost to taxpayers nets out most of it on the log scale (the payers consume a few times what recipients do, normalization.md 2.23), and many enrolees would have applied later anyway. 0.1 (0-0.5) a food-grant dollar."
+    },
+    {
+      "id": "aid_food_vpd",
+      "section": "effect",
+      "label": "Food and SNAP enrolment: value to households per grant dollar",
+      "format": "multiple",
+      "formula": "food_vs_cash * aid_food_delivered_share + aid_snap_uplift",
+      "explainer": "Food at the shared in-kind food value, plus the net value of the SNAP enrolment help."
+    },
+    {
+      "id": "aid_migrant_delivered_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Immigration and refugee grants: share of each dollar reaching clients as services",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.75,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "The grants pay case management, shelter and meals at respite centres and legal help for newly arrived migrants and refugees; about a quarter goes on the agencies' overhead and administration. 75% (60-90%)."
+    },
+    {
+      "id": "aid_legal_uplift",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Legal help: extra value per immigration-grant dollar beyond the services' worth",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0.05,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "Legal help that wins a client the right to stay or to work is worth far more than its cost to the few it changes (a represented asylum seeker is about two and a half times as likely to win as one without a lawyer), but legal services are a small part of these grants, most clients' cases take years and many are lost. 0.05 (0-0.4) a grant dollar."
     },
     {
       "id": "aid_migrant_vpd",
-      "domain": "positive",
       "section": "effect",
       "label": "Immigration and refugee services: value to clients per grant dollar",
-      "format": "number",
-      "value": {
-        "low": 0.3,
-        "best": 0.6,
-        "high": 1.2
-      },
-      "kind": "judgment",
-      "explainer": "The grants pay case management, shelter and meals at respite centres, and legal help for newly arrived migrants and refugees: services valued at about the shared 0.8 a dollar (@aid_value.inkind_services_vs_cash) of the part reaching clients (about three-quarters after agencies' overhead) gives 0.6; legal help that wins a client the right to stay or work is worth far more than its cost to the few it changes, case management that only refers clients onward less. 0.6 (0.3-1.2)."
+      "format": "multiple",
+      "formula": "services_vs_cash * aid_migrant_delivered_share + aid_legal_uplift",
+      "explainer": "Services at the shared in-kind services value, plus legal help's extra value."
     },
     {
       "id": "aid_other_vpd",
@@ -821,7 +909,14 @@
         "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "After declared disasters FEMA's individual assistance, insurers, the Red Cross and other charities and long-term recovery groups also help, so some of what Catholic Charities paid would have come from them; its case managers work on the needs left after FEMA and insurance, and recovery funds are rationed (unmet-needs tables of long-term recovery groups routinely exceed the money). Half (30-70%)."
+      "source": {
+        "title": "OpenFEMA, FEMA Web Disaster Summaries (DR-4827 North Carolina, DR-4828 Florida, DR-4830 Georgia: Helene; DR-4834 Florida: Milton)",
+        "url": "https://www.fema.gov/api/open/v1/FemaWebDisasterSummaries?$filter=disasterNumber%20eq%204827",
+        "retrieved": "2026-11-28",
+        "page": "totalNumberIaApproved, totalAmountIhpApproved for each disaster number",
+        "quote": "disasterNumber 4827: totalNumberIaApproved 161046, totalAmountIhpApproved 568492262.49"
+      },
+      "explainer": "After declared disasters FEMA's individual assistance, insurers, the Red Cross and other charities and long-term recovery groups also help, so some of what Catholic Charities paid would have come from them. But FEMA's help is small next to the losses: across the four declarations behind most of the fiscal-2025 grants (Helene in North Carolina, Florida and Georgia, Milton in Florida) it approved $2.7 billion of individual and household assistance for 854,000 households, about $3,200 a household (OpenFEMA disaster summaries), against a $43,600 maximum and losses of tens of thousands of dollars for a damaged home; Catholic Charities' case managers work on the needs left after FEMA and insurance, and charities' recovery money is limited by their gifts, so another charity's help would mostly have gone to someone else. Half (30-70%)."
     },
     {
       "id": "aid_evidence_adj",
@@ -886,12 +981,19 @@
       "label": "Agencies' own staff, volunteers and goods added to CCUSA-funded work, per dollar of CCUSA's cost",
       "format": "number",
       "value": {
-        "low": 0.05,
+        "low": 0.1,
         "best": 0.2,
-        "high": 0.5
+        "high": 0.4
       },
       "kind": "judgment",
-      "explainer": "The diocesan agencies run the grant-funded work with staff, buildings and volunteers the grants don't pay for (the network counts more than 200,000 volunteers: 2024 annual report, p. 32); CCUSA's grants cover most of the direct cost of the help they fund. 20 cents (5-50 cents) of others' resources per dollar of CCUSA's."
+      "source": {
+        "title": "2 CFR 200.414, Indirect costs (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200/subpart-E/subject-group-ECFR6593e4a8fb1d4a9/section-200.414",
+        "retrieved": "2026-11-28",
+        "page": "(f)",
+        "quote": "a non-Federal entity that does not have a current federally negotiated (including provisional) rate ... may elect to charge a de minimis rate of up to 15 percent of modified total direct costs"
+      },
+      "explainer": "The diocesan agencies run the grant-funded work with management, buildings and volunteers the grants don't pay for. Anchor: the federal rule for grants with no negotiated rate lets a grantee charge 15% of direct costs for its indirect costs (2 CFR 200.414(f)), a measure of what an agency spends on top of a grant's direct cost; CCUSA's restricted grants pay mostly direct costs. Volunteers and the agencies' own staff deployed to disasters (case managers from Raleigh, Sacramento, Baton Rouge and Owensboro sent to East Tennessee and Charlotte: 2024 annual report, p. 31) add more. 20 cents (10-40 cents) of others' resources per dollar of CCUSA's."
     },
     {
       "id": "grant_attribution_share",
@@ -985,7 +1087,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "CCUSA's grants are restricted and audited (a single audit of the federal pass-through found no questioned costs), but CCUSA doesn't publish what each agency did with them. 0.95 (0.85-1)."
+      "explainer": "CCUSA's grants are restricted and audited: the single audit of its federal awards found no questioned costs but reported one significant deficiency (finding 2025-001, procurement documentation on the AmeriCorps award, pp. 48-49), and CCUSA doesn't publish what each agency did with its grants. 0.95 (0.85-1)."
     },
     {
       "id": "leverage_funging_adj",
@@ -1013,8 +1115,8 @@
       "section": "adjustments",
       "label": "Years a gift waits before it is spent",
       "format": "number",
-      "formula": "@catholic_charities.available_financial_assets_fy2025 / total_expenses",
-      "explainer": "CCUSA's financial assets available for general spending ($44.0 million, note 4) over a year's spending: an unrestricted gift joins that pool and waits about this long. Disaster gifts are spent sooner, which the reserves' size more than covers.",
+      "formula": "(@catholic_charities.available_financial_assets_fy2025 - @catholic_charities.daf_assets_fy2025) / total_expenses",
+      "explainer": "CCUSA's financial assets available for general spending ($44.0 million, note 4), less the donor-advised fund's $7.2 million (the account holders' money, left out of the costs too), over a year's spending: an unrestricted gift joins that pool and waits about this long. Disaster gifts are spent sooner, which the reserves' size more than covers.",
       "unit": "years"
     },
     {
@@ -1102,18 +1204,83 @@
       "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row (dis_total_adj, aid_total_adj, goods_total_adj)."
     },
     {
-      "id": "unmodelled_benefits_adj",
+      "id": "unm_gap_loans",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Benefits and harms not modelled, as a share of modelled value",
+      "label": "Not modelled: affordable-housing gap loans, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": 0.005,
+        "best": 0.015,
+        "high": 0.04
+      },
+      "kind": "judgment",
+      "explainer": "About $1.1 million of new low-interest gap loans in fiscal 2025 (receivables up from $5.5 to $6.6 million before allowances, note 2 and p. 7): bridge money of a few hundred thousand dollars a project for agencies' affordable housing (Phoenix's was $750,000). The interest subsidy against a market loan is a few points a year over the loans' terms, roughly $0.1-0.3 million, and helps homes along whose capital is mostly others'; against the roughly $25 million of help valued above before adjustments, 1.5% (0.5-4%)."
+    },
+    {
+      "id": "unm_claims",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Not modelled: case managers helping survivors win FEMA and insurance money, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.02,
+        "high": 0.05
+      },
+      "kind": "judgment",
+      "explainer": "Disaster case managers guide clients through FEMA and insurance paperwork (Helene report p. 4); a minority of appeals add a few thousand dollars, but it is federal money netted against its payers (normalization.md 2.23) and insurers' money that was owed anyway. 2% (0-5%)."
+    },
+    {
+      "id": "unm_training",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Not modelled: training, leadership programmes and convening for the agencies, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.015,
+        "high": 0.05
+      },
+      "kind": "judgment",
+      "explainer": "424 people certified in CCUSA's disaster case management curriculum and 93 agency leaders through the nonprofit management certificate over four years (2025 annual report pp. 2, 6), plus the annual gathering and innovation grants; management training's effects on organisations' results are small and uncertain in trials, and the agencies' work is far larger than CCUSA's. 1.5% (0-5%)."
+    },
+    {
+      "id": "unm_stress",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Not modelled: relief from a disaster's stress beyond the money value of the help, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.01,
+        "high": 0.03
+      },
+      "kind": "judgment",
+      "explainer": "Survivors' distress after a disaster is high, and help with housing and paperwork eases it; counting it in full would count the money twice, so only the part beyond it: 1% (0-3%)."
+    },
+    {
+      "id": "unm_weak_programmes",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Not modelled: grants keeping weaker programmes going and CCUSA's brand and storytelling spending, as a share of modelled value",
       "format": "percent",
       "value": {
         "low": -0.05,
-        "best": 0.06,
-        "high": 0.2
+        "best": -0.02,
+        "high": 0
       },
       "kind": "judgment",
-      "explainer": "Not modelled, with signs: the affordable-housing gap loans (about $1 million of new low-interest loans in fiscal 2025, note 2: bridge money for a small share of a few projects' capital, worth perhaps 2% to 4% of the modelled value) (+); disaster case managers unlocking FEMA and insurance money survivors would otherwise not claim (+); the leadership certificate, disaster case-management training (424 people certified), convening and innovation grants that strengthen the agencies' own far larger work (+); relief from a disaster's stress beyond the money value of the help (+); SNAP enrolment beyond what the food grants' value counts (+); grants keeping weaker programmes going and CCUSA's staff time spent on its own brand and storytelling (-). +6% (-5% to +20%).",
+      "explainer": "Some of CCUSA's own programme costs go on its brand and storytelling (a $5 million storytelling gift was received in fiscal 2025, note 14), and grants can keep programmes running that would better close. -2% (-5% to 0)."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled, as a share of modelled value",
+      "format": "percent",
+      "formula": "unm_gap_loans + unm_claims + unm_training + unm_stress + unm_weak_programmes",
+      "explainer": "The signed shares above, each valued with its reason. SNAP enrolment is in the food grants' value (aid_snap_uplift) and legal help in the immigration grants' (aid_legal_uplift).",
+      "domain": "signed",
       "side_effect": "added"
     },
     {
