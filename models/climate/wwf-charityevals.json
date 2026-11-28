@@ -3,8 +3,8 @@
   "name": "WWF (World Wildlife Fund)",
   "kind": "charity",
   "cause": "climate",
-  "beneficiaries": {"world":0.704,"COL":0.0696,"MEX":0.063,"MDG":0.063,"MOZ":0.063,"BRA":0.0176,"NAM":0.0088,"PER":0.0066,"NPL":0.0022,"BTN":0.0022},
-  "beneficiaries_note": "Our build: by share of the result at the defaults. Forest, mangrove and grassland carbon, power displaced and the forest branches' pandemic risk, spread by world population (70%); the mangrove project's livelihoods (25%, equally over Mexico, Colombia, Madagascar and Mozambique, the countries WWF-US's report names, a judgment); the permanence deals' and community conservancies' local incomes (4%: Brazil 40%, Namibia 20%, Peru and Colombia 15% each, Nepal and Bhutan 5% each, a judgment by the people in the deals' reserves and the conservancies).",
+  "beneficiaries": {"world":0.64,"COL":0.0852,"MEX":0.078,"MDG":0.078,"MOZ":0.078,"BRA":0.0192,"NAM":0.0096,"PER":0.0072,"NPL":0.0024,"BTN":0.0024},
+  "beneficiaries_note": "Our build: by share of the result at the defaults. Forest, mangrove and grassland carbon, power displaced and the forest branches' pandemic risk, spread by world population (64%); the mangrove project's livelihoods (31%, equally over Mexico, Colombia, Madagascar and Mozambique, the countries WWF-US's report names, a judgment); the permanence deals' and community conservancies' local incomes (5%: Brazil 40%, Namibia 20%, Peru and Colombia 15% each, Nepal and Bhutan 5% each, a judgment by the people in the deals' reserves and the conservancies).",
   "template": "conservation",
   "estimate_basis": "past_average",
   "charity": "wwf",
@@ -871,12 +871,12 @@
       "label": "Permanence deals: yearly forest loss rate on comparable unprotected land",
       "format": "percent",
       "value": {
-        "low": 0.0005,
-        "best": 0.001,
-        "high": 0.004
+        "low": 0.0003,
+        "best": 0.0006,
+        "high": 0.003
       },
       "kind": "judgment",
-      "explainer": "The rate the deals' forests would lose a year without protection, on land like them (the protected-area effect is measured against matched unprotected land). Anchor: ARPA's own estimate, 104 million tonnes of CO₂ avoided (fundsforNGOs: \"avoided an estimated 104 million tons of CO₂ emissions\") over about 20 years on about 60 million hectares, 0.087 tonnes a hectare a year. At 0.1% a year this row gives 0.001 × {{row:forest_tco2_per_ha_lost}} tonnes a hectare × 41% = 0.27 tonnes a year for a new hectare and 0.066 for an existing one at the better-management weight, so on ARPA's own mix (6 of 60 million hectares new) 0.087, the same. ARPA's figure is its own and may be high, so the range runs low (0.05%); its top, 0.4%, is the tropics' primary-forest loss of about 3.7 million hectares a year out of roughly a billion, for frontier land. 0.1% (0.05-0.4%)."
+      "explainer": "The rate the deals' forests would lose a year without protection, on land like them (the protected-area effect is measured against matched unprotected land). Anchor: ARPA's own estimate, 104 million tonnes of CO₂ avoided (fundsforNGOs: \"avoided an estimated 104 million tons of CO₂ emissions\") over about 20 years since 2003 on about 60 million hectares, 0.087 tonnes a hectare a year. Over those years ARPA created about 25 of its 60 million hectares (Phase I alone \"the creation of an additional 46 conservation units (23.3 million hectares)\", the guide's section 3.1.1, then 6 million more under ARPA for Life) and consolidated the rest. At a rate r the rows give r × {{row:forest_tco2_per_ha_lost}} tonnes a hectare × 41% × (25 + 35 × 25%) ÷ 60 = r × 150 tonnes a hectare a year, which matches 0.087 at r ≈ 0.06%. ARPA's figure is its own and may be high, so the range runs to half of it (0.03%); its top, 0.3%, is near the tropics' primary-forest loss of about 3.7 million hectares a year out of roughly a billion, for frontier land. 0.06% (0.03-0.3%)."
     },
     {
       "id": "pfp_at_risk_ha_per_year",
@@ -1916,11 +1916,11 @@
       "format": "percent",
       "value": {
         "low": -0.3,
-        "best": 0.1,
+        "best": 0.05,
         "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "Positive: the coasts' storm protection and the carbon of the project's restored stands (not counted); negative: leakage of cutting to other coasts. Net +10% (−30% to +50%).",
+      "explainer": "Positive: the carbon the project's restored stands take up (not counted; storm protection is in the livelihoods' row); negative: leakage of cutting to other coasts. Net +5% (−30% to +50%).",
       "side_effect": "added"
     },
     {
@@ -1951,8 +1951,8 @@
       "section": "adjustments",
       "label": "Mangrove livelihoods: evidence adjustment",
       "format": "multiple",
-      "formula": "mang_evidence_adj",
-      "explainer": "As for the mangroves' carbon: WWF's own count of people and acres, a varied set of coasts."
+      "formula": "liv_evidence_adj",
+      "explainer": "As for the deals' livelihoods: the gain's evidence (Naidoo et al. 2019, from protected areas with tourism, wealth rather than consumption); WWF's own count of people is in the missing-data discount."
     },
     {
       "id": "mliv_counterfactual_adj",
@@ -2702,11 +2702,11 @@
       "format": "percent",
       "value": {
         "low": 0.01,
-        "best": 0.07,
+        "best": 0.08,
         "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "Only the clean-energy branch's tonnes displace fossil power (and its air pollution); the rest are land carbon and the schools' food. Their share of the credited tonnes is about 7% at the defaults (the clean-energy tonnes after their adjustments over all the credited tonnes; the row can't compute it from the branches, since a conversion row may not read the shared sliders those carry, normalization.md 2.5), 1-25% across the ranges (the clean-energy branch's credit is its most uncertain)."
+      "explainer": "Only the clean-energy branch's tonnes displace fossil power (and its air pollution); the rest are land carbon and the schools' food. Their share of the credited tonnes is about 8% at the defaults (the clean-energy tonnes after their adjustments over all the credited tonnes; the row can't compute it from the branches, since a conversion row may not read the shared sliders those carry, normalization.md 2.5), 1-25% across the ranges (the clean-energy branch's credit is its most uncertain)."
     },
     {
       "id": "fuel_smoke_factor",
