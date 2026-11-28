@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "world-food-programme",
   "owner": "charityevals",
-  "summary": "The World Food Programme's school meals (meals, take-home rations and cash for 19 million children, mostly in fragile settings), food or cash for households that build community assets (5.3 million people) and cash before forecast floods and droughts (2.2 million) in 2025, about a twelfth of its programme money. The meals and transfers are valued as consumption over the days they cover, at local prices for the food; school meals add the later earnings from a small learning gain (the 2025 Cochrane review of school feeding); assets add the extra harvest WFP's own randomised evaluations in four countries measured. It comes to about {{result}} years of healthy life per 1,000 dollars (plausible range {{range}}). The biggest uncertainties are how poor the families are, what the meals do for learning, and how long the assets keep paying; school meals and climate action have no controlled evaluation of WFP's own and are discounted for missing data, asset work is measured.",
+  "summary": "The World Food Programme's school meals (meals, take-home rations and cash for 19 million children, mostly in fragile settings), food or cash for households that build community assets (5.3 million beneficiaries) and cash before forecast floods and droughts (2.2 million) in 2025, about a twelfth of its programme money. The meals and climate cash are valued as consumption over the days they cover, at local prices for the food, against survey-scale consumption; school meals add the later earnings from a small learning gain (the 2025 Cochrane review of school feeding); asset work is valued at the extra harvest WFP's own randomised evaluations in four countries measured, in place of its transfers. It comes to about {{result}} years of healthy life per 1,000 dollars (plausible range {{range}}). The biggest uncertainties are how poor the families are, what the meals do for learning, and how long the assets keep paying; all three branches are counted as measured (WFP's own counts, transfers at cost, and trials of the same programmes), so none takes the missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: World Food Programme's school meals and resilience programmes (2025)",
@@ -50,7 +50,7 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 gives school meals or lean-season food and cash to **{1000 * people_reached / cost_total} children and family members**, and builds land and water works that raise later harvests.",
+    "sentence": "$1,000 gives school meals, or cash ahead of a flood or drought, or food and cash for building land and water works that raise later harvests, to **{1000 * people_reached / cost_total} children and family members** (by WFP's count, which counts a child given both meals and cash twice).",
     "questions": {
       "sch_learning_gain_sd": "How much more do children learn in a year with school meals?",
       "baseline_consumption": "How much do the families in WFP's resilience work live on in a year?",
@@ -65,7 +65,7 @@
       },
       {
         "op": "÷ {cost_total / people_reached|$}",
-        "text": "per child fed at school or person in a family given food or cash for asset work or ahead of a flood or drought"
+        "text": "per child fed at school (a child given meals and cash counted twice) or person in a family given food or cash for asset work or ahead of a flood or drought"
       },
       {
         "total": "1000 * people_reached / cost_total",
@@ -263,40 +263,6 @@
       "explainer": "Beneficiaries of asset creation and livelihoods by modality, added up (annex II-D, table 4): participants and their household members. WFP's own count; the APR gives 5.4 million in asset work and 0.8 million in training (para. 101)."
     },
     {
-      "id": "ffa_food_days",
-      "domain": "positive",
-      "section": "reach",
-      "label": "Person-days of food for assets, 2025",
-      "format": "integer",
-      "value": 29300000,
-      "kind": "observed",
-      "source": {
-        "title": "WFP, Annual performance report for 2025, annex II-D: Expenditure per beneficiary analysis",
-        "url": "https://executiveboard.wfp.org/document_download/WFP-0000173790",
-        "page": "Table 3, p. 4 (food: number of daily transfers, millions)",
-        "quote": "livelihoods 29.3 0.68 299.0 0.61 0.6 1.20 328.9 0.61",
-        "retrieved": "2026-11-27"
-      },
-      "explainer": "Annex II-D, table 3."
-    },
-    {
-      "id": "ffa_cash_days",
-      "domain": "positive",
-      "section": "reach",
-      "label": "Person-days of cash and vouchers for assets, 2025",
-      "format": "integer",
-      "value": 299600000,
-      "kind": "observed",
-      "source": {
-        "title": "WFP, Annual performance report for 2025, annex II-D: Expenditure per beneficiary analysis",
-        "url": "https://executiveboard.wfp.org/document_download/WFP-0000173790",
-        "page": "Table 3, p. 4 (CBTs and commodity vouchers: number of daily transfers, millions)",
-        "quote": "livelihoods 29.3 0.68 299.0 0.61 0.6 1.20 328.9 0.61",
-        "retrieved": "2026-11-27"
-      },
-      "explainer": "Cash-based transfers (299.0 million) and commodity vouchers (0.6 million), annex II-D table 3."
-    },
-    {
       "id": "clim_people",
       "domain": "positive",
       "section": "reach",
@@ -397,40 +363,6 @@
       "explainer": "The money or voucher value per child-day (annex II-D, table 5)."
     },
     {
-      "id": "ffa_food_value_per_day",
-      "domain": "positive",
-      "section": "effect",
-      "label": "Value of a day's food for assets, at WFP's cost (US$)",
-      "format": "usd",
-      "value": 0.31,
-      "kind": "observed",
-      "source": {
-        "title": "WFP, Annual performance report for 2025, annex II-D: Expenditure per beneficiary analysis",
-        "url": "https://executiveboard.wfp.org/document_download/WFP-0000173790",
-        "page": "Table 5, daily values of assistance, 2025, p. 6 (average daily transfer value, USD)",
-        "quote": "Asset creation and livelihoods 0.31 0.18 0.68 72 0.42 0.06 0.61 79",
-        "retrieved": "2026-11-27"
-      },
-      "explainer": "Annex II-D, table 5."
-    },
-    {
-      "id": "ffa_cash_value_per_day",
-      "domain": "positive",
-      "section": "effect",
-      "label": "Value of a day's cash or voucher for assets (US$)",
-      "format": "usd",
-      "value": 0.42,
-      "kind": "observed",
-      "source": {
-        "title": "WFP, Annual performance report for 2025, annex II-D: Expenditure per beneficiary analysis",
-        "url": "https://executiveboard.wfp.org/document_download/WFP-0000173790",
-        "page": "Table 5, daily values of assistance, 2025, p. 6 (average daily transfer value, USD)",
-        "quote": "Asset creation and livelihoods 0.31 0.18 0.68 72 0.42 0.06 0.61 79",
-        "retrieved": "2026-11-27"
-      },
-      "explainer": "Annex II-D, table 5."
-    },
-    {
       "id": "clim_food_value_per_day",
       "domain": "positive",
       "section": "effect",
@@ -489,10 +421,110 @@
     {
       "id": "ppp_factor",
       "section": "effect",
-      "label": "PPP conversion (2017 international $ per US $)",
+      "label": "PPP conversion (none: values and baselines both in US$ at market prices)",
       "format": "number",
-      "formula": "avg(@ethiopia.ppp_factor_2017, @sudan.ppp_factor_2017, @south_sudan.ppp_factor_2017, @afghanistan.ppp_factor_2017, @bangladesh.ppp_factor_2017, @haiti.ppp_factor_2017, @drc.ppp_factor_2017)",
-      "explainer": "The shared factors of seven countries where WFP's school meals and resilience spending is large (Ethiopia, Sudan, South Sudan, Afghanistan, Bangladesh, Haiti, the DRC), equally weighted for want of a published split by country."
+      "formula": "1",
+      "explainer": "1: the transfers and harvest are valued in 2025 US$ at market prices and the baselines below are on the survey scale in US$ at market prices too (docs/normalization.md 2.14), so no PPP factor (and no 2017 price base) enters."
+    },
+    {
+      "id": "cons_eth",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Ethiopia, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.eth_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.eth_real_growth_survey_to_2024 - 1)) * @survey_consumption.eth_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.eth_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Ethiopia's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_ken",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Kenya, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.ken_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.ken_real_growth_survey_to_2024 - 1)) * @survey_consumption.ken_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.ken_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Kenya's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_uga",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Uganda, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.uga_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.uga_real_growth_survey_to_2024 - 1)) * @survey_consumption.uga_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.uga_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Uganda's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_mwi",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Malawi, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.mwi_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.mwi_real_growth_survey_to_2024 - 1)) * @survey_consumption.mwi_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.mwi_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Malawi's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_zmb",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Zambia, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.zmb_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.zmb_real_growth_survey_to_2024 - 1)) * @survey_consumption.zmb_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.zmb_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Zambia's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_rwa",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Rwanda, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.rwa_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.rwa_real_growth_survey_to_2024 - 1)) * @survey_consumption.rwa_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.rwa_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Rwanda's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_bgd",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Bangladesh, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.bgd_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.bgd_real_growth_survey_to_2024 - 1)) * @survey_consumption.bgd_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.bgd_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Bangladesh's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "dev_consumption",
+      "section": "effect",
+      "label": "Survey-scale consumption per person in WFP's school meal and resilience countries (US$ a year, 2024)",
+      "format": "usd",
+      "formula": "avg(cons_eth, cons_ken, cons_uga, cons_mwi, cons_zmb, cons_rwa, cons_bgd)",
+      "explainer": "Seven household surveys in the shared data: Ethiopia, Kenya, Zambia, Rwanda and Bangladesh, where WFP runs these programmes, and Uganda and Malawi standing in for the Sahel, Sudan and South Sudan, which have no recent survey there; equally weighted for want of a published split by country."
+    },
+    {
+      "id": "sch_targeting_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Schoolchildren's households' consumption, as a share of their country's survey mean",
+      "format": "percent",
+      "value": {
+        "low": 0.45,
+        "best": 0.65,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 65% (45-90%): WFP's own school meals go to poor and food-insecure districts, in emergencies and in poor rural areas, but feed every child in a school, not only the poorest households; the poorest 40%'s mean is 0.30-0.55 of the survey mean in the World Bank's PIP data (the anchors of @survey_consumption.disaster_affected_share_of_survey_mean), the whole population's 1."
+    },
+    {
+      "id": "res_targeting_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Resilience participants' consumption, as a share of their country's survey mean",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.45,
+        "high": 0.65
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 45% (30-65%): food assistance for assets selects food-insecure rural households by community targeting, about the poorest 40%, whose mean is 0.30-0.55 of the survey mean in the World Bank's PIP data; in Mali transfers were 31% of the minimum expenditure basket (four-country brief, p. 3)."
+    },
+    {
+      "id": "cpi_2025_vs_2024",
+      "section": "effect",
+      "label": "US prices, 2025 over 2024",
+      "format": "multiple",
+      "formula": "@cpi.usa_2025 / @cpi.usa_2024",
+      "explainer": "Puts the 2024 survey-scale baselines into 2025 dollars, the year of the transfers."
     },
     {
       "id": "sch_value_per_child",
@@ -513,17 +545,11 @@
     },
     {
       "id": "sch_baseline_consumption",
-      "domain": "positive",
       "section": "effect",
-      "label": "Consumption per person per year of schoolchildren's households (PPP)",
+      "label": "Consumption per person per year of schoolchildren's households (US$, 2025)",
       "format": "usd",
-      "value": {
-        "low": 550,
-        "best": 900,
-        "high": 1500
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 900 international dollars of 2017 a year (550-1,500): school meals go to poor and food-insecure areas, in emergencies (Sudan, South Sudan, Afghanistan, Haiti) and in poor rural districts of lower-middle-income countries (Pakistan, Bangladesh, Kenya), so a little above the people given emergency food: around the extreme-poverty line ($785) and up to twice it."
+      "formula": "dev_consumption * sch_targeting_share * cpi_2025_vs_2024",
+      "explainer": "The countries' survey-scale consumption times the share below, in 2025 dollars: about {{row:sch_baseline_consumption}} a year."
     },
     {
       "id": "sch_ln_gain_per_child",
@@ -605,43 +631,12 @@
       "explainer": "ln(1 + learning gain × earnings per SD × persistence) for each working year, discounted, after the wait to adult work, shared with the household."
     },
     {
-      "id": "ffa_value_per_person",
-      "section": "effect",
-      "label": "Food and cash per person in households doing asset work (US$)",
-      "format": "usd",
-      "formula": "(ffa_food_days * ffa_food_value_per_day * food_local_price_ratio * inkind_food_vs_cash + ffa_cash_days * ffa_cash_value_per_day) / ffa_people",
-      "explainer": "About {{row:ffa_value_per_person}} a person, mostly cash."
-    },
-    {
-      "id": "ffa_years",
-      "section": "effect",
-      "label": "Years of the year covered by the transfers",
-      "format": "number",
-      "formula": "(ffa_food_days + ffa_cash_days) / (ffa_people * 365)",
-      "unit": "years",
-      "explainer": "About two months, in the lean season (WFP reports 62 days, annex II-D table 6)."
-    },
-    {
       "id": "baseline_consumption",
-      "domain": "positive",
       "section": "effect",
-      "label": "Consumption per person per year of resilience participants (PPP)",
+      "label": "Consumption per person per year of resilience participants (US$, 2025)",
       "format": "usd",
-      "value": {
-        "low": 400,
-        "best": 650,
-        "high": 1100
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 650 international dollars of 2017 a year (400-1,100): food assistance for assets and anticipatory cash target food-insecure rural households in the Sahel, the Horn and South Sudan, below the extreme-poverty line ($785) in the lean season; in Mali transfers were 31% of the minimum expenditure basket (four-country brief, p. 3). Ethiopia's household-survey mean is 4.16 dollars a day at 2021 prices (@survey_consumption.eth_survey_mean_2021ppp_day), and the poorest households live on about half of it."
-    },
-    {
-      "id": "ffa_transfer_ln_gain",
-      "section": "effect",
-      "label": "ln(consumption) gain per person from the transfers",
-      "format": "number",
-      "formula": "ffa_years * ln(1 + ffa_value_per_person * ppp_factor / (baseline_consumption * ffa_years))",
-      "explainer": "The transfers over the lean-season months they cover: years × ln(1 + value ÷ the consumption of those months)."
+      "formula": "dev_consumption * res_targeting_share * cpi_2025_vs_2024",
+      "explainer": "The countries' survey-scale consumption times the share above, in 2025 dollars: about {{row:baseline_consumption}} a year."
     },
     {
       "id": "ffa_crop_gain_kg",
@@ -685,7 +680,21 @@
       "label": "Yearly consumption gain from the assets, as a share of consumption",
       "format": "percent",
       "formula": "ffa_crop_gain_kg * ffa_crop_price * ppp_factor / (household_size * baseline_consumption)",
-      "explainer": "The harvest gain per person in PPP over consumption: about {{row:ffa_gain_ratio}}. The evaluations also found food security up about 0.1 SD (1.5-2 points of the food consumption score), lasting at least two years after the programme began, with the gains after harvest rather than during the transfers."
+      "explainer": "The harvest gain per person over consumption: about {{row:ffa_gain_ratio}}. The evaluations also found food security up about 0.1 SD (1.5-2 points of the food consumption score), lasting at least two years after the programme began, with the gains after harvest rather than during the transfers."
+    },
+    {
+      "id": "y1_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the programme year that already has the asset gain",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 50% (25-75%): the four-country evaluations found no gain while the lean-season transfers were paid, and the gain from the months after the harvest (brief p. 3, figure 2 for Niger), about half of the programme year."
     },
     {
       "id": "ffa_measured_years",
@@ -743,8 +752,8 @@
       "section": "effect",
       "label": "ln(consumption) gain per person from the assets, discounted",
       "format": "number",
-      "formula": "ln(1 + ffa_gain_ratio) * (pv_annuity_due(1, $discount_rate, ffa_measured_years) / (1 + $discount_rate) + (1 - ffa_fade_rate) / (1 + $discount_rate) ^ (ffa_measured_years + 1) * pv_annuity_due(1, $discount_rate * (1 + ffa_fade_rate) + ffa_fade_rate, ffa_tail_years))",
-      "explainer": "The measured gain for its measured years from the harvest after the transfers, then fading for the tail years, all discounted at the shared rate (the cash-income family's measured-gain recipe)."
+      "formula": "ln(1 + ffa_gain_ratio) * (y1_share + pv_annuity_due(1, $discount_rate, ffa_measured_years) / (1 + $discount_rate) + (1 - ffa_fade_rate) / (1 + $discount_rate) ^ (1 + ffa_measured_years) * pv_annuity_due(1, (1 + $discount_rate) / (1 - ffa_fade_rate) - 1, ffa_tail_years))",
+      "explainer": "The cash-income family's measured-gain recipe: part of the programme year, the measured years and a fading tail, each discounted at the shared rate. This is the whole branch: the trials measured the programme against control villages, so the transfers' own value during the lean season (which raised no measured food security) and the participants' time on the work are inside the measured difference, not counted again."
     },
     {
       "id": "measured_ln_gain_per_person",
@@ -772,33 +781,27 @@
       "explainer": "About six weeks (WFP reports 47 days, annex II-D table 6)."
     },
     {
-      "id": "clim_consumption_vs_baseline",
-      "domain": "share",
+      "id": "clim_baseline_consumption",
       "section": "effect",
-      "label": "Consumption of people hit by a forecast shock, against resilience participants' usual",
-      "format": "percent",
-      "value": {
-        "low": 0.5,
-        "best": 0.75,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 75% (50-100%): anticipatory cash goes out days before a forecast flood or drought peaks, and insurance pays out after a failed season, when households' consumption falls; cash then stops distress sales of livestock and meals skipped."
+      "label": "Consumption per person per year of people hit by a climate shock (US$, 2025)",
+      "format": "usd",
+      "formula": "dev_consumption * @survey_consumption.disaster_affected_share_of_survey_mean * cpi_2025_vs_2024",
+      "explainer": "The countries' survey-scale consumption times the site's one share for people reached after a disaster (@survey_consumption.disaster_affected_share_of_survey_mean, 0.42, 0.28-0.7), a year's consumption as the base, in 2025 dollars."
     },
     {
       "id": "clim_ln_gain",
       "section": "effect",
       "label": "ln(consumption) gain per person from climate-shock transfers",
       "format": "number",
-      "formula": "clim_years * ln(1 + clim_value_per_person * ppp_factor / (baseline_consumption * clim_consumption_vs_baseline * clim_years))",
-      "explainer": "The transfers over the weeks they cover, against the lower consumption of a shock: years × ln(1 + value ÷ the consumption of those weeks)."
+      "formula": "clim_years * ln(1 + clim_value_per_person * ppp_factor / (clim_baseline_consumption * clim_years))",
+      "explainer": "The transfers over the weeks they cover: years × ln(1 + value ÷ the consumption of those weeks)."
     },
     {
       "id": "ln_gain_per_person",
       "section": "effect",
       "label": "ln(consumption) gain per person (people-weighted average of the branches, for reading only)",
       "format": "number",
-      "formula": "(sch_people * (sch_ln_gain_per_child + sch_edu_ln_gain_per_child) + ffa_people * (ffa_transfer_ln_gain + ffa_asset_ln_gain) + clim_people * clim_ln_gain) / people_reached",
+      "formula": "(sch_people * (sch_ln_gain_per_child + sch_edu_ln_gain_per_child) + ffa_people * ffa_asset_ln_gain + clim_people * clim_ln_gain) / people_reached",
       "explainer": "People-weighted average of the branches before adjustments, for reading only."
     },
     {
@@ -806,7 +809,7 @@
       "section": "effect",
       "label": "Cash and vouchers' share of the value transferred",
       "format": "percent",
-      "formula": "(sch_cash_days * sch_cash_value_per_day + ffa_cash_days * ffa_cash_value_per_day + clim_cash_days * clim_cash_value_per_day) / (sch_people * sch_value_per_child + ffa_people * ffa_value_per_person + clim_people * clim_value_per_person)",
+      "formula": "(sch_cash_days * sch_cash_value_per_day + clim_cash_days * clim_cash_value_per_day) / (sch_people * sch_value_per_child + clim_people * clim_value_per_person)",
       "explainer": "For the local-market spillover: only money spent in local shops multiplies there."
     },
     {
@@ -869,20 +872,6 @@
       "explainer": "Judgment 80% (65-95%), Convention 2: WFP pays for the food and its delivery; schools, governments' teachers and storerooms, and parents who cook and bring firewood (often unpaid, at local wages a share of the meal's cost) add the rest."
     },
     {
-      "id": "ffa_counterfactual_adj",
-      "domain": "share",
-      "section": "adjustments",
-      "label": "Share of the resilience transfers and assets no one else would have provided",
-      "format": "percent",
-      "value": {
-        "low": 0.7,
-        "best": 0.9,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 90% (70-100%): the harvest gain is measured against control villages, which had their other options; the transfers themselves partly overlap with governments' safety nets (the brief names overlapping social protection programmes, p. 3)."
-    },
-    {
       "id": "ffa_attribution_share",
       "domain": "share",
       "section": "adjustments",
@@ -894,7 +883,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Judgment 85% (70-100%), Convention 2: WFP pays the transfers and partners' technical work; governments' extension services, FAO, IFAD and UNICEF in the integrated Sahel programme, and communities' own materials add to it. The participants' labour is their own and is no resource here (a side effect below)."
+      "explainer": "Judgment 85% (70-100%), Convention 2: in Niger and Mali the randomised package was food assistance for assets with lean-season support, school feeding, nutrition, health and market support, part of it from WFP's other lines and from FAO, IFAD and UNICEF in the integrated Sahel programme; governments' extension services and communities' own materials add to it. The participants' labour is their own and is no resource here."
     },
     {
       "id": "clim_counterfactual_adj",
@@ -922,7 +911,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "0.85 (0.6-1): the extra value of cash before a shock rests on the lower consumption judged above; evaluations of anticipatory cash (Bangladesh floods 2020) found less food insecurity and fewer distress sales, but few are randomised."
+      "explainer": "0.85 (0.6-1): the transfers are valued at face value against the shared shock-time baseline; WFP's evaluations of anticipatory cash (Nepal 2025, APR p. 48: improved food consumption, reduced negative coping, better mental wellbeing; Bangladesh 2020) find the benefits, but the extra value of timing is not measured in money, and most anticipatory evaluations are not randomised."
     },
     {
       "id": "attribution_share_shared",
@@ -999,8 +988,8 @@
       "section": "adjustments",
       "label": "Counted less where the outcome isn't measured for WFP (school meals)",
       "format": "percent",
-      "formula": "$missing_data_discount",
-      "explainer": "The shared missing-data step (docs/normalization.md 2.12): WFP counts the children, but the learning gain comes from trials of other programmes, so the branch is thin."
+      "formula": "1",
+      "explainer": "1, measured: WFP's own count of the children (annex II-D table 4) meets an effect from randomised trials of the same intervention delivered the same way, school meals for disadvantaged children against none in low- and middle-income countries (the 2025 Cochrane review's six cluster-RCTs, high certainty), and the meals' own value is their cost. Scale and conflict are the evidence step's question."
     },
     {
       "id": "ffa_missing_data_adj",
@@ -1015,8 +1004,8 @@
       "section": "adjustments",
       "label": "Counted less where the outcome isn't measured for WFP (climate shocks)",
       "format": "percent",
-      "formula": "$missing_data_discount",
-      "explainer": "The shared missing-data step: no controlled evaluation of WFP's own anticipatory cash or insurance payouts is counted, and the timing value is judged, so the branch is thin."
+      "formula": "1",
+      "explainer": "1, measured: WFP's own count of the people paid (annex II-D table 4) meets cash valued at face value; WFP's own controlled evaluations of its anticipatory cash (Nepal 2025: better food consumption, less negative coping and better mental wellbeing, APR p. 48; Bangladesh 2020) bear on the timing, and the baseline is a valuation, which never makes a branch thin."
     },
     {
       "id": "sch_total_adj",
@@ -1038,8 +1027,8 @@
       "section": "adjustments",
       "label": "All adjustments to resilience",
       "format": "multiple",
-      "formula": "ffa_counterfactual_adj * ffa_attribution_share * implementation_adj * leverage_funging_adj * wait_discount * ffa_missing_data_adj",
-      "explainer": "No evidence step: the transfers are valued at their cost and the harvest gain is the programme's own randomised result."
+      "formula": "ffa_attribution_share * leverage_funging_adj * wait_discount * ffa_missing_data_adj",
+      "explainer": "Attribution, leverage and the wait only: the harvest gain is the programme's own randomised intention-to-treat result, already net of the control villages' other options and of non-delivery, so no counterfactual or delivery step."
     },
     {
       "id": "clim_total_adj",
@@ -1062,7 +1051,7 @@
       "section": "adjustments",
       "label": "Resilience before adjustments (units of value)",
       "format": "number",
-      "formula": "ffa_people * (ffa_transfer_ln_gain + ffa_asset_ln_gain) * $uov_per_ln_consumption",
+      "formula": "ffa_people * ffa_asset_ln_gain * $uov_per_ln_consumption",
       "unit": "UoV",
       "explainer": "For the reading-only averages."
     },
@@ -1088,8 +1077,8 @@
       "section": "adjustments",
       "label": "Counterfactual (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(sch_uov_unadj * sch_counterfactual_adj + ffa_uov_unadj * ffa_counterfactual_adj + clim_uov_unadj * clim_counterfactual_adj) / (sch_uov_unadj + ffa_uov_unadj + clim_uov_unadj)",
-      "explainer": "Outcome-weighted average of the branches, for reading only."
+      "formula": "(sch_uov_unadj * sch_counterfactual_adj + ffa_uov_unadj * 1 + clim_uov_unadj * clim_counterfactual_adj) / (sch_uov_unadj + ffa_uov_unadj + clim_uov_unadj)",
+      "explainer": "Outcome-weighted average of the branches, for reading only; the assets' measured gain takes none (1)."
     },
     {
       "id": "missing_data_adj",
@@ -1108,32 +1097,54 @@
       "explainer": "Outcome-weighted average of the branches, for reading only."
     },
     {
-      "id": "ue_enrolment_share",
+      "id": "sch_enrolment_share",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Side effect: more children enrolled and girls kept in school",
+      "label": "Side effect: more children enrolled and girls kept in school, as a share of the school meals' value",
       "format": "percent",
       "value": {
         "low": 0,
-        "best": 0.05,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "explainer": "Judgment +10% (0-30%) of the school branch's value: school feeding raises enrolment by 3.4 percentage points (0.8-6.0; Cochrane 2025, two trials, high certainty) and take-home rations keep adolescent girls in school; the extra schooling earns more later, beyond the learning of children already enrolled counted above."
+    },
+    {
+      "id": "sch_growth_share",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: better growth and nutrition of schoolchildren, as a share of the school meals' value",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.06,
         "high": 0.15
       },
       "kind": "judgment",
-      "explainer": "Judgment +5% (0-15%) of the value: school feeding raises enrolment by 3.4 percentage points (0.8-6.0; Cochrane 2025, two trials, high certainty) and take-home rations keep adolescent girls in school; the extra years of schooling earn more later, beyond the learning of children already enrolled counted above."
+      "explainer": "Judgment +6% (0-15%) of the school branch's value: school feeding raises height-for-age by 0.06 and weight-for-age by 0.08 z (Cochrane 2025, moderate certainty), with less anaemia where foods are fortified."
+    },
+    {
+      "id": "sch_value_share",
+      "section": "adjustments",
+      "label": "School meals' share of the model's value before adjustments",
+      "format": "percent",
+      "formula": "sch_uov_unadj / (sch_uov_unadj + ffa_uov_unadj + clim_uov_unadj)",
+      "explainer": "Turns the school-only side effects into shares of the whole model."
+    },
+    {
+      "id": "ue_enrolment_share",
+      "section": "adjustments",
+      "label": "Side effect: enrolment, as a share of the whole model's value",
+      "format": "percent",
+      "formula": "sch_enrolment_share * sch_value_share"
     },
     {
       "id": "ue_growth_share",
-      "domain": "signed",
       "section": "adjustments",
-      "label": "Side effect: better growth and nutrition of schoolchildren",
+      "label": "Side effect: growth, as a share of the whole model's value",
       "format": "percent",
-      "value": {
-        "low": 0,
-        "best": 0.03,
-        "high": 0.08
-      },
-      "kind": "judgment",
-      "explainer": "Judgment +3% (0-8%): school feeding raises height-for-age by 0.06 and weight-for-age by 0.08 z (Cochrane 2025, moderate certainty), with less anaemia where foods are fortified."
+      "formula": "sch_growth_share * sch_value_share"
     },
     {
       "id": "ue_local_purchase_share",
@@ -1150,25 +1161,11 @@
       "explainer": "Judgment +2% (0-6%): home-grown school feeding buys from smallholders (2.1 million smallholders supported, APR para. 102) and the assets give some later wage work."
     },
     {
-      "id": "ue_labour_cost_share",
-      "domain": "signed",
-      "section": "adjustments",
-      "label": "Side effect: participants' time on asset work",
-      "format": "percent",
-      "value": {
-        "low": -0.15,
-        "best": -0.06,
-        "high": 0
-      },
-      "kind": "judgment",
-      "explainer": "Judgment -6% (-15% to 0): to receive food or cash for assets, people work on community assets, mostly in the lean season when other work is scarce; the time has some value they give up (the four-country brief finds higher wage income, partly from the programme itself). Shown as a share of the whole model's value."
-    },
-    {
       "id": "unmodelled_benefits_adj",
       "section": "adjustments",
       "label": "Benefits and harms not modelled, as a share of modelled value",
       "format": "percent",
-      "formula": "ue_enrolment_share + ue_growth_share + ue_local_purchase_share + ue_labour_cost_share",
+      "formula": "ue_enrolment_share + ue_growth_share + ue_local_purchase_share",
       "explainer": "The side effects above, summed.",
       "side_effect": "added"
     },
@@ -1177,16 +1174,16 @@
       "section": "outcome",
       "label": "The transfers' consumption value, in units of value (after adjustments)",
       "format": "number",
-      "formula": "(sch_people * sch_ln_gain_per_child * sch_total_adj + ffa_people * ffa_transfer_ln_gain * ffa_total_adj + clim_people * clim_ln_gain * clim_total_adj) * $uov_per_ln_consumption",
+      "formula": "(sch_people * sch_ln_gain_per_child * sch_total_adj + clim_people * clim_ln_gain * clim_total_adj) * $uov_per_ln_consumption",
       "unit": "UoV",
-      "explainer": "For the spillovers: only the transfers' consumption spreads through local markets."
+      "explainer": "For the spillovers: only the school meals' and climate-shock transfers' consumption spreads through local markets (the assets' measured gain already includes any spillover inside the treated villages)."
     },
     {
       "id": "uov_consumption",
       "section": "outcome",
       "label": "Consumption gains: transfers, later earnings and assets, in units of value (after adjustments)",
       "format": "number",
-      "formula": "(sch_people * (sch_ln_gain_per_child * sch_total_adj + sch_edu_ln_gain_per_child * sch_edu_total_adj) + ffa_people * (ffa_transfer_ln_gain + ffa_asset_ln_gain) * ffa_total_adj + clim_people * clim_ln_gain * clim_total_adj) * $uov_per_ln_consumption",
+      "formula": "(sch_people * (sch_ln_gain_per_child * sch_total_adj + sch_edu_ln_gain_per_child * sch_edu_total_adj) + ffa_people * ffa_asset_ln_gain * ffa_total_adj + clim_people * clim_ln_gain * clim_total_adj) * $uov_per_ln_consumption",
       "unit": "UoV",
       "explainer": "Each branch's gains on the site's one log-income scale, after its own adjustments."
     },

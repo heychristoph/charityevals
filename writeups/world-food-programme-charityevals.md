@@ -1,6 +1,6 @@
 ### Summary
 
-The World Food Programme (WFP), the UN's food agency, gives food, cash and vouchers to people in wars, famines and disasters. Our model of its largest lines in 2025, unconditional food, cash and vouchers for 83 million people in crises and the air, logistics and telecommunications services it runs for other aid agencies, gives **{{result}} years of healthy life per 1,000 dollars**. Almost all of it is the food and cash, valued as what it adds to very poor people's consumption over the months it covers, with a small part from the excess deaths from hunger it prevents.
+The World Food Programme (WFP), the UN's food agency, gives food, cash and vouchers to people in wars, famines and disasters. Our model of its largest lines in 2025, unconditional food, cash and vouchers for 83 million beneficiaries in crises (someone given both food and cash is counted twice) and the air, logistics and telecommunications services it runs for other aid agencies, gives **{{result}} years of healthy life per 1,000 dollars**. Almost all of it is the food and cash, valued as what it adds to very poor people's consumption over the months it covers, with a small part from the excess deaths from hunger it prevents.
 
 WFP's other programmes are separate models: treating and preventing malnutrition (world-food-programme-charityevals-nutrition), school meals and resilience work (world-food-programme-charityevals-development) and its support for governments' own programmes (world-food-programme-charityevals-systems). The charity's page combines them by their money.
 
@@ -20,15 +20,15 @@ Food and cash given to people who cannot meet their food needs are consumption t
 
 The money for each line is WFP's programme expenses (total expenses less its indirect costs) split by the annual performance report: food and cash transfers' share of transfer costs, divided between programme areas by person-days of assistance times their full cost per day (annex II-D), and service delivery's share.
 
-- **Food and cash.** Each person given unconditional transfers got about four months of assistance. The food is valued at WFP's cost of the commodities times a judged ratio for local market prices (WFP spends as much again moving the food to the distribution point), times the site's shared figure for what food in kind is worth against cash; cash and vouchers at face value. That is about {{row:value_delivered_per_person}} a person, counted on the site's log-income scale against a judged consumption of {{row:baseline_consumption}} international dollars a year, over the months it covers.
+- **Food and cash.** Each person given unconditional transfers got about four months of assistance. The food is valued at WFP's cost of the commodities times a judged ratio for local market prices (WFP spends as much again moving the food to the distribution point), times the site's shared figure for what food in kind is worth against cash; cash and vouchers at face value. That is about {{row:value_delivered_per_person}} a person, counted on the site's log-income scale against the consumption of the people reached, over the months it covers: the household-survey means of WFP's largest crisis countries (Ethiopia's and Bangladesh's own, Egypt's for Gaza and Lebanon, an East African stand-in for the rest) times the site's shared share for people reached by crisis relief, about {{row:baseline_consumption}} a year. Commodity vouchers, a fixed basket, are valued like food in kind.
 - **Deaths averted.** The crisis's death rate above the normal rate (the shared rates of WFP's largest crisis countries, weighted by its spending), over the months each person is fed, times the judged share that food and cash avert ({{row:share_excess_averted}}). That is fewer than one death per thousand people fed, valued by age at the site's one value of a death.
-- **Services.** Each dollar of services is valued at a dollar of the relief it carries, at the site's shared value of a dollar of humanitarian aid.
-- **Adjustments.** What others would have given anyway (little: the year's appeals were 35% funded and WFP reached a quarter of the acutely food-insecure), WFP's share of the resources (its partners are paid by WFP; governments' ports and communities' committees are not), food and cash lost to diversion, looting or double counting, the four months money waits, for the deaths only the weakness of the evidence, and the shared discount for outcomes nobody measured.
+- **Services.** Each dollar of services is valued at a dollar of the relief it carries, at the site's shared value of a dollar of humanitarian aid, which already carries that relief's own counterfactual and credit; only whether others would have run the services is asked on top.
+- **Adjustments.** What others would have given anyway (little: the year's appeals were 35% funded and WFP reached a quarter of the acutely food-insecure), WFP's share of the resources (its partners are paid by WFP; governments' ports and communities' committees are not), food and cash lost to diversion, looting or double counting, the four months money waits, for the deaths only the weakness of the evidence, and the shared discount for outcomes nobody measured on the deaths and the services. The food and cash themselves are measured: WFP counts the person-days and reports the value of each, valued at cost.
 - **Side effects.** Cash spent in local shops helps traders (the site's shared spillover on the cash share), better-fed children fall sick less, and food aid can depress local prices or feed armed groups.
 
 ### What drives the result
 
-The shared discount for unmeasured outcomes, then how poor the people fed are and what others would have given them. A few months' food is a large gain on the log scale for someone at the poverty line, so the consumption value carries the result; the deaths averted are a smaller part because most people fed would have survived the months covered. The services add little.
+How poor the people fed are (the shared share for crisis-affected people), what others would have given them, and how much of the food and cash is lost to diversion. A few months' food is a large gain on the log scale for someone at the poverty line, so the consumption value carries the result; the deaths averted are a smaller part because most people fed would have survived the months covered. The services add little.
 
 ### Biggest uncertainties
 
@@ -43,7 +43,7 @@ Protection, dignity and the reduced use of harmful coping (selling assets, takin
 
 ### How this model was checked
 
-The model passed the site's mechanical preflight (lint, invariants, units, simulation, sources) before its independent audit; the audit rounds and what they changed are recorded in audits/world-food-programme-charityevals/.
+An independent audit (audits/world-food-programme-charityevals/audit-r1.md) found the food and cash discounted for missing data although WFP counts them and they are valued at cost; they are now counted as measured, with the discount kept on the deaths averted and the services, which raised the result by about four fifths. It also moved the baseline onto the household-survey scale with the site's shared share for crisis-affected people, valued commodity vouchers like food in kind, took the second counterfactual and credit off the services (the shared value of a dollar of relief already carries them), added Lebanon's and Bangladesh's death rates and named a mortality survey behind the crisis death rate.
 
 ### Sources
 
@@ -53,4 +53,5 @@ The model passed the site's mechanical preflight (lint, invariants, units, simul
 - [WFP, Annual performance report for 2025, annex II-B: Direct expenditures by country and focus area](https://executiveboard.wfp.org/document_download/WFP-0000173777)
 - Pega F et al. (2015), Unconditional cash transfers for assistance in humanitarian disasters, Cochrane Database of Systematic Reviews, CD011247
 - Richterman A et al. (2023), The effects of cash transfers on adult and child mortality in low- and middle-income countries, Nature 618: 575-582
-- World Bank, World Development Indicators (PPP factors and death rates for WFP's largest crisis countries)
+- World Bank, Poverty and Inequality Platform and World Development Indicators (survey consumption and death rates for WFP's largest crisis countries)
+- [MSF, Sudan: alarming death rates and malnutrition crisis in North Darfur (2024)](https://www.msf.org.za/news-and-resources/press-release/sudan-alarming-death-rates-and-malnutrition-crisis-north-darfur)

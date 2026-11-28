@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "world-food-programme",
   "owner": "charityevals",
-  "summary": "The World Food Programme's nutrition programmes in 2025: specialised foods to treat moderate acute malnutrition for 13 million children and pregnant and breastfeeding women, and to prevent it for 11 million more, mostly in crisis countries such as South Sudan, Sudan, Chad, Somalia, the DRC, Afghanistan and Yemen, about a tenth of its programme money. The model counts the deaths of moderately wasted children that treatment averts (from cohort studies of wasting's mortality and an expert panel's view of treatment), the child deaths prevention averts (one trial in Niger) and the stillbirths that supplementing pregnant women averts (a Cochrane review): about {{result}} years of healthy life per 1,000 dollars (plausible range {{range}}). The biggest uncertainties are how much of a wasted child's risk treatment removes and whether prevention cuts deaths at all; WFP measures recovery but not deaths averted against a comparison, so both branches are discounted for missing data.",
+  "summary": "The World Food Programme's nutrition programmes in 2025: specialised foods to treat moderate acute malnutrition for 13 million children and pregnant and breastfeeding women, and to prevent it for 11 million more, mostly in crisis countries such as South Sudan, Sudan, Chad, Somalia, the DRC, Afghanistan and Yemen, about a tenth of its programme money. The model counts the deaths of moderately wasted children that treatment averts (from cohort studies of wasting's mortality and an expert panel's view of treatment), the child deaths prevention averts (a meta-analysis of supplement trials) and the stillbirths and newborn deaths that supplementing pregnant women averts (a Cochrane review): about {{result}} years of healthy life per 1,000 dollars (plausible range {{range}}). The biggest uncertainties are how much of a wasted child's risk treatment removes and how long prevention's effect lasts; WFP measures recovery but not deaths averted against a comparison, so both branches are discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: World Food Programme's treatment and prevention of malnutrition (2025)",
@@ -59,7 +59,7 @@
     "questions": {
       "trt_share_averted": "How much of a malnourished child's extra risk of dying does treatment remove?",
       "mortality_reduction": "By how much does extra food in the lean season cut young children's deaths?",
-      "crisis_child_mortality_multiple": "How many more young children die where WFP works than in Africa on average?",
+      "crisis_area_excess": "How many more young children die where WFP treats them than in their countries on average?",
       "trt_mam_mortality_hr": "How many times more likely is a moderately wasted child to die?",
       "trt_episode_years": "How long does a malnourished child stay at risk without treatment?"
     },
@@ -344,7 +344,7 @@
         "quote": "Malnutrition prevention programmes 85 165 30 90",
         "retrieved": "2026-11-27"
       },
-      "explainer": "WFP's average duration of malnutrition prevention (annex II-D, table 6)."
+      "explainer": "WFP's average duration of malnutrition prevention (annex II-D, table 6). Context, shown for reference: prevention's effect on deaths is counted over prev_effect_years, whose low end it is."
     },
     {
       "id": "years_of_coverage",
@@ -371,37 +371,44 @@
         "quote": "Sub-Saharan Africa under-five mortality rate 70 deaths per 1,000 live births; neonatal 27",
         "retrieved": "2026-11-27"
       },
-      "explainer": "From the end of the first month to the fifth birthday: 59 months, 4.917 years, the span UN IGME's under-five less neonatal mortality covers (the shared fact's own definition)."
+      "explainer": "From the end of the first month to the fifth birthday: 59 months, 4.917 years, the span the under-five less neonatal mortality figures cover (UN IGME's definitions of the two rates)."
     },
     {
-      "id": "u5_mortality_ssa",
+      "id": "u5_mortality_countries",
       "section": "effect",
-      "label": "Deaths of children aged 1-59 months per child-year, sub-Saharan Africa",
+      "label": "Deaths of children aged 1-59 months per child-year in WFP's main nutrition countries",
       "format": "small",
-      "formula": "@sub_saharan_africa.deaths_1_59m_per_birth_2023 / u5_years_at_risk",
+      "formula": "avg(@south_sudan.deaths_1_59m_per_birth_2023, @sudan.deaths_1_59m_per_birth_2023, @afghanistan.deaths_1_59m_per_birth_2023, @drc.deaths_1_59m_per_birth_2023, @ethiopia.deaths_1_59m_per_birth_2023, @somalia.deaths_1_59m_per_birth_2023, @yemen.deaths_1_59m_per_birth_2023, @chad.deaths_1_59m_per_birth_2023, @nigeria.deaths_1_59m_per_birth_2023, @pakistan.deaths_1_59m_per_birth_2023, @haiti.deaths_1_59m_per_birth_2023, @niger.deaths_1_59m_per_birth_2023, @mali.deaths_1_59m_per_birth_2023) / u5_years_at_risk",
       "unit": "deaths / child-year",
-      "explainer": "The shared figure for deaths from one month to five years per live birth (@sub_saharan_africa.deaths_1_59m_per_birth_2023, UN IGME 2023), spread over the years at risk."
+      "explainer": "The shared UN IGME 2023 figures (under-five less neonatal mortality per live birth, facts/<country>.json) of the 13 countries where WFP's nutrition spending is largest, equally weighted for want of a published split, spread over the years at risk. They average about the sub-Saharan figure: Somalia, Chad, Nigeria, Niger and the DRC are among the world's highest, Afghanistan, Pakistan, Yemen and Haiti far lower."
     },
     {
-      "id": "crisis_child_mortality_multiple",
+      "id": "crisis_area_excess",
       "domain": "positive",
       "section": "effect",
-      "label": "Child mortality where WFP treats and prevents malnutrition, against the regional average",
+      "label": "Child mortality in the areas WFP's nutrition work covers, against the countries' national rates",
       "format": "multiple",
       "value": {
-        "low": 1.1,
-        "best": 1.5,
-        "high": 2.2
+        "low": 1,
+        "best": 1.3,
+        "high": 2
       },
       "kind": "judgment",
-      "explainer": "Judgment 1.5 (1.1-2.2): WFP's nutrition work is in 24 nutrition-crisis countries for 23 of its 25 million people (APR para. 89): South Sudan, Sudan, Chad, Somalia, the DRC, Afghanistan, Yemen, the Sahel. Under-five mortality there runs above sub-Saharan Africa's average (South Sudan, Chad, Somalia and Nigeria are among the highest in the world), and crisis surveys find under-five death rates of 1-2 per 10,000 a day (0.037-0.073 a year), several times the regional average, in the worst places."
+      "source": {
+        "title": "MSF, 'Sudan: alarming death rates and malnutrition crisis in North Darfur' (press release, February 2024)",
+        "url": "https://www.msf.org.za/news-and-resources/press-release/sudan-alarming-death-rates-and-malnutrition-crisis-north-darfur",
+        "page": "Preventing death rates in Sudan",
+        "quote": "We estimate that at least one child is dying every two hours in the camp. Our current estimate is that there are around 13 child deaths each day.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Judgment 1.3 (1-2): 23 of WFP's 25 million nutrition beneficiaries are in nutrition-crisis countries (APR para. 89), and within them in the districts with the most acute malnutrition, conflict and displacement, where child deaths run above the national averages. The worst places are far above: in Zamzam camp, North Darfur, MSF estimated 13 child deaths a day in early 2024 and a crude death rate of 2.5 per 10,000 a day, several times Sudan's national rate. But most treatment sites are in districts nearer the national average, so a modest excess on average, up to double."
     },
     {
       "id": "baseline_mortality_rate",
       "section": "effect",
       "label": "Deaths per child-year among children 6-59 months in WFP's nutrition settings, without the programme",
       "format": "small",
-      "formula": "u5_mortality_ssa * crisis_child_mortality_multiple",
+      "formula": "u5_mortality_countries * crisis_area_excess",
       "unit": "deaths / child-year"
     },
     {
@@ -419,11 +426,12 @@
       "source": {
         "title": "Olofin et al., 'Associations of suboptimal growth with all-cause and cause-specific mortality in children under five years: a pooled analysis of ten prospective studies', PLoS One 8(5): e64636 (2013)",
         "url": "https://europepmc.org/article/PMC/PMC3667136",
-        "page": "Table 3, weight-for-length/height z score, -3 to <-2 (pooled HR, 95% CI; minimally then maximally adjusted)",
+        "page": "Table 4, weight-for-length/height z score, -3 to <-2, maximally adjusted (six cohorts; pooled HR, 95% CI)",
         "quote": "− 3 to< − 2 3.70 (2.43, 5.61) 0% 0.78 3.47 (2.24, 5.36)",
         "retrieved": "2026-11-27"
       },
-      "explainer": "The pooled hazard ratio for weight-for-height z-scores between -3 and -2 against -1 or above, maximally adjusted, WHO 2006 standards, in ten prospective cohorts in Africa, Asia and South America (Olofin et al. 2013, table 3); its 95% CI as the range. The reference group dies a little less than the average child, so applying it to average mortality slightly overstates the excess."
+      "explainer": "The pooled hazard ratio for weight-for-height z-scores between -3 and -2 against -1 or above, maximally adjusted, WHO 2006 standards, in the six cohorts with the covariates (Nepal, Indonesia, the Philippines, Bangladesh, Sudan, Guinea-Bissau; Olofin et al. 2013, table 4); its 95% CI as the range. The ten-cohort minimally adjusted figure is 3.38 (2.86-3.98). The reference group dies a little less than the average child, so applying it to average mortality slightly overstates the excess.",
+      "interval": 0.95
     },
     {
       "id": "trt_episode_years",
@@ -432,25 +440,33 @@
       "label": "Years a moderately wasted child carries the extra risk without treatment",
       "format": "number",
       "value": {
-        "low": 0.25,
+        "low": 0.3,
         "best": 0.4,
-        "high": 0.75
+        "high": 0.65
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.4 years (0.25-0.75): untreated moderate wasting lasts months; many children recover on their own within a season and some progress to severe wasting, when the risk is highest (hazard ratio 11.6). WFP's treatment lasts 75 days on average."
+      "unit": "years",
+      "source": {
+        "title": "Garenne et al., 'Incidence and duration of severe wasting in two African populations', Public Health Nutrition 12(11): 1974-1982 (2009)",
+        "url": "https://europepmc.org/article/MED/19254427",
+        "page": "Abstract, results",
+        "quote": "the estimated mean durations of episodes of severe wasting, calculated by multi-state life table, were similar in the two studies (7.5 months)",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Judgment 0.4 years (0.3-0.65), anchored on the natural history of wasting: in two African cohorts (Niakhar, Senegal, and Bwamanda, DRC), episodes of severe wasting lasted 7.5 months on average (0.63 years, the high end); moderate episodes resolve sooner, as many children recover within a season, so about five months. WFP's treatment lasts 75 days on average."
     },
     {
-      "id": "trt_share_averted",
+      "id": "trt_recovery_share",
       "domain": "share",
       "section": "effect",
-      "label": "Share of a moderately wasted child's extra risk of death that treatment removes",
+      "label": "Share of treated children who recover",
       "format": "percent",
       "value": {
-        "low": 0.05,
-        "best": 0.2,
-        "high": 0.4
+        "low": 0.5,
+        "best": 0.84,
+        "high": 1
       },
-      "kind": "judgment",
+      "kind": "estimate",
       "source": {
         "title": "Lenters et al., 'Treatment of severe and moderate acute malnutrition in low- and middle-income settings: a systematic review, meta-analysis and Delphi process', BMC Public Health 13 (Suppl 3): S23 (2013)",
         "url": "https://europepmc.org/article/PMC/PMC3847503",
@@ -458,7 +474,15 @@
         "quote": "The mortality rate for MAM based on optimal treatment proposed by the experts (see additional file 4 ) was estimated at 2% (range: 0-4%) and recovery rate was 84% (50-100%).",
         "retrieved": "2026-11-27"
       },
-      "explainer": "Judgment 20% (5-40%). No trial compares treatment of moderate wasting with none. Lenters et al.'s review found specialised foods raise recovery against older blended foods by modest margins, and its Delphi panel put mortality under optimal treatment at 2% (0-4%) with 84% recovering; many untreated children also recover, so treatment removes part of the excess, mainly by stopping progression to severe wasting."
+      "explainer": "The recovery rate under optimal treatment of moderate acute malnutrition estimated by Lenters et al.'s Delphi panel: 84% (50-100%, the panel's range). WFP tracks recovery in its programmes and met its standard in about half the reporting countries (annex III-C)."
+    },
+    {
+      "id": "trt_share_averted",
+      "section": "effect",
+      "label": "Share of a moderately wasted child's extra risk of death that treatment removes",
+      "format": "percent",
+      "formula": "trt_recovery_share * max(0, 1 - trt_days / (365 * trt_episode_years))",
+      "explainer": "How much sooner treated children leave the risk: those who recover do so in WFP's 75 days instead of the untreated episode's length, so they are spared the rest of it; children who don't respond keep the risk. About {{row:trt_share_averted}}. The cohort hazard ratio's confounding is in the evidence step, and the lack of a trial of treatment against none in the missing-data step."
     },
     {
       "id": "trt_deaths_per_child",
@@ -472,22 +496,23 @@
       "id": "mortality_reduction",
       "domain": "share",
       "section": "effect",
-      "label": "Prevention: fall in child deaths with preventive supplementary food (trial)",
+      "label": "Prevention: fall in child deaths with preventive supplementary food (meta-analysis)",
       "format": "percent",
       "value": {
-        "low": 0,
-        "best": 0.49,
-        "high": 0.75
+        "low": 0.11,
+        "best": 0.27,
+        "high": 0.41
       },
       "kind": "estimate",
       "source": {
-        "title": "Isanaka et al., 'Effect of preventive supplementation with ready-to-use therapeutic food on the nutritional status, mortality, and morbidity of children aged 6 to 60 months in Niger: a cluster randomized trial', JAMA 301(3): 277-285 (2009)",
-        "url": "https://europepmc.org/article/MED/19155454",
+        "title": "Stewart et al., 'Lipid-based nutrient supplements and all-cause mortality in children 6-24 months of age: a meta-analysis of randomized controlled trials', American Journal of Clinical Nutrition 111(1): 207-218 (2020)",
+        "url": "https://europepmc.org/article/MED/31697329",
         "page": "Abstract, results",
-        "quote": "There was no reduction in mortality, with a mortality rate of 0.007 deaths per child-year (7 deaths/986 child-years) in the intervention villages and 0.016 deaths per child-year (18 deaths/1099 child-years) in the nonintervention villages (adjusted hazard ratio, 0.51; 95% CI, 0.25 to 1.05).",
+        "quote": "The risk of mortality was lower in the LNS arms than in the non-LNS comparison arms (RR: 0.73; 95% CI: 0.59, 0.89; 13 trials).",
         "retrieved": "2026-11-27"
       },
-      "explainer": "Isanaka et al.'s cluster-randomised trial in Maradi, Niger: three months of a daily ready-to-use food (500 kcal) for children of 6-60 months in the lean season, with eight months' follow-up, found 0.007 deaths per child-year against 0.016 (adjusted hazard ratio 0.51, 95% CI 0.25-1.05): a 49% fall, not significant. Range from the CI (a rise of 5% at the low end is set to no effect). The trial's 36% fall in wasting (17-50%) was significant. One small trial; its weight in the result is set in prevention's evidence step."
+      "explainer": "Stewart et al.'s meta-analysis of randomised trials of lipid-based nutrient supplements to prevent undernutrition in children of 6-24 months (13 trials with mortality, supplementation for six months or more): risk of death 0.73 (0.59-0.89), a 27% fall; 0.82 (0.61-1.10) where the comparison arms got everything but the supplement. Those are the products and ages of WFP's blanket prevention. Cross-check: Isanaka et al.'s Niger cluster trial of three months' ready-to-use food in the lean season found a 49% fall (hazard ratio 0.51, 0.25-1.05). The 95% CI as the range.",
+      "interval": 0.95
     },
     {
       "id": "prev_effect_years",
@@ -496,20 +521,13 @@
       "label": "Years over which prevention's effect on deaths is counted",
       "format": "number",
       "value": {
-        "low": 0.5,
-        "best": 0.67,
-        "high": 1
+        "low": 0.25,
+        "best": 0.4,
+        "high": 0.67
       },
-      "kind": "estimate",
+      "kind": "judgment",
       "unit": "years",
-      "source": {
-        "title": "Isanaka et al., 'Effect of preventive supplementation with ready-to-use therapeutic food on the nutritional status, mortality, and morbidity of children aged 6 to 60 months in Niger: a cluster randomized trial', JAMA 301(3): 277-285 (2009)",
-        "url": "https://europepmc.org/article/MED/19155454",
-        "page": "Abstract, design",
-        "quote": "Active surveillance for conditions requiring medical or nutritional treatment was conducted monthly in all 12 study villages from August 2006 to March 2007.",
-        "retrieved": "2026-11-27"
-      },
-      "explainer": "The trial's eight months of follow-up after three months of supplementation (Isanaka et al. 2009); WFP's prevention lasts 90 days on average, about the trial's dose. No effect is counted after the follow-up; the range is our judgment (from the three months of feeding plus a few months, to a year if the effect outlasts the trial)."
+      "explainer": "Judgment 0.4 years (0.25-0.67): the meta-analysis measured the fall in deaths while children were supplemented; WFP feeds them 90 days on average (0.25 years, the low end), and part of the effect carries on as fewer children become wasted (Isanaka et al.'s trial followed children eight months after three months of feeding, 0.67, the high end)."
     },
     {
       "id": "prev_deaths_per_child",
@@ -607,21 +625,60 @@
         "quote": "Risk of stillbirth was significantly reduced for women given balanced energy and protein supplementation (RR 0.60, 95% CI 0.39 to 0.94, five trials, 3408 women, moderate-quality evidence)",
         "retrieved": "2026-11-27"
       },
-      "explainer": "The Cochrane review of antenatal supplements (Ota et al. 2015): balanced energy and protein supplementation cut stillbirths by 40% (risk ratio 0.60, 0.39-0.94; five trials, 3,408 women, moderate-quality evidence) and small-for-gestational-age births by 21%. The CI as the range. WFP's fortified blended foods and lipid supplements for malnourished pregnant women are such supplements."
+      "explainer": "The Cochrane review of antenatal supplements (Ota et al. 2015): balanced energy and protein supplementation cut stillbirths by 40% (risk ratio 0.60, 0.39-0.94; five trials, 3,408 women, moderate-quality evidence) and small-for-gestational-age births by 21%. The CI as the range. WFP's fortified blended foods and lipid supplements for malnourished pregnant women are such supplements.",
+      "interval": 0.95
     },
     {
       "id": "pbw_pregnancy_covered",
       "domain": "share",
       "section": "effect",
-      "label": "Share of a pregnancy's stillbirth risk the supplementation period covers",
+      "label": "Share of the trials' supplementation that WFP's feeding period covers",
       "format": "percent",
       "value": {
-        "low": 0.15,
-        "best": 0.3,
-        "high": 0.5
+        "low": 0.35,
+        "best": 0.55,
+        "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Judgment 30% (15-50%): WFP feeds women for 75-90 days on average, a third of a pregnancy; the trials supplemented from mid-pregnancy to birth, and stillbirths cluster late in pregnancy, so a third of the trials' effect, less where women enrol after the birth."
+      "explainer": "Judgment 55% (35-80%): the trials supplemented from about mid-pregnancy to birth, some 20 weeks; WFP feeds women for 75-90 days, 0.55-0.65 of that, and not always in the late weeks when stillbirths cluster. (Breastfeeding women are already left out by the pregnant share.)"
+    },
+    {
+      "id": "bep_neonatal_reduction",
+      "domain": "share",
+      "section": "effect",
+      "label": "Fall in neonatal deaths with balanced energy and protein supplementation in pregnancy",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.32,
+        "high": 0.57
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Ota et al., 'Antenatal dietary education and supplementation to increase energy and protein intake', Cochrane Database of Systematic Reviews 2015, CD000032.pub3",
+        "url": "https://europepmc.org/article/MED/26031211",
+        "page": "Abstract, main results, balanced energy and protein supplementation",
+        "quote": "No significant effect was detected for preterm birth (RR 0.96, 95% CI 0.80 to 1.16, five trials, 3384 women, moderate-quality evidence) or neonatal death (RR 0.68, 95% CI 0.43 to 1.07, five trials, 3381 women, low-quality evidence).",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The same Cochrane review: neonatal deaths fell by 32% (risk ratio 0.68, 0.43-1.07; five trials, 3,381 women, low-quality evidence); a rise of 7% at the CI's top is set to no effect. The 95% CI as the range; its low quality is in the women's evidence step.",
+      "interval": 0.95
+    },
+    {
+      "id": "neonatal_mortality",
+      "section": "effect",
+      "label": "Neonatal deaths per live birth, sub-Saharan Africa",
+      "format": "small",
+      "formula": "@sub_saharan_africa.neonatal_mortality_2023",
+      "explainer": "The shared figure (UN IGME, 2023)."
+    },
+    {
+      "id": "neonatal_deaths_averted_per_person",
+      "section": "effect",
+      "label": "Neonatal deaths averted per person reached (before adjustments)",
+      "format": "small",
+      "formula": "pbw_people * pbw_pregnant_share * neonatal_mortality * bep_neonatal_reduction * pbw_pregnancy_covered / people_reached",
+      "explainer": "Pregnant women reached × the newborn's risk of dying in its first month × the fall with supplementation × the share of the trials' supplementation covered, spread over everyone reached."
     },
     {
       "id": "stillbirths_averted_per_person",
@@ -686,29 +743,29 @@
       "id": "trt_evidence_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Evidence adjustment for treatment",
+      "label": "Evidence adjustment for treatment (internal and external validity)",
       "format": "multiple",
       "value": {
-        "low": 0.3,
-        "best": 0.6,
+        "low": 0.4,
+        "best": 0.7,
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "0.6 (0.3-0.9): there are no trials of treating moderate wasting against none (withholding it is unethical); the effect rests on cohort hazard ratios, which mix wasting with the illnesses that cause it, and on an expert panel that did not reach consensus (Lenters et al. 2013). Some children admitted by arm circumference are small rather than at risk."
+      "explainer": "0.7 (0.4-0.9): the cohort hazard ratio mixes wasting with the illnesses that cause it (Olofin et al.'s maximal adjustment moved it little, but residual confounding remains), the expert panel's recovery rate did not reach consensus (Lenters et al. 2013), and some children admitted by arm circumference are small rather than at risk. That no trial compares treatment with none is the missing-data step's question, not this one's."
     },
     {
       "id": "prev_evidence_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Evidence adjustment for prevention",
+      "label": "Evidence adjustment for prevention (internal and external validity)",
       "format": "multiple",
       "value": {
-        "low": 0.2,
-        "best": 0.4,
-        "high": 0.7
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "0.4 (0.2-0.7): one small cluster trial (12 villages) with a mortality effect that was not significant, in a lean season in Niger with high wasting; the trial food was a therapeutic paste richer than most of WFP's prevention foods. Prevention is spread wider than treatment, over children at lower risk."
+      "explainer": "0.7 (0.4-0.9): the meta-analysis's effect shrinks to 0.82 (not significant) against comparison arms that got everything but the supplement; WFP feeds for 90 days, not six months or more, with a mix of lipid supplements and fortified blended foods; and about 15% of prevention's money is cash-based transfers (117.9 million of 1,012.4 million person-days, annex II-D table 3), to which a food trial's effect applies less well."
     },
     {
       "id": "pbw_evidence_adj",
@@ -736,7 +793,7 @@
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Judgment 75% (55-90%): WFP is the main supplier of moderate-malnutrition treatment worldwide (UNICEF supplies severe-malnutrition treatment), and its services reached only 53% of the women and children in need in crisis countries (APR para. 89); funding cuts closed treatment sites in 2025. Some children would have been treated by NGOs' own programmes or recovered with other help."
+      "explainer": "Judgment 75% (55-90%): WFP is the main supplier of moderate-malnutrition treatment worldwide (UNICEF supplies severe-malnutrition treatment), and its services reached only 53% of the women and children in need in crisis countries (APR para. 89); funding cuts closed treatment sites in 2025. Some children would have been treated by NGOs' own programmes or the government's."
     },
     {
       "id": "attribution_share_shared",
@@ -811,9 +868,9 @@
       "section": "adjustments",
       "label": "Midpoint of the benefit",
       "format": "number",
-      "formula": "years_of_coverage * 0.5",
+      "formula": "(trt_cost_total * trt_days / 365 + prev_cost_total * prev_effect_years) / cost_total * 0.5",
       "unit": "years",
-      "explainer": "The benefits come over the months of feeding, so they are discounted from its middle."
+      "explainer": "The benefits come over each branch's months of effect (treatment's feeding, prevention's effect period), weighted by cost, so they are discounted from their middle."
     },
     {
       "id": "wait_discount",
@@ -856,7 +913,7 @@
     {
       "id": "pbw_total_adj",
       "section": "adjustments",
-      "label": "All adjustments to the stillbirths averted",
+      "label": "All adjustments to the stillbirths and newborn deaths averted",
       "format": "multiple",
       "formula": "pbw_evidence_adj * counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * (trt_people * (1 - trt_child_share) * trt_missing_data_adj + prev_people * (1 - prev_child_share) * prev_missing_data_adj) / pbw_people",
       "explainer": "The women's branch takes each programme's missing-data step for its own women."
@@ -889,11 +946,20 @@
       "explainer": "For the reading-only averages."
     },
     {
+      "id": "neonatal_value_per_death",
+      "section": "outcome",
+      "label": "Value of a neonatal death averted (units of value)",
+      "format": "number",
+      "formula": "@moral_weights.givewell_neonatal * $life_value_multiplier",
+      "unit": "units of value",
+      "explainer": "GiveWell's moral weight for a death in the first month, times your multiplier on the value of a life."
+    },
+    {
       "id": "pbw_uov_unadjusted",
       "section": "outcome",
-      "label": "Stillbirths averted in units of value, before adjustments",
+      "label": "Stillbirths and newborn deaths averted in units of value, before adjustments",
       "format": "number",
-      "formula": "people_reached * stillbirths_averted_per_person * @givewell_shared.uov_per_stillbirth * $life_value_multiplier",
+      "formula": "people_reached * (stillbirths_averted_per_person * @givewell_shared.uov_per_stillbirth * $life_value_multiplier + neonatal_deaths_averted_per_person * neonatal_value_per_death)",
       "unit": "UoV",
       "explainer": "For the reading-only averages."
     },
@@ -956,11 +1022,11 @@
       "format": "percent",
       "value": {
         "low": -0.03,
-        "best": 0.08,
-        "high": 0.2
+        "best": 0.05,
+        "high": 0.15
       },
       "kind": "judgment",
-      "explainer": "Judgment +8% (-3% to +20%): better growth and fewer low-birthweight babies (supplements cut small-for-gestational-age births by 21%, Ota et al. 2015), with their later schooling and earnings, and women's own health; less the harm where specialised foods displace breastfeeding or local foods, and the cost to families of travelling to sites.",
+      "explainer": "Judgment +5% (-3% to +15%): better growth of the children who survive and fewer small babies (supplements cut small-for-gestational-age births by 21%, Ota et al. 2015) with their later schooling and earnings, and women's own health (newborn deaths are counted above); less the harm where specialised foods displace breastfeeding or local foods, and the cost to families of travelling to sites.",
       "side_effect": "added"
     },
     {
@@ -996,6 +1062,15 @@
       "explainer": "A stillbirth averted at the site's one value (@givewell_shared.uov_per_stillbirth, GiveWell's), times your multiplier on the value of a life."
     },
     {
+      "id": "uov_neonatal",
+      "section": "outcome",
+      "label": "Newborn deaths averted, in units of value",
+      "format": "number",
+      "formula": "people_reached * neonatal_deaths_averted_per_person * pbw_total_adj * neonatal_value_per_death",
+      "unit": "UoV",
+      "explainer": "The women's branch's newborn deaths averted, at the site's one value of a neonatal death."
+    },
+    {
       "id": "uov_income",
       "section": "outcome",
       "label": "Later income, in units of value",
@@ -1009,7 +1084,7 @@
       "section": "outcome",
       "label": "Illness averted, in units of value",
       "format": "number",
-      "formula": "(uov_deaths + uov_income) * morbidity_value_ratio",
+      "formula": "(uov_deaths + uov_neonatal + uov_income) * morbidity_value_ratio",
       "unit": "UoV",
       "explainer": "A share of the deaths' and income's value."
     },
@@ -1035,7 +1110,7 @@
       "section": "outcome",
       "label": "Units of value",
       "format": "number",
-      "formula": "(uov_deaths + uov_stillbirths + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_morbidity",
+      "formula": "(uov_deaths + uov_stillbirths + uov_neonatal + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_morbidity",
       "unit": "UoV",
       "explainer": "Illness and the other supplementary shares add to the modelled value side by side, as in GiveWell's sheets."
     },

@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "world-food-programme",
   "owner": "charityevals",
-  "summary": "The World Food Programme, the UN's food agency, spent USD 8.7 billion in 2025; this model covers its two largest lines: unconditional food, cash and vouchers for 83 million people in crises (above all Sudan, Gaza, South Sudan, the DRC, Afghanistan, Yemen, Syria and Lebanon), about three fifths of its programme money, and the air, logistics and telecommunications services it runs for other aid agencies, about a tenth. The transfers are valued as consumption over the months they cover, at local prices for the food, plus a share of the crisis's excess deaths from hunger they avert; the services at the site's value of a dollar of relief. It comes to about {{result}} years of healthy life per 1,000 dollars (plausible range {{range}}), almost all from the transfers. The biggest uncertainties are how poor the people fed are, how much of the excess mortality food and cash avert, and what others would have given them; no controlled study measures what WFP's general food assistance does, so both branches are discounted for missing data.",
+  "summary": "The World Food Programme, the UN's food agency, spent USD 8.7 billion in 2025; this model covers its two largest lines: unconditional food, cash and vouchers for 83 million beneficiaries in crises (some counted under both food and cash) (above all Sudan, Gaza, South Sudan, the DRC, Afghanistan, Yemen, Syria and Lebanon), about three fifths of its programme money, and the air, logistics and telecommunications services it runs for other aid agencies, about a tenth. The transfers are valued as consumption over the months they cover, at local prices for the food, against survey-scale consumption of the poorest, plus a share of the crisis's excess deaths from hunger they avert; the services at the site's value of a dollar of relief. It comes to about {{result}} years of healthy life per 1,000 dollars (plausible range {{range}}), almost all from the transfers. The biggest uncertainties are how poor the people fed are, how much of the excess mortality food and cash avert, and what others would have given them; the food and cash are counted and valued at cost, but no controlled study measures the deaths they avert or what the services add, so those parts are discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: World Food Programme's emergency food and cash, and common services (2025)",
@@ -40,7 +40,7 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 gives **{1000 * people_reached / cost_total} people** in war, famine or disaster food, cash or vouchers for about four months, so fewer go hungry or die.",
+    "sentence": "$1,000 gives food, cash or vouchers for about four months to **{1000 * people_reached / cost_total} people** in war, famine or disaster (by WFP's count, which counts someone given both food and cash twice), so fewer go hungry or die.",
     "questions": {
       "baseline_consumption": "How much does a person WFP feeds in a crisis live on in a year without it?",
       "urt_counterfactual_adj": "How many of the people WFP fed would no one else have fed?",
@@ -59,7 +59,7 @@
       },
       {
         "total": "1000 * people_reached / cost_total",
-        "text": "people helped through a crisis"
+        "text": "people helped through a crisis (someone given both food and cash counted twice)"
       },
       {
         "op": "× {result / (1000 * people_reached / cost_total)}",
@@ -208,7 +208,7 @@
       "id": "people_reached",
       "domain": "positive",
       "section": "reach",
-      "label": "People given unconditional food, cash or vouchers in 2025",
+      "label": "Beneficiaries of unconditional food, cash or vouchers in 2025 (some counted under both food and cash)",
       "format": "integer",
       "value": 83210023,
       "kind": "observed",
@@ -278,7 +278,7 @@
       "label": "Cost per person reached by unconditional transfers",
       "format": "usd",
       "formula": "urt_cost_total / people_reached",
-      "explainer": "Context: about {{row:cost_per_person}} a person for the year, overhead included; WFP's own figure for this area is USD 62 (annex II-D, table 4), before the overhead multiplier and before capacity strengthening's and services' shares are taken out."
+      "explainer": "Context: about {{row:cost_per_person}} a beneficiary for the year, overhead included. WFP's own figure, all costs included, is USD 62 (annex II-D table 4); ours spreads the accounts' expenses rather than the budget-basis expenditure."
     },
     {
       "id": "cr_sdn",
@@ -446,16 +446,23 @@
       },
       "kind": "judgment",
       "unit": "deaths / person-year",
-      "explainer": "Judgment 0.016 a person-year (0.011-0.03). WFP prioritised people in phases 4 and 5 of the Integrated Food Security Phase Classification in 2025 (APR para. 88), whose reference crude death rates are 1-2 and over 2 per 10,000 a day (0.037-0.073 a year and more); most of the 83 million people given unconditional transfers live in phase 3 and 4 areas, and mortality surveys in African and Middle Eastern crises commonly find 0.3-1 per 10,000 a day (0.011-0.037 a year). Famine was confirmed in parts of Gaza and Sudan, but over a quarter of the spending (Lebanon, Bangladesh's Rohingya camps, Syria, Ukraine) is in settings close to normal mortality, so the average sits towards the low end of that band."
+      "source": {
+        "title": "MSF, 'Sudan: alarming death rates and malnutrition crisis in North Darfur' (press release, February 2024)",
+        "url": "https://www.msf.org.za/news-and-resources/press-release/sudan-alarming-death-rates-and-malnutrition-crisis-north-darfur",
+        "page": "Preventing death rates in Sudan",
+        "quote": "The total number of deaths in the camp per day was also cause for extreme alarm, with a crude mortality rate of 2.5 per 10,000 people per day – more than double the emergency threshold.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Judgment 0.016 a person-year (0.011-0.03). WFP prioritised people in phases 4 and 5 of the Integrated Food Security Phase Classification in 2025 (APR para. 88), whose reference crude death rates are 1-2 and over 2 per 10,000 a day (0.037-0.073 a year and more); most of the 83 million beneficiaries of unconditional transfers live in phase 3 and 4 areas. The worst places WFP serves are far above that: MSF's 2024 retrospective survey in Zamzam camp, North Darfur, found a crude death rate of 2.5 per 10,000 a day (0.091 a year), more than double the emergency threshold of 1 (0.037 a year). Famine was confirmed in parts of Gaza and Sudan, but over a quarter of the spending (Lebanon, Bangladesh's Rohingya camps, Syria, Ukraine) is in settings close to normal mortality, so the average across everyone reached sits well below the emergency threshold, at about 0.44 per 10,000 a day."
     },
     {
       "id": "baseline_mortality_rate",
       "section": "effect",
       "label": "Death rate in the same population before the crisis",
       "format": "small",
-      "formula": "(cr_sdn * @sudan.crude_death_rate_2024 + cr_pse * @palestine.crude_death_rate_2022 + cr_ssd * @south_sudan.crude_death_rate_2024 + cr_cod * @drc.crude_death_rate_2024 + cr_afg * @afghanistan.crude_death_rate_2024 + cr_eth * @ethiopia.crude_death_rate_2024 + cr_yem * @yemen.crude_death_rate_2024) / (cr_sdn + cr_pse + cr_ssd + cr_cod + cr_afg + cr_eth + cr_yem)",
+      "formula": "(cr_sdn * @sudan.crude_death_rate_2024 + cr_pse * @palestine.crude_death_rate_2022 + cr_ssd * @south_sudan.crude_death_rate_2024 + cr_cod * @drc.crude_death_rate_2024 + cr_afg * @afghanistan.crude_death_rate_2024 + cr_eth * @ethiopia.crude_death_rate_2024 + cr_yem * @yemen.crude_death_rate_2024 + cr_lbn * @lebanon.crude_death_rate_2024 + cr_bgd * @bangladesh.crude_death_rate_2024) / (cr_sdn + cr_pse + cr_ssd + cr_cod + cr_afg + cr_eth + cr_yem + cr_lbn + cr_bgd)",
       "unit": "deaths / person-year",
-      "explainer": "The shared crude death rates (World Bank from UN WPP, 2024; Palestine 2022, before the war) of seven of the nine largest crisis responses, weighted by WFP's crisis-response spending there (Lebanon and Bangladesh have no shared rate), so only the excess counts."
+      "explainer": "The shared crude death rates (World Bank from UN WPP, 2024; Palestine 2022, before the war) of the nine largest crisis responses, weighted by WFP's crisis-response spending there, so only the excess counts."
     },
     {
       "id": "share_excess_averted",
@@ -596,37 +603,95 @@
       "label": "What a dollar of food given in kind is worth to the household, against cash",
       "format": "percent",
       "formula": "@aid_value.inkind_food_vs_cash",
-      "explainer": "The site's shared figure (@aid_value.inkind_food_vs_cash, {{row:inkind_food_vs_cash}}, 60-95%): a fixed ration chosen by others is worth less to the household than its price in cash. Cash and vouchers are taken at face value."
+      "explainer": "The site's shared figure (@aid_value.inkind_food_vs_cash, {{row:inkind_food_vs_cash}}, 60-95%): a fixed ration chosen by others is worth less to the household than its price in cash. Cash and value vouchers are taken at face value; commodity vouchers, exchanged for set foods, take this share too."
     },
     {
       "id": "value_delivered_per_person",
       "section": "effect",
       "label": "Food, cash and vouchers delivered per person in the year (US$)",
       "format": "usd",
-      "formula": "(urt_food_days * urt_food_value_per_day * food_local_price_ratio * inkind_food_vs_cash + (urt_cbt_days + urt_cv_days) * urt_cbt_value_per_day) / people_reached",
-      "explainer": "The food at local prices and its worth to the household, plus the cash and vouchers, over the people reached: about {{row:value_delivered_per_person}} a person. All of it is valued as consumption beside the deaths averted: fewer than one person in a thousand assisted is a death averted, so the value is almost all to people who would have lived anyway (GiveWell likewise adds cash's mortality effect to its consumption value)."
+      "formula": "(urt_food_days * urt_food_value_per_day * food_local_price_ratio * inkind_food_vs_cash + urt_cbt_days * urt_cbt_value_per_day + urt_cv_days * urt_cbt_value_per_day * inkind_food_vs_cash) / people_reached",
+      "explainer": "The food at local prices and its worth to the household, plus the cash and value vouchers at face value and the commodity vouchers (a fixed basket at contracted shops) at the in-kind share, over the beneficiaries: about {{row:value_delivered_per_person}} a person. All of it is valued as consumption beside the deaths averted: fewer than one person in a thousand assisted is a death averted, so the value is almost all to people who would have lived anyway (GiveWell likewise adds cash's mortality effect to its consumption value)."
+    },
+    {
+      "id": "cons_eth",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Ethiopia, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.eth_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.eth_real_growth_survey_to_2024 - 1)) * @survey_consumption.eth_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.eth_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Ethiopia's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_bgd",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Bangladesh, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.bgd_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.bgd_real_growth_survey_to_2024 - 1)) * @survey_consumption.bgd_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.bgd_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Bangladesh's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_ken",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Kenya, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.ken_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.ken_real_growth_survey_to_2024 - 1)) * @survey_consumption.ken_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.ken_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Kenya's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_uga",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Uganda, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.uga_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.uga_real_growth_survey_to_2024 - 1)) * @survey_consumption.uga_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.uga_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Uganda's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_mwi",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Malawi, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.mwi_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.mwi_real_growth_survey_to_2024 - 1)) * @survey_consumption.mwi_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.mwi_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Malawi's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_egy",
+      "section": "effect",
+      "label": "Household-survey consumption per person, Egypt, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.egy_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.egy_real_growth_survey_to_2024 - 1)) * @survey_consumption.egy_consumption_price_level_2024",
+      "explainer": "The household-survey mean (World Bank PIP, @survey_consumption.egy_survey_mean_2021ppp_day) in 2024 US$ at market prices: a year of it in 2021 prices, US prices to 2024, the shared pass-through of real growth since the survey, at Egypt's 2024 price level (docs/normalization.md 2.14)."
+    },
+    {
+      "id": "cons_ssa_standin",
+      "section": "effect",
+      "label": "Stand-in survey consumption for the African and Asian crises without a usable survey (US$ a year, 2024)",
+      "format": "usd",
+      "formula": "avg(cons_ken, cons_uga, cons_mwi)",
+      "explainer": "Sudan, South Sudan, the DRC, Afghanistan and Yemen have no recent household survey in the shared data: the mean of three East and Southern African surveys (Kenya, Uganda, Malawi) stands in; Sudan's and Yemen's collapsed economies likely sit below it, Afghanistan's near it."
+    },
+    {
+      "id": "programme_consumption",
+      "section": "effect",
+      "label": "Survey-scale consumption per person in WFP's largest crisis countries (US$ a year, 2024)",
+      "format": "usd",
+      "formula": "(cr_eth * cons_eth + cr_bgd * cons_bgd + (cr_pse + cr_lbn) * cons_egy + (cr_sdn + cr_ssd + cr_cod + cr_afg + cr_yem) * cons_ssa_standin) / (cr_sdn + cr_pse + cr_ssd + cr_lbn + cr_cod + cr_afg + cr_eth + cr_bgd + cr_yem)",
+      "explainer": "The nine largest crisis responses weighted by WFP's spending there: Ethiopia and Bangladesh at their own surveys, Palestine and Lebanon at Egypt's (the nearest Middle Eastern survey in the shared data), the rest at the stand-in."
     },
     {
       "id": "ppp_factor",
       "section": "effect",
-      "label": "PPP conversion (2017 international $ per US $)",
+      "label": "PPP conversion (none: values and baseline both in US$ at market prices)",
       "format": "number",
-      "formula": "(cr_sdn * @sudan.ppp_factor_2017 + cr_pse * @palestine.ppp_factor_2017 + cr_ssd * @south_sudan.ppp_factor_2017 + cr_lbn * @lebanon.ppp_factor_2017 + cr_cod * @drc.ppp_factor_2017 + cr_afg * @afghanistan.ppp_factor_2017 + cr_eth * @ethiopia.ppp_factor_2017 + cr_bgd * @bangladesh.ppp_factor_2017) / (cr_sdn + cr_pse + cr_ssd + cr_lbn + cr_cod + cr_afg + cr_eth + cr_bgd)",
-      "explainer": "The shared PPP factors of eight of the nine largest crisis responses (Yemen has none), weighted by WFP's crisis-response spending there."
+      "formula": "1",
+      "explainer": "1: the transfers are valued in 2025 US$ at market prices and the baseline below is on the survey scale in US$ at market prices too (docs/normalization.md 2.14), so no PPP factor enters."
     },
     {
       "id": "baseline_consumption",
-      "domain": "positive",
       "section": "effect",
-      "label": "Consumption per person per year of the people reached (PPP)",
+      "label": "Consumption per person per year of the people reached (US$, 2025)",
       "format": "usd",
-      "value": {
-        "low": 400,
-        "best": 650,
-        "high": 1100
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 650 international dollars of 2017 a year (400-1,100). People given general food assistance are those the IPC classes in phase 3 or worse, who cannot meet their food needs without selling assets: around or below the extreme-poverty line ($2.15 a day, $785 a year). Ethiopia's household-survey mean is 4.16 dollars a day at 2021 prices (@survey_consumption.eth_survey_mean_2021ppp_day), and disaster-affected households consume about 0.42 of their country's mean (@survey_consumption.disaster_affected_share_of_survey_mean): about 640 a year. Gaza's and Lebanon's displaced and refugees start from more but had lost most of it; Sudan's, South Sudan's and the DRC's displaced from less."
+      "formula": "programme_consumption * @survey_consumption.disaster_affected_share_of_survey_mean * @cpi.usa_2025 / @cpi.usa_2024",
+      "explainer": "The countries' survey-scale consumption times the site's shared share for people reached by disaster and crisis relief (@survey_consumption.disaster_affected_share_of_survey_mean, 0.42, 0.28-0.7: about the poorest 40%), in 2025 dollars like the transfers: about {{row:baseline_consumption}} a year. WFP's unconditional transfers go to people in phase 3 or worse of the IPC, who cannot meet their food needs without selling assets."
     },
     {
       "id": "ln_gain_per_person",
@@ -648,7 +713,7 @@
         "high": 2
       },
       "kind": "judgment",
-      "explainer": "Judgment 1 (0.5-2). The services let other agencies deliver their own aid: UNHAS flew 239,000 passengers and 2,513 tonnes of relief cargo in 22 countries and made 583 medical evacuations; the logistics cluster served 1,043 partners and moved 430,481 m³ of supplies; the response depot dispatched relief items worth USD 60 million for an estimated 1.65 million people; on-demand supply chain services handled cargo worth USD 313 million (APR paras. 113-114). Where there is no other way in (UNHAS was the only dependable air service in Sudan), a dollar of service carries several dollars of aid; where commercial carriers exist it only saves part of their cost. Users rated them 93% satisfactory. About as much as a dollar of the relief itself, from half to twice."
+      "explainer": "Judgment 1 (0.5-2). The services let other agencies deliver their own aid: UNHAS flew 239,000 passengers and 2,513 tonnes of relief cargo in 22 countries and made 583 medical evacuations; the logistics cluster served 1,043 partners and moved 430,481 m³ of supplies; the response depot dispatched relief items worth USD 60 million for an estimated 1.65 million people; on-demand supply chain services handled cargo worth USD 313 million (APR paras. 113-114). Where there is no other way in (UNHAS was the only dependable air service in Sudan), a dollar of service carries several dollars of aid; a dollar spent on moving and supporting relief is otherwise worth about what the relief itself is. Users rated them 93% satisfactory. About as much as a dollar of the relief itself, from half to twice; whether others would have provided the services is the counterfactual below, not this row."
     },
     {
       "id": "svc_aid_vs_cash",
@@ -692,7 +757,7 @@
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Judgment 75% (50-90%). The UN-coordinated appeals were 35% funded in 2025 (@humanitarian_response.appeals_funding_received_2025_usd; ALNAP) and WFP reached only 25% of the acutely food-insecure people in its countries (APR para. 88), with more than half its country offices cutting assistance by 40% or more: few of the people WFP fed would have been fed by others. Against that, WFP's prioritisation meant some recipients would have got help from governments (Ethiopia's safety net, Lebanon's national programmes), the ICRC or NGOs, and people share what they get with neighbours who got nothing, so part of a ration only moves food between households."
+      "explainer": "Judgment 75% (50-90%). The UN-coordinated appeals were 35% funded in 2025 (@humanitarian_response.appeals_funding_received_2025_usd; ALNAP) and WFP reached only 25% of the acutely food-insecure people in its countries (APR para. 88), with more than half its country offices cutting assistance by 40% or more: few of the people WFP fed would have been fed by others. Against that, WFP's prioritisation meant some recipients would have got help from governments (Ethiopia's safety net, Lebanon's national programmes), the ICRC or NGOs."
     },
     {
       "id": "attribution_share_shared",
@@ -773,10 +838,18 @@
     {
       "id": "urt_missing_data_adj",
       "section": "adjustments",
-      "label": "Counted less where the outcome isn't measured for WFP (unconditional transfers)",
+      "label": "Counted less where the outcome isn't measured for WFP (deaths averted by the transfers)",
       "format": "percent",
       "formula": "$missing_data_discount",
-      "explainer": "The shared missing-data step (docs/normalization.md 2.12): the people and transfers are WFP's own count, but no controlled study measures what its general food assistance does for mortality or wellbeing; the share of deaths averted is our judgment from other research, so the branch is thin."
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12), on the deaths averted only: no controlled study measures what WFP's general food assistance does for mortality; the share of deaths averted is our judgment from other research, so that part is thin."
+    },
+    {
+      "id": "urt_goods_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured for WFP (the food and cash's value)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1, measured: WFP's own count of 11,113 million person-days for 83 million beneficiaries (annex II-D tables 3-4, from distribution reports) meets the transfer value it reports per day (table 5), valued at cost; the value of food and cash at cost needs no effect study. The local-price ratio and the baseline are valuation judgments, which never make a branch thin."
     },
     {
       "id": "urt_total_adj",
@@ -790,8 +863,8 @@
       "section": "adjustments",
       "label": "All adjustments to the food and cash's consumption value",
       "format": "multiple",
-      "formula": "urt_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * urt_missing_data_adj",
-      "explainer": "As the deaths', without the evidence step: food and cash valued at their cost need no effect study."
+      "formula": "urt_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * urt_goods_missing_data_adj",
+      "explainer": "As the deaths', without the evidence step and measured (no missing-data step): food and cash valued at their cost need no effect study."
     },
     {
       "id": "svc_counterfactual_adj",
@@ -820,8 +893,8 @@
       "section": "adjustments",
       "label": "All adjustments to the services",
       "format": "multiple",
-      "formula": "svc_counterfactual_adj * attribution_share * leverage_funging_adj * wait_discount * svc_missing_data_adj",
-      "explainer": "No evidence or delivery step: the value per dollar is the site's shared figure for relief, which already reflects relief's own delivery losses."
+      "formula": "svc_counterfactual_adj * leverage_funging_adj * wait_discount * svc_missing_data_adj",
+      "explainer": "No evidence, delivery or credit step: the value per dollar is the site's shared figure for relief, which already carries the relief's own counterfactual, credit and delivery losses. Only whether others would have run the services is asked here (svc_counterfactual_adj)."
     },
     {
       "id": "urt_deaths_uov_unadjusted",
@@ -898,7 +971,7 @@
       "section": "adjustments",
       "label": "Missing-data step (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(urt_deaths_dalys_unadjusted * urt_missing_data_adj + urt_goods_dalys_unadjusted * urt_missing_data_adj + svc_dalys_unadjusted * svc_missing_data_adj) / (urt_deaths_dalys_unadjusted + urt_goods_dalys_unadjusted + svc_dalys_unadjusted)",
+      "formula": "(urt_deaths_dalys_unadjusted * urt_missing_data_adj + urt_goods_dalys_unadjusted * urt_goods_missing_data_adj + svc_dalys_unadjusted * svc_missing_data_adj) / (urt_deaths_dalys_unadjusted + urt_goods_dalys_unadjusted + svc_dalys_unadjusted)",
       "explainer": "Outcome-weighted average of the branches, for reading only."
     },
     {
@@ -914,7 +987,7 @@
       "section": "adjustments",
       "label": "Cash and vouchers' share of the value delivered",
       "format": "percent",
-      "formula": "(urt_cbt_days + urt_cv_days) * urt_cbt_value_per_day / (value_delivered_per_person * people_reached)",
+      "formula": "(urt_cbt_days + urt_cv_days * inkind_food_vs_cash) * urt_cbt_value_per_day / (value_delivered_per_person * people_reached)",
       "explainer": "For the local-market side effect below: only money spent in local shops multiplies there."
     },
     {
