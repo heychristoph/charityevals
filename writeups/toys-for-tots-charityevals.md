@@ -25,7 +25,7 @@ The missing-data discount and the value of a healthy year against income, as for
 
 ### Biggest uncertainties
 
-- How many of the gifts would have come from other toy drives, churches or relatives without Toys for Tots ({{range:counterfactual_adj}}): about a third of US children live in low-income families and Toys for Tots reaches roughly two fifths of them, while the next largest drive, the Salvation Army's Angel Tree, counts a few million holiday touchpoints.
+- How many of the gifts would have come from other toy drives, churches or relatives without Toys for Tots ({{range:counterfactual_adj}}): about a third of US children live in low-income families and Toys for Tots reaches roughly two fifths of them, while The Salvation Army counts a few million holiday-assistance touchpoints, Angel Tree gifts and holiday meals together.
 - How poor the families are: the model takes the people served by US food aid, at {{row:recipients_consumption_share}} of average consumption (the shared figure for them).
 - The recorded value of the donated toys, which moved from about $23 an item in 2024 to about $14 in 2025 on the Foundation's Form 990s; the model takes the booked value as about their shop price, with a range.
 - The Marines' and volunteers' hours, which are judgments: no total is published.
