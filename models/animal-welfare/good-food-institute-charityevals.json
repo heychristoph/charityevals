@@ -1027,7 +1027,8 @@
       "section": "species",
       "label": "Healthy years gained by eaters per dollar you give",
       "format": "small",
-      "formula": "dalys_total / cost_total * donor_cost_share * marginal_vs_past_average"
+      "formula": "dalys_total / cost_total * donor_cost_share * marginal_vs_past_average * (1 + $discount_rate) ^ -@diet.meat_health_lag_years",
+      "explainer": "The eaters' health gain comes years after the meat they don't eat (the shared lag, facts/diet.json), discounted at the shared rate."
     },
     {
       "id": "ced_from_daly",

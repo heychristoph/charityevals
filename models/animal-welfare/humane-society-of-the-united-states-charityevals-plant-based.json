@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "humane-society-of-the-united-states",
   "owner": "charityevals",
-  "summary": "Humane World for Animals (formerly the Humane Society of the United States) trains chefs, nutritionists and food service managers and wins menu commitments from schools, hospitals, universities and food service companies to serve plant-based meals in place of animal-based ones, in the US and seven other countries; it estimates the commitments it counted in 2025 move 160.6 million meals a year in the US and 2.3 million abroad. Each meat meal replaced spares animals, cuts the greenhouse gases and ammonia of producing it and slightly improves the eaters' health; at the site's defaults the tonnes avoided count most, and the result is about {{result}} years of healthy life per $1,000. The biggest uncertainties are how many of the US meals come from commitments new in the year, how many committed meals are actually served, whether diners eat less meat overall and the emissions of the meat displaced, all our judgments; the branch is discounted for missing outcome data.",
+  "summary": "Humane World for Animals (formerly the Humane Society of the United States) trains chefs, nutritionists and food service managers and wins menu commitments from schools, hospitals, universities and food service companies to serve plant-based meals in place of animal-based ones, in the US and seven other countries; it estimates the commitments it counted in 2025 move 160.6 million meals a year in the US and 2.3 million abroad. Each meat meal replaced spares animals, cuts the greenhouse gases and ammonia of producing it and improves the eaters' health; at the site's defaults the tonnes avoided and the eaters' health make most of the result, the animals a small part, about {{result}} years of healthy life per $1,000. The biggest uncertainties are the health effect of the meat displaced, how many of the US meals come from commitments new in the year, how many committed meals are actually served, whether diners eat less meat overall and the emissions of that meat, all our judgments, so the range spans orders of magnitude; the branch is discounted for missing outcome data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Humane World for Animals, plant-based food service work (2025)",
@@ -80,7 +80,7 @@
       "implementation_adj": "How many of the committed meals are actually served plant-based?",
       "net_kg_co2e_per_kg_meat": "How much greenhouse gas does a kilogram of the meat displaced emit?",
       "meat_per_meal_kg": "How much meat does a replaced meal hold?",
-      "us_meal_mix": "How much do the animals in a replaced US meal suffer, compared with a typical meal?"
+      "health_dalys_per_kg_meat": "How much healthier are people who eat a kilogram less red and processed meat?"
     },
     "steps": [
       {
@@ -101,7 +101,7 @@
       },
       {
         "total": "1000 * ced_per_donor_dollar",
-        "text": "days of suffering spared, counted in hens' days"
+        "text": "days of suffering spared, and the tonnes and eaters' health in the same days, counted in hens' days"
       },
       {
         "op": "÷ {1000 * ced_per_donor_dollar / result}",
@@ -490,12 +490,19 @@
       "label": "Greenhouse gases avoided per kg of US meat displaced, net of the plant-based meal (kg CO2e per kg carcass)",
       "format": "number",
       "value": {
-        "low": 10,
-        "best": 20,
-        "high": 35
+        "low": 6,
+        "best": 10,
+        "high": 25
       },
       "kind": "judgment",
-      "explainer": "Our judgment from Poore and Nemecek (2018), per kg of retail product (Our World in Data's copy): beef herd 99.5 kg CO2e, dairy-herd beef 33.3, pig meat 12.3, poultry 9.9. Weighted by US consumption (USDA ERS: about 27 kg of beef, 23 of pork and 45 of chicken a person a year, US beef mostly from beef herds) that is about 32 per kg retail, about 22 per kg carcass, less about 2 for the plant-based meal: 20. Range 10 (menus swap mostly chicken) to 35 (mostly beef). Seafood, cheese and egg dishes replaced are left out: institutional commitments mostly swap meat entrées, and their share is unknown."
+      "source": {
+        "title": "Rotz, Asem-Hiablie, Place and Thoma 2019, Environmental footprints of beef cattle production in the United States, Agricultural Systems 169:1-13",
+        "url": "https://doi.org/10.1016/j.agsy.2018.11.005",
+        "page": "Abstract",
+        "quote": "Environmental intensities expressed per kg of carcass weight produced were 21.3 ± 2.3 kg CO2e",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Our judgment from US life-cycle studies: US beef emits 21.3 kg CO2e per kg carcass at the farm gate (Rotz et al. 2019, 150 production systems in seven regions, dairy culls included), about 23 with processing and transport; US pork and broilers a few kg per kg carcass (Thoma et al. 2011 for pork; Pelletier 2008 for broilers). Weighted by US consumption (USDA ERS: about 27 kg of beef, 23 of pork and 45 of chicken a person a year) that is about 9 per kg carcass; with a little for the plant-based dish taken off and some of the meat no longer bought here produced abroad with land clearing, 10. Range 6 (menus swap mostly chicken) to 25 (Poore and Nemecek's global means, for production that trade shifts abroad). Seafood, cheese and egg dishes replaced are left out: institutional commitments mostly swap meat entrées, and their share is unknown."
     },
     {
       "id": "tco2e_per_meal",
@@ -675,7 +682,7 @@
         "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "Our judgment from FAO's livestock assessments (methane about 44% of the sector's emissions in 2013, enteric and manure emissions about 60% in the 2023 GLEAM update): weighted by tonnes, beef's enteric methane dominates, and US menus displace more beef than the world mix. Half, 35% (mostly chicken and pork swapped) to 60%."
+      "explainer": "Our judgment from FAO's livestock assessments (methane about 44% of the sector's emissions in 2013, enteric and manure emissions about 60% in the 2023 GLEAM update): weighted by tonnes, beef's enteric and manure methane dominates the US meat mix (beef is about 70% of the tonnes in net_kg_co2e_per_kg_meat's derivation), and chicken and pork emit mostly feed carbon dioxide and nitrous oxide. Half, 35% (mostly chicken and pork swapped) to 60%."
     },
     {
       "id": "air_pollution_weight",
@@ -714,7 +721,8 @@
       "section": "species",
       "label": "Healthy years gained by eaters per dollar you give",
       "format": "small",
-      "formula": "dalys_total / cost_total * donor_cost_share * marginal_vs_past_average"
+      "formula": "dalys_total / cost_total * donor_cost_share * marginal_vs_past_average * (1 + $discount_rate) ^ -@diet.meat_health_lag_years",
+      "explainer": "The eaters' health gain comes years after the meat they don't eat (the shared lag, facts/diet.json), discounted at the shared rate."
     },
     {
       "id": "ced_from_daly",
