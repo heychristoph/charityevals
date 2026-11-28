@@ -3,8 +3,8 @@
   "name": "March of Dimes: maternal and infant health research, advocacy and education (charityevals, 2025)",
   "kind": "charity",
   "cause": "global-health",
-  "beneficiaries": {"world":0.48,"USA":0.52},
-  "beneficiaries_note": "Our build: research valued as a share of the world's preterm-birth and maternal burden (48% of the result at the defaults, spread by world population), US policy wins and US aspirin education (52%).",
+  "beneficiaries": {"world":0.33,"USA":0.67},
+  "beneficiaries_note": "Our build: research valued as a share of the world's preterm-birth and maternal burden (33% of the result at the defaults, spread by world population), US policy wins and US aspirin education (67%).",
   "template": "medical-research",
   "estimate_basis": "past_average",
   "charity": "march-of-dimes",
@@ -320,7 +320,7 @@
         "high": 0.005
       },
       "kind": "judgment",
-      "explainer": "One judgment, the product of how much of the burden the kind of advances funded address and the chance a year's portfolio delivers one (split below for reading). Reference class: the returns-to-research studies (Glover et al. 2014: a 10% health-gain return on UK cancer research after a 15-year lag). At 0.15% the chain gives {{row:research_dalys_per_gbp_credited}} healthy years per pound of March of Dimes research after evidence and credit, against {{row:ref_dalys_per_gbp}} the reference class implies, so the judgment sits at about the reference class. The perinatal record argues against going higher: newborn deaths worldwide have fallen about 2% a year since 2000, almost all from wider use of known care (births in facilities, antenatal steroids, kangaroo care, antibiotics) rather than new research; the US preterm birth rate has not fallen in 15 years; and the one preterm-prevention drug approved in the US (17-OHPC, Makena) was withdrawn in 2023 after its confirmatory trial failed. 0.15%, 0.03% to 0.5%."
+      "explainer": "One judgment, the product of how much of the burden the kind of advances funded address and the chance a year's portfolio delivers one (split below for reading). Reference class: the returns-to-research studies (Glover et al. 2014: a 10% health-gain return on UK cancer research after a 15-year lag). At 0.15% the chain gives {{row:research_dalys_per_gbp_credited}} healthy years per pound of March of Dimes research after evidence and credit, against {{row:ref_dalys_per_gbp}} the reference class implies, so the chain gives about half what the reference class implies, which fits a field whose results reach mostly low-income countries at low uptake, against a return measured on a rich country's research and patients. The perinatal record argues against going higher: newborn deaths worldwide have fallen about 2% a year since 2000, almost all from wider use of known care (births in facilities, antenatal steroids, kangaroo care, antibiotics) rather than new research; the US preterm birth rate has not fallen in 15 years; and the one preterm-prevention drug approved in the US (17-OHPC, Makena) was withdrawn in 2023 after its confirmatory trial failed. 0.15%, 0.03% to 0.5%."
     },
     {
       "id": "share_burden_addressable",
@@ -830,20 +830,34 @@
       "label": "Research: other funders' spending on the field against the NIH's",
       "format": "multiple",
       "value": {
-        "low": 0.6,
-        "best": 1.25,
-        "high": 3
+        "low": 1.25,
+        "best": 2.5,
+        "high": 4
       },
       "kind": "judgment",
-      "explainer": "No funder database totals preterm-birth and maternal research worldwide, so a judgment. The NIH is the largest single funder of health research, about half of all public and philanthropic health research money worldwide by most counts; in this field the Gates Foundation's maternal and newborn health work (discovery, diagnostics, trials in low-income countries), Wellcome, the UK's NIHR and MRC, Canada's CIHR, the EU, China, Japan and India and other charities (March of Dimes among them) add to it, and drug companies little (pregnancy is one of the least studied areas for medicines). 1.25 times the NIH's, 0.6 to 3."
+      "source": {
+        "title": "Viergever and Hendriks (2016), The 10 largest public and philanthropic funders of health research in the world: what they fund and how they distribute their funds, Health Research Policy and Systems (abstract, Europe PMC)",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A26892771&resultType=core&format=json",
+        "quote": "The 10 largest funding organizations together funded research for $37.1 billion, constituting 40% of all public and philanthropic health research spending globally. The largest funder was the United States National Institutes of Health ($26.1 billion)",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "No funder database totals preterm-birth and maternal research worldwide, so the anchor is health research as a whole: the 10 largest funders' $37.1bn was 40% of all public and philanthropic health research spending (about $93bn), and the NIH's $26.1bn about 28% of it, so other funders spent about 2.5 times the NIH's (Viergever and Hendriks 2016). No field-specific count supports moving from it: the NIH leads perinatal research, but the Gates Foundation's maternal and newborn health work, Wellcome, the UK's NIHR and MRC, the EU and middle-income countries' own funders weigh more in a burden that is mostly in low-income countries. Drug companies, outside this count, spend little (pregnancy is one of the least studied areas for medicines). 2.5, 1.25 to 4."
+    },
+    {
+      "id": "nih_field_spend_2025",
+      "section": "adjustments",
+      "label": "Research: the NIH's preterm, newborn and maternal research in 2025 prices (US$)",
+      "format": "usd",
+      "formula": "(nih_preterm_newborn_research + nih_maternal_research) * @cpi.usa_2025 / @cpi.usa_2020",
+      "explainer": "The two FY2020 figures in 2025 prices (US consumer prices, Convention 8), since no later total is published outside RCDC's script-loaded tables; the NIH's budget grew about as fast as prices over 2020-2025."
     },
     {
       "id": "research_field_spend",
       "section": "adjustments",
-      "label": "Research: all funders' spending a year on preterm-birth, newborn and maternal health research (US$)",
+      "label": "Research: all funders' spending a year on preterm-birth, newborn and maternal health research (US$, 2025 prices)",
       "format": "usd",
-      "formula": "(nih_preterm_newborn_research + nih_maternal_research) * (1 + research_non_nih_ratio)",
-      "explainer": "The NIH's preterm, newborn and maternal research times one plus the other funders' ratio to it: about $1.5bn a year."
+      "formula": "nih_field_spend_2025 * (1 + research_non_nih_ratio)",
+      "explainer": "The NIH's preterm, newborn and maternal research in 2025 prices times one plus the other funders' ratio to it."
     },
     {
       "id": "research_attribution_share_shared",
