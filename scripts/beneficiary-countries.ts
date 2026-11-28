@@ -93,6 +93,8 @@ const OURS: Record<string, { b: Beneficiaries; note: string }> = {
   "the-humane-league-charityevals-other-programmes": { b: { world: 0.73, USA: 0.27 }, note: "Our build: animals, by share of the result at the defaults. New corporate commitments 'around the world' (48%) and the Open Wing Alliance's wins abroad (8%) spread by world population; grassroots pressure on switches at companies THL pressed itself (38%), 55% US by ACE's hens in the engaged US and global supply chains (135 and 114 million); state-law defence and the Animal Policy Alliance in the US (6%). A judgment." },
   "feeding-america-charityevals": { b: { USA: 1 }, note: "Our build: Feeding America's food network and SNAP help in the US." },
   "feeding-america-charityevals-advocacy": { b: { USA: 1 }, note: "Our build: Feeding America's US food policy advocacy, research and awareness." },
+  "meals-on-wheels-charityevals": { b: { USA: 1 }, note: "Our build: home-delivered meals by local Meals on Wheels providers in the US, funded and supported by Meals on Wheels America." },
+  "meals-on-wheels-charityevals-advocacy": { b: { USA: 1 }, note: "Our build: Meals on Wheels America's US federal advocacy and national awareness for senior nutrition programmes." },
   "make-a-wish-charityevals": { b: { USA: 1 }, note: "Our build: wishes granted by Make-A-Wish America's national office and 58 chapters to children in the US and its territories." },
   "macmillan-cancer-support-charityevals": { b: { GBR: 1 }, note: "Our build: Macmillan works only in the UK." },
   "refugee-council-charityevals": { b: { GBR: 1 }, note: "Our build: refugees and people seeking asylum in England, helped where they live now." },
