@@ -5,23 +5,23 @@
     {
       "id": "vba_cost_per_claim",
       "domain": "positive",
-      "label": "VA's cost of deciding a disability compensation or pension claim (US$)",
+      "label": "VA's cost of deciding a disability compensation or pension claim, medical exams included (US$)",
       "unit": "US$",
       "format": "usd",
       "value": {
-        "low": 1000,
-        "best": 1350,
-        "high": 1800
+        "low": 2500,
+        "best": 3300,
+        "high": 4200
       },
       "kind": "judgment",
       "source": {
-        "title": "US Department of Veterans Affairs (June 2025), 2026 Budget in Brief (General Operating Expenses, Veterans Benefits Administration, all funds; rating claims produced)",
+        "title": "US Department of Veterans Affairs (June 2025), 2026 Budget in Brief (General Operating Expenses, Veterans Benefits Administration; rating claims), with GAO-25-107483 (2025) on contracted disability exams",
         "url": "https://department.va.gov/wp-content/uploads/2025/06/2026-Budget-in-Brief.pdf",
-        "retrieved": "2026-11-27",
+        "retrieved": "2026-11-28",
         "quote": "General Operating Expenses, Veterans Benefits Administration 5,638 5,325 5,280",
-        "note": "One figure for every model that shares credit for VA awards with the VA's own cost of deciding them (Convention 2). The Toxic Exposures Fund table of the same document has 'General Operating Expenses, Veterans Benefits Administration 1,769 1,426 1,401'."
+        "note": "One figure for every model that shares credit for VA awards with the VA's own cost of deciding them (Convention 2). The Budget in Brief's Toxic Exposures Fund table has 'General Operating Expenses, Veterans Benefits Administration 1,769 1,426 1,401' and its discretionary table '3,869 3,899 3,879'. Exams: GAO-25-107483 (https://files.gao.gov/reports/GAO-25-107483/index.html): 'In fiscal year 2024, contracted examiners conducted over 3 million disability exams at a cost of over $5 billion'; GAO testimony to the House Veterans' Affairs Committee, 18 September 2024 (https://docs.house.gov/meetings/VR/VR09/20240918/117645/HHRG-118-VR09-Bio-CurdaE-20240918.pdf): 'about 3.1 million disability exams in fiscal year 2024 at a cost of almost $5.08 billion'."
       },
-      "explainer": "The Veterans Benefits Administration's operating expenses were $5,325M in 2025 from all funds: $3,899M of discretionary General Operating Expenses and $1,426M from the Cost of War Toxic Exposures Fund (2026 Budget in Brief). It produced about 2.96 million rating claims that year (2,660,726 compensation and 302,306 pension, survivors' and burial claims, same document): about $1,800 a claim. About a quarter of the account pays for education, home loans, insurance and other benefits, so a disability claim's share is about $1,350 (1,000-1,800), the government staff time behind each award."
+      "explainer": "Two parts. Operating cost: the Veterans Benefits Administration's 2025 operating funds were $3,899M of discretionary General Operating Expenses and $1,426M from the Cost of War Toxic Exposures Fund (2026 Budget in Brief). About a quarter of the discretionary account pays for education, insurance and other benefits, while the Toxic Exposures money is all compensation and pension work, so (0.75 × $3,899M + $1,426M) over the budget's 2.96 million rating claims projected for 2025 (2,660,726 compensation and 302,306 pension, survivors' and burial claims; VA reported about 3.0 million completed) is about $1,470 a claim. Medical exams, paid from the mandatory compensation account and not in the operating funds: contracted examiners did about 3.1 million exams in fiscal 2024 at almost $5.08 billion (GAO), over 2.68 million rating claims that year, about $1,900 a claim; VA's own clinicians do some exams too. Together about $3,300 (2,500-4,200), the government's resources behind each decision."
     },
     {
       "id": "queue_delay_months",
@@ -125,7 +125,7 @@
     {
       "id": "claimants_consumption_share",
       "domain": "positive",
-      "label": "Consumption per person of the households of veterans filing VA disability claims, as a share of the US average",
+      "label": "Consumption per person of the households of veterans of all eras filing VA disability claims (an older, PACT Act-heavy mix), as a share of the US average",
       "unit": "share",
       "format": "percent",
       "value": {
@@ -140,7 +140,48 @@
         "retrieved": "2026-11-27",
         "quote": "have the lowest rate of poverty relative to other groups of veterans, with and without SCD, and non-veterans"
       },
-      "explainer": "Veterans' individual incomes are above non-veterans' (ACS), and veterans with a service-connected rating have lower poverty than non-veterans (London, Landes and Wilmoth 2022, ACS 2019), though those claiming are partly the ones whose disabilities cut their earnings. Many claimants are older (Vietnam-era claims under the PACT Act): households headed by someone 65 or older have about 1.7 people against 2.5 for all in the Consumer Expenditure Survey and spend about three-quarters as much, so per person about 1.1 of the average. Against that, claimants are measured before the award they seek and include working-age veterans with lower earnings. 0.9 of the average per person (0.6-1.2)."
+      "explainer": "Veterans' individual incomes are above non-veterans' (ACS), and veterans rated 70% or more have lower poverty than non-veterans, though their poverty already reflects their VA pay (London, Landes and Wilmoth 2022, ACS 2019); claimants are measured before the award they seek, and those claiming are partly the ones whose disabilities cut their earnings. Many claimants of all eras are older (Vietnam-era claims under the PACT Act): households headed by someone 65 or older have about 1.7 people against 2.5 for all in the Consumer Expenditure Survey and spend about three-quarters as much, so per person about 1.1 of the average. Against that, working-age claimants with lower earnings. 0.9 of the average per person (0.6-1.2). For post-9/11 claimants only (younger, larger households), a model keeps its own figure."
+    },
+    {
+      "id": "never_share_of_changed_awards",
+      "domain": "share",
+      "label": "Of the VA awards a representative's help changes, share that would never have come without it",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment, anchored on Keiser and Miller, The Impact of Organized Interests on Eligibility Determination: The Case of Veterans' Disability Compensation (University of Missouri policy brief)",
+        "url": "https://mospace.umsystem.edu/server/api/core/bitstreams/f189b375-1727-41a1-82a2-1926315d08b8/content",
+        "retrieved": "2026-11-27",
+        "page": "p. 3",
+        "quote": "Nevada would increase the claiming rate by 22.8 percent",
+        "note": "One figure for every model of help with VA claims."
+      },
+      "explainer": "An award a representative's help changes either would never have come, or would have come later. Keiser and Miller find that across states, moving veterans' groups' membership from the lowest (9.5%) to the highest (67.7%) raises claim rates by 22.8% and award rates by 11%: new claims and awards, not only faster ones, are much of what veterans' groups add. 0.4 (0.2-0.7). Awards that would have come only through a new claim filed later are counted with the later ones (they lose the gap's payments, not only their use; a slight undercount)."
+    },
+    {
+      "id": "forward_years",
+      "domain": "positive",
+      "label": "Years a VA award is brought forward when it would have come later anyway",
+      "unit": "years",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 2,
+        "high": 4
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment, anchored on VA decision times (supplemental claims in about four to five months; Board of Veterans' Appeals decisions in years)",
+        "retrieved": "2026-11-28",
+        "note": "One figure for every model of help with VA claims."
+      },
+      "explainer": "A supplemental claim is decided in about four to five months and a Board of Veterans' Appeals decision takes years; a veteran without help often files late or gives up for a while before trying again. 2 years (0.5-4). Back pay to the original effective date makes good the money, so only the share lost by waiting counts (delay_loss_share), with no extra cost to taxpayers."
     }
   ]
 }

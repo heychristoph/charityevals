@@ -893,24 +893,11 @@
     },
     {
       "id": "ben_never_share",
-      "domain": "share",
       "section": "effect",
-      "label": "Of the awards DAV's help changes, share that would never have come, or only through a new claim filed later",
+      "label": "Of the awards DAV's help changes, share that would never have come without it",
       "format": "percent",
-      "value": {
-        "low": 0.2,
-        "best": 0.4,
-        "high": 0.7
-      },
-      "kind": "judgment",
-      "explainer": "An award DAV's help changes either would not have come at all (or only through a new claim filed later, with a later effective date: the payments before it are new money), or would have come through a supplemental claim or appeal within a year that keeps the original effective date, with back pay. Keiser and Miller (2008) find that across states, moving veterans' groups' membership from the lowest (9.5%) to the highest (67.7%) raises claim rates by 22.8% and award rates by 11%: new claims and awards, not only faster ones, are much of what veterans' groups add. 0.4 (0.2-0.7).",
-      "source": {
-        "title": "Keiser and Miller, The Impact of Organized Interests on Eligibility Determination: The Case of Veterans' Disability Compensation (Truman School of Public Affairs policy brief, University of Missouri)",
-        "url": "https://mospace.umsystem.edu/server/api/core/bitstreams/f189b375-1727-41a1-82a2-1926315d08b8/content",
-        "page": "p. 3",
-        "quote": "Nevada would increase the claiming rate by 22.8 percent",
-        "retrieved": "2026-11-27"
-      }
+      "formula": "@veterans_benefits.never_share_of_changed_awards",
+      "explainer": "The site's shared figure (facts/veterans_benefits.json), anchored on Keiser and Miller's cross-state finding that strong veterans' groups raise award rates by 11%: new awards, not only faster ones. The rest would have come later with back pay; awards that would have come only through a new claim filed later are counted with those (they lose the gap's payments, not only their use: a slight undercount)."
     },
     {
       "id": "ben_award_years",
@@ -929,17 +916,11 @@
     },
     {
       "id": "ben_forward_years",
-      "domain": "positive",
       "section": "effect",
       "label": "Years an award is brought forward when it would have come later with back pay",
       "format": "number",
-      "value": {
-        "low": 0.5,
-        "best": 2,
-        "high": 4
-      },
-      "kind": "judgment",
-      "explainer": "A supplemental claim is decided in about four to five months and a Board of Veterans' Appeals decision takes years; a veteran without help often files late or gives up for a while before trying again. 2 years (0.5-4). Back pay makes good the money, so only the share of it lost by waiting counts (ben_delay_loss_share).",
+      "formula": "@veterans_benefits.forward_years",
+      "explainer": "The site's shared figure (facts/veterans_benefits.json): about 2 years (0.5-4). Back pay makes good the money, so only the share of it lost by waiting counts (ben_delay_loss_share).",
       "unit": "years"
     },
     {
@@ -982,20 +963,6 @@
       "format": "multiple",
       "formula": "@veterans_benefits.va_care_per_dollar",
       "explainer": "The site's shared figure (Autor et al. 2016)."
-    },
-    {
-      "id": "ben_care_new_share",
-      "domain": "share",
-      "section": "effect",
-      "label": "Share of the veterans newly compensated not already getting VA care at that priority",
-      "format": "percent",
-      "value": {
-        "low": 0.2,
-        "best": 0.45,
-        "high": 0.7
-      },
-      "kind": "judgment",
-      "explainer": "Most of DAV's claimants are already enrolled in VA health care (many are referred by it), and a higher rating mainly lowers copays and raises priority; first service connections open care to the rest. About half of US veterans use VA care. 0.45 (0.2-0.7)."
     },
     {
       "id": "mcpf",
@@ -2209,8 +2176,8 @@
       "section": "bridges",
       "label": "Benefits: VA health care the award opens, net of its cost to taxpayers, units of value (adjusted)",
       "format": "number",
-      "formula": "ben_households * ben_added_per_award * ben_claims_per_veteran * ben_new_money_years * va_care_per_dollar * ben_care_new_share * (inkind_equivalence / ben_baseline_consumption - taxpayer_ln_loss_per_dollar) * $uov_per_ln_consumption * ben_total_adj",
-      "explainer": "The added VA care for veterans not already getting it, valued at the in-kind rate on their scale, less its cost to taxpayers, linear at these small sums.",
+      "formula": "ben_households * ben_added_per_award * ben_claims_per_veteran * ben_new_money_years * va_care_per_dollar * (inkind_equivalence / ben_baseline_consumption - taxpayer_ln_loss_per_dollar) * $uov_per_ln_consumption * ben_total_adj",
+      "explainer": "The added VA care per dollar of new compensation (already averaged over veterans enrolled before and not), valued at the in-kind rate on the claimants' scale, less its cost to taxpayers, linear at these small sums.",
       "unit": "UoV",
       "side_effect": "added"
     },
