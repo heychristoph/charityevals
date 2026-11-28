@@ -1,0 +1,1034 @@
+{
+  "id": "the-trevor-project-charityevals",
+  "name": "The Trevor Project (charityevals)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {"USA":0.95,"MEX":0.05},
+  "beneficiaries_note": "Our build: LGBTQ+ young people reaching Trevor's crisis lines in the US and, through Trevor Mexico, in Mexico (US$2.6M of the $54.7M crisis services spent there: Form 990 Schedule F), weighted by spending, a judgment as contacts aren't split by country.",
+  "template": "wellbeing",
+  "estimate_basis": "unit_cost",
+  "charity": "the-trevor-project",
+  "owner": "charityevals",
+  "summary": "The Trevor Project answers calls, chats and texts from LGBTQ+ young people in crisis around the clock, in the US and Mexico, and runs TrevorSpace, a moderated online community. Our model of its crisis services in fiscal 2025 (390,000 contacts, about {{row:cost_per_contact}} each with overhead) takes the effect of a conversation from trials of single-session interventions for young people (no controlled trial of a crisis line exists), fading over months, and adds the suicides it may avert; it comes to about {{result}} years of healthy life per $1,000. Both branches are discounted for missing data. The biggest uncertainties are whether a crisis contact averts suicides at all (studies of the 988 Lifeline's rollout disagree) and how many young people would have found help elsewhere; the result is mostly uncertainty, its range spanning more than tenfold.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: The Trevor Project, crisis services",
+    "url": "https://charityevals.org/the-trevor-project",
+    "published": "2026-11-27",
+    "retrieved": "2026-11-27"
+  },
+  "story": {
+    "sentence": "Every **{cost_total / contacts|$}** answers **one call, chat or text** from an LGBTQ+ young person in crisis.",
+    "questions": {
+      "effect_duration_years": "For how long does a young person feel better after reaching a counselor?",
+      "initial_effect_sd": "How much does one crisis conversation ease a young person's distress?",
+      "contacts_per_person": "How many times does the same young person reach out in a year?",
+      "cri_evidence_adj": "How much do published trials of one-session help overstate its effect?",
+      "repeat_contact_credit": "When a young person reaches out again, how much does that conversation add, compared with the first?",
+      "contacter_suicide_rr": "How much likelier to die by suicide are young people who reach out, than young people overall?",
+      "share_excess_removed": "How much of that extra risk does a crisis conversation take away?",
+      "no_other_help_share": "How many would have had nowhere else to turn?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to The Trevor Project for its crisis services"
+      },
+      {
+        "op": "÷ {cost_total / contacts|$}",
+        "text": "per call, chat or text answered"
+      },
+      {
+        "total": "1000 * contacts / cost_total",
+        "text": "crisis conversations"
+      },
+      {
+        "op": "× {result * (cri_wellbys + spc_wellbys) / (cri_wellbys + spc_wellbys + wellbys_from_uov) / (1000 * contacts / cost_total)}",
+        "text": "years of healthy life each, from feeling better for a few months"
+      },
+      {
+        "total": "result * (cri_wellbys + spc_wellbys) / (cri_wellbys + spc_wellbys + wellbys_from_uov)|y",
+        "text": "years of healthy life from less distress"
+      },
+      {
+        "op": "+ {result * wellbys_from_uov / (cri_wellbys + spc_wellbys + wellbys_from_uov)|y}",
+        "text": "from suicides averted"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "resources": [
+    {
+      "title": "The Trevor Project, Inc. and subsidiaries, audited consolidated financial statements, year ended 31 July 2025",
+      "url": "https://storage.googleapis.com/trevor-web-public/2026/08/0b8bc890-fs-thetrevorproject-073125-short-final-signed.pdf",
+      "type": "charity",
+      "note": "Functional expenses by programme (p. 5), in-kind contributions (note 6), net assets (notes 8-9), the 988 contract's end (note 1)."
+    },
+    {
+      "title": "The Trevor Project, Inc., Form 990 for the year ended 31 July 2025 (public disclosure copy)",
+      "url": "https://storage.googleapis.com/trevor-web-public/2026/08/57a2ec37-fy25-trevor-990-final-signed-public-disclosure.pdf",
+      "type": "charity",
+      "note": "Programme descriptions (Part III), government grants (Part VIII), spending in Mexico (Schedule F)."
+    },
+    {
+      "title": "The Trevor Project, Annual Report fiscal year 2025 (1 August 2024 to 31 July 2025)",
+      "url": "https://storage.googleapis.com/trevor-web-public/2026/08/903d573e-ttp_fy2025_annualreport.pdf",
+      "type": "charity",
+      "note": "Crisis contacts, TrevorSpace users, volunteers, the 988 shutdown."
+    },
+    {
+      "title": "Schleider and Weisz (2017), Little treatments, promising effects? Meta-analysis of single-session interventions for youth psychiatric problems, J Am Acad Child Adolesc Psychiatry 56(2)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28117056/",
+      "type": "study",
+      "note": "The effect of one session, from 50 trials."
+    },
+    {
+      "title": "Gould, Kalafat, Harrismunfakh and Kleinman (2007), An evaluation of crisis hotline outcomes. Part 2: Suicidal callers, Suicide and Life-Threatening Behavior 37(3)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17579545/",
+      "type": "study",
+      "note": "Suicidal callers' change during the call and three weeks later."
+    },
+    {
+      "title": "Hoffberg, Stearns-Yoder and Brenner (2020), The effectiveness of crisis line services: a systematic review, Frontiers in Public Health 7:399",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6978712/",
+      "type": "study",
+      "note": "The state of the evidence on crisis lines."
+    },
+    {
+      "title": "Hansen, Kannan and Zhang (2026), The Impact of Suicide Hotlines on Health: Evidence from 988 Implementation, NBER Working Paper 35601",
+      "url": "https://www.nber.org/papers/w35601",
+      "type": "study",
+      "note": "988's extra capacity and suicide mortality."
+    },
+    {
+      "title": "Marcotte (2026), The 988 Suicide and Crisis Lifeline and Suicide, IZA Discussion Paper 19038",
+      "url": "https://docs.iza.org/dp19038.pdf",
+      "type": "study",
+      "note": "988 and youth suicide; the youth suicide rate."
+    },
+    {
+      "title": "Green, Goldbach and Rhoades (2019), Is there a need for LGBT-specific suicide crisis services? Society for Social Work and Research conference abstract (published as Goldbach et al. 2019, Crisis 40(3))",
+      "url": "https://sswr.confex.com/sswr/2019/webprogram/Paper35449.html",
+      "type": "study",
+      "note": "Where Trevor's users would otherwise have turned."
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "Crisis contacts answered in the year and TrevorSpace's users, as Trevor reports them; contacts become young people by a judged number of contacts each."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What a crisis conversation, or a moderated peer community, does for a young person's distress and wellbeing, from the nearest controlled evidence, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "deaths",
+      "title": "Deaths averted, valued the site's way",
+      "kind": "ours",
+      "explainer": "Deaths a mental-health program averts (suicides) are valued like every death on the site, in units of value (GiveWell's moral weight for the age band × your value of a life), and enter the WELLBYs only through one fixed row, which the WELLBY unit's conversion cancels: so they don't move with the WELLBY slider (docs/normalization.md 2.3, INV-17)."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "rows": [
+    {
+      "id": "crisis_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Crisis services, fiscal 2025 (August 2024 to July 2025), as reported",
+      "format": "usd",
+      "value": 54713906,
+      "kind": "observed",
+      "source": {
+        "title": "The Trevor Project, Inc. and subsidiaries, audited consolidated financial statements, year ended 31 July 2025",
+        "url": "https://storage.googleapis.com/trevor-web-public/2026/08/0b8bc890-fs-thetrevorproject-073125-short-final-signed.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 5, consolidated statement of functional expenses",
+        "quote": "TOTAL 2025 FUNCTIONAL EXPENSES 54,713,906$ 2,101,466$ 2,856,345$ 59,671,717$ 5,760,701$ 7,783,514$ 73,215,932$"
+      },
+      "explainer": "The Crisis Services column: TrevorLifeline (phone), TrevorChat and TrevorText in the US, the 988 Lifeline's LGBTQI+ youth chat, text and phone subnetworks Trevor answered under a federal contract until 17 July 2025, and digital crisis services in Mexico (Trevor Mexico, $2.6M sent there on the Form 990's Schedule F). The accounts have three programme columns (Crisis Services, Research, Advocacy and Education); TrevorSpace, the peer-support site, is not named in them, and is counted here as a branch of this line (its cost is small beside the crisis lines). Includes the donated services allocated to the column, which come off below."
+    },
+    {
+      "id": "crisis_legal",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Legal services in the crisis services column",
+      "format": "usd",
+      "value": 489077,
+      "kind": "observed",
+      "source": {
+        "title": "The Trevor Project, Inc. and subsidiaries, audited consolidated financial statements, year ended 31 July 2025",
+        "url": "https://storage.googleapis.com/trevor-web-public/2026/08/0b8bc890-fs-thetrevorproject-073125-short-final-signed.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 5, consolidated statement of functional expenses",
+        "quote": "Legal Services 489,077 15,775 1,315,899 1,820,751 43,200 41,703 1,905,654"
+      }
+    },
+    {
+      "id": "crisis_advertising",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Advertising and public awareness in the crisis services column",
+      "format": "usd",
+      "value": 1224068,
+      "kind": "observed",
+      "source": {
+        "title": "The Trevor Project, Inc. and subsidiaries, audited consolidated financial statements, year ended 31 July 2025",
+        "url": "https://storage.googleapis.com/trevor-web-public/2026/08/0b8bc890-fs-thetrevorproject-073125-short-final-signed.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 5, consolidated statement of functional expenses",
+        "quote": "Advertising and Public Awareness 1,224,068 228,057 309 1,452,434 - 1,683,314 3,135,748"
+      }
+    },
+    {
+      "id": "inkind_legal_share",
+      "section": "cost",
+      "label": "Share of legal services that was donated",
+      "format": "percent",
+      "formula": "@the_trevor_project.inkind_legal_2025 / @the_trevor_project.legal_total_2025",
+      "explainer": "Pro bono legal work and donated media are others' resources, not Trevor's cost (Convention 2): off both sides of the overhead ratio, into the attribution share. Note 6 of the audited statements says donated services are allocated like other expenses, so each column's legal and advertising lines are taken to hold the same donated share."
+    },
+    {
+      "id": "inkind_advertising_share",
+      "section": "cost",
+      "label": "Share of advertising that was donated",
+      "format": "percent",
+      "formula": "@the_trevor_project.inkind_advertising_2025 / @the_trevor_project.advertising_total_2025"
+    },
+    {
+      "id": "crisis_inkind",
+      "section": "cost",
+      "label": "Donated services in the crisis services column",
+      "format": "usd",
+      "formula": "crisis_legal * inkind_legal_share + crisis_advertising * inkind_advertising_share"
+    },
+    {
+      "id": "program_inkind",
+      "section": "cost",
+      "label": "Donated services in all programmes",
+      "format": "usd",
+      "formula": "@the_trevor_project.program_legal_2025 * inkind_legal_share + @the_trevor_project.program_advertising_2025 * inkind_advertising_share"
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Crisis services and TrevorSpace, fiscal 2025, less donated services",
+      "format": "usd",
+      "formula": "crisis_spend - crisis_inkind",
+      "explainer": "What Trevor itself paid for the crisis lines in the year the contacts below were answered ({{row:program_spend}}). The federal 988 contract paid for part of it (government grants of $19.2M on the Form 990, Part VIII line 1e): money paid to Trevor for its own work is Trevor's cost."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total expenses less donated services, fiscal 2025",
+      "format": "usd",
+      "formula": "@the_trevor_project.total_expenses_2025 - @the_trevor_project.inkind_legal_2025 - @the_trevor_project.inkind_advertising_2025"
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Programme expenses less donated services, fiscal 2025",
+      "format": "usd",
+      "formula": "@the_trevor_project.program_expenses_2025 - program_inkind"
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ program expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads management and fundraising over programs in proportion to their cost, as GiveWell and ACE do."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the crisis services, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "contacts",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Crisis contacts answered (calls, chats and texts), fiscal 2025",
+      "format": "integer",
+      "value": 390000,
+      "kind": "observed",
+      "source": {
+        "title": "The Trevor Project, Annual Report fiscal year 2025 (1 August 2024 to 31 July 2025)",
+        "url": "https://storage.googleapis.com/trevor-web-public/2026/08/903d573e-ttp_fy2025_annualreport.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 7, By the numbers",
+        "quote": "390K+ crisis contacts directly served through TrevorLifeline, TrevorChat, and TrevorText"
+      },
+      "explainer": "Trevor's own count of conversations answered, in the US and Mexico. It includes the contacts routed to Trevor through the 988 Lifeline's LGBTQ+ youth option: the count doubled to more than half a million in the first year of 988 (fiscal 2023), was 450,000 in fiscal 2024 (Annual Report FY2024, p. 7) and fell to 390,000 as Trevor cut costs and staff in fiscal 2025. No independent count; contacts, not people."
+    },
+    {
+      "id": "contacts_per_person",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Contacts per young person in the year",
+      "format": "number",
+      "value": {
+        "low": 2.7,
+        "best": 4,
+        "high": 8
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "The Trevor Project, Annual Report fiscal year 2025 (1 August 2024 to 31 July 2025)",
+        "url": "https://storage.googleapis.com/trevor-web-public/2026/08/903d573e-ttp_fy2025_annualreport.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 9, Volunteers",
+        "quote": "The Trevor Project's highly trained volunteer crisis counselors engaged with 35% of crisis conversations in the U.S. and 40% in Mexico. A total of 1K+ volunteers contributed 77K+ hours of service, supporting 51K+ youth."
+      },
+      "explainer": "Trevor publishes contacts, not people, except for its volunteers: they took about 35% of the 390,000 conversations (about 137,000) and supported 51,000 young people, If volunteers take conversations at random, each young person has at least a 35% chance of reaching one, so there are at most about 146,000 young people and at least 2.7 contacts each; if every young person reached a volunteer, 51,000 young people and 7.6 each (the 35% is the US share, applied to all contacts, Mexico's 40% making little difference). Crisis lines are used repeatedly: Denmark's national suicide helpline had 526,533 calls from 31,317 callers over three and a half years, a few daily callers making 62% of them (Erlangsen et al. 2025). Judgment 4 contacts per young person (2.7 to 8)."
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "Young people who reached a counselor in the year",
+      "format": "integer",
+      "formula": "contacts / contacts_per_person",
+      "explainer": "Everyone answered counts, not only those at risk of suicide: the effect below is an average over all who reach out (coming out, family, anxiety and depression as well as suicidal crises)."
+    },
+    {
+      "id": "spc_users",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Young people who used TrevorSpace, fiscal 2025",
+      "format": "integer",
+      "value": 32000,
+      "kind": "observed",
+      "source": {
+        "title": "The Trevor Project, Annual Report fiscal year 2025 (1 August 2024 to 31 July 2025)",
+        "url": "https://storage.googleapis.com/trevor-web-public/2026/08/903d573e-ttp_fy2025_annualreport.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 18, TrevorSpace",
+        "quote": "Across 180+ countries, TrevorSpace united 32K+ users as part of a growing community of peers"
+      },
+      "explainer": "TrevorSpace is Trevor's moderated social network for LGBTQ+ people aged 13 to 24 (53,000 users in fiscal 2024). Users, not active members: how many engaged beyond a visit is in spc_implementation_adj. Users are in 180+ countries; most are taken to be in the US, valued with the US household size, a small simplification for a small branch."
+    },
+    {
+      "id": "cost_per_person",
+      "section": "reach",
+      "label": "Cost per young person reached (crisis contacts and TrevorSpace)",
+      "format": "usd",
+      "formula": "cost_total / (people_reached + spc_users)",
+      "explainer": "Context: almost all of it is the crisis lines."
+    },
+    {
+      "id": "cost_per_contact",
+      "section": "reach",
+      "label": "Cost per crisis contact answered",
+      "format": "usd",
+      "formula": "cost_total / contacts",
+      "explainer": "Context: {{row:cost_per_contact}} a conversation with overhead, nearly all of it counselors' pay (personnel was 86% of the crisis column)."
+    },
+    {
+      "id": "initial_effect_sd",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Effect of a crisis contact on distress and depression just after it (standard deviations)",
+      "format": "number",
+      "value": {
+        "low": 0.05,
+        "best": 0.15,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "unit": "SD",
+      "source": {
+        "title": "Schleider and Weisz (2017), Little treatments, promising effects? Meta-analysis of single-session interventions for youth psychiatric problems, J Am Acad Child Adolesc Psychiatry 56(2)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28117056/",
+        "retrieved": "2026-11-27",
+        "page": "abstract",
+        "quote": "ESs were largest for anxiety (0.56) and conduct problems (0.54) [...] (e.g., 0.21 for depression) [...] larger ESs for studies with no treatment (0.41) versus active controls (0.14); developmental periods, with greater ESs for children (0.42) than adolescents (0.19)"
+      },
+      "explainer": "No controlled trial of a crisis line's effect on wellbeing exists (Hoffberg et al. 2020: 33 studies, most at high risk of bias, 'high quality evidence demonstrating crisis line effectiveness is lacking'). Studies of US crisis lines without a control group find callers' crisis state, suicidality, hopelessness and psychological pain fall during the call and keep falling over the next three weeks (Kalafat et al. 2007; Gould et al. 2007), but people call at a peak of distress that would partly pass anyway. The nearest controlled evidence is single-session interventions for young people: 50 trials, g = 0.32 overall, 0.19 for adolescents, 0.21 for depression and 0.14 against active controls (Schleider and Weisz 2017). A crisis conversation is one session, but not a structured programme built to change symptoms: 0.15 SD (0.05 to 0.3)."
+    },
+    {
+      "id": "effect_duration_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years until the effect of a contact has faded",
+      "format": "number",
+      "value": {
+        "low": 0.15,
+        "best": 0.4,
+        "high": 1
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "source": {
+        "title": "Schleider and Weisz (2017), Little treatments, promising effects? Meta-analysis of single-session interventions for youth psychiatric problems, J Am Acad Child Adolesc Psychiatry 56(2)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28117056/",
+        "retrieved": "2026-11-27",
+        "page": "abstract",
+        "quote": "follow-up lengths, with smaller ESs for follow-ups exceeding 13 weeks"
+      },
+      "explainer": "Single-session effects shrink after about three months (Schleider and Weisz 2017), and the uncontrolled crisis-line follow-ups stop at three weeks (Gould et al. 2007). Linear fade to zero over about five months: 0.4 years (two months to a year). Repeat contacts each add a share of a fresh fade (repeat_contact_credit)."
+    },
+    {
+      "id": "repeat_contact_credit",
+      "domain": "share",
+      "section": "effect",
+      "label": "Effect of each repeat contact, as a share of a first contact's",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.25,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "A young person who reaches out again is often in a new crisis, and single-session trials show one session's effect on its own; but a repeat contact inside the fade of the last one adds less than a fresh start, and frequent contacters gain least from each (Erlangsen et al. 2025: the few daily callers often hung up). A quarter of a first contact's effect (0 to 60%)."
+    },
+    {
+      "id": "contact_episodes_per_person",
+      "section": "effect",
+      "label": "Contact effects per young person in the year, in first-contact equivalents",
+      "format": "number",
+      "formula": "1 + (contacts_per_person - 1) * repeat_contact_credit",
+      "explainer": "The first contact's full effect plus each repeat's share; read by both the wellbeing effect and the suicides averted."
+    },
+    {
+      "id": "effect_decay_sd_per_year",
+      "section": "effect",
+      "label": "Implied decay of the effect (SDs per year)",
+      "format": "number",
+      "formula": "initial_effect_sd / effect_duration_years",
+      "unit": "SD / year",
+      "explainer": "Context: compare with the decay rates reported in follow-up studies."
+    },
+    {
+      "id": "continuous_discount_rate",
+      "section": "effect",
+      "label": "Discount rate, continuous",
+      "format": "number",
+      "formula": "ln(1 + $discount_rate)",
+      "explainer": "The shared yearly rate as a continuous rate, so the effect can be discounted smoothly as it fades."
+    },
+    {
+      "id": "discount_factor",
+      "section": "effect",
+      "label": "Discount factor for the fading effect",
+      "format": "percent",
+      "formula": "if(continuous_discount_rate > 0, (continuous_discount_rate * effect_duration_years - 1 + exp(-(continuous_discount_rate * effect_duration_years))) / (0.5 * (continuous_discount_rate * effect_duration_years) * (continuous_discount_rate * effect_duration_years)), 1)",
+      "explainer": "Present value of the triangle (linear fade to zero) at the shared rate, as a share of its undiscounted area; as in the HLI models."
+    },
+    {
+      "id": "sd_years_per_person",
+      "section": "effect",
+      "label": "Total effect per person (SD-years, discounted)",
+      "format": "number",
+      "formula": "0.5 * initial_effect_sd * effect_duration_years * discount_factor * contact_episodes_per_person",
+      "explainer": "Area of the triangle (linear decay from the initial effect to zero, discounted), for each contact effect the young person gets in the year."
+    },
+    {
+      "id": "wellbys_per_person",
+      "section": "effect",
+      "label": "WELLBYs per young person reached",
+      "format": "number",
+      "formula": "sd_years_per_person * @wellby_factors.wellbys_per_sd_year",
+      "unit": "WELLBYs",
+      "explainer": "SD-years into WELLBYs at the site's one rate (@wellby_factors)."
+    },
+    {
+      "id": "household_size",
+      "section": "effect",
+      "label": "Household size",
+      "format": "number",
+      "formula": "@household_size.united_states",
+      "explainer": "The US average household (facts/household_size.json); almost all contacts are from the US, a few from Mexico."
+    },
+    {
+      "id": "household_multiplier",
+      "section": "effect",
+      "label": "Household multiplier (young person plus spillovers)",
+      "format": "multiple",
+      "formula": "1 + (household_size - 1) * @wellby_factors.household_spillover_ratio_psychotherapy",
+      "explainer": "Each other household member gains the site's one share of the young person's effect (HLI's, @wellby_factors). Many young LGBTQ+ people who call are in conflict with their family, so the spillover may be smaller than for therapy clients; the shared share is kept and the doubt is in cri_evidence_adj.",
+      "side_effect": "factor"
+    },
+    {
+      "id": "spc_effect_sd",
+      "domain": "positive",
+      "section": "effect",
+      "label": "TrevorSpace: effect on distress or wellbeing of using a moderated peer community (standard deviations)",
+      "format": "number",
+      "value": {
+        "low": 0.01,
+        "best": 0.05,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "unit": "SD",
+      "explainer": "No evaluation of TrevorSpace and no trial of online peer communities for LGBTQ+ young people was found; surveys link affirming online spaces and peers with lower distress, but young people who feel better are also likelier to join. A small fraction of the single-session effect above: 0.05 SD (0.01 to 0.15)."
+    },
+    {
+      "id": "spc_effect_duration_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "TrevorSpace: years until the effect has faded",
+      "format": "number",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Reference class: the single-session trials behind the crisis branch, whose effects shrink after about three months (Schleider and Weisz 2017); an online community can be visited again and again, so its effect lasts somewhat longer while a young person stays a member, which for most users is weeks to months. Half a year (two months to a year), fading linearly."
+    },
+    {
+      "id": "spc_rate_years",
+      "section": "effect",
+      "label": "TrevorSpace: continuous discount rate × duration",
+      "format": "number",
+      "formula": "continuous_discount_rate * spc_effect_duration_years"
+    },
+    {
+      "id": "spc_discount_factor",
+      "section": "effect",
+      "label": "TrevorSpace: discount factor for the fading effect",
+      "format": "percent",
+      "formula": "if(spc_rate_years > 0, (spc_rate_years - 1 + exp(-spc_rate_years)) / (0.5 * spc_rate_years * spc_rate_years), 1)"
+    },
+    {
+      "id": "spc_wellbys_per_person",
+      "section": "effect",
+      "label": "TrevorSpace: WELLBYs per user",
+      "format": "number",
+      "formula": "0.5 * spc_effect_sd * spc_effect_duration_years * spc_discount_factor * @wellby_factors.wellbys_per_sd_year",
+      "unit": "WELLBYs"
+    },
+    {
+      "id": "cri_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Evidence adjustment: crisis contacts",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Publication and small-study bias only: Schleider and Weisz (2017) pool 50 trials, many small, and published single-session effects overstate what replications find. The transfer from structured single-session programmes to an unscripted crisis conversation is asked once, in initial_effect_sd (0.15 against the adolescents' 0.19). 0.8 (0.5 to 1): after this step the effect is 0.12 SD, about 0.63 of the adolescent figure. It applies to the wellbeing effect only; the suicides take their evidence doubt in share_excess_removed's range."
+    },
+    {
+      "id": "spc_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Evidence adjustment: TrevorSpace",
+      "format": "multiple",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "The effect is a judgment with no study behind it, and online communities can also expose young people to distressing content or harassment despite moderation: 0.5 (0.2 to 0.9)."
+    },
+    {
+      "id": "no_other_help_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of young people who would have had no crisis support without Trevor",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.45,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Green, Goldbach and Rhoades (2019), Is there a need for LGBT-specific suicide crisis services? Society for Social Work and Research conference abstract (published as Goldbach et al. 2019, Crisis 40(3))",
+        "url": "https://sswr.confex.com/sswr/2019/webprogram/Paper35449.html",
+        "retrieved": "2026-11-27",
+        "page": "Results",
+        "quote": "Most respondents indicated they either would not have contacted another help line (26%) or are not sure (48%)."
+      },
+      "explainer": "Of 657 young people surveyed after contacting an LGBT-specific national crisis service, Trevor (Green, Goldbach and Rhoades 2019), 26% would not have contacted another line and 48% were unsure. Since 988 launched in 2022 a general three-digit line is better known; its LGBTQ+ youth option closed on 17 July 2025, so the general line is the other choice now. Those unsure split about evenly: 45% (25 to 70%)."
+    },
+    {
+      "id": "other_line_effect_vs_trevor",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Effect of a general crisis line for those who would have used one, relative to Trevor's",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Those who would have used another line get the same kind of help from counselors not trained for LGBTQ+ youth; 42% of Trevor's surveyed users chose it for its LGBTQ+-affirming counselors (Green, Goldbach and Rhoades 2019), and general lines' waits were longer before 988's funding. No comparison of outcomes exists: 70% (40 to 100%)."
+    },
+    {
+      "id": "cri_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share of the crisis contacts' effect that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "no_other_help_share + (1 - no_other_help_share) * (1 - other_line_effect_vs_trevor)",
+      "explainer": "Those with nowhere else to go, plus the gap between Trevor and a general line for the rest. The donor's dollar now pays for Trevor's own lines (the 988 contract ended), so this is the counterfactual of a contact on those lines; for the 988 contacts of fiscal 2025 another provider in the network would have answered, but that money was the government's, not a donor's."
+    },
+    {
+      "id": "spc_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of TrevorSpace's effect that wouldn't have happened anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Other online spaces for LGBTQ+ young people exist (forums, Discord servers, social media), mostly unmoderated or not limited to under-25s; TrevorSpace adds safety and moderation more than a place to meet: 50% (25 to 80%)."
+    },
+    {
+      "id": "volunteer_hours",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Hours given by volunteer crisis counselors, fiscal 2025",
+      "format": "integer",
+      "value": 77000,
+      "kind": "observed",
+      "source": {
+        "title": "The Trevor Project, Annual Report fiscal year 2025 (1 August 2024 to 31 July 2025)",
+        "url": "https://storage.googleapis.com/trevor-web-public/2026/08/903d573e-ttp_fy2025_annualreport.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 7 and p. 9 (Volunteers)",
+        "quote": "A total of 1K+ volunteers contributed 77K+ hours of service, supporting 51K+ youth."
+      },
+      "explainer": "Volunteers answered 35% of crisis conversations in the US and 40% in Mexico."
+    },
+    {
+      "id": "volunteer_value",
+      "section": "adjustments",
+      "label": "Volunteers' time, at the US value of a volunteer hour",
+      "format": "usd",
+      "formula": "volunteer_hours * @united_states.volunteer_hour_value_2025",
+      "explainer": "The shared 2025 value (most of the fiscal year falls in 2025); Mexico's volunteers are valued at the US rate, a small overstatement."
+    },
+    {
+      "id": "crisis_inkind_with_support",
+      "section": "adjustments",
+      "label": "Donated services behind the crisis services, with their share of donated overhead",
+      "format": "usd",
+      "formula": "crisis_inkind + (@the_trevor_project.inkind_legal_2025 + @the_trevor_project.inkind_advertising_2025 - program_inkind) * program_spend / program_expenses",
+      "explainer": "The column's own donated legal and advertising services plus its share, by cost, of those allocated to management and fundraising."
+    },
+    {
+      "id": "network_988_share",
+      "section": "adjustments",
+      "label": "988 network resources behind contacts on Trevor's own lines, as a share of cost",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "0: the 988 network's administrator, routing and national promotion (paid by SAMHSA outside Trevor's accounts) stood behind the 988-routed contacts of fiscal 2025, but the network's LGBTQ+ youth option closed on 17 July 2025. The counterfactual is framed on the contact the next dollar buys, on Trevor's own lines, and so is the credit: none of the network's resources sit behind those."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "Trevor's share of the resources behind the crisis contacts",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + crisis_inkind_with_support + volunteer_value + network_988_share * cost_total)",
+      "explainer": "Trevor's own spending against everyone's: the volunteers' unpaid hours and the donated services (Convention 2)."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used",
+      "format": "percent",
+      "formula": "attribution_share_shared",
+      "explainer": "The charity's share of the resources behind the outcome; it applies whichever way credit is shared."
+    },
+    {
+      "id": "cri_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Delivery adjustment: share of answered contacts that are real conversations with a young person",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.85,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Answered contacts include young people who leave early, test contacts, and adults or others outside the service's scope; on Denmark's helpline the few daily callers hung up on about half (49%) of their calls (Erlangsen et al. 2025). Repeat contacts are credited in repeat_contact_credit. 85% (70 to 95%)."
+    },
+    {
+      "id": "spc_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Delivery adjustment: share of TrevorSpace users who took part beyond a visit",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Online communities have many lurkers and one-time visitors; half of users judged to post or connect with others (25 to 80%)."
+    },
+    {
+      "id": "gift_to_grant_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Years a gift waits before it is spent",
+      "format": "number",
+      "value": {
+        "low": 0.13,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "The Trevor Project, Inc. and subsidiaries, audited consolidated financial statements, year ended 31 July 2025",
+        "url": "https://storage.googleapis.com/trevor-web-public/2026/08/0b8bc890-fs-thetrevorproject-073125-short-final-signed.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 3; notes 8, 9, 13 and 14",
+        "quote": "FINANCIAL ASSETS AVAILABLE TO MEET GENERAL EXPENDITURES WITHIN ONE YEAR $ 9,136,527"
+      },
+      "explainer": "Unspent funds over yearly spending (templates.md, waits): net assets of $39.7M at 31 July 2025, $24.2M without the board's $15.5M operating reserve, against $70.8M of spending less donated services: 0.34 to 0.56 years. The low end is the assets available within a year (note 13: $9.1M); the high end all net assets. After the year Trevor received a one-time $45M gift from MacKenzie Scott (note 14), which lengthens the wait for later gifts if held; 0.4 years (0.13 to 0.7)."
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Discount for the wait before a gift is spent",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ (0 - gift_to_grant_years)"
+    },
+    {
+      "id": "cri_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured: crisis contacts",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: Trevor counts the contacts, but no controlled evaluation of its own or any crisis line's effect on wellbeing or suicide exists; the effect is judged from single-session trials of other interventions. Counted less by the shared slider (docs/normalization.md 2.12)."
+    },
+    {
+      "id": "spc_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured: TrevorSpace",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: users are counted, the effect is a judgment with no study behind it."
+    },
+    {
+      "id": "cri_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined: crisis contacts",
+      "format": "multiple",
+      "formula": "cri_evidence_adj * cri_counterfactual_adj * attribution_share * cri_implementation_adj * wait_discount * cri_missing_data_adj"
+    },
+    {
+      "id": "deaths_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments to the suicides averted",
+      "format": "multiple",
+      "formula": "cri_counterfactual_adj * attribution_share * cri_implementation_adj * wait_discount * cri_missing_data_adj",
+      "explainer": "The crisis branch's adjustments without its evidence step, which is about the single-session trials behind the wellbeing effect; the suicides rest on the mortality studies, whose doubt is in share_excess_removed's range."
+    },
+    {
+      "id": "spc_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined: TrevorSpace",
+      "format": "multiple",
+      "formula": "spc_evidence_adj * spc_counterfactual_adj * attribution_share * spc_implementation_adj * wait_discount * spc_missing_data_adj"
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(cri_wellbys_unadjusted * cri_evidence_adj + spc_wellbys_unadjusted * spc_evidence_adj) / (cri_wellbys_unadjusted + spc_wellbys_unadjusted)"
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share that wouldn't have happened anyway (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(cri_wellbys_unadjusted * cri_counterfactual_adj + spc_wellbys_unadjusted * spc_counterfactual_adj) / (cri_wellbys_unadjusted + spc_wellbys_unadjusted)"
+    },
+    {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Delivery adjustment (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(cri_wellbys_unadjusted * cri_implementation_adj + spc_wellbys_unadjusted * spc_implementation_adj) / (cri_wellbys_unadjusted + spc_wellbys_unadjusted)"
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(cri_wellbys_unadjusted * cri_missing_data_adj + spc_wellbys_unadjusted * spc_missing_data_adj) / (cri_wellbys_unadjusted + spc_wellbys_unadjusted)"
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(cri_wellbys + spc_wellbys) / (cri_wellbys_unadjusted + spc_wellbys_unadjusted)"
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": -0.03,
+        "best": 0.03,
+        "high": 0.1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Kalafat, Gould, Munfakh and Kleinman (2007), An evaluation of crisis hotline outcomes. Part 1: Nonsuicidal crisis callers, Suicide and Life-Threatening Behavior 37(3)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17579544/",
+        "retrieved": "2026-11-27",
+        "page": "abstract",
+        "quote": "approximately one third of those provided with mental health referrals had followed up with the referral by the time of the follow-up assessment"
+      },
+      "explainer": "Referrals: about a third of crisis callers given a mental-health referral had followed it up three weeks later (Kalafat et al. 2007), and some of that care would not have happened otherwise (+0.04). Emergency rescues: a small share of contacts at imminent risk end with police or emergency services, which some young people experience as harmful (-0.005). Poor conversations that leave a young person feeling worse or less willing to seek help again (-0.005). Net +0.03 (-0.03 to 0.10).",
+      "side_effect": "added"
+    },
+    {
+      "id": "youth_suicide_rate",
+      "section": "deaths",
+      "label": "Yearly suicide rate of young people aged 15 to 24 in the US",
+      "format": "small",
+      "formula": "@united_states.suicide_rate_15_24",
+      "explainer": "The shared US figure, 14 per 100,000 (11 to 16), read by both Trevor models. A few users are in Mexico; their being LGBTQ+ and in crisis is in contacter_suicide_rr."
+    },
+    {
+      "id": "contacter_suicide_rr",
+      "domain": "ratio",
+      "section": "deaths",
+      "label": "Relative risk of suicide in the months after a crisis contact, against young people overall",
+      "format": "multiple",
+      "value": {
+        "low": 3,
+        "best": 10,
+        "high": 30
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Marcotte (2026), The 988 Suicide and Crisis Lifeline and Suicide, IZA Discussion Paper 19038",
+        "url": "https://docs.iza.org/dp19038.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 24",
+        "quote": "Veterans Health Administration patients who called the Veterans Crisis Line died by suicide at 298 per 100,000 over the following year (Hannemann et al. 2020), and more than half of suicidal Lifeline callers had prior attempts (Gould et al. 2007)"
+      },
+      "explainer": "Veterans who called the Veterans Crisis Line died by suicide at 298 per 100,000 in the following year, about eight times the veterans' rate of about 35; risk is highest in the weeks after a crisis, when the contact's effect is counted. LGBTQ+ young people report suicide attempts at several times their peers' rates (12% of Trevor's 2024 survey in the past year), but many contacts are about coming out, family or relationships rather than suicide. 10 times (3 to 30)."
+    },
+    {
+      "id": "share_excess_removed",
+      "domain": "share",
+      "section": "deaths",
+      "label": "Share of the contacters' excess suicide risk a contact removes while its effect lasts",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Hansen, Kannan and Zhang (2026), The Impact of Suicide Hotlines on Health: Evidence from 988 Implementation, NBER Working Paper 35601",
+        "url": "https://www.nber.org/papers/w35601",
+        "retrieved": "2026-11-27",
+        "page": "abstract",
+        "quote": "these operational gains did not translate into detectable reductions in suicide mortality. The mortality estimates are precise enough to rule out even modest short-run reductions"
+      },
+      "explainer": "This range carries the evidence doubt for the suicides (no separate evidence step applies to them). The evidence pulls both ways. Two difference-in-differences studies of 988's rollout find that states where more calls came to be answered saw no detectable fall in suicide (Hansen, Kannan and Zhang 2026; Marcotte 2026), though they measure extra capacity at the margin, not a line's existence. A trend comparison finds youth suicides (15 to 34) 11% lower than expected from July 2022 to December 2024, more where 988 was used more (Patel, Liu and Jena 2026, JAMA, summarised by The Policy Scientist), but it cannot separate 988 from other changes. Among suicidal callers followed up three weeks later, many said the call had helped stop them harming themselves (Gould et al. 2007; self-report, a third followed up). 10% (2 to 30%)."
+    },
+    {
+      "id": "deaths_averted_per_person",
+      "section": "deaths",
+      "label": "Suicides averted per young person reached (before adjustments)",
+      "format": "small",
+      "formula": "youth_suicide_rate * (contacter_suicide_rr - 1) * share_excess_removed * 0.5 * effect_duration_years * discount_factor * contact_episodes_per_person",
+      "explainer": "The site's recipe (templates.md, wellbeing): the young people's yearly suicide rate × their excess relative risk × the share of the excess removed, over the effect's months as it fades, discounted like the WELLBYs, for each contact effect the young person gets in the year."
+    },
+    {
+      "id": "share_minors",
+      "domain": "share",
+      "section": "deaths",
+      "label": "Share of the young people reached who are under 18",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.5,
+        "high": 0.65
+      },
+      "kind": "judgment",
+      "explainer": "Trevor serves people aged 13 to 24 (seven years under 18, five over) and does not publish the age split of its contacts; teenagers use text and chat more, young adults are more often in crisis on their own. Judged at half (35 to 65%)."
+    },
+    {
+      "id": "value_per_death",
+      "section": "deaths",
+      "label": "Value of a death averted (units of value)",
+      "format": "number",
+      "formula": "(share_minors * @moral_weights.givewell_age_15_19 + (1 - share_minors) * @moral_weights.givewell_age_20_24) * $life_value_multiplier",
+      "unit": "units of value",
+      "explainer": "GiveWell's moral weights for the five-year age bands, under-18s at the 15-19 weight (13- and 14-year-olds, valued a little higher at 10-14, are few) and the rest at 20-24, times your value of a life."
+    },
+    {
+      "id": "uov_valued_outside_wellbys",
+      "section": "deaths",
+      "label": "Deaths averted, in units of value",
+      "format": "number",
+      "formula": "people_reached * deaths_averted_per_person * deaths_total_adj * value_per_death",
+      "unit": "units of value",
+      "explainer": "TrevorSpace's users are not reached in a crisis and no evidence ties it to suicide: no deaths are counted for it."
+    },
+    {
+      "id": "wellbys_from_uov",
+      "section": "deaths",
+      "label": "Deaths averted, in WELLBYs (cancelled by the unit's conversion)",
+      "format": "number",
+      "formula": "uov_valued_outside_wellbys / ($daly_per_wellby * $uov_per_daly)",
+      "unit": "WELLBYs",
+      "explainer": "The one row that puts units of value into WELLBYs; the WELLBY unit's conversion multiplies it back, so the deaths count exactly their shared value at any WELLBY rate."
+    },
+    {
+      "id": "cri_wellbys_unadjusted",
+      "section": "outcome",
+      "label": "Crisis contacts: WELLBYs before adjustments",
+      "format": "number",
+      "formula": "people_reached * wellbys_per_person * household_multiplier",
+      "unit": "WELLBYs"
+    },
+    {
+      "id": "spc_wellbys_unadjusted",
+      "section": "outcome",
+      "label": "TrevorSpace: WELLBYs before adjustments",
+      "format": "number",
+      "formula": "spc_users * spc_wellbys_per_person * household_multiplier",
+      "unit": "WELLBYs"
+    },
+    {
+      "id": "cri_wellbys",
+      "section": "outcome",
+      "label": "Crisis contacts: WELLBYs",
+      "format": "number",
+      "formula": "cri_wellbys_unadjusted * cri_total_adj",
+      "unit": "WELLBYs"
+    },
+    {
+      "id": "spc_wellbys",
+      "section": "outcome",
+      "label": "TrevorSpace: WELLBYs",
+      "format": "number",
+      "formula": "spc_wellbys_unadjusted * spc_total_adj",
+      "unit": "WELLBYs"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "WELLBYs",
+      "format": "number",
+      "formula": "(cri_wellbys + spc_wellbys + wellbys_from_uov) * (1 + unmodelled_benefits_adj)",
+      "unit": "WELLBYs"
+    },
+    {
+      "id": "wellbys_per_dollar",
+      "section": "outcome",
+      "label": "WELLBYs per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total",
+      "unit": "WELLBYs / $"
+    },
+    {
+      "id": "staff_pay",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Personnel costs, all functions, fiscal 2025",
+      "format": "usd",
+      "value": 58862013,
+      "kind": "observed",
+      "source": {
+        "title": "The Trevor Project, Inc. and subsidiaries, audited consolidated financial statements, year ended 31 July 2025",
+        "url": "https://storage.googleapis.com/trevor-web-public/2026/08/0b8bc890-fs-thetrevorproject-073125-short-final-signed.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 5, consolidated statement of functional expenses",
+        "quote": "TOTAL PERSONNEL COSTS 47,327,143 1,476,020 1,378,005 50,181,168 4,714,773 3,966,072 58,862,013"
+      }
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of cost",
+      "format": "percent",
+      "formula": "staff_pay / total_expenses",
+      "explainer": "Salaries, payroll taxes and benefits over total expenses less donated services (Convention 1)."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_health_field",
+      "explainer": "Crisis counselors are health and field staff at a nonprofit: the shared gap."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "wellbys_per_donor_dollar",
+      "section": "donor",
+      "label": "WELLBYs per dollar you give",
+      "format": "small",
+      "formula": "wellbys_per_dollar * donor_cost_share",
+      "unit": "WELLBYs / $"
+    }
+  ],
+  "output": {
+    "row": "wellbys_per_donor_dollar",
+    "unit": "wellby",
+    "label": "WELLBYs per dollar you give",
+    "native": {
+      "row": "wellbys_per_dollar",
+      "unit": "wellby"
+    }
+  }
+}
