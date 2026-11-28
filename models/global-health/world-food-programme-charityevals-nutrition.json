@@ -1,0 +1,1098 @@
+{
+  "id": "world-food-programme-charityevals-nutrition",
+  "name": "World Food Programme: treating and preventing malnutrition (charityevals)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {"SSD":0.13,"SDN":0.12,"AFG":0.11,"COD":0.08,"ETH":0.08,"SOM":0.08,"YEM":0.08,"TCD":0.07,"NGA":0.07,"PAK":0.06,"HTI":0.04,"NER":0.04,"MLI":0.04},
+  "beneficiaries_note": "Our build: treatment and prevention of malnutrition, spread over the countries where WFP's nutrition spending is largest (South Sudan has the largest under strategic outcome 2; Sudan, Afghanistan and the Sahel under crisis response; annual performance report 2025 and audited accounts para. 56), a judgment as WFP publishes no nutrition split by country.",
+  "template": "direct-health",
+  "estimate_basis": "unit_cost",
+  "charity": "world-food-programme",
+  "owner": "charityevals",
+  "summary": "The World Food Programme's nutrition programmes in 2025: specialised foods to treat moderate acute malnutrition for 13 million children and pregnant and breastfeeding women, and to prevent it for 11 million more, mostly in crisis countries such as South Sudan, Sudan, Chad, Somalia, the DRC, Afghanistan and Yemen, about a tenth of its programme money. The model counts the deaths of moderately wasted children that treatment averts (from cohort studies of wasting's mortality and an expert panel's view of treatment), the child deaths prevention averts (one trial in Niger) and the stillbirths that supplementing pregnant women averts (a Cochrane review): about {{result}} years of healthy life per 1,000 dollars (plausible range {{range}}). The biggest uncertainties are how much of a wasted child's risk treatment removes and whether prevention cuts deaths at all; WFP measures recovery but not deaths averted against a comparison, so both branches are discounted for missing data.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: World Food Programme's treatment and prevention of malnutrition (2025)",
+    "url": "https://charityevals.org/world-food-programme/world-food-programme-charityevals-nutrition",
+    "published": "2026-11-27",
+    "retrieved": "2026-11-27"
+  },
+  "resources": [
+    {
+      "type": "charity",
+      "title": "WFP, Audited annual accounts 2025 (WFP/EB.A/2026/6-A/1)",
+      "url": "https://executiveboard.wfp.org/document_download/WFP-0000173331"
+    },
+    {
+      "type": "charity",
+      "title": "WFP, Annual performance report for 2025 (WFP/EB.A/2026/4-A)",
+      "url": "https://executiveboard.wfp.org/document_download/WFP-0000173595"
+    },
+    {
+      "type": "charity",
+      "title": "WFP, Annual performance report for 2025, annex II-D: Expenditure per beneficiary analysis",
+      "url": "https://executiveboard.wfp.org/document_download/WFP-0000173790"
+    },
+    {
+      "type": "study",
+      "title": "Olofin et al., 'Associations of suboptimal growth with all-cause and cause-specific mortality in children under five years: a pooled analysis of ten prospective studies', PLoS One 8(5): e64636 (2013)",
+      "url": "https://europepmc.org/article/PMC/PMC3667136"
+    },
+    {
+      "type": "study",
+      "title": "Lenters et al., 'Treatment of severe and moderate acute malnutrition in low- and middle-income settings: a systematic review, meta-analysis and Delphi process', BMC Public Health 13 (Suppl 3): S23 (2013)",
+      "url": "https://europepmc.org/article/PMC/PMC3847503"
+    },
+    {
+      "type": "study",
+      "title": "Isanaka et al., 'Effect of preventive supplementation with ready-to-use therapeutic food on the nutritional status, mortality, and morbidity of children aged 6 to 60 months in Niger: a cluster randomized trial', JAMA 301(3): 277-285 (2009)",
+      "url": "https://europepmc.org/article/MED/19155454"
+    },
+    {
+      "type": "study",
+      "title": "Ota et al., 'Antenatal dietary education and supplementation to increase energy and protein intake', Cochrane Database of Systematic Reviews 2015, CD000032.pub3",
+      "url": "https://europepmc.org/article/MED/26031211"
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 treats or prevents malnutrition for **{1000 * people_reached / cost_total} young children and mothers** in crises, so fewer children die and fewer babies are stillborn.",
+    "questions": {
+      "trt_share_averted": "How much of a malnourished child's extra risk of dying does treatment remove?",
+      "mortality_reduction": "By how much does extra food in the lean season cut young children's deaths?",
+      "crisis_child_mortality_multiple": "How many more young children die where WFP works than in Africa on average?",
+      "trt_mam_mortality_hr": "How many times more likely is a moderately wasted child to die?",
+      "trt_episode_years": "How long does a malnourished child stay at risk without treatment?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to WFP's nutrition programmes"
+      },
+      {
+        "op": "÷ {cost_total / people_reached|$}",
+        "text": "per child or mother given special foods for about three months"
+      },
+      {
+        "total": "1000 * people_reached / cost_total",
+        "text": "young children and mothers treated or protected"
+      },
+      {
+        "op": "× {result / (1000 * people_reached / cost_total)}",
+        "text": "years of healthy life for each, from children's lives saved and stillbirths prevented"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What WFP's malnutrition treatment and prevention cost in 2025, with their share of WFP's overhead, from the audited accounts and the annual performance report's split by programme area."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "The children and women treated or given prevention in 2025, and how long each was fed, from WFP's distribution reports."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "The deaths of children averted by treatment and prevention, and the stillbirths averted by feeding pregnant women, from the studies."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what others would have done, credit shared with health services and partners, and food that didn't reach the child. Each branch applies its own evidence and missing-data steps."
+    },
+    {
+      "id": "bridges",
+      "title": "Other outcomes, in this model's unit",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. The rows are fixed; don't edit them."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "rows": [
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "WFP total expenses, 2025",
+      "format": "usd",
+      "formula": "@world_food_programme.total_expenses_2025",
+      "explainer": "The shared WFP figure (facts/world_food_programme.json): USD 8,659 million in the audited 2025 accounts (Statement II), read by all four charityevals models of WFP."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "WFP programme expenses, 2025 (total less indirect costs)",
+      "format": "usd",
+      "formula": "total_expenses * @world_food_programme.csp_costs_2025 / (@world_food_programme.csp_costs_2025 + @world_food_programme.indirect_costs_2025)",
+      "explainer": "Total expenses less WFP's overhead, in the proportion Statement V of the audited accounts gives on the budget basis: country programme costs of USD 7,433 million against indirect costs (headquarters and regional management, oversight, fundraising, corporate initiatives) of USD 488 million."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ program expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads WFP's indirect costs over every programme in proportion to its cost, as GiveWell and ACE do: about the 6.5% indirect support charge WFP levies on contributions."
+    },
+    {
+      "id": "tier1_share",
+      "section": "cost",
+      "label": "Share of WFP's transfer costs that are food and cash-based transfers to people",
+      "format": "percent",
+      "formula": "(@world_food_programme.food_transfer_costs_2025 + @world_food_programme.cbt_transfer_costs_2025) / @world_food_programme.transfer_costs_2025",
+      "explainer": "Food (USD 3,023 million) and cash-based transfers and vouchers (USD 2,364 million) over all transfer costs (USD 6,690 million, APR table II.5); the rest is capacity strengthening and service delivery. Implementation and direct support costs come on top in the same proportion."
+    },
+    {
+      "id": "area_cost_total",
+      "section": "cost",
+      "label": "Cost of all WFP's programme areas with transfers to people, 2025 (annex II-D)",
+      "format": "usd",
+      "formula": "@world_food_programme.urt_daily_transfers_2025 * @world_food_programme.urt_daily_expenditure_2025 + @world_food_programme.prev_daily_transfers_2025 * @world_food_programme.prev_daily_expenditure_2025 + @world_food_programme.treat_daily_transfers_2025 * @world_food_programme.treat_daily_expenditure_2025 + @world_food_programme.school_daily_transfers_2025 * @world_food_programme.school_daily_expenditure_2025 + @world_food_programme.assets_daily_transfers_2025 * @world_food_programme.assets_daily_expenditure_2025 + @world_food_programme.climate_daily_transfers_2025 * @world_food_programme.climate_daily_expenditure_2025",
+      "explainer": "Person-days of assistance times the full cost per person-day, summed over the six programme areas of annex II-D. Used only to split the food and cash money between the areas."
+    },
+    {
+      "id": "trt_spend",
+      "section": "cost",
+      "label": "Spending on treating moderate acute malnutrition, 2025",
+      "format": "usd",
+      "formula": "program_expenses * tier1_share * @world_food_programme.treat_daily_transfers_2025 * @world_food_programme.treat_daily_expenditure_2025 / area_cost_total",
+      "explainer": "Malnutrition treatment programmes (annex II-D): specialised nutritious foods for children of 6-59 months and pregnant and breastfeeding women and girls with moderate acute malnutrition, given at health centres and outreach sites with partners, with their share of implementation and direct support costs."
+    },
+    {
+      "id": "prev_spend",
+      "section": "cost",
+      "label": "Spending on preventing malnutrition, 2025",
+      "format": "usd",
+      "formula": "program_expenses * tier1_share * @world_food_programme.prev_daily_transfers_2025 * @world_food_programme.prev_daily_expenditure_2025 / area_cost_total",
+      "explainer": "Malnutrition prevention programmes (annex II-D): specialised nutritious foods (and some cash) for children of 6-23 or 6-59 months and pregnant and breastfeeding women in crises and lean seasons, with their share of implementation and direct support costs."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on WFP's nutrition programmes in 2025",
+      "format": "usd",
+      "formula": "trt_spend + prev_spend",
+      "explainer": "Treatment and prevention of malnutrition, about a tenth of WFP's programme money. WFP's other programmes are charityevals' other models of WFP (emergency food and cash, school meals and resilience, capacity strengthening). Nutrition work done through capacity strengthening (national nutrition programmes, fortification) is in the capacity-strengthening model."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled program, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "trt_cost_total",
+      "section": "cost",
+      "label": "Cost of treatment, with overhead",
+      "format": "usd",
+      "formula": "trt_spend * overhead_ratio"
+    },
+    {
+      "id": "prev_cost_total",
+      "section": "cost",
+      "label": "Cost of prevention, with overhead",
+      "format": "usd",
+      "formula": "prev_spend * overhead_ratio"
+    },
+    {
+      "id": "trt_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People treated for moderate acute malnutrition, 2025",
+      "format": "integer",
+      "value": 13164197,
+      "kind": "observed",
+      "source": {
+        "title": "WFP, Annual performance report for 2025, annex II-D: Expenditure per beneficiary analysis",
+        "url": "https://executiveboard.wfp.org/document_download/WFP-0000173790",
+        "page": "Table 4, p. 5 (all modalities: number of beneficiaries)",
+        "quote": "Malnutrition treatment programmes  12 881 381   36   282 816   60   -     13 164 197   36",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Beneficiaries of malnutrition treatment programmes by modality, added up (annex II-D, table 4): 12.9 million given food, 0.3 million cash. WFP's own count from distribution reports."
+    },
+    {
+      "id": "prev_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People given malnutrition prevention, 2025",
+      "format": "integer",
+      "value": 11194576,
+      "kind": "observed",
+      "source": {
+        "title": "WFP, Annual performance report for 2025, annex II-D: Expenditure per beneficiary analysis",
+        "url": "https://executiveboard.wfp.org/document_download/WFP-0000173790",
+        "page": "Table 4, p. 5 (all modalities: number of beneficiaries)",
+        "quote": "programmes  10 478 120   31   714 046   78   2 410   19   11 194 576   34",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Beneficiaries of malnutrition prevention programmes by modality, added up (annex II-D, table 4): 10.5 million given food, 0.7 million cash. WFP's own count."
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "People reached by WFP's nutrition programmes, 2025",
+      "format": "integer",
+      "formula": "trt_people + prev_people",
+      "explainer": "Children and women treated or given prevention. WFP reports 25 million women and children reached by nutrition services in 55 countries (APR p. 31); someone in both programmes is counted twice here."
+    },
+    {
+      "id": "trt_child_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of the people treated who are children (the rest pregnant and breastfeeding women and girls)",
+      "format": "percent",
+      "value": {
+        "low": 0.55,
+        "best": 0.7,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 70% (55-85%): WFP's treatment programmes admit children of 6-59 months and pregnant and breastfeeding women and girls by arm circumference; WFP publishes no split, and moderately wasted children far outnumber malnourished women in crisis caseloads. Of WFP's first-1,000-days services, 17.4 million children under two and women (APR para. 97)."
+    },
+    {
+      "id": "prev_child_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of the people given prevention who are children",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.65,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 65% (50-80%): blanket supplementary feeding covers children of 6-23 or 6-59 months and pregnant and breastfeeding women; no split is published."
+    },
+    {
+      "id": "trt_children",
+      "section": "reach",
+      "label": "Children treated",
+      "format": "integer",
+      "formula": "trt_people * trt_child_share"
+    },
+    {
+      "id": "prev_children",
+      "section": "reach",
+      "label": "Children given prevention",
+      "format": "integer",
+      "formula": "prev_people * prev_child_share"
+    },
+    {
+      "id": "pbw_people",
+      "section": "reach",
+      "label": "Pregnant and breastfeeding women and girls treated or given prevention",
+      "format": "integer",
+      "formula": "trt_people * (1 - trt_child_share) + prev_people * (1 - prev_child_share)"
+    },
+    {
+      "id": "cost_per_person",
+      "section": "reach",
+      "label": "Cost per person reached",
+      "format": "usd",
+      "formula": "cost_total / people_reached",
+      "explainer": "Context: WFP's own annual cost per beneficiary is USD 36 for treatment and USD 34 for prevention (annex II-D, table 4), before overhead."
+    },
+    {
+      "id": "trt_days",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Days of treatment per person, 2025",
+      "format": "number",
+      "value": 75,
+      "kind": "observed",
+      "unit": "days",
+      "source": {
+        "title": "WFP, Annual performance report for 2025, annex II-D: Expenditure per beneficiary analysis",
+        "url": "https://executiveboard.wfp.org/document_download/WFP-0000173790",
+        "page": "Table 6, average duration of assistance by programme area, 2025, p. 7 (days)",
+        "quote": "Malnutrition treatment programmes 74 96  75",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "WFP's average duration of malnutrition treatment (annex II-D, table 6), all modalities weighted by beneficiaries."
+    },
+    {
+      "id": "prev_days",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Days of prevention per person, 2025",
+      "format": "number",
+      "value": 90,
+      "kind": "observed",
+      "unit": "days",
+      "source": {
+        "title": "WFP, Annual performance report for 2025, annex II-D: Expenditure per beneficiary analysis",
+        "url": "https://executiveboard.wfp.org/document_download/WFP-0000173790",
+        "page": "Table 6, p. 7 (days)",
+        "quote": "Malnutrition prevention programmes 85 165 30 90",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "WFP's average duration of malnutrition prevention (annex II-D, table 6)."
+    },
+    {
+      "id": "years_of_coverage",
+      "section": "reach",
+      "label": "Years of protection per person (people-weighted average of the branches)",
+      "format": "number",
+      "formula": "(trt_people * trt_days + prev_people * prev_days) / (people_reached * 365)",
+      "unit": "years",
+      "explainer": "The time each person is fed: about a quarter of a year. Prevention's effect on deaths is counted over the trial's follow-up below."
+    },
+    {
+      "id": "u5_years_at_risk",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years a child is at risk between one month and five years",
+      "format": "number",
+      "value": 4.917,
+      "kind": "observed",
+      "unit": "years",
+      "source": {
+        "title": "UN IGME, Levels and Trends in Child Mortality, Report 2024",
+        "url": "https://childmortality.org/analysis",
+        "page": "Definitions: under-five mortality (birth to age 5) less neonatal mortality (first 28 days)",
+        "quote": "Sub-Saharan Africa under-five mortality rate 70 deaths per 1,000 live births; neonatal 27",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "From the end of the first month to the fifth birthday: 59 months, 4.917 years, the span UN IGME's under-five less neonatal mortality covers (the shared fact's own definition)."
+    },
+    {
+      "id": "u5_mortality_ssa",
+      "section": "effect",
+      "label": "Deaths of children aged 1-59 months per child-year, sub-Saharan Africa",
+      "format": "small",
+      "formula": "@sub_saharan_africa.deaths_1_59m_per_birth_2023 / u5_years_at_risk",
+      "unit": "deaths / child-year",
+      "explainer": "The shared figure for deaths from one month to five years per live birth (@sub_saharan_africa.deaths_1_59m_per_birth_2023, UN IGME 2023), spread over the years at risk."
+    },
+    {
+      "id": "crisis_child_mortality_multiple",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Child mortality where WFP treats and prevents malnutrition, against the regional average",
+      "format": "multiple",
+      "value": {
+        "low": 1.1,
+        "best": 1.5,
+        "high": 2.2
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 1.5 (1.1-2.2): WFP's nutrition work is in 24 nutrition-crisis countries for 23 of its 25 million people (APR para. 89): South Sudan, Sudan, Chad, Somalia, the DRC, Afghanistan, Yemen, the Sahel. Under-five mortality there runs above sub-Saharan Africa's average (South Sudan, Chad, Somalia and Nigeria are among the highest in the world), and crisis surveys find under-five death rates of 1-2 per 10,000 a day (0.037-0.073 a year), several times the regional average, in the worst places."
+    },
+    {
+      "id": "baseline_mortality_rate",
+      "section": "effect",
+      "label": "Deaths per child-year among children 6-59 months in WFP's nutrition settings, without the programme",
+      "format": "small",
+      "formula": "u5_mortality_ssa * crisis_child_mortality_multiple",
+      "unit": "deaths / child-year"
+    },
+    {
+      "id": "trt_mam_mortality_hr",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Mortality of a moderately wasted child against a child without wasting (hazard ratio)",
+      "format": "multiple",
+      "value": {
+        "low": 2.24,
+        "best": 3.47,
+        "high": 5.36
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Olofin et al., 'Associations of suboptimal growth with all-cause and cause-specific mortality in children under five years: a pooled analysis of ten prospective studies', PLoS One 8(5): e64636 (2013)",
+        "url": "https://europepmc.org/article/PMC/PMC3667136",
+        "page": "Table 3, weight-for-length/height z score, -3 to <-2 (pooled HR, 95% CI; minimally then maximally adjusted)",
+        "quote": "− 3 to< − 2 3.70 (2.43, 5.61) 0% 0.78 3.47 (2.24, 5.36)",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The pooled hazard ratio for weight-for-height z-scores between -3 and -2 against -1 or above, maximally adjusted, WHO 2006 standards, in ten prospective cohorts in Africa, Asia and South America (Olofin et al. 2013, table 3); its 95% CI as the range. The reference group dies a little less than the average child, so applying it to average mortality slightly overstates the excess."
+    },
+    {
+      "id": "trt_episode_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years a moderately wasted child carries the extra risk without treatment",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.4,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.4 years (0.25-0.75): untreated moderate wasting lasts months; many children recover on their own within a season and some progress to severe wasting, when the risk is highest (hazard ratio 11.6). WFP's treatment lasts 75 days on average."
+    },
+    {
+      "id": "trt_share_averted",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of a moderately wasted child's extra risk of death that treatment removes",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.2,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Lenters et al., 'Treatment of severe and moderate acute malnutrition in low- and middle-income settings: a systematic review, meta-analysis and Delphi process', BMC Public Health 13 (Suppl 3): S23 (2013)",
+        "url": "https://europepmc.org/article/PMC/PMC3847503",
+        "page": "Results from Delphi process",
+        "quote": "The mortality rate for MAM based on optimal treatment proposed by the experts (see additional file 4 ) was estimated at 2% (range: 0-4%) and recovery rate was 84% (50-100%).",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Judgment 20% (5-40%). No trial compares treatment of moderate wasting with none. Lenters et al.'s review found specialised foods raise recovery against older blended foods by modest margins, and its Delphi panel put mortality under optimal treatment at 2% (0-4%) with 84% recovering; many untreated children also recover, so treatment removes part of the excess, mainly by stopping progression to severe wasting."
+    },
+    {
+      "id": "trt_deaths_per_child",
+      "section": "effect",
+      "label": "Deaths averted per child treated (before adjustments)",
+      "format": "small",
+      "formula": "baseline_mortality_rate * (trt_mam_mortality_hr - 1) * trt_episode_years * trt_share_averted",
+      "explainer": "The extra risk of a moderately wasted child, over the time it lasts, times the share treatment removes."
+    },
+    {
+      "id": "mortality_reduction",
+      "domain": "share",
+      "section": "effect",
+      "label": "Prevention: fall in child deaths with preventive supplementary food (trial)",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.49,
+        "high": 0.75
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Isanaka et al., 'Effect of preventive supplementation with ready-to-use therapeutic food on the nutritional status, mortality, and morbidity of children aged 6 to 60 months in Niger: a cluster randomized trial', JAMA 301(3): 277-285 (2009)",
+        "url": "https://europepmc.org/article/MED/19155454",
+        "page": "Abstract, results",
+        "quote": "There was no reduction in mortality, with a mortality rate of 0.007 deaths per child-year (7 deaths/986 child-years) in the intervention villages and 0.016 deaths per child-year (18 deaths/1099 child-years) in the nonintervention villages (adjusted hazard ratio, 0.51; 95% CI, 0.25 to 1.05).",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Isanaka et al.'s cluster-randomised trial in Maradi, Niger: three months of a daily ready-to-use food (500 kcal) for children of 6-60 months in the lean season, with eight months' follow-up, found 0.007 deaths per child-year against 0.016 (adjusted hazard ratio 0.51, 95% CI 0.25-1.05): a 49% fall, not significant. Range from the CI (a rise of 5% at the low end is set to no effect). The trial's 36% fall in wasting (17-50%) was significant. One small trial; its weight in the result is set in prevention's evidence step."
+    },
+    {
+      "id": "prev_effect_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years over which prevention's effect on deaths is counted",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 0.67,
+        "high": 1
+      },
+      "kind": "estimate",
+      "unit": "years",
+      "source": {
+        "title": "Isanaka et al., 'Effect of preventive supplementation with ready-to-use therapeutic food on the nutritional status, mortality, and morbidity of children aged 6 to 60 months in Niger: a cluster randomized trial', JAMA 301(3): 277-285 (2009)",
+        "url": "https://europepmc.org/article/MED/19155454",
+        "page": "Abstract, design",
+        "quote": "Active surveillance for conditions requiring medical or nutritional treatment was conducted monthly in all 12 study villages from August 2006 to March 2007.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The trial's eight months of follow-up after three months of supplementation (Isanaka et al. 2009); WFP's prevention lasts 90 days on average, about the trial's dose. No effect is counted after the follow-up; the range is our judgment (from the three months of feeding plus a few months, to a year if the effect outlasts the trial)."
+    },
+    {
+      "id": "prev_deaths_per_child",
+      "section": "effect",
+      "label": "Deaths averted per child given prevention (before adjustments)",
+      "format": "small",
+      "formula": "baseline_mortality_rate * mortality_reduction * prev_effect_years"
+    },
+    {
+      "id": "indirect_deaths_ratio",
+      "section": "effect",
+      "label": "Indirect deaths per direct death",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: the effects above are on deaths from all causes, so there are no indirect deaths to add."
+    },
+    {
+      "id": "deaths_averted_per_person",
+      "section": "effect",
+      "label": "Deaths averted per person reached (before adjustments)",
+      "format": "small",
+      "formula": "(trt_children * trt_deaths_per_child + prev_children * prev_deaths_per_child) * (1 + indirect_deaths_ratio) / people_reached",
+      "explainer": "Both branches' children's deaths averted over everyone reached (women included); for reading and the per-person check."
+    },
+    {
+      "id": "share_under5",
+      "section": "effect",
+      "label": "Share of the deaths averted that are of children under five",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "All the deaths counted are of children of 6-59 months; the women's benefit is counted as stillbirths averted below."
+    },
+    {
+      "id": "share_5_14_of_over5",
+      "section": "effect",
+      "label": "Of the deaths averted at five or older, share aged 5 to 14",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "No deaths are counted at five or older."
+    },
+    {
+      "id": "share_15_49_of_over15",
+      "section": "effect",
+      "label": "Of the deaths averted at 15 or older, share aged 15 to 49",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "No deaths are counted at five or older."
+    },
+    {
+      "id": "morbidity_value_ratio",
+      "section": "effect",
+      "label": "Illness averted, as a share of the deaths' and income's value",
+      "format": "percent",
+      "formula": "@relief_development.health_programme_illness_value_ratio",
+      "explainer": "The shared figure for health programmes abroad (@relief_development.health_programme_illness_value_ratio, 10%, 0-30%): wasting episodes, infections and lost growth among the children who would have survived anyway."
+    },
+    {
+      "id": "stillbirth_rate",
+      "section": "effect",
+      "label": "Stillbirths per birth, sub-Saharan Africa",
+      "format": "small",
+      "formula": "@sub_saharan_africa.stillbirth_rate_2021",
+      "explainer": "The shared figure (UN IGME, 2021)."
+    },
+    {
+      "id": "pbw_pregnant_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the women reached who are pregnant (the rest breastfeeding)",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.45,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 45% (30-60%): programmes enrol women from pregnancy to six months after birth, so somewhat under half are pregnant at any time; no split is published."
+    },
+    {
+      "id": "bep_stillbirth_reduction",
+      "domain": "share",
+      "section": "effect",
+      "label": "Fall in stillbirths with balanced energy and protein supplementation in pregnancy",
+      "format": "percent",
+      "value": {
+        "low": 0.06,
+        "best": 0.4,
+        "high": 0.61
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Ota et al., 'Antenatal dietary education and supplementation to increase energy and protein intake', Cochrane Database of Systematic Reviews 2015, CD000032.pub3",
+        "url": "https://europepmc.org/article/MED/26031211",
+        "page": "Abstract, main results, balanced energy and protein supplementation",
+        "quote": "Risk of stillbirth was significantly reduced for women given balanced energy and protein supplementation (RR 0.60, 95% CI 0.39 to 0.94, five trials, 3408 women, moderate-quality evidence)",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The Cochrane review of antenatal supplements (Ota et al. 2015): balanced energy and protein supplementation cut stillbirths by 40% (risk ratio 0.60, 0.39-0.94; five trials, 3,408 women, moderate-quality evidence) and small-for-gestational-age births by 21%. The CI as the range. WFP's fortified blended foods and lipid supplements for malnourished pregnant women are such supplements."
+    },
+    {
+      "id": "pbw_pregnancy_covered",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of a pregnancy's stillbirth risk the supplementation period covers",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 30% (15-50%): WFP feeds women for 75-90 days on average, a third of a pregnancy; the trials supplemented from mid-pregnancy to birth, and stillbirths cluster late in pregnancy, so a third of the trials' effect, less where women enrol after the birth."
+    },
+    {
+      "id": "stillbirths_averted_per_person",
+      "section": "effect",
+      "label": "Stillbirths averted per person reached (before adjustments)",
+      "format": "small",
+      "formula": "pbw_people * pbw_pregnant_share * stillbirth_rate * bep_stillbirth_reduction * pbw_pregnancy_covered / people_reached",
+      "explainer": "Pregnant women reached × their stillbirth risk × the fall with supplementation × the share of the pregnancy covered, spread over everyone reached."
+    },
+    {
+      "id": "ln_income_gain_per_year",
+      "section": "effect",
+      "label": "Yearly ln(consumption) gain in adulthood per person reached",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: no study links treating or preventing wasting to adult earnings; better growth's later benefits are a side effect below."
+    },
+    {
+      "id": "years_until_income_gain",
+      "section": "effect",
+      "label": "Years until the income gain",
+      "format": "number",
+      "formula": "@givewell_shared.years_until_income_benefits_iron",
+      "unit": "years",
+      "explainer": "Unused (no income gain is counted): the site's shared wait for a nutrition programme's income gain."
+    },
+    {
+      "id": "years_income_gain_lasts",
+      "section": "effect",
+      "label": "Years the income gain lasts",
+      "format": "number",
+      "formula": "@givewell_shared.long_term_benefit_years",
+      "unit": "years",
+      "explainer": "The site's one figure for how long a long-term income gain lasts (GiveWell's working years, 40), read by every model that counts one (INV-13)."
+    },
+    {
+      "id": "ln_income_gain_per_person",
+      "section": "effect",
+      "label": "Discounted ln(consumption) gain per person",
+      "format": "number",
+      "formula": "pv_annuity_due(ln_income_gain_per_year, $discount_rate, years_income_gain_lasts) / (1 + $discount_rate) ^ years_until_income_gain",
+      "explainer": "Discounted at the shared rate, the wait included (0 here)."
+    },
+    {
+      "id": "resource_sharing_multiplier",
+      "section": "effect",
+      "label": "Resource sharing within the household",
+      "format": "multiple",
+      "formula": "@givewell_shared.resource_sharing_multiplier",
+      "explainer": "The site's one figure (GiveWell's): an earner's income gain is shared with the household (unused here)."
+    },
+    {
+      "id": "dalys_illness_averted_per_person",
+      "section": "effect",
+      "label": "Illness counted directly as healthy years per person",
+      "format": "small",
+      "formula": "0",
+      "unit": "DALYs",
+      "explainer": "0: illness is counted as a share of the deaths' value (morbidity_value_ratio), not twice."
+    },
+    {
+      "id": "trt_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Evidence adjustment for treatment",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "0.6 (0.3-0.9): there are no trials of treating moderate wasting against none (withholding it is unethical); the effect rests on cohort hazard ratios, which mix wasting with the illnesses that cause it, and on an expert panel that did not reach consensus (Lenters et al. 2013). Some children admitted by arm circumference are small rather than at risk."
+    },
+    {
+      "id": "prev_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Evidence adjustment for prevention",
+      "format": "multiple",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "0.4 (0.2-0.7): one small cluster trial (12 villages) with a mortality effect that was not significant, in a lean season in Niger with high wasting; the trial food was a therapeutic paste richer than most of WFP's prevention foods. Prevention is spread wider than treatment, over children at lower risk."
+    },
+    {
+      "id": "pbw_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Evidence adjustment for the stillbirths averted",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "0.7 (0.4-1): a Cochrane review of moderate quality, mostly older trials of protein-energy supplements in poor settings; WFP's women are malnourished, where the trials found larger effects, but the foods and timing differ."
+    },
+    {
+      "id": "counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the outcome that wouldn't have happened without WFP",
+      "format": "percent",
+      "value": {
+        "low": 0.55,
+        "best": 0.75,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 75% (55-90%): WFP is the main supplier of moderate-malnutrition treatment worldwide (UNICEF supplies severe-malnutrition treatment), and its services reached only 53% of the women and children in need in crisis countries (APR para. 89); funding cuts closed treatment sites in 2025. Some children would have been treated by NGOs' own programmes or recovered with other help."
+    },
+    {
+      "id": "attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "WFP's share of the resources behind the outcome",
+      "format": "percent",
+      "value": {
+        "low": 0.55,
+        "best": 0.7,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 70% (55-85%), Convention 2: WFP buys and delivers the specialised foods and pays partners to run the sites, but children are screened and treated by government health workers and UNICEF-supported community health workers, in clinics others pay for, alongside medicines others supply."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used",
+      "format": "percent",
+      "formula": "attribution_share_shared",
+      "explainer": "The charity's share of the resources behind the outcome; it applies whichever way credit is shared."
+    },
+    {
+      "id": "implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Delivery adjustment (completion, sharing of rations, pipeline breaks)",
+      "format": "percent",
+      "value": {
+        "low": 0.65,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 80% (65-95%): children who default before finishing treatment (WFP tracks default rates, which met its standard in 60% of reporting countries, annex III-C), specialised food shared within the household, and pipeline breaks when funding ran out in 2025."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Leverage and funging",
+      "format": "multiple",
+      "value": {
+        "low": 0.9,
+        "best": 1,
+        "high": 1.05
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 1 (0.9-1.05): governments give three quarters of WFP's money and cut it by 38% in 2025, so a private gift doesn't displace theirs."
+    },
+    {
+      "id": "gift_to_grant_years",
+      "section": "adjustments",
+      "label": "Years between a gift and its use",
+      "format": "number",
+      "formula": "@world_food_programme.programme_cash_2025 / @world_food_programme.programme_expenses_segment_2025",
+      "unit": "years",
+      "explainer": "Cash and short-term investments held for programmes at the end of 2025 over the programme funds' yearly expenses (accounts para. 35 and note 7.2): about four months, as the accounts say."
+    },
+    {
+      "id": "delay_years",
+      "section": "adjustments",
+      "label": "Years from spending to delivery",
+      "format": "number",
+      "formula": "0",
+      "unit": "years",
+      "explainer": "0: WFP's accounts book food and cash as expenses when they are handed over (accounts note 1), so the wait from a gift to delivery is all in the cash held above."
+    },
+    {
+      "id": "benefit_midpoint_years",
+      "section": "adjustments",
+      "label": "Midpoint of the benefit",
+      "format": "number",
+      "formula": "years_of_coverage * 0.5",
+      "unit": "years",
+      "explainer": "The benefits come over the months of feeding, so they are discounted from its middle."
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Wait discount",
+      "format": "multiple",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years + benefit_midpoint_years)",
+      "explainer": "Every wait is discounted at the shared rate, like every future benefit."
+    },
+    {
+      "id": "trt_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured for WFP (treatment)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): WFP counts the people treated and tracks recovery and death rates in its programmes, but with no comparison group; the deaths averted rest on cohorts and judgment, so the branch is thin."
+    },
+    {
+      "id": "prev_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured for WFP (prevention)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step: WFP counts the people reached, but no controlled evaluation of its prevention programmes measures deaths; the effect is one trial elsewhere, so the branch is thin."
+    },
+    {
+      "id": "trt_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments to treatment",
+      "format": "multiple",
+      "formula": "trt_evidence_adj * counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * trt_missing_data_adj"
+    },
+    {
+      "id": "prev_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments to prevention's deaths averted",
+      "format": "multiple",
+      "formula": "prev_evidence_adj * counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * prev_missing_data_adj"
+    },
+    {
+      "id": "pbw_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments to the stillbirths averted",
+      "format": "multiple",
+      "formula": "pbw_evidence_adj * counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * (trt_people * (1 - trt_child_share) * trt_missing_data_adj + prev_people * (1 - prev_child_share) * prev_missing_data_adj) / pbw_people",
+      "explainer": "The women's branch takes each programme's missing-data step for its own women."
+    },
+    {
+      "id": "value_per_death",
+      "section": "outcome",
+      "label": "Value of a death averted (units of value)",
+      "format": "number",
+      "formula": "(share_under5 * @moral_weights.uov_per_death_under5 + (1 - share_under5) * (share_5_14_of_over5 * @moral_weights.uov_per_death_age_5_14 + (1 - share_5_14_of_over5) * (share_15_49_of_over15 * @moral_weights.uov_per_death_age_15_49 + (1 - share_15_49_of_over15) * @moral_weights.uov_per_death_age_50_74))) * $life_value_multiplier",
+      "unit": "units of value",
+      "explainer": "GiveWell's moral weights for the age band of each death averted (here all under five), times your multiplier on the value of a life: the site's one value of a death (docs/normalization.md 2.7)."
+    },
+    {
+      "id": "trt_uov_unadjusted",
+      "section": "outcome",
+      "label": "Treatment's deaths averted in units of value, before adjustments",
+      "format": "number",
+      "formula": "trt_children * trt_deaths_per_child * value_per_death",
+      "unit": "UoV",
+      "explainer": "For the reading-only averages."
+    },
+    {
+      "id": "prev_uov_unadjusted",
+      "section": "outcome",
+      "label": "Prevention's deaths averted in units of value, before adjustments",
+      "format": "number",
+      "formula": "prev_children * prev_deaths_per_child * value_per_death",
+      "unit": "UoV",
+      "explainer": "For the reading-only averages."
+    },
+    {
+      "id": "pbw_uov_unadjusted",
+      "section": "outcome",
+      "label": "Stillbirths averted in units of value, before adjustments",
+      "format": "number",
+      "formula": "people_reached * stillbirths_averted_per_person * @givewell_shared.uov_per_stillbirth * $life_value_multiplier",
+      "unit": "UoV",
+      "explainer": "For the reading-only averages."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(trt_uov_unadjusted * trt_evidence_adj + prev_uov_unadjusted * prev_evidence_adj + pbw_uov_unadjusted * pbw_evidence_adj) / (trt_uov_unadjusted + prev_uov_unadjusted + pbw_uov_unadjusted)",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(trt_uov_unadjusted * trt_missing_data_adj + prev_uov_unadjusted * prev_missing_data_adj + pbw_uov_unadjusted * (trt_people * (1 - trt_child_share) * trt_missing_data_adj + prev_people * (1 - prev_child_share) * prev_missing_data_adj) / pbw_people) / (trt_uov_unadjusted + prev_uov_unadjusted + pbw_uov_unadjusted)",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(trt_uov_unadjusted * trt_total_adj + prev_uov_unadjusted * prev_total_adj + pbw_uov_unadjusted * pbw_total_adj) / (trt_uov_unadjusted + prev_uov_unadjusted + pbw_uov_unadjusted)",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "treatment_costs_share",
+      "section": "adjustments",
+      "label": "Treatment costs averted by prevention, as a share of value",
+      "format": "percent",
+      "formula": "@givewell_shared.treatment_costs_averted * prev_uov_unadjusted / (trt_uov_unadjusted + prev_uov_unadjusted + pbw_uov_unadjusted)",
+      "explainer": "The site's one figure for prevention programmes (@givewell_shared.treatment_costs_averted): illness prevented saves its treatment, here severe-malnutrition treatment; on prevention's share of the value only (treatment itself averts none).",
+      "side_effect": "added"
+    },
+    {
+      "id": "rebound_share",
+      "section": "adjustments",
+      "label": "Rebound (malaria prevention only)",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "0: not a malaria programme.",
+      "side_effect": "added"
+    },
+    {
+      "id": "investment_of_income_share",
+      "section": "adjustments",
+      "label": "Income gains invested",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "0: no income gain is counted.",
+      "side_effect": "added"
+    },
+    {
+      "id": "other_unmodelled_share",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Other benefits and harms not modelled",
+      "format": "percent",
+      "value": {
+        "low": -0.03,
+        "best": 0.08,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "explainer": "Judgment +8% (-3% to +20%): better growth and fewer low-birthweight babies (supplements cut small-for-gestational-age births by 21%, Ota et al. 2015), with their later schooling and earnings, and women's own health; less the harm where specialised foods displace breastfeeding or local foods, and the cost to families of travelling to sites.",
+      "side_effect": "added"
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled, as a share of modelled value",
+      "format": "percent",
+      "formula": "treatment_costs_share + rebound_share + investment_of_income_share + other_unmodelled_share",
+      "explainer": "GiveWell-style supplementary adjustments, each its own row, summed."
+    },
+    {
+      "id": "deaths_averted",
+      "section": "outcome",
+      "label": "Deaths of children averted (after adjustments)",
+      "format": "number",
+      "formula": "trt_children * trt_deaths_per_child * trt_total_adj + prev_children * prev_deaths_per_child * prev_total_adj"
+    },
+    {
+      "id": "uov_deaths",
+      "section": "outcome",
+      "label": "Deaths averted, in units of value",
+      "format": "number",
+      "formula": "deaths_averted * value_per_death",
+      "unit": "UoV"
+    },
+    {
+      "id": "uov_stillbirths",
+      "section": "outcome",
+      "label": "Stillbirths averted, in units of value",
+      "format": "number",
+      "formula": "people_reached * stillbirths_averted_per_person * pbw_total_adj * @givewell_shared.uov_per_stillbirth * $life_value_multiplier",
+      "unit": "UoV",
+      "explainer": "A stillbirth averted at the site's one value (@givewell_shared.uov_per_stillbirth, GiveWell's), times your multiplier on the value of a life."
+    },
+    {
+      "id": "uov_income",
+      "section": "outcome",
+      "label": "Later income, in units of value",
+      "format": "number",
+      "formula": "people_reached * ln_income_gain_per_person * resource_sharing_multiplier * total_adj * $uov_per_ln_consumption",
+      "unit": "UoV",
+      "explainer": "0: no income gain is counted."
+    },
+    {
+      "id": "uov_morbidity",
+      "section": "outcome",
+      "label": "Illness averted, in units of value",
+      "format": "number",
+      "formula": "(uov_deaths + uov_income) * morbidity_value_ratio",
+      "unit": "UoV",
+      "explainer": "A share of the deaths' and income's value."
+    },
+    {
+      "id": "dalys_bridged",
+      "section": "bridges",
+      "label": "Illness counted directly, in healthy years",
+      "format": "number",
+      "formula": "people_reached * dalys_illness_averted_per_person * total_adj",
+      "unit": "DALYs"
+    },
+    {
+      "id": "uov_from_daly",
+      "section": "bridges",
+      "label": "Illness counted directly, in units of value",
+      "format": "number",
+      "formula": "dalys_bridged * ($uov_per_daly)",
+      "unit": "UoV",
+      "explainer": "The bridge from DALYs into units of value: the unit's conversion cancels it, so illness counts as healthy years whatever \"Healthy year vs doubled-income year\" is set to."
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Units of value",
+      "format": "number",
+      "formula": "(uov_deaths + uov_stillbirths + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_morbidity",
+      "unit": "UoV",
+      "explainer": "Illness and the other supplementary shares add to the modelled value side by side, as in GiveWell's sheets."
+    },
+    {
+      "id": "uov_per_dollar",
+      "section": "outcome",
+      "label": "Units of value per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total",
+      "unit": "UoV / $"
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of program cost",
+      "format": "percent",
+      "formula": "(@world_food_programme.staff_costs_2025 + @world_food_programme.affiliated_workforce_costs_2025) / @world_food_programme.total_expenses_2025",
+      "explainer": "WFP's own share from its audited accounts (Convention 1): staff costs (USD 1,158 million) and consultants and service contracts (USD 383 million, who work like staff) over total expenses, about {{row:staff_cost_share}}; the shared figure for all four WFP models."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_local_delivery",
+      "explainer": "The shared gap for delivery staff hired locally (@staff_pay.gap_local_delivery), the lowest of the site's figures: most WFP staff are national staff on UN pay scales, at or above local markets, and its international staff are paid on the UN common system's scale."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "uov_per_donor_dollar",
+      "section": "donor",
+      "label": "Units of value per dollar you give",
+      "format": "small",
+      "formula": "uov_per_dollar * donor_cost_share",
+      "unit": "UoV / $"
+    }
+  ],
+  "output": {
+    "row": "uov_per_donor_dollar",
+    "unit": "uov",
+    "label": "Units of value per dollar you give",
+    "native": {
+      "row": "uov_per_dollar",
+      "unit": "uov"
+    }
+  }
+}

@@ -1,8 +1,51 @@
 {
   "id": "world-food-programme",
   "name": "World Food Programme",
+  "story": "Every $1,000 given to the World Food Programme gives **{emergency: 1000 * share * people_reached / cost_total} people** in war, famine or disaster food or cash for about four months, and treats or prevents malnutrition for **{nutrition: 1000 * share * people_reached / cost_total} young children and mothers**.",
   "cause": "global-health",
   "website": "https://www.wfp.org",
   "donate": "https://donate.wfp.org/1243/donation/regular/?campaign=1517",
-  "summary": "The UN's food agency; GiveWell funded its technical assistance for iron fortification."
+  "summary": "The UN's food agency, founded in 1961 and based in Rome: in 2025 it spent USD 8.7 billion and assisted 121 million people in some 80 countries, three fifths of its programme money on unconditional food, cash and vouchers in crises (Sudan, Gaza, South Sudan, the DRC, Afghanistan, Yemen, Syria, Lebanon), the rest on malnutrition treatment and prevention, school meals, resilience work, support for governments' own programmes and air, logistics and telecommunications services for other aid agencies. Funded three quarters by governments, whose contributions fell by over a third in 2025. GiveWell funded its technical assistance for iron-fortified rice in India. Modelled on WFP's audited 2025 accounts and annual performance report.",
+  "lines": [
+    {
+      "id": "emergency",
+      "label": "Emergency food and cash (unconditional food, cash and voucher transfers in crises) and services for other aid agencies (UN Humanitarian Air Service, logistics and telecommunications clusters, response depots, on-demand services)",
+      "models": "^world-food-programme-charityevals$",
+      "dollars": 5725891259,
+      "source": "https://executiveboard.wfp.org/document_download/WFP-0000173595 (Annual performance report for 2025, table II.5 p. 28: of transfer costs of USD 6,690 million, food 3,023, cash-based transfers and vouchers 2,364, capacity strengthening 675, service delivery 628) with https://executiveboard.wfp.org/document_download/WFP-0000173790 (annex II-D table 3: unconditional resource transfers 11,113.2 million person-days at USD 0.46 of the six transfer programme areas' total): unconditional transfers' share of food and cash plus service delivery, applied to programme expenses (see spending). Two branches of one humanitarian-relief model."
+    },
+    {
+      "id": "nutrition",
+      "label": "Treatment and prevention of malnutrition (specialised nutritious foods for young children and pregnant and breastfeeding women)",
+      "models": "^world-food-programme-charityevals-nutrition$",
+      "dollars": 831302630,
+      "source": "https://executiveboard.wfp.org/document_download/WFP-0000173790 (annex II-D table 3, 2025: malnutrition treatment 983.0 million person-days at USD 0.49, prevention 1,012.4 million at USD 0.37) over the six transfer programme areas' total, times food and cash's share of transfer costs (APR table II.5), applied to programme expenses."
+    },
+    {
+      "id": "school-meals-resilience",
+      "label": "School meals, food assistance for assets and livelihoods, and action against climate shocks",
+      "models": "^world-food-programme-charityevals-development$",
+      "dollars": 749010021,
+      "source": "https://executiveboard.wfp.org/document_download/WFP-0000173790 (annex II-D table 3, 2025: school-based programmes 2,240.2 million person-days at USD 0.23, asset creation and livelihoods 328.9 million at USD 0.61, climate shocks 103.0 million at USD 0.54) over the six areas' total, times food and cash's share of transfer costs (APR table II.5), applied to programme expenses. Three branches of one cash-income model."
+    },
+    {
+      "id": "capacity-strengthening",
+      "label": "Capacity strengthening of national social protection, school meal, nutrition, preparedness and food systems, and smallholder market support",
+      "models": "^world-food-programme-charityevals-systems$",
+      "dollars": 819853675,
+      "source": "https://executiveboard.wfp.org/document_download/WFP-0000173595 (Annual performance report for 2025, table II.5 p. 28: capacity strengthening USD 675 million of USD 6,690 million transfer costs) applied to programme expenses, less GiveWell's 2025 grant to WFP (the line below)."
+    },
+    {
+      "id": "givewell-iron-ta",
+      "label": "Technical assistance for iron-fortified rice in India's public food programmes (GiveWell grant)",
+      "models": "^world-food-programme-ta-iron",
+      "dollars": 44519,
+      "source": "https://www.givewell.org/research/grants/World-Food-Programme-Bridge-grant-Bihar-March-2025 (grants dated 2022-01-01 to 2026-10-30, from inventory/givewell-sheets.json): Bridge grant to retain Bihar staff, March 2025, $44,519. Part of WFP's capacity strengthening; GiveWell's model covers it."
+    }
+  ],
+  "spending": {
+    "programme": 8126102105,
+    "year": 2025,
+    "source": "https://executiveboard.wfp.org/document_download/WFP-0000173331 (Audited annual accounts 2025, unmodified opinion: total expenses USD 8,659.3 million, Statement II p. 157), less indirect costs in the proportion of Statement V p. 160 (country strategic plan costs USD 7,432.7 million, indirect costs USD 487.7 million, budget basis): USD 8,126.1 million of programme expenses, year to 31 December 2025."
+  }
 }
