@@ -77,3 +77,15 @@ Each item is a way a model can count something twice, miss a step or mix units; 
 - [ ] Canonical rows compared with other charityevals models of the same family.
 - [ ] Ranges: judgment ranges reflect real disagreement (cite the disagreeing sources), not a
       reflexive ±20%.
+
+## Idea models (build-idea-cea)
+
+- [ ] Success counted twice: `success_adj` *and* an evidence, implementation or `p_success` cut for "the
+      charity may not get going".
+- [ ] Years mismatched: five years' budget against one year's reach, or reach after the budget ends
+      counted as a flow without `$win_years_counted`.
+- [ ] Reach beyond the budget: more units than the variable costs and staff can serve, or a share above
+      what comparable organisations reached a few years in.
+- [ ] Others' work claimed: units an existing charity already serves (or will) counted as the idea's.
+- [ ] Founders' or funders' alternatives subtracted.
+- [ ] An incubator's own cost-effectiveness, or another charity's result, used as an input.

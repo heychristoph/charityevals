@@ -1,6 +1,6 @@
 ---
 name: build-cea
-description: Build charityevals' own cost-effectiveness analysis (CEA) for a charity from public evidence (annual reports, audited financials, program data, studies, evaluator reviews), as a model JSON from a fixed template per intervention family that ends in years of healthy life per 1,000 dollars by the site's standard steps. Runs an independent audit (audit-cea skill, separate subagent) and fixes until no high-severity findings remain. Use when asked to model, evaluate, build a CEA for, or estimate the cost-effectiveness of a charity that has no evaluator CEA to import (to import a published CEA, use import-cea).
+description: Build charityevals' own cost-effectiveness analysis (CEA) for a charity from public evidence (annual reports, audited financials, program data, studies, evaluator reviews), as a model JSON from a fixed template per intervention family that ends in years of healthy life per 1,000 dollars by the site's standard steps. Runs an independent audit (audit-cea skill, separate subagent) and fixes until no high-severity findings remain. Use when asked to model, evaluate, build a CEA for, or estimate the cost-effectiveness of a charity that has no evaluator CEA to import (to import a published CEA, use import-cea; for an idea no charity runs yet, build-idea-cea).
 ---
 
 # Build a CEA
@@ -45,7 +45,7 @@ you go.
   count as the activities they fund. Never a case study, pilot or other year in place of the programme.
   Thin or no outcome data: Convention 12, never another model's result.
 - An Ambitious Impact idea-stage model of this charity (`theoretical`) goes once yours is in models/:
-  add its id and reason to `REMOVE` in scripts/aim-theoretical.py and run it. Yours is never `theoretical`.
+  add its id and reason to `REMOVE` in scripts/aim-theoretical.py and run it. Yours is never `theoretical` (only an idea no charity runs yet is: build-idea-cea).
 
 ## 1. Pick the template family
 

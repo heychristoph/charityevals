@@ -1,6 +1,6 @@
 ---
 name: audit-cea
-description: Independently audit a charityevals cost-effectiveness model (models/*.json): for our own models (build-cea) template structure, sources (fetch each key number), double counting, missing adjustments, units and sensitivity; for every model the standard steps of docs/normalization.md, plausibility and a sanity check of the result as its page shows it. Produces findings with severity and concrete fixes. Use when asked to audit, review or check a CEA model, and as build-cea's audit step (fresh subagent).
+description: Independently audit a charityevals cost-effectiveness model (models/*.json): for our own models (build-cea, and idea models of build-idea-cea) template structure, sources (fetch each key number), double counting, missing adjustments, units and sensitivity; for every model the standard steps of docs/normalization.md, plausibility and a sanity check of the result as its page shows it. Produces findings with severity and concrete fixes. Use when asked to audit, review or check a CEA model, and as build-cea's audit step (fresh subagent).
 ---
 
 # Audit a CEA
@@ -88,10 +88,33 @@ Each item breached is a finding with a concrete fix (the row, the shared figure,
     is a branch at the slider whose reach the charity counts and whose effect is an RCT's of the same
     intervention delivered the same way (thin over-applied); a judged baseline or counterfactual never makes it thin;
   - best guesses, every subjective choice a ranged `judgment` naming its anchor;
-  - an idea-stage model only while no model of the charity's actual work exists, `theoretical`; ours never;
+  - an idea-stage model only while no model of the charity's actual work exists, `theoretical`; ours
+    only as an idea no charity runs yet (Idea models, below);
   - an import unchanged except visible overwrites.
 
 - **Story** (docs/story.md): its words, not its arithmetic (`npm run check`); misleading is medium.
+
+### Idea models (build-idea-cea)
+
+A charityevals model with `theoretical` and no `runs`: an idea no charity runs yet. Everything above
+applies, scope read as "the programme chosen for the idea" (no accounts exist), plus build-idea-cea's
+references/idea-rows.md (Conventions I1–I9) and these checks (the checklist's idea items):
+
+- **The idea**: open the source page; the programme modelled is the one it proposes or, for a problem or
+  area, a plausible version named as such in the summary and write-up (one the source argues against:
+  high). No charity runs it (the source's list of charities founded, a web search): if one does, high
+  (build-cea models it).
+- **Success** (I4): one success step reading `@new_charity.success_chance` as a single event; a second
+  "may not get going" cut elsewhere double counts it.
+- **Budget** (I2): the reference class checked against two comparable organisations' early accounts;
+  variable costs that can't pay for the reach assumed (the staff it needs at local pay) are high.
+- **Reach** (I3): the scale figure verified; a share reached over 3× what comparable organisations
+  reached a few years in (their reach, sourced) is a finding.
+- **Years and waits** (I1): the whole budget of the years counted against what those years buy, every
+  wait from the gift discounted.
+- **Existing charities** (I8): one doing the same work in the same place; the idea claims only what it adds.
+- **Counterfactuals and thin evidence** (I5, I6): founders' or funders' alternatives subtracted anywhere
+  is high; every branch thin; best guesses not shaded down; ranges as wide as the reference class.
 
 ## 3. Sources: fetch and verify
 

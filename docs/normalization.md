@@ -1847,6 +1847,10 @@ evaluator view still reproduces every `expected`. Every slider moves every model
    (decided 2026-11-18: an estimate of an idea says little about the charity running it; `ranks()` in
    src/engine/model.ts leaves it out, and the rankings list such charities as not ranked). A charity with only
    theoretical models gets our own model of its actual work where it has operating data to build one from.
+   *Our own idea models* (November 2026, build-idea-cea): an idea no charity runs yet is `theoretical` without
+   `runs`, on a charity record of its own (the hypothetical new charity), shown on the Ideas page and never
+   ranked; its dollar is the new charity's first five years' budget, reached by the shared chance that a new
+   charity succeeds (facts/new_charity.json), every branch thin. The lint's `idea` checks enforce it.
 2. **Several programmes:** a kept model of a charity that runs more than one is weighted by funding share
    (`programs` with `weight_source`).
 3. **AIM's co-founder and funding counterfactuals** are left out of our view (no other evaluator subtracts what

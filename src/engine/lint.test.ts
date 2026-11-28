@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { comparableNames, comparisons, lintModel } from "./lint";
-import { filled, load as loadAll, templateFiles } from "./test-library";
+import { filled, load as loadAll, root, templateFiles } from "./test-library";
 
 const files = templateFiles();
 const load = (raw: Record<string, unknown>) => {
@@ -207,5 +209,51 @@ describe("site text never compares", () => {
       "Newborns of low birth weight are among the most likely to die.",
       "The result is about 0.11 years of healthy life per $1,000, over nine tenths of it the cash.",
     ]) expect(comparisons(text, names), text).toEqual([]);
+  });
+});
+
+// An idea no charity runs yet (build-idea-cea): the family's skeleton with the idea rows of
+// .claude/skills/build-idea-cea/references/idea-rows.json, filled in the way a builder would.
+describe("idea models (theoretical, no charity runs them)", () => {
+  const ideaRows = JSON.parse(readFileSync(join(root, ".claude/skills/build-idea-cea/references/idea-rows.json"), "utf8")) as { rows: Row[]; remove: string[]; total_adj_factor: string };
+  const asIdea = (raw: Raw): Raw => {
+    const fill = (r: Row): Row => ({
+      ...r,
+      explainer: String(r.explainer ?? "").replace(/IDEA: ?/g, "") + " Filled in for the test with a rationale long enough to pass.",
+      ...(r.source ? { source: { ...(r.source as Row), title: String((r.source as Row).title).replace(/IDEA: ?/g, ""), url: String((r.source as Row).url).replace("https://example.org/IDEA", "https://example.org/source"), quote: "a quote" } } : {}),
+    });
+    let rows = (raw.rows as Row[]).filter((r) => !ideaRows.remove.includes(r.id as string));
+    for (const r of ideaRows.rows.map(fill)) {
+      const at = rows.findIndex((x) => x.id === r.id);
+      if (at >= 0) rows[at] = r;
+      else rows.splice(rows.findIndex((x) => x.id === (r.section === "cost" ? "total_expenses" : "total_adj")), 0, r);
+    }
+    rows = rows.map((r) => (r.id === "total_adj" ? { ...r, formula: `${r.formula} * ${ideaRows.total_adj_factor}` } : r.id === "sads_per_donor_dollar" ? { ...r, formula: "sads_per_dollar * donor_cost_share" } : r));
+    return { ...raw, estimate_basis: "marginal", theoretical: { reason: "An idea for a new charity that no one runs yet.", url: "https://example.org/idea", checked: "2026-11-28" }, rows };
+  };
+  const idea = () => asIdea(filled(files["corporate-campaign"]));
+  const ideaCodes = (raw: Raw) => codes(raw).filter((c) => c.startsWith("idea:") || c.startsWith("theoretical:") || c.startsWith("placeholder:"));
+
+  it("an idea built from the skeleton and the idea rows passes", () => {
+    expect(ideaCodes(idea())).toEqual([]);
+    const { lib, m } = load(idea());
+    expect(lintModel(lib, m).filter((f) => f.severity === "high")).toEqual([]);
+  });
+  it("a charityevals model of a running charity is never theoretical", () => {
+    expect(ideaCodes({ ...idea(), theoretical: { reason: "r", runs: "It runs the programme in Kenya today.", url: "https://example.org/x", checked: "2026-11-28" } })).toContain("theoretical:");
+  });
+  it("an idea's dollar is a forecast", () => {
+    expect(ideaCodes({ ...idea(), estimate_basis: "unit_cost" })).toContain("idea:");
+  });
+  it("the new charity's success is the shared chance, drawn as one event", () => {
+    expect(ideaCodes(withRow(idea(), "charity_success", { single_event: undefined }))).toContain("idea:charity_success");
+    expect(ideaCodes(withRow(idea(), "charity_success", { formula: "0.5" }))).toContain("idea:");
+  });
+  it("every branch of an idea is thin", () => {
+    expect(ideaCodes(withRow(idea(), "missing_data_adj", { formula: "1", explainer: "Measured, says the builder, with a rationale long enough to pass the check." }))).toContain("idea:missing_data_adj");
+  });
+  it("counts the shared years and leaves no idea-row placeholder", () => {
+    expect(ideaCodes(withRow(idea(), "years_counted", { formula: "5" }))).toContain("idea:");
+    expect(ideaCodes(withRow(idea(), "variable_costs_later_years", { explainer: "IDEA: the costs that grow with the work, left as the skeleton has it." }))).toContain("placeholder:variable_costs_later_years");
   });
 });
