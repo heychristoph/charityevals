@@ -94,6 +94,7 @@ const OURS: Record<string, { b: Beneficiaries; note: string }> = {
   "feeding-america-charityevals": { b: { USA: 1 }, note: "Our build: Feeding America's food network and SNAP help in the US." },
   "feeding-america-charityevals-advocacy": { b: { USA: 1 }, note: "Our build: Feeding America's US food policy advocacy, research and awareness." },
   "make-a-wish-charityevals": { b: { USA: 1 }, note: "Our build: wishes granted by Make-A-Wish America's national office and 58 chapters to children in the US and its territories." },
+  "toys-for-tots-charityevals": { b: { USA: 1 }, note: "Our build: toys and books for low-income children in the US, Puerto Rico and the US territories." },
   "macmillan-cancer-support-charityevals": { b: { GBR: 1 }, note: "Our build: Macmillan works only in the UK." },
   "refugee-council-charityevals": { b: { GBR: 1 }, note: "Our build: refugees and people seeking asylum in England, helped where they live now." },
   "kaya-guides-charityevals": { b: { IND: 1 }, note: "Our build: young adults across India, mostly in Hindi-speaking states, reached on WhatsApp." },
