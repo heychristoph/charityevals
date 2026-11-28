@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "humane-society-of-the-united-states",
   "owner": "charityevals",
-  "summary": "Humane World for Animals (the Humane Society of the United States and Humane Society International, renamed and merged in 2025) gave veterinary care to 47,350 pets in underserved US communities and about 15,000 animals abroad, sterilised 23,000 street dogs in India, trucked 8.3 million pounds of donated pet food, rescued animals from cruelty and disasters, ran sanctuaries for about a thousand animals, trained vets and 12,000 law enforcement and animal control staff, and campaigned against puppy mills, the dog meat trade, fur farming, trophy hunting and animal testing; this model covers all of its 2025 work except its farm-animal and plant-based food programmes, which have their own models. At the site's defaults it comes to about {{result}} years of healthy life per $1,000. Most of the result is the campaign wins and the owners helped, all resting on our judgments of animals affected, suffering spared and credit, so the range spans orders of magnitude; every branch is discounted for missing outcome data.",
+  "summary": "Humane World for Animals (the Humane Society of the United States and Humane Society International, renamed and merged in 2025) gave veterinary care to 47,350 pets in underserved US communities and about 15,000 animals abroad, sterilised 23,000 street dogs in India, trucked 8.3 million pounds of donated pet food, rescued animals from cruelty and disasters, ran sanctuaries for about a thousand animals, trained vets and 12,000 law enforcement and animal control staff, and campaigned against puppy mills, the dog meat trade, fur farming, trophy hunting and animal testing; this model covers all of its 2025 work except its farm-animal and plant-based food programmes, which have their own models. At the site's defaults it comes to about {{result}} years of healthy life per $1,000. Most of the result is the owners helped, then the human rabies deaths that vaccinating India's sterilised street dogs prevents; the animals' own days of pain are a small part. All of it rests on our judgments of owners eased, deaths averted and credit, so the range spans orders of magnitude; every branch is discounted for missing outcome data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Humane World for Animals (veterinary care, neutering, rescue, sanctuaries, pet food, disaster response, training and campaigns for dogs, cats, wildlife and laboratory animals, 2025)",
@@ -99,7 +99,7 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 treats, feeds, neuters and rescues pets and street animals and campaigns against puppy mills, fur farms and the dog meat trade, sparing animals **{1000 * pain_days_per_donor_dollar} days of pain** and easing the worry of their owners.",
+    "sentence": "$1,000 treats, feeds, neuters and rescues pets and street animals and campaigns against puppy mills, fur farms and the dog meat trade, sparing animals **{1000 * pain_days_per_donor_dollar} days of pain**, easing the worry of their owners and preventing some human rabies deaths by vaccinating the street dogs it sterilises.",
     "questions": {
       "dm_dogs_per_year": "How many dogs a year did the 2025 wins keep out of the dog meat trade?",
       "fur_animals_per_year": "How many animals a year are farmed for fur in Poland?",
@@ -256,7 +256,7 @@
       "label": "Donated goods and veterinary services in the care programmes",
       "format": "usd",
       "formula": "inkind_partner_supplies + inkind_own_supplies + inkind_vet_services",
-      "explainer": "Others' resources, not the charity's (Convention 2: a co-funder's goods are never in the cost; they lower the charity's share of the credit instead), taken off both sides of the overhead ratio. The donated legal services ($1.3m) and public service announcements ($2.3m) stay in: they are spread across all three lines and small."
+      "explainer": "Others' resources, not the charity's (Convention 2: a co-funder's goods are never in the cost; they lower the charity's share of the credit instead), taken off both sides of the overhead ratio. The donated legal services ($1.3m) and public service announcements ($2.3m) stay in: they are spread across all three lines and under 2% of the cost."
     },
     {
       "id": "overhead_ratio",
@@ -488,12 +488,19 @@
       "label": "Neutering: share of the US pets helped that were spayed or neutered",
       "format": "percent",
       "value": {
-        "low": 0.15,
-        "best": 0.3,
-        "high": 0.5
+        "low": 0.25,
+        "best": 0.45,
+        "high": 0.65
       },
       "kind": "judgment",
-      "explainer": "Our judgment: spay/neuter is one of the core services of both programmes, which don't publish surgery counts; RAVS's Turtle Mountain clinic gave 'wellness care and spay/neuter surgeries for 508 animals' (2025 Annual Report, p. 18). 30%, 15% to 50%."
+      "source": {
+        "title": "Humane Society of the United States, Pets for Life program data report",
+        "url": "https://humanepro.org/sites/default/files/documents/pfl-data-report.pdf",
+        "page": "p. 7",
+        "quote": "Of all the pets met, 88% were unaltered when met and 69% had never before seen a veterinarian",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Our judgment anchored on the programme's own data: 88% of the pets Pets for Life met were unaltered, and 74% of unaltered pets met were later spayed or neutered through it (Pets for Life data report); with pets helped over several years and RAVS field clinics doing 'wellness care and spay/neuter surgeries' (2025 Annual Report, p. 18), about 45% of a year's pets, 25% to 65%. The programmes don't publish the year's surgery count."
     },
     {
       "id": "us_neuters",
@@ -877,7 +884,7 @@
       "section": "effect",
       "label": "Rescue: days of pain spared before adjustments",
       "format": "number",
-      "formula": "rsc_animals_helped * rsc_pain_days_per_animal * (1 + rsc_deterrence_share)",
+      "formula": "rsc_animals_helped * rsc_pain_days_per_animal",
       "unit": "days"
     },
     {
@@ -965,6 +972,78 @@
       "label": "Rescue: days of disabling pain spared",
       "format": "number",
       "formula": "rsc_raw * rsc_total_adj",
+      "unit": "days"
+    },
+    {
+      "id": "det_raw",
+      "section": "effect",
+      "label": "Deterrence: days of pain spared to animals other abusers no longer harm, before adjustments",
+      "format": "number",
+      "formula": "rsc_animals_helped * rsc_pain_days_per_animal * rsc_deterrence_share",
+      "explainer": "The prosecutions the rescues support deter some other abusers: a won-change effect carried out by prosecutors and courts (families/companion-animals.md), so its credit is shared with them through the mobiliser's share.",
+      "unit": "days"
+    },
+    {
+      "id": "det_evidence_adj",
+      "section": "adjustments",
+      "label": "Deterrence: trust in the effect",
+      "format": "percent",
+      "formula": "rsc_evidence_adj",
+      "explainer": "As for the rescues: the same cases."
+    },
+    {
+      "id": "det_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Deterrence: share that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "rsc_counterfactual_adj",
+      "explainer": "As for the rescues."
+    },
+    {
+      "id": "det_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Deterrence: Humane World for Animals' share of the resources behind it",
+      "format": "percent",
+      "formula": "rsc_attribution_share_shared",
+      "explainer": "As for the rescues: Humane World for Animals' share among those who rescued the animals, before the mobiliser's share for the prosecutors and courts."
+    },
+    {
+      "id": "det_attribution_share",
+      "section": "adjustments",
+      "label": "Deterrence: share of credit used",
+      "format": "percent",
+      "formula": "det_attribution_share_shared * mobiliser_share",
+      "credit": "win"
+    },
+    {
+      "id": "det_implementation_adj",
+      "section": "adjustments",
+      "label": "Deterrence: share delivered as counted",
+      "format": "percent",
+      "formula": "rsc_implementation_adj",
+      "explainer": "As for the rescues."
+    },
+    {
+      "id": "det_missing_data_adj",
+      "section": "adjustments",
+      "label": "Deterrence: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step: deterrence isn't measured; its size is our judgment."
+    },
+    {
+      "id": "det_total_adj",
+      "section": "adjustments",
+      "label": "Deterrence: total adjustment",
+      "format": "percent",
+      "formula": "det_evidence_adj * det_counterfactual_adj * det_attribution_share * det_implementation_adj * det_missing_data_adj"
+    },
+    {
+      "id": "det_outcome",
+      "section": "outcome",
+      "label": "Deterrence: days of disabling pain spared",
+      "format": "number",
+      "formula": "det_raw * det_total_adj",
       "unit": "days"
     },
     {
@@ -1705,12 +1784,12 @@
       "label": "Training: share delivered as counted",
       "format": "percent",
       "value": {
-        "low": 0.6,
-        "best": 0.8,
-        "high": 1
+        "low": 0.25,
+        "best": 0.45,
+        "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Our judgment: the counts are attendance at a training, not completion, and include some repeat attendees. 80%, 60% to 100%."
+      "explainer": "Our judgment anchored on the Law Enforcement Training Center's own count: only some 2,500 of its 10,000 attendees took a class for the first time (2025 Annual Report, p. 28), so most attendance is refresher training whose effect is already counted from earlier years; with the vets and animal control staff mostly new, 45%, 25% to 80%."
     },
     {
       "id": "trn_missing_data_adj",
@@ -2253,17 +2332,17 @@
       "format": "integer",
       "value": {
         "low": 1500000,
-        "best": 2500000,
-        "high": 3500000
+        "best": 2200000,
+        "high": 3000000
       },
       "kind": "estimate",
       "source": {
-        "title": "Notes from Poland, 'Parliament approve ban on fur farming in Poland' (18 October 2025)",
-        "url": "https://notesfrompoland.com/2025/10/18/parliament-approve-ban-on-fur-farming-in-poland/",
-        "quote": "In 2024, Poland exported fur skins worth $55 million, the fourth-highest value globally after Finland, Denmark and the United States",
+        "title": "Polskie Radio, 'Poland votes to ban fur farming by 2033 with payouts for early closures'",
+        "url": "https://www.polskieradio.pl/395/7784/Artykul/3595152,poland-votes-to-ban-fur-farming-by-2033-with-payouts-for-early-closures",
+        "quote": "Exports slid from more than 10 million pelts in 2015 to about 1.8 million in 2024.",
         "retrieved": "2026-11-27"
       },
-      "explainer": "Poland, the EU's largest fur producer, banned fur farming in December 2025, with every farm closing by 31 December 2033. Its fur exports were worth $55 million in 2024 (UN Comtrade); at $20 to $35 a mink pelt that is about 1.6 to 2.8 million pelts, and about three million animals were killed in 2023 (The Portugal News). 2.5 million, 1.5 to 3.5 million, mostly mink with some foxes, raccoon dogs and chinchillas."
+      "explainer": "Poland, the EU's largest fur producer, banned fur farming in December 2025, every farm closing by 31 December 2033. It exported about 1.8 million pelts in 2024 (Statistics Poland, via Polskie Radio); adding the breeding animals kept from year to year (about one breeder per five kits) and pelts sold at home gives about 2.2 million animals a year, from 1.5 million (exports only, a falling industry) to 3 million (the Fur Free Alliance's 2.4 million mink pelts plus foxes, raccoon dogs and chinchillas). Mostly mink."
     },
     {
       "id": "fur_pain_days_per_animal",
@@ -2338,7 +2417,7 @@
         "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "Our judgment: Polish fur farms fell from 810 in 2015 to about 209 in 2024 as prices collapsed, and an EU-wide ban was under discussion, so much of the closing would have come anyway; the ban brings the rest forward. 40%, 15% to 70%."
+      "explainer": "Our judgment: Polish fur farms fell from 810 in 2015 to 209 in 2024 as prices collapsed (Statistics Poland, via Polskie Radio), and an EU-wide ban was under discussion, so much of the closing would have come anyway; the ban brings the rest forward. 40%, 15% to 70%."
     },
     {
       "id": "fur_attribution_share_shared",
@@ -2860,7 +2939,7 @@
       "section": "outcome",
       "label": "Days of pain spared before adjustments, all branches",
       "format": "number",
-      "formula": "vet_raw + neuter_pain_days + rsc_raw + snc_raw + wrc_raw + food_raw + dis_raw + trn_raw + grt_raw + pm_raw + dm_raw + fur_raw + wl_raw + tst_raw + dc_raw",
+      "formula": "vet_raw + neuter_pain_days + rsc_raw + det_raw + snc_raw + wrc_raw + food_raw + dis_raw + trn_raw + grt_raw + pm_raw + dm_raw + fur_raw + wl_raw + tst_raw + dc_raw",
       "unit": "days"
     },
     {
@@ -2898,7 +2977,7 @@
       "section": "adjustments",
       "label": "Evidence: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(vet_raw * vet_evidence_adj + neuter_pain_days * neu_evidence_adj + rsc_raw * rsc_evidence_adj + snc_raw * snc_evidence_adj + wrc_raw * wrc_evidence_adj + food_raw * food_evidence_adj + dis_raw * dis_evidence_adj + trn_raw * trn_evidence_adj + grt_raw * grt_evidence_adj + pm_raw * pm_evidence_adj + dm_raw * dm_evidence_adj + fur_raw * fur_evidence_adj + wl_raw * wl_evidence_adj + tst_raw * tst_evidence_adj + dc_raw * dc_evidence_adj) / raw_total",
+      "formula": "(vet_raw * vet_evidence_adj + neuter_pain_days * neu_evidence_adj + rsc_raw * rsc_evidence_adj + det_raw * det_evidence_adj + snc_raw * snc_evidence_adj + wrc_raw * wrc_evidence_adj + food_raw * food_evidence_adj + dis_raw * dis_evidence_adj + trn_raw * trn_evidence_adj + grt_raw * grt_evidence_adj + pm_raw * pm_evidence_adj + dm_raw * dm_evidence_adj + fur_raw * fur_evidence_adj + wl_raw * wl_evidence_adj + tst_raw * tst_evidence_adj + dc_raw * dc_evidence_adj) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -2906,7 +2985,7 @@
       "section": "adjustments",
       "label": "Counterfactual: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(vet_raw * vet_counterfactual_adj + neuter_pain_days * neu_counterfactual_adj + rsc_raw * rsc_counterfactual_adj + snc_raw * snc_counterfactual_adj + wrc_raw * wrc_counterfactual_adj + food_raw * food_counterfactual_adj + dis_raw * dis_counterfactual_adj + trn_raw * trn_counterfactual_adj + grt_raw * grt_counterfactual_adj + pm_raw * pm_counterfactual_adj + dm_raw * dm_counterfactual_adj + fur_raw * fur_counterfactual_adj + wl_raw * wl_counterfactual_adj + tst_raw * tst_counterfactual_adj + dc_raw * dc_counterfactual_adj) / raw_total",
+      "formula": "(vet_raw * vet_counterfactual_adj + neuter_pain_days * neu_counterfactual_adj + rsc_raw * rsc_counterfactual_adj + det_raw * det_counterfactual_adj + snc_raw * snc_counterfactual_adj + wrc_raw * wrc_counterfactual_adj + food_raw * food_counterfactual_adj + dis_raw * dis_counterfactual_adj + trn_raw * trn_counterfactual_adj + grt_raw * grt_counterfactual_adj + pm_raw * pm_counterfactual_adj + dm_raw * dm_counterfactual_adj + fur_raw * fur_counterfactual_adj + wl_raw * wl_counterfactual_adj + tst_raw * tst_counterfactual_adj + dc_raw * dc_counterfactual_adj) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -2914,7 +2993,7 @@
       "section": "adjustments",
       "label": "Share of the resources: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(vet_raw * vet_attribution_share_shared + neuter_pain_days * neu_attribution_share_shared + rsc_raw * rsc_attribution_share_shared + snc_raw * snc_attribution_share_shared + wrc_raw * wrc_attribution_share_shared + food_raw * food_attribution_share_shared + dis_raw * dis_attribution_share_shared + trn_raw * trn_attribution_share_shared + grt_raw * grt_attribution_share_shared + pm_raw * pm_attribution_share_shared + dm_raw * dm_attribution_share_shared + fur_raw * fur_attribution_share_shared + wl_raw * wl_attribution_share_shared + tst_raw * tst_attribution_share_shared + dc_raw * dc_attribution_share_shared) / raw_total",
+      "formula": "(vet_raw * vet_attribution_share_shared + neuter_pain_days * neu_attribution_share_shared + rsc_raw * rsc_attribution_share_shared + det_raw * det_attribution_share_shared + snc_raw * snc_attribution_share_shared + wrc_raw * wrc_attribution_share_shared + food_raw * food_attribution_share_shared + dis_raw * dis_attribution_share_shared + trn_raw * trn_attribution_share_shared + grt_raw * grt_attribution_share_shared + pm_raw * pm_attribution_share_shared + dm_raw * dm_attribution_share_shared + fur_raw * fur_attribution_share_shared + wl_raw * wl_attribution_share_shared + tst_raw * tst_attribution_share_shared + dc_raw * dc_attribution_share_shared) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -2922,7 +3001,7 @@
       "section": "adjustments",
       "label": "Share of credit used: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(vet_raw * vet_attribution_share + neuter_pain_days * neu_attribution_share + rsc_raw * rsc_attribution_share + snc_raw * snc_attribution_share + wrc_raw * wrc_attribution_share + food_raw * food_attribution_share + dis_raw * dis_attribution_share + trn_raw * trn_attribution_share + grt_raw * grt_attribution_share + pm_raw * pm_attribution_share + dm_raw * dm_attribution_share + fur_raw * fur_attribution_share + wl_raw * wl_attribution_share + tst_raw * tst_attribution_share + dc_raw * dc_attribution_share) / raw_total",
+      "formula": "(vet_raw * vet_attribution_share + neuter_pain_days * neu_attribution_share + rsc_raw * rsc_attribution_share + det_raw * det_attribution_share + snc_raw * snc_attribution_share + wrc_raw * wrc_attribution_share + food_raw * food_attribution_share + dis_raw * dis_attribution_share + trn_raw * trn_attribution_share + grt_raw * grt_attribution_share + pm_raw * pm_attribution_share + dm_raw * dm_attribution_share + fur_raw * fur_attribution_share + wl_raw * wl_attribution_share + tst_raw * tst_attribution_share + dc_raw * dc_attribution_share) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -2930,7 +3009,7 @@
       "section": "adjustments",
       "label": "Delivery: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(vet_raw * vet_implementation_adj + neuter_pain_days * neu_implementation_adj + rsc_raw * rsc_implementation_adj + snc_raw * snc_implementation_adj + wrc_raw * wrc_implementation_adj + food_raw * food_implementation_adj + dis_raw * dis_implementation_adj + trn_raw * trn_implementation_adj + grt_raw * grt_implementation_adj + pm_raw * pm_implementation_adj + dm_raw * dm_implementation_adj + fur_raw * fur_implementation_adj + wl_raw * wl_implementation_adj + tst_raw * tst_implementation_adj + dc_raw * dc_implementation_adj) / raw_total",
+      "formula": "(vet_raw * vet_implementation_adj + neuter_pain_days * neu_implementation_adj + rsc_raw * rsc_implementation_adj + det_raw * det_implementation_adj + snc_raw * snc_implementation_adj + wrc_raw * wrc_implementation_adj + food_raw * food_implementation_adj + dis_raw * dis_implementation_adj + trn_raw * trn_implementation_adj + grt_raw * grt_implementation_adj + pm_raw * pm_implementation_adj + dm_raw * dm_implementation_adj + fur_raw * fur_implementation_adj + wl_raw * wl_implementation_adj + tst_raw * tst_implementation_adj + dc_raw * dc_implementation_adj) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -2938,15 +3017,25 @@
       "section": "adjustments",
       "label": "Missing data: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(vet_raw * vet_missing_data_adj + neuter_pain_days * neu_missing_data_adj + rsc_raw * rsc_missing_data_adj + snc_raw * snc_missing_data_adj + wrc_raw * wrc_missing_data_adj + food_raw * food_missing_data_adj + dis_raw * dis_missing_data_adj + trn_raw * trn_missing_data_adj + grt_raw * grt_missing_data_adj + pm_raw * pm_missing_data_adj + dm_raw * dm_missing_data_adj + fur_raw * fur_missing_data_adj + wl_raw * wl_missing_data_adj + tst_raw * tst_missing_data_adj + dc_raw * dc_missing_data_adj) / raw_total",
+      "formula": "(vet_raw * vet_missing_data_adj + neuter_pain_days * neu_missing_data_adj + rsc_raw * rsc_missing_data_adj + det_raw * det_missing_data_adj + snc_raw * snc_missing_data_adj + wrc_raw * wrc_missing_data_adj + food_raw * food_missing_data_adj + dis_raw * dis_missing_data_adj + trn_raw * trn_missing_data_adj + grt_raw * grt_missing_data_adj + pm_raw * pm_missing_data_adj + dm_raw * dm_missing_data_adj + fur_raw * fur_missing_data_adj + wl_raw * wl_missing_data_adj + tst_raw * tst_missing_data_adj + dc_raw * dc_missing_data_adj) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "never_started_good",
+      "section": "outcome",
+      "label": "Lives never started (unowned litters, puppy-mill and dog-meat-farm dogs, farmed mink): their good, none counted",
+      "format": "number",
+      "formula": "0",
+      "explainer": "None counted: there is no sourced figure for how many pain-free days a free-roaming dog or cat, a puppy-mill puppy, a farmed dog or a farmed mink would have had (docs/normalization.md 2.25). Their suffering spared is in the branches above.",
+      "unit": "days",
+      "never_started": true
     },
     {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Days of disabling pain spared",
       "format": "number",
-      "formula": "vet_outcome + neu_outcome + rsc_outcome + snc_outcome + wrc_outcome + food_outcome + dis_outcome + trn_outcome + grt_outcome + pm_outcome + dm_outcome + fur_outcome + wl_outcome + tst_outcome + dc_outcome",
+      "formula": "vet_outcome + neu_outcome + rsc_outcome + det_outcome + snc_outcome + wrc_outcome + food_outcome + dis_outcome + trn_outcome + grt_outcome + pm_outcome + dm_outcome + fur_outcome + wl_outcome + tst_outcome + dc_outcome + never_started_good",
       "unit": "days"
     },
     {
@@ -2986,12 +3075,19 @@
       "label": "People: share of owners helped whose pet had a problem that weighed on them",
       "format": "percent",
       "value": {
-        "low": 0.25,
-        "best": 0.5,
-        "high": 0.75
+        "low": 0.2,
+        "best": 0.35,
+        "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "Our judgment, as in other charityevals models of community clinics: roughly half the visits are preventive (no burden on the owner), half for sick or injured pets. Half, 25% to 75%."
+      "source": {
+        "title": "Humane Society of the United States, Pets for Life program data report",
+        "url": "https://humanepro.org/sites/default/files/documents/pfl-data-report.pdf",
+        "page": "p. 7",
+        "quote": "Of all the pets met, 88% were unaltered when met and 69% had never before seen a veterinarian",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Our judgment anchored on the programme's case mix: 88% of the pets it meets are unaltered and 69% have never seen a vet (Pets for Life data report), so most of the 178,000 services are spay/neuter, vaccinations and wellness care, which ease no burden; the rest treat sick or injured pets (the report's cases include untreated wounds and infections). About a third, 20% (mostly preventive) to 60%."
     },
     {
       "id": "own_burden_gap_sd",
@@ -3009,6 +3105,22 @@
       "formula": "@companion_animals.owner_years_burdened",
       "explainer": "The shared figure (facts/companion_animals.json), one number in every companion-animal model.",
       "unit": "years"
+    },
+    {
+      "id": "days_per_year",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Days in a year",
+      "format": "integer",
+      "value": 365,
+      "kind": "observed",
+      "source": {
+        "title": "NIST, SI units: time",
+        "url": "https://www.nist.gov/pml/owm/si-units-time",
+        "quote": "1 year = 365 days (common year)",
+        "retrieved": "2026-11-27"
+      },
+      "unit": "days"
     },
     {
       "id": "own_ls_gain",
@@ -3048,6 +3160,34 @@
       "unit": "pets"
     },
     {
+      "id": "food_owned_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "People: share of the donated food that reached owners' households rather than shelters",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: most of the 332 truckloads went to community distributions, food pantries and 'Unpacking Pawties' for owners (2025 Annual Report, p. 19); some went to shelters and rescues for their own animals (87 trucks of Chewy food to shelter partners, p. 28). 80%, 50% to 100%."
+    },
+    {
+      "id": "grt_owned_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "People: share of the animals cared for with grants that have an owner",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the $2.2m of access-to-care grants pay for owned pets' care (2025 Annual Report, p. 19), the disaster and shelter grants mostly for unowned animals. Half, 30% to 80%."
+    },
+    {
       "id": "own_share_burdened_need",
       "domain": "share",
       "section": "effect",
@@ -3060,6 +3200,21 @@
       },
       "kind": "judgment",
       "explainer": "Our judgment, as in other companion-animal models: households short of pet food or displaced by a disaster. 90%, 70% to 100%."
+    },
+    {
+      "id": "dis_animals_per_household",
+      "domain": "positive",
+      "section": "effect",
+      "label": "People: animals per household helped in disasters",
+      "format": "number",
+      "value": {
+        "low": 1.6,
+        "best": 3,
+        "high": 6
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: pet owners keep about 1.6 pets a household (US pet ownership surveys), but the Odisha, Punjab and Oaxaca responses fed farmers' cattle, goats and chickens, several to a household. 3, 1.6 to 6.",
+      "unit": "animals"
     },
     {
       "id": "dis_owned_share",
@@ -3088,8 +3243,8 @@
       "section": "outcome",
       "label": "WELLBYs for owners whose pets are treated, fed or helped in disasters",
       "format": "number",
-      "formula": "own_ls_gain * (own_share_eased * vet_animals_helped * vet_owned_share * vet_counterfactual_adj * vet_attribution_share * vet_implementation_adj + own_share_burdened_need * (food_pet_days / food_days_per_household / pets_per_household * food_counterfactual_adj * food_attribution_share * food_implementation_adj + dis_animals * dis_owned_share / pets_per_household * dis_counterfactual_adj * dis_attribution_share * dis_implementation_adj)) * people_missing_data_adj",
-      "explainer": "Owners the work aims at ('keep them happy and healthy for life'), so not a side effect: owners of pets treated, households given pet food and families helped in disasters, each with its branch's counterfactual, credit and delivery.",
+      "formula": "(own_ls_gain * (own_share_eased * (vet_animals_helped * vet_owned_share * vet_counterfactual_adj * vet_attribution_share * vet_implementation_adj + grt_animals * grt_owned_share * grt_counterfactual_adj * grt_attribution_share * grt_implementation_adj) + own_share_burdened_need * dis_animals * dis_owned_share / dis_animals_per_household * dis_counterfactual_adj * dis_attribution_share * dis_implementation_adj) + own_burden_gap_sd * @wellby_factors.wellbys_per_sd_year * min(own_years_burdened, food_days_per_household / days_per_year) * own_share_burdened_need * food_pet_days * food_owned_share / food_days_per_household / pets_per_household * food_counterfactual_adj * food_attribution_share * food_implementation_adj) * people_missing_data_adj",
+      "explainer": "Owners the work aims at ('keep them happy and healthy for life'), so not a side effect: owners of pets treated by its programmes and its grantees, households given pet food and families helped in disasters, each with its branch's counterfactual, credit and delivery. A household given food is eased only for the days the food lasts, at most the burden's length.",
       "unit": "WELLBYs"
     },
     {
@@ -3112,7 +3267,7 @@
         "high": 0.0004
       },
       "kind": "judgment",
-      "explainer": "Our judgment anchored on Goa's programme (Gibson et al. 2022, Nature Communications): human rabies deaths fell from 17 in 2014 to none from 2018 with 426,119 dog vaccinations over seven years, about 0.0002 deaths averted a dose; city sterilisation programmes vaccinate fewer dogs a year than a mass campaign and in places of varied incidence. 0.0001, 0.00002 to 0.0004."
+      "explainer": "Our judgment anchored on Goa's programme (Gibson et al. 2022, Nature Communications): human rabies deaths fell from 17 in 2014 to none from 2018 with 426,119 dog vaccinations over seven years, about 0.0002 deaths averted a dose; city sterilisation programmes vaccinate fewer dogs a year than a mass campaign and in places of varied incidence, and Goa's fall also came with school education and better surveillance, so its 0.0002 is an upper anchor. 0.0001, 0.00002 to 0.0004."
     },
     {
       "id": "rab_share_under5",
@@ -3149,8 +3304,8 @@
       "section": "outcome",
       "label": "Rabies: human deaths averted, units of value",
       "format": "number",
-      "formula": "rab_dogs_vaccinated * rab_deaths_averted_per_dog * rab_value_per_death * neu_counterfactual_adj * neu_attribution_share * neu_missing_data_adj",
-      "explainer": "A side effect for people (docs/normalization.md 2.16): fewer rabid dogs bite fewer people. With the neutering branch's counterfactual, credit and missing-data step.",
+      "formula": "rab_dogs_vaccinated * rab_deaths_averted_per_dog * rab_value_per_death * neu_counterfactual_adj * neu_attribution_share * neu_implementation_adj * neu_missing_data_adj * (1 + $discount_rate) ^ -1",
+      "explainer": "A side effect for people (docs/normalization.md 2.16): fewer rabid dogs bite fewer people. With the neutering branch's counterfactual, credit, delivery and missing-data step; the deaths are averted over the year or two after the dose, discounted a year.",
       "unit": "uov",
       "side_effect": "added"
     },
@@ -3274,7 +3429,7 @@
       "section": "species",
       "label": "Days spared to wild, farmed and laboratory animals and horses",
       "format": "number",
-      "formula": "rsc_outcome * rsc_wild_share + snc_outcome + wrc_outcome + dis_outcome * dis_other_share + fur_outcome + wl_outcome + tst_outcome",
+      "formula": "(rsc_outcome + det_outcome) * rsc_wild_share + snc_outcome + wrc_outcome + dis_outcome * dis_other_share + fur_outcome + wl_outcome + tst_outcome",
       "explainer": "Sanctuary residents (horses, wild and exotic animals), rehabilitated and rescued wildlife, farmed animals helped in disasters, fur-farm animals, hunted wildlife and laboratory animals.",
       "unit": "days"
     },

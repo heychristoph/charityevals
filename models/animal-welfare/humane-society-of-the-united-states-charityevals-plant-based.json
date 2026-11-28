@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "humane-society-of-the-united-states",
   "owner": "charityevals",
-  "summary": "Humane World for Animals (formerly the Humane Society of the United States) trains chefs, nutritionists and food service managers and wins menu commitments from schools, hospitals, universities and food service companies to serve plant-based meals in place of animal-based ones, in the US and seven other countries; it estimates the commitments it counted in 2025 move 160.6 million meals a year in the US and 2.3 million abroad. At the site's defaults this comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are how many of the US meals come from commitments new in the year, how many committed meals are actually served, and whether diners eat less meat overall, all our judgments; the branch is discounted for missing outcome data.",
+  "summary": "Humane World for Animals (formerly the Humane Society of the United States) trains chefs, nutritionists and food service managers and wins menu commitments from schools, hospitals, universities and food service companies to serve plant-based meals in place of animal-based ones, in the US and seven other countries; it estimates the commitments it counted in 2025 move 160.6 million meals a year in the US and 2.3 million abroad. Each meat meal replaced spares animals, cuts the greenhouse gases and ammonia of producing it and slightly improves the eaters' health; at the site's defaults the tonnes avoided count most, and the result is about {{result}} years of healthy life per $1,000. The biggest uncertainties are how many of the US meals come from commitments new in the year, how many committed meals are actually served, whether diners eat less meat overall and the emissions of the meat displaced, all our judgments; the branch is discounted for missing outcome data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Humane World for Animals, plant-based food service work (2025)",
@@ -78,8 +78,9 @@
     "questions": {
       "us_new_share": "How many of the US meals come from commitments won in 2025?",
       "implementation_adj": "How many of the committed meals are actually served plant-based?",
-      "evidence_adj": "Does a plant-based meal served mean one fewer animal-based meal eaten?",
-      "counterfactual_adj": "How many of these menu changes would have come anyway?"
+      "net_kg_co2e_per_kg_meat": "How much greenhouse gas does a kilogram of the meat displaced emit?",
+      "meat_per_meal_kg": "How much meat does a replaced meal hold?",
+      "us_meal_mix": "How much do the animals in a replaced US meal suffer, compared with a typical meal?"
     },
     "steps": [
       {
@@ -96,7 +97,7 @@
       },
       {
         "op": "× {ced_per_donor_dollar * cost_total / meals_replaced_per_year}",
-        "text": "days of animals' suffering spared per meal a year, counted in hens' days, after every adjustment"
+        "text": "days of animals' suffering spared, and the harm of the emissions avoided and the eaters' health in the same days, per meal a year, after every adjustment"
       },
       {
         "total": "1000 * ced_per_donor_dollar",
@@ -234,7 +235,7 @@
       "label": "Donated goods and veterinary services in the care programmes",
       "format": "usd",
       "formula": "inkind_partner_supplies + inkind_own_supplies + inkind_vet_services",
-      "explainer": "Others' resources, not the charity's (Convention 2: a co-funder's goods are never in the cost; they lower the charity's share of the credit instead), taken off both sides of the overhead ratio. The donated legal services ($1.3m) and public service announcements ($2.3m) stay in: they are spread across all three lines and small."
+      "explainer": "Others' resources, not the charity's (Convention 2: a co-funder's goods are never in the cost; they lower the charity's share of the credit instead), taken off both sides of the overhead ratio. The donated legal services ($1.3m) and public service announcements ($2.3m) stay in: they are spread across all three lines and under 2% of the cost."
     },
     {
       "id": "overhead_ratio",
@@ -301,11 +302,11 @@
       "format": "percent",
       "value": {
         "low": 0.2,
-        "best": 0.5,
+        "best": 0.6,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Our judgment: the charity's wording ('transitioned ... in 2025') could mean the meals served in 2025 under every commitment it has won, or the yearly meals under the year's new commitments. A stock of running wins counts only the year's additions (templates.md, diet-change), so half, from 20% (mostly older commitments still running) to 100% (all new). Anchor: in 2015 its new policies were about 75 schools and hospitals at about 280,000 meals a year each, about 21 million (Animal Charity Evaluators' 2016 review); 80 million new a year now would be four times that, plausible with food service companies' company-wide pledges."
+      "explainer": "Our judgment: the charity's wording ('transitioned ... in 2025') could mean the meals served in 2025 under every commitment it has won, or the yearly meals under the year's new commitments. A stock of running wins counts only the year's additions (templates.md, diet-change). Its 2024 report counted another measure, '8 million more plant-based meals offered daily, or 2.8 billion more plant-based meals annually' (2024 Annual Report, p. 19), so the 2025 figure isn't a running total on the same scale and is mostly the year's own changes: 60%, from 20% (mostly older commitments still running) to 100% (all new). Anchor: in 2015 its new policies were about 75 schools and hospitals at about 280,000 meals a year each, about 21 million (Animal Charity Evaluators' 2016 review); 80 million new a year now would be four times that, plausible with food service companies' company-wide pledges."
     },
     {
       "id": "meals_replaced_per_year",
@@ -324,18 +325,26 @@
       "unit": "SADs / meal"
     },
     {
-      "id": "meal_mix_vs_reference",
+      "id": "us_meal_mix",
       "domain": "positive",
+      "section": "effect",
+      "label": "A US meal against the reference meal",
+      "format": "multiple",
+      "value": {
+        "low": 0.75,
+        "best": 1.5,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "The site's figure for US meals (docs/normalization.md, standard steps for diet change: 'US meals 1.5 (0.75-3)'), the ratio of Animal Charity Evaluators' 2025 US and Brazil meal tabs, the one published estimate that compares a US meal with the shared reference meal the same way."
+    },
+    {
+      "id": "meal_mix_vs_reference",
       "section": "effect",
       "label": "This programme's meal against the reference meal",
       "format": "multiple",
-      "value": {
-        "low": 0.5,
-        "best": 1,
-        "high": 2
-      },
-      "kind": "judgment",
-      "explainer": "1, the template's default (0.5 to 2): no published estimate compares US institutional meals with the reference meal in the same way (templates.md, diet-change)."
+      "formula": "(us_meals_committed * us_new_share * us_meal_mix + intl_meals_committed) / meals_replaced_per_year",
+      "explainer": "The US meals at the site's US ratio, the meals abroad at 1 (the rule for other countries), weighted by meals."
     },
     {
       "id": "production_response",
@@ -374,21 +383,15 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Our judgment, anchored on studies of default and menu changes: plant-based defaults cut animal-product choice in the canteen sharply (Garnett et al. 2019 and the default-nudge studies), but diners may eat more meat at other meals (compensation is little measured) and the charity's meal counts are its own estimates. 0.55, 0.3 to 0.8."
+      "explainer": "Our judgment, anchored on studies of default and menu changes: plant-based defaults cut animal-product choice in the canteen sharply (Garnett et al. 2019 and the default-nudge studies), but diners may eat more meat at other meals, which is little measured. 0.55, 0.3 to 0.8. That the meal count is the charity's own estimate is the missing-data step."
     },
     {
       "id": "counterfactual_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Share of the change that wouldn't have come anyway",
       "format": "percent",
-      "value": {
-        "low": 0.25,
-        "best": 0.5,
-        "high": 0.8
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: food service companies and universities have their own climate targets and plant-based trends; the scorecards and trainings bring changes forward and make them larger. Half, compared with the share of commitments that followed the charity's direct engagement (the University of North Texas after the scorecard, p. 8 of the 2025 Annual Report)."
+      "formula": "1",
+      "explainer": "1: what would have happened anyway (food service companies' and universities' own climate targets, the plant-based trend) is in the years a won menu change counts ($win_years_counted), the same question answered once (Convention 5; docs/normalization.md 2.9)."
     },
     {
       "id": "attribution_share_shared",
@@ -464,6 +467,90 @@
       "format": "small",
       "formula": "outcome_total / cost_total",
       "unit": "SADs / $"
+    },
+    {
+      "id": "meat_per_meal_kg",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Meat in one US institutional meal replaced (kg, carcass weight)",
+      "format": "number",
+      "value": {
+        "low": 0.08,
+        "best": 0.12,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment from US portion standards: USDA's school meal pattern asks 2 ounces (57 g) of meat or meat alternate for high-school lunches, college and hospital entrées serve 3 to 4 ounces cooked; cooked boneless meat is roughly half to two-thirds of carcass weight. 0.12 kg, 0.08 (school portions) to 0.2 (college and hospital entrées).",
+      "unit": "kg"
+    },
+    {
+      "id": "net_kg_co2e_per_kg_meat",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Greenhouse gases avoided per kg of US meat displaced, net of the plant-based meal (kg CO2e per kg carcass)",
+      "format": "number",
+      "value": {
+        "low": 10,
+        "best": 20,
+        "high": 35
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment from Poore and Nemecek (2018), per kg of retail product (Our World in Data's copy): beef herd 99.5 kg CO2e, dairy-herd beef 33.3, pig meat 12.3, poultry 9.9. Weighted by US consumption (USDA ERS: about 27 kg of beef, 23 of pork and 45 of chicken a person a year, US beef mostly from beef herds) that is about 32 per kg retail, about 22 per kg carcass, less about 2 for the plant-based meal: 20. Range 10 (menus swap mostly chicken) to 35 (mostly beef). Seafood, cheese and egg dishes replaced are left out: institutional commitments mostly swap meat entrées, and their share is unknown."
+    },
+    {
+      "id": "tco2e_per_meal",
+      "section": "effect",
+      "label": "Tonnes of CO2e avoided per meat meal replaced",
+      "format": "small",
+      "formula": "meat_per_meal_kg * net_kg_co2e_per_kg_meat / 1000",
+      "unit": "tCO2e / meal"
+    },
+    {
+      "id": "health_dalys_per_kg_meat",
+      "domain": "signed",
+      "section": "effect",
+      "label": "Healthy years gained by eaters per kg of US meat displaced",
+      "format": "small",
+      "value": {
+        "low": -5e-06,
+        "best": 1.5e-05,
+        "high": 8e-05
+      },
+      "kind": "judgment",
+      "explainer": "A side effect on the eaters' health, our judgment. GBD 2021 attributes 2.41 million DALYs a year to diets high in red meat through breast cancer alone (PMC12107595), and more through colorectal cancer, diabetes and heart disease; over about 220 million tonnes of red meat that is at least 0.00001 per kg. US menus displace more red and processed meat than the world mix (about half of US meat by weight is beef and pork), but poultry carries no such risk, the evidence for unprocessed red meat is weak (Burden of Proof, Lescinsky et al. 2022, one star), and the plant-based dishes have salt and fat of their own. 0.000015 per kg carcass, from -0.000005 (a small net harm) to 0.00008.",
+      "shape": "normal",
+      "side_effect": "added"
+    },
+    {
+      "id": "dalys_per_meal",
+      "section": "effect",
+      "label": "Healthy years gained by eaters per meat meal replaced",
+      "format": "small",
+      "formula": "meat_per_meal_kg * health_dalys_per_kg_meat"
+    },
+    {
+      "id": "credited_meals",
+      "section": "outcome",
+      "label": "Meat meals not produced, credited to the year's spending (discounted)",
+      "format": "number",
+      "formula": "meals_replaced_per_year * discounted_years * production_response * total_adj",
+      "explainer": "The same meals as the animals' gain: the year's new meals, times the discounted years counted, the production response and every adjustment.",
+      "unit": "meals"
+    },
+    {
+      "id": "tco2e_total",
+      "section": "outcome",
+      "label": "Tonnes of CO2e avoided",
+      "format": "number",
+      "formula": "credited_meals * tco2e_per_meal",
+      "unit": "tCO2e"
+    },
+    {
+      "id": "dalys_total",
+      "section": "outcome",
+      "label": "Healthy years gained by eaters",
+      "format": "number",
+      "formula": "credited_meals * dalys_per_meal"
     },
     {
       "id": "cruelest_staff_pay",
@@ -577,11 +664,73 @@
       "explainer": "The standard species step (normalization.md 2.4); don't edit it."
     },
     {
+      "id": "methane_share",
+      "domain": "share",
+      "section": "species",
+      "label": "Share of these tonnes that are methane",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.5,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment from FAO's livestock assessments (methane about 44% of the sector's emissions in 2013, enteric and manure emissions about 60% in the 2023 GLEAM update): weighted by tonnes, beef's enteric methane dominates, and US menus displace more beef than the world mix. Half, 35% (mostly chicken and pork swapped) to 60%."
+    },
+    {
+      "id": "air_pollution_weight",
+      "section": "species",
+      "label": "Air pollution these tonnes cut, relative to an average fossil-fuel tonne",
+      "format": "number",
+      "formula": "@climate.us_animal_farming_air_pollution_weight",
+      "explainer": "The shared figure for US animal farming's ammonia and fine particles."
+    },
+    {
+      "id": "extra_deaths_per_tco2e",
+      "section": "species",
+      "label": "Air-pollution deaths averted per tonne, counted directly (none here)",
+      "format": "small",
+      "formula": "0",
+      "explainer": "0: the ammonia's deaths are in air_pollution_weight, so nothing is counted twice."
+    },
+    {
+      "id": "tco2e_bridged",
+      "section": "species",
+      "label": "Tonnes of CO2e avoided per dollar you give",
+      "format": "small",
+      "formula": "tco2e_total / cost_total * donor_cost_share * marginal_vs_past_average",
+      "unit": "tCO2e / $"
+    },
+    {
+      "id": "ced_from_tco2e",
+      "section": "species",
+      "label": "Tonnes avoided, in chicken-equivalent pain days per dollar you give",
+      "format": "small",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one."
+    },
+    {
+      "id": "dalys_bridged",
+      "section": "species",
+      "label": "Healthy years gained by eaters per dollar you give",
+      "format": "small",
+      "formula": "dalys_total / cost_total * donor_cost_share * marginal_vs_past_average"
+    },
+    {
+      "id": "ced_from_daly",
+      "section": "species",
+      "label": "Eaters' health, in chicken-equivalent pain days per dollar you give",
+      "format": "small",
+      "formula": "dalys_bridged * ($uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from healthy years into this model's unit (docs/normalization.md 2.6)."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_fish + ced_chicken + ced_pig",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly",
+      "explainer": "Every species, already in chicken pain days, plus the tonnes and the eaters' health through their bridges.",
       "unit": "chicken pain days / $"
     }
   ],

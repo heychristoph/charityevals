@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "humane-society-of-the-united-states",
   "owner": "charityevals",
-  "summary": "Humane World for Animals (formerly the Humane Society of the United States) presses US companies to keep their cage-free and crate-free pledges, works with egg producers in Mexico, India and South-East Asia and with JBS in Brazil to end cages and crates, and leads the defence of California's Proposition 12 and Massachusetts' Question 3 against a federal override; this model covers that work in 2025, its plant-based food service work having its own model. At the site's defaults it comes to about {{result}} years of healthy life per $1,000, mostly from US hens leaving cages under pressed pledges. The biggest uncertainties are how many of the year's switches the pressure brought forward and Humane World for Animals' share among the groups pressing, both our judgments; every branch is discounted for missing outcome data, and the defended laws' cost to shoppers is counted against them.",
+  "summary": "Humane World for Animals (formerly the Humane Society of the United States) presses US companies to keep their cage-free and crate-free pledges, works with egg producers in Mexico, India and South-East Asia and with JBS in Brazil to end cages and crates, and leads the defence of California's Proposition 12 and Massachusetts' Question 3 against a federal override; this model covers that work in 2025, its plant-based food service work having its own model. Defending the laws also keeps their compliance costs (the regulator's figure for Proposition 12, about $300 million a year net of retailers' margin), which at the site's values outweigh the hens' and sows' gain, and the extra feed cage-free hens eat adds emissions, so the result is below zero, about {{result}} years of healthy life per $1,000. The biggest uncertainties are that cost, the share of the override risk the 2025 opposition removed, how many animals would go back into cages if the laws fell, the coalition's total spending and the next dollar; every branch is discounted for missing outcome data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Humane World for Animals, farm animals (cage-free and crate-free accountability, producer work abroad, defence of state laws, 2025)",
@@ -84,12 +84,13 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 presses companies and producers to take hens and sows out of cages and crates and defends the laws that ban them, sparing animals **{1000 * (ced_chicken + ced_chicken_2025 + ced_pig)} days of suffering**.",
+    "sentence": "$1,000 presses companies and producers to take hens and sows out of cages and crates and defends the laws that ban them, sparing animals **{1000 * (ced_chicken + ced_chicken_2025 + ced_pig)} days of suffering**, but making eggs and pork cost more.",
     "questions": {
-      "acc_counterfactual_adj": "What share of the year's cage-free switches would not have come yet without the pressure?",
-      "acc_attribution_share_shared": "What share of the credit among the groups pressing companies belongs to Humane World for Animals?",
-      "pig_sows_switched": "How many sows left gestation crates because of pressed pork policies?",
-      "farm_share_of_cruelest": "What share of its campaign spending went on farm animals?"
+      "def_opposition_risk_cut": "How much of the risk of a federal override did the 2025 opposition remove?",
+      "def_revert_share": "How many hens and sows would go back into cages and crates if the state laws fell?",
+      "def_p_override_without": "How likely was an override in the next Farm Bill without the opposition?",
+      "def_coalition_spend": "How much did all the groups spend opposing the override?",
+      "farm_share_of_lobbying": "What share of its lobbying went on the override fight?"
     },
     "steps": [
       {
@@ -105,12 +106,12 @@
         "text": "days of hens' and sows' suffering spared, counted in hens' days"
       },
       {
-        "op": "− {-1000 * ced_from_uov}",
-        "text": "less what the defended laws cost shoppers, in the same days"
+        "op": "− {-1000 * (ced_from_uov + ced_from_tco2e)}",
+        "text": "less what the defended laws cost shoppers and the cage-free hens' extra emissions, in the same days"
       },
       {
         "total": "1000 * ced_per_donor_dollar",
-        "text": "days of suffering spared, counted in hens' days"
+        "text": "days of suffering spared, net, counted in hens' days"
       },
       {
         "op": "÷ {1000 * ced_per_donor_dollar / result}",
@@ -244,7 +245,7 @@
       "label": "Donated goods and veterinary services in the care programmes",
       "format": "usd",
       "formula": "inkind_partner_supplies + inkind_own_supplies + inkind_vet_services",
-      "explainer": "Others' resources, not the charity's (Convention 2: a co-funder's goods are never in the cost; they lower the charity's share of the credit instead), taken off both sides of the overhead ratio. The donated legal services ($1.3m) and public service announcements ($2.3m) stay in: they are spread across all three lines and small."
+      "explainer": "Others' resources, not the charity's (Convention 2: a co-funder's goods are never in the cost; they lower the charity's share of the credit instead), taken off both sides of the overhead ratio. The donated legal services ($1.3m) and public service announcements ($2.3m) stay in: they are spread across all three lines and under 2% of the cost."
     },
     {
       "id": "overhead_ratio",
@@ -286,7 +287,7 @@
         "url": "https://esmis.nal.usda.gov/sites/default/release-files/rj4304553/mw22x155b/3x818g120/PYMCAGEFREE.PDF",
         "page": "p. 1, estimated layer flock size, all cage-free layers",
         "quote": "Est. Layer Flock Size: 125,860,592",
-        "note": "2 January 2025 report: 120,306,593 (https://esmis.nal.usda.gov/sites/default/release-files/rj4304553/qf85q710f/05743m570/PYMCAGEFREE.PDF). Late 2025: 'Roughly 137 million birds, which is about 45% of hens in the U.S. egg industry' (Humane World for Animals, 26 November 2025, https://www.humaneworld.org/en/blog/2025-farmed-animals-progress).",
+        "note": "USDA's latest report of 2025 in the archive, 29 August 2025: 136,353,554 (https://esmis.nal.usda.gov/sites/default/release-files/rj4304553/mc87rq02v/r207wn81g/PYMCAGEFREE.PDF), a rise of 10.5 million in eight months. 2 January 2025 report: 120,306,593 (https://esmis.nal.usda.gov/sites/default/release-files/rj4304553/qf85q710f/05743m570/PYMCAGEFREE.PDF). Late 2025: 'Roughly 137 million birds, which is about 45% of hens in the U.S. egg industry' (Humane World for Animals, 26 November 2025, https://www.humaneworld.org/en/blog/2025-farmed-animals-progress).",
         "retrieved": "2026-11-27"
       },
       "explainer": "USDA's monthly count of cage-free hens (organic and not) was 125.9 million on 2 December 2024 and 120.3 million on 2 January 2025, after bird flu culls; Humane World for Animals puts it at 'roughly 137 million' late in 2025 (the 2025 Annual Report, p. 8). The rise over 2025 was about 11 million from the December 2024 count; the low end allows for the rise being partly flocks rebuilt after culls, the high end (17 million) is the rise from the January 2025 low.",
@@ -471,6 +472,128 @@
       "label": "US cage-free: SADs averted",
       "format": "number",
       "formula": "acc_raw * acc_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "intacc_switched_per_year",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Companies abroad: hens moved out of cages in 2025 at companies it pressed in Latin America and Asia",
+      "format": "integer",
+      "value": {
+        "low": 200000,
+        "best": 1000000,
+        "high": 4000000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Humane World for Animals, 'Giving thanks for progress for farmed animals all over the world' (26 November 2025)",
+        "url": "https://www.humaneworld.org/en/blog/2025-farmed-animals-progress",
+        "quote": "Outside the U.S., in 2025, 20 companies reported being more than halfway toward cage-free egg supply chains in Latin America and Asia",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Our judgment, no count published: in 2025 '20 companies reported being more than halfway toward cage-free egg supply chains in Latin America and Asia' after its accountability work (farmed animals blog, 26 November 2025), and it pressed Starbucks on its China and Japan pledges. Multinationals' cage-free egg use in these regions runs from tens of thousands to a few million hens a company, and a year's progress is a fraction of it. 1 million, 200,000 to 4 million.",
+      "unit": "hens"
+    },
+    {
+      "id": "intacc_sads_per_hen_year",
+      "section": "effect",
+      "label": "Companies abroad: SADs averted per hen-year, battery cage to aviary",
+      "format": "number",
+      "formula": "@sad_factors.sads_per_hen_year_cage_to_aviary",
+      "unit": "SADs / animal-year"
+    },
+    {
+      "id": "intacc_discounted_years",
+      "section": "effect",
+      "label": "Companies abroad: years counted, discounted",
+      "format": "number",
+      "formula": "acc_discounted_years",
+      "explainer": "As for US companies: the same lag from pressure to switch.",
+      "unit": "years"
+    },
+    {
+      "id": "intacc_raw",
+      "section": "effect",
+      "label": "Companies abroad: SADs averted before adjustments",
+      "format": "number",
+      "formula": "intacc_switched_per_year * intacc_sads_per_hen_year * intacc_discounted_years",
+      "unit": "SADs"
+    },
+    {
+      "id": "intacc_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Companies abroad: trust in the count",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, compared with the US branch: companies' own progress reports, not a national flock count, and our judgment of the hens behind them. 0.6, 0.4 to 0.85."
+    },
+    {
+      "id": "intacc_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Companies abroad: share that wouldn't have come yet without the pressure",
+      "format": "percent",
+      "formula": "acc_counterfactual_adj",
+      "explainer": "As for US companies: the same question, whether the switch would have come this year anyway."
+    },
+    {
+      "id": "intacc_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Companies abroad: Humane World for Animals' share among the groups pressing them",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, compared with the US branch: the Open Wing Alliance's members (Sinergia Animal, Animal Equality, The Humane League's global team and others) press the same multinationals in Latin America and Asia. A quarter, 10% to 45%."
+    },
+    {
+      "id": "intacc_attribution_share",
+      "section": "adjustments",
+      "label": "Companies abroad: share of credit used",
+      "format": "percent",
+      "formula": "intacc_attribution_share_shared * mobiliser_share",
+      "credit": "win"
+    },
+    {
+      "id": "intacc_implementation_adj",
+      "section": "adjustments",
+      "label": "Companies abroad: share delivered",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: switches reported as done, not pledges."
+    },
+    {
+      "id": "intacc_missing_data_adj",
+      "section": "adjustments",
+      "label": "Companies abroad: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step: the hens are our judgment."
+    },
+    {
+      "id": "intacc_total_adj",
+      "section": "adjustments",
+      "label": "Companies abroad: total adjustment",
+      "format": "percent",
+      "formula": "intacc_evidence_adj * intacc_counterfactual_adj * intacc_attribution_share * intacc_implementation_adj * intacc_missing_data_adj"
+    },
+    {
+      "id": "intacc_outcome",
+      "section": "outcome",
+      "label": "Companies abroad: SADs averted",
+      "format": "number",
+      "formula": "intacc_raw * intacc_total_adj",
+      "explainer": "Its work with more than 15 financial institutions, shareholder proposals and the petition to the SEC on JBS, and food-policy work at the UN climate meetings, count nothing here: none has yet moved animals that can be counted.",
       "unit": "SADs"
     },
     {
@@ -1017,7 +1140,8 @@
       "section": "adjustments",
       "label": "Defence: Humane World for Animals' share of the coalition's spending",
       "format": "percent",
-      "formula": "def_spend / (def_spend + def_others_spend)"
+      "formula": "def_spend / (def_spend + def_others_spend)",
+      "explainer": "Credit by share of resources. Volunteers' lobbying time (Form 990 Schedule C line 1a; its 600 policy volunteers logged about 5,100 hours on every issue) is left out of both its spending and the pool: at about $36 an hour it is under $0.2m beside $8.5m."
     },
     {
       "id": "def_attribution_share",
@@ -1064,7 +1188,7 @@
       "section": "outcome",
       "label": "SADs averted before adjustments, all branches",
       "format": "number",
-      "formula": "acc_raw + pig_raw + int_raw + def_raw",
+      "formula": "acc_raw + intacc_raw + pig_raw + int_raw + def_raw",
       "unit": "SADs"
     },
     {
@@ -1072,7 +1196,7 @@
       "section": "reach",
       "label": "Animals a year in the branches",
       "format": "integer",
-      "formula": "acc_hens + pig_sows_switched + int_hens + def_hens + def_sows",
+      "formula": "acc_hens + intacc_switched_per_year + pig_sows_switched + int_hens + def_hens + def_sows",
       "explainer": "Hens and sows switched in the year, and those under the defended laws, for reading only.",
       "unit": "animals / year"
     },
@@ -1081,7 +1205,7 @@
       "section": "reach",
       "label": "Share of the animals the year's work changes (for reading only)",
       "format": "percent",
-      "formula": "(acc_hens + pig_sows_switched + int_hens + (def_hens + def_sows) * def_revert_share) / animals_per_year",
+      "formula": "(acc_hens + intacc_switched_per_year + pig_sows_switched + int_hens + (def_hens + def_sows) * def_revert_share) / animals_per_year",
       "explainer": "The switches count in full; the defended laws only where the animals would go back into cages or crates."
     },
     {
@@ -1097,7 +1221,7 @@
       "section": "effect",
       "label": "SADs per animal-year, weighted over the branches (for reading only)",
       "format": "number",
-      "formula": "(acc_hens * acc_sads_per_hen_year + pig_sows_switched * pig_sads_per_sow_year + int_hens * int_sads_per_hen_year + def_hens * def_sads_per_hen_year + def_sows * def_sads_per_sow_year) / animals_per_year",
+      "formula": "(acc_hens * acc_sads_per_hen_year + intacc_switched_per_year * intacc_sads_per_hen_year + pig_sows_switched * pig_sads_per_sow_year + int_hens * int_sads_per_hen_year + def_hens * def_sads_per_hen_year + def_sows * def_sads_per_sow_year) / animals_per_year",
       "unit": "SADs / animal-year"
     },
     {
@@ -1128,7 +1252,7 @@
       "section": "adjustments",
       "label": "Evidence: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(acc_raw * acc_evidence_adj + pig_raw * pig_evidence_adj + int_raw * int_evidence_adj + def_raw * def_evidence_adj) / raw_total",
+      "formula": "(acc_raw * acc_evidence_adj + intacc_raw * intacc_evidence_adj + pig_raw * pig_evidence_adj + int_raw * int_evidence_adj + def_raw * def_evidence_adj) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -1136,7 +1260,7 @@
       "section": "adjustments",
       "label": "Counterfactual: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(acc_raw * acc_counterfactual_adj + pig_raw * pig_counterfactual_adj + int_raw * int_counterfactual_adj + def_raw * def_counterfactual_adj) / raw_total",
+      "formula": "(acc_raw * acc_counterfactual_adj + intacc_raw * intacc_counterfactual_adj + pig_raw * pig_counterfactual_adj + int_raw * int_counterfactual_adj + def_raw * def_counterfactual_adj) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -1144,7 +1268,7 @@
       "section": "adjustments",
       "label": "Share among groups: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(acc_raw * acc_attribution_share_shared + pig_raw * pig_attribution_share_shared + int_raw * int_attribution_share_shared + def_raw * def_attribution_share_shared) / raw_total",
+      "formula": "(acc_raw * acc_attribution_share_shared + intacc_raw * intacc_attribution_share_shared + pig_raw * pig_attribution_share_shared + int_raw * int_attribution_share_shared + def_raw * def_attribution_share_shared) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -1152,7 +1276,7 @@
       "section": "adjustments",
       "label": "Share of credit used: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(acc_raw * acc_attribution_share + pig_raw * pig_attribution_share + int_raw * int_attribution_share + def_raw * def_attribution_share) / raw_total",
+      "formula": "(acc_raw * acc_attribution_share + intacc_raw * intacc_attribution_share + pig_raw * pig_attribution_share + int_raw * int_attribution_share + def_raw * def_attribution_share) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -1168,7 +1292,7 @@
       "section": "adjustments",
       "label": "Missing data: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(acc_raw * acc_missing_data_adj + pig_raw * pig_missing_data_adj + int_raw * int_missing_data_adj + def_raw * def_missing_data_adj) / raw_total",
+      "formula": "(acc_raw * acc_missing_data_adj + intacc_raw * intacc_missing_data_adj + pig_raw * pig_missing_data_adj + int_raw * int_missing_data_adj + def_raw * def_missing_data_adj) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -1176,7 +1300,7 @@
       "section": "adjustments",
       "label": "Total adjustment: outcome-weighted average of the branches, for reading only",
       "format": "percent",
-      "formula": "(acc_outcome + pig_outcome + int_outcome + def_outcome) / raw_total",
+      "formula": "(acc_outcome + intacc_outcome + pig_outcome + int_outcome + def_outcome) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -1191,7 +1315,7 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Our judgment, as in other cage-free accountability models: pressed companies' switches push producers to convert barns that also supply buyers without pledges, and make cage-free laws easier to pass. 10%, 0 to 30%.",
+      "explainer": "Our judgment, of the company branches only (US, abroad and sows): pressed companies' switches push producers to convert barns that also supply buyers without pledges, and make cage-free laws easier to pass. Anchor: USDA's cage-free flock (136 million in August 2025, about 45% of hens) has grown past what pledged buyers had bought, so some barns built for pledges serve unpledged buyers. 10%, 0 to 30%.",
       "side_effect": "added"
     },
     {
@@ -1206,16 +1330,17 @@
     {
       "id": "unmodelled_benefits_adj",
       "section": "adjustments",
-      "label": "Side effects",
+      "label": "Side effects, outcome-weighted over the branches",
       "format": "percent",
-      "formula": "se_spillover_share + se_leakage_share"
+      "formula": "(se_spillover_share * (acc_outcome + intacc_outcome + pig_outcome) + se_leakage_share * (acc_outcome + intacc_outcome + pig_outcome + int_outcome + def_outcome)) / (acc_outcome + intacc_outcome + pig_outcome + int_outcome + def_outcome)",
+      "explainer": "The spillover applies to the company branches, the leakage to all."
     },
     {
       "id": "outcome_total",
       "section": "outcome",
       "label": "SADs averted",
       "format": "number",
-      "formula": "(acc_outcome + pig_outcome + int_outcome + def_outcome) * (1 + unmodelled_benefits_adj)",
+      "formula": "(acc_outcome + intacc_outcome + pig_outcome + int_outcome + def_outcome) * (1 + unmodelled_benefits_adj)",
       "unit": "SADs"
     },
     {
@@ -1225,6 +1350,24 @@
       "format": "small",
       "formula": "outcome_total / cost_total",
       "unit": "SADs / $"
+    },
+    {
+      "id": "cf_hen_years",
+      "section": "outcome",
+      "label": "Credited hen-years out of cages (discounted)",
+      "format": "number",
+      "formula": "acc_outcome / (acc_battery_share * acc_sads_per_hen_year + (1 - acc_battery_share) * acc_sads_per_hen_year_2025) + intacc_outcome / intacc_sads_per_hen_year + int_outcome / int_sads_per_hen_year + def_outcome * def_hens / (def_hens * def_sads_per_hen_year + def_sows * def_sads_per_sow_year)",
+      "explainer": "Each hen branch's credited SADs over its SADs per hen-year: the hen-years the credit covers, discounted, with every branch's adjustments."
+    },
+    {
+      "id": "tco2e_total",
+      "section": "outcome",
+      "label": "Extra tonnes of CO2e from those hens' eggs (negative)",
+      "format": "number",
+      "formula": "-cf_hen_years * @climate.cage_free_extra_tco2e_per_hen_year",
+      "explainer": "A side effect (docs/normalization.md 2.16): cage-free hens eat more feed per egg, so the hens moved or kept out of cages emit more (the shared figure). Counted as a harm.",
+      "unit": "tCO2e",
+      "side_effect": "added"
     },
     {
       "id": "cruelest_staff_pay",
@@ -1294,15 +1437,15 @@
       "section": "species",
       "label": "SADs averted per dollar you give: hens out of battery cages",
       "format": "small",
-      "formula": "sads_per_donor_dollar * (acc_outcome * acc_battery_share * acc_sads_per_hen_year / (acc_battery_share * acc_sads_per_hen_year + (1 - acc_battery_share) * acc_sads_per_hen_year_2025) + int_outcome + def_outcome * def_hens * def_sads_per_hen_year / (def_hens * def_sads_per_hen_year + def_sows * def_sads_per_sow_year)) / (acc_outcome + pig_outcome + int_outcome + def_outcome)",
-      "explainer": "Hens' share of the SADs counted on the 2024 figure: the battery-cage hens of the US branch, all of the producer branch and the defence branch's hens."
+      "formula": "sads_per_donor_dollar * (acc_outcome * acc_battery_share * acc_sads_per_hen_year / (acc_battery_share * acc_sads_per_hen_year + (1 - acc_battery_share) * acc_sads_per_hen_year_2025) + intacc_outcome + int_outcome + def_outcome * def_hens * def_sads_per_hen_year / (def_hens * def_sads_per_hen_year + def_sows * def_sads_per_sow_year)) / (acc_outcome + intacc_outcome + pig_outcome + int_outcome + def_outcome)",
+      "explainer": "Hens' share of the SADs counted on the 2024 figure: the battery-cage hens of the US branch, all of the branches abroad and the defence branch's hens."
     },
     {
       "id": "sads_chicken_2025",
       "section": "species",
       "label": "SADs averted per dollar you give: hens out of enriched cages",
       "format": "small",
-      "formula": "sads_per_donor_dollar * acc_outcome * (1 - acc_battery_share) * acc_sads_per_hen_year_2025 / (acc_battery_share * acc_sads_per_hen_year + (1 - acc_battery_share) * acc_sads_per_hen_year_2025) / (acc_outcome + pig_outcome + int_outcome + def_outcome)",
+      "formula": "sads_per_donor_dollar * acc_outcome * (1 - acc_battery_share) * acc_sads_per_hen_year_2025 / (acc_battery_share * acc_sads_per_hen_year + (1 - acc_battery_share) * acc_sads_per_hen_year_2025) / (acc_outcome + intacc_outcome + pig_outcome + int_outcome + def_outcome)",
       "explainer": "The US branch's hens from enriched cages, on the 2025 figure."
     },
     {
@@ -1353,11 +1496,51 @@
       "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the people's cost reaches healthy years through the shared money conversion, not the animal one."
     },
     {
+      "id": "methane_share",
+      "section": "species",
+      "label": "Share of the extra tonnes that are methane",
+      "format": "percent",
+      "formula": "@climate.egg_supply_chain_methane_share",
+      "explainer": "The shared figure for egg supply chains (facts/climate.json)."
+    },
+    {
+      "id": "air_pollution_weight",
+      "section": "species",
+      "label": "Air pollution these tonnes carry, relative to an average fossil-fuel tonne",
+      "format": "number",
+      "formula": "@climate.us_animal_farming_air_pollution_weight",
+      "explainer": "The shared figure for US animal farming's ammonia and fine particles."
+    },
+    {
+      "id": "extra_deaths_per_tco2e",
+      "section": "species",
+      "label": "Air-pollution deaths per tonne, counted directly (none here)",
+      "format": "small",
+      "formula": "0",
+      "explainer": "0: the air pollution is in air_pollution_weight, so nothing is counted twice."
+    },
+    {
+      "id": "tco2e_bridged",
+      "section": "species",
+      "label": "Extra tonnes of CO2e per dollar you give (negative)",
+      "format": "small",
+      "formula": "tco2e_total / cost_total * donor_cost_share * marginal_vs_past_average",
+      "unit": "tCO2e / $"
+    },
+    {
+      "id": "ced_from_tco2e",
+      "section": "species",
+      "label": "Extra tonnes, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "small",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_chicken + ced_chicken_2025 + ced_pig + ced_from_uov",
+      "formula": "ced_chicken + ced_chicken_2025 + ced_pig + ced_from_uov + ced_from_tco2e",
       "unit": "chicken pain days / $"
     }
   ],
