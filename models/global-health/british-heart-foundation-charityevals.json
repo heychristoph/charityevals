@@ -302,25 +302,12 @@
     },
     {
       "id": "disease_dalys_per_year",
-      "domain": "positive",
       "section": "reach",
       "label": "World burden of cardiovascular disease, DALYs per year (GBD 2023)",
       "format": "integer",
-      "value": {
-        "low": 400000000,
-        "best": 436235460,
-        "high": 470000000
-      },
-      "kind": "estimate",
       "unit": "DALYs / year",
-      "source": {
-        "title": "IHME, Global Burden of Disease 2023 (DALYs by cause), via Our World in Data",
-        "url": "https://ourworldindata.org/grapher/burden-of-disease-by-cause",
-        "note": "World, 2023: 436,235,460 DALYs from cardiovascular diseases (OWID indicator 1156614).",
-        "retrieved": "2026-11-04",
-        "cell": "World, 2023, indicator 1156614 (Total number of DALYs from cardiovascular diseases)"
-      },
-      "explainer": "Heart and circulatory disease worldwide (ischaemic heart disease, stroke, heart failure and the rest), GBD 2023: 436 million DALYs (GBD 2021: more than 400 million, Lindstrom et al., JACC 2022), the range for GBD's uncertainty. The whole world, because BHF's results (drugs, devices, guidelines) are used wherever such advances reach; uptake outside rich countries is lower, and that is in the share averted, not here."
+      "formula": "@death_ages.cvd_dalys_world",
+      "explainer": "Heart and circulatory disease worldwide (ischaemic heart disease, stroke, heart failure and the rest), GBD 2023 (shared, facts: death_ages). The whole world, because BHF's results (drugs, devices, guidelines) are used wherever such advances reach; uptake outside rich countries is lower, and that is in the share averted, not here."
     },
     {
       "id": "impl_disease_dalys_per_year",
@@ -814,17 +801,11 @@
     },
     {
       "id": "research_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "Research: BHF's share of the world's cardiovascular research funding",
       "format": "percent",
-      "value": {
-        "low": 0.003,
-        "best": 0.005,
-        "high": 0.008
-      },
-      "kind": "judgment",
-      "explainer": "The years brought forward are the whole field's, so BHF is credited with its share of all funders' spending on it (about $127m of research a year). Anchors: BHF funded 52% (£85m) of UK public and charity cardiovascular research in 2022 (UKCRC, via BHF); the US NIH spends about $2.9bn a year on cardiovascular research and EU public and charity funders at least €1bn (CardioScape, 2010-2012), with Japan, China, Canada and Australia on top: about $5-6bn of non-commercial research. Industry, counted in full: the industry spent about $288bn on R&D in 2024 (Evaluate Pharma, via BioSpace), and cardiovascular drugs are a small part of its pipeline, against oncology's 38% (IQVIA, Global Trends in R&D 2023, exhibit 8); our judgment of cardiovascular's share of industry R&D is about 7% (4% to 12%: its large outcome trials cost more per product than most), some $20bn. All funders together spend about $26bn a year on cardiovascular research, of which BHF is about 0.5%. The range runs from industry at 12% (0.3%) to industry at 4% (0.8%). This replaces an earlier scaling by the 58% share industry pays of all US medical research (Moses et al., JAMA 2015), which put industry's cardiovascular R&D at under 3% of its total."
+      "formula": "research_spend_gbp * @fx.usd_per_gbp_2025 / @cardiovascular_research.world_funding_usd",
+      "explainer": "The years brought forward are the whole field's, so BHF is credited with its share of all funders' spending on it: its research spending in dollars over the field's (shared, facts: cardiovascular_research, industry counted in full). BHF funded 52% (£85m) of UK public and charity cardiovascular research in 2022 (UKCRC, via BHF), but the field is worldwide and mostly industry's."
     },
     {
       "id": "adv_evidence_adj",

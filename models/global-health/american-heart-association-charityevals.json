@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "american-heart-association",
   "owner": "charityevals",
-  "summary": "The American Heart Association is the largest US charity for heart disease and stroke. This model covers its research grants ({{row:research_spend}} in the year to June 30, 2026) and its public health education, which includes its advocacy ({{row:phe_spend}}). Research is valued as the charity's share of the world's cardiovascular research funding, industry included (about {{row:research_attribution_share_shared}}), applied to the burden a year of the field's research averts sooner. Advocacy is valued as its share of a typical year's US heart, stroke and tobacco policy wins. Public education is valued from campaign studies. In every branch the deaths averted are valued by age. The result is about {{result}} years of healthy life per $1,000. It is low because research pays off after about 17 years and is shared with a $26bn-a-year field, policy and education gains fall mostly on older people and are shared, and the next dollar counts at {{row:marginal_vs_past_average}} of the past average. All four branches take the missing-data discount, since the charity measures no health outcome of its own spending. The result is dominated by judgment: the share of the burden a year of research averts, how far the campaigns change behaviour, and the share of the burden policy wins avert. Community services and the fee-funded professional education and CPR training are separate models.",
+  "summary": "The American Heart Association is the largest US charity for heart disease and stroke. This model covers its research grants ({{row:research_spend}} in the year to June 30, 2026) and its public health education, which includes its advocacy ({{row:phe_spend}}). Research is valued as the charity's share of the world's cardiovascular research funding, industry included (about {{row:research_attribution_share_shared}}), applied to the burden a year of the field's research averts sooner. Advocacy is valued as its share of a typical year's US heart, stroke and tobacco policy wins. Public education is valued from campaign studies. In every branch the deaths averted are valued by age. The result is about {{result}} years of healthy life per $1,000. It is low because research pays off after about {{row:years_until_effect}} years and is shared with a field spending {{row:world_research_funding}} a year, policy and education gains fall mostly on older people and are shared, and the next dollar counts at {{row:marginal_vs_past_average}} of the past average. All four branches take the missing-data discount, since the charity measures no health outcome of its own spending. The result is dominated by judgment: the share of the burden a year of research averts, how far the campaigns change behaviour, and the share of the burden policy wins avert. Community services and the fee-funded professional education and CPR training are separate models.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: American Heart Association research, public education and advocacy",
@@ -290,25 +290,12 @@
     },
     {
       "id": "disease_dalys_per_year",
-      "domain": "positive",
       "section": "reach",
       "label": "World burden of cardiovascular disease, DALYs per year (GBD 2023)",
       "format": "integer",
-      "value": {
-        "low": 400000000,
-        "best": 436235460,
-        "high": 470000000
-      },
-      "kind": "estimate",
-      "explainer": "Heart and circulatory disease worldwide (ischaemic heart disease, stroke, heart failure and the rest), GBD 2023: 436 million DALYs, the range for GBD's uncertainty (401 to 465 million). The whole world, because the research's results (drugs, devices, guidelines) are used wherever such advances reach; uptake outside rich countries is lower, and that is in the share averted, not here.",
+      "formula": "@death_ages.cvd_dalys_world",
       "unit": "DALYs / year",
-      "source": {
-        "title": "IHME, Global Burden of Disease 2023 (DALYs by cause), via Our World in Data",
-        "url": "https://ourworldindata.org/grapher/burden-of-disease-by-cause",
-        "note": "World, 2023: 436,235,460 DALYs from cardiovascular diseases (OWID indicator 1156614); the same figure is in facts/death_ages.json (cvd_deaths_per_daly_world's note).",
-        "retrieved": "2026-11-27",
-        "cell": "World, 2023, indicator 1156614 (Total number of DALYs from cardiovascular diseases)"
-      }
+      "explainer": "Heart and circulatory disease worldwide (ischaemic heart disease, stroke, heart failure and the rest), GBD 2023 (shared, facts: death_ages). The whole world, because the research's results (drugs, devices, guidelines) are used wherever such advances reach; uptake outside rich countries is lower, and that is in the share averted, not here."
     },
     {
       "id": "usa_cvd_dalys",
@@ -340,7 +327,7 @@
       "label": "Share of the burden the advances from one year of the field's research avert each year once in use",
       "format": "percent",
       "formula": "@cardiovascular_research.share_burden_averted_per_research_year",
-      "explainer": "The shared figure for the cardiovascular research field (facts: cardiovascular_research): coronary death rates in rich countries fell about 4% a year over two decades, 42% of it from treatments (IMPACT); rich countries carry a fifth of the world's burden, uptake elsewhere is lower, and about half of the gain is uptake of older advances. About {{row:share_burden_averted_per_research_year}} a year, 0.05% to 1%."
+      "explainer": "The shared figure for the cardiovascular research field (facts: cardiovascular_research): coronary death rates in rich countries fell about 4% a year over two decades, 42% of it from treatments (IMPACT); rich countries carry a fifth of the world's burden, uptake elsewhere is lower, and about half of the gain is uptake of older advances. About {{row:share_burden_averted_per_research_year}} a year, with a wide range."
     },
     {
       "id": "share_burden_addressable",
@@ -536,7 +523,7 @@
         "high": 0.002
       },
       "kind": "judgment",
-      "explainer": "The charity reports 208 state and community advocacy victories and 17 federal policy successes in the year (annual report 2025-26, p. 6): cardiac emergency response plans and CPR in schools (CPR is a graduation requirement in 40 states and Washington, D.C., which it worked for), sugary drink taxes (Santa Cruz in 2024-25), school-meal nutrition standards, front-of-package labelling, Medicaid and marketplace coverage, and research budgets (NIH, the Congenital Heart Futures Reauthorization Act). Worked out: a typical year adds a few such state and local laws and protects some federal ones; each reaches a part of the population and cuts its cardiovascular risk by well under 1% (a sugary drink tax lowers purchases by about 15-20% in the taxed city; school CPR raises bystander CPR a little; coverage lowers deaths among the few who gain it), about 0.05% of the US burden in all. 0.05%, 0.01% to 0.2%. Tobacco is the tob_ branch.",
+      "explainer": "The charity reports 208 state and community advocacy victories and 17 federal policy successes in the year (annual report 2025-26, p. 6): cardiac emergency response plans and CPR in schools (CPR is a graduation requirement in 40 states and Washington, D.C., which it worked for), sugary drink taxes (Santa Cruz in 2024-25), school-meal nutrition standards, front-of-package labelling, Medicaid and marketplace coverage, and research budgets (NIH, the Congenital Heart Futures Reauthorization Act). Worked out: a typical year adds a few such state and local laws and protects some federal ones; each reaches a part of the population and cuts its cardiovascular risk by well under 1% (a sugary drink tax lowers purchases by about 15-20% in the taxed city; school CPR raises bystander CPR a little; coverage lowers deaths among the few who gain it), about 0.05% of the US burden in all. 0.05%, 0.01% to 0.2%. Tobacco is the tob_ branch. School CPR laws are counted for the training schools give on their own; the charity's own school trainings are in the community-services model.",
       "source": {
         "title": "American Heart Association, 2025-26 Annual Report",
         "url": "https://www.heart.org/en/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Annual_Report.pdf",
@@ -829,12 +816,20 @@
       "explainer": "The research chain rests on judgments calibrated to returns-to-research studies, which their authors call best-case estimates (they credit research with health gains that also came from changes in behaviour and care, and take the best-documented diseases). 0.7, as the template's default for a chain anchored on aggregate studies rather than this charity's own results; the range runs to face value."
     },
     {
+      "id": "world_research_funding",
+      "section": "adjustments",
+      "label": "All funders' spending on cardiovascular research a year, industry included (US$)",
+      "format": "usd",
+      "formula": "@cardiovascular_research.world_funding_usd",
+      "explainer": "Shared (facts: cardiovascular_research): the NIH, European, Asian and charity funders, about $5-6bn, plus about 7% of drug companies' R&D."
+    },
+    {
       "id": "research_attribution_share_shared",
       "section": "adjustments",
       "label": "Research: the charity's share of the world's cardiovascular research funding",
       "format": "percent",
-      "formula": "(research_spend - research_inkind) / @cardiovascular_research.world_funding_usd",
-      "explainer": "The years brought forward are the whole field's, so the charity is credited with its share of all funders' spending on it: its own research spending over the field's (about $26bn a year, industry counted in full, facts: cardiovascular_research). The American Heart Association is the largest non-government funder of cardiovascular research in the US, after the NIH's $2.9bn."
+      "formula": "(research_spend - research_inkind) / world_research_funding",
+      "explainer": "The years brought forward are the whole field's, so the charity is credited with its share of all funders' spending on it: its own research spending over the field's ({{row:world_research_funding}} a year, industry counted in full). The American Heart Association is the largest non-government funder of cardiovascular research in the US, after the NIH's $2.9bn."
     },
     {
       "id": "tob_evidence_adj",
@@ -915,7 +910,7 @@
         "high": 0.55
       },
       "kind": "judgment",
-      "explainer": "On heart and stroke policy (CPR and AEDs in schools, sugary drink taxes, school nutrition, coverage) the charity is usually the lead group, with its You're the Cure grassroots network (nearly 3,300 advocates at lawmakers' offices in 44 cities, Form 990 Schedule O), alongside the Center for Science in the Public Interest, the National Alliance for Nutrition and Activity, the NFL's Smart Heart Sports Coalition, medical societies and local coalitions. Lawmakers and agencies are under the mobiliser's share. No count of the members' spending exists: 35%, 20% to 55%."
+      "explainer": "On heart and stroke policy (CPR and AEDs in schools, sugary drink taxes, school nutrition, coverage) the charity is usually the lead group, with its Heart Powered grassroots network (nearly 3,300 advocates at lawmakers' offices in 44 cities, Form 990 Schedule O; their time, and other groups' volunteers, are inside this judgment), alongside the Center for Science in the Public Interest, the National Alliance for Nutrition and Activity, the NFL's Smart Heart Sports Coalition, medical societies and local coalitions. Lawmakers and agencies are under the mobiliser's share. No count of the members' spending exists: 35%, 20% to 55%."
     },
     {
       "id": "adv_counterfactual_adj",
@@ -961,15 +956,52 @@
       "label": "Public education: the charity's own share of the campaigns' resources",
       "format": "percent",
       "formula": "(phe_spend - phe_inkind) / phe_spend",
-      "explainer": "Media companies donate airtime and space worth {{row:phe_inkind}} a year (Convention 2): the charity is credited with its own share of the resources, {{row:edu_cash_share}}."
+      "explainer": "Media companies donate airtime and space worth {{row:phe_inkind}} a year (Convention 2): the charity's own share of the money and donated media, {{row:edu_cash_share}}, before volunteers' time (edu_attribution_share_shared)."
+    },
+    {
+      "id": "us_hour_value",
+      "section": "adjustments",
+      "label": "Value of an hour of unpaid time, US (US$)",
+      "format": "usd",
+      "formula": "@united_states.volunteer_hour_value_2024",
+      "explainer": "The site's US value of an hour of unpaid time, 2024 (Independent Sector: the BLS wage plus fringe benefits)."
+    },
+    {
+      "id": "edu_volunteer_hours",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Public education: volunteers' hours on the campaigns in a year",
+      "format": "integer",
+      "value": {
+        "low": 500000,
+        "best": 2000000,
+        "high": 6000000
+      },
+      "kind": "judgment",
+      "explainer": "The charity counts 32.6 million volunteers (Form 990 for 2024-25, Part I), most of them walk and event participants, who are not the campaigns' resources. Programme volunteering is the coordinators of the 16,000 schools in the Kids Heart Challenge and American Heart Challenge (a few days each), Go Red and local board volunteers in every region, and health speakers: about 2 million hours, 0.5 to 6 million. The audited accounts record none of it (note 1(i)).",
+      "unit": "hours",
+      "source": {
+        "title": "American Heart Association, Form 990 for the year to June 30, 2025, Part I line 6 (IRS e-file)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2024-2025-Annual-Report-Files/AHA_2024_2025_IRS_Form_990.pdf",
+        "page": "p. 1, Part I, line 6",
+        "quote": "32,641,955",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "edu_volunteer_value",
+      "section": "adjustments",
+      "label": "Public education: value of the volunteers' time (US$)",
+      "format": "usd",
+      "formula": "edu_volunteer_hours * us_hour_value"
     },
     {
       "id": "edu_attribution_share_shared",
       "section": "adjustments",
       "label": "Public education: the charity's share of the resources behind the change",
       "format": "percent",
-      "formula": "edu_cash_share",
-      "explainer": "Its own spending over its own plus the donated media. Other campaigns (the CDC's Million Hearts, doctors' advice) are in edu_change_share, which counts only the change beyond what unexposed people make."
+      "formula": "(phe_spend - phe_inkind) / (phe_spend + edu_volunteer_value)",
+      "explainer": "Its own spending over its own plus the donated media and the volunteers' time (Convention 2). Other campaigns (the CDC's Million Hearts, doctors' advice) are in edu_change_share, which counts only the change beyond what unexposed people make."
     },
     {
       "id": "edu_missing_data_adj",
@@ -1189,7 +1221,7 @@
         "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "Benefits not counted: the annual Heart Disease and Stroke Statistics report, which health departments and researchers use; the research workforce its fellowships train (the Scholars programme's 500 students among them); the CPR awareness the public campaigns spread (Nation of Lifesavers; the hands-on community trainings are the community-services model's); the Social Impact Funds' and Health Care by Food grants paid from these lines. Harms: research effort drawn from other diseases, and health messages that crowd out others. Positive on balance: 8%, -5% to 25%.",
+      "explainer": "Benefits not counted: the annual Heart Disease and Stroke Statistics report, which health departments and researchers use; the research workforce its fellowships train (the Scholars programme's 500 students among them); the CPR awareness the public campaigns spread (Nation of Lifesavers; the hands-on community trainings are the community-services model's); the Social Impact Funds' and Health Care by Food grants paid from these lines. Harms: research effort drawn from other diseases, health messages that crowd out others, and sugary drink and tobacco taxes' loss to consumers beyond the transfer (small). Positive on balance: 8%, -5% to 25%.",
       "side_effect": "added"
     },
     {

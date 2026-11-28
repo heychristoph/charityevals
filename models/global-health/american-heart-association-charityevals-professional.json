@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "american-heart-association",
   "owner": "charityevals",
-  "summary": "The American Heart Association's professional education and training, year to June 30, 2026 ({{row:prof_spend}}): CPR and emergency cardiovascular care courses (over 20 million people a year worldwide by its count), Get With The Guidelines and other hospital quality programmes, clinical guidelines, meetings and journals. Course and programme fees ({{row:customer_revenue}} of revenue from customers) pay for about all of it, overhead included, so it has weight 0 in what a donation to the charity does; this model shows what the work itself achieves per dollar spent on it. Lay CPR courses are modelled from registry studies of bystander CPR, crediting the charity with its share of the resources (trainees' time is most of them) and only the fifth of trainees who wouldn't take another provider's course; hospital quality programmes from a Medicare study of hospitals joining Get With The Guidelines-Stroke. The result is about {{result}} years of healthy life per $1,000. Both branches take the missing-data discount. Health care providers' training, the guidelines and trainees outside the US are counted only as an unmodelled share, and the result is mostly uncertainty.",
+  "summary": "The American Heart Association's professional education and training, year to June 30, 2026 ({{row:prof_spend}}): CPR and emergency cardiovascular care courses (over 20 million people a year worldwide by its count), Get With The Guidelines and other hospital quality programmes, clinical guidelines, meetings and journals. Course and programme fees ({{row:customer_revenue}} of revenue from customers) pay for about all of it, overhead included, so it has weight 0 in what a donation to the charity does; this model shows what the work itself achieves per dollar spent on it. Lay CPR courses are modelled from registry studies of bystander CPR, crediting the charity with its share of the resources (trainees' time is most of them) and only the fifth of trainees who wouldn't take another provider's course; hospital quality programmes from a Medicare study of hospitals joining Get With The Guidelines-Stroke. The result is about {{result}} years of healthy life per $1,000. Both branches take the missing-data discount. Health care providers' training, the guidelines and trainees outside the US are counted as a judged share of the modelled value, and the result is mostly uncertainty.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: American Heart Association professional education and training",
@@ -260,7 +260,7 @@
       "section": "cost",
       "label": "Fees against the programme's full cost (for reading)",
       "format": "multiple",
-      "formula": "customer_revenue / (prof_spend * overhead_ratio)"
+      "formula": "customer_revenue / cost_total"
     },
     {
       "id": "ecc_share_of_spend",
@@ -310,7 +310,7 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Its training centres are in more than 100 countries, but its core market is US health care certification (about 90% of US health care providers) and US workplaces and schools. No split is published: 65%, 50% to 80%. Trainees elsewhere are in other_unmodelled_share."
+      "explainer": "Its training centres are in more than 100 countries, but its core market is US health care certification (about 90% of US health care providers) and US workplaces and schools. No split is published: 65%, 50% to 80%. Trainees elsewhere are in other_programme_share."
     },
     {
       "id": "lay_share_trained",
@@ -324,7 +324,7 @@
         "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "The US has about 20 million health care workers, most of whom renew Basic Life Support every two years, mostly with the charity's courses, which is most of its training; lay courses (workplaces, schools, coaches, parents, home kits) are the rest. 40%, 25% to 60%. Providers' training is valued in other_unmodelled_share: they resuscitate in hospitals and ambulances, where certification is required and another provider's course would replace it."
+      "explainer": "The US has about 20 million health care workers, most of whom renew Basic Life Support every two years, mostly with the charity's courses, which is most of its training; lay courses (workplaces, schools, coaches, parents, home kits) are the rest. 40%, 25% to 60%. Providers' training is valued in other_programme_share: they resuscitate in hospitals and ambulances, where certification is required and another provider's course would replace it."
     },
     {
       "id": "people_reached",
@@ -446,16 +446,16 @@
       "format": "integer",
       "value": {
         "low": 600000,
-        "best": 1000000,
-        "high": 1500000
+        "best": 800000,
+        "high": 1200000
       },
-      "kind": "estimate",
-      "explainer": "More than 2,600 US hospitals take part in at least one Get With The Guidelines programme, and upwards of 13 million patient records have been entered since the programmes began (stroke in 2003, heart failure 2005, resuscitation 2010, coronary artery disease 2017), about 600,000 a year on average and more now that more hospitals take part; the rural accelerator added 1,100 rural hospitals. 1 million a year, 600,000 to 1.5 million.",
+      "kind": "judgment",
+      "explainer": "No yearly count is published. Anchors: more than 2,600 US hospitals take part in at least one programme, and upwards of 13 million patient records have been entered since the programmes began (stroke in 2003, then heart failure, resuscitation and coronary artery disease), about 600,000 a year on average over some 22 years; more hospitals take part now (the rural accelerator added 1,100 rural hospitals). 800,000 a year, 600,000 to 1.2 million.",
       "source": {
         "title": "American Heart Association, Get With The Guidelines",
         "url": "https://www.heart.org/en/professional/quality-improvement/get-with-the-guidelines",
-        "quote": "More than 2,600 U.S. hospitals participate in at least one Get With The Guidelines program.",
-        "retrieved": "2026-11-27"
+        "quote": "since the creation of the program, upwards of 13 Million U.S. patient records have been entered into the registry.",
+        "retrieved": "2026-11-28"
       }
     },
     {
@@ -476,20 +476,21 @@
       "id": "gwtg_mortality_rrr",
       "domain": "share",
       "section": "effect",
-      "label": "Hospital quality programmes: fall in one-year mortality from taking part (share of the risk)",
+      "label": "Hospital quality programmes: fall in one-year mortality at hospitals taking part, as measured (share of the risk)",
       "format": "percent",
       "value": {
-        "low": 0,
-        "best": 0.02,
-        "high": 0.05
+        "low": 0.01,
+        "best": 0.03,
+        "high": 0.06
       },
       "kind": "judgment",
-      "explainer": "Stroke: in 366 matched pairs of Medicare hospitals, joining Get With The Guidelines-Stroke went with an accelerated fall in 30-day and one-year mortality, sustained to 18 months (Song et al., Stroke 2016, difference in differences). Heart failure: among 1.27 million Medicare patients (2013-2021), hospitals' joining went with odds of death at one year of 0.97 (0.949-0.995), attenuated and no longer significant when hospitals' own trends were allowed to differ (Verma et al., Circulation: Heart Failure 2026). About 3% of the risk at best, less after allowing for which hospitals join: 2%, 0 to 5%.",
+      "explainer": "The associational effect, before allowing for which hospitals join (that is gwtg_evidence_adj's question only, Convention 5). Heart failure, today's reference class (hospitals in the programme for years, 2013-2021, 1.27 million Medicare patients): odds of death at one year 0.97 (0.949-0.995) (Verma et al., Circulation: Heart Failure 2026). Stroke, in the joining years 2003-2008: the sustained difference in differences for one-year mortality is a hazard ratio of 0.92 (0.88-0.97), 34 fewer deaths per 1,000 typical patients (Song et al., Stroke 2016, table 4). 3%, 1% to 6% (the stroke figure near the top).",
       "source": {
-        "title": "Song et al. (2016), Association of Get With The Guidelines-Stroke program participation and clinical outcomes for Medicare beneficiaries with ischemic stroke, Stroke 47:1294-1302 (abstract, Europe PMC)",
-        "url": "https://europepmc.org/article/PMC/PMC4975426",
-        "quote": "Hospital adoption of the GWTG-Stroke program was associated with improved functional outcomes at discharge and reduced postdischarge mortality.",
-        "retrieved": "2026-11-27"
+        "title": "Song et al. (2016), Association of Get With The Guidelines-Stroke program participation and clinical outcomes for Medicare beneficiaries with ischemic stroke, Stroke 47:1294-1302",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4975426/",
+        "page": "Table 4",
+        "quote": "Death in 1 year from discharge ... SUSTAINED 0.92 0.88-0.97 0.0005",
+        "retrieved": "2026-11-28"
       }
     },
     {
@@ -520,8 +521,8 @@
       "section": "effect",
       "label": "Hospital quality programmes: value of a cardiovascular death averted (units of value)",
       "format": "number",
-      "formula": "(@death_ages.cvd_share_under5_usa * @moral_weights.uov_per_death_under5 + @death_ages.cvd_share_5_14_usa * @moral_weights.uov_per_death_age_5_14 + @death_ages.cvd_share_15_49_usa * @moral_weights.uov_per_death_age_15_49 + @death_ages.cvd_share_50_69_usa * @moral_weights.uov_per_death_age_50_74 + @death_ages.cvd_share_70plus_usa * gwtg_value_70plus) * $life_value_multiplier",
-      "explainer": "Every death the site counts is valued by the age it happens at (docs/normalization.md, decision 2026-10-31 #4): GiveWell's moral weights by age over the ages of US cardiovascular deaths (GBD 2023, facts: death_ages), times the value-of-a-life slider."
+      "formula": "(@death_ages.cvd_share_under5_usa * @moral_weights.uov_per_death_under5 + @death_ages.cvd_share_5_14_usa * @moral_weights.uov_per_death_age_5_14 + @death_ages.cvd_share_15_49_usa * @moral_weights.uov_per_death_age_15_49 + @death_ages.cvd_share_50_69_usa * avg(@moral_weights.givewell_age_50_54, @moral_weights.givewell_age_55_59, @moral_weights.givewell_age_60_64, @moral_weights.givewell_age_65_69) + @death_ages.cvd_share_70plus_usa * gwtg_value_70plus) * $life_value_multiplier",
+      "explainer": "Every death the site counts is valued by the age it happens at (docs/normalization.md, decision 2026-10-31 #4): GiveWell's moral weights by age over the ages of US cardiovascular deaths (GBD 2023, facts: death_ages), times the value-of-a-life slider. Ages 50-69 take the mean of GiveWell's five-year weights for 50-54 to 65-69, as the 70+ share and the CPR branch do."
     },
     {
       "id": "share_under5",
@@ -715,7 +716,7 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Observational: hospitals choose to join, and joiners differ in ways the matching can't see (the authors say so); the heart-failure effect vanished when hospitals' own trends could differ. 0.5."
+      "explainer": "The one place for selection: hospitals choose to join, and joiners differ in ways the matching can't see (the authors say so); the heart-failure effect was attenuated and no longer significant when hospitals' own trends could differ (Verma et al. 2026). 0.5, 0.3 to 0.8."
     },
     {
       "id": "evidence_adj",
@@ -795,8 +796,8 @@
       "section": "adjustments",
       "label": "CPR: the charity's share of the resources behind the training",
       "format": "percent",
-      "formula": "program_spend * ecc_share_of_spend * overhead_ratio / (program_spend * ecc_share_of_spend * overhead_ratio + trained_world * (cpr_course_hours * us_hour_value + cpr_instructor_cost))",
-      "explainer": "Its course costs against the trainees' own hours and the training centres' and instructors' costs, for all trainees (Convention 2): trainees' time is most of the resources."
+      "formula": "program_spend * ecc_share_of_spend * overhead_ratio * us_share_trained / (program_spend * ecc_share_of_spend * overhead_ratio * us_share_trained + trained_world * us_share_trained * (cpr_course_hours * us_hour_value + cpr_instructor_cost))",
+      "explainer": "Its course costs against the trainees' own hours and the training centres' and instructors' costs, both for the US trainees only, so their time is valued at the US rate (Convention 2): trainees' time is most of the resources."
     },
     {
       "id": "cpr_attribution_share",
@@ -993,6 +994,20 @@
       "explainer": "No income gain counted."
     },
     {
+      "id": "other_programme_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Other professional-education work: value, as a share of the modelled branches' value",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.2,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "The programme's other main work, valued on its own (not a side effect): health care providers' courses (60% of US trainees), trainees outside the US (about a third) and the clinical guidelines written with the American College of Cardiology. Anchor: providers must be certified and would take another provider's course taught to the same guidelines, so per trainee a small share of a lay trainee's value; trainees abroad follow the lay chain at their countries' arrest rates, about half the lay branch again; the guidelines shape care in every hospital, but the hospital branch already counts the main route by which they change US care. Together about a fifth of the modelled value, 5% to 60%."
+    },
+    {
       "id": "other_unmodelled_share",
       "domain": "signed",
       "section": "adjustments",
@@ -1000,11 +1015,11 @@
       "format": "percent",
       "value": {
         "low": 0,
-        "best": 0.3,
-        "high": 0.8
+        "best": 0.05,
+        "high": 0.2
       },
       "kind": "judgment",
-      "explainer": "Benefits not counted: training of health care providers (most of the courses: in-hospital and ambulance resuscitation, where the counterfactual provider would also teach to the charity's guidelines), trainees outside the US, the clinical guidelines written with the American College of Cardiology and used worldwide, scientific meetings and journals, and Mission: Lifeline and stroke certification beyond Get With The Guidelines. Harms: none material. 30%, 0 to 80%."
+      "explainer": "True side effects only: the scientific meetings' and journals' spillovers to research, and Mission: Lifeline and stroke certification beyond Get With The Guidelines. Harms: none material. 5%, 0 to 20%."
     },
     {
       "id": "unmodelled_benefits_adj",
@@ -1078,11 +1093,20 @@
       "unit": "UoV"
     },
     {
+      "id": "uov_other_programme",
+      "section": "outcome",
+      "label": "Other professional-education work: value (units of value)",
+      "format": "number",
+      "formula": "(uov_deaths + uov_from_daly) * other_programme_share",
+      "unit": "UoV",
+      "explainer": "Providers' training, trainees abroad and the guidelines, valued on their own (other_programme_share), outside the side-effect factor."
+    },
+    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Units of value",
       "format": "number",
-      "formula": "(uov_deaths + uov_stillbirths + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_morbidity",
+      "formula": "(uov_deaths + uov_stillbirths + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_other_programme + uov_morbidity",
       "unit": "UoV"
     },
     {

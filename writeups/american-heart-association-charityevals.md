@@ -2,7 +2,7 @@
 
 The American Heart Association is the largest US charity for heart disease and stroke. It funds research, runs public health campaigns and lobbies for heart-healthy laws. It also runs community blood-pressure and CPR programmes, and sells CPR courses and hospital quality programmes. This is charityevals' own model of its research, public health education and advocacy in the year to June 30, 2026. Its community services are a separate model, [community programmes](/american-heart-association-charityevals-community). So are its fee-funded courses and hospital programmes, [professional education](/american-heart-association-charityevals-professional).
 
-We estimate **{{result}} years of healthy life per $1,000** you give to this work, with a plausible range of {{low}} to {{high}}. The community-services model gives **{{result:american-heart-association-charityevals-community}}**. The charity's figure in the rankings weights the two by spending: about seven parts this model to one part community services. Course and hospital fees pay for the professional-education work, so it has weight 0. Almost all of this model's result rests on judgment: how much of the world's heart disease a year of research averts, how far the campaigns change behaviour, and how much of the US burden a year's policy wins remove. None of the four branches has measured outcomes for the charity's own spending.
+We estimate **{{result}} years of healthy life per $1,000** you give to this work. The community-services model gives **{{result:american-heart-association-charityevals-community}}**. The charity's figure in the rankings weights the two by spending: about seven parts this model to one part community services. Course and hospital fees pay for the professional-education work, so it has weight 0. Almost all of this model's result rests on judgment: how much of the world's heart disease a year of research averts, how far the campaigns change behaviour, and how much of the US burden a year's policy wins remove. None of the four branches has measured outcomes for the charity's own spending.
 
 ### What the charity does
 
@@ -28,9 +28,9 @@ Donated goods and services ($96.5M, mostly advertising space) are left out of th
 Research is the medical-research template's chain, with the same field-wide figures as other models of heart research:
 
 - **Burden:** the world's cardiovascular burden, 436 million DALYs a year (GBD 2023).
-- **Share averted:** what a year of the field's research averts once adopted, {{row:share_burden_averted_per_research_year}} a year (a shared judgment, 0.05% to 1%), worked out from the fall in coronary deaths in rich countries.
-- **Timing:** brought forward 5 years, after a 17-year wait.
-- **Adjustments:** our trust in the evidence (0.7), then the charity's share of the world's cardiovascular research funding, industry's included: {{row:research_attribution_share_shared}} of about $26bn a year.
+- **Share averted:** what a year of the field's research averts once adopted, {{row:share_burden_averted_per_research_year}} a year (a shared judgment with a wide range), worked out from the fall in coronary deaths in rich countries.
+- **Timing:** brought forward {{row:years_brought_forward}} years, after a wait of {{row:years_until_effect}} years.
+- **Adjustments:** our trust in the evidence ({{row:research_evidence_adj}}), then the charity's share of the world's cardiovascular research funding, industry's included: {{row:research_attribution_share_shared}} of {{row:world_research_funding}} a year.
 - **Check:** a 9% return in UK health gains with a 17-year lag implies about twice the healthy years per dollar of the chain. The model shows both rows.
 
 Advocacy has two branches:
@@ -45,7 +45,7 @@ Public education is a chain from campaign studies:
 - **Reach:** about {{row:edu_people_reached}} people a year take in the messages (no count is published).
 - **Change:** {{row:edu_change_share}} of them make a lasting change. That is a fifth of the average effect in a meta-analysis of US health campaigns, since most of this reach is light.
 - **Effect:** each change cuts the person's cardiovascular risk by {{row:edu_risk_cut}}, for {{row:edu_effect_years}} years.
-- **Credit:** the charity's own share of the campaigns' resources, {{row:edu_cash_share}}, after the donated advertising.
+- **Credit:** the charity's own share of the campaigns' resources, {{row:edu_attribution_share_shared}}, after the donated advertising and volunteers' time.
 
 **Deaths by age.** The DALYs in every branch are mostly years lost to deaths, mostly at old ages. As everywhere on the site, each DALY is split into its illness part and the deaths behind the rest. Each death is valued at the site's value of a death by age, using GBD's age split. Three quarters of US cardiovascular deaths come at 70 or older.
 
@@ -54,12 +54,12 @@ Every branch is multiplied by the shared "How much we count a programme whose re
 ### What drives the result
 
 - **The missing-data discount and the next dollar against the past average** (your value judgments, and the charity's reserves).
-- **The share of the burden a year of research averts:** 0.05% to 1%.
-- **How many people the campaigns change:** 0.2% to 3%.
+- **The share of the burden a year of research averts.**
+- **How many people the campaigns change:** {{low:edu_change_share}} to {{high:edu_change_share}}.
 - **Years brought forward and the years a won reform counts.**
-- **The discount rate:** a 17-year wait for research and a 40-year wait for half of the tobacco gains make the result sensitive to it.
+- **The discount rate:** a long wait for research and a 40-year wait for half of the tobacco gains make the result sensitive to it.
 
-Research gives about two fifths of the result, public education about a third and advocacy the rest.
+Research gives about two fifths of the result, public education somewhat under a third and advocacy the rest.
 
 ### Biggest uncertainties
 
@@ -77,7 +77,13 @@ Research gives about two fifths of the result, public education about a third an
 
 ### How this model was checked
 
-First build (2026-11-27). Mechanical checks so far: lint, the normalization invariants, the simulation and the reference class (`scripts/preflight.ts`, `scripts/audit-model.ts`). New shared facts: the US cardiovascular burden, its deaths per DALY and illness share (GBD 2019 carried to 2023), the cardiovascular research field's yearly result and funding, the US adult share, US cardiac arrests and the bystander-CPR survival gain, and the charity's next-dollar figure. The independent audit (audit-cea, in a fresh subagent) is still to run.
+First build (2026-11-27): mechanical checks (lint, the normalization invariants, the simulation, the reference class) and new shared facts: the US and world cardiovascular burdens, the cardiovascular research field's yearly result and funding, the US adult share, US cardiac arrests, the bystander-CPR survival gain and survivors' ages, and the charity's next-dollar figure.
+
+Independent audit round 1 (pass on highs; 2 medium, 10 low). What changed:
+- **Volunteers' time:** public education's credit now counts volunteers' hours (about 2 million a year, at the US hour value) beside the donated media, as the credit rule asks. Its share fell from 86% to about 70%.
+- **The field's funding:** the shared figure's range now matches its own explainer ($17bn to $40bn, industry at 4% to 12% of its R&D), and every heart-research model reads it.
+- **Smaller fixes:** the world burden is a shared figure; the US burden stays at GBD 2019's 16.1 million, and its deaths per DALY is a point; figures in the text are live; the advocacy and unmodelled explainers say what they cover. The result moved from 0.0024 to 0.0023.
+- **Declined:** committing the regenerated simulation files, which the build's batch rules leave to the merge.
 
 ### Sources
 

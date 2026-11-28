@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "american-heart-association",
   "owner": "charityevals",
-  "summary": "The American Heart Association's community services in the US, year to June 30, 2026 ({{row:community_spend}}): blood-pressure programmes with health centres and community groups (HeartCorps, Check. Change. Control.), hands-on Hands-Only CPR training at events, kiosks and schools, and grants and nutrition work. Blood pressure is modelled from trials of self-monitoring with support (about 3 mmHg lower against usual care) and the trialists' 2% fewer heart attacks and strokes per mmHg; CPR from registry studies of bystander CPR, at a few minutes' training. The result is about {{result}} years of healthy life per $1,000. It is low because a short training rarely puts a trainee at an arrest, blood-pressure gains are small and fade, and the people helped are mostly older. Both branches take the missing-data discount: the charity publishes no count of programme participants for the year and no controlled evaluation. How far the programmes lower blood pressure, and the cost per participant, are the biggest uncertainties, and the result is mostly uncertainty (its range spans more than an order of magnitude).",
+  "summary": "The American Heart Association's community services in the US, year to June 30, 2026 ({{row:community_spend}}): blood-pressure programmes with health centres and community groups (HeartCorps, Check. Change. Control.), hands-on Hands-Only CPR training at events, kiosks and schools, and grants and nutrition work. Blood pressure is modelled from trials of self-monitoring with support (about 3 mmHg lower against usual care) and the trialists' 2% fewer heart attacks and strokes, and 1% fewer cardiovascular deaths, per mmHg; CPR from registry studies of bystander CPR, at a few minutes' training. The result is about {{result}} years of healthy life per $1,000. It is low because a short training rarely puts a trainee at an arrest, blood-pressure gains are small and fade, and the people helped are mostly older. Both branches take the missing-data discount: the charity publishes no count of programme participants for the year and no controlled evaluation. How far the programmes lower blood pressure, and the cost per participant, are the biggest uncertainties, and the result is mostly uncertainty (its range spans more than an order of magnitude).",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: American Heart Association community services",
@@ -475,12 +475,32 @@
         "high": 0.025
       },
       "kind": "estimate",
-      "explainer": "Blood Pressure Lowering Treatment Trialists' Collaboration (Lancet 2021, 344,716 people in 48 trials): each 5 mmHg lower systolic pressure cut major cardiovascular events by about 10% (hazard ratios 0.91 without and 0.89 with previous cardiovascular disease), about 2% a mmHg; deaths fall somewhat less than events.",
+      "explainer": "Blood Pressure Lowering Treatment Trialists' Collaboration (Lancet 2021, 344,716 people in 48 trials): each 5 mmHg lower systolic pressure cut major cardiovascular events by about 10% (hazard ratios 0.91 without and 0.89 with previous cardiovascular disease), about 2% a mmHg; deaths fall about half as fast (bp_death_cut_per_mmhg), so this rate is used for the illness part only.",
       "source": {
         "title": "Blood Pressure Lowering Treatment Trialists' Collaboration (2021), Pharmacological blood pressure lowering for primary and secondary prevention of cardiovascular disease across different levels of blood pressure, Lancet 397:1625-36 (abstract, Europe PMC)",
         "url": "https://europepmc.org/article/MED/33933205",
         "quote": "a 5 mm Hg reduction of systolic blood pressure reduced the risk of major cardiovascular events by about 10%, irrespective of previous diagnoses of cardiovascular disease",
         "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "bp_death_cut_per_mmhg",
+      "domain": "share",
+      "section": "effect",
+      "label": "Fall in cardiovascular deaths per mmHg lower systolic pressure",
+      "format": "percent",
+      "value": {
+        "low": 0.006,
+        "best": 0.01,
+        "high": 0.014
+      },
+      "kind": "estimate",
+      "explainer": "The same meta-analysis: each 5 mmHg lower systolic pressure cut cardiovascular death by 5%, about 1% a mmHg, against 13% for stroke and heart failure and 8% for ischaemic heart disease. So deaths fall about half as fast as events; the deaths behind the branch's DALYs are cut at this rate, its illness at the events' rate.",
+      "source": {
+        "title": "Blood Pressure Lowering Treatment Trialists' Collaboration (2021), Lancet 397:1625-36 (full text, Europe PMC PMC8102467)",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8102467/fullTextXML",
+        "quote": "the corresponding proportional risk reductions for stroke, heart failure, ischaemic heart disease, and cardiovascular death were 13%, 13%, 8%, and 5%, respectively.",
+        "retrieved": "2026-11-28"
       }
     },
     {
@@ -511,8 +531,8 @@
       "section": "effect",
       "label": "Blood-pressure programmes: deaths averted before adjustments",
       "format": "number",
-      "formula": "bp_dalys_unadj * @death_ages.cvd_deaths_per_daly_usa",
-      "explainer": "The DALYs' deaths (shared US deaths per cardiovascular DALY, facts: death_ages), valued by age below; the illness part is the bridge's."
+      "formula": "bp_dalys_unadj * @death_ages.cvd_deaths_per_daly_usa * bp_death_cut_per_mmhg / bp_risk_cut_per_mmhg",
+      "explainer": "The DALYs' deaths (shared US deaths per cardiovascular DALY, facts: death_ages), cut at the trialists' rate for cardiovascular death rather than for all events, valued by age below; the illness part is the bridge's, at the events' rate."
     },
     {
       "id": "bp_yld_share",
@@ -544,8 +564,8 @@
       "section": "effect",
       "label": "Blood-pressure programmes: value of a cardiovascular death averted (units of value)",
       "format": "number",
-      "formula": "(@death_ages.cvd_share_under5_usa * @moral_weights.uov_per_death_under5 + @death_ages.cvd_share_5_14_usa * @moral_weights.uov_per_death_age_5_14 + @death_ages.cvd_share_15_49_usa * @moral_weights.uov_per_death_age_15_49 + @death_ages.cvd_share_50_69_usa * @moral_weights.uov_per_death_age_50_74 + @death_ages.cvd_share_70plus_usa * bp_value_70plus) * $life_value_multiplier",
-      "explainer": "Every death the site counts is valued by the age it happens at (docs/normalization.md, decision 2026-10-31 #4): GiveWell's moral weights by age over the ages of US cardiovascular deaths (GBD 2023, facts: death_ages), times the value-of-a-life slider."
+      "formula": "(@death_ages.cvd_share_under5_usa * @moral_weights.uov_per_death_under5 + @death_ages.cvd_share_5_14_usa * @moral_weights.uov_per_death_age_5_14 + @death_ages.cvd_share_15_49_usa * @moral_weights.uov_per_death_age_15_49 + @death_ages.cvd_share_50_69_usa * avg(@moral_weights.givewell_age_50_54, @moral_weights.givewell_age_55_59, @moral_weights.givewell_age_60_64, @moral_weights.givewell_age_65_69) + @death_ages.cvd_share_70plus_usa * bp_value_70plus) * $life_value_multiplier",
+      "explainer": "Every death the site counts is valued by the age it happens at (docs/normalization.md, decision 2026-10-31 #4): GiveWell's moral weights by age over the ages of US cardiovascular deaths (GBD 2023, facts: death_ages), times the value-of-a-life slider. Ages 50-69 take the mean of GiveWell's five-year weights for 50-54 to 65-69, as the 70+ share and the CPR branch do."
     },
     {
       "id": "share_under5",
@@ -760,8 +780,8 @@
       "section": "adjustments",
       "label": "CPR: the charity's share of the resources behind the training",
       "format": "percent",
-      "formula": "program_spend * cpr_share_of_spend * overhead_ratio / (program_spend * cpr_share_of_spend * overhead_ratio + people_reached * cpr_hours * us_hour_value)",
-      "explainer": "Its own cost against the trainees' own time (Convention 2); sponsors' money is in the charity's revenue already, venues' and volunteers' time is left out (so this errs high)."
+      "formula": "program_spend * cpr_share_of_spend * overhead_ratio / (program_spend * cpr_share_of_spend * overhead_ratio + people_reached * cpr_implementation_adj * cpr_hours * us_hour_value)",
+      "explainer": "Its own cost against the trainees' own time, for the trainees who get the dose (the same basis as cpr_implementation_adj, Convention 2); sponsors' money is in the charity's revenue already, venues' and volunteers' time is left out (so this errs high)."
     },
     {
       "id": "cpr_attribution_share",
@@ -783,7 +803,7 @@
         "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "Health centres, clinics and community groups deliver the programmes with their own staff and clinicians; AmeriCorps pays part of HeartCorps members' stipends; the charity pays coordinators, cuffs, training and grants. About half, 30% to 70%."
+      "explainer": "Health centres, clinics and community groups deliver the programmes with their own staff and clinicians; the charity pays coordinators, cuffs, training and grants. AmeriCorps money for HeartCorps comes through the charity's own government grants ($5.1M in the year, statement of activities p. 4), so it is in the cost already and not on the partners' side here. Health centres' clinicians and staff time are about as large as the charity's: about half, 30% to 70%."
     },
     {
       "id": "bp_attribution_share_shared",
@@ -818,29 +838,29 @@
       "id": "cpr_implementation_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "CPR: share of counted trainees who are distinct people who practised compressions",
+      "label": "CPR: share of counted trainees who are distinct people who practised compressions here",
       "format": "percent",
       "value": {
-        "low": 0.6,
-        "best": 0.8,
-        "high": 1
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "The charity's counts include video viewers and repeat visitors to kiosks and events; only hands-on practice is the dose assumed. 80%, 60% to 100%."
+      "explainer": "The charity's count of 11 million since 2012 includes video-only learners and repeat kiosk and event visitors, and lay buyers of its paid courses, whom the professional-education model counts; only hands-on practice at community events is the dose assumed. No split is published: 60%, 40% to 90%."
     },
     {
       "id": "bp_implementation_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Blood-pressure programmes: share of participants who keep monitoring",
+      "label": "Blood-pressure programmes: share of people counted who start the programme at all",
       "format": "percent",
       "value": {
-        "low": 0.5,
-        "best": 0.7,
-        "high": 0.9
+        "low": 0.75,
+        "best": 0.9,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "Fewer than half of Check. Change. Control. participants logged the eight readings asked for over four months; the effect assumed is already an average over everyone enrolled in the trials, so the shortfall here is enrolment counted without starting. 70%, 50% to 90%."
+      "explainer": "People counted at the cost per participant who never start after signing up (no-shows). Non-adherence among those who start, such as the fewer than half of Check. Change. Control. participants who logged eight readings, is already in the trials' intention-to-treat effect, so it is not cut again (Convention 5). 90%, 75% to 100%."
     },
     {
       "id": "implementation_adj",
@@ -997,7 +1017,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "The Social Impact Funds' grants (food access, housing, jobs: more than $36 million to more than 170 organisations since they began, by the charity's count), nutrition-security work and the educational share of joint events have no outcome chain of their own here. Valued at half the modelled branches' good per dollar: grants to community groups are mostly not aimed at heart disease, and joint events are mainly fundraising. 50%, 20% to 100%."
+      "explainer": "The Social Impact Funds' grants (food access, housing, jobs: more than $36 million to more than 170 organisations since they began, by the charity's count), nutrition-security work and the educational share of joint events have no outcome chain of their own here. Valued at half the modelled branches' good per dollar. Anchor: community food-access, housing and jobs grants are the domestic-services family's kind of work, whose per-dollar results in rich countries are mostly well below a health programme's, and the joint events are fundraising first with a short health message (their share of the cost is the accounts' joint-cost allocation, $7.7M of the line). 50%, 20% (grants mostly not aimed at heart health) to 100% (as good as the branches)."
     },
     {
       "id": "other_activities_share",
@@ -1026,7 +1046,7 @@
       "section": "adjustments",
       "label": "Benefits and harms not modelled, as a share of modelled value",
       "format": "percent",
-      "formula": "treatment_costs_share + rebound_share + investment_of_income_share + other_activities_share + other_unmodelled_share",
+      "formula": "treatment_costs_share + rebound_share + investment_of_income_share + other_unmodelled_share",
       "side_effect": "added"
     },
     {
@@ -1093,11 +1113,20 @@
       "unit": "UoV"
     },
     {
+      "id": "uov_other_activities",
+      "section": "outcome",
+      "label": "Other community activities: value (units of value)",
+      "format": "number",
+      "formula": "(uov_deaths + uov_from_daly) * other_activities_share",
+      "unit": "UoV",
+      "explainer": "Programme spending valued on its own (not a side effect): its share of the spending against the branches', at other_value_vs_modelled of their good per dollar."
+    },
+    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Units of value",
       "format": "number",
-      "formula": "(uov_deaths + uov_stillbirths + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_morbidity",
+      "formula": "(uov_deaths + uov_stillbirths + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_other_activities + uov_morbidity",
       "unit": "UoV"
     },
     {
