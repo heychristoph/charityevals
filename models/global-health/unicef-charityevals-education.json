@@ -49,6 +49,11 @@
       "type": "study"
     },
     {
+      "title": "IDinsight (2024), Luminos Program Impact Evaluation: second endline (randomised evaluation of accelerated learning, Liberia)",
+      "url": "https://www.idinsight.org/wp-content/uploads/2025/01/Luminos-Program-Impact-Evaluation_FINAL_31-10-2024_.pdf",
+      "type": "study"
+    },
+    {
       "title": "Glewwe, Kremer & Moulin (2009), Many Children Left Behind? Textbooks and Test Scores in Kenya, American Economic Journal: Applied Economics 1(1)",
       "url": "https://doi.org/10.1257/app.1.1.112",
       "type": "study"
@@ -97,7 +102,7 @@
     }
   },
   "story": {
-    "sentence": "$1,000 given through UNICEF USA pays UNICEF's share of a year's schooling or learning support for **{1000 * (acc_children * acc_attribution_share + lrn_children * lrn_attribution_share) / cost_total} children**, about half of them out of school before.",
+    "sentence": "$1,000 given through UNICEF USA pays UNICEF's share of a year's schooling or learning support for **{1000 * (acc_children * acc_attribution_share + lrn_children * lrn_attribution_share) / cost_total} children**, **{acc_children * acc_attribution_share / (acc_children * acc_attribution_share + lrn_children * lrn_attribution_share)|%}** of them out of school before.",
     "questions": {
       "acc_learning_gain_sd": "How much does a child supported to attend learn in a year?",
       "acc_counterfactual_adj": "How many of these children would have been learning anyway?",
@@ -289,12 +294,19 @@
       "label": "Access: further years of schooling a supported child gets that it otherwise wouldn't",
       "format": "number",
       "value": {
-        "low": 0,
+        "low": 0.1,
         "best": 0.3,
-        "high": 1
+        "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.3 years (0-1): accelerated and non-formal programmes aim to move children into formal school, and in Burde & Linden's trial enrolment continued into the following winter; a child re-enrolled who stays in school the next year is no longer counted as out of school, so that year isn't in UNICEF's count. Transition rates from accelerated education to formal school vary widely, and some would have entered school later anyway."
+      "source": {
+        "title": "IDinsight (2024), Luminos Program Impact Evaluation, second endline",
+        "url": "https://www.idinsight.org/wp-content/uploads/2025/01/Luminos-Program-Impact-Evaluation_FINAL_31-10-2024_.pdf",
+        "page": "executive summary (p. 4)",
+        "quote": "This study found that 75% of OOSC in treatment communities reported that they were enrolled in government or private schools, indicating that the Luminos program led to a 15 percentage point increase in enrollment rates among OOSC.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Judgment 0.3 years (0.1-0.6) = the extra share of supported children in formal school the year after × the years they then stay. In the randomised evaluation of Luminos's accelerated learning programme in Liberia, 75% of treated out-of-school children were enrolled in school a year after the programme against 60% of controls, 15 percentage points more (IDinsight 2024); at about two further years of schooling for those, 0.3. The range runs from that extra share for a single year (0.15, lower where children would have entered school anyway) to Afghanistan's village schools, where enrolment gains were far larger and continued into the next year (Burde & Linden 2013)."
     },
     {
       "id": "lrn_learning_gain_sd",

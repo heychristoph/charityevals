@@ -101,7 +101,7 @@
     "sentence": "$1,000 given through UNICEF USA gives **{1000 * (pss_people * pss_structured_share + svc_people * svc_service_share + par_people * par_service_share + cm_people * cm_service_share) / cost_total} children, parents and survivors** a full course of psychosocial support, a parenting programme or protection services, besides lighter activities for many more.",
     "questions": {
       "att_dev": "What share of the cost of government-run protection services does UNICEF pay?",
-      "par_service_share": "How many of the parents counted attend a full parenting programme?",
+      "par_spend_share": "How much of the violence-prevention money goes to parenting programmes?",
       "par_effect_years": "How long does a family's or survivor's gain last?",
       "pss_structured_spend_share": "How much of the psychosocial spending pays for full courses of support?"
     },
@@ -562,18 +562,40 @@
       "formula": "svc_service_share * svc_share_distressed * 0.5 * svc_effect_sd * svc_effect_years * svc_discount_factor * @wellby_factors.wellbys_per_sd_year"
     },
     {
-      "id": "par_service_share",
+      "id": "par_spend_share",
       "domain": "share",
+      "section": "effect",
+      "label": "Parenting: share of the violence result area's spending on parenting programmes",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.33,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment a third (15-50%): UNICEF publishes no split of result area 33-01, whose other uses are case management, gender-based violence response, the social-service workforce, birth registration and children associated with armed groups; parenting is one of its three priorities named for the next plan."
+    },
+    {
+      "id": "par_cost",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Parenting: full cost of a group parenting course per parent (US$)",
+      "format": "usd",
+      "value": {
+        "low": 50,
+        "best": 100,
+        "high": 150
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $100 ($50-150): group parenting programmes like those trialled run 8-14 sessions with trained facilitators, at about $50-150 a family."
+    },
+    {
+      "id": "par_service_share",
       "section": "effect",
       "label": "Parenting: share of parents counted who attend a group programme like those trialled",
       "format": "percent",
-      "value": {
-        "low": 0.04,
-        "best": 0.12,
-        "high": 0.3
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 12% (4-30%): group parenting programmes cost about $50-150 a family; if a third of the violence result areas' money went to them, it would pay for about 2-4 million parents of the 17.9 million counted, the rest reached by messaging and single sessions."
+      "formula": "min(1, par_spend_share * vio_violence_spend / (par_attribution_share * par_cost * par_people))",
+      "explainer": "Built from the money, as for psychosocial support: the parenting share of the spending pays UNICEF's share of the full cost of a course for this many parents, about {{row:par_service_share}} of the 17.9 million counted (about 5 million parents in all, against UNICEF's own target of 5.1 million, E/ICEF/2026/10 paragraph 41); the rest are reached by messaging and single sessions."
     },
     {
       "id": "par_parent_effect_sd",
