@@ -41,6 +41,7 @@ Women's control over household money (in the Nepal trial, over livestock income 
 The mechanical checks (lint, units, the site's invariants and the simulation) passed before review.
 
 - **Round 1:** 1 high, 3 medium and 6 low findings, all fixed. The high: the shared years a livelihood gain lasts had been counted from the end of Heifer's support, with the whole project at the full gain before them and a judged fading tail after; they are now counted from the start of the package, as in every livelihood model, and the herd-persistence question went to the site as a proposal. The evidence step now weighs Heifer's own randomised trial in Nepal above the Zambia study (0.85 to 0.7); the share of counted households getting a full package names the light-touch reach in the annual report (75% to 65%); the years a household takes part were corrected to the Nepal package's 2.5 years and median project lives (4 to 3.5). Lows: the Zambia figure and its press summary, the Nepal decision figures, the methane warming potential as a shared fact, the cattle-suffering wording, quantified co-funding, and this write-up's numbers. The result went from 0.37 to 0.096 years per $1,000.
+- **Round 2:** a pass (no high or medium findings), with 1 low, fixed: the methane warming potential's shared fact got a second source (the GHG Protocol's table, the same 27.0). The result stayed at 0.096.
 
 ### Sources
 
