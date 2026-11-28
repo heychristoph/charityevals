@@ -1,0 +1,1203 @@
+{
+  "id": "american-heart-association-charityevals-community",
+  "name": "American Heart Association: community blood-pressure and CPR programmes (charityevals, 2025-26)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {"USA":1},
+  "beneficiaries_note": "Our build: community blood-pressure programmes and hands-on CPR training in the US.",
+  "template": "direct-health",
+  "estimate_basis": "unit_cost",
+  "charity": "american-heart-association",
+  "owner": "charityevals",
+  "summary": "The American Heart Association's community services in the US, year to June 30, 2026 ({{row:community_spend}}): blood-pressure programmes with health centres and community groups (HeartCorps, Check. Change. Control.), hands-on Hands-Only CPR training at events, kiosks and schools, and grants and nutrition work. Blood pressure is modelled from trials of self-monitoring with support (about 3 mmHg lower against usual care) and the trialists' 2% fewer heart attacks and strokes per mmHg; CPR from registry studies of bystander CPR, at a few minutes' training. The result is about {{result}} years of healthy life per $1,000. It is low because a short training rarely puts a trainee at an arrest, blood-pressure gains are small and fade, and the people helped are mostly older. Both branches take the missing-data discount: the charity publishes no count of programme participants for the year and no controlled evaluation. How far the programmes lower blood pressure, and the cost per participant, are the biggest uncertainties, and the result is mostly uncertainty (its range spans more than an order of magnitude).",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: American Heart Association community services",
+    "url": "https://charityevals.org/american-heart-association/american-heart-association-charityevals-community",
+    "published": "2026-11-27",
+    "retrieved": "2026-11-27"
+  },
+  "resources": [
+    {
+      "title": "American Heart Association, Consolidated Financial Statements, June 30, 2026 and 2025",
+      "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+      "type": "charity",
+      "note": "Audited: functional expenses (p. 6), contributed nonfinancial assets (note 1(i)), joint costs (note 9)."
+    },
+    {
+      "title": "American Heart Association, Form 990 for the year to June 30, 2025, Schedule O",
+      "url": "https://www.heart.org/-/media/Annual-Report/2024-2025-Annual-Report-Files/AHA_2024_2025_IRS_Form_990.pdf",
+      "type": "charity",
+      "note": "Community services: HeartCorps, CDC National Partners grants, Team Up to Take Down High Blood Pressure."
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "Community services in the year to June 30, 2026, at the charity's own spending, with management and fundraising spread over all programmes by cost, split by our judgment into blood-pressure programmes, CPR training and other activities."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "People trained in Hands-Only CPR (the charity's count, a yearly average) and blood-pressure programme participants (spending over a judged cost per participant)."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "CPR: the chance a trainee is at an arrest, acts because of the training, and the survival gain. Blood pressure: the fall in pressure against usual care and the trialists' fall in heart attacks and strokes."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Each branch has its own trust in the evidence, counterfactual, share of credit, delivery and missing-data step; the canonical rows are deaths-weighted averages, for reading only."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "Deaths averted valued by age, plus illness averted, in units of value, per dollar."
+    },
+    {
+      "id": "bridges",
+      "title": "Other outcomes, in this model's unit",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit (units of value for income and deaths, WELLBYs for life satisfaction, tonnes of CO₂e, chicken pain days) and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. So each moves only with its own sliders, exactly as in a model of its own unit. The rows are fixed; don't edit them."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 funds community blood-pressure programmes and hands-on CPR training. Every **{cost_total / deaths_averted|$}** saves a life.",
+    "questions": {
+      "bp_sbp_fall": "How much do the programmes lower blood pressure, against usual care?",
+      "bp_cost_per_participant": "What does one participant in a blood-pressure programme cost?",
+      "extra_cpr_prob": "How much more likely is a trainee to give CPR at an arrest?",
+      "bp_partner_share": "How much of a blood-pressure programme's resources does the charity provide?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to the American Heart Association for community programmes"
+      },
+      {
+        "op": "÷ {cost_total / deaths_averted|$}",
+        "text": "per life saved, overhead included"
+      },
+      {
+        "total": "1000 * deaths_averted / cost_total",
+        "text": "lives saved"
+      },
+      {
+        "op": "× {result / (1000 * deaths_averted / cost_total)}",
+        "text": "years of healthy life for each, illness averted and other activities included, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "community_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Community services expenses, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 81560000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 6, consolidated statement of functional expenses, 2026, Community Services column",
+        "quote": "Total functional expenses before direct donor benefits 211,163 376,455 445,098 81,560 1,114,276",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The accounts' definition: \"organized training in emergency aid, blood pressure screening, and other community-wide activities\" (note 1(j)). It includes HeartCorps (public health workers in rural clinics), blood-pressure programmes with health centres and community groups, Hands-Only CPR trainings, the CDC National Partners cooperative agreement and Social Impact Funds grants ($5.2M of awards and grants), and $7.7M of joint costs with fundraising (note 9)."
+    },
+    {
+      "id": "community_inkind",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated goods and services used in community services, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 1916000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 14, note 1(i), contributed nonfinancial assets allocated by function",
+        "quote": "Community services 1,916 515",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Other people's resources, off the cost (templates.md Convention 2)."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on community services, less donated goods, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "formula": "community_spend - community_inkind"
+    },
+    {
+      "id": "total_functional",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, programmes and supporting services, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 1358768000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 4, consolidated statement of activities, 2026",
+        "quote": "Total program and supporting services expenses 1,358,768 - 1,358,768",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "all_inkind",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated goods and services, all functions, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 96460000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 14, note 1(i), total contributed nonfinancial assets",
+        "quote": "Total contributed nonfinancial assets 96,460$ 94,764$",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "program_services",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Programme services, all four programmes, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 1114276000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 4, consolidated statement of activities, 2026",
+        "quote": "Total program services 1,114,276 - 1,114,276",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "program_inkind",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated goods and services used in the four programmes, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 92773000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 14, note 1(i): public health education 53,624, professional education 27,033, research 10,200, community services 1,916",
+        "quote": "Public health education 53,624$ 57,432$ Professional education 27,033 24,430 Research 10,200 9,596",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "53,624 + 27,033 + 10,200 + 1,916 (thousands)."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total expenses less donated goods (US$)",
+      "format": "usd",
+      "formula": "total_functional - all_inkind"
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Programme expenses less donated goods (US$)",
+      "format": "usd",
+      "formula": "program_services - program_inkind"
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ program expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Management and general and fundraising spread over all four programmes by cost."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of community services, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "bp_share_of_spend",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of community services spending on blood-pressure and other risk-factor programmes",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.45,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "The accounts don't split community services. The Form 990's community-services account (Schedule O) leads with HeartCorps (members at rural clinics helping patients with hypertension, diabetes and smoking), the CDC National Partners grants ($8.4M over five years) and Team Up to Take Down High Blood Pressure in Philadelphia; the annual report's community work is mostly blood pressure, CPR readiness and nutrition security. About 45%, 30% to 60%.",
+      "source": {
+        "title": "American Heart Association, Form 990 for the year to June 30, 2025, Schedule O (Part III, line 4d, community services)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2024-2025-Annual-Report-Files/AHA_2024_2025_IRS_Form_990.pdf",
+        "page": "Schedule O, p. 115",
+        "quote": "HEARTCORPS, CREATED BY THE AMERICAN HEART ASSOCIATION AND AMERICORPS TO INCREASE PUBLIC HEALTH WORKERS IN RURAL COMMUNITIES, CELEBRATED THE END OF YEAR 2 HAVING INVESTED 74,000 HOURS SERVING NEARLY 18,000 PATIENTS.",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "cpr_share_of_spend",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of community services spending on hands-on community CPR training",
+      "format": "percent",
+      "value": {
+        "low": 0.08,
+        "best": 0.15,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Hands-Only CPR events, kiosks and community trainings (Nation of Lifesavers), school and sports-venue trainings; the rest of the CPR campaign's media is public health education. About 15%, 8% to 25%."
+    },
+    {
+      "id": "other_share_of_spend",
+      "section": "cost",
+      "label": "Share of community services spending on other activities (grants, nutrition security, joint costs)",
+      "format": "percent",
+      "formula": "1 - bp_share_of_spend - cpr_share_of_spend",
+      "explainer": "Social Impact Funds grants to community organisations, nutrition-security and food-access work, health-equity programmes and the educational share of joint fundraising events."
+    },
+    {
+      "id": "bp_cost_per_participant",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Blood-pressure programmes: cost per participant, overhead excluded (US$)",
+      "format": "usd",
+      "value": {
+        "low": 150,
+        "best": 400,
+        "high": 1200
+      },
+      "kind": "judgment",
+      "explainer": "No count of participants is published for the year. Anchors: HeartCorps served nearly 18,000 patients in its second year with 74,000 hours of members' time (about 4 hours a patient, at AmeriCorps stipends and programme costs of roughly $50-100 an hour, $200-400 a patient); Check. Change. Control. enrolled 4,069 people in 18 communities in a year with volunteer health mentors (Anderson et al., J Clin Hypertens 2017). Staff time with health centres and community groups costs more per person: $400, $150 to $1,200."
+    },
+    {
+      "id": "bp_participants",
+      "section": "reach",
+      "label": "Blood-pressure programmes: people taking part in the year",
+      "format": "integer",
+      "formula": "program_spend * bp_share_of_spend / bp_cost_per_participant"
+    },
+    {
+      "id": "people_reached",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Community CPR training: people who learn Hands-Only CPR hands-on in the year",
+      "format": "integer",
+      "value": {
+        "low": 400000,
+        "best": 900000,
+        "high": 1500000
+      },
+      "kind": "estimate",
+      "explainer": "The charity's count: 11 million people learned Hands-Only CPR from it via events, training kiosks and video education from 2012 to mid-2024 with the Elevance Health Foundation, about 0.9 million a year; part of that was video, part the professional-education courses' lay buyers. About 900,000 a year, 400,000 to 1.5 million.",
+      "source": {
+        "title": "American Heart Association newsroom, Impact Update: CPR willingness grows in the U.S., need to act remains (June 3, 2024)",
+        "url": "https://newsroom.heart.org/news/impact-update-cpr-willingness-grows-in-the-u-s-need-to-act-remains",
+        "quote": "Since 2012, 11 million people have learned Hands-Only CPR from the American Heart Association via events, training kiosks and video education with the support of Elevance Health Foundation.",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "cost_per_person",
+      "section": "reach",
+      "label": "Cost per person trained in CPR (the CPR share of the cost, for reading)",
+      "format": "usd",
+      "formula": "cost_total * cpr_share_of_spend / people_reached"
+    },
+    {
+      "id": "years_of_coverage",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Years a Hands-Only CPR trainee stays readier to act",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "A few minutes of hands-on practice: skills fade within months (the Red Cross's Scientific Advisory Council finds substantial loss within the first year even after full courses), but knowing to call 911 and push hard and fast, with the call-taker's coaching, lasts somewhat longer. 1 year, half a year to 2.",
+      "unit": "years"
+    },
+    {
+      "id": "ohca_per_year",
+      "section": "effect",
+      "label": "Out-of-hospital cardiac arrests in the US per year",
+      "format": "integer",
+      "formula": "@cardiac_arrest.ohca_usa_per_year",
+      "explainer": "Shared (facts: cardiac_arrest)."
+    },
+    {
+      "id": "us_population",
+      "section": "effect",
+      "label": "US population, 2024",
+      "format": "integer",
+      "formula": "@united_states.population_2024",
+      "explainer": "The site's US population (World Bank)."
+    },
+    {
+      "id": "bystanders_per_arrest",
+      "section": "effect",
+      "label": "People present at an arrest who could start CPR",
+      "format": "number",
+      "formula": "@cardiac_arrest.ohca_bystanders_per_arrest",
+      "explainer": "Shared (facts: cardiac_arrest)."
+    },
+    {
+      "id": "baseline_mortality_rate",
+      "section": "effect",
+      "label": "Yearly chance a trainee is at an out-of-hospital cardiac arrest",
+      "format": "small",
+      "formula": "ohca_per_year * bystanders_per_arrest / us_population",
+      "explainer": "Arrests a year times people present, over the population: the chance a given person is present at one in a year."
+    },
+    {
+      "id": "extra_cpr_prob",
+      "domain": "share",
+      "section": "effect",
+      "label": "How much more likely a Hands-Only CPR trainee is to give CPR when present (percentage points)",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "explainer": "About 40% of US arrests get bystander CPR (42.5% by the charity's latest count); full courses raise a present trainee's chance of acting by about 25 points (10 to 40) in population studies of training (Jensen et al. 2023; Pan et al. 2026). A few minutes at an event or kiosk is a smaller dose: willingness rises more than skill. 10 points, 3 to 20."
+    },
+    {
+      "id": "cpr_survival_gain",
+      "section": "effect",
+      "label": "Survival gain from bystander CPR before the ambulance arrives (percentage points)",
+      "format": "percent",
+      "formula": "@cardiac_arrest.bystander_cpr_survival_gain",
+      "explainer": "Shared (facts: cardiac_arrest): 4.2 points on a 4% baseline (Hasselqvist-Ax et al. 2015)."
+    },
+    {
+      "id": "mortality_reduction",
+      "section": "effect",
+      "label": "Deaths averted per arrest a trainee is at",
+      "format": "percent",
+      "formula": "extra_cpr_prob * cpr_survival_gain"
+    },
+    {
+      "id": "indirect_deaths_ratio",
+      "section": "effect",
+      "label": "Indirect deaths per direct death",
+      "format": "number",
+      "formula": "0",
+      "explainer": "None: the effect is on cardiac-arrest deaths only."
+    },
+    {
+      "id": "deaths_averted_per_person",
+      "section": "effect",
+      "label": "CPR: deaths averted per person trained (before adjustments)",
+      "format": "small",
+      "formula": "baseline_mortality_rate * mortality_reduction * (1 + indirect_deaths_ratio) * years_of_coverage"
+    },
+    {
+      "id": "cpr_deaths_unadj",
+      "section": "effect",
+      "label": "CPR: deaths averted before adjustments",
+      "format": "number",
+      "formula": "people_reached * deaths_averted_per_person"
+    },
+    {
+      "id": "cvd_dalys_per_adult",
+      "section": "effect",
+      "label": "US cardiovascular DALYs per adult a year",
+      "format": "small",
+      "formula": "@death_ages.cvd_dalys_usa / (us_population * @united_states.adult_share_2024)",
+      "explainer": "The US burden (facts: death_ages) over US adults (facts: united_states); nearly all the burden falls on adults."
+    },
+    {
+      "id": "bp_risk_multiple",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Blood-pressure programmes: cardiovascular burden of a participant against the average adult's",
+      "format": "multiple",
+      "value": {
+        "low": 1.1,
+        "best": 1.5,
+        "high": 2.5
+      },
+      "kind": "judgment",
+      "explainer": "Participants are adults with high or uncontrolled blood pressure, many of them older, Black or on low incomes, whose cardiovascular risk is above the average adult's; some are enrolled at screenings without hypertension. 1.5 times, 1.1 to 2.5."
+    },
+    {
+      "id": "bp_sbp_fall",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Blood-pressure programmes: fall in systolic blood pressure against usual care (mmHg)",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 3,
+        "high": 6
+      },
+      "kind": "judgment",
+      "explainer": "Check. Change. Control. participants' systolic pressure fell 7.5 mmHg on average from first to last reading, with no control group (4,069 participants in 18 cities, as the charity reported it in 2014; 13.9 among those logging at least eight readings; Anderson et al., J Clin Hypertens 2017, found high variability between sites), part of it regression to the mean and the usual-care trend. Against controls, self-monitoring alone lowers it about 1 mmHg at a year and self-monitoring with support (counselling, a health worker, medication titration) about 6 (Tucker et al., PLoS Medicine 2017, individual-patient meta-analysis). These programmes sit between: 3 mmHg, 1 to 6.",
+      "unit": "mmHg"
+    },
+    {
+      "id": "bp_risk_cut_per_mmhg",
+      "domain": "share",
+      "section": "effect",
+      "label": "Fall in cardiovascular burden per mmHg lower systolic pressure",
+      "format": "percent",
+      "value": {
+        "low": 0.015,
+        "best": 0.02,
+        "high": 0.025
+      },
+      "kind": "estimate",
+      "explainer": "Blood Pressure Lowering Treatment Trialists' Collaboration (Lancet 2021, 344,716 people in 48 trials): each 5 mmHg lower systolic pressure cut major cardiovascular events by about 10% (hazard ratios 0.91 without and 0.89 with previous cardiovascular disease), about 2% a mmHg; deaths fall somewhat less than events.",
+      "source": {
+        "title": "Blood Pressure Lowering Treatment Trialists' Collaboration (2021), Pharmacological blood pressure lowering for primary and secondary prevention of cardiovascular disease across different levels of blood pressure, Lancet 397:1625-36 (abstract, Europe PMC)",
+        "url": "https://europepmc.org/article/MED/33933205",
+        "quote": "a 5 mm Hg reduction of systolic blood pressure reduced the risk of major cardiovascular events by about 10%, irrespective of previous diagnoses of cardiovascular disease",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "bp_effect_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Blood-pressure programmes: years the lower pressure lasts",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 2,
+        "high": 4
+      },
+      "kind": "judgment",
+      "explainer": "Programmes run four months to a year; the trials' effects shrink after support stops, though some participants stay on treatment. 2 years, 1 to 4.",
+      "unit": "years"
+    },
+    {
+      "id": "bp_dalys_unadj",
+      "section": "effect",
+      "label": "Blood-pressure programmes: cardiovascular DALYs averted before adjustments",
+      "format": "number",
+      "formula": "bp_participants * cvd_dalys_per_adult * bp_risk_multiple * bp_sbp_fall * bp_risk_cut_per_mmhg * pv_annuity_due(1, $discount_rate, bp_effect_years)",
+      "unit": "DALYs"
+    },
+    {
+      "id": "bp_deaths_unadj",
+      "section": "effect",
+      "label": "Blood-pressure programmes: deaths averted before adjustments",
+      "format": "number",
+      "formula": "bp_dalys_unadj * @death_ages.cvd_deaths_per_daly_usa",
+      "explainer": "The DALYs' deaths (shared US deaths per cardiovascular DALY, facts: death_ages), valued by age below; the illness part is the bridge's."
+    },
+    {
+      "id": "bp_yld_share",
+      "section": "effect",
+      "label": "Blood-pressure programmes: share of cardiovascular DALYs that are illness",
+      "format": "percent",
+      "formula": "@death_ages.cvd_yld_share_usa",
+      "explainer": "Shared (facts: death_ages)."
+    },
+    {
+      "id": "dalys_illness_averted_per_person",
+      "section": "effect",
+      "label": "Blood-pressure programmes: illness averted per participant, in DALYs (before adjustments)",
+      "format": "small",
+      "formula": "bp_dalys_unadj * bp_yld_share / bp_participants",
+      "unit": "DALYs",
+      "explainer": "Strokes and heart attacks that leave disability; the CPR branch averts deaths only."
+    },
+    {
+      "id": "bp_value_70plus",
+      "section": "effect",
+      "label": "Blood-pressure programmes: value of a cardiovascular death at 70 or older (US, units of value)",
+      "format": "number",
+      "formula": "(1 - @death_ages.cvd_share_80plus_of_70plus_usa) * 0.5 * (@moral_weights.givewell_age_70_74 + @moral_weights.givewell_age_75_79) + @death_ages.cvd_share_80plus_of_70plus_usa * @moral_weights.givewell_age_80_84",
+      "explainer": "GiveWell's five-year weights for 70-74 and 75-79 (their mean) and for 80 and over, mixed by the share of these deaths at 80 or older (facts: death_ages)."
+    },
+    {
+      "id": "bp_value_per_death",
+      "section": "effect",
+      "label": "Blood-pressure programmes: value of a cardiovascular death averted (units of value)",
+      "format": "number",
+      "formula": "(@death_ages.cvd_share_under5_usa * @moral_weights.uov_per_death_under5 + @death_ages.cvd_share_5_14_usa * @moral_weights.uov_per_death_age_5_14 + @death_ages.cvd_share_15_49_usa * @moral_weights.uov_per_death_age_15_49 + @death_ages.cvd_share_50_69_usa * @moral_weights.uov_per_death_age_50_74 + @death_ages.cvd_share_70plus_usa * bp_value_70plus) * $life_value_multiplier",
+      "explainer": "Every death the site counts is valued by the age it happens at (docs/normalization.md, decision 2026-10-31 #4): GiveWell's moral weights by age over the ages of US cardiovascular deaths (GBD 2023, facts: death_ages), times the value-of-a-life slider."
+    },
+    {
+      "id": "share_under5",
+      "section": "effect",
+      "label": "Share of CPR deaths averted under age 5",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "Children are under 2% of arrests and counted with 15-49."
+    },
+    {
+      "id": "share_5_14_of_over5",
+      "section": "effect",
+      "label": "Share of over-5 CPR deaths averted at ages 5 to 14",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "As above."
+    },
+    {
+      "id": "share_15_49_of_over15",
+      "section": "effect",
+      "label": "Share of CPR deaths averted at ages 15 to 49",
+      "format": "percent",
+      "formula": "@cardiac_arrest.ohca_survivor_share_15_49_usa",
+      "explainer": "Shared (facts: cardiac_arrest)."
+    },
+    {
+      "id": "cpr_value_50_plus",
+      "section": "effect",
+      "label": "CPR: value of a death averted at 50 or older (units of value)",
+      "format": "number",
+      "formula": "@cardiac_arrest.ohca_survivor_share_50_64_of_50plus_usa * avg(@moral_weights.givewell_age_50_54, @moral_weights.givewell_age_55_59, @moral_weights.givewell_age_60_64) + @cardiac_arrest.ohca_survivor_share_65_74_of_50plus_usa * avg(@moral_weights.givewell_age_65_69, @moral_weights.givewell_age_70_74) + (1 - @cardiac_arrest.ohca_survivor_share_50_64_of_50plus_usa - @cardiac_arrest.ohca_survivor_share_65_74_of_50plus_usa) * avg(@moral_weights.givewell_age_75_79, @moral_weights.givewell_age_80_84, @moral_weights.givewell_age_85_plus)",
+      "explainer": "GiveWell's five-year moral weights mixed by the survivors' ages (facts: cardiac_arrest), as rich-country care requires (families/high-income-care.md)."
+    },
+    {
+      "id": "ohca_survivor_life_share",
+      "section": "effect",
+      "label": "A cardiac-arrest survivor's remaining life as a share of an average person's of the same age",
+      "format": "percent",
+      "formula": "@survival.ohca_remaining_life_ratio",
+      "explainer": "Shared (normalization.md 2.14)."
+    },
+    {
+      "id": "morbidity_value_ratio",
+      "section": "effect",
+      "label": "Illness averted, as a share of the deaths' value",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "0: illness is counted once, in DALYs through the bridge (dalys_illness_averted_per_person)."
+    },
+    {
+      "id": "stillbirths_averted_per_person",
+      "section": "effect",
+      "label": "Stillbirths averted per person",
+      "format": "small",
+      "formula": "0",
+      "explainer": "None."
+    },
+    {
+      "id": "ln_income_gain_per_year",
+      "section": "effect",
+      "label": "Later-life income gain per person, ln(consumption) per year",
+      "format": "small",
+      "formula": "0",
+      "explainer": "None counted: the gains are health."
+    },
+    {
+      "id": "years_until_income_gain",
+      "section": "effect",
+      "label": "Years until the income gain starts",
+      "format": "number",
+      "formula": "@givewell_shared.years_until_income_benefits_malaria",
+      "explainer": "Unused (no income gain)."
+    },
+    {
+      "id": "years_income_gain_lasts",
+      "section": "effect",
+      "label": "Years the income gain lasts",
+      "format": "number",
+      "formula": "@givewell_shared.long_term_benefit_years",
+      "explainer": "Unused (no income gain)."
+    },
+    {
+      "id": "ln_income_gain_per_person",
+      "section": "effect",
+      "label": "Discounted ln(consumption) gain per person",
+      "format": "small",
+      "formula": "pv_annuity_due(ln_income_gain_per_year, $discount_rate, years_income_gain_lasts) / (1 + $discount_rate) ^ years_until_income_gain"
+    },
+    {
+      "id": "resource_sharing_multiplier",
+      "section": "effect",
+      "label": "Income shared with the household (GiveWell's multiplier)",
+      "format": "multiple",
+      "formula": "@givewell_shared.resource_sharing_multiplier"
+    },
+    {
+      "id": "internal_validity_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "CPR: internal validity of the registry studies",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "The survival effect of bystander CPR comes from registries (arrests that get bystander CPR are often found sooner), adjusted for known confounders; shaded to 0.7."
+    },
+    {
+      "id": "external_validity_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "CPR: external validity",
+      "format": "multiple",
+      "value": {
+        "low": 0.7,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Sweden's witnessed arrests against US arrests a trainee happens to be at: similar survival without CPR, US ambulances a little slower."
+    },
+    {
+      "id": "cpr_evidence_adj",
+      "section": "adjustments",
+      "label": "CPR: trust in the evidence",
+      "format": "multiple",
+      "formula": "internal_validity_adj * external_validity_adj"
+    },
+    {
+      "id": "bp_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Blood-pressure programmes: trust in the evidence",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.65,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "The pressure-to-events step is from large trials of drugs (strong); the fall in pressure is anchored on trials of self-monitoring with support and an uncontrolled evaluation of the charity's own programme. 0.65."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment (deaths-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(cpr_deaths_unadj * cpr_evidence_adj + bp_deaths_unadj * bp_evidence_adj) / (cpr_deaths_unadj + bp_deaths_unadj)"
+    },
+    {
+      "id": "cpr_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "CPR: share of trainees who wouldn't have learned CPR elsewhere in that time",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Community trainees are mostly people with no job requirement, at events, sports venues, schools and kiosks; some would learn from a school course, a workplace course or a video anyway. 70%, 50% to 90%."
+    },
+    {
+      "id": "bp_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Blood-pressure programmes: share of the fall in pressure beyond what participants' own care would bring",
+      "format": "percent",
+      "value": {
+        "low": 0.8,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "bp_sbp_fall is already against usual care (the trials' control arms), so 1, down to 0.8 where participants would have joined a similar programme by their health centre."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share of the outcome that wouldn't have happened anyway (deaths-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(cpr_deaths_unadj * cpr_counterfactual_adj + bp_deaths_unadj * bp_counterfactual_adj) / (cpr_deaths_unadj + bp_deaths_unadj)"
+    },
+    {
+      "id": "us_hour_value",
+      "section": "adjustments",
+      "label": "Value of an hour of unpaid time, US (US$)",
+      "format": "usd",
+      "formula": "@united_states.volunteer_hour_value_2024",
+      "explainer": "The site's US value of an hour of unpaid time (Independent Sector)."
+    },
+    {
+      "id": "cpr_hours",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "CPR: hours a trainee spends",
+      "format": "number",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Hands-Only CPR at an event or kiosk takes a few minutes to half an hour; community classes up to an hour or two. 15 minutes, 6 minutes to 45.",
+      "unit": "hours"
+    },
+    {
+      "id": "cpr_attribution_share_shared",
+      "section": "adjustments",
+      "label": "CPR: the charity's share of the resources behind the training",
+      "format": "percent",
+      "formula": "program_spend * cpr_share_of_spend * overhead_ratio / (program_spend * cpr_share_of_spend * overhead_ratio + people_reached * cpr_hours * us_hour_value)",
+      "explainer": "Its own cost against the trainees' own time (Convention 2); sponsors' money is in the charity's revenue already, venues' and volunteers' time is left out (so this errs high)."
+    },
+    {
+      "id": "cpr_attribution_share",
+      "section": "adjustments",
+      "label": "CPR: share of credit used",
+      "format": "percent",
+      "formula": "cpr_attribution_share_shared",
+      "credit": "delivery"
+    },
+    {
+      "id": "bp_partner_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Blood-pressure programmes: the charity's share of the resources behind them",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Health centres, clinics and community groups deliver the programmes with their own staff and clinicians; AmeriCorps pays part of HeartCorps members' stipends; the charity pays coordinators, cuffs, training and grants. About half, 30% to 70%."
+    },
+    {
+      "id": "bp_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Blood-pressure programmes: the charity's share of the resources",
+      "format": "percent",
+      "formula": "bp_partner_share"
+    },
+    {
+      "id": "bp_attribution_share",
+      "section": "adjustments",
+      "label": "Blood-pressure programmes: share of credit used",
+      "format": "percent",
+      "formula": "bp_attribution_share_shared",
+      "credit": "delivery"
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "This charity's share of the resources behind the outcome (deaths-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(cpr_deaths_unadj * cpr_attribution_share_shared + bp_deaths_unadj * bp_attribution_share_shared) / (cpr_deaths_unadj + bp_deaths_unadj)"
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (deaths-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(cpr_deaths_unadj * cpr_attribution_share + bp_deaths_unadj * bp_attribution_share) / (cpr_deaths_unadj + bp_deaths_unadj)"
+    },
+    {
+      "id": "cpr_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "CPR: share of counted trainees who are distinct people who practised compressions",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "The charity's counts include video viewers and repeat visitors to kiosks and events; only hands-on practice is the dose assumed. 80%, 60% to 100%."
+    },
+    {
+      "id": "bp_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Blood-pressure programmes: share of participants who keep monitoring",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Fewer than half of Check. Change. Control. participants logged the eight readings asked for over four months; the effect assumed is already an average over everyone enrolled in the trials, so the shortfall here is enrolment counted without starting. 70%, 50% to 90%."
+    },
+    {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Implementation (deaths-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(cpr_deaths_unadj * cpr_implementation_adj + bp_deaths_unadj * bp_implementation_adj) / (cpr_deaths_unadj + bp_deaths_unadj)"
+    },
+    {
+      "id": "leverage_funging_adj",
+      "section": "adjustments",
+      "label": "Others would have paid anyway (<1) or the money pulls others in (>1)",
+      "format": "multiple",
+      "formula": "1",
+      "explainer": "1: partners' resources are in the attribution step; no sign that donations here displace public money."
+    },
+    {
+      "id": "gift_to_grant_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Years from a gift to its spending",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Unrestricted gifts pay for the same year's community programmes: 0; the high end, half a year, allows for restricted gifts and grants (the CDC agreement, the Helmsley-funded work) spent over later months.",
+      "unit": "years"
+    },
+    {
+      "id": "delay_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Years from spending to delivery",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Trainings and programme visits happen as the money is spent: 0; the high end, a quarter of a year, allows for staff hired and cuffs bought before a programme starts.",
+      "unit": "years"
+    },
+    {
+      "id": "benefit_midpoint_years",
+      "section": "adjustments",
+      "label": "CPR: years to the middle of a trainee's readiness",
+      "format": "number",
+      "formula": "years_of_coverage * 0.5",
+      "unit": "years"
+    },
+    {
+      "id": "cpr_wait_discount",
+      "section": "adjustments",
+      "label": "CPR: discount for the wait until the benefits come",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years + benefit_midpoint_years)"
+    },
+    {
+      "id": "bp_wait_discount",
+      "section": "adjustments",
+      "label": "Blood-pressure programmes: discount for the wait before the first year's benefit",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years)",
+      "explainer": "The yearly benefits themselves are discounted in bp_dalys_unadj (pv_annuity_due)."
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Wait until the benefits, discounted (deaths-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(cpr_deaths_unadj * cpr_wait_discount + bp_deaths_unadj * bp_wait_discount) / (cpr_deaths_unadj + bp_deaths_unadj)"
+    },
+    {
+      "id": "cpr_missing_data_adj",
+      "section": "adjustments",
+      "label": "CPR: missing-data step",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: trainees are the charity's own count, but whether they are at an arrest and act because of the training are judgments, and the survival effect is from registries of bystander CPR in general."
+    },
+    {
+      "id": "bp_missing_data_adj",
+      "section": "adjustments",
+      "label": "Blood-pressure programmes: missing-data step",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: participants are judged from spending (no count is published) and the charity's own evaluation has no control group."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step (deaths-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(cpr_deaths_unadj * cpr_missing_data_adj + bp_deaths_unadj * bp_missing_data_adj) / (cpr_deaths_unadj + bp_deaths_unadj)"
+    },
+    {
+      "id": "cpr_total_adj",
+      "section": "adjustments",
+      "label": "CPR: all adjustments combined",
+      "format": "multiple",
+      "formula": "cpr_evidence_adj * cpr_counterfactual_adj * cpr_attribution_share * cpr_implementation_adj * leverage_funging_adj * cpr_wait_discount * cpr_missing_data_adj"
+    },
+    {
+      "id": "bp_total_adj",
+      "section": "adjustments",
+      "label": "Blood-pressure programmes: all adjustments combined",
+      "format": "multiple",
+      "formula": "bp_evidence_adj * bp_counterfactual_adj * bp_attribution_share * bp_implementation_adj * leverage_funging_adj * bp_wait_discount * bp_missing_data_adj"
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (deaths-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(cpr_deaths_unadj * cpr_total_adj + bp_deaths_unadj * bp_total_adj) / (cpr_deaths_unadj + bp_deaths_unadj)"
+    },
+    {
+      "id": "treatment_costs_share",
+      "section": "adjustments",
+      "label": "Treatment costs averted, as a share of value",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "Not counted: US treatment costs fall on insurers and households, not on the health of the poor as in GiveWell's settings."
+    },
+    {
+      "id": "rebound_share",
+      "section": "adjustments",
+      "label": "Rebound effects, as a share of value",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "None."
+    },
+    {
+      "id": "investment_of_income_share",
+      "section": "adjustments",
+      "label": "Investment of income gains, as a share of value",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "No income gain counted."
+    },
+    {
+      "id": "other_value_vs_modelled",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Other community activities: good done per dollar against the two modelled branches'",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "The Social Impact Funds' grants (food access, housing, jobs: more than $36 million to more than 170 organisations since they began, by the charity's count), nutrition-security work and the educational share of joint events have no outcome chain of their own here. Valued at half the modelled branches' good per dollar: grants to community groups are mostly not aimed at heart disease, and joint events are mainly fundraising. 50%, 20% to 100%."
+    },
+    {
+      "id": "other_activities_share",
+      "section": "adjustments",
+      "label": "Other community activities' value, as a share of the modelled value",
+      "format": "percent",
+      "formula": "other_share_of_spend / (1 - other_share_of_spend) * other_value_vs_modelled",
+      "explainer": "Their spending against the modelled branches' spending, times their value per dollar against the branches'."
+    },
+    {
+      "id": "other_unmodelled_share",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Other benefits and harms not modelled, as a share of value",
+      "format": "percent",
+      "value": {
+        "low": -0.05,
+        "best": 0.05,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "explainer": "Benefits not counted: the diabetes and smoking help HeartCorps gives besides blood pressure, bystanders trained who later teach family members, and defibrillator awareness. Harms: false reassurance after a single normal reading. 5%, -5% to 20%."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled, as a share of modelled value",
+      "format": "percent",
+      "formula": "treatment_costs_share + rebound_share + investment_of_income_share + other_activities_share + other_unmodelled_share",
+      "side_effect": "added"
+    },
+    {
+      "id": "deaths_averted",
+      "section": "outcome",
+      "label": "Deaths averted",
+      "format": "number",
+      "formula": "cpr_deaths_unadj * cpr_total_adj + bp_deaths_unadj * bp_total_adj"
+    },
+    {
+      "id": "value_per_death",
+      "section": "outcome",
+      "label": "Value of a cardiac-arrest death averted, by the survivors' ages (units of value)",
+      "format": "number",
+      "formula": "(share_under5 * @moral_weights.uov_per_death_under5 + (1 - share_under5) * (share_5_14_of_over5 * @moral_weights.uov_per_death_age_5_14 + (1 - share_5_14_of_over5) * (share_15_49_of_over15 * @moral_weights.uov_per_death_age_15_49 + (1 - share_15_49_of_over15) * cpr_value_50_plus))) * $life_value_multiplier",
+      "explainer": "GiveWell's moral weights by age, the site's one value of a death, times the value-of-a-life slider; the blood-pressure branch's deaths use bp_value_per_death."
+    },
+    {
+      "id": "uov_deaths",
+      "section": "outcome",
+      "label": "Value of deaths averted (units of value)",
+      "format": "number",
+      "formula": "cpr_deaths_unadj * cpr_total_adj * value_per_death * ohca_survivor_life_share + bp_deaths_unadj * bp_total_adj * bp_value_per_death",
+      "unit": "UoV"
+    },
+    {
+      "id": "uov_stillbirths",
+      "section": "outcome",
+      "label": "Value of stillbirths averted",
+      "format": "number",
+      "formula": "people_reached * stillbirths_averted_per_person * total_adj * @givewell_shared.uov_per_stillbirth * $life_value_multiplier",
+      "unit": "UoV"
+    },
+    {
+      "id": "uov_income",
+      "section": "outcome",
+      "label": "Value of income gains",
+      "format": "number",
+      "formula": "people_reached * ln_income_gain_per_person * resource_sharing_multiplier * total_adj * $uov_per_ln_consumption",
+      "unit": "UoV"
+    },
+    {
+      "id": "uov_morbidity",
+      "section": "outcome",
+      "label": "Value of illness averted (counted in DALYs instead)",
+      "format": "number",
+      "formula": "(uov_deaths + uov_income) * morbidity_value_ratio",
+      "unit": "UoV"
+    },
+    {
+      "id": "dalys_bridged",
+      "section": "bridges",
+      "label": "Illness averted, in DALYs (before the bridge)",
+      "format": "number",
+      "formula": "bp_participants * dalys_illness_averted_per_person * bp_total_adj",
+      "unit": "DALYs"
+    },
+    {
+      "id": "uov_from_daly",
+      "section": "bridges",
+      "label": "Illness averted, in units of value",
+      "format": "number",
+      "formula": "dalys_bridged * ($uov_per_daly)",
+      "unit": "UoV"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Units of value",
+      "format": "number",
+      "formula": "(uov_deaths + uov_stillbirths + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_morbidity",
+      "unit": "UoV"
+    },
+    {
+      "id": "uov_per_dollar",
+      "section": "outcome",
+      "label": "Units of value per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total",
+      "unit": "UoV / $"
+    },
+    {
+      "id": "staff_community",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Salaries, taxes and benefits in community services, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 39841000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 6, statement of functional expenses, 2026, Salaries row",
+        "quote": "Salaries, taxes, and benefits 14,221$ 195,882$ 131,868$ 39,841$ 381,812$ 91,183$ 78,812$ 169,995$ 551,807$",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "staff_support",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Salaries, taxes and benefits in management and fundraising, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 169995000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 6, statement of functional expenses, 2026, Salaries row, supporting services subtotal",
+        "quote": "Salaries, taxes, and benefits 14,221$ 195,882$ 131,868$ 39,841$ 381,812$ 91,183$ 78,812$ 169,995$ 551,807$",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "support_total",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Management and fundraising expenses, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 244492000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 4, statement of activities, 2026",
+        "quote": "Total supporting services 244,492 - 244,492",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "The charity's own staff pay as a share of the full cost",
+      "format": "percent",
+      "formula": "(staff_community + (cost_total - program_spend) * staff_support / support_total) / cost_total",
+      "explainer": "From the functional expenses (Convention 1): community services' salaries, taxes and benefits plus the staff share of the overhead spread on it."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_health_field",
+      "explainer": "The site's figure for health workers and field staff at nonprofits."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "uov_per_donor_dollar",
+      "section": "donor",
+      "label": "Units of value per dollar you give",
+      "format": "small",
+      "formula": "uov_per_dollar * donor_cost_share",
+      "unit": "UoV / $"
+    }
+  ],
+  "output": {
+    "row": "uov_per_donor_dollar",
+    "unit": "uov",
+    "label": "Units of value per dollar you give"
+  }
+}

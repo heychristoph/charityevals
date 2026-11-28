@@ -17,7 +17,7 @@ Mechanical: scripts/check.ts valid (warnings on range and judgment share only); 
 | 3 | low | generated/usage.json | Tracked index still lists the removed fact. | Regenerate it. |
 
 Verdict: pass
-Model-sha: 8a41dea775ae3042f43aee4066d7ce30962ed1f14e9be6263839a045ae71df37
+Model-sha: c34af33095f7bea312c4d0eeb7da6ef3f31783461c899378a1a73bd750610530
 Rules: 0.3.13
 
 Re-stamped (17 Nov 2026): the round's low findings fixed in wording (and, for the rainforest model, rows no longer read removed and the branch weights kept free of the mobiliser's share); no value changed at a 100% mobiliser share.
@@ -27,3 +27,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (27 Nov 2026): Rows that typed the cardiovascular research field's yearly result, the bystander-CPR survival gain, US cardiac arrests and survivors' ages now read the shared facts added with the American Heart Association build (facts: cardiovascular_research, cardiac_arrest); best values unchanged (the Red Cross's survival-gain range widens to the 3.3-5.3 points its own interval implies). Mechanical: headline unchanged, against 1be90087.
