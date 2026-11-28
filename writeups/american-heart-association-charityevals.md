@@ -80,10 +80,12 @@ Research gives about two fifths of the result, public education somewhat under a
 First build (2026-11-27): mechanical checks (lint, the normalization invariants, the simulation, the reference class) and new shared facts: the US and world cardiovascular burdens, the cardiovascular research field's yearly result and funding, the US adult share, US cardiac arrests, the bystander-CPR survival gain and survivors' ages, and the charity's next-dollar figure.
 
 Independent audit round 1 (pass on highs; 2 medium, 10 low). What changed:
-- **Volunteers' time:** public education's credit now counts volunteers' hours (about 2 million a year, at the US hour value) beside the donated media, as the credit rule asks. Its share fell from 86% to about 70%.
+- **Volunteers' time:** public education's credit now counts volunteers' hours (about 2 million a year, at the US hour value) beside the donated media, as the credit rule asks. Its share fell from 86% to {{row:edu_attribution_share_shared}}.
 - **The field's funding:** the shared figure's range now matches its own explainer ($17bn to $40bn, industry at 4% to 12% of its R&D), and every heart-research model reads it.
 - **Smaller fixes:** the world burden is a shared figure; the US burden stays at GBD 2019's 16.1 million, and its deaths per DALY is a point; figures in the text are live; the advocacy and unmodelled explainers say what they cover. The result moved from 0.0024 to 0.0023.
 - **Declined:** committing the regenerated simulation files, which the build's batch rules leave to the merge.
+
+Independent audit round 2: pass, no high or medium, 1 low (wording, fixed).
 
 ### Sources
 

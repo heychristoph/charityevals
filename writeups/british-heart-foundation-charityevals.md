@@ -61,7 +61,7 @@ The result divides spending by what past work of the kind achieved, so it is a p
 - **The share of the burden a year of research averts:** moves the result about 14 times across its range.
 - **The missing-data discount and the next dollar against the past average** (your value judgments).
 - **Years brought forward:** 2 to 15 years.
-- **BHF's share of the field:** its research spending over the field's, which runs from $17bn to $40bn a year.
+- **BHF's share of the field:** its research spending over the field's size, a shared figure with a wide range.
 - **The discount rate:** a 17-year wait makes the result sensitive to it.
 
 Research gives most of the result, then policy; the pilots give little. The policy gains come 40 years out and BHF is one of many groups behind the law. The pilots are a small budget, and few pilots spread.
@@ -115,6 +115,8 @@ Rebuild, independent audit round 2: no high findings, 1 medium, 10 low. The audi
 Change of method (2026-11-13): industry's part of the field is now global pharmaceutical R&D times cardiovascular's share of it (about 7%, a judgment), instead of the share industry pays of all US medical research. BHF's share of the field fell from 1% to 0.5%, and the result by about half.
 
 Shared tobacco figures (2026-11-14), verified in audits/british-heart-foundation-charityevals/audit-r1.md: the policy branch reads the site's shared tobacco figures, with credit as BHF's share of the campaigning groups' share, and second-hand smoke and vaping as side-effect rows in place of part of the unmodelled share. The result moved by under 1%.
+
+Shared field figures (2026-11-28): the share of the field now reads the shared field-funding figure (about {{row:research_attribution_share_shared}}; the field's size $17bn to $40bn a year, industry at 4% to 12% of its R&D), the share of the burden a year of research averts and the world burden read the shared GBD and research figures (facts: cardiovascular_research, death_ages). The result moved by about 2%. Independent audit round 4: pass, 2 low (wording), fixed.
 
 ### Sources
 

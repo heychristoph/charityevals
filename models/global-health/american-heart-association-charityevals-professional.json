@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "american-heart-association",
   "owner": "charityevals",
-  "summary": "The American Heart Association's professional education and training, year to June 30, 2026 ({{row:prof_spend}}): CPR and emergency cardiovascular care courses (over 20 million people a year worldwide by its count), Get With The Guidelines and other hospital quality programmes, clinical guidelines, meetings and journals. Course and programme fees ({{row:customer_revenue}} of revenue from customers) pay for about all of it, overhead included, so it has weight 0 in what a donation to the charity does; this model shows what the work itself achieves per dollar spent on it. Lay CPR courses are modelled from registry studies of bystander CPR, crediting the charity with its share of the resources (trainees' time is most of them) and only the fifth of trainees who wouldn't take another provider's course; hospital quality programmes from a Medicare study of hospitals joining Get With The Guidelines-Stroke. The result is about {{result}} years of healthy life per $1,000. Both branches take the missing-data discount. Health care providers' training, the guidelines and trainees outside the US are counted as a judged share of the modelled value, and the result is mostly uncertainty.",
+  "summary": "The American Heart Association's professional education and training, year to June 30, 2026 ({{row:prof_spend}}): CPR and emergency cardiovascular care courses ({{row:trained_world}} people a year worldwide by its count), Get With The Guidelines and other hospital quality programmes, clinical guidelines, meetings and journals. Course and programme fees ({{row:customer_revenue}} of revenue from customers) pay for about all of it, overhead included, so it has weight 0 in what a donation to the charity does; this model shows what the work itself achieves per dollar spent on it. Lay CPR courses are modelled from registry studies of bystander CPR, crediting the charity with its share of the resources (trainees' time is most of them) and only the {{row:cpr_counterfactual_adj}} of trainees who wouldn't take another provider's course; hospital quality programmes from a Medicare study of hospitals joining Get With The Guidelines-Stroke. The result is about {{result}} years of healthy life per $1,000. Both branches take the missing-data discount. Health care providers' training, the guidelines and trainees outside the US are counted as a judged share of the modelled value, and the result is mostly uncertainty.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: American Heart Association professional education and training",
@@ -995,17 +995,17 @@
     },
     {
       "id": "other_programme_share",
-      "domain": "share",
+      "domain": "positive",
       "section": "adjustments",
       "label": "Other professional-education work: value, as a share of the modelled branches' value",
       "format": "percent",
       "value": {
-        "low": 0.05,
-        "best": 0.2,
-        "high": 0.6
+        "low": 0.01,
+        "best": 0.05,
+        "high": 0.2
       },
       "kind": "judgment",
-      "explainer": "The programme's other main work, valued on its own (not a side effect): health care providers' courses (60% of US trainees), trainees outside the US (about a third) and the clinical guidelines written with the American College of Cardiology. Anchor: providers must be certified and would take another provider's course taught to the same guidelines, so per trainee a small share of a lay trainee's value; trainees abroad follow the lay chain at their countries' arrest rates, about half the lay branch again; the guidelines shape care in every hospital, but the hospital branch already counts the main route by which they change US care. Together about a fifth of the modelled value, 5% to 60%."
+      "explainer": "The programme's other main work, valued on its own (not a side effect). Health care providers' courses (60% of US trainees): certification is required and another provider's course would be taught to the same guidelines, so per trainee a small share of a lay trainee's value, about 0.1-0.3% of the modelled value; trainees outside the US (about a third) on the lay chain at their countries' arrest rates, about half the lay branch again, 0.4%. Together about 1% (the lay branch is about 1% of the modelled value). The clinical guidelines, written with the American College of Cardiology: the hospital branch already counts their main US route (inpatient care), so only their other routes count here, outpatient prescribing and hospitals abroad. No study values one guideline-writer's part of these, and the trials the guidelines summarise and the co-authoring college share the credit: a few percent. 5%, 1% (the named anchors alone) to 20% (guidelines' outpatient and international reach worth a fifth of the hospital programmes)."
     },
     {
       "id": "other_unmodelled_share",
