@@ -1,0 +1,1448 @@
+{
+  "id": "peta-charityevals",
+  "name": "PETA",
+  "kind": "charity",
+  "cause": "animal-welfare",
+  "beneficiaries": {"USA":0.8,"CAN":0.1,"ITA":0.05,"CHN":0.05},
+  "beneficiaries_note": "Our build: by share of the result at the defaults (a judgment): US laboratory animals, roadside-zoo animals and trapped mice and the US share of fashion; Canada for Dollarama's stores; Italy (Max Mara) and China (where most fur is farmed) for fur.",
+  "template": "policy-research-meta",
+  "estimate_basis": "past_average",
+  "charity": "peta",
+  "owner": "charityevals",
+  "summary": "PETA (People for the Ethical Treatment of Animals, Inc., Norfolk, Virginia) campaigns against the use of animals in experiments, clothing and entertainment and against cruel products such as glue traps; this model covers that campaign work in the year to 31 July 2025, about two fifths of its programme spending: the NIH and FDA moves away from animal tests, labs and companies dropping animal tests, fur-free and exotic-skin-free retailers, Dollarama's glue-trap ban and animals freed from roadside zoos. At the site's defaults it comes to about {{result}} years of healthy life per $1,000: the wins are real but the animals they spare are not counted by anyone, PETA is one of many groups behind the federal changes, and every branch is our judgment, discounted for missing outcome data. The biggest uncertainties are how much animal use the federal changes end and how much fur and how many glue traps the retailers' bans take off the market. Its vegan outreach and its companion-animal services have their own models.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: PETA campaigns on animal testing, clothing, entertainment and glue traps (year to 31 July 2025)",
+    "url": "https://charityevals.org/peta",
+    "published": "2026-11-28",
+    "retrieved": "2026-11-28"
+  },
+  "resources": [
+    {
+      "title": "PETA audited financial statements, year to 31 July 2025",
+      "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "PETA Form 990 for the year to 31 July 2025 (ProPublica)",
+      "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
+      "type": "charity"
+    },
+    {
+      "title": "PETA Annual Review 2025",
+      "url": "https://annual-review.peta.org/wp-content/uploads/2026/01/Annual-Review-2025.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Carbone 2021, Estimating mouse and rat use in American laboratories",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7803966/",
+      "type": "study"
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 of PETA's campaigns against animal tests, fur and glue traps spares laboratory, fur-farmed and trapped animals **{1000 * sads_per_donor_dollar} days of pain**.",
+    "questions": {
+      "fur_animals_per_year": "How many fur-farmed animals a year did the fur-free retailers stop selling?",
+      "gov_pain_days_per_rodent": "How many days of pain does a laboratory mouse or rat go through?",
+      "fur_pain_days_per_animal": "How many days of pain is a fur-farmed animal's life?",
+      "gov_use_cut": "How much animal use do the new NIH and FDA policies end?",
+      "gov_attribution_share_shared": "How much of the push for those policies was PETA's?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to PETA's campaigns"
+      },
+      {
+        "op": "× {sads_per_donor_dollar}",
+        "text": "days of an animal's pain spared per dollar"
+      },
+      {
+        "total": "1000 * sads_per_donor_dollar",
+        "text": "days of pain spared to laboratory, fur-farmed, trapped and captive animals"
+      },
+      {
+        "op": "× {ced_per_donor_dollar / sads_per_donor_dollar}",
+        "text": "counted in days of a hen's suffering"
+      },
+      {
+        "total": "1000 * ced_per_donor_dollar",
+        "text": "days of suffering spared, counted in hens' days"
+      },
+      {
+        "op": "÷ {1000 * ced_per_donor_dollar / result}",
+        "text": "days of a hen's suffering equal a year of healthy life"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    },
+    {
+      "id": "species",
+      "title": "In chicken pain days",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for every animal model. The shared SAD figures are Ambitious Impact's, which count each species' pain as a share of a person's with its own species weights. Here those weights come out and Rethink Priorities' go in, so every species is counted in days of a chicken's disabling pain. How a chicken compares with a person is the one animal slider."
+    }
+  ],
+  "rows": [
+    {
+      "id": "poe_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Public outreach and education, year to 31 July 2025",
+      "format": "usd",
+      "value": 25099742,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "Public outreach and education 25,099,742",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Media, advertising (including $4.5m of donated advertising space, counted at its value), publications, celebrity campaigns, social media and websites."
+    },
+    {
+      "id": "igc_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "International grassroots campaigns, year to 31 July 2025",
+      "format": "usd",
+      "value": 16476543,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "International grassroots campaigns 16,476,543",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Campaigns to companies and governments, demonstrations, online action alerts, and $4.2m of grants (about $2.4m to PETA's affiliates abroad)."
+    },
+    {
+      "id": "rir_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Research, investigations, and rescue, year to 31 July 2025",
+      "format": "usd",
+      "value": 28802519,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "Research, investigations, and rescue 28,802,519",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Undercover investigations, cruelty casework, the Community Animal Project, the shelter and mobile spay/neuter clinics, and the Global Compassion Fund's grants ($2.7m)."
+    },
+    {
+      "id": "merch_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Cruelty-free merchandise programme, year to 31 July 2025",
+      "format": "usd",
+      "value": 545792,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "Cruelty-free merchandise 545,792",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Campaign merchandise and the cruelty-free shopping guides; spread over the issues like outreach."
+    },
+    {
+      "id": "outreach_spend",
+      "section": "cost",
+      "label": "Outreach, campaigns and merchandise together",
+      "format": "usd",
+      "formula": "poe_spend + igc_spend + merch_spend",
+      "explainer": "The three lines whose spending is spread over the issues by PETA's own description of its campaigns (facts/peta.json)."
+    },
+    {
+      "id": "share_food",
+      "section": "cost",
+      "label": "Share of outreach and campaign spending on food and vegan eating",
+      "format": "percent",
+      "formula": "@peta.outreach_share_food",
+      "explainer": "The shared split (facts/peta.json), read by all three of charityevals' PETA models so the shares add up: our judgment, anchored on how much of its own Form 990 narrative PETA gives each issue."
+    },
+    {
+      "id": "share_testing",
+      "section": "cost",
+      "label": "Share of outreach and campaign spending on animals used in experiments",
+      "format": "percent",
+      "formula": "@peta.outreach_share_testing",
+      "explainer": "The shared split (facts/peta.json), read by all three of charityevals' PETA models so the shares add up: our judgment, anchored on how much of its own Form 990 narrative PETA gives each issue."
+    },
+    {
+      "id": "share_other",
+      "section": "cost",
+      "label": "Share of outreach and campaign spending on clothing, entertainment, glue traps and other campaigns",
+      "format": "percent",
+      "formula": "@peta.outreach_share_other",
+      "explainer": "The shared split (facts/peta.json), read by all three of charityevals' PETA models so the shares add up: our judgment, anchored on how much of its own Form 990 narrative PETA gives each issue."
+    },
+    {
+      "id": "share_companion",
+      "section": "cost",
+      "label": "Share of outreach and campaign spending on companion animals",
+      "format": "percent",
+      "formula": "@peta.outreach_share_companion",
+      "explainer": "The shared split (facts/peta.json), read by all three of charityevals' PETA models so the shares add up: our judgment, anchored on how much of its own Form 990 narrative PETA gives each issue."
+    },
+    {
+      "id": "rir_share_companion",
+      "section": "cost",
+      "label": "Share of research, investigations and rescue on companion animals, casework and the Global Compassion Fund",
+      "format": "percent",
+      "formula": "@peta.rir_share_companion",
+      "explainer": "The shared split (facts/peta.json): the rest of the line goes to the other issues in the proportions of the outreach shares."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on campaigns about animals used in experiments, clothing, entertainment, glue traps and other campaigns, year to 31 July 2025",
+      "format": "usd",
+      "formula": "outreach_spend * (share_testing + share_other) + rir_spend * (1 - rir_share_companion) * (share_testing + share_other) / (1 - share_companion)",
+      "explainer": "The testing and other-campaign shares of outreach, grassroots campaigns and merchandise, plus their part of research, investigations and rescue (the non-companion part of that line, split in the same proportions as outreach). Food and vegan eating, and companion animals, are PETA's other two programmes, each with its own model."
+    },
+    {
+      "id": "total_expenses",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, year to 31 July 2025",
+      "format": "usd",
+      "value": 84680060,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 5, statement of activities (continued)",
+        "quote": "Total expenses 84,680,060",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Programmes plus membership development ($11.8m) and management ($2.0m), including $4.8m of donated services and goods."
+    },
+    {
+      "id": "program_expenses",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Programme expenses, year to 31 July 2025",
+      "format": "usd",
+      "value": 70924596,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "Total program services 70,924,596",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ program expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads membership development and management over programs in proportion to their cost, as GiveWell and ACE do."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled programme, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "years_of_impact",
+      "section": "effect",
+      "label": "Years a won policy or company commitment counts",
+      "format": "number",
+      "formula": "$win_years_counted",
+      "unit": "years",
+      "explainer": "The site's one answer to how many years a won pledge, law or rule counts before it would have come anyway (Your values → How impact is counted; docs/normalization.md 2.9). Never the charity's own figure."
+    },
+    {
+      "id": "discounted_years",
+      "section": "effect",
+      "label": "Discounted years a win counts, from when it takes effect",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "unit": "years",
+      "explainer": "Years counted, discounted at the shared rate from when the change takes effect; each branch discounts its own wait before that (its wait_discount)."
+    },
+    {
+      "id": "gov_rodents_us",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Federal policy: mice and rats used in US laboratories a year",
+      "format": "integer",
+      "value": 111500000,
+      "kind": "estimate",
+      "source": {
+        "title": "Carbone 2021, Estimating mouse and rat use in American laboratories by extrapolation from Animal Welfare Act-regulated species, Scientific Reports 11:493",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7803966/",
+        "page": "abstract",
+        "quote": "Extrapolating from 780,070 AWA-covered mammals in 2017–18, I estimate that 111.5 million rats and mice were used per year in this period.",
+        "retrieved": "2026-11-28"
+      },
+      "unit": "animals / year",
+      "explainer": "The only published estimate of US mouse and rat use, which US law doesn't require labs to report (contested as too high by Speaking of Research). The policy branch's uncertainty is carried by the share of use the policy ends, below."
+    },
+    {
+      "id": "gov_large_animals_us",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Federal policy: other mammals used in US laboratories a year (Animal Welfare Act species: primates, dogs, rabbits, pigs and others)",
+      "format": "integer",
+      "value": 780070,
+      "kind": "estimate",
+      "source": {
+        "title": "Carbone 2021, Scientific Reports 11:493",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7803966/",
+        "page": "abstract",
+        "quote": "Extrapolating from 780,070 AWA-covered mammals in 2017–18",
+        "retrieved": "2026-11-28"
+      },
+      "unit": "animals / year",
+      "explainer": "USDA's count of the animals the Animal Welfare Act covers, 2017-18, as the same paper cites it."
+    },
+    {
+      "id": "gov_funded_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Federal policy: share of US laboratory animal use the 2025 NIH and FDA changes bear on",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: NIH pays for most academic biomedical research (the large publicly funded institutions Carbone's estimate rests on), and FDA's April 2025 roadmap covers the toxicity tests drug companies run for it, starting with monoclonal antibodies; much industry and contract-lab use falls outside both. Half, from 30% to 70%."
+    },
+    {
+      "id": "gov_use_cut",
+      "domain": "share",
+      "section": "reach",
+      "label": "Federal policy: share of that use the changes end once in effect, beyond the existing trend",
+      "format": "percent",
+      "value": {
+        "low": 0.005,
+        "best": 0.03,
+        "high": 0.1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, with no measured reference class. In FY2025 NIH said it would no longer seek proposals for animal-only research and would prioritise human-based methods, cancelled some animal studies (sepsis in dogs, HIV in monkeys) and grants (Margaret Livingstone's), and FDA invited companies to replace animal tests for monoclonal antibodies (Form 990 Part III line 4b; annual review p. 6). Funding announcements change practice slowly and partly: most grants still use animals, and journals and regulators still expect animal data. 3%, from 0.5% to 10%."
+    },
+    {
+      "id": "gov_large_share_affected",
+      "domain": "share",
+      "section": "reach",
+      "label": "Federal policy: share of the other mammals' use the changes end once in effect",
+      "format": "percent",
+      "value": {
+        "low": 0.01,
+        "best": 0.05,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: FDA's roadmap is aimed at monoclonal antibody safety tests, which use many of the primates and dogs in toxicology, so the change bears more on them than on rodents. 5%, from 1% to 15%."
+    },
+    {
+      "id": "gov_pain_days_per_rodent",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Federal policy: days of disabling pain a mouse or rat used in research goes through",
+      "format": "number",
+      "value": {
+        "low": 0.3,
+        "best": 2,
+        "high": 10
+      },
+      "kind": "judgment",
+      "unit": "days",
+      "explainer": "Our judgment on Ambitious Impact's pain scale (disabling 1, hurtful about 0.1). Carbone puts about 40% of rodents in potentially painful procedures (44.5 million of 111.5 million, the share USDA reports for covered species), most with pain relief; add the stress of barren housing and the killing. A month of hurtful pain for the 40% and less for the rest is about 2 days of disabling pain, from 0.3 to 10."
+    },
+    {
+      "id": "gov_pain_days_per_large_animal",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Federal policy: days of disabling pain a primate, dog or other covered mammal goes through in a year of use",
+      "format": "number",
+      "value": {
+        "low": 2,
+        "best": 10,
+        "high": 40
+      },
+      "kind": "judgment",
+      "unit": "days",
+      "explainer": "Our judgment: USDA's annual reports put most covered animals in procedures with no or relieved pain, a few percent in unrelieved pain; primates and dogs in toxicology live months to years in labs, isolated, restrained and dosed. 10 days, from 2 to 40."
+    },
+    {
+      "id": "gov_p_success",
+      "domain": "share",
+      "section": "effect",
+      "label": "Federal policy: chance the 2025 changes are carried through rather than reversed or left on paper",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the changes are agency policy under one administration, not law (the FDA Modernization Act 2.0 of 2022 only allowed alternatives); a later administration or the research lobby could undo them. One event, drawn as happens or doesn't. Even odds, from 20% to 80%.",
+      "single_event": true
+    },
+    {
+      "id": "gov_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Federal policy: wait until the changes cut animal use",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: new grants run on yearly funding cycles and toxicology programmes take a year or more to switch. 1 year, from half a year to 3."
+    },
+    {
+      "id": "gov_wait_discount",
+      "section": "effect",
+      "label": "Federal policy: the wait discounted",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -gov_years_until_effect"
+    },
+    {
+      "id": "gov_raw",
+      "section": "effect",
+      "label": "Federal policy: days of disabling pain spared over the years counted, before adjustments",
+      "format": "number",
+      "formula": "(gov_rodents_us * gov_funded_share * gov_use_cut * gov_pain_days_per_rodent + gov_large_animals_us * gov_large_share_affected * gov_pain_days_per_large_animal) * gov_p_success * discounted_years * gov_wait_discount",
+      "unit": "days"
+    },
+    {
+      "id": "gov_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Federal policy: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: no count of animals spared exists; announcements of this kind have changed less than stated (the UK's and EU's replacement policies cut procedures by a few percent a year at most). 0.6, from 0.3 to 0.9."
+    },
+    {
+      "id": "gov_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Federal policy: share that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: whether the change would have come anyway is answered once, by the years a win counts (Convention 5)."
+    },
+    {
+      "id": "gov_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Federal policy: PETA's share among those who pressed for the change",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.06,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, by share of resources: many groups and scientists pressed NIH and FDA for years (the Physicians Committee for Responsible Medicine, the Humane Society's legislative fund, White Coat Waste, the anti-vivisection societies, the companies and researchers developing non-animal methods), and new agency leaders made it their own agenda. PETA spent heavily (its Research Modernization Now roadmap, scientists' meetings, 700,000 supporter messages on the Livingstone grants) and is one of perhaps a dozen to twenty serious contributors. 6%, from 2% to 15%."
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "adjustments",
+      "label": "This charity's share of the good done with money, work or budgets it brings in",
+      "format": "percent",
+      "formula": "$mobiliser_share",
+      "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): governments' budgets and enforcement, companies' compliance, the use others make of research. The charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work. Fixed."
+    },
+    {
+      "id": "gov_attribution_share",
+      "section": "adjustments",
+      "label": "Federal policy: share of credit used",
+      "format": "percent",
+      "formula": "gov_attribution_share_shared * mobiliser_share",
+      "credit": "win"
+    },
+    {
+      "id": "gov_missing_data_adj",
+      "section": "adjustments",
+      "label": "Federal policy: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): nobody counts the animals the policy spares; reach and effect are our judgments."
+    },
+    {
+      "id": "gov_total_adj",
+      "section": "adjustments",
+      "label": "Federal policy: all adjustments",
+      "format": "multiple",
+      "formula": "gov_evidence_adj * gov_counterfactual_adj * gov_attribution_share * gov_missing_data_adj"
+    },
+    {
+      "id": "gov_outcome",
+      "section": "outcome",
+      "label": "Federal policy: days of disabling pain spared",
+      "format": "number",
+      "formula": "gov_raw * gov_total_adj",
+      "unit": "days",
+      "explainer": "No compliance cost counted: the change moves research money between methods rather than adding cost, and non-animal methods are usually cheaper and faster (FDA's roadmap says so)."
+    },
+    {
+      "id": "lab_primates_per_year",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Labs and companies: primates a year no longer used after the year's institutional wins",
+      "format": "integer",
+      "value": {
+        "low": 50,
+        "best": 150,
+        "high": 600
+      },
+      "kind": "judgment",
+      "unit": "animals / year",
+      "explainer": "Our judgment from the year's wins (Form 990 Part III line 4b; annual review p. 6): UMass Amherst closed its marmoset lab (at least 70 marmosets over a decade), the University of Washington halted a radiation experiment on monkeys, Maleth Aero stopped flying monkeys to labs, and Bainbridge, Georgia, blocked a facility planned for 30,000 monkeys. Counted as monkeys a year no longer bred, shipped or used by those parties, before the share that would be used elsewhere (counterfactual row). 150, from 50 to 600."
+    },
+    {
+      "id": "lab_others_per_year",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Labs and companies: rodents, frogs and other animals a year no longer used",
+      "format": "integer",
+      "value": {
+        "low": 2000,
+        "best": 10000,
+        "high": 40000
+      },
+      "kind": "judgment",
+      "unit": "animals / year",
+      "explainer": "Our judgment from the year's wins: Kewpie's ban on tests not required by law, the National Watermelon Promotion Board and the University of Wisconsin food institute's sponsors (Coca-Cola, PepsiCo and a dozen others) stopping animal tests, Creative Biolabs dropping the forced swim test, the European Respiratory Society ending live animals in its courses, Taiwan's FDA dropping its advice to test bone-health claims on animals, and over 10,000 silicone Kind Frogs given to schools in place of dissected frogs. 10,000 a year, from 2,000 to 40,000."
+    },
+    {
+      "id": "lab_pain_days_per_primate_year",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Labs and companies: days of disabling pain in a primate's year of use",
+      "format": "number",
+      "value": {
+        "low": 10,
+        "best": 40,
+        "high": 100
+      },
+      "kind": "judgment",
+      "unit": "days",
+      "explainer": "Our judgment: monkeys in labs are caged alone or in pairs, restrained, dosed, operated on and isolated (the UMass menopause and Livingstone maternal-separation studies are examples); chronic stress at hurtful level for a few hours a day, with acute pain in procedures, is about 40 days of disabling pain a year, from 10 to 100."
+    },
+    {
+      "id": "lab_pain_days_per_other",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Labs and companies: days of disabling pain per rodent, frog or other animal not used",
+      "format": "number",
+      "value": {
+        "low": 0.3,
+        "best": 2,
+        "high": 8
+      },
+      "kind": "judgment",
+      "unit": "days",
+      "explainer": "Our judgment, as for the federal branch's rodents: 2 days, from 0.3 to 8. Frogs for dissection are caught or bred and killed before use, so they count only the capture, holding and killing."
+    },
+    {
+      "id": "lab_p_success",
+      "domain": "share",
+      "section": "effect",
+      "label": "Labs and companies: share of the commitments kept",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment; no record of testing pledges kept exists. Lab closures and cancelled grants are done; company pledges and sponsors' restrictions can lapse. 80%, from 50% to 95%."
+    },
+    {
+      "id": "lab_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Labs and companies: wait until the animals are spared",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0.5,
+        "high": 2
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: most of the year's wins took effect at once or within months. Half a year, from 0 to 2."
+    },
+    {
+      "id": "lab_wait_discount",
+      "section": "effect",
+      "label": "Labs and companies: the wait discounted",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -lab_years_until_effect"
+    },
+    {
+      "id": "lab_raw",
+      "section": "effect",
+      "label": "Labs and companies: days of disabling pain spared over the years counted, before adjustments",
+      "format": "number",
+      "formula": "(lab_primates_per_year * lab_pain_days_per_primate_year + lab_others_per_year * lab_pain_days_per_other) * lab_p_success * discounted_years * lab_wait_discount",
+      "unit": "days"
+    },
+    {
+      "id": "lab_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Labs and companies: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the wins are documented, the animal numbers behind them are not. 0.6, from 0.4 to 0.85."
+    },
+    {
+      "id": "lab_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Labs and companies: share of the animals not simply used elsewhere",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: a closed lab's researchers move or reapply, another airline flies the monkeys, a breeding facility is built elsewhere, a sponsor's test is run with other money; only some of the use ends. 40%, from 15% to 70%."
+    },
+    {
+      "id": "lab_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Labs and companies: PETA's share among those who campaigned",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: PETA ran most of these campaigns itself (the four-year UMass campaign, the sponsor campaigns, the airline actions), with local residents in Bainbridge and other groups on the airline and Livingstone campaigns. 60%, from 30% to 85%."
+    },
+    {
+      "id": "lab_attribution_share",
+      "section": "adjustments",
+      "label": "Labs and companies: share of credit used",
+      "format": "percent",
+      "formula": "lab_attribution_share_shared * mobiliser_share",
+      "credit": "win"
+    },
+    {
+      "id": "lab_missing_data_adj",
+      "section": "adjustments",
+      "label": "Labs and companies: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step: the animals spared are our judgment."
+    },
+    {
+      "id": "lab_total_adj",
+      "section": "adjustments",
+      "label": "Labs and companies: all adjustments",
+      "format": "multiple",
+      "formula": "lab_evidence_adj * lab_counterfactual_adj * lab_attribution_share * lab_missing_data_adj"
+    },
+    {
+      "id": "lab_outcome",
+      "section": "outcome",
+      "label": "Labs and companies: days of disabling pain spared",
+      "format": "number",
+      "formula": "lab_raw * lab_total_adj",
+      "unit": "days",
+      "explainer": "No compliance cost counted: a lab closure or a dropped test frees the money for other research."
+    },
+    {
+      "id": "fur_animals_per_year",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Fashion: fur-farmed animals a year in the fur the year's fur-free companies stopped selling",
+      "format": "integer",
+      "value": {
+        "low": 5000,
+        "best": 30000,
+        "high": 150000
+      },
+      "kind": "judgment",
+      "unit": "animals / year",
+      "explainer": "Our judgment; no company publishes its fur volumes. The year's commitments (Form 990 Schedule O): Max Mara (a large Italian fashion house that sold fur coats and trims), Von Maur's department stores, Drake's October's Very Own, SHEIN's third-party sellers and Fairmont's hotel shops. A mink coat takes 40 to 60 animals, a fox or raccoon-dog trim part of one. 30,000 animals a year, from 5,000 to 150,000."
+    },
+    {
+      "id": "fur_not_bought_elsewhere",
+      "domain": "share",
+      "section": "effect",
+      "label": "Fashion: share of that fur not bought from other sellers instead",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: some buyers go to another brand, and less demand lowers the price and keeps some fur selling. For meat, a pound less bought cuts production by 0.56 to 0.91 of a pound (Norwood and Lusk 2011, the site's production response); branded luxury buyers switch more readily, so lower: 40%, from 15% to 70%."
+    },
+    {
+      "id": "fur_pain_days_per_animal",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Fashion: days of disabling pain in a fur-farmed animal's life",
+      "format": "number",
+      "value": {
+        "low": 10,
+        "best": 30,
+        "high": 90
+      },
+      "kind": "judgment",
+      "unit": "days",
+      "explainer": "Our judgment: mink and foxes live about seven months in small wire cages, with stereotypies, fur-chewing, injuries and fear that the European Food Safety Authority's 2025 opinion on fur farming found current cages cannot prevent; a few hours a day of hurtful distress plus injuries and the killing is about 30 days of disabling pain, from 10 to 90. Ambitious Impact publishes no figure for fur animals."
+    },
+    {
+      "id": "fur_other_animals_per_year",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Fashion: other animals a year in the skins and fibres companies dropped (goats, rabbits, alligators, ostriches)",
+      "format": "integer",
+      "value": {
+        "low": 500,
+        "best": 5000,
+        "high": 30000
+      },
+      "kind": "judgment",
+      "unit": "animals / year",
+      "explainer": "Our judgment from the year's commitments: Zumiez's 728 stores dropped mohair and cashmere, Tailored Brands (Men's Wearhouse, over 1,000 stores) exotic-skin shoes, Goop angora. Small lines in each retailer: 5,000 animals a year, from 500 to 30,000."
+    },
+    {
+      "id": "fur_other_pain_days",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Fashion: days of disabling pain spared per other animal",
+      "format": "number",
+      "value": {
+        "low": 2,
+        "best": 10,
+        "high": 40
+      },
+      "kind": "judgment",
+      "unit": "days",
+      "explainer": "Our judgment: an angora rabbit's caged life and painful plucking or shearing, an alligator's or ostrich's farmed life and killing, a goat's shearing: 10 days, from 2 to 40, on the same pain scale."
+    },
+    {
+      "id": "fur_p_success",
+      "domain": "share",
+      "section": "effect",
+      "label": "Fashion: share of the commitments kept",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment; no record of fur-free pledges kept exists (the site's shared fulfilment rates are for cage-free and broiler pledges). Retailers that stop buying a material mostly keep to it: 70%, from 40% to 90%."
+    },
+    {
+      "id": "fur_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Fashion: wait until the commitments apply",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0.5,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: most take effect with the next season's buying. Half a year, from 0 to 1.5."
+    },
+    {
+      "id": "fur_wait_discount",
+      "section": "effect",
+      "label": "Fashion: the wait discounted",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -fur_years_until_effect"
+    },
+    {
+      "id": "fur_raw",
+      "section": "effect",
+      "label": "Fashion: days of disabling pain spared over the years counted, before adjustments",
+      "format": "number",
+      "formula": "(fur_animals_per_year * fur_pain_days_per_animal + fur_other_animals_per_year * fur_other_pain_days) * fur_not_bought_elsewhere * fur_p_success * discounted_years * fur_wait_discount",
+      "unit": "days"
+    },
+    {
+      "id": "fur_never_started_good",
+      "section": "effect",
+      "label": "Fashion: the good of the lives of animals never farmed (none counted)",
+      "format": "number",
+      "formula": "0",
+      "unit": "days",
+      "explainer": "Animals never bred for fur are lives that never start (docs/normalization.md 2.25): their suffering is counted above; the good of their lives is none counted, for want of a sourced figure for a fur-farmed animal's pain-free time.",
+      "never_started": true
+    },
+    {
+      "id": "fur_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Fashion: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the commitments are public, the volumes and the suffering per animal are not measured. 0.6, from 0.4 to 0.85."
+    },
+    {
+      "id": "fur_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Fashion: share that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: answered once by the years a win counts (Convention 5)."
+    },
+    {
+      "id": "fur_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Fashion: PETA's share among those who campaigned",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: PETA names these as its own wins after talks and campaigns; the Fur Free Alliance's members (Humane World for Animals, Four Paws and others) press the same brands on fur. Half, from 25% to 80%."
+    },
+    {
+      "id": "fur_attribution_share",
+      "section": "adjustments",
+      "label": "Fashion: share of credit used",
+      "format": "percent",
+      "formula": "fur_attribution_share_shared * mobiliser_share",
+      "credit": "win"
+    },
+    {
+      "id": "fur_missing_data_adj",
+      "section": "adjustments",
+      "label": "Fashion: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step: the animals and the suffering spared are our judgment."
+    },
+    {
+      "id": "fur_total_adj",
+      "section": "adjustments",
+      "label": "Fashion: all adjustments",
+      "format": "multiple",
+      "formula": "fur_evidence_adj * fur_counterfactual_adj * fur_attribution_share * fur_missing_data_adj"
+    },
+    {
+      "id": "fur_outcome",
+      "section": "outcome",
+      "label": "Fashion: days of disabling pain spared",
+      "format": "number",
+      "formula": "fur_raw * fur_total_adj + fur_never_started_good",
+      "unit": "days",
+      "explainer": "No compliance cost counted: a retailer that stops selling a material sells others in its place."
+    },
+    {
+      "id": "trap_traps_per_year",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Glue traps: traps a year no longer sold after the year's bans",
+      "format": "integer",
+      "value": {
+        "low": 100000,
+        "best": 500000,
+        "high": 2000000
+      },
+      "kind": "judgment",
+      "unit": "traps / year",
+      "explainer": "Our judgment; no seller publishes its trap sales. Dollarama, Canada's largest dollar-store chain, banned glue traps in all 1,600 of its stores after PETA's campaign, Lowe's stopped selling them online and Culver City, California, banned them (Form 990 Part III line 4a). A pack or two a week in each Dollarama store and some online sales: 500,000 traps a year, from 100,000 to 2 million."
+    },
+    {
+      "id": "trap_animals_per_trap",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Glue traps: animals caught per trap",
+      "format": "number",
+      "value": {
+        "low": 0.1,
+        "best": 0.4,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: many traps catch nothing, some catch a mouse or several, and some catch birds, lizards or pets. 0.4, from 0.1 to 1."
+    },
+    {
+      "id": "trap_net_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Glue traps: share of those animals not glue-trapped anyway or killed as painfully",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: some buyers find glue traps elsewhere; others use snap traps (quick death), exclusion or nothing, and some poison, which can be as slow. 40%, from 15% to 70%."
+    },
+    {
+      "id": "trap_pain_days_per_animal",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Glue traps: days of disabling pain spared per animal, net of how it is killed instead",
+      "format": "number",
+      "value": {
+        "low": 0.2,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "unit": "days",
+      "explainer": "Our judgment: a trapped animal struggles, tears skin and fur and dies over hours to days of exhaustion, dehydration or suffocation unless killed; most of that is disabling pain. A day, from 0.2 to 3."
+    },
+    {
+      "id": "trap_p_success",
+      "domain": "share",
+      "section": "effect",
+      "label": "Glue traps: share of the bans kept",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: store policies and a city ordinance are kept for the most part. 80%, from 50% to 95%."
+    },
+    {
+      "id": "trap_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Glue traps: wait until the bans apply",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: stock clears within months. Half a year, from 0 to 1."
+    },
+    {
+      "id": "trap_wait_discount",
+      "section": "effect",
+      "label": "Glue traps: the wait discounted",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -trap_years_until_effect"
+    },
+    {
+      "id": "trap_raw",
+      "section": "effect",
+      "label": "Glue traps: days of disabling pain spared over the years counted, before adjustments",
+      "format": "number",
+      "formula": "trap_traps_per_year * trap_animals_per_trap * trap_net_share * trap_pain_days_per_animal * trap_p_success * discounted_years * trap_wait_discount",
+      "unit": "days"
+    },
+    {
+      "id": "trap_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Glue traps: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the bans are public, the sales and the animals are not counted. 0.6, from 0.4 to 0.85."
+    },
+    {
+      "id": "trap_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Glue traps: share that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: answered once by the years a win counts (Convention 5)."
+    },
+    {
+      "id": "trap_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Glue traps: PETA's share among those who campaigned",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: PETA ran the Dollarama campaign (over 60,000 of its supporters wrote) and the Culver City push; other groups oppose glue traps too. 80%, from 50% to 100%."
+    },
+    {
+      "id": "trap_attribution_share",
+      "section": "adjustments",
+      "label": "Glue traps: share of credit used",
+      "format": "percent",
+      "formula": "trap_attribution_share_shared * mobiliser_share",
+      "credit": "win"
+    },
+    {
+      "id": "trap_missing_data_adj",
+      "section": "adjustments",
+      "label": "Glue traps: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step: traps and animals are our judgment."
+    },
+    {
+      "id": "trap_total_adj",
+      "section": "adjustments",
+      "label": "Glue traps: all adjustments",
+      "format": "multiple",
+      "formula": "trap_evidence_adj * trap_counterfactual_adj * trap_attribution_share * trap_missing_data_adj"
+    },
+    {
+      "id": "trap_outcome",
+      "section": "outcome",
+      "label": "Glue traps: days of disabling pain spared",
+      "format": "number",
+      "formula": "trap_raw * trap_total_adj",
+      "unit": "days",
+      "explainer": "No compliance cost counted: stores sell other traps in their place."
+    },
+    {
+      "id": "wild_animals_freed",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Captive wild animals: animals moved from roadside zoos, marine parks and lone cages to sanctuaries or better care in the year",
+      "format": "integer",
+      "value": {
+        "low": 300,
+        "best": 350,
+        "high": 600
+      },
+      "kind": "judgment",
+      "unit": "animals",
+      "explainer": "PETA's work helped free over 300 animals from West Coast Game Park Safari in Oregon, including the last solitary chimpanzee in a US roadside zoo, and chimpanzees such as Limbani and Tonka reached sanctuaries; the Miami Seaquarium closed and SeaQuest went bankrupt (annual review p. 12; Form 990 Schedule I: $185,600 to Save the Chimps and smaller grants to other sanctuaries). 350, from 300 (the Oregon park alone) to 600.",
+      "source": {
+        "title": "PETA Annual Review 2025",
+        "url": "https://annual-review.peta.org/wp-content/uploads/2026/01/Annual-Review-2025.pdf",
+        "page": "p. 12",
+        "quote": "PETA’s work also helped free over 300 animals from West Coast Game Park Safari in Oregon",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "wild_suffering_share_avoided",
+      "domain": "share",
+      "section": "effect",
+      "label": "Captive wild animals: suffering averted per day of the better life, in days of disabling pain",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment on the same pain scale: a roadside-zoo animal in a bare cage, often alone and poorly fed or treated, spends much of the day in hurtful-level distress; a sanctuary removes most of it. 0.1 days of disabling pain a day, from 0.03 to 0.25."
+    },
+    {
+      "id": "wild_years_better_life",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Captive wild animals: years of better life",
+      "format": "number",
+      "value": {
+        "low": 3,
+        "best": 8,
+        "high": 15
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: big cats and bears live 15 to 20 years in captivity, chimpanzees 40 or more; freed animals are of all ages. 8 years, from 3 to 15."
+    },
+    {
+      "id": "wild_raw",
+      "section": "effect",
+      "label": "Captive wild animals: days of disabling pain spared, before adjustments",
+      "format": "number",
+      "formula": "wild_animals_freed * wild_suffering_share_avoided * 365 * pv_annuity_due(1, $discount_rate, wild_years_better_life)",
+      "unit": "days"
+    },
+    {
+      "id": "wild_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Captive wild animals: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the rescues are documented, the suffering spared is not measured. 0.6, from 0.4 to 0.85."
+    },
+    {
+      "id": "wild_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Captive wild animals: share that wouldn't have happened anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the Oregon park was already under legal and regulatory pressure, and failing businesses close in time; PETA's lawsuits and campaigns brought it about sooner. Half, from 20% to 80%."
+    },
+    {
+      "id": "wild_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Captive wild animals: PETA's share among those who worked for it",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: PETA's litigation and campaigns, with other groups' cases and the sanctuaries' own work and money (the sanctuaries pay for the animals' care). 40%, from 20% to 70%."
+    },
+    {
+      "id": "wild_attribution_share",
+      "section": "adjustments",
+      "label": "Captive wild animals: share of credit used",
+      "format": "percent",
+      "formula": "wild_attribution_share_shared * mobiliser_share",
+      "explainer": "Courts and regulators order the animals' release and the sanctuaries pay for their care: resources others commit, so the mobiliser's share.",
+      "credit": "win"
+    },
+    {
+      "id": "wild_missing_data_adj",
+      "section": "adjustments",
+      "label": "Captive wild animals: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step: the suffering spared is our judgment."
+    },
+    {
+      "id": "wild_total_adj",
+      "section": "adjustments",
+      "label": "Captive wild animals: all adjustments",
+      "format": "multiple",
+      "formula": "wild_evidence_adj * wild_counterfactual_adj * wild_attribution_share * wild_missing_data_adj"
+    },
+    {
+      "id": "wild_outcome",
+      "section": "outcome",
+      "label": "Captive wild animals: days of disabling pain spared",
+      "format": "number",
+      "formula": "wild_raw * wild_total_adj",
+      "unit": "days"
+    },
+    {
+      "id": "downstream_value",
+      "section": "outcome",
+      "label": "Days of disabling pain spared by every branch, before adjustments",
+      "format": "number",
+      "formula": "gov_raw + lab_raw + fur_raw + trap_raw + wild_raw",
+      "unit": "days",
+      "explainer": "The branches' raw days, summed: the canonical downstream value of this family, here in days of an animal's pain rather than units of value."
+    },
+    {
+      "id": "p_success",
+      "section": "effect",
+      "label": "Chance the wins are carried through (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(gov_raw * gov_p_success + lab_raw * lab_p_success + fur_raw * fur_p_success + trap_raw * trap_p_success + wild_raw) / downstream_value",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own (the captive-animal rescues happened, so 1)."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adj (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(gov_raw * gov_evidence_adj + lab_raw * lab_evidence_adj + fur_raw * fur_evidence_adj + trap_raw * trap_evidence_adj + wild_raw * wild_evidence_adj) / downstream_value",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Counterfactual adj (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(gov_raw * gov_counterfactual_adj + lab_raw * lab_counterfactual_adj + fur_raw * fur_counterfactual_adj + trap_raw * trap_counterfactual_adj + wild_raw * wild_counterfactual_adj) / downstream_value",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "Attribution share shared (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(gov_raw * gov_attribution_share_shared + lab_raw * lab_attribution_share_shared + fur_raw * fur_attribution_share_shared + trap_raw * trap_attribution_share_shared + wild_raw * wild_attribution_share_shared) / downstream_value",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Attribution share (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(gov_raw * gov_attribution_share + lab_raw * lab_attribution_share + fur_raw * fur_attribution_share + trap_raw * trap_attribution_share + wild_raw * wild_attribution_share) / downstream_value",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing data adj (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(gov_raw * gov_missing_data_adj + lab_raw * lab_missing_data_adj + fur_raw * fur_missing_data_adj + trap_raw * trap_missing_data_adj + wild_raw * wild_missing_data_adj) / downstream_value",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(gov_outcome + lab_outcome + fur_outcome + trap_outcome + wild_outcome) / downstream_value",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Effects not modelled, as a share of the result",
+      "format": "percent",
+      "value": {
+        "low": -0.15,
+        "best": 0.15,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, signed shares of the modelled result. Good not modelled: wins with no animal count (Carnival's end of elephant-ride excursions, travel firms dropping camel rides, Fasig-Tipton's whipping ban, bullfighting effectively ended in Mexico City, West Hollywood's pet-shop ban, Colorado's snake-enclosure rule, Condé Nast and Hearst ending fur promotion, 200 companies added to the cruelty-free list, cruelty prosecutions from investigations), and norms that make later wins easier: +25%. Harms: if animal studies add more to medicine than the methods replacing them, slower research costs people health (the sign is disputed: most therapies that work in animals fail in people), and PETA's tactics may harden some opponents: −10%. +15%, from −15% to +50%. A side effect, weighed by the shared slider.",
+      "side_effect": "added"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Days of disabling pain spared",
+      "format": "number",
+      "formula": "(gov_outcome + lab_outcome + fur_outcome + trap_outcome + wild_outcome) * (1 + unmodelled_benefits_adj)",
+      "unit": "days",
+      "explainer": "PETA moves no donors' money to other charities and changes no careers it counts: its grants to affiliates and sanctuaries are programme spending, counted as the work they fund."
+    },
+    {
+      "id": "sads_per_dollar",
+      "section": "outcome",
+      "label": "Days of disabling pain spared per dollar",
+      "format": "number",
+      "formula": "outcome_total / cost_total",
+      "unit": "days / $",
+      "explainer": "Named sads_ by the family's convention for animal outcomes; these are days of pain counted directly in each animal (no Ambitious Impact species weight), converted by the raw species step below."
+    },
+    {
+      "id": "staff_salaries",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Salaries and related expenses, year to 31 July 2025 (all functions)",
+      "format": "usd",
+      "value": 18464391,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 6, statement of functional expenses",
+        "quote": "Salaries and related expenses 5,356,940 4,990,401 8,061,330 4,976 18,413,647 23,726 27,018 50,744 18,464,391",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "fsap_services",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Services the Foundation to Support Animal Protection provided to PETA, year to 31 July 2025",
+      "format": "usd",
+      "value": 22621803,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 30, note 12, related party transactions",
+        "quote": "In addition, FSAP provided $22,621,803 in services to PETA during the fiscal year.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "The Foundation to Support Animal Protection (the US \"PETA Foundation\") employs many of the lawyers, scientists, investigators and campaign staff who work for PETA; PETA pays for their services, inside professional services ($27.4m)."
+    },
+    {
+      "id": "fsap_staff_share",
+      "domain": "share",
+      "section": "donor",
+      "label": "Share of the Foundation's services to PETA that is staff time",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the Foundation's services are mostly its staff's time (rent and equipment are billed separately, $1.2m in the year); contractors who work like staff count as staff (templates.md Convention 1). 80%, from 60% to 95%."
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of total cost",
+      "format": "percent",
+      "formula": "(staff_salaries + fsap_services * fsap_staff_share) / total_expenses",
+      "explainer": "PETA's own: its salaries and the Foundation staff it pays for, over total expenses."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_advocacy",
+      "explainer": "The shared pay gap for advocacy and campaign staff (@staff_pay.gap_advocacy)."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "marginal_vs_past_average",
+      "section": "donor",
+      "label": "The next dollar compared with PETA's past average",
+      "format": "percent",
+      "formula": "@next_dollar.peta",
+      "explainer": "PETA's own figure (facts/next_dollar.json, docs/normalization.md 2.10): room × use × run. This model's cost per outcome is the year's spending over what it won, so the next dollar is valued as a share of that average.",
+      "published": 1
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "sads_per_donor_dollar",
+      "section": "donor",
+      "label": "Days of disabling pain spared per dollar you give",
+      "format": "small",
+      "formula": "sads_per_dollar * donor_cost_share * marginal_vs_past_average",
+      "unit": "days / $"
+    },
+    {
+      "id": "pain_days_other",
+      "section": "species",
+      "label": "Days of disabling pain spared per dollar you give: laboratory, fur-farmed, trapped and captive wild animals",
+      "format": "number",
+      "formula": "sads_per_donor_dollar",
+      "explainer": "All the animals here (mice, rats, primates, dogs, frogs, mink, foxes, goats, rabbits, reptiles, captive wild mammals) take the site's stand-in for species Rethink Priorities didn't estimate (a wild bird's, mammal's or amphibian's: a chicken's, from a fish's to a pig's), so one row; Rethink publishes no primate, rodent or fur-animal figure."
+    },
+    {
+      "id": "ced_other",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: other animals",
+      "format": "number",
+      "formula": "pain_days_other * @welfare_ranges.other_vs_chicken",
+      "explainer": "Rethink Priorities' welfare range for the species relative to a chicken (@welfare_ranges.other_vs_chicken, a stand-in). The formula is the standard one; don't edit it."
+    },
+    {
+      "id": "ced_per_donor_dollar",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give",
+      "format": "small",
+      "formula": "ced_other",
+      "unit": "chicken pain days / $",
+      "explainer": "Every species, already in chicken pain days."
+    }
+  ],
+  "output": {
+    "row": "ced_per_donor_dollar",
+    "unit": "ced",
+    "label": "Chicken-equivalent pain days averted per dollar you give",
+    "native": {
+      "row": "sads_per_dollar",
+      "unit": "pain days"
+    },
+    "species": [
+      "other"
+    ]
+  }
+}
