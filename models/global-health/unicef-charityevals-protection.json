@@ -1,0 +1,793 @@
+{
+  "id": "unicef-charityevals-protection",
+  "name": "UNICEF: child protection (charityevals' estimate)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {"UKR":0.109,"PSE":0.082,"SDN":0.082,"COD":0.082,"ETH":0.061,"AFG":0.061,"NGA":0.061,"SSD":0.041,"SOM":0.051,"SYR":0.051,"TUR":0.031,"POL":0.031,"TCD":0.031,"MOZ":0.031,"BFA":0.031,"IND":0.041,"LBN":0.031,"MLI":0.031,"BGD":0.041,"GRC":0.02},
+  "beneficiaries_note": "Our build: UNICEF publishes expenses by country only for its 20 largest programmes (59% of its spending, Afghanistan the largest) and no split of each goal area's reach; spread over the countries its 2025 results reports name for this work, weighted to the largest crisis programmes, a judgment. Child protection: Ukraine and the refugee-hosting countries ($105 million, the largest), the State of Palestine, Sudan, the DRC, Ethiopia, Afghanistan and Nigeria.",
+  "template": "wellbeing",
+  "estimate_basis": "unit_cost",
+  "charity": "unicef",
+  "owner": "charityevals",
+  "summary": "UNICEF's child-protection work in 2025 ({{row:program_spend}}, 42% of it emergency funding): mental health and psychosocial support (46.7 million children and caregivers reached, mostly in group and community activities), services for children and women affected by violence, parenting programmes, prevention of child marriage and female genital mutilation, family tracing, birth registration and justice systems. Valued as the gains in mental health and wellbeing of the people the services reach, at UNICEF's share of the cost, it comes to about {{result}} years of healthy life per $1,000 given through UNICEF USA. UNICEF counts people reached but publishes no controlled evaluation of this work, and most of it is light and system-level, so both branches rest on trials of more intensive programmes, with wide ranges and the missing-data discount; the biggest uncertainties are how many people get a full intervention and how large and lasting its effect is.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: UNICEF, child protection (2025)",
+    "url": "https://charityevals.org/unicef/unicef-charityevals-protection",
+    "published": "2026-11-27",
+    "retrieved": "2026-11-27"
+  },
+  "resources": [
+    {
+      "title": "UNICEF, Global Annual Results Report 2025: Goal Area 3",
+      "url": "https://www.unicef.org/media/183186/file/UNICEF-GARR_GA3_FINAL_WEB.pdf.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "UNICEF, Annual report for 2025 of the Executive Director (E/ICEF/2026/10)",
+      "url": "https://www.unicef.org/executiveboard/media/38016/file/2026-10-EDAR-EN-ODS-2026-06-04.PDF",
+      "type": "charity"
+    },
+    {
+      "title": "UNICEF, Annual report on UNICEF humanitarian action 2025 (E/ICEF/2026/13)",
+      "url": "https://www.unicef.org/executiveboard/media/37811/file/2026-13-Humanitarian-annual-report-EN-ODS.PDF",
+      "type": "charity"
+    },
+    {
+      "title": "Purgato et al. (2018), Focused psychosocial interventions for children in low-resource humanitarian settings: a systematic review and individual participant data meta-analysis, The Lancet Global Health",
+      "url": "https://doi.org/10.1016/S2214-109X(18)30046-9",
+      "type": "study"
+    },
+    {
+      "title": "Knerr et al. (2013), Parenting interventions to prevent child maltreatment in low- and middle-income countries, Prevention Science",
+      "url": "https://doi.org/10.1007/s11121-012-0314-1",
+      "type": "study"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "deaths",
+      "title": "Deaths averted, valued the site's way",
+      "kind": "ours",
+      "explainer": "Deaths a mental-health program averts (suicides) are valued like every death on the site, in units of value (GiveWell's moral weight for the age band × your value of a life), and enter the WELLBYs only through one fixed row, which the WELLBY unit's conversion cancels: so they don't move with the WELLBY slider (docs/normalization.md 2.3, INV-17)."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "output": {
+    "row": "wellbys_per_donor_dollar",
+    "unit": "wellby",
+    "label": "WELLBYs per dollar you give",
+    "native": {
+      "row": "wellbys_per_dollar",
+      "unit": "wellby"
+    }
+  },
+  "story": {
+    "sentence": "$1,000 given through UNICEF USA reaches **{1000 * people_reached / cost_total} children, parents and survivors** with psychosocial support, violence prevention and protection services.",
+    "questions": {
+      "pss_structured_share": "How many of the people reached get a full course of psychosocial support?",
+      "vio_service_share": "How many of the people reached by violence prevention get a real service?",
+      "vio_effect_sd": "How much does a parenting programme or survivor's service improve wellbeing?",
+      "attribution_share_shared": "What share of the cost of the services does UNICEF pay?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given through UNICEF USA"
+      },
+      {
+        "op": "÷ {cost_total / people_reached|$}",
+        "text": "per person reached"
+      },
+      {
+        "total": "1000 * people_reached / cost_total",
+        "text": "people reached"
+      },
+      {
+        "op": "× {result / (1000 * people_reached / cost_total)}",
+        "text": "years of healthy life for each, from better mental health and wellbeing"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "UNICEF total expenses, 2025",
+      "format": "usd",
+      "formula": "@unicef.total_expenses_2025",
+      "explainer": "All of UNICEF's 2025 spending by its audited accounts (@unicef.total_expenses_2025): programmes, management and oversight, and private-sector fundraising."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "UNICEF programme expenses, 2025 (the five goal areas)",
+      "format": "usd",
+      "formula": "@unicef.ga1_expenses_2025 + @unicef.ga2_expenses_2025 + @unicef.ga3_expenses_2025 + @unicef.ga4_expenses_2025 + @unicef.ga5_expenses_2025",
+      "explainer": "The five Strategic Plan goal areas' expenses as UNICEF reports them (its Global Annual Results Reports 2025), each with its share of programme support and humanitarian spending: health and nutrition, education, child protection, water and sanitation with climate, and social protection. What is left of the total (about $0.9 billion) is management, oversight, private-sector fundraising and other institutional costs."
+    },
+    {
+      "id": "national_committee_cost_ratio",
+      "section": "cost",
+      "label": "Cost of the route a gift takes: UNICEF USA's spending per dollar it passes to UNICEF",
+      "format": "multiple",
+      "formula": "@unicef.uusa_total_expenses_fy2025 / @unicef.uusa_grants_to_unicef_fy2025",
+      "explainer": "A donor in the United States who gives on unicef.org is sent to UNICEF USA (the US Fund for UNICEF), a separate US charity that raises money for UNICEF and passes it on as grants; most rich countries have such a National Committee. Its own fundraising, management, US public information and US grants cost about {{row:national_committee_cost_ratio}} dollars for each dollar it wires to UNICEF (Form 990, year to June 2025). We count the donor's dollar at UNICEF's programmes, so this cost is added on top of UNICEF's own overhead. A gift made straight to UNICEF from a country with no committee skips it (a ratio of 1); other committees may keep up to a quarter of what they raise (up to 1.33)."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (UNICEF's and UNICEF USA's)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses * national_committee_cost_ratio",
+      "explainer": "UNICEF's management, oversight and fundraising spread over its programmes in proportion to their cost, times the cost of the National Committee route a US donor's gift takes."
+    },
+    {
+      "id": "pss_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Care, mental health and psychosocial well-being and justice, 2025",
+      "format": "usd",
+      "value": 277000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 3",
+        "url": "https://www.unicef.org/media/183186/file/UNICEF-GARR_GA3_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A4: Goal Area 3 - Expenses by Result Area, 2025",
+        "quote": "33-02 Promotion of care, mental health and psychosocial well-being and justice US$277 M 30%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 33-02: community-based mental health and psychosocial support (child-friendly spaces, group activities, counselling), family-based care and reunification, and justice for children."
+    },
+    {
+      "id": "vio_violence_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Protection from violence, exploitation, abuse and neglect, 2025",
+      "format": "usd",
+      "value": 610000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 3",
+        "url": "https://www.unicef.org/media/183186/file/UNICEF-GARR_GA3_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A4: Goal Area 3 - Expenses by Result Area, 2025",
+        "quote": "33-01 Protection from violence, exploitation, abuse and neglect US$610 M 65%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 33-01: case management and services for children affected by violence, gender-based violence prevention and response, parenting programmes, social-service workforce, birth registration, children associated with armed groups and landmine risk education."
+    },
+    {
+      "id": "vio_harmful_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Prevention of harmful practices, 2025",
+      "format": "usd",
+      "value": 47000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 3",
+        "url": "https://www.unicef.org/media/183186/file/UNICEF-GARR_GA3_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A4: Goal Area 3 - Expenses by Result Area, 2025",
+        "quote": "33-03 Prevention of harmful practice US$47 M 5%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 33-03: the joint programmes with UNFPA to end child marriage and female genital mutilation."
+    },
+    {
+      "id": "vio_spend",
+      "section": "cost",
+      "label": "Violence prevention and response and harmful practices, 2025",
+      "format": "usd",
+      "formula": "vio_violence_spend + vio_harmful_spend"
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on the modelled programme, 2025",
+      "format": "usd",
+      "formula": "pss_spend + vio_spend",
+      "explainer": "All of Goal Area 3 (every child is protected), the two branches below; it equals UNICEF's reported total (@unicef.ga3_expenses_2025)."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled programme, overhead included",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "pss_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Children, adolescents and caregivers reached with mental health and psychosocial support, 2025",
+      "format": "integer",
+      "value": 46700000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Annual report for 2025 of the Executive Director (E/ICEF/2026/10)",
+        "url": "https://www.unicef.org/executiveboard/media/38016/file/2026-10-EDAR-EN-ODS-2026-06-04.PDF",
+        "page": "paragraph 41",
+        "quote": "Mental health and psychosocial support services through the child protection and education sectors reached 46.7 million children, adolescents, parents and caregivers",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count through the child-protection and education sectors (8.8 million of them through community-based support in emergencies, the humanitarian report). Most take part in group, recreational or awareness activities; a minority get structured sessions or counselling (pss_structured_share)."
+    },
+    {
+      "id": "vio_children_services",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Children affected by violence who accessed services, 2025",
+      "format": "integer",
+      "value": 4500000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Annual report for 2025 of the Executive Director (E/ICEF/2026/10)",
+        "url": "https://www.unicef.org/executiveboard/media/38016/file/2026-10-EDAR-EN-ODS-2026-06-04.PDF",
+        "page": "paragraph 43",
+        "quote": "In 2025, UNICEF supported 4.5 million children affected by violence in accessing health, social work, justice and law enforcement services across 112 countries.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count of children affected by violence who reached health, social work, justice and law-enforcement services in 112 countries."
+    },
+    {
+      "id": "vio_gbv_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People reached with gender-based violence prevention, risk mitigation and response in emergencies, 2025",
+      "format": "integer",
+      "value": 10900000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Annual report for 2025 of the Executive Director (E/ICEF/2026/10)",
+        "url": "https://www.unicef.org/executiveboard/media/38016/file/2026-10-EDAR-EN-ODS-2026-06-04.PDF",
+        "page": "paragraph 44",
+        "quote": "Programmes addressing gender-based violence response, prevention and risk mitigation in emergencies reached nearly 10.9 million people (including 296,711 with disabilities) across 70 countries.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count across 70 countries; most through risk mitigation and awareness, a minority as survivors receiving care."
+    },
+    {
+      "id": "vio_parents",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Parents and caregivers reached by parenting programmes, 2025",
+      "format": "integer",
+      "value": 17900000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Annual report for 2025 of the Executive Director (E/ICEF/2026/10)",
+        "url": "https://www.unicef.org/executiveboard/media/38016/file/2026-10-EDAR-EN-ODS-2026-06-04.PDF",
+        "page": "paragraph 41",
+        "quote": "UNICEF-supported parenting programmes reached 17.9 million parents and caregivers in 2025, exceeding the targeted 5.1 million",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count (3.8 million in the Philippines alone), from group programmes to messaging."
+    },
+    {
+      "id": "vio_girls",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Adolescent girls reached by child-marriage prevention and care, 2025",
+      "format": "integer",
+      "value": 10400000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Annual report for 2025 of the Executive Director (E/ICEF/2026/10)",
+        "url": "https://www.unicef.org/executiveboard/media/38016/file/2026-10-EDAR-EN-ODS-2026-06-04.PDF",
+        "page": "paragraph 42",
+        "quote": "Nearly 10.4 million adolescent girls in 50 countries benefited from child marriage prevention and care interventions",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count in 50 countries (with UNFPA's joint programme)."
+    },
+    {
+      "id": "vio_people",
+      "section": "reach",
+      "label": "People reached by violence prevention and response and harmful-practice work",
+      "format": "integer",
+      "formula": "vio_children_services + vio_gbv_people + vio_parents + vio_girls",
+      "explainer": "The four counts added; some people are in more than one, which vio_service_share allows for."
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "People reached (for reading only)",
+      "format": "integer",
+      "formula": "pss_people + vio_people",
+      "explainer": "For reading only: the counts overlap."
+    },
+    {
+      "id": "cost_per_person",
+      "section": "reach",
+      "label": "Cost per person reached (for reading only)",
+      "format": "usd",
+      "formula": "cost_total / people_reached"
+    },
+    {
+      "id": "pss_structured_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Psychosocial support: share who get a structured intervention like those studied",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.15,
+        "high": 0.35
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 15% (5-35%): UNICEF spends about {{row:pss_cost_per_person}} per person counted, while the structured group interventions trialled in humanitarian settings (8-15 sessions with trained facilitators) cost $50-150 a child; most of the people counted join recreation, awareness sessions or a few group activities."
+    },
+    {
+      "id": "pss_cost_per_person",
+      "section": "effect",
+      "label": "Psychosocial support: UNICEF's spending per person counted",
+      "format": "usd",
+      "formula": "pss_spend / pss_people"
+    },
+    {
+      "id": "pss_share_distressed",
+      "section": "effect",
+      "label": "Share of those reached with a mental disorder",
+      "format": "percent",
+      "formula": "@humanitarian_response.conflict_mental_disorder_prevalence",
+      "explainer": "The shared WHO prevalence of depression, anxiety, post-traumatic stress and severe disorders in conflict-affected populations (@humanitarian_response.conflict_mental_disorder_prevalence); three fifths of UNICEF's protection spending is humanitarian, and outside crises prevalence is lower, which pss_evidence_adj allows for."
+    },
+    {
+      "id": "initial_effect_sd",
+      "section": "effect",
+      "label": "Improvement in mental health for participants with a disorder (SD)",
+      "format": "number",
+      "formula": "@humanitarian_response.protection_mental_health_effect_sd",
+      "explainer": "The shared figure for protection and psychosocial work (@humanitarian_response.protection_mental_health_effect_sd): focused psychosocial interventions for children in humanitarian settings find small to moderate falls in post-traumatic stress and depressive symptoms (Purgato et al. 2018)."
+    },
+    {
+      "id": "effect_duration_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years the improvement lasts (linear fade)",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "Judgment a year (6 months to 2 years): the trials measure a few months after the sessions."
+    },
+    {
+      "id": "effect_decay_sd_per_year",
+      "section": "effect",
+      "label": "Fade per year (SD)",
+      "format": "number",
+      "formula": "initial_effect_sd / effect_duration_years"
+    },
+    {
+      "id": "continuous_discount_rate",
+      "section": "effect",
+      "label": "Continuous discount rate",
+      "format": "percent",
+      "formula": "ln(1 + $discount_rate)"
+    },
+    {
+      "id": "discount_factor",
+      "section": "effect",
+      "label": "Discount factor over the fading effect",
+      "format": "percent",
+      "formula": "if(continuous_discount_rate > 0, (continuous_discount_rate * effect_duration_years - 1 + exp(-(continuous_discount_rate * effect_duration_years))) / (0.5 * (continuous_discount_rate * effect_duration_years) * (continuous_discount_rate * effect_duration_years)), 1)"
+    },
+    {
+      "id": "sd_years_per_person",
+      "section": "effect",
+      "label": "SD-years per participant with a disorder",
+      "format": "number",
+      "formula": "0.5 * initial_effect_sd * effect_duration_years * discount_factor"
+    },
+    {
+      "id": "pss_wellbys_per_person",
+      "section": "effect",
+      "label": "Psychosocial support: WELLBYs per person reached",
+      "format": "small",
+      "formula": "pss_structured_share * pss_share_distressed * sd_years_per_person * @wellby_factors.wellbys_per_sd_year",
+      "explainer": "Share getting a structured intervention × share with a disorder × SD-years × the shared WELLBYs per SD-year (@wellby_factors)."
+    },
+    {
+      "id": "vio_service_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Violence and harmful practices: share reached with a substantive service",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 25% (10-50%): UNICEF spends about {{row:vio_cost_per_person}} per person counted. Group parenting programmes, case management and survivors' care cost tens to hundreds of dollars a person; much of the reach is messaging, community dialogues and risk mitigation, and some people are counted twice."
+    },
+    {
+      "id": "vio_cost_per_person",
+      "section": "effect",
+      "label": "Violence and harmful practices: UNICEF's spending per person counted",
+      "format": "usd",
+      "formula": "vio_spend / vio_people"
+    },
+    {
+      "id": "vio_effect_sd",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Violence and harmful practices: wellbeing gain for those served (SD)",
+      "format": "number",
+      "value": {
+        "low": 0.05,
+        "best": 0.15,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.15 SD (0.05-0.3): parenting programmes in low- and middle-income countries cut harsh parenting and improve children's behaviour by about 0.2-0.4 SD in trials (Knerr et al. 2013); counselling for survivors of violence improves their mental health by 0.2-0.5 SD among those treated; prevention of child marriage delays marriage for a small share of girls. The gain spread over parents, children and survivors served."
+    },
+    {
+      "id": "vio_effect_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Violence and harmful practices: years the gain lasts (linear fade)",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1.5,
+        "high": 4
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 1.5 years (0.5-4): less harsh parenting persists a year or more in follow-ups; a marriage delayed or an abuse ended lasts longer, a counselling gain fades."
+    },
+    {
+      "id": "vio_wellbys_per_person",
+      "section": "effect",
+      "label": "Violence and harmful practices: WELLBYs per person reached",
+      "format": "small",
+      "formula": "vio_service_share * vio_effect_sd * 0.5 * vio_effect_years * @wellby_factors.wellbys_per_sd_year / (1 + $discount_rate) ^ (vio_effect_years * 0.5)",
+      "explainer": "Share served × the gain × half its years (a linear fade) × the shared WELLBYs per SD-year, discounted to the middle of the gain."
+    },
+    {
+      "id": "wellbys_per_person",
+      "section": "effect",
+      "label": "WELLBYs per person reached (weighted, for reading only)",
+      "format": "small",
+      "formula": "(pss_people * pss_wellbys_per_person + vio_people * vio_wellbys_per_person) / people_reached"
+    },
+    {
+      "id": "household_size",
+      "section": "effect",
+      "label": "Household size",
+      "format": "number",
+      "formula": "@household_size.drc",
+      "explainer": "The shared figure for the Democratic Republic of the Congo (@household_size.drc), standing for the crisis countries where most of the work is (Ukraine, Sudan, Gaza, the DRC, Afghanistan, Ethiopia)."
+    },
+    {
+      "id": "household_multiplier",
+      "section": "effect",
+      "label": "Household spillover multiplier (psychosocial support)",
+      "format": "multiple",
+      "formula": "1 + (household_size - 1) * @wellby_factors.household_spillover_ratio_psychotherapy",
+      "explainer": "The shared household spillover of psychotherapy (@wellby_factors.household_spillover_ratio_psychotherapy) for the psychosocial branch; the violence branch's people already include parents and children together.",
+      "side_effect": "factor"
+    },
+    {
+      "id": "pss_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Psychosocial support: trust in the effect",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.6 (0.3-0.9): the pooled effects are small and uncertain (in Purgato et al.'s pooled data, clear for post-traumatic stress, not for depression), mental-health scores map to life satisfaction through a figure built for adults' depression, and outside crises fewer of those reached have a disorder."
+    },
+    {
+      "id": "vio_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Violence and harmful practices: trust in the effect",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.5 (0.2-0.8): the trials are of intensive programmes, mostly small; effects of child-marriage and gender-norm programmes on wellbeing are barely measured."
+    },
+    {
+      "id": "counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the gains that wouldn't have happened anyway (both branches)",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 90% (70-100%): the trials' effects are already against control groups; few other services exist for these children in crises, though NGOs and governments provide some."
+    },
+    {
+      "id": "attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "UNICEF's share of the resources behind the services",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.65,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 65% (40-90%), Convention 2: UNICEF pays partners and government social workers for most of the activities, but community volunteers run many groups, and governments' social-service, health and justice staff do part of the work."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used",
+      "format": "percent",
+      "formula": "attribution_share_shared",
+      "explainer": "The charity's share of the resources behind the outcome: its own services and grants (delivery).",
+      "credit": "delivery"
+    },
+    {
+      "id": "implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Delivered as studied",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 80% (60-95%): facilitators with less training than in the trials, sessions cut short by displacement and insecurity, and reach counted that didn't happen."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "section": "adjustments",
+      "label": "Leverage and funging",
+      "format": "number",
+      "formula": "@unicef.leverage_funging",
+      "explainer": "The shared figure for a private gift to UNICEF (@unicef.leverage_funging)."
+    },
+    {
+      "id": "gift_to_grant_years",
+      "section": "adjustments",
+      "label": "Years from the gift to its spending",
+      "format": "number",
+      "formula": "@unicef.gift_to_spend_years",
+      "explainer": "The shared figure for UNICEF (@unicef.gift_to_spend_years, {{row:gift_to_grant_years}} years): cash held by UNICEF and by UNICEF USA before it is spent."
+    },
+    {
+      "id": "delay_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Years from spending to delivery",
+      "format": "number",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.3 years (0.1-0.6): from spending to the sessions and services it pays for."
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Discount for the waits",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years)",
+      "explainer": "Every wait is discounted at the shared rate; the gains' own timing is in their discount."
+    },
+    {
+      "id": "pss_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount, psychosocial support",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: UNICEF counts people reached, but not who got a structured intervention, and the effect is from trials of other programmes."
+    },
+    {
+      "id": "vio_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount, violence and harmful practices",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: people reached are counted, the effect is a judgment from trials of other, more intensive programmes."
+    },
+    {
+      "id": "pss_total_adj",
+      "section": "adjustments",
+      "label": "Psychosocial support: all adjustments",
+      "format": "small",
+      "formula": "pss_evidence_adj * counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * pss_missing_data_adj"
+    },
+    {
+      "id": "vio_total_adj",
+      "section": "adjustments",
+      "label": "Violence and harmful practices: all adjustments",
+      "format": "small",
+      "formula": "vio_evidence_adj * counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * vio_missing_data_adj"
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Trust in the effects (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(pss_wellbys_unadj * pss_evidence_adj + vio_wellbys_unadj * vio_evidence_adj) / (pss_wellbys_unadj + vio_wellbys_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(pss_wellbys_unadj * pss_missing_data_adj + vio_wellbys_unadj * vio_missing_data_adj) / (pss_wellbys_unadj + vio_wellbys_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments (outcome-weighted average of the branches, for reading only)",
+      "format": "small",
+      "formula": "(pss_wellbys_unadj * pss_total_adj + vio_wellbys_unadj * vio_total_adj) / (pss_wellbys_unadj + vio_wellbys_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Effects not modelled (net)",
+      "format": "percent",
+      "value": {
+        "low": -0.1,
+        "best": 0.15,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "explainer": "Judgment +15% (-10% to +50%). Not modelled (+): child marriages and genital cutting averted (beyond the wellbeing gain counted), birth registration's access to school and services, family reunification of 121,000 separated children, release and reintegration of children from armed groups, landmine risk education (4.8 million children), and justice and social-service systems built. Against them (-): activities that replace what governments or communities would have provided, and money lost in conflict settings."
+    },
+    {
+      "id": "deaths_averted_per_person",
+      "section": "deaths",
+      "label": "Deaths averted per person reached",
+      "format": "small",
+      "formula": "0",
+      "explainer": "0: suicides and violent deaths averted aren't modelled; they are part of unmodelled_benefits_adj."
+    },
+    {
+      "id": "value_per_death",
+      "section": "deaths",
+      "label": "Value of a death averted",
+      "format": "number",
+      "formula": "@moral_weights.uov_per_death_age_15_49 * $life_value_multiplier",
+      "explainer": "The site's value of a death at 15-49 (unused: no deaths are counted)."
+    },
+    {
+      "id": "uov_valued_outside_wellbys",
+      "section": "deaths",
+      "label": "Deaths averted, in units of value",
+      "format": "number",
+      "formula": "people_reached * deaths_averted_per_person * total_adj * value_per_death"
+    },
+    {
+      "id": "wellbys_from_uov",
+      "section": "deaths",
+      "label": "Deaths averted, in WELLBYs",
+      "format": "number",
+      "formula": "uov_valued_outside_wellbys / ($daly_per_wellby * $uov_per_daly)"
+    },
+    {
+      "id": "pss_wellbys_unadj",
+      "section": "outcome",
+      "label": "Psychosocial support: WELLBYs before adjustments",
+      "format": "number",
+      "formula": "pss_people * pss_wellbys_per_person * household_multiplier"
+    },
+    {
+      "id": "vio_wellbys_unadj",
+      "section": "outcome",
+      "label": "Violence and harmful practices: WELLBYs before adjustments",
+      "format": "number",
+      "formula": "vio_people * vio_wellbys_per_person"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Total WELLBYs",
+      "format": "number",
+      "formula": "(pss_wellbys_unadj * pss_total_adj + vio_wellbys_unadj * vio_total_adj) * (1 + unmodelled_benefits_adj) + wellbys_from_uov"
+    },
+    {
+      "id": "wellbys_per_dollar",
+      "section": "outcome",
+      "label": "WELLBYs per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total"
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of cost",
+      "format": "percent",
+      "formula": "@unicef.employee_benefits_2025 / @unicef.total_expenses_2025",
+      "explainer": "UNICEF's own share from its audited accounts (Convention 1): employee benefits over total expenses, about {{row:staff_cost_share}}."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs",
+      "format": "percent",
+      "formula": "@staff_pay.gap_local_delivery",
+      "explainer": "UNICEF pays United Nations salary scales, set to match the best-paying national civil service for international staff and the best local employers for national staff, so its staff give up little pay: the lowest of the shared gaps, for locally hired delivery staff (@staff_pay.gap_local_delivery), and it only matters with credit by share of resources on."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Staff's forgone pay",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Your dollar's share of the full cost",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "wellbys_per_donor_dollar",
+      "section": "donor",
+      "label": "Per dollar you give",
+      "format": "small",
+      "formula": "wellbys_per_dollar * donor_cost_share"
+    }
+  ]
+}
