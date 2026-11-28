@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "amnesty-international",
   "owner": "charityevals",
-  "summary": "Amnesty International researches human rights violations worldwide and campaigns, with its national sections, for changes in law, policy and practice and for individuals at risk; we model its International Secretariat in London (Amnesty International Limited), which runs the research, the Urgent Actions and relief grants, and is funded mostly by the sections that donors give to. Its 2023 spending is counted against its share of the movement's concrete outcomes that year (about {{row:pol_changes}} changes in law, policy and practice, each improving the wellbeing of the people it covers, anchored on what legal status did for undocumented immigrants in the US), individuals at risk released, and 7,771 people given relief grants: about {{result}} years of healthy life per 1,000 dollars. The result is mostly uncertainty: the people a change affects, how much it does for them and how much of it is applied are judgments with no study of Amnesty's own work behind them. All three branches are discounted by the shared missing-data slider.",
+  "summary": "Amnesty International researches human rights violations worldwide and campaigns, with its national sections, for changes in law, policy and practice and for individuals at risk; we model its International Secretariat in London (Amnesty International Limited), which runs the research, the Urgent Actions and relief grants, and is funded mostly by the sections that donors give to. Its 2023 spending is counted against its share of the movement's concrete outcomes that year (about {{row:pol_changes}} changes in law, policy and practice, each improving the wellbeing of the people it covers, anchored on what legal status did for undocumented immigrants in the US), individuals at risk released, and {{row:rel_recipients}} people given relief grants: about {{result}} years of healthy life per 1,000 dollars. The result is mostly uncertainty: the people a change affects, how much it does for them and how much of it is applied are judgments with no study of Amnesty's own work behind them. All three branches are discounted by the shared missing-data slider.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Amnesty International",
@@ -52,6 +52,16 @@
       "type": "other",
       "title": "Venkataramani et al. (2017), Health consequences of the US Deferred Action for Childhood Arrivals (DACA) immigration programme: a quasi-experimental study, Lancet Public Health 2: e175-81 (open-access copy)",
       "url": "https://discovery.ucl.ac.uk/10040450/1/1-s2.0-S2468266717300476-main.pdf"
+    },
+    {
+      "type": "other",
+      "title": "Pérez-Liñán, Schenoni and Morrison, Compliance in Time: Lessons from the Inter-American Court of Human Rights, International Studies Review 24(4), 2022 (accepted manuscript)",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10166821/1/ComplianceInTime_20210920.pdf"
+    },
+    {
+      "type": "other",
+      "title": "Biggs et al. (2017), Women's Mental Health and Well-being 5 Years After Receiving or Being Denied an Abortion, JAMA Psychiatry 74(2): 169-178",
+      "url": "https://doi.org/10.1001/jamapsychiatry.2016.3478"
     }
   ],
   "sections": [
@@ -250,12 +260,56 @@
       "explainer": "Research and publications, campaigning, and movement support less the grants for sections' fundraising, in dollars at the 2023 average rate. Grants to sections for their research and campaigning count as the work they fund, whose outcomes are in the movement's count below."
     },
     {
+      "id": "ail_expenditure_gbp_2022",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenditure, 2022 (pounds)",
+      "format": "number",
+      "value": 81908000,
+      "kind": "observed",
+      "unit": "GBP",
+      "source": {
+        "title": "Amnesty International Limited, Report and financial statements for the year ended 31 December 2022",
+        "url": "https://www.amnesty.org/en/wp-content/uploads/2023/10/FIN4072702023ENGLISH.pdf",
+        "retrieved": "2026-11-27",
+        "page": "PDF p. 34, consolidated statement of financial activities, Total expenditure, 2022 and 2021 columns (£'000)",
+        "quote": "Total expenditure 59,482 22,426 81,908 68,623"
+      },
+      "explainer": "The year before, from the 2022 accounts."
+    },
+    {
+      "id": "ail_expenditure_gbp_2021",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenditure, 2021 (pounds)",
+      "format": "number",
+      "value": 68623000,
+      "kind": "observed",
+      "unit": "GBP",
+      "source": {
+        "title": "Amnesty International Limited, Report and financial statements for the year ended 31 December 2022",
+        "url": "https://www.amnesty.org/en/wp-content/uploads/2023/10/FIN4072702023ENGLISH.pdf",
+        "retrieved": "2026-11-27",
+        "page": "PDF p. 34, consolidated statement of financial activities, Total expenditure, 2022 and 2021 columns (£'000)",
+        "quote": "Total expenditure 59,482 22,426 81,908 68,623"
+      },
+      "explainer": "Two years before, from the 2022 accounts' comparative column."
+    },
+    {
+      "id": "average_spend_vs_year",
+      "section": "cost",
+      "label": "Average real spending over 2021-2023 (2023 prices) against 2023's",
+      "format": "multiple",
+      "formula": "avg(ail_expenditure_gbp_2021 * @cpi.gbr_2023 / @cpi.gbr_2021, ail_expenditure_gbp_2022 * @cpi.gbr_2023 / @cpi.gbr_2022, ail_expenditure_gbp_2023) / ail_expenditure_gbp_2023",
+      "explainer": "Convention 11: the outcomes reported in 2023 draw on the work of the two to four years before them (research, then campaigning, then the change). The middle of that, three years, is used: 2021-2023's average real spending, in UK consumer prices, against 2023's. Two years would give 0.93 and four about 0.83."
+    },
+    {
       "id": "program_spend",
       "section": "cost",
-      "label": "Spending on the modelled programmes (all of them), 2023",
+      "label": "Spending on the modelled programmes (all of them), 2021-2023 average in 2023 prices",
       "format": "usd",
-      "formula": "program_expenses",
-      "explainer": "Every programme is modelled: research, campaigning and grants to sections all work towards the same outcomes (the changes in law, policy and practice, the individuals at risk and the relief grants below), so one cost covers the three branches. The outcomes counted are 2023's, against 2023's spending; they draw on several years' work, and spending was lower in 2022 (£81.9 million), so the cost of the work behind them is if anything overstated."
+      "formula": "program_expenses * average_spend_vs_year",
+      "explainer": "Every programme is modelled: research, campaigning and grants to sections all work towards the same outcomes (the changes in law, policy and practice, the individuals at risk and the relief grants below), so one cost covers the three branches. The outcomes counted are 2023's, against the average real spending of the years whose work led to them."
     },
     {
       "id": "overhead_ratio",
@@ -304,7 +358,7 @@
         "page": "PDF p. 6, Facts and figures",
         "quote": "59% of the reported outcomes delivered concrete change, the remaining are acknowledgements or commitments"
       },
-      "explainer": "Only concrete changes are counted; acknowledgements and commitments that later turn into change are counted then."
+      "explainer": "The report gives 59% for all 1,098 outcomes; it is taken for the 815 programmatic ones, as no split is given. Only concrete changes are counted; acknowledgements and commitments that later turn into change are counted then."
     },
     {
       "id": "pol_individual_share",
@@ -332,31 +386,52 @@
       "id": "pol_people_per_change",
       "domain": "positive",
       "section": "reach",
-      "label": "People a change directly affects (those whose rights it changes)",
+      "label": "People an average change directly affects a year (mean over the changes named in the accounts)",
       "format": "integer",
       "value": {
-        "low": 1000,
-        "best": 10000,
-        "high": 200000
+        "low": 46800,
+        "best": 245000,
+        "high": 572000
       },
-      "kind": "judgment",
-      "shape": "lognormal",
+      "kind": "estimate",
+      "interval": 0.9,
       "source": {
         "title": "Amnesty International Limited, Report and financial statements for the year ended 31 December 2023 (consolidated, including Amnesty International Charity; audited by BDO LLP)",
         "url": "https://www.amnesty.org/en/wp-content/uploads/2024/11/FIN4087232024ENGLISH.pdf",
         "retrieved": "2026-11-27",
-        "page": "PDF p. 20, Outcome 2.4",
-        "quote": "Lithuanian authorities have since released 2,500 to 2,700 people from arbitrary detention and closed two detention centres"
+        "page": "PDF pp. 9-20, Achievements and Performance; tabulated in audits/amnesty-international-charityevals/outcomes-2023.md",
+        "quote": "The authentication of the first amendment of the Nepal Citizenship Act granted access to citizenship to hundreds of thousands of Nepali people previously excluded"
       },
-      "explainer": "Not reported. Counted are the people the change is about, not everyone governed by the law: the detainees, protesters, women seeking an abortion, migrants or evicted families. The 2023 outcomes range from one company's practice or a district's evictions to national laws: Lithuania's court ruling freed 2,500 to 2,700 detained migrants; Malaysia's abolition of the mandatory death penalty opened resentencing to everyone sentenced under it; a national abortion or protest law affects thousands to hundreds of thousands a year. 10,000 per change (1,000 to 200,000), skewed: a few large changes carry most of the people."
+      "explainer": "The average over changes, since the row is multiplied by the number of changes. The 48 concrete changes in law, policy and practice the 2023 accounts name (pp. 9-20; individual cases, commitments and drafts left out; international norms and mechanisms at 0 people, their effect coming through national changes) are tabulated with the people each directly affects a year: the detainees, protesters, women, migrants or evicted families the change is about, not everyone a law governs. The people are order-of-magnitude judgments except where the accounts give them (Nepal's citizenship amendment, hundreds of thousands; Lithuania, 2,500 to 2,700 released). Mean 245,000, median 2,500: a few large changes (Ghana's tax on menstrual products, Kenya's health insurance, Sierra Leone's gender equality law, Canada's employment equity, Nepal) carry most of the people. Range: a bootstrap 90% interval of the mean, 46,800 to 572,000."
+    },
+    {
+      "id": "pol_named_vs_all",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People per change of all the movement's changes, against the changes the accounts name",
+      "format": "multiple",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Amnesty International, 2023 Impact and Progress Report (ORG 50/7982/2024)",
+        "url": "https://www.amnesty.org/en/wp-content/uploads/2024/06/ORG5079822024ENGLISH.pdf",
+        "retrieved": "2026-11-27",
+        "page": "PDF p. 6, Limitations of the analysis",
+        "quote": "Amnesty entities were asked to report only on the most significant outcomes they achieved rather than describing all the changes that may have resulted from their work."
+      },
+      "explainer": "The accounts name the year's highlights, about a tenth of the changes, and highlights are chosen for their size; the rest of the reported outcomes are the movement's most significant too, but smaller on average. 0.5 (0.2 to 1)."
     },
     {
       "id": "people_affected_per_year",
       "section": "reach",
       "label": "People directly affected by the year's changes",
       "format": "integer",
-      "formula": "pol_changes * pol_people_per_change",
-      "explainer": "The changes times the people each directly affects. Individuals at risk and relief recipients are counted in their own branches."
+      "formula": "pol_changes * pol_people_per_change * pol_named_vs_all",
+      "explainer": "The changes times the people an average change directly affects. Individuals at risk and relief recipients are counted in their own branches."
     },
     {
       "id": "iar_people_improved",
@@ -365,9 +440,9 @@
       "label": "Individuals at risk whose situation improved through Amnesty's casework, 2023",
       "format": "integer",
       "value": {
-        "low": 50,
-        "best": 100,
-        "high": 250
+        "low": 45,
+        "best": 90,
+        "high": 220
       },
       "kind": "judgment",
       "shape": "lognormal",
@@ -378,7 +453,7 @@
         "page": "PDF p. 11, Individuals at risk",
         "quote": "The net result was positive impact for 60 individuals and one organisation, but this was fewer than half the individuals impacted in 2021."
       },
-      "explainer": "The count for 2023 isn't published. In 2022 the individuals-at-risk work (Urgent Actions, Write for Rights) had a positive impact for 60 people, fewer than half 2021's (more than 120). The 2023 report lists releases, acquittals and revoked convictions from Egypt to Turkey and the Philippines, and says there were many wins in individual cases (IPR p. 10). 100 (50 to 250)."
+      "explainer": "The count for 2023 isn't published. In 2022 the individuals-at-risk work (Urgent Actions, Write for Rights) had a positive impact for 60 people, fewer than half 2021's (more than 120). The 2023 report lists releases, acquittals and revoked convictions from Egypt to Turkey and the Philippines, and says there were many wins in individual cases (IPR p. 10). Centred on the 2021-2022 average: 90 (45 to 220)."
     },
     {
       "id": "iar_released_share",
@@ -461,6 +536,7 @@
         "high": 0.95
       },
       "kind": "estimate",
+      "interval": 0.95,
       "source": {
         "title": "Venkataramani et al. (2017), Health consequences of the US Deferred Action for Childhood Arrivals (DACA) immigration programme: a quasi-experimental study, Lancet Public Health 2: e175-81 (open-access copy)",
         "url": "https://discovery.ucl.ac.uk/10040450/1/1-s2.0-S2468266717300476-main.pdf",
@@ -517,16 +593,23 @@
       "id": "pol_effect_vs_anchor",
       "domain": "positive",
       "section": "effect",
-      "label": "What an average concrete change does for the people it affects, against the anchor",
+      "label": "What an average change does for the people it affects, against the anchor (people-weighted)",
       "format": "multiple",
       "value": {
-        "low": 0.05,
-        "best": 0.3,
-        "high": 1
+        "low": 0.015,
+        "best": 0.041,
+        "high": 0.12
       },
       "kind": "judgment",
       "shape": "lognormal",
-      "explainer": "The anchor was a large change for the people it covered: legal status, work and safety from deportation at once. An average concrete outcome is smaller: a law amended rather than repealed, a police practice changed, an investigation opened that may lead to redress, a company's commitment kept; a few (a release from arbitrary detention, a death sentence lifted) are larger. 0.3 of the anchor (0.05 to 1). What reaches people at all is in pol_implementation_adj."
+      "source": {
+        "title": "Biggs et al. (2017), Women's Mental Health and Well-being 5 Years After Receiving or Being Denied an Abortion, JAMA Psychiatry 74(2): 169-178 (abstract)",
+        "url": "https://doi.org/10.1001/jamapsychiatry.2016.3478",
+        "retrieved": "2026-11-27",
+        "page": "abstract, Results and Conclusions",
+        "quote": "being denied an abortion may be associated with greater risk of initially experiencing adverse psychological outcomes. Psychological well-being improved over time so that both groups of women eventually converged."
+      },
+      "explainer": "The people-weighted average of each named change's effect against the anchor (audits/amnesty-international-charityevals/outcomes-2023.md), each a judgment by kind: ending detention 1 to 2 times the anchor (the shared loss of a year in prison, 1.2 points, is about four times the anchor's gain); citizenship and legal status about 1; abortion access, which the Turnaway Study found mattered for wellbeing at first with the groups converging later, 0.02 to 1 depending on how much it widens access; anti-discrimination, quota and recognition laws 0.01 to 0.3, as studies of same-sex marriage laws disagree on any effect on young people's suicide attempts (Raifman et al. 2017, JAMA Pediatrics, a 7% fall; Anderson et al. 2021, Journal of Law and Economics, none); a tax or benefit change about 0.002. The large changes are mostly the weak kinds, so the weighted average is 0.041; the range (0.015 to 0.12) is for the judged multiples, which move together."
     },
     {
       "id": "ls_gain_per_person_year",
@@ -579,13 +662,13 @@
       "label": "Years from the change until it takes effect",
       "format": "number",
       "value": {
-        "low": 0.5,
-        "best": 1,
-        "high": 3
+        "low": 0,
+        "best": 0.5,
+        "high": 2
       },
       "kind": "judgment",
       "unit": "years",
-      "explainer": "Rulings and releases apply at once; laws need regulations and budgets. 1 year (0.5 to 3)."
+      "explainer": "The changes counted are concrete, mostly in effect already; some laws still need regulations and budgets. Half a year (0 to 2)."
     },
     {
       "id": "wait_discount",
@@ -711,12 +794,12 @@
       "id": "pol_evidence_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Trust that the counted changes do what the anchor did (changes branch)",
+      "label": "Trust that the self-reported concrete changes happened (changes branch)",
       "format": "multiple",
       "value": {
-        "low": 0.25,
-        "best": 0.5,
-        "high": 0.8
+        "low": 0.5,
+        "best": 0.7,
+        "high": 0.9
       },
       "kind": "judgment",
       "source": {
@@ -726,7 +809,7 @@
         "page": "PDF p. 6, Limitations of the analysis",
         "quote": "The information submitted is largely based on self-assessment, meaning that it relies on teams' own evaluation of their impact."
       },
-      "explainer": "Two parts. The outcomes are self-assessed and contribution is claimed generously (0.7); the effect per person rests on one quasi-experimental study of a US policy, applied to changes across 150 countries (0.7): 0.5 (0.25 to 0.8)."
+      "explainer": "Whether the self-assessed concrete changes happened as reported: teams judge their own outcomes. 0.7 (0.5 to 0.9). Amnesty's share of the credit is in the attribution rows; that the effect is judged from other studies is the missing-data step."
     },
     {
       "id": "pol_counterfactual_adj",
@@ -743,9 +826,9 @@
       "label": "The Secretariat's share of the movement's work behind the outcomes",
       "format": "percent",
       "value": {
-        "low": 0.28,
-        "best": 0.4,
-        "high": 0.55
+        "low": 0.35,
+        "best": 0.47,
+        "high": 0.6
       },
       "kind": "judgment",
       "source": {
@@ -755,7 +838,7 @@
         "page": "PDF p. 7, charts 1-3",
         "quote": "TOTAL PROGRAMMATIC SPEND = €67.1M ... TOTAL PROGRAMMATIC SPEND = €28.7M ... TOTAL PROGRAMMATIC SPEND = €38.4M"
       },
-      "explainer": "Donations go to national sections, which pass a share to the Secretariat; the movement's outcomes come from both. The Secretariat had 43% of the movement's programmatic spending in 2023 (EUR 28.7 million of 67.1 million) and reported 450 of the 815 programmatic outcomes; part of the sections' spending is the Secretariat's grants, and its research and advocacy with the UN underlie many sections' outcomes. 40% (28% to 55%)."
+      "explainer": "Donations go to national sections, which pass a share to the Secretariat; the movement's outcomes come from both. The Secretariat had 43% of the movement's programmatic spending in 2023 (EUR 28.7 million of 67.1 million) and reported 450 of the 815 programmatic outcomes; part of the sections' spending is the Secretariat's grants, and its research and advocacy with the UN underlie many sections' outcomes. Between the spending share and the outcome share (55%): 47% (35% to 60%)."
     },
     {
       "id": "pol_movement_share",
@@ -809,12 +892,19 @@
       "label": "Share of a change applied in practice (changes branch)",
       "format": "percent",
       "value": {
-        "low": 0.15,
-        "best": 0.4,
-        "high": 0.7
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.75
       },
       "kind": "judgment",
-      "explainer": "Human rights laws and commitments are often applied weakly: studies of treaty ratification find little change in practice where states lack the will or capacity (Hafner-Burton and Tsutsui, 2005, 'Human Rights in a Globalizing World: The Paradox of Empty Promises', American Journal of Sociology 110(5)). Rulings and releases are applied in full, new laws and policies in part. 40% (15% to 70%)."
+      "source": {
+        "title": "Pérez-Liñán, Schenoni and Morrison, Compliance in Time: Lessons from the Inter-American Court of Human Rights, International Studies Review 24(4), 2022 (accepted manuscript)",
+        "url": "https://discovery.ucl.ac.uk/id/eprint/10166821/1/ComplianceInTime_20210920.pdf",
+        "retrieved": "2026-11-27",
+        "page": "p. 14",
+        "quote": "Only about 37% of all reparation measures have met full compliance to this day."
+      },
+      "explainer": "Concrete measures are applied in part. Of every reparation measure the Inter-American Court of Human Rights ordered from 1989 to 2019, about 37% has been carried out in full, with many more in part: states comply \"à la carte\", some measures and not others. Releases, rulings already applied and repealed restrictions apply in full; new laws and programmes (gender-based violence, quotas, health insurance) depend on enforcement and budgets. 50% (25% to 75%). The changes mostly lift restrictions or protect people, at small public cost, so no compliance cost is counted."
     },
     {
       "id": "pol_missing_data_adj",
@@ -864,17 +954,11 @@
     },
     {
       "id": "iar_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Trust in the release figures (casework branch)",
       "format": "multiple",
-      "value": {
-        "low": 0.6,
-        "best": 0.85,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Releases are facts; the count is Amnesty's own and the years avoided are judged. 85% (60% to 100%)."
+      "formula": "1",
+      "explainer": "1: releases are public facts; that the count and the years avoided are judged is the missing-data step, and their ranges carry the uncertainty."
     },
     {
       "id": "iar_counterfactual_adj",
@@ -989,46 +1073,28 @@
     },
     {
       "id": "rel_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Trust in the relief figures (relief branch)",
       "format": "multiple",
-      "value": {
-        "low": 0.6,
-        "best": 0.85,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "The recipients are counted; the 2023 spending is judged from 2022's. 85% (60% to 100%)."
+      "formula": "1",
+      "explainer": "1: the shared value of humanitarian aid (rel_vs_cash) is already net of the relief models' evidence, counterfactual, attribution and delivery steps; the 2023 spending judged from 2022's is the range on rel_per_person_gbp."
     },
     {
       "id": "rel_counterfactual_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Share of the relief recipients would not have had from elsewhere",
       "format": "percent",
-      "value": {
-        "low": 0.4,
-        "best": 0.7,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "explainer": "Other emergency funds for defenders exist (Front Line Defenders, the Lifeline fund, the EU's ProtectDefenders), but they are small and oversubscribed. 70% (40% to 90%)."
+      "formula": "1",
+      "explainer": "1: the shared value of humanitarian aid is already net of what would have been given anyway."
     },
     {
       "id": "rel_attribution_share",
-      "domain": "share",
       "section": "adjustments",
       "label": "Share of credit used: the Secretariat's share of the relief",
       "credit": "delivery",
       "format": "percent",
-      "value": {
-        "low": 0.6,
-        "best": 0.85,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "The Secretariat runs the relief programme from its own and restricted funds; sections' crisis funds and partners add some. 85% (60% to 100%)."
+      "formula": "1",
+      "explainer": "1: the money counted is the Secretariat's own, so no co-funder's share is in it, and the shared value of humanitarian aid is already net of other funders' shares."
     },
     {
       "id": "rel_implementation_adj",
@@ -1148,7 +1214,7 @@
       "section": "bridges",
       "label": "Deaths averted and relief, in GiveWell units of value (adjusted)",
       "format": "number",
-      "formula": "iar_uov_adj + rel_uov_adj + people_affected_per_year * ln_gain_per_person_year * $uov_per_ln_consumption * p_success * discounted_years",
+      "formula": "iar_uov_adj + rel_uov_adj + people_affected_per_year * ln_gain_per_person_year * $uov_per_ln_consumption * p_success * discounted_years * pol_total_adj * (1 + pol_unmodelled_benefits_adj)",
       "unit": "UoV",
       "explainer": "The casework's deaths averted and the relief grants, adjusted; income from the changes is 0 (counted in wellbeing)."
     },
@@ -1184,7 +1250,7 @@
       "section": "outcome",
       "label": "Healthy years counted directly (before adjustments)",
       "format": "number",
-      "formula": "people_affected_per_year * dalys_per_person_year * p_success * discounted_years",
+      "formula": "people_affected_per_year * dalys_per_person_year * p_success * discounted_years * pol_total_adj * (1 + pol_unmodelled_benefits_adj)",
       "unit": "DALYs",
       "explainer": "0: health is counted inside the wellbeing gain."
     },

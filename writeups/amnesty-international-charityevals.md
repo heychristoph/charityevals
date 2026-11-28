@@ -4,7 +4,7 @@ Amnesty International researches human rights violations worldwide and campaigns
 
 ### Which Amnesty we model
 
-Amnesty is a movement of 70 national sections and structures and an International Secretariat in London. The Secretariat is Amnesty International Limited and its charity, Amnesty International Charity. Donations through amnesty.org go to the section in the donor's country. Each section pays a share of its fundraising surplus to the Secretariat, which got 80% of its 2025 income this way. The movement publishes no audited combined accounts. The Secretariat has audited consolidated accounts, and the movement's yearly Impact and Progress Report gives the outcomes and spending of the Secretariat and the sections separately. So we model the Secretariat. Its cost is set against its share of the movement's outcomes. A gift to a section pays for the section's work and, through the assessment, the Secretariat's. Both work towards the same outcomes, so this share stands for a donation's effect anywhere in the movement.
+Amnesty is a movement of 70 national sections and structures and an International Secretariat in London. The Secretariat is Amnesty International Limited and its charity, Amnesty International Charity. Donations through amnesty.org go to the section in the donor's country. Each section pays a share of its fundraising surplus to the Secretariat, which got 80% of its 2025 income this way. The movement publishes no audited combined accounts. The Secretariat has audited consolidated accounts, and the movement's yearly Impact and Progress Report gives the outcomes and spending of the Secretariat and the sections separately. So we model the Secretariat. Its cost is set against its share of the movement's outcomes. This is the Secretariat's work, which a gift to a section funds in part through its assessment; a section's own fundraising costs (the movement raised €370 million gross and €237 million net of fundraising in 2023) aren't in the Secretariat's overhead.
 
 ### What the charity does
 
@@ -16,26 +16,26 @@ A change in law, policy or practice improves the lives of the people whose right
 
 ### How the model works
 
-- **Cost:** the Secretariat's audited 2023 consolidated accounts, in dollars at the year's average rate. Grants for sections' research and campaigning count as the work they fund. The grants for sections' fundraising, the Secretariat's own fundraising and its governance are spread over the programmes as overhead.
+- **Cost:** the Secretariat's audited consolidated accounts, in dollars at 2023's average rate, as the average real spending of 2021-2023 ({{row:average_spend_vs_year}} of 2023's), since 2023's outcomes came from several years' work. Grants for sections' research and campaigning count as the work they fund. The grants for sections' fundraising, the Secretariat's own fundraising and its governance are spread over the programmes as overhead.
 - **Changes branch:**
   - the movement's concrete programme outcomes, less a judged share that are individual cases: about {{row:pol_changes}} changes;
-  - each directly affects about {{row:pol_people_per_change}} people (judged, {{range:pol_people_per_change}}). Only the people the change is about are counted, not everyone the law governs;
-  - each person gains {{row:ls_gain_per_person_year}} points of life satisfaction a year. The anchor is the US deferred action programme for young undocumented immigrants, which gave work permits and protection from deportation and cut their psychological distress by 22% in a difference-in-differences study. An average change is judged to do {{row:pol_effect_vs_anchor}} of that;
-  - {{row:pol_implementation_adj}} of a change is applied in practice, and the self-reported outcomes and one-study anchor get {{row:pol_evidence_adj}};
+  - each directly affects on average {{row:pol_people_per_change}} people a year ({{range:pol_people_per_change}}): the mean over the 48 concrete changes the 2023 accounts name, tabulated with the people each is about (not everyone a law governs; audits/amnesty-international-charityevals/outcomes-2023.md). The median is far lower, 2,500: a few broad laws carry most of the people. As the accounts name the year's highlights, the movement's average change is taken as {{row:pol_named_vs_all}} of theirs;
+  - each person gains {{row:ls_gain_per_person_year}} points of life satisfaction a year. The anchor is the US deferred action programme for young undocumented immigrants, which gave work permits and protection from deportation and cut their psychological distress by 22% in a difference-in-differences study. Weighted by the people each change affects, the named changes are judged to do {{row:pol_effect_vs_anchor}} of that: the broad laws (a tax, a quota, health insurance) do little for each person, while ending detention or granting citizenship does as much as the anchor or more;
+  - {{row:pol_implementation_adj}} of a change is applied in practice (about 37% of the Inter-American Court's reparation orders have been carried out in full, many more in part), and the self-reported changes get {{row:pol_evidence_adj}} for whether they happened as reported;
   - the change counts for the years a won reform counts on the site;
-  - credit: the Secretariat's share of the movement's work ({{row:pol_is_share}}, anchored on its 43% of the movement's programme spending), times Amnesty's share among the outside groups pushing the same changes ({{row:pol_movement_share}}), times the site's mobiliser's share for the governments and courts that make and apply the change.
-- **Individuals at risk:** about {{row:iar_people_improved}} people whose situation improved through the casework (judged from 2022's 60), half of them released. Each released person avoids {{row:released_years}} years of detention, counted in life satisfaction at the shared loss for a year in prison and in the deaths detention causes. A study of political prisoners in China found international publicity made release before sentencing 70% more likely, and after sentencing it had no effect. So we judge that {{row:iar_counterfactual_adj}} of the releases wouldn't have happened anyway.
-- **Relief:** the 7,771 recipients at about {{row:rel_per_person_gbp}} each (2022's rate), valued at the shared figure for humanitarian aid against cash.
+  - credit: the Secretariat's share of the movement's work ({{row:pol_is_share}}, between its 43% of the movement's programme spending and its 55% of the outcomes), times Amnesty's share among the outside groups pushing the same changes ({{row:pol_movement_share}}), times the site's mobiliser's share for the governments and courts that make and apply the change.
+- **Individuals at risk:** about {{row:iar_people_improved}} people whose situation improved through the casework (judged from 2021-2022, 60 in 2022 and more than 120 in 2021), half of them released. Each released person avoids {{row:released_years}} years of detention, counted in life satisfaction at the shared loss for a year in prison and in the deaths detention causes. A study of political prisoners in China found international publicity made release before sentencing 70% more likely, and after sentencing it had no effect. So we judge that {{row:iar_counterfactual_adj}} of the releases wouldn't have happened anyway.
+- **Relief:** the {{row:rel_recipients}} recipients at about {{row:rel_per_person_gbp}} each (2022's rate), valued at the shared figure for humanitarian aid against cash, which already carries the relief models' evidence, counterfactual and attribution steps.
 - **Side effects:** backlash against the work takes away {{row:pol_ue_backlash}} of the changes branch. Precedents and norms that protect people beyond those counted add {{row:pol_ue_wider}}. Other help for individuals at risk adds to the casework branch, and harsher treatment of some publicised prisoners takes away from it.
 - **Next dollar:** {{row:marginal_vs_past_average}} of the past average. The Secretariat cut spending and 61 posts in 2025, so money is a real constraint, but nothing shows the next dollar buys better work than the average.
 
 ### What drives the result
 
-The people a change directly affects move the result most, about thirtyfold across its range. Then come the missing-data slider, the mobiliser's share, what an average change does against the anchor, and the years a won reform counts. The relief branch is a small part of the spending but about two-fifths of the result: it is the Secretariat's own delivery, so it isn't divided among co-advocates and governments, and its value moves with the shared figure for humanitarian aid.
+The largest swings are three shared settings: the missing-data slider, the mobiliser's share and the years a won reform counts. Of the model's own inputs, the people an average change affects and what it does for them against the anchor move it most, then the share of the named changes' size the rest have and Amnesty's share of the push. The relief branch is a small part of the spending but a large share of the result: it is the Secretariat's own delivery, so it isn't divided among co-advocates and governments, and its value moves with the shared figure for humanitarian aid.
 
 ### Biggest uncertainties
 
-- What the 815 outcomes are: no list says how many people each covers, or which are laws, practices or individual cases.
+- What the 815 outcomes are: no list says how many people each covers, or which are laws, practices or individual cases; the people per change come from the 48 the accounts name, with our judgments of the people each affects.
 - Whether self-reported contributions are real: the report itself says the outcomes rest on teams' self-assessment.
 - One quasi-experimental study of a US policy anchors the effect of changes in some 150 countries.
 
@@ -47,7 +47,7 @@ The people a change directly affects move the result most, about thirtyfold acro
 
 ### How this model was checked
 
-Built on 27 November 2026 from the rights-advocacy template and checked by the site's preflight. Independent audit rounds follow (audits/amnesty-international-charityevals/).
+Built on 27 November 2026 from the rights-advocacy template and checked by independent audit rounds (audits/amnesty-international-charityevals/). Round 1 found two high and six medium findings, all fixed. The people per change is now the mean over the 48 changes the accounts name rather than a typical change, with the effect per person weighted by the same table, and a discount for the named changes being highlights. The relief branch no longer repeats the steps the shared value of humanitarian aid already carries. The evidence adjustment now asks only whether the self-reported changes happened. The cost is the average of 2021-2023. The Secretariat's share and the share of a change applied were re-anchored. Together these raised the result about threefold.
 
 ### Sources
 
@@ -57,4 +57,6 @@ Built on 27 November 2026 from the rights-advocacy template and checked by the s
 - [Amnesty International Limited, Report and financial statements 2022](https://www.amnesty.org/en/wp-content/uploads/2023/10/FIN4072702023ENGLISH.pdf)
 - [Amnesty International, Our Finances](https://www.amnesty.org/en/about-us/finances-and-pay/)
 - [Gruffydd-Jones (2021), International Attention and the Treatment of Political Prisoners](https://kar.kent.ac.uk/87458/23/Gruffydd-Jones_International%20attention_VoR.pdf)
+- [Pérez-Liñán, Schenoni and Morrison, Compliance in Time: Lessons from the Inter-American Court of Human Rights](https://discovery.ucl.ac.uk/id/eprint/10166821/1/ComplianceInTime_20210920.pdf)
+- [Biggs et al. (2017), Women's Mental Health and Well-being 5 Years After Receiving or Being Denied an Abortion, JAMA Psychiatry](https://doi.org/10.1001/jamapsychiatry.2016.3478)
 - [Venkataramani et al. (2017), Health consequences of the US DACA programme, Lancet Public Health](https://discovery.ucl.ac.uk/10040450/1/1-s2.0-S2468266717300476-main.pdf)
