@@ -17,7 +17,7 @@ A hatchery that nurses its larvae at a lower density, in water kept within range
 ### How the model works
 
 - **What a dollar is**: a dollar of the new charity's budget over its first five years (the site's shared span for ideas). Year one costs the shared first-year budget of an incubated charity; later years the shared fixed costs (from the accounts of fish welfare charities a few years after founding) plus about {{row:variable_costs_later_years}} a year of programme costs, growing into full size. That is about {{row:cost_total}} in all.
-- **Reach**: by year five, hatcheries producing {{row:share_reached}} of India's fry. About {{row:spawn_to_fry_survival}} of the larvae stocked survive to fry, so more larvae than fry live through the nursery. {{row:share_not_yet_compliant}} are not already nursed under the better practices.
+- **Reach**: by year five, hatcheries producing {{row:share_reached}} of India's fry. About {{row:spawn_to_fry_survival}} of the larvae stocked survive to fry, so more larvae than fry live in the nursery; on average a larva stocked lives {{row:share_of_nursery_lived}} of the period. {{row:share_not_yet_compliant}} are not already nursed under the better practices.
 - **Effect**: the shared figure for this change, about 17 days in a carp nursery times the suffering the practices spare each day (our judgment, anchored on the shared broiler figure for more space alone), times the shared weight for how far a fish that young can suffer compared with an adult ({{row:juvenile_capacity_adj}}).
 - **Years**: the practices count for the site's standard years a won change counts, from about {{row:years_until_effect}} years after the money is given, discounted.
 - **Adjustments**: no study's effect is used, so there is no validity adjustment; the thin evidence is the site's missing-data discount. Then the charity's share among those doing the work, the mobiliser's share for the hatcheries, and the share of larvae at engaged hatcheries nursed as intended ({{row:implementation_adj}}).
@@ -48,7 +48,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 ### How this model was checked
 
-It is the pilot of the build-idea-cea skill. Preflight passes. An independent audit (audit-cea, idea models) found the thin evidence cut three times, a counterfactual that repeated the years-counted slider, the wrong stage counted (fry rather than the larvae nursed), an old fry count, a reach anchored on another country and a typed life-stage weight; all are fixed in this version, which awaits a verification round.
+It is the pilot of the build-idea-cea skill. Preflight passes. An independent audit (audit-cea, idea models) found in its first round the thin evidence cut three times, a counterfactual that repeated the years-counted slider, the wrong stage counted (fry rather than the larvae nursed), an old fry count, a reach anchored on another country and a typed life-stage weight; its second round confirmed those fixed and found the larvae that die counted for the whole nursery, now counted for the part they live, and a closing charity charged three years rather than two, now two.
 
 ### Sources
 

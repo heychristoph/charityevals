@@ -253,6 +253,12 @@ describe("idea models (theoretical, no charity runs them)", () => {
     expect(ideaCodes(withRow(idea(), "organisation_success", { single_event: undefined }))).toContain("idea:");
     expect(ideaCodes(withRow(idea(), "scale_share_if_running", { formula: "0.7" }))).toContain("idea:");
     expect(ideaCodes(withRow(idea(), "scale_share_if_running", { formula: "@meta.success_chance_new_org / @new_charity.survival_chance", single_event: true }))).toContain("idea:");
+    // The reach factor without the division by survival counts the closing twice.
+    expect(ideaCodes(withRow(idea(), "scale_share_if_running", { formula: "@meta.success_chance_new_org" }))).toContain("idea:scale_share_if_running");
+    // A second survival event.
+    expect(ideaCodes(withRow(idea(), "implementation_adj", { formula: "@new_charity.survival_chance", value: undefined, kind: undefined, source: undefined, single_event: true }))).toContain("idea:");
+    // Another success step than the shared one.
+    expect(ideaCodes(withRow(idea(), "success_adj", { formula: "organisation_success" }))).toContain("idea:success_adj");
   });
   it("every branch of an idea is thin", () => {
     expect(ideaCodes(withRow(idea(), "missing_data_adj", { formula: "1", explainer: "Measured, says the builder, with a rationale long enough to pass the check." }))).toContain("idea:missing_data_adj");

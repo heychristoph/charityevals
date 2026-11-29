@@ -5,7 +5,7 @@
 // rows sit inside plausible bounds. `npm run check` fails on any high-severity finding.
 import { parse, type Node } from "./expr";
 import { assumptionValues, compute, hasRange, isCharityRef, readsAsDestination, type Library, type ResolvedModel } from "./model";
-import { MOVED_MONEY_SECTION, SUCCESS_FACT } from "./moved-money";
+import { MOVED_MONEY_SECTION, SUCCESS_ADJUSTMENT_FORMULA, SUCCESS_FACT, sameFormula } from "./moved-money";
 import { rowsFeeding } from "./sensitivity";
 import { bridgesOf } from "./bridges";
 import { CLIMATE_REQUIRED, MOBILISER_ROW, SAD_FACT_VERSION, TEMPLATES, allowedUnits, perDollarIds, type Family } from "./templates";
@@ -109,6 +109,20 @@ function lintIdea(lib: Library, m: ResolvedModel, path: Set<string>, add: Add) {
     add("high", "idea", "the new charity's success isn't drawn as one event", `Mark the success step's chance (organisation_success) "single_event": true: the charity keeps going or it doesn't (docs/normalization.md 2.18).`);
   if (direct.length && reads(SUCCESS_FACT).some((r) => r.single_event))
     add("high", "idea", "two success steps: the shared success chance drawn as an event and the survival chance", `Keep one: a direct idea draws @${IDEA_SURVIVAL} and takes @${SUCCESS_FACT} only in scale_share_if_running; a meta idea the shared step alone.`);
+  if (direct.length) {
+    // The split's three rows, as idea-rows.json has them: the reach factor divides the shared chance by the
+    // survival drawn, so the closing is counted once; one survival event; the shared success step.
+    const factor = `@${SUCCESS_FACT} / @${IDEA_SURVIVAL}`;
+    const meta = reads(SUCCESS_FACT);
+    if (meta.length !== 1 || !sameFormula(meta[0].formula, factor) || meta[0].section !== "reach")
+      add("high", "idea", `the shared chance of success enters other than as the reach factor ${factor}`, `Read @${SUCCESS_FACT} once, in scale_share_if_running = ${factor} (reach section), multiplying the family's reach total: without the division the closing counts twice.`, meta[0]?.id);
+    const survivals = direct.filter((r) => r.single_event);
+    if (survivals.length !== 1 || survivals[0].id !== "organisation_success" || direct.length !== survivals.length + direct.filter((r) => r.id === "scale_share_if_running").length)
+      add("high", "idea", `the survival chance is read by ${direct.map((r) => r.id).join(", ")}`, `Draw it once: organisation_success = @${IDEA_SURVIVAL} (single_event), read elsewhere only by scale_share_if_running.`);
+    const step = m.byId.get("success_adj");
+    if (!step || !path.has(step.id) || !sameFormula(step.formula, SUCCESS_ADJUSTMENT_FORMULA))
+      add("high", "idea", "success_adj isn't the shared success step", `Set success_adj = ${SUCCESS_ADJUSTMENT_FORMULA} (src/engine/moved-money.ts), in total_adj.`, "success_adj");
+  }
   if (!onPath.some((r) => r.factDeps.includes(IDEA_YEARS)))
     add("high", "idea", `no row on the result's path reads @${IDEA_YEARS}`, `Count the new charity's budget and reach over years_counted = @${IDEA_YEARS} (build-idea-cea references/idea-rows.md).`);
   for (const mk of m.rows.filter((r) => /(^|_)missing_data_adj$/.test(r.id) && squash(r.formula ?? "") === "1"))

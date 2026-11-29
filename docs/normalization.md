@@ -1856,7 +1856,8 @@ evaluator view still reproduces every `expected`. Every slider moves every model
    theoretical models gets our own model of its actual work where it has operating data to build one from.
    *Our own idea models* (November 2026, build-idea-cea): an idea no charity runs yet is `theoretical` without
    `runs`, on a charity record of its own (the hypothetical new charity), shown on the Ideas page and never
-   ranked, its charity record kept out of the lists of charities; its dollar is the new charity's first five years'
+   ranked, its charity record kept out of the lists of charities (llms.txt, similar charities; the full data files keep
+   it, labelled an idea); its dollar is the new charity's first five years'
    budget (facts/new_charity.json), reached by the one shared chance that a new organisation succeeds (2.7), every
    branch thin. The lint's `idea` checks enforce it.
 2. **Several programmes:** a kept model of a charity that runs more than one is weighted by funding share

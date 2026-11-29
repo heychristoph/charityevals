@@ -75,7 +75,8 @@ recipe in idea-rows.md). Everything in build-cea step 3 applies, except:
 - **Charity record** `charities/<idea-id>.json`: `id`, `name` `"<Title> (idea)"`, `cause`, `summary`
   ("An idea for a new charity, not yet founded: …", and who proposes it). No website, donate link,
   `spending` or `lines`: there are no accounts. It has its pages and its row on the Ideas page, but stays
-  out of the lists of charities (`isIdeaCharity`, src/engine/model.ts).
+  out of the lists of charities (`isIdeaCharity`, src/engine/model.ts: llms.txt, similar charities); the
+  full data files (/llms-full.txt, /data/charities.json) keep every record, the idea's summary saying what it is.
 - `beneficiaries`: OURS in scripts/beneficiary-countries.ts, from the place the programme is set.
 - A new physical change's figure (SADs per animal, an effect per person) goes into facts/ as a ranged
   judgment, like any shared figure (Convention I7).

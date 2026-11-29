@@ -49,12 +49,12 @@ when the rows change.
   country or setting the model places the charity in.
 - **I4. One chance of success, one success step.** Every new organisation, meta or direct, takes the one
   shared chance `@meta.success_chance_new_org` and the one failure form, src/engine/moved-money.ts's
-  success step word for word (`failure_money_share`, `failure_cost_share` from `@meta.failure_years_run`).
+  success step word for word (`failure_money_share`, `failure_cost_share`).
   A direct idea splits the chance in two so the single event is only the closing: `organisation_success
   = @new_charity.survival_chance` (`single_event`; those that close do no significant good, so its
-  `failure_money_share` is 0) and `scale_share_if_running = @meta.success_chance_new_org /
+  `failure_money_share` is 0 and `failure_cost_share` its first `@new_charity.closing_years` of budget) and `scale_share_if_running = @meta.success_chance_new_org /
   @new_charity.survival_chance` on its reach (a running charity that stays small); the expectation is the
-  shared chance either way. A money-moved or careers idea uses its moved-money rows' step alone. This is the
+  shared chance either way, and the lint checks the three rows as idea-rows.json has them. A money-moved or careers idea uses its moved-money rows' step alone (meta failure years, `@meta.failure_years_run`). This is the
   only "does the charity get going" question: reach is the successful charity's (never shaded again for
   "may stay small"), `implementation_adj` the share delivered as intended, a policy branch's `p_success`
   the chance the policy passes given the charity campaigns (a separate event).
@@ -80,6 +80,7 @@ when the rows change.
 - **I9. Never ranked, said plainly.** `theoretical` without `runs`; the summary opens "An idea, not a
   charity:", the write-up "This is an idea, not a charity". No comparison with charities or other ideas.
 - **I10. The life stage counted.** The reach counts the animals at the stage the change touches (larvae
-  stocked in a nursery, not fry sold), the shared figure prices that stage's days, and a young animal's
+  stocked in a nursery, not fry sold), the shared figure prices that stage's days (those that die there
+  counted for the share of the period they live), and a young animal's
   capacity to suffer reads the shared stage weight (`@sad_factors.young_fish_capacity_vs_adult` for fish
   larvae and fry; normalization.md 2.4), never a typed one.

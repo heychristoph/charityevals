@@ -127,7 +127,7 @@
    },
    {
     "total": "1000 * animals_affected_per_year / cost_total",
-    "text": "young fish a year raised in better nurseries, if the charity succeeds"
+    "text": "young fish a year raised in better nurseries, if the charity keeps going"
    },
    {
     "op": "× {result / (1000 * animals_affected_per_year / cost_total)}",
@@ -331,7 +331,7 @@
     "quote": "around 40,000 million fry, produced by around 2000 hatcheries",
     "retrieved": "2026-11-29"
    },
-   "explainer": "Our judgment: by its fifth year a small charity might work closely with 20 to 40 hatcheries. India had around 2,000 carp hatcheries producing 40 billion fry about 2015 (the review cited), about 20 million fry each, and more since, so 20 to 40 of them are about 1% of India's fry; from 0.3% (a handful) to 4% (the larger hatcheries, or a state programme). For a fish charity's reach a few years in: Shrimp Welfare Project, four years after founding, reports 6.5 billion shrimps a year stunned (Ambitious Impact's post, the idea's source), about 1% of the farmed shrimp of the countries it works in; Fish Welfare Initiative's farmer programme reached far fewer fish (grow-out ponds hold thousands, not millions)."
+   "explainer": "Our judgment of what a new charity that reaches its hoped-for scale (the successful two in five of Ambitious Impact's record) works with by its fifth year: 20 to 40 hatcheries. India had around 2,000 carp hatcheries producing 40 billion fry about 2015 (the review cited), about 20 million fry each, and more since, so 20 to 40 of them are about 1% of India's fry; from 0.3% (a handful) to 4% (the larger hatcheries, or a state programme). For a fish charity's reach a few years in: Shrimp Welfare Project, about four years after founding, reports 6.5 billion shrimps a year stunned (Ambitious Impact's post, the idea's source). The charities that stay smaller are scale_share_if_running's, not this row's."
   },
   {
    "id": "animals_per_year",
@@ -386,12 +386,20 @@
    "explainer": "The shared weight for fish from first feeding to fingerling against the adult fish the species step's welfare range describes (facts: sad_factors.young_fish_capacity_vs_adult). A life stage, not a species weight: the species step below puts in Rethink Priorities' fish range."
   },
   {
+   "id": "share_of_nursery_lived",
+   "section": "effect",
+   "label": "Share of the nursery period a larva stocked lives",
+   "format": "percent",
+   "formula": "spawn_to_fry_survival + (1 - spawn_to_fry_survival) * 0.5",
+   "explainer": "The larvae that survive to fry live the whole nursery; the ones that die live, on average, half of it if deaths are spread evenly. Carp nursery losses are heavier in the first days of feeding, which would lower this, while the suffering of dying, not counted elsewhere, raises it; the half is the middle of the two."
+  },
+  {
    "id": "sads_per_animal_year",
    "section": "effect",
-   "label": "SADs averted per larva nursed to fry under the changed practices",
+   "label": "SADs averted per larva stocked under the changed practices",
    "format": "small",
-   "formula": "@sad_factors.sads_per_juvenile_fish_nursery_reform * juvenile_capacity_adj",
-   "explainer": "The shared figure for this change (facts: sad_factors.sads_per_juvenile_fish_nursery_reform, 2026 SADs: about 17 days in a carp nursery times the pain the better practices spare each day) times a larva's capacity to suffer. Each year's larvae are a new cohort, so the yearly flow times this is the suffering averted a year."
+   "formula": "@sad_factors.sads_per_juvenile_fish_nursery_reform * juvenile_capacity_adj * share_of_nursery_lived",
+   "explainer": "The shared figure for this change (facts: sad_factors.sads_per_juvenile_fish_nursery_reform, 2026 SADs: about 17 days in a carp nursery times the pain the better practices spare each day, for a larva alive through it) times a larva's capacity to suffer and the share of the nursery a larva stocked lives. Each year's larvae are a new cohort, so the yearly flow times this is the suffering averted a year."
   },
   {
    "id": "years_of_impact",
@@ -541,8 +549,8 @@
    "section": "adjustments",
    "label": "Share of the budget a failing charity spends",
    "format": "percent",
-   "formula": "(budget_year_1 + (@meta.failure_years_run - 1) * later_year_budget) / total_expenses",
-   "explainer": "A failing charity spends its first years' budget before closing: the shared years a failing new organisation runs (facts: meta.failure_years_run) out of the five counted."
+   "formula": "(budget_year_1 + (@new_charity.closing_years - 1) * later_year_budget) / total_expenses",
+   "explainer": "A charity that closes spends its first years' budget before it does: the shared years a closing new charity runs (facts: new_charity.closing_years, about two) out of the five counted."
   },
   {
    "id": "success_adj",
