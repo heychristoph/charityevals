@@ -1,6 +1,6 @@
 # Audit round 10 (scoped verification): Prison Policy Initiative
 Result: 0.0546 years of healthy life per 1,000 dollars at the defaults (was 0.05399). Verdict: pass.
-Model-sha: 7dabf453f50e9a9b20413774f4c1624ece15632c7a33e12d8b3d3ce860d95541
+Model-sha: 39143f1549ef8f5feee9862c4e41fb927b7fe29603bd017879b4cfb61f8fb5bf
 Rules: 0.3.13
 
 ## Scope
@@ -21,7 +21,7 @@ Credit rule 2.24, step 5 (re-judged shares): st_attribution_share_shared (4% to 
 No high or medium findings.
 
 Verdict: pass
-Model-sha: 7dabf453f50e9a9b20413774f4c1624ece15632c7a33e12d8b3d3ce860d95541
+Model-sha: 39143f1549ef8f5feee9862c4e41fb927b7fe29603bd017879b4cfb61f8fb5bf
 
 Re-stamped (17 Nov 2026), rule mobiliser-share-30: typed results in the model's text made placeholders or recomputed at the 30% mobiliser share, and wrong prose placeholders corrected; no row changes. Mechanical: headline 0.05462 → 0.01639 (−70%), 22 rows changed, against bc9e3979.
 
@@ -30,3 +30,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (28 Nov 2026): 28 Nov 2026: jus_evidence_adj (Brennan) and ue_dec_crime (Prison Policy Initiative) now read the shared @incarceration.decarceration_evidence_adj and @incarceration.decarceration_crime_share, same values; headline unchanged. Mechanical: headline unchanged, against ed930f91.
