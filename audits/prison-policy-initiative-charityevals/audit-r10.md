@@ -31,4 +31,4 @@ Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value 
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
 
-Re-stamped (28 Nov 2026): 28 Nov 2026: jus_evidence_adj (Brennan) and ue_dec_crime (Prison Policy Initiative) now read the shared @incarceration.decarceration_evidence_adj and @incarceration.decarceration_crime_share, same values; headline unchanged. Mechanical: headline unchanged, against 1be90087.
+Re-stamped (28 Nov 2026): 28 Nov 2026: jus_evidence_adj (Brennan) and ue_dec_crime (Prison Policy Initiative) now read the shared @incarceration.decarceration_evidence_adj and @incarceration.decarceration_crime_share, same values; headline unchanged. Mechanical: headline unchanged, against ed930f91.
