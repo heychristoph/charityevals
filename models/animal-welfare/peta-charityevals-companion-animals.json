@@ -1816,8 +1816,8 @@
       "section": "donor",
       "label": "Staff pay as a share of total cost",
       "format": "percent",
-      "formula": "(staff_salaries + fsap_services * fsap_staff_share) / total_expenses",
-      "explainer": "PETA's own: its salaries and the Foundation staff it pays for, over total expenses."
+      "formula": "(staff_salaries + fsap_services * fsap_staff_share) / (total_expenses - in_kind_total)",
+      "explainer": "PETA's own: its salaries and the Foundation staff it pays for, over its cash expenses (donated services and goods out, as in the cost)."
     },
     {
       "id": "salary_gap",
@@ -1872,7 +1872,7 @@
       "label": "Owners: life satisfaction gained per owner eased, in WELLBYs",
       "format": "number",
       "formula": "own_burden_gap_sd * @wellby_factors.wellbys_per_sd_year * own_years_burdened",
-      "explainer": "The gap in SDs at the site's one rate of WELLBYs per SD-year, over the months it lasts (within a year, so not discounted), for the fieldwork families. Owners whose animals PETA euthanized at their request are relieved of watching it suffer for only as long as the animal would have lived (eol_owner_years_burdened), so their term uses that duration; the loss of the animal was on its way either way."
+      "explainer": "The gap in SDs at the site's one rate of WELLBYs per SD-year, over the months it lasts (within a year, so not discounted), for the fieldwork families. Owners whose animals PETA euthanized at their request have their own row (eol_owner_ls_gain), lasting only as long as the dying animal would have lived."
     },
     {
       "id": "own_share_burdened_need",
@@ -1906,6 +1906,14 @@
       "explainer": "The animal would have died after the days of suffering above (eol_owner_pain_days), so the owner's burden of watching it can't last longer than that."
     },
     {
+      "id": "eol_owner_ls_gain",
+      "section": "effect",
+      "label": "Owners: life satisfaction gained per owner relieved by a free euthanasia, in WELLBYs",
+      "format": "number",
+      "formula": "own_burden_gap_sd * @wellby_factors.wellbys_per_sd_year * eol_owner_years_burdened",
+      "explainer": "The same gap, for only as long as the dying animal would have lived (eol_owner_years_burdened)."
+    },
+    {
       "id": "people_missing_data_adj",
       "section": "adjustments",
       "label": "Owners: counted less where the outcome isn't measured",
@@ -1918,7 +1926,7 @@
       "section": "outcome",
       "label": "Owners: life satisfaction gained, in WELLBYs",
       "format": "number",
-      "formula": "own_burden_gap_sd * @wellby_factors.wellbys_per_sd_year * (fld_share_burdened * own_years_burdened * fld_families * fld_counterfactual_adj * fld_implementation_adj + own_share_burdened_need * eol_owner_years_burdened * eol_owner_requested * eol_counterfactual_adj) * people_missing_data_adj",
+      "formula": "(own_ls_gain * fld_share_burdened * fld_families * fld_counterfactual_adj * fld_implementation_adj + eol_owner_ls_gain * own_share_burdened_need * eol_owner_requested * eol_counterfactual_adj) * people_missing_data_adj",
       "unit": "WELLBYs"
     },
     {

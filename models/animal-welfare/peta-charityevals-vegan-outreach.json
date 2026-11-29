@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "peta",
   "owner": "charityevals",
-  "summary": "PETA's food work in the year to 31 July 2025: about 92,800 free vegan starter kits, vegan social-media content with over 100 million views, farm and slaughterhouse investigations, and company campaigns, chief among them the end of plant-milk upcharges at Starbucks, Dunkin', Tim Hortons and other chains. At the site's defaults it comes to about {{result}} years of healthy life per $1,000, most of it from the greenhouse gases and farm ammonia of the milk and meals people stop buying (the plant-milk wins carry most of the tonnes), then eaters' health, and least from the fish, chickens, pigs and cows not raised. No study measures what PETA's kits, posts or the upcharges' end changed: the effect per person comes from a meta-analysis of trials of similar persuasion, which finds it small, and the extra plant-milk drinks are our judgment, so the model's own ranges together span more than a thousandfold and the figure is mostly uncertainty; every branch is discounted for missing outcome data. Estimated as a past average: the year's whole food budget over what it achieved",
+  "summary": "PETA's food work in the year to 31 July 2025: about 92,800 free vegan starter kits, vegan social-media content with over 100 million views, farm and slaughterhouse investigations, and company campaigns, chief among them the end of plant-milk upcharges at Starbucks, Dunkin', Tim Hortons and other chains. At the site's defaults it comes to about {{result}} years of healthy life per $1,000, most of it from the greenhouse gases and farm ammonia of the milk and meals people stop buying (the plant-milk wins carry most of the tonnes), then eaters' health, and least from the fish, chickens, pigs and cows not raised. No study measures what PETA's kits, posts or the upcharges' end changed: the effect per person comes from a meta-analysis of trials of similar persuasion, which finds it small, and the extra plant-milk drinks are our judgment, so the model's own ranges together span several hundredfold and the figure is mostly uncertainty; every branch is discounted for missing outcome data. Estimated as a past average: the year's whole food budget over what it achieved.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: PETA vegan outreach and food campaigns (year to 31 July 2025)",
@@ -1050,28 +1050,46 @@
       }
     },
     {
-      "id": "kg_co2e_per_meal",
+      "id": "us_kg_co2e_per_kg_meat",
+      "section": "effect",
+      "label": "Climate: greenhouse gases per kg of US meat replaced, net",
+      "format": "number",
+      "formula": "@diet_effects.us_kg_co2e_per_kg_meat",
+      "unit": "kg CO2e / kg",
+      "explainer": "The shared US figure (facts/diet_effects.json): US life cycles, without tropical land-use change, for US eaters."
+    },
+    {
+      "id": "other_meal_kg_co2e",
       "domain": "positive",
       "section": "effect",
-      "label": "Climate: greenhouse gases avoided per US animal-product meal replaced, net of the plant-based meal",
+      "label": "Climate: greenhouse gases avoided per US meal with only eggs, dairy or fish, net",
       "format": "number",
       "value": {
-        "low": 0.6,
-        "best": 1.4,
-        "high": 3
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.9
       },
       "kind": "judgment",
       "unit": "kg CO2e / meal",
-      "explainer": "Our judgment for US meals, without tropical deforestation (global per-kg figures carry it, US meat mostly doesn't). About 0.15 kg carcass weight of meat a meal (the shared meat_per_meal_kg), in the US mix by weight of roughly 45% chicken, 30% beef and 25% pork: US beef about 21 kg CO2e per kg carcass (Rotz and colleagues 2019, Agricultural Systems), pork about 5 and chicken about 3.5 (Poore and Nemecek 2018's figures without land-use change), about 9 kg per kg of meat, 1.4 kg a meal less a little for the plant meal; egg, dairy and fish meals are lower. 1.4 kg, from 0.6 (mostly chicken, egg and dairy meals) to 3 (more beef)."
+      "explainer": "Our judgment: an egg or dairy meal is about 0.3 to 0.5 kg CO2e on US life cycles (the shared US dairy serving is 0.3), a fish meal about 0.5 to 1. 0.4, from 0.2 to 0.9."
+    },
+    {
+      "id": "kg_co2e_per_meal",
+      "section": "effect",
+      "label": "Climate: greenhouse gases avoided per US animal-product meal replaced, net of the plant-based meal",
+      "format": "number",
+      "formula": "land_meat_meal_share * meat_per_meal_kg * us_kg_co2e_per_kg_meat + (1 - land_meat_meal_share) * other_meal_kg_co2e",
+      "unit": "kg CO2e / meal",
+      "explainer": "Meat meals at the shared US figure per kg times the shared meat per meal, the other meals at their own judgment: about 1.1 kg."
     },
     {
       "id": "dairy_kg_co2e_per_meal",
       "section": "effect",
       "label": "Climate: greenhouse gases avoided per dairy serving replaced",
       "format": "number",
-      "formula": "@diet_effects.dairy_kg_co2e_per_meal",
+      "formula": "@diet_effects.us_dairy_kg_co2e_per_serving",
       "unit": "kg CO2e / serving",
-      "explainer": "The shared figure (facts/diet_effects.json): a 250 ml serving of milk against soy milk."
+      "explainer": "The shared US figure (facts/diet_effects.json, Thoma and colleagues 2013): US and Canadian coffee-shop milk, on the US life cycle as for the meat, not the global figure with tropical land-use change."
     },
     {
       "id": "meat_per_meal_kg",
@@ -1104,6 +1122,38 @@
       "formula": "@diet_effects.health_dalys_per_kg_meat",
       "explainer": "The shared judgment (facts/diet_effects.json): red and processed meat's burden in GBD 2021 against poultry's none and the weak evidence for unprocessed red meat. A side effect, weighed by the shared slider.",
       "side_effect": "added"
+    },
+    {
+      "id": "seafood_per_meal_kg",
+      "section": "effect",
+      "label": "Health: fish per fish meal, live weight",
+      "format": "number",
+      "formula": "@diet_effects.seafood_per_meal_kg",
+      "unit": "kg / meal",
+      "explainer": "The shared figure (facts/diet_effects.json)."
+    },
+    {
+      "id": "seafood_health_dalys_per_kg",
+      "section": "effect",
+      "label": "Health, side effect: healthy years gained by eaters per kg of fish not eaten (a loss: omega-3)",
+      "format": "number",
+      "formula": "@diet_effects.seafood_health_dalys_per_kg",
+      "explainer": "The shared figure (facts/diet_effects.json). A side effect, weighed by the shared slider.",
+      "side_effect": "added"
+    },
+    {
+      "id": "fish_share_other_meals",
+      "domain": "share",
+      "section": "effect",
+      "label": "Health: share of the meals without land meat that contain fish",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the other replaced meals are mostly egg and dairy dishes, some fish. 30%, from 15% to 50%."
     },
     {
       "id": "methane_share",
@@ -1151,9 +1201,9 @@
       "section": "outcome",
       "label": "Health, side effect: eaters' healthy years gained",
       "format": "number",
-      "formula": "meals_credited * land_meat_meal_share * meat_per_meal_kg * health_dalys_per_kg_meat",
+      "formula": "meals_credited * (land_meat_meal_share * meat_per_meal_kg * health_dalys_per_kg_meat + (1 - land_meat_meal_share) * fish_share_other_meals * seafood_per_meal_kg * seafood_health_dalys_per_kg)",
       "unit": "DALYs",
-      "explainer": "Through the production response, since others eat a little more as prices fall; fish meals' omega-3 and the alternatives' own salt and fat are within the shared figure's range."
+      "explainer": "Through the production response, since others eat a little more as prices fall; land meat at the shared per-kg figure, fish meals at the shared omega-3 loss."
     },
     {
       "id": "staff_salaries",
@@ -1211,8 +1261,8 @@
       "section": "donor",
       "label": "Staff pay as a share of total cost",
       "format": "percent",
-      "formula": "(staff_salaries + fsap_services * fsap_staff_share) / total_expenses",
-      "explainer": "PETA's own: its salaries and the Foundation staff it pays for, over total expenses."
+      "formula": "(staff_salaries + fsap_services * fsap_staff_share) / (total_expenses - in_kind_total)",
+      "explainer": "PETA's own: its salaries and the Foundation staff it pays for, over its cash expenses (donated services and goods out, as in the cost)."
     },
     {
       "id": "salary_gap",

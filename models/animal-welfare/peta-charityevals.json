@@ -3,8 +3,8 @@
   "name": "PETA",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"USA":0.7,"CHN":0.15,"MUS":0.05,"ZAF":0.05,"ITA":0.05},
-  "beneficiaries_note": "Our build: by share of the result at the defaults (a judgment): US laboratory animals and the US fur and fibre market; China, where most fur is farmed; Mauritius's research monkeys; South Africa's mohair goats and ostriches; Italy (Max Mara).",
+  "beneficiaries": {"CHN":0.4,"FIN":0.1,"POL":0.1,"USA":0.25,"MUS":0.05,"ZAF":0.05,"KHM":0.05},
+  "beneficiaries_note": "Our build: by where the animals live, weighted by the result at the defaults (a judgment): fur mostly farmed in China, then Finland and Poland; US laboratory rodents and frogs; research monkeys from Mauritius and Cambodia; South Africa's mohair goats and ostriches.",
   "template": "corporate-campaign",
   "estimate_basis": "past_average",
   "charity": "peta",
@@ -14,7 +14,7 @@
     "publisher": "charityevals",
     "title": "charityevals' estimate: PETA campaigns aimed at companies and institutions (animal testing, fur, skins and fibres; year to 31 July 2025)",
     "url": "https://charityevals.org/peta",
-    "published": "2026-11-28",
+    "published": "2026-11-29",
     "retrieved": "2026-11-28"
   },
   "resources": [
@@ -42,8 +42,8 @@
   "story": {
     "sentence": "$1,000 of PETA's campaigns aimed at labs, airlines and fashion retailers spares monkeys, mice, frogs and fur-farmed animals **{1000 * sads_per_donor_dollar} days of suffering**.",
     "questions": {
-      "fur_shein": "How many fur-farmed animals went into the real fur SHEIN's sellers stopped selling?",
-      "fur_vonmaur": "How many fur-farmed animals went into the fur Von Maur stopped selling?",
+      "fur_shein_share": "What share of US fur did SHEIN's sellers sell?",
+      "fur_vonmaur_share": "What share of US fur did Von Maur sell?",
       "fur_not_bought_elsewhere": "How much of that fur did buyers not buy elsewhere?",
       "fur_partner_share": "How much of the push on those retailers was PETA's?",
       "lab_others_per_year": "How many mice, rats and frogs a year did the companies' and schools' pledges spare?"
@@ -467,19 +467,64 @@
       "explainer": "Our judgment: a closed lab's animals go to other studies or sanctuaries, and its researchers may restart elsewhere. Half, from 30% to 80%."
     },
     {
-      "id": "lab_supply_monkeys",
+      "id": "lab_maleth_monkeys",
       "domain": "positive",
       "section": "reach",
-      "label": "Labs: monkeys a year in the supply chain PETA blocked (Maleth Aero's flights, the planned Bainbridge facility)",
+      "label": "Labs: monkeys a year Maleth Aero flew to labs before it stopped (August 2024)",
       "format": "number",
       "value": {
-        "low": 2000,
-        "best": 8000,
-        "high": 20000
+        "low": 500,
+        "best": 1500,
+        "high": 4000
       },
       "kind": "judgment",
       "unit": "animals / year",
-      "explainer": "Our judgment: Maleth Aero flew monkeys from Mauritius to US labs (a few shipments a year, hundreds of monkeys each), and the Bainbridge facility was planned to hold over 30,000 monkeys (Form 990 line 4b), a turnover of perhaps several thousand a year. 8,000, from 2,000 to 20,000."
+      "explainer": "Our judgment: Maleth Aero carried monkeys from Mauritius to US labs, a few shipments a year of a few hundred animals (Form 990 line 4b: it stopped after nearly 115,000 PETA supporters wrote; PETA, 30 August 2024). 1,500, from 500 to 4,000.",
+      "source": {
+        "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
+        "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
+        "page": "Part III line 4b",
+        "quote": "AFTER HEARING FROM NEARLY 115,000 PETA SUPPORTERS, AELF FLIGHT SERVICE'S MALETH AERO AIRLINES STOPPED TRANSPORTING MONKEYS TO LABORATORIES",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "lab_bainbridge_chance",
+      "domain": "share",
+      "section": "effect",
+      "label": "Labs: chance the year's events end the planned Bainbridge monkey facility",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "The city and development authority withdrew support in February 2024, before the year; in the year a judge rejected $3.5m of city bonds, but the developer's suit continues and PETA was still urging the city to stop it, so the facility is stalled, not blocked. One event, drawn as happens or doesn't: 30%, from 10% to 60%.",
+      "single_event": true
+    },
+    {
+      "id": "lab_bainbridge_monkeys",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Labs: monkeys a year the Bainbridge facility would have held",
+      "format": "number",
+      "value": {
+        "low": 3000,
+        "best": 8000,
+        "high": 15000
+      },
+      "kind": "judgment",
+      "unit": "animals / year",
+      "explainer": "Our judgment: planned for over 30,000 monkeys (Form 990 line 4b), a turnover of several thousand a year as animals are sold to labs. 8,000, from 3,000 to 15,000."
+    },
+    {
+      "id": "lab_supply_monkeys",
+      "section": "reach",
+      "label": "Labs: monkeys a year in the supply chain the year's wins affect (Maleth Aero, Bainbridge at its chance)",
+      "format": "number",
+      "formula": "lab_maleth_monkeys + lab_bainbridge_chance * lab_bainbridge_monkeys",
+      "unit": "animals / year"
     },
     {
       "id": "lab_supply_counterfactual",
@@ -493,7 +538,7 @@
         "high": 0.15
       },
       "kind": "judgment",
-      "explainer": "Our judgment: another airline flies the monkeys and another facility holds them; demand for research monkeys is unchanged. 5%, from 1% to 15%."
+      "explainer": "Our judgment: another airline flies the monkeys and another facility holds them (the same developer has taken over a site in LaBelle, Florida); demand for research monkeys is unchanged. 5%, from 1% to 15%."
     },
     {
       "id": "lab_primates_net",
@@ -507,16 +552,74 @@
       "id": "lab_others_per_year",
       "domain": "positive",
       "section": "reach",
-      "label": "Labs and companies: rodents, frogs and other animals a year no longer used",
+      "label": "Labs and companies: rodents and other animals a year no longer used under the companies' pledges",
       "format": "integer",
       "value": {
-        "low": 2000,
-        "best": 10000,
-        "high": 40000
+        "low": 1000,
+        "best": 5000,
+        "high": 30000
       },
       "kind": "judgment",
       "unit": "animals / year",
-      "explainer": "Our judgment from the year's wins: Kewpie's ban on tests not required by law, the National Watermelon Promotion Board and the University of Wisconsin food institute's sponsors (Coca-Cola, PepsiCo and a dozen others) stopping animal tests, Creative Biolabs dropping the forced swim test, the European Respiratory Society ending live animals in its courses, Taiwan's FDA dropping its advice to test bone-health claims on animals, and over 10,000 silicone Kind Frogs given to schools in place of dissected frogs. 10,000 a year, from 2,000 to 40,000."
+      "explainer": "Our judgment from the year's company wins: Kewpie's ban on tests not required by law, the National Watermelon Promotion Board and the University of Wisconsin food institute's sponsors (Coca-Cola, PepsiCo and a dozen others) stopping animal tests, Creative Biolabs dropping the forced swim test, and the European Respiratory Society ending live animals in its courses (Taiwan's FDA guidance is a government change, left with the policy model). 5,000 a year, from 1,000 to 30,000."
+    },
+    {
+      "id": "lab_frogs_given",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Classroom dissection: silicone Kind Frogs PETA gave schools by 31 July 2025",
+      "format": "integer",
+      "value": {
+        "low": 6000,
+        "best": 8000,
+        "high": 10000
+      },
+      "kind": "judgment",
+      "unit": "frogs",
+      "explainer": "PETA had given over 7,000 by March 2025 and more than 10,000 in 2025 (Form 990 Schedule O); by the end of July, our judgment, about 8,000, from 6,000 to 10,000.",
+      "source": {
+        "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
+        "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
+        "page": "Part III line 4b",
+        "quote": "MORE THAN 10,000 WERE DISTRIBUTED TO SCHOOLS NATIONWIDE IN 2025",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "lab_frogs_spared_per_model_year",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Classroom dissection: real frogs not dissected a year per silicone frog",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 2,
+        "high": 5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: each model replaces a frog for each class or pair of students that uses it, two or three uses a year, less where it replaces a video or no dissection. 2, from 0.5 to 5."
+    },
+    {
+      "id": "lab_frogs_counterfactual",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Classroom dissection: share of those frogs that would otherwise have been dissected",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: some teachers would have used other alternatives (virtual dissection, other models) anyway. 60%, from 30% to 90%."
+    },
+    {
+      "id": "lab_frogs_net",
+      "section": "reach",
+      "label": "Classroom dissection: frogs a year spared",
+      "format": "number",
+      "formula": "lab_frogs_given * lab_frogs_spared_per_model_year * lab_frogs_counterfactual",
+      "unit": "animals / year"
     },
     {
       "id": "lab_others_counterfactual",
@@ -570,7 +673,7 @@
         "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "Our judgment; no record of testing pledges kept exists (the site's shared fulfilment rates are for cage-free and broiler pledges, so, as for pig and fish pledges, a ranged judgment). Lab closures and cancelled grants are done; company pledges and sponsors' restrictions can lapse. 80%, from 50% to 95%."
+      "explainer": "Our judgment, with the shared cage-free rate as its reference class (0.77, 0.38 to 0.96, @sad_factors.commitment_fulfilment_cage_free): cage-free pledges are costly supply-chain switches over years, while a lab closure or a cancelled grant is done and a company's pledge to stop a test needs nothing built, though it can lapse. No shared record of testing pledges exists, so, as for pig and fish pledges, a ranged judgment: 80%, from 50% to 95%."
     },
     {
       "id": "lab_years_until_effect",
@@ -617,15 +720,15 @@
       "id": "lab_evidence_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Labs and companies: evidence adjustment",
+      "label": "Labs and companies: evidence adjustment (that the wins happened as reported and the campaigns caused them)",
       "format": "multiple",
       "value": {
-        "low": 0.4,
-        "best": 0.6,
-        "high": 0.85
+        "low": 0.7,
+        "best": 0.85,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "Our judgment, anchored on the documented wins (the closures and pledges are public) against the unmeasured animal numbers behind them: 0.6, from 0.4 to 0.85."
+      "explainer": "Our judgment on the validity of the reported wins only; that the animals behind them aren't counted is the missing-data step, and their suffering per animal is the shared figures' range. Some wins are weaker than they read: UMass said the lab's closure coincided with the scheduled end of its grant (UMass Gazette, August 2025), Fairmont's ban followed another group's (Direct Action Everywhere) campaign, Bainbridge is stalled in court (its chance row). 0.85, from 0.7 to 1, the family's anchor for documented corporate wins."
     },
     {
       "id": "lab_counterfactual_adj",
@@ -690,46 +793,79 @@
       "explainer": "No compliance cost counted: a lab closure or a dropped test frees the money for other research."
     },
     {
-      "id": "fur_vonmaur",
-      "domain": "positive",
-      "section": "reach",
-      "label": "Fashion: fur-farmed animals a year in the fur Von Maur (department stores, fur-free from December 2024) stopped selling",
-      "format": "integer",
-      "value": {
-        "low": 500,
-        "best": 3000,
-        "high": 10000
-      },
-      "kind": "judgment",
-      "unit": "animals / year",
-      "explainer": "Our judgment; the company publishes no fur volumes. A mink coat takes 40 to 60 animals, a fox or raccoon-dog trim part of one; about 37 department stores that sold fur-trimmed and fur coats: 3,000 animals a year, from 500 to 10,000.",
-      "source": {
-        "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
-        "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
-        "page": "Schedule O, continuation of Part III line 4b",
-        "quote": "VON MAUR, MAX MARA, AND FAMED MUSICIAN DRAKE'S BRAND, OCTOBER'S VERY OWN, ALL AGREED TO STOP SELLING FUR",
-        "retrieved": "2026-11-28"
-      }
+      "id": "frog_raw",
+      "section": "effect",
+      "label": "Classroom dissection: SADs averted over the frogs' years of use, before adjustments",
+      "format": "number",
+      "formula": "lab_frogs_net * lab_sads_per_other * pv_annuity_due(1, $discount_rate, lab_frogs_model_years)",
+      "unit": "SADs"
     },
     {
-      "id": "fur_shein",
+      "id": "lab_frogs_model_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Classroom dissection: years a silicone frog stays in use",
+      "format": "number",
+      "value": {
+        "low": 2,
+        "best": 4,
+        "high": 8
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: silicone models last years with care. 4 years, from 2 to 8; PETA's own goods, so counted over their life, not the years a win counts."
+    },
+    {
+      "id": "frog_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Classroom dissection: PETA's share of the resources",
+      "format": "percent",
+      "formula": "cash_credit_share",
+      "explainer": "PETA buys and gives the frogs itself: its cash share of its own resources here."
+    },
+    {
+      "id": "frog_attribution_share",
+      "section": "adjustments",
+      "label": "Classroom dissection: share of credit used",
+      "format": "percent",
+      "formula": "frog_attribution_share_shared",
+      "explainer": "PETA's own goods delivered (Convention 2): no mobiliser's share.",
+      "credit": "delivery"
+    },
+    {
+      "id": "frog_total_adj",
+      "section": "adjustments",
+      "label": "Classroom dissection: all adjustments",
+      "format": "multiple",
+      "formula": "lab_evidence_adj * frog_attribution_share * lab_missing_data_adj"
+    },
+    {
+      "id": "frog_outcome",
+      "section": "outcome",
+      "label": "Classroom dissection: SADs averted",
+      "format": "number",
+      "formula": "frog_raw * frog_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "fur_us_retail_animals",
       "domain": "positive",
       "section": "reach",
-      "label": "Fashion: fur-farmed animals a year in the fur SHEIN's third-party sellers in the US (ban extended May 2025) stopped selling",
+      "label": "Fashion: fur-farmed animals a year in the fur sold at retail in the US",
       "format": "integer",
       "value": {
-        "low": 1000,
-        "best": 5000,
-        "high": 30000
+        "low": 2000000,
+        "best": 4000000,
+        "high": 6000000
       },
       "kind": "judgment",
       "unit": "animals / year",
-      "explainer": "Our judgment; the company publishes no fur volumes. A mink coat takes 40 to 60 animals, a fox or raccoon-dog trim part of one; a marketplace with over 25 million active US users whose sellers listed real-fur items alongside faux: 5,000, from 1,000 to 30,000.",
+      "explainer": "Our judgment from the US fur market: the 2017 Economic Census put US retail sales of fur garments at about $574 million (narrowly defined; the Fur Information Council of America gave $1.5 billion for 2014), and sales have fallen since (US mink pelt production fell to 771,200 in 2024, USDA). At about $100 of retail value per animal (a mink coat of 40 to 60 pelts at a few thousand dollars, trims of part of a fox or raccoon dog), $300 to 500 million is about 4 million animals, from 2 to 6 million.",
       "source": {
-        "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
-        "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
-        "page": "Schedule O, continuation of Part III line 4b",
-        "quote": "VON MAUR, MAX MARA, AND FAMED MUSICIAN DRAKE'S BRAND, OCTOBER'S VERY OWN, ALL AGREED TO STOP SELLING FUR",
+        "title": "USDA NASS, Mink (July 2025)",
+        "url": "https://www.nass.usda.gov/Publications/Todays_Reports/reports/mink0725.pdf",
+        "page": "summary",
+        "quote": "771,200",
         "retrieved": "2026-11-28"
       }
     },
@@ -773,9 +909,67 @@
         "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
         "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
         "page": "Schedule O, continuation of Part III line 4b",
+        "quote": "FAIRMONT HOTELS & RESORTS BANNED FUR IN ITS RETAIL STORE",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "fur_vonmaur_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Fashion: Von Maur's share of US retail fur (fur-free from December 2024)",
+      "format": "percent",
+      "value": {
+        "low": 0.0002,
+        "best": 0.00075,
+        "high": 0.0025
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: about 37 department stores, roughly a hundredth of US department-store sales, and department stores now sell a small part of US fur since the large chains went fur-free in 2021 (most is sold by specialist furriers): 0.075% of the US market, 3,000 animals a year at its best guess, from 0.02% to 0.25%.",
+      "source": {
+        "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
+        "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
+        "page": "Schedule O, continuation of Part III line 4b",
         "quote": "VON MAUR, MAX MARA, AND FAMED MUSICIAN DRAKE'S BRAND, OCTOBER'S VERY OWN, ALL AGREED TO STOP SELLING FUR",
         "retrieved": "2026-11-28"
       }
+    },
+    {
+      "id": "fur_vonmaur",
+      "section": "reach",
+      "label": "Fashion: fur-farmed animals a year in the fur Von Maur stopped selling",
+      "format": "integer",
+      "formula": "fur_us_retail_animals * fur_vonmaur_share",
+      "unit": "animals / year"
+    },
+    {
+      "id": "fur_shein_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Fashion: SHEIN's third-party sellers' share of US retail fur (ban extended May 2025)",
+      "format": "percent",
+      "value": {
+        "low": 0.0002,
+        "best": 0.001,
+        "high": 0.005
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: a marketplace with over 25 million active US users whose sellers listed some real-fur items (mostly trims and accessories) among mostly faux; cheap trims are a larger share of animals than of money. 0.1% of the US market, 4,000 animals a year at its best guess, from 0.02% to 0.5%.",
+      "source": {
+        "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
+        "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
+        "page": "Schedule O, continuation of Part III line 4b",
+        "quote": "OUR WORK MOVED GLOBAL E-COMMERCE GIANT SHEIN TO EXPAND ITS BAN ON FUR AND WILD-ANIMAL SKINS TO INCLUDE THIRD-PARTY SELLERS",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "fur_shein",
+      "section": "reach",
+      "label": "Fashion: fur-farmed animals a year in the fur SHEIN's sellers stopped selling",
+      "format": "integer",
+      "formula": "fur_us_retail_animals * fur_shein_share",
+      "unit": "animals / year"
     },
     {
       "id": "fur_retail_animals",
@@ -860,12 +1054,12 @@
       "label": "Fashion: share of the commitments kept",
       "format": "percent",
       "value": {
-        "low": 0.4,
-        "best": 0.7,
-        "high": 0.9
+        "low": 0.5,
+        "best": 0.8,
+        "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "Our judgment; no record of fur-free pledges kept exists (the shared fulfilment rates are for cage-free and broiler pledges). Retailers that stop buying a material mostly keep to it: 70%, from 40% to 90%."
+      "explainer": "Our judgment, with the shared cage-free rate as its reference class (0.77, 0.38 to 0.96): a pledge to stop buying a material needs nothing built and costs little to keep, so a little above it; no shared record of fur-free pledges exists. 80%, from 50% to 95%."
     },
     {
       "id": "fur_years_until_effect",
@@ -928,15 +1122,15 @@
       "id": "fur_evidence_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Fashion: evidence adjustment",
+      "label": "Fashion: evidence adjustment (that the wins happened as reported and the campaigns caused them)",
       "format": "multiple",
       "value": {
-        "low": 0.4,
-        "best": 0.6,
-        "high": 0.85
+        "low": 0.7,
+        "best": 0.85,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "Our judgment, anchored on the documented commitments against unmeasured volumes and suffering: 0.6, from 0.4 to 0.85."
+      "explainer": "Our judgment on the validity of the reported wins only; that the animals behind them aren't counted is the missing-data step, and their suffering per animal is the shared figures' range. Some wins are weaker than they read: UMass said the lab's closure coincided with the scheduled end of its grant (UMass Gazette, August 2025), Fairmont's ban followed another group's (Direct Action Everywhere) campaign, Bainbridge is stalled in court (its chance row). 0.85, from 0.7 to 1, the family's anchor for documented corporate wins."
     },
     {
       "id": "fur_counterfactual_adj",
@@ -1032,7 +1226,7 @@
         "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
         "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
         "page": "Schedule O, continuation of Part III line 4b",
-        "quote": "VON MAUR, MAX MARA, AND FAMED MUSICIAN DRAKE'S BRAND, OCTOBER'S VERY OWN, ALL AGREED TO STOP SELLING FUR",
+        "quote": "POPULAR MALL RETAILER ZUMIEZ, WHICH OPERATES 728 STORES, DROPPED MOHAIR AND CASHMERE",
         "retrieved": "2026-11-28"
       }
     },
@@ -1049,14 +1243,28 @@
       },
       "kind": "judgment",
       "unit": "animals / year",
-      "explainer": "Our judgment: Tailored Brands (Men's Wearhouse, over 1,000 stores, December 2024) sold alligator and ostrich shoes, and Goop removed angora. 2,000, from 100 to 15,000.",
+      "explainer": "Our judgment: Tailored Brands (Men's Wearhouse, over 1,000 stores, December 2024) sold alligator and ostrich shoes, and Goop removed all angora days after PETA's call (Form 990 Schedule O). 2,000, from 100 to 15,000.",
       "source": {
         "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
         "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
         "page": "Schedule O, continuation of Part III line 4b",
-        "quote": "VON MAUR, MAX MARA, AND FAMED MUSICIAN DRAKE'S BRAND, OCTOBER'S VERY OWN, ALL AGREED TO STOP SELLING FUR",
+        "quote": "COMMITTED TO ENDING SALES OF SHOES MADE FROM ALLIGATOR, OSTRICH, AND OTHER WILD ANIMALS",
         "retrieved": "2026-11-28"
       }
+    },
+    {
+      "id": "fib_rabbit_share",
+      "domain": "share",
+      "section": "species",
+      "label": "Fibres and skins: share of those other animals that are angora rabbits",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: Goop's angora knitwear against Tailored Brands' alligator and ostrich shoes; an angora garment takes the yearly hair of a few rabbits, an exotic shoe part of one skin. Half, from 20% to 80%."
     },
     {
       "id": "fib_sads_per_animal",
@@ -1129,7 +1337,7 @@
       "section": "reach",
       "label": "Animals a year under the year's commitments, net of displacement (all branches, for reading)",
       "format": "integer",
-      "formula": "lab_primates_net + lab_others_net + fur_animals_per_year * fur_not_bought_elsewhere + (fib_goats + fib_others) * fur_not_bought_elsewhere",
+      "formula": "lab_primates_net + lab_others_net + lab_frogs_net + fur_animals_per_year * fur_not_bought_elsewhere + (fib_goats + fib_others) * fur_not_bought_elsewhere",
       "unit": "animals / year",
       "explainer": "Glue traps: PETA's glue-trap wins (Lowe's online, 30 September 2025; Culver City, 27 October 2025; Dollarama, 30 October 2025) all came after the year to 31 July 2025, so none is counted here; they belong to the next year's model."
     },
@@ -1138,7 +1346,7 @@
       "section": "outcome",
       "label": "SADs before adjustments, every branch",
       "format": "number",
-      "formula": "lab_raw + fur_raw + fib_raw",
+      "formula": "lab_raw + frog_raw + fur_raw + fib_raw",
       "unit": "SADs"
     },
     {
@@ -1146,7 +1354,7 @@
       "section": "effect",
       "label": "SADs averted per animal (outcome-weighted average of the branches' shared figures, for reading only)",
       "format": "number",
-      "formula": "(lab_primates_net * @sad_factors.sads_per_lab_primate_year_2026 + lab_others_net * @sad_factors.sads_per_lab_rodent_2026 + fur_animals_per_year * fur_not_bought_elsewhere * @sad_factors.sads_per_fur_animal_not_farmed_2026 + (fib_goats + fib_others) * fur_not_bought_elsewhere * @sad_factors.sads_per_fibre_skin_animal_2026) / animals_per_year",
+      "formula": "(lab_primates_net * @sad_factors.sads_per_lab_primate_year_2026 + (lab_others_net + lab_frogs_net) * @sad_factors.sads_per_lab_rodent_2026 + fur_animals_per_year * fur_not_bought_elsewhere * @sad_factors.sads_per_fur_animal_not_farmed_2026 + (fib_goats + fib_others) * fur_not_bought_elsewhere * @sad_factors.sads_per_fibre_skin_animal_2026) / animals_per_year",
       "unit": "SADs / animal",
       "explainer": "Each branch reads its own shared figure (facts/sad_factors.json, 2026 SADs); this is their average, for reading only."
     },
@@ -1155,7 +1363,7 @@
       "section": "adjustments",
       "label": "Commitments kept (outcome-weighted average, for reading only)",
       "format": "percent",
-      "formula": "(lab_raw * lab_implementation_adj + (fur_raw + fib_raw) * fur_implementation_adj) / raw_total",
+      "formula": "(lab_raw * lab_implementation_adj + frog_raw + (fur_raw + fib_raw) * fur_implementation_adj) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; no shared fulfilment rate exists for testing, fur or fibre pledges, so each is a ranged judgment."
     },
     {
@@ -1187,7 +1395,7 @@
       "section": "adjustments",
       "label": "Evidence adjustment (outcome-weighted average, for reading only)",
       "format": "multiple",
-      "formula": "(lab_raw * lab_evidence_adj + (fur_raw + fib_raw) * fur_evidence_adj) / raw_total",
+      "formula": "((lab_raw + frog_raw) * lab_evidence_adj + (fur_raw + fib_raw) * fur_evidence_adj) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -1203,7 +1411,7 @@
       "section": "adjustments",
       "label": "Attribution share shared (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(lab_raw * lab_attribution_share_shared + fur_raw * fur_attribution_share_shared + fib_raw * fib_attribution_share_shared) / raw_total",
+      "formula": "(lab_raw * lab_attribution_share_shared + frog_raw * frog_attribution_share_shared + fur_raw * fur_attribution_share_shared + fib_raw * fib_attribution_share_shared) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -1211,7 +1419,7 @@
       "section": "adjustments",
       "label": "Attribution share (outcome-weighted average of the branches, for reading only)",
       "format": "percent",
-      "formula": "(lab_raw * lab_attribution_share + fur_raw * fur_attribution_share + fib_raw * fib_attribution_share) / raw_total",
+      "formula": "(lab_raw * lab_attribution_share + frog_raw * frog_attribution_share + fur_raw * fur_attribution_share + fib_raw * fib_attribution_share) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -1219,7 +1427,7 @@
       "section": "adjustments",
       "label": "Missing-data step (for reading only)",
       "format": "percent",
-      "formula": "(lab_raw * lab_missing_data_adj + (fur_raw + fib_raw) * fur_missing_data_adj) / raw_total",
+      "formula": "((lab_raw + frog_raw) * lab_missing_data_adj + (fur_raw + fib_raw) * fur_missing_data_adj) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -1227,7 +1435,7 @@
       "section": "adjustments",
       "label": "All adjustments (outcome-weighted average of the branches, for reading only)",
       "format": "multiple",
-      "formula": "(lab_outcome + fur_outcome + fib_outcome) / raw_total",
+      "formula": "(lab_outcome + frog_outcome + fur_outcome + fib_outcome) / raw_total",
       "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
     },
     {
@@ -1238,11 +1446,11 @@
       "format": "percent",
       "value": {
         "low": -0.1,
-        "best": 0.17,
-        "high": 0.45
+        "best": 0.22,
+        "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "Our judgment, signed shares of the modelled result. Good not modelled: company wins with no animal count (Condé Nast and Hearst ending fur promotion to tens of millions of readers, 200 companies added to the cruelty-free list, 29 companies joining Eat Without Experiments, the science consortium's training in non-animal tests, A Taste of Thai dropping coconuts picked by monkeys, Petco's rabbit policy) and norms that make later wins easier: +20%. Harm: PETA's tactics may harden some opponents: −3%. +17%, from −10% to +45%. A side effect, weighed by the shared slider.",
+      "explainer": "Our judgment, signed shares of the modelled result. Good not modelled: company wins with no animal count (Condé Nast and Hearst ending fur promotion to tens of millions of readers, 200 companies added to the cruelty-free list, 29 companies joining Eat Without Experiments, the science consortium's training in non-animal tests, A Taste of Thai dropping coconuts picked by monkeys, Petco's rabbit policy), the entertainment company wins (Carnival's end of elephant-ride excursions, travel firms dropping camel rides, Fasig-Tipton's whipping ban, SeaWorld losing sponsors) and norms that make later wins easier: +25%. Harm: PETA's tactics may harden some opponents: −3%. +22%, from −10% to +50%. A side effect, weighed by the shared slider.",
       "side_effect": "added"
     },
     {
@@ -1250,7 +1458,7 @@
       "section": "outcome",
       "label": "SADs averted",
       "format": "number",
-      "formula": "(lab_outcome + fur_outcome + fib_outcome) * (1 + unmodelled_benefits_adj)",
+      "formula": "(lab_outcome + frog_outcome + fur_outcome + fib_outcome) * (1 + unmodelled_benefits_adj)",
       "unit": "SADs"
     },
     {
@@ -1318,8 +1526,8 @@
       "section": "donor",
       "label": "Staff pay as a share of total cost",
       "format": "percent",
-      "formula": "(staff_salaries + fsap_services * fsap_staff_share) / total_expenses",
-      "explainer": "PETA's own: its salaries and the Foundation staff it pays for, over total expenses."
+      "formula": "(staff_salaries + fsap_services * fsap_staff_share) / (total_expenses - in_kind_total)",
+      "explainer": "PETA's own: its salaries and the Foundation staff it pays for, over its cash expenses (donated services and goods out, as in the cost)."
     },
     {
       "id": "salary_gap",
@@ -1361,17 +1569,26 @@
       "unit": "SADs averted / $"
     },
     {
+      "id": "pig_days",
+      "section": "species",
+      "label": "SADs of farmed and laboratory mammals other than rodents (before the per-dollar step)",
+      "format": "number",
+      "formula": "fur_outcome + lab_primates_net * lab_sads_per_primate_year * lab_discounted_years * lab_total_adj + (fib_raw_goats + fib_raw_others * fib_rabbit_share) * fib_total_adj",
+      "unit": "SADs",
+      "explainer": "Mink, foxes and raccoon dogs, laboratory monkeys, goats and angora rabbits."
+    },
+    {
       "id": "sads_pig",
       "section": "species",
-      "label": "SADs averted per dollar you give: goats (counted as pigs)",
+      "label": "SADs averted per dollar you give: farmed and laboratory mammals other than rodents (mink, foxes, raccoon dogs, monkeys, goats, rabbits), counted as pigs",
       "format": "number",
-      "formula": "sads_per_donor_dollar * fib_raw_goats * fib_total_adj / (lab_outcome + fur_outcome + fib_outcome)",
-      "explainer": "Goats are farmed ruminants, which take a pig's welfare range (decision 6)."
+      "formula": "sads_per_donor_dollar * pig_days / (lab_outcome + frog_outcome + fur_outcome + fib_outcome)",
+      "explainer": "Mammals Rethink Priorities didn't estimate take the pig, the mammal it did estimate (decision 6, as cattle and the site's dogs do)."
     },
     {
       "id": "ced_pig",
       "section": "species",
-      "label": "Chicken-equivalent pain days averted per dollar you give: goats, as pigs",
+      "label": "Chicken-equivalent pain days averted per dollar you give: mammals, as pigs",
       "format": "number",
       "formula": "sads_pig / @aim_sads.pig_2026 * if($rp_species_weights, @welfare_ranges.pig_vs_chicken, @aim_sads.pig_2026 / @aim_sads.chicken_2024)",
       "explainer": "Ambitious Impact's species weight (2026 SADs: none, so 1) taken out and Rethink Priorities' (relative to a chicken) put in. The formula is the standard one; don't edit it except the version, which must match the SAD figure's."
@@ -1379,10 +1596,10 @@
     {
       "id": "sads_other",
       "section": "species",
-      "label": "SADs averted per dollar you give: primates, rodents, frogs, mink, foxes, rabbits, reptiles and birds",
+      "label": "SADs averted per dollar you give: mice, rats, frogs, alligators and ostriches",
       "format": "number",
       "formula": "sads_per_donor_dollar - sads_pig",
-      "explainer": "The site's stand-in for species Rethink Priorities didn't estimate (a chicken's, from a fish's to a pig's): it publishes no primate, rodent or fur-animal figure."
+      "explainer": "The site's stand-in for species Rethink Priorities didn't estimate (a chicken's, from a fish's to a pig's): rodents, amphibians, reptiles and birds."
     },
     {
       "id": "ced_other",
@@ -1390,7 +1607,7 @@
       "label": "Chicken-equivalent pain days averted per dollar you give: other animals",
       "format": "number",
       "formula": "sads_other / @aim_sads.other_2026 * if($rp_species_weights, @welfare_ranges.other_vs_chicken, @aim_sads.other_2026 / @aim_sads.chicken_2024)",
-      "explainer": "As for goats, with the site's stand-in for other mammals, birds and amphibians."
+      "explainer": "As for the mammals, with the site's stand-in for other species."
     },
     {
       "id": "ced_per_donor_dollar",
