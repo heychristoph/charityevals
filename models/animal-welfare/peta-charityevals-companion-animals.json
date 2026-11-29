@@ -142,7 +142,7 @@
         "quote": "Public outreach and education 25,099,742",
         "retrieved": "2026-11-28"
       },
-      "explainer": "Media, advertising (including $4.5m of donated advertising space, counted at its value), publications, celebrity campaigns, social media and websites."
+      "explainer": "Media, advertising, publications, celebrity campaigns, social media and websites, including $4.5m of donated advertising space (taken out below)."
     },
     {
       "id": "igc_spend",
@@ -196,12 +196,72 @@
       "explainer": "Campaign merchandise and the cruelty-free shopping guides; spread over the issues like outreach."
     },
     {
+      "id": "in_kind_advertising",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated advertising space used in programmes, year to 31 July 2025",
+      "format": "usd",
+      "value": 4489905,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 30, note 11, in-kind contributions",
+        "quote": "Advertising 4,489,905 5,239 4,495,144",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Recorded as revenue and an equal expense in public outreach; it is other people's resource, not PETA's spending, so it comes off the cost (Convention 2) and lowers the credit below."
+    },
+    {
+      "id": "in_kind_programme",
+      "domain": "positive",
+      "section": "cost",
+      "label": "All donated services and goods used in programmes, year to 31 July 2025",
+      "format": "usd",
+      "value": 4754070,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 30, note 11, in-kind contributions",
+        "quote": "4,754,070$ 68,273 $ 4,822,343$",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Advertising $4,489,905, legal services $131,882, goods $110,347 and rent $21,936 in programmes."
+    },
+    {
+      "id": "in_kind_total",
+      "domain": "positive",
+      "section": "cost",
+      "label": "All donated services and goods, year to 31 July 2025",
+      "format": "usd",
+      "value": 4822343,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 30, note 11, in-kind contributions",
+        "quote": "4,754,070$ 68,273 $ 4,822,343$",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Programmes plus $68,273 in membership development."
+    },
+    {
       "id": "outreach_spend",
       "section": "cost",
-      "label": "Outreach, campaigns and merchandise together",
+      "label": "Outreach, campaigns and merchandise together, in cash",
       "format": "usd",
-      "formula": "poe_spend + igc_spend + merch_spend",
-      "explainer": "The three lines whose spending is spread over the issues by PETA's own description of its campaigns (facts/peta.json)."
+      "formula": "poe_spend - in_kind_advertising + igc_spend + merch_spend",
+      "explainer": "The three lines whose spending is spread over the issues by PETA's own description of its campaigns (facts/peta.json), less the donated advertising."
+    },
+    {
+      "id": "cash_factor",
+      "section": "cost",
+      "label": "Share of the programme lines that is cash once the other donated services and goods are out",
+      "format": "percent",
+      "formula": "1 - (in_kind_programme - in_kind_advertising) / (outreach_spend + rir_spend)",
+      "explainer": "The donated legal services, goods and rent ($264,165) spread over the lines by cost.",
+      "domain": "share"
     },
     {
       "id": "share_food",
@@ -209,7 +269,7 @@
       "label": "Share of outreach and campaign spending on food and vegan eating",
       "format": "percent",
       "formula": "@peta.outreach_share_food",
-      "explainer": "The shared split (facts/peta.json), read by all three of charityevals' PETA models so the shares add up: our judgment, anchored on how much of its own Form 990 narrative PETA gives each issue."
+      "explainer": "The shared split (facts/peta.json), read by all four of charityevals' PETA models so the shares add up: our judgment, anchored on how many words PETA's own Form 990 narrative gives each issue."
     },
     {
       "id": "share_testing",
@@ -217,7 +277,7 @@
       "label": "Share of outreach and campaign spending on animals used in experiments",
       "format": "percent",
       "formula": "@peta.outreach_share_testing",
-      "explainer": "The shared split (facts/peta.json), read by all three of charityevals' PETA models so the shares add up: our judgment, anchored on how much of its own Form 990 narrative PETA gives each issue."
+      "explainer": "The shared split (facts/peta.json), read by all four of charityevals' PETA models so the shares add up: our judgment, anchored on how many words PETA's own Form 990 narrative gives each issue."
     },
     {
       "id": "share_other",
@@ -225,7 +285,7 @@
       "label": "Share of outreach and campaign spending on clothing, entertainment, glue traps and other campaigns",
       "format": "percent",
       "formula": "@peta.outreach_share_other",
-      "explainer": "The shared split (facts/peta.json), read by all three of charityevals' PETA models so the shares add up: our judgment, anchored on how much of its own Form 990 narrative PETA gives each issue."
+      "explainer": "The shared split (facts/peta.json), read by all four of charityevals' PETA models so the shares add up: our judgment, anchored on how many words PETA's own Form 990 narrative gives each issue."
     },
     {
       "id": "share_companion",
@@ -233,7 +293,7 @@
       "label": "Share of outreach and campaign spending on companion animals",
       "format": "percent",
       "formula": "@peta.outreach_share_companion",
-      "explainer": "The shared split (facts/peta.json), read by all three of charityevals' PETA models so the shares add up: our judgment, anchored on how much of its own Form 990 narrative PETA gives each issue."
+      "explainer": "The shared split (facts/peta.json), read by all four of charityevals' PETA models so the shares add up: our judgment, anchored on how many words PETA's own Form 990 narrative gives each issue."
     },
     {
       "id": "rir_share_companion",
@@ -246,9 +306,9 @@
     {
       "id": "program_spend",
       "section": "cost",
-      "label": "Spending on companion animals, cruelty casework and the Global Compassion Fund, year to 31 July 2025",
+      "label": "Spending on companion animals, cruelty casework and the Global Compassion Fund, year to 31 July 2025 (cash)",
       "format": "usd",
-      "formula": "outreach_spend * share_companion + rir_spend * rir_share_companion",
+      "formula": "(outreach_spend * share_companion + rir_spend * rir_share_companion) * cash_factor",
       "explainer": "The companion-animal share of research, investigations and rescue (mobile clinics, the Community Animal Project's fieldwork, the shelter, the emergency response team, the Global Compassion Fund's grants) plus the companion-animal share of outreach and campaigns (pet-trade, chaining and breeding campaigns)."
     },
     {
@@ -266,7 +326,7 @@
         "quote": "Total expenses 84,680,060",
         "retrieved": "2026-11-28"
       },
-      "explainer": "Programmes plus membership development ($11.8m) and management ($2.0m), including $4.8m of donated services and goods."
+      "explainer": "Programmes plus membership development ($11.8m) and management ($2.0m), including $4.8m of donated services and goods (taken out in the overhead ratio)."
     },
     {
       "id": "program_expenses",
@@ -287,10 +347,26 @@
     {
       "id": "overhead_ratio",
       "section": "cost",
-      "label": "Overhead multiplier (total ÷ program expenses)",
+      "label": "Overhead multiplier (total ÷ program expenses, in cash)",
       "format": "multiple",
-      "formula": "total_expenses / program_expenses",
-      "explainer": "Spreads membership development and management over programs in proportion to their cost, as GiveWell and ACE do."
+      "formula": "(total_expenses - in_kind_total) / (program_expenses - in_kind_programme)",
+      "explainer": "Spreads membership development and management over programs in proportion to their cost, as GiveWell and ACE do; donated services and goods come off both sides (Convention 2)."
+    },
+    {
+      "id": "model_in_kind",
+      "section": "adjustments",
+      "label": "Donated advertising, services and goods behind this programme",
+      "format": "usd",
+      "formula": "in_kind_advertising * (share_companion) + (in_kind_programme - in_kind_advertising) * program_spend / (program_expenses - in_kind_programme)",
+      "explainer": "This programme's share of the donated advertising (by its share of outreach) and of the other donated services and goods (by cost)."
+    },
+    {
+      "id": "cash_credit_share",
+      "section": "adjustments",
+      "label": "PETA's own share of the resources behind this programme (cash against cash plus donations)",
+      "format": "percent",
+      "formula": "program_spend / (program_spend + model_in_kind)",
+      "explainer": "Donated advertising and services are co-funders' resources (Convention 2): PETA's credit in every branch is its cash share of them."
     },
     {
       "id": "clinic_fees",
@@ -393,7 +469,7 @@
       "label": "Neutering: share of surgeries on females",
       "format": "percent",
       "formula": "@companion_animals.neuter_female_share",
-      "explainer": "The shared figure (facts/companion_animals.json), read by every neutering branch of charityevals' companion-animal models: trap-neuter-return programmes see slightly more females (Wallace and Levy 2006; Scott, Levy and Crawford 2002)."
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_litters_per_year",
@@ -401,50 +477,32 @@
       "label": "Neutering: litters a year an unneutered female would have",
       "format": "number",
       "formula": "@companion_animals.litters_per_year_unneutered",
-      "explainer": "The shared figure (facts/companion_animals.json), anchored on free-roaming cats (Nutter, Levine and Stoskopf 2004)."
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_young_per_litter",
-      "domain": "positive",
       "section": "effect",
       "label": "Neutering: young per litter",
       "format": "number",
-      "value": {
-        "low": 2.5,
-        "best": 3.5,
-        "high": 4.5
-      },
-      "kind": "judgment",
-      "explainer": "Free-roaming cats raised a median of 3 kittens a litter (Nutter, Levine and Stoskopf 2004 (JAVMA)), pregnant cats at TNR surgery carried 3.6 to 4.1 fetuses (Scott and colleagues 2002; Wallace and Levy 2006), dogs average 5.4 puppies (Borge and colleagues 2011). 3.5, from 2.5 to 4.5."
+      "formula": "@companion_animals.young_per_litter",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_breeding_years",
-      "domain": "positive",
       "section": "effect",
       "label": "Neutering: breeding years an unneutered animal would have had",
       "format": "number",
-      "value": {
-        "low": 1,
-        "best": 2,
-        "high": 5
-      },
-      "kind": "judgment",
+      "formula": "@companion_animals.breeding_years_unneutered",
       "unit": "years",
-      "explainer": "Our judgment: free-roaming animals die young, and owned animals are often neutered later anyway (the counterfactual row takes those). 2 years, from 1 to 5."
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_net_of_rebound",
-      "domain": "share",
       "section": "effect",
       "label": "Neutering: share of births averted that the population doesn't refill",
       "format": "percent",
-      "value": {
-        "low": 0.2,
-        "best": 0.5,
-        "high": 0.8
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: where coverage is low, the remaining animals breed more and survive better, refilling part of the gap. 50%, from 20% to 80%."
+      "formula": "@companion_animals.births_net_of_rebound",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_unowned_share",
@@ -469,39 +527,20 @@
     },
     {
       "id": "neu_young_death_share",
-      "domain": "share",
       "section": "effect",
       "label": "Neutering: share of unowned young that die before adulthood",
-      "format": "percent",
-      "value": {
-        "low": 0.6,
-        "best": 0.75,
-        "high": 0.85
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "Nutter, Levine and Stoskopf 2004, Reproductive capacity of free-roaming domestic cats and kitten survival rate, JAVMA 225:1399",
-        "url": "https://doi.org/10.2460/javma.2004.225.1399",
-        "page": "abstract",
-        "quote": "Seventy-five percent of the kittens died or disappeared before 6 months of age",
-        "retrieved": "2026-11-28"
-      },
-      "explainer": "Kittens born to free-roaming cats in North Carolina; 60% to 85% for other places and for puppies."
+      "format": "number",
+      "formula": "@companion_animals.unowned_young_death_share",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_pain_days_early_death",
-      "domain": "positive",
       "section": "effect",
       "label": "Neutering: days of disabling pain in a short unowned life",
       "format": "number",
-      "value": {
-        "low": 2,
-        "best": 8,
-        "high": 25
-      },
-      "kind": "judgment",
+      "formula": "@companion_animals.pain_days_unowned_early_death",
       "unit": "days",
-      "explainer": "Our judgment for free-roaming young, anchored on the causes of kitten deaths in Nutter, Levine and Stoskopf 2004 (trauma the commonest, then disease and starvation), over days to weeks."
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_pain_days_adult_life",
@@ -510,7 +549,7 @@
       "format": "number",
       "formula": "@companion_animals.pain_days_unowned_adult_life",
       "unit": "days",
-      "explainer": "The shared figure (facts/companion_animals.json): injuries, parasites, infections, hunger and cold over a few years."
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "pain_days_per_unowned_life",
@@ -576,7 +615,7 @@
       "section": "adjustments",
       "label": "Neutering: share of credit among those who paid for or did the work",
       "format": "percent",
-      "formula": "clinic_donor_share * neu_partner_share"
+      "formula": "clinic_donor_share * neu_partner_share * cash_credit_share"
     },
     {
       "id": "neu_attribution_share",
@@ -669,20 +708,20 @@
       "label": "Global Compassion Fund: working and rescued animals treated or rescued abroad in the year",
       "format": "integer",
       "value": {
-        "low": 8000,
-        "best": 15000,
-        "high": 20000
+        "low": 15000,
+        "best": 37000,
+        "high": 40000
       },
       "kind": "estimate",
       "source": {
         "title": "PETA Annual Review 2025",
         "url": "https://annual-review.peta.org/wp-content/uploads/2026/01/Annual-Review-2025.pdf",
         "page": "pp. 17-18",
-        "quote": "the Global Compassion Fund helped the Petra Veterinary Clinic provide free veterinary care for more than 5,000 animals",
+        "quote": "This year, in war-torn Ukraine, PETA’s Global Compassion Fund helped rescue nearly 30,000 donkeys, dogs, cats, horses, goats, pigs, ducks, rabbits, and chickens",
         "retrieved": "2026-11-28"
       },
       "unit": "animals",
-      "explainer": "A range from the reports' counts. Petra's clinic over 5,000, Animal Rahat's treatment camps on the Chinchali fair route 1,600, Ukraine's rescue units (nearly 30,000 since 2022, about 8,000 a year) and smaller rescues: about 15,000 a year."
+      "explainer": "From the annual review's counts for the year: Petra's clinic over 5,000, Animal Rahat's treatment camps on the Chinchali fair route 1,600 (790 + 810), and in Ukraine \"nearly 30,000\" animals rescued this year: about 37,000, from 15,000 (if many Ukrainian rescues were brief evacuations) to 40,000."
     },
     {
       "id": "gcf_pain_days_per_treated",
@@ -736,7 +775,7 @@
       "explainer": "Our judgment: in these places few other services reach street and working animals, but the partners raise money elsewhere too. 60%, from 40% to 85%."
     },
     {
-      "id": "gcf_attribution_share_shared",
+      "id": "gcf_partner_share",
       "domain": "share",
       "section": "adjustments",
       "label": "Global Compassion Fund: PETA's share of the partners' resources",
@@ -748,6 +787,14 @@
       },
       "kind": "judgment",
       "explainer": "Our judgment: the Fund's grants (most of the line's $2.7m of donations, Form 990 Schedule F) pay part of partners' budgets; their own staff and other funders pay the rest. 40%, from 20% to 70%."
+    },
+    {
+      "id": "gcf_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Global Compassion Fund: PETA's share of the resources",
+      "format": "percent",
+      "formula": "gcf_partner_share * cash_credit_share",
+      "explainer": "Its share among those who paid for or did the work, times PETA's cash share of its own resources here."
     },
     {
       "id": "gcf_attribution_share",
@@ -814,32 +861,20 @@
     },
     {
       "id": "reh_suffering_share_avoided",
-      "domain": "share",
       "section": "effect",
       "label": "Shelter: suffering averted per day of the animal's new life, in days of disabling pain",
       "format": "percent",
-      "value": {
-        "low": 0.003,
-        "best": 0.01,
-        "high": 0.03
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment on Ambitious Impact's pain scale (disabling 1, hurtful 0.1, annoying 0.01): a home with vet care against the likely alternative (chained outside, neglected, roaming) is about two hours of hurtful-level distress a day less plus untreated illness, 0.01 days of disabling pain a day, from 0.003 to 0.03 (animals taken from neglect, like the matted or chained dogs in the reports). An animal that would otherwise have been put down counts nothing either way: deaths are not suffering."
+      "formula": "@companion_animals.placement_suffering_share_avoided",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "reh_years_better_life",
-      "domain": "positive",
       "section": "effect",
       "label": "Shelter: years of the better life",
       "format": "number",
-      "value": {
-        "low": 3,
-        "best": 6,
-        "high": 9
-      },
-      "kind": "judgment",
+      "formula": "@companion_animals.placement_years_better_life",
       "unit": "years",
-      "explainer": "Dogs live about 11 years from birth (VetCompass; US and cat figures are similar); placed animals are mostly young adults, leaving about 8 years, times the share that stay in the new home: 6, from 3 to 9."
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "reh_pain_days_per_animal",
@@ -886,7 +921,7 @@
       "explainer": "Our judgment: other shelters and rescues in Hampton Roads would have taken some of these animals, though PETA takes in animals others turn away. 30%, from 10% to 60%."
     },
     {
-      "id": "reh_attribution_share_shared",
+      "id": "reh_partner_share",
       "domain": "share",
       "section": "adjustments",
       "label": "Shelter: PETA's share of the resources behind the placements",
@@ -898,6 +933,14 @@
       },
       "kind": "judgment",
       "explainer": "Our judgment: PETA takes the animals in, treats and often pays for their care; the partner shelters house them and find the homes. Half, from 30% to 70%."
+    },
+    {
+      "id": "reh_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Shelter: PETA's share of the resources",
+      "format": "percent",
+      "formula": "reh_partner_share * cash_credit_share",
+      "explainer": "Its share among those who paid for or did the work, times PETA's cash share of its own resources here."
     },
     {
       "id": "reh_attribution_share",
@@ -1069,8 +1112,8 @@
       "section": "adjustments",
       "label": "End of life: PETA's share of the resources",
       "format": "percent",
-      "formula": "1",
-      "explainer": "PETA's own staff and vets."
+      "formula": "cash_credit_share",
+      "explainer": "PETA's own staff and vets. Times PETA's cash share of its own resources here."
     },
     {
       "id": "eol_attribution_share",
@@ -1149,32 +1192,21 @@
     },
     {
       "id": "pets_per_household",
-      "domain": "positive",
       "section": "reach",
       "label": "Fieldwork: animals per family helped",
       "format": "number",
-      "value": {
-        "low": 1.2,
-        "best": 1.6,
-        "high": 2.5
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: households with pets have about 1.6 dogs or cats on average in US surveys; the field reports show families with one to several dogs. 1.6, from 1.2 to 2.5."
+      "formula": "@companion_animals.pets_per_household_helped",
+      "unit": "pets",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "vet_pain_days_per_animal",
-      "domain": "positive",
       "section": "effect",
       "label": "Fieldwork: days of disabling pain spared per animal helped",
       "format": "number",
-      "value": {
-        "low": 0.5,
-        "best": 3,
-        "high": 15
-      },
-      "kind": "judgment",
+      "formula": "@companion_animals.treatment_pain_days_per_animal",
       "unit": "days",
-      "explainer": "Our judgment: matted coats, untreated skin disease, overgrown nails, wounds and parasites cause weeks of hurtful pain (0.1 a day); the help ends most of it. About a month of hurtful pain is 3 days of disabling pain, from 0.5 to 15."
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "fld_doghouse_suffering_share",
@@ -1246,8 +1278,8 @@
       "section": "adjustments",
       "label": "Fieldwork: PETA's share of the resources",
       "format": "percent",
-      "formula": "1",
-      "explainer": "PETA's own fieldworkers, vans and materials."
+      "formula": "cash_credit_share",
+      "explainer": "PETA's own fieldworkers, vans and materials. Times PETA's cash share of its own resources here."
     },
     {
       "id": "fld_attribution_share",
@@ -1396,7 +1428,7 @@
       "explainer": "Our judgment: some cases would have reached the authorities through others. Half, from 30% to 80%."
     },
     {
-      "id": "crl_attribution_share_shared",
+      "id": "crl_partner_share",
       "domain": "share",
       "section": "adjustments",
       "label": "Cruelty casework: PETA's share among those who worked on the cases",
@@ -1416,6 +1448,14 @@
       "format": "percent",
       "formula": "$mobiliser_share",
       "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): governments' budgets and enforcement, companies' compliance, the use others make of research. The charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work. Fixed."
+    },
+    {
+      "id": "crl_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Cruelty casework: PETA's share of the resources",
+      "format": "percent",
+      "formula": "crl_partner_share * cash_credit_share",
+      "explainer": "Its share among those who paid for or did the work, times PETA's cash share of its own resources here."
     },
     {
       "id": "crl_attribution_share",
@@ -1542,7 +1582,7 @@
       "explainer": "1: answered once by the years a win counts (Convention 5)."
     },
     {
-      "id": "pol_attribution_share_shared",
+      "id": "pol_partner_share",
       "domain": "share",
       "section": "adjustments",
       "label": "Local laws: PETA's share among those who campaigned",
@@ -1554,6 +1594,14 @@
       },
       "kind": "judgment",
       "explainer": "Our judgment: PETA says it helped, with other animal groups and local residents. 35%, from 15% to 60%."
+    },
+    {
+      "id": "pol_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Local laws: PETA's share of the resources",
+      "format": "percent",
+      "formula": "pol_partner_share * cash_credit_share",
+      "explainer": "Its share among those who paid for or did the work, times PETA's cash share of its own resources here."
     },
     {
       "id": "pol_attribution_share",
@@ -1749,15 +1797,19 @@
       "id": "fsap_staff_share",
       "domain": "share",
       "section": "donor",
-      "label": "Share of the Foundation's services to PETA that is staff time",
+      "label": "Share of the Foundation's own spending that is staff pay",
       "format": "percent",
-      "value": {
-        "low": 0.6,
-        "best": 0.8,
-        "high": 0.95
+      "value": 0.876,
+      "kind": "observed",
+      "source": {
+        "title": "Foundation to Support Animal Protection, Form 990 for the year to 30 June 2025 (IRS e-file 202611359349304691), Part IX",
+        "url": "https://projects.propublica.org/nonprofits/organizations/521842274",
+        "page": "Part IX lines 5-10",
+        "quote": "Total functional expenses 21,752,297",
+        "note": "Officers $208,573, other wages $15,847,706, pension $169,508, other benefits $1,650,050 and payroll taxes $1,188,932: $19.06m of $21.75m, 87.6%.",
+        "retrieved": "2026-11-28"
       },
-      "kind": "judgment",
-      "explainer": "Our judgment: the Foundation's services are mostly its staff's time (rent and equipment are billed separately, $1.2m in the year); contractors who work like staff count as staff (templates.md Convention 1). 80%, from 60% to 95%."
+      "explainer": "The Foundation's own pay and benefits over its total expenses, applied to its services to PETA (contractors who work like staff count as staff, Convention 1)."
     },
     {
       "id": "staff_cost_share",
@@ -1799,32 +1851,20 @@
     },
     {
       "id": "own_burden_gap_sd",
-      "domain": "positive",
       "section": "effect",
       "label": "Owners: how much an animal's untreated problem lowers its owner's wellbeing, in standard deviations",
       "format": "number",
-      "value": {
-        "low": 0.1,
-        "best": 0.33,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment from a reference class: Spitznagel and colleagues (Veterinary Record 2017) found owners of sick animals had higher caregiver burden, stress and depression and lower quality of life than owners of healthy ones (119 each, p<0.001), implying a gap of at least about 0.3 to 0.45 SD. A third of an SD, from 0.1 to 0.6."
+      "formula": "@companion_animals.owner_burden_gap_sd",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "own_years_burdened",
-      "domain": "positive",
       "section": "effect",
       "label": "Owners: years the worry would have lasted without the help",
       "format": "number",
-      "value": {
-        "low": 0.03,
-        "best": 0.1,
-        "high": 0.3
-      },
-      "kind": "judgment",
+      "formula": "@companion_animals.owner_years_burdened",
       "unit": "years",
-      "explainer": "Our judgment: an untreated or dying animal weighs on its owner for weeks to months: a tenth of a year, from about two weeks to 0.3."
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "own_ls_gain",
@@ -1832,21 +1872,38 @@
       "label": "Owners: life satisfaction gained per owner eased, in WELLBYs",
       "format": "number",
       "formula": "own_burden_gap_sd * @wellby_factors.wellbys_per_sd_year * own_years_burdened",
-      "explainer": "The gap in SDs at the site's one rate of WELLBYs per SD-year, over the months it lasts (within a year, so not discounted). Owners whose animals PETA euthanized at their request are relieved of watching it suffer, though they lose it; we count only the relief, the loss of the animal being on its way either way."
+      "explainer": "The gap in SDs at the site's one rate of WELLBYs per SD-year, over the months it lasts (within a year, so not discounted), for the fieldwork families. Owners whose animals PETA euthanized at their request are relieved of watching it suffer for only as long as the animal would have lived (eol_owner_years_burdened), so their term uses that duration; the loss of the animal was on its way either way."
     },
     {
       "id": "own_share_burdened_need",
-      "domain": "share",
       "section": "effect",
       "label": "Owners: share of the families helped who carried the burden",
       "format": "percent",
+      "formula": "@companion_animals.owner_share_burdened",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
+    },
+    {
+      "id": "fld_share_burdened",
+      "domain": "share",
+      "section": "effect",
+      "label": "Owners: share of the fieldwork families who carried a burden the help eased",
+      "format": "percent",
       "value": {
-        "low": 0.7,
-        "best": 0.9,
-        "high": 1
+        "low": 0.5,
+        "best": 0.7,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Our judgment: families come to PETA, or PETA finds them, when an animal's problem is already there. 90%, from 70% to 100%."
+      "explainer": "Our judgment from the quarterly reports' case mix: emergency treatment during surgery, untreatable skin disease, wounds and pets the family could not afford to keep, against routine grooming, flea treatment, straw and doghouses offered door to door; requests for help (513 to 680 a quarter) show demand but not how heavy each problem was. 70%, from 50% to 90%."
+    },
+    {
+      "id": "eol_owner_years_burdened",
+      "section": "effect",
+      "label": "Owners: years an owner's burden would have lasted without PETA's free euthanasia",
+      "format": "number",
+      "formula": "eol_owner_pain_days / 365",
+      "unit": "years",
+      "explainer": "The animal would have died after the days of suffering above (eol_owner_pain_days), so the owner's burden of watching it can't last longer than that."
     },
     {
       "id": "people_missing_data_adj",
@@ -1861,7 +1918,7 @@
       "section": "outcome",
       "label": "Owners: life satisfaction gained, in WELLBYs",
       "format": "number",
-      "formula": "own_ls_gain * own_share_burdened_need * (fld_families * fld_counterfactual_adj * fld_implementation_adj + eol_owner_requested * eol_counterfactual_adj) * people_missing_data_adj",
+      "formula": "own_burden_gap_sd * @wellby_factors.wellbys_per_sd_year * (fld_share_burdened * own_years_burdened * fld_families * fld_counterfactual_adj * fld_implementation_adj + own_share_burdened_need * eol_owner_years_burdened * eol_owner_requested * eol_counterfactual_adj) * people_missing_data_adj",
       "unit": "WELLBYs"
     },
     {
@@ -1895,17 +1952,11 @@
     },
     {
       "id": "neu_share_dog",
-      "domain": "share",
       "section": "species",
       "label": "Share of the neutering branches' days that are dogs'",
       "format": "percent",
-      "value": {
-        "low": 0.15,
-        "best": 0.3,
-        "high": 0.5
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: the unowned births averted are mostly kittens of free-roaming cats; dogs are about half the clinics' surgeries (930 pit bulls alone) and have larger litters. 30%, from 15% to 50%."
+      "formula": "@companion_animals.dog_share_of_births_averted",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "gcf_other_share",

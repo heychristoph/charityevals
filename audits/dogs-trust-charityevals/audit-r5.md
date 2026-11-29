@@ -15,7 +15,7 @@ Checked:
 | 1 | low | text | pol_attribution_share_shared | The list of campaigning groups omits Cats Protection and the Conservative Animal Welfare Foundation, both named in the bill's debates. | Hansard, Commons, 14 May and 4 July 2025. | Add them (or say "and others") and put the equal split at 1/8 to 1/9; the 20% still stands as "above an equal share". | none |
 
 Verdict: pass (0 high, 0 medium, 1 low)
-Model-sha: 5f4bad1bb373c5591487ed706c5e774d3a4e929aa311e19cdc67d1aea0fa6da4
+Model-sha: 5eff0d651f751f1d29ae988eaa1a4e57b7e70711b4af3a3134986814e29564f1
 Rules: 0.3.13
 
 Re-stamped (17 Nov 2026): the round's low findings fixed in wording (and, for the rainforest model, rows no longer read removed and the branch weights kept free of the mobiliser's share); no value changed at a 100% mobiliser share.
@@ -25,3 +25,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (29 Nov 2026): Identical judgments moved unchanged into shared facts (facts/companion_animals.json: neutering biology, owners' wellbeing gap and duration, placement and treatment pain days; facts/diet_effects.json: meat per meal, health per kg, dairy emissions, methane and air-pollution weights), read by charityevals' PETA models too. Mechanical: headline unchanged, against 1be90087.
