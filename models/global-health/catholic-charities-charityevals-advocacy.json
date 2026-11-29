@@ -3,15 +3,13 @@
   "name": "Catholic Charities USA: social policy advocacy (charityevals)",
   "kind": "charity",
   "cause": "global-health",
-  "beneficiaries": {
-    "USA": 1
-  },
-  "beneficiaries_note": "Our build: Catholic Charities USA's US social policy advocacy (the housing credit and the charitable deduction for non-itemisers).",
+  "beneficiaries": {"USA":0.38,"world":0.62},
+  "beneficiaries_note": "Our build: the housing credit and the charitable deduction's tax transfers and gifts in the US (38% of the result at the defaults); the 4% of the deduction's extra gifts given abroad (62%), spread by world population as their countries aren't known.",
   "template": "policy-research-meta",
   "estimate_basis": "past_average",
   "charity": "catholic-charities",
   "owner": "charityevals",
-  "summary": "Catholic Charities USA's social policy office ({{row:spend_fy2025}} in the year to June 2025, {{row:program_spend}} a year on average over the five years to then in 2025 prices) lobbies Congress for the Catholic Charities network on housing, food aid, immigration, charitable giving and poverty. Counted as a past average, two wins carry its value, both in the 2025 tax law: the expansion of the housing tax credit (a permanent 12% increase in allocations and a lower bond test), about {{row:lihtc_homes}} more affordable rental homes over ten years at the official cost estimate, valued as tenants' rent savings at the value of housing given in kind, net of what the credits cost taxpayers; and the permanent charitable deduction for people who don't itemise, valued as givers' tax savings and the extra gifts' worth, net of their cost to taxpayers. With the coalitions' work credited with a share of each, CCUSA a small share of each coalition by lobbying spending and its next dollar at {{row:marginal_vs_past_average}} of the average, a dollar does about {{result}} years of healthy life per $1,000. It is low and can be a net loss because both wins are mostly transfers among Americans whose value is a small difference between recipients' gains and taxpayers' cost, and CCUSA is one small voice among many; the result is discounted for missing data.",
+  "summary": "Catholic Charities USA's social policy office ({{row:spend_fy2025}} in the year to June 2025, {{row:program_spend}} a year on average over the five years to then in 2025 prices) lobbies Congress for the Catholic Charities network on housing, food aid, immigration, charitable giving and poverty. Counted as a past average, two wins in the 2025 tax law carry its value. Most of it is the permanent charitable deduction for people who don't itemise, through the extra giving it brings, about {{row:ucd_extra_giving}} a year net of donors who lose an incentive, and above all the {{row:ucd_international_share}} of that giving that goes to aid abroad, valued at the site's shared figure for a dollar of aid; the deduction's tax savings for Americans who would have given anyway, net of what they cost taxpayers, add little, as does the housing credit expansion (about {{row:lihtc_homes}} more affordable homes over ten years, tenants' rent savings net of the credits' cost). With the coalitions' work credited with a share of each, CCUSA a small share of each coalition by lobbying spending and its next dollar at {{row:marginal_vs_past_average}} of the average, a dollar does about {{result}} years of healthy life per $1,000. The biggest uncertainties are how much new giving the deduction really brings, how much of it goes abroad, and CCUSA's share of the charities' coalition; the result is discounted for missing data and can be a net loss if the deduction brings no new giving.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Catholic Charities USA, social policy advocacy",
@@ -125,13 +123,13 @@
     }
   },
   "story": {
-    "sentence": "$1,000 pays for a share of Catholic Charities USA's lobbying for the 2025 expansion of the housing tax credit, which finances **{lihtc_homes / lihtc_window_years} more affordable homes** a year.",
+    "sentence": "$1,000 pays for a share of Catholic Charities USA's lobbying for the deduction for people who don't itemise, which brings about **{ucd_extra_giving|$} more given to charity** a year, and for the 2025 expansion of the housing tax credit.",
     "questions": {
-      "hc_attribution_share_shared": "What share of the coalition's work for the housing credit was Catholic Charities USA's?",
-      "hc_counterfactual_adj": "How likely is it that the coalition's work made the housing credit expansion law?",
-      "expansion_cost_vs_average": "What does a home funded by the expansion cost taxpayers, against the average credit home?",
-      "ucd_recipient_vs_giver": "How poor are the people the extra gifts help, against the givers?",
-      "tenant_vs_poorest_fifth": "How poor are the tenants of credit-funded homes?"
+      "ucd_net_giving_share": "How much of the estimated extra giving is really new, after donors who lose an incentive give less?",
+      "ucd_international_share": "What share of the extra giving goes to aid abroad?",
+      "ucd_attribution_share_shared": "What share of the charities' work for the deduction was Catholic Charities USA's?",
+      "ucd_counterfactual_adj": "How likely is it that the charities' work made the deduction law?",
+      "ucd_recipient_vs_giver": "How poor are the people the extra gifts help in the US, against the givers?"
     },
     "steps": [
       {
@@ -608,12 +606,12 @@
       "label": "Charitable deduction: share of Lilly's gross extra giving left net of switchers and phase-in",
       "format": "percent",
       "value": {
-        "low": 0.05,
+        "low": 0,
         "best": 0.55,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Our judgment, anchored on Lilly's $4.39 billion (plausible range $1.96-4.39 billion), which counts only households that don't itemise: the Tax Policy Center finds itemisers who switch to the standard deduction and give above the cap lose their incentive and give less (its example, $572 less), that contributions among taxpayers losing an incentive are over twice as large as among those gaining one, and that the design may well not increase contributions; and Lilly's figure is a long-run effect that phases in. 55% (5-100%)."
+      "explainer": "Our judgment, anchored on Lilly's $4.39 billion (plausible range $1.96-4.39 billion), which counts only households that don't itemise: the Tax Policy Center finds itemisers who switch to the standard deduction and give above the cap lose their incentive and give less (its example, $572 less), that contributions among taxpayers losing an incentive are over twice as large as among those gaining one, and that the design may well not increase contributions, so the low end is no net rise at all; and Lilly's figure is a long-run effect that phases in as households only gradually notice the change. 55% (0-100%)."
     },
     {
       "id": "ucd_extra_giving",
@@ -651,9 +649,9 @@
       "label": "Givers who claim the deduction: consumption per person against the federal taxpayers who pay for it",
       "format": "number",
       "value": {
-        "low": 0.65,
-        "best": 0.76,
-        "high": 1
+        "low": 0.6,
+        "best": 0.7,
+        "high": 0.95
       },
       "kind": "judgment",
       "source": {
@@ -663,7 +661,7 @@
         "page": "pp. 3-4",
         "quote": "Some 31.3 million taxpayers fall into this category, most of them in the top two income quintiles."
       },
-      "explainer": "From the Tax Policy Center's microsimulation of the new deduction (McClelland, Steuerle and Airi, September 2026): 31.7 million givers below the $1,000/$2,000 cap, \"most of them in the bottom three income quintiles\", and 31.3 million above it, \"most of them in the top two income quintiles\". Our judgment of the tax saved by those who claim it (standard-deduction filers, not those who stay itemisers): about three-quarters to the above-cap group, which claims the full cap at 22-24% rates, a quarter to the below-cap group at 10-12%. On the log scale a dollar is worth 1/consumption, so the groups' effective consumption is the saving-weighted harmonic mean: with the upper group at about 1.25 times the average American per person and the lower at about 0.72 (the bottom three quintiles, @united_states.ce_lowest_, ce_second_ and ce_third_quintile_vs_all_2024, per person), 1 / (0.75/1.25 + 0.25/0.72) = 1.06 times the average, against federal taxpayers' 1.4 (the shared payer multiple): 0.76. Excluding itemisers who gain nothing would shift weight to the lower group and lower it. 0.76 (0.65-1). The upper group's per-person ratio is our judgment."
+      "explainer": "From the Tax Policy Center's microsimulation of the new deduction (McClelland, Steuerle and Airi, September 2026): 31.7 million givers below the $1,000/$2,000 cap, \"most of them in the bottom three income quintiles\", and 31.3 million above it, \"most of them in the top two income quintiles\". Our judgment of the tax saved by those who claim it (standard-deduction filers, not those who stay itemisers): about three-quarters to the above-cap group, which claims the full cap at 22-24% rates, a quarter to the below-cap group at 10-12%. On the log scale a dollar is worth 1/consumption, so the groups' effective consumption is the saving-weighted harmonic mean: with the upper group at about 1.1 times the average American per person (claimants above the cap are standard-deduction filers and switchers, who lean to the fourth quintile) and the lower at about 0.72 (the bottom three quintiles, @united_states.ce_lowest_, ce_second_ and ce_third_quintile_vs_all_2024, per person), 1 / (0.75/1.1 + 0.25/0.72) = 0.97 times the average, against federal taxpayers' 1.4 (the shared payer multiple): 0.7. Excluding itemisers who gain nothing would shift weight to the lower group and lower it. 0.7 (0.6-0.95). The upper group's per-person ratio is our judgment."
     },
     {
       "id": "ucd_giver_multiple",
@@ -671,6 +669,27 @@
       "label": "Givers who claim the deduction: consumption per person against the US average",
       "format": "multiple",
       "formula": "ucd_giver_vs_payer * @public_funds.us_federal_payer_multiple"
+    },
+    {
+      "id": "ucd_marginal_giver_vs_payer",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Givers who give more because of the deduction: consumption per person against the federal taxpayers",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.51,
+        "high": 0.65
+      },
+      "kind": "judgment",
+      "explainer": "The deduction's incentive at the margin goes to standard-deduction filers giving below the cap, mostly in the bottom three income quintiles (Tax Policy Center), consuming about 0.72 of the average American per person (@united_states.ce_lowest_, ce_second_ and ce_third_quintile_vs_all_2024, per person): 0.72 / 1.4 (the shared payer multiple) = 0.51 (0.4-0.65). Those the extra gifts help are compared with these givers."
+    },
+    {
+      "id": "ucd_marginal_giver_multiple",
+      "section": "effect",
+      "label": "Givers who give more because of the deduction: consumption per person against the US average",
+      "format": "multiple",
+      "formula": "ucd_marginal_giver_vs_payer * @public_funds.us_federal_payer_multiple"
     },
     {
       "id": "ucd_international_share",
@@ -690,7 +709,7 @@
       "id": "ucd_recipient_vs_giver",
       "domain": "positive",
       "section": "effect",
-      "label": "Those the extra gifts help in the US: consumption per person against the givers'",
+      "label": "Those the extra gifts help in the US: consumption per person against the givers who give more",
       "format": "number",
       "value": {
         "low": 0.5,
@@ -728,7 +747,7 @@
       "section": "effect",
       "label": "Value of a dollar of the extra giving to those it helps (ln consumption)",
       "format": "small",
-      "formula": "(1 - ucd_international_share) * services_vs_cash / (ucd_recipient_vs_giver * ucd_giver_multiple * @united_states.ce_expenditure_per_person_2024) + ucd_international_share * @aid_value.oda_vs_cash * @cash.uov_per_dollar / $uov_per_ln_consumption",
+      "formula": "(1 - ucd_international_share) * services_vs_cash / (ucd_recipient_vs_giver * ucd_marginal_giver_multiple * @united_states.ce_expenditure_per_person_2024) + ucd_international_share * @aid_value.oda_vs_cash * @cash.uov_per_dollar / $uov_per_ln_consumption",
       "explainer": "A dollar given is worth what it buys for those it reaches, at their consumption, as every model values money given to charities (normalization.md 2.8: the destination's value per dollar, the givers under the mobiliser's share and never charged their gift). US giving's destinations aren't the shared rows' GiveWell charities: the domestic part is valued as services at the recipients' consumption, the part given abroad, whose use isn't known, at the shared value of a dollar of aid (@aid_value.oda_vs_cash × @cash.uov_per_dollar, 2.20), in ln-consumption terms."
     },
     {
@@ -991,12 +1010,12 @@
       "label": "Charitable deduction: trust in the cost and giving estimates",
       "format": "multiple",
       "value": {
-        "low": 0.6,
-        "best": 0.85,
+        "low": 0.7,
+        "best": 0.9,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "The revenue side is the Tax Foundation's $74 billion, which matches JCT's official estimate as reported ($73.75 billion: the Council on Foundations' tracker, not opened here); the extra giving is one study's estimate, for a deduction many eligible filers may not know about. 0.85 (0.6-1)."
+      "explainer": "The revenue side is the Tax Foundation's $74 billion, which matches JCT's official estimate as reported ($73.75 billion: the Council on Foundations' tracker, not opened here); the extra giving is one study's estimate (donors' slow awareness of the deduction is in its net share, not here). 0.9 (0.7-1)."
     },
     {
       "id": "ucd_counterfactual_adj",
