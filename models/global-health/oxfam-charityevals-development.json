@@ -1,0 +1,712 @@
+{
+  "id": "oxfam-charityevals-development",
+  "name": "Oxfam GB: development programmes (charityevals' estimate)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {
+    "ZWE": 0.159,
+    "MWI": 0.143,
+    "GHA": 0.117,
+    "MLI": 0.065,
+    "ZMB": 0.062,
+    "NPL": 0.042,
+    "IDN": 0.042,
+    "NGA": 0.036,
+    "IND": 0.021,
+    "KHM": 0.016,
+    "PAK": 0.013,
+    "PHL": 0.013,
+    "THA": 0.008,
+    "KEN": 0.113,
+    "BGD": 0.088,
+    "IRQ": 0.062
+  },
+  "beneficiaries_note": "Our build: Oxfam GB's IATI data (d-portal, disbursements and expenditure April 2024 to March 2025, $169m by country), the countries of its development work (Zimbabwe, Malawi, Ghana, Mali, Zambia and others; Kenya, Bangladesh and Iraq at half, their other half humanitarian), weighted by spending; a judgment of which countries' spending is development.",
+  "template": "cash-income",
+  "estimate_basis": "unit_cost",
+  "charity": "oxfam",
+  "owner": "charityevals",
+  "summary": "Oxfam GB spent £110.6 million ({{row:program_spend}}) on long-term development in the year to March 2025: livelihoods, farming and climate adaptation for smallholders and pastoralists in southern, eastern and western Africa, women's economic and reproductive rights, and accountable government and civil society. Livelihoods are valued by Oxfam's own meta-analysis of 23 matched-comparison reviews of its projects (about 6.6% more household consumption), for a judged share of the people Oxfam GB reports for its development work; the rights and governance half, with no measured effect, at the site's shared value of a development dollar; both are discounted by the shared missing-data slider. It comes to about {{result}} years of healthy life per $1,000 (plausible range {{range}}); the biggest uncertainties are how many households the money reaches (Oxfam GB's count of people doesn't say how it counts household members), how much of the reviews' gain holds for today's projects, and what the rights and governance work achieves.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: Oxfam GB, development programmes (2024/25)",
+    "url": "https://charityevals.org/oxfam",
+    "published": "2026-11-27",
+    "retrieved": "2026-11-27"
+  },
+  "resources": [
+    {
+      "title": "Oxfam GB, Annual Report and Accounts 2024/25 (year to 31 March 2025, audited)",
+      "url": "https://www.oxfam.org.uk/documents/1077/Oxfam__GB_Annual_Report_2024-2025.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Fuller (2017), Measuring Impact: A meta-analysis of Oxfam's Livelihoods Effectiveness Reviews, Oxfam GB, doi:10.21201/2017.1091",
+      "url": "https://policy-practice.oxfam.org/?p=11474",
+      "type": "study"
+    },
+    {
+      "title": "IATI data published by Oxfam GB (GB-CHC-202918), via d-portal: disbursements and expenditure 1 April 2024 to 31 March 2025, by country",
+      "url": "https://d-portal.org/q.json?from=act,trans,country&limit=-1&select=country_code,sum_of_percent_of_trans_usd&groupby=country_code&reporting_ref=GB-CHC-202918&trans_code=D|E&trans_day_gteq=2024-04-01&trans_day_lt=2025-04-01",
+      "type": "charity"
+    },
+    {
+      "title": "Karlan, Savonitto, Thuysbaert and Udry (2017), Impact of savings groups on the lives of the poor, PNAS 114(12):3079-3084",
+      "url": "https://doi.org/10.1073/pnas.1611520114",
+      "type": "study"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 reaches **{1000 * households * donor_cost_share / cost_total} households** with farming, savings and business support, and pays for **{1000 * gov_spend * overhead_ratio * donor_cost_share / cost_total|$}** of work on women's rights and accountable government.",
+    "questions": {
+      "people_counted_per_household": "How many people in each household does Oxfam count as supported?",
+      "gain_ratio": "How much more do households in Oxfam's livelihood projects consume?",
+      "liv_evidence_adj": "How far do Oxfam's own reviews of its projects hold for today's work?",
+      "attribution_share_shared": "How much of the resources behind the gains are Oxfam GB's own?",
+      "liv_share": "How much of Oxfam's development money goes on livelihoods rather than rights and governance?",
+      "leverage_funging_adj": "Does your gift add to Oxfam's grant-funded work or replace other money?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Oxfam GB's development programmes"
+      },
+      {
+        "op": "÷ {cost_total / (households * donor_cost_share)|$}",
+        "text": "per household reached by the livelihood work, counting all of the money"
+      },
+      {
+        "total": "1000 * households * donor_cost_share / cost_total",
+        "text": "households reached"
+      },
+      {
+        "op": "× {result * (uov_consumption + uov_spillovers + uov_mortality) / (uov_consumption + uov_spillovers + uov_mortality + uov_governance) / (1000 * households * donor_cost_share / cost_total)}",
+        "text": "years of healthy life for each, from their higher incomes"
+      },
+      {
+        "total": "result * (uov_consumption + uov_spillovers + uov_mortality) / (uov_consumption + uov_spillovers + uov_mortality + uov_governance)|y",
+        "text": "years of healthy life from the livelihood work"
+      },
+      {
+        "op": "+ {result * uov_governance / (uov_consumption + uov_spillovers + uov_mortality + uov_governance)|y}",
+        "text": "from the work on women's rights and accountable government"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "dev_spend_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Development spending, year to 31 March 2025 (pounds)",
+      "format": "number",
+      "value": 110600000,
+      "kind": "observed",
+      "unit": "GBP",
+      "source": {
+        "title": "Oxfam GB, Annual Report and Accounts 2024/25 (year to 31 March 2025, audited)",
+        "url": "https://www.oxfam.org.uk/documents/1077/Oxfam__GB_Annual_Report_2024-2025.pdf",
+        "page": "Consolidated statement of financial activities, p. 64; note 3b, p. 76 (£m)",
+        "quote": "Development 26.7 83.9 110.6",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Oxfam GB's development charitable activities in the year to 31 March 2025, with their share of support costs (£134.4m the year before): livelihoods, farming and climate adaptation (Zimbabwe, Malawi, Zambia, Kenya, Mali, the DRC, South Sudan's resilience projects), women's economic and sexual and reproductive rights (the Women's Rights Fund, Ghana, the DRC, Bangladesh), accountable governance and civil society (Mali, Malawi, Kenya, Ghana) and contributions to other affiliates' country programmes (India, Nigeria)."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on the modelled programme, year to 31 March 2025 (US$)",
+      "format": "usd",
+      "formula": "dev_spend_gbp * @fx.usd_per_gbp_2024",
+      "explainer": "The development line at the IRS's 2024 yearly average rate (facts/fx.json usd_per_gbp_2024). Humanitarian response is charityevals' main Oxfam model (oxfam-charityevals) and campaigning and advocacy the third (oxfam-charityevals-campaigns). Grants to partners and other affiliates count as the work they fund."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Oxfam GB's spending other than the shops and the donated food, year to 31 March 2025 (US$)",
+      "format": "usd",
+      "formula": "(@oxfam.total_expenditure_ex_trading_gbp_2024 - @oxfam.donated_food_gbp_2024) * @fx.usd_per_gbp_2024",
+      "explainer": "The shared Oxfam GB figures (facts/oxfam.json): spending other than the shops, £269.5m, less the World Food Programme's donated food (£24.2m), a co-funder's resource that comes off both sides of the overhead ratio (Convention 2); the shops pay for themselves and are left out."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Oxfam GB's charitable activities less the donated food, year to 31 March 2025 (US$)",
+      "format": "usd",
+      "formula": "(@oxfam.charitable_activities_gbp_2024 - @oxfam.donated_food_gbp_2024) * @fx.usd_per_gbp_2024",
+      "explainer": "The shared Oxfam GB figures (facts/oxfam.json), £239.0m less the donated food, £214.8m."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads fundraising (£29.9m) and the small investment and pension costs over every charitable line in proportion to its cost: about {{row:overhead_ratio}}."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Total cost including overhead (US$)",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "liv_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Livelihoods, farming and resilience: share of development spending",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.55,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 55% (40-70%): the accounts don't split development by theme. Among Oxfam GB's largest development activities in its IATI data for the year, climate adaptation for rural livelihoods (Zimbabwe), resilience in South Sudan and Kenya, family farming (Mali), agroecology (the DRC), produce-and-sell and women's economic advancement (Nigeria, Ghana, Zambia) are about half of the spending; the rest is governance, democracy, women's and sexual and reproductive rights and civil society.",
+      "source": {
+        "title": "IATI data published by Oxfam GB (GB-CHC-202918), via d-portal: disbursements and expenditure 1 April 2024 to 31 March 2025, by country",
+        "url": "https://d-portal.org/q.json?from=act,trans,country&limit=-1&select=country_code,sum_of_percent_of_trans_usd&groupby=country_code&reporting_ref=GB-CHC-202918&trans_code=D|E&trans_day_gteq=2024-04-01&trans_day_lt=2025-04-01",
+        "quote": "ZW 6.1, MW 5.5, GH 4.5, ML 2.5, ZM 2.4 ($m)",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "liv_spend",
+      "section": "cost",
+      "label": "Livelihoods: spending (US$)",
+      "format": "usd",
+      "formula": "program_spend * liv_share"
+    },
+    {
+      "id": "gov_spend",
+      "section": "cost",
+      "label": "Rights, governance and civil society: spending (US$)",
+      "format": "usd",
+      "formula": "program_spend * (1 - liv_share)"
+    },
+    {
+      "id": "cash_and_investments_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Cash, cash equivalents and current investments, 31 March 2025 (pounds)",
+      "format": "number",
+      "value": 57800000,
+      "kind": "observed",
+      "unit": "GBP",
+      "source": {
+        "title": "Oxfam GB, Annual Report and Accounts 2024/25 (year to 31 March 2025, audited)",
+        "url": "https://www.oxfam.org.uk/documents/1077/Oxfam__GB_Annual_Report_2024-2025.pdf",
+        "page": "Balance sheets, p. 65 (Oxfam group, £m)",
+        "quote": "13 Cash at bank and in hand 40.9 49.1 41.2 49.5",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Group cash at bank £41.2m, cash equivalents £7.4m and current investments £9.2m."
+    },
+    {
+      "id": "total_expenditure_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenditure, year to 31 March 2025 (pounds)",
+      "format": "number",
+      "value": 362600000,
+      "kind": "observed",
+      "unit": "GBP",
+      "source": {
+        "title": "Oxfam GB, Annual Report and Accounts 2024/25 (year to 31 March 2025, audited)",
+        "url": "https://www.oxfam.org.uk/documents/1077/Oxfam__GB_Annual_Report_2024-2025.pdf",
+        "page": "Consolidated statement of financial activities, p. 64",
+        "quote": "Total expenditure 184.2 178.4 - 362.6",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "All spending, the shops included: the pool a gift joins."
+    },
+    {
+      "id": "dev_people_reported",
+      "section": "reach",
+      "label": "People supported by development work: Oxfam GB's count less its humanitarian count",
+      "format": "integer",
+      "formula": "@oxfam.people_supported_2024 - @oxfam.humanitarian_people_2024",
+      "explainer": "Oxfam GB's two published counts (facts/oxfam.json, p. 6): 9.21 million people supported in all, 8.05 million of them in humanitarian response, leaving about {{row:dev_people_reported}} for development, if no one is counted in both. Its own count, so delivery shortfalls are in the reach's judgments."
+    },
+    {
+      "id": "liv_people_share",
+      "section": "reach",
+      "label": "Livelihoods: share of the development work's people",
+      "format": "percent",
+      "formula": "liv_share",
+      "explainer": "Taken as the livelihoods' share of the spending: rights, governance and civil-society work reaches people through partners' campaigns and services at a cost per person no lower than livelihood support, as far as the report shows."
+    },
+    {
+      "id": "people_counted_per_household",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Livelihoods: people Oxfam GB counts per household it works with",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 2.5,
+        "high": 4.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 2.5 (1 to 4.5): Oxfam GB doesn't publish its counting rule. Oxfam's reach figures count people directly supported, disaggregated by sex ('51% of whom are women and girls', p. 6), which points to individuals rather than whole households, but livelihood projects often count several members of a participating household (a farmer and her family, a savings-group member and spouse). 1 if it counts one participant per household, the household size (about 4.5) if it counts every member."
+    },
+    {
+      "id": "households",
+      "section": "reach",
+      "label": "Livelihoods: households reached",
+      "format": "integer",
+      "formula": "dev_people_reported * liv_people_share / people_counted_per_household",
+      "explainer": "Oxfam GB's own count of people in development work, the livelihoods' share of it, over the people it counts in each household: about {{row:households}} households."
+    },
+    {
+      "id": "liv_cost_per_household",
+      "section": "reach",
+      "label": "Livelihoods: cost per household reached, for comparison (US$)",
+      "format": "usd",
+      "formula": "liv_spend / households",
+      "explainer": "Context: about {{row:liv_cost_per_household}} a household, against the site's shared figure for livelihood programmes abroad of {{row:shared_liv_cost_per_household}} ($80-500, @relief_development.livelihood_cost_per_household)."
+    },
+    {
+      "id": "shared_liv_cost_per_household",
+      "section": "reach",
+      "label": "Livelihood programmes abroad: the site's shared cost per household, for comparison (US$)",
+      "format": "usd",
+      "formula": "@relief_development.livelihood_cost_per_household",
+      "explainer": "The shared figure, for the cross-check above only."
+    },
+    {
+      "id": "household_size",
+      "section": "reach",
+      "label": "Household size",
+      "format": "number",
+      "formula": "avg(@household_size.zimbabwe, @household_size.malawi, @household_size.kenya, @household_size.bangladesh, @household_size.zambia)",
+      "explainer": "The site's household sizes of the five largest development countries by Oxfam GB's spending that have one (Zimbabwe, Malawi, Kenya, Bangladesh, Zambia; Ghana and Mali, also large, have no shared figure), equally weighted."
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "Livelihoods: people in the households reached",
+      "format": "integer",
+      "formula": "households * household_size"
+    },
+    {
+      "id": "gain_ratio",
+      "domain": "share",
+      "section": "effect",
+      "label": "Livelihoods: consumption gain of participating households, share of consumption",
+      "format": "percent",
+      "value": {
+        "low": 0.016,
+        "best": 0.066,
+        "high": 0.119
+      },
+      "kind": "observed",
+      "source": {
+        "title": "Fuller (2017), Measuring Impact: A meta-analysis of Oxfam's Livelihoods Effectiveness Reviews, Oxfam GB, doi:10.21201/2017.1091",
+        "url": "https://policy-practice.oxfam.org/?p=11474",
+        "page": "Overview",
+        "quote": "Analysis indicates an increase in household consumption of approximately 6.6% (95% confidence interval from 1.6% to 11.9%).",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Oxfam GB's own meta-analysis of 23 Effectiveness Reviews of its livelihoods projects (2011-2016; randomly selected projects, each compared with matched non-participating households by propensity-score matching): about 6.6% more household consumption, 95% interval 1.6-11.9%. Differences between projects weren't explained by region, country income, poverty, scale, budget or duration; female-headed households tended to gain less. Its doubts (matching rather than randomisation, projects of a decade ago) are in evidence_adj.",
+      "interval": 0.95,
+      "shape": "normal"
+    },
+    {
+      "id": "liv_years",
+      "section": "effect",
+      "label": "Livelihoods: years the gain lasts",
+      "format": "number",
+      "formula": "@relief_development.livelihood_gain_years",
+      "explainer": "The shared figure for livelihood programmes abroad (@relief_development.livelihood_gain_years, {{row:liv_years}} years, 1-4): the Effectiveness Reviews measured households at or soon after the end of projects; gains fade, assets and skills keep part.",
+      "unit": "years"
+    },
+    {
+      "id": "measured_ln_gain_per_person",
+      "section": "effect",
+      "label": "Livelihoods: discounted gain in log consumption per person",
+      "format": "number",
+      "formula": "ln(1 + gain_ratio) * pv_annuity_due(1, $discount_rate, liv_years)",
+      "explainer": "The measured gain for each year it lasts, discounted at the shared rate (the measured-gain path of the cash-income template)."
+    },
+    {
+      "id": "ln_gain_per_person",
+      "section": "effect",
+      "label": "Gain in log consumption per person",
+      "format": "number",
+      "formula": "measured_ln_gain_per_person",
+      "explainer": "The measured-gain path: the reviews measured consumption directly, so no transfer chain."
+    },
+    {
+      "id": "baseline_consumption",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Consumption per person a year of the households reached (US$ PPP, 2017)",
+      "format": "usd",
+      "value": {
+        "low": 400,
+        "best": 700,
+        "high": 1200
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $700 PPP a year ($400-1,200): smallholder and pastoralist households in low-income countries, around the extreme-poverty line ($785 a year). Context only: the gain is measured as a share of consumption, so this sets only liv_gain_usd_per_person."
+    },
+    {
+      "id": "liv_gain_usd_per_person",
+      "section": "effect",
+      "label": "Livelihoods: consumption gain per person in the first year (US$ PPP, 2017)",
+      "format": "usd",
+      "formula": "baseline_consumption * gain_ratio",
+      "explainer": "Context: about {{row:liv_gain_usd_per_person}} a person a year."
+    },
+    {
+      "id": "spillover_ratio",
+      "section": "effect",
+      "label": "Gains to non-participants, as a share of participants' gain",
+      "format": "percent",
+      "formula": "@cash.local_market_spillover_share",
+      "explainer": "A side effect: participants' extra sales and spending raise neighbours' and traders' incomes; more produce can also lower prices for other sellers. The shared figure for money spent locally (@cash.local_market_spillover_share, {{row:spillover_ratio}}, 0-40%); the Effectiveness Reviews compared participants with households elsewhere, so they don't measure it.",
+      "side_effect": "added"
+    },
+    {
+      "id": "mortality_uov_ratio",
+      "section": "effect",
+      "label": "Deaths averted by higher incomes, as a share of the consumption value",
+      "format": "percent",
+      "formula": "@aid_value.income_mortality_uov_ratio",
+      "explainer": "The site's shared figure for income gains in poor households (@aid_value.income_mortality_uov_ratio, {{row:mortality_uov_ratio}}, 0-50%), times your value of a life below."
+    },
+    {
+      "id": "gov_value_per_dollar",
+      "section": "effect",
+      "label": "Rights and governance: value per dollar, in units of value",
+      "format": "small",
+      "formula": "@aid_value.development_vs_cash * @cash.uov_per_dollar",
+      "explainer": "No study measures what Oxfam GB's rights, governance and civil-society work does; the site's shared value of a dollar of development aid outside health and relief (@aid_value.development_vs_cash, about {{row:gov_value_per_dollar}} units of value a dollar: half of cash, a fifth to as much as cash, anchored on cash-benchmarking trials) is used, times the value of a dollar of cash (@cash.uov_per_dollar)."
+    },
+    {
+      "id": "liv_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Livelihoods: trust in the measured gain",
+      "format": "multiple",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.6 (0.35-0.9): Oxfam's own reviews, with projects picked at random rather than the best ones, but matched comparisons rather than randomised ones, which tend to overstate gains when participants are chosen for their promise, and recalled consumption; the projects date from 2011-2016. A randomised trial of savings groups run by Oxfam, CARE and Plan in Ghana, Malawi and Uganda found no detectable consumption gain on average (Karlan et al. 2017, PNAS), and the meta-analysis of savings-promotion trials in sub-Saharan Africa a small one (Steinert et al. 2018)."
+    },
+    {
+      "id": "liv_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Livelihoods: share of the gain that wouldn't have happened anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.85,
+        "best": 0.95,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 95% (85-100%): the measured gain is already against matched households that didn't take part, which got whatever else was on offer, so the only question left is displacement: whether another agency would have run a livelihood programme for these same households without Oxfam. Few do in the same villages of Zimbabwe, Malawi, Mali or Kenya, where coverage of such programmes is low."
+    },
+    {
+      "id": "attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Oxfam GB's share of the resources behind the gain",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 80% (60-100%), Convention 2: grants from Sida, the EU and other affiliates are Oxfam GB's income, in its cost; government extension workers, partners' own money and the private buyers in value chains are outside it. Participants' own time is no resource."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used",
+      "format": "percent",
+      "formula": "attribution_share_shared",
+      "explainer": "Applied to the livelihoods branch."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Leverage and funging",
+      "format": "multiple",
+      "value": {
+        "low": 0.85,
+        "best": 1,
+        "high": 1.1
+      },
+      "kind": "judgment",
+      "explainer": "1 (0.85-1.1): most development spending is restricted grants (74% of charitable spending is restricted, p. 54); an unrestricted gift co-funds them and pays for what they don't cover, and can't be told apart from them."
+    },
+    {
+      "id": "gift_to_grant_years",
+      "section": "adjustments",
+      "label": "Years a gift waits before it is spent",
+      "format": "number",
+      "formula": "cash_and_investments_gbp / total_expenditure_gbp",
+      "explainer": "Cash and current investments over a year's spending, about {{row:gift_to_grant_years}} years: a gift joins the pool and is spent after that wait.",
+      "unit": "years"
+    },
+    {
+      "id": "delay_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Years from spending to the first gains",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Judgment half a year (3-12 months): training, inputs and group formation come before the first harvest or sale; the shared figure for mixed relief and development work is 0.3 (@relief_development.delay_years_multisector), and development alone sits at its slower end."
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Discount for the wait",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years)",
+      "explainer": "At the shared discount rate."
+    },
+    {
+      "id": "liv_missing_data_adj",
+      "section": "adjustments",
+      "label": "Livelihoods: missing-data discount",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the households reached are a judged share of Oxfam GB's count with a judged counting rule, not a count of this year's livelihood participants. So it is counted less by the shared slider, the same way in every model (docs/normalization.md 2.12)."
+    },
+    {
+      "id": "gov_missing_data_adj",
+      "section": "adjustments",
+      "label": "Rights and governance: missing-data discount",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no count of the people this work reached and no measured effect; the value is the shared figure for development aid. Counted less by the shared slider (docs/normalization.md 2.12)."
+    },
+    {
+      "id": "liv_total_adj",
+      "section": "adjustments",
+      "label": "Livelihoods: all adjustments",
+      "format": "multiple",
+      "formula": "liv_evidence_adj * liv_counterfactual_adj * attribution_share * leverage_funging_adj * wait_discount * liv_missing_data_adj",
+      "explainer": "The product of the branch's adjustments."
+    },
+    {
+      "id": "gov_total_adj",
+      "section": "adjustments",
+      "label": "Rights and governance: all adjustments",
+      "format": "multiple",
+      "formula": "leverage_funging_adj * wait_discount * gov_missing_data_adj",
+      "explainer": "Only funging, the wait and the missing-data step: the shared value of a development dollar already stands for what such aid does per dollar, other actors' part and what would have happened anyway included."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence: outcome-weighted average of the branches, for reading only",
+      "format": "multiple",
+      "formula": "(liv_uov_unadjusted * liv_evidence_adj + gov_uov_unadjusted) / (liv_uov_unadjusted + gov_uov_unadjusted)",
+      "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Counterfactual: outcome-weighted average of the branches, for reading only",
+      "format": "percent",
+      "formula": "(liv_uov_unadjusted * liv_counterfactual_adj + gov_uov_unadjusted) / (liv_uov_unadjusted + gov_uov_unadjusted)",
+      "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount: outcome-weighted average of the branches, for reading only",
+      "format": "percent",
+      "formula": "(liv_uov_unadjusted * liv_missing_data_adj + gov_uov_unadjusted * gov_missing_data_adj) / (liv_uov_unadjusted + gov_uov_unadjusted)",
+      "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined: outcome-weighted average of the branches, for reading only",
+      "format": "multiple",
+      "formula": "(liv_uov_unadjusted * liv_total_adj + gov_uov_unadjusted * gov_total_adj) / (liv_uov_unadjusted + gov_uov_unadjusted)",
+      "explainer": "Outcome-weighted average of the branches, for reading only: each branch applies its own row."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": -0.05,
+        "best": 0.05,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "explainer": "Not modelled, with signs: livelihoods' gains in women's say over household money and in resilience to the next drought (the reviews' other outcomes), and research and learning shared with other agencies (+); a project's gains for some households at others' expense in shared markets or grazing land, and funging inside the organisation (-). Judgment +5% (-5% to +20%).",
+      "side_effect": "added"
+    },
+    {
+      "id": "liv_uov_unadjusted",
+      "section": "outcome",
+      "label": "Livelihoods: outcome before its adjustments (UoV), for the averages only",
+      "format": "number",
+      "formula": "people_reached * ln_gain_per_person * $uov_per_ln_consumption * (1 + spillover_ratio + mortality_uov_ratio * $life_value_multiplier)",
+      "unit": "UoV"
+    },
+    {
+      "id": "gov_uov_unadjusted",
+      "section": "outcome",
+      "label": "Rights and governance: outcome before its adjustments (UoV)",
+      "format": "number",
+      "formula": "gov_spend * overhead_ratio * gov_value_per_dollar",
+      "explainer": "The branch's full cost (its spending with its share of overhead) at the value of a development dollar.",
+      "unit": "UoV"
+    },
+    {
+      "id": "uov_consumption",
+      "section": "outcome",
+      "label": "Livelihoods: consumption gains (UoV, adjusted)",
+      "format": "number",
+      "formula": "people_reached * ln_gain_per_person * $uov_per_ln_consumption * liv_total_adj",
+      "unit": "UoV"
+    },
+    {
+      "id": "uov_spillovers",
+      "section": "outcome",
+      "label": "Livelihoods: gains to non-participants (UoV)",
+      "format": "number",
+      "formula": "uov_consumption * spillover_ratio",
+      "unit": "UoV"
+    },
+    {
+      "id": "uov_mortality",
+      "section": "outcome",
+      "label": "Livelihoods: deaths averted by higher incomes (UoV)",
+      "format": "number",
+      "formula": "uov_consumption * mortality_uov_ratio * $life_value_multiplier",
+      "unit": "UoV"
+    },
+    {
+      "id": "uov_governance",
+      "section": "outcome",
+      "label": "Rights, governance and civil society (UoV, adjusted)",
+      "format": "number",
+      "formula": "gov_uov_unadjusted * gov_total_adj",
+      "unit": "UoV"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Total outcome (UoV)",
+      "format": "number",
+      "formula": "(uov_consumption + uov_spillovers + uov_mortality + uov_governance) * (1 + unmodelled_benefits_adj)",
+      "explainer": "Both branches, each with its own adjustments, plus what isn't modelled.",
+      "unit": "UoV"
+    },
+    {
+      "id": "uov_per_dollar",
+      "section": "outcome",
+      "label": "Units of value per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total"
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of cost",
+      "format": "percent",
+      "formula": "(@oxfam.staff_costs_gbp_2024 - @oxfam.retail_staff_costs_gbp_2024) / (@oxfam.total_expenditure_ex_trading_gbp_2024 - @oxfam.donated_food_gbp_2024)",
+      "explainer": "Oxfam GB's own share from its accounts (Convention 1): staff costs less the shops' staff (facts/oxfam.json) over its own spending other than the shops and the donated food, about {{row:staff_cost_share}}, as in its other two models; partners' staff are paid from grants and aren't Oxfam GB's own."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap of Oxfam GB's staff against comparable jobs",
+      "format": "percent",
+      "formula": "((@oxfam.staff_costs_gbp_2024 - @oxfam.retail_staff_costs_gbp_2024 - @oxfam.overseas_staff_costs_gbp_2024) * @staff_pay.gap_uk_charity + @oxfam.overseas_staff_costs_gbp_2024 * @staff_pay.gap_local_delivery) / (@oxfam.staff_costs_gbp_2024 - @oxfam.retail_staff_costs_gbp_2024)",
+      "explainer": "The shared gaps weighted by pay: @staff_pay.gap_uk_charity for the UK payroll outside the shops, @staff_pay.gap_local_delivery for the overseas payroll."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Staff's forgone pay (US$)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Your dollar's share of the full cost",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "uov_per_donor_dollar",
+      "section": "donor",
+      "label": "Units of value per dollar you give",
+      "format": "small",
+      "formula": "uov_per_dollar * donor_cost_share"
+    }
+  ],
+  "output": {
+    "row": "uov_per_donor_dollar",
+    "unit": "uov",
+    "label": "Units of value per dollar you give",
+    "native": {
+      "row": "uov_per_dollar",
+      "unit": "uov"
+    }
+  }
+}

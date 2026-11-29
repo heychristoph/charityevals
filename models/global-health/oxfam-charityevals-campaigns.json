@@ -1,0 +1,763 @@
+{
+  "id": "oxfam-charityevals-campaigns",
+  "name": "Oxfam GB: campaigning and advocacy (charityevals' estimate)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {"GBR":0.2,"SSD":0.309,"SYR":0.142,"COD":0.07,"UKR":0.063,"KEN":0.029,"BGD":0.023,"LBN":0.035,"IRQ":0.016,"JOR":0.029,"YEM":0.027,"ETH":0.019,"TUR":0.012,"TCD":0.009,"CAF":0.008,"POL":0.006,"PSE":0.003},
+  "beneficiaries_note": "Our build: shares of the result by branch at the defaults: the private-jet tax (about 20%) in the United Kingdom; the humanitarian funding kept or added (the rest, with the other campaigns) spread like Oxfam GB's humanitarian responses by spending (Oxfam GB's IATI data (d-portal, disbursements and expenditure April 2024 to March 2025, $169m by country)), as a stand-in for the crises the appeals fund; a judgment.",
+  "template": "policy-research-meta",
+  "estimate_basis": "past_average",
+  "charity": "oxfam",
+  "owner": "charityevals",
+  "summary": "Oxfam GB spent £4.4 million ({{row:program_spend}}) on campaigning and advocacy in the year to March 2025: on Gaza, UK aid, climate justice, inequality and tax, and women's unpaid work. Two results are modelled: its share of the humanitarian NGOs' joint advocacy that keeps or adds aid funding, and the 50% rise in the private-jet rate of Air Passenger Duty in the October 2024 budget, which Oxfam campaigned for; the rest of its campaigning is a judged share on top. Both are judgments with no measured effect, discounted by the shared missing-data slider. It comes to about {{result}} years of healthy life per $1,000 (plausible range {{range}}); the biggest uncertainties are how much funding the NGOs' joint advocacy keeps or adds and Oxfam GB's share of it, then what the unmodelled campaigns achieve.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: Oxfam GB, campaigning and advocacy (2024/25)",
+    "url": "https://charityevals.org/oxfam/oxfam-charityevals-campaigns",
+    "published": "2026-11-27",
+    "retrieved": "2026-11-27"
+  },
+  "resources": [
+    {
+      "title": "Oxfam GB, Annual Report and Accounts 2024/25 (year to 31 March 2025, audited)",
+      "url": "https://www.oxfam.org.uk/documents/1077/Oxfam__GB_Annual_Report_2024-2025.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "HM Treasury, Reform of Air Passenger Duty for private jets (consultation, 30 October 2024)",
+      "url": "https://assets.publishing.service.gov.uk/media/6720f92b10b0d582ee8c4809/Reform_of_Air_Passenger_Duty_for_private_jets.pdf",
+      "type": "other"
+    },
+    {
+      "title": "HM Treasury, Autumn Budget 2024: Policy costings",
+      "url": "https://assets.publishing.service.gov.uk/media/6721d2c54da1c0d41942a8d2/Policy_Costing_Document_-_Autumn_Budget_2024.pdf",
+      "type": "other"
+    }
+  ],
+  "destination_reads": [
+    "givedirectly",
+    "givewell:against-malaria-foundation",
+    "givewell:helen-keller-intl",
+    "givewell:malaria-consortium",
+    "givewell:new-incentives"
+  ],
+  "story": {
+    "sentence": "$1,000 helps keep **{1000 * donor_cost_share * marginal_vs_past_average * aid_received_usd * fund_aid_moved_share * (1 - fund_displaced_share) * fund_total_adj / cost_total|$} of emergency aid** coming through aid groups' joint campaigns for funding, and helped win a higher tax on private jets.",
+    "questions": {
+      "fund_attribution_share_shared": "How much of the aid groups' joint funding campaigns is down to Oxfam GB?",
+      "cam_other_value_vs_modelled": "How much do Oxfam's other campaigns, on Gaza, inequality and women's work, achieve per pound?",
+      "apd_revenue_gbp": "How much does the higher private-jet tax raise each year?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Oxfam GB's campaigning"
+      },
+      {
+        "op": "× {1000 * donor_cost_share * marginal_vs_past_average * aid_received_usd * fund_aid_moved_share * (1 - fund_displaced_share) * fund_total_adj / cost_total / 1000}",
+        "text": "of humanitarian aid kept or added by joint campaigns and credited to Oxfam GB, per dollar"
+      },
+      {
+        "total": "1000 * donor_cost_share * marginal_vs_past_average * aid_received_usd * fund_aid_moved_share * (1 - fund_displaced_share) * fund_total_adj / cost_total",
+        "text": "of humanitarian aid kept or added, credited to Oxfam GB"
+      },
+      {
+        "op": "× {result * fund_value_per_year * fund_total_adj / (fund_value_per_year * fund_total_adj + downstream_value * apd_total_adj) / (1000 * donor_cost_share * marginal_vs_past_average * aid_received_usd * fund_aid_moved_share * (1 - fund_displaced_share) * fund_total_adj / cost_total)}",
+        "text": "years of healthy life per dollar of that aid, with the other campaigns' share"
+      },
+      {
+        "total": "result * fund_value_per_year * fund_total_adj / (fund_value_per_year * fund_total_adj + downstream_value * apd_total_adj)|y",
+        "text": "years of healthy life from the funding advocacy"
+      },
+      {
+        "op": "+ {result * downstream_value * apd_total_adj / (fund_value_per_year * fund_total_adj + downstream_value * apd_total_adj)|y}",
+        "text": "from the higher tax on private jets, with the other campaigns' share"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "moved_money",
+      "title": "Value of a dollar moved (shared)",
+      "kind": "ours",
+      "explainer": "charityevals' shared method for money a meta charity moves, the same rows in every such model (docs/normalization.md 2.8). A dollar moved is worth what the charities it reaches achieve, each at its live result on this site under your values; new money counts in full, shifted money only for the gain over where it would have gone."
+    },
+    {
+      "id": "careers",
+      "title": "Career changes",
+      "kind": "ours",
+      "explainer": "People the charity moves into high-impact jobs: per career changed, the pay they give up for the years they stay, valued at the new employer's live result per dollar, times the share of changes the charity caused (docs/normalization.md 2.8). The mirror of staff pay below market."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "rows": [
+    {
+      "id": "cam_spend_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Campaigning and advocacy spending, year to 31 March 2025 (pounds)",
+      "format": "number",
+      "value": 4400000,
+      "kind": "observed",
+      "unit": "GBP",
+      "source": {
+        "title": "Oxfam GB, Annual Report and Accounts 2024/25 (year to 31 March 2025, audited)",
+        "url": "https://www.oxfam.org.uk/documents/1077/Oxfam__GB_Annual_Report_2024-2025.pdf",
+        "page": "Consolidated statement of financial activities, p. 64; note 3b, p. 76 (£m)",
+        "quote": "Campaigning and advocacy 4.3 0.1 - 4.4",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Oxfam GB's campaigning and advocacy line in the year to 31 March 2025 (£6.5m the year before), with its share of support costs (£4.0m of it is support costs, note 3b): campaigns in the UK on Gaza (a ceasefire, arms sales, UNRWA funding, aid access), UK aid, climate justice ('Polluter Pays', a private-jet tax, loss and damage), inequality and tax, and valuing women's work. Policy and influencing work inside country programmes is in the other two models' lines."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on the modelled programme, year to 31 March 2025 (US$)",
+      "format": "usd",
+      "formula": "cam_spend_gbp * @fx.usd_per_gbp_2024",
+      "explainer": "The campaigning line at the IRS's 2024 yearly average rate (facts/fx.json usd_per_gbp_2024). Each win below is set against the year's spending: the funding advocacy is a year's flow, and the private-jet tax was won in the year (Autumn Budget, October 2024) after a campaign launched the same year."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Oxfam GB's spending other than the shops and the donated food, year to 31 March 2025 (US$)",
+      "format": "usd",
+      "formula": "(@oxfam.total_expenditure_ex_trading_gbp_2024 - @oxfam.donated_food_gbp_2024) * @fx.usd_per_gbp_2024",
+      "explainer": "The shared Oxfam GB figures (facts/oxfam.json): spending other than the shops, £269.5m, less the World Food Programme's donated food (£24.2m), a co-funder's resource that comes off both sides of the overhead ratio (Convention 2); the shops pay for themselves and are left out."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Oxfam GB's charitable activities less the donated food, year to 31 March 2025 (US$)",
+      "format": "usd",
+      "formula": "(@oxfam.charitable_activities_gbp_2024 - @oxfam.donated_food_gbp_2024) * @fx.usd_per_gbp_2024",
+      "explainer": "The shared Oxfam GB figures (facts/oxfam.json), £239.0m less the donated food, £214.8m."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads fundraising over every charitable line in proportion to its cost: about {{row:overhead_ratio}}."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Total cost including overhead (US$)",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "apd_revenue_gbp",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Private-jet tax: extra Air Passenger Duty a year from the 50% rise in the higher rate (pounds)",
+      "format": "number",
+      "value": {
+        "low": 3000000,
+        "best": 8000000,
+        "high": 25000000
+      },
+      "kind": "judgment",
+      "unit": "GBP",
+      "explainer": "Judgment £8m a year (£3-25m): the Treasury costs the 2026-27 rise in all APD rates together (+£520m in 2026-27 to +£720m in 2029-30) without splitting out the private-jet part. The higher rate, for jets of 20 tonnes or more with fewer than 19 seats, rises by £47 a passenger on short flights (to £142) and by about £366 on long ones (to £1,097-1,141). Anchors: UK private-jet departures are of the order of 60,000-100,000 a year with two or three passengers each, and only the larger jets pay the higher rate, so roughly 30,000-100,000 passengers a year, most on short flights."
+    },
+    {
+      "id": "units_affected_per_year",
+      "section": "reach",
+      "label": "Private-jet tax: extra revenue a year (US$)",
+      "format": "usd",
+      "formula": "apd_revenue_gbp * @fx.usd_per_gbp_2024",
+      "explainer": "Dollars of revenue a year, the unit the value per unit-year below applies to."
+    },
+    {
+      "id": "fy_share_2024",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of Oxfam GB's financial year in calendar 2024",
+      "format": "percent",
+      "value": 0.75,
+      "kind": "observed",
+      "unit": "share",
+      "source": {
+        "title": "Oxfam GB, Annual Report and Accounts 2024/25 (year to 31 March 2025, audited)",
+        "url": "https://www.oxfam.org.uk/documents/1077/Oxfam__GB_Annual_Report_2024-2025.pdf",
+        "page": "Consolidated statement of financial activities, p. 64",
+        "quote": "Year to 31 March 2025",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The financial year runs 1 April 2024 to 31 March 2025: April to December 2024 is nine of its twelve months, January to March 2025 the other three."
+    },
+    {
+      "id": "aid_received_usd",
+      "section": "reach",
+      "label": "Humanitarian appeals funding received over Oxfam GB's financial year (US$)",
+      "format": "usd",
+      "formula": "fy_share_2024 * @humanitarian_response.appeals_funding_received_2024_usd + (1 - fy_share_2024) * @humanitarian_response.appeals_funding_received_2025_usd",
+      "explainer": "Funding received against the UN-coordinated appeals, weighted by the months of the financial year (April 2024 to March 2025) in each calendar year: 2024's $23.27bn (@humanitarian_response.appeals_funding_received_2024_usd) and 2025's $16.6bn (@humanitarian_response.appeals_funding_received_2025_usd), so cost and wins cover the same period (Convention 11). The shared share of funding moved by the NGOs' advocacy is the site's one figure for any year."
+    },
+    {
+      "id": "money_moved",
+      "section": "reach",
+      "label": "Money moved to other charities (US$)",
+      "format": "usd",
+      "formula": "0",
+      "explainer": "Oxfam GB raises money for its own work (fundraising is overhead); the aid its campaigns keep or add goes to UN agencies' and governments' responses, valued below, not to the site's moved-money destinations."
+    },
+    {
+      "id": "moved_per_dollar",
+      "section": "reach",
+      "label": "Money moved per dollar",
+      "format": "multiple",
+      "formula": "money_moved / cost_total"
+    },
+    {
+      "id": "uk_recipient_consumption",
+      "section": "effect",
+      "label": "Consumption per person of those UK public money reaches, survey scale (US$)",
+      "format": "usd",
+      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
+      "explainer": "The shared UK figure on the survey scale (docs/normalization.md 2.14): revenue the Treasury raises is spread over everyone's public services and taxes."
+    },
+    {
+      "id": "public_recipient_uov_per_dollar",
+      "section": "effect",
+      "label": "Private-jet tax: value of a dollar of UK public money to those it reaches (UoV)",
+      "format": "small",
+      "formula": "$uov_per_ln_consumption / uk_recipient_consumption",
+      "explainer": "A dollar spread over UK households raises log consumption by 1/c, valued at the shared rate."
+    },
+    {
+      "id": "apd_payer_multiple",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Private-jet tax: consumption of those who pay it, as a multiple of the UK average",
+      "format": "multiple",
+      "value": {
+        "low": 10,
+        "best": 30,
+        "high": 100
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 30 times (10-100): private-jet passengers are among the very richest; their consumption is far less concentrated than their wealth (offshore and top-0.01% wealth studies), and some of the tax falls on companies and on foreign visitors."
+    },
+    {
+      "id": "public_payer_uov_per_dollar",
+      "section": "effect",
+      "label": "Private-jet tax: what a dollar of the tax costs those who pay it (UoV)",
+      "format": "small",
+      "formula": "@public_funds.mcpf * $uov_per_ln_consumption / (apd_payer_multiple * uk_recipient_consumption)",
+      "explainer": "The shared rule for public money (docs/normalization.md 2.23): the cost of public funds (@public_funds.mcpf) over the payers' consumption, on the log scale."
+    },
+    {
+      "id": "value_per_unit_year",
+      "section": "effect",
+      "label": "Private-jet tax: net value of a dollar of revenue (UoV)",
+      "format": "small",
+      "formula": "public_recipient_uov_per_dollar - public_payer_uov_per_dollar",
+      "explainer": "Those the money reaches gain, those who pay lose, both on the survey scale (docs/normalization.md 2.20). The fewer private flights the higher rate brings are left out: the Treasury's costing allows only a small behavioural response, and a few thousand tonnes of CO2 a year at the site's climate values would add only a few percent to this branch, under 1% of the result."
+    },
+    {
+      "id": "p_success",
+      "section": "effect",
+      "label": "Chance the change happens",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "Announced in the Autumn Budget of 30 October 2024, in force from 1 April 2026, so 1; how much of it was Oxfam's doing is the counterfactual and attribution below."
+    },
+    {
+      "id": "years_of_impact",
+      "section": "effect",
+      "label": "Years counted",
+      "format": "number",
+      "formula": "$win_years_counted",
+      "explainer": "A won reform counts the site's shared years brought forward ($win_years_counted, docs/normalization.md 2.9).",
+      "unit": "years"
+    },
+    {
+      "id": "years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years until the change takes effect",
+      "format": "number",
+      "value": {
+        "low": 1.2,
+        "best": 1.4,
+        "high": 1.6
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "From the budget (October 2024) to 1 April 2026: about 1.4 years after the middle of the year of spending (1.2-1.6)."
+    },
+    {
+      "id": "wait_discount",
+      "section": "effect",
+      "label": "Discount for the wait",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -years_until_effect"
+    },
+    {
+      "id": "discounted_years",
+      "section": "effect",
+      "label": "Discounted years counted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * wait_discount"
+    },
+    {
+      "id": "downstream_value",
+      "section": "effect",
+      "label": "Private-jet tax: value of the win (UoV, before adjustments)",
+      "format": "number",
+      "formula": "units_affected_per_year * value_per_unit_year * p_success * discounted_years",
+      "unit": "UoV"
+    },
+    {
+      "id": "fund_aid_moved_share",
+      "section": "effect",
+      "label": "Funding: share of a year's humanitarian funding kept or added by NGOs' collective funding advocacy",
+      "format": "percent",
+      "formula": "@humanitarian_response.ngo_funding_advocacy_aid_share",
+      "explainer": "The shared figure for humanitarian NGOs' collective funding advocacy (@humanitarian_response.ngo_funding_advocacy_aid_share, {{row:fund_aid_moved_share}}), in which Oxfam GB took part: against the UK aid cuts, for UNRWA's funding (restored by the UK in July 2024) and for aid into Gaza (pp. 11-12). The UK's cut to 0.3% of national income, announced in February 2025, went ahead."
+    },
+    {
+      "id": "fund_displaced_share",
+      "section": "effect",
+      "label": "Funding: share of the money kept or added that comes from other aid",
+      "format": "percent",
+      "formula": "@humanitarian_response.funding_advocacy_displaced_share",
+      "explainer": "The shared figure (@humanitarian_response.funding_advocacy_displaced_share)."
+    },
+    {
+      "id": "aid_value_per_dollar",
+      "section": "effect",
+      "label": "Value of a dollar of humanitarian aid (UoV)",
+      "format": "small",
+      "formula": "@aid_value.humanitarian_vs_cash * @cash.uov_per_dollar",
+      "explainer": "The site's shared value of a dollar of humanitarian aid whose use isn't known more exactly (@aid_value.humanitarian_vs_cash × @cash.uov_per_dollar)."
+    },
+    {
+      "id": "fund_value_per_year",
+      "section": "effect",
+      "label": "Funding: value of the aid kept or added in a year (UoV, before Oxfam's share)",
+      "format": "number",
+      "formula": "aid_received_usd * fund_aid_moved_share * aid_value_per_dollar * (1 - fund_displaced_share)",
+      "explainer": "Aid kept or added × its value net of the aid it displaces, for one year: a year's advocacy against a year's funding.",
+      "unit": "UoV"
+    },
+    {
+      "id": "cam_other_spend_ratio",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Other campaigns' spending, as a multiple of the two modelled campaigns'",
+      "format": "multiple",
+      "value": {
+        "low": 0.7,
+        "best": 1.5,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 1.5 times (0.7-3): the accounts don't split the £4.4m. Of the year's campaigns the report describes (pp. 11-12, 19, 24), funding and aid (UK aid, UNRWA, aid into Gaza) and 'Polluter Pays' (whose private-jet ask is modelled) are two of five or so; the Gaza ceasefire and arms-sales campaign, inequality and tax, and valuing women's work are the rest, Gaza the largest by public actions (340,000)."
+    },
+    {
+      "id": "cam_other_value_vs_modelled",
+      "domain": "share",
+      "section": "effect",
+      "label": "Other campaigns: value per pound, as a share of the modelled campaigns'",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.3,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 30% (0-100%): most campaigns' asks in a year are not won (the UK went ahead with its aid cut; Gaza's ceasefire and full arms embargo were not won, though the UK suspended about 30 arms export licences in September 2024), and their wins, when they come, are rarely attributable; but inequality and tax research sets terms in public debate (the Davos reports), and Zambia added time-use questions to its labour force survey after Oxfam's work (p. 19). 1 if they do as well per pound as the modelled two."
+    },
+    {
+      "id": "cam_other_wins_ratio",
+      "section": "effect",
+      "label": "Other campaigns' value, as a share of the two modelled wins",
+      "format": "percent",
+      "formula": "cam_other_spend_ratio * cam_other_value_vs_modelled",
+      "explainer": "Their spending relative to the modelled campaigns' times their value per pound relative to theirs (Convention 7): about {{row:cam_other_wins_ratio}}."
+    },
+    {
+      "id": "value_global_health",
+      "section": "moved_money",
+      "label": "Value of a dollar to global health and poverty charities (GiveWell's Top Charities, live), units of value",
+      "format": "small",
+      "formula": "@meta.gw_weight_amf * #givewell:against-malaria-foundation + @meta.gw_weight_smc * #givewell:malaria-consortium + @meta.gw_weight_vas * #givewell:helen-keller-intl + @meta.gw_weight_ni * #givewell:new-incentives"
+    },
+    {
+      "id": "moved_dollar_value",
+      "section": "moved_money",
+      "label": "Value of a dollar moved, units of value",
+      "format": "small",
+      "formula": "value_global_health"
+    },
+    {
+      "id": "prior_dollar_value",
+      "section": "moved_money",
+      "label": "Value of a dollar where shifted money would otherwise have gone (our judgment: 1× GiveDirectly), units of value",
+      "format": "small",
+      "formula": "@meta.prior_vs_cash * #givedirectly"
+    },
+    {
+      "id": "new_money_share",
+      "section": "moved_money",
+      "label": "Share of money moved that is new money",
+      "format": "percent",
+      "formula": "@meta.new_money_share"
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "moved_money",
+      "label": "This charity's share of the good done with money, work or budgets it brings in",
+      "format": "percent",
+      "formula": "$mobiliser_share",
+      "explainer": "The site's mobiliser's share ($mobiliser_share): the share of a win's credit that goes to those who campaigned for it rather than those who carry it out (docs/normalization.md 2.24). No money is moved, so the other rows here are the template's, at zero weight."
+    },
+    {
+      "id": "moved_dollar_net_value",
+      "section": "moved_money",
+      "label": "Value of a dollar moved, net of where shifted money would have gone, at the mobiliser's share, units of value",
+      "format": "small",
+      "formula": "mobiliser_share * (new_money_share * moved_dollar_value + (1 - new_money_share) * (moved_dollar_value - prior_dollar_value))"
+    },
+    {
+      "id": "moved_value",
+      "section": "effect",
+      "label": "Value of the money moved (units of value)",
+      "format": "number",
+      "formula": "money_moved * moved_dollar_net_value",
+      "unit": "units of value",
+      "explainer": "0: no money moved."
+    },
+    {
+      "id": "careers_changed",
+      "section": "careers",
+      "label": "Careers changed",
+      "format": "integer",
+      "formula": "0",
+      "explainer": "Oxfam GB doesn't move people into other organisations' jobs as campaigning, so this branch is 0."
+    },
+    {
+      "id": "career_forgone_pay",
+      "section": "careers",
+      "label": "Pay a career changer gives up per year (US$)",
+      "format": "usd",
+      "formula": "@meta.career_forgone_pay_default"
+    },
+    {
+      "id": "career_years_stayed",
+      "section": "careers",
+      "label": "Years a career changer stays in high-impact work",
+      "format": "number",
+      "formula": "@meta.career_years_stayed_default",
+      "unit": "years"
+    },
+    {
+      "id": "career_years",
+      "section": "careers",
+      "label": "Years a career changer stays, discounted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, career_years_stayed)",
+      "unit": "years"
+    },
+    {
+      "id": "career_employer_value",
+      "section": "careers",
+      "label": "Value of a dollar of the new employers' work (units of value)",
+      "format": "small",
+      "formula": "moved_dollar_value",
+      "unit": "units of value / $"
+    },
+    {
+      "id": "career_counterfactual_share",
+      "section": "careers",
+      "label": "Share of the career changes the charity caused",
+      "format": "percent",
+      "formula": "@meta.career_counterfactual_share_default"
+    },
+    {
+      "id": "career_change_value",
+      "section": "careers",
+      "label": "Value of one career change (units of value)",
+      "format": "number",
+      "formula": "career_forgone_pay * career_years * career_employer_value * career_counterfactual_share * mobiliser_share",
+      "unit": "units of value"
+    },
+    {
+      "id": "careers_missing_data_adj",
+      "section": "careers",
+      "label": "Counted less where the outcome isn't measured for this charity",
+      "format": "percent",
+      "formula": "$missing_data_discount"
+    },
+    {
+      "id": "careers_value",
+      "section": "careers",
+      "label": "Value of the career changes (units of value)",
+      "format": "number",
+      "formula": "careers_changed * career_change_value * careers_missing_data_adj",
+      "unit": "units of value"
+    },
+    {
+      "id": "apd_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Private-jet tax: trust in the value counted",
+      "format": "multiple",
+      "value": {
+        "low": 0.6,
+        "best": 0.85,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.85 (0.6-1): the revenue is our judgment and fewer flights will lower it; the change itself is in law."
+    },
+    {
+      "id": "apd_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Private-jet tax: share of the change due to campaigners at all",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 30% (10-60%): a new government looking for revenue, the 'polluter pays' case already in APD's design and a planned consultation drove it; campaigners proposed and pressed this particular change (Oxfam says its recommendation 'led to a 50% increase in the new UK Government's budget', p. 24)."
+    },
+    {
+      "id": "apd_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Private-jet tax: Oxfam GB's share among the campaigners",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 25% (10-50%): Oxfam worked with Tax Justice UK (p. 24); Possible, Transport & Environment, Patriotic Millionaires UK and others campaigned on private-jet taxes too. Oxfam's 'Polluter Pays' campaign and its 'Carbon inequality' research were among the most cited."
+    },
+    {
+      "id": "apd_attribution_share",
+      "section": "adjustments",
+      "label": "Private-jet tax: share of credit used",
+      "format": "percent",
+      "formula": "apd_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with those who carry out the result (docs/normalization.md 2.24)."
+    },
+    {
+      "id": "fund_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Funding: Oxfam GB's share of the NGOs' collective funding advocacy",
+      "format": "percent",
+      "value": {
+        "low": 0.004,
+        "best": 0.01,
+        "high": 0.025
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 1% (0.4-2.5%), anchored on a count, as the other humanitarian advocacy models anchor theirs: Oxfam GB's humanitarian spending, $158m (£124.0m with the donated food, × @fx.usd_per_gbp_2024), is about 0.7% of the {{row:aid_received_usd}} the appeals received over its financial year, a measure of its weight in the humanitarian system; its UK campaigning voice (co-chairing BOND's NGO group on Gaza, p. 11) is a little larger than its budget share, and the advocacy is shared with hundreds of NGOs and other Oxfam affiliates."
+    },
+    {
+      "id": "fund_attribution_share",
+      "section": "adjustments",
+      "label": "Funding: share of credit used",
+      "format": "percent",
+      "formula": "fund_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among co-advocates times the mobiliser's share (docs/normalization.md 2.24)."
+    },
+    {
+      "id": "apd_missing_data_adj",
+      "section": "adjustments",
+      "label": "Private-jet tax: missing-data discount",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the revenue and Oxfam's part are judgments, with no measured effect of the campaign. Counted less by the shared slider (docs/normalization.md 2.12)."
+    },
+    {
+      "id": "fund_missing_data_adj",
+      "section": "adjustments",
+      "label": "Funding: missing-data discount",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the money moved and Oxfam GB's share are judgments. Counted less by the shared slider (docs/normalization.md 2.12)."
+    },
+    {
+      "id": "apd_total_adj",
+      "section": "adjustments",
+      "label": "Private-jet tax: all adjustments",
+      "format": "multiple",
+      "formula": "apd_evidence_adj * apd_counterfactual_adj * apd_attribution_share * apd_missing_data_adj",
+      "explainer": "The product of the branch's adjustments."
+    },
+    {
+      "id": "fund_total_adj",
+      "section": "adjustments",
+      "label": "Funding: all adjustments",
+      "format": "multiple",
+      "formula": "fund_attribution_share * fund_missing_data_adj",
+      "explainer": "Only the share and the missing-data step: how well the aid works is already in the shared value of a humanitarian dollar, and the share of funding moved is already the difference the advocacy made (Convention 5)."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence: outcome-weighted average of the branches, for reading only",
+      "format": "multiple",
+      "formula": "(downstream_value * apd_total_adj * apd_evidence_adj + fund_value_per_year * fund_total_adj) / (downstream_value * apd_total_adj + fund_value_per_year * fund_total_adj)",
+      "explainer": "Each branch applies its own row; this is their outcome-weighted average, for reading only."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Counterfactual: outcome-weighted average of the branches, for reading only",
+      "format": "percent",
+      "formula": "(downstream_value * apd_total_adj * apd_counterfactual_adj + fund_value_per_year * fund_total_adj) / (downstream_value * apd_total_adj + fund_value_per_year * fund_total_adj)",
+      "explainer": "Each branch applies its own row; this is their outcome-weighted average, for reading only."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "Share among co-advocates: outcome-weighted average of the branches, for reading only",
+      "format": "percent",
+      "formula": "(downstream_value * apd_total_adj * apd_attribution_share_shared + fund_value_per_year * fund_total_adj * fund_attribution_share_shared) / (downstream_value * apd_total_adj + fund_value_per_year * fund_total_adj)",
+      "explainer": "Each branch applies its own row; this is their outcome-weighted average, for reading only."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used: outcome-weighted average of the branches, for reading only",
+      "format": "percent",
+      "formula": "(downstream_value * apd_total_adj * apd_attribution_share + fund_value_per_year * fund_total_adj * fund_attribution_share) / (downstream_value * apd_total_adj + fund_value_per_year * fund_total_adj)",
+      "explainer": "Each branch applies its own row; this is their outcome-weighted average, for reading only."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount: outcome-weighted average of the branches, for reading only",
+      "format": "percent",
+      "formula": "(downstream_value * apd_total_adj * apd_missing_data_adj + fund_value_per_year * fund_total_adj * fund_missing_data_adj) / (downstream_value * apd_total_adj + fund_value_per_year * fund_total_adj)",
+      "explainer": "Each branch applies its own row; this is their outcome-weighted average, for reading only."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined: outcome-weighted average of the branches, for reading only",
+      "format": "multiple",
+      "formula": "(downstream_value * apd_total_adj * apd_total_adj + fund_value_per_year * fund_total_adj * fund_total_adj) / (downstream_value * apd_total_adj + fund_value_per_year * fund_total_adj)",
+      "explainer": "Each branch applies its own row; this is their outcome-weighted average, for reading only."
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Total outcome (UoV)",
+      "format": "number",
+      "formula": "(downstream_value * apd_total_adj + fund_value_per_year * fund_total_adj) * (1 + cam_other_wins_ratio) + moved_value + careers_value",
+      "explainer": "The private-jet tax and the funding advocacy, each with its own adjustments, plus the other campaigns' share.",
+      "unit": "UoV"
+    },
+    {
+      "id": "uov_per_dollar",
+      "section": "outcome",
+      "label": "Units of value per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total"
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of cost",
+      "format": "percent",
+      "formula": "(@oxfam.staff_costs_gbp_2024 - @oxfam.retail_staff_costs_gbp_2024) / (@oxfam.total_expenditure_ex_trading_gbp_2024 - @oxfam.donated_food_gbp_2024)",
+      "explainer": "Oxfam GB's own share from its accounts (Convention 1): staff costs less the shops' staff (facts/oxfam.json) over its own spending other than the shops and the donated food, about {{row:staff_cost_share}}, as in its other two models; partners' staff are paid from grants and aren't Oxfam GB's own."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap of Oxfam GB's staff against comparable jobs",
+      "format": "percent",
+      "formula": "@staff_pay.gap_advocacy",
+      "explainer": "The shared gap for campaigners and negotiators (@staff_pay.gap_advocacy): the campaigning line is run by Oxfam GB's UK-based campaign and policy staff."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Staff's forgone pay (US$)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "marginal_vs_past_average",
+      "section": "donor",
+      "label": "The next dollar compared with the past average",
+      "format": "percent",
+      "formula": "@next_dollar.oxfam",
+      "explainer": "Oxfam GB's own figure (shared data, next_dollar): how much its next dollar does compared with the past average this estimate starts from (docs/normalization.md 2.10).",
+      "published": 1
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Your dollar's share of the full cost",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "uov_per_donor_dollar",
+      "section": "donor",
+      "label": "Units of value per dollar you give",
+      "format": "small",
+      "formula": "uov_per_dollar * donor_cost_share * marginal_vs_past_average"
+    }
+  ],
+  "output": {
+    "row": "uov_per_donor_dollar",
+    "unit": "uov",
+    "label": "Units of value per dollar you give",
+    "native": {
+      "row": "uov_per_dollar",
+      "unit": "uov"
+    }
+  }
+}
