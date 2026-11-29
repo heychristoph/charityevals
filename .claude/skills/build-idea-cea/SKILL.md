@@ -93,6 +93,12 @@ build-cea step 5. Report: the programme chosen for the idea and why, the result 
 1,000 dollars with its range and the share of draws at zero), top 3 swings, audit rounds, facts added,
 and the idea list's row updated.
 
+From the pilot (juvenile-fish-welfare-charityevals): a shared fact taken from an incubator's template
+can equal a typed input of that incubator's imported sheets (INV-4 in `npx vitest run src`): waive it
+with the reason (the sheet's own figure, the fact's source) rather than rewire the import. A source page
+the environment can't reach (bot check, host not allowed) is named in the notes and the idea list, its
+content taken from another copy or search summaries and marked "to check against the page".
+
 **When a charity takes the idea up**: the idea model stays an idea (its own record, no `runs`) and the
 idea list names the charity; once the charity publishes accounts and reach, build its own model
 (build-cea), delete the idea model and its record, and mark the row "retired: <charity> runs it (<model id>)".
