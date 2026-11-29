@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "british-heart-foundation",
   "owner": "charityevals",
-  "summary": "The British Heart Foundation is the UK's largest charitable funder of heart and circulatory research; this model covers its research grants (£96.2m in the year to March 2026), its Healthcare Implementation Fund pilots in the NHS and its policy work, chiefly its long campaign for the UK's smokefree-generation law. Research is valued as a share of the global cardiovascular burden that a year of the field's research averts sooner, credited by BHF's share of the world's cardiovascular research funding, industry's included (about 0.5%); the pilots as the UK burden their successes avert sooner; policy as BHF's share of the health gain of the Tobacco and Vapes Act; the deaths inside every branch's DALYs are valued by age, so mostly old deaths count less than GBD's years lost. The result, about {{result}} years of healthy life per $1,000, is low because research results arrive after about 17 years, are shared with the whole field, and are counted as a past average at the next dollar's share; all three branches are discounted for missing data, since none has measured outcomes for BHF's own spending. It is dominated by judgment (how much of the burden a year of research averts, how many years sooner, BHF's share of the field), so the range is wide and the result is mostly uncertainty; its information, support and CPR work is the separate health-and-support model.",
+  "summary": "The British Heart Foundation is the UK's largest charitable funder of heart and circulatory research; this model covers its research grants (£96.2m in the year to March 2026), its Healthcare Implementation Fund pilots in the NHS and its policy work, chiefly its long campaign for the UK's smokefree-generation law. Research is valued as a share of the global cardiovascular burden that a year of the field's research averts sooner, credited by BHF's share of the world's cardiovascular research funding, industry's included (about {{row:research_attribution_share_shared}}); the pilots as the UK burden their successes avert sooner; policy as BHF's share of the health gain of the Tobacco and Vapes Act; the deaths inside every branch's DALYs are valued by age, so mostly old deaths count less than GBD's years lost. The result, about {{result}} years of healthy life per $1,000, is low because research results arrive after about 17 years, are shared with the whole field, and are counted as a past average at the next dollar's share; all three branches are discounted for missing data, since none has measured outcomes for BHF's own spending. It is dominated by judgment (how much of the burden a year of research averts, how many years sooner, BHF's share of the field), so the range is wide and the result is mostly uncertainty; its information, support and CPR work is the separate health-and-support model.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: British Heart Foundation research, implementation pilots and policy",
@@ -302,25 +302,12 @@
     },
     {
       "id": "disease_dalys_per_year",
-      "domain": "positive",
       "section": "reach",
       "label": "World burden of cardiovascular disease, DALYs per year (GBD 2023)",
       "format": "integer",
-      "value": {
-        "low": 400000000,
-        "best": 436235460,
-        "high": 470000000
-      },
-      "kind": "estimate",
       "unit": "DALYs / year",
-      "source": {
-        "title": "IHME, Global Burden of Disease 2023 (DALYs by cause), via Our World in Data",
-        "url": "https://ourworldindata.org/grapher/burden-of-disease-by-cause",
-        "note": "World, 2023: 436,235,460 DALYs from cardiovascular diseases (OWID indicator 1156614).",
-        "retrieved": "2026-11-04",
-        "cell": "World, 2023, indicator 1156614 (Total number of DALYs from cardiovascular diseases)"
-      },
-      "explainer": "Heart and circulatory disease worldwide (ischaemic heart disease, stroke, heart failure and the rest), GBD 2023: 436 million DALYs (GBD 2021: more than 400 million, Lindstrom et al., JACC 2022), the range for GBD's uncertainty. The whole world, because BHF's results (drugs, devices, guidelines) are used wherever such advances reach; uptake outside rich countries is lower, and that is in the share averted, not here."
+      "formula": "@death_ages.cvd_dalys_world",
+      "explainer": "Heart and circulatory disease worldwide (ischaemic heart disease, stroke, heart failure and the rest), GBD 2023 (shared, facts: death_ages). The whole world, because BHF's results (drugs, devices, guidelines) are used wherever such advances reach; uptake outside rich countries is lower, and that is in the share averted, not here."
     },
     {
       "id": "impl_disease_dalys_per_year",
@@ -368,17 +355,11 @@
     },
     {
       "id": "share_burden_averted_per_research_year",
-      "domain": "share",
       "section": "effect",
       "label": "Share of the burden the advances from one year of the field's research avert each year once in use",
       "format": "percent",
-      "value": {
-        "low": 0.0005,
-        "best": 0.003,
-        "high": 0.01
-      },
-      "kind": "judgment",
-      "explainer": "One judgment, the product of how much of the burden the kind of advances funded address and the chance a year's portfolio delivers one (split below for reading). Worked out: coronary death rates in England and Wales fell 54% from 1981 to 2000, about 4% a year, and 42% of the fall came from treatments (Ünal, Critchley and Capewell, Circulation 2004, IMPACT), so treatment advances avert about 1.7% of a rich country's burden a year; high-income countries carry 19% of the world's cardiovascular DALYs (84 of 436 million, GBD 2023), so about 0.3% of the world burden, plus a lower rate in the rest of the world where uptake is low (a quarter of it on 81%: another 0.3%). Part of that is uptake of older advances rather than the year's new research: about half. So a year of the world's research averts about 0.3% of the burden, 0.05% to 1%."
+      "formula": "@cardiovascular_research.share_burden_averted_per_research_year",
+      "explainer": "The shared figure for the cardiovascular research field (facts: cardiovascular_research), the same for every funder of it: coronary death rates in England and Wales fell about 4% a year from 1981 to 2000, 42% of it from treatments (IMPACT); rich countries carry a fifth of the world's cardiovascular burden, uptake elsewhere is lower, and about half of the gain is uptake of older advances. About 0.3% a year, 0.05% to 1%."
     },
     {
       "id": "share_burden_addressable",
@@ -820,17 +801,11 @@
     },
     {
       "id": "research_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "Research: BHF's share of the world's cardiovascular research funding",
       "format": "percent",
-      "value": {
-        "low": 0.003,
-        "best": 0.005,
-        "high": 0.008
-      },
-      "kind": "judgment",
-      "explainer": "The years brought forward are the whole field's, so BHF is credited with its share of all funders' spending on it (about $127m of research a year). Anchors: BHF funded 52% (£85m) of UK public and charity cardiovascular research in 2022 (UKCRC, via BHF); the US NIH spends about $2.9bn a year on cardiovascular research and EU public and charity funders at least €1bn (CardioScape, 2010-2012), with Japan, China, Canada and Australia on top: about $5-6bn of non-commercial research. Industry, counted in full: the industry spent about $288bn on R&D in 2024 (Evaluate Pharma, via BioSpace), and cardiovascular drugs are a small part of its pipeline, against oncology's 38% (IQVIA, Global Trends in R&D 2023, exhibit 8); our judgment of cardiovascular's share of industry R&D is about 7% (4% to 12%: its large outcome trials cost more per product than most), some $20bn. All funders together spend about $26bn a year on cardiovascular research, of which BHF is about 0.5%. The range runs from industry at 12% (0.3%) to industry at 4% (0.8%). This replaces an earlier scaling by the 58% share industry pays of all US medical research (Moses et al., JAMA 2015), which put industry's cardiovascular R&D at under 3% of its total."
+      "formula": "research_spend_gbp * @fx.usd_per_gbp_2025 / @cardiovascular_research.world_funding_usd",
+      "explainer": "The years brought forward are the whole field's, so BHF is credited with its share of all funders' spending on it: its research spending in dollars over the field's (shared, facts: cardiovascular_research, industry counted in full). BHF funded 52% (£85m) of UK public and charity cardiovascular research in 2022 (UKCRC, via BHF), but the field is worldwide and mostly industry's."
     },
     {
       "id": "adv_evidence_adj",
