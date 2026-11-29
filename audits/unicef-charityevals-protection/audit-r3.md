@@ -1,0 +1,29 @@
+# Audit: unicef-charityevals-protection, round 3
+Result: 2.370e-4 wellby/$ = 0.01547 years of healthy life per 1,000 dollars (range 0.004791–0.05563, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.911 (×0.017). Verdict: fix needed (0 high, 1 medium open).
+Model-sha: 0015527f85bd10a9c72cc0f9921e8d98e585de2ed8b279693a3b148694e3f959
+Rules: 0.5.1
+Scope: unchanged from rounds 1–2 (all of Goal Area 3, 2025: $610M + $277M + $47M = $934M; line `protection`).
+Preflight: pass (one low: generated/distributions.json out of date).
+Previous round (scoped verification of `git diff 2ba901f0 aa434692`):
+- H1 (parenting branch cut co-funders twice): resolved. `par_service_share = min(1, par_spend_share × vio_violence_spend / (par_attribution_share × par_cost × par_people))`, with `par_spend_share` (judgment 0.33, 0.15–0.5) and `par_cost` (judgment $100, $50–150) as new rows, the PSS way. At the defaults: 0.33 × $610M / (0.4 × $100 × 17.9M) = 28.1%, so 5.03M parents attend in all. UNICEF is credited with 40% of them, 2.01M, which is what its money buys at $100 a course (0.33 × $610M / $100). The credit share cancels as it should. Result 0.00906 → 0.01547, matching round 2's scratch estimate (0.0156).
+- No high or medium was open besides H1. The changes introduce one new medium, finding 1: the course cost is now a top-5 driver and sits below published costings.
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | medium | source | par_cost | **New row from H1's fix: a judgment without a reference class, below the published costs of the programmes trialled.** It is the #5 driver (0.0267 at $50, 0.0117 at $150). Its explainer cites no costing ("about $50-150 a family"). The published costs of Parenting for Lifelong Health, the family of programmes the meta-analysis mostly draws on, are higher. Sinovuyo Teen (South Africa) cost US$504 per family enrolled in the trial. Its at-scale cost per abuse incident averted is $972 against the trial's $1,837, which implies about $267 a family at scale. PLH for Young Children (Thailand) costs 82–195 USD per caregiver trained from the provider's perspective. No published figure is as low as $50. | Redfern et al. 2019, BMJ Global Health, doi:10.1136/bmjgh-2018-001147 (abstract via Europe PMC): "US$504 per family enrolled ... likely to decrease to approximately US$972 if implemented at scale". Child: Care, Health and Development 2026 (cch-70216; abstract at ifp.nyu.edu): "From the provider's perspective, the cost per caregiver trained was estimated at 82–195 USD." Scratch copy with par_cost 150 (80–300): 0.01174 (range 0.00389–0.0440). | Set `par_cost` to $150 ($80–300), citing Redfern et al. 2019 ($504 in the trial, about $267 at scale) and the Thailand PLH-YC costing ($82–195 provider cost). Keep the best guess near the at-scale and government-delivered end, since UNICEF supports delivery through government workforces. | 0.01547 → 0.01174 (−24%) |
+| 2 | low | presentation | par_service_share (explainer) | "about 5 million parents in all, against UNICEF's own target of 5.1 million" reads as though 5.1 million were a target for full courses. E/ICEF/2026/10 para 41 sets it for the parents reached: "reached 17.9 million parents and caregivers in 2025, exceeding the targeted 5.1 million". | EDAR para 41 | Say "about 5 million parents in all; UNICEF's target for parents reached in any form was 5.1 million". Or drop the comparison. | none |
+| 3 | low | sensitivity | (model's own ranges) | audit-model's spread line: the model's own ranges span 4,499× jointly (3,894× in round 2). par_spend_share (3.3×) and par_cost (3×) together are wider than the old par_service_share (7.5×). The page's range is 12×. | audit-model | Finding 1's sourced cost range narrows one of the two. | none |
+| 4 | low | presentation | (cause median) | audit-model's far-below line (×0.017). The cause is traced in round 2 (low 2): light reach, few structured courses, about 16% with a disorder, and 40% credit for government-run services. No row is wrong. | audit-model | None. This is noted here, not in the summary. | none |
+| 5 | low | source | par_effect_years | Round 2 low 3 is still open: the explainer gives no follow-up times from the meta-analysis. | Row explainer | Quote the meta-analysis's range of follow-up times. | ±25% across 0.5–2 |
+| 6 | low | presentation | generated/distributions.json | This is preflight's low line. | Preflight r3 | `npx tsx scripts/summaries.ts` | none |
+
+## Sources checked
+| Row | URL | Status | Note |
+|---|---|---|---|
+| par_people (target, used in par_service_share's explainer) | E/ICEF/2026/10 para 41 | verified | "reached 17.9 million parents and caregivers in 2025, exceeding the targeted 5.1 million". The target is for reach, not full courses (finding 2). |
+| par_cost (reference class) | https://doi.org/10.1136/bmjgh-2018-001147 | found (abstract) | US$504 per family enrolled; $1,837 → $972 per incident averted at scale |
+| par_cost (reference class) | https://ifp.nyu.edu/2026/journal-article-abstracts/cch-70216/ | found (abstract) | Provider's cost 82–195 USD per caregiver trained; societal cost 262–300 USD |
+| par_spend_share | none (judgment) | n/a | UNICEF publishes no split of result area 33-01. The anchor is the explainer's list of the area's uses. |
+
+## Drivers
+(1) $missing_data_discount and (2) $daly_per_wellby (shared). Then the model's own: (3) par_effect_years (judgment, round 2 low 3), (4) par_evidence_adj (judgment), (5) par_cost (judgment, finding 1) and (6) par_spend_share (judgment, no published split). The sourced parenting effects follow. What would most improve the model: par_cost set from the published costings (finding 1). After that, a count from UNICEF or a country office of parents completing group programmes, which would replace par_spend_share and par_cost together.
