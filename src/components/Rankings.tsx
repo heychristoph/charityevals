@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { AlertTriangle } from "lucide-react";
-import { lib } from "../lib/data";
-import { useResults } from "../lib/use-results";
+import { lib, modelUrl } from "../lib/data";
+import { ideaResults, useResults, type CharityResult, type IdeaResult } from "../lib/use-results";
 import type { Basis } from "../engine/ranking";
 import { useFigure, type Figure } from "../lib/metric";
 import { DOMAIN, ZONE, START, xFor, tickLabel, clipSpan, pctStr } from "./scale";
@@ -103,13 +103,16 @@ function useFlip(order: string) {
   };
 }
 
-/** The rankings; a hub page shows them filtered to one cause or one evaluator's charities. */
-export default function Rankings({ cause, owner }: { cause?: string; owner?: string }) {
-  const { results: all, av } = useResults();
+/** The rankings; a hub page shows them filtered to one cause or one evaluator's charities. With `ideas`,
+ * the Ideas page: every purely theoretical model, a row each, on the same scale but not ranked with the
+ * charities (src/lib/use-results.ts ideaResults). */
+export default function Rankings({ cause, owner, ideas = false }: { cause?: string; owner?: string; ideas?: boolean }) {
+  const { results: all, av, pages } = useResults();
   const fig = useFigure(lib, av);
   const ticks = ticksFor(fig);
-  const results = all.filter((r) => (!cause || r.charity.cause === cause) && (!owner || r.evaluators.some((x) => x.owner === owner)));
-  const flipRef = useFlip(results.map((r) => r.charity.id).join());
+  const results: (CharityResult | IdeaResult)[] = (ideas ? ideaResults(pages) : all).filter((r) => (!cause || r.charity.cause === cause) && (!owner || r.evaluators.some((x) => x.owner === owner)));
+  const keyOf = (r: CharityResult | IdeaResult) => ("model" in r ? r.model.id : r.charity.id);
+  const flipRef = useFlip(results.map(keyOf).join());
 
   return (
     <figure className="rankings" aria-labelledby="rankings-caption" data-awaits-values>
@@ -136,6 +139,10 @@ export default function Rankings({ cause, owner }: { cause?: string; owner?: str
       <ol className="r-list">
         {results.map((r, i) => {
           const c = r.charity;
+          // An idea's row names the idea and links to its model; a charity's names the charity.
+          const idea = "model" in r ? r : undefined;
+          const name = idea ? idea.idea : c.name;
+          const key = keyOf(r);
           const multi = r.evaluators.length > 1;
           const warns = [...new Map(r.evaluators.flatMap((x) => x.flags.filter((f) => f.level === "warn")).map((f) => [f.short, f])).values()];
           const owners = r.evaluators.map((x) => lib.owners.get(x.owner)!);
@@ -144,14 +151,14 @@ export default function Rankings({ cause, owner }: { cause?: string; owner?: str
           const clampedHigh = r.high > DOMAIN[1];
           const span = barSpan(r.low, r.high, r.central, r.barLow);
           return (
-            <li key={c.id} ref={flipRef(c.id)} className="r-row" style={{ ["--cause" as string]: `var(--cause-${c.cause})` }}>
+            <li key={key} ref={flipRef(key)} className="r-row" style={{ ["--cause" as string]: `var(--cause-${c.cause})` }}>
               <div className="r-name tip-host">
                 <CharityLogo id={c.id} name={c.name} size={32} lazy={i >= 6} className="r-logo" />
                 <div>
-                  <a href={`/${c.id}`} className="r-link">{c.name}</a>
+                  <a href={idea ? modelUrl(lib, idea.model) : `/${c.id}`} className="r-link">{name}</a>
                   <div className="r-meta small">
                     <a className="r-cause" href={`/causes/${c.cause}`}>{CAUSE_LABEL[c.cause]}</a>
-                    <span className="muted"> · {owners.map((o, k) => <span key={o.id}>{k > 0 && ", "}<a className="r-owner" href={`/evaluators/${o.id}`}>{o.short}</a></span>)}</span>
+                    <span className="muted"> · {owners.map((o, k) => <span key={o.id}>{k > 0 && ", "}<a className="r-owner" href={`/evaluators/${o.id}`}>{o.short}</a></span>)}{idea?.model.theoretical?.runs && <> · run by {c.name}</>}</span>
                     {warns.length > 0 && (
                       <InfoTip
                         className="r-flags"
@@ -174,7 +181,7 @@ export default function Rankings({ cause, owner }: { cause?: string; owner?: str
               <div
                 className={`r-track ${multi ? "r-track-multi" : ""}`}
                 role="img"
-                aria-label={`${c.name}: ${r.evaluators.map((x, k) => `${owners[k].name} ${fig.format(x.central)}`).join(", ")} ${fig.metric.unit.toLowerCase()}; range ${fig.format(r.low)} to ${fig.format(r.high)}`}
+                aria-label={`${name}: ${r.evaluators.map((x, k) => `${owners[k].name} ${fig.format(x.central)}`).join(", ")} ${fig.metric.unit.toLowerCase()}; range ${fig.format(r.low)} to ${fig.format(r.high)}`}
               >
                 {ticks.map((t) => (
                   <span key={t.label} className="r-grid" style={{ left: pct(t.at) }} />

@@ -8,7 +8,7 @@ import Consent from "../components/Consent.astro";
 interface Props {
   title: string;
   description?: string;
-  active?: "rankings" | "method" | "ai" | "about";
+  active?: "rankings" | "ideas" | "method" | "ai" | "about";
   /** Keep the page out of search results (its links are still followed). */
   noindex?: boolean;
   /** schema.org nodes for this page, added to the site's own (WebSite, Organization). */
@@ -22,6 +22,7 @@ const ogImage = new URL("/og.png", Astro.site);
 const structured = jsonLd([...siteSchema(), ...schema]);
 const nav = [
   { id: "rankings", href: "/", label: "Rankings" },
+  { id: "ideas", href: "/ideas", label: "Ideas" },
   { id: "method", href: "/method", label: "Method" },
   { id: "ai", href: "/ai", label: "For AIs" },
   { id: "about", href: "/about", label: "About" },
@@ -276,10 +277,15 @@ const nav = [
     .bar {
       padding-right: var(--s4);
     }
+    /* A shade smaller and closer, so the links and Subscribe share one row from 375px; the narrowest
+       phones (320px) wrap Subscribe under the links rather than cut it off. */
     nav {
-      gap: var(--s2) var(--s4);
-      /* The narrowest phones (320px) wrap Subscribe under the links rather than cut it off. */
+      gap: var(--s2) 10px;
+      font-size: 14px;
       flex-wrap: wrap;
+    }
+    nav a.nav-cta {
+      padding: 4px 12px;
     }
   }
 </style>

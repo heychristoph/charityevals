@@ -74,7 +74,7 @@ const audit = auditOf(model.id);
 const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { year: "numeric", month: "long" }) : undefined);
 ---
 
-<Base title={meta.title} description={meta.description} schema={modelSchema(model, meta.description)} active="rankings">
+<Base title={meta.title} description={meta.description} schema={modelSchema(model, meta.description)} active={model.theoretical ? "ideas" : "rankings"}>
   <div class="page layout simple" style={`--cause: var(--cause-${model.cause})`} data-track-charity={charity.id} data-track-model={model.id}>
     <div class="main">
       <nav class="crumbs small" aria-label="Breadcrumb"><a href="/">Rankings</a> / <a href={`/causes/${charity.cause}`}>{CAUSE[charity.cause]}</a>{model.kind === "variant" && <> / <a href={modelUrl(lib, lib.models.get(model.extends!)!)}>{charity.name}</a></>}</nav>
