@@ -429,7 +429,7 @@
       "label": "Donations to local providers the campaigns and fundraising help bring (US$)",
       "format": "usd",
       "formula": "mc_spend * campaign_provider_return + fund_spend * fund_return",
-      "explainer": "Money given to local Meals on Wheels providers because of Meals on Wheels America's campaigns and help: valued by the site's shared money-moved rows below, at what a meal dollar does."
+      "explainer": "Money given to local Meals on Wheels providers because of Meals on Wheels America's campaigns and help: valued by the site's shared money-moved rows below, at what a meal dollar does. Thin: no count of donations to providers is published, so this is spending times judged returns, and the branch takes the missing-data step."
     },
     {
       "id": "moved_per_dollar",
@@ -714,8 +714,9 @@
       "section": "effect",
       "label": "Money moved, valued",
       "format": "number",
-      "formula": "money_moved * moved_dollar_net_value",
-      "unit": "UoV"
+      "formula": "money_moved * moved_dollar_net_value * missing_data_adj",
+      "unit": "UoV",
+      "explainer": "Thin (Convention 12): the donations are spending times judged returns, with no count, so the branch takes the missing-data step; counted donations would take 1."
     },
     {
       "id": "vol_value",
@@ -724,7 +725,7 @@
       "format": "number",
       "formula": "vol_usd * mobiliser_share * new_money_share * moved_dollar_value * missing_data_adj",
       "unit": "UoV",
-      "explainer": "Only the hours that are new (the shared new-money share), at what a meal dollar does (moved_dollar_value), at the mobiliser's share: shifted hours would have gone to other local volunteering of about the same worth, so they gain nothing; the volunteers' own leisure is not counted as a cost, as donors' money in 2.8 is not. Thin: the conversion and hours are judgments."
+      "explainer": "Only the hours that are new (the shared new-money share), at what a meal dollar does (moved_dollar_value), at the mobiliser's share: shifted hours would have gone to other local volunteering of about the same worth, so they gain nothing. The shared prior of money moved (a multiple of GiveDirectly, 2.8) doesn't apply to time: an hour of local volunteering can't be given abroad. The volunteers' own leisure is not counted as a cost, as donors' money in 2.8 is not. Thin: the conversion and hours are judgments."
     },
     {
       "id": "value_destinations",
@@ -732,7 +733,7 @@
       "label": "Value of a dollar given to local Meals on Wheels providers, units of value",
       "format": "small",
       "formula": "#meals-on-wheels-charityevals",
-      "explainer": "Where the money and volunteer time go: local providers' meal service. No model of a local provider exists, so this reads the grants model's live result per dollar, which values the same meals by the same trials; it includes Meals on Wheels America's own overhead, wait and funging, so it slightly understates a dollar given to a provider directly."
+      "explainer": "Where the money and volunteer time go: local providers' meal service. No model of a local provider exists, so this reads the grants model's live result per dollar, which values the same meals by the same trials; it includes Meals on Wheels America's own overhead, wait, funging and the capacity branch's mobiliser share, so it understates a dollar given straight to a provider, perhaps by half (immaterial here: it is a small fraction of where shifted money would otherwise have gone)."
     },
     {
       "id": "careers_changed",
@@ -985,7 +986,7 @@
       "id": "unmodelled_benefits_adj",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Benefits and harms not modelled, as a share of the modelled value of the money kept",
+      "label": "Benefits and harms not modelled, as a share of the money kept's gross benefit",
       "format": "percent",
       "value": {
         "low": -0.05,
@@ -1044,9 +1045,9 @@
       "section": "outcome",
       "label": "Units of value",
       "format": "number",
-      "formula": "downstream_value * (1 + unmodelled_benefits_adj) + moved_value + vol_value + careers_value",
+      "formula": "downstream_value + unmodelled_benefits_adj * (credited_money * gross_uov_per_dollar + uov_from_wellby + uov_from_daly) + moved_value + vol_value + careers_value",
       "unit": "UoV",
-      "explainer": "The money kept, net of its payers' cost, with the unmodelled share of that net; plus the donations and volunteer time brought to providers; plus careers (none)."
+      "explainer": "The money kept, net of its payers' cost; the unmodelled share of the gross benefit after adjustments, so its sign doesn't flip with the net's; plus the donations and volunteer time brought to providers; plus careers (none)."
     },
     {
       "id": "uov_per_dollar",

@@ -8,7 +8,7 @@ The result is below zero because of the site's one rule for money a charity move
 
 Cost: the marketing and communications line, the advocacy half of membership and advocacy and the fundraising-help share of the capacity work (Form 990 Part III, audited 2025 cash spending), with their share of overhead: {{row:cost_total}}.
 
-- **Donations to providers**: the campaigns' spending times {{row:campaign_provider_return}} given to providers per dollar, and the fundraising help times {{row:fund_return}} raised per dollar (judgments; the charity publishes no count): {{row:money_moved}}, valued by the shared money-moved rows at what a dollar of meals does ({{row:moved_dollar_value}} units of value, read live from the grants model).
+- **Donations to providers**: the campaigns' spending times {{row:campaign_provider_return}} given to providers per dollar, and the fundraising help times {{row:fund_return}} raised per dollar (judgments; the charity publishes no count): {{row:money_moved}}, valued by the shared money-moved rows at what a dollar of meals does ({{row:moved_dollar_value}} units of value, read live from the grants model), and discounted for missing data since no count of them exists.
 - **Volunteers**: {{row:vol_matches}} matches with local providers, {{row:vol_active_share}} becoming active for {{row:vol_hours}} hours a year, at the US volunteer hour; only the new hours count, at the mobiliser's share.
 - **Federal money kept**: a cut of {{row:oaa_cut_at_risk}} of the Older Americans Act nutrition money, and the Social Services Block Grant's small meals share, valued as the meals they buy by the same trials and shared figures as the grants model, less what the money costs the taxpayers who pay it; times a {{row:oaa_counterfactual_adj}} chance that the coalition's work is why the cut didn't happen and Meals on Wheels America's share of the coalition ({{row:oaa_attribution_share_shared}}), counted over the years a kept cut lasts.
 - Then the next-dollar step ({{row:marginal_vs_past_average}}) and the missing-data step.
@@ -21,7 +21,7 @@ Cost: the marketing and communications line, the advocacy half of membership and
 
 ### How this model was checked
 
-Audit round 1 (two high, three medium, two low findings) led to: the taxpayers' cost no longer cut by the evidence step; the campaigns' donations and volunteers for providers counted through the shared money-moved rows instead of a share of the unmodelled benefits; the unmodelled share applied to the net value; the loneliness scale's standard deviation from the trial's paper and the trust in the pilot re-anchored; the nursing-home range widened; the cut at risk anchored on the series of Title III-C appropriations. Round 2 verifies these.
+Audit round 1 (two high, three medium, two low findings) led to: the taxpayers' cost no longer cut by the evidence step; the campaigns' donations and volunteers for providers counted through the shared money-moved rows instead of a share of the unmodelled benefits; the unmodelled share applied to the net value; the loneliness scale's standard deviation from the trial's paper and the trust in the pilot re-anchored; the nursing-home range widened; the cut at risk anchored on the series of Title III-C appropriations. Round 2 (one high) found the donations branch thin but undiscounted: it now takes the missing-data step; the unmodelled share now applies to the gross benefit so its sign holds. Round 3 verifies these.
 
 ### Sources
 
