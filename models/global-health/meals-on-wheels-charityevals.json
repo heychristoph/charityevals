@@ -11,7 +11,7 @@
   "estimate_basis": "unit_cost",
   "charity": "meals-on-wheels",
   "owner": "charityevals",
-  "summary": "Meals on Wheels America is the national membership body of the US network of about 5,000 local programmes that deliver meals to older people at home; it gives grants to local providers, helps them build capacity, and campaigns for federal senior nutrition money. Our model of its grants and provider support in calendar 2025 counts the grants as the home-delivered meals they pay for, at the national average paid cost of a meal, and values a year of meals by randomised trials of Meals on Wheels programmes (less loneliness, fewer falls), the food's money value to the client, and public money saved when people stay out of nursing homes. It comes to about {{result}} years of healthy life per $1,000: low because the food's money value is a small share of what even a poor older American spends, the trials' effects are modest, and volunteers add about a fifth of the resources behind each meal. The biggest uncertainties are what the capacity-building work adds to providers' service, how many nursing-home stays the meals delay, and how far the one pilot trial's loneliness effect holds; the whole model is discounted for missing data, since the meals credited are spending over an average cost, not Meals on Wheels America's own count. Its advocacy and national awareness work has a model of its own.",
+  "summary": "Meals on Wheels America is the national membership body of the US network of about 5,000 local programmes that deliver meals to older people at home; it gives grants to local providers, helps them build capacity, and campaigns for federal senior nutrition money. Our model of its grants, capacity building and member services in calendar 2025 counts the grants as the home-delivered meals they pay for, at the national average paid cost of a meal, the capacity work as meals freed at providers (credited at the mobiliser's share, since providers make the change) and its health care contract meals, and values a year of meals by randomised trials of Meals on Wheels programmes (less loneliness, fewer falls), the food's money value to the client, and public money saved when people stay out of nursing homes. It comes to about {{result}} years of healthy life per $1,000: low because the food's money value is a small share of what even a poor older American spends, the trials' effects are modest, and volunteers add about a fifth of the resources behind each meal. The biggest uncertainties are how many nursing-home stays the meals delay, how much providers would have funded anyway, and how far the one pilot trial's loneliness effect holds; the whole model is discounted for missing data, since the meals credited are spending over an average cost, not Meals on Wheels America's own count. Its advocacy, awareness and fundraising help for providers have a model of their own.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Meals on Wheels America, grants and support to local providers (2025)",
@@ -62,9 +62,9 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 pays for **{1000 * people_reached * meals_per_client_year / cost_total} meals delivered to older people at home**, with a visit that makes them less lonely.",
+    "sentence": "$1,000 pays for or helps providers add **{1000 * people_reached * meals_per_client_year / cost_total} meals delivered to older people at home**, with a visit that makes them less lonely.",
     "questions": {
-      "cap_leverage": "How many dollars of meal service at local providers does a dollar of help for providers add?",
+      "cap_leverage": "How many dollars of meal service does a dollar of help for providers free up?",
       "nh_years_averted_per_person": "What share of a year in a nursing home does a year of meals delay?",
       "loneliness_evidence_adj": "How much of the pilot trial's drop in loneliness do you trust?",
       "leverage_funging_adj": "What share of the grants adds meals that providers wouldn't have paid for anyway?",
@@ -209,14 +209,29 @@
       "label": "Capacity building, research and member services, 2025",
       "format": "usd",
       "formula": "nongrant_program_spend * cap_share",
-      "explainer": "The audited non-grant programme spending times the line's share: help for local providers to serve more seniors (tools, training, fundraising and health care contracting support, research on what works, the annual conference)."
+      "explainer": "The audited non-grant programme spending times the line's share: help for local providers (tools, training, research, fundraising and health care contracting support, the annual conference)."
+    },
+    {
+      "id": "cap_fund_share",
+      "section": "cost",
+      "label": "Share of that work aimed at providers' fundraising and revenue",
+      "format": "percent",
+      "formula": "@meals_on_wheels.capacity_fundraising_share",
+      "explainer": "The shared split ({{row:cap_fund_share}}, range 15% to 50%): the fundraising help is money moved, valued in the advocacy and awareness model (meals-on-wheels-charityevals-advocacy) beside the awareness campaigns, which raise money for providers too."
+    },
+    {
+      "id": "cap_spend_here",
+      "section": "cost",
+      "label": "Capacity building for more meals from the same money, research, member services and health care contracting",
+      "format": "usd",
+      "formula": "cap_spend * (1 - cap_fund_share)"
     },
     {
       "id": "program_spend",
       "section": "cost",
       "label": "Spending on the modelled programmes (grants, capacity building and member services), 2025",
       "format": "usd",
-      "formula": "grant_spend + cap_spend",
+      "formula": "grant_spend + cap_spend_here",
       "explainer": "Calendar 2025, the latest year with audited accounts (CBIZ, May 2026) and the annual report's grant figures."
     },
     {
@@ -279,29 +294,45 @@
       "id": "cap_leverage",
       "domain": "positive",
       "section": "reach",
-      "label": "Extra meal-service spending at local providers per dollar of capacity building and member services",
+      "label": "Meal-service dollars freed at local providers per dollar of capacity building and member services",
       "format": "multiple",
       "value": {
-        "low": 0.1,
-        "best": 0.5,
-        "high": 2
+        "low": 0.02,
+        "best": 0.2,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "No evaluation measures what Meals on Wheels America's tools, training and support add to providers' service. The work aims at the money providers can raise and earn (fundraising accelerators, health care contracts: 17,700 meals for about 600 clients under its own contracts in 2025, paid by the health care partners) and at serving more people for the money (waitlist research, volunteer recruitment and training); providers say their limit on serving more seniors is money (61% could serve 10% more clients within 90 days if funding came with them). Our judgment: each dollar of this work adds half a dollar of meal service at providers, range 10 cents to $2. Thin and wide, with the missing-data step below."
+      "explainer": "This work (waitlist research, volunteer recruitment and training tools, social-connection and medically tailored meal toolkits, training, the conference) aims at more meals and better service for the same money. No evaluation measures it. Anchor: how a meal is produced matters to its cost, which varies widely across providers (Mathematica's meal cost study for ACL: home-delivered meals averaging $8.22 in the South and $14.32 in the West, with production method among the drivers); a toolkit or a conference session changes some providers' practice a little. 0.2 implies about $1 million a year of meal service freed across the 1,055 members, well under 0.1% of the network's spending; range 2 cents to $1. Credited at the mobiliser's share, since providers make the change, and discounted for missing data."
     },
     {
       "id": "cap_client_years",
       "section": "reach",
-      "label": "Client-years of meals the capacity work adds",
+      "label": "Client-years of meals the capacity work frees",
       "format": "integer",
-      "formula": "cap_spend * cap_leverage / (paid_cost_per_meal * meals_per_client_year)"
+      "formula": "cap_spend_here * cap_leverage / (paid_cost_per_meal * meals_per_client_year)"
+    },
+    {
+      "id": "hc_meals",
+      "section": "reach",
+      "label": "Meals delivered under Meals on Wheels America's health care contracts",
+      "format": "integer",
+      "formula": "@meals_on_wheels.healthcare_meals_2025",
+      "unit": "meals",
+      "explainer": "The charity's count: meals for health care partners' patients and members, delivered with local providers and paid by the partners."
+    },
+    {
+      "id": "hc_client_years",
+      "section": "reach",
+      "label": "Client-years of meals under the health care contracts",
+      "format": "number",
+      "formula": "hc_meals / meals_per_client_year"
     },
     {
       "id": "households_reached",
       "section": "reach",
-      "label": "Client-years of home-delivered meals funded in the year modelled",
+      "label": "Client-years of home-delivered meals funded, freed or delivered in the year modelled",
       "format": "integer",
-      "formula": "grant_client_years + cap_client_years",
+      "formula": "grant_client_years + cap_client_years + hc_client_years",
       "explainer": "A client-year is one older person getting meals for a year: the unit the trials' effects are per (each measured while the meals came). Not the grantee programmes' own client count ({{row:grant_programme_clients}}), which includes everyone their services reached, mostly paid for by others."
     },
     {
@@ -339,11 +370,11 @@
     {
       "id": "loneliness_drop",
       "section": "effect",
-      "label": "Loneliness at 15 weeks, waiting list minus meal recipients (points)",
+      "label": "Loneliness at 15 weeks, waiting list minus meal recipients (points, 0-9 scale)",
       "format": "number",
-      "formula": "@meals_on_wheels.loneliness_control_15wk - @meals_on_wheels.loneliness_meals_15wk",
+      "formula": "@meals_on_wheels.loneliness_drop_15wk",
       "unit": "points",
-      "explainer": "The More Than a Meal pilot trial's adjusted means on the three-question loneliness scale (Thomas, Akobundu and Dosa 2016): both meal groups against the waiting list."
+      "explainer": "The More Than a Meal pilot trial's adjusted difference on the three-item UCLA scale (Thomas, Akobundu and Dosa 2016, Table 2): {{row:loneliness_drop}} points, 95% interval 0.12 to 1.34, both meal groups against the waiting list."
     },
     {
       "id": "loneliness_scale_sd",
@@ -352,7 +383,7 @@
       "format": "number",
       "formula": "@meals_on_wheels.loneliness_scale_sd",
       "unit": "points",
-      "explainer": "The shared judgment ({{row:loneliness_scale_sd}} points, range 1.2 to 2)."
+      "explainer": "The trial sample's standard deviation ({{row:loneliness_scale_sd}} points, Table 1, range 2.6 to 2.9)."
     },
     {
       "id": "loneliness_effect_sd",
@@ -369,7 +400,7 @@
       "label": "Trust in the pilot's loneliness effect",
       "format": "multiple",
       "formula": "@meals_on_wheels.loneliness_trial_evidence_adj",
-      "explainer": "The shared judgment ({{row:loneliness_evidence_adj}}, range 25% to 80%): a single unblinded pilot whose effect is about twice what meta-analyses of loneliness interventions find; after it the effect is about the reviews' size."
+      "explainer": "The shared judgment ({{row:loneliness_evidence_adj}}, range 40% to 100%): a single unblinded pilot interviewed by the programmes' own staff, with attrition; its effect (about a quarter of a standard deviation) is the size meta-analyses of loneliness interventions find."
     },
     {
       "id": "loneliness_ls_ratio",
@@ -558,7 +589,7 @@
       "format": "small",
       "formula": "@meals_on_wheels.nh_years_averted_per_client_year",
       "unit": "years",
-      "explainer": "The shared judgment ({{row:nh_years_averted_per_person}}, range 0 to 8%), anchored on the dementia pilot trial and the state-level study."
+      "explainer": "The shared judgment ({{row:nh_years_averted_per_person}}, range 0 to 20%), anchored on the dementia pilot trial and, at the high end, the state-level study."
     },
     {
       "id": "nh_saving_per_year",
@@ -637,13 +668,21 @@
       "explainer": "Convention 2: the grant pays the meal's paid cost; volunteers' time and donated goods (the study's value per meal) are the rest of the resources behind it, credited to those who gave them."
     },
     {
-      "id": "attribution_share",
+      "id": "mobiliser_share",
       "section": "adjustments",
-      "label": "Share of credit used",
+      "label": "Mobiliser's share",
       "format": "percent",
-      "formula": "attribution_share_shared",
-      "credit": "delivery",
-      "explainer": "Its own grants and services: credit by its share of the resources."
+      "formula": "$mobiliser_share",
+      "explainer": "The site's one setting for resources others commit or change only because of the organisation (docs/normalization.md 2.24): the capacity branch's meals are providers' own money used better."
+    },
+    {
+      "id": "cap_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used, capacity branch",
+      "format": "percent",
+      "formula": "attribution_share_shared * mobiliser_share",
+      "credit": "research",
+      "explainer": "Providers change how they work with their own resources; Meals on Wheels America is credited the mobiliser's share of the meals freed (docs/normalization.md 2.24)."
     },
     {
       "id": "implementation_adj",
@@ -678,9 +717,9 @@
       "section": "adjustments",
       "label": "Years between a gift and its spending",
       "format": "number",
-      "formula": "@meals_on_wheels.net_assets_2025 / total_expenses",
+      "formula": "(@meals_on_wheels.cash_2025 + @meals_on_wheels.investments_2025 - @meals_on_wheels.liabilities_2025) / total_expenses",
       "unit": "years",
-      "explainer": "Net assets at the end of 2025 over a year's cash spending: about two years of money in hand, so a gift is spent that much later on average."
+      "explainer": "Cash and investments less liabilities at the end of 2025 (pledges not yet received left out) over a year's cash spending: about a year and a quarter of money in hand, so a gift is spent that much later on average."
     },
     {
       "id": "wait_discount",
@@ -695,15 +734,69 @@
       "label": "Counted less where the outcome isn't measured for this charity",
       "format": "percent",
       "formula": "$missing_data_discount",
-      "explainer": "Thin: the trials are of the same service at Meals on Wheels programmes, but the meals credited are Meals on Wheels America's grant and capacity spending over a national average cost per meal, not its own count of who got meals, and the capacity work's effect is a judgment."
+      "explainer": "Thin, every branch: the trials are of the same service at Meals on Wheels programmes, but the grant meals are spending over a national average cost per meal, not Meals on Wheels America's own count of who got meals; the capacity work's effect is a judgment; the health care meals are counted but valued from the same trials."
+    },
+    {
+      "id": "grant_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments, grants",
+      "format": "multiple",
+      "formula": "evidence_adj * counterfactual_adj * attribution_share_shared * implementation_adj * leverage_funging_adj * wait_discount * missing_data_adj",
+      "explainer": "Its own grants: credit by its share of the resources, with the providers' funging."
+    },
+    {
+      "id": "cap_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments, capacity branch",
+      "format": "multiple",
+      "formula": "evidence_adj * counterfactual_adj * cap_attribution_share * implementation_adj * wait_discount * missing_data_adj",
+      "explainer": "Funging is in the judged meals freed per dollar; credit at the mobiliser's share."
+    },
+    {
+      "id": "hc_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments, health care meals",
+      "format": "multiple",
+      "formula": "evidence_adj * counterfactual_adj * attribution_share_shared * implementation_adj * wait_discount * missing_data_adj",
+      "explainer": "Meals it contracts and delivers with local providers, at its share of the resources; the partners' payment is netted below."
+    },
+    {
+      "id": "effective_client_years",
+      "section": "adjustments",
+      "label": "Client-years after each branch's adjustments",
+      "format": "number",
+      "formula": "grant_client_years * grant_total_adj + cap_client_years * cap_total_adj + hc_client_years * hc_total_adj"
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (client-year-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(grant_client_years * attribution_share_shared + cap_client_years * cap_attribution_share + hc_client_years * attribution_share_shared) / people_reached"
     },
     {
       "id": "total_adj",
       "section": "adjustments",
-      "label": "All adjustments combined",
+      "label": "All adjustments combined (client-year-weighted average of the branches, for reading only)",
       "format": "multiple",
-      "formula": "evidence_adj * counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * missing_data_adj",
-      "explainer": "The product of the adjustments above."
+      "formula": "effective_client_years / people_reached",
+      "explainer": "The branches' adjustments, weighted by their client-years."
+    },
+    {
+      "id": "hc_payment",
+      "section": "adjustments",
+      "label": "What the health care partners paid for their meals (US$)",
+      "format": "usd",
+      "formula": "hc_meals * paid_cost_per_meal",
+      "explainer": "At the paid cost per meal: the contracts' revenue covers about this."
+    },
+    {
+      "id": "hc_payer_uov",
+      "section": "adjustments",
+      "label": "The partners' payment, as its payers' loss (units of value)",
+      "format": "number",
+      "formula": "hc_payment * attribution_share_shared * wait_discount * missing_data_adj * $uov_per_ln_consumption / @united_states.ce_expenditure_per_person_2024",
+      "explainer": "The plans' members and the company's customers pay for the meals: valued on the same log scale at the survey's average consumption (docs/normalization.md 2.14, 2.20), with the branch's credit and missing-data steps but not the evidence step."
     },
     {
       "id": "unmodelled_benefits_adj",
@@ -718,14 +811,14 @@
       },
       "kind": "judgment",
       "side_effect": "added",
-      "explainer": "(+) fewer hospital stays and emergency visits (observational studies only), +3%; (+) clients' own wish to stay at home rather than enter a nursing home, beyond the public money saved, +3%; (+) relief for family caregivers, +2%; (+) the daily safety check finding clients after a fall or illness, +2%; (+) volunteers' own wellbeing from volunteering, +1%; (-) clients' voluntary contributions toward the meals, which cost them a little, -1%. 10%, range -5% to +30%."
+      "explainer": "Each a signed share of the modelled value, none with a controlled study to make it a row: (+) fewer hospital stays and emergency visits (observational studies only), +3%; (+) clients' own wish to stay at home rather than enter a nursing home, beyond the public money saved, +3%; (+) relief for family caregivers, +2%; (+) the daily safety check finding clients after a fall or illness, +2%; (+) volunteers' own wellbeing from volunteering, +1%; (-) clients' voluntary contributions toward the meals, which cost them a little, -1%. 10%, range -5% to +30%."
     },
     {
       "id": "uov_bridged",
       "section": "bridges",
-      "label": "Food value, taxpayers' savings and deaths averted, in GiveWell units of value (before adjustments)",
+      "label": "Food value, taxpayers' savings and deaths averted, less the health care partners' payment, in GiveWell units of value (after each branch's adjustments)",
       "format": "number",
-      "formula": "people_reached * (ln_gain_per_person * $uov_per_ln_consumption + payer_ln_gain_per_person * $uov_per_ln_consumption + deaths_averted_per_person * value_per_death)",
+      "formula": "effective_client_years * (ln_gain_per_person * $uov_per_ln_consumption + payer_ln_gain_per_person * $uov_per_ln_consumption + deaths_averted_per_person * value_per_death) - hc_payer_uov",
       "unit": "UoV"
     },
     {
@@ -740,9 +833,9 @@
     {
       "id": "wellbys_bridged",
       "section": "bridges",
-      "label": "Life satisfaction gained, in wellbeing-adjusted life years (before adjustments)",
+      "label": "Life satisfaction gained, in wellbeing-adjusted life years (after each branch's adjustments)",
       "format": "number",
-      "formula": "people_reached * wellbys_per_person",
+      "formula": "effective_client_years * wellbys_per_person",
       "unit": "WELLBYs"
     },
     {
@@ -757,9 +850,9 @@
     {
       "id": "dalys_direct",
       "section": "outcome",
-      "label": "Healthy years counted directly (before adjustments)",
+      "label": "Healthy years counted directly (after each branch's adjustments)",
       "format": "number",
-      "formula": "people_reached * dalys_averted_per_person",
+      "formula": "effective_client_years * dalys_averted_per_person",
       "unit": "DALYs"
     },
     {
@@ -767,9 +860,9 @@
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * total_adj * (1 + unmodelled_benefits_adj)",
+      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj)",
       "unit": "DALYs",
-      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments."
+      "explainer": "Every outcome, each in healthy years by its own unit's conversion, each branch after its own adjustments, plus the unmodelled share."
     },
     {
       "id": "dalys_per_dollar",
@@ -791,7 +884,7 @@
       "section": "outcome",
       "label": "Share of the healthy years from the food's money value (for reading)",
       "format": "percent",
-      "formula": "people_reached * ln_gain_per_person * $uov_per_ln_consumption / uov_bridged * dalys_from_uov / (dalys_direct + dalys_from_uov + dalys_from_wellby)"
+      "formula": "effective_client_years * ln_gain_per_person * $uov_per_ln_consumption / uov_bridged * dalys_from_uov / (dalys_direct + dalys_from_uov + dalys_from_wellby)"
     },
     {
       "id": "staff_cost_share",

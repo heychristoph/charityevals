@@ -1,6 +1,6 @@
 {
   "id": "meals-on-wheels-charityevals-advocacy",
-  "name": "Meals on Wheels America: advocacy and awareness (charityevals' estimate)",
+  "name": "Meals on Wheels America: advocacy, awareness and fundraising help (charityevals' estimate)",
   "kind": "charity",
   "cause": "global-health",
   "beneficiaries": {
@@ -10,6 +10,7 @@
   "template": "policy-research-meta",
   "estimate_basis": "past_average",
   "destination_reads": [
+    "meals-on-wheels-charityevals",
     "givewell:against-malaria-foundation",
     "givewell:malaria-consortium",
     "givewell:helen-keller-intl",
@@ -18,7 +19,7 @@
   ],
   "charity": "meals-on-wheels",
   "owner": "charityevals",
-  "summary": "Meals on Wheels America's national awareness campaigns and federal advocacy (2025) work, with the rest of the aging coalition, to protect and grow federal money for older people's meals: the Older Americans Act nutrition programme (about $1.06 billion a year) and the Social Services Block Grant, both kept in 2025. Counted against the same year's spending, the money a plausible cut would have taken (a tenth of the nutrition money, and the block grant's small meals share) is valued as the meals it buys, by the same trials and shared figures as the grants model (less loneliness, fewer falls, food, nursing-home costs averted), net of what it costs the taxpayers who fund it, with a 10% chance that the coalition's work is why the nutrition cut didn't happen and a quarter of the coalition's resources Meals on Wheels America's. It comes to about {{result}} years of healthy life per $1,000, close to zero: on the site's scales the meals a federal dollar buys do about as much good as the dollar costs the taxpayers who pay it, since the food is worth about a quarter of a meal's cost to clients only a few times poorer than those taxpayers, and the meals' other effects are modest; and little of the money was at risk, since neither the President's request nor Congress proposed cutting senior meals. The sign turns on the value of life satisfaction against health, how many nursing-home stays the meals delay and how federal taxes fall; the result is discounted for missing data, and the awareness campaigns' volunteers and donations to local providers are only in the unmodelled share.",
+  "summary": "Meals on Wheels America's national awareness campaigns, federal advocacy and help for local providers' fundraising (2025) aim to bring more money and volunteers to the local programmes that deliver meals to older people: federal money (the Older Americans Act nutrition programme, about $1.06 billion a year, and the Social Services Block Grant, both kept in 2025) and donations and volunteers for providers. Counted against the same year's spending, the federal money a plausible cut would have taken is valued as the meals it buys, by the same trials and shared figures as the grants model, net of what it costs the taxpayers who fund it, with a 10% chance that the coalition's work is why the cut didn't happen; the donations it brings providers go through the site's shared money-moved rows at what a meal dollar does, and the new volunteer hours at the same value. It comes to about {{result}} years of healthy life per $1,000, below zero: by the site's one rule for money moved, half of what donors give providers because of the campaigns would otherwise have gone to other charities, valued at GiveDirectly's result, which a dollar of meals in the US doesn't approach; and the federal money's meals do about as much good as the money costs its payers. The biggest uncertainties are that rule's value of where shifted donations would have gone, the mobiliser's share, and how much the campaigns and fundraising help raise for providers, none of it counted by the charity; the result is discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Meals on Wheels America, advocacy and awareness (2025)",
@@ -49,28 +50,28 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 helps keep **{1000 * credited_money / cost_total|$} of federal money for older people's meals**, the meals a cut would have taken.",
+    "sentence": "$1,000 brings local providers about **{1000 * money_moved / cost_total|$} in donations**, and helps keep federal money for older people's meals.",
     "questions": {
-      "oaa_counterfactual_adj": "What is the chance the aging coalition's work is why senior meal funding wasn't cut?",
-      "oaa_cut_at_risk": "How big a cut to senior meal funding was in play?",
-      "oaa_attribution_share_shared": "What share of the coalition's work is Meals on Wheels America's?"
+      "fund_return": "How many dollars do providers raise per dollar of help with their fundraising?",
+      "campaign_provider_return": "How many dollars do local providers get per dollar of national awareness campaigns?",
+      "oaa_counterfactual_adj": "What is the chance the aging coalition's work is why senior meal funding wasn't cut?"
     },
     "steps": [
       {
         "total": "1000|$",
-        "text": "given to Meals on Wheels America's advocacy and awareness"
+        "text": "given to Meals on Wheels America's advocacy, awareness and fundraising help"
       },
       {
-        "op": "× {credited_money / cost_total}",
-        "text": "public meal money kept per dollar, credited"
+        "op": "× {money_moved / cost_total}",
+        "text": "donations to local providers per dollar"
       },
       {
-        "total": "1000 * credited_money / cost_total|$",
-        "text": "of federal money for older people's meals"
+        "total": "1000 * money_moved / cost_total|$",
+        "text": "given to local providers because of it"
       },
       {
-        "op": "× {result / (1000 * credited_money / cost_total)}",
-        "text": "years of healthy life per dollar of it, net of the taxpayers' cost, with your values"
+        "op": "× {result / (1000 * money_moved / cost_total)}",
+        "text": "years of healthy life per dollar of it, after where shifted gifts would have gone, with the kept federal money and new volunteers, with your values"
       },
       {
         "total": "result|y",
@@ -90,6 +91,12 @@
       "explainer": "The federal money for older people's meals that was at stake in 2025's funding fights, as client-years of meals."
     },
     {
+      "id": "moved_money",
+      "title": "Value of a dollar moved (shared)",
+      "kind": "ours",
+      "explainer": "charityevals' shared method for money a meta charity moves, the same rows in every such model (docs/normalization.md 2.8). A dollar moved is worth what the charities it reaches achieve, each at its live result on this site under your values; new money counts in full, shifted money only for the gain over where it would have gone."
+    },
+    {
       "id": "effect",
       "title": "Effect per unit",
       "explainer": "What a dollar of public meal money does, from the same trials and shared figures as the grants model, net of what it costs its payers; the years a kept cut counts."
@@ -98,12 +105,6 @@
       "id": "adjustments",
       "title": "Adjustments",
       "explainer": "The chance the coalitions' work is why the cuts didn't happen, Meals on Wheels America's share of the coalitions, and missing data."
-    },
-    {
-      "id": "moved_money",
-      "title": "Value of a dollar moved (shared)",
-      "kind": "ours",
-      "explainer": "charityevals' shared method for money a meta charity moves, the same rows in every such model (docs/normalization.md 2.8). A dollar moved is worth what the charities it reaches achieve, each at its live result on this site under your values; new money counts in full, shifted money only for the gain over where it would have gone."
     },
     {
       "id": "careers",
@@ -193,12 +194,49 @@
       "explainer": "Form 990 Part III's lines 4b (marketing and communications, the End the Wait awareness campaigns) and the advocacy half of 4c."
     },
     {
+      "id": "adv_spend",
+      "section": "cost",
+      "label": "Awareness campaigns and federal advocacy, 2025",
+      "format": "usd",
+      "formula": "nongrant_program_spend * adv_share"
+    },
+    {
+      "id": "mc_spend",
+      "section": "cost",
+      "label": "Awareness campaigns (marketing and communications), 2025",
+      "format": "usd",
+      "formula": "nongrant_program_spend * mc_990 / nongrant_990"
+    },
+    {
+      "id": "si_nongrant_990",
+      "section": "cost",
+      "label": "Strategy and impact, other than grants (Form 990)",
+      "format": "usd",
+      "formula": "@meals_on_wheels.si_expenses_990_2025 - @meals_on_wheels.si_grants_990_2025"
+    },
+    {
+      "id": "cap_share",
+      "section": "cost",
+      "label": "Capacity building and member services' share of the non-grant programme spending",
+      "format": "percent",
+      "formula": "(si_nongrant_990 + @meals_on_wheels.membership_share_of_membership_advocacy * ma_nongrant_990) / nongrant_990",
+      "explainer": "As in the grants model."
+    },
+    {
+      "id": "fund_spend",
+      "section": "cost",
+      "label": "Help for providers' fundraising and revenue, 2025",
+      "format": "usd",
+      "formula": "nongrant_program_spend * cap_share * @meals_on_wheels.capacity_fundraising_share",
+      "explainer": "The fundraising share of the capacity work (shared split, facts/meals_on_wheels.json): fundraising toolkits, the Collaborative Accelerator, the year-end campaign made available to members. Valued here as money moved; the rest of the capacity work is in the grants model."
+    },
+    {
       "id": "program_spend",
       "section": "cost",
-      "label": "Federal advocacy and national awareness, 2025",
+      "label": "Awareness, advocacy and fundraising help for providers, 2025",
       "format": "usd",
-      "formula": "nongrant_program_spend * adv_share",
-      "explainer": "Calendar 2025, the latest year with audited accounts, the same year as the grants model. Counted against the same year's outcomes (the FY2026 funding fights, decided in 2025): Convention 11 with a one-year window, since the work is a yearly defence of yearly appropriations."
+      "formula": "adv_spend + fund_spend",
+      "explainer": "Calendar 2025, the latest year with audited accounts, the same year as the grants model. Counted against the same year's outcomes (the FY2026 funding fights, decided in 2025, and the year's money and volunteers for providers): Convention 11 with a one-year window, since the work is a yearly defence of yearly appropriations and a yearly flow of money raised."
     },
     {
       "id": "overhead_ratio",
@@ -230,12 +268,12 @@
       "label": "Size of a cut to the nutrition money that was in play in 2025, as a share",
       "format": "percent",
       "value": {
-        "low": 0.03,
-        "best": 0.1,
-        "high": 0.25
+        "low": 0.008,
+        "best": 0.03,
+        "high": 0.15
       },
       "kind": "judgment",
-      "explainer": "The FY2026 President's request cut non-defense spending by 22.6% and HHS by 26% but kept senior nutrition flat, as the House and Senate bills did; FY2024 brought the first cut in over a decade (0.8%). A cut of a tenth was a plausible outcome of the year's fights (the request, the reconciliation offsets, the reorganisation of ACL), range 3% to 25%."
+      "explainer": "Anchor: the year-on-year changes in Title III-C appropriations (ADvancing States' tables): FY2023 $1,066.8 million, FY2024 $1,058.7 million (-0.8%, the first cut in over a decade), FY2025 and FY2026 flat; the FY2026 request cut non-defense spending by 22.6% and HHS by 26% but kept senior nutrition flat, as both chambers' bills did. A cut of about 3% was in play, range 0.8% (a repeat of FY2024's) to 15% (the request's cuts to neighbouring programmes)."
     },
     {
       "id": "ssbg_money",
@@ -305,6 +343,51 @@
       "formula": "ssbg_money * ssbg_meals_share * client_years_per_dollar"
     },
     {
+      "id": "vol_matches",
+      "section": "reach",
+      "label": "Potential volunteers matched with local providers",
+      "format": "integer",
+      "formula": "@meals_on_wheels.volunteer_matches_2025",
+      "explainer": "The charity's count of referrals, 2025."
+    },
+    {
+      "id": "vol_active_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of matches that become active volunteers",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "explainer": "Online volunteer sign-ups convert poorly: many referrals never contact the provider or drop out after a delivery or two (volunteer-matching platforms report a small share of sign-ups become regular volunteers), and some would have found the provider themselves (the shared new-money share below). 10%, range 3% to 30%."
+    },
+    {
+      "id": "vol_hours",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Hours a year an active volunteer gives",
+      "format": "number",
+      "value": {
+        "low": 15,
+        "best": 40,
+        "high": 100
+      },
+      "kind": "judgment",
+      "unit": "hours",
+      "explainer": "A delivery route takes one to two hours; many drivers deliver weekly or monthly for part of a year. 40 hours, range 15 to 100."
+    },
+    {
+      "id": "vol_usd",
+      "section": "reach",
+      "label": "Volunteer time brought to providers, at the US volunteer hour (US$)",
+      "format": "usd",
+      "formula": "vol_matches * vol_active_share * vol_hours * @united_states.volunteer_hour_value_2025",
+      "explainer": "Unpaid hours at the local wage (Convention 2): a resource providers use in place of paid staff."
+    },
+    {
       "id": "units_affected_per_year",
       "section": "reach",
       "label": "Client-years of meals at stake a year",
@@ -313,12 +396,40 @@
       "explainer": "Both kinds of money as meals, for reading; each branch below keeps its own chance and credit."
     },
     {
+      "id": "campaign_provider_return",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Donations to local providers per dollar of national awareness campaigns",
+      "format": "multiple",
+      "value": {
+        "low": 0.03,
+        "best": 0.2,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "The campaigns (On Hold, the Silent Night year-end campaign given to members for the first time, 1.6 billion media impressions) ask the public to give to and volunteer at local providers as well as to Meals on Wheels America; no count of the donations they bring providers is published. Anchor: direct fundraising typically raises $3 to $5 per dollar spent (a cost to raise a dollar of 20 to 35 cents is the usual charity standard); national awareness campaigns that point people to local charities raise far less per dollar, and the campaigns also raise Meals on Wheels America's own donations (its own revenue, not counted here). 20 cents, range 3 cents to $1."
+    },
+    {
+      "id": "fund_return",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Extra money providers raise per dollar of fundraising help",
+      "format": "multiple",
+      "value": {
+        "low": 0.2,
+        "best": 1,
+        "high": 4
+      },
+      "kind": "judgment",
+      "explainer": "Toolkits, templates, a campaign to run locally and the accelerator for six members: help that others' fundraising adopts. Anchor: a dollar of a charity's own fundraising typically raises $3 to $5; help to others' fundraising works through them and less surely. $1, range 20 cents to $4."
+    },
+    {
       "id": "money_moved",
       "section": "reach",
-      "label": "Donations moved to other charities",
+      "label": "Donations to local providers the campaigns and fundraising help bring (US$)",
       "format": "usd",
-      "formula": "0",
-      "explainer": "0: the awareness campaigns aim to bring donations and volunteers to local providers, but Meals on Wheels America reports no count of either beyond 33,000 volunteer matches; that channel is in the unmodelled share. The public money is valued in the branches as the meals it buys, net of what it costs its payers."
+      "formula": "mc_spend * campaign_provider_return + fund_spend * fund_return",
+      "explainer": "Money given to local Meals on Wheels providers because of Meals on Wheels America's campaigns and help: valued by the site's shared money-moved rows below, at what a meal dollar does."
     },
     {
       "id": "moved_per_dollar",
@@ -333,9 +444,9 @@
       "section": "effect",
       "label": "Loneliness reduction, in standard deviations",
       "format": "number",
-      "formula": "(@meals_on_wheels.loneliness_control_15wk - @meals_on_wheels.loneliness_meals_15wk) / @meals_on_wheels.loneliness_scale_sd",
+      "formula": "@meals_on_wheels.loneliness_drop_15wk / @meals_on_wheels.loneliness_scale_sd",
       "unit": "SD",
-      "explainer": "The More Than a Meal trial's drop (4.17 to 3.44 on the three-question scale) over the scale's spread, as in the grants model."
+      "explainer": "The More Than a Meal trial's adjusted drop (4.17 to 3.44 on the 0-9 UCLA scale) over the sample's standard deviation, as in the grants model."
     },
     {
       "id": "ls_gain_per_client_year",
@@ -551,13 +662,52 @@
       "formula": "ssbg_money * ssbg_meals_share * p_success * discounted_years"
     },
     {
-      "id": "downstream_value",
-      "section": "effect",
-      "label": "Money kept, as what it does net of its payers' cost, before adjustments (units of value)",
-      "format": "number",
-      "formula": "(oaa_money_counted + ssbg_money_counted) * (gross_uov_per_dollar - public_payer_uov_per_dollar)",
-      "unit": "UoV",
-      "explainer": "The food, nursing-home savings and deaths the kept money buys, less what it costs those who pay for it; its life satisfaction and illness are bridged in separately below."
+      "id": "value_global_health",
+      "section": "moved_money",
+      "label": "Value of a dollar to global health and poverty charities (GiveWell's Top Charities, live), units of value",
+      "format": "small",
+      "formula": "@meta.gw_weight_amf * #givewell:against-malaria-foundation + @meta.gw_weight_smc * #givewell:malaria-consortium + @meta.gw_weight_vas * #givewell:helen-keller-intl + @meta.gw_weight_ni * #givewell:new-incentives",
+      "explainer": "GiveWell's four Top Charities (Against Malaria Foundation, Malaria Consortium, Helen Keller Intl, New Incentives), each at GiveWell's figure for the charity on the rankings (its programmes and locations weighted by funding) under your values, weighted by what GiveWell directed to each in 2024 (50%, 29%, 18%, 4%)."
+    },
+    {
+      "id": "moved_dollar_value",
+      "section": "moved_money",
+      "label": "Value of a dollar moved, units of value",
+      "format": "small",
+      "formula": "value_destinations",
+      "explainer": "Valued by where this organisation's money went: its own published split, each recipient at its live result on this site (value_destinations)."
+    },
+    {
+      "id": "prior_dollar_value",
+      "section": "moved_money",
+      "label": "Value of a dollar where shifted money would otherwise have gone (our judgment: 1× GiveDirectly), units of value",
+      "format": "small",
+      "formula": "@meta.prior_vs_cash * #givedirectly",
+      "explainer": "Our judgment. Shifted money was going to be given anyway; it is credited only for the gain. Where it would have gone is valued at GiveDirectly's live result (GiveWell's model), as Ambitious Impact does, times a shared multiple (1×, from 0 to 3×)."
+    },
+    {
+      "id": "new_money_share",
+      "section": "moved_money",
+      "label": "Share of money moved that is new money",
+      "format": "percent",
+      "formula": "@meta.new_money_share",
+      "explainer": "The site's one figure for every meta charity: about half the money moved wouldn't otherwise have been given (Ambitious Impact's Effective Giving Incubation report), from 35% to 80%."
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "moved_money",
+      "label": "This charity's share of the good done with money, work or budgets it brings in",
+      "format": "percent",
+      "formula": "$mobiliser_share",
+      "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): the charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work."
+    },
+    {
+      "id": "moved_dollar_net_value",
+      "section": "moved_money",
+      "label": "Value of a dollar moved, net of where shifted money would have gone, at the mobiliser's share, units of value",
+      "format": "small",
+      "formula": "mobiliser_share * (new_money_share * moved_dollar_value + (1 - new_money_share) * (moved_dollar_value - prior_dollar_value))",
+      "explainer": "New money counts in full; shifted money counts for the gain over where it would have gone. The donors gave it, so the organisation is credited its share of that good (mobiliser_share)."
     },
     {
       "id": "moved_value",
@@ -568,51 +718,21 @@
       "unit": "UoV"
     },
     {
-      "id": "value_global_health",
+      "id": "vol_value",
+      "section": "effect",
+      "label": "Volunteer time brought to providers, valued (units of value)",
+      "format": "number",
+      "formula": "vol_usd * mobiliser_share * new_money_share * moved_dollar_value * missing_data_adj",
+      "unit": "UoV",
+      "explainer": "Only the hours that are new (the shared new-money share), at what a meal dollar does (moved_dollar_value), at the mobiliser's share: shifted hours would have gone to other local volunteering of about the same worth, so they gain nothing; the volunteers' own leisure is not counted as a cost, as donors' money in 2.8 is not. Thin: the conversion and hours are judgments."
+    },
+    {
+      "id": "value_destinations",
       "section": "moved_money",
-      "label": "Value of a dollar moved to global health (GiveWell's top charities)",
+      "label": "Value of a dollar given to local Meals on Wheels providers, units of value",
       "format": "small",
-      "formula": "@meta.gw_weight_amf * #givewell:against-malaria-foundation + @meta.gw_weight_smc * #givewell:malaria-consortium + @meta.gw_weight_vas * #givewell:helen-keller-intl + @meta.gw_weight_ni * #givewell:new-incentives",
-      "explainer": "The shared moved-money rows (normalization.md 2.8), unused here since no money moved is counted."
-    },
-    {
-      "id": "moved_dollar_value",
-      "section": "moved_money",
-      "label": "Value of a dollar moved",
-      "format": "small",
-      "formula": "value_global_health",
-      "explainer": "The shared value of a dollar moved. Not used here: money_moved is 0."
-    },
-    {
-      "id": "prior_dollar_value",
-      "section": "moved_money",
-      "label": "Value of where moved money would have gone",
-      "format": "small",
-      "formula": "@meta.prior_vs_cash * #givedirectly",
-      "explainer": "Our judgment. Shifted money was going to be given anyway; it is credited only for the gain."
-    },
-    {
-      "id": "new_money_share",
-      "section": "moved_money",
-      "label": "Share of money moved that is new",
-      "format": "percent",
-      "formula": "@meta.new_money_share",
-      "explainer": "The site's one figure for every meta charity."
-    },
-    {
-      "id": "mobiliser_share",
-      "section": "moved_money",
-      "label": "Mobiliser's share",
-      "format": "percent",
-      "formula": "$mobiliser_share",
-      "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24)."
-    },
-    {
-      "id": "moved_dollar_net_value",
-      "section": "moved_money",
-      "label": "Net value of a dollar moved",
-      "format": "small",
-      "formula": "mobiliser_share * (new_money_share * moved_dollar_value + (1 - new_money_share) * (moved_dollar_value - prior_dollar_value))"
+      "formula": "#meals-on-wheels-charityevals",
+      "explainer": "Where the money and volunteer time go: local providers' meal service. No model of a local provider exists, so this reads the grants model's live result per dollar, which values the same meals by the same trials; it includes Meals on Wheels America's own overhead, wait and funging, so it slightly understates a dollar given to a provider directly."
     },
     {
       "id": "careers_changed",
@@ -831,6 +951,29 @@
       "formula": "oaa_share * oaa_total_adj + (1 - oaa_share) * ssbg_total_adj"
     },
     {
+      "id": "oaa_cost_adj",
+      "section": "adjustments",
+      "label": "Adjustments for the taxpayers' cost, nutrition money",
+      "format": "multiple",
+      "formula": "oaa_counterfactual_adj * oaa_attribution_share * missing_data_adj",
+      "explainer": "docs/normalization.md 2.23: a fixed sum takes every step but the evidence one: the money is spent whatever the meals turn out to do."
+    },
+    {
+      "id": "ssbg_cost_adj",
+      "section": "adjustments",
+      "label": "Adjustments for the taxpayers' cost, block grant",
+      "format": "multiple",
+      "formula": "ssbg_counterfactual_adj * ssbg_attribution_share * missing_data_adj",
+      "explainer": "As for the nutrition money."
+    },
+    {
+      "id": "credited_cost_money",
+      "section": "adjustments",
+      "label": "Money kept, credited, for its payers' cost (US$)",
+      "format": "usd",
+      "formula": "oaa_money_counted * oaa_cost_adj + ssbg_money_counted * ssbg_cost_adj"
+    },
+    {
       "id": "credited_money",
       "section": "adjustments",
       "label": "Money kept, credited to Meals on Wheels America after every adjustment (US$)",
@@ -842,16 +985,16 @@
       "id": "unmodelled_benefits_adj",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Benefits and harms not modelled, as a share of modelled value",
+      "label": "Benefits and harms not modelled, as a share of the modelled value of the money kept",
       "format": "percent",
       "value": {
         "low": -0.05,
-        "best": 0.1,
-        "high": 0.3
+        "best": 0.02,
+        "high": 0.1
       },
       "kind": "judgment",
       "side_effect": "added",
-      "explainer": "(+) volunteers and local donations the national awareness campaigns bring to providers (33,000 volunteer matches in 2025, no count of money), +5%; (+) the block grant's other services kept (child welfare, protective services), at the same credit, +3%; (+) keeping Older Americans Act programmes together under ACL, +2%; (-) none counted for the campaigns' cost to other causes' fundraising. 10%, range -5% to +30%."
+      "explainer": "(+) keeping Older Americans Act programmes together under ACL (the coalition's other 2025 win, no money attached), +2%; the block grant's other services (child welfare, protective services) are aid kept, which on the site's rule nets close to zero against its payers' cost, 0. 2%, range -5% to +10%. Donations and volunteers for providers are rows above."
     },
     {
       "id": "wellbys_bridged",
@@ -888,13 +1031,22 @@
       "explainer": "The bridge from DALYs into this model's unit (docs/normalization.md 2.6): fixed, don't edit."
     },
     {
+      "id": "downstream_value",
+      "section": "outcome",
+      "label": "Money kept, as what it does net of its payers' cost, after adjustments (units of value)",
+      "format": "number",
+      "formula": "credited_money * gross_uov_per_dollar - credited_cost_money * public_payer_uov_per_dollar + uov_from_wellby + uov_from_daly",
+      "unit": "UoV",
+      "explainer": "The food, nursing-home savings and deaths the kept money buys, and its life satisfaction and illness through the bridges, each branch after its own adjustments, less what the money costs those who pay for it (without the evidence step)."
+    },
+    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Units of value",
       "format": "number",
-      "formula": "credited_money * (gross_uov_per_dollar - public_payer_uov_per_dollar) + uov_from_wellby + uov_from_daly + unmodelled_benefits_adj * (credited_money * gross_uov_per_dollar + uov_from_wellby + uov_from_daly) + moved_value + careers_value",
+      "formula": "downstream_value * (1 + unmodelled_benefits_adj) + moved_value + vol_value + careers_value",
       "unit": "UoV",
-      "explainer": "The money kept, credited, as the meals' food, nursing-home savings and deaths net of the payers' cost, plus the meals' life satisfaction and illness through the bridges, plus the unmodelled share of the gross value."
+      "explainer": "The money kept, net of its payers' cost, with the unmodelled share of that net; plus the donations and volunteer time brought to providers; plus careers (none)."
     },
     {
       "id": "uov_per_dollar",
