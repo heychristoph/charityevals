@@ -215,20 +215,24 @@ describe("site text never compares", () => {
 // An idea no charity runs yet (build-idea-cea): the family's skeleton with the idea rows of
 // .claude/skills/build-idea-cea/references/idea-rows.json, filled in the way a builder would.
 describe("idea models (theoretical, no charity runs them)", () => {
-  const ideaRows = JSON.parse(readFileSync(join(root, ".claude/skills/build-idea-cea/references/idea-rows.json"), "utf8")) as { rows: Row[]; remove: string[]; total_adj_factor: string };
+  const ideaRows = JSON.parse(readFileSync(join(root, ".claude/skills/build-idea-cea/references/idea-rows.json"), "utf8")) as { rows: Row[]; remove: string[]; total_adj_factor: string; reach_factor: string; reach_factor_into: Record<string, string> };
   const asIdea = (raw: Raw): Raw => {
     const fill = (r: Row): Row => ({
       ...r,
       explainer: String(r.explainer ?? "").replace(/IDEA: ?/g, "") + " Filled in for the test with a rationale long enough to pass.",
       ...(r.source ? { source: { ...(r.source as Row), title: String((r.source as Row).title).replace(/IDEA: ?/g, ""), url: String((r.source as Row).url).replace("https://example.org/IDEA", "https://example.org/source"), quote: "a quote" } } : {}),
     });
+    const reach = ideaRows.reach_factor_into[raw.template as string];
     let rows = (raw.rows as Row[]).filter((r) => !ideaRows.remove.includes(r.id as string));
     for (const r of ideaRows.rows.map(fill)) {
       const at = rows.findIndex((x) => x.id === r.id);
       if (at >= 0) rows[at] = r;
-      else rows.splice(rows.findIndex((x) => x.id === (r.section === "cost" ? "total_expenses" : "total_adj")), 0, r);
+      else rows.splice(rows.findIndex((x) => x.id === (r.section === "cost" ? "total_expenses" : r.section === "reach" ? reach : "total_adj")), 0, r);
     }
-    rows = rows.map((r) => (r.id === "total_adj" ? { ...r, formula: `${r.formula} * ${ideaRows.total_adj_factor}` } : r.id === "sads_per_donor_dollar" ? { ...r, formula: "sads_per_dollar * donor_cost_share" } : r));
+    rows = rows.map((r) =>
+      r.id === "total_adj" ? { ...r, formula: `${r.formula} * ${ideaRows.total_adj_factor}` }
+      : r.id === reach ? { ...r, formula: `${r.formula} * ${ideaRows.reach_factor}` }
+      : r.id === "sads_per_donor_dollar" ? { ...r, formula: "sads_per_dollar * donor_cost_share" } : r);
     return { ...raw, estimate_basis: "marginal", theoretical: { reason: "An idea for a new charity that no one runs yet.", url: "https://example.org/idea", checked: "2026-11-28" }, rows };
   };
   const idea = () => asIdea(filled(files["corporate-campaign"]));
@@ -245,9 +249,10 @@ describe("idea models (theoretical, no charity runs them)", () => {
   it("an idea's dollar is a forecast", () => {
     expect(ideaCodes({ ...idea(), estimate_basis: "unit_cost" })).toContain("idea:");
   });
-  it("the new charity's success is the shared chance, drawn as one event", () => {
-    expect(ideaCodes(withRow(idea(), "charity_success", { single_event: undefined }))).toContain("idea:charity_success");
-    expect(ideaCodes(withRow(idea(), "charity_success", { formula: "0.5" }))).toContain("idea:");
+  it("the new charity's success is the one shared chance, its closing drawn as one event, once", () => {
+    expect(ideaCodes(withRow(idea(), "organisation_success", { single_event: undefined }))).toContain("idea:");
+    expect(ideaCodes(withRow(idea(), "scale_share_if_running", { formula: "0.7" }))).toContain("idea:");
+    expect(ideaCodes(withRow(idea(), "scale_share_if_running", { formula: "@meta.success_chance_new_org / @new_charity.survival_chance", single_event: true }))).toContain("idea:");
   });
   it("every branch of an idea is thin", () => {
     expect(ideaCodes(withRow(idea(), "missing_data_adj", { formula: "1", explainer: "Measured, says the builder, with a rationale long enough to pass the check." }))).toContain("idea:missing_data_adj");

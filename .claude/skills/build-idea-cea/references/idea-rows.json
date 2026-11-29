@@ -1,7 +1,9 @@
 {
-  "note": "The rows every idea model adds to its family's skeleton (references/idea-rows.md). Rows with an id the skeleton has replace it; the others go in the section named. Replace every IDEA: explainer and example value. src/engine/lint.test.ts builds an idea from these rows and the corporate-campaign skeleton, so keep them passing.",
+  "note": "The rows every idea model adds to its family's skeleton (references/idea-rows.md). Rows with an id the skeleton has replace it; the others go in the section named: cost rows before total_expenses, reach rows before the family's reach total (reach_factor_into), adjustment rows before total_adj. Replace every IDEA: explainer and example value. A money-moved or careers idea keeps the shared moved-money success step instead of the four success rows and scale_share_if_running (idea-rows.md I4). src/engine/lint.test.ts builds an idea from these rows and the corporate-campaign skeleton, so keep them passing.",
   "total_adj_factor": "success_adj",
-  "remove": ["marginal_vs_past_average"],
+  "remove": [
+    "marginal_vs_past_average"
+  ],
   "rows": [
     {
       "id": "years_counted",
@@ -25,7 +27,7 @@
       "label": "Yearly fixed costs once running (US dollars)",
       "format": "usd",
       "formula": "@new_charity.fixed_costs_at_scale",
-      "explainer": "IDEA: the shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale): the team, office, travel and administration."
+      "explainer": "IDEA: the shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale, from incubated charities' accounts in years 2 to 5): the team, office, travel and administration."
     },
     {
       "id": "variable_costs_later_years",
@@ -33,9 +35,17 @@
       "section": "cost",
       "label": "Yearly programme costs, years 2 to 5 (US dollars)",
       "format": "usd",
-      "value": { "low": 40000, "best": 100000, "high": 250000 },
+      "value": {
+        "low": 40000,
+        "best": 100000,
+        "high": 250000
+      },
       "kind": "judgment",
-      "source": { "title": "IDEA: the cost data the judgment is anchored on (comparable programmes' unit costs, the idea write-up's budget)", "url": "https://example.org/IDEA", "retrieved": "2026-01-01" },
+      "source": {
+        "title": "IDEA: the cost data the judgment is anchored on (comparable programmes' unit costs, the idea write-up's budget)",
+        "url": "https://example.org/IDEA",
+        "retrieved": "2026-01-01"
+      },
       "explainer": "IDEA: the costs that grow with the work (field staff, materials, grants, monitoring) at the reach assumed below, from unit costs of comparable programmes, never another charity's result."
     },
     {
@@ -44,43 +54,93 @@
       "section": "cost",
       "label": "Average size of years 2 to 5 against the full-size budget",
       "format": "percent",
-      "value": { "low": 0.6, "best": 0.8, "high": 1 },
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 1
+      },
       "kind": "judgment",
-      "source": { "title": "Ambitious Impact, CEA template of its 2026 idea reports: fixed costs in the first year against at scale", "url": "https://docs.google.com/spreadsheets/d/1i3RAtRytLMSrSRFB6mHGxRI6B2XDS2Ok1fiKniOszwk/edit", "cell": "Main CEA!B21:B22", "retrieved": "2026-11-28" },
+      "source": {
+        "title": "Ambitious Impact, CEA template of its 2026 idea reports: fixed costs in the first year against at scale",
+        "url": "https://docs.google.com/spreadsheets/d/1i3RAtRytLMSrSRFB6mHGxRI6B2XDS2Ok1fiKniOszwk/edit",
+        "cell": "Main CEA!B21:B22",
+        "retrieved": "2026-11-28"
+      },
       "explainer": "IDEA: how fast the charity grows into its full budget; 80% (60% to 100%) unless the idea's write-up plans otherwise."
+    },
+    {
+      "id": "later_year_budget",
+      "section": "cost",
+      "label": "Budget in each of years 2 to 5 (US dollars)",
+      "format": "usd",
+      "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
+      "explainer": "The full-size budget (the shared fixed costs plus the programme's own costs) times the later years' average size."
     },
     {
       "id": "total_expenses",
       "section": "cost",
       "label": "Total budget over the years counted (US dollars)",
       "format": "usd",
-      "formula": "budget_year_1 + (years_counted - 1) * (fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
-      "explainer": "The first year's budget plus the later years at the full-size budget (fixed and programme costs) times their average size. Costs are not discounted: the dollar is given now and spent over the years counted."
+      "formula": "budget_year_1 + (years_counted - 1) * later_year_budget",
+      "explainer": "The first year's budget plus each later year's. Costs are not discounted: the dollar is given now and spent over the years counted."
     },
     {
-      "id": "charity_success",
+      "id": "scale_share_if_running",
+      "section": "reach",
+      "label": "Share of the hoped-for reach a running new charity gets",
+      "format": "percent",
+      "formula": "@meta.success_chance_new_org / @new_charity.survival_chance",
+      "explainer": "The shared chance of success for a new organisation (facts: meta.success_chance_new_org) over the shared chance it keeps running (new_charity.survival_chance): of the new charities that keep going, some reach the scale hoped for and some stay small (Ambitious Impact counts those a quarter). The closing itself is the success step's single event below, so the expected success is the one shared chance."
+    },
+    {
+      "id": "organisation_success",
       "section": "adjustments",
-      "label": "Chance the new charity succeeds",
+      "label": "Chance the new charity keeps going past its first two years",
       "format": "percent",
       "single_event": true,
-      "formula": "@new_charity.success_chance",
-      "explainer": "The shared chance that a newly founded charity gets going and does the work as modelled (facts: new_charity.success_chance, from Ambitious Impact's record of its incubated charities), drawn as one event: it succeeds or it doesn't."
+      "formula": "@new_charity.survival_chance",
+      "explainer": "The shared chance that a newly founded charity keeps running rather than closing within two years having done little (facts: new_charity.survival_chance), drawn as one event. A running charity's smaller-than-hoped reach is scale_share_if_running."
+    },
+    {
+      "id": "failure_money_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "What a charity that closes still achieves, as a share of success",
+      "format": "percent",
+      "value": 0,
+      "kind": "observed",
+      "source": {
+        "title": "Ambitious Impact's track record of its incubated charities, as used in its Better Futures Guide CEA (2025), 'Probability of Success' tab",
+        "url": "https://docs.google.com/spreadsheets/d/1YGItQcdngy4HXZw-oUjlOWTVgO06UseqXQ9TkO3XSJo/edit",
+        "cell": "Probability of Success!B28",
+        "quote": "About ⅕ shut down in their first 24 months without having a significant impact.",
+        "retrieved": "2026-11-29"
+      },
+      "explainer": "The failure branch of the shared success step. The charities that close do so 'without having a significant impact', so none of the modelled good; the meta models' 20% (facts: meta.failure_money_share) is the good of an organisation that is unsuccessful but runs on, which here is the smaller reach of scale_share_if_running."
     },
     {
       "id": "failure_cost_share",
       "section": "adjustments",
       "label": "Share of the budget a failing charity spends",
       "format": "percent",
-      "formula": "@new_charity.failure_cost_share",
-      "explainer": "The shared share of its first years' budget a new charity spends before closing if it fails (facts: new_charity.failure_cost_share)."
+      "formula": "(budget_year_1 + (@meta.failure_years_run - 1) * later_year_budget) / total_expenses",
+      "explainer": "A failing charity spends its first years' budget before closing: the shared years a failing new organisation runs (facts: meta.failure_years_run) out of the five counted."
     },
     {
       "id": "success_adj",
       "section": "adjustments",
       "label": "Success step",
       "format": "percent",
-      "formula": "charity_success / (charity_success + (1 - charity_success) * failure_cost_share)",
-      "explainer": "The expected good over the expected spending: a failing charity does none of the good modelled but spends part of the budget, so the money buys the chance of success at more than the successful charity's cost."
+      "formula": "(organisation_success + (1 - organisation_success) * failure_money_share) / (organisation_success + (1 - organisation_success) * failure_cost_share)",
+      "explainer": "The site's one success step for a not-yet-proven organisation (src/engine/moved-money.ts), word for word: the expected good over the expected spending, success and failure alike."
     }
-  ]
+  ],
+  "reach_factor": "scale_share_if_running",
+  "reach_factor_into": {
+    "corporate-campaign": "animals_affected_per_year",
+    "diet-change": "meals_replaced_per_year",
+    "direct-health": "people_reached",
+    "cash-income": "households",
+    "wellbeing": "people_reached"
+  }
 }

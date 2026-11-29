@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { assumptionValues, buildLibrary, headline, modelsOf, ranks } from "./model";
+import { assumptionValues, buildLibrary, headline, isIdeaCharity, modelsOf, ranks } from "./model";
 import { THEORETICAL_TEXT } from "./sensitivity";
 import { modelFlags, modelRange } from "./figures";
 
@@ -71,6 +71,9 @@ describe("charityevals' idea models (build-idea-cea)", () => {
     for (const m of ideas) {
       expect(lib.charities.has(m.charity), m.id).toBe(true);
       expect(modelsOf(lib, m.charity).map((x) => x.id), m.id).toEqual([m.id]);
+      expect(isIdeaCharity(lib, m.charity), m.id).toBe(true);
     }
+    // A charity that runs an idea (Ambitious Impact's kept models) is no idea: it stays in the lists.
+    for (const m of aim) expect(isIdeaCharity(lib, m.charity), m.id).toBe(false);
   });
 });

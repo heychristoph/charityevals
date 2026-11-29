@@ -11,15 +11,17 @@ its first years would do, in **years of healthy life per 1,000 dollars donated**
 charity that doesn't exist: the same loop (research, build from a family template, preflight, independent
 audit, fix), the same principles, shared figures, standard steps and Conventions. Read build-cea's
 SKILL.md and [references/templates.md](../build-cea/references/templates.md) first; this file says only
-what ideas change. The idea rows and their Conventions (I1–I9): [references/idea-rows.md](references/idea-rows.md).
+what ideas change. The idea rows and their Conventions (I1–I10): [references/idea-rows.md](references/idea-rows.md).
 
 What is different:
 
 - **`theoretical`** without `runs` (the marker the Ideas page selects on; never ranked, `ranks()` in
   src/engine/model.ts, docs/normalization.md decision 2026-10-31 #1). The lint's `idea` checks enforce the rest.
 - **The dollar** is a dollar of the new charity's budget over its first `@new_charity.years_counted`
-  years (`estimate_basis: "marginal"`), reached by the shared chance the charity succeeds
-  (`@new_charity.success_chance`, a single event) and its failure costs.
+  years (`estimate_basis: "marginal"`), reached by the one shared chance that a new organisation
+  succeeds (`@meta.success_chance_new_org`, the same as meta models'), split so the single event is only
+  the charity closing (`@new_charity.survival_chance`) and the rest a share of its reach, with the shared
+  success step's failure costs.
 - **No charity data**: every branch is thin (`$missing_data_discount`), reach and effect come from the
   intervention's evidence and a reference class of comparable organisations, never another model's result.
 
@@ -29,9 +31,9 @@ What is different:
   optionally an output path, a blind list and a date to use as today.
 - **An idea, not an area.** A cause area or a "frontier problem" with no programme named (a funder's
   priority area; Ambitious Impact's 2027 categories) is filled in as **one** concrete programme: who
-  acts, on whom, where, with what. Take the source's own example where it gives one, else the version the
-  evidence supports best; say in the summary and write-up which version this is and that others would
-  need their own model. An area with no plausible programme yet: record it in the idea list, don't model it.
+  acts, on whom, where, with what: the source's own example, or another version only with the reason in the write-up and the summary naming it as ours (a version the source argues against: never); where the source gives no example, the version the evidence
+  supports best, named as ours. Others would need their own model. An area (a funder's priority area) is
+  first turned into a concrete idea in the idea list's column for it, and modelled only then.
 - **Ids**: `<idea-id>` is the title in kebab case (`juvenile-fish-welfare`); the model is
   `<idea-id>-charityevals` in `models/<cause>/`; the charity record `charities/<idea-id>.json`
   (step 3). Check first that no charity record or model of a charity **running** the idea exists
@@ -72,7 +74,8 @@ recipe in idea-rows.md). Everything in build-cea step 3 applies, except:
   the biggest uncertainty. `source.url` `https://charityevals.org/<idea-id>`.
 - **Charity record** `charities/<idea-id>.json`: `id`, `name` `"<Title> (idea)"`, `cause`, `summary`
   ("An idea for a new charity, not yet founded: …", and who proposes it). No website, donate link,
-  `spending` or `lines`: there are no accounts.
+  `spending` or `lines`: there are no accounts. It has its pages and its row on the Ideas page, but stays
+  out of the lists of charities (`isIdeaCharity`, src/engine/model.ts).
 - `beneficiaries`: OURS in scripts/beneficiary-countries.ts, from the place the programme is set.
 - A new physical change's figure (SADs per animal, an effect per person) goes into facts/ as a ranged
   judgment, like any shared figure (Convention I7).

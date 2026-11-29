@@ -98,14 +98,13 @@ Each item breached is a finding with a concrete fix (the row, the shared figure,
 
 A charityevals model with `theoretical` and no `runs`: an idea no charity runs yet. Everything above
 applies, scope read as "the programme chosen for the idea" (no accounts exist), plus build-idea-cea's
-references/idea-rows.md (Conventions I1–I9) and these checks (the checklist's idea items):
+references/idea-rows.md (Conventions I1–I10) and these checks (the checklist's idea items):
 
-- **The idea**: open the source page; the programme modelled is the one it proposes or, for a problem or
-  area, a plausible version named as such in the summary and write-up (one the source argues against:
-  high). No charity runs it (the source's list of charities founded, a web search): if one does, high
+- **The idea**: open the source page; the programme modelled is the source's own example, or another version only with the reason in the write-up and the summary naming it as ours (a version the source argues against: never); otherwise high. No charity runs it (the source's list of charities founded, a web search): if one does, high
   (build-cea models it).
-- **Success** (I4): one success step reading `@new_charity.success_chance` as a single event; a second
-  "may not get going" cut elsewhere double counts it.
+- **Success** (I4): the one shared chance (`@meta.success_chance_new_org`) through one success step, its
+  single event only the closing (`@new_charity.survival_chance`) for a direct idea; a second "may not get
+  going" or "may stay small" cut elsewhere (reach, `evidence_adj`, `implementation_adj`) double counts it.
 - **Budget** (I2): the reference class checked against two comparable organisations' early accounts;
   variable costs that can't pay for the reach assumed (the staff it needs at local pay) are high.
 - **Reach** (I3): the scale figure verified; a share reached over 3× what comparable organisations
@@ -113,8 +112,12 @@ references/idea-rows.md (Conventions I1–I9) and these checks (the checklist's 
 - **Years and waits** (I1): the whole budget of the years counted against what those years buy, every
   wait from the gift discounted.
 - **Existing charities** (I8): one doing the same work in the same place; the idea claims only what it adds.
-- **Counterfactuals and thin evidence** (I5, I6): founders' or funders' alternatives subtracted anywhere
-  is high; every branch thin; best guesses not shaded down; ranges as wide as the reference class.
+- **Counterfactuals and thin evidence** (I5, I6, I8): founders' or funders' alternatives subtracted
+  anywhere is high; every branch thin; `evidence_adj` 1 unless a named study's validity is in question
+  (2.12), a shared figure not shaded for thinness; `counterfactual_adj` never a trend or later adoption
+  (2.9); ranges as wide as the reference class.
+- **Life stage** (I10): the animals counted at the stage the change touches, the figure pricing that
+  stage, the shared stage weight.
 
 ## 3. Sources: fetch and verify
 

@@ -5,7 +5,7 @@
 // rows sit inside plausible bounds. `npm run check` fails on any high-severity finding.
 import { parse, type Node } from "./expr";
 import { assumptionValues, compute, hasRange, isCharityRef, readsAsDestination, type Library, type ResolvedModel } from "./model";
-import { MOVED_MONEY_SECTION } from "./moved-money";
+import { MOVED_MONEY_SECTION, SUCCESS_FACT } from "./moved-money";
 import { rowsFeeding } from "./sensitivity";
 import { bridgesOf } from "./bridges";
 import { CLIMATE_REQUIRED, MOBILISER_ROW, SAD_FACT_VERSION, TEMPLATES, allowedUnits, perDollarIds, type Family } from "./templates";
@@ -84,23 +84,31 @@ export const CONTEXT_ONLY = /\bcontext\b|\bfor reference\b|\bcross-?check\b|\bno
  * such as a household's size or the hectares protected), so it isn't flagged unused. */
 export type LintOptions = { templateRows?: ReadonlySet<string> };
 
-/** The shared figures every idea model reads (facts/new_charity.json; build-idea-cea). */
-export const IDEA_SUCCESS = "new_charity.success_chance";
+/** The shared figures every idea model reads (facts/new_charity.json, facts/meta.json; build-idea-cea). One
+ * chance of success for every new organisation (SUCCESS_FACT); a direct idea draws only the closing as one
+ * event (IDEA_SURVIVAL) and takes the rest of the chance as a share of its reach. */
+export const IDEA_SURVIVAL = "new_charity.survival_chance";
 export const IDEA_YEARS = "new_charity.years_counted";
 
 type Add = (severity: Severity, code: string, message: string, fix: string, row?: string) => void;
 
 /** An idea no charity runs yet (`theoretical` without `runs`; build-idea-cea): its dollar is a forecast
- * (`marginal`), it reads the shared chance that a new charity succeeds as a single event and the shared
- * years counted, every branch is thin (no charity has data yet), and no running charity's model shares its
- * charity record. */
+ * (`marginal`), it reads the one shared chance that a new organisation succeeds, with one success step drawn
+ * as a single event (the meta step's, or a direct idea's survival), the shared years counted, every branch is
+ * thin (no charity has data yet), and no running charity's model shares its charity record. */
 function lintIdea(lib: Library, m: ResolvedModel, path: Set<string>, add: Add) {
   if (m.estimate_basis && m.estimate_basis !== "marginal")
     add("high", "idea", `an idea model's estimate_basis is ${m.estimate_basis}`, `Set "estimate_basis": "marginal": an idea's dollar is a forecast of the new charity's first years, never a past average or a price already paid.`);
   const onPath = m.rows.filter((r) => path.has(r.id));
-  const success = onPath.find((r) => r.factDeps.includes(IDEA_SUCCESS));
-  if (!success) add("high", "idea", `no row on the result's path reads @${IDEA_SUCCESS}`, `Add charity_success = @${IDEA_SUCCESS} (single_event) and the success step in total_adj (build-idea-cea references/idea-rows.md).`);
-  else if (!success.single_event) add("high", "idea", `${success.id} reads the new charity's chance of success but isn't a single event`, `Mark it "single_event": true: the new charity succeeds or it doesn't (docs/normalization.md 2.18).`, success.id);
+  const reads = (f: string) => onPath.filter((r) => r.factDeps.includes(f));
+  if (!reads(SUCCESS_FACT).length)
+    add("high", "idea", `no row on the result's path reads @${SUCCESS_FACT}`, `Every new organisation takes the one shared chance of success: a direct idea through scale_share_if_running = @${SUCCESS_FACT} / @${IDEA_SURVIVAL} in its reach, a money-moved or careers idea through the shared success step (build-idea-cea references/idea-rows.md).`);
+  const events = [...reads(SUCCESS_FACT), ...reads(IDEA_SURVIVAL)].filter((r) => r.single_event);
+  const direct = reads(IDEA_SURVIVAL);
+  if (!events.length)
+    add("high", "idea", "the new charity's success isn't drawn as one event", `Mark the success step's chance (organisation_success) "single_event": true: the charity keeps going or it doesn't (docs/normalization.md 2.18).`);
+  if (direct.length && reads(SUCCESS_FACT).some((r) => r.single_event))
+    add("high", "idea", "two success steps: the shared success chance drawn as an event and the survival chance", `Keep one: a direct idea draws @${IDEA_SURVIVAL} and takes @${SUCCESS_FACT} only in scale_share_if_running; a meta idea the shared step alone.`);
   if (!onPath.some((r) => r.factDeps.includes(IDEA_YEARS)))
     add("high", "idea", `no row on the result's path reads @${IDEA_YEARS}`, `Count the new charity's budget and reach over years_counted = @${IDEA_YEARS} (build-idea-cea references/idea-rows.md).`);
   for (const mk of m.rows.filter((r) => /(^|_)missing_data_adj$/.test(r.id) && squash(r.formula ?? "") === "1"))

@@ -6,7 +6,7 @@
 //   - where it works: the overlap of its main model's beneficiary countries.
 // Only charities with a page of their own are candidates. The list carries names and links only, no figures:
 // the site never compares charities in its text.
-import type { Library, ResolvedModel } from "../engine/model";
+import { isIdeaCharity, type Library, type ResolvedModel } from "../engine/model";
 
 type Charity = { id: string; name: string; cause: string; area?: string; summary?: string; lines?: { label?: string }[] };
 
@@ -67,6 +67,8 @@ export function similarTo(lib: Library, primaryOf: (lib: Library, id: string) =>
 /** For every charity with a page, the ids of up to `k` similar ones, most similar first. */
 export function similarCharities(lib: Library, primaryOf: (lib: Library, id: string) => ResolvedModel | undefined, k = 4): Map<string, string[]> {
   const charities = ([...lib.charities.values()] as unknown as Charity[]).filter((c) => primaryOf(lib, c.id));
+  // An idea's record (build-idea-cea) gets similar charities on its page but is never offered as one.
+  const idea = new Set(charities.filter((c) => isIdeaCharity(lib, c.id)).map((c) => c.id));
   const primary = new Map(charities.map((c) => [c.id, primaryOf(lib, c.id)]));
   const docs = new Map(charities.map((c) => [c.id, words([c.name, c.summary ?? "", ...(c.lines ?? []).map((l) => l.label ?? "")].join(" "))]));
   const vec = vectors(docs);
@@ -74,7 +76,7 @@ export function similarCharities(lib: Library, primaryOf: (lib: Library, id: str
   const out = new Map<string, string[]>();
   for (const c of charities) {
     const scored = charities
-      .filter((o) => o.id !== c.id)
+      .filter((o) => o.id !== c.id && !idea.has(o.id))
       .map((o) => {
         const text = cosine(vec.get(c.id)!, vec.get(o.id)!);
         const area = c.area && o.area && c.area === o.area ? 1 : 0;

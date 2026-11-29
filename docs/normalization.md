@@ -240,6 +240,12 @@ points for a year = one healthy year, 9.09 days at 0.0011). AIM's co-founder and
 charities) are left out of our view for every AIM model (decision of 2026-10-31, below); AIM's figure stays in the
 evaluator view.
 
+*Young fish (November 2026).* Animals counted at a life stage whose capacity to suffer is in doubt, fish larvae and
+fry in hatcheries and nurseries, carry one shared stage weight, `@sad_factors.young_fish_capacity_vs_adult` (50%,
+15–100%, a judgment anchored on larval zebrafish's responses to noxious stimuli), in their effect rows; the species
+step is unchanged. Animals counted through their whole farmed life (broiler chicks, shrimp from post-larva) take
+their species' weight alone. The weight sits in sad_factors.json because only `ced_*` rows read welfare ranges (INV-3).
+
 ### 2.5 Climate: tonnes of CO₂-equivalent averted (`tco2e`)
 
 Added October 2026 (issue #15); one unit since October 2026. A tonne of greenhouse gas kept out of
@@ -443,6 +449,7 @@ The shared versions every model's view reads (section 1, "One consistent way"):
 | Currencies (pounds, euros, kroner, rupees; naira, Kenyan and Ugandan shillings, Rwandan francs, kwacha, meticais, leones) | `@fx.usd_per_<cur>_<year>` (its reciprocal where a sheet states local currency per dollar) | yearly averages | IRS where it lists the currency (2021–25 live table, 2015–20 archived), else World Bank WDI, official exchange rate (LCU per US$, period average, PA.NUS.FCRF); the year the evaluator's rate is for. A rate for a particular day (a grant date, "Google, 12 July 2024") stays the evaluator's in `published`; our view uses that year's average. `scripts/link-fx.py` |
 | Prices over several years (a past average's yearly spending) | `@cpi.<iso3>_<year>`: amount × `@cpi.<iso3>_<Y>` / `@cpi.<iso3>_<year>`, then year Y's `@fx` | index, 2010 = 100 | World Bank WDI, consumer price index (FP.CPI.TOTL), 2005–2025. `scripts/link-cpi.py` |
 | Time preference | `$discount_rate` | 4% (0–8%) | judgment |
+| A new organisation's chance of success | `@meta.success_chance_new_org` for every not-yet-proven organisation, meta models and idea models (build-idea-cea) alike, through src/engine/moved-money.ts's one success step; an idea's single event is only the closing, `@new_charity.survival_chance`, the rest a share of its reach | 55.7% (50–63.5%); survival 80% (70–90%) | Ambitious Impact (Better Futures Guide CEA, Probability of Success) |
 | Household spillover of psychotherapy | `@wellby_factors.household_spillover_ratio_psychotherapy`, times the household of the place (next row) | 16.24% each | HLI (StrongMinds, Friendship Bench); read by HLI's and SoGive's StrongMinds and HLI's World Spine Care |
 | Household size | `@household_size.<place>`: one fact per place, the latest DHS Program survey (mean usual members per household; rural areas where the sheet counts rural households, a Nigerian state for New Incentives' state models); Botswana from its 2022 census; IRD's Sindh districts GiveWell's own | Uganda 4.7, Zimbabwe 4.1, rural Kenya 4.2, Northwest Nigeria 5.9, India 4.4 … | facts/household_size.json (2026-11-02); every model's household size reads its place's (INV-13 `household-size`), the evaluator's figure in `published`. Measured households of a programme's own participants (Bandhan, Village Enterprise's trial, GiveDirectly's Khongoni and Nampula surveys, PxD's farmers) and single Indian states' figures are other places or populations, waived with that reason |
 | Earnings from learning (low- and middle-income countries) | `@education.earnings_gain_per_sd_adult_skills_lmic` × `@education.test_gain_persistence_to_adulthood` | 20% (10–30%) × 40% (20–70%) | estimate × judgment; every LMIC education branch (rich-country youth programmes read `@youth_programmes.earnings_gain_per_sd_childhood`) |
@@ -1849,8 +1856,9 @@ evaluator view still reproduces every `expected`. Every slider moves every model
    theoretical models gets our own model of its actual work where it has operating data to build one from.
    *Our own idea models* (November 2026, build-idea-cea): an idea no charity runs yet is `theoretical` without
    `runs`, on a charity record of its own (the hypothetical new charity), shown on the Ideas page and never
-   ranked; its dollar is the new charity's first five years' budget, reached by the shared chance that a new
-   charity succeeds (facts/new_charity.json), every branch thin. The lint's `idea` checks enforce it.
+   ranked, its charity record kept out of the lists of charities; its dollar is the new charity's first five years'
+   budget (facts/new_charity.json), reached by the one shared chance that a new organisation succeeds (2.7), every
+   branch thin. The lint's `idea` checks enforce it.
 2. **Several programmes:** a kept model of a charity that runs more than one is weighted by funding share
    (`programs` with `weight_source`).
 3. **AIM's co-founder and funding counterfactuals** are left out of our view (no other evaluator subtracts what
