@@ -898,17 +898,11 @@
     },
     {
       "id": "neu_pain_days_adult_life",
-      "domain": "positive",
       "section": "effect",
       "label": "Neutering: days of disabling pain in the life of an unowned adult",
       "format": "number",
-      "value": {
-        "low": 15,
-        "best": 50,
-        "high": 150
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment for free-roaming adults, with no reference class: injuries, parasites, infections, hunger and cold over a few years.",
+      "formula": "@companion_animals.pain_days_unowned_adult_life",
+      "explainer": "The shared figure (facts/companion_animals.json), one number in every charityevals companion-animal model.",
       "unit": "days"
     },
     {
@@ -2225,38 +2219,19 @@
     },
     {
       "id": "own_burden_gap_sd",
-      "domain": "share",
       "section": "effect",
       "label": "People: owners' wellbeing gap while a pet is sick or at risk, in standard deviations",
       "format": "number",
-      "value": {
-        "low": 0.1,
-        "best": 0.33,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment from a reference class. Spitznagel et al. (Veterinary Record 2017) compared 119 owners of sick animals with 119 owners of healthy ones and found higher caregiver burden, stress and depression and lower quality of life (p<0.001), which at that sample size implies a gap of at least about 0.3 to 0.45 SD; they report scale scores, not effect sizes. A third of an SD, 0.1 (a mild worry) to 0.6.",
-      "source": {
-        "title": "Spitznagel et al. 2017, Caregiver burden in owners of a sick companion animal: a cross-sectional observational study, Veterinary Record 181(12)",
-        "url": "https://doi.org/10.1136/vr.104295",
-        "page": "Title and abstract",
-        "quote": "Caregiver burden in owners of a sick companion animal: a cross-sectional observational study",
-        "retrieved": "2026-11-13"
-      }
+      "formula": "@companion_animals.owner_burden_gap_sd",
+      "explainer": "The shared figure (facts/companion_animals.json), one number in every charityevals companion-animal model."
     },
     {
       "id": "own_years_burdened",
-      "domain": "positive",
       "section": "effect",
       "label": "People: years the burden lasts without the help",
       "format": "number",
-      "value": {
-        "low": 0.03,
-        "best": 0.1,
-        "high": 0.3
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: an untreated illness, a hungry or at-risk pet, or a scare weighs on the owner for weeks to months: a tenth of a year, from 0.03 (about two weeks) to 0.3 (a long illness or a pet kept from surrender).",
+      "formula": "@companion_animals.owner_years_burdened",
+      "explainer": "The shared figure (facts/companion_animals.json), one number in every charityevals companion-animal model.",
       "unit": "years"
     },
     {
@@ -2366,8 +2341,8 @@
       "section": "outcome",
       "label": "WELLBYs for owners whose pets are treated, fed, rescued or kept at home",
       "format": "number",
-      "formula": "own_ls_gain * (own_share_eased * vet_animals_helped * vet_owned_share * vet_counterfactual_adj * vet_attribution_share * vet_implementation_adj + own_share_burdened_need * (food_meals * (1 - food_disaster_share) / food_meals_per_pet_day / food_days_per_household / pets_per_household * dis_counterfactual_adj * dis_attribution_share * dis_implementation_adj + (dis_animals_helped - crl_animals_helped) * dis_owned_share / pets_per_household * dis_counterfactual_adj * dis_attribution_share * dis_implementation_adj + apc_animals_helped * apc_owner_gain_share * apc_counterfactual_adj * apc_attribution_share * apc_implementation_adj + grt_outcomes * grt_kept_share * grt_counterfactual_adj * grt_attribution_share * grt_implementation_adj)) * people_missing_data_adj",
-      "explainer": "Owners the work aims at (the ASPCA's 'keep pets and people together'), so not a side effect: owners of pets treated at the clinics and hospital, households given pet food, families whose pets were rescued or sheltered in disasters, callers to poison control and owners kept with their pets by surrender-prevention grants. Each carries its branch's counterfactual, credit and delivery.",
+      "formula": "(own_burden_gap_sd * @wellby_factors.wellbys_per_sd_year * min(own_years_burdened, food_days_per_household / 365) * own_share_burdened_need * food_meals * (1 - food_disaster_share) / food_meals_per_pet_day / food_days_per_household / pets_per_household * dis_counterfactual_adj * dis_attribution_share * dis_implementation_adj + own_ls_gain * (own_share_eased * vet_animals_helped * vet_owned_share * vet_counterfactual_adj * vet_attribution_share * vet_implementation_adj + own_share_burdened_need * ((dis_animals_helped - crl_animals_helped) * dis_owned_share / pets_per_household * dis_counterfactual_adj * dis_attribution_share * dis_implementation_adj + apc_animals_helped * apc_owner_gain_share * apc_counterfactual_adj * apc_attribution_share * apc_implementation_adj + grt_outcomes * grt_kept_share * grt_counterfactual_adj * grt_attribution_share * grt_implementation_adj))) * people_missing_data_adj",
+      "explainer": "Owners the work aims at (the ASPCA's 'keep pets and people together'), so not a side effect: owners of pets treated at the clinics and hospital, households given pet food, families whose pets were rescued or sheltered in disasters, callers to poison control and owners kept with their pets by surrender-prevention grants. Each carries its branch's counterfactual, credit and delivery. A household given pet food is eased only for the days the food lasts, at most the burden's length.",
       "unit": "WELLBYs"
     },
     {

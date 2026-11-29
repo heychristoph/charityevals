@@ -73,7 +73,7 @@
       "explainer": "charityevals' standard step for every animal model. The shared SAD figures are Ambitious Impact's, which count each species' pain as a share of a person's with its own species weights. Here those weights come out and Rethink Priorities' go in, so every species is counted in days of a chicken's disabling pain. How a chicken compares with a person is the one animal slider."
     }
   ],
-  "story": {"sentence":"$1,000 defends laws that keep hens out of cages and sows out of crates, sparing animals **{1000 * (ced_chicken + ced_pig)} days of suffering**, but making food cost more.","steps":[{"total":"1000|$","text":"given to the ASPCA for farm animal work"},{"op":"× {ced_chicken + ced_pig}","text":"days of animals' suffering spared per dollar, counted in hens' days"},{"total":"1000 * (ced_chicken + ced_pig)","text":"days of suffering spared"},{"op":"− {-1000 * ced_from_uov}","text":"less what paying for the laws costs people, in the same days"},{"total":"1000 * ced_per_donor_dollar","text":"days of suffering spared, net"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"days of a hen's suffering equal a year of healthy life"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {"sentence":"$1,000 defends laws that keep hens out of cages and sows out of crates, sparing animals **{1000 * (ced_chicken + ced_pig)} days of suffering**, but making food cost more.","steps":[{"total":"1000|$","text":"given to the ASPCA for farm animal work"},{"op":"× {ced_chicken + ced_pig}","text":"days of animals' suffering spared per dollar, counted in hens' days"},{"total":"1000 * (ced_chicken + ced_pig)","text":"days of suffering spared"},{"op":"− {-1000 * (ced_from_uov + ced_from_tco2e)}","text":"less what paying for the laws costs people and the cage-free hens' extra emissions, in the same days"},{"total":"1000 * ced_per_donor_dollar","text":"days of suffering spared, net"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"days of a hen's suffering equal a year of healthy life"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
   "rows": [
     {
       "id": "pec_spend",
@@ -485,6 +485,24 @@
       "explainer": "The defended rules' compliance costs (docs/normalization.md 2.21): the regulator's analysis of Proposition 12 (the shared figure, net of retailers' extra margin), its egg part scaled to all seven states' sales laws, in 2024 dollars, valued as money lost by those who bear it (shoppers and owners: the shared payer multiple times US spending per person), on the log scale; kept only where the laws would otherwise revert, over the same chance, years, state fights, counterfactual, credit and missing-data step as the animals' gain, not its evidence adjustment."
     },
     {
+      "id": "cf_hen_years",
+      "section": "outcome",
+      "label": "Credited hen-years out of cages (discounted)",
+      "format": "number",
+      "formula": "def_outcome * def_hens / (def_hens * def_sads_per_hen_year + def_sows * def_sads_per_sow_year) + mkt_outcome / mkt_sads_per_hen_year",
+      "explainer": "Each hen branch's credited SADs over its SADs per hen-year: the hen-years the credit covers, discounted, with every branch's adjustments."
+    },
+    {
+      "id": "tco2e_total",
+      "section": "outcome",
+      "label": "Extra tonnes of CO2e from those hens' eggs (negative)",
+      "format": "number",
+      "unit": "tCO2e",
+      "formula": "-cf_hen_years * @climate.cage_free_extra_tco2e_per_hen_year",
+      "explainer": "A side effect (docs/normalization.md 2.16): cage-free hens eat more feed per egg, so the hens kept or moved out of cages emit more (the shared figure). Counted as a harm.",
+      "side_effect": "added"
+    },
+    {
       "id": "mkt_hen_years",
       "domain": "positive",
       "section": "reach",
@@ -878,6 +896,46 @@
       "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the people's cost reaches healthy years through the shared money conversion, not the animal one."
     },
     {
+      "id": "methane_share",
+      "section": "species",
+      "label": "Share of the extra tonnes that are methane",
+      "format": "percent",
+      "formula": "@climate.egg_supply_chain_methane_share",
+      "explainer": "The shared figure for egg supply chains (facts/climate.json)."
+    },
+    {
+      "id": "air_pollution_weight",
+      "section": "species",
+      "label": "Air pollution these tonnes carry, relative to an average fossil-fuel tonne",
+      "format": "number",
+      "formula": "@climate.us_animal_farming_air_pollution_weight",
+      "explainer": "The shared figure for US animal farming's ammonia and fine particles."
+    },
+    {
+      "id": "extra_deaths_per_tco2e",
+      "section": "species",
+      "label": "Air-pollution deaths per tonne, counted directly (none here)",
+      "format": "small",
+      "formula": "0",
+      "explainer": "0: the air pollution is in air_pollution_weight, so nothing is counted twice."
+    },
+    {
+      "id": "tco2e_bridged",
+      "section": "species",
+      "label": "Extra tonnes of CO2e per dollar you give (negative)",
+      "format": "small",
+      "unit": "tCO2e / $",
+      "formula": "tco2e_total / cost_total * donor_cost_share * marginal_vs_past_average"
+    },
+    {
+      "id": "ced_from_tco2e",
+      "section": "species",
+      "label": "Extra tonnes, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "small",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the tonnes reach healthy years through the climate unit's own conversion."
+    },
+    {
       "id": "ced_chicken",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give: hens",
@@ -898,7 +956,7 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_chicken + ced_pig + ced_from_uov",
+      "formula": "ced_chicken + ced_pig + ced_from_uov + ced_from_tco2e",
       "unit": "chicken pain days / $"
     }
   ],

@@ -14,7 +14,7 @@ Checked:
 | 1 | low | source | pol_attribution_share_shared | "About four groups in New York" understates the public sponsor list (six or more); the California sponsors are not named. | Governor's/ALDF/CAPS pages for S1130/A4283. | Say "one lead of six or more groups in New York" or name them in a `source`; the value stands. | none |
 
 Verdict: pass (0 high, 0 medium, 1 low)
-Model-sha: 0274f33c89b5eea600f23dcb5729082119fea0151bf2b43ea42640c041c8bdcb
+Model-sha: 489a161e012ea5ee5dfccbd6d13cdbe72e6650913a2ee8c242ee9c13ecfdebcd
 Rules: 0.3.13
 
 Re-stamped (17 Nov 2026): the round's low findings fixed in wording (and, for the rainforest model, rows no longer read removed and the branch weights kept free of the mobiliser's share); no value changed at a 100% mobiliser share.
@@ -24,3 +24,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (28 Nov 2026): Three of its judgments (unowned adult's pain days, owners' wellbeing gap and years burdened) moved unchanged into facts/companion_animals.json, shared with the Humane World for Animals model. Mechanical: headline unchanged, against 1be90087.
