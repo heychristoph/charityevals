@@ -1,6 +1,6 @@
 # Audit: march-of-dimes-charityevals-research, round 3
 Result: 7.741e-6 daly/$ = 0.007741 years of healthy life per 1,000 dollars (range 0.002265–0.02665, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.9356 (×0.00827). Verdict: pass (no open high or medium).
-Model-sha: 34e9427ff464c070918011bfe05db49bef0868e76d2721aa2a3330eae2a42f6b
+Model-sha: eb629328407ae3042b85c2c62b562d6ed432febc2055647556c0c4aa90ffca51
 Rules: 0.5.1
 Scope: unchanged from rounds 1 and 2: the research share of research and medical support plus public and professional education, 2025, overhead 1.33.
 Preflight: pass (preflight-research-r3.txt: two lows, generated/ out of date; run `npx tsx scripts/summaries.ts`). audit-model: one medium lint, far-below (×0.00827), traced in round 1 and unchanged in cause; the round 2 spread lint is gone (own ranges 0.000163–0.155, 953×). `scripts/story.ts march-of-dimes-charityevals-research --check`: the story holds. The write-up is live (`{{result}}`, row placeholders) and makes no comparison with peers.
@@ -39,3 +39,5 @@ New issues from the changes: none high or medium.
 What would most improve the model:
 - a 2025 field total from NIH RCDC ("Preterm, Low Birth Weight and Health of the Newborn", "Maternal Health"), so the CPI scaling is no longer needed;
 - a measured national trend in low-dose aspirin use among at-risk pregnancies.
+
+Re-stamped (29 Nov 2026): years brought forward reads the shared @medical_research.years_brought_forward (same 2/5/15 judgment); no value changed. Mechanical: headline unchanged, against 2ea5b831.

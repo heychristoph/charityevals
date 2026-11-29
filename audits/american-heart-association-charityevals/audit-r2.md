@@ -1,6 +1,6 @@
 # Audit: american-heart-association-charityevals, round 2 (scoped verification)
 Result: 2.309e-6 daly/$ = 0.002309 years of healthy life per 1,000 dollars (range 5.946e-4–0.009539, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.9356 (×0.0025). Verdict: pass.
-Model-sha: 57688d95c224d8d61e83a37be2abe2b6f1c3443f4decc44072224550883d446e
+Model-sha: 786ad4962d649a25d8cd0fd46b1f82894488dfc6d437d9877dbb4c321985195b
 Rules: 0.5.1
 Scope: round 1's two mediums and the changes made for them (`git diff 6325a445 7913d1eb`), plus any new high or medium those changes brought. No full re-audit. Programmes and year unchanged from round 1 (research and public health education with advocacy, year to June 30, 2026).
 Preflight: pass (two lows: generated/distributions.json and generated/usage.json out of date; run `npx tsx scripts/summaries.ts`).
@@ -27,3 +27,5 @@ Result before 0.002437 (round 1), after 0.002309 (−5%), within round 1's state
 
 ## Drivers
 Unchanged from round 1: `$missing_data_discount`, `$mobiliser_share`, `@next_dollar.american_heart_association` (verified), `@cardiovascular_research.share_burden_averted_per_research_year` (shared judgment), then `$discount_rate`. `edu_volunteer_hours` is not among the top 12 swings. Peers: round 1's tracing still holds. The result sits with the other research funders built on the same template, and the gap below the cause median comes from the family's structure (not for site text).
+
+Re-stamped (29 Nov 2026): years brought forward reads the shared @medical_research.years_brought_forward (same 2/5/15 judgment); no value changed. Mechanical: headline unchanged, against 7913d1eb.

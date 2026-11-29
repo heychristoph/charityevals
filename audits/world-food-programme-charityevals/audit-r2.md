@@ -1,6 +1,6 @@
 # Audit: world-food-programme-charityevals, round 2
 Result: 6.827e-4 daly/$ = 0.683 years of healthy life per 1,000 dollars (range 0.398–1.28, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.936 (×0.73). Verdict: pass.
-Model-sha: df1181bb0c224d9803a330be8d97632eee01cc9fc8fca19ca6bbcdba74b6cb42
+Model-sha: 4168e6b5e26f2ac0a80b23f885fa51c623c7bcc920de2760714c0022d0f288a7
 Rules: 0.5.1
 Scope: unchanged from round 1 (WFP 2025: unconditional resource transfers USD 4,963m plus service delivery 763m of programme expenses 8,126.1m; the cost rows are untouched by `git diff abb93f70 b83f3013`).
 Preflight: pass (no blocking line). One low: generated/distributions.json out of date (run `npx tsx scripts/summaries.ts`). audit-model: 0 findings, invariants clean.
@@ -31,3 +31,5 @@ Scoped verification (round 2: round 1's high and medium, and the changes made fo
 5. `implementation_adj` and `food_local_price_ratio` (judgments with named anchors).
 
 The result sits at 0.73× the cause's median; the rise comes from the transfers being counted as measured, which the evidence supports. What would most improve the model: a WFP-specific estimate of the affected households' consumption (WFP's own food-security outcome surveys report consumption scores and expenditure shares by country), which would replace the shared share for this model.
+
+Re-stamped (29 Nov 2026): source URL is the model's own page (/world-food-programme/world-food-programme-charityevals: the charity's main page shows another model); no value changed. Mechanical: headline unchanged, against b83f3013.

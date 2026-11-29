@@ -1,6 +1,6 @@
 # Audit: british-heart-foundation-charityevals, round 4 (scoped verification of the shared field-funding and world-burden figures)
 Result: 2.924e-6 daly/$ = 0.002924 years of healthy life per 1,000 dollars (range 5.784e-4–0.01356, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.9356 (×0.0031). Verdict: pass.
-Model-sha: 6b4affd4f1ee1c27ffab71b515bef53b2bfa90006a0be5ce80b8584321ce9391
+Model-sha: 68f99672d59844a8675703dd3b74b312f4a93a135633b973f4ade9541135e89c
 Rules: 0.5.1
 Scope: only the rows changed in `git diff 6325a445 7913d1eb` (`research_attribution_share_shared`, `disease_dalys_per_year`, the write-up's research bullets), which follow finding 2 of american-heart-association-charityevals round 1. Not a re-audit.
 Preflight: pass (lows: generated/distributions.json and usage.json out of date; prose low on a typed "0.3%" in the write-up's history).
@@ -30,3 +30,5 @@ Result before 0.002983 (6325a445, re-run on a scratch copy), after 0.002924 (−
 Unchanged: `$mobiliser_share`, `$missing_data_discount`, `@cardiovascular_research.share_burden_averted_per_research_year`, `$discount_rate`, `years_brought_forward`. The field's funding is now a shared judgment, 9th.
 
 Re-stamped (28 Nov 2026): Value-preserving lows of the passing round fixed: model figures in the summary and write-up rendered as placeholders, and the audit history brought up to date. Mechanical: headline unchanged, against 7913d1eb.
+
+Re-stamped (29 Nov 2026): years brought forward reads the shared @medical_research.years_brought_forward (same 2/5/15 judgment); no value changed. Mechanical: headline unchanged, against 1eb0f4ce.

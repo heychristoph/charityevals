@@ -18,7 +18,7 @@ Mechanical: scripts/check.ts valid (warnings on range and judgment share only, a
 | 2 | low | adv_share_of_campaigners | A pure judgment with no data anchor; the explainer says what it rests on, which is enough. The 15% to 40% range is wide enough for ASH and the colleges. | None. |
 
 Verdict: pass
-Model-sha: eb7f6339f0b1cbd8f32614d0b3b1387addae750f4d597b6d98cfdf2e7e5f1f18
+Model-sha: 5fb070349bcd23b63c0d4f46f97f1130eeb4cfe95ef9c32a8b5fa5b0294c8654
 Rules: 0.3.13
 
 Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of number (domain); the simulation draws each by its kind, so no draw is a number it can't be (normalization 2.18, INV-27). Mechanical: headline unchanged, against the tree before the rule.
@@ -26,3 +26,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (29 Nov 2026): years brought forward reads the shared @medical_research.years_brought_forward (same 2/5/15 judgment); no value changed. Mechanical: headline unchanged, against 1be90087.
