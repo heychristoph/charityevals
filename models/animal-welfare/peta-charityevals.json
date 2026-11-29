@@ -586,18 +586,46 @@
       }
     },
     {
-      "id": "lab_frogs_spared_per_model_year",
+      "id": "lab_frogs_used_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Classroom dissection: share of the silicone frogs given that are used in class in place of a dissection",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment from PETA's own release: the 7,000-plus frogs by March 2025 were given away at science-teacher conferences and to teachers signing up for the pilot, and only hundreds were ordered for classes; conference samples are often not used as class sets. Half, from 20% to 80%.",
+      "source": {
+        "title": "PETA, Educators and Students Hail New Dissectible ‘Kind Frog’ From TeachKind Science (17 March 2025)",
+        "url": "https://www.peta.org/media/news-releases/video-photos-educators-and-students-hail-new-dissectible-kind-frog-from-teachkind-science/",
+        "page": "release",
+        "quote": "given away more than seven thousand Kind Frogs to educators at science teacher conferences and when they sign up for the pilot program",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "lab_frogs_replaced_per_model",
       "domain": "positive",
       "section": "effect",
-      "label": "Classroom dissection: real frogs not dissected a year per silicone frog",
+      "label": "Classroom dissection: real frogs replaced over a silicone frog's life",
       "format": "number",
       "value": {
-        "low": 0.5,
+        "low": 1,
         "best": 2,
         "high": 5
       },
       "kind": "judgment",
-      "explainer": "Our judgment: each model replaces a frog for each class or pair of students that uses it, two or three uses a year, less where it replaces a video or no dissection. 2, from 0.5 to 5."
+      "explainer": "Our judgment from the teacher's guide: students cut each model open with a scalpel and the guide plans for models that won't be reused, so each replaces about one frog per pair of students and dissection, reused one to three times where teachers allow. 2, from 1 to 5, counted once in the year.",
+      "source": {
+        "title": "PETA TeachKind, Kind Frog dissection teacher's guide",
+        "url": "https://www.peta.org/wp-content/uploads/2024/09/kind-frog-dissection-teacher-guide.pdf",
+        "page": "pp. 6-7",
+        "quote": "won’t be reused",
+        "retrieved": "2026-11-28"
+      }
     },
     {
       "id": "lab_frogs_counterfactual",
@@ -611,15 +639,15 @@
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Our judgment: some teachers would have used other alternatives (virtual dissection, other models) anyway. 60%, from 30% to 90%."
+      "explainer": "Our judgment: some teachers using the model would otherwise have used another alternative (virtual dissection, other models, a video) or no dissection. 60%, from 30% to 90%."
     },
     {
       "id": "lab_frogs_net",
       "section": "reach",
-      "label": "Classroom dissection: frogs a year spared",
+      "label": "Classroom dissection: frogs spared over the silicone frogs' life, counted once",
       "format": "number",
-      "formula": "lab_frogs_given * lab_frogs_spared_per_model_year * lab_frogs_counterfactual",
-      "unit": "animals / year"
+      "formula": "lab_frogs_given * lab_frogs_used_share * lab_frogs_replaced_per_model * lab_frogs_counterfactual",
+      "unit": "animals"
     },
     {
       "id": "lab_others_counterfactual",
@@ -655,11 +683,11 @@
     {
       "id": "lab_sads_per_other",
       "section": "effect",
-      "label": "Labs and companies: SADs averted per rodent, frog or other animal not used",
+      "label": "Labs and companies: SADs averted per rodent or other animal not used",
       "format": "number",
       "formula": "@sad_factors.sads_per_lab_rodent_2026",
       "unit": "SADs / animal",
-      "explainer": "The shared laboratory-rodent figure (facts/sad_factors.json, 2026 SADs); frogs for dissection count only their capture, holding and killing, within its range."
+      "explainer": "The shared laboratory-rodent figure (facts/sad_factors.json, 2026 SADs)."
     },
     {
       "id": "lab_implementation_adj",
@@ -793,27 +821,21 @@
       "explainer": "No compliance cost counted: a lab closure or a dropped test frees the money for other research."
     },
     {
-      "id": "frog_raw",
+      "id": "frog_sads_per_frog",
       "section": "effect",
-      "label": "Classroom dissection: SADs averted over the frogs' years of use, before adjustments",
+      "label": "Classroom dissection: SADs averted per frog not dissected",
       "format": "number",
-      "formula": "lab_frogs_net * lab_sads_per_other * pv_annuity_due(1, $discount_rate, lab_frogs_model_years)",
-      "unit": "SADs"
+      "formula": "@sad_factors.sads_per_dissection_frog_2026",
+      "unit": "SADs / animal",
+      "explainer": "The shared figure (facts/sad_factors.json, 2026 SADs): capture, shipping, holding and killing."
     },
     {
-      "id": "lab_frogs_model_years",
-      "domain": "positive",
+      "id": "frog_raw",
       "section": "effect",
-      "label": "Classroom dissection: years a silicone frog stays in use",
+      "label": "Classroom dissection: SADs averted, before adjustments",
       "format": "number",
-      "value": {
-        "low": 2,
-        "best": 4,
-        "high": 8
-      },
-      "kind": "judgment",
-      "unit": "years",
-      "explainer": "Our judgment: silicone models last years with care. 4 years, from 2 to 8; PETA's own goods, so counted over their life, not the years a win counts."
+      "formula": "lab_frogs_net * frog_sads_per_frog",
+      "unit": "SADs"
     },
     {
       "id": "frog_attribution_share_shared",
@@ -863,7 +885,7 @@
       "explainer": "Our judgment from the US fur market: the 2017 Economic Census put US retail sales of fur garments at about $574 million (narrowly defined; the Fur Information Council of America gave $1.5 billion for 2014), and sales have fallen since (US mink pelt production fell to 771,200 in 2024, USDA). At about $100 of retail value per animal (a mink coat of 40 to 60 pelts at a few thousand dollars, trims of part of a fox or raccoon dog), $300 to 500 million is about 4 million animals, from 2 to 6 million.",
       "source": {
         "title": "USDA NASS, Mink (July 2025)",
-        "url": "https://www.nass.usda.gov/Publications/Todays_Reports/reports/mink0725.pdf",
+        "url": "https://esmis.nal.usda.gov/sites/default/release-files/2227mp65f/5x21wc32d/2n49w1142/mink0725.txt",
         "page": "summary",
         "quote": "771,200",
         "retrieved": "2026-11-28"
@@ -1130,7 +1152,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Our judgment on the validity of the reported wins only; that the animals behind them aren't counted is the missing-data step, and their suffering per animal is the shared figures' range. Some wins are weaker than they read: UMass said the lab's closure coincided with the scheduled end of its grant (UMass Gazette, August 2025), Fairmont's ban followed another group's (Direct Action Everywhere) campaign, Bainbridge is stalled in court (its chance row). 0.85, from 0.7 to 1, the family's anchor for documented corporate wins."
+      "explainer": "Our judgment on the validity of the reported wins only; that the animals behind them aren't counted is the missing-data step, and their suffering per animal is the shared figure's range. Some wins are weaker than they read: Fairmont's ban followed another group's (Direct Action Everywhere) campaign, and Max Mara had already stopped selling fur (its chance row). 0.85, from 0.7 to 1, the family's anchor for documented corporate wins."
     },
     {
       "id": "fur_counterfactual_adj",
@@ -1354,7 +1376,7 @@
       "section": "effect",
       "label": "SADs averted per animal (outcome-weighted average of the branches' shared figures, for reading only)",
       "format": "number",
-      "formula": "(lab_primates_net * @sad_factors.sads_per_lab_primate_year_2026 + (lab_others_net + lab_frogs_net) * @sad_factors.sads_per_lab_rodent_2026 + fur_animals_per_year * fur_not_bought_elsewhere * @sad_factors.sads_per_fur_animal_not_farmed_2026 + (fib_goats + fib_others) * fur_not_bought_elsewhere * @sad_factors.sads_per_fibre_skin_animal_2026) / animals_per_year",
+      "formula": "(lab_primates_net * @sad_factors.sads_per_lab_primate_year_2026 + lab_others_net * @sad_factors.sads_per_lab_rodent_2026 + lab_frogs_net * @sad_factors.sads_per_dissection_frog_2026 + fur_animals_per_year * fur_not_bought_elsewhere * @sad_factors.sads_per_fur_animal_not_farmed_2026 + (fib_goats + fib_others) * fur_not_bought_elsewhere * @sad_factors.sads_per_fibre_skin_animal_2026) / animals_per_year",
       "unit": "SADs / animal",
       "explainer": "Each branch reads its own shared figure (facts/sad_factors.json, 2026 SADs); this is their average, for reading only."
     },

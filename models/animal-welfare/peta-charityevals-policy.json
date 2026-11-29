@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "peta",
   "owner": "charityevals",
-  "summary": "PETA (People for the Ethical Treatment of Animals, Inc., Norfolk, Virginia) campaigns against the use of animals in experiments, clothing and entertainment; this model covers its work on government policy in the year to 31 July 2025: its share of the push behind NIH's and FDA's moves away from animal tests, and the complaints and litigation that freed 310 animals from an Oregon roadside zoo and a chimpanzee from solitary confinement. At the site's defaults it comes to about {{result}} years of healthy life per $1,000, a net harm: the animals spared count little, and the people's-health side effect, though uncertain in sign, leans negative for NIH's research (it overrides methods peer review had chosen) and outweighs them. The biggest uncertainty is that effect, whose range runs from a larger harm to a gain, then how much animal use the changes end; every branch is our judgment, discounted for missing outcome data. Its company campaigns, vegan outreach and companion-animal services have their own models",
+  "summary": "PETA (People for the Ethical Treatment of Animals, Inc., Norfolk, Virginia) campaigns against the use of animals in experiments, clothing and entertainment; this model covers its work on government policy in the year to 31 July 2025: its share of the push behind NIH's and FDA's moves away from animal tests, and the complaints and litigation that freed 310 animals from an Oregon roadside zoo and a chimpanzee from solitary confinement. At the site's defaults it comes to about {{result}} years of healthy life per $1,000, almost all of it a side effect on people's health, not the animals: FDA's change frees costly drug-safety testing (about $50,000 a monkey) for methods that may predict better, while NIH's refusal of animal-only proposals may cost research a little. That side effect's sign is uncertain, and most simulation draws fall below zero although the best guess is a gain, so the result is mostly uncertainty; every branch is our judgment, discounted for missing outcome data. Its company campaigns, vegan outreach and companion-animal services have their own models.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: PETA campaigns for government policy on animal testing and captive wild animals (year to 31 July 2025)",
@@ -827,29 +827,154 @@
         "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "Our judgment around the NIH staff estimate, widely cited, that about 47% of NIH-funded research involves animals. 47%, from 30% to 60%."
+      "explainer": "Our judgment around an NIH staff estimate that about 47% of NIH-funded research involves animals, widely repeated; we found no primary NIH publication of it, so the range is wide. 47%, from 30% to 60%."
+    },
+    {
+      "id": "gov_fda_dollars_per_use",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Health, side effect: developers' testing money behind each animal use FDA's changes bear on",
+      "format": "usd",
+      "value": {
+        "low": 2000,
+        "best": 10000,
+        "high": 50000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "FDA, FDA releases draft guidance on reducing testing on non-human primates for monoclonal antibodies (2 December 2025)",
+        "url": "https://www.fda.gov/news-events/press-announcements/fda-releases-draft-guidance-reducing-testing-non-human-primates-monoclonal-antibodies",
+        "page": "press release",
+        "quote": "A typical nonclinical program with a monoclonal antibody product could include more than 100 non-human primates",
+        "note": "The release puts the cost at approximately $50,000 per animal.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Primates in antibody safety programmes cost about $50,000 each (FDA); the uses FDA's changes bear on also include dogs and rodents in toxicology, which cost far less. About $10,000 a use, from $2,000 to $50,000."
     },
     {
       "id": "gov_research_dollars_per_use",
       "section": "effect",
-      "label": "Health, side effect: research money behind each animal use the changes bear on",
+      "label": "Health, side effect: NIH research money behind each animal use the changes bear on",
       "format": "usd",
       "formula": "gov_nih_budget * gov_nih_animal_share / (gov_rodents_us * gov_funded_share + gov_covered_all_us)",
       "explainer": "NIH's animal-research money over the uses it bears on: about $400 a use."
     },
     {
-      "id": "gov_dollars_per_daly_research",
+      "id": "herg_research_gbp",
       "domain": "positive",
       "section": "effect",
-      "label": "Health, side effect: research money per healthy year it eventually buys",
-      "format": "usd",
+      "label": "Health, side effect: UK public and charitable cardiovascular research spending, 1975-1992 (2005 £)",
+      "format": "number",
+      "value": 2000000000,
+      "kind": "observed",
+      "source": {
+        "title": "HERG, OHE and RAND Europe 2008, Medical Research: What's it worth? Estimating the economic benefits from medical research in the UK",
+        "url": "https://wellcomecollection.org/works/b20647207",
+        "page": "executive summary, pp. 6-7",
+        "quote": "a total expenditure over the period of £2 billion",
+        "retrieved": "2026-11-28"
+      },
+      "unit": "£ (2005)",
+      "explainer": "The research HERG's cardiovascular case credits with the later health gains."
+    },
+    {
+      "id": "herg_qaly_value_gbp",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Health, side effect: value of the UK's cardiovascular health gains, 1985-2005 (2005 £)",
+      "format": "number",
+      "value": 69000000000,
+      "kind": "observed",
+      "source": {
+        "title": "HERG, OHE and RAND Europe 2008, Medical Research: What's it worth? Estimating the economic benefits from medical research in the UK",
+        "url": "https://wellcomecollection.org/works/b20647207",
+        "page": "executive summary, pp. 6-7",
+        "quote": "£69bn",
+        "retrieved": "2026-11-28"
+      },
+      "unit": "£ (2005)",
+      "explainer": "The quality-adjusted years gained, valued at £25,000 each."
+    },
+    {
+      "id": "herg_care_costs_gbp",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Health, side effect: health-care costs of delivering those gains (2005 £)",
+      "format": "number",
+      "value": 16000000000,
+      "kind": "observed",
+      "source": {
+        "title": "HERG, OHE and RAND Europe 2008, Medical Research: What's it worth? Estimating the economic benefits from medical research in the UK",
+        "url": "https://wellcomecollection.org/works/b20647207",
+        "page": "executive summary, pp. 6-7",
+        "quote": "£16bn",
+        "retrieved": "2026-11-28"
+      },
+      "unit": "£ (2005)"
+    },
+    {
+      "id": "herg_uk_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Health, side effect: share of the gains attributable to UK research",
+      "format": "percent",
+      "value": 0.17,
+      "kind": "observed",
+      "source": {
+        "title": "HERG, OHE and RAND Europe 2008, Medical Research: What's it worth? Estimating the economic benefits from medical research in the UK",
+        "url": "https://wellcomecollection.org/works/b20647207",
+        "page": "executive summary, pp. 6-7",
+        "quote": "central estimate of 17%",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "herg_gbp_per_qaly",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Health, side effect: the £ value HERG puts on a quality-adjusted year",
+      "format": "number",
+      "value": 25000,
+      "kind": "observed",
+      "source": {
+        "title": "HERG, OHE and RAND Europe 2008, Medical Research: What's it worth? Estimating the economic benefits from medical research in the UK",
+        "url": "https://wellcomecollection.org/works/b20647207",
+        "page": "executive summary, pp. 6-7",
+        "quote": "£25,000",
+        "retrieved": "2026-11-28"
+      },
+      "unit": "£ (2005)"
+    },
+    {
+      "id": "herg_research_per_qaly_gbp",
+      "section": "effect",
+      "label": "Health, side effect: research money per net healthy year in HERG's cardiovascular case (2005 £)",
+      "format": "number",
+      "formula": "herg_research_gbp / ((herg_qaly_value_gbp - herg_care_costs_gbp) * herg_uk_share / herg_gbp_per_qaly)",
+      "unit": "£ / healthy year",
+      "explainer": "£2bn ÷ ((£69bn − £16bn) × 17% ÷ £25,000): about £5,500 of research per net healthy year, undiscounted (the lag is discounted in its own row)."
+    },
+    {
+      "id": "gov_research_return_factor",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Health, side effect: research money per healthy year for the research the changes touch, relative to HERG's cardiovascular case",
+      "format": "multiple",
       "value": {
-        "low": 75000,
-        "best": 150000,
-        "high": 400000
+        "low": 0.4,
+        "best": 1,
+        "high": 4
       },
       "kind": "judgment",
-      "explainer": "Reference class: studies of medical research's returns (HERG, OHE and RAND 2008; Glover and colleagues 2014) find a health return of about 9-10% a year on UK cancer and cardiovascular research at about £25,000 a quality-adjusted year, after a lag of 15-17 years: about $150,000 of research a healthy year, from $75,000 to $400,000."
+      "explainer": "Our judgment: HERG counts only UK gains up to 2005, so later and foreign gains would lower the cost per healthy year (the low end); a marginal NIH dollar on animal-based research may return less than cardiovascular research's best era (mental health's return was 7% against cardiovascular's 9% in the same report; Glover and colleagues 2014 found about 10% for UK cancer research over 15 years). 1, from 0.4 to 4."
+    },
+    {
+      "id": "gov_dollars_per_daly_research",
+      "section": "effect",
+      "label": "Health, side effect: research money per healthy year it eventually buys (2025 $)",
+      "format": "usd",
+      "formula": "herg_research_per_qaly_gbp * @cpi.gbr_2025 / @cpi.gbr_2005 * @fx.usd_per_gbp_2025 * gov_research_return_factor",
+      "explainer": "HERG's figure in 2025 prices and dollars (Convention 8: UK prices, then the 2025 rate), times the factor above: about $15,000."
     },
     {
       "id": "gov_research_lag_years",
@@ -899,7 +1024,7 @@
         "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "Our judgment, centred a little above 0: FDA's roadmap relaxes a requirement, so developers switch only where alternatives are cheaper or faster, and the money saved goes to other work; animal tests also fail to predict many human toxicities. +10%, from −30% to +50%. A side effect, weighed by the shared slider.",
+      "explainer": "Our judgment, centred a little above 0. FDA's roadmap relaxes a requirement, so developers switch only where alternatives are cheaper or faster (FDA says the monoclonal-antibody change cuts time and cost), and the money saved goes to other work; and human-based tests can predict better: a human liver-chip caught 87% of hepatotoxic drugs that had passed animal tests (Ewart and colleagues 2022, Communications Medicine). Against that, the alternatives are new and some toxicities will be missed. +10%, from −30% to +50%. A side effect, weighed by the shared slider.",
       "side_effect": "added"
     },
     {
@@ -914,7 +1039,7 @@
         "high": 0.4
       },
       "kind": "judgment",
-      "explainer": "Our judgment, centred a little below 0 by revealed preference: NIH's refusal of animal-only proposals overrides method choices that peer review had funded, and researchers already chose non-animal methods where they worked (about 8% of NIH research used them in 2021, per NIH's 2023 advisory-committee report); and of therapies that reach human trials, animal and human results agree in most (Ineichen and colleagues 2024, PLoS Biology: 86%), so animal studies carry information. Against that, about 5% of therapies tested in animals reach approval (the same study) and a third of highly cited animal studies replicate in people (Hackam and Redelmeier 2006, JAMA). −5%, from −50% to +40%. A side effect, weighed by the shared slider.",
+      "explainer": "Our judgment, centred a little below 0 on a reference class: refusing animal-only proposals replaces work peer review chose with the next-best proposals, and among funded NIH grants a one-standard-deviation worse percentile score predicts about 15% fewer citations and 7% fewer publications (Li and Agha 2015, Science), while scores barely predict output within the top fifth (Fang, Bowen and Casadevall 2016, eLife): a gap of roughly −2% to −10%, −5% at the centre. The range reaches well above 0 because human-based methods may serve medicine better (about 5% of therapies tested in animals reach approval, Ineichen and colleagues 2024, PLoS Biology), and below for the opposite. −5%, from −50% to +40%. A side effect, weighed by the shared slider.",
       "side_effect": "added"
     },
     {
@@ -922,9 +1047,9 @@
       "section": "effect",
       "label": "Health: people's healthy years gained (+) or lost (−) per animal use the changes end",
       "format": "number",
-      "formula": "gov_research_dollars_per_use / gov_dollars_per_daly_research * (gov_fda_share_of_uses * gov_gap_fda + (1 - gov_fda_share_of_uses) * gov_gap_nih) * gov_health_lag_discount",
+      "formula": "(gov_fda_share_of_uses * gov_gap_fda * gov_fda_dollars_per_use + (1 - gov_fda_share_of_uses) * gov_gap_nih * gov_research_dollars_per_use) / gov_dollars_per_daly_research * gov_health_lag_discount",
       "unit": "DALYs / animal",
-      "explainer": "The research money behind a use, over what research pays per healthy year, times how much better or worse the replacing methods do, after the research lag."
+      "explainer": "For each arm, the money behind a use times how much better or worse the replacing methods do, over what research pays per healthy year, after the research lag."
     },
     {
       "id": "gov_human_dalys",
