@@ -12,11 +12,11 @@
  "charity": "insect-farming-lmics",
  "owner": "charityevals",
  "theoretical": {
-  "reason": "An idea for a new charity that no one runs yet: Ambitious Impact lists slowing down insect farming in lower- and middle-income countries among its preliminary ideas for its 2027 animal welfare incubation round.",
+  "reason": "An idea for a new charity that no one runs yet: on Ambitious Impact's preliminary list for its 2027 animal welfare round (titles only; the linked post announces the round, not this idea).",
   "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
   "checked": "2026-11-29"
  },
- "summary": "An idea, not a charity: among Ambitious Impact's preliminary ideas for its 2027 animal welfare round is a new advocacy group in a country that farms over a billion insects a year, to slow insect farming's growth; this model fills it in as a group in Kenya, which farms tens of billions of black soldier fly larvae a year for animal feed, working to keep public subsidies, donor programmes and easier permits from speeding that growth. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are how far an insect can suffer and how much its farmed life holds, and how much a won ask slows the sector; with no charity's data yet, the result carries the site's missing-data discount, and it is mostly uncertainty: its range runs from nothing (the charity closes or wins nothing) to many times the best guess.",
+ "summary": "An idea, not a charity: on Ambitious Impact's preliminary list for its 2027 animal welfare round is a new advocacy group in a country that farms over a billion insects a year, to slow insect farming's growth; this model fills it in as a group in Kenya, which farms tens of billions of black soldier fly larvae a year for animal feed, asking the government, counties and donors not to subsidise, fund or ease licences for insect farms. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, a mixed result: at the default weight of an animal against a person, the effect on people decides its sign, Kenyan farmers' lost earnings from larvae never produced against the public money a subsidy not introduced saves, and the larvae's suffering spared is the smaller part. The biggest uncertainties are those two money effects, how far an insect can suffer, and how much a won ask slows the sector; with no charity's data yet, the result carries the site's missing-data discount, and it is mostly uncertainty, often below zero.",
  "source": {
   "publisher": "charityevals",
   "title": "charityevals' estimate: Slowing down insect farming in LMICs, an idea for a new charity (2026)",
@@ -50,7 +50,7 @@
    "note": "Projected black soldier fly and mealworm capacity to 2030 and 2035."
   },
   {
-   "title": "Barrett et al. (2022), Welfare considerations for farming black soldier flies",
+   "title": "Barrett et al. (2023), Welfare considerations for farming black soldier flies",
    "url": "https://doi.org/10.3920/jiff2022.0041",
    "type": "study",
    "note": "Rearing practices, survival and slaughter methods of farmed black soldier flies."
@@ -107,6 +107,8 @@
    "growth_by_effect_years": "How much will Kenya's insect farming grow without the charity?",
    "share_production_slowed": "How much smaller would the sector be if the asks were won?",
    "p_success": "What share of its asks can a new group win?",
+   "net_surplus_share": "How much do farmers lose when larvae are never produced?",
+   "public_subsidy_share": "How much public money does a subsidy not introduced save?",
    "organisation_success": "How likely is a new charity to keep going past its first two years?"
   },
   "steps": [
@@ -124,7 +126,7 @@
    },
    {
     "op": "× {result / (1000 * units_affected_per_year * p_success / cost_total)}",
-    "text": "years of healthy life for each, over the years a won ask counts, after the chance the charity closes"
+    "text": "years of healthy life for each, over the years a won ask counts, after the chance the charity closes: the larvae's suffering spared, less the wild fish caught and farmers' lost earnings, plus public money saved (the money effects decide the sign)"
    },
    {
     "total": "result|y",
@@ -180,23 +182,11 @@
   },
   {
    "id": "later_years_scale_share",
-   "domain": "share",
    "section": "cost",
    "label": "Average size of years 2 to 5 against the full-size budget",
    "format": "percent",
-   "value": {
-    "low": 0.6,
-    "best": 0.8,
-    "high": 1
-   },
-   "kind": "judgment",
-   "source": {
-    "title": "Ambitious Impact, CEA template of its 2026 idea reports: fixed costs in the first year ($130,000) against at scale ($280,000)",
-    "url": "https://docs.google.com/spreadsheets/d/1i3RAtRytLMSrSRFB6mHGxRI6B2XDS2Ok1fiKniOszwk/edit",
-    "cell": "Main CEA!B21:B22",
-    "retrieved": "2026-11-28"
-   },
-   "explainer": "Our judgment: a new charity grows into its full budget, from about half of it in year one (Ambitious Impact's suggested $130,000 against $280,000) to all of it by year three or four, so years two to five average about 80% of the full size. From 60% (slow growth) to 100% (full size from year two)."
+   "formula": "@new_charity.later_years_scale_share",
+   "explainer": "The shared growth of a new charity into its full budget (facts: new_charity.later_years_scale_share): from about half of it in year one (Ambitious Impact's suggested $130,000 against $280,000) to all of it by year three or four, so years two to five average a little below the full size; the range runs from slow growth to full size from year two."
   },
   {
    "id": "later_year_budget",
@@ -273,19 +263,19 @@
    "label": "Black soldier fly larvae harvested in Kenya in a year (tonnes, wet weight)",
    "format": "number",
    "value": {
-    "low": 3500,
-    "best": 5000,
-    "high": 10000
+    "low": 4000,
+    "best": 6000,
+    "high": 12000
    },
    "kind": "estimate",
    "source": {
     "title": "Fair & Sustainable Consulting for FAO, Mapping of the Black Soldier Fly value chain in East Africa (draft report, October 2023)",
     "url": "https://fairandsustainable.org/wp-content/uploads/2023/12/Fianl-report-BSF-VC-mapping-East-Africa-FAO.pdf",
-    "page": "58",
+    "page": "57",
     "quote": "According to ICIPE, the 1 200 active BSF farmers in Kenya produce over 5 000 tons of wet larvae per year.",
     "retrieved": "2026-11-29"
    },
-   "explainer": "Kenya's yearly harvest of black soldier fly larvae, the insect it farms most, as the International Centre of Insect Physiology and Ecology estimated it for the FAO study cited (about 2023): over 5,000 tonnes, wet. The two largest producers make most of it. Range: 3,500 tonnes (fewer producers still active; many trained farmers have stopped, the study says) to 10,000 (the study notes dried output it could not count, and a Rockefeller Foundation case study's 3,600 tonnes of dried larvae, which would be about that wet; to check against the page, which this environment could not reach). The country is lower-middle income and clears the idea's billion insects a year many times over."
+   "explainer": "Kenya's yearly harvest of black soldier fly larvae, the insect it farms most, about 2023. The International Centre of Insect Physiology and Ecology (ICIPE) put it at 'over 5 000 tons' of wet larvae for the FAO study cited, whose own Table 6 counts more dried output than that would make and which expects uncounted dried output to be 'much higher'; ICIPE's other estimate, about 3,600 tonnes of dried larvae a year for feed (the Standard, FarmKenya, 1 April 2022, https://www.standardmedia.co.ke/farmkenya/article/2001441994/the-worm-that-could-shield-farmers-from-exploitative-animal-feed-prices: 'The annual supply of dried BSF larvae for feed formulation in Kenya is about 3,600 metric tons'), is about 10,000 tonnes wet at about 35% dry matter. Best guess 6,000 tonnes, a little above the 'over 5 000'; from 4,000 (many trained farmers have stopped, the FAO study says) to 12,000 (ICIPE's dried figure, and growth since). The two largest producers make most of it. The country is lower-middle income and clears the idea's billion insects a year many times over."
   },
   {
    "id": "larva_wet_mass_g",
@@ -348,12 +338,14 @@
    },
    "kind": "estimate",
    "source": {
-    "title": "Barrett, Chia, Fischer and Tomberlin (2022), Welfare considerations for farming black soldier flies, Journal of Insects as Food and Feed, citing Dortmans et al. (2017)",
-    "url": "https://doi.org/10.3920/jiff2022.0041",
-    "quote": "70% of larvae will pupate",
+    "title": "Dortmans, Diener, Verstappen and Zurbrügg (2017), Black Soldier Fly Biowaste Processing: A Step-by-Step Guide, Eawag, Figure 7",
+    "url": "https://www.eawag.ch/fileadmin/Domain1/Abteilungen/sandec/publikationen/SWM/BSF/BSF_Biowaste_Processing_LR.pdf",
+    "page": "10",
+    "quote": "Survival rates may differ from one nursery to another. Data provided here are based on a rearing unit in Indonesia (Figure 7) and serve as an example.",
+    "note": "Figure 7, performance indicators of a BSF rearing facility in Indonesia: about 70% survival at each stage shown, 80% emergence.",
     "retrieved": "2026-11-29"
    },
-   "explainer": "How many of the larvae a farm hatches live to be harvested: 70% pupate in the one facility with published figures (Indonesia, the review cited); harvest comes before pupation, so a little more live to it. 80%, from 60% (disease, overheating and poor substrates on small Kenyan farms) to 95%. Every larva hatched lives through some of the rearing, so the larvae harvested are divided by this."
+   "explainer": "How many of the larvae a farm hatches live to be harvested: about 70% survive each stage in the one facility with published figures (Indonesia, the guide cited); harvest comes before pupation, so a little more live to it. 80%, from 60% (disease, overheating and poor substrates on small Kenyan farms) to 95%. Every larva hatched lives through some of the rearing, so the larvae harvested are divided by this."
   },
   {
    "id": "larvae_hatched_per_year",
@@ -371,8 +363,8 @@
    "format": "percent",
    "value": {
     "low": 0.02,
-    "best": 0.1,
-    "high": 0.3
+    "best": 0.08,
+    "high": 0.25
    },
    "kind": "judgment",
    "source": {
@@ -382,7 +374,7 @@
     "quote": "Subsidies on BSF-based feed and organic fertilizers could help upscale the sector, enable better market linkages and in general promote sustainable agriculture.",
     "retrieved": "2026-11-29"
    },
-   "explainer": "Our judgment of how much smaller Kenya's insect farming would be, in the years a win counts, if the group's asks were all won: public subsidies on insect feed and frass never introduced, insect farming left out of the coming livestock policy's promotion of 'productive insects', donors and development financiers not funding farms' expansion and farmer training, and licensing (environmental licences, wildlife permits for large farms) kept rather than eased. The study cited finds a sector largely unregulated, its growth driven by donor projects ('large sums of money are being invested in the sector through donor[s]') and asking for subsidies and easier licences; the largest producers are privately financed and would grow regardless. 10% smaller, from 2% (subsidies were never coming and the private firms drive growth) to 30% (donor money and public support are most of what makes small farms viable)."
+   "explainer": "Our judgment of how much smaller Kenya's insect farming would be, in the years a win counts, if the group's asks were all won. The asks are on Kenyan processes the study cited names: no public subsidy on insect feed or frass (producers ask for one, p. 65; none exists), donors and development financiers not funding farms' expansion and farmer training (the sector's main money now: 'large sums of money are being invested in the sector through donor organizations', p. 56), and environmental (NEMA) licences and county access to municipal waste not eased for insect farms (both asked for, p. 64). The ministry thinks the fly should eventually be classed as livestock but 'has no concrete policies in the pipeline' (p. 62), so there is no livestock-policy ask in Kenya yet. The largest producers are privately financed and would grow regardless. 8% smaller, from 2% (subsidies were never coming and the private firms drive growth) to 25% (donor money and easy licensing are most of what lets small farms start)."
   },
   {
    "id": "scale_share_if_running",
@@ -435,7 +427,7 @@
     "quote": "The ministry sees a role for itself in creating more awareness of BSF and to promote further development of the value chain but has no concrete policies in the pipeline at this moment.",
     "retrieved": "2026-11-29"
    },
-   "explainer": "Our judgment of the share of its four or five asks (subsidies, the livestock policy, two or three donors, licensing) a new group wins within its five years. A share of several separate decisions, not one event. No campaign anywhere has yet tried to slow insect farming's public support, so there is no reference class of its own; the anchors are that most asks are to not start something (no subsidy or promotion is yet in place: the ministry 'has no concrete policies in the pipeline'), which is easier than repeal, against a government, research centres and donors that see insect farming as green, circular and good for jobs, and an ask on insects' behalf that officials will find new. A quarter, from 5% (none of the large decisions) to half."
+   "explainer": "Our judgment of the share of its four or five asks (subsidies, two or three donors, licensing and waste access) a new group wins within its five years. A share of several separate decisions, not one event. No campaign anywhere has yet tried to slow insect farming's public support, so there is no reference class of its own; the anchors are that most asks are to not start something (no subsidy or promotion is yet in place: the ministry 'has no concrete policies in the pipeline'), which is easier than repeal, against a government, research centres and donors that see insect farming as green, circular and good for jobs, and an ask on insects' behalf that officials will find new. A quarter, from 5% (none of the large decisions) to half."
   },
   {
    "id": "years_of_impact",
@@ -556,6 +548,102 @@
    "format": "small",
    "formula": "larval_survival * fish_feed_share * fish_per_larva_replaced * catch_response",
    "explainer": "Only harvested larvae become feed: survival × the fish share of the protein × the fish one larva replaces × the extra catch per fish of demand."
+  },
+  {
+   "id": "output_kes_per_kg_larvae",
+   "domain": "positive",
+   "section": "effect",
+   "label": "What a kilogram of larvae and its frass sell for (Kenyan shillings)",
+   "format": "number",
+   "value": {
+    "low": 60,
+    "best": 148,
+    "high": 250
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "Fair & Sustainable Consulting for FAO, Mapping of the Black Soldier Fly value chain in East Africa (draft report, October 2023)",
+    "url": "https://fairandsustainable.org/wp-content/uploads/2023/12/Fianl-report-BSF-VC-mapping-East-Africa-FAO.pdf",
+    "page": "58",
+    "quote": "the most common price for a kilo of wet larvae is KES 100 per kg",
+    "note": "Frass: 'Most producers sell their frass for KES 40 per kg' (same page); the study assumes 1.2 kg of frass a kg of wet larvae (p. 60). 100 + 1.2 x 40 = 148.",
+    "retrieved": "2026-11-29"
+   },
+   "explainer": "The farm-gate value of a kilogram of wet larvae (most commonly KES 100) and the 1.2 kg of frass sold as fertiliser with it (KES 40 a kg), about KES 148, in 2023 prices. From KES 60 (unsold larvae and frass, which the study finds common) to KES 250 (dried larvae, KES 125 to 150 a kg of 3 kg wet, and better frass prices)."
+  },
+  {
+   "id": "output_usd_per_larva",
+   "section": "effect",
+   "label": "Value of one larva's output (US dollars)",
+   "format": "small",
+   "formula": "larva_wet_mass_g / 1000 * output_kes_per_kg_larvae * @fx.usd_per_kes_2024",
+   "explainer": "A larva's weight in kilograms times the value a kilogram brings, at the shared 2024 shilling rate (the prices are from 2023; Kenya's prices have risen about as the shilling has fallen since)."
+  },
+  {
+   "id": "net_surplus_share",
+   "domain": "share",
+   "section": "effect",
+   "label": "Producers' and feed buyers' net gain, as a share of the output's value",
+   "format": "percent",
+   "value": {
+    "low": 0,
+    "best": 0.05,
+    "high": 0.2
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Fair & Sustainable Consulting for FAO, Mapping of the Black Soldier Fly value chain in East Africa (draft report, October 2023)",
+    "url": "https://fairandsustainable.org/wp-content/uploads/2023/12/Fianl-report-BSF-VC-mapping-East-Africa-FAO.pdf",
+    "page": "65",
+    "quote": "However, in practice we see that the amounts of BSF products sold are much lower than amounts produced. This results in the lack of profitability of BSF businesses and BSF not yet living up to its promised potential.",
+    "retrieved": "2026-11-29"
+   },
+   "explainer": "Our judgment of what the producers and the farmers who buy the larvae lose when larvae are not produced, beyond what their land, labour and money would earn in their next use, as a share of the output's value, not counting subsidies or donor money (public money is the row below; donor money goes to other aid). The study cited finds most BSF businesses unprofitable, many trained farmers giving up, and larvae priced against omena and soybean meal, which buyers switch back to; the units the asks keep from existing are the ones that need support to start. 5%, from none to 20% (a profitable sector, the margins its frass sales sometimes reach)."
+  },
+  {
+   "id": "public_subsidy_share",
+   "domain": "share",
+   "section": "effect",
+   "label": "Public subsidy avoided, as a share of the output's value",
+   "format": "percent",
+   "value": {
+    "low": 0,
+    "best": 0.05,
+    "high": 0.25
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Fair & Sustainable Consulting for FAO, Mapping of the Black Soldier Fly value chain in East Africa (draft report, October 2023)",
+    "url": "https://fairandsustainable.org/wp-content/uploads/2023/12/Fianl-report-BSF-VC-mapping-East-Africa-FAO.pdf",
+    "page": "38",
+    "quote": "with government subsidy the price for the chemical fertilizer was KES 3 500 per 50 kg",
+    "retrieved": "2026-11-29"
+   },
+   "explainer": "Our judgment of the public money a won subsidy ask saves, averaged over all the larvae the asks keep from existing, as a share of their output's value. Producers ask for subsidies on insect feed and frass (p. 65); Kenya already subsidises chemical fertiliser (the quote). If a subsidy came and covered a fifth to a half of the price of the units it brings into being, while the subsidy ask is about a third of what slows the sector, about 5%, from none (no subsidy was coming) to 25%. Donor money not spent on insect farms is not counted: it goes to other aid (docs/normalization.md 2.20), and what it would have done for the farmers is the row above."
+  },
+  {
+   "id": "kenya_consumption_per_person",
+   "section": "effect",
+   "label": "Consumption per person in Kenya (US dollars a year, survey scale)",
+   "format": "usd",
+   "formula": "@survey_consumption.ken_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.ken_real_growth_survey_to_2024 - 1)) * @survey_consumption.ken_consumption_price_level_2024",
+   "explainer": "Kenya's household-survey mean consumption, in 2024 US dollars, the site's one scale for money lost or gained by people (docs/normalization.md 2.14), as every Kenyan model reads it."
+  },
+  {
+   "id": "producer_uov_per_dollar",
+   "section": "effect",
+   "label": "Value lost per dollar producers and buyers lose (units of value)",
+   "format": "small",
+   "formula": "$uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * kenya_consumption_per_person)",
+   "explainer": "A dollar lost by farmers who produce or buy larvae, on the log scale of their consumption: the shared value of a doubled income over their consumption, at the shared multiple for those who bear a cost (consumers and owners; docs/normalization.md 2.21)."
+  },
+  {
+   "id": "public_payer_uov_per_dollar",
+   "section": "effect",
+   "label": "Value per dollar of public money saved (units of value)",
+   "format": "small",
+   "formula": "@public_funds.mcpf * $uov_per_ln_consumption / (@public_funds.lmic_consumption_tax_payer_multiple * kenya_consumption_per_person)",
+   "explainer": "A dollar of Kenyan public money costs its payers the shared marginal cost of public funds, valued on the log scale of their consumption at the shared multiple for how taxes fall in low- and middle-income countries (docs/normalization.md 2.23)."
   },
   {
    "id": "evidence_adj",
@@ -685,7 +773,7 @@
    "format": "number",
    "formula": "0",
    "never_started": true,
-   "explainer": "None counted. The larvae the asks keep from being farmed are lives that never start; their suffering counts in full above, and any good in them would count only through the setting for lives that never start (docs/normalization.md 2.25). There is no sourced figure for the size or sign of a farmed insect's good time (Barrett et al. 2022: 'for insects, though, there is little information available on individual pain, fear, discomfort, or distress'), so, as for wild animals, this is 0."
+   "explainer": "None counted. The larvae the asks keep from being farmed are lives that never start; their suffering counts in full above, and any good in them would count only through the setting for lives that never start (docs/normalization.md 2.25). There is no sourced figure for the size or sign of a farmed insect's good time (Barrett et al. 2023: 'for insects, though, there is little information available on individual pain, fear, discomfort, or distress'), so, as for wild animals, this is 0."
   },
   {
    "id": "outcome_total",
@@ -702,6 +790,30 @@
    "format": "small",
    "formula": "outcome_total / cost_total",
    "explainer": "Suffering averted per dollar of the new charity's first five years."
+  },
+  {
+   "id": "producers_loss_uov",
+   "section": "outcome",
+   "label": "Producers' and buyers' net gain lost (units of value, negative)",
+   "format": "number",
+   "formula": "-units_affected_per_year * larval_survival * p_success * discounted_years * total_adj * output_usd_per_larva * net_surplus_share * producer_uov_per_dollar",
+   "explainer": "A harm of the asks, in the main chain (docs/normalization.md 2.16, 2.21): the larvae harvested that the asks keep from existing, over the same chance, years, wait, credit and missing-data step as the larvae's suffering (evidence_adj is 1), times each one's output value, the net share lost and its value to Kenyan farmers."
+  },
+  {
+   "id": "public_money_saved_uov",
+   "section": "outcome",
+   "label": "Public money not spent on subsidies (units of value)",
+   "format": "number",
+   "formula": "units_affected_per_year * larval_survival * p_success * discounted_years * total_adj * output_usd_per_larva * public_subsidy_share * public_payer_uov_per_dollar",
+   "explainer": "A gain to Kenyan taxpayers: the subsidy a won ask avoids, over the same chance, years and adjustments, valued at what public money costs its payers (docs/normalization.md 2.23). Money that would have gone to firms buys their output and nothing more, so the firms' loss of it is not counted again."
+  },
+  {
+   "id": "people_uov",
+   "section": "outcome",
+   "label": "Effect on people (units of value)",
+   "format": "number",
+   "formula": "producers_loss_uov + public_money_saved_uov",
+   "explainer": "The people side of slowing insect farming: farmers' net gain lost, public money saved. At the default weight of a chicken against a person, it decides the sign of the result."
   },
   {
    "id": "staff_cost_share",
@@ -752,20 +864,20 @@
    "explainer": "The fish side effect per dollar you give: more small wild fish caught for feed, a negative amount."
   },
   {
-   "id": "sads_insect",
+   "id": "sads_black_soldier_fly",
    "section": "species",
-   "label": "SADs averted per dollar you give: insects",
+   "label": "SADs averted per dollar you give: black soldier fly larvae",
    "format": "small",
    "formula": "sads_per_donor_dollar - sads_fish",
    "explainer": "The rest of the suffering averted is the larvae's."
   },
   {
-   "id": "ced_insect",
+   "id": "ced_black_soldier_fly",
    "section": "species",
-   "label": "Chicken-equivalent pain days averted per dollar you give: insects",
+   "label": "Chicken-equivalent pain days averted per dollar you give: black soldier fly larvae",
    "format": "number",
-   "formula": "sads_insect / @aim_sads.insect_2026 * if($rp_species_weights, @welfare_ranges.insect_vs_chicken, @aim_sads.insect_2026 / @aim_sads.chicken_2024)",
-   "explainer": "The shared species step on 2026 SADs, whose species weight is 1: in our view days of a larva's pain counted as a chicken's with the site's insect welfare range (Rethink Priorities' black soldier fly, from the silkworm to the bee; facts: welfare_ranges.insect_vs_chicken), which already allows for the chance that insects are not sentient. The figure is the farmed species itself; no life-stage weight is applied (the site has one only for fish larvae)."
+   "formula": "sads_black_soldier_fly / @aim_sads.black_soldier_fly_2026 * if($rp_species_weights, @welfare_ranges.black_soldier_fly_vs_chicken, @aim_sads.black_soldier_fly_2026 / @aim_sads.chicken_2024)",
+   "explainer": "The shared species step on 2026 SADs, whose species weight is 1: in our view days of a larva's pain counted as a chicken's with Rethink Priorities' welfare range for the black soldier fly itself (facts: welfare_ranges.black_soldier_fly_vs_chicken, its median and 90% interval over the chicken's median), which already allows for the chance that it is not sentient. No life-stage weight is applied (the site has one only for fish larvae)."
   },
   {
    "id": "ced_fish",
@@ -776,12 +888,28 @@
    "explainer": "The shared species step on 2026 SADs, whose species weight is 1: in our view days of a fish's pain counted as a chicken's with Rethink Priorities' welfare range for fish."
   },
   {
+   "id": "people_uov_per_donor_dollar",
+   "section": "species",
+   "label": "Effect on people per dollar you give (units of value)",
+   "format": "small",
+   "formula": "people_uov / cost_total * donor_cost_share",
+   "explainer": "The people side per dollar you give."
+  },
+  {
+   "id": "ced_from_uov",
+   "section": "species",
+   "label": "Effect on people, in chicken pain days per dollar you give",
+   "format": "number",
+   "formula": "people_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+   "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the people side reaches healthy years through the shared money conversion, not the animal one."
+  },
+  {
    "id": "ced_per_donor_dollar",
    "section": "species",
    "label": "Chicken-equivalent pain days averted per dollar you give",
    "format": "number",
-   "formula": "ced_insect + ced_fish",
-   "explainer": "Both species, in chicken pain days: the larvae spared less the wild fish caught."
+   "formula": "ced_black_soldier_fly + ced_fish + ced_from_uov",
+   "explainer": "The larvae spared, less the wild fish caught, plus the effect on people, all in chicken pain days."
   }
  ],
  "output": {
@@ -793,7 +921,7 @@
    "unit": "sad"
   },
   "species": [
-   "insect",
+   "black_soldier_fly",
    "fish"
   ]
  }
