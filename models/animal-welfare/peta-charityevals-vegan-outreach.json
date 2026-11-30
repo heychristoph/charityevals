@@ -1,0 +1,1408 @@
+{
+  "id": "peta-charityevals-vegan-outreach",
+  "name": "PETA: vegan outreach",
+  "kind": "charity",
+  "cause": "animal-welfare",
+  "beneficiaries": "world",
+  "beneficiaries_note": "Our build: by share of the result at the defaults: nearly all of it is the greenhouse gases and farm ammonia of the meals and milk not produced, whose harm falls worldwide (spread by population); the eaters' health and the animals are mostly in the US and Canada.",
+  "template": "diet-change",
+  "estimate_basis": "past_average",
+  "charity": "peta",
+  "owner": "charityevals",
+  "summary": "PETA's food work in the year to 31 July 2025: about 92,800 free vegan starter kits, vegan social-media content with over 100 million views, farm and slaughterhouse investigations, and company campaigns, chief among them the end of plant-milk upcharges at Starbucks, Dunkin', Tim Hortons and other chains. At the site's defaults it comes to about {{result}} years of healthy life per $1,000, most of it from the greenhouse gases and farm ammonia of the milk and meals people stop buying (the plant-milk wins carry most of the tonnes), then eaters' health, and least from the fish, chickens, pigs and cows not raised. No study measures what PETA's kits, posts or the upcharges' end changed: the effect per person comes from a meta-analysis of trials of similar persuasion, which finds it small, and the extra plant-milk drinks are our judgment, so the model's own ranges together span several hundredfold and the figure is mostly uncertainty; every branch is discounted for missing outcome data. Estimated as a past average: the year's whole food budget over what it achieved.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: PETA vegan outreach and food campaigns (year to 31 July 2025)",
+    "url": "https://charityevals.org/peta/peta-charityevals-vegan-outreach",
+    "published": "2026-11-28",
+    "retrieved": "2026-11-28"
+  },
+  "resources": [
+    {
+      "title": "PETA audited financial statements, year to 31 July 2025",
+      "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "PETA Form 990 for the year to 31 July 2025 (ProPublica)",
+      "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
+      "type": "charity"
+    },
+    {
+      "title": "Green, Smith and Mathur 2025, meta-analysis of interventions to reduce meat and animal-product consumption",
+      "url": "https://doi.org/10.1016/j.appet.2025.108233",
+      "type": "study"
+    },
+    {
+      "title": "Faunalytics 2014, study of current and former vegetarians and vegans",
+      "url": "https://faunalytics.org/a-summary-of-faunalytics-study-of-current-and-former-vegetarians-and-vegans/",
+      "type": "study"
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 of PETA's vegan outreach keeps **{1000 * tco2e_bridged} tonnes of greenhouse gases** out of the air and spares farmed animals **{1000 * sads_per_donor_dollar} days of suffering** through the milk and meals people stop buying.",
+    "questions": {
+      "mlk_drinks_per_store_day": "How many more drinks a day does each coffee shop make with plant milk now the upcharge is gone?",
+      "mlk_partner_share": "How much of the push to end the upcharges was PETA's?",
+      "kg_co2e_per_meal": "How much greenhouse gas does a US meal with meat, eggs or dairy cause?",
+      "med_meals_per_view": "How many meals with animal products does a view of a vegan video replace?",
+      "kit_years_lasting": "How long does a starter-kit reader's change in eating last?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to PETA's vegan outreach"
+      },
+      {
+        "op": "× {sads_per_donor_dollar}",
+        "text": "days of farm animals' suffering spared per dollar"
+      },
+      {
+        "total": "1000 * sads_per_donor_dollar",
+        "text": "days of farm animals' suffering spared"
+      },
+      {
+        "op": "× {(ced_fish + ced_chicken + ced_pig) / sads_per_donor_dollar}",
+        "text": "counted in days of a hen's suffering"
+      },
+      {
+        "op": "+ {1000 * ced_from_tco2e}",
+        "text": "from the greenhouse gases and farm ammonia avoided, in the same days"
+      },
+      {
+        "op": "+ {1000 * ced_from_daly}",
+        "text": "from eaters' health, in the same days"
+      },
+      {
+        "total": "1000 * ced_per_donor_dollar",
+        "text": "days of suffering spared, counted in hens' days"
+      },
+      {
+        "op": "÷ {1000 * ced_per_donor_dollar / result}",
+        "text": "days of a hen's suffering equal a year of healthy life"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    },
+    {
+      "id": "species",
+      "title": "In chicken pain days",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for every animal model. The shared SAD figures are Ambitious Impact's, which count each species' pain as a share of a person's with its own species weights. Here those weights come out and Rethink Priorities' go in, so every species is counted in days of a chicken's disabling pain. How a chicken compares with a person is the one animal slider."
+    }
+  ],
+  "rows": [
+    {
+      "id": "poe_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Public outreach and education, year to 31 July 2025",
+      "format": "usd",
+      "value": 25099742,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "Public outreach and education 25,099,742",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Media, advertising, publications, celebrity campaigns, social media and websites, including $4.5m of donated advertising space (taken out below)."
+    },
+    {
+      "id": "igc_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "International grassroots campaigns, year to 31 July 2025",
+      "format": "usd",
+      "value": 16476543,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "International grassroots campaigns 16,476,543",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Campaigns to companies and governments, demonstrations, online action alerts, and $4.2m of grants (about $2.4m to PETA's affiliates abroad)."
+    },
+    {
+      "id": "rir_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Research, investigations, and rescue, year to 31 July 2025",
+      "format": "usd",
+      "value": 28802519,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "Research, investigations, and rescue 28,802,519",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Undercover investigations, cruelty casework, the Community Animal Project, the shelter and mobile spay/neuter clinics, and the Global Compassion Fund's grants ($2.7m)."
+    },
+    {
+      "id": "merch_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Cruelty-free merchandise programme, year to 31 July 2025",
+      "format": "usd",
+      "value": 545792,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "Cruelty-free merchandise 545,792",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Campaign merchandise and the cruelty-free shopping guides; spread over the issues like outreach."
+    },
+    {
+      "id": "in_kind_advertising",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated advertising space used in programmes, year to 31 July 2025",
+      "format": "usd",
+      "value": 4489905,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 30, note 11, in-kind contributions",
+        "quote": "Advertising 4,489,905 5,239 4,495,144",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Recorded as revenue and an equal expense in public outreach; it is other people's resource, not PETA's spending, so it comes off the cost (Convention 2) and lowers the credit below."
+    },
+    {
+      "id": "in_kind_programme",
+      "domain": "positive",
+      "section": "cost",
+      "label": "All donated services and goods used in programmes, year to 31 July 2025",
+      "format": "usd",
+      "value": 4754070,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 30, note 11, in-kind contributions",
+        "quote": "4,754,070$ 68,273 $ 4,822,343$",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Advertising $4,489,905, legal services $131,882, goods $110,347 and rent $21,936 in programmes."
+    },
+    {
+      "id": "in_kind_total",
+      "domain": "positive",
+      "section": "cost",
+      "label": "All donated services and goods, year to 31 July 2025",
+      "format": "usd",
+      "value": 4822343,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 30, note 11, in-kind contributions",
+        "quote": "4,754,070$ 68,273 $ 4,822,343$",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Programmes plus $68,273 in membership development."
+    },
+    {
+      "id": "outreach_spend",
+      "section": "cost",
+      "label": "Outreach, campaigns and merchandise together, in cash",
+      "format": "usd",
+      "formula": "poe_spend - in_kind_advertising + igc_spend + merch_spend",
+      "explainer": "The three lines whose spending is spread over the issues by PETA's own description of its campaigns (facts/peta.json), less the donated advertising."
+    },
+    {
+      "id": "cash_factor",
+      "section": "cost",
+      "label": "Share of the programme lines that is cash once the other donated services and goods are out",
+      "format": "percent",
+      "formula": "1 - (in_kind_programme - in_kind_advertising) / (outreach_spend + rir_spend)",
+      "explainer": "The donated legal services, goods and rent ($264,165) spread over the lines by cost.",
+      "domain": "share"
+    },
+    {
+      "id": "share_food",
+      "section": "cost",
+      "label": "Share of outreach and campaign spending on food and vegan eating",
+      "format": "percent",
+      "formula": "@peta.outreach_share_food",
+      "explainer": "The shared split (facts/peta.json), read by all four of charityevals' PETA models so the shares add up: our judgment, anchored on how many words PETA's own Form 990 narrative gives each issue."
+    },
+    {
+      "id": "share_testing",
+      "section": "cost",
+      "label": "Share of outreach and campaign spending on animals used in experiments",
+      "format": "percent",
+      "formula": "@peta.outreach_share_testing",
+      "explainer": "The shared split (facts/peta.json), read by all four of charityevals' PETA models so the shares add up: our judgment, anchored on how many words PETA's own Form 990 narrative gives each issue."
+    },
+    {
+      "id": "share_other",
+      "section": "cost",
+      "label": "Share of outreach and campaign spending on clothing, entertainment, glue traps and other campaigns",
+      "format": "percent",
+      "formula": "@peta.outreach_share_other",
+      "explainer": "The shared split (facts/peta.json), read by all four of charityevals' PETA models so the shares add up: our judgment, anchored on how many words PETA's own Form 990 narrative gives each issue."
+    },
+    {
+      "id": "share_companion",
+      "section": "cost",
+      "label": "Share of outreach and campaign spending on companion animals",
+      "format": "percent",
+      "formula": "@peta.outreach_share_companion",
+      "explainer": "The shared split (facts/peta.json), read by all four of charityevals' PETA models so the shares add up: our judgment, anchored on how many words PETA's own Form 990 narrative gives each issue."
+    },
+    {
+      "id": "rir_share_companion",
+      "section": "cost",
+      "label": "Share of research, investigations and rescue on companion animals, casework and the Global Compassion Fund",
+      "format": "percent",
+      "formula": "@peta.rir_share_companion",
+      "explainer": "The shared split (facts/peta.json): the rest of the line goes to the other issues in the proportions of the outreach shares."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on food and vegan-eating work, year to 31 July 2025 (cash)",
+      "format": "usd",
+      "formula": "(outreach_spend * share_food + rir_spend * (1 - rir_share_companion) * share_food / (1 - share_companion)) * cash_factor",
+      "explainer": "The food share of outreach, grassroots campaigns and merchandise, plus its part of research, investigations and rescue (farm and slaughterhouse investigations; the non-companion part of that line, split like outreach). PETA's other campaigns and its companion-animal services have their own models."
+    },
+    {
+      "id": "total_expenses",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, year to 31 July 2025",
+      "format": "usd",
+      "value": 84680060,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 5, statement of activities (continued)",
+        "quote": "Total expenses 84,680,060",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Programmes plus membership development ($11.8m) and management ($2.0m), including $4.8m of donated services and goods (taken out in the overhead ratio)."
+    },
+    {
+      "id": "program_expenses",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Programme expenses, year to 31 July 2025",
+      "format": "usd",
+      "value": 70924596,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "Total program services 70,924,596",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ program expenses, in cash)",
+      "format": "multiple",
+      "formula": "(total_expenses - in_kind_total) / (program_expenses - in_kind_programme)",
+      "explainer": "Spreads membership development and management over programs in proportion to their cost, as GiveWell and ACE do; donated services and goods come off both sides (Convention 2)."
+    },
+    {
+      "id": "model_in_kind",
+      "section": "adjustments",
+      "label": "Donated advertising, services and goods behind this programme",
+      "format": "usd",
+      "formula": "in_kind_advertising * (share_food) + (in_kind_programme - in_kind_advertising) * program_spend / (program_expenses - in_kind_programme)",
+      "explainer": "This programme's share of the donated advertising (by its share of outreach) and of the other donated services and goods (by cost)."
+    },
+    {
+      "id": "cash_credit_share",
+      "section": "adjustments",
+      "label": "PETA's own share of the resources behind this programme (cash against cash plus donations)",
+      "format": "percent",
+      "formula": "program_spend / (program_spend + model_in_kind)",
+      "explainer": "Donated advertising and services are co-funders' resources (Convention 2): PETA's credit in every branch is its cash share of them."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled programme, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "kit_requests",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Starter kits: requests for PETA's free vegan starter kit filled, year to 31 July 2025",
+      "format": "integer",
+      "value": 92800,
+      "kind": "observed",
+      "source": {
+        "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
+        "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
+        "page": "Schedule O, continuation of Part III line 4b",
+        "quote": "WE ALSO FULFILLED 92,800 REQUESTS FOR VEGAN STARTER KITS THIS YEAR",
+        "retrieved": "2026-11-28"
+      },
+      "unit": "people",
+      "explainer": "PETA's own count of requests filled (mostly digital); the annual review gives the same figure."
+    },
+    {
+      "id": "kit_effect_smd",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Starter kits: effect of a persuasion intervention on consumption of animal products, in standard deviations",
+      "format": "number",
+      "value": {
+        "low": 0.01,
+        "best": 0.07,
+        "high": 0.12
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Green, Smith and Mathur 2025, Meaningfully reducing consumption of meat and animal products is an unsolved problem: a meta-analysis, Appetite 216:108233",
+        "url": "https://doi.org/10.1016/j.appet.2025.108233",
+        "page": "abstract and results",
+        "quote": "The pooled effect of all 112 interventions on MAP consumption is quite small (standardized mean difference (SMD) = 0.07 (95 % CI: [0.02, 0.12])",
+        "note": "Low end, results section (publication bias): \"The meta-analytic mean corrected for publication bias that favors significant, positive results was 0.01 (95% CI: [−0.014, 0.033])\".",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "The pooled effect of 112 randomised interventions (leaflets, videos, messages, menus) that measured meat and animal-product consumption at least a day later: 0.07 SD, 95% interval 0.02 to 0.12. The low end is the authors' estimate corrected for publication bias (0.01). A starter kit is a persuasion intervention of this kind."
+    },
+    {
+      "id": "kit_sd_meals_per_week",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Starter kits: standard deviation of the animal-product meals people eat a week",
+      "format": "number",
+      "value": {
+        "low": 3,
+        "best": 5,
+        "high": 8
+      },
+      "kind": "judgment",
+      "unit": "meals / week",
+      "explainer": "Our judgment, to turn standard deviations into meals: most Americans eat meat, fish, eggs or dairy at most of their 21 meals a week, and the count varies between people by several meals a week, the size of the standard deviations of the trials' weekly servings outcomes. 5 meals a week, from 3 to 8."
+    },
+    {
+      "id": "kit_meals_per_person_year",
+      "section": "effect",
+      "label": "Starter kits: animal-product meals replaced a year per person who asked for a kit",
+      "format": "number",
+      "formula": "kit_effect_smd * kit_sd_meals_per_week * 52",
+      "unit": "meals / year"
+    },
+    {
+      "id": "kit_years_lasting",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Starter kits: years the change lasts",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: the trials follow people for days to months; of people who go vegetarian or vegan, a third stop within three months and over half within a year (Faunalytics 2014), and a smaller change fades too. A year, from three months to 3 years.",
+      "source": {
+        "title": "Faunalytics 2014, Study of current and former vegetarians and vegans (summary)",
+        "url": "https://faunalytics.org/a-summary-of-faunalytics-study-of-current-and-former-vegetarians-and-vegans/",
+        "page": "key findings",
+        "quote": "About a third (34%) of lapsed vegetarians/vegans maintained the diet for three months or less . Slightly more than half (53%) adhered to the diet for less than one year.",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "kit_discounted_years",
+      "section": "effect",
+      "label": "Starter kits: years the change lasts, discounted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, kit_years_lasting)",
+      "unit": "years"
+    },
+    {
+      "id": "kit_meals",
+      "section": "reach",
+      "label": "Starter kits: meals replaced a year",
+      "format": "integer",
+      "formula": "kit_requests * kit_meals_per_person_year",
+      "unit": "meals / year"
+    },
+    {
+      "id": "kit_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Starter kits: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the trials are mostly short, many self-reported, often students in one session; a kit is read at home by someone who asked for it. 0.6 for those gaps, from 0.3 to 0.9. No trial of PETA's kit exists."
+    },
+    {
+      "id": "kit_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Starter kits: share that wouldn't have happened anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the trial effect is already net of its control group; but people who ask for a kit are already looking, and could have used other free guides (Veganuary, other groups' starter kits). 70%, from 40% to 90%."
+    },
+    {
+      "id": "kit_partner_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Starter kits: PETA's share among those who brought it about",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: PETA writes and sends the kit; documentaries, friends and other groups often prompted the request. 90%, from 70% to 100%."
+    },
+    {
+      "id": "kit_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Starter kits: PETA's share of the resources",
+      "format": "percent",
+      "formula": "kit_partner_share * cash_credit_share",
+      "explainer": "PETA's share among those who prompted the change, times its cash share of its own resources here (the rest is donated advertising)."
+    },
+    {
+      "id": "kit_attribution_share",
+      "section": "adjustments",
+      "label": "Starter kits: share of credit used",
+      "format": "percent",
+      "formula": "kit_attribution_share_shared",
+      "explainer": "PETA's own outreach: no one else commits resources because of it, so no mobiliser's share.",
+      "credit": "delivery"
+    },
+    {
+      "id": "kit_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Starter kits: share of requests whose kit is read",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: requests are mostly online sign-ups for a digital kit and e-mails, some never opened. 70%, from 40% to 90%."
+    },
+    {
+      "id": "kit_missing_data_adj",
+      "section": "adjustments",
+      "label": "Starter kits: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): PETA counts the requests, but the effect comes from other interventions' trials, not its own kit."
+    },
+    {
+      "id": "kit_total_adj",
+      "section": "adjustments",
+      "label": "Starter kits: all adjustments",
+      "format": "multiple",
+      "formula": "kit_evidence_adj * kit_counterfactual_adj * kit_attribution_share * kit_implementation_adj * kit_missing_data_adj"
+    },
+    {
+      "id": "med_views",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Social media: views of PETA's and PETA Latino's vegan content, 2025",
+      "format": "integer",
+      "value": 100000000,
+      "kind": "observed",
+      "source": {
+        "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
+        "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
+        "page": "Schedule O, continuation of Part III line 4b",
+        "quote": "PETA AND PETA LATINO'S VEGAN-CENTERED SOCIAL MEDIA CONTENT RECEIVED MORE THAN 100 MILLION VIEWS IN 2025",
+        "retrieved": "2026-11-28"
+      },
+      "unit": "views",
+      "explainer": "PETA's own count of views (not people), including a 90-million-view stunt video; its Times Square billboard (12.1 million viewers), airport ads and slaughter-truck tour are not counted here (see unmodelled effects)."
+    },
+    {
+      "id": "med_meals_per_view",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Social media: animal-product meals replaced per view",
+      "format": "number",
+      "value": {
+        "low": 0.001,
+        "best": 0.01,
+        "high": 0.05
+      },
+      "kind": "judgment",
+      "unit": "meals / view",
+      "explainer": "Our judgment, built from the trials above in three steps. A participant in Green and colleagues' trials, who reads or watches a whole message, eats 0.35 fewer animal-product meals a week (0.07 SD × 5 meals) over follow-ups of about a month: 1.4 meals. A view is a few seconds of a short clip, about a tenth of that dose. About a tenth of views are by distinct adults who eat animal products and could change (most are repeats, by people already vegan or abroad, and 90 million of the 100 million are one stunt video). 1.4 × 0.1 × 0.1 = 0.014, about a hundredth of a meal per view, from a thousandth (no effect beyond attention, the trials' publication-bias-corrected estimate) to a twentieth."
+    },
+    {
+      "id": "med_meals",
+      "section": "reach",
+      "label": "Social media: meals replaced",
+      "format": "integer",
+      "formula": "med_views * med_meals_per_view",
+      "unit": "meals"
+    },
+    {
+      "id": "med_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Social media: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: no trial measures a social-media view's effect on eating; the figure above extrapolates from longer exposures. 0.5, from 0.2 to 0.8."
+    },
+    {
+      "id": "med_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Social media: share that wouldn't have happened anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the trial-based effect is already net of what viewers would otherwise do; some views replace other vegan content they would have seen. 90%, from 60% to 100%."
+    },
+    {
+      "id": "med_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Social media: PETA's share of the resources",
+      "format": "percent",
+      "formula": "cash_credit_share",
+      "explainer": "PETA makes and posts the content itself: its cash share of its own resources here."
+    },
+    {
+      "id": "med_attribution_share",
+      "section": "adjustments",
+      "label": "Social media: share of credit used",
+      "format": "percent",
+      "formula": "med_attribution_share_shared",
+      "credit": "delivery"
+    },
+    {
+      "id": "med_implementation_adj",
+      "section": "adjustments",
+      "label": "Social media: delivery adjustment",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the views are what is counted; how much of each is watched is in the meals per view."
+    },
+    {
+      "id": "med_missing_data_adj",
+      "section": "adjustments",
+      "label": "Social media: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step: the effect per view is our judgment."
+    },
+    {
+      "id": "med_total_adj",
+      "section": "adjustments",
+      "label": "Social media: all adjustments",
+      "format": "multiple",
+      "formula": "med_evidence_adj * med_counterfactual_adj * med_attribution_share * med_implementation_adj * med_missing_data_adj"
+    },
+    {
+      "id": "mlk_stores",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Plant milk: coffee shops that dropped the plant-milk upcharge in the year",
+      "format": "integer",
+      "value": {
+        "low": 22000,
+        "best": 28000,
+        "high": 35000
+      },
+      "kind": "judgment",
+      "unit": "stores",
+      "explainer": "Starbucks dropped its 70-80 cent surcharge in its company-operated US and Canadian stores on 7 November 2024 (about 11,000 stores), and Dunkin', Dutch Bros, Scooter's Coffee, Tim Hortons, Peet's and PJ's Coffee (\"nearly 17,000 stores\") followed in 2025 after hearing from PETA (Form 990 Schedule O; Axios, 30 October 2024). 28,000, from 22,000 (some 2025 changes after July) to 35,000 (PETA's total for every chain that has dropped it).",
+      "source": {
+        "title": "PETA Form 990 for the year to 31 July 2025 (IRS e-file 202601329349304820)",
+        "url": "https://projects.propublica.org/nonprofits/organizations/521218336",
+        "page": "Schedule O, continuation of Part III line 4b",
+        "quote": "DUNKIN', DUTCH BROS, SCOOTER'S COFFEE, TIM HORTONS, PEET'S COFFEE, AND PJ'S COFFEE OF NEW ORLEANS (WHICH COMBINED HAVE NEARLY 17,000 STORES) FOLLOWED SUIT IN 2025",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "mlk_drinks_per_store_day",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Plant milk: extra drinks made with plant milk instead of dairy, per store a day",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 5,
+        "high": 15
+      },
+      "kind": "judgment",
+      "unit": "drinks / day",
+      "explainer": "Our judgment; no chain or analyst has published the change in plant-milk orders since (searched Starbucks' earnings coverage and news of the 2025 removals). Starbucks called non-dairy milk its second most requested customization; the surcharge was 12-15% of a $5-6 drink, and with an own-price response around one, plant-milk orders would rise by a similar share. On a few dozen plant-milk drinks a store a day, 5 more, from 1 to 15."
+    },
+    {
+      "id": "mlk_servings",
+      "section": "reach",
+      "label": "Plant milk: dairy servings replaced a year",
+      "format": "integer",
+      "formula": "mlk_stores * mlk_drinks_per_store_day * 365",
+      "unit": "servings / year"
+    },
+    {
+      "id": "mlk_sads_per_serving",
+      "section": "effect",
+      "label": "Plant milk: SADs averted per dairy serving replaced",
+      "format": "number",
+      "formula": "@sad_factors.sads_per_dairy_meal_replaced",
+      "explainer": "The site's one figure for a dairy serving (about 250 ml of milk, a latte's worth), our judgment in 2024 SADs counted as pigs and other mammals."
+    },
+    {
+      "id": "mlk_production_response",
+      "section": "effect",
+      "label": "Plant milk: fall in milk production per serving not bought",
+      "format": "percent",
+      "formula": "@sad_factors.production_response_milk",
+      "explainer": "The shared milk figure (Norwood and Lusk 2011: 0.56), lower than chicken's."
+    },
+    {
+      "id": "mlk_years_until_effect",
+      "section": "effect",
+      "label": "Plant milk: wait until the change applies",
+      "format": "number",
+      "formula": "0",
+      "unit": "years",
+      "explainer": "The upcharges ended on the day announced."
+    },
+    {
+      "id": "mlk_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Plant milk: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the changes are documented, the extra plant-milk drinks are not. 0.6, from 0.4 to 0.85."
+    },
+    {
+      "id": "mlk_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Plant milk: share that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: answered once by the years a win counts (Convention 5)."
+    },
+    {
+      "id": "mlk_partner_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Plant milk: PETA's share among those who pressed for it",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: PETA campaigned for years (shareholder resolutions, celebrity letters, protests, the 2025 follow-up with each chain), and customers' lawsuits over the surcharge as discrimination against the lactose-intolerant (2024) and customer demand pushed too. 30%, from 10% to 60%."
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "adjustments",
+      "label": "This charity's share of the good done with money, work or budgets it brings in",
+      "format": "percent",
+      "formula": "$mobiliser_share",
+      "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): governments' budgets and enforcement, companies' compliance, the use others make of research. The charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work. Fixed."
+    },
+    {
+      "id": "mlk_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Plant milk: PETA's share of the resources",
+      "format": "percent",
+      "formula": "mlk_partner_share * cash_credit_share",
+      "explainer": "PETA's share among the campaigners, times its cash share of its own resources here."
+    },
+    {
+      "id": "mlk_attribution_share",
+      "section": "adjustments",
+      "label": "Plant milk: share of credit used",
+      "format": "percent",
+      "formula": "mlk_attribution_share_shared * mobiliser_share",
+      "credit": "win"
+    },
+    {
+      "id": "mlk_implementation_adj",
+      "section": "adjustments",
+      "label": "Plant milk: delivery adjustment",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the upcharges are gone; how many more drinks use plant milk is the reach above."
+    },
+    {
+      "id": "mlk_missing_data_adj",
+      "section": "adjustments",
+      "label": "Plant milk: counted less where the outcome isn't measured",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step: the extra drinks are our judgment."
+    },
+    {
+      "id": "mlk_total_adj",
+      "section": "adjustments",
+      "label": "Plant milk: all adjustments",
+      "format": "multiple",
+      "formula": "mlk_evidence_adj * mlk_counterfactual_adj * mlk_attribution_share * mlk_implementation_adj * mlk_missing_data_adj"
+    },
+    {
+      "id": "meals_replaced_per_year",
+      "section": "reach",
+      "label": "Animal-product meals and dairy servings replaced a year by the year's work (all branches, for reading)",
+      "format": "integer",
+      "formula": "kit_meals + med_meals + mlk_servings",
+      "unit": "meals / year",
+      "explainer": "The branches' meals summed, for reading: each branch has its own persistence and suffering per meal."
+    },
+    {
+      "id": "meal_mix_vs_reference",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Suffering in a replaced US meal, relative to the reference meal",
+      "format": "multiple",
+      "value": {
+        "low": 0.75,
+        "best": 1.5,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "The site's US meal ratio (docs/normalization.md 2.9): ACE's 2025 meal estimates put a US replaced meal at 1.5 times the reference meal in the same terms, 0.75 to 3. Most kits and views are in the US."
+    },
+    {
+      "id": "sads_per_meal",
+      "section": "effect",
+      "label": "SADs averted per mixed animal-product meal replaced",
+      "format": "number",
+      "formula": "@sad_factors.sads_per_meal_replaced * meal_mix_vs_reference",
+      "unit": "SADs / meal",
+      "explainer": "The site's one figure for a replaced meal (a Latin American canteen meal, 2024 SADs) times the US meal-mix ratio."
+    },
+    {
+      "id": "production_response",
+      "section": "effect",
+      "label": "Fall in production per meal not eaten",
+      "format": "percent",
+      "formula": "@sad_factors.production_response",
+      "explainer": "Fewer meals bought lowers production by less than one for one, because prices fall and others buy more (Norwood and Lusk 2011)."
+    },
+    {
+      "id": "years_of_impact",
+      "section": "effect",
+      "label": "Years a won menu change counts",
+      "format": "number",
+      "formula": "$win_years_counted",
+      "unit": "years",
+      "explainer": "The plant-milk branch counts the site's one number of years for a won change (docs/normalization.md 2.9; the upcharges ended at once, so no wait). The starter kits and social media change individuals' eating, which lasts the years in their own rows."
+    },
+    {
+      "id": "discounted_years",
+      "section": "effect",
+      "label": "Discounted years a won menu change counts",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -mlk_years_until_effect",
+      "unit": "years"
+    },
+    {
+      "id": "kit_outcome",
+      "section": "outcome",
+      "label": "Starter kits: SADs averted",
+      "format": "number",
+      "formula": "kit_meals * kit_discounted_years * sads_per_meal * production_response * kit_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "med_outcome",
+      "section": "outcome",
+      "label": "Social media: SADs averted",
+      "format": "number",
+      "formula": "med_meals * sads_per_meal * production_response * med_total_adj",
+      "unit": "SADs",
+      "explainer": "A view's effect is counted once, in the meals per view, so no persistence row."
+    },
+    {
+      "id": "mlk_outcome",
+      "section": "outcome",
+      "label": "Plant milk: SADs averted",
+      "format": "number",
+      "formula": "mlk_servings * discounted_years * mlk_sads_per_serving * mlk_production_response * mlk_total_adj",
+      "unit": "SADs",
+      "explainer": "No compliance cost counted: ending the surcharge moves money from the chains to their customers, a transfer, not a cost."
+    },
+    {
+      "id": "raw_total",
+      "section": "outcome",
+      "label": "SADs before adjustments, every branch",
+      "format": "number",
+      "formula": "kit_meals * kit_discounted_years * sads_per_meal * production_response + med_meals * sads_per_meal * production_response + mlk_servings * discounted_years * mlk_sads_per_serving * mlk_production_response",
+      "unit": "SADs"
+    },
+    {
+      "id": "kit_raw",
+      "section": "outcome",
+      "label": "Starter kits: SADs before adjustments",
+      "format": "number",
+      "formula": "kit_meals * kit_discounted_years * sads_per_meal * production_response",
+      "unit": "SADs"
+    },
+    {
+      "id": "med_raw",
+      "section": "outcome",
+      "label": "Social media: SADs before adjustments",
+      "format": "number",
+      "formula": "med_meals * sads_per_meal * production_response",
+      "unit": "SADs"
+    },
+    {
+      "id": "mlk_raw",
+      "section": "outcome",
+      "label": "Plant milk: SADs before adjustments",
+      "format": "number",
+      "formula": "mlk_servings * discounted_years * mlk_sads_per_serving * mlk_production_response",
+      "unit": "SADs"
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adj (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(kit_raw * kit_evidence_adj + med_raw * med_evidence_adj + mlk_raw * mlk_evidence_adj) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Counterfactual adj (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(kit_raw * kit_counterfactual_adj + med_raw * med_counterfactual_adj + mlk_raw * mlk_counterfactual_adj) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "Attribution share shared (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(kit_raw * kit_attribution_share_shared + med_raw * med_attribution_share_shared + mlk_raw * mlk_attribution_share_shared) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Attribution share (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(kit_raw * kit_attribution_share + med_raw * med_attribution_share + mlk_raw * mlk_attribution_share) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Implementation adj (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(kit_raw * kit_implementation_adj + med_raw * med_implementation_adj + mlk_raw * mlk_implementation_adj) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing data adj (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(kit_raw * kit_missing_data_adj + med_raw * med_missing_data_adj + mlk_raw * mlk_missing_data_adj) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(kit_outcome + med_outcome + mlk_outcome) / raw_total",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch applies its own."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Effects not modelled, as a share of the result",
+      "format": "percent",
+      "value": {
+        "low": -0.15,
+        "best": 0.15,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, signed shares of the modelled result. Good not modelled: the Times Square billboard and airport ads, the slaughter-truck tour of 248 cities and vegan food giveaways, the three-week vegan challenge, airlines' vegan creamers and dishes, the Domino's vegan-cheese campaign and farm and slaughterhouse investigations (criminal charges, a cheesemaker and a grocer dropping suppliers, coverage that turns some people away from animal products): +25%. Harm: provocative campaigns put some people off, and a few studies find such messages backfire with some audiences: −10%. +15%, from −15% to +50%. A side effect, weighed by the shared slider.",
+      "side_effect": "added"
+    },
+    {
+      "id": "mixed_meal_share",
+      "section": "species",
+      "label": "Mixed meals' share of the result (for the species split)",
+      "format": "percent",
+      "formula": "(kit_outcome + med_outcome) / (kit_outcome + med_outcome + mlk_outcome)"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "SADs averted",
+      "format": "number",
+      "formula": "(kit_outcome + med_outcome + mlk_outcome) * (1 + unmodelled_benefits_adj)",
+      "unit": "SADs"
+    },
+    {
+      "id": "sads_per_dollar",
+      "section": "outcome",
+      "label": "SADs averted per dollar",
+      "format": "number",
+      "formula": "outcome_total / cost_total",
+      "unit": "SADs / $"
+    },
+    {
+      "id": "kg_per_tonne",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Kilograms per tonne",
+      "format": "number",
+      "value": 1000,
+      "kind": "observed",
+      "source": {
+        "title": "NIST, SI units: mass",
+        "url": "https://www.nist.gov/pml/owm/si-units-mass",
+        "quote": "1 tonne (metric ton) = 1000 kilograms",
+        "retrieved": "2026-11-15"
+      }
+    },
+    {
+      "id": "us_kg_co2e_per_kg_meat",
+      "section": "effect",
+      "label": "Climate: greenhouse gases per kg of US meat replaced, net",
+      "format": "number",
+      "formula": "@diet_effects.us_kg_co2e_per_kg_meat",
+      "unit": "kg CO2e / kg",
+      "explainer": "The shared US figure (facts/diet_effects.json): US life cycles, without tropical land-use change, for US eaters."
+    },
+    {
+      "id": "other_meal_kg_co2e",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Climate: greenhouse gases avoided per US meal with only eggs, dairy or fish, net",
+      "format": "number",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "unit": "kg CO2e / meal",
+      "explainer": "Our judgment: an egg or dairy meal is about 0.3 to 0.5 kg CO2e on US life cycles (the shared US dairy serving is 0.3), a fish meal about 0.5 to 1. 0.4, from 0.2 to 0.9."
+    },
+    {
+      "id": "kg_co2e_per_meal",
+      "section": "effect",
+      "label": "Climate: greenhouse gases avoided per US animal-product meal replaced, net of the plant-based meal",
+      "format": "number",
+      "formula": "land_meat_meal_share * meat_per_meal_kg * us_kg_co2e_per_kg_meat + (1 - land_meat_meal_share) * other_meal_kg_co2e",
+      "unit": "kg CO2e / meal",
+      "explainer": "Meat meals at the shared US figure per kg times the shared meat per meal, the other meals at their own judgment: about 1.1 kg."
+    },
+    {
+      "id": "dairy_kg_co2e_per_meal",
+      "section": "effect",
+      "label": "Climate: greenhouse gases avoided per dairy serving replaced",
+      "format": "number",
+      "formula": "@diet_effects.us_dairy_kg_co2e_per_serving",
+      "unit": "kg CO2e / serving",
+      "explainer": "The shared US figure (facts/diet_effects.json, Thoma and colleagues 2013): US and Canadian coffee-shop milk, on the US life cycle as for the meat, not the global figure with tropical land-use change."
+    },
+    {
+      "id": "meat_per_meal_kg",
+      "section": "effect",
+      "label": "Health: meat per meal, carcass weight",
+      "format": "number",
+      "formula": "@diet_effects.meat_per_meal_kg",
+      "unit": "kg / meal",
+      "explainer": "The shared figure (facts/diet_effects.json)."
+    },
+    {
+      "id": "land_meat_meal_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Health: share of the replaced animal-product meals that contain land meat",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: of US meals with animal products, most contain meat or poultry, the rest only eggs, dairy or fish (USDA's What We Eat in America surveys put meat, poultry and seafood in most lunches and dinners). 60%, from 40% to 80%."
+    },
+    {
+      "id": "health_dalys_per_kg_meat",
+      "section": "effect",
+      "label": "Health, side effect: healthy years gained by eaters per kg of land meat not eaten",
+      "format": "number",
+      "formula": "@diet_effects.health_dalys_per_kg_meat",
+      "explainer": "The shared judgment (facts/diet_effects.json): red and processed meat's burden in GBD 2021 against poultry's none and the weak evidence for unprocessed red meat. A side effect, weighed by the shared slider.",
+      "side_effect": "added"
+    },
+    {
+      "id": "seafood_per_meal_kg",
+      "section": "effect",
+      "label": "Health: fish per fish meal, live weight",
+      "format": "number",
+      "formula": "@diet_effects.seafood_per_meal_kg",
+      "unit": "kg / meal",
+      "explainer": "The shared figure (facts/diet_effects.json)."
+    },
+    {
+      "id": "seafood_health_dalys_per_kg",
+      "section": "effect",
+      "label": "Health, side effect: healthy years gained by eaters per kg of fish not eaten (a loss: omega-3)",
+      "format": "number",
+      "formula": "@diet_effects.seafood_health_dalys_per_kg",
+      "explainer": "The shared figure (facts/diet_effects.json). A side effect, weighed by the shared slider.",
+      "side_effect": "added"
+    },
+    {
+      "id": "fish_share_other_meals",
+      "domain": "share",
+      "section": "effect",
+      "label": "Health: share of the meals without land meat that contain fish",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the other replaced meals are mostly egg and dairy dishes, some fish. 30%, from 15% to 50%."
+    },
+    {
+      "id": "methane_share",
+      "section": "species",
+      "label": "Climate: methane's share of the tonnes",
+      "format": "percent",
+      "formula": "@diet_effects.methane_share",
+      "explainer": "The shared figure (facts/diet_effects.json), read by the tonnes' bridge."
+    },
+    {
+      "id": "air_pollution_weight",
+      "section": "species",
+      "label": "Climate: air pollution deaths from farm ammonia, per the site's tonne",
+      "format": "number",
+      "formula": "@diet_effects.air_pollution_weight",
+      "explainer": "The shared figure (facts/diet_effects.json, anchored on US food production's air pollution, Domingo and colleagues 2021), read by the tonnes' bridge."
+    },
+    {
+      "id": "extra_deaths_per_tco2e",
+      "section": "species",
+      "label": "Climate: other deaths per tonne",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: the ammonia's deaths are in air_pollution_weight, so nothing is counted twice."
+    },
+    {
+      "id": "meals_credited",
+      "section": "outcome",
+      "label": "Mixed meals not produced, after every adjustment",
+      "format": "number",
+      "formula": "kit_meals * kit_discounted_years * production_response * kit_total_adj + med_meals * production_response * med_total_adj",
+      "unit": "meals"
+    },
+    {
+      "id": "tco2e_total",
+      "section": "outcome",
+      "label": "Climate: tonnes of CO2e avoided",
+      "format": "number",
+      "formula": "(meals_credited * kg_co2e_per_meal + mlk_servings * discounted_years * mlk_production_response * mlk_total_adj * dairy_kg_co2e_per_meal) / kg_per_tonne",
+      "unit": "tCO2e",
+      "explainer": "The meals and dairy servings not produced, with the same persistence, production response and adjustments as the animals' side."
+    },
+    {
+      "id": "dalys_total",
+      "section": "outcome",
+      "label": "Health, side effect: eaters' healthy years gained",
+      "format": "number",
+      "formula": "meals_credited * (land_meat_meal_share * meat_per_meal_kg * health_dalys_per_kg_meat + (1 - land_meat_meal_share) * fish_share_other_meals * seafood_per_meal_kg * seafood_health_dalys_per_kg)",
+      "unit": "DALYs",
+      "explainer": "Through the production response, since others eat a little more as prices fall; land meat at the shared per-kg figure, fish meals at the shared omega-3 loss."
+    },
+    {
+      "id": "staff_salaries",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Salaries and related expenses, year to 31 July 2025 (all functions)",
+      "format": "usd",
+      "value": 18464391,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 6, statement of functional expenses",
+        "quote": "Salaries and related expenses 5,356,940 4,990,401 8,061,330 4,976 18,413,647 23,726 27,018 50,744 18,464,391",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "fsap_services",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Services the Foundation to Support Animal Protection provided to PETA, year to 31 July 2025",
+      "format": "usd",
+      "value": 22621803,
+      "kind": "observed",
+      "source": {
+        "title": "PETA (People for the Ethical Treatment of Animals, Inc.) financial statements, year ended 31 July 2025 (audited)",
+        "url": "https://www.peta.org/wp-content/uploads/2026/03/PETA-AFS-FY25.pdf",
+        "page": "p. 30, note 12, related party transactions",
+        "quote": "In addition, FSAP provided $22,621,803 in services to PETA during the fiscal year.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "The Foundation to Support Animal Protection (the US \"PETA Foundation\") employs many of the lawyers, scientists, investigators and campaign staff who work for PETA; PETA pays for their services, inside professional services ($27.4m)."
+    },
+    {
+      "id": "fsap_staff_share",
+      "domain": "share",
+      "section": "donor",
+      "label": "Share of the Foundation's own spending that is staff pay",
+      "format": "percent",
+      "value": 0.876,
+      "kind": "observed",
+      "source": {
+        "title": "Foundation to Support Animal Protection, Form 990 for the year to 30 June 2025 (IRS e-file 202611359349304691), Part IX",
+        "url": "https://projects.propublica.org/nonprofits/organizations/521842274",
+        "page": "Part IX lines 5-10",
+        "quote": "Total functional expenses 21,752,297",
+        "note": "Officers $208,573, other wages $15,847,706, pension $169,508, other benefits $1,650,050 and payroll taxes $1,188,932: $19.06m of $21.75m, 87.6%.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "The Foundation's own pay and benefits over its total expenses, applied to its services to PETA (contractors who work like staff count as staff, Convention 1)."
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of total cost",
+      "format": "percent",
+      "formula": "(staff_salaries + fsap_services * fsap_staff_share) / (total_expenses - in_kind_total)",
+      "explainer": "PETA's own: its salaries and the Foundation staff it pays for, over its cash expenses (donated services and goods out, as in the cost)."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_advocacy",
+      "explainer": "The shared pay gap for advocacy and campaign staff (@staff_pay.gap_advocacy)."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "marginal_vs_past_average",
+      "section": "donor",
+      "label": "The next dollar compared with PETA's past average",
+      "format": "percent",
+      "formula": "@next_dollar.peta",
+      "explainer": "PETA's own figure (facts/next_dollar.json, docs/normalization.md 2.10): room × use × run. The cost here is the year's whole food budget (outreach, investigations, company campaigns) over everything it achieved, not a price per kit: more money doesn't buy more requests at a known price, so the next dollar is a share of the average (estimate_basis past_average, Convention 11).",
+      "published": 1
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "sads_per_donor_dollar",
+      "section": "donor",
+      "label": "SADs averted per dollar you give",
+      "format": "small",
+      "formula": "sads_per_dollar * donor_cost_share * marginal_vs_past_average",
+      "unit": "SADs averted / $"
+    },
+    {
+      "id": "sads_fish",
+      "section": "species",
+      "label": "SADs averted per dollar you give: fish",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * mixed_meal_share * @sad_factors.meal_sads_share_fish",
+      "explainer": "Mixed meals split by the site's species shares of a replaced meal."
+    },
+    {
+      "id": "ced_fish",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: fish",
+      "format": "number",
+      "formula": "sads_fish / @aim_sads.fish_2024 * if($rp_species_weights, @welfare_ranges.fish_vs_chicken, @aim_sads.fish_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's species weight (2024 SADs, the version of the shared figures above) taken out and Rethink Priorities' (relative to a chicken) put in. The formula is the standard one; don't edit it except the version, which must match the SAD figure's."
+    },
+    {
+      "id": "sads_chicken",
+      "section": "species",
+      "label": "SADs averted per dollar you give: chicken",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * mixed_meal_share * @sad_factors.meal_sads_share_chicken",
+      "explainer": "Mixed meals split by the site's species shares of a replaced meal."
+    },
+    {
+      "id": "ced_chicken",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: chicken",
+      "format": "number",
+      "formula": "sads_chicken / @aim_sads.chicken_2024 * if($rp_species_weights, @welfare_ranges.chicken_vs_chicken, @aim_sads.chicken_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's species weight (2024 SADs, the version of the shared figures above) taken out and Rethink Priorities' (relative to a chicken) put in. The formula is the standard one; don't edit it except the version, which must match the SAD figure's."
+    },
+    {
+      "id": "sads_pig",
+      "section": "species",
+      "label": "SADs averted per dollar you give: pigs, cows and other mammals",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * mixed_meal_share * @sad_factors.meal_sads_share_pig + sads_per_donor_dollar * (1 - mixed_meal_share)",
+      "explainer": "Mixed meals split by the site's species shares of a replaced meal; dairy servings (cows) all here, as mammals counted as pigs."
+    },
+    {
+      "id": "ced_pig",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: pig",
+      "format": "number",
+      "formula": "sads_pig / @aim_sads.pig_2024 * if($rp_species_weights, @welfare_ranges.pig_vs_chicken, @aim_sads.pig_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's species weight (2024 SADs, the version of the shared figures above) taken out and Rethink Priorities' (relative to a chicken) put in. The formula is the standard one; don't edit it except the version, which must match the SAD figure's."
+    },
+    {
+      "id": "tco2e_bridged",
+      "section": "species",
+      "label": "Climate: tonnes avoided per dollar you give",
+      "format": "number",
+      "formula": "tco2e_total / cost_total * donor_cost_share * marginal_vs_past_average"
+    },
+    {
+      "id": "ced_from_tco2e",
+      "section": "species",
+      "label": "Climate: the tonnes, in this model's unit",
+      "format": "number",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one."
+    },
+    {
+      "id": "dalys_bridged",
+      "section": "species",
+      "label": "Health: eaters' healthy years per dollar you give",
+      "format": "number",
+      "formula": "dalys_total / cost_total * donor_cost_share * marginal_vs_past_average"
+    },
+    {
+      "id": "ced_from_daly",
+      "section": "species",
+      "label": "Health: eaters' healthy years, in this model's unit",
+      "format": "number",
+      "formula": "dalys_bridged * ($uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from healthy years into this model's unit (docs/normalization.md 2.6)."
+    },
+    {
+      "id": "ced_per_donor_dollar",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give",
+      "format": "small",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly",
+      "unit": "chicken pain days / $",
+      "explainer": "Every species, already in chicken pain days, and the climate and eaters' health through their bridges."
+    }
+  ],
+  "output": {
+    "row": "ced_per_donor_dollar",
+    "unit": "ced",
+    "label": "Chicken-equivalent pain days averted per dollar you give",
+    "native": {
+      "row": "sads_per_dollar",
+      "unit": "sad"
+    },
+    "species": [
+      "fish",
+      "chicken",
+      "pig"
+    ]
+  }
+}

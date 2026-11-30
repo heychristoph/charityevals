@@ -14,7 +14,7 @@ Checked:
 | 1 | low | source | pol_attribution_share_shared | "About four groups in New York" understates the public sponsor list (six or more); the California sponsors are not named. | Governor's/ALDF/CAPS pages for S1130/A4283. | Say "one lead of six or more groups in New York" or name them in a `source`; the value stands. | none |
 
 Verdict: pass (0 high, 0 medium, 1 low)
-Model-sha: 489a161e012ea5ee5dfccbd6d13cdbe72e6650913a2ee8c242ee9c13ecfdebcd
+Model-sha: 490d762cf8cee781180a3e7c8e2e78526a6d3ac06f0e0be3bc7581b8a8d25c0c
 Rules: 0.3.13
 
 Re-stamped (17 Nov 2026): the round's low findings fixed in wording (and, for the rainforest model, rows no longer read removed and the branch weights kept free of the mobiliser's share); no value changed at a 100% mobiliser share.
@@ -26,3 +26,5 @@ Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
 
 Re-stamped (28 Nov 2026): Three of its judgments (unowned adult's pain days, owners' wellbeing gap and years burdened) moved unchanged into facts/companion_animals.json, shared with the Humane World for Animals model. Mechanical: headline unchanged, against 1be90087.
+Re-stamped (28 Nov 2026): Three neutering judgments (females' share, litters a year, an unowned adult's pain days) moved unchanged into facts/companion_animals.json, shared with PETA's companion-animal model. Mechanical: headline unchanged, against 1be90087.
+Re-stamped (29 Nov 2026): Identical judgments moved unchanged into shared facts (facts/companion_animals.json: neutering biology, owners' wellbeing gap and duration, placement and treatment pain days; facts/diet_effects.json: meat per meal, health per kg, dairy emissions, methane and air-pollution weights), read by charityevals' PETA models too. Not exact for one row: food assistance (food_suffering_per_pet_day) now reads the shared placement figure, whose range is 0.003-0.03 (was 0.002-0.04); its best value and the page's range are unchanged (2.359e-5 - 6.041e-4). Mechanical: headline unchanged, against deb0ca65.
