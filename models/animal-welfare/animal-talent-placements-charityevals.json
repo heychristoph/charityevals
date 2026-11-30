@@ -10,11 +10,11 @@
   "charity": "animal-talent-placements",
   "owner": "charityevals",
   "theoretical": {
-    "reason": "An idea for a new charity that no one runs yet: Ambitious Impact lists talent placements outside of direct animal organisations among its preliminary ideas for its 2027 animal welfare incubation round.",
+    "reason": "An idea for a new charity that no one runs yet: talent placements outside of direct animal organisations is on Ambitious Impact's preliminary list for its 2027 animal welfare round (titles shared with us); its public post names only the talent category, with placements into animal organisations as its example.",
     "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
     "checked": "2026-11-29"
   },
-  "summary": "An idea, not a charity: Ambitious Impact lists talent placements outside of direct animal organisations among its preliminary ideas for 2027, under its talent category, without an example; this model fills it in as ours: a charity in London that recruits people who care about farm animals, trains them in welfare science and policy, and places them in government, food-company, research and investment roles in the UK and the EU, their employers paying their salaries. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, each placement is valued by the site's one career-change step: the animal welfare part of the work, as dollars of animal welfare charities' work, at the mobiliser's share, after the shared chance that a new organisation succeeds. It comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are how much a welfare-minded insider does for animals beyond what the role's other holder would, and what that is worth against the charities' own work; nothing is measured yet, so the result carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: talent placements outside of direct animal organisations is on Ambitious Impact's preliminary list for its 2027 animal welfare round (titles shared with us), in its talent category, whose public example goes the other way (industry operators placed into animal organisations); this model fills it in as ours: a charity in London that recruits people who care about farm animals, trains them in welfare science and policy, and places them in government, food-company, research and investment roles in the UK and the EU, their employers paying their salaries. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, each placement is valued by the site's one career-change step: the pay the person gives up for the years they stay, at the animal welfare charities' result per dollar, the share the charity caused and the mobiliser's share, after the shared chance that a new organisation succeeds. It comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are how many such roles a small team can help people win, how many it causes, and whether the career step's forgone pay captures what an insider does for animals; nothing is measured yet, so the result carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Talent placements outside of direct animal orgs, an idea for a new charity (2026)",
@@ -27,13 +27,25 @@
       "title": "Ambitious Impact, AIM's first ever dedicated animal welfare incubation program (August 2026)",
       "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
       "type": "evaluation",
-      "note": "The source of AIM's talent category ('Talent meta-charities'); this idea is on its preliminary list for 2027 without a write-up of its own."
+      "note": "The source of AIM's talent category ('Talent meta-charities'), whose example places industry operators into animal organisations; this idea's title is from AIM's preliminary 2027 list, shared with us, without a write-up."
     },
     {
       "title": "Animal Advocacy Careers, Form 990s (ProPublica Nonprofit Explorer)",
       "url": "https://projects.propublica.org/nonprofits/organizations/861554905",
       "type": "data",
       "note": "The closest comparable's budget: $247,941 (2022), $305,363 (2023), $371,344 (2024)."
+    },
+    {
+      "title": "Animal Advocacy Careers, Five years of Animal Advocacy Careers: our journey to impact",
+      "url": "https://forum.effectivealtruism.org/posts/bC4MmaRQ6ybXKvqav/five-years-of-animal-advocacy-careers-our-journey-to-impact",
+      "type": "evaluation",
+      "note": "The closest comparable: placements influenced and with a significant role, and a few outside non-profits."
+    },
+    {
+      "title": "School for Moral Ambition, career fellowships",
+      "url": "https://www.moralambition.org/fellowships/career-fellowships",
+      "type": "evaluation",
+      "note": "Nearby work: a paid food-transition fellowship in Brussels, six-month placements at organisations shaping food policy."
     },
     {
       "title": "Founders Pledge, Horizon Institute for Public Service",
@@ -85,7 +97,7 @@
       "id": "careers",
       "title": "Career changes",
       "kind": "ours",
-      "explainer": "People the charity places in roles with levers on farm animal welfare outside animal organisations: per person placed, the animal welfare part of the work, valued as dollars of animal welfare charities' work for the years they stay, times the share of placements the charity caused and the mobiliser's share (docs/normalization.md 2.8)."
+      "explainer": "People the charity places in roles with levers on farm animal welfare outside animal organisations: per person placed, the pay they give up for the years they stay, valued at animal welfare charities' live result per dollar, times the share of placements the charity caused and the mobiliser's share (docs/normalization.md 2.8)."
     },
     {
       "id": "outcome",
@@ -100,12 +112,11 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity placing people who care about farm animals in government, food companies, research and finance would place **{1000 * careers_changed / cost_total} people** in such roles, if the charity succeeds.",
+    "sentence": "A new charity placing people who care about farm animals in government, food companies, research and finance would place one person in such a role for about **{cost_total / careers_changed|$}** donated, if it succeeds.",
     "questions": {
-      "welfare_work_share": "How much of a placed person's work goes to farm animals beyond what someone else in the job would do?",
-      "welfare_work_value_vs_charity_dollar": "Is an insider's welfare work worth more or less than the same money given to animal charities?",
+      "career_forgone_pay": "How much pay does a placed person give up for the cause?",
       "career_counterfactual_share": "How many of the placements would have happened anyway?",
-      "placements_per_full_year": "How many people a year can a small team place in such roles?",
+      "placements_per_full_year": "How many people a year can a small team help into such roles?",
       "career_years_stayed": "How long do placed people stay in roles where they can help animals?",
       "organisation_success": "How likely is a new organisation to succeed?"
     },
@@ -115,8 +126,8 @@
         "text": "given to the new charity in its first five years"
       },
       {
-        "op": "× {careers_changed / cost_total}",
-        "text": "people placed per dollar"
+        "op": "÷ {cost_total / careers_changed|$}",
+        "text": "per person placed"
       },
       {
         "total": "1000 * careers_changed / cost_total",
@@ -124,7 +135,7 @@
       },
       {
         "op": "× {result / (1000 * careers_changed / cost_total)}",
-        "text": "years of healthy life for each, from the welfare part of their work over the years they stay, after the share the charity caused, its share of the credit and the chance it succeeds"
+        "text": "years of healthy life for each, from the pay they give up for the cause over the years they stay, after the share the charity caused, its share of the credit and the chance it succeeds"
       },
       {
         "total": "result|y",
@@ -185,27 +196,15 @@
         "note": "From a search-engine summary of the post: the EA Forum does not resolve from this environment, to check against the page.",
         "retrieved": "2026-11-29"
       },
-      "explainer": "Our judgment of what the programme costs each year beyond the team: recruiting a cohort of 20 to 40 people a year, two short residential trainings (travel, accommodation, food, as the EU Tech Policy Fellowship covers), expert trainers on farm animal welfare science and policy, mentors and events with host employers. About $80,000 a year (some $3,000 a fellow trained); from $30,000 (training online, staff already in the fixed costs) to $200,000 (paid stipends for some placements where a host can't pay). The programme pays no salaries: host employers pay the people placed."
+      "explainer": "Our judgment of what the programme costs each year beyond the team: recruiting a cohort of 20 to 40 people a year, two short residential trainings (travel, accommodation, food, as the EU Tech Policy Fellowship covers), expert trainers on farm animal welfare science and policy, help with applications, mentors and events with host employers. About $80,000 a year (some $3,000 a person trained); from $30,000 (training online, staff already in the fixed costs) to $200,000. Comparable fellowships pay their fellows (Training for Good stipends of up to $2,250 a month during its placements; Horizon and the School for Moral Ambition pay theirs); this version does not: employers pay the people they hire, and the high end covers short stipends for a few."
     },
     {
       "id": "later_years_scale_share",
-      "domain": "share",
       "section": "cost",
       "label": "Average size of years 2 to 5 against the full-size budget",
       "format": "percent",
-      "value": {
-        "low": 0.6,
-        "best": 0.8,
-        "high": 1
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Ambitious Impact, CEA template of its 2026 idea reports: fixed costs in the first year against at scale",
-        "url": "https://docs.google.com/spreadsheets/d/1i3RAtRytLMSrSRFB6mHGxRI6B2XDS2Ok1fiKniOszwk/edit",
-        "cell": "Main CEA!B21:B22",
-        "retrieved": "2026-11-28"
-      },
-      "explainer": "Our judgment, the idea default: a new charity grows into its full budget, from about half of it in year one (Ambitious Impact's suggested $130,000 against $280,000 at scale) to all of it by year three or four, so years two to five average about 80% of full size, from 60% (slow growth: host employers take time to sign up) to 100% (full size from year two). The placements grow with it (careers_changed)."
+      "formula": "@new_charity.later_years_scale_share",
+      "explainer": "The shared growth of a new charity into its full budget (facts: new_charity.later_years_scale_share): from about half of it in year one to all of it by year three or four. The placements grow with it (careers_changed)."
     },
     {
       "id": "later_year_budget",
@@ -536,7 +535,7 @@
       "id": "placements_per_full_year",
       "domain": "positive",
       "section": "careers",
-      "label": "People placed a year in roles with levers on farm animal welfare, at full size",
+      "label": "People a year who win roles with levers on farm animal welfare with the charity's help, at full size",
       "format": "number",
       "value": {
         "low": 5,
@@ -545,13 +544,13 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "Founders Pledge, Horizon Institute for Public Service (2023): placements of a US tech-policy fellowship founded in 2022",
-        "url": "https://founderspledge.com/research/horizon-institute-for-public-service",
-        "quote": "Horizon has placed 50+ fellows into public policy roles to date.",
-        "retrieved": "2026-11-29",
-        "note": "Horizon spent $4,214,849 in 2023 and $5,243,974 in 2024 (Form 990s, https://projects.propublica.org/nonprofits/organizations/874657441), paying its fellows. Animal Advocacy Careers, on $248,000 to $371,000 a year, reports 50+ positions from its online course and 20+ from advising over its first years, and 'at least 5' high-impact placements outside non-profits (its 'Five years' post, search summary, to check against the page); Training for Good placed 7 fellows of one cohort in European think tanks."
+        "title": "Animal Advocacy Careers, Five years of Animal Advocacy Careers: our journey to impact (EA Forum)",
+        "url": "https://forum.effectivealtruism.org/posts/bC4MmaRQ6ybXKvqav/five-years-of-animal-advocacy-careers-our-journey-to-impact",
+        "quote": "at least 5 placements landed high-impact opportunities in society ... from outside non-profits",
+        "note": "Over its first five years on about $950,000 in all: 105 placements influenced, 35 with a significant role (the auditor's reading of the post, round 1). Read here from the audit and search summaries; the EA Forum does not resolve from this environment.",
+        "retrieved": "2026-11-30"
       },
-      "explainer": "Our judgment: a team of three to five on about half a million dollars a year places 12 people a year (5 to 25) in roles where they can improve farm animal welfare: animal welfare and food policy posts in Defra, the Food Standards Agency and the European Commission, MPs' and MEPs' offices, food companies' sourcing and sustainability teams, animal-science research groups and investors' ESG teams. Anchored on placement programmes a few years after founding: Training for Good's 7 of one cohort, Animal Advocacy Careers' few placements outside non-profits, and Horizon's 50 in its first year or so on ten times the budget. Such roles are fewer and harder to enter than jobs at animal organisations; a placement counts only for a role with such a lever."
+      "explainer": "Our judgment, anchored on the one comparable whose placements employers pay for: Animal Advocacy Careers, which trains, advises and matches people and whose placements win their jobs in the employers' own hiring. It influenced about 21 placements a year (7 with a significant role) on about $190,000 a year, almost all at animal organisations, with a few outside non-profits without much effort. This charity spends about two and a half times that at full size, all of it on outside roles, which are fewer and filled by open competition (UK civil service and EU posts) or ordinary hiring: 12 a year, from 5 to 25. No count of yearly openings in the target posts was found; for scale, Animal Advocacy Careers puts the movement's own high-leverage roles at about 50 a year, and the outside posts span many more employers. Training for Good (paid four-to-six-month think-tank placements), Horizon (fellows' pay funded, 50+ placed in its first year or so on $4-5 million a year) and the School for Moral Ambition's paid fellowships are designs this version does not follow. A placement counts only for a role with a lever on farm animal welfare: animal welfare and food policy posts in Defra, the Food Standards Agency and the European Commission, MPs' and MEPs' offices, food companies' sourcing and sustainability teams, animal-science research groups and investors' ESG teams."
     },
     {
       "id": "careers_changed",
@@ -562,60 +561,12 @@
       "formula": "placements_per_full_year * (years_counted - 1) * later_years_scale_share"
     },
     {
-      "id": "placed_role_pay",
-      "domain": "positive",
-      "section": "careers",
-      "label": "Yearly pay of the roles people are placed in (US dollars)",
-      "format": "usd",
-      "value": {
-        "low": 40000,
-        "best": 65000,
-        "high": 110000
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment of what the host employers pay a placed person a year: mid-level policy posts in the UK civil service (higher executive officer to grade 7, about £38,000 to £60,000), entry administrator posts in the EU institutions (AD5, about €70,000), and sustainability, research and ESG analyst posts in food companies and investors, mostly £45,000 to £80,000. About $65,000; from $40,000 (junior research and policy posts) to $110,000 (senior private-sector roles)."
-    },
-    {
-      "id": "welfare_work_share",
-      "domain": "share",
-      "section": "careers",
-      "label": "Share of a placed person's work that improves farm animal welfare beyond what the role's other likely holder would do",
-      "format": "percent",
-      "value": {
-        "low": 0.05,
-        "best": 0.15,
-        "high": 0.4
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Animal Advocacy Careers, Quick intro: seeking insiders at major food companies (EA Forum): mapping the most promising paths for accelerating animal welfare progress from within large food manufacturers and retailers",
-        "url": "https://forum.effectivealtruism.org/posts/h7T4QzdGM2yrJid38/quick-intro-seeking-insiders-at-major-food-companies",
-        "note": "From a search-engine summary: the EA Forum does not resolve from this environment, to check against the page.",
-        "retrieved": "2026-11-29"
-      },
-      "explainer": "Our judgment. The role would be filled anyway, by someone who does its ordinary duties; what the placement adds is the placed person pushing for farm animals within them: drafting and arguing for welfare provisions, raising welfare in sourcing standards, choosing welfare questions for research, weighing welfare in investment analysis. 15% of their working effort, from 5% (a role with little room or an employer that resists) to 40% (an animal welfare policy post whose holder sets its direction). No study measures it."
-    },
-    {
-      "id": "welfare_work_value_vs_charity_dollar",
-      "domain": "positive",
-      "section": "careers",
-      "label": "Value of the placed person's welfare work per dollar of their pay, against a dollar of animal welfare charities' work",
-      "format": "multiple",
-      "value": {
-        "low": 0.25,
-        "best": 1,
-        "high": 4
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment. A dollar of a welfare-minded insider's paid time spent on welfare, against a dollar given to the animal welfare charities on the rankings (corporate and policy campaigners, mostly). The insider has authority and access that campaigners lack (they draft the rule or the sourcing policy) but none of the campaigners' pressure, and works alone inside an employer with other goals; the ranked charities' dollar also pays their overheads. No study compares the two, so the best guess is even, from a quarter (insiders mostly blocked) to four times (a well-placed official or buyer moves what campaigns only ask for)."
-    },
-    {
       "id": "career_forgone_pay",
       "section": "careers",
-      "label": "Animal welfare work a placed person contributes a year, in dollars of animal welfare charities' work (US$)",
+      "label": "Pay a career changer gives up per year (US$)",
       "format": "usd",
-      "formula": "placed_role_pay * welfare_work_share * welfare_work_value_vs_charity_dollar",
-      "explainer": "What stands in for forgone pay in the shared career step (docs/normalization.md 2.8). A person who moves to a charity for less pay gives the difference in kind; here the host employer pays the whole salary, so the animal welfare part of the work comes to the cause at no cost to it: the pay times the share of the work that goes to welfare, times what that work is worth against a dollar of the cause's charities. The employer and the person are mobilised: the career step multiplies by the mobiliser's share."
+      "formula": "@meta.career_forgone_pay_default",
+      "explainer": "The site's shared default ($15,000 a year, $5,000 to $30,000; facts: meta.career_forgone_pay_default): no survey of the people placed exists yet. Most of the posts are in public service (civil service, EU institutions, MPs' offices, research), which pay less than the private-sector jobs open to the same people; food-company and investor roles give up little, which the low end covers. The step credits only what the person gives up for the cause; the employer pays for work it gets done either way (the role is filled whoever holds it, and the placed person does its own duties with welfare in mind, taking no hours from its other goals), so the employer's resources carry no cost row under the mobiliser's share (docs/normalization.md 2.24)."
     },
     {
       "id": "career_years_stayed",
@@ -664,18 +615,17 @@
       "format": "percent",
       "value": {
         "low": 0.15,
-        "best": 0.35,
+        "best": 0.33,
         "high": 0.6
       },
       "kind": "judgment",
       "source": {
-        "title": "Animal Advocacy Careers, Evidence from two studies of EA careers advice interventions (EA Forum): longitudinal studies of its advising calls and online course",
-        "url": "https://forum.effectivealtruism.org/posts/EGoLAH7xaMKt9QHyA/evidence-from-two-studies-of-ea-careers-advice-interventions",
-        "quote": "tentative evidence of positive effects from both services",
-        "note": "From a search-engine summary: the EA Forum does not resolve from this environment, to check against the page. The site's default for a career change is 30% (10% to 60%, facts: meta.career_counterfactual_share_default).",
-        "retrieved": "2026-11-29"
+        "title": "Animal Advocacy Careers, Five years of Animal Advocacy Careers: our journey to impact (EA Forum): 35 of the 105 placements it influenced were ones where it had a significant role",
+        "url": "https://forum.effectivealtruism.org/posts/bC4MmaRQ6ybXKvqav/five-years-of-animal-advocacy-careers-our-journey-to-impact",
+        "note": "The counts as the round-1 audit read them from the post; its studies of careers advice (https://forum.effectivealtruism.org/posts/EGoLAH7xaMKt9QHyA/evidence-from-two-studies-of-ea-careers-advice-interventions) find 'tentative evidence of positive effects from both services'. The site's default for a career change is 30% (10% to 60%, facts: meta.career_counterfactual_share_default). The EA Forum does not resolve from this environment.",
+        "retrieved": "2026-11-30"
       },
-      "explainer": "Our judgment of the share of placements that would not have happened without the charity, with someone who acts for animals in such a role: those it recruits already care about animals and are employable, and some would have found such a role on their own; its matching, training and employer network move people into roles they would not have sought or got. Advice and courses show only tentative effects in Animal Advocacy Careers' own studies; a placement with an employer network does more than advice. 35%, from 15% to 60%, around the site's default for a career change (30%, 10% to 60%)."
+      "explainer": "Our judgment of the share of placements that would not have happened without the charity: those it recruits already care about animals and are employable, and some would have found such a role on their own, including through Animal Advocacy Careers' advising and job board or the School for Moral Ambition's Brussels food fellowship, which draw on the same people in London and Brussels. Anchored on Animal Advocacy Careers' own ratio, a significant role in 35 of the 105 placements it influenced (33%), beside its studies' tentative effects of advice; 33%, from 15% to 60%, around the site's default (30%)."
     },
     {
       "id": "career_change_value",
@@ -750,7 +700,7 @@
         "note": "From a search-engine summary: the EA Forum does not resolve from this environment, to check against the page.",
         "retrieved": "2026-11-29"
       },
-      "explainer": "Our judgment of a side effect beyond the placed people's own work: advocates seek insiders at food companies for how decisions are made (Animal Advocacy Careers' call cited), and placed people pass on information and introductions that make campaigns better aimed. 10% of the value, from none to 30%."
+      "explainer": "Our judgment of a side effect beyond the placed people's own work: placed people can pass on information and introductions that make campaigns better aimed. Context only: Animal Advocacy Careers is mapping insider career paths in large food companies (the call cited), which shows advocates value insiders' knowledge but gives no figure. 10% of the value, from none to 30%."
     },
     {
       "id": "careers_value",
