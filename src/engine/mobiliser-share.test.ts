@@ -88,7 +88,7 @@ describe("views", () => {
 const NET_HARM = [
   "animal-policy-international-charityevals", "aspca-charityevals-farm-animals", "carbon180-charityevals", "coalition-for-rainforest-nations-charityevals",
   "drug-policy-alliance-charityevals", "evergreen-collaborative-charityevals", "humane-society-of-the-united-states-charityevals-farm-animals",
-  "industrious-labs-charityevals", "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "the-humane-league-charityevals-other-programmes",
+  "industrious-labs-charityevals", "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy", "the-humane-league-charityevals-other-programmes",
   "union-of-concerned-scientists-charityevals-climate",
 ];
 // Mixed: money this one shifts earns only the gain over where it would have gone (V − V_before, 2.8), and
