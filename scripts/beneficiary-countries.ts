@@ -45,6 +45,7 @@ type Decision = { b: Beneficiaries; method: string; note: string } | { inherit: 
 const OURS: Record<string, { b: Beneficiaries; note: string }> = {
   "oxygen-access-project-charityevals": { b: { NGA: 1 }, note: "Our build: the 23 secondary facilities in Gombe State, Nigeria, where the charity worked in 2025 (trustees' report)." },
   "respira-health-charityevals": { b: { IND: 1 }, note: "Our build: the pilot's participants, adults in India recruited through social media adverts." },
+  "animal-talent-placements-charityevals": { b: "destinations", note: "Our idea model, placing people: the animal welfare part of their work is valued at the animal welfare charities' live figure, which brings those charities' own countries." },
   "juvenile-fish-welfare-charityevals": { b: { IND: 1 }, note: "Our idea model: the new charity is placed in India, where the fry it would reach are raised." },
   "china-animal-welfare-charityevals": { b: { CHN: 1 }, note: "Our idea model: the new charity is placed in China, where the sows it would reach are kept." },
   "animal-senior-talent-charityevals": { b: "destinations", note: "Changes careers: the animal organisations the fellows join, read live, bring their own countries." },
