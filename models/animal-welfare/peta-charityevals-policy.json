@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "peta",
   "owner": "charityevals",
-  "summary": "PETA (People for the Ethical Treatment of Animals, Inc., Norfolk, Virginia) campaigns against the use of animals in experiments, clothing and entertainment; this model covers its work on government policy in the year to 31 July 2025: its share of the push behind NIH's and FDA's moves away from animal tests, and the complaints and litigation that freed 310 animals from an Oregon roadside zoo and a chimpanzee from solitary confinement. At the site's defaults it comes to about {{result}} years of healthy life per $1,000, a small net harm, almost all of it a side effect on people's health rather than the animals: NIH's refusal of animal-only proposals may cost research a little, while FDA's change frees some drug-safety testing money (about $500 a use, mostly rodents) for methods that may predict better. The sign of that side effect is uncertain and rests mostly on how much better or worse the methods replacing NIH-funded animal studies do: in about two draws in five the policies are reversed and do almost nothing, and where they hold the effect is a harm in about half and a gain in the rest, so the result is mostly uncertainty. Every branch is our judgment, discounted for missing outcome data. Its company campaigns, vegan outreach and companion-animal services have their own models.",
+  "summary": "PETA (People for the Ethical Treatment of Animals, Inc., Norfolk, Virginia) campaigns against the use of animals in experiments, clothing and entertainment; this model covers its work on government policy in the year to 31 July 2025: its share of the push behind NIH's and FDA's moves away from animal tests, and the complaints and litigation that freed 310 animals from an Oregon roadside zoo and a chimpanzee from solitary confinement. At the site's defaults it comes to about {{result}} years of healthy life per $1,000, a small net harm, almost all of it a side effect on people's health rather than the animals: NIH's refusal of animal-only proposals may cost research a little, while FDA's change frees some drug-safety testing money (about $250 a use, mostly rodents) for methods that may predict better. The sign of that side effect is uncertain and rests mostly on how much better or worse the methods replacing NIH-funded animal studies do: in about two draws in five the policies are reversed and do almost nothing, and where they hold the effect is a harm in about half and a gain in the rest, so the result is mostly uncertainty. Every branch is our judgment, discounted for missing outcome data. Its company campaigns, vegan outreach and companion-animal services have their own models.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: PETA campaigns for government policy on animal testing and captive wild animals (year to 31 July 2025)",
@@ -833,12 +833,12 @@
       "id": "gov_fda_testing_spend",
       "domain": "positive",
       "section": "effect",
-      "label": "Health, side effect: US spending a year on nonclinical safety testing of drugs (contract labs and in-house)",
+      "label": "Health, side effect: US spending a year on nonclinical safety testing of drugs (the contract preclinical market as its stand-in)",
       "format": "usd",
       "value": {
-        "low": 3000000000,
-        "best": 4500000000,
-        "high": 7000000000
+        "low": 1800000000,
+        "best": 2120000000,
+        "high": 2500000000
       },
       "kind": "estimate",
       "source": {
@@ -848,7 +848,7 @@
         "quote": "The U.S. preclinical CRO market size was valued at USD 2.12 billion in 2024",
         "retrieved": "2026-11-28"
       },
-      "explainer": "The US contract preclinical market, $2.12 billion in 2024 (all services, of which safety testing is the larger part), plus drug developers' in-house testing of about as much again: about $4.5 billion, from $3 billion to $7 billion. FDA's figure of about $50,000 per animal is for primates in antibody programmes only; rodents, most of the uses, cost far less."
+      "explainer": "The US contract preclinical market, $2.12 billion in 2024, as the stand-in for FDA-required safety testing: it leaves out developers' in-house testing but includes discovery work that is not required testing, two parts no source we found sizes, so they are taken to offset. $2.12 billion, from $1.8 billion to $2.5 billion."
     },
     {
       "id": "gov_fda_dollars_per_use",
@@ -856,7 +856,7 @@
       "label": "Health, side effect: developers' testing money behind each animal use FDA's changes bear on",
       "format": "usd",
       "formula": "gov_fda_testing_spend / (gov_fda_share_of_uses * (gov_rodents_us * gov_funded_share + gov_covered_all_us))",
-      "explainer": "The US testing spend over the FDA arm's share of the uses the changes bear on, the NIH arm's construction: about $500 a use, mostly rodents."
+      "explainer": "The US testing spend over the FDA arm's share of the uses the changes bear on, the NIH arm's construction: about $250 a use, mostly rodents."
     },
     {
       "id": "gov_fda_lag_years",
@@ -871,7 +871,7 @@
       },
       "kind": "judgment",
       "unit": "years",
-      "explainer": "Our judgment: a safety test sits just before first-in-human trials, so a drug it affects reaches patients after clinical development and review, about 8 years plus review (DiMasi, Grabowski and Hansen 2016, Journal of Health Economics), sooner than research's 17-year lag. 10 years, from 7 to 15."
+      "explainer": "Our judgment: a safety test sits just before first-in-human trials, so a drug it affects reaches patients after clinical development and review, about 8 years of clinical development (around 95 months, DiMasi, Grabowski and Hansen 2016, Journal of Health Economics) and then uptake, sooner than research's 17-year lag. 10 years, from 7 to 15."
     },
     {
       "id": "gov_fda_lag_discount",
@@ -885,8 +885,8 @@
       "section": "effect",
       "label": "Health, side effect: NIH research money behind each animal use the changes bear on",
       "format": "usd",
-      "formula": "gov_nih_budget * gov_nih_animal_share / (gov_rodents_us * gov_funded_share + gov_covered_all_us)",
-      "explainer": "NIH's animal-research money over the uses it bears on: about $400 a use."
+      "formula": "gov_nih_budget * gov_nih_animal_share / ((1 - gov_fda_share_of_uses) * (gov_rodents_us * gov_funded_share + gov_covered_all_us))",
+      "explainer": "NIH's animal-research money over the NIH arm's share of the uses the changes bear on (the FDA arm's share is FDA's): about $460 a use."
     },
     {
       "id": "herg_research_gbp",
