@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "peta",
   "owner": "charityevals",
-  "summary": "PETA (People for the Ethical Treatment of Animals, Inc., Norfolk, Virginia) campaigns against the use of animals in experiments, clothing and entertainment; this model covers its work on government policy in the year to 31 July 2025: its share of the push behind NIH's and FDA's moves away from animal tests, and the complaints and litigation that freed 310 animals from an Oregon roadside zoo and a chimpanzee from solitary confinement. At the site's defaults it comes to about {{result}} years of healthy life per $1,000, almost all of it a side effect on people's health, not the animals: FDA's change frees costly drug-safety testing (about $50,000 a monkey) for methods that may predict better, while NIH's refusal of animal-only proposals may cost research a little. That side effect's sign is uncertain, and most simulation draws fall below zero although the best guess is a gain, so the result is mostly uncertainty; every branch is our judgment, discounted for missing outcome data. Its company campaigns, vegan outreach and companion-animal services have their own models.",
+  "summary": "PETA (People for the Ethical Treatment of Animals, Inc., Norfolk, Virginia) campaigns against the use of animals in experiments, clothing and entertainment; this model covers its work on government policy in the year to 31 July 2025: its share of the push behind NIH's and FDA's moves away from animal tests, and the complaints and litigation that freed 310 animals from an Oregon roadside zoo and a chimpanzee from solitary confinement. At the site's defaults it comes to about {{result}} years of healthy life per $1,000, a small net harm, almost all of it a side effect on people's health rather than the animals: NIH's refusal of animal-only proposals may cost research a little, while FDA's change frees some drug-safety testing money (about $500 a use, mostly rodents) for methods that may predict better. The sign of that side effect is uncertain and rests mostly on how much better or worse the methods replacing NIH-funded animal studies do: in about two draws in five the policies are reversed and do almost nothing, and where they hold the effect is a harm in about half and a gain in the rest, so the result is mostly uncertainty. Every branch is our judgment, discounted for missing outcome data. Its company campaigns, vegan outreach and companion-animal services have their own models.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: PETA campaigns for government policy on animal testing and captive wild animals (year to 31 July 2025)",
@@ -830,26 +830,55 @@
       "explainer": "Our judgment around an NIH staff estimate that about 47% of NIH-funded research involves animals, widely repeated; we found no primary NIH publication of it, so the range is wide. 47%, from 30% to 60%."
     },
     {
-      "id": "gov_fda_dollars_per_use",
+      "id": "gov_fda_testing_spend",
       "domain": "positive",
       "section": "effect",
-      "label": "Health, side effect: developers' testing money behind each animal use FDA's changes bear on",
+      "label": "Health, side effect: US spending a year on nonclinical safety testing of drugs (contract labs and in-house)",
       "format": "usd",
       "value": {
-        "low": 2000,
-        "best": 10000,
-        "high": 50000
+        "low": 3000000000,
+        "best": 4500000000,
+        "high": 7000000000
       },
       "kind": "estimate",
       "source": {
-        "title": "FDA, FDA releases draft guidance on reducing testing on non-human primates for monoclonal antibodies (2 December 2025)",
-        "url": "https://www.fda.gov/news-events/press-announcements/fda-releases-draft-guidance-reducing-testing-non-human-primates-monoclonal-antibodies",
-        "page": "press release",
-        "quote": "A typical nonclinical program with a monoclonal antibody product could include more than 100 non-human primates",
-        "note": "The release puts the cost at approximately $50,000 per animal.",
+        "title": "BioSpace (Precedence Research), U.S. Preclinical CRO Market Size to Surpass USD 4.66 Billion by 2034 (25 February 2025)",
+        "url": "https://www.biospace.com/press-releases/u-s-preclinical-cro-market-size-to-surpass-usd-4-66-billion-by-2034",
+        "page": "release",
+        "quote": "The U.S. preclinical CRO market size was valued at USD 2.12 billion in 2024",
         "retrieved": "2026-11-28"
       },
-      "explainer": "Primates in antibody safety programmes cost about $50,000 each (FDA); the uses FDA's changes bear on also include dogs and rodents in toxicology, which cost far less. About $10,000 a use, from $2,000 to $50,000."
+      "explainer": "The US contract preclinical market, $2.12 billion in 2024 (all services, of which safety testing is the larger part), plus drug developers' in-house testing of about as much again: about $4.5 billion, from $3 billion to $7 billion. FDA's figure of about $50,000 per animal is for primates in antibody programmes only; rodents, most of the uses, cost far less."
+    },
+    {
+      "id": "gov_fda_dollars_per_use",
+      "section": "effect",
+      "label": "Health, side effect: developers' testing money behind each animal use FDA's changes bear on",
+      "format": "usd",
+      "formula": "gov_fda_testing_spend / (gov_fda_share_of_uses * (gov_rodents_us * gov_funded_share + gov_covered_all_us))",
+      "explainer": "The US testing spend over the FDA arm's share of the uses the changes bear on, the NIH arm's construction: about $500 a use, mostly rodents."
+    },
+    {
+      "id": "gov_fda_lag_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Health, side effect: years from a changed safety test to health gains",
+      "format": "number",
+      "value": {
+        "low": 7,
+        "best": 10,
+        "high": 15
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: a safety test sits just before first-in-human trials, so a drug it affects reaches patients after clinical development and review, about 8 years plus review (DiMasi, Grabowski and Hansen 2016, Journal of Health Economics), sooner than research's 17-year lag. 10 years, from 7 to 15."
+    },
+    {
+      "id": "gov_fda_lag_discount",
+      "section": "effect",
+      "label": "Health, side effect: the FDA arm's lag discounted",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -gov_fda_lag_years"
     },
     {
       "id": "gov_research_dollars_per_use",
@@ -974,7 +1003,7 @@
       "label": "Health, side effect: research money per healthy year it eventually buys (2025 $)",
       "format": "usd",
       "formula": "herg_research_per_qaly_gbp * @cpi.gbr_2025 / @cpi.gbr_2005 * @fx.usd_per_gbp_2025 * gov_research_return_factor",
-      "explainer": "HERG's figure in 2025 prices and dollars (Convention 8: UK prices, then the 2025 rate), times the factor above: about $15,000."
+      "explainer": "HERG's figure in 2025 prices and dollars (Convention 8: UK prices, then the 2025 rate), times the factor above: about $12,700."
     },
     {
       "id": "gov_research_lag_years",
@@ -994,7 +1023,7 @@
     {
       "id": "gov_health_lag_discount",
       "section": "effect",
-      "label": "Health, side effect: the research lag discounted",
+      "label": "Health, side effect: the NIH arm's research lag discounted",
       "format": "number",
       "formula": "(1 + $discount_rate) ^ -gov_research_lag_years"
     },
@@ -1047,9 +1076,9 @@
       "section": "effect",
       "label": "Health: people's healthy years gained (+) or lost (−) per animal use the changes end",
       "format": "number",
-      "formula": "(gov_fda_share_of_uses * gov_gap_fda * gov_fda_dollars_per_use + (1 - gov_fda_share_of_uses) * gov_gap_nih * gov_research_dollars_per_use) / gov_dollars_per_daly_research * gov_health_lag_discount",
+      "formula": "(gov_fda_share_of_uses * gov_gap_fda * gov_fda_dollars_per_use * gov_fda_lag_discount + (1 - gov_fda_share_of_uses) * gov_gap_nih * gov_research_dollars_per_use * gov_health_lag_discount) / gov_dollars_per_daly_research",
       "unit": "DALYs / animal",
-      "explainer": "For each arm, the money behind a use times how much better or worse the replacing methods do, over what research pays per healthy year, after the research lag."
+      "explainer": "For each arm, the money behind a use times how much better or worse the replacing methods do, after its own lag (10 years for safety tests, 17 for research), over what research pays per healthy year."
     },
     {
       "id": "gov_human_dalys",

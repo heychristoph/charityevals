@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "peta",
   "owner": "charityevals",
-  "summary": "PETA's campaigns aimed at companies and institutions in the year to 31 July 2025: labs, airlines, food-industry sponsors and schools dropping animal tests and dissection (a university marmoset lab closed, Maleth Aero stopped flying monkeys, Kewpie and the University of Wisconsin food institute's sponsors stopped animal tests, 10,000 silicone frogs replaced dissected ones), and retailers dropping fur, exotic skins, mohair, cashmere and angora (Von Maur, SHEIN's sellers, October's Very Own, Zumiez, Tailored Brands; Max Mara's pledge only ruled out a return, since it had sold no fur for several seasons). At the site's defaults it comes to about {{result}} years of healthy life per $1,000: the animals under these commitments are tens of thousands and each is spared weeks of suffering at most, and nobody counts them, so the range runs over about two orders of magnitude, almost all judgment; every branch is discounted for missing outcome data. PETA's glue-trap wins came after the year and are not counted. Its work on government policy, its vegan outreach and its companion-animal services have their own models.",
+  "summary": "PETA's campaigns aimed at companies and institutions in the year to 31 July 2025: labs, airlines, food-industry sponsors and schools dropping animal tests and dissection (a university marmoset lab closed, Maleth Aero stopped flying monkeys, Kewpie and the University of Wisconsin food institute's sponsors stopped animal tests, about 8,000 silicone frogs given to teachers, some used in place of dissected frogs), and retailers dropping fur, exotic skins, mohair, cashmere and angora (Von Maur, SHEIN's sellers, October's Very Own, Zumiez, Tailored Brands; Max Mara's pledge only ruled out a return, since it had sold no fur for several seasons). At the site's defaults it comes to about {{result}} years of healthy life per $1,000: the animals under these commitments are tens of thousands and each is spared weeks of suffering at most, and nobody counts them, so the range runs over about two orders of magnitude, almost all judgment; every branch is discounted for missing outcome data. PETA's glue-trap wins came after the year and are not counted. Its work on government policy, its vegan outreach and its companion-animal services have their own models.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: PETA campaigns aimed at companies and institutions (animal testing, fur, skins and fibres; year to 31 July 2025)",
@@ -46,7 +46,8 @@
       "fur_vonmaur_share": "What share of US fur did Von Maur sell?",
       "fur_not_bought_elsewhere": "How much of that fur did buyers not buy elsewhere?",
       "fur_partner_share": "How much of the push on those retailers was PETA's?",
-      "lab_others_per_year": "How many mice, rats and frogs a year did the companies' and schools' pledges spare?"
+      "lab_others_per_year": "How many mice, rats and other animals a year did the companies' pledges spare?",
+      "lab_frogs_used_share": "How many of the silicone frogs PETA gave were used in place of a dissection?"
     },
     "steps": [
       {
@@ -832,9 +833,9 @@
     {
       "id": "frog_raw",
       "section": "effect",
-      "label": "Classroom dissection: SADs averted, before adjustments",
+      "label": "Classroom dissection: SADs averted, before adjustments (the models' later uses about a year away on average, discounted)",
       "format": "number",
-      "formula": "lab_frogs_net * frog_sads_per_frog",
+      "formula": "lab_frogs_net * frog_sads_per_frog * (1 + $discount_rate) ^ -1",
       "unit": "SADs"
     },
     {
