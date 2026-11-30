@@ -36,7 +36,9 @@ when the rows change.
   budget ends.
 - **I2. Budget from the reference class.** Year one is `@new_charity.budget_year_1`; later years
   `(@new_charity.fixed_costs_at_scale + variable_costs_later_years) × later_years_scale_share`, the
-  fixed costs from incubated charities' own accounts in years two to five (not an incubator's template). The
+  fixed costs from incubated charities' own accounts in years two to five (not an incubator's template), the
+  growth into that full size the shared `@new_charity.later_years_scale_share` (80%, 60% to 100%; never typed:
+  the lint's `idea` code flags a typed one unless it is a sourced estimate from the write-up's own plan). The
   variable costs come from unit costs of comparable programmes at the reach assumed (staff per farm,
   per school, per district; materials; grants). `programme_share` is anchored on the accounts of small
   charities in the same field two to five years after founding (an incubator's alumni, their audited
