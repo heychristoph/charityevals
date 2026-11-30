@@ -57,6 +57,12 @@ export function literals(n: Node | undefined, out: number[] = []): number[] {
   return out;
 }
 
+/** SAD facts for chicken changes that are no pledge (a hatchery's switch, not a company's promise): no shared
+ * record of pledges kept applies, so implementation_adj may be a ranged judgment. Each is named here on purpose. */
+const NO_PLEDGE_RATE = ["sad_factors.sads_per_male_chick_cull_averted", "sad_factors.sads_per_layer_cockerel_reared"];
+/** SAD facts whose changes the shared fulfilment rates track (cage-free and broiler pledges). */
+const PLEDGE_TRACKED = ["sad_factors.sads_per_hen_year_", "sad_factors.sads_per_broiler_"];
+
 /** Every row the given row reads, directly or through other rows. */
 function upstream(m: ResolvedModel, id: string): Set<string> {
   const seen = new Set<string>();
@@ -361,10 +367,19 @@ export function lintModel(lib: Library, m: ResolvedModel, today = new Date(), op
   // implementation_adj is 1 (templates.md, corporate-campaign accountability), which reads no fulfilment rate.
   const observedOnly = (row: string) => family === "corporate-campaign" && row === "implementation_adj" && squash(m.byId.get(row)?.formula ?? "") === "1";
   // Pig, fish and shrimp pledges have no shared record of pledges kept: a ranged judgment is the rule there.
+  // So does a change that is no pledge at all (NO_PLEDGE_RATE: a hatchery's in-ovo sexing), named positively:
+  // its SADs read such a fact and none of the pledge-tracked ones, so a pledge model's SADs typed or read
+  // another way never escape the shared rate.
+  const sadFacts = () => [...upstream(m, "sads_per_animal_year")].flatMap((id) => m.byId.get(id)?.factDeps ?? []);
+  const noPledge = () => {
+    const facts = sadFacts();
+    return facts.some((f) => NO_PLEDGE_RATE.includes(f)) && !facts.some((f) => PLEDGE_TRACKED.some((p) => f.startsWith(p)));
+  };
   const noSharedRate = (row: string) => {
     const r = m.byId.get(row);
     const species = m.output?.species ?? [];
-    return family === "corporate-campaign" && row === "implementation_adj" && species.length > 0 && species.every((s) => ["fish", "pig", "shrimp"].includes(s)) && r?.kind === "judgment" && hasRange(r.value);
+    return family === "corporate-campaign" && row === "implementation_adj" && r?.kind === "judgment" && hasRange(r.value)
+      && ((species.length > 0 && species.every((s) => ["fish", "pig", "shrimp"].includes(s))) || noPledge());
   };
   for (const rd of spec.reads)
     if (m.byId.has(rd.row) && !observedOnly(rd.row) && !noSharedRate(rd.row) && !readsRef(m, rd.row, rd.ref))
