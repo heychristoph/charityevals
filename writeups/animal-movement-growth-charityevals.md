@@ -12,7 +12,7 @@ Ambitious Impact's [August 2026 post](https://ambitiousimpact.substack.com/p/aim
 - Anima International runs a [three-week fellowship](https://forum.effectivealtruism.org/posts/dihW2S6rgtDy6Ekks) for people considering a career in animal advocacy;
 - The Humane League and Animal Advocacy Careers run the Campaigner's Edge course.
 
-A new recruiting course or fellowship would repeat these, so this model doesn't count one. **What doesn't exist** is the step after: a paid first job. Animal Advocacy Careers' fundraising work placements brought 8 new people into the movement, 4 of whom stayed in permanent positions, but it has stopped them, and its five-year review lists what it continues without them. So the new charity would:
+A new recruiting course or fellowship would repeat these, so this model doesn't count one. **What doesn't exist** is the step after: a paid first job. Animal Advocacy Careers' fundraising work placements, one round of eight three-month roles funded by the EA Animal Welfare Fund in 2022, brought 8 new people into the movement, 4 of whom stayed in permanent positions, but it has not repeated them, and its five-year review lists what it continues without them. So the new charity would:
 
 - recruit people new to the cause, many from those courses and fellowships, and from other sectors;
 - pay for about {{row:apprentices_per_year}} nine-month entry roles a year, at as many vetted farmed-animal organisations, paying the roles' wages to the hosts;
@@ -43,20 +43,20 @@ Most of the result is the work in the funded roles; the permanent careers add ab
 
 ### Biggest uncertainties
 
-- **What a newcomer achieves.** No study measures what an apprentice in their first months does for a host, net of the time spent supervising them.
+- **What a newcomer achieves.** Workers from another sector take about 32 weeks, new graduates 40, to reach full productivity (Oxford Economics, 2014, [as reported by HRreview](https://hrreview.co.uk/hr-news/recruitment/it-costs-over-30k-to-replace-a-staff-member/50677)), so a nine-month role averages about half of full output, and less after the host's supervision time: about {{row:placement_productivity}}. The one measured programme in the movement, Animal Advocacy Careers' eight funded three-month fundraising placements in 2022 (an $80,000 [EA Animal Welfare Fund grant](https://www.longtermwiki.com/grants/IMIZAR_-2l)), raised $407,000 for the hosts, which is the high end: experienced fundraisers whose output is easy to count.
 - **Whether the careers add work.** Organisations say good candidates not seeing animal advocacy as a career is one of their main barriers to hiring top talent, but the movement's job market has stayed about the same size since 2021 and "most organisations are funding-constrained" (Animal Advocacy Careers). If junior jobs are fixed, the permanent careers mostly change who holds them.
 - **How many stay on.** The only anchor is 4 of Animal Advocacy Careers' 8 placements.
 
 ### What isn't modelled
 
-- **Hosts that would have hired anyway**: the funded roles are taken as extra to the hosts' plans; a host that cut a planned hire would turn part of the funding into a grant to the host, worth about the same per dollar.
+- **Hosts that would have hired anyway**: the funded roles are taken as extra to the hosts' plans; a host that cut a planned hire would turn part of the funding into a grant to the host, worth the host's full dollar, more than the newcomer's work counted here: leaving it out understates the result.
 - **The apprentices' forgone pay during the funded roles**, small beside the roles' pay.
 - **Better work by better hires** after the roles: only the pay given up is counted.
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Preflight passes with no blocking problem. The independent audit (audit-cea, idea models) found in its first round that Animal Advocacy Careers already runs the version first modelled (a cohort fellowship with advising) and Anima International a fellowship; the model now funds entry roles, which no one runs, and says what exists. It also found the share of careers that add work and the share caused set above their anchors (now 30% and 25%), placements priced without a source (now from the roles' pay), the destination portfolio misdescribed, and an unexplained wait. The question of work added is proposed as a shared step for every careers model; the later years' growth as a shared fact.
+Preflight passes with no blocking problem. The independent audit (audit-cea, idea models) found in its first round that Animal Advocacy Careers already runs the version first modelled (a cohort fellowship with advising) and Anima International a fellowship; the model now funds entry roles, which no one runs, and says what exists. It also found the share of careers that add work and the share caused set above their anchors (now 30% and 25%), placements priced without a source (now from the roles' pay), the destination portfolio misdescribed, and an unexplained wait. The question of work added is proposed as a shared step for every careers model, and the later years' growth now reads the shared fact. Its second round found no high finding; it asked for the newcomer's productivity, the largest of the model's own drivers, to be anchored on measured ramp-up times and the movement's one funded-placement programme (done), the summary's range to be stated live (done), and a slightly longer wait before the funded roles' work (3.5 years).
 
 ### Sources
 
