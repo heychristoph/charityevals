@@ -16,7 +16,7 @@
   "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
   "checked": "2026-11-29"
  },
- "summary": "An idea, not a charity: on Ambitious Impact's preliminary list for its 2027 animal welfare round is a new advocacy group in a country that farms over a billion insects a year, to slow insect farming's growth; this model fills it in as a group in Kenya, which farms tens of billions of black soldier fly larvae a year for animal feed, asking the government, counties and donors not to subsidise, fund or ease licences for insect farms. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, a mixed result: at the default weight of an animal against a person, the effect on people decides its sign, Kenyan farmers' lost earnings from larvae never produced against the public money a subsidy not introduced saves, and the larvae's suffering spared is the smaller part. The biggest uncertainties are those two money effects, how far an insect can suffer, and how much a won ask slows the sector; with no charity's data yet, the result carries the site's missing-data discount, and it is mostly uncertainty, often below zero.",
+ "summary": "An idea, not a charity: on Ambitious Impact's preliminary list for its 2027 animal welfare round is a new advocacy group in a country that farms over a billion insects a year, to slow insect farming's growth; this model fills it in as a group in Kenya, which farms tens of billions of black soldier fly larvae a year for animal feed, asking the government, counties and donors not to subsidise, fund or ease licences for insect farms. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000: below zero, a net harm at the site's default values. At the default weight of an animal against a person, the Kenyan farmers' earnings lost on larvae never produced outweigh the larvae's suffering spared; a subsidy the group heads off would mostly move money between Kenyans, and one is unlikely to come. With more weight on animals (Rethink Priorities' figure for a chicken against a person, or the black soldier fly's upper range) the result turns positive. The biggest uncertainties are the farmers' net gain, how far a black soldier fly can suffer and how much a won ask slows the sector; with no charity's data yet, the result carries the site's missing-data discount, and most of its draws are below zero.",
  "source": {
   "publisher": "charityevals",
   "title": "charityevals' estimate: Slowing down insect farming in LMICs, an idea for a new charity (2026)",
@@ -108,7 +108,7 @@
    "share_production_slowed": "How much smaller would the sector be if the asks were won?",
    "p_success": "What share of its asks can a new group win?",
    "net_surplus_share": "How much do farmers lose when larvae are never produced?",
-   "public_subsidy_share": "How much public money does a subsidy not introduced save?",
+   "subsidy_chance": "Would Kenya have subsidised insect feed without the group?",
    "organisation_success": "How likely is a new charity to keep going past its first two years?"
   },
   "steps": [
@@ -126,7 +126,7 @@
    },
    {
     "op": "× {result / (1000 * units_affected_per_year * p_success / cost_total)}",
-    "text": "years of healthy life for each, over the years a won ask counts, after the chance the charity closes: the larvae's suffering spared, less the wild fish caught and farmers' lost earnings, plus public money saved (the money effects decide the sign)"
+    "text": "years of healthy life for each, over the years a won ask counts, after the chance the charity closes: the larvae's suffering spared, less the wild fish caught and the farmers' lost earnings, which at the default values outweigh it, so the result is a net harm"
    },
    {
     "total": "result|y",
@@ -588,38 +588,96 @@
    "value": {
     "low": 0,
     "best": 0.05,
-    "high": 0.2
+    "high": 0.3
    },
    "kind": "judgment",
    "source": {
     "title": "Fair & Sustainable Consulting for FAO, Mapping of the Black Soldier Fly value chain in East Africa (draft report, October 2023)",
     "url": "https://fairandsustainable.org/wp-content/uploads/2023/12/Fianl-report-BSF-VC-mapping-East-Africa-FAO.pdf",
-    "page": "65",
-    "quote": "However, in practice we see that the amounts of BSF products sold are much lower than amounts produced. This results in the lack of profitability of BSF businesses and BSF not yet living up to its promised potential.",
+    "page": "59",
+    "quote": "it is known that in most current business set-ups dried BSF products have a low profit margin due to relatively high production costs and prices that need to compete with traditional protein sources. The profit margin on frass is significantly higher as it does not require processing (unless other inputs are used). One fertilizer focused BSF producer stated that his profit margin was 70 per cent.",
     "retrieved": "2026-11-29"
    },
-   "explainer": "Our judgment of what the producers and the farmers who buy the larvae lose when larvae are not produced, beyond what their land, labour and money would earn in their next use, as a share of the output's value, not counting subsidies or donor money (public money is the row below; donor money goes to other aid). The study cited finds most BSF businesses unprofitable, many trained farmers giving up, and larvae priced against omena and soybean meal, which buyers switch back to; the units the asks keep from existing are the ones that need support to start. 5%, from none to 20% (a profitable sector, the margins its frass sales sometimes reach)."
+   "explainer": "Our judgment of what the producers and the farmers who buy the larvae lose when larvae are not produced, beyond what their land, labour and money would earn in their next use, as a share of the output's value, not counting subsidies (the public-money rows below) or donor money (it moves to other aid). By the study's margins, weighted by each product's share of the value counted: larvae, about two thirds of it, earn low margins (dried) to medium ones (wet), and frass, about a third, the highest (one producer reports 70%), before the owners' own unpaid labour; the study also finds most businesses unprofitable and many trained farmers giving up, and buyers switch back to omena and soybean meal at little loss. The units the asks keep from existing are the marginal, donor-started farms, at the low end. 5%, from none to 30% (frass margins and some larvae profit on all units)."
   },
   {
-   "id": "public_subsidy_share",
+   "id": "sector_sales_kes_per_year",
+   "domain": "positive",
+   "section": "effect",
+   "label": "Sales of black soldier fly products in Kenya a year (Kenyan shillings)",
+   "format": "number",
+   "value": {
+    "low": 300000000,
+    "best": 434750000,
+    "high": 870000000
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "Fair & Sustainable Consulting for FAO, Mapping of the Black Soldier Fly value chain in East Africa (draft report, October 2023)",
+    "url": "https://fairandsustainable.org/wp-content/uploads/2023/12/Fianl-report-BSF-VC-mapping-East-Africa-FAO.pdf",
+    "page": "60",
+    "quote": "creates a total estimated value of BSF product sales of KES 434 750 000 yearly, see Table 9.",
+    "retrieved": "2026-11-29"
+   },
+   "explainer": "What Kenya's producers sell a year, about 2023: wet and dried larvae and frass, KES 435 million (the study's Table 9, built on 5,000 tonnes of wet larvae). From KES 300 million (less sold than the study assumes; it finds sales well below production) to KES 870 million (twice, at ICIPE's higher dried-larvae estimate). A subsidy on insect feed or frass would be paid on such sales."
+  },
+  {
+   "id": "subsidised_sales_usd_per_year",
+   "section": "effect",
+   "label": "Sales a subsidy would be paid on, in the years a won ask counts (US dollars a year)",
+   "format": "usd",
+   "formula": "sector_sales_kes_per_year * @fx.usd_per_kes_2024 * growth_by_effect_years",
+   "explainer": "The sector's sales at the shared 2024 shilling rate, grown as the larvae are."
+  },
+  {
+   "id": "subsidy_rate",
    "domain": "share",
    "section": "effect",
-   "label": "Public subsidy avoided, as a share of the output's value",
+   "label": "Share of the price a subsidy on insect feed or frass would pay",
    "format": "percent",
    "value": {
-    "low": 0,
-    "best": 0.05,
-    "high": 0.25
+    "low": 0.15,
+    "best": 0.4,
+    "high": 0.67
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "The Standard, State cuts fertiliser and maize seed prices after dry spell causes massive losses",
+    "url": "https://www.standardmedia.co.ke/counties/article/2001556174/state-cuts-fertiliser-and-maize-seed-after-dry-spell-causes-massive-losses",
+    "quote": "In 2022, a 50kg bag of fertiliser retailed at approximately Sh7,500. The National Fertiliser Subsidy Programme brought this down to Sh2,500",
+    "retrieved": "2026-11-30"
+   },
+   "explainer": "Our judgment, anchored on Kenya's fertiliser subsidy, the one input subsidy it runs at scale: KES 2,500 a bag against KES 7,500 at 2022's peak price, two thirds of the price; world fertiliser prices have fallen since, so nearer half of today's market price. A new subsidy on a niche product would likely pay less. 40%, from 15% to two thirds."
+  },
+  {
+   "id": "subsidy_chance",
+   "domain": "share",
+   "section": "effect",
+   "label": "Chance Kenya introduces a subsidy on insect feed or frass in the years counted, without the group",
+   "format": "percent",
+   "single_event": true,
+   "value": {
+    "low": 0.02,
+    "best": 0.1,
+    "high": 0.35
    },
    "kind": "judgment",
    "source": {
     "title": "Fair & Sustainable Consulting for FAO, Mapping of the Black Soldier Fly value chain in East Africa (draft report, October 2023)",
     "url": "https://fairandsustainable.org/wp-content/uploads/2023/12/Fianl-report-BSF-VC-mapping-East-Africa-FAO.pdf",
-    "page": "38",
-    "quote": "with government subsidy the price for the chemical fertilizer was KES 3 500 per 50 kg",
+    "page": "62",
+    "quote": "The ministry sees a role for itself in creating more awareness of BSF and to promote further development of the value chain but has no concrete policies in the pipeline at this moment.",
     "retrieved": "2026-11-29"
    },
-   "explainer": "Our judgment of the public money a won subsidy ask saves, averaged over all the larvae the asks keep from existing, as a share of their output's value. Producers ask for subsidies on insect feed and frass (p. 65); Kenya already subsidises chemical fertiliser (the quote). If a subsidy came and covered a fifth to a half of the price of the units it brings into being, while the subsidy ask is about a third of what slows the sector, about 5%, from none (no subsidy was coming) to 25%. Donor money not spent on insect farms is not counted: it goes to other aid (docs/normalization.md 2.20), and what it would have done for the farmers is the row above."
+   "explainer": "Our judgment of the chance that, without the group, Kenya would subsidise black soldier fly feed or frass within the years a won ask counts: one event, it comes or it does not. Against: the ministry 'has no concrete policies in the pipeline' (the study cited), no country in East Africa subsidises insect feed, and organic fertilisers have mostly been left out of the fertiliser programme. For: producers and the study's consultants call for subsidies on insect feed and frass (p. 65), and the government subsidises fertiliser heavily. 10%, from 2% to 35%."
+  },
+  {
+   "id": "public_usd_per_year",
+   "section": "effect",
+   "label": "Subsidy a year a won ask avoids, in expectation (US dollars)",
+   "format": "usd",
+   "formula": "subsidised_sales_usd_per_year * subsidy_rate * subsidy_chance",
+   "explainer": "The sales a subsidy would be paid on, times the share of the price it pays, if it comes (docs/normalization.md 2.23: the money a year)."
   },
   {
    "id": "kenya_consumption_per_person",
@@ -644,6 +702,14 @@
    "format": "small",
    "formula": "@public_funds.mcpf * $uov_per_ln_consumption / (@public_funds.lmic_consumption_tax_payer_multiple * kenya_consumption_per_person)",
    "explainer": "A dollar of Kenyan public money costs its payers the shared marginal cost of public funds, valued on the log scale of their consumption at the shared multiple for how taxes fall in low- and middle-income countries (docs/normalization.md 2.23)."
+  },
+  {
+   "id": "recipient_uov_per_dollar",
+   "section": "effect",
+   "label": "Value per dollar of subsidy to the farmers who would get it (units of value)",
+   "format": "small",
+   "formula": "$uov_per_ln_consumption / kenya_consumption_per_person",
+   "explainer": "A subsidy lands as income to the smallholder producers and the farmers who buy their feed and frass: their gain on the log scale of Kenyan survey consumption (docs/normalization.md 2.20, 2.23: money landing as households' income counts as their gain)."
   },
   {
    "id": "evidence_adj",
@@ -802,10 +868,10 @@
   {
    "id": "public_money_saved_uov",
    "section": "outcome",
-   "label": "Public money not spent on subsidies (units of value)",
+   "label": "Subsidy not paid: payers' saving less recipients' loss (units of value)",
    "format": "number",
-   "formula": "units_affected_per_year * larval_survival * p_success * discounted_years * total_adj * output_usd_per_larva * public_subsidy_share * public_payer_uov_per_dollar",
-   "explainer": "A gain to Kenyan taxpayers: the subsidy a won ask avoids, over the same chance, years and adjustments, valued at what public money costs its payers (docs/normalization.md 2.23). Money that would have gone to firms buys their output and nothing more, so the firms' loss of it is not counted again."
+   "formula": "public_usd_per_year * scale_share_if_running * p_success * discounted_years * total_adj * (public_payer_uov_per_dollar - recipient_uov_per_dollar)",
+   "explainer": "The public side by docs/normalization.md 2.20 and 2.23: a subsidy a won ask avoids is a transfer, so it counts as what it costs its payers less what its recipients gain, both on Kenya's survey scale, over the years a win counts with the same chance, wait and adjustments as the larvae (the subsidy is a sum a year, paid on all sales, so it does not take share_production_slowed). At the shared figures a dollar of it nets about 6% of a dollar's value, and could go either way."
   },
   {
    "id": "people_uov",
@@ -813,7 +879,7 @@
    "label": "Effect on people (units of value)",
    "format": "number",
    "formula": "producers_loss_uov + public_money_saved_uov",
-   "explainer": "The people side of slowing insect farming: farmers' net gain lost, public money saved. At the default weight of a chicken against a person, it decides the sign of the result."
+   "explainer": "The people side of slowing insect farming: farmers' net gain lost, and the net of a subsidy not paid (payers' saving less recipients' loss). At the default weight of a chicken against a person it decides the sign of the result, and it is negative."
   },
   {
    "id": "staff_cost_share",
