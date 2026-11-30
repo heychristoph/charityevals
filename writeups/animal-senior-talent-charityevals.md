@@ -52,7 +52,7 @@ The share of draws at zero is negligible: a fellowship that fails still places a
 
 ### How this model was checked
 
-Preflight passes with no blocking problem. An independent audit (audit-cea, idea models) passed its first round with no high finding. It moved the risk of senior hires that go wrong out of the side effects into the main chain as a backfire (side effects keep only the practices passed on), set the unused policy rows to 1, tightened the anchors for the share of fellows who keep a senior role, and added displacement of outside candidates and further nearby work (Anima International's fellowship, commercial search firms). Two findings about the skill itself, the form of the success step for careers ideas and a shared default for how fast a new charity grows, are being settled for every idea model.
+Preflight passes with no blocking problem. An independent audit (audit-cea, idea models) passed in two rounds. The first found no high finding. It moved the risk of senior hires that go wrong out of the side effects into the main chain as a backfire (side effects keep only the practices passed on), set the unused policy rows to 1, tightened the anchors for the share of fellows who keep a senior role, and added displacement of outside candidates and further nearby work (Anima International's fellowship, commercial search firms). The skill then settled its two other findings: the success step's form for a careers idea is confirmed (the shared step alone, so no draw is zero; build-idea-cea I4), and the new charity's growth into its full budget now reads the shared figure for every idea. The second round confirmed these fixes, with no high or medium finding.
 
 ### Sources
 
