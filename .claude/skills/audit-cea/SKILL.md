@@ -105,6 +105,12 @@ references/idea-rows.md (Conventions I1–I10) and these checks (the checklist's
 - **Success** (I4): the one shared chance (`@meta.success_chance_new_org`) through one success step, its
   single event only the closing (`@new_charity.survival_chance`) for a direct idea; a second "may not get
   going" or "may stay small" cut elsewhere (reach, `evidence_adj`, `implementation_adj`) double counts it.
+  Two forms are correct, not a finding (I4 states the rule and its reason): a direct idea (its whole output
+  stops if it closes) splits the chance into the closing drawn and the rest on reach, so about a fifth of
+  draws are zero; a money-moved or careers idea takes the shared step alone with the meta failure branch
+  (a failing one still moves some money), so no draw is zero. Both have the same expected chance. Flag
+  only the wrong form for the idea (the split on an idea whose output outlives a closing, or the shared
+  step alone on one whose output stops) or both forms at once.
 - **Budget** (I2): the reference class checked against two comparable organisations' early accounts;
   variable costs that can't pay for the reach assumed (the staff it needs at local pay) are high.
 - **Reach** (I3): the scale figure verified; a share reached over 3× what comparable organisations
