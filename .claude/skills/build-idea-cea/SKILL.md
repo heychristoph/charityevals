@@ -93,7 +93,7 @@ recipe in idea-rows.md). Everything in build-cea step 3 applies, except:
 
 ## 4. Preflight, then the audit loop
 
-build-cea step 4, word for word; the auditor uses audit-cea with its **Idea models** section (the prompt
+build-cea step 4, word for word; the auditor uses audit-cea with references/idea-models.md (the prompt
 says "an idea model (build-idea-cea)").
 
 ## 5. Verify and report

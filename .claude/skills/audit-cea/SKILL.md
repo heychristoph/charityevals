@@ -1,6 +1,6 @@
 ---
 name: audit-cea
-description: Independently audit a charityevals cost-effectiveness model (models/*.json): for our own models (build-cea, and idea models of build-idea-cea) template structure, sources (fetch each key number), double counting, missing adjustments, units and sensitivity; for every model the standard steps of docs/normalization.md, plausibility and a sanity check of the result as its page shows it. Produces findings with severity and concrete fixes. Use when asked to audit, review or check a CEA model, and as build-cea's audit step (fresh subagent).
+description: Independently audit a charityevals cost-effectiveness model (models/*.json): for our own models (build-cea) template structure, sources (fetch each key number), double counting, missing adjustments, units and sensitivity; for every model the standard steps of docs/normalization.md, plausibility and a sanity check of the result as its page shows it. Produces findings with severity and concrete fixes. Use when asked to audit, review or check a CEA model, and as build-cea's audit step (fresh subagent).
 ---
 
 # Audit a CEA
@@ -12,7 +12,7 @@ Terms: [glossary](../build-cea/references/templates.md#glossary).
 You are the independent reviewer: check explainers, don't trust them, and **don't edit the model**.
 Never read the builder's notes.
 
-Inputs: the model path; optionally the write-up path, the preflight output, the previous round's
+Inputs: the model path; optionally the write-up, preflight output, previous round's
 findings, a blind list (sources and model ids you must not read; pass the ids to `--exclude`).
 
 ## Rounds
@@ -88,42 +88,10 @@ Each item breached is a finding with a concrete fix (the row, the shared figure,
     is a branch at the slider whose reach the charity counts and whose effect is an RCT's of the same
     intervention delivered the same way (thin over-applied); a judged baseline or counterfactual never makes it thin;
   - best guesses, every subjective choice a ranged `judgment` naming its anchor;
-  - an idea-stage model only while no model of the charity's actual work exists, `theoretical`; ours
-    only as an idea no charity runs yet (Idea models, below);
+  - an idea-stage model only while no model of the charity's actual work exists, `theoretical`; ours only as an idea (references/idea-models.md);
   - an import unchanged except visible overwrites.
 
 - **Story** (docs/story.md): its words, not its arithmetic (`npm run check`); misleading is medium.
-
-### Idea models (build-idea-cea)
-
-A charityevals model with `theoretical` and no `runs`: an idea no charity runs yet. Everything above
-applies, scope read as "the programme chosen for the idea" (no accounts exist), plus build-idea-cea's
-references/idea-rows.md (Conventions I1–I10) and these checks (the checklist's idea items):
-
-- **The idea**: open the source page; the programme modelled is the source's own example, or another version only with the reason in the write-up and the summary naming it as ours (a version the source argues against: never); otherwise high. No charity runs it (the source's list of charities founded, a web search): if one does, high
-  (build-cea models it).
-- **Success** (I4): the one shared chance (`@meta.success_chance_new_org`) through one success step, its
-  single event only the closing (`@new_charity.survival_chance`) for a direct idea; a second "may not get
-  going" or "may stay small" cut elsewhere (reach, `evidence_adj`, `implementation_adj`) double counts it.
-  Two forms are correct, not a finding (I4 states the rule and its reason): a direct idea (its whole output
-  stops if it closes) splits the chance into the closing drawn and the rest on reach, so about a fifth of
-  draws are zero; a money-moved or careers idea takes the shared step alone with the meta failure branch
-  (a failing one still moves some money), so no draw is zero. Both have the same expected chance. Flag
-  only the wrong form for the idea (the split on an idea whose output outlives a closing, or the shared
-  step alone on one whose output stops) or both forms at once.
-- **Budget** (I2): the reference class checked against two comparable organisations' early accounts;
-  variable costs that can't pay for the reach assumed (the staff it needs at local pay) are high.
-- **Reach** (I3): the scale figure verified; a share reached over 3× what comparable organisations
-  reached a few years in (their reach, sourced) is a finding.
-- **Years and waits** (I1): the whole budget of the years counted against what those years buy, every
-  wait from the gift discounted.
-- **Existing charities** (I8): one doing the same work in the same place; the idea claims only what it adds.
-- **Counterfactuals and thin evidence** (I5, I6, I8): founders' or funders' alternatives subtracted
-  anywhere is high; every branch thin; `evidence_adj` 1 unless a named study's validity is in question
-  (2.12), a shared figure not shaded for thinness; `counterfactual_adj` never a trend or later adoption
-  (2.9); ranges as wide as the reference class.
-- **Life stage** (I10): the animals counted at the stage the change touches, the figure pricing that
-  stage, the shared stage weight.
 
 ## 3. Sources: fetch and verify
 
