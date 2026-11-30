@@ -93,26 +93,48 @@
       "explainer": "Several UK supermarkets (Tesco, Aldi, Co-op, Lidl, Morrisons) committed in 2023-24 to the Better Chicken Commitment's space requirement only, keeping fast-growing breeds. More space helps (less contact dermatitis, more room to move), but the lameness and heart failure behind most of a broiler's pain come from the breed. Our judgment: about a sixth of the breed change's gain, 0.1 SADs per bird (0.03 to 0.22), until a study splits the standard by component."
     },
     {
-      "id": "sads_per_broiler_welfare_selection",
+      "id": "sads_per_broiler_welfare_selection_per_generation",
       "domain": "positive",
-      "label": "SADs averted per broiler chicken of a fast-growing line whose breeder selects harder for welfare traits",
-      "change": "a broiler chicken of a conventional fast-growing line whose breeding company puts more weight on leg health, walking ability, heart health and livability (and less on further growth) than its existing breeding goal, raised to the same slaughter weight",
-      "unit": "SADs / chicken",
+      "label": "SADs averted per broiler chicken of a fast-growing line, for each generation its breeder selects harder for welfare",
+      "change": "one generation (about a year) of a breeding company putting more weight on leg health, walking ability, heart health and livability (and less on further growth) in a conventional fast-growing line than its existing breeding goal, per commercial broiler of the line, raised to the same slaughter weight",
+      "unit": "SADs / chicken / generation",
       "format": "number",
       "value": {
-        "low": 0.01,
-        "best": 0.05,
-        "high": 0.15
+        "low": 0.003,
+        "best": 0.015,
+        "high": 0.05
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Aviagen, Decades of Breeding for Welfare and Sustainability (2023), Figure 11",
+        "url": "https://aviagen.com/assets/Welfare/AviagenDecades-of-WelfareReport_2023.pdf",
+        "quote": "Ross 308 broilers showed a steady gait improvement from 2016 to 2022.",
+        "note": "2025 SADs, like the full-standard figure it is a share of (sads_per_broiler_bcc, 0.64 SADs per bird, mostly the breed change: Welfare Footprint's 33 hours of disabling and 79 of hurtful pain averted per bird, from lameness, cardiopulmonary disorders, behavioural deprivation and thermal stress): models divide it by Ambitious Impact's 2025 hen weight. The chain, each step a judgment with its anchor: (1) Extra weight: the breeder already puts 'over one third of the selection focus' on health and welfare traits (Aviagen's welfare page); a campaign that wins a checkable change might take that to about 45%, so the welfare traits' response grows by about 35% (10% for a token change to 100% for welfare weighted twice as heavily). (2) The existing goal's response a generation: birds with acceptable gait at Aviagen's trials farm rose from 70% (2016) to 90% (2022), about 3.3 percentage points a year (Figure 11, which includes management); long-bone deformities fell 0.6 to 0.9 points a year in the pedigree lines (Kapell et al. 2012). Genetics' share: about 2 points a year of fewer birds walking poorly (1 to 3.3). (3) The extra response: 35% × 2 = 0.7 points a generation (0.1 to 3.3). (4) Today's gap the extra closes: commercial fast-growing flocks have 15% to 30% of birds walking poorly (Knowles et al. 2008: 27.6% at 40 days; better today, by the trend above), slower-growing strains a few percent (Nicol et al. 2024: mean gait 0.65 points better), so about 15 points (10 to 25): 0.7 ÷ 15 = about 4.7% of the lameness gap a generation; heart and lung disorders respond alike (ascites condemnations of Canadian broilers fell from 37 to about 8 per 10,000 since 1995, Figure 17, Agriculture and Agri-Food Canada data). (5) Those two are about half of Welfare Footprint's averted pain (35% to 70%; behavioural deprivation and heat stress, which it puts above cardiopulmonary pain, come with the breed's slower growth and more activity, which selection within a fast-growing line changes little). 4.7% × 50% = 2.3% of 0.64, about 0.015 SADs per bird a generation. Low end: 0.003 (a token weight, a small response, a wide gap). High end: 0.05 (welfare weighted twice as heavily, the trials-farm response all genetic); higher ends of every step together would close the gap within a few generations, which the build-up's level-off (broiler_welfare_selection_buildup_generations) and the cap at the whole breed gap in the models stop.",
+        "retrieved": "2026-11-30"
+      },
+      "explainer": "How much suffering one generation of harder selection for welfare spares each broiler chicken of a mainstream fast-growing line: its breeding company puts more weight on leg health, walking ability, heart and lung health and livability, and less on further growth, than its existing breeding goal (which already selects for some of these). In suffering-adjusted days (2025 version), per bird raised, for each generation (about a year) of the extra selection.\n\nThe gain builds up: after n generations a bird carries n times this, until it levels off (facts: sad_factors.broiler_welfare_selection_buildup_generations). Models count it the site's way for a change that builds up and is brought forward (the democracy models' form): the whole build-up moves earlier by the years a won change counts.\n\nNo study measures this: the figure is our judgment, built step by step from the breeder's own trends in walking ability and leg health, the extra weight a campaign might win, today's gap to slower-growing breeds and the share of that gap's suffering that lameness and heart failure make up (the source's note). 0.015 SADs per bird a generation, from 0.003 to 0.05. A bird moved to a slower-growing breed is counted under the breed change, never also here, while more space alone acts mostly on other sources of pain and adds to this."
+    },
+    {
+      "id": "broiler_welfare_selection_buildup_generations",
+      "domain": "positive",
+      "label": "Generations until the gain of harder selection for broiler welfare levels off",
+      "change": "the generations (about a year each) over which the extra gain of a broiler breeding goal that weighs welfare more keeps growing before it levels off",
+      "unit": "generations",
+      "format": "number",
+      "value": {
+        "low": 5,
+        "best": 10,
+        "high": 20
       },
       "kind": "judgment",
       "source": {
         "title": "Kapell et al. (2012), Twenty-five years of selection for improved leg health in purebred broiler lines and underlying genetic parameters, Poultry Science",
         "url": "https://doi.org/10.3382/ps.2012-02578",
-        "quote": "The prevalence of LD and TD decreased by -0.6 to -0.9% and -0.4 to -1.2% per year, respectively.",
-        "note": "2025 SADs, like the full-standard figure it is a share of (sads_per_broiler_bcc, 0.64 SADs per bird, mostly the breed change: about Welfare Footprint's figure for the slower-growing breed alone): models divide it by Ambitious Impact's 2025 hen weight. Reference class: (1) the welfare gap between a fast-growing and a slower-growing breed, 0.64 SADs per bird; slower-growing strains have lower mortality (incidence rate ratio of fast-growing strains 1.69 to 2.16), better gait (0.65 points) and less contact dermatitis (Nicol, Abeyesinghe and Chang 2024, Frontiers in Animal Science, a systematic review), and growth rate is the main risk factor for poor walking (Knowles et al. 2008, PLoS ONE: 27.6% of birds walking poorly at 40 days); (2) how fast selection moves leg health when it is weighted: long-bone deformities and tibial dyschondroplasia fell by 0.4 to 1.2 percentage points a year in Aviagen's pure lines (the quote; prevalence 8.6% to 12.9% and 4.6% to 8.0% at the end), and gait score has a heritability of 0.14 to 0.24 (Kapell et al. 2025, Poultry Science). Our judgment: each generation (about a year) of the extra welfare selection closes about 2.5% of the fast- to slower-growing welfare gap, and the commercial birds of the years a won change counts carry about three generations of it on average (one in the first year it reaches commercial flocks, five in the fifth, at the default years counted): 7.5% of 0.64, about 0.05 SADs per bird. Low end: 0.5% a generation (a token weight on gait), 0.01. High end: 7% a generation (further growth gains stopped, welfare traits weighted heavily), 0.15. Per bird raised to the same slaughter weight, so a slower-growing bird's longer life is inside the figure.",
-        "retrieved": "2026-11-29"
+        "quote": "The prevalence of CT and HB decreased mainly in the first decade (range among lines -1.2 to -2.3% and -1.3 to -1.5% per year, respectively), after which it stabilized at low levels.",
+        "note": "Reference class: in Aviagen's pure lines, crooked toes and hock burn fell mainly over the first ten years of selection and then levelled off (the quote), while long-bone deformities and tibial dyschondroplasia were still falling after 25 years. Our judgment: 10 generations (one a year), from 5 (the easy gains taken quickly) to 20 (slowly heritable traits such as gait, heritability 0.14 to 0.24, Kapell et al. 2025).",
+        "retrieved": "2026-11-30"
       },
-      "explainer": "How much suffering one broiler chicken of a mainstream fast-growing breed is spared when the company that breeds its line selects harder for welfare: more weight on leg health, walking ability, heart and lung health and livability, and less on further growth, against the same line under the company's existing breeding goal. In suffering-adjusted days (2025 version, per bird raised).\n\nNo study measures this: the figure is our judgment, a share of the welfare gap between a fast-growing and a slower-growing breed (the shared full-standard figure, sads_per_broiler_bcc, which is mostly that breed change). Selection moves leg health quickly when it is weighted (deformities fell by about one percentage point a year in a breeder's own lines), but a fast-growing line selected harder for welfare stays fast-growing, so it closes only part of the gap: about 2.5% of it a generation, about three generations on average over the years a change counts, 0.05 SADs per bird (0.01 to 0.15). It sits beside the breed change (sads_per_broiler_bcc) and more space alone (sads_per_broiler_space_only): a bird moved to a slower-growing breed is counted under the breed change, never also here, while more space alone acts mostly on other sources of pain and adds to this."
+      "explainer": "How long the extra gain of a broiler breeding goal that weighs welfare more keeps growing, a generation (about a year) at a time, before it levels off: the gain of each generation (sad_factors.sads_per_broiler_welfare_selection_per_generation) adds up over these generations. Our judgment, anchored on a breeder's own 25 years of selecting for leg health, where some disorders fell mainly in the first decade and others were still falling: 10 generations, from 5 to 20."
     },
     {
       "id": "sads_per_meal_replaced",
