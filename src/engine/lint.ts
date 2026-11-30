@@ -5,7 +5,7 @@
 // rows sit inside plausible bounds. `npm run check` fails on any high-severity finding.
 import { parse, type Node } from "./expr";
 import { assumptionValues, compute, hasRange, isCharityRef, readsAsDestination, type Library, type ResolvedModel } from "./model";
-import { MOVED_MONEY_SECTION } from "./moved-money";
+import { MOVED_MONEY_SECTION, SUCCESS_ADJUSTMENT_FORMULA, SUCCESS_FACT, sameFormula } from "./moved-money";
 import { rowsFeeding } from "./sensitivity";
 import { bridgesOf } from "./bridges";
 import { CLIMATE_REQUIRED, MOBILISER_ROW, SAD_FACT_VERSION, TEMPLATES, allowedUnits, perDollarIds, type Family } from "./templates";
@@ -83,6 +83,63 @@ export const CONTEXT_ONLY = /\bcontext\b|\bfor reference\b|\bcross-?check\b|\bno
  * skeleton has stays in the model even where it doesn't feed the result (a branch at 0, a context figure
  * such as a household's size or the hectares protected), so it isn't flagged unused. */
 export type LintOptions = { templateRows?: ReadonlySet<string> };
+
+/** The shared figures every idea model reads (facts/new_charity.json, facts/meta.json; build-idea-cea). One
+ * chance of success for every new organisation (SUCCESS_FACT); a direct idea draws only the closing as one
+ * event (IDEA_SURVIVAL) and takes the rest of the chance as a share of its reach. */
+export const IDEA_SURVIVAL = "new_charity.survival_chance";
+export const IDEA_YEARS = "new_charity.years_counted";
+/** The shared growth of a new charity into its full budget: later_years_scale_share reads it, or a sourced
+ * estimate from the idea write-up's own plan replaces it. */
+export const IDEA_SCALE_SHARE = "new_charity.later_years_scale_share";
+
+type Add = (severity: Severity, code: string, message: string, fix: string, row?: string) => void;
+
+/** An idea no charity runs yet (`theoretical` without `runs`; build-idea-cea): its dollar is a forecast
+ * (`marginal`), it reads the one shared chance that a new organisation succeeds, with one success step drawn
+ * as a single event (the meta step's, or a direct idea's survival), the shared years counted, every branch is
+ * thin (no charity has data yet), and no running charity's model shares its charity record. */
+function lintIdea(lib: Library, m: ResolvedModel, path: Set<string>, add: Add) {
+  if (m.estimate_basis && m.estimate_basis !== "marginal")
+    add("high", "idea", `an idea model's estimate_basis is ${m.estimate_basis}`, `Set "estimate_basis": "marginal": an idea's dollar is a forecast of the new charity's first years, never a past average or a price already paid.`);
+  const onPath = m.rows.filter((r) => path.has(r.id));
+  const reads = (f: string) => onPath.filter((r) => r.factDeps.includes(f));
+  if (!reads(SUCCESS_FACT).length)
+    add("high", "idea", `no row on the result's path reads @${SUCCESS_FACT}`, `Every new organisation takes the one shared chance of success: a direct idea through scale_share_if_running = @${SUCCESS_FACT} / @${IDEA_SURVIVAL} in its reach, a money-moved or careers idea through the shared success step (build-idea-cea references/idea-rows.md).`);
+  const events = [...reads(SUCCESS_FACT), ...reads(IDEA_SURVIVAL)].filter((r) => r.single_event);
+  const direct = reads(IDEA_SURVIVAL);
+  if (!events.length)
+    add("high", "idea", "the new charity's success isn't drawn as one event", `Mark the success step's chance (organisation_success) "single_event": true: the charity keeps going or it doesn't (docs/normalization.md 2.18).`);
+  if (direct.length && reads(SUCCESS_FACT).some((r) => r.single_event))
+    add("high", "idea", "two success steps: the shared success chance drawn as an event and the survival chance", `Keep one: a direct idea draws @${IDEA_SURVIVAL} and takes @${SUCCESS_FACT} only in scale_share_if_running; a meta idea the shared step alone.`);
+  if (direct.length) {
+    // The split's three rows, as idea-rows.json has them: the reach factor divides the shared chance by the
+    // survival drawn, so the closing is counted once; one survival event; the shared success step.
+    const factor = `@${SUCCESS_FACT} / @${IDEA_SURVIVAL}`;
+    const meta = reads(SUCCESS_FACT);
+    if (meta.length !== 1 || !sameFormula(meta[0].formula, factor) || meta[0].section !== "reach")
+      add("high", "idea", `the shared chance of success enters other than as the reach factor ${factor}`, `Read @${SUCCESS_FACT} once, in scale_share_if_running = ${factor} (reach section), multiplying the family's reach total: without the division the closing counts twice.`, meta[0]?.id);
+    const survivals = direct.filter((r) => r.single_event);
+    if (survivals.length !== 1 || survivals[0].id !== "organisation_success" || direct.length !== survivals.length + direct.filter((r) => r.id === "scale_share_if_running").length)
+      add("high", "idea", `the survival chance is read by ${direct.map((r) => r.id).join(", ")}`, `Draw it once: organisation_success = @${IDEA_SURVIVAL} (single_event), read elsewhere only by scale_share_if_running.`);
+    const step = m.byId.get("success_adj");
+    if (!step || !path.has(step.id) || !sameFormula(step.formula, SUCCESS_ADJUSTMENT_FORMULA))
+      add("high", "idea", "success_adj isn't the shared success step", `Set success_adj = ${SUCCESS_ADJUSTMENT_FORMULA} (src/engine/moved-money.ts), in total_adj.`, "success_adj");
+  }
+  if (!onPath.some((r) => r.factDeps.includes(IDEA_YEARS)))
+    add("high", "idea", `no row on the result's path reads @${IDEA_YEARS}`, `Count the new charity's budget and reach over years_counted = @${IDEA_YEARS} (build-idea-cea references/idea-rows.md).`);
+  const ramp = m.byId.get("later_years_scale_share");
+  if (ramp && !ramp.factDeps.includes(IDEA_SCALE_SHARE) && !(ramp.formula === undefined && ramp.kind === "estimate" && ramp.source?.url))
+    add("medium", "idea", "later_years_scale_share is typed, not the shared growth", `Set later_years_scale_share = @${IDEA_SCALE_SHARE}; only the idea write-up's own plan for its growth replaces it, as a sourced estimate (build-idea-cea references/idea-rows.md I2).`, ramp.id);
+  for (const mk of m.rows.filter((r) => /(^|_)missing_data_adj$/.test(r.id) && squash(r.formula ?? "") === "1"))
+    add("high", "idea", `${mk.id} is 1 in an idea model`, `Set ${mk.id} = $${MISSING}: no charity has measured anything yet, so every branch is thin (Convention 12).`, mk.id);
+  for (const r of m.rows)
+    if (/\bIDEA:/.test(`${r.explainer ?? ""} ${r.source?.title ?? ""}`) || /example\.org\/IDEA/.test(r.source?.url ?? ""))
+      add("high", "placeholder", "idea-row placeholder left in", "Replace it with what this number is for this idea, where it comes from and why it has this range (build-idea-cea references/idea-rows.md).", r.id);
+  const others = [...lib.models.values()].filter((x) => x.id !== m.id && x.charity === m.charity && !x.theoretical);
+  if (others.length)
+    add("high", "idea", `the idea's charity record ${m.charity} also has ${others.map((x) => x.id).join(", ")}`, "An idea model has a charity record of its own (the hypothetical new charity): give it one; once a charity runs the idea, model its actual work (build-cea) and retire the idea model.");
+}
 
 export function lintModel(lib: Library, m: ResolvedModel, today = new Date(), opts: LintOptions = {}): Finding[] {
   const out: Finding[] = [];
@@ -281,7 +338,9 @@ export function lintModel(lib: Library, m: ResolvedModel, today = new Date(), op
   if (!s?.published || Number.isNaN(new Date(s.published).getTime()))
     add("high", "published", "no source.published date", 'Set "source": { "publisher": "charityevals", "title": …, "url": "https://charityevals.org/<id>", "published": "<the date the model was built, YYYY-MM-DD>", "retrieved": … }: the estimate-age discount counts from it.');
   else if (s.publisher !== "charityevals") add("medium", "published", `source.publisher is ${s.publisher}`, 'A charityevals model is published by "charityevals".');
-  if (m.theoretical) add("high", "theoretical", "a charityevals model is flagged theoretical", "build-cea models are built from the charity's own work; remove the flag (an idea-stage model is an import, docs/normalization.md decision 2026-10-31 #1).");
+  if (m.theoretical?.runs) add("high", "theoretical", "a charityevals model of a running charity is flagged theoretical", "build-cea models are built from the charity's own work; remove the flag. Only an idea no charity runs yet is theoretical (build-idea-cea: `theoretical` without `runs`).");
+  const idea = !!m.theoretical && !m.theoretical.runs;
+  if (idea) lintIdea(lib, m, path, add);
 
   // What the model's dollar is (INV-18): past averages, and only past averages, read the next-dollar slider.
   const basis = m.estimate_basis;
@@ -293,7 +352,7 @@ export function lintModel(lib: Library, m: ResolvedModel, today = new Date(), op
       add("high", "estimate-basis", "a past average whose result doesn't read the next-dollar figure", 'Add the row marginal_vs_past_average = @next_dollar.<charity> (facts/next_dollar.json, normalization.md 2.10), `published` 1, in the donor section, and multiply the per-donor-dollar row by it.');
     if (basis !== "past_average")
       for (const r of marginalReaders) add("high", "estimate-basis", `reads the next-dollar figure but estimate_basis is ${basis}`, "Only a past average takes the next-dollar figure: remove the row, or set estimate_basis to past_average if the cost is past spending over past wins.", r.id);
-    if (basis !== spec.basis && !spec.altBasis?.includes(basis))
+    if (basis !== spec.basis && !spec.altBasis?.includes(basis) && !idea)
       add("low", "estimate-basis", `estimate_basis ${basis}; ${family} models are usually ${spec.basis}`, "Say in the summary or the cost explainer why this charity's dollar is different.");
   }
 
@@ -301,8 +360,14 @@ export function lintModel(lib: Library, m: ResolvedModel, today = new Date(), op
   // An accountability model credited only with hens already switched has no pledge to keep: its
   // implementation_adj is 1 (templates.md, corporate-campaign accountability), which reads no fulfilment rate.
   const observedOnly = (row: string) => family === "corporate-campaign" && row === "implementation_adj" && squash(m.byId.get(row)?.formula ?? "") === "1";
+  // Pig, fish and shrimp pledges have no shared record of pledges kept: a ranged judgment is the rule there.
+  const noSharedRate = (row: string) => {
+    const r = m.byId.get(row);
+    const species = m.output?.species ?? [];
+    return family === "corporate-campaign" && row === "implementation_adj" && species.length > 0 && species.every((s) => ["fish", "pig", "shrimp"].includes(s)) && r?.kind === "judgment" && hasRange(r.value);
+  };
   for (const rd of spec.reads)
-    if (m.byId.has(rd.row) && !observedOnly(rd.row) && !readsRef(m, rd.row, rd.ref))
+    if (m.byId.has(rd.row) && !observedOnly(rd.row) && !noSharedRate(rd.row) && !readsRef(m, rd.row, rd.ref))
       add(rd.severity ?? "high", "shared", `${rd.row} doesn't read ${rd.ref}`, `Read ${rd.ref}…: ${rd.why}.`, rd.row);
   if (unit === "tco2e")
     for (const r of CLIMATE_REQUIRED) if (!m.byId.has(r) || (r === "years_until_avoided" && !path.has(r)))

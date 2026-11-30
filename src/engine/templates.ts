@@ -52,6 +52,7 @@ export const SAD_FACT_VERSION: Record<string, string> = {
   "sad_factors.sads_per_sow_year_group_housing": "2024",
   "sad_factors.sads_per_egg_meal_replaced": "2024",
   "sad_factors.sads_per_dairy_meal_replaced": "2024",
+  "sad_factors.sads_per_juvenile_fish_nursery_reform": "2026",
 };
 
 /** Shared by every family. */
