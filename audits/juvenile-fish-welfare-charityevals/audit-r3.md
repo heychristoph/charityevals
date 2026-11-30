@@ -1,6 +1,6 @@
 # Audit: juvenile-fish-welfare-charityevals, round 3
 Result: 1.903 ced/$ = 0.000217 years of healthy life per 1,000 dollars (range 0.000–0.00353, 18% of draws at or below zero, as audit-model prints them: the page's); cause median 0.000144 (×1.51). Verdict: pass.
-Model-sha: 3217ac23c21131db63f9ed01b613b393ae279d5350be0bb387c11232c6637bfa
+Model-sha: 4be7d3d9faae839ec25deff53f7122e3ef89a0358e5048419c4699a8502fe8e3
 Rules: 0.5.4
 Scope: round 3, scoped verification (audit-cea "Rounds", idea models): round 2's medium findings and the changes made for them (`git diff 3e232d8f dfed94c9`), plus new highs or mediums those changes introduced. Programme unchanged: a new charity in India that researches nursery practices in year 1, then works with carp hatcheries in years 2–5 to nurse larvae to fry at lower density, in better water, with better feeding and handling. Budget $1.73M over five years. No accounts exist; the charity record has no `spending` or `lines`.
 Preflight: pass (no blocking line; re-run here on dfed94c9, the same three lows as the preflight file given: fish welfare range swing note, simulation not stored, usage.json stale).
@@ -32,3 +32,5 @@ Effects below are each change made alone, recomputed by hand from the success st
 Top 5 (tornado): `@welfare_ranges.fish_vs_chicken` (shared), `chicken_vs_person` (shared slider), `@sad_factors.sads_per_juvenile_fish_nursery_reform` (shared judgment, 0.03–0.8), `mobiliser_share` (shared slider), `$win_years_counted` (shared slider); then `share_reached` (judgment, India's hatchery count), `daly_per_sad`, `$missing_data_discount`, the young-fish weight, `implementation_adj`. `share_of_nursery_lived` and `closing_years` are not among the top 12. What would most improve the model: a carp-specific measure of nursery stress to anchor the per-day share, then the range on the share lived (finding 2). The skill: pin `organisation_success` and the closing branch in the lint (finding 4) before the next direct idea.
 
 Peers: 0.000217 against the animal-welfare median 0.000144 (×1.51), inside the range of ranked animal models; no gap to explain. audit-model's medium on spread (the model's own ranges span 1,082×) is the same as in earlier rounds, from judgments the evidence leaves wide; the summary and write-up say almost every number is a judgment.
+
+Re-stamped (30 Nov 2026): later_years_scale_share now reads the shared fact new_charity.later_years_scale_share (same value and range; value-preserving). Mechanical: headline unchanged, against dfed94c9.
