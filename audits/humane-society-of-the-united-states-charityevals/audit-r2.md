@@ -1,6 +1,6 @@
 # Audit: humane-society-of-the-united-states-charityevals, round 2
 Result: 2.038 ced/$ = 2.326e-4 years of healthy life per 1,000 dollars (range 7.843e-5–8.266e-4, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 1.517e-4 (×1.53). Verdict: pass.
-Model-sha: 4ecae2a0fb596b2bbdc7703dc1dab63521bb6e94d6dc5e10e552423503af3146
+Model-sha: 1e517dd6146b83eec11f7c43b43a63eb2fac5ac358b5b87bfe78ef6e79cfec77
 Rules: 0.5.1
 Scope: unchanged from round 1 (2025 audited accounts; care, movement and 65% of the cruelest-practices line, less in-kind; cost_total $181.2m). Scoped verification of round 1's mediums and the changes made for them (`git diff 71a9eef8 6fe5404b`), no full re-audit.
 Preflight: pass (no blocking line; the two generated/ lows of round 1 remain: run `npx tsx scripts/summaries.ts` before publishing).
@@ -42,3 +42,5 @@ New findings from the changes:
 What would most improve the model: a current Pets for Life / RAVS service mix (sick or injured against preventive visits) for `own_share_eased`, and ABC coverage and rabies incidence in the four Indian cities for `rab_deaths_averted_per_dog`. Peers: ×1.53 the cause median; nothing to fix.
 
 Re-stamped (28 Nov 2026): Round-2 lows, wording and sources only: Pets for Life report page and data years; the US air-pollution weight's use for hens abroad explained; the cage-free emissions fact's domain set to positive; a typed 365-day row replaced by the literal. Mechanical: headline unchanged, 1 row changed, against 6fe5404b.
+
+Re-stamped (29 Nov 2026): the model's source URL is its own page (which model is the charity's main one decides it). Mechanical: headline unchanged, against d3be6f5b.

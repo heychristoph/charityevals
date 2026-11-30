@@ -130,7 +130,7 @@ def adj_rows(extra=(), leverage=False, unmodelled=False, implementation=True, im
         rows.append(implementation_row or inp("implementation_adj", "adjustments", "Delivery adjustment (fidelity, compliance, follow-through)", {"low": 0.6, "best": 0.8, "high": 0.95}, "judgment",
             "the share of the reported reach that actually receives the intervention as studied: dose completion, coverage survey vs. reported.", "percent"))
     if leverage:
-        rows.append(leverage_row or inp("leverage_funging_adj", "adjustments", "Leverage and funging", {"low": 0.85, "best": 0.95, "high": 1.05}, "judgment",
+        rows.append(leverage_row or inp("leverage_funging_adj", "adjustments", "Leverage and funging", {"low": 0.85, "best": 0.9, "high": 1.05}, "judgment",
             "below 1 when other funders (governments, the Global Fund) would have paid for this work without the donation; above 1 when the donation pulls in other money. GiveWell's top charities typically sit at 0.85–0.95.", "multiple"))
     rows += list(extra)
     rows.append(missing_data_row("missing_data_adj", "adjustments"))

@@ -1,6 +1,6 @@
 # Audit: meals-on-wheels-charityevals, round 2
 Result: 1.890e-6 daly/$ = 0.00189 years of healthy life per 1,000 dollars (range 0.00069–0.0073, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.952 (×0.0020). Verdict: pass.
-Model-sha: b345f99a758e61f3d925ac5bc58a394593192ae49c864fbe505a74b68562758f
+Model-sha: 410a1e316bcde2fbf568ec12931cf461067d335490704269f68f7063512fc31a
 Rules: 0.5.1
 Scope: unchanged from round 1 apart from the fundraising-help share. Grants in cash ($5,058,912) plus the capacity-building and member-services share of the non-grant work ($7,248,631) less its fundraising-help share (30%, `@meals_on_wheels.capacity_fundraising_share`, moved to the advocacy model): $10,132,954. The advocacy model now holds $10,284,276. Together they make $20,417,230, which is `spending.programme` in charities/meals-on-wheels.json, and both `lines` match the models' `program_spend`.
 Preflight: pass, no blocking lines (preflight-meals-on-wheels-charityevals-r2.txt). There is one medium lint line, `household_size` against `@household_size`. It is the INV-13 false positive that round 1 accepted: the unit is one client. The two lows are generated files.
@@ -47,3 +47,5 @@ No new high or medium. The changes introduce three lows:
 The capacity work is no longer a top driver. The result sits at ×0.0020 of the cause's median for the reason round 1 gave: a US service valued at US consumption. It lies among the US domestic-services models.
 
 Re-stamped (29 Nov 2026): Round 2 lows 2 and 3 fixed (wording only): the fundraising-share fact's explainer says health care contracting is in this model; cap_leverage's anchor is the production-method comparison (Table III.2). Low 1 (health care meals at the mobiliser's share) changes the value and stays listed. Mechanical: headline unchanged, against 79477ce9.
+
+Re-stamped (29 Nov 2026): the model's source URL is its own page (which model is the charity's main one decides it). Mechanical: headline unchanged, against 4e08b7cc.
