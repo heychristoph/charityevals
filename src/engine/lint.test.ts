@@ -89,6 +89,15 @@ describe("lint", () => {
   it("flags pledges kept not read from the shared fulfilment rate", () => {
     expect(codes(withRow(base(), "implementation_adj", typed("implementation_adj", { low: 0.6, best: 0.8, high: 0.95 })))).toContain("shared:implementation_adj");
   });
+  it("accepts a ranged judgment for a chicken change that is no pledge, named positively, and only then", () => {
+    const judged = withRow(base(), "implementation_adj", typed("implementation_adj", { low: 0.6, best: 0.8, high: 0.95 }));
+    const ovo = withRow(judged, "sads_per_animal_year", { formula: "@sad_factors.sads_per_male_chick_cull_averted" });
+    expect(codes(ovo)).not.toContain("shared:implementation_adj");
+    const mixed = withRow(judged, "sads_per_animal_year", { formula: "@sad_factors.sads_per_male_chick_cull_averted + @sad_factors.sads_per_hen_year_cage_to_aviary" });
+    expect(codes(mixed)).toContain("shared:implementation_adj");
+    const typedSads = withRow(judged, "sads_per_animal_year", typed("sads_per_animal_year", { low: 10, best: 17, high: 29 }));
+    expect(codes(typedSads)).toContain("shared:implementation_adj");
+  });
   it("accepts implementation_adj = 1 for observed switches only, not a typed rate", () => {
     expect(codes(withRow(base(), "implementation_adj", { formula: "1" }))).not.toContain("shared:implementation_adj");
     expect(codes(withRow(base(), "implementation_adj", { formula: "0.9" }))).toContain("shared:implementation_adj");
