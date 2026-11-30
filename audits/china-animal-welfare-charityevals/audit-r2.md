@@ -1,6 +1,6 @@
 # Audit: china-animal-welfare-charityevals, round 2
 Result: 0.1225 ced/$ = 1.398e-5 years of healthy life per 1,000 dollars (range 0.000–1.667e-4, 19% of draws at or below zero, as audit-model prints them: the page's); cause median 1.517e-4 (×0.092). Verdict: pass.
-Model-sha: 66cff3efedd9be217ea7e38c7fed81ae8e125b2fbf597dac53864bab9c0d650e
+Model-sha: af2535041bd6acf985041d2a4382293d38acd1ebc234230333fac33b79bb3c1f
 Rules: 0.5.4
 Scope: this round is a scoped verification of round 1's high and mediums and of the changes made for them (`git diff be4c1fb9 aa3023ec`), plus any new high or medium those changes introduced. The scope itself is unchanged: an idea model (`theoretical`, no `runs`) of a new China-based charity that gives pig producers on-farm support to move gestating sows from crates to groups. The budget is $1.79M over five years (the shared first-year budget, then four later years at 80% of the shared fixed costs plus $120k of programme costs). It now names Asia Research and Engagement's (ARE) sow-housing initiative as existing work and claims only what the charity adds to it.
 Preflight: pass (no blocking line). The preflight's medium `shared-fact later_years_scale_share` (the 0.8 ramp is typed both here and in juvenile-fish-welfare-charityevals) is being made a shared fact in the skill branch. It is handled centrally, so it is listed as low #1 and does not block. The other preflight lows are the stale simulation (#3) and the `@welfare_ranges.pig_vs_chicken` spread, which is the shared range and not an error.
@@ -56,3 +56,5 @@ Peers: audit-model flags the result as under a tenth of the cause's median (×0.
 - **Shared steps.** The new-charity success split (×0.65), the missing-data discount (0.5) and `implementation_adj` 0.55.
 
 The scope, programme and counting rules are the site's, and the evidence supports each step: hands-on technical support reaches one producer at a time, and named groups already do part of the work. So this is noted here, not a finding, and it stays out of the summary and write-up.
+
+Re-stamped (30 Nov 2026): later_years_scale_share reads the shared fact new_charity.later_years_scale_share (same 0.8, 0.6-1); value-preserving. Mechanical: headline unchanged, against aa3023ec.
