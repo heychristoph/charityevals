@@ -394,7 +394,7 @@
    "label": "SADs averted per broiler for each generation of harder selection",
    "format": "number",
    "formula": "@sad_factors.sads_per_broiler_welfare_selection_per_generation",
-   "explainer": "The shared figure for this change (facts: sad_factors.sads_per_broiler_welfare_selection_per_generation, 2025 SADs): one generation (about a year) of a breeder selecting harder for leg health, walking ability, heart health and livability, per bird of the line, against its existing breeding goal. Our judgment, built from the breeder's own trends, the extra weight a campaign might win and today's gap to slower-growing breeds."
+   "explainer": "The shared figure for this change (facts: sad_factors.sads_per_broiler_welfare_selection_per_generation, 2025 SADs): one generation (about a year) of a breeder selecting harder for leg health, walking ability, heart health and livability, per bird of the line, the extra over the line under its existing goal, which keeps improving. Our judgment, built from the expected extra weight of a commitment won (any commitment, the same one commitment_chance is the chance of), the breeder's own slowing trend in walking ability in the years the change runs, and the suffering per point of the gap to slower-growing breeds."
   },
   {
    "id": "buildup_generations",
@@ -409,8 +409,8 @@
    "section": "effect",
    "label": "SADs averted per broiler once the extra gain has built up",
    "format": "number",
-   "formula": "min(sads_per_broiler_per_generation * buildup_generations, @sad_factors.sads_per_broiler_bcc)",
-   "explainer": "The full extra gain per bird raised: the gain of each generation times the generations it builds up over, at most the whole welfare gap between a fast-growing and a slower-growing breed (sads_per_broiler_bcc), which a line that stays fast-growing cannot pass. Broilers count per bird raised (about six weeks), not per year. How the build-up is counted over time is in discounted_years."
+   "formula": "min(sads_per_broiler_per_generation * buildup_generations, @sad_factors.broiler_welfare_selection_max_share * @sad_factors.sads_per_broiler_bcc)",
+   "explainer": "The full extra gain per bird raised: the gain of each generation times the generations it builds up over, at most what selection can still close in a line that stays fast-growing (sad_factors.broiler_welfare_selection_max_share of the breed gap, sads_per_broiler_bcc). Broilers count per bird raised (about six weeks), not per year. How the build-up is counted over time is in discounted_years."
   },
   {
    "id": "years_of_impact",
@@ -531,12 +531,12 @@
    },
    "kind": "judgment",
    "source": {
-    "title": "Goga and Roberts (2025), Concentration and competition from global to local: the Southern African poultry industry, Competition & Change",
-    "url": "https://doi.org/10.1177/10245294251344362",
-    "quote": "Tyson and EW Group account for more than 95% of broiler breeding stock globally",
+    "title": "ASPCA, Ending the Use of Unhealthy Chicken Breeds (list of higher-welfare breeds)",
+    "url": "https://www.aspca.org/protecting-farm-animals/business-and-farmer-resources/ending-use-unhealthy-chicken-breeds",
+    "note": "Reference class (i): the slower-growing lines the breeders built for buyers who asked (several Aviagen lines and Cobb-Sasso on the list), against no public change to a mainstream breeding goal (our web search, 2026-11-30). The page could not be fetched from this environment (host not allowed); its content is from a search summary, to check against the page.",
     "retrieved": "2026-11-30"
    },
-   "explainer": "Our judgment of one event: a breeder group commits, publicly and checkably, to weigh welfare traits more in its mainstream lines (or both do), given a running charity that reaches the influence hoped for (a running charity that stays small is scale_share_if_running's question, so this chance is not cut for it again). Two reference classes. (i) The breeders' record under ten years of pressure from the Better Chicken and European Chicken Commitment groups, dozens of organisations with far larger budgets: new slower-growing lines for the buyers who asked (Rowan Ranger, Cobb-Sasso and others on the ASPCA's list) and welfare traits the breeders chose themselves (gait in Aviagen's goal since 2011, Kapell et al. 2025), but no public change to a mainstream breeding goal; we found none in a search on 2026-11-30. (ii) Producer-engagement charities incubated by Ambitious Impact won commitments from many smaller producers within five years (Shrimp Welfare Project's stunners with dozens of producers), seldom from a sector's top two firms. For: the target is two groups (the paper cited), the ask costs less than a breed switch and they already sell on welfare. Against: a change costs growth against the rival, and the integrators that buy the birds choose on growth and feed efficiency. 10%, from 3% to 25%. It is separate from the charity keeping going (the success step below)."
+   "explainer": "Our judgment of one event: a breeder group commits, publicly and checkably, to weigh welfare traits more in its mainstream lines (or both do), any such commitment, token or substantial (the per-generation figure takes the expected size of a commitment won), given a running charity that reaches the influence hoped for (a running charity that stays small is scale_share_if_running's question, so this chance is not cut for it again). Two reference classes. (i) The breeders' record under ten years of pressure from the Better Chicken and European Chicken Commitment groups, dozens of organisations with far larger budgets: new slower-growing lines for the buyers who asked (Rowan Ranger, Cobb-Sasso and others on the ASPCA's list) and welfare traits the breeders chose themselves (gait in Aviagen's goal since 2011, Kapell et al. 2025), but no public change to a mainstream breeding goal; we found none in a search on 2026-11-30. (ii) Producer-engagement charities incubated by Ambitious Impact won commitments from many smaller producers within five years (Shrimp Welfare Project's stunners with dozens of producers), seldom from a sector's top two firms. For: the target is two groups (engaged_breeder_share), the ask costs less than a breed switch and they already sell on welfare. Against: a change costs growth against the rival, and the integrators that buy the birds choose on growth and feed efficiency. 10%, from 3% to 25%. It is separate from the charity keeping going (the success step below)."
   },
   {
    "id": "organisation_success",
@@ -618,12 +618,34 @@
    "explainer": "Our judgment of a side effect: a line selected harder for welfare grows a little slower. Producers mostly grow birds to a slaughter weight, so the same number of birds live a few days longer, which the shared per-bird figure already counts. Where producers keep the slaughter age and sell lighter birds, more birds are raised for the same meat, each with most of a conventional broiler's suffering (lower end); dearer chicken sells a little less (upper end). Best guess no net effect, from a 25% loss to a 10% gain. Feed and land use are not counted."
   },
   {
+   "id": "parent_hunger_side_effect",
+   "domain": "signed",
+   "section": "adjustments",
+   "label": "Side effect: less hunger in the parent flocks, as a share of the result",
+   "format": "percent",
+   "value": {
+    "low": 0,
+    "best": 0.05,
+    "high": 0.2
+   },
+   "kind": "judgment",
+   "side_effect": "added",
+   "source": {
+    "title": "Welfare Footprint Institute, The Better Chicken Commitment",
+    "url": "https://welfarefootprint.org/?p=5677",
+    "quote": "at least 2,000 hours of Disabling pain and 4,170 hours in Hurtful pain as a result of hunger",
+    "note": "The quote as the independent audit fetched it (round 1, 2026-11-30); the page could not be fetched from this environment.",
+    "retrieved": "2026-11-30"
+   },
+   "explainer": "Our judgment of a side effect, a gain: the hens and roosters that lay the broilers' eggs are kept hungry under feed restriction because selection for growth raises their appetite (each female breeder of a fast-growing strain spends at least 2,000 hours in disabling and 4,170 in hurtful pain from hunger, the source; about 14 and 29 hours per broiler she produces). Less weight on growth slows the rise in that restriction a little. Best guess 5% of the result, from none to 20%."
+  },
+  {
    "id": "outcome_total",
    "section": "outcome",
    "label": "Suffering averted (SADs)",
    "format": "number",
-   "formula": "animals_affected_per_year * discounted_years * sads_per_animal_year * total_adj * (1 + slower_growth_side_effect)",
-   "explainer": "Broilers a year whose breeding changes × years counted (discounted) × SADs averted per broiler × the adjustments, with the side effect added."
+   "formula": "animals_affected_per_year * discounted_years * sads_per_animal_year * total_adj * (1 + slower_growth_side_effect + parent_hunger_side_effect)",
+   "explainer": "Broilers a year whose breeding changes × full-gain years counted (discounted) × SADs averted per broiler × the adjustments, with the side effects added."
   },
   {
    "id": "sads_per_dollar",
