@@ -48,7 +48,7 @@ The result is large for a small charity because a breeder's commitment reaches e
 
 ### How this model was checked
 
-Built with the build-idea-cea skill on the corporate-campaign template. An independent audit (audit-cea, idea models) found in its first round the build-up of the genetic gain counted with the years-counted default built into the shared figure (now a figure a generation, built up the site's way), the step from the breeder's trends to the extra gain unshown (now written out), no reference class for the chance a breeder commits (now anchored, and lowered from 20% to 10%), that chance overlapping the cut for a charity that stays small (now defined at the influence hoped for), a US-only source for the breeders' share (now a world one), and the budget's ramp-up typed in two idea models (to read a shared figure). A second round checks the fixes.
+Built with the build-idea-cea skill on the corporate-campaign template. An independent audit (audit-cea, idea models) found in its first round the build-up of the genetic gain counted with the years-counted default built into the shared figure (now a figure a generation, built up the site's way), the step from the breeder's trends to the extra gain unshown (now written out), no reference class for the chance a breeder commits (now anchored, and lowered from 20% to 10%), that chance overlapping the cut for a charity that stays small (now defined at the influence hoped for), a US-only source for the breeders' share (now a world one), and the budget's ramp-up typed in two idea models (now the shared figure). A second round checks the fixes.
 
 ### Sources
 
