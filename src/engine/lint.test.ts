@@ -267,4 +267,9 @@ describe("idea models (theoretical, no charity runs them)", () => {
     expect(ideaCodes(withRow(idea(), "years_counted", { formula: "5" }))).toContain("idea:");
     expect(ideaCodes(withRow(idea(), "variable_costs_later_years", { explainer: "IDEA: the costs that grow with the work, left as the skeleton has it." }))).toContain("placeholder:variable_costs_later_years");
   });
+  it("reads the shared growth into the full budget", () => {
+    const typed = { formula: undefined, domain: "share", value: { low: 0.6, best: 0.8, high: 1 }, kind: "judgment", source: { title: "A template", url: "https://example.org/source", retrieved: "2026-11-28" } };
+    expect(ideaCodes(withRow(idea(), "later_years_scale_share", typed))).toContain("idea:later_years_scale_share");
+    expect(ideaCodes(withRow(idea(), "later_years_scale_share", { ...typed, kind: "estimate" }))).not.toContain("idea:later_years_scale_share");
+  });
 });
