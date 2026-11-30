@@ -243,6 +243,46 @@ function charityResult(c: Charity, av: Record<string, number>, resultOf: ResultF
   return row ? [{ ...row, evaluators: row.evaluators.map(withFlags) }] : [];
 }
 
+/** An idea on the Ideas page: one purely theoretical model (schema `theoretical`), whoever made it, as a
+ * row shaped like a charity's on the rankings, its one evaluator that model's programme figure as the
+ * charity's own pages show it. `idea` names the idea: the model's name without the charity's and the
+ * report's bracket. */
+export type IdeaResult = CharityResult & { model: ResolvedModel; idea: string };
+
+const ideaCache = new WeakMap<Map<string, EvaluatorResult[]>, IdeaResult[]>();
+
+/** Every purely theoretical model's figure, best first, from the pages' figures (useResults().pages):
+ * the ideas never rank, so the rankings leave them out and this lists them. */
+export function ideaResults(pages: Map<string, EvaluatorResult[]>): IdeaResult[] {
+  const hit = ideaCache.get(pages);
+  if (hit) return hit;
+  const out: IdeaResult[] = [];
+  for (const [id, evaluators] of pages) {
+    const charity = lib.charities.get(id)!;
+    for (const e of evaluators)
+      for (const p of e.programs) {
+        const m = p.result.model;
+        if (!m.theoretical) continue;
+        const barLow = p.low > 0 ? p.low : p.result.barLow;
+        out.push({
+          charity, primary: e.owner, central: p.central, low: p.low, high: p.high, barLow, model: m, idea: ideaName(m, charity.name),
+          evaluators: [{ owner: e.owner, basis: "single", central: p.central, low: p.low, high: p.high, programs: [p], flags: p.result.flags, theoretical: true }],
+        });
+      }
+  }
+  out.sort((a, b) => b.central - a.central);
+  ideaCache.set(pages, out);
+  return out;
+}
+
+/** "Neev: brick kiln energy efficiency to cut air pollution (Ambitious Impact, 2026 idea report)" reads
+ * "Brick kiln energy efficiency to cut air pollution". */
+function ideaName(m: ResolvedModel, charity: string): string {
+  let s = m.name.replace(/\s*\([^)]*\)\s*$/, "").trim();
+  if (s.startsWith(`${charity}:`)) s = s.slice(charity.length + 1).trim();
+  return s ? s[0].toUpperCase() + s.slice(1) : m.name;
+}
+
 /** One evaluator's figure for a charity as its own pages show it: every programme, old estimates
  * included (the rankings may leave some out, `$ignore_old_estimates`). */
 export function pageEvaluator(pages: Map<string, EvaluatorResult[]>, charity: string, owner: string) {
