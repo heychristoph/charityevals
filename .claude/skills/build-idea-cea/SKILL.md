@@ -21,7 +21,12 @@ What is different:
   years (`estimate_basis: "marginal"`), reached by the one shared chance that a new organisation
   succeeds (`@meta.success_chance_new_org`, the same as meta models'), split so the single event is only
   the charity closing (`@new_charity.survival_chance`) and the rest a share of its reach, with the shared
-  success step's failure costs.
+  success step's failure costs. That split is for a direct idea, whose whole output stops if the charity
+  closes; a money-moved or careers idea takes the shared step alone (a failing one still moves some money,
+  so no draw is zero). Both read the same 55.7%: the rule and its reason are in references/idea-rows.md I4.
+  Its budget reads the shared new-charity figures (facts/new_charity.json:
+  first year, fixed costs at scale, `later_years_scale_share` for the growth into them); the idea types
+  only its own variable costs, unless its write-up plans otherwise (a sourced input).
 - **No charity data**: every branch is thin (`$missing_data_discount`), reach and effect come from the
   intervention's evidence and a reference class of comparable organisations, never another model's result.
 
