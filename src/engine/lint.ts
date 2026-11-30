@@ -95,6 +95,9 @@ export type LintOptions = { templateRows?: ReadonlySet<string> };
  * event (IDEA_SURVIVAL) and takes the rest of the chance as a share of its reach. */
 export const IDEA_SURVIVAL = "new_charity.survival_chance";
 export const IDEA_YEARS = "new_charity.years_counted";
+/** The shared growth of a new charity into its full budget: later_years_scale_share reads it, or a sourced
+ * estimate from the idea write-up's own plan replaces it. */
+export const IDEA_SCALE_SHARE = "new_charity.later_years_scale_share";
 
 type Add = (severity: Severity, code: string, message: string, fix: string, row?: string) => void;
 
@@ -131,6 +134,9 @@ function lintIdea(lib: Library, m: ResolvedModel, path: Set<string>, add: Add) {
   }
   if (!onPath.some((r) => r.factDeps.includes(IDEA_YEARS)))
     add("high", "idea", `no row on the result's path reads @${IDEA_YEARS}`, `Count the new charity's budget and reach over years_counted = @${IDEA_YEARS} (build-idea-cea references/idea-rows.md).`);
+  const ramp = m.byId.get("later_years_scale_share");
+  if (ramp && !ramp.factDeps.includes(IDEA_SCALE_SHARE) && !(ramp.formula === undefined && ramp.kind === "estimate" && ramp.source?.url))
+    add("medium", "idea", "later_years_scale_share is typed, not the shared growth", `Set later_years_scale_share = @${IDEA_SCALE_SHARE}; only the idea write-up's own plan for its growth replaces it, as a sourced estimate (build-idea-cea references/idea-rows.md I2).`, ramp.id);
   for (const mk of m.rows.filter((r) => /(^|_)missing_data_adj$/.test(r.id) && squash(r.formula ?? "") === "1"))
     add("high", "idea", `${mk.id} is 1 in an idea model`, `Set ${mk.id} = $${MISSING}: no charity has measured anything yet, so every branch is thin (Convention 12).`, mk.id);
   for (const r of m.rows)

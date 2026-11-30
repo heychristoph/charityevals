@@ -36,7 +36,9 @@ when the rows change.
   budget ends.
 - **I2. Budget from the reference class.** Year one is `@new_charity.budget_year_1`; later years
   `(@new_charity.fixed_costs_at_scale + variable_costs_later_years) × later_years_scale_share`, the
-  fixed costs from incubated charities' own accounts in years two to five (not an incubator's template). The
+  fixed costs from incubated charities' own accounts in years two to five (not an incubator's template), the
+  growth into that full size the shared `@new_charity.later_years_scale_share` (80%, 60% to 100%; never typed:
+  the lint's `idea` code flags a typed one unless it is a sourced estimate from the write-up's own plan). The
   variable costs come from unit costs of comparable programmes at the reach assumed (staff per farm,
   per school, per district; materials; grants). `programme_share` is anchored on the accounts of small
   charities in the same field two to five years after founding (an incubator's alumni, their audited
@@ -50,12 +52,27 @@ when the rows change.
 - **I4. One chance of success, one success step.** Every new organisation, meta or direct, takes the one
   shared chance `@meta.success_chance_new_org` and the one failure form, src/engine/moved-money.ts's
   success step word for word (`failure_money_share`, `failure_cost_share`).
-  A direct idea splits the chance in two so the single event is only the closing: `organisation_success
-  = @new_charity.survival_chance` (`single_event`; those that close do no significant good, so its
-  `failure_money_share` is 0 and `failure_cost_share` its first `@new_charity.closing_years` of budget) and `scale_share_if_running = @meta.success_chance_new_org /
-  @new_charity.survival_chance` on its reach (a running charity that stays small); the expectation is the
-  shared chance either way, and the lint checks the three rows as idea-rows.json has them. A money-moved or careers idea uses its moved-money rows' step alone (meta failure years, `@meta.failure_years_run`). This is the
-  only "does the charity get going" question: reach is the successful charity's (never shaded again for
+  **Two forms of that one step, by what failure leaves** (the one place the rule is stated; INV-12 and
+  the lint's `idea` checks allow both, and an audit does not flag either where it fits):
+  - **Direct idea** (the charity itself delivers the change: hatcheries, farms, people reached; its whole
+    output stops when it closes): the chance splits in two so the single event is only the closing.
+    `organisation_success = @new_charity.survival_chance` (`single_event`; those that close do no
+    significant good, so its `failure_money_share` is 0 and `failure_cost_share` its first
+    `@new_charity.closing_years` of budget) and `scale_share_if_running = @meta.success_chance_new_org /
+    @new_charity.survival_chance` on its reach (a running charity that stays small). About a fifth of
+    draws are zero: the charity closed. The lint checks the three rows as idea-rows.json has them.
+  - **Money-moved or careers idea** (policy-research-meta's moved-money rows): the shared step alone,
+    `organisation_success = @meta.success_chance_new_org` with the meta failure branch
+    (`@meta.failure_money_share` of the money still moved, spending for `@meta.failure_years_run`),
+    because a meta organisation that fails mostly runs on unsuccessfully, still moving some money or
+    changing some careers. No draw is zero, and that is expected, not a missing closing.
+  - **Why they agree**: both take the expected value of the same shared chance (55.7%,
+    `@meta.success_chance_new_org`); the direct split only moves where the shortfall falls (closing
+    drawn, staying small as a share of reach), which matters only when a closed charity's output is
+    nil. Use the split exactly when the idea's whole output stops if the charity closes; otherwise the
+    shared step alone. Never both, never a third form.
+
+  This is the only "does the charity get going" question: reach is the successful charity's (never shaded again for
   "may stay small"), `implementation_adj` the share delivered as intended, a policy branch's `p_success`
   the chance the policy passes given the charity campaigns (a separate event).
 - **I5. Founders' and funders' counterfactuals.** Never subtracted (normalization.md decision
