@@ -63,6 +63,12 @@
    "title": "Results"
   },
   {
+   "id": "cost_scope",
+   "title": "Whole campaign and country average",
+   "kind": "ours",
+   "explainer": "charityevals' corrections, not Ambitious Impact's: the cost of one tax won, the countries averaged per dollar, and discounting the site's way. The evaluator view keeps the sheet's figures."
+  },
+  {
    "id": "staff_pay",
    "title": "Staff pay below market",
    "kind": "ours",
@@ -75,7 +81,39 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 pays for **{1000 / ((total_costs_sen + total_costs_cub + total_costs_deu + total_costs_tto + total_costs_jpn + total_costs_kwt + total_costs_jor + total_costs_ury + total_costs_dza + total_costs_cri) / 10)|%} of a year of a new charity's campaign** for a 20% tax on sugary drinks, so that people drink less and **fewer fall ill or die from heart disease and diabetes**.","questions":{"years_of_impact":"How many years sooner does the tax come because of the campaign?","mobiliser_share":"How much of the good done by the government's tax counts as the campaign's own?","chance_of_success":"What is the chance the campaign wins the tax?","substitution_offset":"How much of the gain is lost to people switching to other sweet products or alcohol?","health_discount_rate":"How much less does good done next year count than good done today?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {cost_per_daly|$}","text":"per year of healthy life the tax brings, the average of the ten countries, allowing for its 1-in-10 chance and the years it counts"},{"total":"1000 / cost_per_daly","text":"years of healthy life, as Ambitious Impact counts them"},{"op":"× {result / (1000 / cost_per_daly)|%}","text":"kept after valuing deaths by age, crediting the government's part and discounting results nobody measured, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "$1,000 pays for **{1000 / ((total_costs_sen + total_costs_cub + total_costs_deu + total_costs_tto + total_costs_jpn + total_costs_kwt + total_costs_jor + total_costs_ury + total_costs_dza + total_costs_cri) / 10)|%} of a year of a new charity's campaign** for a 20% tax on sugary drinks, so that people drink less and **fewer fall ill or die from heart disease and diabetes**.",
+  "questions": {
+   "years_of_impact": "How many years sooner does the tax come because of the campaign?",
+   "mobiliser_share": "How much of the good done by the government's tax counts as the campaign's own?",
+   "chance_of_success": "What is the chance the campaign wins the tax?",
+   "substitution_offset": "How much of the gain is lost to people switching to other sweet products or alcohol?",
+   "health_discount_rate": "How much less does good done next year count than good done today?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to the new charity"
+   },
+   {
+    "op": "÷ {cost_per_daly|$}",
+    "text": "per year of healthy life the tax brings, the average of the ten countries, allowing for its 1-in-10 chance and the years it counts"
+   },
+   {
+    "total": "1000 / cost_per_daly",
+    "text": "years of healthy life, as Ambitious Impact counts them"
+   },
+   {
+    "op": "× {result / (1000 / cost_per_daly)|%}",
+    "text": "kept after valuing deaths by age, crediting the government's part and discounting results nobody measured, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "story": {"sentence":"$1,000 pays for **{1000 / ((total_costs_sen + total_costs_cub + total_costs_deu + total_costs_tto + total_costs_jpn + total_costs_kwt + total_costs_jor + total_costs_ury + total_costs_dza + total_costs_cri) / 10)|%} of a year of a new charity's campaign** for a 20% tax on sugary drinks, so that people drink less and **fewer fall ill or die from heart disease and diabetes**.","questions":{"years_of_impact":"How many years sooner does the tax come because of the campaign?","mobiliser_share":"How much of the good done by the government's tax counts as the campaign's own?","chance_of_success":"What is the chance the campaign wins the tax?","substitution_offset":"How much of the gain is lost to people switching to other sweet products or alcohol?","health_discount_rate":"How much less does good done next year count than good done today?","other_health_effects":"How much do the health effects left out (stroke, obesity, tooth decay) add?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {cost_per_daly|$}","text":"per year of healthy life the tax brings, the average of the ten countries, allowing for its 1-in-10 chance and the years it counts"},{"total":"1000 / cost_per_daly","text":"years of healthy life, as Ambitious Impact counts them"},{"op":"× {country_average_correction|%}","text":"after counting the whole campaign to win the tax and the help after it, and averaging the countries' results per dollar"},{"total":"1000 / cost_per_daly * country_average_correction","text":"years of healthy life for the whole campaign"},{"op":"× {result / (1000 / cost_per_daly * country_average_correction)|%}","text":"kept after valuing deaths by age, adding the health effects left out, crediting the government's part and discounting results nobody measured, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "health_discount_rate",
@@ -2868,7 +2906,11 @@
    "domain": "share",
    "label": "Health disbenefits per year (%)",
    "section": "effects",
-   "value": 0.3,
+   "value": {
+    "low": 0.1,
+    "best": 0.3,
+    "high": 0.5
+   },
    "kind": "judgment",
    "source": {
     "title": "CEARCH, Diabetes Mellitus Type 2 report (Tan, 2023), p. 38",
@@ -2876,7 +2918,8 @@
     "cell": "Effects!F29"
    },
    "format": "percent",
-   "explainer": "Using CEARCH's assumption that substitution (to artificially sweetened drinks, other sugary products or alcohol) could offset benefits by 30%. The report's sensitivity table runs from 10% to 90%."
+   "explainer": "Using CEARCH's assumption that substitution (to artificially sweetened drinks, other sugary products or alcohol) could offset benefits by 30%. Range from Ambitious Impact's own sensitivity table (report Table 2: 10%, 20%, 30%, 40%, 50%); the table's 90% is only the point at which no country meets AIM's bar, not a plausible case.",
+   "interval": 0.9
   },
   {
    "id": "disbenefit_sen",
@@ -3043,7 +3086,7 @@
    "domain": "share",
    "label": "Chance of reaching at-scale delivery",
    "section": "tractability",
-   "value": 0.1,
+   "value": 0.09,
    "kind": "judgment",
    "source": {
     "title": "Section 4.3, CEARCH's report on diabetes",
@@ -3051,8 +3094,9 @@
     "cell": "Tractability & Counterfactuals!F3"
    },
    "format": "percent",
-   "explainer": "The chance the advocacy wins the tax, from CEARCH (track record of past sugary-drink tax campaigns, salt-control advocacy and expert interviews). The sheet has 10%; the report's text and tables use CEARCH's 9%, which gives its $185 per DALY.",
-   "single_event": true
+   "explainer": "**Corrected.** The chance the advocacy wins the tax. Ambitious Impact's report gives 9% throughout (summary; section 3.1.1, \"We defer to CEARCH on the probability of success. CEARCH estimates a probability of success of 9%\"; section 6.2, \"We model a 9% probability\"; Table 10), and the sheet's cell cites the same CEARCH section but has 10%. Our view takes the 9% Ambitious Impact publishes; the evaluator view keeps the sheet's 10%, so its $167 per DALY reproduces (the report's $185 is that figure at 9%).",
+   "single_event": true,
+   "published": 0.1
   },
   {
    "id": "p_anyway_per_year",
@@ -4159,6 +4203,194 @@
    "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%."
   },
   {
+   "id": "campaign_costs_sen",
+   "section": "cost_scope",
+   "label": "Cost of the campaign to the win and the enforcement help after it (Senegal)",
+   "format": "usd",
+   "formula": "year_1_costs_sen + at_scale_costs_sen * ((1 + $discount_rate) ^ -1 + (years_to_scale - 2) * (1 + $discount_rate) ^ -2) + additional_fixed_costs_sen * pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -years_to_scale",
+   "explainer": "The first year, then the charity at scale until the tax is won (the sheet's 2.75 years to scale), discounted; then the five local staff and their overheads (the sheet's own figures for this country) carrying the enforcement help for the years the tax counts, from the win. Our judgment of how Ambitious Impact's own cost figures add up to one tax won: the 14 points of extra compliance come from the charity's \"full-time assistance\", which costs something every year the benefit is counted."
+  },
+  {
+   "id": "cost_scope_sen",
+   "section": "cost_scope",
+   "label": "Cost of one tax won per dollar of the cost Ambitious Impact counts (Senegal)",
+   "format": "number",
+   "formula": "campaign_costs_sen / total_costs_sen",
+   "published": 1,
+   "explainer": "**Corrected.** Ambitious Impact sets about one year of the charity (a year at scale plus the first year spread over the years to scale, Costing!G14) against the whole benefit of a tax won once and counted for years. Our view counts the whole campaign to the win and the help after it (row above). The evaluator view keeps AIM's cost (1)."
+  },
+  {
+   "id": "campaign_costs_cub",
+   "section": "cost_scope",
+   "label": "Cost of the campaign to the win and the enforcement help after it (Cuba)",
+   "format": "usd",
+   "formula": "year_1_costs_cub + at_scale_costs_cub * ((1 + $discount_rate) ^ -1 + (years_to_scale - 2) * (1 + $discount_rate) ^ -2) + additional_fixed_costs_cub * pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -years_to_scale",
+   "explainer": "The first year, then the charity at scale until the tax is won (the sheet's 2.75 years to scale), discounted; then the five local staff and their overheads (the sheet's own figures for this country) carrying the enforcement help for the years the tax counts, from the win. Our judgment of how Ambitious Impact's own cost figures add up to one tax won: the 14 points of extra compliance come from the charity's \"full-time assistance\", which costs something every year the benefit is counted."
+  },
+  {
+   "id": "cost_scope_cub",
+   "section": "cost_scope",
+   "label": "Cost of one tax won per dollar of the cost Ambitious Impact counts (Cuba)",
+   "format": "number",
+   "formula": "campaign_costs_cub / total_costs_cub",
+   "published": 1,
+   "explainer": "**Corrected.** Ambitious Impact sets about one year of the charity (a year at scale plus the first year spread over the years to scale, Costing!H14) against the whole benefit of a tax won once and counted for years. Our view counts the whole campaign to the win and the help after it (row above). The evaluator view keeps AIM's cost (1)."
+  },
+  {
+   "id": "campaign_costs_deu",
+   "section": "cost_scope",
+   "label": "Cost of the campaign to the win and the enforcement help after it (Germany)",
+   "format": "usd",
+   "formula": "year_1_costs_deu + at_scale_costs_deu * ((1 + $discount_rate) ^ -1 + (years_to_scale - 2) * (1 + $discount_rate) ^ -2) + additional_fixed_costs_deu * pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -years_to_scale",
+   "explainer": "The first year, then the charity at scale until the tax is won (the sheet's 2.75 years to scale), discounted; then the five local staff and their overheads (the sheet's own figures for this country) carrying the enforcement help for the years the tax counts, from the win. Our judgment of how Ambitious Impact's own cost figures add up to one tax won: the 14 points of extra compliance come from the charity's \"full-time assistance\", which costs something every year the benefit is counted."
+  },
+  {
+   "id": "cost_scope_deu",
+   "section": "cost_scope",
+   "label": "Cost of one tax won per dollar of the cost Ambitious Impact counts (Germany)",
+   "format": "number",
+   "formula": "campaign_costs_deu / total_costs_deu",
+   "published": 1,
+   "explainer": "**Corrected.** Ambitious Impact sets about one year of the charity (a year at scale plus the first year spread over the years to scale, Costing!I14) against the whole benefit of a tax won once and counted for years. Our view counts the whole campaign to the win and the help after it (row above). The evaluator view keeps AIM's cost (1)."
+  },
+  {
+   "id": "campaign_costs_tto",
+   "section": "cost_scope",
+   "label": "Cost of the campaign to the win and the enforcement help after it (Trinidad and Tobago)",
+   "format": "usd",
+   "formula": "year_1_costs_tto + at_scale_costs_tto * ((1 + $discount_rate) ^ -1 + (years_to_scale - 2) * (1 + $discount_rate) ^ -2) + additional_fixed_costs_tto * pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -years_to_scale",
+   "explainer": "The first year, then the charity at scale until the tax is won (the sheet's 2.75 years to scale), discounted; then the five local staff and their overheads (the sheet's own figures for this country) carrying the enforcement help for the years the tax counts, from the win. Our judgment of how Ambitious Impact's own cost figures add up to one tax won: the 14 points of extra compliance come from the charity's \"full-time assistance\", which costs something every year the benefit is counted."
+  },
+  {
+   "id": "cost_scope_tto",
+   "section": "cost_scope",
+   "label": "Cost of one tax won per dollar of the cost Ambitious Impact counts (Trinidad and Tobago)",
+   "format": "number",
+   "formula": "campaign_costs_tto / total_costs_tto",
+   "published": 1,
+   "explainer": "**Corrected.** Ambitious Impact sets about one year of the charity (a year at scale plus the first year spread over the years to scale, Costing!J14) against the whole benefit of a tax won once and counted for years. Our view counts the whole campaign to the win and the help after it (row above). The evaluator view keeps AIM's cost (1)."
+  },
+  {
+   "id": "campaign_costs_jpn",
+   "section": "cost_scope",
+   "label": "Cost of the campaign to the win and the enforcement help after it (Japan)",
+   "format": "usd",
+   "formula": "year_1_costs_jpn + at_scale_costs_jpn * ((1 + $discount_rate) ^ -1 + (years_to_scale - 2) * (1 + $discount_rate) ^ -2) + additional_fixed_costs_jpn * pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -years_to_scale",
+   "explainer": "The first year, then the charity at scale until the tax is won (the sheet's 2.75 years to scale), discounted; then the five local staff and their overheads (the sheet's own figures for this country) carrying the enforcement help for the years the tax counts, from the win. Our judgment of how Ambitious Impact's own cost figures add up to one tax won: the 14 points of extra compliance come from the charity's \"full-time assistance\", which costs something every year the benefit is counted."
+  },
+  {
+   "id": "cost_scope_jpn",
+   "section": "cost_scope",
+   "label": "Cost of one tax won per dollar of the cost Ambitious Impact counts (Japan)",
+   "format": "number",
+   "formula": "campaign_costs_jpn / total_costs_jpn",
+   "published": 1,
+   "explainer": "**Corrected.** Ambitious Impact sets about one year of the charity (a year at scale plus the first year spread over the years to scale, Costing!K14) against the whole benefit of a tax won once and counted for years. Our view counts the whole campaign to the win and the help after it (row above). The evaluator view keeps AIM's cost (1)."
+  },
+  {
+   "id": "campaign_costs_kwt",
+   "section": "cost_scope",
+   "label": "Cost of the campaign to the win and the enforcement help after it (Kuwait)",
+   "format": "usd",
+   "formula": "year_1_costs_kwt + at_scale_costs_kwt * ((1 + $discount_rate) ^ -1 + (years_to_scale - 2) * (1 + $discount_rate) ^ -2) + additional_fixed_costs_kwt * pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -years_to_scale",
+   "explainer": "The first year, then the charity at scale until the tax is won (the sheet's 2.75 years to scale), discounted; then the five local staff and their overheads (the sheet's own figures for this country) carrying the enforcement help for the years the tax counts, from the win. Our judgment of how Ambitious Impact's own cost figures add up to one tax won: the 14 points of extra compliance come from the charity's \"full-time assistance\", which costs something every year the benefit is counted."
+  },
+  {
+   "id": "cost_scope_kwt",
+   "section": "cost_scope",
+   "label": "Cost of one tax won per dollar of the cost Ambitious Impact counts (Kuwait)",
+   "format": "number",
+   "formula": "campaign_costs_kwt / total_costs_kwt",
+   "published": 1,
+   "explainer": "**Corrected.** Ambitious Impact sets about one year of the charity (a year at scale plus the first year spread over the years to scale, Costing!L14) against the whole benefit of a tax won once and counted for years. Our view counts the whole campaign to the win and the help after it (row above). The evaluator view keeps AIM's cost (1)."
+  },
+  {
+   "id": "campaign_costs_jor",
+   "section": "cost_scope",
+   "label": "Cost of the campaign to the win and the enforcement help after it (Jordan)",
+   "format": "usd",
+   "formula": "year_1_costs_jor + at_scale_costs_jor * ((1 + $discount_rate) ^ -1 + (years_to_scale - 2) * (1 + $discount_rate) ^ -2) + additional_fixed_costs_jor * pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -years_to_scale",
+   "explainer": "The first year, then the charity at scale until the tax is won (the sheet's 2.75 years to scale), discounted; then the five local staff and their overheads (the sheet's own figures for this country) carrying the enforcement help for the years the tax counts, from the win. Our judgment of how Ambitious Impact's own cost figures add up to one tax won: the 14 points of extra compliance come from the charity's \"full-time assistance\", which costs something every year the benefit is counted."
+  },
+  {
+   "id": "cost_scope_jor",
+   "section": "cost_scope",
+   "label": "Cost of one tax won per dollar of the cost Ambitious Impact counts (Jordan)",
+   "format": "number",
+   "formula": "campaign_costs_jor / total_costs_jor",
+   "published": 1,
+   "explainer": "**Corrected.** Ambitious Impact sets about one year of the charity (a year at scale plus the first year spread over the years to scale, Costing!M14) against the whole benefit of a tax won once and counted for years. Our view counts the whole campaign to the win and the help after it (row above). The evaluator view keeps AIM's cost (1)."
+  },
+  {
+   "id": "campaign_costs_ury",
+   "section": "cost_scope",
+   "label": "Cost of the campaign to the win and the enforcement help after it (Uruguay)",
+   "format": "usd",
+   "formula": "year_1_costs_ury + at_scale_costs_ury * ((1 + $discount_rate) ^ -1 + (years_to_scale - 2) * (1 + $discount_rate) ^ -2) + additional_fixed_costs_ury * pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -years_to_scale",
+   "explainer": "The first year, then the charity at scale until the tax is won (the sheet's 2.75 years to scale), discounted; then the five local staff and their overheads (the sheet's own figures for this country) carrying the enforcement help for the years the tax counts, from the win. Our judgment of how Ambitious Impact's own cost figures add up to one tax won: the 14 points of extra compliance come from the charity's \"full-time assistance\", which costs something every year the benefit is counted."
+  },
+  {
+   "id": "cost_scope_ury",
+   "section": "cost_scope",
+   "label": "Cost of one tax won per dollar of the cost Ambitious Impact counts (Uruguay)",
+   "format": "number",
+   "formula": "campaign_costs_ury / total_costs_ury",
+   "published": 1,
+   "explainer": "**Corrected.** Ambitious Impact sets about one year of the charity (a year at scale plus the first year spread over the years to scale, Costing!N14) against the whole benefit of a tax won once and counted for years. Our view counts the whole campaign to the win and the help after it (row above). The evaluator view keeps AIM's cost (1)."
+  },
+  {
+   "id": "campaign_costs_dza",
+   "section": "cost_scope",
+   "label": "Cost of the campaign to the win and the enforcement help after it (Algeria)",
+   "format": "usd",
+   "formula": "year_1_costs_dza + at_scale_costs_dza * ((1 + $discount_rate) ^ -1 + (years_to_scale - 2) * (1 + $discount_rate) ^ -2) + additional_fixed_costs_dza * pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -years_to_scale",
+   "explainer": "The first year, then the charity at scale until the tax is won (the sheet's 2.75 years to scale), discounted; then the five local staff and their overheads (the sheet's own figures for this country) carrying the enforcement help for the years the tax counts, from the win. Our judgment of how Ambitious Impact's own cost figures add up to one tax won: the 14 points of extra compliance come from the charity's \"full-time assistance\", which costs something every year the benefit is counted."
+  },
+  {
+   "id": "cost_scope_dza",
+   "section": "cost_scope",
+   "label": "Cost of one tax won per dollar of the cost Ambitious Impact counts (Algeria)",
+   "format": "number",
+   "formula": "campaign_costs_dza / total_costs_dza",
+   "published": 1,
+   "explainer": "**Corrected.** Ambitious Impact sets about one year of the charity (a year at scale plus the first year spread over the years to scale, Costing!O14) against the whole benefit of a tax won once and counted for years. Our view counts the whole campaign to the win and the help after it (row above). The evaluator view keeps AIM's cost (1)."
+  },
+  {
+   "id": "campaign_costs_cri",
+   "section": "cost_scope",
+   "label": "Cost of the campaign to the win and the enforcement help after it (Costa Rica)",
+   "format": "usd",
+   "formula": "year_1_costs_cri + at_scale_costs_cri * ((1 + $discount_rate) ^ -1 + (years_to_scale - 2) * (1 + $discount_rate) ^ -2) + additional_fixed_costs_cri * pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -years_to_scale",
+   "explainer": "The first year, then the charity at scale until the tax is won (the sheet's 2.75 years to scale), discounted; then the five local staff and their overheads (the sheet's own figures for this country) carrying the enforcement help for the years the tax counts, from the win. Our judgment of how Ambitious Impact's own cost figures add up to one tax won: the 14 points of extra compliance come from the charity's \"full-time assistance\", which costs something every year the benefit is counted."
+  },
+  {
+   "id": "cost_scope_cri",
+   "section": "cost_scope",
+   "label": "Cost of one tax won per dollar of the cost Ambitious Impact counts (Costa Rica)",
+   "format": "number",
+   "formula": "campaign_costs_cri / total_costs_cri",
+   "published": 1,
+   "explainer": "**Corrected.** Ambitious Impact sets about one year of the charity (a year at scale plus the first year spread over the years to scale, Costing!P14) against the whole benefit of a tax won once and counted for years. Our view counts the whole campaign to the win and the help after it (row above). The evaluator view keeps AIM's cost (1)."
+  },
+  {
+   "id": "country_average_correction",
+   "section": "cost_scope",
+   "label": "Mean of the countries' DALYs per dollar (whole campaign) over one over AIM's mean cost per DALY",
+   "format": "number",
+   "published": 1,
+   "formula": "avg(1 / (cost_per_daly_sen * cost_scope_sen), 1 / (cost_per_daly_cub * cost_scope_cub), 1 / (cost_per_daly_deu * cost_scope_deu), 1 / (cost_per_daly_tto * cost_scope_tto), 1 / (cost_per_daly_jpn * cost_scope_jpn), 1 / (cost_per_daly_kwt * cost_scope_kwt), 1 / (cost_per_daly_jor * cost_scope_jor), 1 / (cost_per_daly_ury * cost_scope_ury), 1 / (cost_per_daly_dza * cost_scope_dza), 1 / (cost_per_daly_cri * cost_scope_cri)) * cost_per_daly",
+   "explainer": "**Corrected.** Ambitious Impact's bottom line averages the ten countries' costs per DALY, which weights each country by its cost per DALY, so the costliest countries set the result; the site combines places as the mean of their results per dollar, each country counting once as in the model's beneficiaries (AIM's own sheet shows that mean too, Results!F10, 13.4 DALYs per $1,000). Each country's DALYs per dollar here are for the whole campaign (rows above). The evaluator view keeps AIM's average (1)."
+  },
+  {
+   "id": "discount_form",
+   "section": "cost_scope",
+   "label": "Discounting as the site does it, over the sheet's (1 - rate) form",
+   "format": "number",
+   "published": 1,
+   "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) / ((1 - (1 - health_discount_rate) ^ years_of_impact) / health_discount_rate) * (ihd_share_of_benefit * (1 + $discount_rate) ^ -ihd_delay_years / (1 - health_discount_rate) ^ ihd_delay_years + (1 - ihd_share_of_benefit) * (1 + $discount_rate) ^ -t2d_delay_years / (1 - health_discount_rate) ^ t2d_delay_years)",
+   "explainer": "**Changed for consistency.** The sheet discounts each year by (1 - rate), where the site discounts by 1 / (1 + rate) (pv_annuity_due). This puts the years counted and the waits before the benefit (heart disease and diabetes, by their shares) on the site's form, at the shared rate. The evaluator view keeps the sheet's (1). Costs are on the site's form already (cost rows above)."
+  },
+  {
    "id": "ihd_share_of_benefit",
    "section": "bottom_line",
    "label": "Share of the health benefit from less heart disease",
@@ -4172,7 +4404,7 @@
    "label": "Value of a heart-disease death averted, by age, in healthy years",
    "format": "number",
    "formula": "(@death_ages.cvd_share_under5_world * @moral_weights.uov_per_death_under5 + @death_ages.cvd_share_5_14_world * @moral_weights.uov_per_death_age_5_14 + @death_ages.cvd_share_15_49_world * @moral_weights.uov_per_death_age_15_49 + @death_ages.cvd_share_50_69_world * @moral_weights.uov_per_death_age_50_74 + @death_ages.cvd_share_70plus_world * ((1 - @death_ages.cvd_share_80plus_of_70plus_world) * 0.5 * (@moral_weights.givewell_age_70_74 + @moral_weights.givewell_age_75_79) + @death_ages.cvd_share_80plus_of_70plus_world * @moral_weights.givewell_age_80_84)) * $life_value_multiplier / $uov_per_daly",
-   "explainer": "The ages of the world's cardiovascular deaths (facts: death_ages, GBD 2023) valued by GiveWell's weights by age, the 70-and-over band split by the share at 80 or older, times the value-of-a-life slider, in healthy years at Your values' exchange rate. Cardiovascular disease worldwide stands in for ischaemic heart disease in the ten countries: WHO's 2023 estimates for the ten give about the same value per DALY (0.62 to 0.67 against 0.645 at the defaults)."
+   "explainer": "The ages of the world's cardiovascular deaths (facts: death_ages, GBD 2023) valued by GiveWell's weights by age, the 70-and-over band split by the share at 80 or older, times the value-of-a-life slider, in healthy years at Your values' exchange rate. Cardiovascular disease worldwide stands in for ischaemic heart disease in the ten countries: WHO's 2023 estimates for ischaemic heart disease in the ten countries give about the same value per DALY (0.59 in Cuba to 0.70 in Kuwait, mean 0.62, against 0.644 at the defaults)."
   },
   {
    "id": "ihd_daly_revaluation",
@@ -4215,7 +4447,13 @@
    "format": "percent",
    "value": 0,
    "kind": "judgment",
-   "explainer": "Our step, 0. Ambitious Impact counts no government cost, and we add none: an excise on sugary drinks is collected from a few bottlers and importers through the existing tax system, and the charity's enforcement help is already in its cost. The tax's revenue (a transfer from drinkers to the government) and drinkers' loss of a product they valued at the old price aren't counted either (see What isn't modelled). A row so the step shows; 0 in both views."
+   "explainer": "Our step, 0. Ambitious Impact counts no government cost, and we add none: an excise on sugary drinks is collected from a few bottlers and importers through the existing tax system, and the charity's enforcement help is already in its cost. The tax's revenue (a transfer from drinkers to the government) and drinkers' loss of a product they valued at the old price aren't counted either (see What isn't modelled). A row so the step shows; 0 in both views.",
+   "source": {
+    "title": "Ambitious Impact, Reducing diet-related disease through taxes on sugary drinks (2025), section 6.2 and Table 11",
+    "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/370b81_8e5aec403b9f4e71a45e5b54328da367.pdf",
+    "page": "62-64",
+    "note": "Ambitious Impact costs the charity only; no government cost appears in its sheet or report."
+   }
   },
   {
    "id": "mobiliser_share",
@@ -4226,11 +4464,49 @@
    "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): the charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work. Here the government passes and collects the tax and drinkers change what they buy."
   },
   {
+   "id": "other_health_effects",
+   "section": "bottom_line",
+   "domain": "positive",
+   "label": "Health effects Ambitious Impact leaves out (stroke, obesity's other diseases, tooth decay), as a multiple",
+   "format": "multiple",
+   "value": {
+    "low": 1.0,
+    "best": 1.1,
+    "high": 1.3
+   },
+   "kind": "judgment",
+   "side_effect": "factor",
+   "published": 1,
+   "explainer": "Our judgment. Ambitious Impact counts only ischaemic heart disease and type 2 diabetes and says the other effects (stroke and the rest of cardiovascular disease, obesity's other diseases, dental caries, manufacturers cutting sugar) would make the estimate better (report, Table 11 and \"Modeling more health effects\"). Heart disease is most of the drinks' cardiovascular burden (\"Within CVDs, the most common disease associated with SSB consumption seems to be Ischemic Heart Disease\", p. 39) and tooth decay carries small disability weights, so 10% more, 0% to 30%. A side effect: it moves with the side-effect weight. The evaluator view counts none (1)."
+  },
+  {
+   "id": "campaign_resource_share",
+   "section": "bottom_line",
+   "domain": "share",
+   "label": "New charity's share of the resources all groups put into winning the tax",
+   "format": "percent",
+   "value": {
+    "low": 0.2,
+    "best": 0.5,
+    "high": 0.8
+   },
+   "kind": "judgment",
+   "explainer": "Our judgment. Past sugary-drink taxes were won by coalitions (the WHO, Bloomberg-funded groups, local health NGOs; report section 3.1); a new charity that leads the push in a country it chose for neglect would carry about half of the campaigning, 20% to 80%. Read only with credit by share of resources on."
+  },
+  {
+   "id": "coalition_share",
+   "section": "bottom_line",
+   "label": "Charity's credit among the groups campaigning for the tax",
+   "format": "percent",
+   "formula": "if($resource_shares, campaign_resource_share, 1)",
+   "explainer": "Coalition credit (docs/normalization.md 2.9): with credit by share of resources on, the charity's share of the campaigning groups' resources; off (the default), all of it, as Ambitious Impact counts it."
+  },
+  {
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "DALYs averted per dollar",
-   "formula": "((1 / cost_per_daly) * donor_cost_share * gbd_daly_revaluation) * (1 - gov_cost_share_of_good) * mobiliser_share",
-   "explainer": "Ambitious Impact's DALYs per dollar (one over its average cost per DALY), times our value of each DALY (deaths valued by age), net of the government's cost, times the charity's share of the good the government's tax does (mobiliser_share).\n\nWith credit by share of resources, times the share of the charity's full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "((1 / cost_per_daly) * donor_cost_share * gbd_daly_revaluation) * country_average_correction * discount_form * other_health_effects * coalition_share * (1 - gov_cost_share_of_good) * mobiliser_share",
+   "explainer": "Ambitious Impact's DALYs per dollar (one over its average cost per DALY), corrected to the mean of the countries' DALYs per dollar for the whole campaign, discounted the site's way, times our value of each DALY (deaths valued by age) and the health effects it leaves out, times the charity's credit among the campaigning groups, net of the government's cost, times its share of the good the government's tax does (mobiliser_share).\n\nWith credit by share of resources, times the share of the charity's full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
  "output": {
