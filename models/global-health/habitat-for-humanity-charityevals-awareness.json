@@ -6,6 +6,7 @@
   "beneficiaries": {"HND":0.0379,"DOM":0.0246,"PER":0.0306,"ARM":0.041,"MKD":0.0216,"ROU":0.0108,"EGY":0.082,"KEN":0.097,"UGA":0.1095,"MWI":0.1719,"ZMB":0.1553,"PHL":0.0853,"BGD":0.1325},
   "beneficiaries_note": "Our build: Home Equals carries the result (the US branch is a small net harm, so 0); shares follow each country's contribution, each region a quarter of the people (a judgment).",
   "destination_reads": [
+    "habitat-for-humanity-charityevals",
     "givewell:against-malaria-foundation",
     "givewell:malaria-consortium",
     "givewell:helen-keller-intl",
@@ -16,7 +17,7 @@
   "estimate_basis": "past_average",
   "charity": "habitat-for-humanity",
   "owner": "charityevals",
-  "summary": "Habitat for Humanity International's (HFHI) public awareness and education programme ($24.3 million in the year to June 2025, plus an estimated $3.5 million of advocacy booked in its other programmes) runs Habitat's media, website and learning events and its housing-policy advocacy: in the US, where the Habitat network counts $6.65 billion of state and local housing money in FY2025 ($369 million in FY2026), and worldwide through the Home Equals campaign for informal settlements ($3.7 billion of government money and 23.7 million people since 2023, Habitat's counts). We value the money as housing for the households it reaches, with spillovers and child deaths averted, net of what it costs the taxpayers who pay for it, on the site's log-income scale, with the research on whether advocacy changes policy and HFHI's small share of the coalitions behind the wins. Households and payers are on the same household-survey scale, so the gain and the cost nearly cancel: the US branch is a small net harm, the Home Equals branch a small net good, and the result is a small net good. Both branches are discounted for missing data. The biggest uncertainties are how much of the money reaches households, how much poorer they are than those who pay, and how much of it the advocacy caused.",
+  "summary": "Habitat for Humanity International's (HFHI) public awareness and education programme ($24.3 million in the year to June 2025, plus an estimated $3.5 million of advocacy booked in its other programmes) runs Habitat's media, website and learning events and its housing-policy advocacy: in the US, where the Habitat network counts $6.65 billion of state and local housing money in FY2025 ($369 million in FY2026), and worldwide through the Home Equals campaign for informal settlements ($3.7 billion of government money and 23.7 million people since 2023, Habitat's counts). We value the money as housing for the households it reaches, with spillovers and child deaths averted, net of what it costs the taxpayers who pay for it, on the site's log-income scale, with the research on whether advocacy changes policy and HFHI's small share of the coalitions behind the wins. Households and payers are on the same household-survey scale, so the gain and the cost nearly cancel: the US branch is a small net harm, the Home Equals branch a small net good. The awareness work also points the public to the local affiliates, separate charities (habitat.org's local finder; the 2025 Home is the Key campaign asked for donations at local ReStores); with no count published, those gifts are the awareness spending times a judged return of {{row:campaign_affiliate_return}} a dollar (about {{row:money_moved}} a year), valued by the site's shared money-moved rows at what a dollar of the US affiliates does. That takes more away than the advocacy adds: half of such gifts would otherwise have gone to other charities, valued at GiveDirectly's result, far above what a dollar of US housing does. The result is a net harm, about {{result}} years of healthy life per $1,000. The wins and the gifts are all discounted for missing data. The biggest uncertainties are how much the awareness work brings the affiliates, how much of the government money reaches households, how much poorer they are than those who pay, and how much of it the advocacy caused.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Habitat for Humanity International, public awareness and education (FY2025)",
@@ -29,6 +30,21 @@
       "type": "data",
       "title": "Habitat for Humanity International, audited consolidated financial statements FY2025",
       "url": "https://www.habitat.org/media/36766/download"
+    },
+    {
+      "type": "data",
+      "title": "Habitat for Humanity International, Form 990 for the year to 30 June 2025 (Schedule O: Part III line 4c, public awareness and education)",
+      "url": "https://www.habitat.org/media/36761/view"
+    },
+    {
+      "type": "charity",
+      "title": "Habitat for Humanity, Find your local Habitat (ReStore donation, shopping and volunteer opportunities near you)",
+      "url": "https://www.habitat.org/local/affiliate"
+    },
+    {
+      "type": "charity",
+      "title": "Habitat for Humanity, ninth annual Home is the Key campaign (newsroom, 2025): 'donating at their local Habitat ReStores'",
+      "url": "https://www.habitat.org/newsroom/2025/habitat-humanity-helps-unlock-opportunities-affordable-homeownership-ninth-annual"
     },
     {
       "type": "charity",
@@ -115,7 +131,7 @@
       "unit": "uov"
     }
   },
-  "story": {"sentence":"$1,000 for Habitat's awareness and advocacy work backs campaigns whose wins open government housing money to **{1000 * (us_people + he_people) / cost_total} people**.","questions":{"he_recipient_share":"How does an informal-settlement household's spending compare with its country's average?","he_delivery_share":"How much of the government money reaches households as housing?","he_counterfactual_adj":"How much of that money would not have come without the advocacy?"},"steps":[{"total":"1000|$","text":"given to Habitat for Humanity's awareness and advocacy work"},{"op":"× {(us_people + he_people) / cost_total}","text":"people reached per dollar by housing money the campaigns opened up"},{"total":"1000 * (us_people + he_people) / cost_total","text":"people reached by new housing money"},{"op":"× {result / (1000 * (us_people + he_people) / cost_total)}","text":"years of healthy life for each, after Habitat's share of credit, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {"sentence":"$1,000 for Habitat's awareness and advocacy work backs campaigns whose wins open government housing money to **{1000 * (us_people + he_people) / cost_total} people**.","questions":{"he_recipient_share":"How does an informal-settlement household's spending compare with its country's average?","he_delivery_share":"How much of the government money reaches households as housing?","he_counterfactual_adj":"How much of that money would not have come without the advocacy?","campaign_affiliate_return":"How many dollars do local affiliates get per dollar of Habitat's awareness work?"},"steps":[{"total":"1000|$","text":"given to Habitat for Humanity's awareness and advocacy work"},{"op":"× {(us_people + he_people) / cost_total}","text":"people reached per dollar by housing money the campaigns opened up"},{"total":"1000 * (us_people + he_people) / cost_total","text":"people reached by new housing money"},{"op":"× {result * (1 - moved_value / outcome_total) / (1000 * (us_people + he_people) / cost_total)}","text":"years of healthy life for each, after Habitat's share of credit, with your values"},{"total":"result * (1 - moved_value / outcome_total)|y","text":"years of healthy life from the policy wins"},{"op":"+ {result * moved_value / outcome_total|y}","text":"from gifts its awareness work brings local affiliates, below zero after where shifted gifts would have gone"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
   "rows": [
     {
       "id": "pae_spend",
@@ -132,7 +148,7 @@
         "page": "p. 6, Consolidated statements of activities, Program services",
         "quote": "Public awareness and education 24,292"
       },
-      "explainer": "Habitat for Humanity International's (HFHI) third programme in its audited accounts, in US dollars (thousands in the statement): staff ($12.5 million), grants to Habitat organisations ($3.1 million), professional services ($3.5 million), donated media ($1.9 million) and office costs. The Form 990 describes it as sharing Habitat's message through media, habitat.org, social media and learning events; it also holds HFHI's housing-policy advocacy in the US (Habitat Voices in Action, which followed the Cost of Home campaign) and worldwide (Home Equals). Every dollar of it is counted as the cost of the policy wins below: the general awareness work has no outcome of its own beyond them (its effect on giving and volunteering is fundraising, already spread over the programmes as overhead, and volunteers' value is in the other models' attribution). The Home Equals wins run from 2023 to mid-2026; FY2024's cash line ($23.7 million) is about 6% above FY2025's, so one year's cost stands for the window until FY2026's statements are out."
+      "explainer": "Habitat for Humanity International's (HFHI) third programme in its audited accounts, in US dollars (thousands in the statement): staff ($12.5 million), grants to Habitat organisations ($3.1 million), professional services ($3.5 million), donated media ($1.9 million) and office costs. The Form 990 describes it as sharing Habitat's message through media, habitat.org, social media and learning events; it also holds HFHI's housing-policy advocacy in the US (Habitat Voices in Action, which followed the Cost of Home campaign) and worldwide (Home Equals). Every dollar of it is counted as the cost of the policy wins below: the general awareness work has no outcome of its own beyond them (its effect on giving to HFHI is fundraising, already spread over the programmes as overhead, volunteers' value is in the other models' attribution, and the gifts it brings the local affiliates, separate charities, are money moved, valued below). The Home Equals wins run from 2023 to mid-2026; FY2024's cash line ($23.7 million) is about 6% above FY2025's, so one year's cost stands for the window until FY2026's statements are out."
     },
     {
       "id": "pae_donated_advertising",
@@ -324,12 +340,28 @@
       "explainer": "For reading: the US and Home Equals branches together; each branch is valued at its own people's consumption."
     },
     {
+      "id": "awareness_spend",
+      "section": "reach",
+      "label": "Cash spending on public awareness and education, FY2025 (US$)",
+      "format": "usd",
+      "formula": "pae_spend - pae_donated_advertising",
+      "explainer": "The public awareness and education line in HFHI's own cash (without the donated media, the media companies' resource): habitat.org, social media, media and learning events, and the campaigns that ask the public to give, volunteer and advocate. The advocacy booked in the other two lines asks for none of that and is left out of this base; so is overhead, which raises no money."
+    },
+    {
+      "id": "campaign_affiliate_return",
+      "section": "reach",
+      "label": "Donations to local Habitat affiliates per dollar of awareness work (US$)",
+      "format": "multiple",
+      "formula": "@meta.awareness_return_to_members",
+      "explainer": "HFHI's awareness work points the public to the local affiliates, which are separate charities, as well as to HFHI: habitat.org's local finder ('Habitat has homeownership, ReStore donation, shopping and volunteer opportunities near you', retrieved 2026-12-01), and the 2025 Home is the Key campaign asked people to support it by 'donating at their local Habitat ReStores' (HFHI newsroom, 2025), whose sales fund the affiliates. Most of the campaigns' asks are for gifts to HFHI itself (its own revenue, not money moved: the campaign's donate page and HFHI's donation form say nothing of giving to an affiliate), and the Form 990 (Schedule O, Part III line 4c) describes the line as media, learning events and digital platforms. No count of the gifts this brings affiliates is published. The shared judgment for a national office's awareness work that asks the public to give to its local members (@meta.awareness_return_to_members, the same figure as Meals on Wheels America's providers and Feeding America's food banks); its low end, 3 cents, is a campaign about the issue that rarely leads to a gift to a local member, which fits Habitat's thinner asks too."
+    },
+    {
       "id": "money_moved",
       "section": "reach",
       "label": "Money moved or raised for other charities in the year modelled (US$)",
       "format": "usd",
-      "formula": "0",
-      "explainer": "0: the programme moves no donations to other charities. Government money its advocacy helps win is valued in the policy branches above as what it does for the people it reaches, net of what it costs those who pay for it, not as money moved."
+      "formula": "awareness_spend * campaign_affiliate_return",
+      "explainer": "Money and goods given to local Habitat affiliates because of HFHI's awareness work, valued by the site's shared money-moved rows below at what a dollar of the US affiliate network does. Thin: no count is published, so this is spending times a judged return, and it takes the missing-data step. Government money the advocacy helps win is valued in the policy branches above as what it does for the people it reaches, net of what it costs those who pay for it, not as money moved."
     },
     {
       "id": "moved_per_dollar",
@@ -337,7 +369,7 @@
       "label": "Money moved per dollar of cost",
       "format": "multiple",
       "formula": "money_moved / cost_total",
-      "explainer": "0 here (no money moved)."
+      "explainer": "Context."
     },
     {
       "id": "us_delivery_share",
@@ -1152,8 +1184,8 @@
       "label": "Value of the money moved (units of value)",
       "format": "number",
       "unit": "units of value",
-      "formula": "money_moved * moved_dollar_net_value",
-      "explainer": "0 here (no money moved); the shared rows are kept so the model reads like the family's others."
+      "formula": "money_moved * moved_dollar_net_value * moved_missing_data_adj",
+      "explainer": "Thin (Convention 12): the gifts to affiliates are spending times a judged return, with no count, so they take the missing-data step; counted gifts would take 1."
     },
     {
       "id": "value_global_health",
@@ -1168,8 +1200,24 @@
       "section": "moved_money",
       "label": "Value of a dollar moved, units of value",
       "format": "small",
-      "formula": "value_global_health",
-      "explainer": "This organisation moves money only to global health and poverty charities, so a dollar moved is valued at that destination alone (GiveWell's Top Charities, live)."
+      "formula": "value_destinations",
+      "explainer": "Valued by where this organisation's money went: the local Habitat affiliates, at their live result on this site (value_destinations)."
+    },
+    {
+      "id": "value_destinations",
+      "section": "moved_money",
+      "label": "Value of a dollar to the local affiliates, units of value",
+      "format": "small",
+      "formula": "#habitat-for-humanity-charityevals",
+      "explainer": "Where the gifts go: the US affiliates' homes and repairs. No model of a single affiliate exists, so this reads the US affiliates model's live result per dollar (habitat-for-humanity-charityevals), which values the same homes by each family's net subsidy on the site's log-income scale. It is a dollar to HFHI's US line, credited by HFHI's share of the network's resources and with its overhead, so a dollar given straight to an affiliate may do somewhat more; immaterial here, since either is a small fraction of what shifted money would otherwise have done."
+    },
+    {
+      "id": "moved_missing_data_adj",
+      "section": "moved_money",
+      "label": "Counted less where the outcome isn't measured for this charity (gifts to affiliates)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no count of the gifts HFHI's awareness work brings the affiliates; spending times a judged return. The shared missing-data discount."
     },
     {
       "id": "prior_dollar_value",
@@ -1542,7 +1590,7 @@
       "format": "number",
       "unit": "units of value",
       "formula": "us_value * us_total_adj + he_value * he_total_adj + unmodelled_benefits_adj * (us_gross_value * us_total_adj + he_gross_value * he_total_adj) + he_illness_adj * he_gross_value * he_total_adj + moved_value + careers_value",
-      "explainer": "Each branch's net value times its own adjustments, plus what isn't modelled as a share of the households' gross value (so its sign doesn't flip when the net does); money moved and careers are 0. The result can be negative across the ranges: when the households gain less than the payers lose."
+      "explainer": "Each branch's net value times its own adjustments, plus what isn't modelled as a share of the households' gross value (so its sign doesn't flip when the net does), plus the gifts the awareness work brings local affiliates (moved_value); careers are 0. The result can be negative across the ranges: when the households gain less than the payers lose."
     },
     {
       "id": "uov_per_dollar",
