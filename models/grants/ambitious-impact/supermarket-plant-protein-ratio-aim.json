@@ -16,7 +16,7 @@
  "owner": "ambitious-impact",
  "mobilised": true,
  "bulk": true,
- "summary": "Ambitious Impact's 2025 estimate for a new charity that would run corporate campaigns and give technical help so that supermarkets commit to selling 60% of their protein from plants and 40% from animals by 2040, starting in Australia; researched for its 2026 incubation programme, and no charity has taken it up. A re-implementation of the sheet's Main CEA tab, traced from its final result, 153 suffering-adjusted days (SADs) averted per dollar: supermarkets with 90% of the market cut the animal protein they sell by 39%, with a 15% chance of success, counted from 2041 to 2051, by when Ambitious Impact assumes the ratio would have been reached anyway. Chickens are about 81% of the SADs, fish 11%. The sheet's two other tabs, a conservative case (12 SADs per dollar) and an optimistic one with a 2030 target (375), set the range around the Main CEA, which the report quotes and we take as the best guess. Our view counts the shared years a won reform counts, applies the share of food eaten at home to the animals as the sheet does to the protein, and lets production fall by less than purchases. The climate benefit the sheet estimates beside the animals ($0.21 per tonne of CO2e) is shown but left out of the result; at the site's climate rates its tonnes (about half a tonne per dollar given, in our view) would be worth very roughly 0.03 to 0.15 years of healthy life per $1,000 at the defaults, after the same shares and discounts and depending on how much of it is methane: tens of times the animal result.",
+ "summary": "Ambitious Impact's 2025 estimate for a new charity that would run corporate campaigns and give technical help so that supermarkets commit to selling 60% of their protein from plants and 40% from animals by 2040, starting in Australia; researched for its 2026 incubation programme, and no charity has taken it up. A re-implementation of the sheet's Main CEA tab, traced from its final result, 153 suffering-adjusted days (SADs) averted per dollar: supermarkets with 90% of the market cut the animal protein they sell by 39%, with a 15% chance of success, counted from 2041 to 2051, by when Ambitious Impact assumes the ratio would have been reached anyway. Chickens are about 81% of the SADs, fish 11%. The sheet's two other tabs, a conservative case (12 SADs per dollar) and an optimistic one with a 2030 target (375), set the range around the Main CEA, which the report quotes and we take as the best guess. Our view counts the shared years a won reform counts, applies the share of food eaten at home to the animals as the sheet does to the protein, and lets production fall by less than purchases. It also counts the climate benefit the sheet estimates beside the animals (53 million tonnes of CO2e, $0.21 per tonne), through the site's climate conversion, and the change in eaters' health from eating less meat and fish, through the shared diet figures; at the site's default values these two, not the animals, carry most of the result.",
  "source": {
   "url": "https://370b8129-500b-4a5d-99f2-ce6886702186.usrfiles.com/ugd/370b81_b4ae7ed3128f4f0dbeaf765a5f8e5d0d.pdf",
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
@@ -112,6 +112,12 @@
    "kind": "ours"
   },
   {
+   "id": "other_effects",
+   "title": "Climate and eaters' health (ours)",
+   "explainer": "charityevals' steps, not Ambitious Impact's: the same cut in animal products also avoids greenhouse gases (the sheet's own tonnes) and changes eaters' health. Each is counted through its own unit's conversion (docs/normalization.md 2.6), with the same scenario factor, production response and shares of credit as the animals.",
+   "kind": "ours"
+  },
+  {
    "id": "species",
    "title": "In chicken pain days",
    "explainer": "charityevals' species step, the same for every animal model: Ambitious Impact's suffering-adjusted days (SADs) count each species' pain as a share of a person's, using its own 2025 weights. Those weights come out and Rethink Priorities' estimates go in, so every species is counted in days of a chicken's disabling pain. How a chicken's suffering compares with a person's is the one animal slider, under Your values.",
@@ -119,12 +125,13 @@
   }
  ],
  "story": {
-  "sentence": "$1,000 pays for **{1000 / cost_per_success|%} of a successful campaign** for Australian supermarkets to sell 60% of their protein from plants, sparing chickens, fish and other farm animals **{1000 * ced_per_donor_dollar} days of disabling pain**, counted as a chicken's.",
+  "sentence": "$1,000 pays for **{1000 / cost_per_success|%} of a successful campaign** for Australian supermarkets to sell 60% of their protein from plants, sparing farm animals **{1000 * (ced_chicken + ced_fish + ced_pig + ced_cattle)} days of disabling pain** (counted as a chicken's) and keeping **{1000 * tco2e_bridged} tonnes of greenhouse gases** out of the air.",
   "questions": {
    "scenario_factor": "How much more or less than Ambitious Impact's main estimate does the campaign achieve, between its conservative and optimistic scenarios?",
    "years_counted": "How many years sooner do supermarkets reach the 60:40 protein ratio because of the campaign?",
    "mobiliser_share": "How much of the good done by the supermarkets that change counts as the campaign's own?",
-   "probability_of_success": "What is the chance the campaign wins commitments from most supermarkets and they meet them?",
+   "health_dalys_per_kg_meat": "How many healthy years do eaters gain for each kilogram of meat they don't eat?",
+   "methane_share": "How much of the greenhouse gas from these animal products is methane?",
    "production_response": "When shoppers buy one kilogram less of meat, how much less is produced?",
    "discount_rate": "How much less does good done next year count than good done today?"
   },
@@ -142,16 +149,28 @@
     "text": "of a successful campaign"
    },
    {
-    "op": "× {cost_per_success * ced_per_donor_dollar}",
+    "op": "× {cost_per_success * (ced_chicken + ced_fish + ced_pig + ced_cattle)}",
     "text": "days of disabling pain a successful campaign spares farm animals, counted as a chicken's, in today's terms, after the share of good credited to the supermarkets"
    },
    {
-    "total": "1000 * ced_per_donor_dollar",
+    "total": "1000 * (ced_chicken + ced_fish + ced_pig + ced_cattle)",
     "text": "days of a chicken's disabling pain spared"
    },
    {
-    "op": "× {result / (1000 * ced_per_donor_dollar)}",
+    "op": "× {result * (ced_chicken + ced_fish + ced_pig + ced_cattle) / ced_per_donor_dollar / (1000 * (ced_chicken + ced_fish + ced_pig + ced_cattle))}",
     "text": "years of healthy life for each, weighing a chicken's pain with your values"
+   },
+   {
+    "total": "result * (ced_chicken + ced_fish + ced_pig + ced_cattle) / ced_per_donor_dollar|y",
+    "text": "years of healthy life from the animals"
+   },
+   {
+    "op": "+ {result * ced_from_tco2e / ced_per_donor_dollar|y}",
+    "text": "from the greenhouse gases the animal products would have released"
+   },
+   {
+    "op": "+ {result * ced_from_daly / ced_per_donor_dollar|y}",
+    "text": "from eaters' health, eating less meat and fish"
    },
    {
     "total": "result|y",
@@ -2675,6 +2694,108 @@
    "format": "number"
   },
   {
+   "id": "discounted_impact_years",
+   "label": "Discounted years of the shift, per year of it",
+   "section": "other_effects",
+   "formula": "npv_welfare_period_2 / annual_welfare_impact",
+   "unit": "years",
+   "explainer": "The years the shift counts, discounted as the sheet discounts the SADs and tonnes (the shared rate plus the yearly fall in consumption, from 2041): what turns a year's kilograms not eaten into their present value.",
+   "format": "number"
+  },
+  {
+   "id": "meat_kg_cut_per_year",
+   "label": "Land meat not bought per year at scale",
+   "section": "other_effects",
+   "formula": "(chicken_consumption_home + beef_consumption_home + lamb_consumption_home + pork_consumption_home) * market_share * animal_protein_reduction",
+   "unit": "kg per year",
+   "explainer": "The sheet's at-home consumption of chicken, beef, lamb and pork (kg a year), cut by the same share as the protein. The sheet's kilograms are of meat consumed, a little less than carcass weight, so the health gain per kg is if anything understated.",
+   "format": "number"
+  },
+  {
+   "id": "fish_kg_cut_per_year",
+   "label": "Fish and seafood not bought per year at scale",
+   "section": "other_effects",
+   "formula": "fish_consumption_home * market_share * animal_protein_reduction",
+   "unit": "kg per year",
+   "explainer": "The sheet's at-home fish and seafood consumption, cut by the same share.",
+   "format": "number"
+  },
+  {
+   "id": "methane_share",
+   "label": "Share of these tonnes that are methane",
+   "section": "other_effects",
+   "formula": "@diet_effects.methane_share",
+   "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects. Ambitious Impact's sheet gives emissions per kg of each product (Our World in Data) but no split by gas, so the shared figure stands; beef, lamb and milk, the ruminant products, are 69% of the sheet's animal tonnes, which puts this toward the top of its range.",
+   "format": "percent"
+  },
+  {
+   "id": "air_pollution_weight",
+   "label": "Air pollution these tonnes cut, relative to an average fossil-fuel tonne",
+   "section": "other_effects",
+   "formula": "@diet_effects.air_pollution_weight",
+   "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects.",
+   "format": "number"
+  },
+  {
+   "id": "extra_deaths_per_tco2e",
+   "label": "Air-pollution deaths averted per tonne, counted directly (none here)",
+   "section": "other_effects",
+   "formula": "0",
+   "explainer": "0: the farm ammonia's deaths are in air_pollution_weight, so nothing is counted twice.",
+   "format": "small"
+  },
+  {
+   "id": "tco2e_bridged",
+   "label": "Tonnes of CO2e avoided per dollar you give",
+   "section": "other_effects",
+   "formula": "climate_npv / cost_per_success * scenario_factor * production_response * coalition_credit * mobiliser_share * donor_cost_share",
+   "unit": "tCO2e / $",
+   "explainer": "Ambitious Impact's discounted tonnes (the animal products' emissions not bought, net of the plant protein bought instead) per dollar of the expected cost of a success, as the SADs are, with the scenario factor (the sheet's three tabs give the tonnes the same ratios as the SADs), the production response and the shares of credit.",
+   "format": "small"
+  },
+  {
+   "id": "ced_from_tco2e",
+   "label": "Tonnes avoided, in chicken-equivalent pain days per dollar you give",
+   "section": "other_effects",
+   "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+   "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one.",
+   "format": "number"
+  },
+  {
+   "id": "health_dalys_per_kg_meat",
+   "label": "Healthy years gained by eaters per kg of meat displaced",
+   "section": "other_effects",
+   "side_effect": "added",
+   "formula": "@diet_effects.health_dalys_per_kg_meat",
+   "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects.",
+   "format": "small"
+  },
+  {
+   "id": "seafood_health_dalys_per_kg",
+   "label": "Healthy years gained by eaters per kg of fish displaced (live weight)",
+   "section": "other_effects",
+   "side_effect": "added",
+   "formula": "@diet_effects.seafood_health_dalys_per_kg",
+   "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects: fish is mostly a healthy food, so eating less of it costs a little health.",
+   "format": "small"
+  },
+  {
+   "id": "dalys_bridged",
+   "label": "Healthy years gained by eaters per dollar you give",
+   "section": "other_effects",
+   "formula": "(meat_kg_cut_per_year * health_dalys_per_kg_meat + fish_kg_cut_per_year * seafood_health_dalys_per_kg) * discounted_impact_years / cost_per_success * scenario_factor * production_response * coalition_credit * mobiliser_share * donor_cost_share * (1 + $discount_rate) ^ -@diet.meat_health_lag_years",
+   "explainer": "Less meat and fish eaten changes eaters' health (land meat a gain, fish a small loss); the gain comes years after the food they don't eat (the shared lag, facts/diet.json), discounted at the shared rate.",
+   "format": "small"
+  },
+  {
+   "id": "ced_from_daly",
+   "label": "Eaters' health, in chicken-equivalent pain days per dollar you give",
+   "section": "other_effects",
+   "formula": "dalys_bridged * ($uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+   "explainer": "The bridge from healthy years into this model's unit (docs/normalization.md 2.6).",
+   "format": "number"
+  },
+  {
    "id": "sads_chicken",
    "label": "SADs averted per dollar you give: chickens",
    "section": "species",
@@ -2741,8 +2862,8 @@
    "id": "ced_per_donor_dollar",
    "label": "Chicken-equivalent pain days averted per dollar you give",
    "section": "species",
-   "formula": "ced_chicken + ced_fish + ced_pig + ced_cattle",
-   "explainer": "Days of disabling pain spared, all species, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain.",
+   "formula": "ced_chicken + ced_fish + ced_pig + ced_cattle + ced_from_tco2e + ced_from_daly",
+   "explainer": "Every species, already in chicken pain days, plus the tonnes and the eaters' health through their bridges. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain.",
    "format": "number"
   }
  ]

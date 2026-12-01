@@ -10,7 +10,7 @@ This is an idea, not a charity: a new group that would run corporate campaigns a
 
 ### How the impact would happen
 
-Campaigns win commitments; supermarkets change what they stock and promote; shoppers buy less animal protein and more plant protein; fewer chickens, fish, pigs, cattle and sheep are raised, each of whose life holds days of pain. The supermarkets do the work because of the commitments, so the charity is credited the site's mobiliser's share of the good, not all of it.
+Campaigns win commitments; supermarkets change what they stock and promote; shoppers buy less animal protein and more plant protein; fewer chickens, fish, pigs, cattle and sheep are raised, each of whose life holds days of pain; the animal products not bought would have released greenhouse gases; and eaters' health changes a little (less meat a gain, less fish a small loss). The supermarkets do the work because of the commitments, so the charity is credited the site's mobiliser's share of the good, not all of it.
 
 ### How the model works
 
@@ -19,13 +19,15 @@ Ambitious Impact's Main CEA tab:
 - **Cost:** a new charity's standard fixed costs, two staff on Australia's median salary, a yearly study and the cost of corporate campaigning at charities that run such campaigns, about $1 million a year at scale, from 2026 to 2040, then five years of monitoring.
 - **Reach:** supermarkets with {{row:market_share:evaluator}} of the market cut the animal protein they sell by {{row:animal_protein_reduction:evaluator}}, from today's 65.8% of protein from animals to 40%.
 - **Animals:** the animals Australians eat or use each year (chickens, beef and dairy cattle, sheep, pigs, fish, laying hens), times Ambitious Impact's suffering-adjusted days (SADs) per animal from its 2025 figures, times the same cut.
+- **Climate:** each product's emissions per kg (Our World in Data), less the emissions of the plant protein bought instead, for 53 million tonnes of CO2e at $0.21 per tonne, beside the animal bottom line.
 - **Chance and timing:** a {{row:probability_of_success:evaluator}} chance of success; the shift counts from 2041, the year after the target, until 2051, by when Ambitious Impact assumes the ratio would have been reached anyway. Benefits are discounted at 1.4% plus the 6.9% yearly fall in Australians' animal-protein consumption; costs at 4%, with the costs of failed attempts spread over the successes.
 
 The result is {{row:sads_per_dollar:evaluator}} SADs per dollar. The sheet's two other tabs are scenarios: a conservative one, in which supermarkets shift only 1.3% of animal protein as the Dutch did in their first year (about 12 per dollar), and an optimistic one with the target met in 2030 (about 375). The report quotes the Main CEA's figure and the idea is named for 2040, so we take it as the best guess and the other two as its range. In Ambitious Impact's own terms the site reproduces all 100 of the Main CEA's calculated figures it models.
 
 ### What drives the result
 
-- How much a chicken's pain counts against a person's (the animal slider): chickens are about four in five of the SADs.
+- At the site's default values the climate benefit and eaters' health carry most of the result; the animals, whose weight is the animal slider (how much a chicken's pain counts against a person's), add little unless that slider is raised. Chickens are about four in five of the SADs.
+- The value of the tonnes (deaths per tonne of CO2e, the share that is methane) and of the health gain per kilogram of meat not eaten.
 - Which of Ambitious Impact's scenarios is right: they run from about 12 to 375 SADs per dollar.
 - The charity's share of the good the supermarkets do, and how many years the commitments count before the shift would have come anyway.
 - The discount rate: the benefits only start 15 years out.
@@ -41,7 +43,7 @@ The result is {{row:sads_per_dollar:evaluator}} SADs per dollar. The sheet's two
 - **Mobiliser's share:** the supermarkets' changes are credited to the charity at the site's shared share, where the sheet counts them all.
 - **Credit among campaigners and staff pay:** with credit by share of resources on, the charity shares the credit with other groups campaigning on the same commitments, and staff's forgone pay counts as part of the cost.
 - **Thin evidence:** an idea estimate rests on projections, not the charity's own results, so the whole result takes the site's shared discount for missing data.
-- **Climate:** the sheet also estimates 53 million tonnes of CO2e avoided ($0.21 per tonne). It sits beside the animal bottom line, not in it, so it is shown but not counted. At the site's climate rates those tonnes would be worth tens of times the animal result at the defaults (see the model's summary).
+- **Climate and eaters' health:** the sheet's tonnes sit beside its animal bottom line, not in it; we count them in the result through the site's climate conversion (with the shared share of methane, since the sheet has no split by gas, and the shared air pollution from farm ammonia), with the same scenario factor, production response and shares of credit as the animals. We also count the change in eaters' health from the meat and fish not bought, with the shared diet figures, delayed by the shared lag. The sheet counts neither in SADs.
 
 ### Biggest uncertainties
 
@@ -49,10 +51,11 @@ The result is {{row:sads_per_dollar:evaluator}} SADs per dollar. The sheet's two
 - Whether shoppers buy their animal protein elsewhere when supermarkets push plants (the model assumes total protein stays the same and none of the cut leaks to other shops).
 - The 15% chance of success and the 2050 date by which the shift would have come anyway are guesses.
 - The SADs per animal, especially for fish, and the welfare weights of fish against chickens.
+- How much the health gain per kilogram of meat not eaten really is: the evidence for unprocessed red meat is weak, and chicken, most of what is cut, carries little risk.
 
 ### What isn't modelled
 
-- The climate benefit (above), and any health effects of eating less meat and more plants.
+- Health effects of the eggs and milk not bought, and of the plant foods bought instead beyond what the shared figures hold.
 - Effects beyond Australia: other countries' supermarkets following, or international chains spreading commitments.
 - Out-of-home eating (restaurants, canteens), which the supermarket commitments don't reach.
 
