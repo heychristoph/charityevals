@@ -72,7 +72,7 @@
    "id": "contraception_value",
    "title": "From births averted to years of contraception",
    "kind": "ours",
-   "explainer": "charityevals' step, not Ambitious Impact's. Every family planning model on the site values a year of modern contraception at GiveWell's shared figure, so this one counts the extra years of contraceptive use behind Ambitious Impact's births averted and values those, instead of Ambitious Impact's own chain from a year of use to births averted (and to their descendants). The spending and the years of use it buys run side by side over the same eight years at scale, so only the short wait after women sign up is discounted."
+   "explainer": "charityevals' step, not Ambitious Impact's. Every family planning model on the site values a year of modern contraception at GiveWell's shared figure, so this one counts the years of protection behind Ambitious Impact's births averted (its extra users times the years each method protects) and values those, instead of Ambitious Impact's own chain from contraceptive use to births averted (and to their descendants). The spending and the extra users it buys run side by side over the same eight years at scale, so only the wait after women sign up and the later years of long-acting methods are discounted."
   },
   {
    "id": "government_supplies",
@@ -93,7 +93,49 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 would pay for weekly text messages and phone advice that get women in Ghana using modern contraception for **{1000 * user_years_per_dollar} more years** in all, by Ambitious Impact's 2020 estimate for a charity that was never founded.","questions":{"gap_reduction":"In the trials of text-message programmes, how much of the gap in women's use of modern contraception did the messages close?","value_per_user_year":"How much good does a year of modern contraception do, counted as years of doubled income for one person?","enrolments_per_surveyor_day_facility":"How many women can a surveyor sign up for the messages in a day at a health facility?","counselor_calls_per_day":"How many women can a phone counsellor talk to in a day?","p_execution_success":"What is the chance that the scaled-up programme works as planned?","government_cost_per_user_year":"What does the government spend on supplies for each extra woman using contraception for a year, in dollars?"},"steps":[{"total":"1000|$","text":"given to a charity running the idea"},{"op":"÷ {1 / user_years_per_dollar|$}","text":"per extra year a woman uses modern contraception, allowing for the chance the programme fails"},{"total":"1000 * user_years_per_dollar","text":"extra years of modern contraception"},{"op":"× {result / (1000 * user_years_per_dollar)}","text":"years of healthy life for each, from healthier mothers and babies, women's earnings and more for their children, less what the government's money for the supplies would have done elsewhere, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "$1,000 would pay for weekly text messages and phone advice that give women in Ghana **{1000 * discounted_user_years_per_dollar} more years of protection** from modern contraception, by Ambitious Impact's 2020 estimate for a charity that was never founded.",
+  "questions": {
+   "gap_reduction": "In the trials of text-message programmes, how much of the gap in women's use of modern contraception did the messages close?",
+   "value_per_user_year": "How much good does a year of protection from modern contraception do, counted as years of doubled income for one person?",
+   "enrolments_per_surveyor_day_facility": "How many women can a surveyor sign up for the messages in a day at a health facility?",
+   "p_execution_success": "What is the chance that the scaled-up programme works as planned?",
+   "larc_share_of_effect": "What share of the women who take up contraception choose a long-acting method such as an implant?",
+   "generalizability_discount": "How much smaller should the effect be for a new charity in Ghana than in the trials, as a share of the trials' effect?",
+   "short_share_of_effect": "What share of the women who take up contraception choose a short-term method such as the pill or injections?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to a charity running the idea"
+   },
+   {
+    "op": "÷ {1 / user_years_per_dollar|$}",
+    "text": "per extra woman who takes up modern contraception, allowing for the chance the programme fails"
+   },
+   {
+    "total": "1000 * user_years_per_dollar",
+    "text": "extra users of modern contraception"
+   },
+   {
+    "op": "× {discounted_user_years_per_dollar / user_years_per_dollar}",
+    "text": "years of protection each (a long-acting method protects for years), counted at their value when the money is spent"
+   },
+   {
+    "total": "1000 * discounted_user_years_per_dollar",
+    "text": "years of protection from modern contraception"
+   },
+   {
+    "op": "× {result / (1000 * discounted_user_years_per_dollar)}",
+    "text": "years of healthy life for each, from healthier mothers and babies, women's earnings and more for their children, less what the government's money for the supplies would have done elsewhere, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "story": {"sentence":"$1,000 would pay for weekly text messages and phone advice that give women in Ghana **{1000 * discounted_user_years_per_dollar} more years of protection** from modern contraception, by Ambitious Impact's 2020 estimate for a charity that was never founded.","questions":{"gap_reduction":"In the trials of text-message programmes, how much of the gap in women's use of modern contraception did the messages close?","value_per_user_year":"How much good does a year of protection from modern contraception do, counted as years of doubled income for one person?","enrolments_per_surveyor_day_facility":"How many women can a surveyor sign up for the messages in a day at a health facility?","p_execution_success":"What is the chance that the scaled-up programme works as planned?","larc_share_of_effect":"What share of the women who take up contraception choose a long-acting method such as an implant?","generalizability_discount":"How much smaller should the effect be for a new charity in Ghana than in the trials, as a share of the trials' effect?","short_share_of_effect":"What share of the women who take up contraception choose a short-term method such as the pill or injections?"},"steps":[{"total":"1000|$","text":"given to a charity running the idea"},{"op":"÷ {1 / user_years_per_dollar|$}","text":"per extra woman who takes up modern contraception, allowing for the chance the programme fails"},{"total":"1000 * user_years_per_dollar","text":"extra users of modern contraception"},{"op":"× {discounted_user_years_per_dollar / user_years_per_dollar}","text":"years of protection each (a long-acting method protects for years), counted at their value when the money is spent"},{"total":"1000 * discounted_user_years_per_dollar","text":"years of protection from modern contraception"},{"op":"× {result / (1000 * discounted_user_years_per_dollar)}","text":"years of healthy life for each, from healthier mothers and babies, women's earnings and more for their children, less what the government's money for the supplies would have done elsewhere, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "cost_per_birth_averted",
@@ -106,7 +148,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1VkoCuWzIoJ5PD2_Aa8jCt6rHnvUqt6qFx1t6JR61Kds/edit",
     "cell": "CEA!C4"
    },
-   "explainer": "Ambitious Impact's bottom line for Model 2 ('cross comparable endline' on its Summary tab, B3): about $339 per unintended birth averted when women are signed up for the text messages at health facilities. The report carries this model through (its budget, cost per person reached, cost per additional user, sensitivity checks and counterfactuals are all given for it) and calls it the most cost-effective approach. It leaves out the co-founder, funding and government-spending counterfactuals (Summary C3, -$98 with them), so nothing needs removing for our view. Model 1, door-to-door recruitment ($477), is in its own section below.",
+   "explainer": "Ambitious Impact's bottom line for Model 2 ('cross comparable endline' on its Summary tab, B3): about $339 per unintended birth averted when women are signed up for the text messages at health facilities. The report carries this model through (its budget, cost per person reached, cost per additional user, sensitivity checks and counterfactuals are all given for it) and calls it the most cost-effective approach: \"$339 spent per unintended birth averted under our best model\" (report, page 5). It leaves out the co-founder, funding and government-spending counterfactuals (Summary C3, -$98 with them), so nothing needs removing for our view. Model 1, door-to-door recruitment ($477), is in its own section below.",
    "unit": "$ per birth averted"
   },
   {
@@ -840,13 +882,17 @@
     "url": "https://docs.google.com/spreadsheets/d/1VkoCuWzIoJ5PD2_Aa8jCt6rHnvUqt6qFx1t6JR61Kds/edit",
     "cell": "Inputs and calculations!B30"
    },
-   "explainer": "CEA!C51 reads it. The sheet signs up this many women in each year at scale."
+   "explainer": "CEA!C51 reads it. The sheet signs up this many women in each year at scale: it takes the pool of women within two and a half years of a birth (Inputs and calculations!B27) and enrols it afresh every year."
   },
   {
    "id": "gap_reduction",
    "label": "Reduction in modern use of contraception gap",
    "section": "effect",
-   "value": 0.052,
+   "value": {
+    "low": 0.003,
+    "best": 0.052,
+    "high": 0.1
+   },
    "kind": "observed",
    "domain": "share",
    "source": {
@@ -854,8 +900,10 @@
     "url": "https://docs.google.com/spreadsheets/d/1VkoCuWzIoJ5PD2_Aa8jCt6rHnvUqt6qFx1t6JR61Kds/edit",
     "cell": "CEA!B56"
    },
-   "explainer": "Ambitious Impact's pooled effect from the trials of text-message programmes it reviewed (Harrington et al. 2019 and Unger et al. 2018 in Kenya, Rokicki et al. 2017 in Ghana, Smith et al. 2016 in Cambodia, Babalola et al. 2017 in Nigeria): the share of the gap between women's modern contraceptive use and full use that the messages close.",
-   "format": "percent"
+   "explainer": "Ambitious Impact's pooled effect from the trials of text-message programmes it reviewed (Harrington et al. 2019 and Unger et al. 2018 in Kenya, Rokicki et al. 2017 in Ghana, Smith et al. 2016 in Cambodia, Babalola et al. 2017 in Nigeria): the share of the gap between women's modern contraceptive use and full use that the messages close. The range is the report's 95% confidence interval, 0.3% to 10% (report, page 28).",
+   "format": "percent",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "effect_sd",
@@ -869,22 +917,27 @@
     "url": "https://docs.google.com/spreadsheets/d/1VkoCuWzIoJ5PD2_Aa8jCt6rHnvUqt6qFx1t6JR61Kds/edit",
     "cell": "CEA!B57"
    },
-   "format": "percent"
+   "format": "percent",
+   "explainer": "Ambitious Impact's figure behind the generalizability discount (next row); it doesn't feed the calculation here."
   },
   {
    "id": "generalizability_discount",
    "label": "Generalizability discount",
    "section": "effect",
-   "formula": "1 - effect_sd / gap_reduction",
-   "expected": 0.5192307692,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1VkoCuWzIoJ5PD2_Aa8jCt6rHnvUqt6qFx1t6JR61Kds/edit",
     "cell": "CEA!B58"
    },
-   "explainer": "Ambitious Impact shrinks the effect by one standard deviation, to allow for a new charity in a new country doing less well. A validity adjustment for this programme, so our view keeps it.",
+   "explainer": "Ambitious Impact shrinks the effect to allow for a new charity in a new country doing less well: the sheet's 1 - SD / effect (CEA!B58), with its standard deviation of 2.5 percentage points (CEA!B57) over the 5.2-point effect, so 52%. A validity adjustment for this programme, so our view keeps it. Taken here as Ambitious Impact's figure rather than recomputed from each draw of the effect (which would count the effect's uncertainty twice); the range, 50% to 80%, is ours.",
    "format": "percent",
-   "domain": "share"
+   "domain": "share",
+   "value": {
+    "low": 0.5,
+    "best": 0.5192307692,
+    "high": 0.8
+   },
+   "kind": "judgment"
   },
   {
    "id": "effect_after_discount",
@@ -1593,21 +1646,30 @@
   },
   {
    "id": "births_averted_per_user_year",
-   "label": "Births averted per extra year of contraceptive use, in Ambitious Impact's rows",
+   "label": "Births averted per extra user of contraception, in Ambitious Impact's rows",
    "section": "contraception_value",
    "formula": "(larc_share_of_effect * efficacy_gain_larcs * larc_duration + short_share_of_effect * efficacy_gain_short * short_duration) * (1 - abortion_share) * (1 + future_births_per_present_birth)",
-   "explainer": "Ambitious Impact's own exchange rate between a year of extra contraceptive use and births averted: the gain in protection of each method mix (10% long-acting methods, counted for 3.88 years each, and 90% short-term methods, for one year), the pregnancies that would not have ended in abortion (57%), and the children those children would have had (1 + 2.73 / 2). Its births averted throughout the project are exactly the extra women using contraception in each year at scale times this. Our view divides it back out, since the shared value of a year of contraception below replaces it; with it goes the sheet's 3.88 years for each year's long-acting users, which counts their protection again in every year at scale.",
+   "explainer": "Ambitious Impact's own exchange rate between an extra woman taking up modern contraception and births averted: the gain in protection of each method mix (10% long-acting methods, protecting for 3.88 years each, and 90% short-term methods, for one year), the pregnancies that would not have ended in abortion (57%), and the children those children would have had (1 + 2.73 / 2). Its births averted throughout the project are exactly the extra users (a new group of women signed up in each year at scale) times this. Our view divides it back out and counts the years of protection those users get instead (below), valued at the shared value of a year of contraception.",
    "format": "number",
-   "unit": "births / year of use"
+   "unit": "births / extra user"
   },
   {
    "id": "user_years_per_dollar",
-   "label": "Extra years of modern contraceptive use per dollar",
+   "label": "Extra users of modern contraception per dollar",
    "section": "contraception_value",
    "formula": "1 / (cost_per_birth_averted * births_averted_per_user_year)",
-   "explainer": "Ambitious Impact's births averted per dollar over the births per year of use: the extra years women use modern contraception per expected dollar, after its chance that the scale-up works.",
+   "explainer": "Ambitious Impact's births averted per dollar over its births per extra user: the women who take up modern contraception because of the messages, per expected dollar, after its chance that the scale-up works. The charity signs up a new group of women every year at scale, so each year's extra users are new users.",
    "format": "number",
-   "unit": "years of use / $"
+   "unit": "extra users / $"
+  },
+  {
+   "id": "cyps_per_extra_user_pv",
+   "label": "Years of protection per extra user, at present value",
+   "section": "contraception_value",
+   "formula": "larc_share_of_effect * iferror((1 - (1 + $discount_rate) ^ -(larc_duration)) / ln(1 + $discount_rate), larc_duration) + short_share_of_effect * iferror((1 - (1 + $discount_rate) ^ -(short_duration)) / ln(1 + $discount_rate), short_duration)",
+   "explainer": "Ambitious Impact's own method mix and durations: 10% of the extra users take up a long-acting method (implant or IUD) that protects for 3.88 years, 90% a short-term method for one year, so each extra user gets about 1.29 years of protection. The later years of a long-acting method count less at the shared discount rate (Your values; the evaluator view pins it at 0).",
+   "format": "number",
+   "unit": "years of protection / extra user"
   },
   {
    "id": "wait_years",
@@ -1628,7 +1690,7 @@
     "cell": "CEA!C84",
     "note": "The sheet counts the extra use (CEA!C84) in the same year as the spending, with no wait."
    },
-   "explainer": "Our judgment; the range is ours. Women are signed up through each year at scale and the weekly messages and phone support come after they sign up, so the extra use starts on average some months after the money is spent; we take half a year (a quarter to a full year). Otherwise the spending and the years of use it buys run side by side over the eight years, so nothing else needs discounting. Ambitious Impact's sheet has no wait."
+   "explainer": "Our judgment; the range is ours. The lag from signing a woman up to her extra use of contraception: in Harrington et al. (2019), the Kenyan trial the programme copies, the weekly messages ran from pregnancy and uptake was measured at about 16 to 24 weeks after birth. Women are signed up through each year at scale, so we take half a year on average (a quarter to a full year). Otherwise the spending and the extra users it buys run side by side over the eight years. Ambitious Impact's sheet has no wait."
   },
   {
    "id": "wait_discount",
@@ -1640,21 +1702,21 @@
   },
   {
    "id": "discounted_user_years_per_dollar",
-   "label": "Extra years of modern contraceptive use per dollar, discounted",
+   "label": "Years of protection from modern contraception per dollar, discounted",
    "section": "contraception_value",
-   "formula": "user_years_per_dollar * wait_discount",
-   "explainer": "The years of use per dollar, counted at their value when the money is spent.",
+   "formula": "user_years_per_dollar * cyps_per_extra_user_pv * wait_discount",
+   "explainer": "Extra users per dollar times the years of protection each gets, counted at their value when the money is spent.",
    "format": "number",
-   "unit": "years of use / $"
+   "unit": "years of protection / $"
   },
   {
    "id": "value_per_user_year",
    "label": "Value of a year of modern contraception (GiveWell, low-income countries)",
    "section": "contraception_value",
    "formula": "@givewell_shared.uov_per_cyp_low_income + @givewell_shared.uov_per_cyp_deaths_low_income * ($life_value_multiplier - 1)",
-   "explainer": "**Changed for consistency.** Ambitious Impact counts a year of contraception through the births it averts (and their descendants) and reports their effects in separate figures it never adds up: $4,422 per DALY averted (unsafe abortions, anaemia, obstructed labour and postpartum depression), $21 of income generated per dollar, maternal deaths averted. Our view uses GiveWell's value of one year of modern contraception (its 'Valuing contraception' model), the figure every family planning model on the site uses: better health for women and children (maternal and child deaths and illness), women's earnings, more for existing children and well-being. GiveWell publishes no figure for Ghana; this is its low-income-country average. The part from deaths averted moves with the weight on a life under Your values, and with lives added on, the births that never happen and their descendants are counted by the site's shared step.",
+   "explainer": "**Changed for consistency.** Ambitious Impact counts a year of contraception through the births it averts (and their descendants) and reports their effects in separate figures it never adds up: $4,422 per DALY averted (unsafe abortions, anaemia, obstructed labour and postpartum depression), $21 of income generated per dollar, maternal deaths averted. Our view counts the years of protection (couple-years) behind those births and uses GiveWell's value of one year of modern contraception (its 'Valuing contraception' model), the figure every family planning model on the site uses: better health for women and children (maternal and child deaths and illness), women's earnings, more for existing children and well-being. GiveWell publishes no figure for Ghana; this is its low-income-country average. The part from deaths averted moves with the weight on a life under Your values, and with lives added on, the births that never happen and their descendants are counted by the site's shared step.",
    "format": "number",
-   "unit": "units of value / year of use"
+   "unit": "units of value / year of protection"
   },
   {
    "id": "government_cost_per_user_year",
@@ -1680,8 +1742,8 @@
    "id": "government_dollars_per_dollar",
    "label": "Government spending on supplies per dollar the charity spends",
    "section": "government_supplies",
-   "formula": "government_cost_per_user_year * discounted_user_years_per_dollar",
-   "explainer": "The government's added spending on contraceptives for the extra users, per dollar the charity spends.",
+   "formula": "government_cost_per_user_year * user_years_per_dollar * wait_discount",
+   "explainer": "The government's added spending on contraceptives for the extra users, per dollar the charity spends: Ambitious Impact's $15 per extra user (CEA!C170 counts it once per extra user, without the 3.88 years of a long-acting method).",
    "format": "number"
   },
   {
@@ -1746,7 +1808,7 @@
    "label": "Units of value per dollar",
    "section": "bottom_line",
    "formula": "(discounted_user_years_per_dollar * value_per_user_year * charity_share_of_spending - government_opportunity_cost) * donor_cost_share",
-   "explainer": "Years of contraception per dollar times the value of each, less the good the government's money for the supplies would have done elsewhere (or, with credit by share of resources, times the charity's share of all spending and of the full cost paid in cash)."
+   "explainer": "Years of protection per dollar times the value of each, less the good the government's money for the supplies would have done elsewhere (or, with credit by share of resources, times the charity's share of all spending and of the full cost paid in cash)."
   }
  ],
  "output": {
@@ -1758,7 +1820,7 @@
    "unit": "$ per unintended birth averted (Ghana, text messages to women signed up at health facilities, over the charity's first nine years)"
   }
  },
- "summary": "Ambitious Impact's 2020 estimate for a new charity that would sign women in Ghana up at health facilities for weekly text messages about contraception, with phone counsellors to answer their questions, modelled on a trial in Kenya. Ambitious Impact decided not to recommend it and no charity took it up. Its bottom line is about $339 per unintended birth averted (Model 2, recruitment at health facilities; $477 going door to door), without its co-founder and funding counterfactuals; our view counts the extra years of contraceptive use behind those births and values each at GiveWell's shared value of a year of contraception.",
+ "summary": "Ambitious Impact's 2020 estimate for a new charity that would sign women in Ghana up at health facilities for weekly text messages about contraception, with phone counsellors to answer their questions, modelled on a trial in Kenya. Ambitious Impact decided not to recommend it and no charity took it up. Its bottom line is about $339 per unintended birth averted (Model 2, recruitment at health facilities; $477 going door to door), without its co-founder and funding counterfactuals; our view counts the years of protection from contraception behind those births (each extra user's method, with long-acting methods protecting for several years) and values each at GiveWell's shared value of a year of contraception.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of an idea no charity took up: it researched the programme in 2020 and decided not to recommend it.",
   "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_78d4ea33d14746dc98622c2e6fa85e72.pdf",
