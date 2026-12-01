@@ -72,7 +72,7 @@ Round 2's fixes:
 
 Round 3 added a five-year study of traffic deaths, gave Measure 110's share of DPA's work in the period a range, and counted the later harm-reduction laws' campaigns as mostly inside the period.
 
-Method fix (1 December 2026): the setback to decriminalisation elsewhere after Measure 110's repeal had been left out as "a lost future gain, not a harm". A gain the work makes less likely is a harm against a world without the work, and the site counts backlash where the record shows it, so it is now a backfire row in the Measure 110 branch (moved out of the side effects in audit round 8). The result moved from −0.001291 to −0.001296. The change needs a verification round.
+Method fix (1 December 2026): the setback to decriminalisation elsewhere after Measure 110's repeal had been left out as "a lost future gain, not a harm". A gain the work makes less likely is a harm against a world without the work, and the site counts backlash where the record shows it, so it is now a backfire row in the Measure 110 branch (moved out of the side effects in audit round 8). The result moved from −0.001291 to −0.001296.
 
 ### Sources
 
