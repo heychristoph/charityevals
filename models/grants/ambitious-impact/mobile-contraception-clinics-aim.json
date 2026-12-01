@@ -93,7 +93,44 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"Every **{cost_effectiveness_at_large_scale_50x_clinics_discounted_una|$}** spent on mobile clinics gives a woman who wants it **one more year of modern contraception** she wouldn't otherwise have had.","questions":{"india_national_family_health_survey_2019_21_latest_rural_pop":"How many of the women would have used modern contraception anyway?","india_national_family_health_survey_2019_21_latest_rural_pop_2":"How many of the women would have used modern contraception anyway?","india_national_family_health_survey_2019_21_latest_rural_pop_3":"How many of the women would have used modern contraception anyway?","india_national_family_health_survey_2019_21_latest_rural_pop_4":"How many of the women would have used modern contraception anyway?","india_national_family_health_survey_2019_21_latest_rural_pop_5":"How many of the women would have used modern contraception anyway?","uov_per_yop_low_income":"How much good does a year of contraception do for a woman and her family?","uov_per_yop_nigeria":"How much good does a year of contraception do for a woman and her family?","implant_average_cyp_per_unit":"How many years of protection does one implant give?","average_of_all_data":"How many implants does a mobile team give in a year?","annual_fixed_costs_at_scale":"What does the charity's head office cost each year?"},"steps":[{"total":"1000|$","text":"given to a new mobile-clinic charity"},{"op":"÷ {cost_effectiveness_at_large_scale_50x_clinics_discounted_una|$}","text":"per year of contraception that wouldn't have happened otherwise"},{"total":"1000 / cost_effectiveness_at_large_scale_50x_clinics_discounted_una","text":"years of contraception for women who want it"},{"op":"× {result / (1000 / cost_effectiveness_at_large_scale_50x_clinics_discounted_una)}","text":"years of healthy life for each, from healthier mothers and children and better-off families"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "Every **{cost_effectiveness_at_large_scale_50x_clinics_discounted_una|$}** spent on mobile clinics gives a woman who wants it **one more year of modern contraception** she wouldn't otherwise have had.",
+  "questions": {
+   "india_national_family_health_survey_2019_21_latest_rural_pop": "How many of the women would have used modern contraception anyway?",
+   "india_national_family_health_survey_2019_21_latest_rural_pop_2": "How many of the women would have used modern contraception anyway?",
+   "india_national_family_health_survey_2019_21_latest_rural_pop_3": "How many of the women would have used modern contraception anyway?",
+   "india_national_family_health_survey_2019_21_latest_rural_pop_4": "How many of the women would have used modern contraception anyway?",
+   "india_national_family_health_survey_2019_21_latest_rural_pop_5": "How many of the women would have used modern contraception anyway?",
+   "uov_per_yop_low_income": "How much good does a year of contraception do for a woman and her family?",
+   "uov_per_yop_nigeria": "How much good does a year of contraception do for a woman and her family?",
+   "implant_average_cyp_per_unit": "How many years of protection does one implant give?",
+   "average_of_all_data": "How many implants does a mobile team give in a year?",
+   "annual_fixed_costs_at_scale": "What does the charity's head office cost each year?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to a new mobile-clinic charity"
+   },
+   {
+    "op": "÷ {cost_effectiveness_at_large_scale_50x_clinics_discounted_una|$}",
+    "text": "per year of contraception that wouldn't have happened otherwise"
+   },
+   {
+    "total": "1000 / cost_effectiveness_at_large_scale_50x_clinics_discounted_una",
+    "text": "years of contraception for women who want it"
+   },
+   {
+    "op": "× {result / (1000 / cost_effectiveness_at_large_scale_50x_clinics_discounted_una)}",
+    "text": "years of healthy life for each, from healthier mothers and children and better-off families"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "story": {"sentence":"Every **{1000 / years_of_protection_per_1000|$}** spent on mobile clinics gives a woman who wants it **one more year of modern contraception** she wouldn't otherwise have had.","questions":{"india_national_family_health_survey_2019_21_latest_rural_pop":"How many of the women would have used modern contraception anyway?","india_national_family_health_survey_2019_21_latest_rural_pop_2":"How many of the women would have used modern contraception anyway?","india_national_family_health_survey_2019_21_latest_rural_pop_3":"How many of the women would have used modern contraception anyway?","india_national_family_health_survey_2019_21_latest_rural_pop_4":"How many of the women would have used modern contraception anyway?","india_national_family_health_survey_2019_21_latest_rural_pop_5":"How many of the women would have used modern contraception anyway?","additional_use_vs_national_rate":"Do the clinics reach more or fewer women who'd otherwise go without than the national rate suggests?","clinics":"How many clinics will the charity run?","uov_per_yop_low_income":"How much good does a year of contraception do for a woman and her family?","uov_per_yop_nigeria":"How much good does a year of contraception do for a woman and her family?","implant_average_cyp_per_unit":"How many years of protection does one implant give?","average_of_all_data":"How many implants does a mobile team give in a year?"},"steps":[{"total":"1000|$","text":"given to a new mobile-clinic charity"},{"op":"÷ {1000 / years_of_protection_per_1000|$}","text":"per year of contraception that wouldn't have happened otherwise"},{"total":"years_of_protection_per_1000","text":"years of contraception for women who want it"},{"op":"× {result / years_of_protection_per_1000}","text":"years of healthy life for each, from healthier mothers and children and better-off families"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "standard_aim_estimate_for_year_1_costs",
@@ -201,6 +238,26 @@
    "formula": "(annualized_initial_costs + annual_fixed_costs_at_scale) * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa",
    "expected": 321256.8429,
    "format": "usd"
+  },
+  {
+   "id": "clinics",
+   "domain": "positive",
+   "section": "costing",
+   "label": "Number of mobile clinics the charity runs at scale",
+   "format": "integer",
+   "unit": "clinics",
+   "value": {
+    "low": 10,
+    "best": 50,
+    "high": 50
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1ZRQ4myTryypDsM1Qy9UMC4ZoWgrvK6INe_kpJhI-GM8/edit",
+    "cell": "Results!A4:A17"
+   },
+   "explainer": "AIM's headline is a charity running 50 clinics (Results!F8), typed as 50 in the sheet's formulas. AIM also models 10 and 25 clinics ($9.77 and $7.42 a year of protection): with fixed head-office costs, fewer clinics cost more per year. Range from AIM's scale scenarios (10 to 50); the best guess is AIM's headline."
   },
   {
    "id": "dataset_1_table_2_of_scaling_up_delivery_of_contraceptive_im",
@@ -2285,13 +2342,29 @@
    "explainer": "AIM's label: Bertram, et al. (2017): \"Cost of basic maintenance/km (0.5% of new vehicle value/20,000 km)\" so 0.75% cost of vehicle for 30000km (Burundi)"
   },
   {
+   "id": "vehicle_salvage_share",
+   "domain": "share",
+   "section": "costing",
+   "label": "Vehicle resale value at the end of its life, share of its cost",
+   "format": "percent",
+   "value": 0.2,
+   "kind": "estimate",
+   "published": 0,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1ZRQ4myTryypDsM1Qy9UMC4ZoWgrvK6INe_kpJhI-GM8/edit",
+    "cell": "Costing!F37"
+   },
+   "explainer": "**Changed for consistency (a correction).** AIM states a 20% resale value after eight years (Kauffmann et al. 2013, Costing!F37), but its straight-line depreciation formula reads each country's empty salvage cell (Costing!G37:K37), so the sheet writes the vehicle off in full. Our view uses AIM's stated 20%; the evaluator view keeps the sheet's 0, so it reproduces."
+  },
+  {
    "id": "straight_line_method_burundi",
    "label": "Annualized vehicle costs (Burundi)",
    "section": "costing",
-   "formula": "(angola_burundi_uganda_nigeria_zambia - angola_burundi_uganda_nigeria_zambia * 0) / rowe_2020_if_you_opt_to_focus_on_cutting_down_capital_spend + global_petrol_prices_burundi + bertram_et_al_2017_cost_of_basic_maintenance_km_0_5_of_new_v",
+   "formula": "(angola_burundi_uganda_nigeria_zambia - angola_burundi_uganda_nigeria_zambia * vehicle_salvage_share) / rowe_2020_if_you_opt_to_focus_on_cutting_down_capital_spend + global_petrol_prices_burundi + bertram_et_al_2017_cost_of_basic_maintenance_km_0_5_of_new_v",
    "expected": 9951.331789,
    "format": "usd",
-   "explainer": "In the sheet, `SLN(cost, cost * salvage, lifespan) + fuel + maintenance`; straight-line depreciation is (cost - salvage) / lifespan, written out here. The formula reads each country's salvage cell, which is empty, so the 20% resale value AIM states (Costing!F37) isn't used: the vehicle is written off in full."
+   "explainer": "In the sheet, `SLN(cost, cost * salvage, lifespan) + fuel + maintenance`; straight-line depreciation is (cost - salvage) / lifespan, written out here. The formula reads each country's empty salvage cell; our view uses AIM's stated 20% instead (row: vehicle resale value)."
   },
   {
    "id": "aim_s_costing_spreadsheet_internal_cost_for_medium_skilled_w",
@@ -2454,7 +2527,7 @@
    "id": "total_variable_costs_100_clinics_discounted_burundi",
    "label": "Total variable costs, 50 clinics, discounted (Burundi)",
    "section": "costing",
-   "formula": "(outreach_and_demand_generation_costs_per_clinic_per_year_bur + cost_for_provisions_all_methods_per_clinic_per_year_burundi + annual_costs_per_clinic_vehicle_staff_burundi) * 50 * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa",
+   "formula": "(outreach_and_demand_generation_costs_per_clinic_per_year_bur + cost_for_provisions_all_methods_per_clinic_per_year_burundi + annual_costs_per_clinic_vehicle_staff_burundi) * clinics * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa",
    "expected": 2512138.126,
    "format": "usd",
    "explainer": "AIM's label: Total variable costs - 100 clinics - discounted (Burundi)"
@@ -2757,7 +2830,7 @@
    "id": "total_cyps_50_clinics_burundi",
    "label": "Total CYPs - 50 clinics (Burundi)",
    "section": "effects",
-   "formula": "value_of_impact_in_year_of_intervention_discounted_per_clini * 50",
+   "formula": "value_of_impact_in_year_of_intervention_discounted_per_clini * clinics",
    "expected": 441393.8555
   },
   {
@@ -2946,10 +3019,10 @@
    "id": "straight_line_method_angola",
    "label": "Annualized vehicle costs (Angola)",
    "section": "costing",
-   "formula": "(angola_burundi_uganda_nigeria_zambia_2 - angola_burundi_uganda_nigeria_zambia_2 * 0) / rowe_2020_if_you_opt_to_focus_on_cutting_down_capital_spend + global_petrol_prices_angola + bertram_et_al_2017_cost_of_basic_maintenance_km_0_5_of_new_v_2",
+   "formula": "(angola_burundi_uganda_nigeria_zambia_2 - angola_burundi_uganda_nigeria_zambia_2 * vehicle_salvage_share) / rowe_2020_if_you_opt_to_focus_on_cutting_down_capital_spend + global_petrol_prices_angola + bertram_et_al_2017_cost_of_basic_maintenance_km_0_5_of_new_v_2",
    "expected": 9083.32378,
    "format": "usd",
-   "explainer": "In the sheet, `SLN(cost, cost * salvage, lifespan) + fuel + maintenance`; straight-line depreciation is (cost - salvage) / lifespan, written out here. The formula reads each country's salvage cell, which is empty, so the 20% resale value AIM states (Costing!F37) isn't used: the vehicle is written off in full."
+   "explainer": "In the sheet, `SLN(cost, cost * salvage, lifespan) + fuel + maintenance`; straight-line depreciation is (cost - salvage) / lifespan, written out here. The formula reads each country's empty salvage cell; our view uses AIM's stated 20% instead (row: vehicle resale value)."
   },
   {
    "id": "aim_s_costing_spreadsheet_internal_cost_for_medium_skilled_w_4",
@@ -3061,7 +3134,7 @@
    "id": "total_variable_costs_100_clinics_discounted_angola",
    "label": "Total variable costs, 50 clinics, discounted (Angola)",
    "section": "costing",
-   "formula": "(outreach_and_demand_generation_costs_per_clinic_per_year_ang + cost_for_provisions_all_methods_per_clinic_per_year_angola + annual_costs_per_clinic_vehicle_staff_angola) * 50 * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa",
+   "formula": "(outreach_and_demand_generation_costs_per_clinic_per_year_ang + cost_for_provisions_all_methods_per_clinic_per_year_angola + annual_costs_per_clinic_vehicle_staff_angola) * clinics * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa",
    "expected": 2176807.065,
    "format": "usd",
    "explainer": "AIM's label: Total variable costs - 100 clinics - discounted (Angola)"
@@ -3218,7 +3291,7 @@
    "id": "total_cyps_50_clinics_angola",
    "label": "Total CYPs - 50 clinics (Angola)",
    "section": "effects",
-   "formula": "value_of_impact_in_year_of_intervention_discounted_per_clini_2 * 50",
+   "formula": "value_of_impact_in_year_of_intervention_discounted_per_clini_2 * clinics",
    "expected": 560965.7948
   },
   {
@@ -3407,10 +3480,10 @@
    "id": "straight_line_method_nigeria",
    "label": "Annualized vehicle costs (Nigeria)",
    "section": "costing",
-   "formula": "(angola_burundi_uganda_nigeria_zambia_3 - angola_burundi_uganda_nigeria_zambia_3 * 0) / rowe_2020_if_you_opt_to_focus_on_cutting_down_capital_spend + global_petrol_prices_nigeria + bertram_et_al_2017_cost_of_basic_maintenance_km_0_5_of_new_v_3",
+   "formula": "(angola_burundi_uganda_nigeria_zambia_3 - angola_burundi_uganda_nigeria_zambia_3 * vehicle_salvage_share) / rowe_2020_if_you_opt_to_focus_on_cutting_down_capital_spend + global_petrol_prices_nigeria + bertram_et_al_2017_cost_of_basic_maintenance_km_0_5_of_new_v_3",
    "expected": 8677.828919,
    "format": "usd",
-   "explainer": "In the sheet, `SLN(cost, cost * salvage, lifespan) + fuel + maintenance`; straight-line depreciation is (cost - salvage) / lifespan, written out here. The formula reads each country's salvage cell, which is empty, so the 20% resale value AIM states (Costing!F37) isn't used: the vehicle is written off in full."
+   "explainer": "In the sheet, `SLN(cost, cost * salvage, lifespan) + fuel + maintenance`; straight-line depreciation is (cost - salvage) / lifespan, written out here. The formula reads each country's empty salvage cell; our view uses AIM's stated 20% instead (row: vehicle resale value)."
   },
   {
    "id": "aim_s_costing_spreadsheet_internal_cost_for_medium_skilled_w_7",
@@ -3522,7 +3595,7 @@
    "id": "total_variable_costs_100_clinics_discounted_nigeria",
    "label": "Total variable costs, 50 clinics, discounted (Nigeria)",
    "section": "costing",
-   "formula": "(outreach_and_demand_generation_costs_per_clinic_per_year_nig + cost_for_provisions_all_methods_per_clinic_per_year_nigeria + annual_costs_per_clinic_vehicle_staff_nigeria) * 50 * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa",
+   "formula": "(outreach_and_demand_generation_costs_per_clinic_per_year_nig + cost_for_provisions_all_methods_per_clinic_per_year_nigeria + annual_costs_per_clinic_vehicle_staff_nigeria) * clinics * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa",
    "expected": 2278278.347,
    "format": "usd",
    "explainer": "AIM's label: Total variable costs - 100 clinics - discounted (Nigeria)"
@@ -3679,7 +3752,7 @@
    "id": "total_cyps_50_clinics_nigeria",
    "label": "Total CYPs - 50 clinics (Nigeria)",
    "section": "effects",
-   "formula": "value_of_impact_in_year_of_intervention_discounted_per_clini_3 * 50",
+   "formula": "value_of_impact_in_year_of_intervention_discounted_per_clini_3 * clinics",
    "expected": 559475.908
   },
   {
@@ -3868,10 +3941,10 @@
    "id": "straight_line_method_uganda",
    "label": "Annualized vehicle costs (Uganda)",
    "section": "costing",
-   "formula": "(angola_burundi_uganda_nigeria_zambia_4 - angola_burundi_uganda_nigeria_zambia_4 * 0) / rowe_2020_if_you_opt_to_focus_on_cutting_down_capital_spend + global_petrol_prices_uganda + bertram_et_al_2017_cost_of_basic_maintenance_km_0_5_of_new_v_4",
+   "formula": "(angola_burundi_uganda_nigeria_zambia_4 - angola_burundi_uganda_nigeria_zambia_4 * vehicle_salvage_share) / rowe_2020_if_you_opt_to_focus_on_cutting_down_capital_spend + global_petrol_prices_uganda + bertram_et_al_2017_cost_of_basic_maintenance_km_0_5_of_new_v_4",
    "expected": 18411.06126,
    "format": "usd",
-   "explainer": "In the sheet, `SLN(cost, cost * salvage, lifespan) + fuel + maintenance`; straight-line depreciation is (cost - salvage) / lifespan, written out here. The formula reads each country's salvage cell, which is empty, so the 20% resale value AIM states (Costing!F37) isn't used: the vehicle is written off in full."
+   "explainer": "In the sheet, `SLN(cost, cost * salvage, lifespan) + fuel + maintenance`; straight-line depreciation is (cost - salvage) / lifespan, written out here. The formula reads each country's empty salvage cell; our view uses AIM's stated 20% instead (row: vehicle resale value)."
   },
   {
    "id": "aim_s_costing_spreadsheet_internal_cost_for_medium_skilled_w_10",
@@ -3983,7 +4056,7 @@
    "id": "total_variable_costs_100_clinics_discounted_uganda",
    "label": "Total variable costs, 50 clinics, discounted (Uganda)",
    "section": "costing",
-   "formula": "(outreach_and_demand_generation_costs_per_clinic_per_year_uga + cost_for_provisions_all_methods_per_clinic_per_year_uganda + annual_costs_per_clinic_vehicle_staff_uganda) * 50 * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa",
+   "formula": "(outreach_and_demand_generation_costs_per_clinic_per_year_uga + cost_for_provisions_all_methods_per_clinic_per_year_uganda + annual_costs_per_clinic_vehicle_staff_uganda) * clinics * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa",
    "expected": 2649352.701,
    "format": "usd",
    "explainer": "AIM's label: Total variable costs - 100 clinics - discounted (Uganda)"
@@ -4140,7 +4213,7 @@
    "id": "total_cyps_50_clinics_uganda",
    "label": "Total CYPs - 50 clinics (Uganda)",
    "section": "effects",
-   "formula": "value_of_impact_in_year_of_intervention_discounted_per_clini_4 * 50",
+   "formula": "value_of_impact_in_year_of_intervention_discounted_per_clini_4 * clinics",
    "expected": 374711.588
   },
   {
@@ -4329,10 +4402,10 @@
    "id": "straight_line_method_zambia",
    "label": "Annualized vehicle costs (Zambia)",
    "section": "costing",
-   "formula": "(angola_burundi_uganda_nigeria_zambia_5 - angola_burundi_uganda_nigeria_zambia_5 * 0) / rowe_2020_if_you_opt_to_focus_on_cutting_down_capital_spend + global_petrol_prices_zambia + bertram_et_al_2017_cost_of_basic_maintenance_km_0_5_of_new_v_5",
+   "formula": "(angola_burundi_uganda_nigeria_zambia_5 - angola_burundi_uganda_nigeria_zambia_5 * vehicle_salvage_share) / rowe_2020_if_you_opt_to_focus_on_cutting_down_capital_spend + global_petrol_prices_zambia + bertram_et_al_2017_cost_of_basic_maintenance_km_0_5_of_new_v_5",
    "expected": 11415.55955,
    "format": "usd",
-   "explainer": "In the sheet, `SLN(cost, cost * salvage, lifespan) + fuel + maintenance`; straight-line depreciation is (cost - salvage) / lifespan, written out here. The formula reads each country's salvage cell, which is empty, so the 20% resale value AIM states (Costing!F37) isn't used: the vehicle is written off in full."
+   "explainer": "In the sheet, `SLN(cost, cost * salvage, lifespan) + fuel + maintenance`; straight-line depreciation is (cost - salvage) / lifespan, written out here. The formula reads each country's empty salvage cell; our view uses AIM's stated 20% instead (row: vehicle resale value)."
   },
   {
    "id": "aim_s_costing_spreadsheet_internal_cost_for_medium_skilled_w_13",
@@ -4444,7 +4517,7 @@
    "id": "total_variable_costs_100_clinics_discounted_zambia",
    "label": "Total variable costs, 50 clinics, discounted (Zambia)",
    "section": "costing",
-   "formula": "(outreach_and_demand_generation_costs_per_clinic_per_year_zam + cost_for_provisions_all_methods_per_clinic_per_year_zambia + annual_costs_per_clinic_vehicle_staff_zambia) * 50 * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa",
+   "formula": "(outreach_and_demand_generation_costs_per_clinic_per_year_zam + cost_for_provisions_all_methods_per_clinic_per_year_zambia + annual_costs_per_clinic_vehicle_staff_zambia) * clinics * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa",
    "expected": 2304621.778,
    "format": "usd",
    "explainer": "AIM's label: Total variable costs - 100 clinics - discounted (Zambia)"
@@ -4601,7 +4674,7 @@
    "id": "total_cyps_50_clinics_zambia",
    "label": "Total CYPs - 50 clinics (Zambia)",
    "section": "effects",
-   "formula": "value_of_impact_in_year_of_intervention_discounted_per_clini_5 * 50",
+   "formula": "value_of_impact_in_year_of_intervention_discounted_per_clini_5 * clinics",
    "expected": 270261.5544
   },
   {
@@ -4634,8 +4707,8 @@
    "section": "staff_pay",
    "label": "Staff pay as a share of program cost",
    "format": "percent",
-   "explainer": "From Ambitious Impact's own costing at 50 clinics, averaged over the five countries: the five core staff ($250,000 a year) and each clinic's clinicians, driver and supervisor, as a share of all costs (about a quarter; overheads, vehicles, commodities and outreach are the rest).",
-   "formula": "avg((five_staff_at_2025_usd_50k + 50 * r_3_medical_staff_1_driver_and_supervision_burundi) * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa / total_costs_50_clinics_discounted_burundi, (five_staff_at_2025_usd_50k + 50 * r_3_medical_staff_1_driver_and_supervision_angola) * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa / total_costs_50_clinics_discounted_angola, (five_staff_at_2025_usd_50k + 50 * r_3_medical_staff_1_driver_and_supervision_nigeria) * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa / total_costs_50_clinics_discounted_nigeria, (five_staff_at_2025_usd_50k + 50 * r_3_medical_staff_1_driver_and_supervision_uganda) * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa / total_costs_50_clinics_discounted_uganda, (five_staff_at_2025_usd_50k + 50 * r_3_medical_staff_1_driver_and_supervision_zambia) * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa / total_costs_50_clinics_discounted_zambia)"
+   "explainer": "From Ambitious Impact's own costing at the number of clinics above, averaged over the five countries: the five core staff ($250,000 a year) and each clinic's clinicians, driver and supervisor, as a share of all costs (about a quarter; overheads, vehicles, commodities and outreach are the rest).",
+   "formula": "avg((five_staff_at_2025_usd_50k + clinics * r_3_medical_staff_1_driver_and_supervision_burundi) * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa / total_costs_50_clinics_discounted_burundi, (five_staff_at_2025_usd_50k + clinics * r_3_medical_staff_1_driver_and_supervision_angola) * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa / total_costs_50_clinics_discounted_angola, (five_staff_at_2025_usd_50k + clinics * r_3_medical_staff_1_driver_and_supervision_nigeria) * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa / total_costs_50_clinics_discounted_nigeria, (five_staff_at_2025_usd_50k + clinics * r_3_medical_staff_1_driver_and_supervision_uganda) * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa / total_costs_50_clinics_discounted_uganda, (five_staff_at_2025_usd_50k + clinics * r_3_medical_staff_1_driver_and_supervision_zambia) * (1 - discount_rate_costs) ^ number_of_years_to_reach_at_scale_delivery_policy_implementa / total_costs_50_clinics_discounted_zambia)"
   },
   {
    "id": "salary_gap",
@@ -4679,20 +4752,53 @@
    "explainer": "GiveWell's average for low-income countries (shared figure), used for Burundi, Angola, Uganda and Zambia, for which GiveWell publishes no figure of its own; its deaths part scaled by how much Your values weigh a life."
   },
   {
-   "id": "uov_per_yop",
+   "id": "years_of_protection_per_1000",
    "section": "value_of_protection",
-   "label": "Value of a year of protection, averaged over the five countries",
+   "label": "Years of protection per $1,000, averaged over the five countries",
    "format": "number",
-   "unit": "units of value",
-   "formula": "(uov_per_yop_nigeria + 4 * uov_per_yop_low_income) / 5",
-   "explainer": "Weighted like Ambitious Impact's bottom line, one fifth per country: Nigeria at its own value, the other four at the low-income average. AIM's year of protection already leaves out women who would have used modern contraception anyway (the country's current rate of use), so it matches GiveWell's unit, an additional year of use by a woman who wants it."
+   "unit": "years of protection per $1,000",
+   "formula": "avg(1000 / cost_effectiveness_at_large_scale_50x_clinics_discounted_una_2, 1000 / cost_effectiveness_at_large_scale_50x_clinics_discounted_una_3, 1000 / cost_effectiveness_at_large_scale_50x_clinics_discounted_una_4, 1000 / cost_effectiveness_at_large_scale_50x_clinics_discounted_una_5, 1000 / cost_effectiveness_at_large_scale_50x_clinics_discounted_una_6)",
+   "explainer": "Each country's years of protection per $1,000, averaged with one fifth per country, as AIM's own per-$1,000 row does (Results!F9, 165 at 50 clinics in its view)."
+  },
+  {
+   "id": "uov_per_dollar_before_our_steps",
+   "section": "value_of_protection",
+   "label": "Value of the years of protection a dollar buys, averaged over the five countries",
+   "format": "number",
+   "unit": "units of value per dollar",
+   "formula": "avg(uov_per_yop_low_income / cost_effectiveness_at_large_scale_50x_clinics_discounted_una_2, uov_per_yop_low_income / cost_effectiveness_at_large_scale_50x_clinics_discounted_una_3, uov_per_yop_nigeria / cost_effectiveness_at_large_scale_50x_clinics_discounted_una_4, uov_per_yop_low_income / cost_effectiveness_at_large_scale_50x_clinics_discounted_una_5, uov_per_yop_low_income / cost_effectiveness_at_large_scale_50x_clinics_discounted_una_6)",
+   "explainer": "Each country's years of protection per dollar times the value of a year there, averaged with one fifth per country as AIM weights its countries. Averaging years per dollar, not costs per year, is what a dollar spread over the five countries buys; AIM's own sheet does the same in its per-$1,000 row (Results!F9, 165 years of protection per $1,000 at 50 clinics, about $6.06 a year). AIM's headline row, the average cost per year ($6.63), stays the model's native figure."
+  },
+  {
+   "id": "protection_spread_discount",
+   "section": "value_of_protection",
+   "label": "Discount for protection that lasts several years",
+   "format": "percent",
+   "published": 1,
+   "formula": "(total_yops_from_implants_only_discounted_per_clinic_burundi * pv_annuity_due(1, $discount_rate, implant_average_cyp_per_unit) / implant_average_cyp_per_unit + total_yops_from_iuds_only_discounted_per_clinic_burundi * pv_annuity_due(1, $discount_rate, iud_average_cyp_per_unit) / iud_average_cyp_per_unit + total_yops_from_injectables_only_discounted_per_clinic_burun + total_yops_from_pills_only_discounted_per_clinic_burundi) / value_of_impact_in_year_of_intervention_discounted_per_clini",
+   "explainer": "Our step, not AIM's: an implant gives 3.15 years of protection and an IUD 4.7, but AIM counts them all in the year the method is given (its benefits are spread over 1 year, Effects!F18). Our view discounts the later years at the shared rate, like every future benefit on the site; injections and pills last a year and are left as they are. The method mix is the same in every country (the counterfactual and clinic-days factors scale all methods alike), so Burundi's mix stands for all five. The evaluator view keeps AIM's 1."
+  },
+  {
+   "id": "additional_use_vs_national_rate",
+   "domain": "positive",
+   "section": "value_of_protection",
+   "label": "Additional use compared with AIM's national-rate counterfactual",
+   "format": "percent",
+   "value": {
+    "low": 0.7,
+    "best": 1,
+    "high": 1.15
+   },
+   "kind": "judgment",
+   "published": 1,
+   "explainer": "Our judgment; the range is ours, the best guess keeps AIM's estimate. AIM counts as additional every client beyond the country's national rate of modern contraceptive use (68% of clients on average over the five countries). The low end follows GiveWell's model of MSI's mobile outreach in Sierra Leone, the same intervention, where about half of the years of contraception are additional (0.7 of AIM's share). The high end follows AIM's note that the rural, hard-to-reach areas the clinics target use less contraception than the national average."
   },
   {
    "id": "uov_per_dollar",
    "section": "bottom_line",
    "label": "Units of value per dollar",
-   "formula": "(1 / cost_effectiveness_at_large_scale_50x_clinics_discounted_una) * uov_per_yop * donor_cost_share",
-   "explainer": "Years of protection per dollar times the value of each. With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "uov_per_dollar_before_our_steps * protection_spread_discount * additional_use_vs_national_rate * donor_cost_share",
+   "explainer": "The value of the years of protection a dollar buys, discounted for protection that lasts several years and times our judgment on how much of it is additional. With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
  "output": {
@@ -4704,9 +4810,9 @@
    "unit": "$ per year of protection (average of five countries, 50 clinics)"
   }
  },
- "summary": "Ambitious Impact's January 2026 estimate for a new charity running mobile clinics that bring modern contraception (implants, IUDs, injections and pills) to rural and hard-to-reach areas, modelled as the average of five countries (Burundi, Angola, Nigeria, Uganda and Zambia) at 50 clinics. No charity has been founded from the idea yet. A re-implementation of AIM's spreadsheet, traced cell by cell from its bottom line: about $6.63 per additional year of contraceptive protection (the report's range is $4.5 to $9.7 across the five countries). AIM stops at years of protection; our view values each one at GiveWell's value of a year of modern contraception.",
+ "summary": "Ambitious Impact's January 2026 estimate for a new charity running mobile clinics that bring modern contraception (implants, IUDs, injections and pills) to rural and hard-to-reach areas, modelled for five countries (Burundi, Angola, Nigeria, Uganda and Zambia) at 50 clinics. No charity had been founded from the idea as of December 2026 (the latest cohort on AIM's list of incubated charities is 2026 H1; charities from its later programme weren't listed when checked). A re-implementation of AIM's spreadsheet, traced cell by cell from its bottom line: about $6.63 per additional year of contraceptive protection, the average of the five countries (the report's range is $4.5 to $9.7). AIM stops at years of protection; our view values each one at GiveWell's value of a year of modern contraception.",
  "theoretical": {
-  "reason": "Ambitious Impact's estimate of an idea for a new charity, written before any charity ran it; no charity has been founded from it (AIM's list of incubated charities, checked December 2026).",
+  "reason": "Ambitious Impact's estimate of an idea for a new charity, written before any charity ran it. No charity had been founded from it as of December 2026: the latest cohort on AIM's list of incubated charities is 2026 H1, and charities from its later programme weren't listed when checked.",
   "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/370b81_69ae5a6b527147349d8156a6eb57409a.pdf",
   "checked": "2026-12-01"
  }
