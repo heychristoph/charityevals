@@ -1,6 +1,6 @@
 # Audit: alt-protein-scale-up-funding-charityevals, round 2 (scoped verification)
 Result: -21.67 ced/$ = -0.002474 years of healthy life per 1,000 dollars (range -0.006970–0.000, 98% of draws at or below zero, as audit-model prints them: the page's); cause median 0.0002199 (×-11.25). Verdict: pass.
-Model-sha: 5332f3caaf06ce92c8f7b53d4bcfcbf8f9621ae261b592c26a1fdf7d947c83a8
+Model-sha: 98f8bd8aa6e0c0eec3eb8159778e05af8a0498de01414bebec877dc3e6d93d98
 Rules: 0.5.11
 Scope: unchanged from round 1 (an idea model, `theoretical`, no `runs`, no accounts): a London-based policy group asking the UK government for grants for shared scale-up facilities and first plants plus public loans or guarantees; budget $1.89M over five years. Only the round-1 highs and mediums and the changes made for them are checked here (audit-cea, Rounds).
 Preflight: pass (no blocking line; preflight-r2.txt). Lows only: `@alt_protein.market_share_gain` "net near zero?" (the same checked false positive as round 1: the result is benefit less the public money's cost by design, 2.23); generated/distributions.json missing and usage.json stale (round-1 finding 8, left by this build's instructions). audit-model: 0 findings. `npx tsx scripts/check.ts`: all models valid. `npx tsx scripts/rules-version.ts --check`: rules 0.5.11 current.
@@ -30,3 +30,5 @@ Checks of the changes:
 Unchanged in kind from round 1, magnitudes now: 1. `@alt_protein.market_share_gain` (shared judgment; -0.00334 to +0.00168, break-even about 10%); 2. `$win_years_counted` (shared; -0.00071 to +0.00196); 3. `mobiliser_share` (shared slider; scales the harm); 4. `finance_per_year_if_won` (our judgment, now on GFI Europe's ask; -0.00082 to -0.0132); 5. `missing_data_discount` and `p_success` (scale the harm). `leverage_vs_field_dollar` (judgment, 0.3–3) is 7th and does not flip the sign within its range. The page will show the simulation's figure (about -0.0098 once generated/distributions.json is regenerated, about 4× the point value: the site's risk step on a skewed net); the text's "at the defaults" covers that.
 
 What would most improve the model: a sourced anchor for what a public scale-up dollar does against the field's average dollar, and netting the public money in the AIM import's view (its own round), so both of the site's models of this idea treat the money one way.
+
+Re-stamped (1 Dec 2026): Merging two idea builds: seafood and egg greenhouse-gas figures read from facts/diet_effects.json only (one copy; values unchanged). Mechanical: headline unchanged, against 512446c1.

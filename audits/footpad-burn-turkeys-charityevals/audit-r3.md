@@ -1,7 +1,7 @@
 # Audit: footpad-burn-turkeys-charityevals, round 3
 Result: 0.7639 ced/$ = 8.720e-5 years of healthy life per 1,000 dollars (range 0.000–0.006059, 80% of draws at or below zero, as audit-model prints them: the page's); cause median 2.199e-4 (×0.397). Verdict: fix needed.
 Model-sha: ab61e4b525a0bc613b8b9851c1bea3f59ed2be1cc08538089e65aa581f190722
-Rules: 0.5.12
+Rules: 0.5.13
 Scope: round 3 is a scoped verification of round 2's mediums and the changes made for them (`git diff d0f5cffc 76df3b20`: the model, the write-up and audits/versions.json), plus any new high or medium those changes introduced. The idea, its programme and its budget are unchanged ($1.73M over five years; Ambitious Impact's 2020 campaign, with the ask made concrete as the American Humane plant benchmark).
 Preflight: pass (no blocking line). Lows: the per-turkey fact swings the result ×0.027 to ×3.5 (a real judgment range, waived as in rounds 1–2); generated/distributions.json and usage.json are stale (`npx tsx scripts/summaries.ts`, the builder's).
 Previous round:
