@@ -15,7 +15,11 @@
 //   npx tsx evaluation/backtest.ts collect <case> <dir>    copy a finished run out of its sandbox
 //   npx tsx evaluation/backtest.ts sample --seed N …       draw cases at random (evaluation/sample.ts)
 //
-// A run is evaluation/<dev|blind>-runs/<case>/: one model JSON at the top, plus any facts/ and charities/
+// Runs happen in fresh cloud sessions, one per case (evaluation/prompts/cloud.md, cloud-run.sh and
+// cloud-finish.sh): each is a top-level session, so it runs the skill's own audit loop with fresh subagents.
+//
+// A run is evaluation/<dev|blind>-runs/<case>/ (a cloud batch: evaluation/runs/<batch>/<case>/, read with
+// BACKTEST_RUNS_DIR=evaluation/runs/<batch>): one model JSON at the top, plus any facts/ and charities/
 // (an idea's record) the builder added, which count for that run only; an audit run, the auditor's
 // audit-r1.md.
 // Figures are years of healthy life per $1,000 under the site's default assumptions, except the
@@ -66,7 +70,10 @@ const walk = (d: string): string[] =>
   });
 
 export const loadCases = (): Case[] => read(join(root, "evaluation/cases.json")).cases;
-export const runDir = (c: Case) => join(root, "evaluation", c.set === "dev" ? "dev-runs" : "blind-runs", c.id);
+/** Where a case's run is kept: evaluation/blind-runs (or dev-runs) by default; BACKTEST_RUNS_DIR (relative to
+ * the repo) puts a batch of cloud runs in a folder of its own, e.g. evaluation/runs/2026-12-a. */
+export const runDir = (c: Case) =>
+  process.env.BACKTEST_RUNS_DIR ? join(root, process.env.BACKTEST_RUNS_DIR, c.id) : join(root, "evaluation", c.set === "dev" ? "dev-runs" : "blind-runs", c.id);
 /** The model id a run writes (build `<charity>-charityevals`, import `<charity>-<owner>-blind`, idea
  * `<idea>-charityevals`) or, for an audit, the model audited. */
 export const runModelId = (c: Case) =>
@@ -218,12 +225,12 @@ export function fillPrompt(mode: Mode, fields: Partial<Record<(typeof PROMPT_FIE
   return template.replace(/\{([a-z_]+)\}/g, (all, k: string) => (fields[k as keyof typeof fields] ?? all));
 }
 
-function writePrompt(mode: Mode, dir: string, fields: Partial<Record<(typeof PROMPT_FIELDS)[number], string>>) {
+function writePrompt(mode: Mode, dir: string, fields: Partial<Record<(typeof PROMPT_FIELDS)[number], string>>, name = "prompt.md") {
   const prompt = fillPrompt(mode, fields);
   const left = [...prompt.matchAll(/\{([a-z_]+)\}/g)].map((m) => m[1]);
   if (left.length) throw new Error(`prompt fields not filled: ${left.join(", ")}`);
-  writeFileSync(join(dir, "prompt.md"), prompt + "\n");
-  console.log(`prompt at ${join(dir, "prompt.md")}`);
+  writeFileSync(join(dir, name), prompt + "\n");
+  console.log(`prompt at ${join(dir, name)}`);
 }
 
 /** A fresh audit of one model: a full copy of the repo without git history or the model's earlier
@@ -392,7 +399,7 @@ function compare(only: string[]) {
     const d = join(root, "evaluation", s);
     return existsSync(d) ? readdirSync(d).map((f) => join(d, f)).filter((p) => statSync(p).isDirectory() && !known.has(p)) : [];
   });
-  if (orphans.length && !only.length) console.log(`\nRuns without a case (not compared): ${orphans.map((p) => p.slice(root.length + 1)).join(", ")}`);
+  if (orphans.length && !only.length && !process.env.BACKTEST_RUNS_DIR) console.log(`\nRuns without a case (not compared): ${orphans.map((p) => p.slice(root.length + 1)).join(", ")}`);
 }
 
 // --- collect ------------------------------------------------------------------------------------------
