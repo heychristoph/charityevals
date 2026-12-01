@@ -107,6 +107,16 @@ export function drawFaults(repo: Repo, raw: any, r: () => number): Fault[] | und
   return undefined;
 }
 
+/** Text naming a charity: its id, its name (with and without a parenthesised short form), that short
+ * form and its aliases, between non-alphanumerics (so "Union (ACLU)" and "aclu-charityevals" both count). */
+export function charityPattern(c: { id: string; name?: string; aliases?: string[] }): RegExp {
+  const name = c.name ?? "";
+  const short = name.match(/\(([^)]+)\)\s*$/)?.[1];
+  const forms = [c.id, name, name.replace(/\s*\([^)]*\)\s*$/, ""), short, ...(c.aliases ?? [])].filter((x): x is string => !!x && x.length > 2);
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[-_ ]+/g, "[-_\\s]+");
+  return new RegExp(`(?<![A-Za-z0-9])(${[...new Set(forms)].map(esc).join("|")})(?![A-Za-z0-9])`, "i");
+}
+
 export type SampleOptions = { seed: number; counts: Partial<Record<Mode, number>>; controls: number; skillsText: string; drawn: string };
 
 /** New cases drawn at random; the existing cases are passed so they aren't drawn again. */
@@ -114,8 +124,8 @@ export function sample(repo: Repo, existing: Case[], o: SampleOptions): Case[] {
   const r = rng(o.seed);
   const lib = buildLibrary(repo.models, repo.assumptions, repo.facts, repo.charities, repo.owners);
   const bulk = repo.bulk;
-  const names = new Map(repo.charities.map((c: any) => [c.id, c.name as string]));
-  const named = (c: string) => new RegExp(`\\b${(names.get(c) ?? c).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(o.skillsText);
+  const records = new Map(repo.charities.map((c: any) => [c.id, c]));
+  const named = (c: string) => charityPattern(records.get(c) ?? { id: c }).test(o.skillsText);
   const used = (mode: Mode, c: string) => existing.some((x) => x.mode === mode && x.charity === c);
   const ids = new Set(existing.map((x) => x.id));
   const sampled = { seed: o.seed, drawn: o.drawn };

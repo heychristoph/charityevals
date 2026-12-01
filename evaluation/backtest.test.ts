@@ -7,7 +7,7 @@ import { buildLibrary } from "../src/engine/model";
 import { PROMPT_FIELDS, faultEffects, fillPrompt, loadCases, promptFields, runModelId } from "./backtest";
 import { applyFaults, parseFindings, scoreAudit } from "./audit-faults";
 import { agreement, distinctive, formulaLiterals, lateSources, logSigma, sharedFacts, sigFigs, typedMatches } from "./leaks";
-import { faultCandidates, rng, shuffle } from "./sample";
+import { charityPattern, faultCandidates, rng, shuffle } from "./sample";
 
 const root = join(import.meta.dirname, "..");
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
@@ -181,6 +181,13 @@ describe("leak signs", () => {
     const fact = (r: string) => (r === "givewell.cost_per_child" ? 4.567 : undefined);
     expect(typedMatches(run, ref, fact).map((m) => `${m.row}:${m.refRow}`)).toEqual(["gain:coverage", "x:@givewell.cost_per_child"]);
     expect(sharedFacts(run, ref)).toEqual(["givewell.cost_per_child"]);
+  });
+  it("find a charity named by id, full name or short form, not inside another word", () => {
+    const re = charityPattern({ id: "aclu", name: "American Civil Liberties Union (ACLU)" });
+    for (const t of ["see models/x/aclu-charityevals.json", "the American Civil Liberties Union (ACLU) Foundation", "the ACLU's wins"])
+      expect(re.test(t), t).toBe(true);
+    expect(re.test("maclura trees")).toBe(false);
+    expect(charityPattern({ id: "malaria-consortium", name: "Malaria Consortium" }).test("models/global-health/malaria-consortium-smc.json")).toBe(true);
   });
   it("flag a source naming a year after an idea's cutoff", () => {
     const run = [

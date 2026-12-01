@@ -53,6 +53,8 @@ export type Case = {
   audit?: { model: string; faults: Fault[] };
   /** Drawn at random by `sample` (evaluation/sample.ts): the seed and the day, so the draw can be repeated. */
   sampled?: { seed: number; drawn: string };
+  /** Why the case isn't a clean test, found after it was drawn (e.g. a skill file names the charity). */
+  caveat?: string;
 };
 
 const root = join(import.meta.dirname, "..");
@@ -383,6 +385,8 @@ function compare(only: string[]) {
     console.log(out.audit.map((r) => r.line).join("\n") + "\n");
   }
   if (stale.length) console.log(`Not compared (the run no longer builds under today's rules, or a reference is gone):\n${stale.map((s) => `- ${s}`).join("\n")}`);
+  const caveats = loadCases().filter((c) => c.caveat && (!only.length || only.includes(c.id)));
+  if (caveats.length) console.log(`\nNot clean tests (found after the draw):\n${caveats.map((c) => `- ${c.id}: ${c.caveat}`).join("\n")}`);
   const known = new Set(loadCases().map((c) => runDir(c)));
   const orphans = ["dev-runs", "blind-runs"].flatMap((s) => {
     const d = join(root, "evaluation", s);

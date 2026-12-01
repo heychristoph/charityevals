@@ -287,6 +287,13 @@ which state); part is that the runs set reach cautiously with nothing to anchor 
   chance; late sources are shared template rows (the new-charity success rate, cited from 2025) and an
   old report at a 2025 upload URL. A journal ISSN read as a year (2076) is no longer flagged.
 
+**Three cases aren't clean tests** (found after the run by a review of the sampler, which then matched
+charities by display name only): import-cea's SKILL.md cites Malaria Consortium's SMC model as a worked
+example (the import run followed that skill) and Sinergia Animal's write-up (the build run followed
+build-cea), and a build-cea proposal describes building the ACLU model (the audit run followed
+audit-cea). Each case carries a `caveat`, which `compare` prints; the sampler now matches ids, short
+forms and aliases, so a new draw with seed 20261201 would not repeat these three.
+
 **What limits this round.**
 - No run could start a subagent (subagents have no Agent tool), so the builders' audit loops were
   self-audits or the mechanical checks only. The build, import and idea results are of the skills
