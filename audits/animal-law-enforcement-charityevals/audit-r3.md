@@ -1,6 +1,6 @@
 # Audit: animal-law-enforcement-charityevals, round 3
 Result: -241.5 ced/$ = -0.02757 years of healthy life per 1,000 dollars (range -0.1029–0.000, 100% of draws at or below zero, as audit-model prints them: the page's); cause median 0.000220 (×-125.4). Verdict: pass.
-Model-sha: 296492987b1d0a6955b97d72e12f5c28c28add385070615b8df0fcb1b0b1bbe4
+Model-sha: dcbf6e776a35df2aff907cfe71e1a48aca4657233f881cadb49b3b324bd2e959
 Rules: 0.5.12
 Scope: unchanged from rounds 1 and 2 (an idea model, Ambitious Impact's own example: cases to make the French State enforce the ban on routine tail docking; no accounts). This round is a scoped verification of commit 79e9dad0 (round 2's high, and what its fix changed: `@compliance_costs.eu_undocked_pig_rearing_cost_per_pig_eur`, `compliance_cost_usd_per_pig`'s formula, the inspection cost's explainer, the summary and write-up figures).
 Preflight: pass (no blocking line; lows only: generated/distributions.json and generated/usage.json stale, known). Re-run on the model as it is now: same output. audit-model: no findings. `npx tsx scripts/rules-version.ts --check`: "rules 0.5.12: current". `npx tsx scripts/check.ts`: the model loads and computes (-241.507 ced/$). `npx vitest run src/engine/mobiliser-share.test.ts`: 11 passed. Only this model reads `@compliance_costs.eu_undocked_pig_rearing_cost_per_pig_eur` (grep of models, facts, src, scripts), so the fact's new values move no other model.
@@ -28,3 +28,5 @@ Effects are each change alone in a scratch copy (in-memory overrides of the mode
 Tornado (years per $1,000 at each end): `$mobiliser_share` (shared, −0.0046 to −0.092), `share_moved_if_won` (judgment, −0.0069 to −0.103), `$win_years_counted` (shared), `$missing_data_discount` (shared), `p_success` (judgment, −0.0069 to −0.062), then `$uov_per_daly`, the cost per pig (shared estimate, now sourced by farm type, −0.0113 to −0.0381), `attribution_share_shared`, `@public_funds.compliance_cost_payer_multiple`, the shared fixed costs. The result is the cost term (−241.6 of −241.5 ced/$) and the cost per pig scales it one for one; the two model-specific judgments that drive it keep the reference classes round 1 checked. What would most improve the model: a French study of compliance costs by farm type (none exists), then a sourced cost of a DDPP inspection (not a driver).
 
 Open: 0 high, 0 medium, 2 low.
+
+Re-stamped (1 Dec 2026): Round 3's two lows fixed (wording only): Niemi's resource note, the audit's water figure as a share of inspections. Mechanical: headline unchanged, against 79e9dad0.
