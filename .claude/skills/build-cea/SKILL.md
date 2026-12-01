@@ -23,10 +23,7 @@ canonical row, INV-n, Convention n): [glossary](references/templates.md#glossary
 5. **Fix, don't flag.** An inconsistency you find (model, template, shared fact) is fixed; a
    template or family-doc gap gets a proposal (step 3).
 
-The templates read every shared figure their family needs and pass every check as they stand
-(src/engine/templates.test.ts). `npx tsx scripts/preflight.ts <id>` enforces the mechanical rules
-(lint, invariants, units, simulation, sources, anchors, placeholders, typed shared figures): run it as
-you go.
+The templates read every shared figure their family needs and pass every check as they stand. `npx tsx scripts/preflight.ts <id>` enforces the mechanical rules: run it as you go. Check [references/common-misses.md](references/common-misses.md) before the first audit.
 
 ## 0. Scope and setup
 
@@ -84,7 +81,7 @@ Agent(subagent_type: "general-purpose", model: "sonnet", description: "Research 
 ```
 
 Before modelling, check the notes' evaluations table: a programme with a tenth or more of spending
-and "none found" gets your own search before you build on literature alone.
+and "none found" gets your own search first.
 
 ## 3. Write the model
 
@@ -99,7 +96,7 @@ Copy `templates/<family>.json` to the output path and fill it in.
 - **Keep every canonical row id, `output` and the section kinds**. Replace every `TEMPLATE:` explainer
   and example value; each says which shared figure the row reads and when to change it. A branch that
   doesn't apply stays at 0 with an explainer saying why. Added rows feed canonical rows.
-- **Before you type a number**, look for it in this order: facts/ (`grep -rn <concept> facts/`), then
+- **Before you type a number**, look for it in this order: facts/ (grep concept and value), then
   `@next_dollar.<charity>`, then the template's default. Missing shared data goes into the right facts
   file with a source and range. The usual reads:
   - deaths `@moral_weights.<age band>` (an `@death_ages` mix for many ages), stillbirths
@@ -151,7 +148,7 @@ Copy `templates/<family>.json` to the output path and fill it in.
 `npx tsx scripts/preflight.ts <id>` (model in models/) must pass: fix every blocking line, and keep its
 output for the auditor. Waivers only for checked false positives, with reasons.
 
-Round 1 is an **opus** full audit in a **fresh subagent**, given only the model, write-up, blind list
+Round 1 is a full audit on the strongest model (opus or fable) in a **fresh subagent**, given only the model, write-up, blind list
 and the preflight output (not your notes):
 
 ```
@@ -166,7 +163,7 @@ Agent(subagent_type: "general-purpose", model: "opus", description: "Audit CEA <
 1. Fix every **high** and **medium** finding with the fix it names (or a better one, said next round);
    fix lows unless the fix would be wrong, and say why, before the next round. Lows of the passing
    round: fix only value-preserving ones and re-stamp (`scripts/restamp.ts`); list the rest.
-2. Preflight again, then round n+1: a **sonnet** scoped verification (audit-cea, "Rounds"), given the
+2. Preflight again, then round n+1: a scoped verification (audit-cea, "Rounds", picks the model), given the
    model, write-up, preflight output, `audit-r<n>.md` and what you changed, writing `audit-r<n+1>.md`.
 3. Stop at the first round with no open high or medium. Publish only on a passing latest round on the
    model as it is (its `Model-sha`; a test checks); else fix and verify once more, or keep it out of `models/`.

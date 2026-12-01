@@ -20,8 +20,9 @@ For an orchestrator running many import-cea or build-cea agents, and for each ag
 
 - **Rules are frozen during a wave** (skills, templates, docs/normalization.md, shared facts): no agent
   gets a rule change mid-build.
-- At most 20 subagents run at once, researchers and auditors included: leave each builder room for its
-  own, and when the cap refuses a launch, queue it and launch when one finishes.
+- At most 20 subagents run at once, researchers and auditors included: leave each builder room for its own, and when the cap refuses a launch, queue it and launch when one finishes.
+- Where subagents can't start subagents, builders stop after preflight and the orchestrator runs every
+  audit round. An Agent `model` the platform refuses is omitted.
 
 ## Each agent
 
@@ -32,7 +33,8 @@ For an orchestrator running many import-cea or build-cea agents, and for each ag
   "git": put multi-step shell in a script file and run that; git one command at a time.
 - Changes only `models/`, `charities/`, `facts/`, `writeups/`, `inventory/`, `audits/`,
   `scripts/resource-shares-switches.json`, new files in `.claude/skills/build-cea/templates/proposals/`
-  and its own entries in the shared registers (below); commits on its branch; never commits `generated/`.
+  and its own entries in the shared registers (below); commits on its branch; never commits `generated/`, merges other branches or cuts a rules release (the
+  orchestrator does both).
 - Passes `npx tsx scripts/preflight.ts <id>` before each audit round; skips `npm run dev` (it never
   exits). `npm run check` and the full vitest wait for the merge.
 - Records every source it looked at in `inventory/<owner>-models.json` (a new evaluator gets a new file and
@@ -49,12 +51,13 @@ For an orchestrator running many import-cea or build-cea agents, and for each ag
 
 `OURS` in scripts/beneficiary-countries.ts (our own builds only; imports fill in themselves), the
 classification in scripts/missing-data.ts, src/engine/normalization-waivers.json, facts/next_dollar.json
-and owners.json. Two agents adding to the same register conflict only textually: keep both entries.
+and owners.json. Two agents adding to the same register conflict only textually: keep both entries (JSON: merge by key,
+dropping what the base removed).
 
 ## Between waves
 
-1. Merge each finished branch with `python3 scripts/merge-branch.py <branch>` (it merges, regenerates
-   `generated/` and runs the checks): no separate After-merge commit. A failure goes back to the agent
+1. Merge each finished branch with `python3 scripts/merge-branch.py <branch>` (it merges, regenerates `generated/` and runs the checks): no separate After-merge commit. Check each
+   new fact against facts/ by concept and value: two ids for one concept become one. A failure goes back to the agent
    (or a fresh one) for that model; the others proceed.
 2. Apply `.claude/skills/build-cea/templates/proposals/` (its README).
 3. Land each rule change with `npx tsx scripts/rule-change.ts <rule-id> --apply <script>`; it writes

@@ -42,7 +42,7 @@ What is different:
 - **Ids**: `<idea-id>` is the title in kebab case (`juvenile-fish-welfare`); the model is
   `<idea-id>-charityevals` in `models/<cause>/`; the charity record `charities/<idea-id>.json`
   (step 3). Check first that no charity record or model of a charity **running** the idea exists
-  (search charities/, models/, the source's list of charities it founded): if one does, the idea has a
+  (search charities/, models/, the source's list of charities it founded and the web for the intervention in that place): if one does, the idea has a
   charity, so build-cea models its actual work instead (an incubator's idea-stage model of it: import-cea).
 - An idea model of this idea exists already: update it. The idea list (`inventory/ideas-*.md`) gets the
   model's id and status.
