@@ -27,6 +27,7 @@ import { join, resolve } from "node:path";
 import { assumptionValues, buildLibrary, headline, type Library, type ResolvedModel } from "../src/engine/model";
 import { modelRange, storedDistribution } from "../src/engine/figures";
 import { checkModel } from "../src/engine/check-model";
+import { simulate } from "../src/engine/montecarlo";
 import { lateSources, sharedFacts, typedMatches, type Row } from "./leaks";
 import { applyFaults, parseFindings, scoreAudit, type Fault } from "./audit-faults";
 import { agreement } from "./leaks";
@@ -106,7 +107,9 @@ function loadRepo(): Repo {
 const ownerName = (id: string) => loadRepo().owners.find((o: any) => o.id === id)?.name ?? id;
 const charityName = (id: string) => loadRepo().charities.find((c: any) => c.id === id)?.name ?? id;
 
-/** The repo's library with the run's model, facts and records added (a run's model replaces one of the same id). */
+/** The repo's library with the run's model, facts and records added (a run's model replaces one of the same
+ * id). A run's facts file holds only the rows the builder added or changed: they are merged into the repo's
+ * file of that id, so rows the sandbox redacted (and the references still read) stay. */
 function libraryWith(raw: any, dir: string): Library {
   const r = loadRepo();
   const extra = (sub: string) => (existsSync(join(dir, sub)) ? walk(join(dir, sub)).map(read) : []);
@@ -115,7 +118,10 @@ function libraryWith(raw: any, dir: string): Library {
   return buildLibrary(
     [...r.models.filter((m) => m.id !== raw.id), raw],
     r.assumptions,
-    [...r.facts.filter((f) => !runFacts.some((e) => e.id === f.id)), ...runFacts],
+    [...r.facts.filter((f) => !runFacts.some((e) => e.id === f.id)), ...runFacts.map((e) => {
+      const base = r.facts.find((f) => f.id === e.id);
+      return base ? { ...base, rows: [...base.rows.filter((x: any) => !e.rows.some((y: any) => y.id === x.id)), ...e.rows] } : e;
+    })],
     [...r.charities.filter((c) => !runCharities.some((e) => e.id === c.id)), ...runCharities],
     r.owners,
   );
@@ -170,8 +176,24 @@ function forbidden(c: Case): string {
 }
 
 /** The `{…}` fields prepare fills in evaluation/prompts/<mode>.md. */
-export const PROMPT_FIELDS = ["sandbox", "scratch", "cause", "charity", "charity_name", "website", "model_id", "forbidden", "exclude_models",
+export const PROMPT_FIELDS = ["sandbox", "scratch", "cause", "charity", "charity_name", "website", "model_id", "forbidden",
   "owner", "owner_name", "source_title", "source_url", "title", "description", "proposer", "cutoff", "idea_id", "model_path"] as const;
+
+/** The fields of a build, import or idea case's prompt. */
+export function promptFields(c: Case, sandbox: string, scratch: string): Record<(typeof PROMPT_FIELDS)[number], string> {
+  const r = loadRepo();
+  const cause = c.mode === "idea" ? r.charities.find((x: any) => x.id === c.charity)?.cause : library().models.get(c.references[0].model)?.cause ?? r.charities.find((x: any) => x.id === c.charity)?.cause;
+  const charity = r.charities.find((x: any) => x.id === c.charity) ?? {};
+  const src = c.source && library().models.get(c.source.model);
+  return {
+    sandbox, scratch, cause, charity: c.charity, charity_name: charity.name ?? c.charity, website: charity.website ?? "",
+    model_id: runModelId(c), forbidden: forbidden(c),
+    owner: c.source?.owner ?? "", owner_name: c.source ? ownerName(c.source.owner) : "",
+    source_title: src?.source?.title ?? src?.name ?? "", source_url: src?.source?.url ?? "",
+    title: c.idea?.title ?? "", description: c.idea?.description ?? "", proposer: c.idea?.proposer ?? "",
+    cutoff: c.idea?.cutoff ?? "", idea_id: c.idea?.id ?? "", model_path: "",
+  };
+}
 
 function prepare(caseId: string, dirArg: string) {
   const c = loadCases().find((x) => x.id === caseId);
@@ -183,25 +205,19 @@ function prepare(caseId: string, dirArg: string) {
   if (c.mode === "audit") return prepareAudit(c.audit!.model, dir, c.audit!.faults);
   const flag = c.mode === "build" ? [] : [`--${c.mode}`];
   execFileSync(join(root, "evaluation/make-sandbox.sh"), [...flag, sandbox, c.charity, ...(c.exclude ?? [])], { stdio: "inherit" });
-  const r = loadRepo();
-  const cause = c.mode === "idea" ? r.charities.find((x: any) => x.id === c.charity)?.cause : library().models.get(c.references[0].model)?.cause ?? r.charities.find((x: any) => x.id === c.charity)?.cause;
-  const charity = r.charities.find((x: any) => x.id === c.charity) ?? {};
-  const src = c.source && library().models.get(c.source.model);
-  const fields: Record<(typeof PROMPT_FIELDS)[number], string> = {
-    sandbox, scratch, cause, charity: c.charity, charity_name: charity.name ?? c.charity, website: charity.website ?? "",
-    model_id: runModelId(c), forbidden: forbidden(c), exclude_models: c.references.map((x) => x.model).join(","),
-    owner: c.source?.owner ?? "", owner_name: c.source ? ownerName(c.source.owner) : "",
-    source_title: src?.source?.title ?? src?.name ?? "", source_url: src?.source?.url ?? "",
-    title: c.idea?.title ?? "", description: c.idea?.description ?? "", proposer: c.idea?.proposer ?? "",
-    cutoff: c.idea?.cutoff ?? "", idea_id: c.idea?.id ?? "", model_path: "",
-  };
+  const fields = promptFields(c, sandbox, scratch);
   writePrompt(c.mode, dir, fields);
   console.log(`when the run is done, copy its model, write-up, audits, research log and any facts/ (and an idea's charities/ record) into ${runDir(c)}`);
 }
 
-function writePrompt(mode: Mode, dir: string, fields: Partial<Record<(typeof PROMPT_FIELDS)[number], string>>) {
+/** A mode's prompt template filled in. */
+export function fillPrompt(mode: Mode, fields: Partial<Record<(typeof PROMPT_FIELDS)[number], string>>): string {
   const template = readFileSync(join(root, "evaluation/prompts", `${mode}.md`), "utf8").split(/^---$/m).slice(1).join("---").trim();
-  const prompt = template.replace(/\{([a-z_]+)\}/g, (all, k: string) => (fields[k as keyof typeof fields] ?? all));
+  return template.replace(/\{([a-z_]+)\}/g, (all, k: string) => (fields[k as keyof typeof fields] ?? all));
+}
+
+function writePrompt(mode: Mode, dir: string, fields: Partial<Record<(typeof PROMPT_FIELDS)[number], string>>) {
+  const prompt = fillPrompt(mode, fields);
   const left = [...prompt.matchAll(/\{([a-z_]+)\}/g)].map((m) => m[1]);
   if (left.length) throw new Error(`prompt fields not filled: ${left.join(", ")}`);
   writeFileSync(join(dir, "prompt.md"), prompt + "\n");
@@ -235,10 +251,12 @@ type Result = { c: Case; line: string };
 
 type Fig = { mid: number; lo: number; hi: number };
 /** A model's figure and range as the site shows them (src/engine/figures.ts), in the charityevals view. */
+/** Central figure and range; with `inputs`, the range is simulated again with those rows fixed (so an
+ * idea's "if it succeeds" range carries no failure draws). */
 function figure(lib: Library, m: ResolvedModel, av: Record<string, number>, inputs: Record<string, number> = {}): Fig {
   const mid = headline(lib, m, av, inputs);
-  const dist = Object.keys(inputs).length ? undefined : storedDistribution(lib, m);
-  const { low, high } = modelRange(dist ? { ...lib, distributions: { [m.id]: dist } } : lib, m, mid, av);
+  const dist = Object.keys(inputs).length ? simulate(lib, m, 2000, av, inputs) : storedDistribution(lib, m);
+  const { low, high } = modelRange(dist ? { ...lib, distributions: { [m.id]: dist } } : lib, m, mid, av, undefined, inputs);
   return { mid, lo: low, hi: high };
 }
 const figCell = (f: Fig) => `${fmt(f.mid)} (${fmt(f.lo)}–${fmt(f.hi)})`;
@@ -325,9 +343,7 @@ function compare(only: string[]) {
         // "If it succeeds" sets the one success step to certain (build-idea-cea I4), the like-for-like figure.
         const rows = new Set(run.rows.map((r) => r.id));
         const sure = Object.fromEntries(["organisation_success", "scale_share_if_running"].filter((k) => rows.has(k)).map((k) => [k, 1]));
-        // Its range: the site's range moved by the same factor (the success step is one row).
-        const k = headline(lib, run, av, sure) / rf.mid;
-        const sf = { mid: rf.mid * k, lo: rf.lo * k, hi: rf.hi * k };
+        const sf = figure(lib, run, av, sure);
         out.idea.push({ c, line: `| ${c.set} | ${c.idea!.title} (${c.idea!.cutoff}) | ${refCell} | ${figCell(ef)} | ${figCell(rf)} | ${figCell(sf)} | ${(rf.mid / ef.mid).toPrecision(2)} | ${vs(sf, ef)} | ${spread} | ${leaks(ev.id, c.idea!.cutoff)} |` });
       }
     }
@@ -396,11 +412,18 @@ function collect(caseId: string, dirArg: string) {
   copy(model, join(out, `${id}.json`));
   copy(join(sb, "writeups", `${id}.md`), join(out, `${id}.md`));
   for (const f of ["research.md", "research-notes.md"]) copy(join(dir, "scratch/notes", f), join(out, f));
-  // Facts the builder added or changed (a sandbox's facts are the repo's, scrubbed of the charity's name).
-  const repoFacts = new Map(loadRepo().facts.map((f: any) => [f.id, JSON.stringify(f.rows.map((r: any) => [r.id, r.value]))]));
+  // Facts rows the builder added or changed. A sandbox's facts are the repo's with rows naming the charity
+  // removed: a row missing from the sandbox is that redaction, not an edit, so only rows present there and
+  // new or different are kept (libraryWith merges them into the repo's file).
+  const repoRows = new Map(loadRepo().facts.map((f: any) => [f.id, new Map(f.rows.map((r: any) => [r.id, JSON.stringify(r.value)]))]));
   for (const p of walk(join(sb, "facts"))) {
     const f = read(p);
-    if (repoFacts.get(f.id) !== JSON.stringify(f.rows.map((r: any) => [r.id, r.value]))) copy(p, join(out, "facts", p.slice(join(sb, "facts").length + 1)));
+    const base = repoRows.get(f.id);
+    const rows = f.rows.filter((r: any) => base?.get(r.id) !== JSON.stringify(r.value));
+    if (!rows.length) continue;
+    const to = join(out, "facts", p.slice(join(sb, "facts").length + 1));
+    mkdirSync(join(to, ".."), { recursive: true });
+    writeFileSync(to, JSON.stringify({ ...f, rows }, null, 2) + "\n");
   }
   if (c.mode === "idea") copy(join(sb, "charities", `${c.idea!.id}.json`), join(out, "charities", `${c.idea!.id}.json`));
   console.log(`collected ${caseId} into ${out.slice(root.length + 1)}`);

@@ -28,8 +28,8 @@ evaluation rules:
   `{sandbox}/audits/audit-r<n>.md`. At most 3 rounds. If you cannot spawn a subagent, stop after
   the mechanical audit is clean and say so in your report.
 - Run checks from the sandbox: `cd {sandbox} && npx tsx scripts/check.ts {model_id}` and
-  `npx tsx scripts/audit-model.ts models/{cause}/{model_id}.json --exclude {exclude_models}` (the exclusion keeps the reference class from showing the answer). audit-model runs every
-  invariant of docs/normalization.md on the draft; any violation is a high finding to fix. `npx tsx scripts/normalization-audit.ts --exclude {exclude_models}` runs the invariants over
+  `npx tsx scripts/audit-model.ts models/{cause}/{model_id}.json` (the charity's other models are not in the sandbox, so the reference class can't show the answer). audit-model runs every
+  invariant of docs/normalization.md on the draft; any violation is a high finding to fix. `npx tsx scripts/normalization-audit.ts` runs the invariants over
   the whole sandbox library. (Don't run `npm run check` or `check.ts` without the id: the sandbox has
   no bulk models, so other models' summaries and write-ups are missing there.)
 

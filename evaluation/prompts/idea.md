@@ -30,7 +30,7 @@ evaluation rules:
 - Keep a research log at `{scratch}/notes/research.md` (outside the sandbox): every URL, its
   publication date, every number taken.
 - Checks and audit loop: as the skill's step 4, from the sandbox (`npx tsx scripts/check.ts {model_id}`,
-  `npx tsx scripts/audit-model.ts models/{cause}/{model_id}.json --exclude {exclude_models}`). Spawn each
+  `npx tsx scripts/audit-model.ts models/{cause}/{model_id}.json`). Spawn each
   audit as a separate subagent with the `audit-cea` skill (idea models), giving it only the model path,
   the rules above (the date and the no-hindsight rule included) and the findings path
   `{sandbox}/audits/audit-r<n>.md`. At most 3 rounds.

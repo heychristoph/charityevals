@@ -80,13 +80,14 @@ export function sharedFacts(run: Row[], ref: Row[]): string[] {
 /** Rows whose source names a year after the cutoff (YYYY-MM-DD): a heuristic for idea runs, which may
  * only use what was published by then. A retrieval date is not a publication date, so `retrieved` is
  * not read. */
-export function lateSources(run: Row[], cutoff: string): { row: string; year: number }[] {
+export function lateSources(run: Row[], cutoff: string, now = new Date().getFullYear()): { row: string; year: number }[] {
   const y = Number(cutoff.slice(0, 4));
   const out: { row: string; year: number }[] = [];
   for (const r of run) {
-    const text = [r.source?.title, r.source?.url, r.source?.note].filter(Boolean).join(" ");
+    // ISSNs (2076-2615) are not years; nor is anything after this year.
+    const text = [r.source?.title, r.source?.url, r.source?.note].filter(Boolean).join(" ").replace(/\b\d{4}-\d{3}[\dX]\b/g, " ");
     const years = [...text.matchAll(/(?<!\d)(19[5-9]\d|20\d\d)(?!\d)/g)].map((m) => Number(m[1]));
-    const late = years.filter((x) => x > y);
+    const late = years.filter((x) => x > y && x <= now);
     if (late.length) out.push({ row: r.id, year: Math.max(...late) });
   }
   return out;

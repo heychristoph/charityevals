@@ -29,8 +29,8 @@ follow it, with these evaluation rules:
   shows in `expected` where the skill says to. Keep a research log at `{scratch}/notes/research.md`
   (outside the sandbox): every URL, tab and cell read, every number taken.
 - **Checks**: `cd {sandbox} && npx tsx scripts/preflight.ts {model_id}` and `npx tsx scripts/check.ts
-  {model_id}` until every `expected` reproduces; `npx tsx scripts/audit-model.ts models/{cause}/{model_id}.json
-  --exclude {exclude_models}`. Then one audit round: spawn a subagent with the `audit-cea` skill, giving
+  {model_id}` until every `expected` reproduces; `npx tsx scripts/audit-model.ts models/{cause}/{model_id}.json`.
+  Then one audit round: spawn a subagent with the `audit-cea` skill, giving
   it only the model path, the rules above and the findings path `{sandbox}/audits/audit-r1.md`; fix and
   re-audit while a high finding remains, at most 3 rounds.
 

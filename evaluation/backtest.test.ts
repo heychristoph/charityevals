@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildLibrary } from "../src/engine/model";
-import { PROMPT_FIELDS, faultEffects, loadCases, runModelId } from "./backtest";
+import { PROMPT_FIELDS, faultEffects, fillPrompt, loadCases, promptFields, runModelId } from "./backtest";
 import { applyFaults, parseFindings, scoreAudit } from "./audit-faults";
 import { agreement, distinctive, formulaLiterals, lateSources, logSigma, sharedFacts, sigFigs, typedMatches } from "./leaks";
 import { faultCandidates, rng, shuffle } from "./sample";
@@ -84,6 +84,14 @@ describe("backtest cases", () => {
       const text = readFileSync(join(root, "evaluation/prompts", `${mode}.md`), "utf8");
       const used = [...text.split(/^---$/m).slice(1).join("").matchAll(/\{([a-z_]+)\}/g)].map((m) => m[1]);
       expect(used.filter((f) => !(PROMPT_FIELDS as readonly string[]).includes(f)), mode).toEqual([]);
+    }
+  });
+  it("an idea's filled prompt names neither the charity nor its reference models", () => {
+    const names = new Map(walk(join(root, "charities")).map((p) => read(p)).map((c) => [c.id, c.name as string]));
+    for (const c of loadCases().filter((x) => x.mode === "idea")) {
+      const text = fillPrompt("idea", promptFields(c, "/sb", "/scratch")).toLowerCase();
+      for (const bad of [c.charity, names.get(c.charity) ?? c.charity, ...c.references.map((r) => r.model)])
+        expect(text.includes(bad.toLowerCase()), `${c.id}: prompt names ${bad}`).toBe(false);
     }
   });
   it("the sandbox leaves out evaluation/ (it names every case's charity, idea and cutoff)", () => {
@@ -179,7 +187,9 @@ describe("leak signs", () => {
       { id: "a", source: { title: "Cochrane review (2019)" } },
       { id: "b", source: { title: "DHS 2023 survey", url: "https://dhsprogram.com/x" } },
       { id: "c", source: { title: "Cost study", url: "https://example.org/2021/report" } },
+      { id: "d", source: { title: "Review in Animals (2021)", url: "https://www.mdpi.com/2076-2615/11/4/1089" } },
     ];
-    expect(lateSources(run, "2020-06-30")).toEqual([{ row: "b", year: 2023 }, { row: "c", year: 2021 }]);
+    // d: 2076-2615 is the journal's ISSN, not a year.
+    expect(lateSources(run, "2020-06-30", 2026)).toEqual([{ row: "b", year: 2023 }, { row: "c", year: 2021 }, { row: "d", year: 2021 }]);
   });
 });

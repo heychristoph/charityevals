@@ -35,7 +35,7 @@ keep=()
 # evaluation/ goes whole: the cases, prompts and runs name every case's charity, idea and cutoff.
 rsync -a --exclude .git --exclude node_modules --exclude dist --exclude .astro --exclude 'models/grants' \
   --exclude generated --exclude inventory --exclude /evaluation --exclude /worker --exclude /.impeccable --exclude docs/eval-skills.md \
-  --exclude '.claude/worktrees' "${keep[@]}" --exclude 'scripts/convert-*' --exclude 'scripts/import-*' --exclude scripts/givewell-manifest.py --exclude scripts/collect-resources.py --exclude 'scripts/_*' --exclude 'scripts/link-*.py' "$src/" "$dest/"
+  --exclude '.claude/worktrees' "${keep[@]}" --exclude 'scripts/convert-*' --exclude 'scripts/import-*' --exclude scripts/givewell-manifest.py --exclude scripts/collect-resources.py --exclude 'scripts/_*' --exclude scripts/link-fx.py --exclude scripts/link-givewell-shared.py --exclude scripts/link-mobiliser-share.py --exclude scripts/link-resource-shares.py "$src/" "$dest/"
 ln -sfn "$src/node_modules" "$dest/node_modules"
 mkdir -p "$dest/generated" # scripts write there (scripts/summaries.ts)
 if [ "$mode" = audit ]; then
