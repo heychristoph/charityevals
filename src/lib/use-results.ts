@@ -231,8 +231,15 @@ function* computeSteps(av: Record<string, number>, resultOf: ResultFn) {
     yield;
   }
   results.sort((a, b) => b.central - a.central);
-  return { av, results, pages };
+  // An idea the ranking plan leaves out (an older report on the same charity and programme as a newer
+  // one, src/engine/ranking.ts keeps the newest) is still on the Ideas page, with its own model's figure.
+  const onPages = new Set([...pages.values()].flatMap((es) => es.flatMap((e) => e.programs.map((p) => p.result.model))));
+  const offPages: ResultOf[] = [];
+  for (const m of lib.models.values()) if (m.theoretical && !onPages.has(m)) offPages.push({ model: m, result: resultOf(m, av) });
+  return { av, results, pages, offPages };
 }
+
+type ResultOf = { model: ResolvedModel; result: Result };
 
 /** A charity's row on the rankings (src/engine/figures.ts charityFigure), and its pages' figures, every
  * programme counted (the rankings may leave some out, `$ignore_old_estimates`). */
@@ -251,12 +258,20 @@ export type IdeaResult = CharityResult & { model: ResolvedModel; idea: string };
 
 const ideaCache = new WeakMap<Map<string, EvaluatorResult[]>, IdeaResult[]>();
 
-/** Every purely theoretical model's figure, best first, from the pages' figures (useResults().pages):
- * the ideas never rank, so the rankings leave them out and this lists them. */
-export function ideaResults(pages: Map<string, EvaluatorResult[]>): IdeaResult[] {
+/** Every purely theoretical model's figure, best first, from the pages' figures (useResults()): the ideas
+ * never rank, so the rankings leave them out and this lists them, those no page shows (`offPages`) too. */
+export function ideaResults({ pages, offPages }: { pages: Map<string, EvaluatorResult[]>; offPages: ResultOf[] }): IdeaResult[] {
   const hit = ideaCache.get(pages);
   if (hit) return hit;
   const out: IdeaResult[] = [];
+  for (const { model: m, result: r } of offPages) {
+    const charity = lib.charities.get(m.charity)!;
+    const p: ProgramResult = { program: "", central: r.central, low: r.low, high: r.high, result: r, locations: 1, locationBasis: "single" };
+    out.push({
+      charity, primary: m.owner, central: r.central, low: r.low, high: r.high, barLow: r.low > 0 ? r.low : r.barLow, model: m, idea: ideaName(m, charity.name),
+      evaluators: [{ owner: m.owner, basis: "single", central: r.central, low: r.low, high: r.high, programs: [p], flags: r.flags, theoretical: true }],
+    });
+  }
   for (const [id, evaluators] of pages) {
     const charity = lib.charities.get(id)!;
     for (const e of evaluators)
