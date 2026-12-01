@@ -358,6 +358,64 @@ forms and aliases, so a new draw with seed 20261201 would not repeat these three
 Sociedade Vegetariana Brasileira, Dansk Vegetarisk Forening) read a slider since removed and are listed
 as not compared.
 
+### Second sampled run, December 2026 (cloud)
+
+Twenty new cases (seeds 20261202–20261204, five per mode), each a fresh cloud session (Cloud runs above)
+that ran its skill's own audit loop with fresh `audit-cea` subagents, up to three rounds, and wrote what
+it didn't model. Rules 0.5.9 (gaps list, technical-assistance recipe). Runs took 15–90 minutes; several
+waited out rate limits. Files: `evaluation/runs/2026-12-b/` on the `backtest-runs` branch; numbers are
+`compare`'s with each model's own simulation (risk factor as on the site).
+
+The bar the owner set: most runs within 10× of the reference.
+
+| Mode | Within 10× | Notes |
+|---|---|---|
+| Import | 5 of 5 (fidelity) | Every run reproduces its source exactly (14–126 `expected` each). New Incentives' 6.8× is the location shown: GiveWell gives 40 states and no total; the run showed the funded states' median, the repo the median of all 40. import-cea now says which (all of them). |
+| Audit | 9 of 10 faults found | The miss changed the result by ×1.05 and was reported as a low. The control's only high was its missing `gaps` list, which every model made before rules 0.5.9 lacks. |
+| Build | 3 of 5 | Interactive Research and Development 0.17, Educate Girls 0.16, One Acre Fund 0.98 and 3.1. Aquatic Life Institute 0.052 (ranges overlap; ACE counts more of its campaigns). MND Association 0.049 against SoGive's *upper bound*, which isn't a fair reference: side sheets no longer are one. |
+| Idea | 3 of 5 | SMS reminders 0.30 (GiveWell) and 0.35 (Ambitious Impact), women's groups 0.17, brick kilns 0.34. Crime CBT 0.057 against HLI's model of the charity and 0.001 against Ambitious Impact's; asset loans 0.003 against Ambitious Impact's. |
+
+**Why the two ideas missed, both fixed in the skills (rules 0.5.11).**
+- Crime CBT put the main benefit, victims spared non-fatal crime (11 of HLI's 12 WELLBYs per
+  participant; Ambitious Impact counts their economic losses), in a 12% catch-all, and counted only
+  homicides and custody. Common misses 8: the channel the research and evaluators value never sits in a
+  catch-all.
+- Asset loans credited the charity with 30% of farmers' gains as if lenders' money were spent
+  (`$mobiliser_share`), though the loans are repaid and the gain is already net of repayment; it also set
+  reach about 45× below Ambitious Impact's. Common misses 2 and normalization.md 2.24 (Loans): money lent
+  and repaid isn't spent; a lender counts for its net cost only.
+
+**Ideas again, after the fixes (batch 2026-12-c, five new draws, seeds 20261205–6).** All five against
+Ambitious Impact's idea estimate (the charities are too new for an evaluator's model):
+
+| Idea (cutoff) | Ambitious Impact | Run, as shown | Ratio |
+|---|---|---|---|
+| Closing knowledge gaps about lead exposure (2024-08) | 0.38 | 2.5 | 6.7 |
+| Guided self-help for depression (2020-08) | 0.51 | 0.12 | 0.23 |
+| Structured pedagogy and lesson plans (2024-02) | 6.6 | 1.4 | 0.22 |
+| Oxygen for childhood pneumonia (2024-06) | 11 | 0.69 | 0.061 |
+| Advocacy for used lead-acid battery recycling rules (2025-02) | 0.63 | 0.0033 | 0.0052 |
+
+Three of five within 10×; across both idea batches six of ten, the median run about a fifth of
+Ambitious Impact's figure. The battery run is a policy idea: the site's credit to the campaigner
+(`$mobiliser_share`, 30%) and the years a won rule counts (`$win_years_counted`, 5) each move it about
+3×, the missing-data discount comes next, and the rest is a narrow reach (people living near
+smelters only); those are owner-set rules that an incubator's estimate doesn't apply, not a skill
+error. Oxygen is 8× below if the charity succeeds; the gap is the chance it fails, which the site
+shows and Ambitious Impact's figure leaves out.
+
+**Against Ambitious Impact's own idea estimates.** Its figures run high against the charities' later
+evaluations too: for crime CBT, 24 years per $1,000 against HLI's 0.97 for the charity that ran it. A run
+that lands near HLI is far below Ambitious Impact, so an incubator's estimate is read as one model, not
+the truth, and agreement with the charity's evaluator counts for more.
+
+**Harness fixes from this round.** The runner prompt no longer uses the checkout commands the
+permission classifier refused; the sandbox is a git repository (summaries and restamp need it), and an
+audit sandbox's one commit comes after the faults are seeded; a run's charity record is kept under
+`notes/`; `compare` reads each model's simulation before its headline; ranges reaching zero get no z;
+the converters run without the script a blind sandbox leaves out. Open: most runs report that preflight
+still calls the stored simulation out of date after `scripts/summaries.ts` (a low, not checked here).
+
 ## Build mode
 
 ### Method
