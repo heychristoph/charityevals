@@ -99,7 +99,11 @@
    "domain": "positive",
    "label": "Fixed charity costs (year 1)",
    "section": "inputs",
-   "value": 100000.0,
+   "value": {
+    "low": 50000,
+    "best": 100000.0,
+    "high": 150000
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
@@ -108,14 +112,20 @@
    },
    "format": "usd",
    "unit": "$",
-   "explainer": "Fixed costs of starting the charity."
+   "explainer": "Fixed costs of starting the charity.\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C2:D2), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "ongoing_charity_costs",
    "domain": "positive",
    "label": "Ongoing charity costs (a year, until the regulation is introduced)",
    "section": "inputs",
-   "value": 150000.0,
+   "value": {
+    "low": 100000,
+    "best": 150000.0,
+    "high": 400000
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
@@ -124,7 +134,9 @@
    },
    "format": "usd",
    "unit": "$",
-   "explainer": "Costs based roughly on three staff members. After conversation with IPEN and GiveWell's conversation notes with IPEN, it could likely be run on a lower budget, but we've assumed higher amount to be consistent with our other reports. (Ambitious Impact's note; IPEN told GiveWell campaigns cost about $50,000 a year.)"
+   "explainer": "Costs based roughly on three staff members. After conversation with IPEN and GiveWell's conversation notes with IPEN, it could likely be run on a lower budget, but we've assumed higher amount to be consistent with our other reports. (Ambitious Impact's note; IPEN told GiveWell campaigns cost about $50,000 a year.)\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C3:D3), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "reduced_ongoing_charity_costs",
@@ -141,7 +153,11 @@
    "domain": "positive",
    "label": "Charity years operating",
    "section": "inputs",
-   "value": 10.0,
+   "value": {
+    "low": 5,
+    "best": 10.0,
+    "high": 15
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -150,14 +166,20 @@
    },
    "format": "number",
    "unit": "years",
-   "explainer": "Implementation period, from the WHO's guidance on cost-effectiveness analysis: https://www.who.int/choice/publications/p_2003_generalised_cea.pdf"
+   "explainer": "Implementation period, from the WHO's guidance on cost-effectiveness analysis: https://www.who.int/choice/publications/p_2003_generalised_cea.pdf\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C5:D5), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "stopping_point_if_unsuccessful",
    "domain": "positive",
    "label": "Stopping point if charity is unsuccessful (year)",
    "section": "inputs",
-   "value": 5.0,
+   "value": {
+    "low": 3,
+    "best": 5.0,
+    "high": 7
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -166,15 +188,21 @@
    },
    "format": "number",
    "unit": "years",
-   "explainer": "If after 5 years it looks unlikely the charity will be successful, we assume they will end the operation. Costs after this point will therefore be incurred probabilistically."
+   "explainer": "If after 5 years it looks unlikely the charity will be successful, we assume they will end the operation. Costs after this point will therefore be incurred probabilistically.\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C6:D6), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "per_capita_ongoing_cost_of_regulation",
    "domain": "positive",
    "label": "Per capita ongoing cost of regulation",
    "section": "inputs",
-   "value": 0.1,
-   "kind": "estimate",
+   "value": {
+    "low": 0.05,
+    "best": 0.1,
+    "high": 0.15
+   },
+   "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/15em-6D42SIxnR91fpG7w9mHLQKtS5WiQC0dTTnpt4B4/edit",
@@ -182,7 +210,9 @@
    },
    "format": "usd",
    "unit": "$ per person a year",
-   "explainer": "No information on costs found, so assumed it's the same as the cost of WHO's best buys: https://www.ncbi.nlm.nih.gov/pubmed/30079865"
+   "explainer": "Ambitious Impact's stand-in, not lead paint data: it found no figure for the cost of enforcing lead paint regulation (report sections 5.2 and 5.4) and assumed the WHO's cost of its \"best buys\" for other regulations, $0.10 a person a year in low-income countries (https://www.ncbi.nlm.nih.gov/pubmed/30079865), noting that lead paint may need testing equipment that doesn't exist yet. Its uncertainty tab spans $0.05 to $0.15 ('CEA'!C7:D7), the range here. The government's costs are three quarters of all costs, so the result turns on this guess.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "ongoing_cost_of_regulation",
@@ -199,7 +229,11 @@
    "domain": "share",
    "label": "Discount to government costs (share counted)",
    "section": "inputs",
-   "value": 0.5,
+   "value": {
+    "low": 0.25,
+    "best": 0.5,
+    "high": 0.75
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -207,14 +241,20 @@
     "cell": "CEA point estimate!B9"
    },
    "format": "percent",
-   "explainer": "Government expenditure is expected to have less counterfactual impact than philanthropic expenditure. Ambitious Impact counts government costs at 50%, in line with GiveWell's model on pesticide regulation: https://docs.google.com/spreadsheets/d/1bVbJGuzpSldE2RaPH_XieXjnIunXlwkzJ5Q9Ec8GMp4/edit#gid=2093722027"
+   "explainer": "Government expenditure is expected to have less counterfactual impact than philanthropic expenditure. Ambitious Impact counts government costs at 50%, in line with GiveWell's model on pesticide regulation: https://docs.google.com/spreadsheets/d/1bVbJGuzpSldE2RaPH_XieXjnIunXlwkzJ5Q9Ec8GMp4/edit#gid=2093722027\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C9:D9), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "time_taken_to_introduce_regulation",
    "domain": "positive",
    "label": "Time taken to introduce regulation",
    "section": "inputs",
-   "value": 5.0,
+   "value": {
+    "low": 3,
+    "best": 5.0,
+    "high": 7
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -223,7 +263,9 @@
    },
    "format": "number",
    "unit": "years",
-   "explainer": "Assume this will take 5 years; see the report: the charity builds knowledge, convinces the government, and the regulation is written and introduced (IPEN suggested 2 to 3 years, so this may be conservative)."
+   "explainer": "Assume this will take 5 years; see the report: the charity builds knowledge, convinces the government, and the regulation is written and introduced (IPEN suggested 2 to 3 years, so this may be conservative).\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C10:D10), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "year_at_which_regulation_costs_begin",
@@ -261,11 +303,25 @@
    "explainer": "Changed for consistency: reads the shared \"Years a won reform counts before it would have come anyway\" (5 by default), like every model that credits a won reform (docs/normalization.md 2.9). Ambitious Impact expects the charity to bring a regulation that would come anyway forward by eight years (4 to 12 in its uncertainty tab): without the charity the law comes in year 13 rather than year 5, so lead paint keeps growing for eight more years, and the government's enforcement costs run for the years brought forward. Its eight years are kept in the evaluator view; our view moves the date without the charity to year 5 plus the shared years, and the government's costs with it. The wait until the law takes effect and the years counted are discounted at the discount rate, as Ambitious Impact's sheet does."
   },
   {
+   "id": "gov_cost_extra_year",
+   "label": "Extra year of government cost beyond the years the law is brought forward",
+   "section": "inputs",
+   "formula": "0",
+   "published": 1,
+   "format": "number",
+   "unit": "years",
+   "explainer": "**Changed for consistency.** Ambitious Impact's sheet charges the government's enforcement cost from year 3 to year 3 + 8 = 11 inclusive, nine years for eight brought forward (kept in the evaluator view). Our view charges it for exactly the years the law is brought forward, the years the government pays only because of the campaign."
+  },
+  {
    "id": "time_horizon",
    "domain": "positive",
    "label": "Time horizon",
    "section": "inputs",
-   "value": 20.0,
+   "value": {
+    "low": 15,
+    "best": 20.0,
+    "high": 25
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -274,7 +330,9 @@
    },
    "format": "number",
    "unit": "years",
-   "explainer": "Impacts assumed to continue for 20 years after they begin to be felt (the sheet counts years 20 to 40)."
+   "explainer": "Impacts assumed to continue for 20 years after they begin to be felt (the sheet counts years 20 to 40).\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C14:D14), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "counterfactual_impact",
@@ -296,7 +354,11 @@
    "domain": "share",
    "label": "Proportion of lead exposure attributable to lead paint",
    "section": "inputs",
-   "value": 0.25,
+   "value": {
+    "low": 0.15,
+    "best": 0.25,
+    "high": 0.35
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -304,14 +366,20 @@
     "cell": "CEA point estimate!B16"
    },
    "format": "percent",
-   "explainer": "Not all lead exposure is due to lead paint; there are other sources. This paper assumes 70%: https://www.ecocenter.org/sites/default/files/Lead.Report.Designed.Final__0.pdf. After conversations with experts about the proportion in low income countries, we assume 25%."
+   "explainer": "Not all lead exposure is due to lead paint; there are other sources. This paper assumes 70%: https://www.ecocenter.org/sites/default/files/Lead.Report.Designed.Final__0.pdf. After conversations with experts about the proportion in low income countries, we assume 25%.\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C16:D16), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "compliance_to_regulations",
    "domain": "share",
    "label": "Compliance to regulations",
    "section": "inputs",
-   "value": 0.5,
+   "value": {
+    "low": 0.3,
+    "best": 0.5,
+    "high": 0.7
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -319,14 +387,20 @@
     "cell": "CEA point estimate!B17"
    },
    "format": "percent",
-   "explainer": "From conversations with experts, compliance in India is 75-80%. Likely to be challenging in Africa, where testing facilities are less available."
+   "explainer": "From conversations with experts, compliance in India is 75-80%. Likely to be challenging in Africa, where testing facilities are less available.\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C17:D17), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "probability_of_success",
    "domain": "share",
    "label": "Probability of success",
    "section": "inputs",
-   "value": 0.2,
+   "value": {
+    "low": 0.1,
+    "best": 0.2,
+    "high": 0.3
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -334,15 +408,21 @@
     "cell": "CEA point estimate!B18"
    },
    "format": "percent",
-   "explainer": "The probability that regulation will be introduced. Probability assumed relatively high because of historic successes and support from IPEN. See main report for further discussion.",
-   "single_event": true
+   "explainer": "The probability that regulation will be introduced. Probability assumed relatively high because of historic successes and support from IPEN. See main report for further discussion.\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C18:D18), which it draws from a normal distribution with these as the 95% interval.",
+   "single_event": true,
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "population_in_ssa",
    "domain": "positive",
    "label": "Population in sub-Saharan Africa",
    "section": "inputs",
-   "value": 1078000000.0,
+   "value": {
+    "low": 970200000,
+    "best": 1078000000.0,
+    "high": 1185800000
+   },
    "kind": "observed",
    "source": {
     "title": "Source spreadsheet",
@@ -351,7 +431,9 @@
    },
    "format": "number",
    "unit": "people",
-   "explainer": "World Bank: https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZG"
+   "explainer": "World Bank: https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZG\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C19:D19), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "population_affected",
@@ -368,7 +450,11 @@
    "domain": "share",
    "label": "Population growth rate",
    "section": "inputs",
-   "value": 0.0268,
+   "value": {
+    "low": 0.02144,
+    "best": 0.0268,
+    "high": 0.03216
+   },
    "kind": "observed",
    "source": {
     "title": "Source spreadsheet",
@@ -376,14 +462,20 @@
     "cell": "CEA point estimate!B21"
    },
    "format": "percent",
-   "explainer": "World Bank: https://data.worldbank.org/indicator/SP.POP.GROW?locations=ZG-ZF"
+   "explainer": "World Bank: https://data.worldbank.org/indicator/SP.POP.GROW?locations=ZG-ZF\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C21:D21), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "country_income_per_capita",
    "domain": "positive",
    "label": "Country income per capita",
    "section": "inputs",
-   "value": 3919.0,
+   "value": {
+    "low": 3527.1,
+    "best": 3919.0,
+    "high": 4310.9
+   },
    "kind": "observed",
    "source": {
     "title": "Source spreadsheet",
@@ -392,14 +484,20 @@
    },
    "format": "usd",
    "unit": "$",
-   "explainer": "Per capita income in sub-Saharan Africa (international dollars): https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=ZG"
+   "explainer": "Per capita income in sub-Saharan Africa (international dollars): https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=ZG\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C22:D22), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "country_growth_rate",
    "domain": "share",
    "label": "Country growth rate",
    "section": "inputs",
-   "value": 0.026,
+   "value": {
+    "low": 0.0208,
+    "best": 0.026,
+    "high": 0.0312
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
@@ -407,23 +505,29 @@
     "cell": "CEA point estimate!B23"
    },
    "format": "percent",
-   "explainer": "World Bank's estimate of growth in Africa: https://www.worldbank.org/en/region/afr/overview"
+   "explainer": "World Bank's estimate of growth in Africa: https://www.worldbank.org/en/region/afr/overview\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C23:D23), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "benefit_value_growth",
-   "label": "Growth of the benefits' value with the economy, a year",
+   "label": "Growth of the affected population, a year",
    "section": "inputs",
-   "formula": "0",
+   "formula": "population_growth_rate",
    "published": 0.026,
    "format": "percent",
-   "explainer": "**Changed for consistency.** Ambitious Impact grows the dollar value of each year's benefit with the economy, 2.6% a year (its country growth rate): a DALY is worth 2.8 times a rising income, and the earnings lost grow with incomes, while the result divides by today's income. So a later year's DALY counts as more than one. Kept in the evaluator view. Our view counts a healthy year as one healthy year and an earnings gain as the same share of a person's income whenever it comes (no benefit grows with the economy, docs/normalization.md 2026-10-31 decision 4), so this is 0. The country growth rate still brings Attina and Trasande's 2011 figure up to 2020 incomes."
+   "explainer": "**Changed for consistency.** Ambitious Impact grows each year's benefit at 2.6% a year, the World Bank's growth of Africa's economy (report section 5.3), and divides by today's income per person, so a later year's healthy year counts for more than one. Kept in the evaluator view. Our view counts a healthy year as one healthy year and an earnings gain as the same share of a person's income whenever it comes (no benefit grows with income per head, docs/normalization.md 2026-10-31 decision 4). Africa's 2.6% is below its 2.68% population growth, so it is growth in people, not income per head: our view grows the benefits with the population, at the rate the sheet grows the government's costs, so the same people are on both sides. The country growth rate still brings Attina and Trasande's 2011 figure up to 2020 incomes."
   },
   {
    "id": "years_until_benefits_will_be_felt",
    "domain": "positive",
    "label": "Years until benefits will be felt",
    "section": "inputs",
-   "value": 20.0,
+   "value": {
+    "low": 15,
+    "best": 20.0,
+    "high": 25
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -432,14 +536,20 @@
    },
    "format": "number",
    "unit": "years",
-   "explainer": "The benefits of lead paint regulation will take some time to be felt because lead exposure affects IQ in childhood, and the earnings impacts occur in adulthood. It will also take some time for existing lead in the environment to be removed and to pass the regulation."
+   "explainer": "The benefits of lead paint regulation will take some time to be felt because lead exposure affects IQ in childhood, and the earnings impacts occur in adulthood. It will also take some time for existing lead in the environment to be removed and to pass the regulation.\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C24:D24), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "total_annual_dalys_due_to_lead_exposure",
    "domain": "positive",
    "label": "Total annual DALYs due to lead exposure (sub-Saharan Africa)",
    "section": "inputs",
-   "value": 1210995.36685311,
+   "value": {
+    "low": 807330.2446,
+    "best": 1210995.36685311,
+    "high": 1614660.489
+   },
    "kind": "observed",
    "source": {
     "title": "Source spreadsheet",
@@ -448,7 +558,9 @@
    },
    "format": "number",
    "unit": "DALYs",
-   "explainer": "Global Burden of Disease 2017: DALYs attributable to lead exposure, sub-Saharan Africa, all ages, both sexes (the sheet's DALYs tab, row 29; 'CEA point estimate'!B25 reads it)."
+   "explainer": "Global Burden of Disease 2017: DALYs attributable to lead exposure, sub-Saharan Africa, all ages, both sexes (the sheet's DALYs tab, row 29; 'CEA point estimate'!B25 reads it).\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C25:D25), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "total_annual_dalys_due_to_lead_exposure_in_country_x",
@@ -465,7 +577,11 @@
    "domain": "positive",
    "label": "Annual earnings costs in Africa (2020 prices)",
    "section": "inputs",
-   "value": 149163552501.11,
+   "value": {
+    "low": 74581776251,
+    "best": 149163552501.11,
+    "high": 223745328752
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
@@ -474,7 +590,9 @@
    },
    "format": "usd",
    "unit": "$",
-   "explainer": "$134.7bn from Attina and Trasande (2013): https://med.nyu.edu/departments-institutes/pediatrics/divisions/environmental-pediatrics/sites/default/files/pediatrics/worldmap/images/Attina-Trasande_EHP2013.pdf, uprated to 2020 prices using https://www.usinflationcalculator.com/. Quite wide uncertainty interval assumed for this, as it's based on one study with several assumptions."
+   "explainer": "$134.7bn from Attina and Trasande (2013): https://med.nyu.edu/departments-institutes/pediatrics/divisions/environmental-pediatrics/sites/default/files/pediatrics/worldmap/images/Attina-Trasande_EHP2013.pdf, uprated to 2020 prices using https://www.usinflationcalculator.com/. Quite wide uncertainty interval assumed for this, as it's based on one study with several assumptions.\n\nRange: Ambitious Impact's own minimum and maximum in its uncertainty tab ('CEA'!C27:D27), which it draws from a normal distribution with these as the 95% interval.",
+   "interval": 0.95,
+   "shape": "normal"
   },
   {
    "id": "annual_earnings_costs_in_ssa",
@@ -528,7 +646,7 @@
    "expected": 268087260.5,
    "format": "usd",
    "unit": "$",
-   "explainer": "Other economic impacts calculated as a proportion of earnings impacts (health care, special education, ADHD and crime; tax revenue left out as a transfer): see the section below."
+   "explainer": "Other economic impacts calculated as a proportion of earnings impacts (health care, special education, ADHD and crime; tax revenue left out as a transfer): see the section below. Gould's costs are US costs, and health care, special education and crime are partly paid by governments or third parties rather than out of the children's own income; here they are valued as income to the population, a simplification."
   },
   {
    "id": "additional_lead_paint_impact_per_year",
@@ -1547,7 +1665,7 @@
    "id": "government_cost_y1",
    "label": "Government cost (year 1)",
    "section": "government_cost",
-   "formula": "if(1 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 1 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 1)), 0)",
+   "formula": "if(1 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 1 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 1)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1561,7 +1679,7 @@
    "id": "government_cost_y2",
    "label": "Government cost (year 2)",
    "section": "government_cost",
-   "formula": "if(2 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 2 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 2)), 0)",
+   "formula": "if(2 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 2 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 2)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1575,7 +1693,7 @@
    "id": "government_cost_y3",
    "label": "Government cost (year 3)",
    "section": "government_cost",
-   "formula": "if(3 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 3 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 3)), 0)",
+   "formula": "if(3 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 3 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 3)), 0)",
    "expected": 253698.8562,
    "format": "usd",
    "unit": "$",
@@ -1589,7 +1707,7 @@
    "id": "government_cost_y4",
    "label": "Government cost (year 4)",
    "section": "government_cost",
-   "formula": "if(4 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 4 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 4)), 0)",
+   "formula": "if(4 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 4 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 4)), 0)",
    "expected": 260497.9855,
    "format": "usd",
    "unit": "$",
@@ -1603,7 +1721,7 @@
    "id": "government_cost_y5",
    "label": "Government cost (year 5)",
    "section": "government_cost",
-   "formula": "if(5 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 5 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 5)), 0)",
+   "formula": "if(5 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 5 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 5)), 0)",
    "expected": 267479.3315,
    "format": "usd",
    "unit": "$",
@@ -1617,7 +1735,7 @@
    "id": "government_cost_y6",
    "label": "Government cost (year 6)",
    "section": "government_cost",
-   "formula": "if(6 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 6 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 6)), 0)",
+   "formula": "if(6 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 6 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 6)), 0)",
    "expected": 274647.7776,
    "format": "usd",
    "unit": "$",
@@ -1631,7 +1749,7 @@
    "id": "government_cost_y7",
    "label": "Government cost (year 7)",
    "section": "government_cost",
-   "formula": "if(7 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 7 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 7)), 0)",
+   "formula": "if(7 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 7 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 7)), 0)",
    "expected": 282008.3381,
    "format": "usd",
    "unit": "$",
@@ -1645,7 +1763,7 @@
    "id": "government_cost_y8",
    "label": "Government cost (year 8)",
    "section": "government_cost",
-   "formula": "if(8 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 8 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 8)), 0)",
+   "formula": "if(8 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 8 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 8)), 0)",
    "expected": 289566.1615,
    "format": "usd",
    "unit": "$",
@@ -1659,7 +1777,7 @@
    "id": "government_cost_y9",
    "label": "Government cost (year 9)",
    "section": "government_cost",
-   "formula": "if(9 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 9 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 9)), 0)",
+   "formula": "if(9 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 9 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 9)), 0)",
    "expected": 297326.5346,
    "format": "usd",
    "unit": "$",
@@ -1673,7 +1791,7 @@
    "id": "government_cost_y10",
    "label": "Government cost (year 10)",
    "section": "government_cost",
-   "formula": "if(10 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 10 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 10)), 0)",
+   "formula": "if(10 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 10 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 10)), 0)",
    "expected": 305294.8858,
    "format": "usd",
    "unit": "$",
@@ -1687,7 +1805,7 @@
    "id": "government_cost_y11",
    "label": "Government cost (year 11)",
    "section": "government_cost",
-   "formula": "if(11 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 11 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 11)), 0)",
+   "formula": "if(11 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 11 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 11)), 0)",
    "expected": 313476.7887,
    "format": "usd",
    "unit": "$",
@@ -1701,7 +1819,7 @@
    "id": "government_cost_y12",
    "label": "Government cost (year 12)",
    "section": "government_cost",
-   "formula": "if(12 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 12 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 12)), 0)",
+   "formula": "if(12 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 12 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 12)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1715,7 +1833,7 @@
    "id": "government_cost_y13",
    "label": "Government cost (year 13)",
    "section": "government_cost",
-   "formula": "if(13 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 13 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 13)), 0)",
+   "formula": "if(13 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 13 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 13)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1729,7 +1847,7 @@
    "id": "government_cost_y14",
    "label": "Government cost (year 14)",
    "section": "government_cost",
-   "formula": "if(14 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 14 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 14)), 0)",
+   "formula": "if(14 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 14 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 14)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1743,7 +1861,7 @@
    "id": "government_cost_y15",
    "label": "Government cost (year 15)",
    "section": "government_cost",
-   "formula": "if(15 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 15 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 15)), 0)",
+   "formula": "if(15 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 15 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 15)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1757,7 +1875,7 @@
    "id": "government_cost_y16",
    "label": "Government cost (year 16)",
    "section": "government_cost",
-   "formula": "if(16 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 16 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 16)), 0)",
+   "formula": "if(16 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 16 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 16)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1771,7 +1889,7 @@
    "id": "government_cost_y17",
    "label": "Government cost (year 17)",
    "section": "government_cost",
-   "formula": "if(17 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 17 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 17)), 0)",
+   "formula": "if(17 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 17 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 17)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1785,7 +1903,7 @@
    "id": "government_cost_y18",
    "label": "Government cost (year 18)",
    "section": "government_cost",
-   "formula": "if(18 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 18 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 18)), 0)",
+   "formula": "if(18 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 18 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 18)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1799,7 +1917,7 @@
    "id": "government_cost_y19",
    "label": "Government cost (year 19)",
    "section": "government_cost",
-   "formula": "if(19 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 19 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 19)), 0)",
+   "formula": "if(19 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 19 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 19)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1813,7 +1931,7 @@
    "id": "government_cost_y20",
    "label": "Government cost (year 20)",
    "section": "government_cost",
-   "formula": "if(20 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 20 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 20)), 0)",
+   "formula": "if(20 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 20 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 20)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1827,7 +1945,7 @@
    "id": "government_cost_y21",
    "label": "Government cost (year 21)",
    "section": "government_cost",
-   "formula": "if(21 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 21 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 21)), 0)",
+   "formula": "if(21 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 21 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 21)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1841,7 +1959,7 @@
    "id": "government_cost_y22",
    "label": "Government cost (year 22)",
    "section": "government_cost",
-   "formula": "if(22 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 22 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 22)), 0)",
+   "formula": "if(22 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 22 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 22)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1855,7 +1973,7 @@
    "id": "government_cost_y23",
    "label": "Government cost (year 23)",
    "section": "government_cost",
-   "formula": "if(23 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 23 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 23)), 0)",
+   "formula": "if(23 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 23 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 23)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1869,7 +1987,7 @@
    "id": "government_cost_y24",
    "label": "Government cost (year 24)",
    "section": "government_cost",
-   "formula": "if(24 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 24 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 24)), 0)",
+   "formula": "if(24 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 24 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 24)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1883,7 +2001,7 @@
    "id": "government_cost_y25",
    "label": "Government cost (year 25)",
    "section": "government_cost",
-   "formula": "if(25 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 25 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 25)), 0)",
+   "formula": "if(25 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 25 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 25)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1897,7 +2015,7 @@
    "id": "government_cost_y26",
    "label": "Government cost (year 26)",
    "section": "government_cost",
-   "formula": "if(26 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 26 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 26)), 0)",
+   "formula": "if(26 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 26 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 26)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1911,7 +2029,7 @@
    "id": "government_cost_y27",
    "label": "Government cost (year 27)",
    "section": "government_cost",
-   "formula": "if(27 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 27 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 27)), 0)",
+   "formula": "if(27 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 27 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 27)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1925,7 +2043,7 @@
    "id": "government_cost_y28",
    "label": "Government cost (year 28)",
    "section": "government_cost",
-   "formula": "if(28 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 28 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 28)), 0)",
+   "formula": "if(28 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 28 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 28)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1939,7 +2057,7 @@
    "id": "government_cost_y29",
    "label": "Government cost (year 29)",
    "section": "government_cost",
-   "formula": "if(29 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 29 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 29)), 0)",
+   "formula": "if(29 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 29 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 29)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1953,7 +2071,7 @@
    "id": "government_cost_y30",
    "label": "Government cost (year 30)",
    "section": "government_cost",
-   "formula": "if(30 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 30 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 30)), 0)",
+   "formula": "if(30 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 30 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 30)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1967,7 +2085,7 @@
    "id": "government_cost_y31",
    "label": "Government cost (year 31)",
    "section": "government_cost",
-   "formula": "if(31 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 31 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 31)), 0)",
+   "formula": "if(31 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 31 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 31)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1981,7 +2099,7 @@
    "id": "government_cost_y32",
    "label": "Government cost (year 32)",
    "section": "government_cost",
-   "formula": "if(32 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 32 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 32)), 0)",
+   "formula": "if(32 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 32 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 32)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -1995,7 +2113,7 @@
    "id": "government_cost_y33",
    "label": "Government cost (year 33)",
    "section": "government_cost",
-   "formula": "if(33 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 33 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 33)), 0)",
+   "formula": "if(33 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 33 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 33)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -2009,7 +2127,7 @@
    "id": "government_cost_y34",
    "label": "Government cost (year 34)",
    "section": "government_cost",
-   "formula": "if(34 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 34 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 34)), 0)",
+   "formula": "if(34 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 34 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 34)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -2023,7 +2141,7 @@
    "id": "government_cost_y35",
    "label": "Government cost (year 35)",
    "section": "government_cost",
-   "formula": "if(35 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 35 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 35)), 0)",
+   "formula": "if(35 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 35 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 35)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -2037,7 +2155,7 @@
    "id": "government_cost_y36",
    "label": "Government cost (year 36)",
    "section": "government_cost",
-   "formula": "if(36 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 36 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 36)), 0)",
+   "formula": "if(36 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 36 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 36)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -2051,7 +2169,7 @@
    "id": "government_cost_y37",
    "label": "Government cost (year 37)",
    "section": "government_cost",
-   "formula": "if(37 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 37 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 37)), 0)",
+   "formula": "if(37 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 37 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 37)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -2065,7 +2183,7 @@
    "id": "government_cost_y38",
    "label": "Government cost (year 38)",
    "section": "government_cost",
-   "formula": "if(38 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 38 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 38)), 0)",
+   "formula": "if(38 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 38 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 38)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -2079,7 +2197,7 @@
    "id": "government_cost_y39",
    "label": "Government cost (year 39)",
    "section": "government_cost",
-   "formula": "if(39 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 39 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 39)), 0)",
+   "formula": "if(39 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 39 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 39)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -2093,7 +2211,7 @@
    "id": "government_cost_y40",
    "label": "Government cost (year 40)",
    "section": "government_cost",
-   "formula": "if(40 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 40 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + 1 - 40)), 0)",
+   "formula": "if(40 >= year_at_which_regulation_costs_begin, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 40 * max(0, min(1, year_at_which_regulation_costs_begin + years_policy_brought_forward + gov_cost_extra_year - 40)), 0)",
    "expected": 0.0,
    "format": "usd",
    "unit": "$",
@@ -3303,7 +3421,7 @@
    "format": "number",
    "unit": "DALYs",
    "formula": "(@death_ages.cvd_share_under5_world * @moral_weights.uov_per_death_under5 + @death_ages.cvd_share_5_14_world * @moral_weights.uov_per_death_age_5_14 + @death_ages.cvd_share_15_49_world * @moral_weights.uov_per_death_age_15_49 + @death_ages.cvd_share_50_69_world * @moral_weights.uov_per_death_age_50_74 + @death_ages.cvd_share_70plus_world * ((1 - @death_ages.cvd_share_80plus_of_70plus_world) * 0.5 * (@moral_weights.givewell_age_70_74 + @moral_weights.givewell_age_75_79) + @death_ages.cvd_share_80plus_of_70plus_world * @moral_weights.givewell_age_80_84)) * $life_value_multiplier / $uov_per_daly",
-   "explainer": "The ages of the world's cardiovascular deaths (facts: death_ages) valued by GiveWell's weights by age, the 70-and-over band split by the share at 80 or older, times the value-of-a-life slider, in healthy years at Your values' exchange rate. Lead's deaths are mostly heart disease and stroke in older adults (the sheet's DALYs breakdown tab: ischaemic heart disease, strokes and hypertensive heart disease make up most of sub-Saharan Africa's lead DALYs). The same step as in LEEP's own Malawi model."
+   "explainer": "The ages of the world's cardiovascular deaths (facts: death_ages) valued by GiveWell's weights by age, the 70-and-over band split by the share at 80 or older, times the value-of-a-life slider, in healthy years at Your values' exchange rate. Lead's deaths are mostly heart disease and stroke in older adults (the sheet's DALYs breakdown tab: ischaemic heart disease, strokes and hypertensive heart disease make up most of sub-Saharan Africa's lead DALYs). The same step as in the import of LEEP's own cost-effectiveness analysis."
   },
   {
    "id": "gbd_daly_revaluation",
@@ -3325,20 +3443,21 @@
   {
    "id": "income_years_doubled",
    "section": "valuation",
-   "label": "Earnings and other economic costs averted, in years of doubled income, discounted",
+   "label": "Earnings and other economic costs averted, as gains in log income (person-years), discounted",
    "format": "number",
-   "unit": "income doublings",
+   "unit": "ln-consumption units",
    "formula": "discounted_income_benefit / country_income_per_capita",
-   "explainer": "The discounted economic benefit over income per person: each year of a person's income gained is a year of doubled income. The earnings are the whole population's, so no household-sharing multiplier is added: income spread over a household is already in the total."
+   "explainer": "The discounted economic benefit over income per person: the earnings and other costs averted as a share of a person's yearly income, summed over people and years. Each person's gain is small (a few per cent of income), so a share of income is a gain in log income of the same size. The earnings are the whole population's, so no household-sharing multiplier is added: income spread over a household is already in the total."
   },
   {
    "id": "income_dalys_per_year_doubled",
    "section": "valuation",
-   "label": "One year of doubled income, in healthy years",
+   "label": "One unit of log income gained (a person's whole income for a year), in healthy years",
    "format": "number",
    "unit": "DALYs",
-   "formula": "ln(2) * $uov_per_ln_consumption / $uov_per_daly",
-   "explainer": "**Changed for consistency.** Ambitious Impact turns a year of income into 1/2.8 DALYs (its moral weight, GiveWell's 2.8 years of income per DALY then), kept in the evaluator view. Our view uses the site's shared values: a doubling is ln 2 of log-consumption, valued at the shared value of income (Your values), and converted to healthy years at the shared rate, so this model moves with both sliders like every income model."
+   "formula": "$uov_per_ln_consumption / $uov_per_daly",
+   "explainer": "**Changed for consistency.** Ambitious Impact turns a year of income into 1/2.8 DALYs (its moral weight, GiveWell's 2.8 years of income per DALY then), kept in the evaluator view. Our view values a gain in log income at the shared value of income (Your values) and converts it to healthy years at the shared rate, as for every income gain on the site (the IQ earnings in LEEP's own Malawi model are valued the same way: per cent gained times the value of a unit of log income), so this model moves with both sliders.",
+   "published": 0.35714285714285715
   },
   {
    "id": "income_dalys_ours",
