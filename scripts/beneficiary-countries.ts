@@ -300,6 +300,9 @@ const OURS: Record<string, { b: Beneficiaries; note: string }> = {
   "supermarket-plant-protein-ratio-aim": { b: { AUS: 1 }, note: "Australia, the country Ambitious Impact modelled (its report's top country to start in)." },
   "thinking-healthy-programme-aim": { b: { PAK: 1 }, note: "Ambitious Impact takes the cost from the programme in Pakistan, where it was developed, and the health gain from a similar lay-counsellor trial in India." },
   "vehicle-emissions-advocacy-aim": { b: { PAK: 1 }, note: "The country the report's cost-effectiveness analysis models: Pakistan." },
+  "footpad-burn-turkeys-aim": { b: { USA: 1 }, note: "Turkeys (and, through the slower Better Chicken Commitment, broiler chickens) farmed in the United States." },
+  "glue-trap-bans-aim": { b: { USA: 1 }, note: "California: the sheet models a ban there, sized from Victoria's 2005 glue-trap counts (before its 2008 ban), grown with a California rat-complaint trend." },
+  "upstream-policies-aim": { b: { USA: 1 }, note: "Farmed bait fish in Ohio, and the invertebrates and wild fish anglers would use instead." },
 };
 /** Research and standard-setting whose good reaches the whole world. */
 const WORLD: Record<string, string> = {
