@@ -66,7 +66,7 @@
    "id": "discounting",
    "title": "Years counted and discounting",
    "kind": "ours",
-   "explainer": "charityevals' steps. The sheet counts all eight years at scale and adds nine years of costs and eight of benefits at face value; our view counts the government's adoption of the model for the shared years a won reform counts before it would have come anyway, and discounts benefits and costs at the shared rate."
+   "explainer": "charityevals' steps. The sheet counts all eight years at scale at face value; our view credits the government's adoption of the model for the shared years a won reform counts before it would have come anyway, and discounts those benefits at the shared rate from the gift. Costs stay at face value."
   },
   {
    "id": "staff_pay",
@@ -97,7 +97,40 @@
   "url": "https://www.accessmedicines.org/",
   "checked": "2026-12-01"
  },
- "story": {"sentence":"Getting a government to keep its clinics stocked with contraceptives would give women in Cameroon who want them about **{1000 * additional_users_actual / total_costs_cameroon} years of contraception** for every $1,000.","questions":{"reach_share_of_unmet_need":"What share of the women who want contraception but lack it would the charity reach?","probability_of_success":"How likely is the government to adopt and run the new supply system?","misuse_share":"How many of the new users use their method wrongly or on and off?","women_with_unmet_need":"How many women in Cameroon want contraception but don't use it?","at_scale":"What does running the charity cost each year, before staff?","harms_factor":"How much do harms the report lists, like a weaker private market, take away?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {total_costs_cameroon / additional_users_actual|$}","text":"per year of contraception a woman gets because the clinics are stocked, after misuse and the chance of failure"},{"total":"1000 * additional_users_actual / total_costs_cameroon","text":"years of contraception for women who wanted it"},{"op":"× {result / (1000 * additional_users_actual / total_costs_cameroon)}","text":"years of healthy life for each, at the site's value of a year of contraception, after the government's share, the years credited and the site's adjustments for an untested idea"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "Getting a government to keep its clinics stocked with contraceptives would give women in Cameroon who want them about **{1000 * additional_users_actual / total_costs_cameroon} years of contraception** for every $1,000.",
+  "questions": {
+   "reach_share_of_unmet_need": "What share of the women who want contraception but lack it would the charity reach?",
+   "probability_of_success": "How likely is the government to adopt and run the new supply system?",
+   "misuse_share": "How many of the new users use their method wrongly or on and off?",
+   "women_with_unmet_need": "How many women in Cameroon want contraception but don't use it?",
+   "at_scale": "What does running the charity cost each year, before staff?",
+   "harms_factor": "How much do harms the report lists, like a weaker private market, take away?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to the new charity"
+   },
+   {
+    "op": "÷ {total_costs_cameroon / additional_users_actual|$}",
+    "text": "per year of contraception a woman gets because the clinics are stocked, after misuse and the chance of failure"
+   },
+   {
+    "total": "1000 * additional_users_actual / total_costs_cameroon",
+    "text": "years of contraception for women who wanted it"
+   },
+   {
+    "op": "× {result / (1000 * additional_users_actual / total_costs_cameroon)}",
+    "text": "years of healthy life for each, at the site's value of a year of contraception, after the government's share, the years credited and the site's adjustments for an untested idea"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "story": {"sentence":"Getting a government to keep its clinics stocked with contraceptives would give women in Cameroon who want them about **{1000 * years_of_use / total_costs_cameroon} years of contraception** for every $1,000.","questions":{"reach_share_of_unmet_need":"What share of the women who want contraception but lack it would the charity reach?","probability_of_success":"How likely is the government to adopt and run the new supply system?","women_with_unmet_need":"How many women in Cameroon want contraception but don't use it?","at_scale":"What does running the charity cost each year, before staff?","other_commodities_factor":"How much more good comes from other medicines carried by the same supply system?","harms_factor":"How much do harms the report lists, like a weaker private market, take away?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {total_costs_cameroon / years_of_use|$}","text":"per year of contraception a woman uses because the clinics are stocked, after the chance of failure"},{"total":"1000 * years_of_use / total_costs_cameroon","text":"years of contraception for women who wanted it"},{"op":"× {result / (1000 * years_of_use / total_costs_cameroon)}","text":"years of healthy life for each, at the site's value of a year of contraception, after the government's share, the years credited and the site's adjustments for an untested idea"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "duration_of_scaling_up_years",
@@ -613,7 +646,7 @@
    "label": "Share of the unmet need for contraception the charity meets",
    "section": "cea_v1",
    "value": {
-    "low": 0.15,
+    "low": 0.05,
     "best": 0.3,
     "high": 0.45
    },
@@ -624,7 +657,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1xlWt2rh2f4G50oEvneYeZFUAVn14rmf3/edit",
     "cell": "CEA v1!B10 (typed into the formula)"
    },
-   "explainer": "Ambitious Impact assumes the charity reaches 30% of the women with an unmet need for contraception (report p. 29); the sheet types it into its formula for B10. The users, births and DALYs scale with it, the costs don't. Range ours: the pilot that took the idea up raised consumption by 30-240% by method where it added stock, but supply fell short of demand."
+   "explainer": "Ambitious Impact assumes the charity reaches 30% of the women with an unmet need for contraception (report p. 29); the sheet types it into its formula for B10. The users and benefits scale with it, the costs don't. Range ours. High: Senegal's modern contraceptive prevalence rose from 12% to 26% over 2011-2017 under the Informed Push Model, with many other projects behind it too (report p. 4). Low: the report doubts availability is the main bottleneck (\"unclear whether availability is the main bottleneck\", p. 28; the link between availability and use \"remains poorly understood\", p. 27), and the charity that took the idea up found supply far short of demand, so better supply chains and redistribution alone are not enough (pilot report, June 2025)."
   },
   {
    "id": "access_rate_with_intervention",
@@ -749,7 +782,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1xlWt2rh2f4G50oEvneYeZFUAVn14rmf3/edit",
     "cell": "CEA v1!B19"
    },
-   "explainer": "Woman-years of effective modern contraception, after misuse and the chance of success: the report's '~1.7M new users' (p. 30). Our view counts each as a year of contraception (a couple-year of protection)."
+   "explainer": "Woman-years of effective modern contraception, after misuse and the chance of success: the report's '~1.7M new users' (p. 30). Our view counts the years of use before the misuse cut (years_of_use)."
   },
   {
    "id": "of_the_unmet_need_we_address",
@@ -871,7 +904,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1xlWt2rh2f4G50oEvneYeZFUAVn14rmf3/edit",
     "cell": "Inputs and calculations!B26"
    },
-   "explainer": "0.20"
+   "explainer": "GBD 2004 disability weight (the sheet links WHO's GBD2004_DisabilityWeights.pdf), Inputs and calculations!B26."
   },
   {
    "id": "postpartum_depression_incidence",
@@ -1000,7 +1033,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1xlWt2rh2f4G50oEvneYeZFUAVn14rmf3/edit",
     "cell": "Inputs and calculations!B24"
    },
-   "explainer": "0.02"
+   "explainer": "GBD 2004 disability weight (the sheet links WHO's GBD2004_DisabilityWeights.pdf), Inputs and calculations!B24."
   },
   {
    "id": "caesarean_incidence",
@@ -1062,7 +1095,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1xlWt2rh2f4G50oEvneYeZFUAVn14rmf3/edit",
     "cell": "Inputs and calculations!B23"
    },
-   "explainer": "0.20"
+   "explainer": "GBD 2004 disability weight (the sheet links WHO's GBD2004_DisabilityWeights.pdf), Inputs and calculations!B23."
   },
   {
    "id": "postpartum_anemia_incidence",
@@ -1211,6 +1244,14 @@
    "format": "usd"
   },
   {
+   "id": "years_of_use",
+   "section": "contraception_value",
+   "label": "Years of contraception used, after the chance of success",
+   "format": "number",
+   "formula": "women_reached_total * probability_of_success",
+   "explainer": "The sheet's woman-years of new use (390,000 women a year for the eight years at scale) times its 70% chance of success. **Changed for consistency:** without Ambitious Impact's 20% cut for incorrect or inconsistent use of short-acting methods (misuse_share, kept in its own chain): GiveWell's value is per year of typical use, its 0.3 unintended pregnancies averted a year measured among real users, so imperfect use is already inside it."
+  },
+  {
    "id": "uov_per_cyp",
    "section": "contraception_value",
    "label": "Value of a year of modern contraception (units of value)",
@@ -1225,8 +1266,8 @@
    "label": "Healthy years from the years of contraception, at the shared value",
    "format": "number",
    "unit": "DALYs",
-   "formula": "additional_users_actual * uov_per_cyp / $uov_per_daly",
-   "explainer": "The sheet's 1.75 million woman-years of effective contraception (after its 20% for misuse and its 70% chance of success) × the shared value of one, in healthy years. Ambitious Impact's own chain is consistent with GiveWell's on the first step: its 0.7 × 30% of 494,000 unintended pregnancies a year for 390,000 × 80% effective users is 0.33 unintended pregnancies delayed or averted per year of use, against GiveWell's 0.3; it then counts only the maternal health of the half it treats as averted for good, about 0.03 DALYs per year of use against the shared 0.3 (0.70 units of value at 2.3)."
+   "formula": "years_of_use * uov_per_cyp / $uov_per_daly",
+   "explainer": "The years of contraception used × the shared value of one, in healthy years. Ambitious Impact's own chain is consistent with GiveWell's on the first step: its 0.7 × 30% of 494,000 unintended pregnancies a year for 390,000 new users is 0.27 unintended pregnancies delayed or averted per year of use, against GiveWell's 0.3; it then counts only the maternal health of the half it treats as averted for good."
   },
   {
    "id": "ours_vs_aim",
@@ -1246,11 +1287,11 @@
    "format": "multiple",
    "value": {
     "low": 1,
-    "best": 1,
+    "best": 1.1,
     "high": 1.3
    },
    "kind": "judgment",
-   "explainer": "The report expects better inventory management and last-mile delivery to improve the coverage of other lifesaving commodities too (p. 33, Fritz et al. 2021), and the idea's title names them, but the sheet models contraceptives only. None counted at the best guess: whether a government's push system carries other medicines, and which, is not in the report. Range ours, up to 30% more."
+   "explainer": "The report expects better inventory management and last-mile delivery to improve the coverage of other lifesaving commodities too (p. 33, Fritz et al. 2021), and the idea's title names them, but the sheet models contraceptives only. Once a push system's logistics staff and information system exist, other essential medicines can ride on them, though whether a government does so, and for which, is not in the report. Best guess and range ours: 10% more (none to 30%)."
   },
   {
    "id": "harms_factor",
@@ -1261,11 +1302,11 @@
    "format": "multiple",
    "value": {
     "low": 0.9,
-    "best": 1,
+    "best": 0.97,
     "high": 1
    },
    "kind": "judgment",
-   "explainer": "The report lists harms it doesn't model (p. 33-34): free public supply could weaken the private market, leaving access more exposed when the public system breaks down, and some areas report more intimate partner violence when women take up contraception. Hormonal side effects (headaches, nausea, bleeding changes, usually gone within two to three months) are the women's own choice to weigh, and GiveWell's value of a year of contraception is for voluntary use. None counted at the best guess; range ours, down to 10% less."
+   "explainer": "The report lists harms it doesn't model (p. 33-34): free public supply could weaken the private market, leaving access more exposed when the public system breaks down, and some areas report more intimate partner violence when women take up contraception. Hormonal side effects (headaches, nausea, bleeding changes, usually gone within two to three months) are the women's own choice to weigh, and GiveWell's value of a year of contraception is for voluntary use. Best guess and range ours: 3% less (none to 10%)."
   },
   {
    "id": "years_discount_rate",
@@ -1274,7 +1315,7 @@
    "format": "percent",
    "formula": "$discount_rate",
    "published": 0,
-   "explainer": "**Changed for consistency.** Ambitious Impact's sheet doesn't discount (0, kept in the evaluator view); our view discounts every future year at the shared rate (Your values)."
+   "explainer": "**Changed for consistency.** Ambitious Impact's sheet doesn't discount (0, kept in the evaluator view); our view discounts future benefits at the shared rate (Your values)."
   },
   {
    "id": "years_counted",
@@ -1284,7 +1325,7 @@
    "unit": "years",
    "formula": "min($win_years_counted, duration_of_the_at_scale_stage_years)",
    "published": 8,
-   "explainer": "**Changed for consistency.** The benefits rest on a government adopting and running the Informed Push Model, which the 70% chance of success stands for; such a change might have come anyway some years later. Ambitious Impact counts all eight years at scale (kept in the evaluator view); our view credits the shared years a won reform counts (Your values), at most the eight years the charity works at scale. The charity's costs still run all eight years."
+   "explainer": "**Changed for consistency.** The benefits rest on a government adopting and running the Informed Push Model, which the 70% chance of success stands for; such a change might have come anyway some years later. Ambitious Impact counts all eight years at scale (kept in the evaluator view); our view credits the shared years a won reform counts (Your values), at most the eight years the charity works at scale. The charity's costs still run all eight years. Years after the charity's exit are not credited: the sheet has no persistence beyond its eight years, so the slider stops moving this model above 8."
   },
   {
    "id": "benefit_years_pv",
@@ -1295,28 +1336,20 @@
    "explainer": "The benefits fall in years 2 to 9, after the year of scaling up; only the credited years count."
   },
   {
-   "id": "cost_years_pv",
-   "section": "discounting",
-   "label": "Years at scale for costs, discounted to the start",
-   "format": "number",
-   "formula": "pv_annuity_due(1, years_discount_rate, duration_of_the_at_scale_stage_years) / (1 + years_discount_rate)",
-   "explainer": "The charity pays its fixed costs and staff in each of the eight years at scale (years 2 to 9)."
-  },
-  {
    "id": "discount_adjustment",
    "section": "discounting",
-   "label": "Credited, discounted benefits per discounted dollar, as a share of the sheet's",
+   "label": "Credited, discounted years at scale, as a share of the sheet's eight",
    "format": "multiple",
-   "formula": "(benefit_years_pv / duration_of_the_at_scale_stage_years) / ((duration_of_scaling_up_years * scaling_up + cost_years_pv * (at_scale + total_staff_costs / duration_of_the_at_scale_stage_years)) / total_costs_cameroon)",
-   "explainer": "The credited benefits over the eight years at scale, and the costs of those years (fixed costs and staff pay), discounted to the start, over the sheet's undiscounted totals; the year of scaling up is paid first and not discounted. 1 in the evaluator view."
+   "formula": "benefit_years_pv / duration_of_the_at_scale_stage_years",
+   "explainer": "The benefits of the credited years at scale, discounted to the gift, over the sheet's eight undiscounted years. Costs stay at face value, as in Ambitious Impact's sheet and the site's idea models: the dollar is given now. 1 in the evaluator view."
   },
   {
    "id": "staff_cost_share",
    "section": "staff_pay",
    "label": "Staff pay as a share of program cost",
    "format": "percent",
-   "explainer": "Default for research, technical assistance and policy work: mostly people. Our judgment. Ambitious Impact's budget has staff at 57% of the cost once paid for the eight years at scale (14% in the sheet's one year).",
-   "formula": "@staff_pay.share_research_policy"
+   "explainer": "Staff pay as a share of Ambitious Impact's budget for the idea: 57% with staff paid for the eight years at scale, as our view counts them (the sheet's one year gives 14%). The default for technical assistance and policy work (@staff_pay.share_research_policy, 60%) would be the fallback.",
+   "formula": "total_staff_costs / total_costs_cameroon"
   },
   {
    "id": "salary_gap",
