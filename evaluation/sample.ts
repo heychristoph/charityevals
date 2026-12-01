@@ -181,8 +181,15 @@ export function sample(repo: Repo, existing: Case[], o: SampleOptions): Case[] {
   // theoretical; models/grants/ambitious-impact): against the charity that took it up when one did and has
   // an evaluator's model, else against the incubator's estimate alone.
   const written = new Set((o.ideas ?? []).map((x) => x.aim));
-  const incubated: PoolIdea[] = repo.models.filter((m) => m.owner === "ambitious-impact" && m.theoretical && !written.has(m.id) && records.has(m.charity))
-    .map((m) => ({ charity: m.charity, aim: m.id, idea: ideaOf(m) }));
+  // A text-only report (no output) has no estimate to compare with; a charity with several reports
+  // (-aim-<year>) is one idea, at its newest report.
+  const newestAim = new Map<string, ResolvedModel>();
+  for (const m of repo.models) {
+    if (m.owner !== "ambitious-impact" || !m.theoretical || !m.output || written.has(m.id) || !records.has(m.charity)) continue;
+    const had = newestAim.get(m.charity);
+    if (!had || (m.source?.published ?? "").localeCompare(had.source?.published ?? "") > 0) newestAim.set(m.charity, m);
+  }
+  const incubated: PoolIdea[] = [...newestAim.values()].map((m) => ({ charity: m.charity, aim: m.id, idea: ideaOf(m) }));
   const ideaPool = [...(o.ideas ?? []), ...incubated].filter((x) => (written.has(x.aim) ? ev.has(x.charity) : true) && !used("idea", x.charity) && !named(x.charity) && lib.models.has(x.aim)).sort((a, b) => a.charity.localeCompare(b.charity));
   for (const x of take(ideaPool, o.counts.idea ?? 0))
     // The id names the idea, never the charity: the runner sees it (and the sandbox path) before the blind task.
