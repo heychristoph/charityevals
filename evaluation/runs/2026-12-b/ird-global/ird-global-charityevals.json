@@ -1,0 +1,2379 @@
+{
+  "id": "ird-global-charityevals",
+  "name": "IRD Global",
+  "kind": "charity",
+  "cause": "global-health",
+  "template": "direct-health",
+  "estimate_basis": "unit_cost",
+  "charity": "ird-global",
+  "owner": "charityevals",
+  "summary": "IRD Global (Interactive Research and Development) designs and runs health programmes in Pakistan, South Africa and Bangladesh. This model counts its 2024 work, each programme a branch: small airtime payments and SMS reminders that bring children in Sindh back for their vaccinations, support to the province's electronic immunization registry, tuberculosis screening and linkage to care, technical help to Pakistan's school deworming programme, counselling, newborn retinopathy screening with women's health and surgery projects, and early childhood playhouses in South Africa. It comes to about {{result}} years of healthy life per $1,000, about two fifths of it from the vaccination incentives, the one programme whose effect IRD measured in its own randomised trial of the same delivery, and a little over a third from TB case finding. The biggest uncertainty is the money: IRD publishes no accounts, so its spending by programme is our estimate from one reported grant and judgment, checked against its self-reported budget band; the other branches rest on research on other programmes and are counted at the missing-data discount.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: IRD Global (2024)",
+    "url": "https://charityevals.org/ird-global",
+    "published": "2026-12-01",
+    "retrieved": "2026-12-01"
+  },
+  "resources": [
+    {
+      "title": "Chandir et al. 2022, Small mobile conditional cash transfers (mCCTs) of different amounts, schedules and design to improve routine childhood immunization coverage and timeliness of children aged 0-23 months in Pakistan: an open label multi-arm randomized controlled trial, EClinicalMedicine 50:101500",
+      "url": "https://economics.mit.edu/sites/default/files/2022-08/1-s2.0-S2589537022002309-main.pdf",
+      "type": "study"
+    },
+    {
+      "title": "J-PAL, Mobile conditional cash transfers to improve routine childhood immunization (Evidence to Policy case study, updated May 2025)",
+      "url": "https://www.povertyactionlab.org/case-study/mobile-conditional-cash-transfers-improve-routine-childhood-immunization",
+      "type": "evaluation"
+    },
+    {
+      "title": "Lever for Change, IRD Global profile (annual operating budget band)",
+      "url": "https://leverforchange.org/organizations/ird-global/",
+      "type": "charity"
+    },
+    {
+      "title": "IRD Global, organisation infographic (January 2026)",
+      "url": "https://ird.global/wp-content/uploads/2026/01/IRD-Global-Infographic-V15-E.pdf",
+      "type": "charity"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "bridges",
+      "title": "Other outcomes, in this model's unit",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit (units of value for income and deaths, WELLBYs for life satisfaction, tonnes of CO₂e, chicken pain days) and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. So each moves only with its own sliders, exactly as in a model of its own unit. The rows are fixed; don't edit them."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "rows": [
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "IRD Global's total yearly spending, all entities (2024, our estimate)",
+      "format": "usd",
+      "formula": "program_spend / programme_share",
+      "explainer": "The sum of the programme lines below over the programme share, since every line is now modelled. IRD Global publishes no accounts: the annual reports link on ird.global is empty, its US foundation (EIN 33-5044463) was recognised only in August 2025 and has filed no return, and the Singapore company's filings aren't public online. The one check is IRD's own band to Lever for Change, an annual operating budget of $10.1 to 25 million; this total sits in its lower half.",
+      "source": {
+        "title": "Lever for Change, IRD Global organisation profile",
+        "url": "https://leverforchange.org/organizations/ird-global/",
+        "page": "profile: Annual Operating budget",
+        "quote": "Annual Operating budget $10.1 to 25 Million",
+        "retrieved": "2026-12-01"
+      }
+    },
+    {
+      "id": "programme_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of IRD's spending on programmes (not management or fundraising)",
+      "format": "percent",
+      "value": {
+        "low": 0.75,
+        "best": 0.85,
+        "high": 0.92
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 85% (75-92%): no accounts give IRD's split. Field-based global-health implementers with audited statements usually report 80-92% of spending on programmes; IRD runs a Singapore headquarters, a grants team and several country offices, so the best guess sits in the middle."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Programme expenses (all programmes)",
+      "format": "usd",
+      "formula": "program_spend",
+      "explainer": "All of IRD's programme lines, each modelled as a branch."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ programme expenses)",
+      "format": "multiple",
+      "formula": "1 / programme_share",
+      "explainer": "Spreads management and fundraising over programmes in proportion to their cost."
+    },
+    {
+      "id": "imm_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Immunization: incentives, reminders, community engagement and registry support in Sindh, 2024 (grant, indirect costs included)",
+      "format": "usd",
+      "value": {
+        "low": 4000000,
+        "best": 5700000,
+        "high": 6500000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Global Innovation Fund, CCTs for Immunisations (investment page)",
+        "url": "https://www.globalinnovation.fund/investments/cct-for-immunisations",
+        "page": "investment description",
+        "quote": "IRD's received a subsequent grant of up to $25m from GiveWell to support the scale up in 2021",
+        "retrieved": "2026-12-01",
+        "note": "Period and scope from J-PAL's case study: 'The funding also provides assistance to maintain the Sindh Electronic Immunization Registry (SEIR) ... over a four-year period from 2022 to 2025.' Cross-check: LinkedIn profile of a former IRD grants manager (https://www.linkedin.com/in/mariam-mehmood-578908107/, search-result text): 'achieving 3-year program extension of USD ~17M'."
+      },
+      "explainer": "About $5.7 million a year. The Global Innovation Fund reports a grant of up to $25 million for the scale-up, which J-PAL says covers the incentives and support to the province's electronic immunization registry over 2022 to 2025: at most $6.25 million a year, the high end. A former IRD grants manager reports a three-year extension worth about $17 million, $5.7 million a year (seen as search-result text only; the profile can't be opened). A check from the bottom up: 2022's 960,709 incentivised vaccinations at PKR 200 are about $0.7 million of airtime at 2024's exchange rate; with SMS, call centre, community engagement, mass media, vaccinator training, monitoring and the registry, a few million a year fits. Grants usually include the grantee's indirect costs, so only the programme share of it enters programme spending."
+    },
+    {
+      "id": "reg_spend_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Immunization: share of that spending supporting the province-wide registry rather than the incentive districts",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 30% (15-45%): the immunization funding covers both the incentive programme in seven districts and support to the Sindh Electronic Immunization Registry used by every government vaccinator in the province (J-PAL). No split is published; the incentive side carries the airtime, SMS, call centre, community engagement and media, so it is taken to be the larger part."
+    },
+    {
+      "id": "inc_spend",
+      "section": "cost",
+      "label": "Immunization incentives (Choti Khushi) in seven districts, programme cost",
+      "format": "usd",
+      "formula": "imm_spend * programme_share * (1 - reg_spend_share)",
+      "explainer": "The grant less its share for indirect costs (the overhead multiplier adds them back once)."
+    },
+    {
+      "id": "reg_spend",
+      "section": "cost",
+      "label": "Immunization registry support, all of Sindh, programme cost",
+      "format": "usd",
+      "formula": "imm_spend * programme_share * reg_spend_share"
+    },
+    {
+      "id": "tb_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Tuberculosis: screening, diagnosis and linkage to care (Pakistan, South Africa, Bangladesh), 2024",
+      "format": "usd",
+      "value": {
+        "low": 1500000,
+        "best": 3000000,
+        "high": 5000000
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $3 million ($1.5-5 million): no figure is published. IRD's TB work is a portfolio of donor-funded projects (Stop TB Partnership TB REACH waves 10 and 11, TBXpert, endTB, MINE TB in South Africa's mining areas, paediatric TB management, active case finding), each typically $0.3-1.5 million a year; its USAID TB award in South Africa alone spent $916,951 in 2020 (USAID OIG audit). The Global Fund dispute (settled in May 2026) ended its largest past TB funding, so the best guess is below the immunization line."
+    },
+    {
+      "id": "dw_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Deworming: technical assistance to the Pakistan Deworming Initiative, 2024",
+      "format": "usd",
+      "value": {
+        "low": 300000,
+        "best": 800000,
+        "high": 1500000
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $0.8 million ($0.3-1.5 million): IRD is a technical-assistance partner of the government-run school deworming programme (its project director and manager are named in IRD's infographic). Technical assistance to a national deworming programme costs well under a cent to a few cents per child treated; for several million children a year that is a few hundred thousand to about a million dollars."
+    },
+    {
+      "id": "mh_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Mental health: stepped-care counselling (Pursukoon Zindagi), youth resilience and community programmes, 2024",
+      "format": "usd",
+      "value": {
+        "low": 400000,
+        "best": 1000000,
+        "high": 2000000
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $1 million ($0.4-2 million): IRD's mental-health team (a senior manager in Karachi, lay counsellors, school and community programmes in Sindh, and the counselling in its South African and Bangladeshi projects) is a smaller domain than immunization or TB; no figure is published."
+    },
+    {
+      "id": "nb_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Newborn, women's health and surgery: retinopathy-of-prematurity and congenital-anomaly screening, cancer screening, maternal mental health, safe infant circumcision and surgical systems, 2024",
+      "format": "usd",
+      "value": {
+        "low": 500000,
+        "best": 1300000,
+        "high": 2500000
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $1.3 million ($0.5-2.5 million): no figure is published. Several smaller donor-funded projects in Pakistan and Bangladesh (IRD's infographic lists them under newborn and child health, women's health and surgery); about a tenth of IRD's programme spending."
+    },
+    {
+      "id": "ecd_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Early childhood development in South Africa (Kuyakhanya playhouses), 2024",
+      "format": "usd",
+      "value": {
+        "low": 400000,
+        "best": 1000000,
+        "high": 2000000
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $1 million ($0.4-2 million): a Build a World of Play Challenge award (Lever for Change, for a five-year project) funds the playhouses, caregiver sessions and ECD workforce training; no yearly figure is published."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on IRD's programmes, 2024",
+      "format": "usd",
+      "formula": "inc_spend + reg_spend + tb_spend + dw_spend + mh_spend + nb_spend + ecd_spend",
+      "explainer": "Every programme line, each a branch below: immunization (incentives and registry), TB, deworming, mental health, newborn and women's health and surgery, and early childhood development."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of all programmes, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "inc_children",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Children newly enrolled in the incentive programme each year (2023-2024 average)",
+      "format": "integer",
+      "value": {
+        "low": 420000,
+        "best": 506000,
+        "high": 600000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "J-PAL, Mobile conditional cash transfers to improve routine childhood immunization (Evidence to Policy case study, updated May 2025)",
+        "url": "https://www.povertyactionlab.org/case-study/mobile-conditional-cash-transfers-improve-routine-childhood-immunization",
+        "page": "From Research to Action",
+        "quote": "The scaled-up program, which is currently being evaluated, has gone on to reach a total of over 1.5 million children as of the end of 2024.",
+        "retrieved": "2026-12-01",
+        "note": "Same page: 'over the course of the year, a total of 487,599 children were enrolled in the Choti Khushi Program and 960,709 incentivized vaccines were administered'."
+      },
+      "explainer": "J-PAL reports 487,599 children enrolled in 2022 and over 1.5 million by the end of 2024: (1,500,000 − 487,599) / 2 ≈ 506,000 a year in 2023 and 2024, IRD's own counts from the registry. The low end allows for 2022's enrolment including children already part-way through their schedule; the high end for 'over' 1.5 million."
+    },
+    {
+      "id": "inc_paid_visits",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Incentive payments per newly enrolled child, over their schedule",
+      "format": "number",
+      "value": {
+        "low": 2,
+        "best": 3,
+        "high": 4.5
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "J-PAL, Mobile conditional cash transfers to improve routine childhood immunization (Evidence to Policy case study, updated May 2025)",
+        "url": "https://www.povertyactionlab.org/case-study/mobile-conditional-cash-transfers-improve-routine-childhood-immunization",
+        "page": "From Research to Action",
+        "quote": "Following eligibility checks, caregivers successfully received an incentive in nearly 900,000 of these cases.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "2022, the first year: 960,709 incentivised vaccinations for 487,599 children, caregivers paid in nearly 900,000 cases, 1.85 per child, with no earlier enrollees returning yet. In a steady year, payments per new enrollee count their later doses too: a child completing the schedule gets six; in the trial about 60% were fully immunized by 12 months, and children enrol part-way through. About 3 (2-4.5)."
+    },
+    {
+      "id": "inc_incentive_pkr",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Incentive per vaccination visit (Pakistani rupees)",
+      "format": "number",
+      "value": 200,
+      "kind": "observed",
+      "unit": "PKR",
+      "source": {
+        "title": "J-PAL, Mobile conditional cash transfers to improve routine childhood immunization (Evidence to Policy case study, updated May 2025)",
+        "url": "https://www.povertyactionlab.org/case-study/mobile-conditional-cash-transfers-improve-routine-childhood-immunization",
+        "page": "From Research to Action",
+        "quote": "the program utilizes guaranteed incentives of PKR200 (US$1.26) per vaccine, delivered as mobile airtime payments",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Flat PKR 200 of mobile airtime per visit, six visits."
+    },
+    {
+      "id": "inc_transfers_usd",
+      "section": "reach",
+      "label": "Airtime paid to caregivers for a year's enrollees",
+      "format": "usd",
+      "formula": "inc_children * inc_paid_visits * inc_incentive_pkr * @fx.usd_per_pkr_2024",
+      "explainer": "Children × payments each × PKR 200 at 2024's average exchange rate."
+    },
+    {
+      "id": "reg_children",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Children enrolled each year in Sindh's electronic immunization registry",
+      "format": "integer",
+      "value": {
+        "low": 700000,
+        "best": 900000,
+        "high": 1400000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Mehmood et al. 2022, Zero-dose children in Sindh, BMJ Open (doi 10.1136/bmjopen-2021-058985)",
+        "url": "https://doi.org/10.1136/bmjopen-2021-058985",
+        "page": "abstract",
+        "quote": "1 467 975 0-23 months children ... for the birth cohorts of 2017 and 2018",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The registry enrolled 1,467,975 children of the 2017 and 2018 birth cohorts together, about 0.73 million a cohort (Mehmood et al. 2022), out of a yearly cohort of 1.7 million; it enrolled 83% of 2019's cohort as coverage grew (Chandir et al. 2020), and every government vaccinator in Sindh now uses it. About 0.9 million (0.7-1.4 million) a year."
+    },
+    {
+      "id": "tb_cost_per_case_2017",
+      "domain": "positive",
+      "section": "reach",
+      "label": "TB: cost per person diagnosed in case-finding-and-linkage projects (2017 dollars)",
+      "format": "usd",
+      "value": {
+        "low": 160,
+        "best": 342,
+        "high": 780
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Gomes et al. 2022, Comparative assessment of the cost-effectiveness of TB active case-finding interventions: TB REACH wave 5, PLoS ONE (doi 10.1371/journal.pone.0270816)",
+        "url": "https://doi.org/10.1371/journal.pone.0270816",
+        "page": "abstract",
+        "quote": "Cost per case diagnosed was lower for case-finding-only projects ($132) than projects including linkage-to-care ($342)",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "TB REACH wave 5's 29 case-finding projects averaged $342 per case diagnosed among those that also linked people to care (Gomes et al. 2022; $332 per diagnosis and treatment start across all), with a wide spread by setting (one IRD South Africa project cost far more, and door-to-door screening $160-589). The range runs from case-finding-only costs ($132) to the upper door-to-door figures with patient support."
+    },
+    {
+      "id": "tb_cost_per_patient",
+      "section": "reach",
+      "label": "TB: cost per person diagnosed and linked to care (2024 dollars)",
+      "format": "usd",
+      "formula": "tb_cost_per_case_2017 * @cpi.usa_2024 / @cpi.usa_2017",
+      "explainer": "Moved to 2024 prices with US consumer prices."
+    },
+    {
+      "id": "tb_patients",
+      "section": "reach",
+      "label": "People with TB diagnosed and linked to care through IRD's projects in a year",
+      "format": "integer",
+      "formula": "tb_spend / tb_cost_per_patient",
+      "explainer": "Spending over the cost per case. Cross-check: IRD reports cumulative counts only, 140,000+ TB patients (and 11,000 drug-resistant) diagnosed and linked to care in Pakistan, 36,000+ in southern Africa and 13,000+ in Bangladesh since 2004, about 200,000 in all or 10,000 a year on average, from years that included its largest past TB funding.",
+      "source": {
+        "title": "IRD Global, organisation infographic (January 2026)",
+        "url": "https://ird.global/wp-content/uploads/2026/01/IRD-Global-Infographic-V15-E.pdf",
+        "page": "page 3",
+        "quote": "140K+ TB patients diagnosed and linked to care",
+        "retrieved": "2026-12-01"
+      }
+    },
+    {
+      "id": "dw_children",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Children dewormed each year in programmes IRD supports",
+      "format": "integer",
+      "value": {
+        "low": 4000000,
+        "best": 8000000,
+        "high": 17000000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "IRD Global, home page counters",
+        "url": "https://ird.global/",
+        "page": "Our Reach and Impact",
+        "quote": "Delivered 41.5M+ deworming treatments",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Judgment 8 million (4-17 million): IRD reports 41.5 million deworming treatments delivered in all (ird.global, December 2026; 40 million in its January 2026 infographic) and that the Pakistan Deworming Initiative treats about 17 million children a year in 47 high-risk districts, where IRD is one of the technical-assistance partners. The high end is the whole programme."
+    },
+    {
+      "id": "mh_clients",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People counselled for depression or anxiety in a year",
+      "format": "integer",
+      "value": {
+        "low": 1500,
+        "best": 3000,
+        "high": 6000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "IRD Global, organisation infographic (January 2026)",
+        "url": "https://ird.global/wp-content/uploads/2026/01/IRD-Global-Infographic-V15-E.pdf",
+        "page": "page 3",
+        "quote": "320K+ Screened for mental health 39K+ Identified with symptoms 15K+ Received counseling",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Judgment 3,000 (1,500-6,000): IRD reports 15,000+ people counselled in Pakistan (of 320,000 screened, 39,000 with symptoms) and 4,500+ in Bangladesh over about a decade, and community mental-health services in its South African early-childhood project; recent yearly numbers aren't published."
+    },
+    {
+      "id": "nb_rop_treated",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Newborn: preterm infants treated for sight-threatening retinopathy of prematurity each year",
+      "format": "integer",
+      "value": {
+        "low": 100,
+        "best": 190,
+        "high": 350
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "IRD Global, organisation infographic (January 2026)",
+        "url": "https://ird.global/wp-content/uploads/2026/01/IRD-Global-Infographic-V15-E.pdf",
+        "page": "page 3",
+        "quote": "8K+ Preterm infants screened for Retinopathy of Prematurity",
+        "retrieved": "2026-12-01",
+        "note": "Same page: '970 Blindness prevented in infancy'."
+      },
+      "explainer": "Judgment 190 a year (100-350): IRD reports 8,000+ preterm infants screened and 970 cases of blindness prevented in infancy in Bangladesh, cumulative counts over about five years of its retinopathy work with the government and Orbis; IRD's '970' is read as infants treated, since not every treated eye would have gone blind (next row)."
+    },
+    {
+      "id": "ecd_children",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Early childhood: children engaged in the playhouses and caregiver programme each year",
+      "format": "integer",
+      "value": {
+        "low": 15000,
+        "best": 30000,
+        "high": 50000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "IRD Global, organisation infographic (January 2026)",
+        "url": "https://ird.global/wp-content/uploads/2026/01/IRD-Global-Infographic-V15-E.pdf",
+        "page": "page 3",
+        "quote": "150K Unique children engaged",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Judgment 30,000 a year (15,000-50,000): IRD reports 150,000 unique children engaged, 15 playhouses and 870 ECD workforce members trained in southern Africa, over a five-year project."
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "People reached in 2024 (all programmes, for reading)",
+      "format": "integer",
+      "formula": "inc_children + reg_children + tb_patients + dw_children + mh_clients + nb_rop_treated + ecd_children",
+      "explainer": "Children enrolled in the incentives and the registry, people with TB linked to care, children dewormed, people counselled, infants treated for retinopathy and children in the playhouses: different kinds of reach, summed only for the canonical row."
+    },
+    {
+      "id": "cost_per_person",
+      "section": "reach",
+      "label": "Cost per person reached",
+      "format": "usd",
+      "formula": "cost_total / people_reached"
+    },
+    {
+      "id": "inc_cost_per_child",
+      "section": "reach",
+      "label": "Incentive programme: cost per child enrolled",
+      "format": "usd",
+      "formula": "inc_spend * overhead_ratio / inc_children",
+      "explainer": "Context: the trial's programme cost was about $30 per additional fully immunized child in its most effective arm, about $2 per child enrolled; the scaled programme adds the registry, call centre, community engagement and mass media."
+    },
+    {
+      "id": "years_of_coverage",
+      "section": "reach",
+      "label": "Years of protection per person reached",
+      "format": "number",
+      "formula": "1",
+      "unit": "years",
+      "explainer": "Each branch counts the deaths its year of work averts (vaccination's protection is in the deaths per extra child below), so one year."
+    },
+    {
+      "id": "imm_post_neonatal_risk",
+      "section": "effect",
+      "label": "Risk of dying between one month and five years, Pakistan",
+      "format": "small",
+      "formula": "@pakistan.deaths_1_59m_per_birth_2023",
+      "unit": "deaths per child",
+      "explainer": "The site's figure for Pakistan, 2023 (UN IGME): under-five less neonatal mortality per live birth, the deaths routine childhood vaccines can prevent."
+    },
+    {
+      "id": "imm_vpd_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of those deaths from diseases the routine vaccines prevent, at today's coverage",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.25,
+        "high": 0.35
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Wahl et al. 2018, Burden of Streptococcus pneumoniae and Hib disease in children in the era of conjugate vaccines, Lancet Global Health (doi 10.1016/s2214-109x(18)30247-x)",
+        "url": "https://doi.org/10.1016/s2214-109x(18)30247-x",
+        "page": "Findings",
+        "quote": "Pakistan (14 400 deaths, 9700-17 000])",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Judgment 25% (15-35%) of deaths at 1-59 months from pneumococcus, Hib, rotavirus, measles, pertussis, diphtheria and TB meningitis. Anchors: Pakistan had 14,400 pneumococcal deaths and under 1,000 Hib deaths at 1-59 months in 2015 (Wahl et al. 2018), about 8% of the period's roughly 190,000 deaths; rotavirus causes about a third of child diarrhoea deaths and diarrhoea about a fifth of post-neonatal deaths (a demographic surveillance site found 22% pneumonia, 20% diarrhoea and 10% measles among deaths from 28 days to five years); measles adds 3-10% and pertussis a few percent: about 22-35% in all. Pneumococcal and rotavirus vaccines have spread since, so the share at today's coverage is taken a little below that."
+    },
+    {
+      "id": "imm_coverage_protection",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of vaccine-preventable deaths already prevented at today's coverage",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.42,
+        "high": 0.55
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 42% (30-55%): coverage of about 70% (full basic vaccination 49% in Sindh in 2017-18 and 76.5% nationally in 2020-21) times the vaccines' average efficacy against these deaths (about 60%, below). Used to turn the deaths that still happen at today's coverage into the risk of a child without the vaccines."
+    },
+    {
+      "id": "imm_unvax_vpd_risk",
+      "section": "effect",
+      "label": "Risk of dying of a vaccine-preventable disease before five, for an unvaccinated child",
+      "format": "small",
+      "formula": "imm_post_neonatal_risk * imm_vpd_share / (1 - imm_coverage_protection)",
+      "unit": "deaths per child",
+      "explainer": "The deaths at today's coverage scaled up to a child the vaccines don't protect."
+    },
+    {
+      "id": "imm_full_efficacy",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of that risk that full routine vaccination removes",
+      "format": "percent",
+      "value": {
+        "low": 0.45,
+        "best": 0.6,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 60% (45-75%): the shared efficacy figures span rotavirus 46% (@givewell_common.rotavirus_vaccine_efficacy_rate_from_the_list_meta_anal), measles about 70% (@givewell_common.measles_vaccine_efficacy_rate_from_uzicanin_and_zimmerm, 73%) and Hib 82% (@givewell_common.hib_vaccine_efficacy_rate_from_thumburu_et_al_2015_part); pneumococcal conjugate vaccine prevents about 60-80% of vaccine-type disease but not all serotypes. Weighted by the deaths above."
+    },
+    {
+      "id": "imm_marginal_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of full vaccination's protection that the extra doses give the children the incentives complete",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.45,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 45% (25-70%): the children enrolled have all had at least one vaccination (enrolment is at a vaccination visit), so the gain in full immunization is mostly later doses: the third pentavalent and pneumococcal doses (about 10% of those vaccines' protection, @givewell_common.proportion_of_total_penta_vaccine_efficacy_pro_0_1), the second and first measles doses (most of measles protection) and the second rotavirus dose (@givewell_common.proportion_of_total_rotavirus_vaccine_efficacy_provided, 15%). In the trial, third-dose pentavalent and first-dose measles coverage rose as much as full immunization (6.7 points each), so the children completed were often missing whole vaccines; and the programme pays from the first (BCG) visit, so with its community engagement and media it may also bring in some children who would have had no vaccines at all, which the trial (enrolling at a first visit) couldn't measure. The high end for those, the low end for children missing only a last dose."
+    },
+    {
+      "id": "imm_indirect_ratio",
+      "section": "effect",
+      "label": "Deaths vaccine-preventable diseases cause indirectly, per direct death",
+      "format": "number",
+      "formula": "@givewell.mortalities_indirectly_attributable_to_vaccine_preventable_d",
+      "explainer": "The site's one figure ({{row:imm_indirect_ratio}}), as for the other vaccination models: measles and pertussis leave children malnourished and susceptible to other infections."
+    },
+    {
+      "id": "imm_deaths_per_extra_fic",
+      "section": "effect",
+      "label": "Deaths under five averted per child brought to full immunization",
+      "format": "small",
+      "formula": "imm_unvax_vpd_risk * imm_full_efficacy * imm_marginal_share * (1 + imm_indirect_ratio)",
+      "unit": "deaths per child",
+      "explainer": "Unvaccinated risk × full vaccination's efficacy × the share the extra doses give × (1 + indirect deaths)."
+    },
+    {
+      "id": "inc_fic_gain",
+      "domain": "share",
+      "section": "effect",
+      "label": "Rise in full immunization at 12 months per child enrolled, certain airtime incentives with SMS reminders against neither",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.087,
+        "high": 0.11
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Chandir et al. 2022, Small mobile conditional cash transfers (mCCTs) of different amounts, schedules and design to improve routine childhood immunization coverage and timeliness of children aged 0-23 months in Pakistan: an open label multi-arm randomized controlled trial, EClinicalMedicine 50:101500",
+        "url": "https://economics.mit.edu/sites/default/files/2022-08/1-s2.0-S2589537022002309-main.pdf",
+        "page": "Tables 2 and 3",
+        "quote": "FIC (12 months) 887/1599 55.5 ... 4980/7998 62.3; Lottery 1913/3199 59.8; Fixed 2094/3199 65.5",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "IRD's own randomised trial in Karachi (n = 11,197): full immunization at 12 months was 55.5% in the control arm with neither incentives nor SMS, 62.3% across all incentive arms, and 65.5% in the arms paying a certain amount, as the programme does (lotteries 59.8%): 10.0 points. The programme's PKR 200 is near the trial's low amount in today's prices, and the low amounts did 2.6 points worse than the high ones, so half that is taken off: 8.7 points. The low end is the trial's pooled gain less a margin; the high end the certain arms' gain."
+    },
+    {
+      "id": "reg_fic_gain",
+      "domain": "share",
+      "section": "effect",
+      "label": "Rise in full immunization from the registry's reminders, defaulter lists and vaccinator tracking, per child enrolled",
+      "format": "percent",
+      "value": {
+        "low": 0.01,
+        "best": 0.03,
+        "high": 0.06
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 3 points (1-6): what an electronic immunization registry with SMS reminders and due lists adds against none. Anchors: SMS reminders raise coverage by a relative 16% (Eze et al. 2021, 18 trials, RR 1.16, 1.10-1.21; Cochrane: RR 1.12, 1.00-1.25 for DTP3), 2.9 points in IRD's own trial (SMS against control); the registry's own evaluation is pre-post only (Mechael et al. 2024)."
+    },
+    {
+      "id": "imm_years_to_deaths",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from vaccination to the under-five deaths averted",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1.5,
+        "high": 2.5
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Judgment 1.5 years (0.5-2.5): the deaths averted fall between the doses (in the first two years) and age five, most in the second year of life."
+    },
+    {
+      "id": "imm_older_ratio",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Deaths averted at five or older, per under-five death averted",
+      "format": "number",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.10 (0.03-0.25): measles, pertussis and TB meningitis kill some older children, and hepatitis B vaccination prevents liver cancer and cirrhosis decades later. In the shared New Incentives inputs the chance of a vaccine-preventable death at 5-14 is about a tenth of that under five before their downward adjustments; the high end adds hepatitis B."
+    },
+    {
+      "id": "imm_older_share_5_14",
+      "domain": "share",
+      "section": "effect",
+      "label": "Of those older deaths, share at ages 5 to 14",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 60% (30-80%): measles and pertussis deaths after five are mostly in childhood; hepatitis B's later deaths fall in adulthood (valued at 15-49 here)."
+    },
+    {
+      "id": "imm_older_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from vaccination to the older deaths averted",
+      "format": "number",
+      "value": {
+        "low": 8,
+        "best": 15,
+        "high": 35
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Judgment 15 years (8-35): deaths at 5-14 come about 5-10 years after vaccination, hepatitis B's decades later."
+    },
+    {
+      "id": "imm_morbidity",
+      "section": "effect",
+      "label": "Immunization: illness averted, as a share of the deaths' and income's value",
+      "format": "percent",
+      "formula": "@givewell_common.morbidity_effects_from_directly_incentivized_vaccines_a",
+      "explainer": "The site's one figure for incentivised vaccines (template table, vaccination incentives)."
+    },
+    {
+      "id": "child_income_ratio",
+      "section": "effect",
+      "label": "Later-life income of the children saved, as a share of the value of their deaths averted",
+      "format": "number",
+      "formula": "@givewell_shared.income_to_mortality_value_ratio * pv($discount_rate, @givewell_shared.long_term_benefit_years, -1) / (1 + $discount_rate) ^ @givewell_shared.years_until_income_benefits_malaria / (pv(@givewell_shared.income_discount_rate, @givewell_shared.long_term_benefit_years, -1) / (1 + @givewell_shared.income_discount_rate) ^ @givewell_shared.years_until_income_benefits_malaria) * $uov_per_ln_consumption * @givewell_shared.ln_consumption_per_doubling / $life_value_multiplier",
+      "explainer": "The site's shortcut for programmes that avert children's deaths from infections (@givewell_shared.income_to_mortality_value_ratio), rescaled to your discount rate, income value and value of a life as in the site's other child-survival builds."
+    },
+    {
+      "id": "tb_risk_untreated",
+      "domain": "share",
+      "section": "effect",
+      "label": "TB: risk of dying without treatment",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.45,
+        "high": 0.6
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Tiemersma et al. 2011, Natural history of tuberculosis, PLoS ONE 6(4):e17601",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3070694/",
+        "page": "abstract",
+        "quote": "The 10-year case fatality of untreated smear-positive TB was around 70%",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Before drugs, about 70% (53-86%) of smear-positive patients died within ten years and about 20% of smear-negative ones (Tiemersma et al. 2011); a mix of roughly half each gives 45%."
+    },
+    {
+      "id": "tb_risk_reduction",
+      "domain": "share",
+      "section": "effect",
+      "label": "TB: share of that risk treatment removes",
+      "format": "percent",
+      "value": {
+        "low": 0.75,
+        "best": 0.85,
+        "high": 0.92
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Dorman et al. 2021, Four-month rifapentine regimens with or without moxifloxacin for tuberculosis, NEJM 384:1705",
+        "url": "https://doi.org/10.1056/NEJMoa2033400",
+        "page": "abstract",
+        "quote": "15.5% vs. 14.6% had an unfavorable outcome",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Judgment 85% (75-92%): treated cohorts lose a few percent to death on treatment, more with HIV in South Africa, and a few more to relapse and later deaths, against 45% untreated. The control arm of a recent trial of standard six-month treatment had 14.6% unfavourable outcomes of all kinds (failure, relapse, loss to follow-up, death; Dorman et al. 2021), an upper bound on deaths."
+    },
+    {
+      "id": "tb_years_until_death",
+      "domain": "positive",
+      "section": "effect",
+      "label": "TB: years until the deaths averted would have come",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 1.5,
+        "high": 3
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Judgment 1.5 years (1-3): untreated TB lasts about three years on average (Tiemersma et al. 2011)."
+    },
+    {
+      "id": "tb_share_under5",
+      "section": "effect",
+      "label": "TB: share of deaths under five",
+      "format": "percent",
+      "formula": "@death_ages.tuberculosis_ssa_share_under5",
+      "explainer": "The site's TB age split (GBD 2023, sub-Saharan Africa), a stand-in for Pakistan (where about three quarters of IRD's TB patients are), as no shared split for Pakistan exists; TB deaths there too are mostly adults, fewer of them young adults with HIV, so the stand-in likely overstates the value per death a little."
+    },
+    {
+      "id": "tb_share_5_14_of_over5",
+      "section": "effect",
+      "label": "TB: of deaths at five or older, share aged 5 to 14",
+      "format": "percent",
+      "formula": "@death_ages.tuberculosis_ssa_share_5_14 / (1 - @death_ages.tuberculosis_ssa_share_under5)"
+    },
+    {
+      "id": "tb_share_15_49_of_over15",
+      "section": "effect",
+      "label": "TB: of deaths at 15 or older, share aged 15 to 49",
+      "format": "percent",
+      "formula": "@death_ages.tuberculosis_ssa_share_15_49 / (@death_ages.tuberculosis_ssa_share_15_49 + @death_ages.tuberculosis_ssa_share_50plus)"
+    },
+    {
+      "id": "dw_ln_gain_per_year",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Deworming: yearly consumption gain in adulthood per year of treatment, at the trial's worm burden (ln)",
+      "format": "small",
+      "value": {
+        "low": 0.02,
+        "best": 0.0546,
+        "high": 0.09
+      },
+      "kind": "estimate",
+      "unit": "ln / year",
+      "source": {
+        "title": "Hamory, Miguel, Walker, Kremer and Baird 2021, Twenty-year economic impacts of deworming, PNAS 118(14):e2023185118",
+        "url": "https://doi.org/10.1073/pnas.2023185118",
+        "page": "abstract",
+        "quote": "a 14% gain in consumption expenditures",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Kenya's Primary School Deworming Project follow-up: children given about 2.4 more years of deworming had 14% higher consumption 20 years on (Hamory et al. 2021): ln(1.14) / 2.4 = 0.0546 a year of treatment. The range spans the study's confidence interval."
+    },
+    {
+      "id": "dw_burden_ratio",
+      "domain": "share",
+      "section": "effect",
+      "label": "Deworming: worm burden where IRD works, relative to the Kenyan trial",
+      "format": "multiple",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.25 (0.1-0.5): the Kenyan schools had very high and heavy infection (over 90% infected with at least one worm); Pakistan's programme treats districts above the WHO threshold of 20% soil-transmitted helminth prevalence (the Pakistan Deworming Initiative's 47 high-risk districts), mostly light infections."
+    },
+    {
+      "id": "ln_income_gain_per_year",
+      "section": "effect",
+      "label": "Later-life income gain per child dewormed, ln(consumption) per year",
+      "format": "small",
+      "formula": "dw_ln_gain_per_year * dw_burden_ratio",
+      "unit": "ln / year",
+      "explainer": "Only the deworming branch has a measured income effect; the vaccines' income gain is the child-survival shortcut above."
+    },
+    {
+      "id": "years_until_income_gain",
+      "section": "effect",
+      "label": "Years until the income gain starts",
+      "format": "number",
+      "formula": "@givewell_shared.years_until_income_benefits_deworming",
+      "unit": "years"
+    },
+    {
+      "id": "years_income_gain_lasts",
+      "section": "effect",
+      "label": "Years the long-term income gain lasts",
+      "format": "number",
+      "formula": "@givewell_shared.long_term_benefit_years",
+      "unit": "years"
+    },
+    {
+      "id": "ln_income_gain_per_person",
+      "section": "effect",
+      "label": "Later-life income gain per child dewormed, present value",
+      "format": "small",
+      "formula": "pv_annuity_due(ln_income_gain_per_year, $discount_rate, years_income_gain_lasts) / (1 + $discount_rate) ^ years_until_income_gain",
+      "unit": "ln-years",
+      "explainer": "Discounted at the shared rate, the wait included."
+    },
+    {
+      "id": "resource_sharing_multiplier",
+      "section": "effect",
+      "label": "Resource sharing within households (multiplier on an earner's gain)",
+      "format": "multiple",
+      "formula": "@givewell_shared.resource_sharing_multiplier"
+    },
+    {
+      "id": "mh_effect_sd",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Mental health: effect of brief counselling on depression and anxiety (standard deviations)",
+      "format": "number",
+      "value": {
+        "low": 0.3,
+        "best": 0.45,
+        "high": 0.6
+      },
+      "kind": "estimate",
+      "unit": "SD",
+      "source": {
+        "title": "Schäfer et al. 2023, Effectiveness of WHO's scalable psychological interventions: meta-analysis, World Psychiatry 22:449",
+        "url": "https://doi.org/10.1002/wps.21129",
+        "page": "abstract",
+        "quote": "standardized mean difference 0.45",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "WHO's low-intensity psychological interventions delivered by lay counsellors (Problem Management Plus and similar) reduce symptoms by 0.45 standard deviations (0.34-0.56) against controls across 23 trials (Schäfer et al. 2023); IRD's stepped-care programme uses this kind of task-shared counselling."
+    },
+    {
+      "id": "mh_effect_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Mental health: years the effect lasts, at full strength",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Judgment 1 year (0.5-2): follow-ups of brief psychological interventions show effects fading over one to two years."
+    },
+    {
+      "id": "mh_dalys_per_client",
+      "section": "effect",
+      "label": "Mental health: healthy years gained per person counselled",
+      "format": "small",
+      "formula": "mh_effect_sd * @depression.phq9_sd * @depression.dalys_per_phq9_point_year * mh_effect_years / (1 + $discount_rate) ^ (mh_effect_years * 0.5)",
+      "unit": "DALYs",
+      "explainer": "SD-years in healthy years by the site's one conversion (PHQ-9 points per SD × DALYs per PHQ-9 point-year), discounted from the middle of the effect."
+    },
+    {
+      "id": "mh_household_multiplier",
+      "section": "effect",
+      "label": "Mental health: household members' gain, a multiplier",
+      "format": "multiple",
+      "formula": "1 + @wellby_factors.household_spillover_ratio_psychotherapy * (@household_size.sindh_high_coverage_districts - 1)",
+      "explainer": "The site's one spillover share of psychotherapy for each other household member, at the site's household size for Sindh.",
+      "side_effect": "factor"
+    },
+    {
+      "id": "dalys_illness_averted_per_person",
+      "section": "effect",
+      "label": "Illness averted per person reached, in DALYs (before adjustments)",
+      "format": "small",
+      "formula": "(mh_clients * mh_dalys_per_client * mh_household_multiplier + nb_dalys) / people_reached",
+      "unit": "DALYs",
+      "explainer": "Counselling and the newborn, women's health and surgery line count illness in DALYs; for reading."
+    },
+    {
+      "id": "stillbirths_averted_per_person",
+      "section": "effect",
+      "label": "Stillbirths averted per person reached (before adjustments)",
+      "format": "small",
+      "formula": "0",
+      "explainer": "None of the modelled programmes averts stillbirths in a way we can count (the women's health projects screen for cancer and maternal depression)."
+    },
+    {
+      "id": "nb_blind_risk",
+      "domain": "share",
+      "section": "effect",
+      "label": "Newborn: share of treated infants who would have gone blind without treatment",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.45,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 45% (30-60%): in the ETROP trial about half of high-risk prematurity-retinopathy eyes left untreated until conventional threshold reached an unfavourable structural outcome; programmes treat at the earlier type-1 stage, some of which would regress."
+    },
+    {
+      "id": "nb_treatment_efficacy",
+      "domain": "share",
+      "section": "effect",
+      "label": "Newborn: share of that blindness timely treatment prevents",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.85,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 85% (70-95%): laser or anti-VEGF treatment at type-1 retinopathy leaves about 9-15% of eyes with an unfavourable outcome against roughly half untreated (ETROP)."
+    },
+    {
+      "id": "nb_blind_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Newborn: years a child would have lived blind",
+      "format": "number",
+      "value": {
+        "low": 40,
+        "best": 55,
+        "high": 65
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Judgment 55 years (40-65): life expectancy at birth in Bangladesh is about 73, lower for preterm infants and for blind people."
+    },
+    {
+      "id": "nb_dalys_per_treated",
+      "section": "effect",
+      "label": "Newborn: healthy years gained per infant treated, discounted",
+      "format": "number",
+      "formula": "nb_blind_risk * nb_treatment_efficacy * pv_annuity_due(@gbd_disability_weights.blindness, $discount_rate, nb_blind_years)",
+      "unit": "DALYs",
+      "explainer": "Blindness averted × GBD's disability weight for blindness each year of life, discounted at the shared rate."
+    },
+    {
+      "id": "nb_rop_spend_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Newborn: share of the line's spending on retinopathy screening and treatment",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 40% (20-60%): the retinopathy work is the line's largest reported output; the rest is congenital-anomaly screening, women's cancer screening, maternal mental health, infant circumcision and surgical systems."
+    },
+    {
+      "id": "nb_other_cost_per_daly",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Newborn: cost per healthy year of the line's other projects (stand-in)",
+      "format": "usd",
+      "value": {
+        "low": 150,
+        "best": 500,
+        "high": 2000
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $500 ($150-2,000), a stand-in: no outputs are published for these projects. Disease Control Priorities' reviews put basic surgery and congenital-anomaly repair at roughly $10-100 per DALY averted and screening for cervical and breast cancer in the hundreds to thousands; IRD's part (screening, linkage, training) is costed at the higher end since partners pay for the surgery and treatment."
+    },
+    {
+      "id": "nb_dalys",
+      "section": "effect",
+      "label": "Newborn, women's health and surgery: healthy years gained before adjustments",
+      "format": "number",
+      "formula": "nb_rop_treated * nb_dalys_per_treated + nb_spend * (1 - nb_rop_spend_share) / nb_other_cost_per_daly",
+      "unit": "DALYs",
+      "explainer": "Retinopathy treated × healthy years each, plus the other projects' spending at the stand-in cost per healthy year."
+    },
+    {
+      "id": "ecd_ln_gain_trial",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Early childhood: earnings gain in adulthood from intensive early stimulation (ln)",
+      "format": "small",
+      "value": {
+        "low": 0.1,
+        "best": 0.22,
+        "high": 0.31
+      },
+      "kind": "estimate",
+      "unit": "ln",
+      "source": {
+        "title": "Gertler et al. 2014, Labor market returns to an early childhood stimulation intervention in Jamaica, Science 344:998",
+        "url": "https://doi.org/10.1126/science.1251178",
+        "page": "abstract",
+        "quote": "the intervention increased earnings by 25%",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Jamaica's home-visiting trial for stunted toddlers (weekly visits for two years) raised earnings at age 22 by 25%, ln(1.25) = 0.22 (Gertler et al. 2014, Science). The high end is the age-31 follow-up's 37% (ln 0.31; Gertler et al. 2021, NBER w29292); the low end allows for the small sample (129 children)."
+    },
+    {
+      "id": "ecd_dose_ratio",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Early childhood: the playhouses' effect relative to Jamaica's home visits",
+      "format": "multiple",
+      "value": {
+        "low": 0.02,
+        "best": 0.08,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 8% (2-25%): group play sessions and caregiver workshops in community playhouses are far lighter than two years of weekly home visits to stunted children; scaled group programmes show small, often fading effects on development."
+    },
+    {
+      "id": "ecd_ln_gain_per_person",
+      "section": "effect",
+      "label": "Early childhood: later-life income gain per child, present value",
+      "format": "small",
+      "formula": "pv_annuity_due(ecd_ln_gain_trial * ecd_dose_ratio, $discount_rate, years_income_gain_lasts) / (1 + $discount_rate) ^ ecd_years_until_income",
+      "unit": "ln-years",
+      "explainer": "Discounted at the shared rate, the wait until working age included."
+    },
+    {
+      "id": "ecd_years_until_income",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Early childhood: years until the children earn",
+      "format": "number",
+      "value": {
+        "low": 12,
+        "best": 17,
+        "high": 22
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Judgment 17 years (12-22): the playhouses serve children under six; work starts in the late teens or twenties."
+    },
+    {
+      "id": "gift_to_grant_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Years a donation waits before IRD spends it",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0.25,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Judgment 3 months (0-9): IRD's programmes run on project grants spent within the year; no accounts show its reserves."
+    },
+    {
+      "id": "delay_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Years from IRD's spending to the service reaching people",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 0.1,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Judgment about a month (0-5 months): incentives are paid at the visit (airtime is sent within days, J-PAL), and screening and counselling happen as the money is spent; the high end for TB projects' start-up after a grant arrives."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Leverage and funging",
+      "format": "multiple",
+      "value": {
+        "low": 0.85,
+        "best": 0.93,
+        "high": 1.05
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.93 (0.85-1.05), for every branch and the airtime: some of what IRD's grants pay for might otherwise be paid by other funders or the government (Sindh has adopted the incentives; TB and deworming have national programmes), set against public money its projects draw in (counted in each branch's attribution share)."
+    },
+    {
+      "id": "imm_partner_cost_per_extra_fic",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Immunization: government's and Gavi's cost per extra fully immunized child (vaccines, vaccinators)",
+      "format": "usd",
+      "value": {
+        "low": 8,
+        "best": 25,
+        "high": 60
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $25 ($8-60): the trial's authors put the social cost of an extra fully immunized child at $22, most of it the government's vaccine administration, and $8 if vaccinators and vaccines are already there for the whole cohort; the shared Nigerian figures for New Incentives are $28.6 for Gavi and $34.3 for the government (@givewell_common.gavi_costs_incurred_per_child_counterfactually_vaccinat, @givewell_common.domestic_government_costs_incurred_per_child_counterfac), the high end."
+    },
+    {
+      "id": "inc_cost_per_extra_fic",
+      "section": "adjustments",
+      "label": "Incentives: IRD's cost per extra fully immunized child",
+      "format": "usd",
+      "formula": "inc_spend * overhead_ratio / (inc_children * inc_fic_gain * inc_implementation_adj)",
+      "explainer": "Per child actually vaccinated, the same basis as the partners' cost."
+    },
+    {
+      "id": "inc_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Incentives: IRD's share of the resources behind the extra vaccinations",
+      "format": "percent",
+      "formula": "inc_cost_per_extra_fic / (inc_cost_per_extra_fic + imm_partner_cost_per_extra_fic)",
+      "explainer": "Convention 2: the government's vaccinators and Gavi's and the government's vaccines also go into each extra fully immunized child, and would be committed to immunization without IRD; IRD is credited with its cost over everyone's."
+    },
+    {
+      "id": "inc_attribution_share",
+      "section": "adjustments",
+      "label": "Incentives: share of credit used",
+      "format": "percent",
+      "formula": "inc_attribution_share_shared",
+      "explainer": "IRD's own service (it pays the incentives and runs the reminders): delivery credit.",
+      "credit": "delivery"
+    },
+    {
+      "id": "inc_internal_validity",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Incentives: internal validity of IRD's trial",
+      "format": "multiple",
+      "value": {
+        "low": 0.8,
+        "best": 0.95,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.95 (0.8-1): a large randomised trial with outcomes from the government's registry and vaccinators' records; a serosurvey found the gap between recorded coverage and antibodies the same in control and incentive arms (Chandir et al. 2022), so the gain is not a recording artefact; open-label, one district."
+    },
+    {
+      "id": "inc_external_validity",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Incentives: from the Karachi trial to the scaled programme in seven districts",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.8 (0.5-1): the programme pays PKR 200 a visit, between the trial's low and high amounts in today's prices after inflation; it runs at scale through government vaccinators in rural as well as urban districts with lower coverage (more room to rise); a meta-analysis finds incentives' effect on children's vaccination uncertain across settings (Liu et al. 2025), and the 2022 floods disrupted services. The district rollout's own evaluation (AEA RCT registry 8852) hasn't been published."
+    },
+    {
+      "id": "inc_evidence_adj",
+      "section": "adjustments",
+      "label": "Incentives: evidence adjustment",
+      "format": "multiple",
+      "formula": "inc_internal_validity * inc_external_validity"
+    },
+    {
+      "id": "inc_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Incentives: share of the gain that wouldn't have come anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 90% (70-100%): the gain is measured against the trial's control arm, so it is already net of care as usual; coverage in Sindh is rising through other efforts (catch-up campaigns, zero-dose work), which narrows the gap the incentives can close over time."
+    },
+    {
+      "id": "inc_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Incentives: delivery at scale against the trial",
+      "format": "percent",
+      "value": {
+        "low": 0.8,
+        "best": 0.95,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 95% (80-100%): in 2022 caregivers received an incentive in about 94% of incentivised visits (900,000 of 960,709), more than the 83% of trial caregivers who got any airtime payment; the trial's intention-to-treat effect already includes missed payments, so only a little is taken off for a scaled-up programme's lapses."
+    },
+    {
+      "id": "inc_missing_data_adj",
+      "section": "adjustments",
+      "label": "Incentives: missing-data discount",
+      "format": "number",
+      "formula": "1",
+      "explainer": "Measured (templates.md Convention 12): IRD counts the children enrolled and paid through the registry, and the effect is from IRD's own randomised trial of the same incentive (certain airtime payments with SMS reminders) delivered through the same government registry and vaccinators."
+    },
+    {
+      "id": "imm_wait_discount",
+      "section": "adjustments",
+      "label": "Immunization: discount for the wait until the deaths averted",
+      "format": "multiple",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years + imm_years_to_deaths)"
+    },
+    {
+      "id": "inc_total_adj",
+      "section": "adjustments",
+      "label": "Incentives: all adjustments",
+      "format": "small",
+      "formula": "inc_evidence_adj * inc_counterfactual_adj * inc_attribution_share * inc_implementation_adj * leverage_funging_adj * imm_wait_discount * inc_missing_data_adj"
+    },
+    {
+      "id": "reg_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Registry: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.6 (0.3-0.9): the registry gain rests on reminder trials elsewhere, not on a controlled evaluation of the registry (its own study is pre-post, Mechael et al. 2024)."
+    },
+    {
+      "id": "reg_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Registry: share of the registry's gain that IRD's support keeps or adds",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 25% (10-50%): quality added (technical-assistance recipe): the government of Sindh owns the registry and already ran it at scale before 2022 (J-PAL), so most of its effect would continue without IRD; IRD's support keeps the system, reminders and dashboards working and improves them."
+    },
+    {
+      "id": "reg_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Registry: IRD's share of those paying for the same support",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 70% (40-100%): UNICEF, WHO and Gavi also support Sindh's immunization data systems; IRD built the registry and is its main technical partner."
+    },
+    {
+      "id": "reg_attribution_share",
+      "section": "adjustments",
+      "label": "Registry: share of credit used",
+      "format": "percent",
+      "formula": "reg_attribution_share_shared",
+      "explainer": "Quality added to a service the government runs anyway: delivery credit (references/technical-assistance.md).",
+      "credit": "delivery"
+    },
+    {
+      "id": "reg_missing_data_adj",
+      "section": "adjustments",
+      "label": "Registry: missing-data discount",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no controlled evaluation measured what the registry, or IRD's support of it, does to coverage."
+    },
+    {
+      "id": "reg_total_adj",
+      "section": "adjustments",
+      "label": "Registry: all adjustments",
+      "format": "small",
+      "formula": "reg_evidence_adj * reg_counterfactual_adj * reg_attribution_share * leverage_funging_adj * imm_wait_discount * reg_missing_data_adj"
+    },
+    {
+      "id": "tb_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "TB: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.8 (0.6-1): the untreated risk is from pre-treatment cohorts and the cure rate from trials; people found by screening have on average milder, earlier disease than clinic patients, with a lower untreated risk."
+    },
+    {
+      "id": "tb_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "TB: share of the cases found who would not have been treated in time otherwise",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.35,
+        "high": 0.55
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 35% (20-55%): over a quarter of Pakistan's TB cases are never diagnosed (WHO, via Siddiqi et al. 2025), but many people found by active screening would reach care later on their own; reviews find active case finding raises notifications inconsistently (Burke et al. 2021), and a Karachi prevalence survey found lower TB prevalence where case finding had run for years (279 against 421 per 100,000, non-randomised; Khan et al. 2024)."
+    },
+    {
+      "id": "tb_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "TB: IRD's share of the cost of finding and treating these cases",
+      "format": "percent",
+      "value": {
+        "low": 0.45,
+        "best": 0.65,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 65% (45-85%): IRD's projects pay for screening, X-ray and molecular testing and linkage; the national TB programmes (and the Global Fund's drugs) pay for treatment, which they provide to every notified case anyway (co-funders, Convention 2). A case found by active screening costs a few hundred dollars; first-line treatment about $100-200."
+    },
+    {
+      "id": "tb_attribution_share",
+      "section": "adjustments",
+      "label": "TB: share of credit used",
+      "format": "percent",
+      "formula": "tb_attribution_share_shared",
+      "credit": "delivery"
+    },
+    {
+      "id": "tb_missing_data_adj",
+      "section": "adjustments",
+      "label": "TB: missing-data discount",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: IRD publishes no yearly count of the people its projects diagnose, and no controlled evaluation of its case finding's effect on deaths."
+    },
+    {
+      "id": "tb_wait_discount",
+      "section": "adjustments",
+      "label": "TB: discount for the wait until the deaths averted",
+      "format": "multiple",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years + tb_years_until_death)"
+    },
+    {
+      "id": "tb_total_adj",
+      "section": "adjustments",
+      "label": "TB: all adjustments",
+      "format": "small",
+      "formula": "tb_evidence_adj * tb_counterfactual_adj * tb_attribution_share * leverage_funging_adj * tb_wait_discount * tb_missing_data_adj"
+    },
+    {
+      "id": "dw_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Deworming: evidence adjustment (replicability)",
+      "format": "multiple",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.25 (0.1-0.5): the long-run income gain rests mainly on one Kenyan study; the Cochrane review of mass deworming finds little or no effect on weight, height or school attendance (Taylor-Robinson et al. 2019), which lowers trust that the gain replicates."
+    },
+    {
+      "id": "dw_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Deworming: share of the treatments that happen only because of the technical assistance",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.06,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 6% (2-15%): coverage added (technical-assistance recipe): the government runs and now largely pays for the school deworming campaigns; technical partners plan, train, monitor and make the case for funding, which keeps districts in the programme and lifts coverage by a few points."
+    },
+    {
+      "id": "dw_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Deworming: IRD's share among the technical partners",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 50% (30-70%): Evidence Action's Deworm the World Initiative also supports Pakistan's programme."
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "adjustments",
+      "label": "Mobiliser's share",
+      "format": "percent",
+      "formula": "$mobiliser_share",
+      "explainer": "The shared setting: the government's deworming campaigns are carried out with its own money, committed because of the support (normalization.md 2.24)."
+    },
+    {
+      "id": "dw_attribution_share",
+      "section": "adjustments",
+      "label": "Deworming: share of credit used",
+      "format": "percent",
+      "formula": "dw_attribution_share_shared * mobiliser_share",
+      "explainer": "Coverage added to a government programme: the government's delivery is mobilised, so IRD's share among the partners is multiplied by the mobiliser's share.",
+      "credit": "win"
+    },
+    {
+      "id": "dw_missing_data_adj",
+      "section": "adjustments",
+      "label": "Deworming: missing-data discount",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no evaluation measured what IRD's support adds, and the reach is our judgment."
+    },
+    {
+      "id": "dw_wait_discount",
+      "section": "adjustments",
+      "label": "Deworming: discount for the wait until treatment",
+      "format": "multiple",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years)",
+      "explainer": "The income gain's own wait is in ln_income_gain_per_person."
+    },
+    {
+      "id": "dw_total_adj",
+      "section": "adjustments",
+      "label": "Deworming: all adjustments",
+      "format": "small",
+      "formula": "dw_evidence_adj * dw_counterfactual_adj * dw_attribution_share * leverage_funging_adj * dw_wait_discount * dw_missing_data_adj"
+    },
+    {
+      "id": "mh_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Mental health: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 0.75,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.75 (0.5-1): the effect is from trials of WHO's scalable interventions, not of IRD's own counselling, and routine programmes usually do worse than trials."
+    },
+    {
+      "id": "mh_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Mental health: share of the gain clients wouldn't get anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.85,
+        "best": 0.95,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 95% (85-100%): the effect is against trial control arms; little other care is available to these clients."
+    },
+    {
+      "id": "mh_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Mental health: IRD's share of the resources behind the counselling",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 90% (70-100%): IRD delivers it itself; partners give space and referrals."
+    },
+    {
+      "id": "mh_attribution_share",
+      "section": "adjustments",
+      "label": "Mental health: share of credit used",
+      "format": "percent",
+      "formula": "mh_attribution_share_shared",
+      "credit": "delivery"
+    },
+    {
+      "id": "mh_missing_data_adj",
+      "section": "adjustments",
+      "label": "Mental health: missing-data discount",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the reach is our judgment and the effect is from other programmes' trials."
+    },
+    {
+      "id": "mh_total_adj",
+      "section": "adjustments",
+      "label": "Mental health: all adjustments",
+      "format": "small",
+      "formula": "mh_evidence_adj * mh_counterfactual_adj * mh_attribution_share * leverage_funging_adj * dw_wait_discount * mh_missing_data_adj",
+      "explainer": "dw_wait_discount is the plain wait from gift to service, the same for counselling; the effect's own fading is discounted in mh_dalys_per_client."
+    },
+    {
+      "id": "nb_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Newborn: evidence adjustment",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.7 (0.4-1): treatment's effect is from trials, but IRD's counts are its own, unaudited, and the stand-in cost per healthy year for the other projects is rough."
+    },
+    {
+      "id": "nb_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Newborn: share of the infants who wouldn't have been screened and treated anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 70% (40-90%): before the programme few neonatal units in Bangladesh screened for retinopathy; some infants would have been screened by the units Orbis set up."
+    },
+    {
+      "id": "nb_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Newborn: IRD's share of the resources behind the screening and treatment",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 50% (30-80%): the government's neonatal units and ophthalmologists treat; Orbis and UNICEF also support the retinopathy network."
+    },
+    {
+      "id": "nb_attribution_share",
+      "section": "adjustments",
+      "label": "Newborn: share of credit used",
+      "format": "percent",
+      "formula": "nb_attribution_share_shared",
+      "credit": "delivery"
+    },
+    {
+      "id": "nb_missing_data_adj",
+      "section": "adjustments",
+      "label": "Newborn: missing-data discount",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no yearly counts or outcome data from IRD's projects."
+    },
+    {
+      "id": "nb_total_adj",
+      "section": "adjustments",
+      "label": "Newborn: all adjustments",
+      "format": "small",
+      "formula": "nb_evidence_adj * nb_counterfactual_adj * nb_attribution_share * leverage_funging_adj * dw_wait_discount * nb_missing_data_adj"
+    },
+    {
+      "id": "ecd_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Early childhood: evidence adjustment (replicability of the long-run gain)",
+      "format": "multiple",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.5 (0.2-0.8): Jamaica's long-run earnings gain rests on one small trial (129 children); other early-stimulation programmes' long-run effects are mixed."
+    },
+    {
+      "id": "ecd_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Early childhood: share of the children who wouldn't get similar stimulation anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.85,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 85% (60-100%): the playhouses serve poor communities with few early-learning places."
+    },
+    {
+      "id": "ecd_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Early childhood: IRD's share of the resources behind the playhouses",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 80% (50-100%): IRD runs them with its award; communities and local partners give space and volunteers."
+    },
+    {
+      "id": "ecd_attribution_share",
+      "section": "adjustments",
+      "label": "Early childhood: share of credit used",
+      "format": "percent",
+      "formula": "ecd_attribution_share_shared",
+      "credit": "delivery"
+    },
+    {
+      "id": "ecd_missing_data_adj",
+      "section": "adjustments",
+      "label": "Early childhood: missing-data discount",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no outcome data from the playhouses yet."
+    },
+    {
+      "id": "ecd_total_adj",
+      "section": "adjustments",
+      "label": "Early childhood: all adjustments",
+      "format": "small",
+      "formula": "ecd_evidence_adj * ecd_counterfactual_adj * ecd_attribution_share * leverage_funging_adj * dw_wait_discount * ecd_missing_data_adj"
+    },
+    {
+      "id": "child_value_per_death",
+      "section": "outcome",
+      "label": "Value of a child's death averted (under five)",
+      "format": "number",
+      "formula": "@moral_weights.uov_per_death_under5 * $life_value_multiplier"
+    },
+    {
+      "id": "imm_older_value_per_death",
+      "section": "outcome",
+      "label": "Value of an older death averted by vaccination",
+      "format": "number",
+      "formula": "(imm_older_share_5_14 * @moral_weights.uov_per_death_age_5_14 + (1 - imm_older_share_5_14) * @moral_weights.uov_per_death_age_15_49) * $life_value_multiplier"
+    },
+    {
+      "id": "tb_value_per_death",
+      "section": "outcome",
+      "label": "Value of a TB death averted",
+      "format": "number",
+      "formula": "(tb_share_under5 * @moral_weights.uov_per_death_under5 + (1 - tb_share_under5) * (tb_share_5_14_of_over5 * @moral_weights.uov_per_death_age_5_14 + (1 - tb_share_5_14_of_over5) * (tb_share_15_49_of_over15 * @moral_weights.uov_per_death_age_15_49 + (1 - tb_share_15_49_of_over15) * @moral_weights.uov_per_death_age_50_74))) * $life_value_multiplier"
+    },
+    {
+      "id": "inc_extra_fic",
+      "section": "outcome",
+      "label": "Incentives: extra children fully immunized (before adjustments)",
+      "format": "integer",
+      "formula": "inc_children * inc_fic_gain"
+    },
+    {
+      "id": "reg_extra_fic",
+      "section": "outcome",
+      "label": "Registry: extra children fully immunized (before adjustments)",
+      "format": "integer",
+      "formula": "reg_children * reg_fic_gain"
+    },
+    {
+      "id": "inc_deaths_unadj",
+      "section": "outcome",
+      "label": "Incentives: under-five deaths averted before adjustments",
+      "format": "number",
+      "formula": "inc_extra_fic * imm_deaths_per_extra_fic"
+    },
+    {
+      "id": "reg_deaths_unadj",
+      "section": "outcome",
+      "label": "Registry: under-five deaths averted before adjustments",
+      "format": "number",
+      "formula": "reg_extra_fic * imm_deaths_per_extra_fic"
+    },
+    {
+      "id": "tb_deaths_unadj",
+      "section": "outcome",
+      "label": "TB: deaths averted before adjustments",
+      "format": "number",
+      "formula": "tb_patients * tb_risk_untreated * tb_risk_reduction"
+    },
+    {
+      "id": "inc_deaths",
+      "section": "outcome",
+      "label": "Incentives: under-five deaths averted",
+      "format": "number",
+      "formula": "inc_deaths_unadj * inc_total_adj"
+    },
+    {
+      "id": "reg_deaths",
+      "section": "outcome",
+      "label": "Registry: under-five deaths averted",
+      "format": "number",
+      "formula": "reg_deaths_unadj * reg_total_adj"
+    },
+    {
+      "id": "imm_older_deaths",
+      "section": "outcome",
+      "label": "Immunization: deaths averted at five or older",
+      "format": "number",
+      "formula": "(inc_deaths + reg_deaths) * imm_older_ratio * (1 + $discount_rate) ^ -(imm_older_years - imm_years_to_deaths)",
+      "explainer": "Per under-five death averted, discounted for the longer wait."
+    },
+    {
+      "id": "tb_deaths",
+      "section": "outcome",
+      "label": "TB: deaths averted",
+      "format": "number",
+      "formula": "tb_deaths_unadj * tb_total_adj"
+    },
+    {
+      "id": "deaths_averted",
+      "section": "outcome",
+      "label": "Deaths averted",
+      "format": "number",
+      "formula": "inc_deaths + reg_deaths + imm_older_deaths + tb_deaths"
+    },
+    {
+      "id": "imm_uov",
+      "section": "outcome",
+      "label": "Immunization: units of value from deaths averted",
+      "format": "number",
+      "formula": "(inc_deaths + reg_deaths) * child_value_per_death + imm_older_deaths * imm_older_value_per_death"
+    },
+    {
+      "id": "tb_uov",
+      "section": "outcome",
+      "label": "TB: units of value from deaths averted",
+      "format": "number",
+      "formula": "tb_deaths * tb_value_per_death"
+    },
+    {
+      "id": "uov_deaths",
+      "section": "outcome",
+      "label": "Units of value from deaths averted",
+      "format": "number",
+      "formula": "imm_uov + tb_uov"
+    },
+    {
+      "id": "value_per_death",
+      "section": "outcome",
+      "label": "Value of a death averted (units of value), average",
+      "format": "number",
+      "formula": "uov_deaths / deaths_averted"
+    },
+    {
+      "id": "imm_uov_income",
+      "section": "outcome",
+      "label": "Immunization: units of value from the later income of children saved",
+      "format": "number",
+      "formula": "(inc_deaths + reg_deaths) * child_value_per_death * child_income_ratio"
+    },
+    {
+      "id": "dw_uov_income",
+      "section": "outcome",
+      "label": "Deworming: units of value from later income",
+      "format": "number",
+      "formula": "dw_children * ln_income_gain_per_person * resource_sharing_multiplier * dw_total_adj * $uov_per_ln_consumption"
+    },
+    {
+      "id": "ecd_uov_income",
+      "section": "outcome",
+      "label": "Early childhood: units of value from later income",
+      "format": "number",
+      "formula": "ecd_children * ecd_ln_gain_per_person * resource_sharing_multiplier * ecd_total_adj * $uov_per_ln_consumption"
+    },
+    {
+      "id": "uov_income",
+      "section": "outcome",
+      "label": "Units of value from later-life income",
+      "format": "number",
+      "formula": "imm_uov_income + dw_uov_income + ecd_uov_income"
+    },
+    {
+      "id": "uov_stillbirths",
+      "section": "outcome",
+      "label": "Units of value from stillbirths averted",
+      "format": "number",
+      "formula": "people_reached * stillbirths_averted_per_person * @givewell_shared.uov_per_stillbirth * $life_value_multiplier",
+      "explainer": "Zero: no modelled programme averts stillbirths (stillbirths_averted_per_person is 0)."
+    },
+    {
+      "id": "uov_cash",
+      "section": "outcome",
+      "label": "Incentives: units of value from the airtime paid to caregivers",
+      "format": "number",
+      "formula": "inc_transfers_usd * @cash.uov_per_dollar * leverage_funging_adj",
+      "explainer": "Cash handed out with the service (templates.md, direct-health): the airtime is income to poor caregivers, valued as the site values cash given (per dollar donated to a cash charity, which is slightly below per dollar received)."
+    },
+    {
+      "id": "uov_morbidity",
+      "section": "outcome",
+      "label": "Units of value from illness averted",
+      "format": "number",
+      "formula": "(imm_uov + imm_uov_income) * imm_morbidity",
+      "explainer": "Vaccination's illness averted, the site's share for incentivised vaccines. TB illness and deworming's health effects are left out (small)."
+    },
+    {
+      "id": "mh_dalys",
+      "section": "outcome",
+      "label": "Mental health: healthy years gained, after adjustments",
+      "format": "number",
+      "formula": "mh_clients * mh_dalys_per_client * mh_household_multiplier * mh_total_adj",
+      "unit": "DALYs"
+    },
+    {
+      "id": "nb_dalys_adj",
+      "section": "outcome",
+      "label": "Newborn, women's health and surgery: healthy years gained, after adjustments",
+      "format": "number",
+      "formula": "nb_dalys * nb_total_adj",
+      "unit": "DALYs"
+    },
+    {
+      "id": "dalys_bridged",
+      "section": "bridges",
+      "label": "Illness averted, in DALYs",
+      "format": "number",
+      "formula": "mh_dalys + nb_dalys_adj"
+    },
+    {
+      "id": "uov_from_daly",
+      "section": "bridges",
+      "label": "Illness averted, in units of value",
+      "format": "number",
+      "formula": "dalys_bridged * ($uov_per_daly)"
+    },
+    {
+      "id": "w_inc",
+      "section": "outcome",
+      "label": "Weight: incentives' value before adjustments",
+      "format": "number",
+      "formula": "inc_deaths_unadj * child_value_per_death",
+      "explainer": "Weights of the outcome-weighted averages below, for reading only."
+    },
+    {
+      "id": "w_reg",
+      "section": "outcome",
+      "label": "Weight: registry's value before adjustments",
+      "format": "number",
+      "formula": "reg_deaths_unadj * child_value_per_death"
+    },
+    {
+      "id": "w_tb",
+      "section": "outcome",
+      "label": "Weight: TB's value before adjustments",
+      "format": "number",
+      "formula": "tb_deaths_unadj * tb_value_per_death"
+    },
+    {
+      "id": "w_dw",
+      "section": "outcome",
+      "label": "Weight: deworming's value before adjustments",
+      "format": "number",
+      "formula": "dw_children * ln_income_gain_per_person * resource_sharing_multiplier * $uov_per_ln_consumption"
+    },
+    {
+      "id": "w_mh",
+      "section": "outcome",
+      "label": "Weight: counselling's value before adjustments",
+      "format": "number",
+      "formula": "uov_from_daly * mh_dalys / dalys_bridged / mh_total_adj"
+    },
+    {
+      "id": "w_nb",
+      "section": "outcome",
+      "label": "Weight: the newborn line's value before adjustments",
+      "format": "number",
+      "formula": "uov_from_daly * nb_dalys_adj / dalys_bridged / nb_total_adj"
+    },
+    {
+      "id": "w_ecd",
+      "section": "outcome",
+      "label": "Weight: early childhood's value before adjustments",
+      "format": "number",
+      "formula": "ecd_children * ecd_ln_gain_per_person * resource_sharing_multiplier * $uov_per_ln_consumption"
+    },
+    {
+      "id": "w_sum",
+      "section": "outcome",
+      "label": "Sum of the weights",
+      "format": "number",
+      "formula": "w_inc + w_reg + w_tb + w_dw + w_mh + w_nb + w_ecd"
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment (internal and external validity)",
+      "format": "multiple",
+      "formula": "(w_inc * inc_evidence_adj + w_reg * reg_evidence_adj + w_tb * tb_evidence_adj + w_dw * dw_evidence_adj + w_mh * mh_evidence_adj + w_nb * nb_evidence_adj + w_ecd * ecd_evidence_adj) / w_sum",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "internal_validity_adj",
+      "section": "adjustments",
+      "label": "Internal validity of the trials",
+      "format": "multiple",
+      "formula": "evidence_adj / external_validity_adj",
+      "explainer": "The branches' evidence adjustments combine both parts; for reading."
+    },
+    {
+      "id": "external_validity_adj",
+      "section": "adjustments",
+      "label": "External validity",
+      "format": "multiple",
+      "formula": "1",
+      "explainer": "Folded into each branch's evidence adjustment; for reading."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share of the outcome that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "(w_inc * inc_counterfactual_adj + w_reg * reg_counterfactual_adj + w_tb * tb_counterfactual_adj + w_dw * dw_counterfactual_adj + w_mh * mh_counterfactual_adj + w_nb * nb_counterfactual_adj + w_ecd * ecd_counterfactual_adj) / w_sum",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "IRD's share of the resources behind the outcome",
+      "format": "percent",
+      "formula": "(w_inc * inc_attribution_share_shared + w_reg * reg_attribution_share_shared + w_tb * tb_attribution_share_shared + w_dw * dw_attribution_share_shared + w_mh * mh_attribution_share_shared + w_nb * nb_attribution_share_shared + w_ecd * ecd_attribution_share_shared) / w_sum",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used",
+      "format": "percent",
+      "formula": "(w_inc * inc_attribution_share + w_reg * reg_attribution_share + w_tb * tb_attribution_share + w_dw * dw_attribution_share + w_mh * mh_attribution_share + w_nb * nb_attribution_share + w_ecd * ecd_attribution_share) / w_sum",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Delivery adjustment",
+      "format": "percent",
+      "formula": "(w_inc * inc_implementation_adj + w_reg * 1 + w_tb * 1 + w_dw * 1 + w_mh * 1 + w_nb * 1 + w_ecd * 1) / w_sum",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured for this charity",
+      "format": "number",
+      "formula": "(w_inc * inc_missing_data_adj + w_reg * reg_missing_data_adj + w_tb * tb_missing_data_adj + w_dw * dw_missing_data_adj + w_mh * mh_missing_data_adj + w_nb * nb_missing_data_adj + w_ecd * ecd_missing_data_adj) / w_sum",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Discount for the wait until the benefits come",
+      "format": "multiple",
+      "formula": "(w_inc * imm_wait_discount + w_reg * imm_wait_discount + w_tb * tb_wait_discount + w_dw * dw_wait_discount + w_mh * dw_wait_discount + w_nb * dw_wait_discount + w_ecd * dw_wait_discount) / w_sum",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "benefit_midpoint_years",
+      "section": "adjustments",
+      "label": "Years from delivery to the benefits (outcome-weighted)",
+      "format": "number",
+      "formula": "(w_inc * imm_years_to_deaths + w_reg * imm_years_to_deaths + w_tb * tb_years_until_death + w_dw * 0 + w_mh * 0 + w_nb * 0 + w_ecd * ecd_years_until_income) / w_sum",
+      "unit": "years",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined",
+      "format": "small",
+      "formula": "(w_inc * inc_total_adj + w_reg * reg_total_adj + w_tb * tb_total_adj + w_dw * dw_total_adj + w_mh * mh_total_adj + w_nb * nb_total_adj + w_ecd * ecd_total_adj) / w_sum",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "baseline_mortality_rate",
+      "section": "effect",
+      "label": "Annual mortality the programmes can reduce (vaccination and TB, for reading)",
+      "format": "small",
+      "formula": "(inc_extra_fic * imm_unvax_vpd_risk + reg_extra_fic * imm_unvax_vpd_risk + tb_patients * tb_risk_untreated) / (inc_extra_fic + reg_extra_fic + tb_patients)",
+      "unit": "deaths / person",
+      "explainer": "Children brought to full immunization and people with TB linked to care, weighted by number; for reading."
+    },
+    {
+      "id": "mortality_reduction",
+      "section": "effect",
+      "label": "Reduction in that mortality (for reading)",
+      "format": "percent",
+      "formula": "(inc_deaths_unadj + reg_deaths_unadj + tb_deaths_unadj) / ((inc_extra_fic + reg_extra_fic + tb_patients) * baseline_mortality_rate)"
+    },
+    {
+      "id": "indirect_deaths_ratio",
+      "section": "effect",
+      "label": "Indirect deaths per direct death",
+      "format": "number",
+      "formula": "imm_indirect_ratio",
+      "explainer": "In the vaccination branches' deaths per extra child (imm_deaths_per_extra_fic); for reading."
+    },
+    {
+      "id": "deaths_averted_per_person",
+      "section": "effect",
+      "label": "Deaths averted per person reached (before adjustments)",
+      "format": "small",
+      "formula": "(inc_deaths_unadj + reg_deaths_unadj + tb_deaths_unadj) / people_reached"
+    },
+    {
+      "id": "share_under5",
+      "section": "effect",
+      "label": "Share of deaths averted that are of children under five",
+      "format": "percent",
+      "formula": "(inc_deaths + reg_deaths + tb_deaths * tb_share_under5) / deaths_averted"
+    },
+    {
+      "id": "share_5_14_of_over5",
+      "section": "effect",
+      "label": "Of the deaths averted at five or older, share aged 5 to 14",
+      "format": "percent",
+      "formula": "tb_share_5_14_of_over5",
+      "explainer": "TB's split (the largest older group); for reading."
+    },
+    {
+      "id": "share_15_49_of_over15",
+      "section": "effect",
+      "label": "Of the deaths averted at 15 or older, share aged 15 to 49",
+      "format": "percent",
+      "formula": "tb_share_15_49_of_over15",
+      "explainer": "TB's split; for reading."
+    },
+    {
+      "id": "morbidity_value_ratio",
+      "section": "effect",
+      "label": "Illness averted, as a share of the mortality and income benefits",
+      "format": "percent",
+      "formula": "uov_morbidity / (uov_deaths + uov_income)"
+    },
+    {
+      "id": "base_value",
+      "section": "adjustments",
+      "label": "Value the unmodelled shares apply to",
+      "format": "number",
+      "formula": "uov_deaths + uov_stillbirths + uov_income",
+      "explainer": "Deaths, stillbirths and income: the shares below apply to these; the counselling branch's healthy years are added outside them (its household gain is already a side effect of its own)."
+    },
+    {
+      "id": "treatment_costs_share",
+      "section": "adjustments",
+      "label": "Treatment costs averted, as a share of modelled value",
+      "format": "percent",
+      "formula": "@givewell_shared.treatment_costs_averted * (imm_uov + imm_uov_income) / base_value",
+      "explainer": "Prevention (vaccination) averts treatment costs: the site's share, on vaccination's part of the value."
+    },
+    {
+      "id": "rebound_share",
+      "section": "adjustments",
+      "label": "Rebound effects, as a share of value lost",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "No rebound for these programmes."
+    },
+    {
+      "id": "investment_of_income_share",
+      "section": "adjustments",
+      "label": "Investment of income increases, as a share of modelled value",
+      "format": "percent",
+      "formula": "(@givewell_shared.investment_of_income_increases * (imm_uov_income + ecd_uov_income) + @givewell_shared.investment_of_income_increases_deworming * dw_uov_income) / base_value",
+      "explainer": "The site's shares on the income gains (vaccination's at the general figure, deworming's at its own)."
+    },
+    {
+      "id": "imm_herd_share",
+      "section": "adjustments",
+      "label": "Vaccination: herd protection, outbreaks and other supplementary effects, as a share of modelled value",
+      "format": "percent",
+      "formula": "(@givewell_common.herd_immunity + @givewell_common.lower_likelihood_of_infecting_others + @givewell_common.increased_timeliness_of_vaccination + @givewell_common.effects_during_outbreaks + @givewell_common.serotype_replacement + @givewell_common.vaccine_derived_polio_outbreaks) * (imm_uov + imm_uov_income) / base_value",
+      "explainer": "The site's shared supplementary figures for vaccines (herd immunity, fewer infections passed on, earlier vaccination, outbreaks, less serotype replacement, vaccine-derived polio), on vaccination's part of the value."
+    },
+    {
+      "id": "tb_transmission_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "TB: infections and deaths averted among contacts, as a share of the TB branch's value",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.15,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 15% (0-40%): a person with TB infects several others a year before treatment; earlier diagnosis shortens that, and the Karachi prevalence survey found half the child infection risk where case finding had run (0.6% against 1.1%, non-randomised; Khan et al. 2024). Counted only as a share of the deaths the TB branch averts directly, as the secondary cases' timing and treatment are uncertain."
+    },
+    {
+      "id": "tb_transmission_value_share",
+      "section": "adjustments",
+      "label": "TB transmission averted, as a share of modelled value",
+      "format": "percent",
+      "formula": "tb_transmission_share * tb_uov / base_value"
+    },
+    {
+      "id": "tb_prevention_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "TB: preventive treatment of contacts, as a share of the TB branch's value",
+      "format": "percent",
+      "value": {
+        "low": 0.01,
+        "best": 0.04,
+        "high": 0.1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 4% (1-10%): IRD's TB projects also evaluate household contacts and start some on preventive treatment (14,000+ started on 3HP, 24,000+ contacts evaluated, cumulative; ird.global active case finding page), its cost inside the TB spending. Roughly 5% of contacts would develop TB within a few years, preventive treatment stops about 60% of that, and some of those cases would die: per year, a few percent of the deaths case finding averts."
+    },
+    {
+      "id": "tb_prevention_value_share",
+      "section": "adjustments",
+      "label": "TB preventive treatment, as a share of modelled value",
+      "format": "percent",
+      "formula": "tb_prevention_share * tb_uov / base_value"
+    },
+    {
+      "id": "other_unmodelled_share",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Other benefits and harms not modelled, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": -0.05,
+        "best": 0.02,
+        "high": 0.1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment +2% (−5 to +10%): small left-out gains (illness averted by TB treatment, suicides averted by counselling, deworming's health effects, the registry's use in campaigns and outbreaks, diabetes and hypertension screening in South Africa and Bangladesh and community mental-health services in South Africa, whose costs sit inside the TB and mental-health lines) against possible harms (incentives crowding out unpaid motivation after they stop; Global Fund's 2021 finding of misused funds in an anonymised supplier's TB procurement, disputed and settled in 2026)."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled, as a share of modelled value",
+      "format": "percent",
+      "formula": "treatment_costs_share + rebound_share + investment_of_income_share + imm_herd_share + tb_transmission_value_share + tb_prevention_value_share + other_unmodelled_share",
+      "explainer": "Side effects (normalization.md 2.16), each its own row, summed and read at the shared side-effect weight.",
+      "side_effect": "added"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Total units of value",
+      "format": "number",
+      "formula": "(uov_deaths + uov_stillbirths + uov_income) * (1 + unmodelled_benefits_adj) + uov_from_daly + uov_morbidity + uov_cash",
+      "explainer": "The unmodelled shares apply to deaths, stillbirths and income; counselling's healthy years (with their household side effect) and the airtime's value are added outside them, so no side effect is counted on another."
+    },
+    {
+      "id": "uov_per_dollar",
+      "section": "outcome",
+      "label": "Units of value per dollar",
+      "format": "number",
+      "formula": "outcome_total / cost_total"
+    },
+    {
+      "id": "imm_share_of_value",
+      "section": "outcome",
+      "label": "Share of the value from immunization (incentives, registry, airtime)",
+      "format": "percent",
+      "formula": "(imm_uov + imm_uov_income + uov_morbidity + uov_cash) / (uov_deaths + uov_income + uov_from_daly + uov_morbidity + uov_cash)"
+    },
+    {
+      "id": "inc_share_of_value",
+      "section": "outcome",
+      "label": "Share of the value from the incentive programme itself",
+      "format": "percent",
+      "formula": "(inc_deaths * child_value_per_death * (1 + child_income_ratio) * (1 + imm_morbidity) + uov_cash) / (uov_deaths + uov_income + uov_from_daly + uov_morbidity + uov_cash)",
+      "explainer": "Its under-five deaths with their income and illness, plus the airtime; for reading."
+    },
+    {
+      "id": "tb_share_of_value",
+      "section": "outcome",
+      "label": "Share of the value from TB case finding",
+      "format": "percent",
+      "formula": "tb_uov / (uov_deaths + uov_income + uov_from_daly + uov_morbidity + uov_cash)",
+      "explainer": "For reading."
+    },
+    {
+      "id": "other_share_of_value",
+      "section": "outcome",
+      "label": "Share of the value from newborn, women's health, surgery and early childhood",
+      "format": "percent",
+      "formula": "(uov_from_daly * nb_dalys_adj / dalys_bridged + ecd_uov_income) / (uov_deaths + uov_income + uov_from_daly + uov_morbidity + uov_cash)",
+      "explainer": "For reading."
+    },
+    {
+      "id": "dw_share_of_value",
+      "section": "outcome",
+      "label": "Share of the value from deworming support",
+      "format": "percent",
+      "formula": "dw_uov_income / (uov_deaths + uov_income + uov_from_daly + uov_morbidity + uov_cash)",
+      "explainer": "For reading."
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of programme cost",
+      "format": "percent",
+      "formula": "@staff_pay.share_staff_delivered",
+      "explainer": "IRD's programmes are mostly delivered by its own staff (screeners, counsellors, field and call-centre teams); no accounts give its staff costs, so the site's default for staff-delivered programmes."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_health_field"
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "uov_per_donor_dollar",
+      "section": "donor",
+      "label": "Units of value per dollar you give",
+      "format": "number",
+      "formula": "uov_per_dollar * donor_cost_share"
+    }
+  ],
+  "output": {
+    "row": "uov_per_donor_dollar",
+    "unit": "uov",
+    "label": "Units of value per dollar you give",
+    "native": {
+      "row": "uov_per_dollar",
+      "unit": "uov"
+    }
+  },
+  "gaps": [
+    {
+      "what": "Accounts: IRD publishes no financial statements",
+      "handling": "stand-in",
+      "share": 1,
+      "of": "spending",
+      "note": "Every spending row is our estimate: the immunization line from one reported grant (up to $25 million over 2022-2025, Global Innovation Fund), the other lines judged; their total, about $14 million, sits inside IRD's own budget band to Lever for Change ($10.1-25 million). If IRD spends more than assumed for the same reach, the result falls in proportion; the TB branch's reach follows its spending at a published cost per case."
+    },
+    {
+      "what": "Newborn line's other projects: congenital-anomaly screening, women's cancer screening, maternal mental health, infant circumcision, surgical systems",
+      "handling": "stand-in",
+      "share": 0.07,
+      "of": "spending",
+      "note": "No outputs are published, so their spending is valued at a judged cost per healthy year ($500, $150-2,000) from Disease Control Priorities' ranges, at the missing-data discount. Retinopathy-of-prematurity screening, the line's largest reported output, is modelled from IRD's counts."
+    },
+    {
+      "what": "Diabetes and hypertension screening (South Africa, Bangladesh); community mental-health services in South Africa",
+      "handling": "partial",
+      "of": "result",
+      "note": "Their costs sit inside the TB and mental-health lines (integrated screening and the early-childhood project's community work); their benefits are carried by other_unmodelled_share, so the result counts their cost fully and their benefit only roughly."
+    },
+    {
+      "what": "TB preventive treatment of household contacts",
+      "handling": "partial",
+      "of": "result",
+      "note": "A judged 4% (1-10%) of the TB branch's value (tb_prevention_share): 14,000+ contacts started on preventive treatment, cumulative; cost inside TB spending."
+    },
+    {
+      "what": "TB transmission averted",
+      "handling": "partial",
+      "of": "result",
+      "note": "A judged 15% (0-40%) of the TB branch's direct deaths averted, not a transmission model."
+    },
+    {
+      "what": "Suicides averted by counselling; illness averted by TB treatment; deworming's health effects",
+      "handling": "catch-all",
+      "of": "result",
+      "note": "Small benefits carried by other_unmodelled_share (+2%), with the screening and community work above; together with the shared vaccine and income supplements and TB transmission and prevention, the unmodelled shares add about a quarter to deaths and income."
+    },
+    {
+      "what": "TB deaths' ages in Pakistan",
+      "handling": "stand-in",
+      "of": "result",
+      "note": "The site's TB age split for sub-Saharan Africa stands in for Pakistan's (about three quarters of IRD's TB patients); TB is about two fifths of the value, so a Pakistan split could move the result by roughly 5% either way, likely down (fewer young adults with HIV)."
+    }
+  ],
+  "story": {
+    "sentence": "At IRD Global's costs, $1,000 enrols about **{1000 / inc_cost_per_child} children** in Sindh in small airtime rewards for vaccinating on time, or finds about **{1000 / (tb_cost_per_patient * overhead_ratio)} people with TB** and links them to treatment.",
+    "questions": {
+      "tb_cost_per_case_2017": "How much does it cost to find one person with TB and link them to treatment?",
+      "tb_counterfactual_adj": "How many of the people found by screening would not have been treated in time anyway?",
+      "imm_spend": "How much does IRD spend a year on the vaccination incentives and the registry?",
+      "imm_marginal_share": "How much protection do the extra vaccinations give the children the incentives bring back?",
+      "tb_spend": "How much does IRD spend a year on TB?",
+      "tb_risk_untreated": "How likely is someone with TB to die without treatment?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to IRD Global"
+      },
+      {
+        "op": "÷ {cost_total / deaths_averted|$}",
+        "text": "per death averted, at IRD's share of the cost"
+      },
+      {
+        "total": "1000 * deaths_averted / cost_total",
+        "text": "deaths averted: children's through vaccination, mostly adults' through TB care"
+      },
+      {
+        "op": "× {result / (1000 * deaths_averted / cost_total)}",
+        "text": "years of healthy life for each, with later income, illness averted, deworming, counselling, newborn and early-childhood work and the airtime paid to parents"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "beneficiaries": {
+    "PAK": 0.84,
+    "ZAF": 0.13,
+    "BGD": 0.03
+  },
+  "beneficiaries_note": "Our build, by share of the value: the immunization, deworming and most counselling are in Pakistan (Sindh); the TB branch (about two fifths of the value) is split by IRD's cumulative TB counts (about 74% Pakistan, 19% southern Africa, 7% Bangladesh); early childhood (about 6%) is in South Africa; retinopathy screening is in Bangladesh. A judgment."
+}
