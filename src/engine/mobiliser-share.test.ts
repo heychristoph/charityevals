@@ -86,7 +86,7 @@ describe("views", () => {
 // Net harm is shared like credit: these headlines are below zero at every share and shrink towards zero
 // with it (a climate, welfare or payers' cost outweighs the good in our view).
 const NET_HARM = [
-  "animal-policy-international-charityevals", "aspca-charityevals-farm-animals", "carbon180-charityevals", "coalition-for-rainforest-nations-charityevals",
+  "animal-policy-international-charityevals", "aspca-charityevals-farm-animals", "carbon180-charityevals", "headache-services-advocacy-aim", "coalition-for-rainforest-nations-charityevals",
   "drug-policy-alliance-charityevals", "evergreen-collaborative-charityevals", "humane-society-of-the-united-states-charityevals-farm-animals",
   "industrious-labs-charityevals", "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy", "the-humane-league-charityevals-other-programmes",
   "union-of-concerned-scientists-charityevals-climate",
