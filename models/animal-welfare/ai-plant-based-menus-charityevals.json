@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: the AI-first version of the institutional menu work that Sociedade Vegetariana Brasileira and Humane World for Animals do in Brazil with chefs and nutritionists. A small team whose AI writes a costed proposal for every municipality, redesigns each interested network's school menus with a plant-based day under the national school-meal rules, and writes the procurement and training material, while people hold the meetings, check every menu and train cooks by video. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, most of it from the greenhouse gases of the beef the schools no longer buy, part of them from the Amazon and Cerrado clearing that beef drives; the chickens spared and the pupils' health, decades away, are small parts. The biggest uncertainties are how many municipalities adopt and whether they serve AI-designed menus as faithfully without a chef in their kitchen; with no charity's data yet, the result carries the site's missing-data discount, and its range spans several orders of magnitude.",
+  "summary": "An idea, not a charity: the AI-first version of the institutional menu work that Sociedade Vegetariana Brasileira and Humane World for Animals do in Brazil with chefs and nutritionists. A small team whose AI writes a costed proposal for every municipality, redesigns each interested network's school menus with a plant-based day under the national school-meal rules, and writes the procurement and training material, while people hold the meetings, check every menu and train cooks by video. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, most of it from the greenhouse gases of the beef the schools no longer buy, part of them from the clearing of forest for pasture; the animals spared and the pupils' health, decades away, are small parts at the site's shared figures. The biggest uncertainties are how many municipalities adopt and whether they serve AI-designed menus as faithfully without a chef in their kitchen; with no charity's data yet, the result carries the site's missing-data discount, and its range spans several orders of magnitude.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI-first plant-based institutional menus, an idea for a new charity (2026)",
@@ -78,7 +78,7 @@
       "share_adopting": "How many of Brazil's 5,570 municipalities would adopt a plant-based school day with the charity?",
       "ai_delivery_vs_staff": "Do schools serve AI-designed menus as faithfully when cooks are trained by video?",
       "meals_replaced_per_student": "How many meat meals a year does a plant-based day replace for each student?",
-      "beef_luc_marginal_share": "How much forest clearing does a kg less Brazilian beef avoid?",
+      "not_compensated_share": "How much of the school meat meal do children make up at home?",
       "organisation_success": "How likely is a new charity to keep going past its first two years?"
     },
     "steps": [
@@ -549,19 +549,12 @@
       "label": "Suffering in a replaced school meal here, relative to the reference meal",
       "format": "multiple",
       "value": {
-        "low": 0.07,
+        "low": 0.5,
         "best": 1,
         "high": 2
       },
       "kind": "judgment",
-      "source": {
-        "title": "Lacouth (2024), Qualidade nutricional e perfil de sustentabilidade ambiental dos cardápios das escolas estaduais de ensino regular da Paraíba, Universidade Federal da Paraíba (undergraduate thesis), Tabela 03",
-        "url": "https://repositorio.ufpb.br/jspui/bitstream/123456789/30180/1/TCCGCWL2204.pdf",
-        "quote": "Carnes 9,27% ± 2,75% ... Pescados 0% ... Aves e ovos 9,66% ± 6,67%",
-        "note": "Share of the food acquired for the state school menus of Paraíba by group. ACE's meal figures: ACE Meal Replacement Estimates 2025, 'Brazil' tab (https://docs.google.com/spreadsheets/d/11W1pj0_zi0aHabR_degTMNT4wYpf_HbdMqwFxfEiv5k/edit), restated with the weights in facts/sad_factors.json sads_per_meal_replaced's note (chickens × 1.336, cattle × 1.156, pigs × 1.227).",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "1: the shared figure is itself a Latin American canteen meal (Sinergia Animal's, ACE's estimate), so a Brazilian meal takes it as it is (docs/normalization.md, standard steps for diet change). The low end is ACE's own estimate for a Brazilian meal with its fish and shrimp taken out, since school menus serve none (Lacouth 2024, the source cited: no fish bought for the school menus studied): ACE's Brazil meal-replacement tab puts poultry at 0.044, beef at 0.0016 and other mammals at 0.0011 SADs a meal in 2025 SADs, about 0.062 on the shared figure's 2024 basis (the shared figure's own species weights), 0.07 of the shared 0.902. ACE's two figures differ that much for reasons ACE has not given (fish in the canteen meals is one), so the best guess stays at the site's rule and the range carries the difference. High end 2 (meals heavier in chicken than the reference)."
+      "explainer": "1: the shared figure is itself a Latin American canteen meal (Sinergia Animal's, ACE's estimate), so a Brazilian meal takes it as it is (docs/normalization.md, standard steps for diet change). Children's portions are smaller than a canteen meal's, and the shared figure's own low end is ACE's estimate for Sociedade Vegetariana Brasileira's institutional meals; the range 0.5 to 2 covers that, no study comparing the two meals the same way. Brazilian school menus serve almost no fish, which the shared total and species split do not reflect: an open question for the shared meal figure (gaps)."
     },
     {
       "id": "egg_dish_share",
@@ -664,122 +657,22 @@
       "explainer": "Our judgment from PNAE's per-capita reference amounts (the manual cited): a portion of raw boneless beef is 35 g for creche children, 50 g for pre-school and 95 g for primary and lower-secondary pupils (6 to 15), and of chicken breast 55, 60 and 104 g. Municipal networks are about a third creche and pre-school and two-thirds primary, so about 85 g of raw meat a portion, about 0.12 kg of carcass (boneless meat is about 0.7 of the carcass); a little less, 0.11, because some meals replaced had meat only in a soup or snack. From 0.05 (small children, mixed dishes) to 0.15. Smaller than the shared adult meal (facts: diet_effects.meat_per_meal_kg)."
     },
     {
-      "id": "beef_share_of_school_meat",
-      "domain": "share",
-      "section": "effect",
-      "label": "Beef's share of the meat in Brazilian school meals (by weight)",
-      "format": "percent",
-      "value": {
-        "low": 0.35,
-        "best": 0.5,
-        "high": 0.65
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Lacouth (2024), Qualidade nutricional e perfil de sustentabilidade ambiental dos cardápios das escolas estaduais de ensino regular da Paraíba, Universidade Federal da Paraíba (undergraduate thesis), Tabela 03",
-        "url": "https://repositorio.ufpb.br/jspui/bitstream/123456789/30180/1/TCCGCWL2204.pdf",
-        "quote": "Carnes 9,27% ± 2,75% ... Pescados 0% ... Aves e ovos 9,66% ± 6,67% ... produtos cárneos, como o charque, que corresponde a 23% das compras do grupo",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment from what school menus buy: in Paraíba's state school menus, red meat ('Carnes', mostly beef, with charque, dried beef, a quarter of it) was 9.27% of the food bought and poultry and eggs 9.66%, with no fish (Lacouth 2024, the source cited); with eggs a part of the second group, beef is about half of the meat, and pork little. Chicken is cheaper and PNAE guidance favours it, beef is preferred by pupils (both in the same source). 50%, from 35% to 65%; one state's menus, so the range is wide."
-    },
-    {
-      "id": "beef_farm_kg_co2e",
-      "domain": "positive",
-      "section": "effect",
-      "label": "Brazilian beef's emissions to the farm gate, without land-use change (kg CO2e per kg carcass)",
-      "format": "number",
-      "value": {
-        "low": 29.4,
-        "best": 40.9,
-        "high": 58.3
-      },
-      "kind": "judgment",
-      "unit": "kg CO2e / kg",
-      "source": {
-        "title": "Cardoso et al. (2016), Impact of the intensification of beef production in Brazil on greenhouse gas emissions and land use, Agricultural Systems 143, Table 10",
-        "url": "https://doi.org/10.1016/j.agsy.2015.12.007",
-        "quote": "total emissions per kg carcass were estimated to be reduced from 58.3 to 29.4 kg CO2eq/kg carcass",
-        "note": "Table 10, scenario 2: 40.9 kg CO2eq per kg carcass.",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Cardoso et al. 2016's life-cycle assessment of five Brazilian beef systems: 40.9 kg CO2e per kg carcass for the scenario the authors take as close to the Brazilian average (managed Brachiaria pasture), from 29.4 (intensive, finished in confinement) to 58.3 (degraded pasture); mostly enteric methane."
-    },
-    {
-      "id": "beef_luc_kg_co2",
-      "domain": "positive",
-      "section": "effect",
-      "label": "Land-use change footprint of Brazilian beef, national average (kg CO2 per kg carcass)",
-      "format": "number",
-      "value": 66,
-      "kind": "observed",
-      "unit": "kg CO2 / kg",
-      "source": {
-        "title": "Persson, Henders and Cederberg (2014), A method for calculating a land-use change carbon footprint (LUC-CFP) for agricultural commodities: applications to Brazilian beef and soy, Indonesian palm oil, Global Change Biology 20",
-        "url": "https://doi.org/10.1111/gcb.12635",
-        "quote": "We estimate land-use change carbon footprints in 2010 to be 66 tCO2 /t meat (carcass weight) for Brazilian beef ... using a 10 year amortization period",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "The deforestation emissions attributed to each tonne of Brazilian beef on average, spread over ten years after the clearing."
-    },
-    {
-      "id": "beef_luc_marginal_share",
-      "domain": "share",
-      "section": "effect",
-      "label": "Share of that land-use footprint avoided by a fall in Brazilian beef demand",
-      "format": "percent",
-      "value": {
-        "low": 0,
-        "best": 0.25,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Cederberg et al. (2011), Including carbon emissions from deforestation in the carbon footprint of Brazilian beef, Environmental Science & Technology 45",
-        "url": "https://doi.org/10.1021/es103240z",
-        "quote": "Expansion of cattle ranching for beef production is a major cause of deforestation in the LAR.",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment; the site has no rule on land-use change for diet change (the shared US figure leaves it out; global means such as Poore and Nemecek's include it), so this model states its own share. Persson et al.'s 66 is an average attribution: it charges all the pasture expansion of the decade to the beef produced. How much a smaller demand avoids is debated. Cattle are the main use of cleared land in the Amazon and expansion for demand drove it (Cederberg et al. 2011), but much clearing is land speculation that pays for itself whatever beef sells for, enforcement has cut clearing since 2004, and part of the beef not bought by schools is exported instead (the production response). A quarter, from 0 (clearing does not follow demand) to 0.6. At the best guess the land-use change is about 8 of the 30 kg CO2e avoided per kg of meat, a little over a quarter of the climate effect; at 0 the climate effect is about a quarter lower, at 0.6 about two-fifths higher."
-    },
-    {
-      "id": "other_meat_kg_co2e",
-      "domain": "positive",
-      "section": "effect",
-      "label": "Chicken and pork's emissions, including feed (kg CO2e per kg carcass)",
-      "format": "number",
-      "value": {
-        "low": 3,
-        "best": 5,
-        "high": 8
-      },
-      "kind": "judgment",
-      "unit": "kg CO2e / kg",
-      "explainer": "Our judgment from the shared US figure's derivation (facts: diet_effects.us_kg_co2e_per_kg_meat): chicken about 3.5 to 4.5 and pork 5 to 7 kg CO2e per kg carcass on Poore and Nemecek's figures without land-use change; Brazilian chicken eats soy, whose land-use footprint is small per kg of meat (Persson et al. 2014: 0.89 t CO2 per t of soy). Mostly chicken: 5, from 3 to 8."
-    },
-    {
-      "id": "plant_dish_kg_co2e",
-      "domain": "positive",
-      "section": "effect",
-      "label": "Emissions of the plant-based dish served instead, per kg of meat replaced (kg CO2e)",
-      "format": "number",
-      "value": {
-        "low": 0.5,
-        "best": 1,
-        "high": 2
-      },
-      "kind": "judgment",
-      "unit": "kg CO2e / kg",
-      "explainer": "Our judgment: beans, lentils and soy emit about 1 to 3 kg CO2e per kg (Poore and Nemecek 2018, as in the shared US figure's derivation), and the plant dish replacing 100 g of meat is about 50 to 100 g of dry pulses or soy with grains, about 0.1 kg CO2e. 1 per kg of meat, from 0.5 to 2."
-    },
-    {
       "id": "net_kg_co2e_per_kg_meat",
       "section": "effect",
-      "label": "Greenhouse gases avoided per kg of Brazilian school meat displaced, net of the plant-based dish (kg CO2e per kg carcass)",
+      "label": "Farm greenhouse gases avoided per kg of Brazilian school meat, net of the plant-based dish (kg CO2e per kg carcass)",
       "format": "number",
-      "formula": "beef_share_of_school_meat * (beef_farm_kg_co2e + beef_luc_marginal_share * beef_luc_kg_co2) + (1 - beef_share_of_school_meat) * other_meat_kg_co2e - plant_dish_kg_co2e",
+      "formula": "@diet_effects.bra_school_meat_kg_co2e_per_kg",
       "unit": "kg CO2e / kg",
-      "explainer": "Beef's farm-gate emissions plus the judged share of its land-use change, chicken and pork for the rest, less the plant-based dish."
+      "explainer": "The shared figure for Brazilian school meat (facts: diet_effects.bra_school_meat_kg_co2e_per_kg): about half beef at about 41 kg CO2e per kg carcass to the farm gate, half chicken and a little pork at about 5, less the plant dish; no land-use change."
+    },
+    {
+      "id": "luc_kg_co2_per_kg_meat",
+      "section": "effect",
+      "label": "Land-use change CO2 avoided per kg of Brazilian school meat (kg CO2 per kg carcass)",
+      "format": "number",
+      "formula": "@diet_effects.bra_school_meat_luc_kg_co2_per_kg",
+      "unit": "kg CO2 / kg",
+      "explainer": "The shared judgment (facts: diet_effects.bra_school_meat_luc_kg_co2_per_kg): a quarter of Brazilian beef's average land-use footprint (66 kg CO2 per kg carcass) for beef's half of school meat, from none to 0.8 of it; no published estimate gives how much clearing a smaller demand avoids, and the site has no rule on land-use change yet (a proposal is open)."
     },
     {
       "id": "kg_per_tonne",
@@ -801,8 +694,9 @@
       "section": "effect",
       "label": "Tonnes of CO2e avoided per school meal replaced",
       "format": "small",
-      "formula": "school_meat_per_meal_kg * net_kg_co2e_per_kg_meat / kg_per_tonne",
-      "unit": "tCO2e / meal"
+      "formula": "school_meat_per_meal_kg * (net_kg_co2e_per_kg_meat + luc_kg_co2_per_kg_meat) / kg_per_tonne",
+      "unit": "tCO2e / meal",
+      "explainer": "Farm and land-use tonnes together; the climate bridge below weighs methane and farm air pollution on the farm part only."
     },
     {
       "id": "health_dalys_per_kg_meat",
@@ -810,7 +704,7 @@
       "label": "Health, side effect: healthy years gained by eaters per kg of meat not eaten",
       "format": "small",
       "formula": "@diet_effects.health_dalys_per_kg_meat",
-      "explainer": "The shared judgment (facts: diet_effects.health_dalys_per_kg_meat), whose range runs from a small net harm to a gain. For children eating one plant-based school lunch a week the chronic-disease gain is far off (the extra lag for child eaters, below) and small, and a meal with beans keeps its iron; the shared range covers both. A side effect, weighed by the shared slider.",
+      "explainer": "The shared judgment (facts: diet_effects.health_dalys_per_kg_meat), whose range runs from a small net harm to a gain. For children eating one plant-based school lunch a week the chronic-disease gain is far off (the shared extra lag for child eaters, facts: diet.child_eater_extra_lag_years) and small, and a meal with beans keeps its iron; the shared range covers both. A side effect, weighed by the shared slider.",
       "side_effect": "added"
     },
     {
@@ -836,7 +730,7 @@
       "source": {
         "title": "Lombardini and Lankoski (2013), Forced choice restriction in promoting sustainable food consumption: intended and unintended effects of the mandatory vegetarian day in Helsinki schools, Journal of Consumer Policy 36",
         "url": "https://doi.org/10.1007/s10603-013-9221-5",
-        "quote": "In the short term, the vegetarian day decreased participation in school lunch, the amount of food taken and increased plate waste. In the medium term, only the amount of food taken decreased.",
+        "quote": "On vegetarian days, there were clear signs of non-compliance in the short term, manifested as a decrease in the participation in school lunches and in the amount of food taken to the plate and as an increase in plate waste. In the medium term, the only sign of non-compliance was a decrease in the amount of food taken to the plate.",
         "retrieved": "2026-12-01"
       },
       "explainer": "Our judgment of compensation: on the plant-based day some pupils may skip the school meal or eat less of it and eat meat elsewhere, and families may serve a little more meat at home. The nearest measured case is Helsinki's weekly vegetarian day in schools, which lowered participation in the school lunch and the food taken in the short term, and in the medium term only the food taken (Lombardini and Lankoski 2013, the source cited), so part of the change is made up outside the canteen; adult diners with other meals to choose from would make up more, perhaps half. Brazilian public-school pupils have no lunch alternative on site, and for many low-income families the school meal is the day's main meal, so less is made up: 80%, from 50% (as adult diners, or more meat at home) to 100%. Eggs served instead are the egg row, not this one."
@@ -1100,34 +994,28 @@
       "explainer": "The meals replaced over the net result after the egg dishes: a little above 1, so the meals' species split, less the hens' share, adds back up to the net."
     },
     {
-      "id": "school_sads_share_chicken",
-      "domain": "share",
+      "id": "sads_fish",
       "section": "species",
-      "label": "Share of a Brazilian school meal's suffering that falls on chickens",
-      "format": "percent",
-      "value": {
-        "low": 0.92,
-        "best": 0.95,
-        "high": 0.97
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Animal Charity Evaluators, Meal Replacement Estimates 2025, 'Brazil' tab",
-        "url": "https://docs.google.com/spreadsheets/d/11W1pj0_zi0aHabR_degTMNT4wYpf_HbdMqwFxfEiv5k/edit",
-        "cell": "Brazil!A2:L8",
-        "quote": "Poultry,48.17 ... 0.57 ... 1.71 ... 0.044; Beef and buffalo,35.41 ... 0.003 ... 15.7 ... 0.001; Pork + sheep and goat + other meats,17.57 ... 0.01 ... 6.40 ... 0.001",
-        "note": "Columns: supply (kg a person a year, over 1,095.75 meals), animal lives per kg, SADs per animal, SADs per meal (2025 SADs). Per-kg SADs from these and the tab's production adjustments.",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment, in place of the shared split (facts: sad_factors.meal_sads_share_*, ACE's global diet, 92% fish), because a Brazilian school meal is clearly different: school menus serve chicken, beef, eggs and a little pork and almost no fish (no fish bought for the menus Lacouth 2024 studied; beef_share_of_school_meat). ACE's Brazil meal tab gives the suffering per kg: about 1.3 SADs per kg of chicken, 0.06 per kg of beef and 0.08 per kg of pork and other mammals on the shared 2024 basis (0.044, 0.0016 and 0.0011 SADs a meal for 0.044, 0.032 and 0.016 kg in 2025 SADs, restated with the shared figure's weights). With beef half the meat and pork a little, chickens bear 95% of the suffering, from 92% (beef 65%) to 97% (beef 35%); the rest falls on cattle and pigs, counted as pigs. Fish 0. The hens of the egg dishes served instead are taken off the chickens' share below."
+      "label": "SADs averted per dollar you give: fish",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * meat_share_of_net * @sad_factors.meal_sads_share_fish",
+      "explainer": "The shared split of a replaced meal's SADs by species (facts: sad_factors.meal_sads_share_fish, ACE's global diet). Brazilian school menus serve almost no fish; that is a question for the shared meal figure, not this model (gaps)."
+    },
+    {
+      "id": "ced_fish",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: fish",
+      "format": "number",
+      "formula": "sads_fish / @aim_sads.fish_2024 * if($rp_species_weights, @welfare_ranges.fish_vs_chicken, @aim_sads.fish_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's species weight (2024 SADs, the version of the shared figure above) taken out and Rethink Priorities' (relative to a chicken) put in. The formula is the standard one; don't edit it except the version, which must match the SAD figure's."
     },
     {
       "id": "sads_chicken",
       "section": "species",
       "label": "SADs averted per dollar you give: chickens",
       "format": "number",
-      "formula": "sads_per_donor_dollar * (meat_share_of_net * school_sads_share_chicken - egg_sads_added / outcome_total)",
-      "explainer": "The meals' SADs times chickens' share of a Brazilian school meal, less the hens' suffering for the egg dishes served instead."
+      "formula": "sads_per_donor_dollar * (meat_share_of_net * @sad_factors.meal_sads_share_chicken - egg_sads_added / outcome_total)",
+      "explainer": "The shared split of a replaced meal's SADs by species, less the hens' suffering for the egg dishes served instead."
     },
     {
       "id": "ced_chicken",
@@ -1142,8 +1030,8 @@
       "section": "species",
       "label": "SADs averted per dollar you give: pigs",
       "format": "number",
-      "formula": "sads_per_donor_dollar * meat_share_of_net * (1 - school_sads_share_chicken)",
-      "explainer": "The rest of a Brazilian school meal's SADs: cattle and pigs, counted as pigs."
+      "formula": "sads_per_donor_dollar * meat_share_of_net * @sad_factors.meal_sads_share_pig",
+      "explainer": "The shared split of a replaced meal's SADs by species (mammals counted as pigs)."
     },
     {
       "id": "ced_pig",
@@ -1154,11 +1042,19 @@
       "explainer": "Ambitious Impact's species weight (2024 SADs, the version of the shared figure above) taken out and Rethink Priorities' (relative to a chicken) put in. The formula is the standard one; don't edit it except the version, which must match the SAD figure's."
     },
     {
+      "id": "luc_share_of_tonnes",
+      "section": "species",
+      "label": "Climate: land-use change's share of the tonnes",
+      "format": "percent",
+      "formula": "luc_kg_co2_per_kg_meat / (net_kg_co2e_per_kg_meat + luc_kg_co2_per_kg_meat)",
+      "explainer": "The land-use carbon dioxide over all the tonnes avoided: these tonnes carry no methane and no farm ammonia, so the two weights below apply to the farm tonnes only (the climate skeleton's way, as its fuel_share)."
+    },
+    {
       "id": "methane_share",
       "section": "species",
       "label": "Climate: methane's share of the tonnes",
       "format": "percent",
-      "formula": "@diet_effects.methane_share",
+      "formula": "(1 - luc_share_of_tonnes) * @diet_effects.methane_share",
       "explainer": "The shared figure (facts: diet_effects.methane_share), read by the tonnes' bridge."
     },
     {
@@ -1166,7 +1062,7 @@
       "section": "species",
       "label": "Climate: air pollution from farm ammonia, per the site's tonne",
       "format": "number",
-      "formula": "@diet_effects.air_pollution_weight",
+      "formula": "(1 - luc_share_of_tonnes) * @diet_effects.air_pollution_weight",
       "explainer": "The shared figure (facts: diet_effects.air_pollution_weight), read by the tonnes' bridge."
     },
     {
@@ -1193,35 +1089,12 @@
       "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one."
     },
     {
-      "id": "child_eater_extra_lag_years",
-      "domain": "positive",
-      "section": "species",
-      "label": "Health: extra years until the gain when the eaters are children",
-      "format": "number",
-      "value": {
-        "low": 20,
-        "best": 30,
-        "high": 40
-      },
-      "kind": "judgment",
-      "unit": "years",
-      "source": {
-        "title": "Inep, Censo Escolar da Educação Básica 2024: Notas Estatísticas (2025), Tabela M1",
-        "url": "https://cefort.ufam.edu.br/repositoriocp/wp-content/uploads/tainacan-items/71/3943/notas_estatisticas_censo_da_educacao_basica_2024.pdf",
-        "page": "Notas Estatísticas, M4",
-        "quote": "A rede municipal é a principal responsável pela oferta dos anos iniciais do ensino fundamental (69,7% das matrículas), e nos anos finais, apesar do equilíbrio entre as redes municipal (43,6%) e estadual (39,3%)",
-        "note": "A copy of Inep's publication hosted by the Federal University of Amazonas; Inep's own download server was unavailable on the day.",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment: the shared lag (facts: diet.meat_health_lag_years) is for adults, whose diabetes, heart disease and colorectal and breast cancers begin to accrue within years. The eaters here are pupils of municipal networks, which hold the creches and pre-schools and 69.7% of primary enrolments and 43.6% of lower-secondary ones (Inep, the source cited): a median age of about 9. The diseases behind the shared figure accrue mostly from about age 40, so a gain from eating less meat as a child comes about 30 years later than an adult's, and only if the habit lasts (the shared figure's range covers a gain that does not). From 20 (some gain earlier, older pupils) to 40."
-    },
-    {
       "id": "dalys_bridged",
       "section": "species",
       "label": "Health: eaters' healthy years per dollar you give",
       "format": "number",
-      "formula": "dalys_total / cost_total * donor_cost_share * (1 + $discount_rate) ^ -(@diet.meat_health_lag_years + child_eater_extra_lag_years)",
-      "explainer": "Eaters' health gains come years after the diet change (@diet.meat_health_lag_years), and for children decades later (the row above), discounted at the shared rate."
+      "formula": "dalys_total / cost_total * donor_cost_share * (1 + $discount_rate) ^ -(@diet.meat_health_lag_years + @diet.child_eater_extra_lag_years)",
+      "explainer": "Eaters' health gains come years after the diet change (@diet.meat_health_lag_years), and for children decades later (@diet.child_eater_extra_lag_years: about 30 more years for pupils of about 9), discounted at the shared rate."
     },
     {
       "id": "ced_from_daly",
@@ -1236,9 +1109,9 @@
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly",
       "unit": "chicken pain days / $",
-      "explainer": "Chickens and mammals (no fish in Brazilian school meals), already in chicken pain days, plus the tonnes and the eaters' health through their bridges."
+      "explainer": "Every species, already in chicken pain days, plus the tonnes and the eaters' health through their bridges."
     }
   ],
   "output": {
@@ -1250,6 +1123,7 @@
       "unit": "sad"
     },
     "species": [
+      "fish",
       "chicken",
       "pig"
     ]
@@ -1296,19 +1170,19 @@
       "note": "The shared fixed costs of a new charity at scale come from incubated charities paying international salaries; a Brazilian team costs less, which would raise the result: about +40% at the shared low end of $250,000 a year (the reach does not depend on the budget)."
     },
     {
-      "what": "Suffering per Brazilian school meal",
+      "what": "Suffering and species in a Brazilian school meal (a question for the shared meal figure)",
       "handling": "stand-in",
-      "note": "The species split is the model's own for a Brazilian school meal (mostly chickens, no fish), but the total per meal is the site's shared Latin American canteen figure (0.902 SADs), as the site's rule says for Latin American meals. ACE's own Brazil figure for a meal without fish or shrimp is about 0.07 of it; the meal-mix row's range reaches it, and at that low end the animals' part of the result falls about fourteenfold."
+      "note": "The animals' side uses the site's shared per-meal figure (a Latin American canteen meal, 0.902 SADs) and its shared species split (ACE's global diet, 92% fish), as the template requires. Brazilian school menus serve almost no fish (Lacouth 2024: no fish bought for the menus studied). The shared chicken part (0.065 × 0.902 = 0.059 SADs a meal) already matches ACE's own Brazil poultry figure on the same basis; the fish part is what differs: ACE's Brazil meal without fish or shrimp is about 0.07 of the shared total. Whether a Brazilian (school) meal should become its own shared fact, total and split from one source on one SAD basis, is a question for the owner (docs/normalization.md 2.9 and section 5, decision 3; proposal 2026-12-01-land-use-change.md). The animals are a few percent of the result either way."
     },
     {
       "what": "A site-wide rule for land-use change",
       "handling": "stand-in",
-      "note": "The site has no rule on whether diet-change models count the deforestation a fall in meat demand avoids (the shared US figure leaves it out; global means such as Poore and Nemecek's include it). This model counts its own judged share of Brazilian beef's land-use footprint (beef_luc_marginal_share, 25%, from 0 to 60%), a little over a quarter of its climate effect; a site rule would replace it."
+      "note": "The site has no rule on whether diet-change models count the deforestation a fall in meat demand avoids (the shared US figure leaves it out; global means such as Poore and Nemecek's include it). This model reads a shared judgment for Brazilian school meat (facts: diet_effects.bra_school_meat_luc_kg_co2_per_kg: a quarter of Brazilian beef's average land-use footprint, from none to 0.8 of it), a little over a quarter of its tonnes; a proposal for a site rule is open (.claude/skills/build-cea/templates/proposals/2026-12-01-land-use-change.md)."
     },
     {
-      "what": "Methane's share and air pollution for the Brazilian meat mix",
+      "what": "Methane's share of the farm tonnes, and smoke from clearing fires",
       "handling": "stand-in",
-      "note": "The climate bridge reads the shared methane share (45%) and farm air-pollution weight. Brazilian beef's farm emissions are mostly methane, so the mix's methane share is nearer 60% at the defaults, which would raise the climate effect a little; the land-use carbon dioxide carries no ammonia, so the air-pollution weight applied to it overstates it a little."
+      "note": "The farm tonnes take the shared methane share (45%). Brazilian beef's farm emissions are about 92% methane (Cardoso et al. 2016, Table 10, scenario 2), which puts the school-meat mix's farm tonnes near 64%, outside the shared range (30% to 55%): about +7% on the result, a question for the shared figure's reference class (in the proposal). The land-use tonnes carry no methane or farm ammonia, and the smoke of fires used to clear forest, which kills people in the Amazon region, is not counted; it would raise the result, size unknown."
     },
     {
       "what": "Founders' and funders' alternatives",
