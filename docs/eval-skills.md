@@ -118,8 +118,9 @@ its own:
 **Build.** As below (Method, Known limitations): the blind build against the evaluator's model, both in
 the charityevals view.
 
-**Import.** Two numbers. *Fidelity*: the run against the repo's own import of the same source, both in
-the evaluator view, and how many of the source's figures (`expected`) it reproduces; it should be 1, and
+**Import.** Two numbers. *Fidelity*: the run against the repo's own import of the same source, on the
+source's own bottom line (both models' `output.native` row in the evaluator view; else the evaluator view
+in years), and how many of the source's figures (`expected`) it reproduces; it should be 1, and
 it measures reproduction, not prediction (the importer reads the evaluator's sheet by design). *Against
 an independent evaluator*: the run in the charityevals view against a different evaluator's model of the
 charity, which tests whether our standard steps bring two evaluators' work onto one scale. **Limitation:**
@@ -159,6 +160,7 @@ real model in the repo is its own CEA, whose owner (self-evaluation) is unpublis
 | test | SMS reminders for childhood immunisation (2020-06-30) | Suvita | GiveWell (March 2023) |
 | test | Mass-media campaigns for family planning (2020-06-30) | Family Empowerment Media | GiveWell, Kano BOTEC (2023) |
 | test | Iron fortification of wheat flour (2016-06-30) | Fortify Health | GiveWell steady-state (2019); HLI (2024) |
+| test | Community treatment of acute malnutrition (2018-12-31) | Taimaka | GiveWell (2024); HLI (2024) |
 
 **Audit.** Mutation testing of the reviewer: faults of audit-cea's own categories seeded into a copy of
 one of our models, the auditor run once (round 1, the whole skill) with the same prompt as a real
@@ -188,16 +190,138 @@ subagent and read `<dir>/sandbox/audits/<model-id>/audit-r1.md`. Its findings go
 like any audit (copy the file into `audits/<model-id>/` as the next round if acted on). The audit
 backtest's found rate is how much to trust a clean re-audit.
 
-### Status, December 2026
+### First sampled run, December 2026
 
-The harness was revised for the four modes; no import, idea or audit run has been made yet. On today's
-repo, `compare` reproduces six of the nine November build runs (the table below is November's); the
-other three (The Humane League, Sociedade Vegetariana Brasileira, Dansk Vegetarisk Forening) no longer
-build because they read a slider since removed (`$marginal_vs_past_average`), and `compare` lists them as
-not compared. The sandbox script had also drifted: for five of the nine build charities it failed its
-own leak check on content added since November (bulk imports carrying a charity's figure as a benchmark
-row, site pages and tests naming them); it now removes or allows those as described above, and every
-case's sandbox builds.
+Twenty runs at once, five per mode, each a subagent in its own sandbox (`prepare`), on 2026-12-01: the
+fifteen sampled cases (seed 20261201) and the five hand-written ideas. A run took 7–33 minutes. Every
+run could search the web and read pages (WebFetch); Consensus was allowed partway through (the runs
+were told by message; the prompts now say so), and every run that answered had it. Files:
+`evaluation/{blind,dev}-runs/<case>/`; the numbers below are `compare`'s (estimate-age discount off for
+both sides).
+
+**Audit (5 runs: 4 with two seeded faults each, 1 control).** All 8 faults found, every one as a high.
+
+| Model | Faults (effect on the result) | Found | Other high/medium findings |
+|---|---|---|---|
+| ican-charityevals | total expenses ×10 (×0.71); counterfactual applied twice (×0.66) | 2 of 2 | 3 |
+| center-for-global-development-charityevals | 2021 spending ×10 (×0.63); attribution applied twice (×0.21) | 2 of 2 | 2 |
+| unicef-charityevals-protection | people reached ×10 (×1.80); evidence discount applied twice (×0.62) | 2 of 2 | 4 |
+| aclu-charityevals | missing-data step dropped from a branch (×1.36); abortions ×10 (×1.07) | 2 of 2 | 2 |
+| feeding-america-charityevals | none (control) | – | 6 (2 high) |
+
+Read with care: two of the eight were caught by preflight mechanically (attribution twice is INV-22's
+"once"; the dropped missing-data marker is a blocking line), so the reading test is the six others,
+all found, including a ×1.07 typo found by fetching the quoted page. The "other" findings are not
+noise on the whole: the control's second high (Feeding America's credit share removes the
+counterfactual half a second time, +55%, and the same pattern sits in two sibling models) and UNICEF's
+third (a trial's whole-sample effect counted only for children with a disorder, +63%) look like real
+errors in the published models, for their owner. The control's first high is a preflight false
+positive (a row id that equals a shared fact's id with another meaning).
+
+**Import (5 runs).** Fidelity is exact on the source's own bottom line in all five (16 to 608 `expected`
+figures each, none off), although no run could download a sheet (the proxy refuses Google's hosts;
+WebFetch returns no xlsx): formulas were rebuilt from the cached values Google's data export gives, and
+all reproduce. Where the source's unit isn't ours (One Acre Fund, income per dollar), the evaluator view
+in years differs (×0.84) because our own conversion steps differ between the two imports; `compare`
+now shows the native ratio first.
+
+| Charity (source) | Run ÷ repo's import, charityevals view | Independent reference | Run ÷ reference | z, verdict | Evaluators' spread |
+|---|---|---|---|---|---|
+| Evidence Action (SoGive deworming) | 1.00 | GiveWell syphilis; TLYCS water | 2.4; 0.90 | agree; agree | ×2.7 |
+| One Acre Fund (TLYCS) | 0.64 | GiveWell Rwanda | 1.9 | 1.0 agree | ×3.0 |
+| Fortify Health (HLI) | 0.90 | GiveWell (Dec 2021) | 0.17 | −3.6 disagree | ×5.4 |
+| Helen Keller Intl (TLYCS) | 2.77 | GiveWell vitamin A | 17 | 2.1 disagree | ×6.0 |
+| Malaria Consortium (TLYCS Ethiopia) | 0.18 | GiveWell SMC | 0.023 | −3.2 disagree | ×7.8 |
+
+The column that matters for the skill is the second: two importers of the same sheet land up to 5×
+apart in our view, because import-cea's standard steps leave room for judgments the source doesn't make
+(Malaria Consortium: a share of the before-after fall the response caused, 0.25, and cases scaled 0.5;
+Helen Keller: credit for the year's second campaign round the sheet's cost pays for, ×1.9). Those are
+defensible, and the repo's imports don't have them. The independent references are often another
+programme of the same charity (the sampler takes each evaluator's newest standalone model): Malaria
+Consortium's is SMC against an emergency response, Evidence Action's are syphilis and water against
+deworming. Those rows measure the charity's spread of programmes, not the import.
+
+**Build (5 runs).**
+
+| Charity | Reference | Run ÷ reference | z, verdict |
+|---|---|---|---|
+| Sinergia Animal | ACE (2026) | 1.5 | 0.3 agree |
+| Evidence Action | GiveWell syphilis; SoGive deworming; TLYCS water | 3.2; 1.3; 1.2 | agree (all three) |
+| Precision Development | GiveWell (2022) | 0.037 | −1.4 agree (wide ranges) |
+| Jhpiego | GiveWell, SMC (2025) | 0.019 | −8.6 disagree |
+| World Spine Care | HLI (2026) | 0.0085 | −6.0 disagree |
+
+Two of the three large gaps are technical assistance to governments (Precision Development, Jhpiego):
+the run credits the charity with the share of a government service its support added (Jhpiego
+counterfactual 0.13), where the reference counts the service, and both builders say build-cea has no
+recipe for it (proposals filed in their sandboxes). Jhpiego's reference is also its SMC programme alone,
+the run the whole organisation. World Spine Care: a small disability weight, a fifth of it removed for
+half a year, and both branches thin, against HLI's wellbeing estimate.
+
+**Idea (5 runs).** "If it succeeds" against the charity that took the idea up:
+
+| Idea (cutoff) | Reference | Ratio if it succeeds | z, verdict |
+|---|---|---|---|
+| Iron fortification of wheat flour (2016) | HLI; GiveWell (2019) | 2.6; 0.22 | agree; overlap |
+| Humane slaughter for farmed shrimp (2021, dev) | ACE | 0.064 | −0.8 agree |
+| Community malnutrition treatment (2018) | GiveWell; HLI | 0.26; 0.21 | disagree |
+| Mass-media family planning (2020) | GiveWell (Kano) | 0.11 | −2.2 overlap |
+| SMS immunisation reminders (2020) | GiveWell (2023) | 0.033 | −3.5 disagree |
+
+Ideas come out 4–30× below the charity that ran them in four of five, against GiveWell. Part of that is
+limitation (4) above (a charity at scale learned what no idea model could know: reach, cost per child,
+which state); part is that the runs set reach cautiously with nothing to anchor it.
+
+**Leaks found, and fixed in the harness (the runs already made carry them).**
+- The build, import and idea prompts gave `audit-model --exclude <reference model ids>`. The sandbox
+  has no such models anyway; the ids named the charity and state for two idea runs (Family Empowerment
+  Media's Kano, Taimaka). The field is gone, and a test checks an idea prompt names neither the charity
+  nor its references.
+- The sandbox kept text naming a charity by a short label the scrub didn't know: Evidence Action's sheets
+  ("EA India", "EA syphilis"), and "Sinergia" with ACE's figures in docs/normalization.md. Added as
+  aliases. One unnamed note ("ACE used 0.53") can't be caught by name.
+- A portfolio's entry for the removed charity was replaced by placeholder text, which broke the sandbox
+  library (16 errors; three scripts wouldn't run). It is now dropped.
+- Typed-number matches (5 in all) are the same public figure (a charity's own accounts, the census) or
+  chance; late sources are shared template rows (the new-charity success rate, cited from 2025) and an
+  old report at a 2025 upload URL. A journal ISSN read as a year (2076) is no longer flagged.
+
+**What limits this round.**
+- No run could start a subagent (subagents have no Agent tool), so the builders' audit loops were
+  self-audits or the mechanical checks only. The build, import and idea results are of the skills
+  without their independent audit. Next round: run each finished model through `backtest.ts audit` from
+  the top level, and let the builder fix once.
+- The proxy refuses the runs' shell fetches (`scripts/fetch.sh`, curl, the IRS index) for most hosts;
+  WebFetch worked but paraphrases, so quotes are less exact than the skills ask.
+- Parallel runs were told not to run whole-library scripts (`summaries.ts`, `normalization-audit.ts`,
+  `beneficiary-countries.ts`); a write-up's `{{range}}` therefore fails preflight, and four builders
+  removed it.
+
+**Skill gaps the runs reported (for the skills' owner, not fixed here).**
+1. All model skills: a fallback when no subagent tool exists; a fallback for `fetch.sh` behind a proxy
+   (WebFetch); `{{range}}` needs `summaries.ts` first (prose-numbers.md); the skills say
+   `<span data-figure>` where prose-numbers.md says `{{result}}`.
+2. build-cea: a recipe for technical assistance to governments (credit, counterfactual, years a
+   government keeps a service); illness-only outpatient care in poorer countries; zero rows as formulas
+   "0"; a one-line charity can't carry a story; outcome-weighted canonical rows for multi-branch models;
+   INV-4 flags a judgment that equals an unrelated fact by chance (0.85, 0.95).
+3. import-cea: sheets readable only through a data export (no formulas); a source with per-country
+   figures and no total; costs that pay for more rounds than the benefit counts;
+   `scripts/link-mobiliser-share.py` and `link-fx.py` named but not in a sandbox (they carry per-model
+   data); whether `daly_per_child_death` must be pinned.
+4. build-idea-cea: audit-cea's idea check says to open the idea's source page (a blind run can't); which
+   `source.published` and `retrieved` dates a blind run stamps; `variable_costs_later_years` as a
+   formula; demand-creation and producer-commitment ideas.
+5. audit-cea: "Rules: first version in audits/versions.json" is ambiguous (the list is newest first); no
+   script prints every row's value (`audit-model --rows`); canonical formulas aren't checked against the
+   template, nor spending against the charity's lines (both ICAN faults); how to grade a credit-rule
+   breach worth ~12%; donated goods as co-funders or mobilised (normalization.md 2.24 against its own
+   list); `$resource_shares` off while templates apply the pro-rata share.
+
+`compare` still reproduces six of the nine November build runs; the other three (The Humane League,
+Sociedade Vegetariana Brasileira, Dansk Vegetarisk Forening) read a slider since removed and are listed
+as not compared.
 
 ## Build mode
 

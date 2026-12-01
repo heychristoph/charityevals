@@ -54,7 +54,7 @@ const ALIASES = { "against-malaria-foundation": ["AMF"], "the-humane-league": ["
   "dansk-vegetarisk-forening": ["DVF"], "shrimp-welfare-project": ["SWP"], "helen-keller-intl": ["Helen Keller"], "the-life-you-can-save": ["TLYCS"],
   "family-empowerment-media": ["FEM"],
   // "EA" alone is also effective altruism, which skills mention; the sheet labels are Evidence Action's.
-  "evidence-action": ["EA India", "EA Beta", "EA syphilis", "EA incubator"] };
+  "evidence-action": ["EA India", "EA Beta", "EA syphilis", "EA incubator"], "sinergia-animal": ["Sinergia"] };
 const walk = (d) => fs.readdirSync(d).flatMap((f) => {
   const p = path.join(d, f);
   return fs.statSync(p).isDirectory() ? walk(p) : f.endsWith(".json") ? [p] : [];
@@ -178,7 +178,9 @@ let redacted = 0;
 // from a removed model goes.
 const scrub = (v, k, facts) => {
   if (typeof v === "string") return k !== "id" && k !== "formula" && names_re.test(v) ? (redacted++, k === "url" ? "https://example.org/removed-for-a-blind-run" : "(removed for a blind run)") : v;
-  const goes = (x) => x && typeof x === "object" && ((facts && typeof x.id === "string" && names_re.test(x.id) && !keptText.includes(`.${x.id}`)) || (typeof x.models === "string" && names_re.test(x.models)));
+  // A list member that is an id, or an entry for the charity (a portfolio's members), goes rather than
+  // leave an unknown id.
+  const goes = (x) => (typeof x === "string" && /^[a-z0-9][a-z0-9_-]*$/.test(x) && names_re.test(x)) || x && typeof x === "object" && ((facts && typeof x.id === "string" && names_re.test(x.id) && !keptText.includes(`.${x.id}`)) || (typeof x.models === "string" && names_re.test(x.models)) || (typeof x.charity === "string" && names_re.test(x.charity)));
   if (Array.isArray(v)) return v.filter((x) => !goes(x) || (redacted++, false)).map((x) => scrub(x, k, facts));
   if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).filter(([kk]) => !names_re.test(kk) || (redacted++, false)).map(([kk, x]) => [kk, scrub(x, kk, facts)]));
   return v;

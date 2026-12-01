@@ -24,7 +24,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { assumptionValues, buildLibrary, headline, type Library, type ResolvedModel } from "../src/engine/model";
+import { assumptionValues, buildLibrary, compute, headline, type Library, type ResolvedModel } from "../src/engine/model";
 import { modelRange, storedDistribution } from "../src/engine/figures";
 import { checkModel } from "../src/engine/check-model";
 import { simulate } from "../src/engine/montecarlo";
@@ -334,7 +334,12 @@ function compare(only: string[]) {
           const oOwn = headline(lib, run, av, {}, "evaluator");
           const { errors, matched } = checkModel(lib, run, () => true, av);
           const off = errors.filter((x) => /expected/.test(x)).length;
-          out.import.push({ c, line: `| ${c.set} | ${c.charity} | fidelity | ${refCell} | ${fmt(eOwn)} | ${fmt(oOwn)} | **${(oOwn / eOwn).toPrecision(3)}** | ${matched} reproduced, ${off} off | ${figCell(ef)} | ${figCell(rf)} | ${(rf.mid / ef.mid).toPrecision(3)} | – | – | – |` });
+          // The source's own bottom line where both models name one (a unit other than ours, e.g. income
+          // per dollar, reaches our unit through our own steps, which the two imports may set differently).
+          const native = (m: ResolvedModel) => (m.output?.native ? compute(lib, m, av, {}, "evaluator")[m.output.native.row] : NaN);
+          const nr = native(run) / native(ev);
+          const fid = Number.isFinite(nr) ? `**${nr.toPrecision(3)}** (${run.output!.native!.unit}); ${(oOwn / eOwn).toPrecision(3)} in years` : `**${(oOwn / eOwn).toPrecision(3)}**`;
+          out.import.push({ c, line: `| ${c.set} | ${c.charity} | fidelity | ${refCell} | ${fmt(eOwn)} | ${fmt(oOwn)} | ${fid} | ${matched} reproduced, ${off} off | ${figCell(ef)} | ${figCell(rf)} | ${(rf.mid / ef.mid).toPrecision(3)} | – | – | – |` });
         } else {
           out.import.push({ c, line: `| ${c.set} | ${c.charity} | independent | ${refCell} | ${fmt(eOwn)} | – | – | – | ${figCell(ef)} | ${figCell(rf)} | ${vs(rf, ef)} | ${spread} | ${leaks(ev.id)} |` });
         }
