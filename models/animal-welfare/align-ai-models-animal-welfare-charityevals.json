@@ -135,7 +135,7 @@
   "story": {
     "sentence": "$1,000 to a new charity getting Chinese and other non-US AI developers to train their models to care about animals would see **{1000 * meals_replaced_per_year * implementation_adj * counterfactual_adj / cost_total} meals with animal products a year** swapped for plant-based ones through the assistants' food answers, if the charity keeps going and a developer adopts.",
     "questions": {
-      "share_reached": "What share of these assistants' cooking questions will be answered by models trained to care about animals because of the charity?",
+      "share_reached": "If a developer adopts, what share of these assistants' cooking and diet questions will its trained models answer?",
       "usage_growth": "How much will people's use of AI assistants grow by the 2030s?",
       "organisation_success": "How likely is a new charity to keep going past its first two years?",
       "adoption_chance": "How likely is it that a Chinese or other non-US developer adopts the charity's training within five years?",
@@ -359,10 +359,31 @@
       "explainer": "Our judgment: the paper gives no split of the health category. Its definition and examples span medical questions, workouts, skin care, stress and weight loss; what to eat runs through weight loss, fitness and health conditions. A fifth, from 8% (mostly medical and beauty questions) to 35% (diet is the commonest health topic people bring to assistants)."
     },
     {
+      "id": "diet_open_request_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of diet-advice messages that leave the food open (plans, what to eat to lose weight)",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Appendix A (classifier examples for Health, Fitness, Beauty or Self Care)",
+        "url": "https://www.nber.org/papers/w34255",
+        "page": "Appendix A, p. 47",
+        "quote": "Quiero perder peso, ¿cómo empiezo?",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: unlike cooking requests, which mostly name a dish (open_request_share), a question about what to eat mostly leaves the foods open: how to start losing weight (the classifier's own example), a week's meal plan, good protein sources. Some name a food ('is chicken healthier than beef?'). 70%, from 40% to 90%."
+    },
+    {
       "id": "diet_vs_cooking_effect",
       "domain": "positive",
       "section": "reach",
-      "label": "Meals changed per diet-advice message, against a cooking message",
+      "label": "Meals changed per changed open diet answer, against a changed open cooking answer",
       "format": "multiple",
       "value": {
         "low": 0.2,
@@ -377,7 +398,7 @@
         "quote": "Quiero perder peso, ¿cómo empiezo?",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment: the cooking chain's figures (share_answers_changed, meals_replaced_per_changed_answer) stand in for diet advice, weighted by this ratio, since no study measures either. A diet answer names foods in general (protein sources, a week's plan) rather than one dish, so fewer of its words become a specific meal, though a plan can touch many meals; and health framing often favours chicken and fish, which an animal-caring model weighs against legumes and tofu. Half a cooking message's effect, from a fifth to as much."
+      "explainer": "Our judgment of strength only (how open each kind is, is open_request_share and diet_open_request_share): the cooking chain's plant_option_share and meals_replaced_per_changed_answer stand in for diet advice, which nothing measures. A changed diet answer names foods in general (protein sources, a week's plan) rather than one dish, so fewer of its words become a specific meal, though a plan can touch many meals; and health framing often favours chicken and fish, which an animal-caring model weighs against legumes and tofu. Half a changed open cooking answer's effect, from a fifth to as much."
     },
     {
       "id": "reference_food_messages_per_year",
@@ -385,8 +406,8 @@
       "label": "Recipe, cooking and diet messages a year to ChatGPT, at June 2025 volume, in cooking-message equivalents",
       "format": "integer",
       "unit": "messages / year",
-      "formula": "chatgpt_messages_per_day * 365 * (cooking_share + health_share * food_share_of_health * diet_vs_cooking_effect)",
-      "explainer": "Messages a day × 365 days × (the cooking share + the diet-advice share of health messages weighted by its effect against a cooking message)."
+      "formula": "chatgpt_messages_per_day * 365 * (cooking_share + health_share * food_share_of_health * diet_vs_cooking_effect * diet_open_request_share / open_request_share)",
+      "explainer": "Messages a day × 365 days × (the cooking share + the diet-advice share of health messages, weighted by its open share against cooking's and by a changed open diet answer's strength against a cooking one), in cooking-message equivalents, so that the cooking chain's share of answers changed (open_request_share × plant_option_share) applies to the whole."
     },
     {
       "id": "addressable_vs_reference",
@@ -569,13 +590,13 @@
       "id": "oz_per_meal",
       "domain": "positive",
       "section": "reach",
-      "label": "Ounces of meat, fish or other animal product in a meal",
+      "label": "Ounces of animal products (meat, fish, dairy, eggs) in a meal",
       "format": "number",
       "unit": "oz / meal",
       "value": {
         "low": 3,
-        "best": 4,
-        "high": 6
+        "best": 5,
+        "high": 8
       },
       "kind": "judgment",
       "source": {
@@ -584,7 +605,7 @@
         "quote": "3 Ounces Poultry or Meat",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment, to turn ounces into meals: a recommended serving of meat, poultry or fish is 3 ounces, the size of a deck of cards (the sheet cited, which also notes that most Americans eat more than that), and portions in a meal run larger; 4 ounces, from 3 to 6."
+      "explainer": "Our judgment, to turn ounces into meals: the trial's ounces count all meats and animal products, dairy and eggs included, so a meal's animal-product ounces exceed a 3-ounce serving of meat or poultry (the size of a deck of cards, the sheet cited, which also notes that most Americans eat more than that). 5 ounces, from 3 (meat only) to 8 (a meal with meat and cheese or milk)."
     },
     {
       "id": "intervention_weeks",
@@ -807,9 +828,9 @@
       "label": "Share of the adopting developer's served answers that carry the trained behaviour",
       "format": "percent",
       "value": {
-        "low": 0.4,
-        "best": 0.7,
-        "high": 0.9
+        "low": 0.5,
+        "best": 0.8,
+        "high": 0.95
       },
       "kind": "judgment",
       "source": {
@@ -818,7 +839,7 @@
         "quote": "Get animal welfare benchmarks into model cards",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment: a developer may report the evaluation without training on it, train it into one model family and not the next, or serve the model behind system prompts and fine-tunes (apps built on open weights) that override it. 70% of the adopting developer's cooking traffic gets the behaviour as trained, from 40% (evaluation reported, training light) to 90%."
+      "explainer": "Our judgment: a developer that reports the evaluation without training on it is a draw of adoption_chance, not this row's. Here, a developer that has adopted may train it into one model family and not the next, or serve the model behind system prompts and fine-tunes (apps built on open weights) that override it. 80% of the adopting developer's food traffic gets the behaviour as trained, from 50% (later families drop it; most open-weight traffic served through fine-tuned apps) to 95%."
     },
     {
       "id": "adoption_chance",
@@ -934,12 +955,12 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "Green, Smith and Mathur (2025), Meaningfully reducing consumption of meat and animal products is an unsolved problem: A meta-analysis, Appetite",
-        "url": "https://doi.org/10.1016/j.appet.2025.108233",
-        "quote": "existing approaches do not provide a proven remedy to MAP consumption",
+        "title": "Carfora, Zeiske and others (2022), Adding Dynamic Norm to Environmental Information in Messages Promoting the Reduction of Meat Consumption, Environmental Communication",
+        "url": "https://doi.org/10.1080/17524032.2022.2062019",
+        "quote": "environmental only messages were even counterproductive in receivers with a relatively strong intrinsic motivation",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of backfire in the main chain (normalization.md 2.16): some users react against answers that seem to lecture them and eat more meat, or move to an assistant without the behaviour. Developers train against unprompted moralising, which keeps this small: 4% off the result, from none to 25%."
+      "explainer": "Our judgment of backfire in the main chain (normalization.md 2.16): messages to eat less meat can backfire with some receivers (a month of chatbot messages was counterproductive for one group in the trial cited), and some users react against answers that seem to lecture them and eat more meat, or move to an assistant without the behaviour. Developers train against unprompted moralising, which keeps this small: 4% off the result, from none to 25%."
     },
     {
       "id": "developer_turn_away_side_effect",
@@ -954,13 +975,7 @@
       },
       "kind": "judgment",
       "side_effect": "added",
-      "source": {
-        "title": "Green, Smith and Mathur (2025), Meaningfully reducing consumption of meat and animal products is an unsolved problem: A meta-analysis, Appetite",
-        "url": "https://doi.org/10.1016/j.appet.2025.108233",
-        "quote": "existing approaches do not provide a proven remedy to MAP consumption",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment of a system effect: a developer embarrassed by complaints about its model's answers on food may turn away from other groups' later asks. 1% off the result, from none to 5%."
+      "explainer": "Our judgment of a system effect, with no study to anchor it: a developer embarrassed by complaints about its model's answers on food may turn away from other groups' later asks. 1% off the result, from none to 5%."
     },
     {
       "id": "outcome_total",
