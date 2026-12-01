@@ -32,6 +32,8 @@ src=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$dest"
 # No rsync (a cloud runner whose package mirror is down): the same copy in node.
 command -v rsync >/dev/null || rsync() { node "$src/evaluation/copy-tree.mjs" "$@"; }
+# Scripts that read git (scripts/summaries.ts) need a repository: one commit of the sandbox as made, no history.
+git_init() { git -C "$dest" init -q && git -C "$dest" add -A && git -C "$dest" -c user.name=sandbox -c user.email=sandbox@localhost commit -q -m "sandbox" >/dev/null; }
 keep=()
 [ "$mode" = import ] && keep=(--include scripts/convert-sheet.py --include scripts/convert-guesstimate.py)
 # evaluation/ goes whole: the cases, prompts and runs name every case's charity, idea and cutoff.
@@ -43,6 +45,7 @@ mkdir -p "$dest/generated" # scripts write there (scripts/summaries.ts)
 if [ "$mode" = audit ]; then
   rsync -a "$src/models/grants/" "$dest/models/grants/" # an audit compares with peers, bulk imports included
   for id in "$@"; do rm -rf "$dest/audits/$id"; done
+  git_init
   echo "sandbox (audit) at $dest without earlier audits of: $*"
   exit 0
 fi
@@ -283,4 +286,5 @@ if (hits.length) {
   process.exit(1);
 }
 JS
+git_init
 echo "sandbox ($mode) at $dest without: $*"

@@ -462,6 +462,13 @@ function collect(caseId: string, dirArg: string) {
     writeFileSync(to, JSON.stringify({ ...f, rows }, null, 2) + "\n");
   }
   if (c.mode === "idea") copy(join(sb, "charities", `${c.idea!.id}.json`), join(out, "charities", `${c.idea!.id}.json`));
+  // The charity record as the builder left it (spending, lines), kept beside the run for reading only: merged
+  // into the library it would also change what the references compute (missing_data.thin_share).
+  else {
+    const rec = join(sb, "charities", `${c.charity}.json`), repoRec = join(root, "charities", `${c.charity}.json`);
+    rmSync(join(out, "charity-record.json"), { force: true });
+    if (existsSync(rec) && (!existsSync(repoRec) || JSON.stringify(read(rec)) !== JSON.stringify(read(repoRec)))) copy(rec, join(out, "charity-record.json"));
+  }
   console.log(`collected ${caseId} into ${out.slice(root.length + 1)}`);
 }
 
