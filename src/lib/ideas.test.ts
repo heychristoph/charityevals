@@ -30,8 +30,10 @@ describe("the Ideas page", () => {
   });
 
   it("keeps the ideas off the rankings", () => {
-    const ranked = new Set(site.results.map((r) => r.charity.id));
-    for (const r of ideas) expect(ranked.has(r.charity.id), r.charity.id).toBe(false);
+    // A charity that took an idea up can rank on a model of its actual work; the idea's estimate never counts.
+    const ranked = new Set(site.results.flatMap((r) => r.evaluators.flatMap((e) => e.programs.map((p) => p.result.model.id))));
+    for (const r of ideas) expect(ranked.has(r.model.id), r.model.id).toBe(false);
+    for (const r of site.results) for (const e of r.evaluators) for (const p of e.programs) expect(p.result.model.theoretical, p.result.model.id).toBeFalsy();
   });
 
   it("links the charity that runs an idea: its page here if it has a model of its actual work, else its website", () => {
