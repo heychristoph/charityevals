@@ -35,6 +35,8 @@ BHF's health spending was £54.2m. The accounts don't split it by activity, so t
 
 Deaths averted are valued at the site's value of a death by age. Heart patients die at the ages of UK cardiovascular deaths (GBD 2023: four in five at 70 or older), using the five-year values above 70. Heart patients die sooner than others their age, so each of their deaths counts at 85% (Reitan et al. 2024). Cardiac-arrest survivors are younger, and count at 80%. Every branch is multiplied by the shared "How much we count a programme whose results aren't measured" (50% by default).
 
+**NHS costs.** A death averted adds NHS care: a cardiac-arrest survivor's stay in intensive care and hospital (£50,000 per survivor to discharge in 2011-12 prices, deaths in hospital included; Petrie et al. 2015, one London centre), then, for every survivor, about £{{row:survivor_nhs_cost_gbp_per_year}} a year over the years left (people with heart disease in their sixties to eighties; NHS spending per person rises steeply with age). Education also averts some admissions (7% fewer in the Cochrane review, 27% for education started in hospital; we take {{row:info_admission_rrr}}). The net extra spending, about £{{row:nhs_cost_per_death_averted_gbp}} per death averted, is public money, valued as what it costs taxpayers (the site's rule for public money). It takes back {{row:nhs_cost_share_of_value}} of the health value.
+
 ### What drives the result
 
 - **The dose of education a reader gets:** a hundredth of a trial programme, 0.3% to 3%. This moves the result about 5 times.
@@ -78,6 +80,8 @@ Audit of 15 November 2026 (round 3, the first kept on file): no high findings, 2
 - **Heart patients' remaining life:** a death averted among heart patients now counts at 85% of a death at the same age (a new shared figure from Reitan et al. 2024), as cardiac-arrest survivors already did. The result fell from 0.0047 to 0.0042.
 - **Smaller fixes:** two stale reach figures in this write-up.
 
+Method fix (1 December 2026): the survivors' added NHS care had been left out because it was a cost ("not counted as a harm"), while the same row would have counted savings. Methods don't depend on the sign, so NHS money is now counted both ways in the main chain: survivors' hospital stays and later care, less the admissions education averts, valued at what public money costs its payers (UK taxes' payer multiple, a shared figure now). The result fell from 0.0038 to 0.0033. The change needs a verification round.
+
 ### Sources
 
 - [BHF Annual Report and Accounts 2025-26](https://www.bhf.org.uk/what-we-do/-/media/files/annual_report_and_accounts_2025-26.pdf) (p. 29-32, 109, 125, 136)
@@ -89,3 +93,6 @@ Audit of 15 November 2026 (round 3, the first kept on file): no high findings, 2
 - [Reitan et al. 2024, Excess mortality and loss of life expectancy after myocardial infarction (Circulation)](https://doi.org/10.1161/CIRCULATIONAHA.124.068739)
 - [Resuscitation Council UK, epidemiology of cardiac arrest (2025 guidelines)](https://www.resus.org.uk/library/2025-resuscitation-guidelines/epidemiology-cardiac-arrest-guidelines)
 - Hasselqvist-Ax et al., NEJM 2015; Pollack et al., Circulation 2018 (abstracts via Europe PMC)
+- [Petrie et al. 2015, Hospital costs of out-of-hospital cardiac arrest patients treated in intensive care (BMJ Open; abstract via Europe PMC)](https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1136/bmjopen-2014-005797&resultType=core&format=json)
+- [ONS, National life tables, England and Wales: 2021 to 2023](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/bulletins/nationallifetablesunitedkingdom/2021to2023)
+- [Full Fact, How much of the NHS budget is spent on people over 85? (2018)](https://fullfact.org/health/how-much-nhs-budget-spent-people-over-85/); [ICAEW, More people are living longer: how much will it cost? (2023)](https://www.icaew.com/insights/insights-specials/the-future-of-tax-and-public-spending/more-people-are-living-longer-how-much-will-it-cost)

@@ -1,7 +1,7 @@
 # Audit: macmillan-cancer-support-charityevals, round 4 (verification of the changes since round 3)
 
 Result: 2.110e-6 daly/$ = 0.002110 years of healthy life per $1,000 (combined range 4.1e-4 – 0.0108; joint low–high on the model's own ranges 8.4e-5 – 0.047); cause median 0.3585 (×0.0059). Verdict: pass.
-Model-sha: 772b9ff35e1f600fc412a98f6784923f6e3114d6268ad813e62c0dbe6912eea9
+Model-sha: 6e536897e59f18442f51e0e90ebee0d1f0b121d5b3983216cf048a6e9fbd5dca
 Rules: 0.3.13
 
 Scope: only the changes in commit 4cfb259 (model rows, write-up). Mechanical: audit-model.ts gives 0 high / 0 medium / 5 low, the same five as round 3 (evidence_adj diagnostic, three unused context rows, far-below with its explanation in the summary). The result moved from 2.111e-6 to 2.110e-6 daly/$ (under 0.1%), as expected from adding `wait_discount` to a branch worth about 4%. generated/ untouched (git status clean apart from this file).
@@ -30,3 +30,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (1 Dec 2026): uk_payer_multiple now reads the shared @public_funds.uk_tax_payer_multiple (same value and range; the British Heart Foundation's health model reads it too). No value change. Mechanical: headline unchanged, against 1be90087.
