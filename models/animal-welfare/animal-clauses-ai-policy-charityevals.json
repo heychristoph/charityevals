@@ -244,7 +244,7 @@
       "label": "Spending on the modelled programme (US dollars)",
       "format": "usd",
       "formula": "program_expenses",
-      "explainer": "The whole programme is the modelled one: getting AI screening of the mandatory slaughterhouse camera footage written into how Germany's authorities enforce animal welfare law. The charity's other drafting (animal clauses in German AI rules) is not modelled; the write-up names it."
+      "explainer": "The programme's spending, of which the AI screening ask is modelled: getting AI screening of the mandatory slaughterhouse camera footage written into how Germany's authorities enforce animal welfare law. The charity's other drafting (animal clauses in German AI rules) is inside this cost but not modelled (the gaps list and the write-up name it)."
     },
     {
       "id": "overhead_ratio",
@@ -431,19 +431,18 @@
       "label": "Chance the AI screening ask is adopted, given the charity campaigns",
       "format": "percent",
       "value": {
-        "low": 0.07,
-        "best": 0.25,
-        "high": 0.5
+        "low": 0.03,
+        "best": 0.15,
+        "high": 0.4
       },
       "kind": "judgment",
       "source": {
-        "title": "Bundestag printed paper 21/6809 (2026), Annex 3: the federal government's reply to the Bundesrat",
-        "url": "https://dserver.bundestag.de/btd/21/068/2106809.pdf",
-        "page": "23",
-        "quote": "Die Umsetzung weiterer Tierschutzvorhaben wird die Bundesregierung in einem nächsten Schritt zeitnah und noch in dieser Legislaturperiode vorbereiten",
+        "title": "AI Governance for Animals Hub, Theory of change",
+        "url": "https://aigah.org/theory-of-change.html",
+        "quote": "CCTV is mandatory in slaughterhouses in all four UK nations and in Spain. England required it first, in 2018, and Northern Ireland most recently, from August 2026.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of the chance that, within the charity's first five years, the federal ministry or the large slaughtering Länder require or adopt AI screening of the footage the law makes available to them every working day. For: the federal veterinary chamber asked for evaluation methods including AI and the county association for ways to check the footage from the office (Bundestag hearing, September 2026), both governing parties praised a motion for it in principle and want to go 'step by step', and the government promises more animal welfare measures this term (the reply cited). Against: the Greens' motion for mandatory AI evaluation (printed paper 21/8976) was rejected in November 2026 (Bundestag record, https://www.bundestag.de/dokumente/textarchiv/2026/kw45-de-tierschutzgesetz-1225086), the meat industry asks for cost-conscious implementation, and data protection and the Länder's staff are hurdles. A quarter, from 7% to half. A separate event from whether the charity keeps going."
+      "explainer": "Our judgment of the chance that, within the charity's first five years, the federal ministry or the large slaughtering Länder require or adopt AI screening of the footage the law makes available to them every working day. Reference class: of the five jurisdictions with mandatory slaughterhouse cameras before Germany (the four UK nations and Spain, the page cited), none has its regulator screen the footage with software, after about fifteen to twenty jurisdiction-years in all; where such software runs, its alerts go to the company, not the regulator (the same page). Laplace's rule on that record gives about 5% a year, about a fifth over the four years the charity campaigns. For Germany: the federal veterinary chamber asked for evaluation methods including AI and the county association for ways to check the footage from the office (Bundestag hearing, September 2026), the governing parties want to go 'step by step', and the government promises more animal welfare measures this term (printed paper 21/6809, p. 23); against: the Greens' motion for mandatory AI evaluation (printed paper 21/8976) was rejected in November 2026 (Bundestag record, https://www.bundestag.de/dokumente/textarchiv/2026/kw45-de-tierschutzgesetz-1225086), the meat industry asks for cost-conscious implementation, and data protection and the Länder's staff are hurdles. 15%, from 3% to 40%. A separate event from whether the charity keeps going."
     },
     {
       "id": "years_of_impact",
@@ -541,45 +540,19 @@
     },
     {
       "id": "screening_cost_eur_per_plant_year",
-      "domain": "positive",
       "section": "effect",
       "label": "Public cost of AI screening per plant a year (euros)",
       "format": "number",
-      "value": {
-        "low": 5000,
-        "best": 15000,
-        "high": 50000
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Bundestag printed paper 21/6809 (2026), compliance costs of the administration",
-        "url": "https://dserver.bundestag.de/btd/21/068/2106809.pdf",
-        "page": "15",
-        "quote": "Hierfür wird ein Zeitaufwand von durchschnittlich 240 Minuten pro Fall angenommen.",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment: no impact analysis prices AI screening (docs/normalization.md 2.21 asks for the regulator's own, and the bill's covers only the cameras and quarterly spot-checks: about €740 a plant a year for the cameras and four hours of an official veterinarian's review a quarter, at €69.30 an hour). Screening adds software and computing for the footage of each plant's 10 to 30 cameras, a few thousand to a few tens of thousands of euros a year depending on whether the Länder share one system, and an official veterinarian's time to review the flagged clips and follow them up, about two hours a week (about €7,000 a year). €15,000, from €5,000 (one shared system, few flags) to €50,000 (separate commercial licences and much review). Paid from the Länder's budgets, so valued as public money (2.20), not as a compliance cost."
+      "formula": "@slaughter_cctv.ai_screening_cost_eur_per_plant_year",
+      "explainer": "The shared figure (facts: slaughter_cctv.ai_screening_cost_eur_per_plant_year): software for about a dozen cameras a plant, priced from a general AI video analytics licence taken at about twice for specialised software, and an official veterinarian's review and follow-up of the flags at about 20 minutes a slaughter day at the Länder's €69.30 an hour; beyond the spot-check review the law already budgets. Paid from the Länder's budgets, so valued as public money (docs/normalization.md 2.23), not as a compliance cost."
     },
     {
       "id": "review_cost_share",
-      "domain": "share",
       "section": "effect",
       "label": "Share of the screening's cost that is veterinarians' review of the flags",
       "format": "percent",
-      "value": {
-        "low": 0.25,
-        "best": 0.5,
-        "high": 0.75
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Bundestag printed paper 21/6809 (2026), compliance costs of the administration",
-        "url": "https://dserver.bundestag.de/btd/21/068/2106809.pdf",
-        "page": "15",
-        "quote": "Der Lohnsatz entspricht den Lohnkosten des höheren Dienstes auf der Verwaltungsebene der Länder (69,30 Euro).",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment, from the cost per plant above: about €7,000 of €15,000 a year is an official veterinarian's time reviewing and following up flags (about two hours a week at the bill's €69.30 an hour), the rest software and computing. Half, from a quarter (costly separate licences) to three quarters (one cheap shared system). The review is spent only where the flags are acted on; the software is paid either way."
+      "formula": "@slaughter_cctv.ai_screening_review_share",
+      "explainer": "The shared figure (facts: slaughter_cctv.ai_screening_review_share): about half, the rest software and computing. The review is spent only where the flags are acted on; the software is paid either way."
     },
     {
       "id": "cost_delivered_factor",
@@ -591,20 +564,20 @@
       "explainer": "The software is paid in full; the review only in the share of cases the authorities act on (implementation_adj below), so the cost takes the delivered share in its review part only (docs/normalization.md 2.21: a won rule's cost takes the branch's delivered share)."
     },
     {
-      "id": "public_cost_usd_per_year",
+      "id": "screening_public_usd_per_year",
       "section": "effect",
       "label": "Public cost of the screening a year, if the ask is won (US dollars)",
       "format": "usd",
       "formula": "plants_covered * share_covered_if_won * scale_share_if_running * screening_cost_eur_per_plant_year * @fx.usd_per_eur_2025",
-      "explainer": "The plants brought under screening (the same shares as the animals) × the cost per plant, at the 2025 exchange rate."
+      "explainer": "The plants brought under screening × the cost per plant, at the 2025 exchange rate. The plants take the same shares as the animals; a partial win is likeliest in the Länder with the largest plants, where it would cover a larger share of the animals than of the plants, so in partial wins this slightly overstates the cost (by under a tenth at the defaults)."
     },
     {
       "id": "payer_consumption",
       "section": "effect",
-      "label": "Spending per person of the people who pay (rich-country stand-in, survey scale)",
+      "label": "Spending per person of the people who pay (German taxpayers, survey scale)",
       "format": "usd",
-      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
-      "explainer": "The site's European figure (UK household consumption per person on the survey scale), standing in for German taxpayers', whose consumption is close to the UK's."
+      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr * @public_funds.deu_consumption_vs_uk_2024",
+      "explainer": "UK household consumption per person on the survey scale × Germany's over the UK's (@public_funds.deu_consumption_vs_uk_2024, 0.805 at market exchange rates), for the German taxpayers who pay; how their taxes fall is the shared multiple for EU member states in the next row."
     },
     {
       "id": "public_payer_uov_per_dollar",
@@ -650,10 +623,11 @@
       "source": {
         "title": "Siegel, König and Lazar (2022), The impact of electronic monitoring on employees' job satisfaction, stress, performance, and counterproductive work behavior: a meta-analysis, Computers in Human Behavior Reports 8: 100227",
         "url": "https://doi.org/10.1016/j.chbr.2022.100227",
-        "quote": "A random-effects model indicated a small negative effect of monitoring on job satisfaction, r=-.09, and a small positive effect on stress, r=.12.",
+        "quote": "Results indicate that electronic monitoring slightly decreases job satisfaction, r = −0.10, and slightly increases stress, r = .11",
+        "note": "Open access (CC BY): abstract read through OpenAlex; preprint at https://osf.io/fk5ez. The publisher refused automated fetches of the article page.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment. Electronic monitoring lowers job satisfaction a little and raises stress a little (the meta-analysis cited: r of −0.09 and 0.12, about a fifth of a standard deviation); here the cameras are already required, and the law forbids using the footage to check workers' performance, so software screening it adds only part of that. A fifth of a standard deviation of job satisfaction carried into life satisfaction (about 2 points' standard deviation) at a quarter, and a quarter of that for the screening alone: about 0.02 points a year, from none to 0.08."
+      "explainer": "Our judgment. Electronic monitoring lowers job satisfaction a little and raises stress a little (the meta-analysis cited: r of −0.10 and 0.11, about a fifth of a standard deviation); here the cameras are already required, and the law forbids using the footage to check workers' performance, so software screening it adds only part of that. A fifth of a standard deviation of job satisfaction carried into life satisfaction (about 2 points' standard deviation) at a quarter, and a quarter of that for the screening alone: about 0.02 points a year, from none to 0.08."
     },
     {
       "id": "evidence_adj",
@@ -681,7 +655,7 @@
         "quote": "the software will select a clip when the stunner is moved",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment. Some large operators already screen their own footage with software and show the clips to their animal welfare officer (Vion's system with Deloitte's AI4Animals, built with Eyes on Animals and the Dutch Society for the Protection of Animals; Vion runs plants in Germany, though it does not say which of its plants use it). Screening for the authority adds most where no such system runs and some where one does (the operator's own review is not enforcement). 90%, from 70% to all. No group or authority is known to be piloting AI screening of the mandatory footage in Germany: the AI Governance for Animals Hub works on the same ask in the UK and Spain, not Germany."
+      "explainer": "Our judgment. Some large operators already screen their own footage with software and show the clips to their animal welfare officer (Vion's system with Deloitte's AI4Animals, built with Eyes on Animals and the Dutch Society for the Protection of Animals; Vion runs plants in Germany, though it does not say which of its plants use it). Screening for the authority adds most where no such system runs and some where one does (the operator's own review is not enforcement). The step applies to the animals' gain and the workers' loss, not to the public cost, which the authority pays at every covered plant. 90%, from 70% to all. No group or authority is known to be piloting AI screening of the mandatory footage in Germany: the AI Governance for Animals Hub works on the same ask in the UK and Spain, not Germany."
     },
     {
       "id": "attribution_share_shared",
@@ -822,8 +796,8 @@
       "label": "Public money spent on the screening (units of value, negative)",
       "format": "number",
       "unit": "uov",
-      "formula": "-public_cost_usd_per_year * cost_delivered_factor * public_payer_uov_per_dollar * p_success * discounted_years * counterfactual_adj * attribution_share * success_adj * missing_data_adj",
-      "explainer": "What the won ask costs the Länder's taxpayers (docs/normalization.md 2.20 and 2.21): the yearly public cost valued as money lost by those who pay, over the same chance, years, counterfactual, credit, success and missing-data steps as the animals' gain, and the delivered share in its review part (cost_delivered_factor); not the evidence step, which is about the benefits."
+      "formula": "-screening_public_usd_per_year * cost_delivered_factor * public_payer_uov_per_dollar * p_success * discounted_years * attribution_share * success_adj * missing_data_adj",
+      "explainer": "What the won ask costs the Länder's taxpayers (docs/normalization.md 2.20 and 2.21): the yearly public cost valued as money lost by those who pay, over the same chance, years, credit, success and missing-data steps as the animals' gain, and the delivered share in its review part (cost_delivered_factor). Not the evidence step, which is about the benefits, and not the counterfactual step: the authority pays for screening at plants whose operators already run their own software too."
     },
     {
       "id": "workers_wellbys",
@@ -834,7 +808,7 @@
       "unit": "WELLBYs",
       "side_effect": "added",
       "formula": "-workers_watched * share_covered_if_won * scale_share_if_running * wellby_loss_per_worker_year * p_success * discounted_years * counterfactual_adj * attribution_share * success_adj * missing_data_adj",
-      "explainer": "A harm of the ask: workers in the filmed areas whose footage software watches lose a little job satisfaction (the judgment above), in WELLBYs, over the same chance, years and steps as the public cost. It reaches the result through the shared WELLBY bridge in the species section (docs/normalization.md 2.6)."
+      "explainer": "A harm of the ask: workers in the filmed areas whose footage software watches lose a little job satisfaction (the judgment above), in WELLBYs, over the same chance, years and steps as the animals' gain (the counterfactual step included: workers already under an operator's software lose less). It reaches the result through the shared WELLBY bridge in the species section (docs/normalization.md 2.6)."
     },
     {
       "id": "people_uov",
