@@ -757,15 +757,44 @@
    "explainer": "Losses averted, less the feed and harvest the saved fish still need, less the added pumping cost: about 3% of the crop's value at full practice. The crop-advice meta-analyses (digital advice raising yields about 4% in Fabregas, Kremer and Schilbach 2019, https://doi.org/10.1126/science.aay3038; profits about 5% in Gouroubera et al. 2025, https://doi.org/10.3389/fsufs.2024.1514546; no yield gain from a voice hotline in Cole and Fernando 2021, https://doi.org/10.1093/ej/ueaa084) are averages over all farmers offered advice, most of whom did not follow all of it, and about crops: context, not this full-practice figure. Losses from wrong AI advice are the side-effect row, applied to this gain too."
   },
   {
-   "id": "farmer_consumption_multiple",
+   "id": "farm_household_ratio",
    "domain": "positive",
    "section": "effect",
-   "label": "Consumption per person of carp-farming households against India's survey mean",
+   "label": "Carp-farming households' size relative to India's average household",
+   "format": "multiple",
+   "value": {
+    "low": 0.8,
+    "best": 1.0,
+    "high": 1.3
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "The DHS Program, STATcompiler: mean number of household members (HC_MEMB_H_MNM), IA2020DHS, by state",
+    "url": "https://api.dhsprogram.com/rest/dhs/data?indicatorIds=HC_MEMB_H_MNM&countryIds=IA&breakdown=subnational&surveyIds=IA2020DHS",
+    "quote": "Andhra Pradesh 3.5",
+    "note": "India's mean is in facts: household_size.india; Andhra Pradesh with Telangana 3.6.",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Our judgment: Andhra Pradesh's households average 3.5 people (the source), 0.8 times India's mean (facts: household_size.india), the low end. Households that own or lease several hectares of pond run larger than the state's mean, as larger landholders' households do across rural India (more adult sons and their families farming together), so about 1.25 times the state's mean: 1.0 times India's mean. Up to 1.3 (joint families, 5.7 people)."
+  },
+  {
+   "id": "farm_household_size",
+   "section": "effect",
+   "label": "Household size of a carp-farming family (people)",
+   "format": "number",
+   "formula": "@household_size.india * farm_household_ratio",
+   "explainer": "India's shared mean household (facts: household_size.india) times the ratio above."
+  },
+  {
+   "id": "farm_household_consumption_multiple",
+   "domain": "positive",
+   "section": "effect",
+   "label": "A carp-farming household's consumption, in India's survey mean per person",
    "format": "number",
    "value": {
-    "low": 1.5,
-    "best": 2.5,
-    "high": 5
+    "low": 7.5,
+    "best": 12.5,
+    "high": 25
    },
    "kind": "judgment",
    "source": {
@@ -776,7 +805,15 @@
     "note": "Net income ₹54,181 a hectare after a lease of ₹61,775 (about 2010). Leasing is common: the 'Banta' villages lease out their ponds (pp. 2-3).",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment, from the source's margins. A typical farm nets ₹54,181 a hectare after paying ₹61,775 of lease; carried to 2024 with India's consumer prices (facts: cpi.ind_2024 227.6 on 2010's 100) and the 2024 exchange rate (fx.usd_per_inr_2024), about $1,470 a hectare for a lessee and $3,150 for an owner who farms his own pond. For a 5-ha farm and a household of five that is about $1,470 and $3,150 a person of income, and consumption a little below income (about four fifths): some 1.9 and 4.0 times India's survey mean of about $628 a person (facts: survey_consumption.ind_na_consumption_per_person_2024 × survey_to_na_ind). With about half the farms leased, and a dollar weighing more for the poorer household, 2.5 times, from 1.5 (smaller lessees, reached by phone) to 5 (owners of larger farms)."
+   "explainer": "Our judgment, from the source's margins, for the whole household. A typical farm nets ₹54,181 a hectare after paying ₹61,775 of lease; carried to 2024 with India's consumer prices (facts: cpi.ind_2024 227.6 on 2010's 100) and the 2024 exchange rate (fx.usd_per_inr_2024), about $1,470 a hectare for a lessee and $3,150 for an owner who farms his own pond. A 5-ha farm's household then has about $7,370 or $15,770 of income, and consumes a little below it (about four fifths): some 9.4 and 20 times India's survey mean of about $628 a person (facts: survey_consumption.ind_na_consumption_per_person_2024 × survey_to_na_ind). With about half the farms leased, and a dollar weighing more for the poorer household, 12.5 times, from 7.5 (smaller lessees, reached by phone) to 25 (owners of larger farms). The household's consumption is fixed by the farm's income, so its size changes only how many people share it."
+  },
+  {
+   "id": "farmer_consumption_multiple",
+   "section": "effect",
+   "label": "Consumption per person of carp-farming households against India's survey mean",
+   "format": "number",
+   "formula": "farm_household_consumption_multiple / farm_household_size",
+   "explainer": "The household's consumption shared among its members: about 2.8 times India's survey mean at the defaults."
   },
   {
    "id": "farmer_consumption_per_person",
@@ -787,40 +824,12 @@
    "explainer": "India's national-accounts consumption per person times the shared survey ratio (docs/normalization.md 2.14) times the farmers' multiple above."
   },
   {
-   "id": "farm_household_size",
-   "domain": "positive",
-   "section": "effect",
-   "label": "People in a carp-farming household",
-   "format": "number",
-   "value": {
-    "low": 4.4,
-    "best": 5,
-    "high": 6.5
-   },
-   "kind": "judgment",
-   "source": {
-    "title": "The DHS Program, STATcompiler: mean number of household members (HC_MEMB_H_MNM), IA2020DHS",
-    "url": "https://api.dhsprogram.com/rest/dhs/data?indicatorIds=HC_MEMB_H_MNM&countryIds=IA&breakdown=all",
-    "note": "India's mean, 4.4 (facts: household_size.india), the low end.",
-    "retrieved": "2026-12-01"
-   },
-   "explainer": "Our judgment: India's mean household is 4.4 people (facts: household_size.india); farm households owning or leasing several hectares of pond are a little larger, and five is the figure the consumption multiple's arithmetic uses. From 4.4 to 6.5 (joint families)."
-  },
-  {
    "id": "farmer_gain_per_farm_year",
    "section": "effect",
    "label": "A farm's net income gain a year at full practice (US dollars)",
    "format": "usd",
    "formula": "fish_per_farm * crop_value_usd_per_fish * farmer_net_gain_share",
    "explainer": "The fish on a farm times each one's crop value times the net gain share."
-  },
-  {
-   "id": "farmer_ln_gain_per_farm_year",
-   "section": "effect",
-   "label": "A farm's gain a year on the log scale of consumption (people × log units)",
-   "format": "small",
-   "formula": "farm_household_size * ln(1 + farmer_gain_per_farm_year / (farm_household_size * farmer_consumption_per_person))",
-   "explainer": "The site's way to value an income gain to the people who get it (docs/normalization.md 2.14; One Acre Fund, Heifer and GiveDirectly do the same): the log of the household's consumption with the gain over without it, for each of its members. At full practice the gain is about a sixth of a household's consumption, so the log counts it about 7% below a marginal dollar-for-dollar value. The adjustments that follow (practice kept up, AI adoption, credit) are shares of farms, applied to this per-farm value."
   },
   {
    "id": "evidence_adj",
@@ -1001,8 +1010,8 @@
    "section": "adjustments",
    "label": "Total adjustment for the farmers' gain",
    "format": "percent",
-   "formula": "evidence_adj * counterfactual_adj * farmers_attribution_share * implementation_adj * ai_vs_visit_adoption * success_adj * missing_data_adj",
-   "explainer": "The same adjustments as the fish's, with the farmers' own credit share in place of the mobilised one."
+   "formula": "evidence_adj * counterfactual_adj * farmers_attribution_share * success_adj * missing_data_adj",
+   "explainer": "The same adjustments as the fish's, with the farmers' own credit share in place of the mobilised one; the shares of practice each farm achieves (implementation_adj, ai_vs_visit_adoption) are inside the farm's gain, before its log is taken."
   },
   {
    "id": "intensification_side_effect",
@@ -1062,6 +1071,22 @@
    "format": "small",
    "formula": "outcome_total / cost_total",
    "explainer": "Suffering averted per dollar of the new charity's first five years."
+  },
+  {
+   "id": "farmer_gain_achieved_per_farm_year",
+   "section": "outcome",
+   "label": "A farm's net income gain a year at the practice it achieves (US dollars)",
+   "format": "usd",
+   "formula": "farmer_gain_per_farm_year * implementation_adj * ai_vs_visit_adoption",
+   "explainer": "The full-practice gain times the share of the practice a visited farm keeps up and the AI-first design's share of that: both are how much of the practice each farm achieves, so they shrink each farm's gain rather than the number of farms gaining."
+  },
+  {
+   "id": "farmer_ln_gain_per_farm_year",
+   "section": "outcome",
+   "label": "A farm's gain a year on the log scale of consumption (people × log units)",
+   "format": "small",
+   "formula": "farm_household_size * ln(1 + farmer_gain_achieved_per_farm_year / (farm_household_size * farmer_consumption_per_person))",
+   "explainer": "The site's way to value an income gain to the people who get it (docs/normalization.md 2.14; One Acre Fund, Heifer and GiveDirectly do the same): the log of the household's consumption with the gain each farm actually gets over without it, for each of its members. The gain is a few percent of the household's consumption, so the log counts it about 3% below a marginal dollar-for-dollar value. The remaining adjustments (others' advice, credit, success, missing data) are shares of farms or of the whole and apply to this per-farm value."
   },
   {
    "id": "farmers_uov",
