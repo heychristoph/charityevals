@@ -88,7 +88,7 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 pays for radio adverts and shows that get women using modern contraception for **{1000 * user_years_per_dollar} more years** in all, by Ambitious Impact's 2020 estimate for a campaign in Ghana.","questions":{"gap_reduction":"How much of the gap in women's use of modern contraception did the radio campaign close in its trial?","value_per_user_year":"How much good does a year of modern contraception do, counted as years of doubled income for one person?","share_of_women_reached":"What share of women of childbearing age does the campaign reach?","scale_cost_burkina_faso":"What did the trial campaign in Burkina Faso cost to run for two years, in dollars?","diminishing_returns":"How much of the campaign's effect lasts over eight years of broadcasting?","p_execution_success":"What is the chance that the scaled-up campaign works as planned?","government_cost_per_user_year":"What does the government spend on supplies for each extra woman using contraception for a year, in dollars?"},"steps":[{"total":"1000|$","text":"given to Family Empowerment Media"},{"op":"÷ {1 / user_years_per_dollar|$}","text":"per extra year a woman uses modern contraception, allowing for the chance the campaign fails"},{"total":"1000 * user_years_per_dollar","text":"extra years of modern contraception"},{"op":"× {result / (1000 * user_years_per_dollar)}","text":"years of healthy life for each, from healthier mothers and babies, women's earnings and more for their children, less what the government's money for the supplies would have done elsewhere, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {"sentence":"$1,000 pays for radio adverts and shows that get women using modern contraception for **{1000 * user_years_per_dollar} more years** in all, by Ambitious Impact's 2020 estimate for a campaign in Ghana.","questions":{"gap_reduction":"How much of the gap in women's use of modern contraception did the radio campaign close in its trial?","value_per_user_year":"How much good does a year of modern contraception do, counted as years of doubled income for one person?","share_of_women_reached":"What share of women of childbearing age does the campaign reach?","p_execution_success":"What is the chance that the scaled-up campaign works as planned?","government_cost_per_user_year":"What does the government spend on supplies for each extra woman using contraception for a year, in dollars?","budget_discount":"What share of the trial campaign's budget would a new charity need to run it?","generalizability_discount":"How much of the trial's effect would a new charity in a new country achieve?"},"steps":[{"total":"1000|$","text":"given to Family Empowerment Media"},{"op":"÷ {1 / user_years_per_dollar|$}","text":"per extra year a woman uses modern contraception, allowing for the chance the campaign fails"},{"total":"1000 * user_years_per_dollar","text":"extra years of modern contraception"},{"op":"× {result / (1000 * user_years_per_dollar)}","text":"years of healthy life for each, from healthier mothers and babies, women's earnings and more for their children, less what the government's money for the supplies would have done elsewhere, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "cost_per_birth_averted",
@@ -101,7 +101,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1tpgaXnlh__4YD11WjcGg2Iz1z3NqZHb-WMAnv4XDxHo/edit",
     "cell": "CEA!B4"
    },
-   "explainer": "Ambitious Impact's bottom line ('cross comparable endline' on its Summary tab, B2): about $43 per unintended birth averted, the figure its report leads with. It leaves out its co-founder and funding counterfactuals (Summary C2, $72 with them), so nothing needs removing for our view.",
+   "explainer": "Ambitious Impact's bottom line ('cross comparable endline' on its Summary tab, B2): about $43 per unintended birth averted, the figure its report leads with. It leaves out its counterfactuals: Summary C2 ($72) adds the co-founders', the funding's and the government spending's, so nothing needs removing for our view.",
    "unit": "$ per birth averted"
   },
   {
@@ -265,7 +265,11 @@
    "id": "budget_discount",
    "label": "Discount to the budget for consistency with other interventions",
    "section": "costs",
-   "value": 0.6,
+   "value": {
+    "low": 0.4,
+    "best": 0.6,
+    "high": 1.0
+   },
    "kind": "judgment",
    "domain": "share",
    "source": {
@@ -273,7 +277,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1tpgaXnlh__4YD11WjcGg2Iz1z3NqZHb-WMAnv4XDxHo/edit",
     "cell": "CEA!B37"
    },
-   "explainer": "Ambitious Impact takes 60% of the scaled Burkina Faso budget, to cost this idea on the same footing as its other 2020 family planning ideas.",
+   "explainer": "Ambitious Impact takes 60% of the scaled Burkina Faso budget, to cost this idea on the same footing as its other 2020 family planning ideas: a best guess of what a new, lean charity would spend. After the cut it costs about $0.33 per woman reached a year (the yearly cost over the women reached in Ghana); Family Empowerment Media's own Kano campaign cost about $0.20 per woman reached ($440,000 for 2.24 million women, in GiveWell's model of it, family-empowerment-media-planning-radio-campaigns-with-fem-kano), so the cut looks reasonable or even cautious. The range, 40% to 100% of the trial's budget, is ours.",
    "format": "percent"
   },
   {
@@ -382,16 +386,20 @@
    "id": "generalizability_discount",
    "label": "Generalizability discount",
    "section": "effect",
-   "formula": "max(0, 1 - effect_sd / gap_reduction)",
-   "expected": 0.6415770609,
+   "value": {
+    "low": 0.5,
+    "best": 0.6415770609,
+    "high": 0.8
+   },
+   "kind": "judgment",
+   "domain": "share",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1tpgaXnlh__4YD11WjcGg2Iz1z3NqZHb-WMAnv4XDxHo/edit",
     "cell": "CEA!B51"
    },
-   "explainer": "Ambitious Impact shrinks the trial's effect by one standard deviation, to allow for a new charity in a new country doing less well. A validity adjustment for this programme, so our view keeps it. The sheet's formula is 1 − SD / effect; the floor at zero is ours, so that a draw of the effect below one standard deviation counts as no effect rather than a harm (it doesn't change the best guess).",
-   "format": "percent",
-   "domain": "share"
+   "explainer": "Ambitious Impact shrinks the trial's effect to allow for a new charity in a new country doing less well: its formula is 1 − SD / effect (0.03 / 0.0837, B50 over B49), so the effect less one standard deviation, 64% of it. A validity adjustment for this programme, so our view keeps it. Here it is an input at Ambitious Impact's value, with a range that is ours (50% to 80%): the trial's own uncertainty is already in the effect's range, and taking off one standard deviation from every draw of it would count that uncertainty twice.",
+   "format": "percent"
   },
   {
    "id": "effect_after_discount",
@@ -851,7 +859,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1tpgaXnlh__4YD11WjcGg2Iz1z3NqZHb-WMAnv4XDxHo/edit",
     "cell": "Inputs and calculations!B12"
    },
-   "explainer": "Source linked in the sheet: https://population.un.org/wpp/Download/Standard/Population/",
+   "explainer": "Ambitious Impact labels it 15 to 49, but 57.4% matches the share of Ghana's population aged 15 to 64; the share aged 15 to 49 is smaller. We keep Ambitious Impact's value. Its effect on the result mostly cancels, since the Burkina Faso figure (B16) has the same issue and the budget is scaled by the ratio of the two.\n\nSource linked in the sheet: https://population.un.org/wpp/Download/Standard/Population/",
    "format": "percent"
   },
   {
@@ -907,7 +915,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1tpgaXnlh__4YD11WjcGg2Iz1z3NqZHb-WMAnv4XDxHo/edit",
     "cell": "Inputs and calculations!B16"
    },
-   "explainer": "Source linked in the sheet: https://population.un.org/wpp/Download/Standard/Population/",
+   "explainer": "Ambitious Impact labels it 15 to 49, but 51.8% matches the share of Burkina Faso's population aged 15 to 64; the share aged 15 to 49 is smaller. We keep Ambitious Impact's value (see the Ghana row).\n\nSource linked in the sheet: https://population.un.org/wpp/Download/Standard/Population/",
    "format": "percent"
   },
   {
@@ -1199,7 +1207,7 @@
    "label": "Value of a year of modern contraception (GiveWell, low-income countries)",
    "section": "contraception_value",
    "formula": "@givewell_shared.uov_per_cyp_low_income + @givewell_shared.uov_per_cyp_deaths_low_income * ($life_value_multiplier - 1)",
-   "explainer": "**Changed for consistency.** Ambitious Impact counts a year of contraception through the births it averts (and their descendants) and reports their effects in separate figures it never adds up: $559 per DALY of maternal illness averted, income generated, maternal deaths averted. Our view uses GiveWell's value of one year of modern contraception (its 'Valuing contraception' model), the figure every family planning model on the site uses: better health for women and children (maternal and child deaths and illness), women's earnings, more for existing children and well-being. GiveWell publishes no figure for Ghana; this is its low-income-country average. The part from deaths averted moves with the weight on a life under Your values, and with lives added on, the births that never happen and their descendants are counted by the site's shared step.",
+   "explainer": "**Changed for consistency.** Ambitious Impact counts a year of contraception through the births it averts (and their descendants) and reports their effects in separate figures it never adds up: $559 per DALY of maternal illness averted, income generated, maternal deaths averted. Our view uses GiveWell's value of one year of modern contraception (its 'Valuing contraception' model), the figure every family planning model on the site uses: better health for women and children (maternal and child deaths and illness), women's earnings, more for existing children and well-being. GiveWell publishes no figure for Ghana; this is its low-income-country average, which may value a year somewhat high for Ghana, a lower-middle-income country with lower maternal and child mortality than the low-income average. The part from deaths averted moves with the weight on a life under Your values, and with lives added on, the births that never happen and their descendants are counted by the site's shared step.",
    "format": "number",
    "unit": "units of value / year of use"
   },
