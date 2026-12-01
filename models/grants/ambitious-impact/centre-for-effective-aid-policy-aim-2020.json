@@ -85,7 +85,49 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "summary": "Ambitious Impact's 2020 estimate for a new charity that would lobby Germany to shift 0.6% of its bilateral aid (about $117 million a year) from upper-middle-income to low-income countries, where AIM judges aid goes four times further. A considered idea that AIM did not recommend; the Center for Effective Aid Policy, founded later from AIM's 2022 aid-quality report, worked mainly in the Netherlands and shut down in 2024. A re-implementation of the sheet's point-estimate tab, traced from its cost per DALY-equivalent ($380, a benefit-cost ratio of 28 to 1); the report quotes $288 (38 to 1), the mean of 1,000 random draws on the sheet's other tab. Our view counts the shift for the shared years a won reform counts, holds the aid budget flat, and values each dollar shifted at the site's figure for what aid does, in place of AIM's 10% yearly return on aid.",
+ "summary": "Ambitious Impact's 2020 estimate for a new charity that would lobby Germany to shift 0.6% of its bilateral aid (about $117 million a year), at an assumed 1% chance of success (Ambitious Impact's break-even reference point, chosen so the charity moves as much aid as it spends in expectation, not its belief; the result scales with it), from upper-middle-income to low-income countries, where AIM judges aid goes four times further. A considered idea that AIM did not recommend; the Center for Effective Aid Policy, founded later from AIM's 2022 aid-quality report, worked mainly in the Netherlands and shut down in 2024. A re-implementation of the sheet's point-estimate tab, traced from its cost per DALY-equivalent ($380, a benefit-cost ratio of 28 to 1); the report quotes $288 (38 to 1), the mean of 1,000 random draws on the sheet's other tab. Our view counts the shift for the shared years a won reform counts, holds the aid budget flat, and values each dollar shifted at the site's figure for what aid does, in place of AIM's 10% yearly return on aid.",
+ "story": {
+  "sentence": "$1,000 pays for **{1000 / discounted_costs|%} of a campaign** to get Germany to move some of its aid to the poorest countries, which in expectation shifts **{1000 * aid_shifted_discounted / discounted_costs|$} of aid** to where it does more good.",
+  "questions": {
+   "marginal_utility_of_income_lic_vs_umic": "How many times further does aid go in a low-income country than in an upper-middle-income one?",
+   "mobiliser_share": "How much of the good the shifted aid does counts as the campaign's own?",
+   "years_counted": "For how many years does the shift count before it would have come anyway?",
+   "lic_aid_dollar_value": "How much good does a dollar of aid do in a low-income country?",
+   "ongoing_charity_costs": "How much does the campaign cost a year?",
+   "proportion_moved_from_umic_to_lic": "What share of Germany's bilateral aid does a successful campaign shift?",
+   "probability_of_success": "What is the chance that the campaign persuades the German government?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to the campaign"
+   },
+   {
+    "op": "÷ {discounted_costs|$}",
+    "text": "the whole campaign's cost, in today's money"
+   },
+   {
+    "total": "1000 / discounted_costs|%",
+    "text": "of a campaign to shift German aid to the poorest countries"
+   },
+   {
+    "op": "× {aid_shifted_discounted|$}",
+    "text": "aid the whole campaign is expected to shift to low-income countries, in today's money, allowing for its small chance of success"
+   },
+   {
+    "total": "1000 * aid_shifted_discounted / discounted_costs|$",
+    "text": "of aid shifted to low-income countries"
+   },
+   {
+    "op": "÷ {(1000 * aid_shifted_discounted / discounted_costs) / result|$}",
+    "text": "of shifted aid for each year of healthy life credited to the campaign, after what the aid would have done where it was, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
  "story": {"sentence":"$1,000 pays for **{1000 / discounted_costs|%} of a campaign** to get Germany to move some of its aid to the poorest countries, which in expectation shifts **{1000 * aid_shifted_discounted / discounted_costs|$} of aid** to where it does more good.","questions":{"marginal_utility_of_income_lic_vs_umic":"How many times further does aid go in a low-income country than in an upper-middle-income one?","mobiliser_share":"How much of the good the shifted aid does counts as the campaign's own?","years_counted":"For how many years does the shift count before it would have come anyway?","lic_aid_dollar_value":"How much good does a dollar of aid do in a low-income country?","ongoing_charity_costs":"How much does the campaign cost a year?","proportion_moved_from_umic_to_lic":"What share of Germany's bilateral aid does a successful campaign shift?","probability_of_success":"What is the chance that the campaign persuades the German government?"},"steps":[{"total":"1000|$","text":"given to the campaign"},{"op":"÷ {discounted_costs|$}","text":"the whole campaign's cost, in today's money"},{"total":"1000 / discounted_costs|%","text":"of a campaign to shift German aid to the poorest countries"},{"op":"× {aid_shifted_discounted|$}","text":"aid the whole campaign is expected to shift to low-income countries, in today's money, allowing for its small chance of success"},{"total":"1000 * aid_shifted_discounted / discounted_costs|$","text":"of aid shifted to low-income countries"},{"op":"÷ {(1000 * aid_shifted_discounted / discounted_costs) / result|$}","text":"of shifted aid for each year of healthy life credited to the campaign, after what the aid would have done where it was, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
@@ -230,7 +272,13 @@
    "label": "Probability of success",
    "section": "inputs",
    "domain": "share",
-   "value": 0.01,
+   "value": {
+    "low": 0.005,
+    "best": 0.01,
+    "high": 0.015
+   },
+   "shape": "normal",
+   "interval": 0.95,
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -238,7 +286,7 @@
     "cell": "Increasing share to poorest CEA!B9"
    },
    "format": "percent",
-   "explainer": "Ambitious Impact's chance that the charity persuades the German government to make the shift: 1% (its CEA tab draws 0.5% to 1.5%). \"This estimate is not meant to be taken literally but in combination with the other inputs in the model results in the charity influencing as much money in expectation as it expects to spend.\" One event, drawn as happens or doesn't.",
+   "explainer": "Ambitious Impact's chance that the charity persuades the German government to make the shift: 1%. Ambitious Impact's break-even reference point, chosen with the 0.6% share shifted so that the charity shifts as much aid as it spends in expectation, not its belief (\"not meant to be taken literally\"); the result scales with it. One event, drawn as happens or doesn't. Range from the sheet's CEA tab (CEA!C9:D9), which AIM draws as a normal distribution with these as its 95% bounds.",
    "single_event": true
   },
   {
@@ -317,7 +365,7 @@
     "cell": "Increasing share to poorest CEA!B11"
    },
    "format": "multiple",
-   "explainer": "Ambitious Impact assumes money goes four times further in a low-income country: utility is linear in log income, and upper-middle-income countries are roughly four times richer (World Bank income classification; the sheet types it as 4000/1000). Range from the sheet's CEA tab (Minimum and Maximum, CEA!C11:D11), which AIM draws as a normal distribution with these as its 95% bounds."
+   "explainer": "Ambitious Impact assumes money goes four times further in a low-income country: utility is linear in log income, and upper-middle-income countries are roughly four times richer (World Bank income classification; the sheet types it as 4000/1000). Range from the sheet's CEA tab (Minimum and Maximum, CEA!C11:D11), which AIM draws as a normal distribution with these as its 95% bounds. Some of Germany's aid to upper-middle-income countries funds refugees in the Middle East and North Africa (report p. 17), which an income ratio may undervalue: the ratio is a rough judgment either way."
   },
   {
    "id": "proportion_moved_from_umic_to_lic",
@@ -338,7 +386,7 @@
     "cell": "Increasing share to poorest CEA!B12"
    },
    "format": "percent",
-   "explainer": "0.6%, chosen with the 1% chance of success so that the charity shifts about as much aid as it spends in expectation (Ambitious Impact calls this conservative). Range from the sheet's CEA tab (Minimum and Maximum, CEA!C12:D12), which AIM draws as a normal distribution with these as its 95% bounds."
+   "explainer": "0.6%: Ambitious Impact's break-even reference point, chosen with the 1% chance of success so that the charity shifts as much aid as it spends in expectation, not its belief (\"not meant to be taken literally\"); the result scales with it. Ambitious Impact calls it conservative. Range from the sheet's CEA tab (Minimum and Maximum, CEA!C12:D12), which AIM draws as a normal distribution with these as its 95% bounds."
   },
   {
    "id": "aid_to_lics_a_year",
@@ -1341,8 +1389,8 @@
    "section": "aid_value",
    "label": "Aid shifted to low-income countries over the years counted, in today's dollars, times the chance of success",
    "format": "usd",
-   "formula": "aid_to_lics_a_year * probability_of_success * counterfactual_impact * pv_annuity_due(1, discount_rate, years_counted) / (1 + discount_rate) ^ (years_until_benefits_will_be_felt + 1)",
-   "explainer": "Ambitious Impact's aid shifted a year (0.6% of Germany's 2018 bilateral aid), times its 1% chance of success, from the year after the wait (year 11, as the sheet) for the years counted, discounted at the shared rate. Two changes from the sheet: the budget is held at its 2018 level, without the sheet's 1% a year growth with Germany's GDP (no benefit grows with the economy in our view: docs/normalization.md, decision of 2026-10-31, 4); and the aid is not compounded at the 10% return on aid to the end of the horizon, since its value per dollar below is the site's figure for what aid does, which counts its lasting effects."
+   "formula": "(aid_to_lics_a_year * probability_of_success * counterfactual_impact * pv_annuity_due(1, discount_rate, years_counted) / (1 + discount_rate) ^ (years_until_benefits_will_be_felt + 1)) * @cpi.usa_2020 / @cpi.usa_2018",
+   "explainer": "Ambitious Impact's aid shifted a year (0.6% of Germany's 2018 bilateral aid), times its 1% chance of success, from the year after the wait (year 11, as the sheet) for the years counted, discounted at the shared rate. Two changes from the sheet: the budget is held at its 2018 level, without the sheet's 1% a year growth with Germany's GDP (no benefit grows with the economy in our view: docs/normalization.md, decision of 2026-10-31, 4); and the aid is not compounded at the 10% return on aid to the end of the horizon, since its value per dollar below is the site's figure for what aid does, which counts its lasting effects. Germany's aid is in 2018 dollars and the charity's costs are Ambitious Impact's 2020 figures, so the aid is put in 2020 dollars with US consumer prices (@cpi), which the sheet doesn't do."
   },
   {
    "id": "lic_aid_dollar_value",
@@ -1350,7 +1398,7 @@
    "label": "Value of a dollar of aid spent in a low-income country, units of value",
    "format": "small",
    "formula": "@aid_value.oda_vs_cash * @cash.uov_per_dollar",
-   "explainer": "**Changed for consistency.** The site's one figure for a dollar of a rich country's aid budget whose use isn't known (@aid_value.oda_vs_cash, about 1 times cash to the very poor, 0.4 to 2) times cash's value (docs/normalization.md 2.20). Ambitious Impact instead compounds each shifted dollar at a 10% return on aid until year 30 and values the result as income at sub-Saharan Africa's average GDP per person ($3,794, international dollars), 2.8 years of that income to a DALY: a dollar shifted in year 11 becomes about 5.6 dollars of income, about 0.0005 DALY-equivalents. Our view takes the shared figure, which counts what aid does over time, and the shared value of a healthy year."
+   "explainer": "**Changed for consistency.** The site's one figure for a dollar of a rich country's aid budget whose use isn't known (@aid_value.oda_vs_cash, about 1 times cash to the very poor, 0.4 to 2) times cash's value (docs/normalization.md 2.20). Ambitious Impact instead compounds each shifted dollar at a 10% return on aid until year 30 and values the result as income at sub-Saharan Africa's average GDP per person ($3,794, international dollars), 2.8 years of that income to a DALY: a dollar shifted in year 11 becomes about 5.6 dollars of income, about 0.0005 DALY-equivalents. Our view takes the shared figure, which counts what aid does over time, and the shared value of a healthy year. The shared figure stands for aid in low-income countries here because its anchors (the Global Fund, Gavi, cash benchmarking in Rwanda) are programmes in poor settings; the upper-middle-income side comes in at a quarter of it through Ambitious Impact's ratio."
   },
   {
    "id": "our_healthy_years_gross",
