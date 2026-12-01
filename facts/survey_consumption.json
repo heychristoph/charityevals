@@ -957,6 +957,23 @@
       "explainer": "Philippines's household consumption per person in the national accounts: the true mean that taxes fall on. It is above the survey mean (surveys miss much of the better-off's consumption, and the accounts count imputed rents and non-profits' spending); how that gap is shared between the poor and the better-off is a judgment in the model that reads both."
     },
     {
+      "id": "pak_na_consumption_per_person_2024",
+      "domain": "positive",
+      "label": "Household consumption per person by the national accounts, Pakistan, 2024 (US$, nominal)",
+      "unit": "usd / person / year",
+      "format": "usd",
+      "value": 1254,
+      "kind": "observed",
+      "source": {
+        "title": "World Bank, WDI: household final consumption expenditure, current US$ (NE.CON.PRVT.CD) ÷ population (SP.POP.TOTL), 2024",
+        "url": "https://api.worldbank.org/v2/country/PAK/indicator/NE.CON.PRVT.CD?format=json&date=2024",
+        "quote": "NE.CON.PRVT.CD 2024: 314994127946.82; SP.POP.TOTL 2024: 251269164",
+        "note": "https://api.worldbank.org/v2/country/PAK/indicator/SP.POP.TOTL?format=json&date=2024 (WDI last updated 2026-11-11); 314994127946.82 / 251269164 = 1254",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Pakistan's household consumption per person in the national accounts. Times the survey-to-national-accounts ratio it gives the survey-scale consumption the site values money at (docs/normalization.md 2.14)."
+    },
+    {
       "id": "rwa_survey_mean_2021ppp_day",
       "domain": "positive",
       "label": "Survey mean consumption per person a day, Rwanda, 2016 (2021 PPP $)",
@@ -1663,6 +1680,23 @@
       "explainer": "What people in low- and middle-income countries consume a year, on average, by the national accounts: for payers spread across the developing world (a levy on traded goods), × the median survey ratio for the survey scale."
     },
     {
+      "id": "world_gdp_per_person_2019",
+      "domain": "positive",
+      "label": "GDP per person, the whole world, 2019 (US$, nominal)",
+      "unit": "$ / person / year",
+      "format": "integer",
+      "value": 11418,
+      "kind": "observed",
+      "source": {
+        "title": "World Bank, World Development Indicators: GDP per capita (current US$, NY.GDP.PCAP.CD), World, 2019",
+        "url": "https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.PCAP.CD?format=json&date=2019",
+        "quote": "11417.5958587724",
+        "note": "Also NY.GDP.MKTP.CD 88,796,498,078,977.6 over SP.POP.TOTL 7,777,162,476 = $11,417.60. 2019, not 2020: the pandemic year's output fell (2020: $10,999). No survey ratio: a loss spread over the world economy in proportion to income is a share of everyone's income, scale-free, valued at the income it is a share of.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The world's output per person: for a loss spread over the whole world economy in proportion to income, a dollar of world GDP lost is one over this of a year's income for the average person (a share of world income, so no survey-scale ratio)."
+    },
+    {
       "id": "survey_to_na_chn",
       "domain": "positive",
       "label": "Household-survey mean as a share of national-accounts household consumption per person, China, 2021",
@@ -1703,6 +1737,27 @@
         "retrieved": "2026-11-15"
       },
       "explainer": "How much of the national accounts' household consumption per person India's household consumption survey finds (2022-23), in the same 2021 PPP dollars: the shared step from a national-accounts figure to the survey scale (docs/normalization.md 2.14). India's gap is among the largest of any country. Range ±15%."
+    },
+    {
+      "id": "survey_to_na_pak",
+      "domain": "positive",
+      "label": "Household-survey mean as a share of national-accounts household consumption per person, Pakistan, 2024",
+      "unit": "ratio",
+      "format": "number",
+      "value": {
+        "low": 0.334,
+        "best": 0.393,
+        "high": 0.451
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "World Bank, Poverty and Inequality Platform (survey mean, 2021 PPP $ a day, 2024 survey) and WDI household final consumption expenditure (NE.CON.PRVT.PP.KD, constant 2021 PPP $) and population (SP.POP.TOTL)",
+        "url": "https://api.worldbank.org/pip/v1/pip?country=PAK&year=all&ppp_version=2021&fill_gaps=false&reporting_level=national",
+        "quote": "PIP PAK 2024 national consumption mean 5.4326; NE.CON.PRVT.PP.KD 2024: 1269289283712.74; SP.POP.TOTL 2024: 251269164",
+        "note": "5.4326 × 365 = 1,983; 1269289283712.74 / 251269164 = 5,052 a person; 1,983 / 5,052 = 0.393 (2018: 0.460). https://api.worldbank.org/v2/country/PAK/indicator/NE.CON.PRVT.PP.KD?format=json&date=2024",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "How much of the national accounts' household consumption per person Pakistan's household survey finds (2024), in the same 2021 PPP dollars: the shared step from a national-accounts figure to the survey scale (docs/normalization.md 2.14). Range ±15%."
     },
     {
       "id": "disaster_affected_share_of_survey_mean",
