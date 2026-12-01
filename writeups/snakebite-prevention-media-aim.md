@@ -11,25 +11,26 @@ Snakebites in the Terai mostly happen in the fields, around the house and on pat
 ### How the model works
 
 - **Reach**: {{row:people_reached_at_scale}} rural people a year hear the spots at full scale (the Terai's rural population, the share who listen to the radio, and the share of listeners who hear the spots). The charity takes a year to prepare and three to cover every region; it succeeds with a chance of {{row:probability_of_success}} and then runs for 20 years, or stops after four.
-- **Prevention**: of the listeners not yet taking the precautions ({{row:prevention_prevalence}} already do, weighted by where bites happen), {{row:prevention_uptake}} start for a year, cutting their risk of a bite by {{row:prevention_protection}}.
+- **Prevention**: of the listeners not yet taking the precautions ({{row:prevention_prevalence}} already do, weighted by where bites happen), {{row:prevention_uptake}} take them in each year the spots air, cutting their risk of a bite that year by {{row:prevention_protection}}. Because the same people hear the spots every year, this share is read as the campaign's steady yearly effect; the report calls counting one year of protection per adopter conservative.
 - **Faster care**: of the people bitten who would first see a healer, {{row:hospital_uptake}} go straight to hospital, which cuts their chance of dying by {{row:hospital_mortality_reduction}} (a case-control study of motorbike transport, discounted by 60% for its weak evidence).
-- **Value of a bite averted**: the deaths it would have caused, the disability, and the income lost (one person's share of the household's income for a year).
+- **Value of a bite averted**: the deaths it would have caused, the disability, and the costs a bite brings the household (treatment, work missed, family care).
 - **Costs**: Ambitious Impact's fixed costs for a new charity plus the airtime and production, about {{row:radio_cost_per_year_at_scale}} a year at full scale, over the 20 years, discounted.
 
 ### Where we differ from Ambitious Impact
 
-- **The value of a death.** Ambitious Impact counts 29.77 DALYs for a death at 30; our view uses GiveWell's moral weight for ages 15 to 49 and the value of a life in Your values, {{row:dalys_per_death_averted}} at the defaults.
+- **The value of a death.** Ambitious Impact counts 29.77 DALYs for a death at 30 (in the survey it cites, 30 is the median age of the people bitten). Our view values a death by the survey's ages: {{row:share_deaths_under15}} of the deaths were children under 15, the rest adults, at GiveWell's moral weights by age and the value of a life in Your values, {{row:dalys_per_death_averted}} at the defaults.
 - **Deaths inside the burden of a bite.** Ambitious Impact counts 5.3 DALYs per snakebite (Babo Martins et al. 2022), mostly years of life lost to deaths. Our view splits it into the deaths per bite, valued like every other death, and the years lived with disability (our judgment, {{row:yld_per_snakebite}}), {{row:dalys_per_snakebite_health}} at the defaults.
-- **Income.** Ambitious Impact converts a year of doubled consumption at 1/2.3 DALYs; our view uses the shared value of income and of a healthy year.
+- **Income.** Ambitious Impact counts a whole year of one person's share of the household's income per bite (0.150 DALYs), converted at 1/2.3 DALYs per year of doubled consumption. Its report describes the financial burden as the median costs of a bite, which the sheet sums at about $40; our view counts those costs as a year's fall in the household's consumption, {{row:dalys_from_income_loss_per_snakebite}} at the defaults, on the shared value of income and of a healthy year.
 - **Discounting.** Ambitious Impact discounts costs and benefits at 4% a year; our view uses the shared discount rate.
 - **Our steps.** The site's missing-data discount and estimate-age discount, staff pay below market under credit by share of resources.
 
 ### Biggest uncertainties
 
-- Every behaviour figure is a guess: the share of listeners who start taking precautions, how long they keep them up (the model counts one year), and how much each precaution protects.
-- The age of the deaths: Ambitious Impact takes a median age of 30, but in the survey behind its figures six of the thirteen people who died were children under 15, whose deaths GiveWell's weights value more.
+- Every behaviour figure is a guess: the share of listeners who take the precautions in a year the spots air, and how much each precaution protects.
+- The ages of the deaths rest on 13 deaths in one survey, and how the children's deaths split between under five and 5 to 14 is our judgment.
 - The report's figures come from an earlier version of the sheet: its mobile-phone variant ($762 per DALY) is $782 in the sheet today, and its income loss per bite (0.125 DALYs) is 0.150. The radio result ($114) is the same in both; this model follows the sheet.
-- Snakebite data are poor: incidence and deaths come from one community survey with wide intervals.
+- Snakebite data are poor: incidence and deaths come from one community survey, and the deaths' 95% interval runs from about half to nearly twice the best guess; it is the model's widest measured range.
+- Reach uses the national share of adults who listen to the radio for the whole rural Terai population, children included.
 
 ### What isn't modelled
 

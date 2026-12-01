@@ -97,7 +97,7 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 given to a new charity airing radio spots in the lowlands of Nepal would reach **{1000 * people_reached_npv / charity_costs_npv} people** for a year with advice on avoiding snakebites and getting to hospital fast; every **{charity_costs_npv / (people_reached_npv * prevention_adopters_per_person_reached * bites_averted_per_adopter)|$}** would prevent **one snakebite**.","questions":{"prevention_uptake":"Of the listeners who don't yet take precautions against snakes, what share would start because of the spots?","hospital_uptake":"Of the people bitten who would first see a traditional healer, what share would go straight to hospital instead?","listenership_adjustment":"What share of people who listen to the radio would hear the spots?","deaths_per_100k":"How many people in 100,000 die of snakebite in Nepal's lowlands each year?","probability_of_success":"How likely is the charity to work and keep running at full size?","overhead_at_scale":"What would the charity's fixed costs be each year, in dollars?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {charity_costs_npv / people_reached_npv|$}","text":"per person who hears the spots for a year, over the charity's 20 years"},{"total":"1000 * people_reached_npv / charity_costs_npv","text":"people reached for a year"},{"op":"× {dalys_npv / people_reached_npv}","text":"years of healthy life for each, from snakebites prevented and deaths averted in hospital"},{"total":"1000 * dalys_npv / charity_costs_npv|y","text":"years of healthy life, before weighing results nobody has measured yet"},{"op":"× {result / (1000 * dalys_npv / charity_costs_npv)|%}","text":"kept after weighing results nobody has measured yet, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {"sentence":"$1,000 given to a new charity airing radio spots in the lowlands of Nepal would reach **{1000 * people_reached_npv / charity_costs_npv} people** for a year with advice on avoiding snakebites and getting to hospital fast; every **{charity_costs_npv / (people_reached_npv * prevention_adopters_per_person_reached * bites_averted_per_adopter)|$}** would prevent **one snakebite**.","questions":{"prevention_uptake":"Of the listeners who don't take precautions against snakes, what share would take them in any year the spots air?","hospital_uptake":"Of the people bitten who would first see a traditional healer, what share would go straight to hospital instead?","listenership_adjustment":"What share of people who listen to the radio would hear the spots?","deaths_per_100k":"How many people in 100,000 die of snakebite in Nepal's lowlands each year?","probability_of_success":"How likely is the charity to work and keep running at full size?","overhead_at_scale":"What would the charity's fixed costs be each year, in dollars?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {charity_costs_npv / people_reached_npv|$}","text":"per person who hears the spots for a year, over the charity's 20 years"},{"total":"1000 * people_reached_npv / charity_costs_npv","text":"people reached for a year"},{"op":"× {dalys_npv / people_reached_npv}","text":"years of healthy life for each, from snakebites prevented and deaths averted in hospital"},{"total":"1000 * dalys_npv / charity_costs_npv|y","text":"years of healthy life, before weighing results nobody has measured yet"},{"op":"× {result / (1000 * dalys_npv / charity_costs_npv)|%}","text":"kept after weighing results nobody has measured yet, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "overhead_year_1",
@@ -368,7 +368,8 @@
     "url": "https://radionepal.gov.np/wp-content/uploads/2022/08/Nepal-Media-Survey-NMS2022-Radio-Nepal_opt.pdf",
     "cell": "CEA - Nepal!C51"
    },
-   "format": "percent"
+   "format": "percent",
+   "explainer": "The national share of Nepali adults (18 and over) who listen to the radio, as the sheet applies it to the whole rural Terai population, children included. A Terai-only figure (the survey's Madhesh and Lumbini provinces) would be closer."
   },
   {
    "id": "listenership_adjustment",
@@ -410,7 +411,7 @@
     "cell": "CEA - Nepal!C62"
    },
    "format": "percent",
-   "explainer": "Ambitious Impact's subjective guess. The model counts each new adopter for one year only."
+   "explainer": "Ambitious Impact's guess, read here as the share of listeners not taking precautions who take them in any year the spots air: the campaign's steady effect on a population that hears it every year. The report calls one year of protection per adopter conservative; with a yearly campaign to the same people, adopters who keep the habit are already in later years' share."
   },
   {
    "id": "hospital_uptake",
@@ -431,7 +432,11 @@
    "id": "bite_incidence_per_100k",
    "label": "Snakebites a year per 100,000 people (adjusted incidence, Terai)",
    "section": "health_burden",
-   "value": 251.1,
+   "value": {
+    "low": 201.7,
+    "best": 251.1,
+    "high": 312.6
+   },
    "kind": "observed",
    "domain": "positive",
    "source": {
@@ -439,7 +444,8 @@
     "url": "https://doi.org/10.1016/S2214-109X(22)00028-6",
     "cell": "Health Burden!C29"
    },
-   "explainer": "95% CI 201.7 to 312.6."
+   "explainer": "The survey's 95% confidence interval is the range.",
+   "interval": 0.95
   },
   {
    "id": "bites_share_farming",
@@ -847,7 +853,11 @@
    "id": "deaths_per_100k",
    "label": "Snakebite deaths a year per 100,000 people (adjusted, Terai)",
    "section": "health_burden",
-   "value": 22.4,
+   "value": {
+    "low": 11.9,
+    "best": 22.4,
+    "high": 42.1
+   },
    "kind": "observed",
    "domain": "positive",
    "source": {
@@ -855,7 +865,8 @@
     "url": "https://doi.org/10.1016/S2214-109X(22)00028-6",
     "cell": "Health Burden!C30"
    },
-   "explainer": "95% CI 11.9 to 42.1."
+   "explainer": "The survey's 95% confidence interval is the range: 13 deaths in the sample.",
+   "interval": 0.95
   },
   {
    "id": "case_fatality_ratio",
@@ -941,17 +952,37 @@
    }
   },
   {
-   "id": "dalys_per_death_averted",
-   "label": "DALYs per death averted (median age of death 30)",
+   "id": "share_deaths_under15",
+   "label": "Share of snakebite deaths that are of children under 15",
    "section": "health_burden",
-   "formula": "@moral_weights.uov_per_death_age_15_49 * $life_value_multiplier / $uov_per_daly",
+   "value": {
+    "low": 0.2,
+    "best": 0.46153846153846156,
+    "high": 0.7
+   },
+   "kind": "observed",
+   "domain": "share",
+   "source": {
+    "title": "Alcoba et al. (2022), Lancet Global Health",
+    "url": "https://doi.org/10.1016/S2214-109X(22)00028-6",
+    "cell": "Health Burden!C30"
+   },
+   "format": "percent",
+   "explainer": "In the Terai survey, 6 of the 13 people who died of snakebite were children under 15 (Alcoba et al. 2022); the people bitten had a median age of 30. Range is ours, for the small sample. Used only in our view, to value a death by its age.",
+   "interval": 0.9
+  },
+  {
+   "id": "dalys_per_death_averted",
+   "label": "DALYs per death averted (the ages of snakebite deaths in the Terai)",
+   "section": "health_burden",
+   "formula": "((share_deaths_under15 / 2) * @moral_weights.uov_per_death_under5 + (share_deaths_under15 / 2) * @moral_weights.uov_per_death_age_5_14 + (1 - share_deaths_under15) * @moral_weights.uov_per_death_age_15_49) * $life_value_multiplier / $uov_per_daly",
    "expected": 29.77,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
     "cell": "Standard inputs!B7"
    },
-   "explainer": "**Changed for consistency.** Ambitious Impact values a death averted at 29.77 DALYs, its weighted DALYs for a death at age 30 (its 'Standard inputs' tab; the sheet notes a median age of death of 30, citing Alcoba et al. 2022). Kept in the evaluator view. Our view values a death at GiveWell's 2020 moral weight for ages 15 to 49 times the value of a life (Your values), in healthy years at the shared rate, so every model values a death the same way (docs/normalization.md, decisions of 2026-10-31, 4).",
+   "explainer": "**Changed for consistency.** Ambitious Impact values a death averted at 29.77 DALYs, its weighted DALYs for a death at age 30 (its 'Standard inputs' tab; the sheet's note reads 30 as the median age of death, but in Alcoba et al. 2022 it is the median age of the people bitten). Kept in the evaluator view. Our view values a death by the survey's ages: nearly half the deaths were children under 15 (split evenly between under five and 5 to 14, our judgment), the rest adults of 15 to 49, at GiveWell's 2020 moral weights by age times the value of a life (Your values), in healthy years at the shared rate, so every model values a death the same way (docs/normalization.md, decisions of 2026-10-31, 4).",
    "published": 29.77
   },
   {
@@ -1081,17 +1112,33 @@
    "explainer": "**Changed for consistency.** Ambitious Impact converts a year of doubled consumption at 1/2.3 DALYs (GiveWell's moral weights), kept in the evaluator view. Our view reads the shared value of income and of a healthy year (Your values)."
   },
   {
+   "id": "income_loss_per_bite_usd",
+   "label": "Costs to the household per snakebite (out-of-pocket, work absence, family care)",
+   "section": "financial_burden",
+   "value": 39.75328016,
+   "kind": "estimate",
+   "domain": "positive",
+   "source": {
+    "title": "Babo Martins et al. (2022), Lancet Global Health",
+    "url": "https://doi.org/10.1016/S2214-109X(21)00549-0",
+    "cell": "Financial Burden!C39"
+   },
+   "format": "usd",
+   "explainer": "The sheet's sum of the median costs of a snakebite in the Terai: $27.20 out of pocket, $5.27 of work missed and $7.28 of family care (weighted by the share who report each), from Babo Martins et al. (2022). Used only in our view."
+  },
+  {
    "id": "dalys_from_income_loss_per_snakebite",
    "label": "DALYs per snakebite from lost income",
    "section": "financial_burden",
-   "formula": "-doubling_to_dalys * (ln(1 - income_loss_share) / ln(2))",
+   "formula": "household_size_rural * -doubling_to_dalys * (ln(1 - income_loss_per_bite_usd / household_income_rural) / ln(2))",
    "expected": 0.150058907,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
     "cell": "Financial Burden!C46"
    },
-   "explainer": "The year's income loss as a fall in log-consumption, in DALYs. The report rounds it to 0.125; the sheet today has 0.150."
+   "explainer": "**Changed for consistency.** Ambitious Impact counts a whole year of one person's share of the household's income ($376, 0.150 DALYs; the report rounds it to 0.125), kept in the evaluator view. Its report describes the financial burden as the median costs a snakebite brings, which the sheet sums on the same tab; our view counts those costs instead, as a fall in the household's consumption for a year, felt by each of its members, on the shared value of income.",
+   "published": 0.150058907
   },
   {
    "id": "dalys_per_snakebite_averted",
@@ -1156,7 +1203,7 @@
     "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
     "cell": "CEA - Nepal!C92"
    },
-   "explainer": "The sheet totals 20 years of costs (its cost row stops at year 20); this model keeps 20 years of costs and benefits."
+   "explainer": "The sheet totals 20 years of costs (its cost row stops at year 20); this model keeps 20 years of costs and benefits, so a value above 20 adds nothing."
   },
   {
    "id": "discount_rate_costs_benefits",
@@ -1210,10 +1257,290 @@
    "formula": "prevention_adopters_per_person_reached * bites_averted_per_adopter * dalys_per_snakebite_averted + hospital_switchers_per_person_reached * deaths_averted_per_switcher * dalys_per_death_averted"
   },
   {
+   "id": "year_1",
+   "label": "Year 1",
+   "section": "by_year",
+   "value": 1.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!B101"
+   }
+  },
+  {
+   "id": "year_2",
+   "label": "Year 2",
+   "section": "by_year",
+   "value": 2.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!C101"
+   }
+  },
+  {
+   "id": "year_3",
+   "label": "Year 3",
+   "section": "by_year",
+   "value": 3.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!D101"
+   }
+  },
+  {
+   "id": "year_4",
+   "label": "Year 4",
+   "section": "by_year",
+   "value": 4.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!E101"
+   }
+  },
+  {
+   "id": "year_5",
+   "label": "Year 5",
+   "section": "by_year",
+   "value": 5.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!F101"
+   }
+  },
+  {
+   "id": "year_6",
+   "label": "Year 6",
+   "section": "by_year",
+   "value": 6.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!G101"
+   }
+  },
+  {
+   "id": "year_7",
+   "label": "Year 7",
+   "section": "by_year",
+   "value": 7.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!H101"
+   }
+  },
+  {
+   "id": "year_8",
+   "label": "Year 8",
+   "section": "by_year",
+   "value": 8.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!I101"
+   }
+  },
+  {
+   "id": "year_9",
+   "label": "Year 9",
+   "section": "by_year",
+   "value": 9.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!J101"
+   }
+  },
+  {
+   "id": "year_10",
+   "label": "Year 10",
+   "section": "by_year",
+   "value": 10.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!K101"
+   }
+  },
+  {
+   "id": "year_11",
+   "label": "Year 11",
+   "section": "by_year",
+   "value": 11.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!L101"
+   }
+  },
+  {
+   "id": "year_12",
+   "label": "Year 12",
+   "section": "by_year",
+   "value": 12.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!M101"
+   }
+  },
+  {
+   "id": "year_13",
+   "label": "Year 13",
+   "section": "by_year",
+   "value": 13.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!N101"
+   }
+  },
+  {
+   "id": "year_14",
+   "label": "Year 14",
+   "section": "by_year",
+   "value": 14.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!O101"
+   }
+  },
+  {
+   "id": "year_15",
+   "label": "Year 15",
+   "section": "by_year",
+   "value": 15.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!P101"
+   }
+  },
+  {
+   "id": "year_16",
+   "label": "Year 16",
+   "section": "by_year",
+   "value": 16.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!Q101"
+   }
+  },
+  {
+   "id": "year_17",
+   "label": "Year 17",
+   "section": "by_year",
+   "value": 17.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!R101"
+   }
+  },
+  {
+   "id": "year_18",
+   "label": "Year 18",
+   "section": "by_year",
+   "value": 18.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!S101"
+   }
+  },
+  {
+   "id": "year_19",
+   "label": "Year 19",
+   "section": "by_year",
+   "value": 19.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!T101"
+   }
+  },
+  {
+   "id": "year_20",
+   "label": "Year 20",
+   "section": "by_year",
+   "value": 20.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "unit": "Year",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/18ZCJ3RkcUC-Fl0KYAdIW3nJdKTVe3EQOL0zeklxoNRo/edit",
+    "cell": "CEA - Nepal!U101"
+   }
+  },
+  {
    "id": "cost_y1",
    "label": "Charity costs, year 1",
    "section": "by_year",
-   "formula": "if(1 = 1, overhead_year_1, if(1 <= years_if_unsuccessful, overhead_at_scale, if(1 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(1 > years_if_successful, 0, min(-(prep_years - 1) / ramp_years, 1)) * if(1 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_1 = 1, overhead_year_1, if(year_1 <= years_if_unsuccessful, overhead_at_scale, if(year_1 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_1 > years_if_successful, 0, min((year_1 - prep_years) / ramp_years, 1)) * if(year_1 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 125000,
    "source": {
     "title": "Source spreadsheet",
@@ -1226,7 +1553,7 @@
    "id": "cost_y2",
    "label": "Charity costs, year 2",
    "section": "by_year",
-   "formula": "if(2 = 1, overhead_year_1, if(2 <= years_if_unsuccessful, overhead_at_scale, if(2 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(2 > years_if_successful, 0, min((2 - prep_years) / ramp_years, 1)) * if(2 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_2 = 1, overhead_year_1, if(year_2 <= years_if_unsuccessful, overhead_at_scale, if(year_2 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_2 > years_if_successful, 0, min((year_2 - prep_years) / ramp_years, 1)) * if(year_2 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 253274.4083,
    "source": {
     "title": "Source spreadsheet",
@@ -1239,7 +1566,7 @@
    "id": "cost_y3",
    "label": "Charity costs, year 3",
    "section": "by_year",
-   "formula": "if(3 = 1, overhead_year_1, if(3 <= years_if_unsuccessful, overhead_at_scale, if(3 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(3 > years_if_successful, 0, min((3 - prep_years) / ramp_years, 1)) * if(3 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_3 = 1, overhead_year_1, if(year_3 <= years_if_unsuccessful, overhead_at_scale, if(year_3 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_3 > years_if_successful, 0, min((year_3 - prep_years) / ramp_years, 1)) * if(year_3 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 281548.8167,
    "source": {
     "title": "Source spreadsheet",
@@ -1252,7 +1579,7 @@
    "id": "cost_y4",
    "label": "Charity costs, year 4",
    "section": "by_year",
-   "formula": "if(4 = 1, overhead_year_1, if(4 <= years_if_unsuccessful, overhead_at_scale, if(4 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(4 > years_if_successful, 0, min((4 - prep_years) / ramp_years, 1)) * if(4 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_4 = 1, overhead_year_1, if(year_4 <= years_if_unsuccessful, overhead_at_scale, if(year_4 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_4 > years_if_successful, 0, min((year_4 - prep_years) / ramp_years, 1)) * if(year_4 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 309823.225,
    "source": {
     "title": "Source spreadsheet",
@@ -1265,7 +1592,7 @@
    "id": "cost_y5",
    "label": "Charity costs, year 5",
    "section": "by_year",
-   "formula": "if(5 = 1, overhead_year_1, if(5 <= years_if_unsuccessful, overhead_at_scale, if(5 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(5 > years_if_successful, 0, min((5 - prep_years) / ramp_years, 1)) * if(5 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_5 = 1, overhead_year_1, if(year_5 <= years_if_unsuccessful, overhead_at_scale, if(year_5 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_5 > years_if_successful, 0, min((year_5 - prep_years) / ramp_years, 1)) * if(year_5 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1278,7 +1605,7 @@
    "id": "cost_y6",
    "label": "Charity costs, year 6",
    "section": "by_year",
-   "formula": "if(6 = 1, overhead_year_1, if(6 <= years_if_unsuccessful, overhead_at_scale, if(6 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(6 > years_if_successful, 0, min((6 - prep_years) / ramp_years, 1)) * if(6 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_6 = 1, overhead_year_1, if(year_6 <= years_if_unsuccessful, overhead_at_scale, if(year_6 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_6 > years_if_successful, 0, min((year_6 - prep_years) / ramp_years, 1)) * if(year_6 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1291,7 +1618,7 @@
    "id": "cost_y7",
    "label": "Charity costs, year 7",
    "section": "by_year",
-   "formula": "if(7 = 1, overhead_year_1, if(7 <= years_if_unsuccessful, overhead_at_scale, if(7 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(7 > years_if_successful, 0, min((7 - prep_years) / ramp_years, 1)) * if(7 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_7 = 1, overhead_year_1, if(year_7 <= years_if_unsuccessful, overhead_at_scale, if(year_7 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_7 > years_if_successful, 0, min((year_7 - prep_years) / ramp_years, 1)) * if(year_7 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1304,7 +1631,7 @@
    "id": "cost_y8",
    "label": "Charity costs, year 8",
    "section": "by_year",
-   "formula": "if(8 = 1, overhead_year_1, if(8 <= years_if_unsuccessful, overhead_at_scale, if(8 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(8 > years_if_successful, 0, min((8 - prep_years) / ramp_years, 1)) * if(8 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_8 = 1, overhead_year_1, if(year_8 <= years_if_unsuccessful, overhead_at_scale, if(year_8 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_8 > years_if_successful, 0, min((year_8 - prep_years) / ramp_years, 1)) * if(year_8 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1317,7 +1644,7 @@
    "id": "cost_y9",
    "label": "Charity costs, year 9",
    "section": "by_year",
-   "formula": "if(9 = 1, overhead_year_1, if(9 <= years_if_unsuccessful, overhead_at_scale, if(9 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(9 > years_if_successful, 0, min((9 - prep_years) / ramp_years, 1)) * if(9 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_9 = 1, overhead_year_1, if(year_9 <= years_if_unsuccessful, overhead_at_scale, if(year_9 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_9 > years_if_successful, 0, min((year_9 - prep_years) / ramp_years, 1)) * if(year_9 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1330,7 +1657,7 @@
    "id": "cost_y10",
    "label": "Charity costs, year 10",
    "section": "by_year",
-   "formula": "if(10 = 1, overhead_year_1, if(10 <= years_if_unsuccessful, overhead_at_scale, if(10 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(10 > years_if_successful, 0, min((10 - prep_years) / ramp_years, 1)) * if(10 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_10 = 1, overhead_year_1, if(year_10 <= years_if_unsuccessful, overhead_at_scale, if(year_10 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_10 > years_if_successful, 0, min((year_10 - prep_years) / ramp_years, 1)) * if(year_10 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1343,7 +1670,7 @@
    "id": "cost_y11",
    "label": "Charity costs, year 11",
    "section": "by_year",
-   "formula": "if(11 = 1, overhead_year_1, if(11 <= years_if_unsuccessful, overhead_at_scale, if(11 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(11 > years_if_successful, 0, min((11 - prep_years) / ramp_years, 1)) * if(11 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_11 = 1, overhead_year_1, if(year_11 <= years_if_unsuccessful, overhead_at_scale, if(year_11 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_11 > years_if_successful, 0, min((year_11 - prep_years) / ramp_years, 1)) * if(year_11 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1356,7 +1683,7 @@
    "id": "cost_y12",
    "label": "Charity costs, year 12",
    "section": "by_year",
-   "formula": "if(12 = 1, overhead_year_1, if(12 <= years_if_unsuccessful, overhead_at_scale, if(12 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(12 > years_if_successful, 0, min((12 - prep_years) / ramp_years, 1)) * if(12 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_12 = 1, overhead_year_1, if(year_12 <= years_if_unsuccessful, overhead_at_scale, if(year_12 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_12 > years_if_successful, 0, min((year_12 - prep_years) / ramp_years, 1)) * if(year_12 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1369,7 +1696,7 @@
    "id": "cost_y13",
    "label": "Charity costs, year 13",
    "section": "by_year",
-   "formula": "if(13 = 1, overhead_year_1, if(13 <= years_if_unsuccessful, overhead_at_scale, if(13 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(13 > years_if_successful, 0, min((13 - prep_years) / ramp_years, 1)) * if(13 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_13 = 1, overhead_year_1, if(year_13 <= years_if_unsuccessful, overhead_at_scale, if(year_13 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_13 > years_if_successful, 0, min((year_13 - prep_years) / ramp_years, 1)) * if(year_13 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1382,7 +1709,7 @@
    "id": "cost_y14",
    "label": "Charity costs, year 14",
    "section": "by_year",
-   "formula": "if(14 = 1, overhead_year_1, if(14 <= years_if_unsuccessful, overhead_at_scale, if(14 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(14 > years_if_successful, 0, min((14 - prep_years) / ramp_years, 1)) * if(14 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_14 = 1, overhead_year_1, if(year_14 <= years_if_unsuccessful, overhead_at_scale, if(year_14 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_14 > years_if_successful, 0, min((year_14 - prep_years) / ramp_years, 1)) * if(year_14 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1395,7 +1722,7 @@
    "id": "cost_y15",
    "label": "Charity costs, year 15",
    "section": "by_year",
-   "formula": "if(15 = 1, overhead_year_1, if(15 <= years_if_unsuccessful, overhead_at_scale, if(15 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(15 > years_if_successful, 0, min((15 - prep_years) / ramp_years, 1)) * if(15 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_15 = 1, overhead_year_1, if(year_15 <= years_if_unsuccessful, overhead_at_scale, if(year_15 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_15 > years_if_successful, 0, min((year_15 - prep_years) / ramp_years, 1)) * if(year_15 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1408,7 +1735,7 @@
    "id": "cost_y16",
    "label": "Charity costs, year 16",
    "section": "by_year",
-   "formula": "if(16 = 1, overhead_year_1, if(16 <= years_if_unsuccessful, overhead_at_scale, if(16 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(16 > years_if_successful, 0, min((16 - prep_years) / ramp_years, 1)) * if(16 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_16 = 1, overhead_year_1, if(year_16 <= years_if_unsuccessful, overhead_at_scale, if(year_16 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_16 > years_if_successful, 0, min((year_16 - prep_years) / ramp_years, 1)) * if(year_16 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1421,7 +1748,7 @@
    "id": "cost_y17",
    "label": "Charity costs, year 17",
    "section": "by_year",
-   "formula": "if(17 = 1, overhead_year_1, if(17 <= years_if_unsuccessful, overhead_at_scale, if(17 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(17 > years_if_successful, 0, min((17 - prep_years) / ramp_years, 1)) * if(17 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_17 = 1, overhead_year_1, if(year_17 <= years_if_unsuccessful, overhead_at_scale, if(year_17 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_17 > years_if_successful, 0, min((year_17 - prep_years) / ramp_years, 1)) * if(year_17 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1434,7 +1761,7 @@
    "id": "cost_y18",
    "label": "Charity costs, year 18",
    "section": "by_year",
-   "formula": "if(18 = 1, overhead_year_1, if(18 <= years_if_unsuccessful, overhead_at_scale, if(18 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(18 > years_if_successful, 0, min((18 - prep_years) / ramp_years, 1)) * if(18 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_18 = 1, overhead_year_1, if(year_18 <= years_if_unsuccessful, overhead_at_scale, if(year_18 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_18 > years_if_successful, 0, min((year_18 - prep_years) / ramp_years, 1)) * if(year_18 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1447,7 +1774,7 @@
    "id": "cost_y19",
    "label": "Charity costs, year 19",
    "section": "by_year",
-   "formula": "if(19 = 1, overhead_year_1, if(19 <= years_if_unsuccessful, overhead_at_scale, if(19 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(19 > years_if_successful, 0, min((19 - prep_years) / ramp_years, 1)) * if(19 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_19 = 1, overhead_year_1, if(year_19 <= years_if_unsuccessful, overhead_at_scale, if(year_19 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_19 > years_if_successful, 0, min((year_19 - prep_years) / ramp_years, 1)) * if(year_19 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1460,7 +1787,7 @@
    "id": "cost_y20",
    "label": "Charity costs, year 20",
    "section": "by_year",
-   "formula": "if(20 = 1, overhead_year_1, if(20 <= years_if_unsuccessful, overhead_at_scale, if(20 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(20 > years_if_successful, 0, min((20 - prep_years) / ramp_years, 1)) * if(20 <= years_if_unsuccessful, 1, probability_of_success)",
+   "formula": "if(year_20 = 1, overhead_year_1, if(year_20 <= years_if_unsuccessful, overhead_at_scale, if(year_20 <= years_if_successful, probability_of_success * overhead_at_scale, 0))) + radio_cost_per_year_at_scale * if(year_20 > years_if_successful, 0, min((year_20 - prep_years) / ramp_years, 1)) * if(year_20 <= years_if_unsuccessful, 1, probability_of_success)",
    "expected": 204483.3285,
    "source": {
     "title": "Source spreadsheet",
@@ -1473,7 +1800,7 @@
    "id": "dalys_y1",
    "label": "DALYs averted, year 1",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(1 > years_if_successful, 0, min(-(prep_years - 1) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_1 > years_if_successful, 0, min((year_1 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 0,
    "source": {
     "title": "Source spreadsheet",
@@ -1485,7 +1812,7 @@
    "id": "dalys_y2",
    "label": "DALYs averted, year 2",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(2 > years_if_successful, 0, min((2 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_2 > years_if_successful, 0, min((year_2 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 727.8810041,
    "source": {
     "title": "Source spreadsheet",
@@ -1497,7 +1824,7 @@
    "id": "dalys_y3",
    "label": "DALYs averted, year 3",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(3 > years_if_successful, 0, min((3 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_3 > years_if_successful, 0, min((year_3 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 1455.762008,
    "source": {
     "title": "Source spreadsheet",
@@ -1509,7 +1836,7 @@
    "id": "dalys_y4",
    "label": "DALYs averted, year 4",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(4 > years_if_successful, 0, min((4 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_4 > years_if_successful, 0, min((year_4 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1521,7 +1848,7 @@
    "id": "dalys_y5",
    "label": "DALYs averted, year 5",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(5 > years_if_successful, 0, min((5 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_5 > years_if_successful, 0, min((year_5 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1533,7 +1860,7 @@
    "id": "dalys_y6",
    "label": "DALYs averted, year 6",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(6 > years_if_successful, 0, min((6 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_6 > years_if_successful, 0, min((year_6 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1545,7 +1872,7 @@
    "id": "dalys_y7",
    "label": "DALYs averted, year 7",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(7 > years_if_successful, 0, min((7 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_7 > years_if_successful, 0, min((year_7 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1557,7 +1884,7 @@
    "id": "dalys_y8",
    "label": "DALYs averted, year 8",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(8 > years_if_successful, 0, min((8 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_8 > years_if_successful, 0, min((year_8 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1569,7 +1896,7 @@
    "id": "dalys_y9",
    "label": "DALYs averted, year 9",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(9 > years_if_successful, 0, min((9 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_9 > years_if_successful, 0, min((year_9 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1581,7 +1908,7 @@
    "id": "dalys_y10",
    "label": "DALYs averted, year 10",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(10 > years_if_successful, 0, min((10 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_10 > years_if_successful, 0, min((year_10 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1593,7 +1920,7 @@
    "id": "dalys_y11",
    "label": "DALYs averted, year 11",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(11 > years_if_successful, 0, min((11 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_11 > years_if_successful, 0, min((year_11 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1605,7 +1932,7 @@
    "id": "dalys_y12",
    "label": "DALYs averted, year 12",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(12 > years_if_successful, 0, min((12 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_12 > years_if_successful, 0, min((year_12 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1617,7 +1944,7 @@
    "id": "dalys_y13",
    "label": "DALYs averted, year 13",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(13 > years_if_successful, 0, min((13 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_13 > years_if_successful, 0, min((year_13 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1629,7 +1956,7 @@
    "id": "dalys_y14",
    "label": "DALYs averted, year 14",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(14 > years_if_successful, 0, min((14 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_14 > years_if_successful, 0, min((year_14 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1641,7 +1968,7 @@
    "id": "dalys_y15",
    "label": "DALYs averted, year 15",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(15 > years_if_successful, 0, min((15 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_15 > years_if_successful, 0, min((year_15 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1653,7 +1980,7 @@
    "id": "dalys_y16",
    "label": "DALYs averted, year 16",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(16 > years_if_successful, 0, min((16 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_16 > years_if_successful, 0, min((year_16 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1665,7 +1992,7 @@
    "id": "dalys_y17",
    "label": "DALYs averted, year 17",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(17 > years_if_successful, 0, min((17 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_17 > years_if_successful, 0, min((year_17 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1677,7 +2004,7 @@
    "id": "dalys_y18",
    "label": "DALYs averted, year 18",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(18 > years_if_successful, 0, min((18 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_18 > years_if_successful, 0, min((year_18 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1689,7 +2016,7 @@
    "id": "dalys_y19",
    "label": "DALYs averted, year 19",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(19 > years_if_successful, 0, min((19 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_19 > years_if_successful, 0, min((year_19 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1701,7 +2028,7 @@
    "id": "dalys_y20",
    "label": "DALYs averted, year 20",
    "section": "by_year",
-   "formula": "people_reached_at_scale * if(20 > years_if_successful, 0, min((20 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
+   "formula": "people_reached_at_scale * if(year_20 > years_if_successful, 0, min((year_20 - prep_years) / ramp_years, 1)) * probability_of_success * dalys_per_person_reached",
    "expected": 2183.643012,
    "source": {
     "title": "Source spreadsheet",
@@ -1758,28 +2085,16 @@
    "section": "staff_pay",
    "label": "Staff pay as a share of program cost",
    "format": "percent",
-   "value": {
-    "low": 0.25,
-    "best": 0.4,
-    "high": 0.55
-   },
-   "kind": "judgment",
    "explainer": "Default for media and messaging programs: staff make the content, airtime and messages are bought. Our judgment; we haven't seen this program's breakdown.",
-   "domain": "share"
+   "formula": "@staff_pay.share_media"
   },
   {
    "id": "salary_gap",
    "section": "staff_pay",
    "label": "Pay gap versus comparable jobs elsewhere",
    "format": "percent",
-   "value": {
-    "low": 0.05,
-    "best": 0.2,
-    "high": 0.35
-   },
-   "kind": "judgment",
    "explainer": "Producers and researchers could often earn more in commercial media. Our judgment.",
-   "domain": "share"
+   "formula": "@staff_pay.gap_media"
   },
   {
    "id": "salary_sacrifice",
