@@ -162,6 +162,7 @@
    "founding_counterfactual_share": "How many of the charities would have been founded anyway, by other incubators or on their own?",
    "ai_output_quality": "Does AI-first delivery achieve as much as a staffed charity's?",
    "ai_first_cost_ratio": "How much cheaper is the same work done AI-first?",
+   "savings_to_reach_share": "Does an AI-first charity spend its savings on more reach, or raise less?",
    "lifetime_vs_to_date": "How much more will a founded charity raise over its life than in its first years?",
    "ai_first_budget_ratio": "How much smaller are an AI-first charity's budgets?",
    "animal_vs_average_fundraising": "How much does an animal charity raise against incubated charities of all causes?",
@@ -295,7 +296,7 @@
     "quote": "$5,000 a month for two months",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment of what the incubation programme costs for each founding pair, beyond the team's pay: stipends for two founders through an eight-week programme and the first months of exploring the idea (2 founders × 2 months × $5,000, the Sentient Futures residency's stipend, $20,000), travel to and a stay in London for the in-person weeks (as Ambitious Impact's 2027 animal round asks for two mandatory weeks there), and recruiting and assessing applicants: $35,000. From $20,000 (stipends only, remote) to $60,000 (higher stipends for founders with higher needs, as Ambitious Impact now encourages, and a longer exploration phase). The seed grants the new charities receive are not here: they are part of what the charities raise (charities_founded below), as in Ambitious Impact's own accounts, where seed grants pass through restricted funds."
+   "explainer": "Our judgment of what the incubation programme costs for each founding pair, beyond the team's pay: stipends for two founders through an eight-week programme and the first months of exploring the idea (2 founders × 2 months × $5,000, the Sentient Futures residency's stipend, $20,000), travel to and a stay in London for the in-person weeks (as Ambitious Impact's 2027 animal round asks for two mandatory weeks there), and recruiting and assessing applicants: {{row:programme_cost_per_charity}}. From {{low:programme_cost_per_charity}} (stipends only, remote) to {{high:programme_cost_per_charity}} (higher stipends for founders with higher needs, as Ambitious Impact now encourages, and a longer exploration phase). The seed grants the new charities receive are not here: they are part of what the charities raise (charities_founded below), as in Ambitious Impact's own accounts, where seed grants pass through restricted funds."
   },
   {
    "id": "ai_engineer_cost",
@@ -316,7 +317,7 @@
     "quote": "No employee earned more than £60,000",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment: one engineer on top of the shared core team, who builds and runs the infrastructure every charity it founds shares (agent tooling, data pipelines, evaluations of the charities' AI outputs, prompt and safety review, the human check on what goes out under a charity's name). Anchor: Ambitious Impact's own staff cost about £84,000 a head all in (staff costs £924,817 for an average of 11, note 6), $107,000 at the 2024 rate; a machine-learning engineer costs more in the market, and a mission-driven one in London less than the market: $110,000, from $70,000 (a part-time or junior engineer) to $160,000 (London market pay for an experienced engineer)."
+   "explainer": "Our judgment: one engineer on top of the shared core team, who builds and runs the infrastructure every charity it founds shares (agent tooling, data pipelines, evaluations of the charities' AI outputs, prompt and safety review, the human check on what goes out under a charity's name). Anchor: Ambitious Impact's own staff cost about £84,000 a head all in (staff costs £924,817 for an average of 11, note 6), $107,000 at the 2024 rate; a machine-learning engineer costs more in the market, and a mission-driven one in London less than the market: {{row:ai_engineer_cost}}, from {{low:ai_engineer_cost}} (a part-time or junior engineer) to {{high:ai_engineer_cost}} (London market pay for an experienced engineer)."
   },
   {
    "id": "compute_per_charity_year",
@@ -325,18 +326,18 @@
    "label": "Compute and AI tool credits per supported charity per year (US dollars)",
    "format": "usd",
    "value": {
-    "low": 4000,
-    "best": 12000,
-    "high": 40000
+    "low": 10000,
+    "best": 30000,
+    "high": 80000
    },
-   "kind": "judgment",
+   "kind": "estimate",
    "source": {
-    "title": "Anthropic, Claude API pricing (Claude Managed Agents worked example)",
-    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-    "quote": "A 1-hour coding session using Claude Opus 5.5 that consumes 50,000 input tokens and 15,000 output tokens",
+    "title": "Anthropic, Claude Code docs: Manage costs effectively (measured usage across enterprise deployments)",
+    "url": "https://code.claude.com/docs/en/costs",
+    "quote": "Across enterprise deployments, the average cost is around $13 per developer per active day and $150-250 per developer per month, with costs remaining below $30 per active day for 90% of users.",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment from current published API prices. The pricing page's worked example of an agent session on a frontier model (Claude Opus 5.5, $4 per million input tokens and $20 per million output tokens) costs $0.58 an hour including runtime. An AI-first charity of two founders running about ten agents through a working year (2,000 hours each: research, monitoring, drafting, translation, data work) uses about 20,000 agent-hours, $11,600: $12,000 a year. From $4,000 (mid-sized models such as Sonnet 5.5 at half the price, the batch discount, prompt caching) to $40,000 (heavier use: long documents, web search at $10 per 1,000 searches, several frontier models in parallel). Prices have fallen every year; that is not modelled (gaps)."
+   "explainer": "Our judgment from measured usage, not an illustrative example. Anthropic's measured cost of its agent tool across enterprise deployments is about $13 per user per active day, under $30 a day for 90% of users (its costs page); its published API prices are $4 and $20 per million input and output tokens for Claude Opus 5.5, half that for Sonnet 5.5, with a 50% batch discount (https://platform.claude.com/docs/en/about-claude/pricing). An AI-first charity of two founders running about ten agents through the working year (research, monitoring, drafting, translation, data work: ten agents × 250 days × $13) spends about $32,500: {{row:compute_per_charity_year}}. From {{low:compute_per_charity_year}} (mid-sized models, batch and caching for most of the work) to {{high:compute_per_charity_year}} (ten agents at the 90th percentile's $30 a day, plus web search at $10 per 1,000 searches; teams of agents use several times the tokens of one). Prices have fallen every year; that is not modelled (gaps)."
   },
   {
    "id": "credit_years",
@@ -404,7 +405,7 @@
     "page": "statement of financial activities; support costs note",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment, anchored on the incubator most like this one: Ambitious Impact's direct costs were 70% of its own spending in the year to March 2025 (£1,391,454 of £1,983,300, the rest operations, governance and audit). A smaller incubator whose AI tools carry part of the operations work: 80%, from 70% to 90%. It does not move the result: the overhead ratio puts the whole budget back into the cost."
+   "explainer": "Our judgment, anchored on the incubator most like this one: Ambitious Impact's direct costs were 70% of its own spending in the year to March 2025 (£1,391,454 of £1,983,300, the rest operations, governance and audit). A smaller incubator whose AI tools carry part of the operations work: {{row:programme_share}}, from {{low:programme_share}} to {{high:programme_share}}. It does not move the result: the overhead ratio puts the whole budget back into the cost."
   },
   {
    "id": "program_expenses",
@@ -448,19 +449,11 @@
   },
   {
    "id": "aim_charities_raised_nominal",
-   "domain": "positive",
    "section": "reach",
    "label": "Money raised by all charities Ambitious Impact has launched, since 2019 (US dollars, nominal)",
    "format": "usd",
-   "value": 107000000,
-   "kind": "observed",
-   "source": {
-    "title": "Ambitious Impact, Our charities",
-    "url": "https://www.ambitiousimpact.com/our-charities",
-    "quote": "Since 2019, charities launched through Ambitious Impact have raised over $107 million to address neglected problems around the world.",
-    "retrieved": "2026-12-01"
-   },
-   "explainer": "The reference class for what a charity founded by an incubator goes on to raise: everything the charities Ambitious Impact launched have raised from all funders, its own count, unaudited, closures included. The same figure our model of Ambitious Impact uses for its own charities; here it anchors charities that do not exist yet."
+   "formula": "@meta.aim_charities_raised_since_2019",
+   "explainer": "The reference class for what a charity founded by an incubator goes on to raise: everything the charities Ambitious Impact launched have raised from all funders, its own count, unaudited, closures included (facts: meta.aim_charities_raised_since_2019, the figure our model of Ambitious Impact reads too). Here it anchors charities that do not exist yet."
   },
   {
    "id": "aim_charities_raised",
@@ -472,19 +465,11 @@
   },
   {
    "id": "aim_charities_launched",
-   "domain": "positive",
    "section": "reach",
    "label": "Charities Ambitious Impact has launched since 2018",
    "format": "integer",
-   "value": 60,
-   "kind": "observed",
-   "source": {
-    "title": "Ambitious Impact, Our charities",
-    "url": "https://www.ambitiousimpact.com/our-charities",
-    "quote": "60+ charities incubated",
-    "retrieved": "2026-12-01"
-   },
-   "explainer": "Its own count, \"60+\": 60 as stated (more would lower the average a little). Includes those that have closed (about a fifth close in their first two years, facts: new_charity.survival_chance), so the average below counts failures."
+   "formula": "@meta.aim_charities_launched",
+   "explainer": "Its own count, \"60+\" (facts: meta.aim_charities_launched): {{row:aim_charities_launched}} as stated (more would lower the average a little). Includes those that have closed (about a fifth close in their first two years, facts: new_charity.survival_chance), so the average below counts failures."
   },
   {
    "id": "raised_per_charity_to_date",
@@ -507,41 +492,48 @@
    },
    "kind": "judgment",
    "source": {
-    "title": "Fish Welfare Initiative (EIN 85-2065536), Form 990s 2020-2024, ProPublica Nonprofit Explorer (as quoted in facts/new_charity.json fixed_costs_at_scale)",
+    "title": "Fish Welfare Initiative (EIN 85-2065536), Form 990s 2020-2025, ProPublica Nonprofit Explorer",
     "url": "https://projects.propublica.org/nonprofits/organizations/852065536",
-    "quote": "Fish Welfare Initiative: 2021 $278,071; 2022 $493,269; 2023 $705,135; 2024 $589,622.",
-    "retrieved": "2026-11-29"
+    "quote": "Fish Welfare Initiative: 2021 $278,071; 2022 $493,269; 2023 $705,135; 2024 $589,622 (total functional expenses); 2025 expenses $702,529, revenue $1,245,609.",
+    "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment. Ambitious Impact's average covers every cause, and its global-health charities draw on GiveWell's grants ($7.5M to five of them in its year to March 2025, accounts p. 17), a pool of money farmed-animal charities don't have; its animal charities rely on Open Philanthropy (now Coefficient Giving), the EA Animal Welfare Fund, Animal Charity Evaluators' Movement Grants and its own funding circles. Anchors: Fish Welfare Initiative, incubated in 2019, spent about $2.1M in its first five years (Form 990s), close to the all-cause average at a younger average age, while Shrimp Welfare Project has grown to millions a year and several animal charities closed early. 0.8, from 0.4 (animal funding stays the binding constraint) to 1.2 (the animal round draws dedicated funders, as Ambitious Impact's first animals-only round in 2027 suggests)."
+   "explainer": "Our judgment. Ambitious Impact's average covers every cause, and its global-health charities draw on GiveWell's grants ($7.5M to five of them in its year to March 2025, accounts p. 17), a pool of money farmed-animal charities don't have; its animal charities rely on Open Philanthropy (now Coefficient Giving), the EA Animal Welfare Fund, Animal Charity Evaluators' Movement Grants and its own funding circles. Anchors: Fish Welfare Initiative, incubated in 2019, spent about $2.1M in its first five years and $2.8M by 2025 (Form 990s), close to the all-cause average at a younger average age, while Shrimp Welfare Project has grown to millions a year and several animal charities closed early. {{row:animal_vs_average_fundraising}}, from {{low:animal_vs_average_fundraising}} (animal funding stays the binding constraint) to {{high:animal_vs_average_fundraising}} (the animal round draws dedicated funders, as Ambitious Impact's first animals-only round in 2027 suggests). A group anchor, every animal charity Ambitious Impact launched against its grants from the main funders' databases, was not feasible here (Coefficient Giving's site can't be reached from this environment): a better anchor when it can be."
+  },
+  {
+   "id": "savings_to_reach_share",
+   "domain": "share",
+   "section": "reach",
+   "label": "Share of an AI-first charity's cost savings that goes into more reach rather than a smaller budget",
+   "format": "percent",
+   "value": {
+    "low": 0,
+    "best": 0.3333333333,
+    "high": 1
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Humlum, A. and Vestergaard, E. (2025), Large Language Models, Small Labor Market Effects, BFI Working Paper 2025-56 (NBER w33777), p. 12",
+    "url": "https://bfi.uchicago.edu/working-papers/large-language-models-small-labor-market-effects",
+    "quote": "the vast majority (80%) reallocate this time to other job tasks, while fewer than 10% use it for additional breaks or leisure",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Our judgment of where an AI-first charity's savings go. Inside existing jobs, time AI saves mostly goes into more work, not fewer hours or less pay: in Danish administrative data on 25,000 workers, 80% of saved time went to other job tasks and hours and earnings did not change (Humlum and Vestergaard 2025). A charity's budget is set differently: funders give grants against a plan and its costs, and an AI-first charity plans around its smaller costs from the start, so most of the saving shows as a smaller budget and some as a larger programme. A third of the savings into more reach (more companies tracked, more consultations answered, more languages), from none (funders give exactly what the smaller team costs) to all (it raises as much as a staffed charity and spends the savings on reach, as workers do with saved time)."
   },
   {
    "id": "ai_first_budget_ratio",
-   "domain": "ratio",
    "section": "reach",
    "label": "What an AI-first charity raises over its life against a staffed charity of the same kind",
    "format": "multiple",
-   "value": {
-    "low": 0.5,
-    "best": 0.8,
-    "high": 1.2
-   },
-   "kind": "judgment",
-   "drawn_with": "ai_first_cost_ratio",
-   "explainer": "Our judgment. Funders size grants to a charity's budget, so a charity whose programme costs less (ai_first_cost_ratio, {{row:ai_first_cost_ratio}} of a staffed charity's) raises less; but part of the savings goes into more reach (more companies tracked, more consultations answered, more languages), so its budget falls less than its costs: 0.8 of a staffed charity's lifetime fundraising. From 0.5 (funders size grants to the smaller team and it stays small) to 1.2 (it grows as large as a staffed charity, its savings all going into reach, and funders' current interest in AI for animals raises more). Drawn with the cost ratio: a charity whose work costs less raises less. This row counts dollars only; what a dollar does is the quality rows (ai_first_quality_adj)."
+   "formula": "savings_to_reach_share + ai_first_cost_ratio * (1 - savings_to_reach_share)",
+   "explainer": "Funders size grants to a charity's costs, so a charity whose programme costs {{row:ai_first_cost_ratio}} of a staffed charity's raises that much for the same programme, plus the share of the savings that goes into more reach (the formula is the same as the cost ratio plus that share of one minus it, written so the cost ratio may exceed 1): {{row:ai_first_budget_ratio}} of a staffed charity's lifetime fundraising. This row counts dollars only; what a dollar does is the quality rows (ai_first_quality_adj)."
   },
   {
    "id": "lifetime_vs_to_date",
-   "domain": "ratio",
    "section": "reach",
    "label": "A founded charity's lifetime fundraising as a multiple of the average raised so far",
    "format": "multiple",
-   "value": {
-    "low": 1.5,
-    "best": 2.5,
-    "high": 5
-   },
-   "kind": "judgment",
-   "explainer": "Our judgment, the one our model of Ambitious Impact makes for the same record. The average so far stops at today, at an average age of about three years, and the charities that survive keep growing (Shrimp Welfare Project, Fortify Health and Suvita now spend $1M to $5M a year); a charity's whole life raises more than its first three years: 2.5 times (1.5 if growth stops early, 5 if the survivors grow for a decade). Closures are in the multiple: the failed ones add nothing further."
+   "formula": "@meta.aim_lifetime_vs_to_date",
+   "explainer": "The shared judgment for the charities Ambitious Impact launched (facts: meta.aim_lifetime_vs_to_date), the one our model of Ambitious Impact reads: the average so far stops at today, at an average age of about three years, and the survivors keep growing, so a charity's whole life raises {{row:lifetime_vs_to_date}} times its first three years. Closures are in the multiple: the failed ones add nothing further."
   },
   {
    "id": "founding_wait_years",
@@ -559,28 +551,30 @@
    "explainer": "Our judgment from the plan modelled: charities are founded through years two to five, evenly, so the middle of each year's founding is 1.5, 2.5, 3.5 and 4.5 years after the gift and their average about three. Anchor for when in the year a charity counts as founded: Ambitious Impact's 2027 animal round runs its programme from February to April and starts seed funding from July. Two if the incubator founds its first cohort early in year two and grows fast, four if its cohorts come late in each year."
   },
   {
-   "id": "fundraising_midpoint_years",
-   "domain": "positive",
+   "id": "measured_midpoint_years",
    "section": "reach",
-   "label": "Years from a charity's founding to the money-weighted middle of its lifetime fundraising",
+   "label": "Years from founding to the middle of the money a charity raises in its first years",
    "format": "number",
    "unit": "years",
-   "value": {
-    "low": 2.5,
-    "best": 4,
-    "high": 6
-   },
-   "kind": "judgment",
-   "drawn_with": "lifetime_vs_to_date",
-   "explainer": "Our judgment. A founded charity raises about two fifths of its lifetime money in its first three years (1 of the lifetime multiple's 2.5), with a middle about a year and a half after launch, and the rest later as the survivors scale, with a middle about six years on: the money-weighted middle is about four years after founding (2.5 if growth stops early, 6 if it lasts a decade; drawn with the lifetime multiple, since a charity that keeps growing raises more and later)."
+   "formula": "@meta.aim_raised_measured_midpoint_years",
+   "explainer": "The shared judgment for the charities Ambitious Impact launched (facts: meta.aim_raised_measured_midpoint_years), as our model of it reads: most of what the average charity has raised so far came in its first years after a seed grant, its middle about {{row:measured_midpoint_years}} years after founding."
+  },
+  {
+   "id": "projected_midpoint_years",
+   "section": "reach",
+   "label": "Years from founding to the middle of the money a charity raises after its first years",
+   "format": "number",
+   "unit": "years",
+   "formula": "@meta.aim_raised_projected_midpoint_years",
+   "explainer": "The shared judgment (facts: meta.aim_raised_projected_midpoint_years), as our model of Ambitious Impact reads: the rest of a charity's lifetime money comes as the survivors scale, its middle about {{row:projected_midpoint_years}} years after founding."
   },
   {
    "id": "founded_wait_discount",
    "section": "reach",
    "label": "Discount for the wait until the founded charities raise and spend their money",
    "format": "percent",
-   "formula": "(1 + $discount_rate) ^ -(founding_wait_years + fundraising_midpoint_years)",
-   "explainer": "The wait from the gift, to the founding and then to the middle of the charities' fundraising, discounted at the shared rate, like every future benefit."
+   "formula": "(1 + $discount_rate) ^ -founding_wait_years * (1 / lifetime_vs_to_date * (1 + $discount_rate) ^ -measured_midpoint_years + (lifetime_vs_to_date - 1) / lifetime_vs_to_date * (1 + $discount_rate) ^ -projected_midpoint_years)",
+   "explainer": "The wait from the gift to the founding, then the two parts of a charity's lifetime fundraising, each with its own wait from founding, as our model of Ambitious Impact counts them: the part an incubated charity raises in its first years (one of the lifetime multiple's {{row:lifetime_vs_to_date}}) after {{row:measured_midpoint_years}} years, and the rest after {{row:projected_midpoint_years}}. All discounted at the shared rate, like every future benefit."
   },
   {
    "id": "founding_counterfactual_share",
@@ -594,7 +588,7 @@
     "high": 0.8
    },
    "kind": "judgment",
-   "explainer": "Our judgment of one question: would each AI-first animal welfare charity exist anyway, then or soon after? It takes out the existing work that founds such charities (Convention I8): Ambitious Impact's first animals-only incubation round (February 2027, London) and its regular rounds, which found two to four animal charities a year and may choose AI-first ideas; the Sentient Futures residency in San Francisco (16 residents in its first cohort, each leading an AI-and-animals initiative, $5,000 a month and seed funding for some); Electric Sheep's Futurekind fellowship and hackathons for AI and animal projects; Open Paws, which builds open AI tools for animal advocacy; and general AI-for-good accelerators (Google.org's Generative AI Accelerator, $30M for 20 organisations in 2025) open to animal groups. Against that, none of them founds charities built AI-first from the start, with shared infrastructure, and founders who are recruited, trained and funded would mostly not have started one alone. Ambitious Impact's own share, in our model of it, is 60% (30% to 85%); here 50%, from 25% (its own rounds and Sentient Futures take up the same founders and ideas) to 80%."
+   "explainer": "Our judgment of one question: would each AI-first animal welfare charity exist anyway, then or soon after? It takes out the existing work that founds such charities (Convention I8): Ambitious Impact's first animals-only incubation round (February 2027, London) and its regular rounds, which found two to four animal charities a year and may choose AI-first ideas; Sentient Futures' residency in San Francisco (16 residents in its first cohort, each leading an AI-and-animals initiative, $5,000 a month and seed funding for some) and its Project Incubator (a 10-week remote programme pairing fellows with mentors on projects in animal welfare, artificial minds and AI governance); Electric Sheep's Futurekind fellowship and hackathons for AI and animal projects; Open Paws, which builds open AI tools for animal advocacy; and general AI-for-good accelerators (Google.org's Generative AI Accelerator, $30M for 20 organisations in 2025) open to animal groups. Against that, none of them founds charities built AI-first from the start, with shared infrastructure (Sentient Futures' programmes produce projects and initiatives rather than charities), and founders who are recruited, trained and funded would mostly not have started one alone. Ambitious Impact's own share, in our model of it, is 60% (30% to 85%); here {{row:founding_counterfactual_share}}, from {{low:founding_counterfactual_share}} (its own rounds and Sentient Futures take up the same founders and ideas) to {{high:founding_counterfactual_share}}."
   },
   {
    "id": "founded_missing_data_adj",
@@ -631,7 +625,7 @@
     "quote": "resulted in $5.8 million USD being granted",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment. Young farmed-animal charities are funded mostly by a few institutional funders: Open Philanthropy (now Coefficient Giving), the EA Animal Welfare Fund, Animal Charity Evaluators' Movement Grants and Recommended Charity Fund, and Ambitious Impact's funding circles (its Sustainable Animal Welfare circle granted $650,000 in its year to March 2025, part of $5.8M through all its circles, p. 14); individual donors give the rest. Our model of Ambitious Impact puts its charities of all causes at 60%; animal charities have fewer individual donors: 70%, from 50% to 85%. Such funders would have granted the money anyway, so it counts as all shifted (shifted_dollar_value)."
+   "explainer": "Our judgment. Young farmed-animal charities are funded mostly by a few institutional funders: Open Philanthropy (now Coefficient Giving), the EA Animal Welfare Fund, Animal Charity Evaluators' Movement Grants and Recommended Charity Fund, and Ambitious Impact's funding circles (its Sustainable Animal Welfare circle granted $650,000 in its year to March 2025, part of $5.8M through all its circles, p. 14); individual donors give the rest. Our model of Ambitious Impact puts its charities of all causes at 60%; animal charities have fewer individual donors: {{row:founded_institutional_share}}, from {{low:founded_institutional_share}} to {{high:founded_institutional_share}}. Such funders would have granted the money anyway, so it counts as all shifted (shifted_dollar_value)."
   },
   {
    "id": "raised_money",
@@ -851,8 +845,8 @@
    "format": "multiple",
    "value": {
     "low": 0.5,
-    "best": 0.7,
-    "high": 0.95
+    "best": 0.75,
+    "high": 1.1
    },
    "kind": "judgment",
    "source": {
@@ -861,7 +855,7 @@
     "quote": "The average time taken decreased by 40% and output quality rose by 18%",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment of the cost side of the AI-first question. Staff pay is about two thirds of an advocacy programme's cost (the site's shared share for advocacy, facts: staff_pay.share_advocacy) and about half of a small advocacy charity's staff time goes to desk work: research, monitoring, drafting, translation and data analysis. In experiments AI does such work in 25% to 40% less time at equal or better quality, inside the models' capabilities (Noy and Zhang 2023, professional writing: time down 40%; Dell'Acqua et al. 2023, consultants: 25% faster); an AI-first charity hands most of it to agents rather than speeding staff up, at compute of about {{row:compute_per_charity_year}} a year against $50,000 or more a year for a desk staff member. So the same programme costs about 70% of a staffed one's. From 0.5 (agents take nearly all the desk work) to 0.95 (relationships and field work, which AI does not replace, are most of the cost, as in corporate negotiations or farm visits)."
+   "explainer": "Our judgment of the cost side of the AI-first question: what the same programme costs when agents do most of the desk work. Staff pay is about two thirds of an advocacy programme's cost (the site's shared share for advocacy, facts: staff_pay.share_advocacy) and about half of a small advocacy charity's staff time goes to desk work (research, monitoring, drafting, translation, data analysis): desk work is about a third of the cost. Speed evidence: in experiments AI does such work faster (Noy and Zhang 2023, professional writing: time down 40%; Dell'Acqua et al. 2023, consultants: 12% more tasks, 25% faster, inside the models' capabilities; Brynjolfsson, Li and Raymond 2025, Quarterly Journal of Economics, customer support: 14% more issues resolved an hour), but experienced developers were 19% slower with AI tools in a randomised trial (Becker et al. 2025, METR), and in Danish administrative data adopters saved only 2.8% of their work hours, 6-7% on days they used the tools (Humlum and Vestergaard 2025). An AI-first charity hands most desk work to agents rather than speeding staff up, at about {{row:compute_per_charity_year}} a year of compute against $50,000 or more for a desk staff member, plus the human review step: the same programme for about {{row:ai_first_cost_ratio}} of a staffed one's cost. From {{low:ai_first_cost_ratio}} (agents take nearly all the desk work) to {{high:ai_first_cost_ratio}} (AI-first work proves slower, as experienced developers' did in that randomised trial, and compute and review cost more than the staff time saved)."
   },
   {
    "id": "ai_output_quality",
@@ -878,10 +872,10 @@
    "source": {
     "title": "Dell'Acqua, F. et al. (2023), Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality, Harvard Business School Working Paper 24-013",
     "url": "https://doi.org/10.2139/ssrn.4573321",
-    "quote": "consultants using AI were significantly more productive (they completed 12.2% more tasks on average, and completed tasks 25.1% more quickly), and produced significantly higher quality results (more than 40% higher quality compared to a control group)",
+    "quote": "produced significantly higher quality results (more than 40% higher quality compared to a control group)",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment of the AI quality question, the explicit row the AI-first idea needs: for the same programme (the same companies held to their pledges, consultations answered, farmers advised), does AI-first delivery achieve as much as a staffed charity's? For more: inside the models' capabilities AI work is better as well as faster (Dell'Acqua et al. 2023, 758 consultants: over 40% higher quality; Noy and Zhang 2023: writing quality up 18%; Brynjolfsson, Li and Raymond 2025, Quarterly Journal of Economics, customer support: 14% more issues resolved an hour), it covers every company or consultation consistently, and AI-written policy messages persuade about as well as experts', labelling them as AI's making no difference (Gallegos et al. 2026, PNAS Nexus, n = 1,601). For less: outside the models' capabilities the same consultants were 19 percentage points less likely to be right (Dell'Acqua et al.), and experienced developers were 19% slower with AI tools in a randomised trial (Becker et al. 2025, METR); people trust those who disclose AI use less (Schilke and Reimann 2025, 13 experiments; a 2026 meta-analysis of 21 experiments, Kim: Hedges' g −0.44 on trust, attitudes and intentions, −0.22 in factual contexts), which matters where a charity must disclose it; wrong or hallucinated claims slip past review; automated comments and letters can be discounted as mass-produced; and the work that wins corporate and policy change rests on relationships with companies, officials and farmers, which the two founders must carry alone. Net: 0.85, from 0.5 (trust penalties and errors dominate, and untested AI-first delivery proves much weaker) to 1.2 (the quality gains carry over and the founders keep the relationships). No study compares whole AI-first charities with staffed ones; the range is wide for that reason. Reputational harm beyond the charity's own work (an error that damages its allies) is a side effect (founding_side_harms), not here."
+   "explainer": "Our judgment of the AI quality question, the explicit row the AI-first idea needs: for the same programme (the same companies held to their pledges, consultations answered, farmers advised), does AI-first delivery achieve as much as a staffed charity's? Only quality evidence here; speed is the cost ratio's question (ai_first_cost_ratio). For more: inside the models' capabilities AI-assisted work was over 40% higher in quality (Dell'Acqua et al. 2023, 758 consultants) and professional writing 18% better (Noy and Zhang 2023); AI-written policy messages persuaded about as well as experts', labelling them as AI's making no difference (Gallegos et al. 2026, PNAS Nexus, n = 1,601); and agents cover every company or consultation consistently. For less: outside the models' capabilities the same consultants were 19 percentage points less likely to be right (Dell'Acqua et al.); people trust those who disclose AI use less (Schilke and Reimann 2025, 13 experiments; a 2026 meta-analysis of 21 experiments, Kim: Hedges' g −0.44 on trust, attitudes and intentions, −0.22 in factual contexts), which matters where a charity must disclose it; wrong or hallucinated claims slip past review; automated comments and letters can be discounted as mass-produced; and the work that wins corporate and policy change rests on relationships with companies, officials and farmers, which the two founders must carry alone. Net: {{row:ai_output_quality}}, the error, trust and relationship costs outweighing the quality gains on desk tasks, from {{low:ai_output_quality}} (trust penalties and errors dominate, and untested AI-first delivery proves much weaker) to {{high:ai_output_quality}} (the quality gains carry over and the founders keep the relationships). No study compares whole AI-first charities with staffed ones; the range is wide for that reason. Reputational harm beyond the charity's own work (an error that damages its allies) is a side effect (founding_side_harms), not here."
   },
   {
    "id": "ai_first_quality_adj",
