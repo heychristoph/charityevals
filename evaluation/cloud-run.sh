@@ -12,6 +12,7 @@ cd "$(git rev-parse --show-toplevel)"
 [ -d node_modules ] || npm ci --no-audit --no-fund --loglevel=error
 dir=/tmp/bt/$case_id
 rm -rf "$dir"
-npx tsx evaluation/backtest.ts prepare "$case_id" "$dir"
+# Quiet: preparation names the charities it removes, which an idea run must not see.
+npx tsx evaluation/backtest.ts prepare "$case_id" "$dir" > /tmp/bt-prepare.log 2>&1 || { echo "prepare failed (log: /tmp/bt-prepare.log)"; exit 1; }
 find . -mindepth 1 -maxdepth 1 ! -name .git ! -name node_modules -exec rm -rf {} +
 echo "ready: follow $dir/prompt.md; write the final report to $dir/report.md"

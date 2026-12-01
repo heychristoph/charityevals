@@ -46,6 +46,10 @@ describe("backtest cases", () => {
   it("build and idea runs are blind to every reference", () => {
     for (const c of cases.filter((c) => c.mode !== "import")) expect(c.references.every((r) => r.role === "independent" || (c.mode === "idea" && r.role === "incubator")), c.id).toBe(true);
   });
+  it("a drawn idea case's id names the idea, not the charity that took it up (the runner sees the id)", () => {
+    for (const c of cases.filter((c) => c.mode === "idea" && (c.sampled?.seed ?? 0) >= 20261202))
+      expect(charityPattern(charities.get(c.charity)).test(c.id), c.id).toBe(false);
+  });
   it("the idea pool: each idea's charity is on the site, its incubator CEA is beside it, and its text names neither", () => {
     const doc = read(join(root, "evaluation/idea-pool/pool.json"));
     for (const x of doc.ideas) {

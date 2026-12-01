@@ -366,7 +366,10 @@ function compare(only: string[]) {
         const rows = new Set(run.rows.map((r) => r.id));
         const sure = Object.fromEntries(["organisation_success", "scale_share_if_running"].filter((k) => rows.has(k)).map((k) => [k, 1]));
         const sf = figure(lib, run, av, sure);
-        out.idea.push({ c, line: `| ${c.set} | ${c.idea!.title} (${c.idea!.cutoff}) | ${refCell} | ${figCell(ef)} | ${figCell(rf)} | ${figCell(sf)} | ${(rf.mid / ef.mid).toPrecision(2)} | ${vs(sf, ef)} | ${spread} | ${leaks(ev.id, c.idea!.cutoff)} |` });
+        // An incubator's idea-stage CEA is itself of a new charity that may fail: compared with the run as
+        // the site shows it, not with "if it succeeds".
+        const inc = ref.role === "incubator";
+        out.idea.push({ c, line: `| ${c.set} | ${c.idea!.title} (${c.idea!.cutoff}) | ${ref.role}: ${refCell} | ${figCell(ef)} | ${figCell(rf)} | ${figCell(sf)} | ${(rf.mid / ef.mid).toPrecision(2)} | ${inc ? "–" : (sf.mid / ef.mid).toPrecision(2)} | ${inc ? `${vs(rf, ef)} (as shown)` : vs(sf, ef)} | ${spread} | ${leaks(ev.id, c.idea!.cutoff)} |` });
       }
     }
   }
@@ -388,7 +391,7 @@ function compare(only: string[]) {
   }
   if (out.idea.length) {
     console.log("## Idea (build-idea-cea as of a cutoff, against the charity that took the idea up)\n");
-    console.log("| Set | Idea (cutoff) | Reference (owner, basis, year) | Reference | Idea, as the site shows it | Idea, if the charity succeeds | Ratio as shown | Ratio if it succeeds | z, verdict (if it succeeds) | Evaluators' spread | Leak signs |");
+    console.log("| Set | Idea (cutoff) | Reference (role: owner, basis, year) | Reference | Idea, as the site shows it | Idea, if the charity succeeds | Ratio as shown | Ratio if it succeeds | z, verdict (if it succeeds; an incubator's estimate: as shown) | Evaluators' spread | Leak signs |");
     console.log("|---|---|---|---|---|---|---|---|---|---|---|");
     console.log(out.idea.map((r) => r.line).join("\n") + "\n");
   }

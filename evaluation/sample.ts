@@ -183,7 +183,8 @@ export function sample(repo: Repo, existing: Case[], o: SampleOptions): Case[] {
     .map((m) => ({ charity: m.charity, aim: m.id, idea: ideaOf(m) }));
   const ideaPool = [...(o.ideas ?? []), ...incubated].filter((x) => (written.has(x.aim) ? ev.has(x.charity) : true) && !used("idea", x.charity) && !named(x.charity) && lib.models.has(x.aim)).sort((a, b) => a.charity.localeCompare(b.charity));
   for (const x of take(ideaPool, o.counts.idea ?? 0))
-    out.push({ id: `idea-${x.charity}`, mode: "idea", set: "test", charity: x.charity, idea: x.idea,
+    // The id names the idea, never the charity: the runner sees it (and the sandbox path) before the blind task.
+    out.push({ id: `idea-${x.idea.id.replace(/-idea$/, "")}`, mode: "idea", set: "test", charity: x.charity, idea: x.idea,
       references: [...onePerOwner(ev.get(x.charity) ?? [], bulk).map((m) => ({ model: m.id, role: "independent" as const })), { model: x.aim, role: "incubator" as const }], sampled } as Case);
   return out;
 }
