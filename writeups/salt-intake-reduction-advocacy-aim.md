@@ -6,7 +6,7 @@ An idea for a new charity, not a charity: an advocacy group that would press Ind
 
 ### How the impact happens
 
-The charity researches how much salt Indonesians eat, advocates for sodium limits in line with the World Health Organization's benchmarks and, once they are law, pays advisers to help large food companies reformulate. Less salt lowers blood pressure, and with it the risk of strokes and of ischaemic and hypertensive heart disease. Ambitious Impact gives the advocacy a one in ten chance of success and counts the whole population as eating the less salty food.
+The charity researches how much salt Indonesians eat, advocates for sodium limits set to the World Health Organization's benchmarks and, once they are law, pays advisers to help large food companies reformulate. Less salt lowers blood pressure, and with it the risk of strokes and of ischaemic and hypertensive heart disease. Ambitious Impact gives the advocacy a one in ten chance of success and counts the whole population as eating the less salty food.
 
 ### Where we differ from Ambitious Impact
 
