@@ -5,6 +5,6 @@ Ambitious Impact published one public model of this idea, in August 2024.
 | --- | --- | --- | --- | --- |
 | [Cage-free campaigns in the Middle East (Ambitious Impact, 2024 idea report)](/middle-east-cage-free-broiler) | [AIM](/evaluators/ambitious-impact) | August 2024 | {{result}} | 135 |
 
-**Purely theoretical.** Ambitious Impact's estimate is of an idea for a new charity, written before anyone ran it, not of any charity's results. No charity has taken the idea up ([checked December 2026](https://forum.effectivealtruism.org/posts/C8JYYy6LmPnvTxHGa/our-recommended-charity-ideas-for-february-2025)); it is shown on the Ideas page and never ranked.
+**Purely theoretical.** Ambitious Impact's estimate is of an idea for a new charity, written before anyone ran it, not of any charity's results. No charity has taken the idea up ([checked December 2026](https://www.ambitiousimpact.com/our-charities) against Ambitious Impact's list of incubated charities); the idea is from [its recommended ideas for February 2025](https://forum.effectivealtruism.org/posts/C8JYYy6LmPnvTxHGa/our-recommended-charity-ideas-for-february-2025); it is shown on the Ideas page and never ranked.
 
 We haven't written our own evaluation of this charity yet. [How imported models work](/method#imported-models).

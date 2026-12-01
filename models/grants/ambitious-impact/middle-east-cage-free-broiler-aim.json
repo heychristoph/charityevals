@@ -18,7 +18,7 @@
  "owner": "ambitious-impact",
  "mobilised": true,
  "bulk": true,
- "summary": "Ambitious Impact's 2024 estimate for a new charity that would run cooperative corporate campaigns for cage-free eggs in the UAE, Saudi Arabia and Egypt, one of its recommended ideas for the February 2025 incubation programme; no charity has taken it up. A re-implementation of the sheet's three cage-free country tabs and their average, about 30 suffering-adjusted days averted per dollar (Saudi Arabia 48, Egypt 34, the UAE 6), with the yearly discounting rebuilt from the sheet's rows. Ambitious Impact counts the hens' gain for 66 years once companies switch at a ten-year deadline, shrunk by a 5% yearly chance the change would have come anyway; our view counts the shared years a won reform counts and the shared share of cage-free pledges kept. The same sheet also costs broiler welfare campaigns in five Central American countries and Ireland; those tabs are not part of the Middle East bottom line and are not modelled here.",
+ "summary": "Ambitious Impact's 2024 estimate for a new charity that would run cooperative corporate campaigns for cage-free eggs in the UAE, Saudi Arabia and Egypt, one of its recommended ideas for the February 2025 incubation programme; no charity has taken it up. A re-implementation of the sheet's three cage-free country tabs and their average, about 30 suffering-adjusted days averted per dollar (Saudi Arabia 48, Egypt 34, the UAE 6), with the yearly discounting rebuilt from the sheet's rows. Ambitious Impact counts the hens' gain for 66 years once companies switch at a ten-year deadline, shrunk by a 5% yearly chance the change would have come anyway; our view counts the shared years a won reform counts and the shared share of cage-free pledges kept, credits the first approach with the rise in cage-free hens over the US, European and British decade of campaigns (28 points on average) rather than their end level (60%), and uses FAO's revised figures for Egypt's eggs per hen. The same sheet also costs broiler welfare campaigns in five Central American countries and Ireland; those tabs are not part of the Middle East bottom line and are not modelled here.",
  "source": {
   "url": "https://370b8129-500b-4a5d-99f2-ce6886702186.usrfiles.com/ugd/f521de_cab5a2fc1edc47918ff15b1aaa24e6de.pdf",
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
@@ -282,10 +282,11 @@
    "id": "share_shifted_after_10_years",
    "label": "Approach 1: share of production shifted to cage-free after 10 years of campaigning",
    "section": "shared",
-   "formula": "avg(0.39, 0.60, 0.80)",
+   "formula": "avg(0.39 - 0.06, 0.60 - 0.41, 0.80 - 0.48)",
    "expected": 0.5966666667,
-   "explainer": "39%, 60% and 80% of hens in the US, Europe and the UK were cage-free at the end of 2023 after about ten years of corporate campaigns (https://farmanimalwelfare.substack.com/p/a-year-of-wins-for-farmed-animals). A share of hens actually out of cages, so no rate of pledges kept applies to it.",
+   "explainer": "**Changed for accuracy.** The source's rise over the decade of campaigns (33, 19 and 32 points), not the end level, which includes hens already cage-free before the campaigns; Ambitious Impact's average of the levels (39%, 60% and 80% of hens in the US, Europe and the UK cage-free at the end of 2023, 59.7%) is kept in the evaluator view. The source: \"39% of American hens, 60% of European hens, and 80% of British hens are now cage-free, up from just 6%, 41%, and 48% respectively a decade ago\" (https://farmanimalwelfare.substack.com/p/a-year-of-wins-for-farmed-animals). The target countries start near zero, so the reference countries' rise is the analogue. A share of hens actually out of cages, so no rate of pledges kept applies to it.",
    "format": "percent",
+   "published": 0.5966666667,
    "source": {
     "title": "Ambitious Impact, Cage-free and broiler welfare CEA (2024)",
     "url": "https://docs.google.com/spreadsheets/d/13ifpopc1fPIiGjnktZPpCGbzeIWNRTwHqhSzwj_5sEM/edit",
@@ -308,7 +309,7 @@
    "explainer": "Ambitious Impact's best guess that the charity reaches the US and European pace of change.",
    "format": "percent",
    "single_event": {
-    "with": "probability_of_success_approach_2"
+    "with": "charity_success"
    }
   },
   {
@@ -340,7 +341,9 @@
     "cell": "Cage-free (UAE)!B26"
    },
    "kind": "judgment",
-   "single_event": true
+   "single_event": {
+    "with": "charity_success"
+   }
   },
   {
    "id": "corporations_share_of_production",
@@ -369,7 +372,7 @@
     "url": "https://docs.google.com/spreadsheets/d/13ifpopc1fPIiGjnktZPpCGbzeIWNRTwHqhSzwj_5sEM/edit",
     "cell": "Cage-free (UAE)!B28"
    },
-   "explainer": "Ambitious Impact's best guess: companies are targeted again in later years, doubling the hens the second approach reaches.",
+   "explainer": "Ambitious Impact's best guess: companies are targeted again in later years, doubling the hens the second approach reaches. With the 70% share of production targeted, this targets 140% of the national flock before the cuts for success and enforcement; our view keeps Ambitious Impact's figure because the later cuts (0.243 for progress outside the West, 0.454 for a cooperative-only group) keep the hens counted far below the flock.",
    "format": "number"
   },
   {
@@ -1577,17 +1580,21 @@
   {
    "id": "saudi_wjp_enforcement",
    "domain": "share",
-   "label": "Regulatory enforcement score, Saudi Arabia (World Justice Project)",
+   "label": "Regulatory enforcement score, Saudi Arabia (stand-in)",
    "section": "saudi",
-   "value": 0.7,
-   "kind": "observed",
+   "value": {
+    "low": 0.55,
+    "best": 0.7,
+    "high": 0.72
+   },
+   "kind": "judgment",
    "source": {
     "title": "Ambitious Impact, Cage-free and broiler welfare CEA (2024)",
     "url": "https://docs.google.com/spreadsheets/d/13ifpopc1fPIiGjnktZPpCGbzeIWNRTwHqhSzwj_5sEM/edit",
     "cell": "Cage-free (Saudi Arabia)!B29",
-    "note": "The sheet's source: https://worldjusticeproject.org/rule-of-law-index/"
+    "note": "The World Justice Project's Rule of Law Index has no Saudi Arabia row (2024 historical data file, factor 6 Regulatory Enforcement); MENA scores in 2023 run from 0.359 (Egypt) to 0.697 (UAE), Kuwait 0.660, Jordan 0.548. The sheet's source: https://worldjusticeproject.org/rule-of-law-index/"
    },
-   "explainer": "0.70, the UAE's score: the World Justice Project has no data for Saudi Arabia, so Ambitious Impact uses the UAE's (typed inside the sheet's enforcement-rate formula).",
+   "explainer": "The World Justice Project scores no regulatory enforcement for Saudi Arabia, so Ambitious Impact uses the UAE's 0.70 as a stand-in (typed inside the sheet's enforcement-rate formula). A stand-in is a judgment: our range around it, labelled as ours, runs from Jordan's 0.55 (the middle of the region's scores) to the European average 0.72 (no drop from Europe); the best guess stays the UAE's 0.70, the nearest Gulf state scored (Kuwait 0.66).",
    "format": "number"
   },
   {
@@ -1702,7 +1709,7 @@
    "domain": "positive",
    "label": "Egg production, Egypt (kg, 2022)",
    "section": "egypt",
-   "value": 614154000.0,
+   "value": 612600000.0,
    "kind": "observed",
    "source": {
     "title": "Ambitious Impact, Cage-free and broiler welfare CEA (2024)",
@@ -1710,16 +1717,17 @@
     "cell": "Cage-free (Egypt)!B12",
     "note": "The sheet's source: https://ourworldindata.org/grapher/egg-production-thousand-tonnes?tab=table"
    },
-   "explainer": "Egypt produced 614,154 tonnes of eggs in 2022 (Our World in Data, FAO), in kilograms.",
+   "explainer": "**Changed for accuracy.** FAO's revised 2022 series (Our World in Data, retrieved 2026-12-01); Ambitious Impact's 2024 figures are kept in the evaluator view. Egypt produced 612,600 tonnes of eggs in 2022 (FAO's revised series; Ambitious Impact's sheet has 614,154 tonnes) (Our World in Data, FAO), in kilograms.",
    "format": "number",
-   "unit": "kg"
+   "unit": "kg",
+   "published": 614154000.0
   },
   {
    "id": "egypt_egg_yield_per_hen_kg",
    "domain": "positive",
    "label": "Eggs produced per hen, Egypt (kg, 2022)",
    "section": "egypt",
-   "value": 17.55,
+   "value": 13.613,
    "kind": "observed",
    "source": {
     "title": "Ambitious Impact, Cage-free and broiler welfare CEA (2024)",
@@ -1727,9 +1735,10 @@
     "cell": "Cage-free (Egypt)!B13",
     "note": "The sheet's source: https://ourworldindata.org/grapher/egg-yield-per-bird?tab=table"
    },
-   "explainer": "Kilograms of eggs per hen a year (Our World in Data, FAO).",
+   "explainer": "**Changed for accuracy.** FAO's revised 2022 series (Our World in Data, retrieved 2026-12-01); Ambitious Impact's 2024 figures are kept in the evaluator view. Kilograms of eggs per hen a year (Our World in Data, FAO): 13.613 kg in Egypt in 2022 in the revised series, against the 17.55 kg Ambitious Impact read in 2024.",
    "format": "number",
-   "unit": "kg"
+   "unit": "kg",
+   "published": 17.55
   },
   {
    "id": "egypt_hens_2022",
@@ -1843,7 +1852,7 @@
     "title": "Ambitious Impact, Cage-free and broiler welfare CEA (2024)",
     "url": "https://docs.google.com/spreadsheets/d/13ifpopc1fPIiGjnktZPpCGbzeIWNRTwHqhSzwj_5sEM/edit",
     "cell": "Cage-free (Egypt)!B33",
-    "note": "The sheet's source: https://www.gc-animalwelfare.org/wp-content/uploads/2024/02/GCAW-Knowledge-Share-Cage-Free-Eggs-Global-Landscape-Review-Executive-Summary.pdf"
+    "note": "The sheet's source: https://www.gc-animalwelfare.org/wp-content/uploads/2024/02/GCAW-Knowledge-Share-Cage-Free-Eggs-Global-Landscape-Review-Executive-Summary.pdf (now HTTP 404; archived at https://web.archive.org/web/20251104003444/https://www.gc-animalwelfare.org/wp-content/uploads/2024/02/GCAW-Knowledge-Share-Cage-Free-Eggs-Global-Landscape-Review-Executive-Summary.pdf, which could not be fetched from here to quote). No second source with a national share was found: a 2025 study of Egyptian layer farms (Veterinaria Italiana, https://veterinariaitaliana.izs.it/index.php/VetIt/article/view/3466) describes deep-litter, backyard and battery-cage farms side by side but gives no shares"
    },
    "explainer": "About half of Egypt's eggs are already produced in cage-free systems (Global Coalition for Animal Welfare, Cage-free eggs: global landscape review, 2024), so only the other half can be moved.",
    "format": "percent"
