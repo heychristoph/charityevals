@@ -42,6 +42,12 @@
    "explainer": "Ambitious Impact's main version: the charity pays for the dual tests, penicillin and nurse training, the government for one coordinator per region. Its yearly schedule runs 20 years; the benefit lasts only while screening with the charity is ahead of Ghana's own rising trend."
   },
   {
+   "id": "system_savings",
+   "title": "Health-system savings (side effect)",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: the sheet works out what the health system saves (rows 32 to 44) but marks it \"Currently not included in the main model\". One dual test replaces the separate syphilis test, and fewer babies need treatment for congenital syphilis. The money a health system saves is valued at what a government's dollar does elsewhere (docs/normalization.md 2.20), as a share added to the healthy years, so it counts only while screening with the charity is ahead of the trend, like the health benefit (the conservative reading). A side effect: the \"Side effects count\" setting weighs it."
+  },
+  {
    "id": "staff_pay",
    "title": "Staff pay below market",
    "kind": "ours",
@@ -55,14 +61,14 @@
   }
  ],
  "story": {
-  "sentence": "$1,000 pays for dual HIV and syphilis tests, penicillin and nurse training that get Ghana's antenatal clinics finding and treating syphilis in pregnant women years sooner, averting stillbirths and newborn deaths worth **{1000 / charity_gov_cost_per_daly_averted_expected} years of healthy life**, before weighing how early and untested the estimate is.",
+  "sentence": "$1,000 pays for the charity's staff, dual HIV and syphilis tests, penicillin and nurse training, and the government's coordinators, getting Ghana's antenatal clinics to find and treat syphilis in pregnant women years sooner and averting **{1000 * dalys_averted_npv / (charity_costs_npv + government_costs_npv) * (number_of_stillbirths_averted_per_year_adjusted + number_of_neonatal_deaths_averted_per_year_adjusted) / dalys_averted_per_year_at_scale} stillbirths and newborn deaths**.",
   "questions": {
+   "annual_increase_assumed_to_happen_without_the_intervention_a": "By how many percentage points a year would Ghana's syphilis testing rise without the charity?",
+   "syphilis_testing_rate_with_rdt_roll_out_expected": "What share of pregnant women are tested for syphilis once every clinic uses the dual test?",
    "number_of_years_to_reach_full_scale_once_the_intervention_st": "How many years does it take to get the new tests into every antenatal clinic once the roll-out starts?",
    "years_for_government_to_make_plans": "How many years does the government take to plan the switch?",
-   "syphilis_testing_rate_with_rdt_roll_out_expected": "What share of pregnant women are tested for syphilis once every clinic uses the dual test?",
-   "years_operating_at_scale": "How many years does the charity keep supporting the programme once it is at full scale?",
-   "annual_increase_assumed_to_happen_without_the_intervention_a": "By how much would Ghana's syphilis testing rate rise each year without the charity?",
-   "syphilis_testing_rate_at_the_moment": "What share of pregnant women are tested for syphilis today?"
+   "syphilis_testing_rate_at_the_moment": "What share of pregnant women are tested for syphilis today?",
+   "chance_that_charity_is_successful": "How likely is the new charity to succeed?"
   },
   "steps": [
    {
@@ -70,16 +76,24 @@
     "text": "given to Healthy Futures, as Ambitious Impact pictured it in Ghana"
    },
    {
-    "op": "÷ {charity_gov_cost_per_daly_averted_expected|$}",
-    "text": "of the charity's and the government's costs per year of healthy life from fewer stillbirths, newborn deaths, congenital syphilis and low birthweight"
+    "op": "÷ {(charity_costs_npv + government_costs_npv) * dalys_averted_per_year_at_scale / (dalys_averted_npv * (number_of_stillbirths_averted_per_year_adjusted + number_of_neonatal_deaths_averted_per_year_adjusted))|$}",
+    "text": "of the charity's and the government's costs per stillbirth or newborn death averted"
    },
    {
-    "total": "1000 / charity_gov_cost_per_daly_averted_expected",
-    "text": "years of healthy life, as the model counts them with your values"
+    "total": "1000 * dalys_averted_npv / (charity_costs_npv + government_costs_npv) * (number_of_stillbirths_averted_per_year_adjusted + number_of_neonatal_deaths_averted_per_year_adjusted) / dalys_averted_per_year_at_scale",
+    "text": "stillbirths and newborn deaths averted"
    },
    {
-    "op": "× {result / (1000 / charity_gov_cost_per_daly_averted_expected)|%}",
-    "text": "kept after weighing an idea-stage estimate and its age"
+    "op": "× {dalys_averted_per_year_at_scale / (number_of_stillbirths_averted_per_year_adjusted + number_of_neonatal_deaths_averted_per_year_adjusted)}",
+    "text": "years of healthy life for each, counting the congenital syphilis and low birthweight averted alongside"
+   },
+   {
+    "total": "1000 * dalys_averted_npv / (charity_costs_npv + government_costs_npv)",
+    "text": "years of healthy life"
+   },
+   {
+    "op": "× {result / (1000 * dalys_averted_npv / (charity_costs_npv + government_costs_npv))|%}",
+    "text": "after adding the health system's savings, weighing an idea-stage estimate and its age, and staff's forgone pay"
    },
    {
     "total": "result|y",
@@ -145,7 +159,8 @@
     "cell": "Version A - costs shifted to ch!B84"
    },
    "explainer": "My best guess. Governments, the WHO, academics etc. are all supportive and the only thing that seems missing are strong implementation teams. However, there can still be obstacles that prove too difficult to overcome.",
-   "format": "percent"
+   "format": "percent",
+   "single_event": true
   },
   {
    "id": "total_charity_staff_costs_in_year_1",
@@ -1014,14 +1029,18 @@
    "domain": "share",
    "label": "Annual increase assumed to happen without the intervention = annual decrease in effect size",
    "section": "version_a_costs_shifted_to_ch",
-   "value": 0.0446,
+   "value": {
+    "low": 0.0131,
+    "best": 0.0446,
+    "high": 0.0761
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1xYkc6JQVtnq_hNCkA_GaUdYELHKlhyhll3golxGE84M/edit",
     "cell": "Version A - costs shifted to ch!B86"
    },
-   "explainer": "Linear regression estimate; see sheet 'Ghana time trend' ← this seems critical to the CEA and makes it look like the problem will be solved soon anyway. How reliable is this. I calculated the Africa wide average and it is much lower!! Yes, Ghana has quite a high rate of improvement; the median rate is 2pp/year. I've made a copy of this sheet where I use the lower rate",
+   "explainer": "Ambitious Impact's linear regression on Ghana's WHO screening rates, 2010 to 2019 (sheet 'Ghana time trend'): Ghana's syphilis testing in antenatal care rises 4.46 percentage points a year without the charity, so the charity's head start shrinks each year. The range is ours, from the sheet's own regression: its 90% interval (4.46 ± 1.895 × a standard error of 1.66 points, nine noisy yearly points). It contains the report's median sub-Saharan country (2.0 points a year, the sheet's 'lower trend' tab, $54.70 per DALY) and its third quartile (5.0). For context, not used: WHO's data now show Ghana's antenatal syphilis testing at 90.8% in 2021 and 95.8% in 2022, faster than this trend, so in Ghana a charity would have added little.\n\nSheet notes: Linear regression estimate; see sheet 'Ghana time trend' ← this seems critical to the CEA and makes it look like the problem will be solved soon anyway. ... Yes, Ghana has quite a high rate of improvement; the median rate is 2pp/year. I've made a copy of this sheet where I use the lower rate",
    "format": "percent"
   },
   {
@@ -1248,14 +1267,18 @@
    "domain": "share",
    "label": "Syphilis testing rate with RDT roll-out (Expected)",
    "section": "version_a_costs_shifted_to_ch",
-   "value": 0.95,
-   "kind": "observed",
+   "value": {
+    "low": 0.88,
+    "best": 0.95,
+    "high": 0.96
+   },
+   "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1xYkc6JQVtnq_hNCkA_GaUdYELHKlhyhll3golxGE84M/edit",
     "cell": "Version A - costs shifted to ch!B55"
    },
-   "explainer": "Assuming same as current HIV screening rate https://data.unicef.org/resources/data_explorer/unicef_f/?ag=UNICEF&df=GLOBAL_DATAFLOW&ver=1.0&dq=.HVA_PMTCT_STAT_CVG..&startPeriod=2010&endPeriod=2020 Seems optimistic but fine",
+   "explainer": "Ambitious Impact's assumption (\"Assuming same as current HIV screening rate ... Seems optimistic but fine\"): once every antenatal clinic uses the dual test, syphilis screening reaches the rate HIV screening already has, about 95% (UNICEF, the sheet's source), which is also the WHO target. The range is ours: the low end is what Ghana's antenatal syphilis testing actually reached once rapid tests spread (WHO Global Health Observatory, PerctestedANC: 88.1% in 2023, 90.8 to 95.8% in 2021 to 2024), the high end a point above the target.\n\nhttps://data.unicef.org/resources/data_explorer/unicef_f/?ag=UNICEF&df=GLOBAL_DATAFLOW&ver=1.0&dq=.HVA_PMTCT_STAT_CVG..&startPeriod=2010&endPeriod=2020",
    "format": "percent"
   },
   {
@@ -1428,40 +1451,10 @@
    "expected": 33.07
   },
   {
-   "id": "miscarriage_share_of_stillbirths",
-   "domain": "share",
-   "label": "Share of the stillbirths averted that are miscarriages",
-   "format": "percent",
-   "value": 0.5,
-   "kind": "judgment",
-   "section": "version_a_costs_shifted_to_ch",
-   "source": {
-    "title": "Source spreadsheet",
-    "url": "https://docs.google.com/spreadsheets/d/1xYkc6JQVtnq_hNCkA_GaUdYELHKlhyhll3golxGE84M/edit",
-    "cell": "Version A - costs shifted to ch!C90"
-   },
-   "explainer": "Ambitious Impact's note: \"About half of stillbirths occur as miscarriages ... the other half occur as late-stage stillbirths\" (the sheet's formula averages the two values). Its judgment."
-  },
-  {
-   "id": "givewell_uov_per_miscarriage",
-   "domain": "positive",
-   "label": "GiveWell's value of averting a miscarriage (units of value)",
-   "format": "number",
-   "value": 10,
-   "kind": "judgment",
-   "section": "version_a_costs_shifted_to_ch",
-   "source": {
-    "title": "Source spreadsheet",
-    "url": "https://docs.google.com/spreadsheets/d/1xYkc6JQVtnq_hNCkA_GaUdYELHKlhyhll3golxGE84M/edit",
-    "cell": "Version A - costs shifted to ch!C90"
-   },
-   "explainer": "GiveWell's moral weight for a miscarriage averted, 10 units of value, as the sheet's note cites it (\"About half of stillbirths occur as miscarriages whose moral weight is 10\"). The site has no shared value for a miscarriage, so GiveWell's judgment stays; it moves with Your values' weight on a life like every death."
-  },
-  {
    "id": "dalys_equivalent_to_one_stillbirth_averted",
    "label": "DALYs equivalent to one stillbirth averted",
    "section": "version_a_costs_shifted_to_ch",
-   "formula": "(miscarriage_share_of_stillbirths * givewell_uov_per_miscarriage + (1 - miscarriage_share_of_stillbirths) * @givewell_shared.uov_per_stillbirth) * $life_value_multiplier / $uov_per_daly",
+   "formula": "@givewell_shared.uov_per_stillbirth * $life_value_multiplier / $uov_per_daly",
    "expected": 8.464345238,
    "published": 8.464345238,
    "source": {
@@ -1469,7 +1462,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1xYkc6JQVtnq_hNCkA_GaUdYELHKlhyhll3golxGE84M/edit",
     "cell": "Version A - costs shifted to ch!B90"
    },
-   "explainer": "**Changed for consistency.** Ambitious Impact counts 8.46 DALYs for a stillbirth averted: half of them miscarriages at GiveWell's 10 and half late stillbirths at GiveWell's older 33, over 84 for a newborn death, times its 33.07 DALYs per newborn death (kept in the evaluator view). Our view keeps the half-and-half split and the miscarriage's 10 but values the late stillbirth the way every model on the site does: the shared value of averting a stillbirth (@givewell_shared.uov_per_stillbirth, 21 units of value, GiveWell's current syphilis sheets), scaled by how much Your values weigh a life, in healthy years at the shared rate."
+   "explainer": "**Changed for consistency.** Ambitious Impact counts 8.46 DALYs for a stillbirth averted: GiveWell's moral weights for half miscarriages (10) and half late stillbirths (33), averaged to 21.5 and set against 84 for a newborn death, times its 33.07 DALYs per newborn death (kept in the evaluator view). That average prices the combined stillbirth-or-miscarriage outcome of the study the sheet uses (Gomez et al. 2013), the outcome GiveWell values at 21 units of value in its syphilis sheets (its 52% miscarriages at 10 and late stillbirths at 33.4). Our view reads that shared value (@givewell_shared.uov_per_stillbirth), scaled by how much Your values weigh a life, in healthy years at the shared rate, as every model on the site values this outcome."
   },
   {
    "id": "total_neonatal_mortality_if_mother_has_untreated_syphilis",
@@ -2094,20 +2087,81 @@
    "explainer": "Ambitious Impact's bottom line for Version A, the version the report treats as its main estimate: the charity's and the government's costs over 20 years over the DALYs averted, both weighted by the 70% chance the charity succeeds. The sheet as retrieved gives $92.40 per DALY. The report quotes $81 per DALY, which no tab of the sheet now gives (its $1,726 per life saved matches the classic-discounting variation's charity-only cost per life), so the sheet has changed since the report was written; this model reproduces the sheet. The other tabs are scenarios: a lower counterfactual trend ($54.70, the report's \"$55\"), classic 4% discounting with an 11% discount on effects ($61.82, the report's \"$62\") and Version B, the government paying for the goods ($89.27)."
   },
   {
+   "id": "cost_of_a_syphilis_rdt",
+   "domain": "positive",
+   "label": "Cost of a separate syphilis rapid test",
+   "section": "system_savings",
+   "value": 0.8,
+   "kind": "estimate",
+   "format": "usd",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1xYkc6JQVtnq_hNCkA_GaUdYELHKlhyhll3golxGE84M/edit",
+    "cell": "Version A - costs shifted to ch!B33"
+   },
+   "explainer": "Ambitious Impact's figure, assumed the same as an HIV rapid test ($0.80). The sheet calls the savings conservative: it assumes every syphilis test today is a rapid test, not a dearer lab test."
+  },
+  {
+   "id": "congenital_syphilis_treatment_cost_ghana",
+   "domain": "positive",
+   "label": "Cost of treating a case of congenital syphilis in Ghana",
+   "section": "system_savings",
+   "value": 125.5119747,
+   "kind": "estimate",
+   "format": "usd",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1xYkc6JQVtnq_hNCkA_GaUdYELHKlhyhll3golxGE84M/edit",
+    "cell": "Version A - costs shifted to ch!B39"
+   },
+   "explainer": "Ambitious Impact's estimate: $234 per case in Ceará, Brazil (2015), scaled by GDP per head (Ghana's 2,374 against Brazil's 4,426)."
+  },
+  {
+   "id": "annual_system_savings",
+   "label": "Health-system savings per year at full scale",
+   "section": "system_savings",
+   "format": "usd",
+   "formula": "number_of_mothers_attending_anc_per_year * cost_of_a_syphilis_rdt * syphilis_testing_rate_at_the_moment + number_of_congenital_syphilis_cases_averted_per_year_adjuste * congenital_syphilis_treatment_cost_ghana",
+   "explainer": "Separate syphilis tests no longer bought for the women tested today (the sheet's B35), plus congenital syphilis cases no longer treated (the sheet's B43, here after AIM's downward adjustments on the cases averted)."
+  },
+  {
+   "id": "dalys_averted_per_year_at_scale",
+   "label": "DALYs averted per year at full scale, before the counterfactual trend",
+   "section": "system_savings",
+   "formula": "number_of_stillbirths_averted_per_year_adjusted * dalys_equivalent_to_one_stillbirth_averted + number_of_neonatal_deaths_averted_per_year_adjusted * dalys_equivalent_to_one_neonatal_death_averted + number_of_congenital_syphilis_cases_averted_per_year_adjuste * daly_burden_of_one_child_with_congenital_syphilis + number_of_low_birthweight_cases_averted_per_year_adjusted * daly_burden_of_one_low_birthweight_child",
+   "explainer": "The bracket every yearly DALY row of the sheet shares (its \"Sam's quick calculation\" B130), with the values of our view."
+  },
+  {
+   "id": "system_savings_dalys_share",
+   "label": "Health-system savings, as a share of the healthy years",
+   "section": "system_savings",
+   "format": "percent",
+   "side_effect": "added",
+   "formula": "annual_system_savings * @givewell_shared.cf_value_government / $uov_per_daly / dalys_averted_per_year_at_scale",
+   "explainer": "The savings valued at what a government's dollar in its programme countries would otherwise do (@givewell_shared.cf_value_government, units of value per dollar), in healthy years at the shared rate, over the healthy years the programme gives in the same year at full scale. If the counterfactual's rising screening used separate tests, the test savings would last longer than the health benefit; we take the lower reading. The evaluator view leaves it out (0), as Ambitious Impact does.",
+   "published": 0
+  },
+  {
    "id": "staff_cost_share",
    "section": "staff_pay",
    "label": "Staff pay as a share of program cost",
    "format": "percent",
-   "explainer": "Default for programs where staff deliver the help themselves: staff pay is about half the cost. Our judgment. Ambitious Impact's own cost lines put the charity's staff ($125,000 in year one, $225,000 a year after) at roughly a third of the programme's charity and government cost over its 20 years, the low end of this range; the rest is tests, penicillin, nurse training and the government's coordinators.",
-   "formula": "@staff_pay.share_staff_delivered"
+   "explainer": "From the model's own cost rows: the charity's staff ($125,000 in year one, $225,000 a year while scaling up, a fifth of that at scale, weighted like the other costs by the chance the charity carries on) come to about $953,000 of the $2.73 million that the charity and the government spend over the programme, 35%; the rest is tests, penicillin, nurse training and the government's coordinators. The range is ours.",
+   "value": {
+    "low": 0.3,
+    "best": 0.35,
+    "high": 0.4
+   },
+   "kind": "judgment",
+   "domain": "share"
   },
   {
    "id": "salary_gap",
    "section": "staff_pay",
    "label": "Pay gap versus comparable jobs elsewhere",
    "format": "percent",
-   "explainer": "Health workers and field staff at nonprofits often earn somewhat less than in comparable jobs. Our judgment.",
-   "formula": "@staff_pay.gap_health_field"
+   "explainer": "The charity's staff give technical assistance to the health ministry (procurement, training, guidelines), work whose staff could typically earn more in consulting. Our judgment.",
+   "formula": "@staff_pay.gap_research_policy"
   },
   {
    "id": "salary_sacrifice",
@@ -2128,8 +2182,8 @@
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "DALYs averted per dollar",
-   "formula": "(1 / charity_gov_cost_per_daly_averted_expected) * donor_cost_share",
-   "explainer": "With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "(1 / charity_gov_cost_per_daly_averted_expected) * (1 + system_savings_dalys_share) * donor_cost_share",
+   "explainer": "Times one plus the health-system savings share (a side effect), and with credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
  "output": {
@@ -2144,8 +2198,8 @@
  "summary": "Ambitious Impact's 2023 estimate for a new charity that helps a government replace HIV-only rapid tests in antenatal clinics with dual HIV and syphilis tests, and treat the mothers found with syphilis with a penicillin shot, modelled for Ghana. The idea Healthy Futures was founded to run. Its bottom line is the charity's and the government's cost per DALY averted in Version A of the sheet, where the charity pays for the tests, penicillin and nurse training: about $92 in the sheet as it stands, against the $81 the report quotes from an earlier state of it. Most of the good is stillbirths and newborn deaths averted, counted only for the years the switch comes sooner than Ghana's own rising screening rate would bring it.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of the idea, written before the charity existed; not based on the charity's own results.",
-  "runs": "Healthy Futures (Healthy Futures Global) helps the Philippines screen pregnant women for syphilis with dual HIV and syphilis rapid tests and treat those who test positive with penicillin; AIM modelled Ghana.",
-  "url": "https://www.healthyfutures.global",
+  "runs": "Healthy Futures gives technical assistance to the Philippines' Department of Health (since 2023) and, since 2025, to Angola, to screen pregnant women for HIV and syphilis and treat those who test positive; AIM modelled Ghana.",
+  "url": "https://www.healthyfutures.global/what-we-do",
   "checked": "2026-12-01"
  }
 }
