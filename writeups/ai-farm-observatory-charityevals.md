@@ -41,7 +41,7 @@ What the AI changes, against how the existing groups do this work: Animal Rising
 - the mobiliser's share and the missing-data discount (shared), which scale everything;
 - the weight of a chicken's suffering against a person's (shared): a higher weight raises the animals' part, which at the default weights is a small share of the result.
 
-At the defaults the tonnes are about nine tenths of the result, the animals' suffering averted about a fifteenth and the spending informed about a hundredth. The result is positive in essentially every draw: with no loss to people counted, only the side effects set against the good, and they are small.
+At the defaults the tonnes are about nine tenths of the result, the animals' suffering averted about a fifteenth and the spending informed about a hundredth. No draw is below zero: with no loss to people counted, only the side effects are set against the good, and they are small. About a fifth of draws are exactly zero, the ones where the new charity closes in its first years and does no lasting good.
 
 ### Biggest uncertainties
 
