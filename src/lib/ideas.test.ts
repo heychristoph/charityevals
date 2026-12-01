@@ -9,7 +9,7 @@ import { ideaResults, rankingsAt } from "./use-results";
 describe("the Ideas page", () => {
   const av = assumptionValues(lib.assumptions);
   const site = rankingsAt(av);
-  const ideas = ideaResults(site.pages);
+  const ideas = ideaResults(site);
   const theoretical = [...lib.models.values()].filter((m) => m.theoretical);
 
   it("lists every theoretical model once, Ambitious Impact's included, best first", () => {
