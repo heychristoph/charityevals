@@ -30,6 +30,8 @@ done
 dest=$1; shift
 src=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$dest"
+# No rsync (a cloud runner whose package mirror is down): the same copy in node.
+command -v rsync >/dev/null || rsync() { node "$src/evaluation/copy-tree.mjs" "$@"; }
 keep=()
 [ "$mode" = import ] && keep=(--include scripts/convert-sheet.py --include scripts/convert-guesstimate.py)
 # evaluation/ goes whole: the cases, prompts and runs name every case's charity, idea and cutoff.

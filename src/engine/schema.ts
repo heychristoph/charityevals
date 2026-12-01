@@ -307,6 +307,26 @@ export const Model = z
      * own models never carry it: their branches' `missing_data_adj` rows apply the slider. Filled by
      * scripts/missing-data.ts. */
     missing_data: z.object({ thin_share: z.number().min(0).max(1), note: z.string().min(1) }).strict().optional(),
+    /** What the model leaves out or can only approximate, said plainly rather than dropped or improvised
+     * silently (build-cea, import-cea, build-idea-cea): a programme, outcome or cost it doesn't model
+     * (`left-out`), one carried by a catch-all share such as unmodelled_benefits_adj (`catch-all`), a
+     * chain no template or recipe fits, modelled with a stand-in judgment (`stand-in`), or one modelled
+     * only in part (`partial`). `share` is its share of the charity's programme spending (`of:
+     * "spending"`) or of the result (`of: "result"`), where it can be told; `note` what it is, why, and
+     * which way it moves the result. Shown on the model's page. An empty list says there is none. */
+    gaps: z
+      .array(
+        z
+          .object({
+            what: z.string().min(1),
+            handling: z.enum(["left-out", "catch-all", "stand-in", "partial"]),
+            share: z.number().min(0).max(1).optional(),
+            of: z.enum(["spending", "result"]).optional(),
+            note: z.string().min(1),
+          })
+          .strict(),
+      )
+      .optional(),
     /** For an imported (evaluator's) model: whether its good is done with resources another party commits
      * only because of the organisation (money it moves, a government's or company's delivery of what it
      * advised or won, adoption of its research), so that our view credits it at `$mobiliser_share`

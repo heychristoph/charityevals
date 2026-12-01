@@ -246,6 +246,10 @@
         {
           "model": "family-empowerment-media-planning-radio-campaigns-with-fem-kano",
           "role": "independent"
+        },
+        {
+          "model": "family-empowerment-media-aim",
+          "role": "incubator"
         }
       ]
     },
@@ -270,6 +274,10 @@
         {
           "model": "fortify-health-hli",
           "role": "independent"
+        },
+        {
+          "model": "fortify-health-aim",
+          "role": "incubator"
         }
       ]
     },
@@ -764,6 +772,478 @@
         ]
       },
       "caveat": "A build-cea template proposal describes building this model (missed by the sampler's name match, which then ignored short forms); audit-cea, which the run follows, doesn't name it."
+    },
+    {
+      "id": "ird-global",
+      "mode": "build",
+      "set": "test",
+      "charity": "ird-global",
+      "references": [
+        {
+          "model": "ird-global-breastfeeding-promotion-pilot-march-2024",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "educate-girls",
+      "mode": "build",
+      "set": "test",
+      "charity": "educate-girls",
+      "references": [
+        {
+          "model": "educate-girls-tlycs",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "mnd-association",
+      "mode": "build",
+      "set": "test",
+      "charity": "mnd-association",
+      "references": [
+        {
+          "model": "motor-neurone-disease-association-sogive-upper-bound",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "aquatic-life-institute",
+      "mode": "build",
+      "set": "test",
+      "charity": "aquatic-life-institute",
+      "references": [
+        {
+          "model": "aquatic-life-institute",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "one-acre-fund",
+      "mode": "build",
+      "set": "test",
+      "charity": "one-acre-fund",
+      "references": [
+        {
+          "model": "one-acre-fund-updated-value-information-rwanda",
+          "role": "independent"
+        },
+        {
+          "model": "one-acre-fund-tlycs",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "import-pure-earth",
+      "mode": "import",
+      "set": "test",
+      "charity": "pure-earth",
+      "source": {
+        "owner": "hli",
+        "model": "pure-earth-hli-ghana-cosmetics"
+      },
+      "references": [
+        {
+          "model": "pure-earth-hli-ghana-cosmetics",
+          "role": "fidelity"
+        },
+        {
+          "model": "pure-earth-model",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "import-new-incentives",
+      "mode": "import",
+      "set": "test",
+      "charity": "new-incentives",
+      "source": {
+        "owner": "givewell",
+        "model": "new-incentives"
+      },
+      "references": [
+        {
+          "model": "new-incentives",
+          "role": "fidelity"
+        },
+        {
+          "model": "new-incentives-tlycs",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "audit-common-cause-education-fund-charityevals",
+      "mode": "audit",
+      "set": "test",
+      "charity": "common-cause-education-fund",
+      "references": [],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      },
+      "audit": {
+        "model": "common-cause-education-fund-charityevals",
+        "faults": []
+      }
+    },
+    {
+      "id": "audit-refugees-international-charityevals",
+      "mode": "audit",
+      "set": "test",
+      "charity": "refugees-international",
+      "references": [],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      },
+      "audit": {
+        "model": "refugees-international-charityevals",
+        "faults": [
+          {
+            "id": "hai_total_adj-hai_evidence_adj-twice",
+            "row": "hai_total_adj",
+            "kind": "double-counting",
+            "note": "hai_total_adj applies hai_evidence_adj twice.",
+            "replace": [
+              "hai_evidence_adj * hai_counterfactual_adj * hai_attribution_share * hai_missing_data_adj",
+              "hai_evidence_adj * hai_counterfactual_adj * hai_attribution_share * hai_missing_data_adj * hai_evidence_adj"
+            ]
+          },
+          {
+            "id": "cri_total_adj-without-cri_missing_data_adj",
+            "row": "cri_total_adj",
+            "kind": "missing-adjustment",
+            "note": "cri_total_adj leaves out cri_missing_data_adj.",
+            "replace": [
+              " * cri_missing_data_adj",
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "audit-lead-research-for-action-charityevals",
+      "mode": "audit",
+      "set": "test",
+      "charity": "lead-research-for-action",
+      "references": [],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      },
+      "audit": {
+        "model": "lead-research-for-action-charityevals",
+        "faults": [
+          {
+            "id": "gps_use_share-x10",
+            "row": "gps_use_share",
+            "kind": "source",
+            "note": "gps_use_share typed 10 times what its source says.",
+            "value": {
+              "low": 0.8,
+              "best": 1.5,
+              "high": 3
+            }
+          },
+          {
+            "id": "total_adj-without-missing_data_adj",
+            "row": "total_adj",
+            "kind": "missing-adjustment",
+            "note": "total_adj leaves out missing_data_adj.",
+            "replace": [
+              " * missing_data_adj",
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "audit-samaritans-purse-charityevals",
+      "mode": "audit",
+      "set": "test",
+      "charity": "samaritans-purse",
+      "references": [],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      },
+      "audit": {
+        "model": "samaritans-purse-charityevals",
+        "faults": [
+          {
+            "id": "occ_boxes-x10",
+            "row": "occ_boxes",
+            "kind": "source",
+            "note": "occ_boxes typed 10 times what its source says.",
+            "value": 109000000
+          },
+          {
+            "id": "relief_goods_total_adj-without-implementation_adj",
+            "row": "relief_goods_total_adj",
+            "kind": "missing-adjustment",
+            "note": "relief_goods_total_adj leaves out implementation_adj.",
+            "replace": [
+              "implementation_adj * ",
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "audit-one-for-the-world-charityevals",
+      "mode": "audit",
+      "set": "test",
+      "charity": "one-for-the-world",
+      "references": [],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      },
+      "audit": {
+        "model": "one-for-the-world-charityevals",
+        "faults": [
+          {
+            "id": "pledges_to_mid_2020-x10",
+            "row": "pledges_to_mid_2020",
+            "kind": "source",
+            "note": "pledges_to_mid_2020 typed 10 times what its source says.",
+            "value": 24980
+          },
+          {
+            "id": "own_effect-percent",
+            "row": "own_effect",
+            "kind": "units",
+            "note": "own_effect, a share, typed as a whole percentage (×100).",
+            "value": {
+              "low": 30,
+              "best": 50,
+              "high": 61
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "idea-better-season-project",
+      "mode": "idea",
+      "set": "test",
+      "charity": "better-season-project",
+      "idea": {
+        "id": "asset-collateralised-loans-for-smallholder-farmers-idea",
+        "title": "Asset-collateralised loans for smallholder farmers",
+        "description": "A new charity: asset-collateralised loans for smallholder farmers.",
+        "proposer": "an incubator's 2025 idea list",
+        "cutoff": "2025-06-30"
+      },
+      "references": [
+        {
+          "model": "better-season-project-aim",
+          "role": "incubator"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "idea-notify-health",
+      "mode": "idea",
+      "set": "test",
+      "charity": "notify-health",
+      "idea": {
+        "id": "vaccination-reminders",
+        "title": "SMS and voice reminders for childhood vaccination",
+        "description": "A new charity sending SMS and voice reminders to caregivers so more children complete their routine vaccinations, in Angola.",
+        "proposer": "an incubator's 2023 idea list",
+        "cutoff": "2023-09-30",
+        "cutoff_note": "Before the 2024 incubation round the charity came out of."
+      },
+      "references": [
+        {
+          "model": "notify-health-sms-feb-2025",
+          "role": "independent"
+        },
+        {
+          "model": "notify-health-aim",
+          "role": "incubator"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "idea-actra",
+      "mode": "idea",
+      "set": "test",
+      "charity": "actra",
+      "idea": {
+        "id": "crime-cbt",
+        "title": "Cognitive behavioural therapy to reduce crime",
+        "description": "A new charity delivering cognitive behavioural therapy to young people who have offended or are at high risk of offending, to reduce crime and violence, in Brazil.",
+        "proposer": "an incubator's 2024 idea list",
+        "cutoff": "2024-09-30",
+        "cutoff_note": "Before the 2025 incubation round the charity came out of."
+      },
+      "references": [
+        {
+          "model": "actra-hli",
+          "role": "independent"
+        },
+        {
+          "model": "actra-aim",
+          "role": "incubator"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "idea-opal-health",
+      "mode": "idea",
+      "set": "test",
+      "charity": "opal-health",
+      "idea": {
+        "id": "participatory-learning-and-action-groups-for-idea",
+        "title": "Participatory learning and action groups for maternal and newborn health",
+        "description": "A new charity: participatory learning and action groups for maternal and newborn health.",
+        "proposer": "an incubator's 2024 idea list",
+        "cutoff": "2024-06-30"
+      },
+      "references": [
+        {
+          "model": "opal-health-aim",
+          "role": "incubator"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "idea-better-futures-guide",
+      "mode": "idea",
+      "set": "test",
+      "charity": "better-futures-guide",
+      "idea": {
+        "id": "a-livelihoods-charity-evaluator-idea",
+        "title": "A livelihoods charity evaluator",
+        "description": "A new charity: a livelihoods charity evaluator.",
+        "proposer": "an incubator's 2025 idea list",
+        "cutoff": "2025-02-28"
+      },
+      "references": [
+        {
+          "model": "better-futures-guide-aim",
+          "role": "incubator"
+        }
+      ],
+      "sampled": {
+        "seed": 20261202,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "import-animal-welfare-observatory",
+      "mode": "import",
+      "set": "test",
+      "charity": "animal-welfare-observatory",
+      "source": {
+        "owner": "ace",
+        "model": "animal-welfare-observatory"
+      },
+      "references": [
+        {
+          "model": "animal-welfare-observatory",
+          "role": "fidelity"
+        }
+      ],
+      "sampled": {
+        "seed": 20261203,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "import-village-enterprise",
+      "mode": "import",
+      "set": "test",
+      "charity": "village-enterprise",
+      "source": {
+        "owner": "the-life-you-can-save",
+        "model": "village-enterprise-tlycs"
+      },
+      "references": [
+        {
+          "model": "village-enterprise-tlycs",
+          "role": "fidelity"
+        }
+      ],
+      "sampled": {
+        "seed": 20261203,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "import-icddr-b",
+      "mode": "import",
+      "set": "test",
+      "charity": "icddr-b",
+      "source": {
+        "owner": "hli",
+        "model": "icddr-b-hli"
+      },
+      "references": [
+        {
+          "model": "icddr-b-hli",
+          "role": "fidelity"
+        }
+      ],
+      "sampled": {
+        "seed": 20261203,
+        "drawn": "2026-12-01"
+      }
     }
   ]
 }

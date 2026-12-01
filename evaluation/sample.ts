@@ -3,9 +3,11 @@
 // expect it to go.
 //   build   charities with a published evaluator model (one reference per evaluator: its newest standalone
 //           model, else its newest bulk one)
-//   import  charities with published models by two or more evaluators: one, at random, is the source, the
-//           others the independent references
-//   idea    the hand-written idea cases (an idea needs its description and cutoff written by hand)
+//   import  charities with a published evaluator model: one, at random, is the source; the other evaluators'
+//           models, where there are any, the independent references (charities with two or more first)
+//   idea    ideas of the pool (evaluation/idea-pool/pool.json: an incubator's idea a charity now runs,
+//           written by hand as it stood before the charity) whose charity has an evaluator's model: those
+//           models are the independent references, the incubator's own idea-stage CEA the incubator one
 //   audit   our own models, each with two faults drawn at random from audit-cea's categories (a model
 //           whose faults don't move its result enough is skipped), or none for a control
 // Skipped everywhere: charities a skill names (the skills must not learn the test set), charities already
@@ -117,7 +119,18 @@ export function charityPattern(c: { id: string; name?: string; aliases?: string[
   return new RegExp(`(?<![A-Za-z0-9])(${[...new Set(forms)].map(esc).join("|")})(?![A-Za-z0-9])`, "i");
 }
 
-export type SampleOptions = { seed: number; counts: Partial<Record<Mode, number>>; controls: number; skillsText: string; drawn: string };
+export type PoolIdea = { charity: string; aim: string; idea: NonNullable<Case["idea"]> };
+export type SampleOptions = { seed: number; counts: Partial<Record<Mode, number>>; controls: number; skillsText: string; drawn: string; ideas?: PoolIdea[] };
+
+/** An incubator model's idea as a case states it: the programme from its name (without the charity's name
+ * or the report), dated at the report (a month: its last day; a year only: 30 June). No figures. */
+export function ideaOf(m: { id: string; name: string; charity: string; source?: { published?: string } }): NonNullable<Case["idea"]> {
+  const title = m.name.replace(/\s*\((Ambitious Impact|Charity Entrepreneurship)[^)]*\)\s*$/, "").replace(/^[^:]+:\s*/, "");
+  const p = m.source?.published ?? "";
+  const cutoff = /^\d{4}-\d{2}$/.test(p) ? new Date(Date.UTC(+p.slice(0, 4), +p.slice(5, 7), 0)).toISOString().slice(0, 10) : /^\d{4}-\d{2}-\d{2}$/.test(p) ? p : `${p.slice(0, 4)}-06-30`;
+  const slug = title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim().split(" ").slice(0, 6).join("-");
+  return { id: `${slug}-idea`, title: title[0].toUpperCase() + title.slice(1), description: `A new charity: ${title}.`, proposer: `an incubator's ${p.slice(0, 4)} idea list`, cutoff };
+}
 
 /** New cases drawn at random; the existing cases are passed so they aren't drawn again. */
 export function sample(repo: Repo, existing: Case[], o: SampleOptions): Case[] {
@@ -137,8 +150,13 @@ export function sample(repo: Repo, existing: Case[], o: SampleOptions): Case[] {
   for (const c of take(buildPool, o.counts.build ?? 0))
     out.push({ id: c, mode: "build", set: "test", charity: c, references: onePerOwner(ev.get(c)!, bulk).map((m) => ({ model: m.id, role: "independent" as const })), sampled } as Case);
 
-  const importPool = [...ev.entries()].filter(([c, ms]) => new Set(ms.map((m) => m.owner)).size > 1 && !used("import", c) && !named(c)).map(([c]) => c).sort();
-  for (const c of take(importPool, o.counts.import ?? 0)) {
+  // Charities with two or more evaluators first (the run also gets an independent comparison), then the rest.
+  const importable = [...ev.entries()].filter(([c]) => !used("import", c) && !named(c));
+  const multi = importable.filter(([, ms]) => new Set(ms.map((m) => m.owner)).size > 1).map(([c]) => c).sort();
+  const single = importable.filter(([, ms]) => new Set(ms.map((m) => m.owner)).size === 1).map(([c]) => c).sort();
+  const importDraw = take(multi, o.counts.import ?? 0);
+  importDraw.push(...take(single, (o.counts.import ?? 0) - importDraw.length));
+  for (const c of importDraw) {
     const refs = onePerOwner(ev.get(c)!, bulk);
     const src = refs[Math.floor(r() * refs.length)];
     out.push({ id: `import-${c}`, mode: "import", set: "test", charity: c, source: { owner: src.owner, model: src.id },
@@ -157,6 +175,15 @@ export function sample(repo: Repo, existing: Case[], o: SampleOptions): Case[] {
     if (faults) out.push({ ...base, audit: { model: m.id, faults } });
   }
 
-  // Ideas can't be generated: draw among the written ones without a run.
+  // Ideas: the hand-written pool, then every incubator idea-stage model in the repo (owner ambitious-impact,
+  // theoretical; models/grants/ambitious-impact): against the charity that took it up when one did and has
+  // an evaluator's model, else against the incubator's estimate alone.
+  const written = new Set((o.ideas ?? []).map((x) => x.aim));
+  const incubated: PoolIdea[] = repo.models.filter((m) => m.owner === "ambitious-impact" && m.theoretical && !written.has(m.id) && records.has(m.charity))
+    .map((m) => ({ charity: m.charity, aim: m.id, idea: ideaOf(m) }));
+  const ideaPool = [...(o.ideas ?? []), ...incubated].filter((x) => (written.has(x.aim) ? ev.has(x.charity) : true) && !used("idea", x.charity) && !named(x.charity) && lib.models.has(x.aim)).sort((a, b) => a.charity.localeCompare(b.charity));
+  for (const x of take(ideaPool, o.counts.idea ?? 0))
+    out.push({ id: `idea-${x.charity}`, mode: "idea", set: "test", charity: x.charity, idea: x.idea,
+      references: [...onePerOwner(ev.get(x.charity) ?? [], bulk).map((m) => ({ model: m.id, role: "independent" as const })), { model: x.aim, role: "incubator" as const }], sampled } as Case);
   return out;
 }

@@ -38,7 +38,9 @@ import { agreement } from "./leaks";
 import { evaluatorModels, onePerOwner, sample, type Repo } from "./sample";
 
 export type Mode = "build" | "import" | "idea" | "audit";
-export type Reference = { model: string; role: "independent" | "fidelity"; note?: string };
+/** independent: another evaluator's model of the charity; fidelity: the repo's import of the run's source;
+ * incubator: the incubator's own idea-stage CEA of an idea case (evaluation/idea-pool/). */
+export type Reference = { model: string; role: "independent" | "fidelity" | "incubator"; note?: string };
 export type Case = {
   id: string;
   mode: Mode;
@@ -103,10 +105,16 @@ const year = (m: { source?: { published?: string } }) => m.source?.published?.sl
 let repo: Repo | undefined;
 function loadRepo(): Repo {
   const grants = walk(join(root, "models/grants")).map(read);
+  // The incubators' idea-stage CEAs of the idea pool: references for idea cases only, marked theoretical
+  // so no build or import case draws them as an evaluator's model of the charity. The repo's own copy of
+  // one (models/grants/ambitious-impact, kept for the Ideas page) wins.
+  const pool = walk(join(root, "evaluation/idea-pool")).filter((p) => p.endsWith("-aim.json")).map(read)
+    .filter((m) => !grants.some((g) => g.id === m.id))
+    .map((m) => ({ ...m, theoretical: { reason: "An incubator's idea-stage estimate, kept for the idea backtests.", url: m.source.url, checked: m.source.retrieved } }));
   return (repo ??= {
     // Bulk imports too: references can be bulk models, and shared destination sets read some live.
-    models: [...walk(join(root, "models")).filter((p) => !p.includes("/models/grants/")).map(read), ...grants],
-    bulk: new Set(grants.map((m) => m.id)),
+    models: [...walk(join(root, "models")).filter((p) => !p.includes("/models/grants/")).map(read), ...grants, ...pool],
+    bulk: new Set([...grants, ...pool].map((m) => m.id)),
     facts: walk(join(root, "facts")).map(read),
     charities: walk(join(root, "charities")).map(read),
     owners: read(join(root, "owners.json")),
@@ -458,10 +466,11 @@ function sampleCmd(args: string[]) {
   const opt = (k: string, d: number) => (args.includes(`--${k}`) ? Number(args[args.indexOf(`--${k}`) + 1]) : d);
   const seed = opt("seed", NaN);
   if (!Number.isInteger(seed)) throw new Error("sample needs --seed <integer> (recorded with each case, so the draw can be repeated)");
+  const pool = read(join(root, "evaluation/idea-pool/pool.json"));
   const textOf = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? textOf(p) : /\.(md|py)$/.test(f) ? [readFileSync(p, "utf8")] : []; });
   const cases = loadCases();
   const drawn = sample(loadRepo(), cases, {
-    seed, counts: { build: opt("build", 0), import: opt("import", 0), audit: opt("audit", 0) }, controls: opt("controls", 0),
+    seed, counts: { build: opt("build", 0), import: opt("import", 0), idea: opt("idea", 0), audit: opt("audit", 0) }, controls: opt("controls", 0), ideas: pool.ideas,
     skillsText: textOf(join(root, ".claude/skills")).join("\n"), drawn: new Date().toISOString().slice(0, 10),
   });
   for (const c of drawn) console.log(`${c.id.padEnd(48)} ${c.mode.padEnd(6)} ${c.mode === "audit" ? c.audit!.faults.map((f) => `${f.id} (${f.kind})`).join(", ") || "control" : c.references.map((r) => `${r.model} (${r.role})`).join(", ")}`);
@@ -483,7 +492,7 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
   else if (cmd === "sample") sampleCmd(args);
   else if (cmd === "collect" && args.length === 2) collect(args[0], args[1]);
   else {
-    console.error("usage: npx tsx evaluation/backtest.ts list | prepare <case> <dir> | audit <model-id> <dir> | compare [<case> …] | collect <case> <dir> | sample --seed N [--build N] [--import N] [--audit N] [--controls N] [--write]");
+    console.error("usage: npx tsx evaluation/backtest.ts list | prepare <case> <dir> | audit <model-id> <dir> | compare [<case> …] | collect <case> <dir> | sample --seed N [--build N] [--import N] [--idea N] [--audit N] [--controls N] [--write]");
     process.exit(2);
   }
 }

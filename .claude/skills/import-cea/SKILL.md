@@ -9,7 +9,7 @@ This skill turns an evaluator's published cost-effectiveness analysis into a cha
 with two views: the **evaluator view** reproduces every number of their sheet; **our view** carries
 their bottom line on to **years of healthy life per 1,000 dollars donated**, the site's one scale, by the
 same steps as every other model, so charities rated by different evaluators can be ranked side by
-side. The loop: import, check every number reproduces (`scripts/preflight.ts`), fix. Terms (uov, SAD,
+side. Terms (uov, SAD,
 `published`, INV-n): [glossary](../build-cea/references/templates.md#glossary).
 
 Job: **reproduce the evaluator's model faithfully, then normalise it.** Their rows, numbers and
@@ -20,7 +20,7 @@ numbers, so a reader can find the exact cell where we stop agreeing.
 
 Read first: **docs/normalization.md** (the principle, the conversion per outcome kind, shared
 conversions 2.7, money moved 2.8, won reforms 2.9, the invariants in section 3, the owner decisions of
-2026-10-30 and 2026-10-31). It is the rulebook; this skill only says how to apply it. The checks are
+2026-10-30 and 2026-10-31). The checks are
 src/engine/invariants.ts; the schema is src/engine/schema.ts.
 
 Worked examples to copy: the newest import of the same evaluator and kind of sheet (its links are the
@@ -186,7 +186,7 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
   no `expected` (INV-7).
 - **Every way the work has impact** is in the model: a step the evaluator leaves out (what would have
   happened anyway, the charity's credit, a side effect) gets a row in our section, ×1 with its reason or a
-  value.
+  value; a programme or outcome neither models goes in `gaps` (build-cea Convention 14).
 - The `summary` and write-up give the model's own reasons and never compare with other charities, a
   median, an average or peers: those move whenever models land (lint code `comparison`). Linking is fine.
 - **Animals: the species step** (INV-3, normalization.md 2.4). Split SADs by species (`sads_<s>`,

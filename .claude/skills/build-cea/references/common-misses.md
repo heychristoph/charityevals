@@ -21,6 +21,11 @@ round; auditors check them in round 1 and wherever a later fix touched them.
    is a note for the owner.
 6. **An untested fix.** Every fix an auditor proposes gives its effect from a scratch run and the rule
    it follows; a builder who finds it breaks a rule fixes it the rule's way and says so.
+7. **Something not modelled, said nowhere** (templates.md Convention 14). The model's `gaps` lists each
+   programme, outcome or cost left out, carried by a catch-all share, given a stand-in because no recipe
+   fits, or modelled in part (`handling`), with its `share` of spending or of the result where it can be
+   told and a `note`: why, and which way it moves the result. `[]` only when there is none; preflight
+   checks a catch-all of a fifth or more and any programme line without a model.
 
 Severity: high when it sets the sign, moves the result over 25% or breaks a rule; medium for 10–25%,
 or text that no longer matches; low for wording and arithmetic stated loosely.

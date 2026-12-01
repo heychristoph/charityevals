@@ -291,6 +291,7 @@ export function buildLibrary(
       beneficiaries_note: file.beneficiaries ? file.beneficiaries_note : parent?.beneficiaries_note,
       destination_reads: file.destination_reads ?? parent?.destination_reads,
       missing_data: file.missing_data ?? parent?.missing_data,
+      gaps: file.gaps ?? parent?.gaps,
       mobilised: file.mobilised ?? parent?.mobilised,
       charity: file.charity ?? parent?.charity ?? "",
       owner: file.owner ?? parent?.owner ?? "",

@@ -61,20 +61,28 @@ quoted figure) and anything about the case outside the sandbox.
 ### Sampling
 
 Hand-picked cases can be chosen, knowingly or not, for how well we expect them to go. `npx tsx
-evaluation/backtest.ts sample --seed <n> --build 5 --import 5 --audit 5 --controls 1 --write` draws new
+evaluation/backtest.ts sample --seed <n> --build 5 --import 5 --idea 5 --audit 5 --controls 1 --write` draws new
 test cases at random (`evaluation/sample.ts`) and records the seed and day on each, so the draw can be
 repeated:
 
 - **build**: any charity with a published evaluator model (91 today), one reference per evaluator (its
   newest standalone model, else its newest bulk one);
-- **import**: any charity with published models by two or more evaluators (12 today); one of them, at
-  random, is the source, the others independent references;
+- **import**: any charity with a published evaluator model, those with two or more evaluators first (12;
+  only 2 were left undrawn by December 2026); one of them, at random, is the source, any others
+  independent references, so a charity with one evaluator gets the fidelity check alone;
 - **audit**: any of our own standalone models of a real charity (215 today), with two faults of different
   audit-cea categories drawn at random from those that move its result by 5% or more (a typed input
   ×10, a share typed as a whole percentage, an adjustment left out of a total or applied twice), or
   none for the controls;
-- **idea**: not sampled: an idea case needs its description and cutoff written by hand, so the pool is
-  the written cases (five today: all of them are run).
+- **idea**: an incubator's idea, dated at its report: the hand-written pool (`evaluation/idea-pool/pool.json`,
+  seven ideas a charity now runs, each with the incubator's idea-stage CEA beside it) and every Ambitious
+  Impact idea-stage model in the repo (`models/grants/ambitious-impact`, owner `ambitious-impact`,
+  `theoretical`; the idea is its name, the cutoff its report's month). References: the evaluators' models
+  of the charity that took the idea up, if any, and the incubator's own estimate (role `incubator`), so an
+  idea run is compared both with what happened and with the official idea-stage CEA.
+
+Every new round draws with a new seed and skips any charity already in a case of the same mode, so a
+rerun after a skill fix tests charities the fix wasn't made on.
 
 Charities a skill names are skipped (the skills must not learn the test set), and every case's charity
 joins the skills' hygiene list automatically. The first draw (seed 20261201, 2026-12-01): build Precision
@@ -181,6 +189,26 @@ on a neighbouring row (read the findings before scoring a miss).
 | test | learning-alliance-charityevals | words-per-minute effect's sign flipped (source) | ×1.43 |
 | test | learning-alliance-charityevals | wait from gift to effect computed but not applied (normalization) | ×1.02 |
 | test | refugee-council-charityevals-therapy | none (control) | – |
+
+### Cloud runs
+
+Each case runs in a fresh cloud session of its own, started by a one-off scheduled task whose prompt is
+`evaluation/prompts/cloud.md` with the case filled in. The session is a top-level session, so it does
+everything a real build, import, idea or audit does, the audit loop included: each round a fresh
+`audit-cea` subagent, fix, audit again, at most 3 rounds. It has the project's connectors (Consensus).
+
+1. `evaluation/cloud-run.sh <case>` makes the blind sandbox and prompt in `/tmp/bt/<case>/` and then
+   empties the clone's working tree (git keeps it), so the reference models can't be read by accident;
+   the prompt forbids the git history. The sandbox copy falls back to `evaluation/copy-tree.mjs` where
+   rsync can't be installed.
+2. The session follows the prompt and writes its report, with a section on what it didn't model or
+   improvised.
+3. `evaluation/cloud-finish.sh <case> <batch> backtest-runs` restores the clone, collects the run into
+   `evaluation/runs/<batch>/<case>/` and pushes it to the one results branch, `backtest-runs` (each runner
+   commits only its own folder, so simultaneous pushes just retry). The session then messages the
+   harness session with its bottom line.
+
+`BACKTEST_RUNS_DIR=evaluation/runs/<batch> npx tsx evaluation/backtest.ts compare` reads a batch.
 
 ### Re-auditing a model
 

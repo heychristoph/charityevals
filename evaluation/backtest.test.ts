@@ -20,7 +20,8 @@ const walk = (d: string): string[] =>
 describe("backtest cases", () => {
   const cases = loadCases();
   const charities = new Map(walk(join(root, "charities")).map(read).map((c) => [c.id, c]));
-  const lib = buildLibrary(walk(join(root, "models")).map(read), read(join(root, "assumptions/default.json")), walk(join(root, "facts")).map(read), [...charities.values()], read(join(root, "owners.json")));
+  const pool = walk(join(root, "evaluation/idea-pool")).filter((p) => p.endsWith("-aim.json")).map(read);
+  const lib = buildLibrary([...walk(join(root, "models")).map(read), ...pool], read(join(root, "assumptions/default.json")), walk(join(root, "facts")).map(read), [...charities.values()], read(join(root, "owners.json")));
 
   it("have unique ids, a known mode and set, and a charity on the site", () => {
     expect(new Set(cases.map((c) => c.id)).size).toBe(cases.length);
@@ -43,15 +44,26 @@ describe("backtest cases", () => {
       }
   });
   it("build and idea runs are blind to every reference", () => {
-    for (const c of cases.filter((c) => c.mode !== "import")) expect(c.references.every((r) => r.role === "independent"), c.id).toBe(true);
+    for (const c of cases.filter((c) => c.mode !== "import")) expect(c.references.every((r) => r.role === "independent" || (c.mode === "idea" && r.role === "incubator")), c.id).toBe(true);
   });
-  it("an import has its source as the one fidelity reference and an independent evaluator besides", () => {
+  it("the idea pool: each idea's charity is on the site, its incubator CEA is beside it, and its text names neither", () => {
+    const doc = read(join(root, "evaluation/idea-pool/pool.json"));
+    for (const x of doc.ideas) {
+      expect(charities.has(x.charity), x.charity).toBe(true);
+      const aim = pool.find((m) => m.id === x.aim);
+      expect(aim?.charity, x.aim).toBe(x.charity);
+      const named = charityPattern(charities.get(x.charity));
+      expect(named.test(`${x.idea.title} ${x.idea.description} ${x.idea.proposer}`), x.charity).toBe(false);
+      expect(x.idea.cutoff >= (aim.source.published as string).slice(0, 7), `${x.charity}: cutoff before the incubator's report`).toBe(true);
+    }
+    for (const [c, m] of Object.entries(doc.incubator_references)) expect(pool.find((x) => x.id === m)?.charity, m).toBe(c);
+  });
+  it("an import has its source as the one fidelity reference, and any other evaluators as independent ones", () => {
     for (const c of cases.filter((c) => c.mode === "import")) {
       const fid = c.references.filter((r) => r.role === "fidelity");
       expect(fid.map((r) => r.model), c.id).toEqual([c.source?.model]);
       expect(lib.models.get(c.source!.model)!.owner, c.id).toBe(c.source!.owner);
       const ind = c.references.filter((r) => r.role === "independent");
-      expect(ind.length, c.id).toBeGreaterThan(0);
       for (const r of ind) expect(lib.models.get(r.model)!.owner, `${c.id}: ${r.model} is by the source's own evaluator`).not.toBe(c.source!.owner);
     }
   });
@@ -59,7 +71,7 @@ describe("backtest cases", () => {
     for (const c of cases.filter((c) => c.mode === "idea")) {
       const i = c.idea!;
       expect(i.cutoff, c.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      for (const r of c.references) expect(i.cutoff < (lib.models.get(r.model)!.source?.published ?? ""), `${c.id}: ${r.model} predates the cutoff`).toBe(true);
+      for (const r of c.references.filter((r) => r.role !== "incubator")) expect(i.cutoff < (lib.models.get(r.model)!.source?.published ?? ""), `${c.id}: ${r.model} predates the cutoff`).toBe(true);
       const name = charities.get(c.charity)!.name as string;
       const words = new RegExp(`\\b(${[name, c.charity.replace(/-/g, " ")].map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "i");
       for (const t of [i.title, i.description, i.proposer, i.id.replace(/-/g, " ")]) expect(words.test(t), `${c.id}: "${t}" names the charity`).toBe(false);

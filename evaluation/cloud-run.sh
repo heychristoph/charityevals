@@ -8,7 +8,7 @@
 set -euo pipefail
 case_id=${1:?usage: cloud-run.sh <case>}
 cd "$(git rev-parse --show-toplevel)"
-command -v rsync >/dev/null || { apt-get update -qq >/dev/null && apt-get install -y -qq rsync >/dev/null; }
+# make-sandbox.sh copies with node when rsync is missing.
 [ -d node_modules ] || npm ci --no-audit --no-fund --loglevel=error
 dir=/tmp/bt/$case_id
 rm -rf "$dir"
