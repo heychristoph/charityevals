@@ -465,9 +465,11 @@ function collect(caseId: string, dirArg: string) {
   // The charity record as the builder left it (spending, lines), kept beside the run for reading only: merged
   // into the library it would also change what the references compute (missing_data.thin_share).
   else {
-    const rec = join(sb, "charities", `${c.charity}.json`), repoRec = join(root, "charities", `${c.charity}.json`);
-    rmSync(join(out, "charity-record.json"), { force: true });
-    if (existsSync(rec) && (!existsSync(repoRec) || JSON.stringify(read(rec)) !== JSON.stringify(read(repoRec)))) copy(rec, join(out, "charity-record.json"));
+    // Under notes/, out of the top-level model scan (runFile); only when the builder added to the sandbox's
+    // record, which make-sandbox.sh cuts to id, name, cause and website.
+    const rec = join(sb, "charities", `${c.charity}.json`), saved = join(out, "notes", "charity-record.json");
+    rmSync(saved, { force: true });
+    if (existsSync(rec) && Object.keys(read(rec)).some((k) => !["id", "name", "cause", "website"].includes(k))) copy(rec, saved);
   }
   console.log(`collected ${caseId} into ${out.slice(root.length + 1)}`);
 }
