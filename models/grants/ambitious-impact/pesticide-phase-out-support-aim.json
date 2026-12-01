@@ -3,14 +3,16 @@
  "name": "Supporting governments in phasing out dangerous pesticides: organophosphate ban in Mozambique (Ambitious Impact, 2024 idea report)",
  "kind": "charity",
  "cause": "global-health",
- "beneficiaries": {"MOZ":1},
+ "beneficiaries": {
+  "MOZ": 1
+ },
  "beneficiaries_note": "The model's name: Supporting governments in phasing out dangerous pesticides: organophosphate ban in Mozambique (Ambitious Impact, 2024 idea report).",
  "charity": "pesticide-phase-out-support",
  "owner": "ambitious-impact",
  "mobilised": true,
  "bulk": true,
  "estimate_basis": "marginal",
- "summary": "Ambitious Impact's 2024 estimate for a new charity that would help governments in low- and middle-income countries ban the most harmful pesticides and replace them with lower-risk ones, an idea AIM researched but did not recommend and no charity took up. AIM's example models a ban on some organophosphate insecticides in Mozambique, one of three countries the charity would work in at once: children born after the ban are exposed to less of a pesticide that harms brain development, so they grow up with slightly higher IQ and earn a little more as adults. The bottom line is the report's central estimate, Ambitious Impact's own figure of about $78 per DALY equivalent, which counts no harm to farmers (the sheet's row with a 1% crop-yield loss turns the result negative; the report's executive summary quotes an older $130). Suicides and acute poisonings a ban would also prevent are counted neither by AIM nor here, so the result understates a ban that also cuts suicides.",
+ "summary": "Ambitious Impact's 2024 estimate for a new charity that would help governments in low- and middle-income countries ban the most harmful pesticides and replace them with lower-risk ones, an idea AIM researched but did not recommend and no charity took up. AIM's example models a ban on some organophosphate insecticides in Mozambique, one of three countries the charity would work in at once: children born after the ban are exposed to less of a pesticide that harms brain development, so they grow up with slightly higher IQ and earn a little more as adults. Imported from the report's central estimate (about $78 per DALY equivalent, benefits only) and carried to the site's scale; the sheet's own row with a 1% crop-yield loss is negative, and the executive summary quotes $130. Our view corrects two spreadsheet slips the report contradicts (the exposed population, the cost of extra countries) and subtracts AIM's own costs to farmers of dearer substitute pesticides, which its headline leaves out. AIM calls the analysis extremely rough: the true figure may differ by an order of magnitude or more. Suicides and acute poisonings a ban would also prevent are counted neither by AIM nor here, so the result understates a ban that also cuts suicides.",
  "source": {
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
   "title": "SDG+: Supporting governments in phasing out dangerous pesticides (AIM 2024 research report): CEA",
@@ -45,6 +47,12 @@
    "explainer": "charityevals' step, not Ambitious Impact's: with credit by share of resources on, staff's forgone pay counts as part of the cost."
   },
   {
+   "id": "farmers_costs",
+   "title": "Costs to farmers",
+   "kind": "ours",
+   "explainer": "charityevals' step, built from Ambitious Impact's own disbenefit rows (sheet rows 127-147), which its headline leaves out: farmers may pay more for the substitute pesticides and, possibly, harvest a little less on the fields that were sprayed with the banned ones. Counted as a side effect, subtracted from the benefit. The evaluator view sets both to 0, as AIM's headline does."
+  },
+  {
    "id": "not_counted",
    "title": "Effects left out",
    "kind": "ours",
@@ -57,7 +65,48 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 would help a new charity get some of the most harmful pesticides banned in Mozambique and similar countries, so that **{1000 * total_people_reached_npv_for_benefits / cost_total_npv} children** are born less exposed to insecticides that harm the developing brain, and earn a little more as adults. Suicides and poisonings a ban would also prevent are not counted.","questions":{"reduction_in_exposure_to_organophosphates_if_policy_change_s":"By what share does a ban cut people's exposure to organophosphate insecticides?","iq_points_increase_per_10_fold_decrease_in_maternal_urinary":"How many IQ points does a child gain when the mother's exposure falls ten-fold?","internal_validity_adjustment":"How much should that IQ effect be cut for the weak evidence behind it?","how_much_less_neurotoxic_is_the_replacement":"How much less harmful to the brain are the insecticides farmers switch to?","probability_of_success_that_the_expected_impact_happens_sugg":"What is the chance the charity wins a ban in a country within three years?","other_effects_as_a_multiple_of_iq_effects":"How large are the ban's other effects on health and nature, as a share of the IQ benefit?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {cost_total_npv / total_people_reached_npv_for_benefits|$}","text":"per child born after a won ban, counting the chance the charity fails and later births counting less"},{"total":"1000 * total_people_reached_npv_for_benefits / cost_total_npv","text":"children born less exposed"},{"op":"× {total_daly_value_of_benefits / total_people_reached_npv_for_benefits}","text":"years of healthy life for each, from earning more as adults, with your values"},{"total":"1000 * total_daly_value_of_benefits / cost_total_npv|y","text":"years of healthy life, if all the credit were the charity's"},{"op":"× {result / (1000 * total_daly_value_of_benefits / cost_total_npv)|%}","text":"credited to the charity, which shares the good with the government that makes and enforces the ban, allowing for an untested estimate"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "$1,000 would help a new charity get some of the most harmful pesticides banned in Mozambique and similar countries, so that **{1000 * total_people_reached_npv_for_benefits / cost_total_npv} children** are born less exposed to insecticides that harm the developing brain, and earn a little more as adults. Suicides and poisonings a ban would also prevent are not counted.",
+  "questions": {
+   "reduction_in_exposure_to_organophosphates_if_policy_change_s": "By what share does a ban cut people's exposure to organophosphate insecticides?",
+   "iq_points_increase_per_10_fold_decrease_in_maternal_urinary": "How many IQ points does a child gain when the mother's exposure falls ten-fold?",
+   "internal_validity_adjustment": "How much should that IQ effect be cut for the weak evidence behind it?",
+   "how_much_less_neurotoxic_is_the_replacement": "How much less harmful to the brain are the insecticides farmers switch to?",
+   "probability_of_success_that_the_expected_impact_happens_sugg": "What is the chance the charity wins a ban in a country within three years?",
+   "other_effects_as_a_multiple_of_iq_effects": "How large are the ban's other effects on health and nature, as a share of the IQ benefit?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to the new charity"
+   },
+   {
+    "op": "÷ {cost_total_npv / total_people_reached_npv_for_benefits|$}",
+    "text": "per child born after a won ban, counting the chance the charity fails and later births counting less"
+   },
+   {
+    "total": "1000 * total_people_reached_npv_for_benefits / cost_total_npv",
+    "text": "children born less exposed"
+   },
+   {
+    "op": "× {total_daly_value_of_benefits / total_people_reached_npv_for_benefits}",
+    "text": "years of healthy life for each, from earning more as adults, with your values"
+   },
+   {
+    "total": "1000 * total_daly_value_of_benefits / cost_total_npv|y",
+    "text": "years of healthy life, if all the credit were the charity's"
+   },
+   {
+    "op": "× {result / (1000 * total_daly_value_of_benefits / cost_total_npv)|%}",
+    "text": "credited to the charity, which shares the good with the government that makes and enforces the ban, allowing for an untested estimate"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "story": {"sentence":"$1,000 would help a new charity get some of the most harmful pesticides banned in Mozambique and similar countries, so that **{1000 * total_people_reached_npv_for_benefits / cost_total_npv} children** are born less exposed to insecticides that harm the developing brain, and earn a little more as adults. Suicides and poisonings a ban would also prevent are not counted.","questions":{"reduction_in_exposure_to_organophosphates_if_policy_change_s":"By what share does a ban cut people's exposure to organophosphate insecticides?","iq_points_increase_per_10_fold_decrease_in_maternal_urinary":"How many IQ points does a child gain when the mother's exposure falls ten-fold?","internal_validity_adjustment":"How much should that IQ effect be cut for the weak evidence behind it?","how_much_less_neurotoxic_is_the_replacement":"How much less harmful to the brain are the insecticides farmers switch to?","probability_of_success_that_the_expected_impact_happens_sugg":"What is the chance the charity wins a ban in a country within three years?","other_effects_as_a_multiple_of_iq_effects":"How large are the ban's other effects on health and nature, as a share of the IQ benefit?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {cost_total_npv / total_people_reached_npv_for_benefits|$}","text":"per child born after a won ban, counting the chance the charity fails and later births counting less"},{"total":"1000 * total_people_reached_npv_for_benefits / cost_total_npv","text":"children born less exposed"},{"op":"× {total_daly_value_of_benefits / total_people_reached_npv_for_benefits}","text":"years of healthy life for each, from earning more as adults, with your values"},{"total":"1000 * total_daly_value_of_benefits / cost_total_npv|y","text":"years of healthy life, if all the credit were the charity's"},{"op":"× {result / (1000 * total_daly_value_of_benefits / cost_total_npv)|%}","text":"less the cost to farmers of dearer pesticides, and credited to the charity, which shares the good with the government that makes and enforces the ban, allowing for an untested estimate"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "costs_at_period_1_start_fixed_based_on_ce_grant_sizes_expect",
@@ -228,10 +277,26 @@
    "domain": "positive"
   },
   {
+   "id": "cost_share_per_additional_country",
+   "domain": "share",
+   "label": "Increase in fixed costs per additional country",
+   "section": "main_cea",
+   "value": 0.5,
+   "kind": "judgment",
+   "format": "percent",
+   "published": 1,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1GHCrXiQH13B0sM2F7anR0vxyPxEjwDkzOwlTjoGXhdw/edit",
+    "cell": "Main CEA!B42"
+   },
+   "explainer": "Corrected. Ambitious Impact's judgment: each extra country costs the charity 50% of the one-country fixed costs, since some overheads are shared (sheet note N42; report, section 7.3: three countries \"doubles the total costs\"). The sheet's formulas never read this cell: they cost each extra country at 100%, so three countries triple the cost. Our view uses the 50%; the evaluator view keeps the sheet's 100% (1), so AIM's bottom line still reproduces."
+  },
+  {
    "id": "extra_period_1_cost_npv",
    "label": "Extra period 1 cost, NPV",
    "section": "main_cea",
-   "formula": "total_fixed_costs_over_period_1_npv * (number_of_countries_in_which_charity_would_work_in_parallel - 1)",
+   "formula": "total_fixed_costs_over_period_1_npv * (number_of_countries_in_which_charity_would_work_in_parallel - 1) * cost_share_per_additional_country",
    "expected": 740000.0,
    "format": "usd"
   },
@@ -239,7 +304,7 @@
    "id": "extra_period_2_cost_npv",
    "label": "Extra period 2 cost, NPV",
    "section": "main_cea",
-   "formula": "total_fixed_costs_over_period_2_npv * (number_of_countries_in_which_charity_would_work_in_parallel - 1)",
+   "formula": "total_fixed_costs_over_period_2_npv * (number_of_countries_in_which_charity_would_work_in_parallel - 1) * cost_share_per_additional_country",
    "expected": 424673.28,
    "format": "usd"
   },
@@ -266,7 +331,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1GHCrXiQH13B0sM2F7anR0vxyPxEjwDkzOwlTjoGXhdw/edit",
     "cell": "Main CEA!B11"
    },
-   "explainer": "Ambitious Impact's judgment of the chance the charity wins a ban in a country within its three years (its template suggests 30% for policy work); range its own 90% interval (Beta, cells D11:E11). A one-off event: the ban comes or it doesn't. The sheet spreads the cost of the charities that fail over the one that succeeds (total expected cost per successful charity).",
+   "explainer": "Ambitious Impact's judgment of the chance that the charity succeeds within three years, winning a ban in each of the countries it works in (its template suggests 30% for policy work); range its own 90% interval (Beta, cells D11:E11). A one-off event: the charity succeeds or it doesn't. The sheet spreads the cost of the charities that fail over the one that succeeds (total expected cost per successful charity), then divides it among the three countries.",
    "format": "percent",
    "domain": "share",
    "shape": "beta",
@@ -306,15 +371,16 @@
    "id": "extra_period_1_cost_npv_if_not_successful",
    "label": "Extra period 1 cost, NPV, if not successful",
    "section": "main_cea",
-   "formula": "increase_per_year * (number_of_countries_in_which_charity_would_work_in_parallel - 1)",
-   "expected": 240000.0,
-   "format": "usd"
+   "formula": "total_fixed_costs_over_period_1_npv_if_not_successful * (number_of_countries_in_which_charity_would_work_in_parallel - 1) * cost_share_per_additional_country",
+   "format": "usd",
+   "published": 240000.0,
+   "explainer": "Corrected. The sheet (B44) multiplies the yearly cost increase ($120,000) by the extra countries, where the other three extra-cost rows multiply the period's cost: a slip, since a charity that fails still runs both years of period 1 in every country. Our view uses the period's cost if unsuccessful, at the 50% per extra country; the evaluator view keeps the sheet's $240,000."
   },
   {
    "id": "extra_period_2_cost_npv_if_not_successful",
    "label": "Extra period 2 cost, NPV, if not successful",
    "section": "main_cea",
-   "formula": "total_fixed_costs_over_period_2_npv_if_not_successful * (number_of_countries_in_which_charity_would_work_in_parallel - 1)",
+   "formula": "total_fixed_costs_over_period_2_npv_if_not_successful * (number_of_countries_in_which_charity_would_work_in_parallel - 1) * cost_share_per_additional_country",
    "expected": 424673.28,
    "format": "usd"
   },
@@ -651,15 +717,20 @@
    "domain": "share",
    "label": "% of the farming population that experiences pesticide poisoning per year",
    "section": "main_cea",
-   "value": 0.78,
-   "kind": "observed",
+   "value": {
+    "low": 0.4,
+    "best": 0.78,
+    "high": 0.95
+   },
+   "kind": "judgment",
    "format": "percent",
    "source": {
-    "title": "Pesticide poisoning among farmers in Malawi (BMC Public Health, 2020), as cited in Ambitious Impact's sheet",
+    "title": "Boedeker et al. (2020), The global distribution of acute unintentional pesticide poisoning, BMC Public Health 20:1875, Table 10 (Malawi 78%); retracted 2024 (BMC Public Health 24:2758) for reading ever-prevalence as yearly",
     "url": "https://bmcpublichealth.biomedcentral.com/articles/10.1186/s12889-020-09939-0",
     "cell": "Main CEA!B69"
    },
-   "explainer": "Ambitious Impact uses the share of farmers who have an acute pesticide poisoning in a year (Malawi, the nearest country with data) as the share of rural people with meaningful exposure (report, section 7.2). The sheet's formula leaves it out by mistake (next row)."
+   "explainer": "Ambitious Impact's proxy (report, section 7.2): the share of rural people with meaningful exposure to organophosphates is taken to be about the share of farmers who suffer an acute pesticide poisoning in a year, 78% for Malawi (the nearest country with data). The figure comes from a global review (Boedeker et al. 2020) that lists Malawi among the countries with limited data, and that was retracted in 2024 because it read the share ever poisoned as a yearly rate. As a proxy for exposure rather than for poisoning, that does not obviously bias it, but it is a judgment, not a measurement. Range ours: 40% to 95%. The sheet's formula leaves this row out by mistake (next row).",
+   "shape": "beta"
   },
   {
    "id": "number_of_existing_people_affected",
@@ -671,12 +742,18 @@
   },
   {
    "id": "number_of_people_can_reach_a_year_birth_rate",
-   "label": "Number of people can reach a year: Birth rate",
+   "label": "Birth rate (births per person per year)",
    "section": "main_cea",
-   "formula": "36.6 / 1000",
-   "expected": 0.0366,
    "format": "percent",
-   "explainer": "Mozambique's crude birth rate, 36.6 per 1,000 (Statista). Ambitious Impact notes it is an upper bound, since some mothers will avoid exposure."
+   "explainer": "Mozambique's crude birth rate, 36.6 per 1,000 (Statista). Ambitious Impact notes it is an upper bound, since some mothers will avoid exposure.",
+   "value": 0.0366,
+   "kind": "observed",
+   "domain": "share",
+   "source": {
+    "title": "Statista, crude birth rate in Mozambique (36.6 per 1,000), as cited in Ambitious Impact's sheet",
+    "url": "https://www.statista.com/statistics/977054/crude-birth-rate-in-mozambique/",
+    "cell": "Main CEA!B71"
+   }
   },
   {
    "id": "babies_potentially_exposed_to_pesticides_per_year",
@@ -789,6 +866,207 @@
    "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%."
   },
   {
+   "id": "farm_inputs_share_of_income",
+   "domain": "share",
+   "label": "% of income spent on farming inputs (seeds, fertiliser, pesticides etc.)",
+   "section": "farmers_costs",
+   "value": {
+    "low": 0.15,
+    "best": 0.25,
+    "high": 0.35
+   },
+   "shape": "normal",
+   "kind": "estimate",
+   "format": "percent",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1GHCrXiQH13B0sM2F7anR0vxyPxEjwDkzOwlTjoGXhdw/edit",
+    "cell": "Main CEA!B129"
+   },
+   "explainer": "Ambitious Impact's figure (\"based on Bard\"); range its own 90% interval (Normal, cells D129:E129)."
+  },
+  {
+   "id": "pesticides_share_of_farm_inputs",
+   "domain": "share",
+   "label": "% of farm inputs spent on pesticides",
+   "section": "farmers_costs",
+   "value": {
+    "low": 0.025,
+    "best": 0.075,
+    "high": 0.25
+   },
+   "shape": "beta",
+   "kind": "estimate",
+   "format": "percent",
+   "source": {
+    "title": "GiveWell, Centre for Pesticide Suicide Prevention general support (January 2021), as cited in Ambitious Impact's sheet",
+    "url": "https://www.givewell.org/research/incubation-grants/CPSP-general-support-jan-2021",
+    "cell": "Main CEA!B130"
+   },
+   "explainer": "Ambitious Impact's figure, from Indian data in GiveWell's grant page; range its own 90% interval (Beta, cells D130:E130)."
+  },
+  {
+   "id": "pesticide_price_increase",
+   "domain": "share",
+   "label": "Increase in the price of the pesticides affected",
+   "section": "farmers_costs",
+   "value": {
+    "low": 0.001,
+    "best": 0.01,
+    "high": 0.025
+   },
+   "shape": "beta",
+   "kind": "judgment",
+   "format": "percent",
+   "published": 0,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1GHCrXiQH13B0sM2F7anR0vxyPxEjwDkzOwlTjoGXhdw/edit",
+    "cell": "Main CEA!B132"
+   },
+   "explainer": "Changed: Ambitious Impact's report says a rise in prices is likely, though of unknown size (section 7.1), and its sheet gives a range of 0.1% to 2.5% (Beta, cells D132:E132), but its headline sets 0. Our best guess is 1%, about the middle of AIM's range. The evaluator view keeps 0."
+  },
+  {
+   "id": "price_income_loss_share",
+   "label": "Farmers' income lost to dearer pesticides",
+   "section": "farmers_costs",
+   "format": "percent",
+   "formula": "farm_inputs_share_of_income * pesticides_share_of_farm_inputs * reduction_in_exposure_to_organophosphates_if_policy_change_s * pesticide_price_increase",
+   "explainer": "As the sheet (B133): spending on inputs × the pesticides' share × the share of pesticides banned (taken as the cut in exposure) × the price rise."
+  },
+  {
+   "id": "years_of_higher_prices",
+   "domain": "positive",
+   "label": "Number of years of increased prices",
+   "section": "farmers_costs",
+   "value": {
+    "low": 5,
+    "best": 7.5,
+    "high": 10
+   },
+   "kind": "judgment",
+   "unit": "years",
+   "format": "number",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1GHCrXiQH13B0sM2F7anR0vxyPxEjwDkzOwlTjoGXhdw/edit",
+    "cell": "Main CEA!B135"
+   },
+   "explainer": "Ambitious Impact's judgment: prices stay higher only for some years, until the substitutes' market adjusts; range its own (uniform 5 to 10, cells D135:E135), drawn at the default spread."
+  },
+  {
+   "id": "yield_loss_on_sprayed_fields",
+   "domain": "share",
+   "label": "Fall in yields on the fields sprayed with the banned pesticides",
+   "section": "farmers_costs",
+   "value": {
+    "low": 0,
+    "best": 0,
+    "high": 0.01
+   },
+   "kind": "judgment",
+   "format": "percent",
+   "published": 0,
+   "source": {
+    "title": "GiveWell, Centre for Pesticide Suicide Prevention general support (January 2021), as cited in Ambitious Impact's sheet",
+    "url": "https://www.givewell.org/research/incubation-grants/CPSP-general-support-jan-2021",
+    "cell": "Main CEA!B141"
+   },
+   "explainer": "Ambitious Impact finds no effect on yields after past bans and wouldn't expect one from a well-designed ban, but thinks a small effect possible (report, section 7.1); its sheet's range is 0 to 1% (uniform, cells D141:E141, after GiveWell's estimates), and its headline counts none. Best guess 0, range AIM's. The evaluator view keeps 0."
+  },
+  {
+   "id": "yield_to_earnings",
+   "domain": "share",
+   "label": "Translation from yield to earnings",
+   "section": "farmers_costs",
+   "value": 1,
+   "kind": "judgment",
+   "format": "percent",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1GHCrXiQH13B0sM2F7anR0vxyPxEjwDkzOwlTjoGXhdw/edit",
+    "cell": "Main CEA!B142"
+   },
+   "explainer": "Ambitious Impact assumes, for simplicity, that earnings fall one for one with yields."
+  },
+  {
+   "id": "yield_income_loss_share",
+   "label": "Farmers' income lost to lower yields",
+   "section": "farmers_costs",
+   "format": "percent",
+   "formula": "reduction_in_exposure_to_organophosphates_if_policy_change_s * yield_loss_on_sprayed_fields * yield_to_earnings",
+   "explainer": "As the sheet (B143): the share of pesticides banned × the fall in yield × earnings per unit of yield."
+  },
+  {
+   "id": "years_of_lower_yields",
+   "domain": "positive",
+   "label": "Number of years of lower yields",
+   "section": "farmers_costs",
+   "value": {
+    "low": 5,
+    "best": 7.5,
+    "high": 10
+   },
+   "kind": "judgment",
+   "unit": "years",
+   "format": "number",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1GHCrXiQH13B0sM2F7anR0vxyPxEjwDkzOwlTjoGXhdw/edit",
+    "cell": "Main CEA!B145"
+   },
+   "explainer": "Ambitious Impact's judgment (the sheet labels it years of increased prices too); range its own (uniform 5 to 10, cells D145:E145), drawn at the default spread."
+  },
+  {
+   "id": "share_employed_in_agriculture",
+   "domain": "share",
+   "label": "% of population employed in agriculture",
+   "section": "farmers_costs",
+   "value": 0.7,
+   "kind": "observed",
+   "format": "percent",
+   "source": {
+    "title": "Our World in Data, Employment in agriculture (as cited in Ambitious Impact's sheet)",
+    "url": "https://ourworldindata.org/employment-in-agriculture",
+    "cell": "Main CEA!B75"
+   },
+   "explainer": "Mozambique's share; Ambitious Impact takes the harms to fall on all farming families."
+  },
+  {
+   "id": "farming_population",
+   "label": "Population affected by the costs (total)",
+   "section": "farmers_costs",
+   "format": "number",
+   "formula": "number_of_people_can_reach_a_year_population * share_employed_in_agriculture",
+   "explainer": "As the sheet (B76): everyone in farming, all at once, not a yearly flow."
+  },
+  {
+   "id": "farmers_cost_years",
+   "label": "Years the costs count",
+   "section": "farmers_costs",
+   "unit": "years",
+   "format": "number",
+   "formula": "min(years_of_higher_prices, years_counted)",
+   "explainer": "The costs last as long as the ban is the charity's doing: no longer than the years the ban counts (above), since after that the ban would have come anyway, costs and all."
+  },
+  {
+   "id": "farmers_cost_dalys_per_country",
+   "side_effect": "added",
+   "label": "Costs to farmers per country, in DALYs (negative)",
+   "section": "farmers_costs",
+   "format": "number",
+   "formula": "farming_population * (1 - discount_rate_for_impacts_per_person_fixed) ^ impact_period_begins_in_year * (-pv(discount_rate_for_impacts_per_person_fixed, farmers_cost_years, ln(1 - price_income_loss_share) * $uov_per_ln_consumption / $uov_per_daly) - pv(discount_rate_for_impacts_per_person_fixed, min(years_of_lower_yields, years_counted), ln(1 - yield_income_loss_share) * $uov_per_ln_consumption / $uov_per_daly))",
+   "explainer": "As the sheet (B134-B137, B144-B147, B151), with the site's shared values: each year's loss of income on the log scale of consumption (`$uov_per_ln_consumption`), converted to healthy years at the shared rate, summed over the years it lasts at the shared discount rate, from year 4 when the ban takes effect (the sheet doesn't discount that wait). A side effect: it moves with the side-effect weight."
+  },
+  {
+   "id": "farmers_cost_dalys_per_dollar",
+   "label": "Costs to farmers, in DALYs per dollar (negative)",
+   "section": "farmers_costs",
+   "format": "number",
+   "formula": "farmers_cost_dalys_per_country / cost_total_npv",
+   "explainer": "Per dollar of the charity's expected cost in one country, as the benefit."
+  },
+  {
    "id": "suicides_and_acute_poisoning_dalys_per_dollar",
    "domain": "positive",
    "section": "not_counted",
@@ -814,8 +1092,8 @@
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "DALYs averted per dollar",
-   "formula": "((1 / cost_effectiveness_daly + suicides_and_acute_poisoning_dalys_per_dollar) * donor_cost_share) * mobiliser_share",
-   "explainer": "AIM's DALY equivalents per dollar, plus the effects left out (0), times the share of the full cost paid in cash (with credit by share of resources) and the charity's share of the good the government does with the ban (mobiliser_share)."
+   "formula": "((1 / cost_effectiveness_daly + farmers_cost_dalys_per_dollar + suicides_and_acute_poisoning_dalys_per_dollar) * donor_cost_share) * mobiliser_share",
+   "explainer": "AIM's DALY equivalents per dollar, less the costs to farmers, plus the effects left out (0), times the share of the full cost paid in cash (with credit by share of resources) and the charity's share of the good the government does with the ban (mobiliser_share)."
   }
  ],
  "output": {

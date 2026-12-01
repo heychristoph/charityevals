@@ -8,13 +8,14 @@ Some 300 pesticides, about a third of those in use, count as highly hazardous. R
 
 ### How the impact happens
 
-To keep the model simple, Ambitious Impact models one example: a ban on some organophosphate insecticides, which it takes to cut rural people's exposure to them by 8%. The insecticides farmers switch to (probably pyrethroids) are also harmful to the developing brain, but less so. Children born after the ban are less exposed in the womb, so they have slightly higher IQ (about a tenth of a point) and earn a little more as adults. Their households share the extra income. The charity would work in three similar countries at once, with a one-in-five chance of winning a ban in each within three years. The model is set in Mozambique.
+To keep the model simple, Ambitious Impact models one example: a ban on some organophosphate insecticides, which it takes to cut rural people's exposure to them by 8%. The insecticides farmers switch to (probably pyrethroids) are also harmful to the developing brain, but less so. Children born after the ban are less exposed in the womb, so they have slightly higher IQ (about a tenth of a point) and earn a little more as adults. Their households share the extra income. The charity would work in three similar countries at once, with a one-in-five chance that it succeeds, winning a ban in each of its three countries, within three years. The model is set in Mozambique.
 
 ### How the model works
 
-- **Cost**: two years of a new charity's budget rising to its yearly costs, plus half again for each extra country, all discounted. The cost of the charities that fail is spread over the one that succeeds.
+- **Cost**: two years of a new charity's budget rising to its yearly costs, then a third year, plus half again for each extra country, all discounted. The cost of the charities that fail is spread over the one that succeeds.
 - **Reach**: births each year among Mozambique's rural people with meaningful exposure, from year 4 on.
 - **Effect**: the IQ gain per ten-fold fall in the mother's exposure (Bellinger 2012), cut by 40% for the weak evidence, times the fall in neurotoxicity; then wages per IQ point, shared within the household, over 40 working years from age 20, discounted.
+- **Costs to farmers** (our step, from AIM's own rows): the substitute pesticides may cost more, and yields on sprayed fields might fall a little. Both are AIM's figures, set to 0 in its headline; our view counts a 1% price rise, about the middle of AIM's range, and no fall in yields (AIM's range up to 1%), for every farming family, as a side effect.
 - **Other effects**: Ambitious Impact judges the ban's other effects on health and nature (cancer, heart and liver disease, wildlife) at nothing on balance, from half the IQ benefit below to half above.
 
 ### Where we differ from Ambitious Impact
@@ -24,14 +25,16 @@ To keep the model simple, Ambitious Impact models one example: a ban on some org
 - **Discounting**: AIM's 4% for costs and benefits. Our view uses the shared discount rate.
 - **The years a ban counts**: AIM counts the ban forever, cutting each year by a 5% chance that it would have come anyway. Our view counts the shared years a won reform counts, and drops the 5% so the same thing isn't cut twice.
 - **First-year budget**: AIM's $130,000. Our view uses the shared figure for a new charity's first year (the same best guess).
-- **A spreadsheet error, corrected**: AIM's sheet multiplies by the rural share twice where the report means the rural share times the share with meaningful exposure (78%). Our view uses the report's formula, which counts about a quarter more children. The evaluator view keeps the sheet's figure.
+- **A spreadsheet error, corrected**: AIM's sheet multiplies by the rural share twice where the report means the rural share times the share with meaningful exposure (78%). Our view uses the report's formula, which counts about a quarter more children. That 78% is itself AIM's proxy, from a review retracted in 2024, so it carries a wide range. The evaluator view keeps the sheet's figure.
+- **A second spreadsheet error, corrected**: AIM's sheet costs each extra country at 100% of the one-country costs, though its own note and report (three countries "double" the cost) say 50%, and one row multiplies the yearly cost increase instead of the period's cost. Our view uses 50% and the period's cost; the evaluator view keeps the sheet's.
+- **Costs to farmers**: AIM's headline counts none; our view counts its own price-rise rows at a 1% rise (AIM's range 0.1% to 2.5%), for no longer than the years the ban counts.
 - **Credit**: the government makes and enforces the ban, so the charity gets the site's share of the good done with resources it brings in. With credit by share of resources on, staff's forgone pay counts as part of the cost.
 
 ### Biggest uncertainties
 
 - How far a ban really cuts exposure, and how harmful the replacements are.
-- Whether organophosphates harm the developing brain as much as the study suggests: Ambitious Impact rates the evidence weak.
-- Harm to farmers. AIM's headline counts none. With its sheet's 1% fall in crop yields on sprayed fields, the result turns negative, and with substitutes 5% dearer it falls by about a quarter (AIM's sensitivity table). The report finds no effect on yields after past bans, but those studies may have been too small to detect a small effect.
+- Whether organophosphates harm the developing brain as much as the study suggests: Ambitious Impact rates the evidence weak. It also assumes the IQ gain falls in a straight line with exposure; if it falls with the logarithm of exposure, as the study's per-ten-fold figure suggests, the same cut gives about 60% less IQ gain.
+- Harm to farmers. AIM's headline counts none; ours counts a small price rise. With its sheet's 1% fall in crop yields on sprayed fields, the result turns negative, and with substitutes 5% dearer it falls by about a quarter (AIM's sensitivity table). The report finds no effect on yields after past bans, but those studies may have been too small to detect a small effect.
 - The chance of winning a ban against an industry that pushes back.
 
 ### What isn't modelled
