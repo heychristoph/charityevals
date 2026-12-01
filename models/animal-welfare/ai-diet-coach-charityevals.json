@@ -217,21 +217,20 @@
       "label": "Advertising cost per person who registers (US dollars)",
       "format": "usd",
       "value": {
-        "low": 2.5,
-        "best": 5,
+        "low": 2.65,
+        "best": 6.5,
         "high": 12
       },
       "kind": "judgment",
       "unit": "USD / registration",
       "source": {
-        "title": "Severijns et al. (2024), Involving family and friends helps sustainable diets last longer, npj Climate Action 3:109",
-        "url": "https://doi.org/10.1038/s44168-024-00192-4",
-        "page": "Results, cost-effectiveness",
-        "quote": "promotion costs separately (~€1.2 million or €2.00 per participant from 2018 to 2023)",
-        "note": "The low anchor (ProVeg's own promotion per participant, NL, BE and DE, paid and unpaid). The US anchors, with their URLs, are in the explainer.",
+        "title": "Jonathon Smith (Mercy For Animals), 'MFA Ad Study Targeting Former Vegetarians', Effective Altruism Forum, 8 May 2016",
+        "url": "https://forum.effectivealtruism.org/posts/cAS2xLFSjdhJWyRq4",
+        "quote": "about 2-3 times less ($2.65) than for the general population ($5-$8)",
+        "note": "Read through the forum's API (forum-bots.effectivealtruism.org); the forum page itself refused the request. The non-US references are in the explainer.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of what a paid sign-up to a free vegan or vegetarian challenge costs in the US. The low anchor, and the one most recent: ProVeg's promotion of the Veggie Challenge, the trial's app, cost about €2.00 per participant from 2018 to 2023 (the source cited), but those are Dutch, Flemish and German participants, many of them coming without paid ads, so a paid US sign-up costs more. The US anchors are older: Mercy For Animals' 2016 ad tests, 'To get one person in the US to pledge to go vegetarian and order a VSG it usually takes $5-$8', about $2.65 for former vegetarians (Effective Altruism Forum, 8 May 2016, https://forum.effectivealtruism.org/posts/cAS2xLFSjdhJWyRq4, unreachable at the audit: to check against the page); Animal Charity Evaluators' notes of a conversation on online veg ads record '$3-4 per registration' and $3.12 per starter-guide sign-up (https://animalcharityevaluators.org/blog/conversation-with-jose-valle/), and another conversation $3.37 to $7.68 per starter-guide order for ads in Hindi, Mandarin and Russian (https://animalcharityevaluators.org/blog/conversation-with-cat-liguori-and-andrea-gunn/). Ad prices have risen since; a challenge with a personal coach is a stronger offer than a guide. $5, from $2.50 (the cheapest audiences, lookalikes of past participants) to $12 (rising prices, broader audiences)."
+      "explainer": "Our judgment of what a paid sign-up to a free vegan or vegetarian challenge costs in the US. The one US anchor is Mercy For Animals' 2016 ad tests: getting a former vegetarian to pledge to go veg and order a starter guide cost 'about 2-3 times less ($2.65) than for the general population ($5-$8)' (the source cited). $6.50, the middle of the general population's $5 to $8: ad prices have risen since 2016, while a free challenge with a personal coach is a stronger offer than a guide, and the two roughly cancel. The low end is the $2.65 of a lookalike audience of former vegetarians; the high end, $12, broader audiences at today's prices. Cheaper figures come from cheaper markets and are only non-US references: ProVeg's promotion of the Veggie Challenge, the trial's app, cost about €2.00 per participant from 2018 to 2023 in the Netherlands, Belgium and Germany, organic sign-ups included (Severijns et al. 2024); Animal Charity Evaluators' notes record $3 to $4 per registration and $3.12 per starter-guide sign-up for Spanish-language ads aimed at Mexico (https://animalcharityevaluators.org/blog/conversation-with-jose-valle/, 2016), and $3.37 to $7.68 per starter-guide order for Hindi, Mandarin and Russian campaigns (https://animalcharityevaluators.org/blog/conversation-with-cat-liguori-and-andrea-gunn/, 2016)."
     },
     {
       "id": "onboarded_share",
@@ -572,7 +571,7 @@
     {
       "id": "meals_per_participant",
       "section": "reach",
-      "label": "Animal-product meals one participant replaces",
+      "label": "Animal-product meals one participant replaces, those after three months discounted to the sign-up",
       "format": "number",
       "formula": "baseline_meals_per_day * (rel_reduction_endline * challenge_days + 0.5 * (rel_reduction_endline + rel_reduction_1m) * days_endline_to_1m + 0.5 * (rel_reduction_1m + rel_reduction_3m) * days_1m_to_3m + rel_reduction_3m * 365 * tail_years * tail_discount)",
       "unit": "meals / participant",
@@ -853,19 +852,22 @@
       "explainer": "The shared figure (facts/diet_effects.json)."
     },
     {
+      "id": "seafood_net_kg_co2e_per_kg",
+      "section": "effect",
+      "label": "Greenhouse gases avoided per kg of fish displaced, net of the alternative (kg CO2e per kg live weight)",
+      "format": "number",
+      "formula": "@diet_effects.seafood_net_kg_co2e_per_kg",
+      "unit": "kg CO2e / kg",
+      "explainer": "The shared figure (facts: diet_effects.seafood_net_kg_co2e_per_kg): farmed fish about 6-7 kg CO2e per kg live weight, wild capture about 2, net of the alternative."
+    },
+    {
       "id": "fish_meal_kg_co2e",
-      "domain": "positive",
       "section": "effect",
       "label": "Climate: greenhouse gases avoided per fish meal given up, net",
       "format": "number",
-      "value": {
-        "low": 0.5,
-        "best": 0.75,
-        "high": 1
-      },
-      "kind": "judgment",
+      "formula": "seafood_per_meal_kg * seafood_net_kg_co2e_per_kg",
       "unit": "kg CO2e / meal",
-      "explainer": "Our judgment: a fish or seafood meal is about 0.5 to 1 kg CO2e on life-cycle figures for the fish US eaters buy, less the plant-based meal that replaces it. 0.75, from 0.5 to 1."
+      "explainer": "The shared fish in a seafood meal (facts: diet_effects.seafood_per_meal_kg, live weight), the same portion the health row reads, times the shared emissions per kg."
     },
     {
       "id": "other_meal_kg_co2e",
