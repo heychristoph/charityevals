@@ -224,12 +224,14 @@
       "kind": "judgment",
       "unit": "USD / registration",
       "source": {
-        "title": "Jonathon Smith (Mercy For Animals), 'MFA Ad Study Targeting Former Vegetarians', Effective Altruism Forum, 8 May 2016",
-        "url": "https://forum.effectivealtruism.org/posts/cAS2xLFSjdhJWyRq4",
-        "note": "The anchor, US 2016: 'To get one person in the US to pledge to go vegetarian and order a VSG it usually takes $5-$8'. Read on the forum's greaterwrong mirror (ea.greaterwrong.com); the forum itself refused the request.",
+        "title": "Severijns et al. (2024), Involving family and friends helps sustainable diets last longer, npj Climate Action 3:109",
+        "url": "https://doi.org/10.1038/s44168-024-00192-4",
+        "page": "Results, cost-effectiveness",
+        "quote": "promotion costs separately (~€1.2 million or €2.00 per participant from 2018 to 2023)",
+        "note": "The low anchor (ProVeg's own promotion per participant, NL, BE and DE, paid and unpaid). The US anchors, with their URLs, are in the explainer.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of what a paid sign-up to a free vegan or vegetarian challenge costs in the US. Mercy For Animals' 2016 ad tests: 'To get one person in the US to pledge to go vegetarian and order a VSG it usually takes $5-$8' (about $2.65 for former vegetarians, the source cited); Animal Charity Evaluators recorded $3.12 per conversion for Animal Equality's starter-guide ads and $3 to $4 per registration for The Humane League's. Ad prices have risen since; a challenge with a personal coach is a stronger offer than a guide. $5, from $2.50 (the cheapest audiences, lookalikes of past participants) to $12 (rising prices, broader audiences)."
+      "explainer": "Our judgment of what a paid sign-up to a free vegan or vegetarian challenge costs in the US. The low anchor, and the one most recent: ProVeg's promotion of the Veggie Challenge, the trial's app, cost about €2.00 per participant from 2018 to 2023 (the source cited), but those are Dutch, Flemish and German participants, many of them coming without paid ads, so a paid US sign-up costs more. The US anchors are older: Mercy For Animals' 2016 ad tests, 'To get one person in the US to pledge to go vegetarian and order a VSG it usually takes $5-$8', about $2.65 for former vegetarians (Effective Altruism Forum, 8 May 2016, https://forum.effectivealtruism.org/posts/cAS2xLFSjdhJWyRq4, unreachable at the audit: to check against the page); Animal Charity Evaluators' notes of a conversation on online veg ads record '$3-4 per registration' and $3.12 per starter-guide sign-up (https://animalcharityevaluators.org/blog/conversation-with-jose-valle/), and another conversation $3.37 to $7.68 per starter-guide order for ads in Hindi, Mandarin and Russian (https://animalcharityevaluators.org/blog/conversation-with-cat-liguori-and-andrea-gunn/). Ad prices have risen since; a challenge with a personal coach is a stronger offer than a guide. $5, from $2.50 (the cheapest audiences, lookalikes of past participants) to $12 (rising prices, broader audiences)."
     },
     {
       "id": "onboarded_share",
@@ -572,9 +574,9 @@
       "section": "reach",
       "label": "Animal-product meals one participant replaces",
       "format": "number",
-      "formula": "baseline_meals_per_day * (rel_reduction_endline * challenge_days + 0.5 * (rel_reduction_endline + rel_reduction_1m) * days_endline_to_1m + 0.5 * (rel_reduction_1m + rel_reduction_3m) * days_1m_to_3m + rel_reduction_3m * 365 * tail_years)",
+      "formula": "baseline_meals_per_day * (rel_reduction_endline * challenge_days + 0.5 * (rel_reduction_endline + rel_reduction_1m) * days_endline_to_1m + 0.5 * (rel_reduction_1m + rel_reduction_3m) * days_1m_to_3m + rel_reduction_3m * 365 * tail_years * tail_discount)",
       "unit": "meals / participant",
-      "explainer": "The trial's reductions against its control group, as shares of the meals with animal products, over the 30 days of the challenge, the month after (the average of the endline and one-month effects), the two months after that (one to three months), and then the three-month effect for the full-strength equivalent of the years it lasts after that. Intention to treat: everyone the trial randomised counts, whether they took part or not."
+      "explainer": "The trial's reductions against its control group, as shares of the meals with animal products, over the 30 days of the challenge, the month after (the average of the endline and one-month effects), the two months after that (one to three months), and then the three-month effect for the full-strength equivalent of the years it lasts after that, those later meals discounted to the sign-up. Intention to treat: everyone the trial randomised counts, whether they took part or not."
     },
     {
       "id": "scale_share_if_running",
@@ -735,7 +737,15 @@
         "quote": "About a third (34%) of lapsed vegetarians/vegans maintained the diet for three months or less . Slightly more than half (53%) adhered to the diet for less than one year.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of how long the change seen three months after the challenge goes on, counted as years at its three-month strength (a fading effect counts as fewer years). No trial of a challenge follows people longer. Anchors: in the trial the social version's effect fell only from 12.7% to 11.3% between one and three months, a decline that would halve it in about a year and leave about 1.4 years at full strength; Faunalytics' 2014 study of former vegetarians and vegans found 34% of those who lapsed had kept the diet three months or less and 53% under a year (the source cited); in the RE-MAP trial meat eaten fell 63 g a day at four weeks and still 39 g a day four weeks after the support ended (Bianchi et al. 2022); Challenge 22's survey of Israeli participants found no difference in reported change one and seven months after (Faunalytics), and Veganuary's six-month surveys report large lasting change, but from 2% of those asked. A year, from three months to three years."
+      "explainer": "Our judgment of how long the change seen three months after the challenge goes on, counted as years at its three-month strength (a fading effect counts as fewer years). No trial of a challenge follows people longer. Anchors: in the trial the social version's effect fell from 12.7% to 11.3% between one and three months, a decline that would halve it in about a year and leave about 1.44 years at full strength (1 / ln 2), and its meat effect alone barely faded (27.0% fewer meat occasions at the endline, 25.2% at three months, the trial's Supplementary Table 6.5a), which point higher; in the RE-MAP trial meat eaten fell 63 g a day at four weeks and 39 g a day four weeks after the support ended (Bianchi et al. 2022), a fade that leaves about 0.16 years at full strength, the low end's reference; Faunalytics' 2014 study of former vegetarians and vegans found 34% of those who lapsed had kept the diet three months or less and 53% under a year (the source cited); Challenge 22's survey of Israeli participants found no difference in reported change one and seven months after (Faunalytics), and Veganuary's six-month surveys report large lasting change, but from 2% of those asked. A year, from three months to three years, as the site's other individual diet change (PETA's starter kits) counts it."
+    },
+    {
+      "id": "tail_discount",
+      "section": "effect",
+      "label": "Discount on the meals after three months, within a participant's change",
+      "format": "number",
+      "formula": "(1 - (1 + $discount_rate) ^ -tail_years) / (tail_years * ln(1 + $discount_rate)) * (1 + $discount_rate) ^ -((challenge_days + days_endline_to_1m + days_1m_to_3m) / 365)",
+      "explainer": "The meals beyond the three-month follow-up fall over the years the change lasts, starting about four months after the participant signs up: their average discount at the shared rate, so the wait moves with how long the change lasts. The first four months' meals are counted at the sign-up's wait (below)."
     },
     {
       "id": "sads_per_meal",
@@ -781,16 +791,16 @@
       "id": "years_until_effect",
       "domain": "positive",
       "section": "effect",
-      "label": "Years from the gift to the first cohort's change",
+      "label": "Years from the gift to the first cohort's sign-up",
       "format": "number",
       "value": {
         "low": 1.25,
-        "best": 1.75,
-        "high": 2.5
+        "best": 1.5,
+        "high": 2.25
       },
       "kind": "judgment",
       "unit": "years",
-      "explainer": "Our judgment: the first year builds and tests the coach; the year-two cohort is recruited through that year, and each participant's change runs over the following months, so the first cohort's meals fall about a year and three quarters after the money is given on average, the later cohorts one, two and three years after that. From 1.25 (a fast launch) to 2.5 (a year's delay)."
+      "explainer": "Our judgment: the first year builds and tests the coach; the year-two cohort signs up through that year, about a year and a half after the money is given on average, the later cohorts one, two and three years after that. The months each participant's change runs after signing up are discounted in the meals per participant (tail_discount), so the wait moves with how long the change lasts. From 1.25 (a fast launch) to 2.25 (a delay of most of a year)."
     },
     {
       "id": "wait_discount",
@@ -843,19 +853,28 @@
       "explainer": "The shared figure (facts/diet_effects.json)."
     },
     {
-      "id": "other_meal_kg_co2e",
+      "id": "fish_meal_kg_co2e",
       "domain": "positive",
       "section": "effect",
-      "label": "Climate: greenhouse gases avoided per meal given up with only eggs, dairy or fish, net",
+      "label": "Climate: greenhouse gases avoided per fish meal given up, net",
       "format": "number",
       "value": {
-        "low": 0.2,
-        "best": 0.35,
-        "high": 0.7
+        "low": 0.5,
+        "best": 0.75,
+        "high": 1
       },
       "kind": "judgment",
       "unit": "kg CO2e / meal",
-      "explainer": "Our judgment: an egg or dairy meal is about 0.3 to 0.5 kg CO2e on US life cycles (the shared US dairy serving is 0.3), a fish meal about 0.5 to 1. The challenge's participants gave up eggs and dairy but not fish significantly (the trial above), so these meals are mostly egg and dairy ones: 0.35, from 0.2 to 0.7."
+      "explainer": "Our judgment: a fish or seafood meal is about 0.5 to 1 kg CO2e on life-cycle figures for the fish US eaters buy, less the plant-based meal that replaces it. 0.75, from 0.5 to 1."
+    },
+    {
+      "id": "other_meal_kg_co2e",
+      "section": "effect",
+      "label": "Climate: greenhouse gases avoided per meal given up with only eggs, dairy or fish, net",
+      "format": "number",
+      "formula": "(1 - fish_share_other_meals) * @diet_effects.us_dairy_kg_co2e_per_serving + fish_share_other_meals * fish_meal_kg_co2e",
+      "unit": "kg CO2e / meal",
+      "explainer": "The meals without land meat that participants give up, by their own mix: egg and dairy meals at the shared US dairy serving (facts: diet_effects.us_dairy_kg_co2e_per_serving; an egg dish is about the same), fish meals at their own judgment, weighted by the share that are fish."
     },
     {
       "id": "land_meat_meal_share",
@@ -919,7 +938,14 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Our judgment: the other meals given up are mostly egg and dairy dishes; the trial found no significant fall in fish and seafood, unlike meat, dairy and eggs, so fewer of them are fish meals than among all US meals without land meat. 12%, from 4% to 30%."
+      "source": {
+        "title": "Severijns et al. (2024), Involving family and friends helps sustainable diets last longer, npj Climate Action 3:109",
+        "url": "https://doi.org/10.1038/s44168-024-00192-4",
+        "page": "Supplementary Information, Tables 6.5b-c (food categories, VC-S vs control)",
+        "note": "Fish and seafood: -0.068, -0.104 and -0.030 occasions per three days; dairy and eggs: -0.594, -0.504 and -0.315.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment, this programme's own quantity (the mix of the meals a challenge removes), anchored on the trial: in its social arm fish was 10%, 17% and 9% of the reduction in occasions without meat at the endline, one and three months (0.068 of 0.662, 0.104 of 0.608 and 0.030 of 0.345 occasions per three days, none of the fish effects significant; Supplementary Tables 6.5b and 6.5c). 12%, from 4% to 30%."
     },
     {
       "id": "evidence_adj",
@@ -939,7 +965,7 @@
         "quote": "The pooled effect of all 112 interventions on MAP consumption is quite small (standardized mean difference (SMD) = 0.07 (95 % CI: [0.02, 0.12])",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of the trial's internal and external validity here, the product of three questions. Self-report: the outcome is a three-day recall the participants filled in for researchers working with the challenge's organiser, and people who just did a challenge may under-report what they ate more than the control group does (no trial of a challenge has measured purchases or intake objectively). One trial: its effect (Cohen's d about 0.3) is well above the average of 112 randomised interventions in Green, Smith and Mathur's 2025 meta-analysis (0.07, 0.01 after correcting for publication bias), though those are mostly one-off messages to people who had not asked for help, and a single trial's estimate tends to shrink on replication. Population: Dutch and Flemish volunteers, 86% women, mostly highly educated, against US sign-ups from paid ads. 0.6, from 0.3 to 0.9."
+      "explainer": "Our judgment of the trial's internal and external validity here, carried mainly by two questions. Self-report: the outcome is a three-day recall the participants filled in for researchers working with the challenge's organiser, and people who just did a challenge may under-report what they ate more than the control group does (no trial of a challenge has measured purchases or intake objectively). One trial: its effect (Cohen's d about 0.3) is well above the average of 112 randomised interventions in Green, Smith and Mathur's 2025 meta-analysis (0.07, 0.01 after correcting for publication bias), though those are mostly one-off messages to people who had not asked for help, and a single trial's estimate tends to shrink on replication. The population cuts both ways: the sample was Dutch and Flemish volunteers, 86% women, mostly highly educated, but the effect was concentrated in those who ate meat at the start (the social arm's interaction with being a meat eater was 1.89 and 1.98 occasions at one and three months, the trial's Heterogeneity section), and US sign-ups from paid ads probably include more meat eaters. 0.6, from 0.3 to 0.9."
     },
     {
       "id": "counterfactual_adj",
@@ -1003,7 +1029,7 @@
         "note": "Composite outcome 31.7% (AI-led) vs 31.9% (human-led), risk difference -0.2%, one-sided 95% CI -8.2% against a -15% margin; initiation 93.4% vs 82.7%, completion 63.9% vs 50.3%. Li, Balloccu, Dusek and Reiter (2025), When LLMs Can't Help: Real-World Evaluation of LLMs in Nutrition, INLG 2025 (https://arxiv.org/abs/2511.20652): 'we find that they did not yield consistent benefits in real-world deployment'.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "The AI-first version's quality row, our judgment: do people change their diets as much, and for as long, with an AI coach as with the trial's app and its social features? No trial has tested an AI coach for eating fewer animal products. The anchors point both ways. Against: the first randomised trial of LLM features in a diet-coaching chatbot (seven weeks, 81 completers) found they 'did not yield consistent benefits in real-world deployment' over a scripted bot (Li et al. 2025); in obesity treatment, starting with technology alone lost 2.8 kg at six months against 4.8 kg with a human coach added (Spring et al. 2024, JAMA, doi 10.1001/jama.2024.0821), about three fifths; app users drop out fast (43% pooled dropout in app-based chronic-disease interventions, Meyerowitz-Katz et al. 2020); and a new charity's coach is less tested than ProVeg's app, refined over five years. For: an AI-led diabetes-prevention programme (a reinforcement-learning app, not an LLM) reached the weight-loss target as often as human coaches, 31.7% against 31.9%, with more people starting and finishing it (Mathioudakis et al. 2025, the source cited); a conversation with ChatGPT-4o weakened commitment to eating meat in a small preregistered study (Karakaş and Jaeger 2025, attitudes only); and the coach answers questions at any hour and keeps checking in after the 30 days, which the trial's app did not. 0.9, from 0.4 (a chat coach ignored as automated, its effect half the app's) to 1.3 (personal coaching and longer check-ins lasting better than the app). Wrong or unsafe answers are the dietitian's review above; their residual harm is in gaps."
+      "explainer": "The AI-first version's quality row, our judgment: do people change their diets as much, and for as long, with an AI coach as with the trial's app and its social features? No trial has tested an AI coach for eating fewer animal products. Near 1: the first randomised trial of LLM features in a diet-coaching chatbot (seven weeks, 81 completers) found they 'did not yield consistent benefits in real-world deployment' over a scripted bot (Li et al. 2025), so an AI coach is not expected to beat a well-made scripted app by much. For: an AI-led diabetes-prevention programme (a reinforcement-learning app, not an LLM) reached the weight-loss target as often as human coaches, 31.7% against 31.9%, with more people starting and finishing it (Mathioudakis et al. 2025, the source cited); in obesity treatment a human coach added to an app raised six-month weight loss by about two thirds, 4.8 kg against 2.8 kg with technology alone (Spring et al. 2024, JAMA, doi 10.1001/jama.2024.0821), and the AI coach is meant to play that coach's part; a conversation with ChatGPT-4o weakened commitment to eating meat in a small preregistered study (Karakaş and Jaeger 2025, attitudes only); and the coach keeps checking in after the 30 days, which the trial's app did not. The social arm's lasting effect transfers to a coach that asks people to bring someone along: in the trial 'the encouragement to involve family and friends, even without forming a virtual team on the app, led to a longer-lasting effect'. Against: app users drop out fast (43% pooled dropout in app-based chronic-disease interventions, Meyerowitz-Katz et al. 2020), and a new charity's coach is less refined than ProVeg's app, developed over five years, which is the 0.1 below 1. 0.9, from 0.4 (a chat coach ignored as automated, its effect under half the app's) to 1.3 (personal coaching and longer check-ins lasting better than the app). Wrong or unsafe answers are the dietitian's review above; their residual harm is in gaps."
     },
     {
       "id": "implementation_adj",
@@ -1309,7 +1335,7 @@
     {
       "what": "The species split of the meals given up",
       "handling": "stand-in",
-      "note": "The animals' side uses the site's shared per-meal figure and species split (92% of the suffering fish), while the trial found the challenge cut meat, dairy and eggs and not fish significantly. With fish taken out, the animals' side (under a tenth of the result) would fall by most of its fish part and gain a little for chickens; the climate and health sides already count meat, eggs and dairy."
+      "note": "The animals' side uses the site's shared per-meal figure and species split (92% of the suffering fish), as the site does until a programme reports what its meals contained. The trial found fish only 4% to 11% of the social arm's reduction (0.068, 0.104 and 0.030 occasions per three days at the endline, one and three months, none significant; Supplementary Table 6.5c). With fish SADs at a third of the shared split the result would be about 4.5% lower, with none about 6% lower; the climate and health sides already count meat, eggs, dairy and fish by their own shares."
     },
     {
       "what": "The invited friends' and household's own change",
