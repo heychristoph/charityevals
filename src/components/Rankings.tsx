@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { AlertTriangle } from "lucide-react";
-import { lib, modelUrl } from "../lib/data";
+import { lib, modelUrl, charityHref } from "../lib/data";
 import { ideaResults, useResults, type CharityResult, type IdeaResult } from "../lib/use-results";
 import type { Basis } from "../engine/ranking";
 import { useFigure, type Figure } from "../lib/metric";
@@ -103,6 +103,13 @@ function useFlip(order: string) {
   };
 }
 
+/** The charity that runs an idea today, linked to its page here or, without one, its own website. */
+function RunBy({ charity, name }: { charity: string; name: string }) {
+  const href = charityHref(lib, charity);
+  if (!href) return <>{name}</>;
+  return href.startsWith("/") ? <a className="r-owner" href={href}>{name}</a> : <a className="r-owner" href={href} rel="noopener">{name}</a>;
+}
+
 /** The rankings; a hub page shows them filtered to one cause or one evaluator's charities. With `ideas`,
  * the Ideas page: every purely theoretical model, a row each, on the same scale but not ranked with the
  * charities (src/lib/use-results.ts ideaResults). */
@@ -113,12 +120,14 @@ export default function Rankings({ cause, owner, ideas = false }: { cause?: stri
   const results: (CharityResult | IdeaResult)[] = (ideas ? ideaResults(pages) : all).filter((r) => (!cause || r.charity.cause === cause) && (!owner || r.evaluators.some((x) => x.owner === owner)));
   const keyOf = (r: CharityResult | IdeaResult) => ("model" in r ? r.model.id : r.charity.id);
   const flipRef = useFlip(results.map(keyOf).join());
+  // A hub page shows its ideas under its rankings: each list needs its own caption id.
+  const captionId = ideas ? "ideas-caption" : "rankings-caption";
 
   return (
-    <figure className="rankings" aria-labelledby="rankings-caption" data-awaits-values>
+    <figure className="rankings" aria-labelledby={captionId} data-awaits-values>
       <div className="r-axis">
         <div className="r-unit tip-host">
-          <span id="rankings-caption">{fig.metric.unit}</span>{"\u00a0"}<InfoTip label={`What's ${fig.metric.label.toLowerCase()}?`}>
+          <span id={captionId}>{fig.metric.unit}</span>{"\u00a0"}<InfoTip label={`What's ${fig.metric.label.toLowerCase()}?`}>
             {fig.metric.about}{fig.metric.id === "daly" && <> <a href="/method#healthy-years">More</a></>}
           </InfoTip>
         </div>
@@ -158,7 +167,7 @@ export default function Rankings({ cause, owner, ideas = false }: { cause?: stri
                   <a href={idea ? modelUrl(lib, idea.model) : `/${c.id}`} className="r-link">{name}</a>
                   <div className="r-meta small">
                     <a className="r-cause" href={`/causes/${c.cause}`}>{CAUSE_LABEL[c.cause]}</a>
-                    <span className="muted"> · {owners.map((o, k) => <span key={o.id}>{k > 0 && ", "}<a className="r-owner" href={`/evaluators/${o.id}`}>{o.short}</a></span>)}{idea?.model.theoretical?.runs && <> · run by {c.name}</>}</span>
+                    <span className="muted"> · {owners.map((o, k) => <span key={o.id}>{k > 0 && ", "}<a className="r-owner" href={`/evaluators/${o.id}`}>{o.short}</a></span>)}{idea?.model.theoretical?.runs && <> · run by <RunBy charity={c.id} name={c.name} /></>}</span>
                     {warns.length > 0 && (
                       <InfoTip
                         className="r-flags"
