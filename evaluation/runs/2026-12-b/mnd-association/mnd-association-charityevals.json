@@ -1,0 +1,1581 @@
+{
+  "id": "mnd-association-charityevals",
+  "name": "MND Association: care, support grants and volunteers for people with motor neurone disease (charityevals' estimate)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {
+    "GBR": 1
+  },
+  "beneficiaries_note": "Our build: the Association works in England, Wales and Northern Ireland.",
+  "template": "domestic-services",
+  "estimate_basis": "unit_cost",
+  "charity": "mnd-association",
+  "owner": "charityevals",
+  "summary": "The MND Association supports people with motor neurone disease in England, Wales and Northern Ireland: support grants for equipment, adaptations, services and bills, the MND Connect helpline, a welfare benefits service, trained volunteer visitors, support for children and families, and grants to 24 NHS MND care centres and networks. Our model of this work in 2024 (£12.4m, with volunteering; {{row:grant_people}} people given grants) comes to about {{result}} years of healthy life per $1,000: most of it from the grants, valued at the site's rates for cash and help in kind on its log-income scale for households that are not poor, a little from the longer survival credited to the multidisciplinary clinics it co-funds with the NHS, and little from the helpline and visitors' wellbeing. The biggest uncertainties are how well off the grant households are, how much of the grants' value would have come from statutory services anyway, and whether the clinics extend life at all, since the evidence is observational; every branch but the audited grants is discounted for missing data. Its research and campaigning are a separate model.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: MND Association",
+    "url": "https://charityevals.org/mnd-association",
+    "published": "2026-12-01",
+    "retrieved": "2026-12-01"
+  },
+  "resources": [
+    {
+      "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+      "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+      "type": "charity",
+      "note": "Statement of financial activities p. 39, notes 4-8 pp. 47-52; reserves p. 31; services and reach pp. 6-14, 29-30."
+    },
+    {
+      "title": "MND Association, Impact Report 2024",
+      "url": "https://mndassociation.org/sites/default/files/public/2025-04/impact-report-2024.pdf",
+      "type": "charity",
+      "note": "Grants, welfare benefits service, visitors, information."
+    },
+    {
+      "title": "Gould et al. (2024), Acceptance and commitment therapy plus usual care for improving quality of life in people with motor neuron disease (COMMEND), Lancet",
+      "url": "https://doi.org/10.1016/s0140-6736(24)00533-6",
+      "type": "study",
+      "note": "Anchor for the support effects."
+    },
+    {
+      "title": "de Almeida et al. (2021), Multidisciplinary care in ALS: a systematic review and meta-analysis, Neurological Sciences",
+      "url": "https://doi.org/10.1007/s10072-020-05011-2",
+      "type": "study",
+      "note": "Survival gain of multidisciplinary clinics."
+    },
+    {
+      "title": "Traynor et al. (2003), Effect of a multidisciplinary ALS clinic on survival, JNNP",
+      "url": "https://doi.org/10.1136/jnnp.74.9.1258",
+      "type": "study"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "bridges",
+      "title": "Other outcomes, in this model's unit",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit (units of value for income and deaths, WELLBYs for life satisfaction, tonnes of CO₂e, chicken pain days) and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. So each moves only with its own sliders, exactly as in a model of its own unit. The rows are fixed; don't edit them."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "rows": [
+    {
+      "id": "usd_per_gbp",
+      "section": "cost",
+      "label": "US dollars per pound, 2024",
+      "format": "number",
+      "formula": "@fx.usd_per_gbp_2024",
+      "explainer": "The site's 2024 yearly average (facts/fx.json, IRS): every pound in this model is converted at it.",
+      "unit": "USD / GBP"
+    },
+    {
+      "id": "care_spend_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Care and care centres: spending in 2024, with support costs",
+      "format": "number",
+      "value": 11263000,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+        "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+        "retrieved": "2026-12-01",
+        "page": "p. 47, note 4",
+        "quote": "Care and care centres 4,841 4,610 1,812 11,263 9,583"
+      },
+      "explainer": "MND Connect (the helpline), the welfare benefits service, information, regional care staff, support for children and families, education for professionals, support grants to people with MND (£3.3m) and grants to the 24 MND care centres and networks: £4.8m of direct costs, £4.6m of grants and £1.8m of allocated support costs. Grants are counted as the accounts book them; care-centre grants are recognised 12 months at a time (p. 49), so booked and paid are close.",
+      "unit": "GBP"
+    },
+    {
+      "id": "volunteering_spend_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Volunteering: spending in 2024, with support costs",
+      "format": "number",
+      "value": 1159000,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+        "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+        "retrieved": "2026-12-01",
+        "page": "p. 47, note 4",
+        "quote": "Volunteering 964 - 195 1,159 934"
+      },
+      "explainer": "Recruiting, training and supporting volunteers: the Association visitors who give one-to-one support, and the branches and groups that run local support groups (and raise money). Modelled through the visitors' and support branches; the branches' fundraising is part of the cost of raising funds.",
+      "unit": "GBP"
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Care, support and volunteering spending in 2024",
+      "format": "usd",
+      "formula": "(care_spend_gbp + volunteering_spend_gbp) * usd_per_gbp",
+      "explainer": "The year to 31 December 2024, the latest audited accounts that could be read (the 2025 accounts were filed in October 2026 but no copy could be opened), matching the reach counts below. Research and campaigning are the charity's other programme, modelled in mnd-association-charityevals-research."
+    },
+    {
+      "id": "charitable_spend_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "All charitable spending in 2024",
+      "format": "number",
+      "value": 26348000,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+        "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+        "retrieved": "2026-12-01",
+        "page": "p. 47, note 4",
+        "quote": "Costs of charitable activity 9,533 13,753 3,062 26,348 20,428"
+      },
+      "explainer": "Care and care centres, research, campaigning and raising awareness, and volunteering, with their allocated support costs.",
+      "unit": "GBP"
+    },
+    {
+      "id": "raising_funds_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Cost of raising funds in 2024",
+      "format": "number",
+      "value": 7596000,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+        "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+        "retrieved": "2026-12-01",
+        "page": "p. 47, note 4",
+        "quote": "Raising funds 5,852 - 1,744 7,596 6,357"
+      },
+      "explainer": "Fundraising, events, trading and their allocated support costs.",
+      "unit": "GBP"
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total expenses, 2024",
+      "format": "usd",
+      "formula": "(charitable_spend_gbp + raising_funds_gbp) * usd_per_gbp",
+      "explainer": "Total expenditure, £33.9m (p. 39)."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Charitable expenses, 2024",
+      "format": "usd",
+      "formula": "charitable_spend_gbp * usd_per_gbp",
+      "explainer": "All charitable activities, both programmes."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead ratio",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads the cost of raising funds over the charitable work in proportion to its cost (support costs are already allocated to each activity in the accounts)."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of care, support and volunteering, with overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio",
+      "explainer": "Programme spending times the overhead ratio."
+    },
+    {
+      "id": "grant_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People with MND given support grants, 2024",
+      "format": "integer",
+      "value": 3151,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+        "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+        "retrieved": "2026-12-01",
+        "page": "p. 11",
+        "quote": "awarded a record total of £3.1 million in support grants to 3,151 people affected by MND in 2024, for items including equipment, services and adaptations"
+      },
+      "explainer": "One grant household per person with MND. The impact report counts 7,361 grants to 3,148 people and families (p. 6); the accounts book £3.34m of grants to individuals (note 6), including £0.85m of cost-of-living grants."
+    },
+    {
+      "id": "households_reached",
+      "section": "reach",
+      "label": "Households given support grants",
+      "format": "integer",
+      "formula": "grant_people",
+      "explainer": "The charity's largest count of people it helped directly, one per household; the other branches below count their own people."
+    },
+    {
+      "id": "household_size",
+      "section": "reach",
+      "label": "People per household, UK",
+      "format": "number",
+      "formula": "@household_size.united_kingdom",
+      "explainer": "The site's UK figure (facts/household_size.json). Grants and benefits are household income, spread over the household; the wellbeing branches count only the person helped."
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "People in grant households",
+      "format": "integer",
+      "formula": "households_reached * household_size",
+      "explainer": "Context: the people sharing the grants."
+    },
+    {
+      "id": "cost_per_person",
+      "section": "reach",
+      "label": "Cost per person in a grant household",
+      "format": "usd",
+      "formula": "cost_total / people_reached",
+      "explainer": "Context: everything the care, support and volunteering work cost, with overhead, over the people in households given grants."
+    },
+    {
+      "id": "grants_individuals_gbp",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Grants to individuals, 2024",
+      "format": "number",
+      "value": 3341000,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+        "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+        "retrieved": "2026-12-01",
+        "page": "p. 48, note 6",
+        "quote": "Grants to individuals 3,341 2,580"
+      },
+      "explainer": "Support grants for equipment, adaptations, services such as voice banking, respite and wellbeing, and cost-of-living grants (£847,700, impact report p. 6).",
+      "unit": "GBP"
+    },
+    {
+      "id": "wb_cases",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Welfare benefits service cases, 2024",
+      "format": "integer",
+      "value": 1020,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Impact Report 2024",
+        "url": "https://mndassociation.org/sites/default/files/public/2025-04/impact-report-2024.pdf",
+        "retrieved": "2026-12-01",
+        "page": "p. 11",
+        "quote": "1,020 cases handled by the Welfare Benefits Service potentially unlocking eligible claims worth £3.7 million"
+      },
+      "explainer": "One claimant household per case."
+    },
+    {
+      "id": "wb_identified_gbp",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Benefits the service found people could claim, 2024",
+      "format": "number",
+      "value": 3700000,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Impact Report 2024",
+        "url": "https://mndassociation.org/sites/default/files/public/2025-04/impact-report-2024.pdf",
+        "retrieved": "2026-12-01",
+        "page": "p. 11",
+        "quote": "1,020 cases handled by the Welfare Benefits Service potentially unlocking eligible claims worth £3.7 million"
+      },
+      "explainer": "The charity's figure for claims its advisers found; how many years of payments it stands for and the share awarded are rows below.",
+      "unit": "GBP"
+    },
+    {
+      "id": "centres",
+      "domain": "positive",
+      "section": "reach",
+      "label": "MND care centres and networks funded, 2024",
+      "format": "integer",
+      "value": 24,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+        "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+        "retrieved": "2026-12-01",
+        "page": "p. 30",
+        "quote": "At 31 December 2024 the Association was providing financial support to 24 such centres and networks."
+      },
+      "explainer": "NHS multidisciplinary MND clinics and networks (neurologist, specialist nurse, therapists, dietitian, respiratory and palliative care) to which the Association pays grants, chiefly for co-ordinator posts, reviewed yearly and renewed every four years."
+    },
+    {
+      "id": "patients_per_centre",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People with MND seen by each centre or network in a year",
+      "format": "integer",
+      "value": {
+        "low": 100,
+        "best": 150,
+        "high": 250
+      },
+      "kind": "judgment",
+      "explainer": "Judgment. The 24th network, launched in 2024 for South West London and Surrey, serves 'around 180 people living with MND' (accounts p. 10). The UK has more than 5,000 people living with MND at any time (p. 6) and the UK MND Register about 7,000 alive (research notes), and the centres and networks cover most of England, Wales and Northern Ireland, and about 2,200 people a year are diagnosed in the UK ('every day, six people are diagnosed'), so with about 1.7 years under care each the centres cannot see much more than about 3,500 patient-years a year: 150 a centre (24 × 150 = 3,600, about 2,100 new patients a year), 100-250."
+    },
+    {
+      "id": "centre_patient_years",
+      "section": "reach",
+      "label": "Patient-years of care at funded centres",
+      "format": "integer",
+      "formula": "centres * patients_per_centre",
+      "explainer": "Centres times patients a year each: one year of care for each."
+    },
+    {
+      "id": "connect_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People helped by MND Connect, 2024",
+      "format": "integer",
+      "value": 7896,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+        "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+        "retrieved": "2026-12-01",
+        "page": "p. 12",
+        "quote": "we answered calls for help from 7,896 people by expanding MND Connect to six advisers"
+      },
+      "explainer": "People with MND, carers and families who called the helpline (or wrote). Of the 78,854 information resources downloaded or sent (impact report p. 10), most are read by the same people and their professionals; they are in the unmodelled share."
+    },
+    {
+      "id": "visitor_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People with MND with an Association visitor, 2024",
+      "format": "integer",
+      "value": 1200,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Impact Report 2024",
+        "url": "https://mndassociation.org/sites/default/files/public/2025-04/impact-report-2024.pdf",
+        "retrieved": "2026-12-01",
+        "page": "p. 11",
+        "quote": "312 trained Association visitors available to provide one-to-one support to 1,200 people with MND"
+      },
+      "explainer": "Trained volunteers who visit or call people with MND and their families regularly through the illness. The charity's count from its volunteer portal."
+    },
+    {
+      "id": "families_children",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Families with children supported, 2024",
+      "format": "integer",
+      "value": 458,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+        "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+        "retrieved": "2026-12-01",
+        "page": "p. 10",
+        "quote": "supported 458 families with children and young people ... 688 counselling sessions and 142 memory boxes"
+      },
+      "explainer": "Families with children or young people affected by MND: counselling (688 sessions), memory boxes, information and fast referral to Barnardo's."
+    },
+    {
+      "id": "children_per_family",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Children helped per family",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 1.5,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: families with children in which a parent or grandparent has MND; counselling sessions are about 1.5 per family, so not every child is counselled. 1.5 (1-2)."
+    },
+    {
+      "id": "ls_gain_per_person_year",
+      "section": "effect",
+      "label": "Life satisfaction gain per person in a grant household",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0 here: each branch below has its own effect, duration and adjustments, summed in the bridges.",
+      "unit": "points"
+    },
+    {
+      "id": "ls_effect_years",
+      "section": "effect",
+      "label": "Years the gain lasts (unused)",
+      "format": "number",
+      "formula": "1",
+      "explainer": "1: unused, the branches have their own."
+    },
+    {
+      "id": "wellbys_per_person",
+      "section": "effect",
+      "label": "WELLBYs per person (unused)",
+      "format": "number",
+      "formula": "ls_gain_per_person_year * pv_annuity_due(1, $discount_rate, ls_effect_years)",
+      "explainer": "Point-years, discounted at the shared rate."
+    },
+    {
+      "id": "connect_effect_sd",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Wellbeing gain from a helpline contact, in standard deviations",
+      "format": "number",
+      "value": {
+        "low": 0.01,
+        "best": 0.05,
+        "high": 0.12
+      },
+      "kind": "judgment",
+      "explainer": "Judgment anchored on the one trial of psychological support for people with MND: in the COMMEND trial, eight sessions of acceptance and commitment therapy added to usual care in 16 UK MND centres improved quality of life by d = 0.46 (0.16 to 0.77) at six months (Gould et al., Lancet 2024: 'adjusted mean difference on the MQOL-R of 0.66 [95% CI 0.22-1.10]'). A helpline contact is one or a few calls, mostly practical (equipment, benefits, services), so about a tenth: 0.05 (0.01-0.12)."
+    },
+    {
+      "id": "connect_effect_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years a helpline gain lasts",
+      "format": "number",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: help at a hard moment, fading within months; the gain falls linearly to nothing. 0.25 (0.1-0.5)."
+    },
+    {
+      "id": "visitor_effect_sd",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Wellbeing gain from an Association visitor, in standard deviations",
+      "format": "number",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Judgment anchored on COMMEND's d = 0.46 for structured therapy (above): regular visits by a trained volunteer, who listens and helps with services and equipment, are lighter and untested, so about a fifth: 0.1 (0.03-0.25)."
+    },
+    {
+      "id": "visitor_effect_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years a visitor gain lasts",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: the visits run while the illness lasts, a median of about two years from diagnosis, and the count is of people visitors were available to in the year, some only for part of it. 0.8 (0.5-1.5), the gain falling linearly."
+    },
+    {
+      "id": "children_effect_sd",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Wellbeing gain for a child supported, in standard deviations",
+      "format": "number",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: counselling and support for children facing a parent's terminal illness or bereavement; trials of bereavement and family support for children find small effects on distress, of the order of a tenth to a third of an SD. 0.1 (0.03-0.25)."
+    },
+    {
+      "id": "children_effect_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years a child's gain lasts",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: counselling runs for a few sessions (688 sessions for 458 families) around a parent's decline and death; its effect on distress is measured over months, not years. 0.5 (0.25-1): the low end if the gain ends with the sessions, the high end if it carries through bereavement. The gain falls linearly to nothing."
+    },
+    {
+      "id": "connect_wellbys_per_person",
+      "section": "effect",
+      "label": "WELLBYs per helpline contact",
+      "format": "number",
+      "formula": "connect_effect_sd * @wellby_factors.wellbys_per_sd_year * 0.5 * pv_annuity_due(1, $discount_rate, connect_effect_years)",
+      "explainer": "SDs × the site's WELLBYs per SD-year × half the duration (a linear fade), discounted at the shared rate."
+    },
+    {
+      "id": "visitor_wellbys_per_person",
+      "section": "effect",
+      "label": "WELLBYs per person visited",
+      "format": "number",
+      "formula": "visitor_effect_sd * @wellby_factors.wellbys_per_sd_year * 0.5 * pv_annuity_due(1, $discount_rate, visitor_effect_years)",
+      "explainer": "SDs × the site's WELLBYs per SD-year × half the duration (a linear fade), discounted at the shared rate."
+    },
+    {
+      "id": "children_wellbys_per_person",
+      "section": "effect",
+      "label": "WELLBYs per child supported",
+      "format": "number",
+      "formula": "children_effect_sd * @wellby_factors.wellbys_per_sd_year * 0.5 * pv_annuity_due(1, $discount_rate, children_effect_years)",
+      "explainer": "SDs × the site's WELLBYs per SD-year × half the duration (a linear fade), discounted at the shared rate."
+    },
+    {
+      "id": "grant_gbp_per_household",
+      "section": "effect",
+      "label": "Grants per household",
+      "format": "number",
+      "formula": "grants_individuals_gbp / grant_people",
+      "explainer": "The grants booked over the people given them: about £1,060 each.",
+      "unit": "GBP"
+    },
+    {
+      "id": "grants_cash_gbp",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Cost-of-living grants (cash for bills), 2024",
+      "format": "number",
+      "value": 847700,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Impact Report 2024",
+        "url": "https://mndassociation.org/sites/default/files/public/2025-04/impact-report-2024.pdf",
+        "retrieved": "2026-12-01",
+        "page": "p. 6",
+        "quote": "A total of £847,700 was awarded through this fund in 2024."
+      },
+      "explainer": "Cash towards bills: valued as money.",
+      "unit": "GBP"
+    },
+    {
+      "id": "grants_equipment_gbp",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Grants for equipment, adaptations and services, 2024",
+      "format": "number",
+      "value": 1200000,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Impact Report 2024",
+        "url": "https://mndassociation.org/sites/default/files/public/2025-04/impact-report-2024.pdf",
+        "retrieved": "2026-12-01",
+        "page": "p. 6",
+        "quote": "Of this, £1.2million went towards equipment, home adaptations and services such as voice banking."
+      },
+      "explainer": "Goods bought against a need: valued at the site's in-kind goods rate.",
+      "unit": "GBP"
+    },
+    {
+      "id": "grants_wellbeing_gbp",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Grants towards wellbeing, 2024",
+      "format": "number",
+      "value": 1150000,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Impact Report 2024",
+        "url": "https://mndassociation.org/sites/default/files/public/2025-04/impact-report-2024.pdf",
+        "retrieved": "2026-12-01",
+        "page": "p. 6",
+        "quote": "We also provided more than £1.15 million in grants towards supporting wellbeing"
+      },
+      "explainer": "Services (respite, breaks, therapies): valued at the site's in-kind services rate.",
+      "unit": "GBP"
+    },
+    {
+      "id": "grants_report_total_gbp",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Support grants in the impact report, 2024",
+      "format": "number",
+      "value": 3240000,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Impact Report 2024",
+        "url": "https://mndassociation.org/sites/default/files/public/2025-04/impact-report-2024.pdf",
+        "retrieved": "2026-12-01",
+        "page": "p. 6",
+        "quote": "We provided a record 7,361 support grants, totalling £3.24 million, to 3,148 people and families."
+      },
+      "explainer": "The impact report's total, of which the three kinds above; the small rest is taken as cash.",
+      "unit": "GBP"
+    },
+    {
+      "id": "grant_inkind_equivalence",
+      "section": "effect",
+      "label": "Grants' worth to the households per pound, against cash",
+      "format": "percent",
+      "formula": "(grants_cash_gbp + grants_equipment_gbp * @aid_value.inkind_goods_vs_cash + grants_wellbeing_gbp * @aid_value.inkind_services_vs_cash + (grants_report_total_gbp - grants_cash_gbp - grants_equipment_gbp - grants_wellbeing_gbp)) / grants_report_total_gbp",
+      "explainer": "Most grants buy goods and services chosen against a need rather than cash, which the site values at its shared in-kind rates (facts: aid_value, docs/normalization.md 2.7): the impact report's split of the grants by kind, weighted by those rates."
+    },
+    {
+      "id": "value_per_person",
+      "section": "effect",
+      "label": "Grant value per person in the household",
+      "format": "usd",
+      "formula": "grant_gbp_per_household * grant_inkind_equivalence * usd_per_gbp / household_size",
+      "explainer": "At its worth against cash, spread over the household; spent within the year (equipment, adaptations, services, bills)."
+    },
+    {
+      "id": "consumption_mean",
+      "section": "effect",
+      "label": "UK consumption per person on the survey scale, 2024",
+      "format": "usd",
+      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
+      "explainer": "The site's UK national-accounts consumption per person (2024, dollars) times the shared survey-to-national-accounts ratio: the household-survey scale the site values income on."
+    },
+    {
+      "id": "recipients_consumption_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Consumption of households with MND, as a share of the UK average",
+      "format": "percent",
+      "value": {
+        "low": 0.55,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment. Support grants are not limited to poor households, but MND households lose income as the person with MND and often a partner stop work, and face high costs (the charity's survey: 'over 80% of unpaid carers have used savings to cover day-to-day items', accounts p. 11); the person with MND is usually in their 60s or 70s, many on pensions. Anchor: ONS, Family spending in the UK, April 2024 to March 2025 (https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/bulletins/familyspendingintheuk/april2024tomarch2025): households spent £676.60 a week on average and the poorest fifth £407.30, 0.60 per household and higher per person since poorer households are smaller (the low end, for the households the cost-of-living grants target); the grants are 'non-means-tested' (accounts p. 11), and households in their late 60s and 70s, where most people with MND are, spend somewhat below the average per household but are smaller, so close to the average per person (the high end). 0.8 (0.55-1)."
+    },
+    {
+      "id": "baseline_consumption",
+      "section": "effect",
+      "label": "Grant households' consumption per person",
+      "format": "usd",
+      "formula": "consumption_mean * recipients_consumption_share",
+      "explainer": "Their consumption per person per year (US$)."
+    },
+    {
+      "id": "income_years",
+      "section": "effect",
+      "label": "Years the grant raises consumption",
+      "format": "number",
+      "formula": "1",
+      "explainer": "1: a one-off grant spent within the year."
+    },
+    {
+      "id": "ln_gain_per_person",
+      "section": "effect",
+      "label": "Log-consumption gain per person from a grant",
+      "format": "number",
+      "formula": "ln(1 + value_per_person / baseline_consumption) * pv_annuity_due(1, $discount_rate, income_years)",
+      "explainer": "The site's one log-income scale at the households' own consumption, for one year."
+    },
+    {
+      "id": "wb_years_in_figure",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Years of payments the £3.7m stands for",
+      "format": "number",
+      "value": {
+        "low": 0.7,
+        "best": 1,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: the report doesn't say; benefit-advice services usually report gains as a year's worth. 1 (0.7-1.5)."
+    },
+    {
+      "id": "wb_award_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the identified benefits awarded",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.65,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: the figure is claims 'potentially' unlocked; people with MND usually qualify (for terminal illness the Special Rules fast-track claims since 2022), but not everyone claims and some die before an award. 0.65 (0.4-0.9)."
+    },
+    {
+      "id": "wb_income_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years the benefits are paid",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: disability and carer's benefits run while the illness lasts; median survival is about two years from diagnosis and people often seek advice some months in. 1 (0.5-2)."
+    },
+    {
+      "id": "wb_value_per_person",
+      "section": "effect",
+      "label": "Benefits awarded a year, per person in the household",
+      "format": "usd",
+      "formula": "wb_identified_gbp / wb_years_in_figure * wb_award_share / wb_cases * usd_per_gbp / household_size",
+      "explainer": "The identified benefits for a year × the share awarded, per claimant household, spread over the household."
+    },
+    {
+      "id": "wb_ln_gain_per_person",
+      "section": "effect",
+      "label": "Log-consumption gain per person from benefits",
+      "format": "number",
+      "formula": "ln(1 + wb_value_per_person / baseline_consumption) * pv_annuity_due(1, $discount_rate, wb_income_years)",
+      "explainer": "The log scale at the claimants' consumption (the grant households' share), over the years the benefits run, discounted."
+    },
+    {
+      "id": "mcpf",
+      "section": "effect",
+      "label": "Marginal cost of public funds",
+      "format": "number",
+      "formula": "@public_funds.mcpf",
+      "explainer": "The site's shared figure (facts/public_funds.json)."
+    },
+    {
+      "id": "uk_payer_multiple",
+      "section": "effect",
+      "label": "How UK taxes fall, relative to a tax proportional to consumption",
+      "format": "number",
+      "formula": "@public_funds.uk_tax_payer_multiple",
+      "explainer": "The site's shared figure (facts/public_funds.json): UK taxes as a whole are mildly progressive against consumption."
+    },
+    {
+      "id": "taxpayer_ln_loss_per_dollar",
+      "section": "effect",
+      "label": "Taxpayers' log loss per dollar of benefits",
+      "format": "number",
+      "formula": "mcpf / (uk_payer_multiple * consumption_mean)",
+      "explainer": "Benefits are paid by taxpayers (or by spending cut elsewhere), spread thinly over many people: each dollar costs the marginal cost of public funds over the payers' consumption on the survey scale (docs/normalization.md 2.14, 2.23)."
+    },
+    {
+      "id": "mdc_survival_gain_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Life gained from multidisciplinary clinic care, years per patient",
+      "format": "number",
+      "value": {
+        "low": 0.15,
+        "best": 0.4,
+        "high": 0.65
+      },
+      "kind": "estimate",
+      "explainer": "From observational comparisons of specialist multidisciplinary MND clinics with general neurology clinics: a meta-analysis of six studies found a mean difference of 141.67 days (95% CI 61.48 to 221.86) in survival (de Almeida et al., Neurol Sci 2021, doi:10.1007/s10072-020-05011-2), about 0.39 years (0.17-0.61); Ireland: median survival 7.5 months longer (Traynor et al., JNNP 2003, doi:10.1136/jnnp.74.9.1258); Sheffield: 19 against 11 months (Aridegbe et al. 2013, doi:10.3109/17482968.2012.690419, different eras). Selection and era bias are in care_evidence_adj. 0.4 (0.15-0.65).",
+      "unit": "years",
+      "source": {
+        "title": "de Almeida et al. (2021), Multidisciplinary care in amyotrophic lateral sclerosis: a systematic review and meta-analysis, Neurological Sciences",
+        "url": "https://doi.org/10.1007/s10072-020-05011-2",
+        "retrieved": "2026-12-01",
+        "quote": "Multidisciplinary care is more effective than general neurology care at improving survival of patients with ALS, but only improves mental health outcomes related to quality of life",
+        "note": "Mean difference in survival 141.67 (95% CI 61.48 to 221.86), six studies (research notes)."
+      }
+    },
+    {
+      "id": "care_years_per_patient",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years a patient is under the centre's care",
+      "format": "number",
+      "value": {
+        "low": 1.2,
+        "best": 1.7,
+        "high": 2.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: median survival is about two years from diagnosis (UK MND Register, research notes) and 2-3 years from symptoms, with a long tail (4-10% live over 10 years); patients join the clinic at or soon after diagnosis. 1.7 (1.2-2.5), so the gain per patient-year of care is the gain per patient over this.",
+      "unit": "years"
+    },
+    {
+      "id": "mdc_gain_per_patient_year",
+      "section": "effect",
+      "label": "Life gained per patient-year of clinic care (years of life per patient-year)",
+      "format": "number",
+      "formula": "mdc_survival_gain_years / care_years_per_patient",
+      "explainer": "The gain per patient spread over the years of care, so a year's patients carry a year's share of it."
+    },
+    {
+      "id": "remaining_life_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Remaining life expectancy at the ages people with MND die, UK",
+      "format": "number",
+      "value": {
+        "low": 13,
+        "best": 16,
+        "high": 20
+      },
+      "kind": "judgment",
+      "explainer": "ONS national life tables, UK 2021-2023: life expectancy at 65 is 18.5 years for men and 21.0 for women (https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/bulletins/nationallifetablesunitedkingdom/2021to2023); matching the age mix value_per_death_mnd uses (6% of deaths under 50, with 30-35 years left; 36% at 50-69, with 15-30; 58% at 70 or older, with 8-15), the deaths-weighted remaining life is about 16 years (13-20). Turns life gained into a share of a death, valued by age at the same mix (as @survival's remaining-life ratios do).",
+      "unit": "years",
+      "source": {
+        "title": "ONS, National life tables: life expectancy in the UK, 2021 to 2023",
+        "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/bulletins/nationallifetablesunitedkingdom/2021to2023",
+        "retrieved": "2026-12-01",
+        "page": "Main points",
+        "note": "Life expectancy at 65: 18.5 years (males), 21.0 (females); the figure at 70-76 is our reading down the table, about 12-15 years."
+      }
+    },
+    {
+      "id": "life_quality_ratio",
+      "domain": "share",
+      "section": "effect",
+      "label": "Health of the months gained, as a share of full health",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: the months gained come at the end of the illness, with severe weakness and often help with breathing and feeding; GBD's disability weights put the average person living with MND at about 0.2 below full health (GBD 2019: 57,068 years lived with disability over 268,673 prevalent cases, Park et al. 2022), and the late stage far lower. 0.6 (0.3-0.85). The months gained add years lived with severe disability: net of their disability weight, about 0.6 of a healthy month each."
+    },
+    {
+      "id": "mnd_value_70plus",
+      "section": "effect",
+      "label": "Value of an MND death at 70 or older",
+      "format": "number",
+      "formula": "(1 - @death_ages.mnd_share_80plus_of_70plus_hic) * 0.5 * (@moral_weights.givewell_age_70_74 + @moral_weights.givewell_age_75_79) + @death_ages.mnd_share_80plus_of_70plus_hic * @moral_weights.givewell_age_80_84",
+      "explainer": "GiveWell's five-year weights for 70-74 and 75-79 (their mean) and for 80 and over (80-84; 85 and over has the same weight), mixed by the share of these deaths at 80 or older (facts: death_ages)."
+    },
+    {
+      "id": "value_per_death_mnd",
+      "section": "effect",
+      "label": "Value of a death from MND, by age",
+      "format": "number",
+      "formula": "(@death_ages.mnd_share_15_49_hic * @moral_weights.uov_per_death_age_15_49 + @death_ages.mnd_share_50_69_hic * @moral_weights.uov_per_death_age_50_74 + @death_ages.mnd_share_70plus_hic * mnd_value_70plus) * $life_value_multiplier",
+      "explainer": "Every death the site counts is valued by the age it happens at (docs/normalization.md, decision 2026-10-31 #4): GiveWell's moral weights over the ages of MND deaths in high-income countries (facts: death_ages, a judgment from GBD 2021 analyses: 6% under 50, 36% at 50-69, 58% at 70 or older), times your value of a life."
+    },
+    {
+      "id": "care_uov_per_patient_year",
+      "section": "effect",
+      "label": "Value of the life gained per patient-year of care",
+      "format": "number",
+      "formula": "mdc_gain_per_patient_year / remaining_life_years * life_quality_ratio * value_per_death_mnd",
+      "explainer": "Life gained over remaining life expectancy is the share of a death averted, times the health of those months, times the value of a death at these ages, in units of value."
+    },
+    {
+      "id": "dalys_averted_per_person",
+      "section": "effect",
+      "label": "Healthy years gained directly per person (unused)",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: the care centres' gain is counted as life gained in units of value (care_uov_per_patient_year) and the support as wellbeing; no illness is counted twice."
+    },
+    {
+      "id": "deaths_averted_per_person",
+      "section": "effect",
+      "label": "Deaths averted per person in a grant household",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: grants and benefits are not shown to change survival; the care centres' life gained is its own branch."
+    },
+    {
+      "id": "share_under5",
+      "section": "effect",
+      "label": "Share of deaths under 5",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: no deaths are modelled on this row (the template's age split; MND deaths are valued in value_per_death_mnd)."
+    },
+    {
+      "id": "share_5_14_of_over5",
+      "section": "effect",
+      "label": "Share of deaths at 5-14",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: as above."
+    },
+    {
+      "id": "share_15_49_of_over15",
+      "section": "effect",
+      "label": "Share of deaths at 15-49",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: as above."
+    },
+    {
+      "id": "value_per_death",
+      "section": "effect",
+      "label": "Value of a death (template, unused)",
+      "format": "number",
+      "formula": "(share_under5 * @moral_weights.uov_per_death_under5 + (1 - share_under5) * (share_5_14_of_over5 * @moral_weights.uov_per_death_age_5_14 + (1 - share_5_14_of_over5) * (share_15_49_of_over15 * @moral_weights.uov_per_death_age_15_49 + (1 - share_15_49_of_over15) * @moral_weights.uov_per_death_age_50_74))) * $life_value_multiplier",
+      "explainer": "GiveWell's moral weights by the age band of each death, times your value of a life: the site's one value of a death. Multiplied by zero deaths here."
+    },
+    {
+      "id": "support_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Trust in the support effects",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: the anchor is one trial of a structured therapy (COMMEND, self-reported quality of life, unblinded), scaled down by judgment for lighter, untested support; publication bias and self-report likely inflate it. 0.6 (0.35-0.9)."
+    },
+    {
+      "id": "support_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the support people would not have had otherwise",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.65,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: people with MND have NHS specialist nurses, hospices and other charities (Marie Curie, MND Scotland for Scotland), but no other national MND helpline or visitor service in England, Wales and Northern Ireland. 0.65 (0.4-0.85)."
+    },
+    {
+      "id": "grant_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the grants' value that would not have come otherwise",
+      "format": "percent",
+      "value": {
+        "low": 0.55,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: some items would have come from the NHS wheelchair service, local authority Disabled Facilities Grants or other charities, late or not at all for people with months to live; MND's speed makes statutory routes too slow for much of it. 0.8 (0.55-0.95)."
+    },
+    {
+      "id": "wb_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the benefits that would not have been claimed without the service",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: specialist nurses, hospices, Citizens Advice and the Special Rules fast track help many claim anyway; the service finds entitlements people miss. 0.5 (0.25-0.75)."
+    },
+    {
+      "id": "care_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Trust in the clinics' survival gain",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.35,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment. All the evidence is observational: clinic patients were younger and more often on riluzole (Traynor 2003), comparisons span eras (Aridegbe 2013), an Italian network study found no benefit, and a meta-analysis of 115 studies found no survival effect of ventilation or feeding tubes after adjustment (Su et al., eBioMedicine 2021). Today's non-clinic care in the UK also follows NICE's MND guideline (2016), so the gap is smaller than the studies' comparator. 0.35 (0.15-0.6)."
+    },
+    {
+      "id": "care_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share of the clinics' gain that would not have happened anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the survival gain is already against general neurology care, what patients would get without the clinic; how far today's comparator is better is in care_evidence_adj, and the NHS's share of the clinics in care_attribution_share_shared."
+    },
+    {
+      "id": "centre_grants_gbp",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Association grants to care centres and networks, 2024",
+      "format": "number",
+      "value": 1269000,
+      "kind": "observed",
+      "source": {
+        "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+        "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+        "retrieved": "2026-12-01",
+        "page": "p. 47, note 4; p. 48, note 6",
+        "quote": "Care and care centres 4,841 4,610 1,812 11,263",
+        "note": "Care grants £4,610k less grants to individuals £3,341k (note 6) = £1,269k, matching the sum of note 6b's grants tagged Care."
+      },
+      "explainer": "Care grants to institutions: the 24 centres and networks, mostly co-ordinator posts (five new in 2024, p. 10).",
+      "unit": "GBP"
+    },
+    {
+      "id": "nhs_mdc_cost_per_patient_year_gbp",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "NHS cost of a year of multidisciplinary clinic care over general neurology",
+      "format": "number",
+      "value": {
+        "low": 1000,
+        "best": 2500,
+        "high": 4500
+      },
+      "kind": "judgment",
+      "explainer": "Judgment anchored on NHS reference costs: a consultant-led neurology outpatient attendance cost £178.94 in 2015/16 (NHS reference costs, as cited by NICE guideline NG127, https://www.ncbi.nlm.nih.gov/books/n/niceng127/appn), about £240 in 2024 prices (UK prices rose about a third). A clinic patient is seen every two to three months (4-6 visits a year), each by two or three professionals (neurologist, specialist nurse, therapists, dietitian, respiratory team), about £2,000-4,000 a year, against general neurology follow-up's one or two consultant visits (about £250-500), plus specialist nurses' calls between visits. £2,500 (£1,000-£4,500) more a year. The Association's grant is about £300 a patient-year.",
+      "unit": "GBP"
+    },
+    {
+      "id": "care_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Association's share of the resources behind the clinics' gain",
+      "format": "percent",
+      "formula": "centre_grants_gbp / (centre_grants_gbp + centre_patient_years * nhs_mdc_cost_per_patient_year_gbp)",
+      "explainer": "Its grants over its grants plus the NHS's extra cost of clinic care (Convention 2: the NHS would pay its staff without the Association, so it is a co-funder, credited pro rata)."
+    },
+    {
+      "id": "care_attribution_share",
+      "section": "adjustments",
+      "label": "Share used: clinics",
+      "format": "percent",
+      "formula": "care_attribution_share_shared",
+      "explainer": "Delivery co-funded with the NHS: its share of the resources.",
+      "credit": "delivery"
+    },
+    {
+      "id": "volunteer_hours",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Volunteer hours in visiting and support groups, 2024",
+      "format": "integer",
+      "value": {
+        "low": 15000,
+        "best": 40000,
+        "high": 100000
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: not reported. 312-368 visitors and co-ordinators supporting 1,200 people, plus 135 support groups run by branches; about 100 hours a visitor a year and a few thousand hours of groups, 40,000 (15,000-100,000). The 13,000 volunteers' fundraising is not counted."
+    },
+    {
+      "id": "volunteer_hour_value_gbp",
+      "section": "adjustments",
+      "label": "Value of a volunteer hour, UK",
+      "format": "number",
+      "formula": "@united_kingdom.volunteer_hour_value_2025",
+      "explainer": "The shared UK value of a volunteer hour (median hourly pay, ONS, April 2025), the nearest year to 2024.",
+      "unit": "GBP"
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "Association's share of its own services' resources",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + volunteer_hours * volunteer_hour_value_gbp * usd_per_gbp)",
+      "explainer": "Its cost over its cost plus volunteers' time (Convention 2); near 1. Applies to the services it runs itself; the clinics have their own share."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Attribution share",
+      "format": "percent",
+      "formula": "attribution_share_shared",
+      "explainer": "The charity's share of the resources behind its own services.",
+      "credit": "delivery"
+    },
+    {
+      "id": "implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of reported reach that got the help as counted",
+      "format": "percent",
+      "value": {
+        "low": 0.75,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: the counts are the charity's own (people who called, people visitors are 'available' to, families supported), not audited, and the two reports differ a little (368 or 312 visitors). 0.9 (0.75-1)."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "section": "adjustments",
+      "label": "Leverage and funging",
+      "format": "number",
+      "formula": "1",
+      "explainer": "1: the Association is funded by public donations and legacies (government grants £1.3m of £40.8m); its services are not ones the state would otherwise fund at the margin. Grants filling gaps in statutory provision are in grant_counterfactual_adj."
+    },
+    {
+      "id": "gift_to_grant_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Years from a gift to its spending",
+      "format": "number",
+      "value": {
+        "low": 0.3,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "Judgment: the Association ended 2024 with £51.2m of funds against £33.9m of spending, £42.1m of it unrestricted against a policy maximum of £22.8m, and designated funds planned to 2028 (p. 31): a pound given now is spent within about a year. 1 (0.3-2).",
+      "unit": "years"
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Discount for the wait",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ (0 - gift_to_grant_years)",
+      "explainer": "The gift's wait, discounted at the shared rate."
+    },
+    {
+      "id": "support_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step: helpline, visitors, families",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the charity's counts of people helped meet an effect judged from a trial of a different, structured therapy; no evaluation of its own services."
+    },
+    {
+      "id": "wb_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step: welfare benefits",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the money identified is the charity's own count, but what was awarded and what would have been claimed anyway are not measured."
+    },
+    {
+      "id": "grant_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step: grants",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1, measured: the grants paid are audited (note 6, £3,341k) and counted by person (3,151), and valued by the site's log-consumption rule at its shared in-kind rates; only the counterfactual is judged, which has its own row."
+    },
+    {
+      "id": "care_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step: care centres",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the patients seen are judged, and the survival gain comes from observational studies of other clinics, not an evaluation of the Association's network."
+    },
+    {
+      "id": "support_total_adj",
+      "section": "adjustments",
+      "label": "Adjustments: helpline, visitors, families",
+      "format": "percent",
+      "formula": "support_evidence_adj * support_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * support_missing_data_adj",
+      "explainer": "Product of the branch's adjustments."
+    },
+    {
+      "id": "wb_total_adj",
+      "section": "adjustments",
+      "label": "Adjustments: welfare benefits",
+      "format": "percent",
+      "formula": "wb_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * wb_missing_data_adj",
+      "explainer": "Money awarded is money (no evidence step); the counterfactual, delivery and wait apply."
+    },
+    {
+      "id": "grant_total_adj",
+      "section": "adjustments",
+      "label": "Adjustments: grants",
+      "format": "percent",
+      "formula": "grant_counterfactual_adj * attribution_share * leverage_funging_adj * wait_discount * grant_missing_data_adj",
+      "explainer": "Grants valued at their worth against cash (grant_inkind_equivalence): the counterfactual and the wait apply."
+    },
+    {
+      "id": "care_total_adj",
+      "section": "adjustments",
+      "label": "Adjustments: care centres",
+      "format": "percent",
+      "formula": "care_evidence_adj * care_counterfactual_adj * care_attribution_share * leverage_funging_adj * wait_discount * care_missing_data_adj",
+      "explainer": "Product of the branch's adjustments."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled, as a share of the gross value",
+      "format": "percent",
+      "value": {
+        "low": -0.05,
+        "best": 0.12,
+        "high": 0.35
+      },
+      "kind": "judgment",
+      "explainer": "Not modelled: carers' and families' wellbeing (+; MND care falls heavily on partners, and about half of MND Connect's callers are carers), the 135 support groups and branches (+), information resources (78,854) and education for 1,400 professionals (+), quality of life (not only length) in the care centres (+; the evidence shows it only for mental health), the care co-ordinators' help getting equipment and care in time (+). Against them: research and services the visits and helpline crowd out at other charities (-, small). Statutory services doing less because the grants exist is in grant_counterfactual_adj only. About +12% (-5% to +35%) of the gross value (before the taxpayers' cost).",
+      "side_effect": "added",
+      "interval": 0.9,
+      "shape": "normal"
+    },
+    {
+      "id": "support_wellbys",
+      "section": "bridges",
+      "label": "WELLBYs: helpline, visitors and families, adjusted",
+      "format": "number",
+      "formula": "(connect_people * connect_wellbys_per_person + visitor_people * visitor_wellbys_per_person + families_children * children_per_family * children_wellbys_per_person) * support_total_adj",
+      "explainer": "People helped × WELLBYs each × the branch's adjustments."
+    },
+    {
+      "id": "wb_gross_uov",
+      "section": "bridges",
+      "label": "Units of value: welfare benefits to claimants, adjusted",
+      "format": "number",
+      "formula": "wb_cases * household_size * wb_ln_gain_per_person * $uov_per_ln_consumption * wb_total_adj",
+      "explainer": "Claimant households × household size × log gain × the site's units of value per log point."
+    },
+    {
+      "id": "taxpayer_cost_uov",
+      "section": "bridges",
+      "label": "Units of value: taxpayers' cost of the benefits, adjusted",
+      "format": "number",
+      "formula": "0 - wb_identified_gbp / wb_years_in_figure * wb_award_share * usd_per_gbp * pv_annuity_due(1, $discount_rate, wb_income_years) * taxpayer_ln_loss_per_dollar * $uov_per_ln_consumption * wb_total_adj",
+      "explainer": "The benefits are paid from taxes: the same pounds, at the marginal cost of public funds, spread over taxpayers on the survey scale, over the same years and adjustments. Negative, in the welfare branch (docs/normalization.md 2.23)."
+    },
+    {
+      "id": "wb_uov",
+      "section": "bridges",
+      "label": "Units of value: welfare benefits net of taxpayers' cost",
+      "format": "number",
+      "formula": "wb_gross_uov + taxpayer_cost_uov",
+      "explainer": "Net of the taxpayers' cost."
+    },
+    {
+      "id": "grant_uov",
+      "section": "bridges",
+      "label": "Units of value: support grants, adjusted",
+      "format": "number",
+      "formula": "grant_people * household_size * ln_gain_per_person * $uov_per_ln_consumption * grant_total_adj",
+      "explainer": "Grant households × household size × log gain × units of value per log point × adjustments."
+    },
+    {
+      "id": "care_uov",
+      "section": "bridges",
+      "label": "Units of value: life gained at care centres, adjusted",
+      "format": "number",
+      "formula": "centre_patient_years * care_uov_per_patient_year * care_total_adj",
+      "explainer": "Patient-years × value of the life gained per patient-year × the branch's adjustments."
+    },
+    {
+      "id": "uov_bridged",
+      "section": "bridges",
+      "label": "Units of value, all branches, adjusted",
+      "format": "number",
+      "formula": "wb_uov + grant_uov + care_uov + people_reached * deaths_averted_per_person * value_per_death",
+      "explainer": "Welfare benefits (net), grants and the clinics' life gained, each with its own adjustments."
+    },
+    {
+      "id": "dalys_from_uov",
+      "section": "bridges",
+      "label": "Healthy years from units of value",
+      "format": "number",
+      "formula": "uov_bridged / ($uov_per_daly)",
+      "explainer": "The bridge from UoV into healthy years (docs/normalization.md 2.6): fixed, don't edit."
+    },
+    {
+      "id": "wellbys_bridged",
+      "section": "bridges",
+      "label": "WELLBYs, all branches, adjusted",
+      "format": "number",
+      "formula": "support_wellbys + people_reached * wellbys_per_person",
+      "explainer": "The support branches' WELLBYs (the template's own row is 0)."
+    },
+    {
+      "id": "dalys_from_wellby",
+      "section": "bridges",
+      "label": "Healthy years from WELLBYs",
+      "format": "number",
+      "formula": "wellbys_bridged * ($daly_per_wellby * $uov_per_daly) / ($uov_per_daly)",
+      "explainer": "The bridge from WELLBYs into healthy years (docs/normalization.md 2.6): fixed, don't edit."
+    },
+    {
+      "id": "support_dalys",
+      "section": "bridges",
+      "label": "Healthy years: support (adjusted)",
+      "format": "number",
+      "formula": "support_wellbys * ($daly_per_wellby * $uov_per_daly) / ($uov_per_daly)",
+      "explainer": "Through the WELLBY bridge."
+    },
+    {
+      "id": "wb_dalys",
+      "section": "bridges",
+      "label": "Healthy years: welfare benefits, net (adjusted)",
+      "format": "number",
+      "formula": "wb_uov / ($uov_per_daly)",
+      "explainer": "Through the UoV bridge."
+    },
+    {
+      "id": "grant_dalys",
+      "section": "bridges",
+      "label": "Healthy years: grants (adjusted)",
+      "format": "number",
+      "formula": "grant_uov / ($uov_per_daly)",
+      "explainer": "Through the UoV bridge."
+    },
+    {
+      "id": "care_dalys",
+      "section": "bridges",
+      "label": "Healthy years: care centres (adjusted)",
+      "format": "number",
+      "formula": "care_uov / ($uov_per_daly)",
+      "explainer": "Through the UoV bridge."
+    },
+    {
+      "id": "support_dalys_unadjusted",
+      "section": "bridges",
+      "label": "Healthy years: support before adjustments",
+      "format": "number",
+      "formula": "support_dalys / support_total_adj",
+      "explainer": "For the weighted averages below."
+    },
+    {
+      "id": "grant_dalys_unadjusted",
+      "section": "bridges",
+      "label": "Healthy years: grant before adjustments",
+      "format": "number",
+      "formula": "grant_dalys / grant_total_adj",
+      "explainer": "For the weighted averages below."
+    },
+    {
+      "id": "care_dalys_unadjusted",
+      "section": "bridges",
+      "label": "Healthy years: care before adjustments",
+      "format": "number",
+      "formula": "care_dalys / care_total_adj",
+      "explainer": "For the weighted averages below."
+    },
+    {
+      "id": "wb_dalys_unadjusted",
+      "section": "bridges",
+      "label": "Healthy years: welfare benefits before adjustments",
+      "format": "number",
+      "formula": "wb_dalys / wb_total_adj",
+      "explainer": "For the weighted averages below."
+    },
+    {
+      "id": "gross_uov",
+      "section": "bridges",
+      "label": "Units of value: claimants' and grant households' gross gain",
+      "format": "number",
+      "formula": "wb_gross_uov + grant_uov + care_uov",
+      "explainer": "Before the taxpayers' cost."
+    },
+    {
+      "id": "gross_uov_dalys",
+      "section": "bridges",
+      "label": "Healthy years from that gross gain",
+      "format": "number",
+      "formula": "gross_uov / ($uov_per_daly)",
+      "explainer": "Through the UoV bridge."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(support_dalys_unadjusted * support_missing_data_adj + wb_dalys_unadjusted * wb_missing_data_adj + grant_dalys_unadjusted * grant_missing_data_adj + care_dalys_unadjusted * care_missing_data_adj) / (support_dalys_unadjusted + wb_dalys_unadjusted + grant_dalys_unadjusted + care_dalys_unadjusted)",
+      "explainer": "Each branch applies its own: thin branches $missing_data_discount, grants 1 (measured)."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Trust in the evidence (outcome-weighted average, for reading only)",
+      "format": "percent",
+      "formula": "(support_dalys_unadjusted * support_evidence_adj + wb_dalys_unadjusted + grant_dalys_unadjusted + care_dalys_unadjusted * care_evidence_adj) / (support_dalys_unadjusted + wb_dalys_unadjusted + grant_dalys_unadjusted + care_dalys_unadjusted)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: the support and clinic branches' evidence adjustments, the money branches none (money paid is money); each branch applies its own."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Counterfactual (outcome-weighted average, for reading only)",
+      "format": "percent",
+      "formula": "(support_dalys_unadjusted * support_counterfactual_adj + wb_dalys_unadjusted * wb_counterfactual_adj + grant_dalys_unadjusted * grant_counterfactual_adj + care_dalys_unadjusted * care_counterfactual_adj) / (support_dalys_unadjusted + wb_dalys_unadjusted + grant_dalys_unadjusted + care_dalys_unadjusted)",
+      "explainer": "The outcome-weighted average of the branches' counterfactual shares, for reading only; each branch applies its own."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments (adjusted over unadjusted outcomes, for reading only)",
+      "format": "percent",
+      "formula": "(support_dalys + wb_dalys + grant_dalys + care_dalys) / (support_dalys_unadjusted + wb_dalys_unadjusted + grant_dalys_unadjusted + care_dalys_unadjusted)",
+      "explainer": "The outcome-weighted average of the branches' adjustments (adjusted over unadjusted outcomes), for reading only; each branch applies its own."
+    },
+    {
+      "id": "dalys_direct",
+      "section": "outcome",
+      "label": "Healthy years counted directly",
+      "format": "number",
+      "formula": "people_reached * dalys_averted_per_person",
+      "explainer": "0: every branch enters through a bridge."
+    },
+    {
+      "id": "gross_dalys",
+      "section": "outcome",
+      "label": "Healthy years before the taxpayers' cost",
+      "format": "number",
+      "formula": "dalys_direct + dalys_from_wellby + gross_uov_dalys",
+      "explainer": "The base for what isn't modelled."
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Healthy years, all branches",
+      "format": "number",
+      "formula": "dalys_direct + dalys_from_uov + dalys_from_wellby + unmodelled_benefits_adj * gross_dalys",
+      "explainer": "Every outcome, each in healthy years by its own unit's conversion, adjustments applied per branch, plus the unmodelled share of the gross value."
+    },
+    {
+      "id": "dalys_per_dollar",
+      "section": "outcome",
+      "label": "Years of healthy life per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total",
+      "explainer": "Years of healthy life per dollar"
+    },
+    {
+      "id": "staff_cost_share",
+      "domain": "share",
+      "section": "donor",
+      "label": "Staff pay as a share of the cost",
+      "format": "percent",
+      "value": {
+        "low": 0.28,
+        "best": 0.34,
+        "high": 0.4
+      },
+      "kind": "estimate",
+      "explainer": "The Association's own (Convention 1): staff costs £10.6m for 238 people (notes 7-8), of whom 90 work in care and 9 in volunteering, so about £4.4m of care and volunteering staff over £12.4m of spending, plus fundraising and support staff spread with the overhead: about 34% (28%-40%).",
+      "source": {
+        "title": "MND Association, Annual Report and Consolidated Financial Statements 2024 (year to 31 December 2024, audited)",
+        "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/294354/accounts-and-annual-returns",
+        "retrieved": "2026-12-01",
+        "page": "pp. 51-52, notes 7-8",
+        "quote": "Care 90 86 ... Raising funds 87 75 ... 238 215"
+      }
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap of UK charity staff",
+      "format": "percent",
+      "formula": "@staff_pay.gap_uk_charity",
+      "explainer": "The site's figure for UK charity staff."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)",
+      "explainer": "Salary forgone by staff (in-kind donation)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Your dollar's share of the full cost",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))",
+      "explainer": "Share of the full cost paid by cash donations"
+    },
+    {
+      "id": "dalys_per_donor_dollar",
+      "section": "donor",
+      "label": "Years of healthy life per dollar you give",
+      "format": "small",
+      "formula": "dalys_per_dollar * donor_cost_share",
+      "explainer": "Years of healthy life per dollar you give"
+    }
+  ],
+  "output": {
+    "row": "dalys_per_donor_dollar",
+    "unit": "daly",
+    "label": "Years of healthy life per dollar you give",
+    "native": {
+      "row": "dalys_per_dollar",
+      "unit": "daly"
+    }
+  },
+  "story": {
+    "sentence": "Every **{cost_total / grant_people|$}** gives **a person with motor neurone disease a support grant**, with the helpline, volunteer visitors and care centres around them, easing costs and adding a little life.",
+    "questions": {
+      "recipients_consumption_share": "How does a household living with MND spend compared with the UK average?",
+      "grant_counterfactual_adj": "How much of what the grants buy would have come from the NHS, councils or others anyway?",
+      "nhs_mdc_cost_per_patient_year_gbp": "How much does the NHS spend on a year of specialist clinic care for each patient?",
+      "care_evidence_adj": "How much of the longer survival seen at specialist clinics is real?",
+      "mdc_survival_gain_years": "How much longer do patients at specialist clinics live?",
+      "unmodelled_benefits_adj": "How much good do the parts not counted, such as help for carers, add?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to the MND Association"
+      },
+      {
+        "op": "÷ {cost_total / grant_people|$}",
+        "text": "per person given a grant, with the helpline, visitors and care centres the same money pays for"
+      },
+      {
+        "total": "1000 * grant_people / cost_total",
+        "text": "people with MND given support grants"
+      },
+      {
+        "op": "× {result * grant_dalys / outcome_total / (1000 * grant_people / cost_total)}",
+        "text": "years of healthy life for each, from the money"
+      },
+      {
+        "total": "result * grant_dalys / outcome_total|y",
+        "text": "years of healthy life from the grants"
+      },
+      {
+        "op": "+ {result - result * grant_dalys / outcome_total|y}",
+        "text": "from the care centres, helpline, visitors, benefits advice and what isn't modelled"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "what": "Carers' and families' wellbeing",
+      "handling": "catch-all",
+      "note": "MND care falls heavily on partners and families, and many helpline callers are carers; no branch counts their gain. In unmodelled_benefits_adj; raises the result."
+    },
+    {
+      "what": "Information resources, support groups and education for professionals",
+      "handling": "catch-all",
+      "note": "78,854 information resources sent or downloaded, 135 support groups run by branches, learning events for over 1,400 professionals: no reach-to-outcome chain. In unmodelled_benefits_adj; raises the result."
+    },
+    {
+      "what": "Regional care staff and care co-ordinators' practical help",
+      "handling": "partial",
+      "note": "Part of the £4.8m of direct care costs (90 care staff) pays staff who help people get equipment, care and services in time; only the helpline, benefits service, visitors and families' support are counted as reach, so this help is in the cost and only the catch-all share. Lowers the result if it does good."
+    },
+    {
+      "what": "Quality of life (not only length) at the care centres",
+      "handling": "catch-all",
+      "note": "The clinics' evidence shows longer survival and, in one study, better mental health; only the survival is modelled. In unmodelled_benefits_adj; raises the result."
+    },
+    {
+      "what": "Statutory services doing less because the grants exist",
+      "handling": "partial",
+      "note": "Grants for wheelchairs, adaptations and care may let the NHS and councils provide less or later. Counted only in grant_counterfactual_adj (a judgment, no data on waits); lowers the result."
+    }
+  ]
+}
