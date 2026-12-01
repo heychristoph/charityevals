@@ -3,7 +3,7 @@ Ambitious Impact published one public model of this idea, in October 2020.
 
 | Model | By | Date | Years of healthy life per $1,000 | Cells reproduced |
 | --- | --- | --- | --- | --- |
-| [Lobbying for positive education in UK schools (Ambitious Impact, 2020 idea report)](/positive-education) | [AIM](/evaluators/ambitious-impact) | October 2020 | {{result}} | 41 |
+| [Lobbying for positive education in UK schools (Ambitious Impact, 2020 idea report)](/positive-education) | [AIM](/evaluators/ambitious-impact) | October 2020 | {{result}} | 42 |
 
 **Purely theoretical.** Ambitious Impact's estimate is of an idea for a new charity that was never founded: Ambitious Impact researched a campaign for positive education in schools in its 2020 mental health round and decided not to recommend it, and no charity took it up ([the report](https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_00f3bf99f0e4490c9c6adaef31527c93.pdf), checked December 2026).
 
