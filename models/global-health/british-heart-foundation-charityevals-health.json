@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "british-heart-foundation",
   "owner": "charityevals",
-  "summary": "The British Heart Foundation's health and support work in the UK, year to March 2026. About three quarters of this spending is information and support: health information pages (35 million views, most of them from the UK), the Heart Matters magazine and printed guides, the nurse-led Heart Helpline (26,000 people) and online peer support, modelled from trials of patient education for coronary heart disease (a fifth fewer deaths and better quality of life, at a small fraction of a trial programme's dose for one call or a few pages read). The rest is CPR training through the free RevivR app (190,000 people trained) and The Circuit, the national defibrillator network, modelled from cardiac-arrest survival registries. The result, about {{result}} years of healthy life per $1,000, is low because a page read or a call is a tiny dose of education, much of it would reach patients from the NHS anyway, cardiac arrests are rare and three in four already get bystander CPR; every branch is discounted for missing data, since BHF measures no outcomes. The NHS care survivors go on to need, less the admissions education averts, is public money and counts against the result at what it costs those who pay (about £{{row:nhs_cost_per_death_averted_gbp}} per death averted, {{row:nhs_cost_share_of_value}} of the value). The dose of education a reader or caller gets is the biggest uncertainty, and the result is mostly uncertainty (the range spans orders of magnitude).",
+  "summary": "The British Heart Foundation's health and support work in the UK, year to March 2026. About three quarters of this spending is information and support: health information pages (35 million views, most of them from the UK), the Heart Matters magazine and printed guides, the nurse-led Heart Helpline (26,000 people) and online peer support, modelled from trials of patient education for coronary heart disease (a fifth fewer deaths and better quality of life, at a small fraction of a trial programme's dose for one call or a few pages read). The rest is CPR training through the free RevivR app (190,000 people trained) and The Circuit, the national defibrillator network, modelled from cardiac-arrest survival registries. The result, about {{result}} years of healthy life per $1,000, is low because a page read or a call is a tiny dose of education, much of it would reach patients from the NHS anyway, cardiac arrests are rare and three in four already get bystander CPR; every branch is discounted for missing data, since BHF measures no outcomes. Cardiac-arrest survivors' hospital stays, less the admissions education averts, are NHS money and count against the result at what they cost those who pay ({{row:nhs_cost_share_of_value}} of the value). The dose of education a reader or caller gets is the biggest uncertainty, and the result is mostly uncertainty (the range spans orders of magnitude).",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: British Heart Foundation information, support, CPR and defibrillators",
@@ -89,12 +89,6 @@
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1136/bmjopen-2014-005797&resultType=core&format=json",
       "type": "study",
       "note": "One London centre, 2011-12 tariff costs: £50,000 per survivor to hospital discharge, the costs of those who died in hospital included; the anchor for survivors' hospital costs."
-    },
-    {
-      "title": "ONS, National life tables, England and Wales: 2021 to 2023",
-      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/bulletins/nationallifetablesunitedkingdom/2021to2023",
-      "type": "data",
-      "note": "Life expectancy at 65 (18.6 years for men, 21.1 for women) and at 90: the anchors for the years of NHS care a survivor adds."
     }
   ],
   "sections": [
@@ -136,7 +130,7 @@
       "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
     }
   ],
-  "story": {"sentence":"$1,000 funds heart health information, CPR training and defibrillators. Every **{cost_total / deaths_averted|$}** saves a life.","questions":{"info_mortality_rrr":"How many fewer deaths follow patient education?","info_reading_dose":"How much of a trial's education does reading its information give?","info_views_per_reader":"How many web pages does each reader view in a year?","info_patient_share":"How many readers live with heart or circulatory disease?"},"steps":[{"total":"1000|$","text":"given to the British Heart Foundation for health work"},{"op":"÷ {cost_total / deaths_averted|$}","text":"per life saved, overhead included"},{"total":"1000 * deaths_averted / cost_total","text":"lives saved"},{"op":"× {result / (1000 * deaths_averted / cost_total)}","text":"years of healthy life for each, with your values, less the NHS care survivors need"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {"sentence":"$1,000 funds heart health information, CPR training and defibrillators. Every **{cost_total / deaths_averted|$}** saves a life.","questions":{"info_mortality_rrr":"How many fewer deaths follow patient education?","info_reading_dose":"How much of a trial's education does reading its information give?","info_views_per_reader":"How many web pages does each reader view in a year?","info_patient_share":"How many readers live with heart or circulatory disease?"},"steps":[{"total":"1000|$","text":"given to the British Heart Foundation for health work"},{"op":"÷ {cost_total / deaths_averted|$}","text":"per life saved, overhead included"},{"total":"1000 * deaths_averted / cost_total","text":"lives saved"},{"op":"× {result / (1000 * deaths_averted / cost_total)}","text":"years of healthy life for each, with your values, less survivors' hospital costs"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
   "rows": [
     {
       "id": "health_spend_gbp",
@@ -1187,7 +1181,7 @@
       "label": "Treatment costs averted, as a share of value",
       "format": "percent",
       "formula": "0",
-      "explainer": "0 here: GiveWell's 20% is a share for illness averted in poor countries. This model's work changes NHS spending both ways, and both are counted in the main chain as public money (docs/normalization.md 2.20): the survivors' added care and the admissions patient education averts, in nhs_net_cost_uov."
+      "explainer": "0 here: GiveWell's 20% is a share for illness averted in poor countries. The NHS events this model's work changes are counted both ways in the main chain as public money (docs/normalization.md 2.20): cardiac-arrest survivors' hospital stays and the admissions patient education averts, in nhs_net_cost_uov. Survivors' later health spending is not counted in either direction, by the site's one value of a death (2.7), as in every life-saving model."
     },
     {
       "id": "rebound_share",
@@ -1279,52 +1273,7 @@
         "quote": "Cost per survivor to hospital discharge (including total cost of survivors and non-survivors) was £50,000, cost per CPC 1-2 survivor was £65,000.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Without bystander CPR or a defibrillator the patient dies at the scene; with them, more patients reach intensive care, half of them dying there, and the NHS pays for all of it. One London centre's tariff costs from 2011-12, intensive care 69% of the total: £50,000 per survivor to discharge, the costs of those who died in hospital included. The range, £30,000 to £80,000, is our judgment for a single teaching hospital's costs against the UK's mix of hospitals."
-    },
-    {
-      "id": "survivor_nhs_cost_gbp_per_year",
-      "domain": "positive",
-      "section": "outcome",
-      "label": "NHS spending on a heart patient or cardiac-arrest survivor per year alive (£, 2025)",
-      "format": "integer",
-      "unit": "GBP",
-      "value": {
-        "low": 3000,
-        "best": 5000,
-        "high": 9000
-      },
-      "kind": "judgment",
-      "explainer": "Every year a survivor lives adds the NHS care that year (had the patient died, there would be none). NHS spending per person rises steeply with age: twice a 30-year-old's at 65 and 5.6 times at 85 (IFS projections for 2021-22, quoted by Full Fact, 17 July 2018), about £7,000 a year at 85 and over (Nuffield Trust, quoted by ICAEW, 19 April 2023), against about £3,000 a head on average. People with heart disease use more than their age peers (medicines, clinic follow-up, readmissions). Our judgment for survivors mostly in their sixties to eighties: £5,000 a year, £3,000 to £9,000."
-    },
-    {
-      "id": "ohca_peer_life_years",
-      "domain": "positive",
-      "section": "outcome",
-      "label": "Remaining life expectancy of the general population at cardiac-arrest survivors' ages",
-      "format": "number",
-      "unit": "years",
-      "value": {
-        "low": 15,
-        "best": 20,
-        "high": 25
-      },
-      "kind": "judgment",
-      "explainer": "Life expectancy at 65 in England and Wales is 18.6 years for men and 21.1 for women (ONS, National life tables 2021 to 2023); about 4 at 90. With survivors' ages as in value_per_death (15% under 50, the oldest 30% of the rest 75 or over) the average is about 20 years, 15 to 25. Times the shared remaining-life share of survivors (ohca_survivor_life_share), as in their value."
-    },
-    {
-      "id": "chd_peer_life_years",
-      "domain": "positive",
-      "section": "outcome",
-      "label": "Remaining life expectancy of the general population at the ages heart patients' deaths are averted",
-      "format": "number",
-      "unit": "years",
-      "value": {
-        "low": 8,
-        "best": 11,
-        "high": 15
-      },
-      "kind": "judgment",
-      "explainer": "Four in five UK cardiovascular deaths are at 70 or older (facts: death_ages), where life expectancy is about 9 years at 80 and 15 at 70 (ONS, National life tables 2021 to 2023: 18.6 to 21.1 years at 65, about 4 at 90); the younger fifth have about 20 to 30 left. About 11 years, 8 to 15. Times the shared remaining-life share of heart patients (info_patient_life_share), as in their value."
+      "explainer": "Without bystander CPR or a defibrillator the patient dies at the scene; with them, more patients reach intensive care, half of them dying there, and the NHS pays for all of it: a cost of the event the work changes, counted like the admissions it averts. One London centre's tariff costs from 2011-12, intensive care 69% of the total: £50,000 per survivor to discharge, the costs of those who died in hospital included. The range, £30,000 to £80,000, is our judgment for a single teaching hospital's costs against the UK's mix of hospitals."
     },
     {
       "id": "info_admission_rate",
@@ -1351,14 +1300,14 @@
         "best": 0.1,
         "high": 0.27
       },
-      "kind": "estimate",
+      "kind": "judgment",
       "source": {
         "title": "Anderson et al. (2017), Patient education in the management of coronary heart disease, Cochrane Database Syst Rev CD008895 (abstract, Europe PMC)",
         "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28658719&format=json&resultType=core",
         "quote": "hospitalisations (5 studies, 14,849 participants; 656/10048 (6.5%) versus 381/4801 (7.9%); random effects RR 0.93, 95% CI 0.71 to 1.21; very low quality evidence)",
         "retrieved": "2026-12-01"
       },
-      "explainer": "The same review the deaths come from: hospitalisations RR 0.93 (7% fewer), the interval from 29% fewer to 21% more; education started in hospital cut readmissions more (Ellis et al. 2025, 32 trials: RR 0.73). 10%, from no effect to 27% fewer, the dose and evidence steps as for the deaths."
+      "explainer": "The same review the deaths come from: hospitalisations RR 0.93 (7% fewer), the interval from 29% fewer to 21% more; education started in hospital cut readmissions more (Ellis et al. 2025, 32 trials: RR 0.73). Our judgment between the two: 10%, from no effect to 27% fewer, the dose and evidence steps as for the deaths."
     },
     {
       "id": "info_admission_cost_gbp",
@@ -1378,11 +1327,11 @@
     {
       "id": "nhs_extra_cost_gbp",
       "section": "outcome",
-      "label": "Net extra NHS spending from the work, after each branch's adjustments (£, 2025)",
+      "label": "Net extra NHS spending on hospital stays from the work, after each branch's adjustments (£, 2025)",
       "format": "integer",
       "unit": "GBP",
-      "formula": "(revivr_deaths_unadj * revivr_total_adj + circuit_deaths_averted * circuit_total_adj) * (ohca_hospital_cost_gbp_2012 * @cpi.gbr_2025 / @cpi.gbr_2012 + survivor_nhs_cost_gbp_per_year * pv_annuity_due(1, $discount_rate, ohca_peer_life_years * ohca_survivor_life_share) / (1 + $discount_rate)) + info_deaths_averted * info_total_adj * survivor_nhs_cost_gbp_per_year * pv_annuity_due(1, $discount_rate, chd_peer_life_years * info_patient_life_share) - info_trial_equivalents * info_admission_rate * info_admission_rrr * info_effect_years * info_admission_cost_gbp * info_total_adj",
-      "explainer": "Each cardiac-arrest survivor's hospital stay (moved to 2025 pounds with UK prices) and NHS care over the remaining years, discounted from the year after the arrest; each heart patient's death averted adds the same yearly care over the patient's remaining years; less the admissions patient education averts over the effect's years. Every branch's own adjustments, missing-data step included, since the costs come only with the deaths and admissions actually averted."
+      "formula": "(revivr_deaths_unadj * revivr_total_adj + circuit_deaths_averted * circuit_total_adj) * ohca_hospital_cost_gbp_2012 * @cpi.gbr_2025 / @cpi.gbr_2012 - info_trial_equivalents * info_admission_rate * info_admission_rrr * info_effect_years * info_admission_cost_gbp * info_total_adj",
+      "explainer": "Each cardiac-arrest survivor's hospital stay to discharge (moved to 2025 pounds with UK prices), less the admissions patient education averts over the effect's years: the NHS events the work changes, counted both ways (docs/normalization.md 2.20). Survivors' ordinary NHS care in later years is not counted, nor would care a death saves be: the site's one value of a death (2.7) values the whole remaining life, so later health spending counts in neither direction for any model. Every branch's own adjustments, missing-data step included, since the costs come only with the deaths and admissions actually averted."
     },
     {
       "id": "public_payer_uov_per_dollar",
@@ -1395,19 +1344,11 @@
     {
       "id": "nhs_net_cost_uov",
       "section": "outcome",
-      "label": "Cost to NHS payers of the survivors' care, less admissions averted",
+      "label": "Cost to NHS payers of cardiac-arrest survivors' hospital stays, less admissions averted",
       "format": "number",
       "unit": "UoV",
       "formula": "-nhs_extra_cost_gbp * @fx.usd_per_gbp_2025 * @cpi.usa_2024 / @cpi.usa_2025 * public_payer_uov_per_dollar",
       "explainer": "A cost of the outcome itself, so in the main chain, not a side effect (docs/normalization.md 2.16): the net extra NHS spending in 2024 dollars (the year of the payers' consumption), valued at what it costs those who pay. Counted by the same rule whichever way it nets, as public health-system savings are counted (docs/normalization.md 2.20)."
-    },
-    {
-      "id": "nhs_cost_per_death_averted_gbp",
-      "section": "outcome",
-      "label": "Net extra NHS spending per death averted (£, 2025, for reading)",
-      "format": "integer",
-      "formula": "nhs_extra_cost_gbp / deaths_averted",
-      "explainer": "For reading: the net NHS cost above over all deaths averted."
     },
     {
       "id": "nhs_cost_share_of_value",
