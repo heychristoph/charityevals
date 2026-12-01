@@ -14,7 +14,7 @@
  "owner": "ambitious-impact",
  "mobilised": false,
  "bulk": true,
- "summary": "Ambitious Impact's 2022 estimate (then Charity Entrepreneurship) for a new charity working with milkfish farmers in the Philippines to improve water quality, chiefly dissolved oxygen, on semi-intensive ponds, like Fish Welfare Initiative in India. The charity reaches 70 farms of about 19,600 fish by its third year and adds farms each year after, for 50 years, with a 50% chance of success. A re-implementation of AIM's spreadsheet, which reproduces the report's 24.39 welfare points affected per dollar of charity costs. Welfare points have no exchange rate to the site's scale, so a bridge of ours turns them into days of pain, weighed by Rethink Priorities' welfare range for fish. Scale Welfare, which AIM incubated in 2025 to work on farmed fish in Southeast Asia, moves tilapia farmers to ice-slurry slaughter instead, so this is AIM's estimate of the idea, not of Scale Welfare's work.",
+ "summary": "Ambitious Impact's 2022 estimate (then Charity Entrepreneurship) for a new charity working with milkfish farmers in the Philippines to improve water quality, chiefly dissolved oxygen, on semi-intensive ponds, like Fish Welfare Initiative in India. The charity reaches 70 farms by its third year and adds farms each year after, for 50 years, with a 50% chance of success. A re-implementation of AIM's spreadsheet, which reproduces the report's 24.39 welfare points affected per dollar of charity costs. Our view corrects the fish per farm: AIM's stocking (2,500 fish a hectare in 5.5-hectare ponds, about 19,600 fish a farm) is the extensive systems of the source it cites, which gives 8,000 to 12,000 fish a hectare in 1 to 5 hectare ponds for the semi-intensive farms modelled (about 42,900 fish a farm). It also counts a harm the report names: better water may let farmers stock more fish, who still live poor lives. Welfare points have no exchange rate to the site's scale, so a bridge of ours turns them into days of pain, weighed by Rethink Priorities' welfare range for fish. Scale Welfare, which AIM incubated in 2025 to work on farmed fish in Southeast Asia, moves tilapia farmers to ice-slurry slaughter instead, so this is AIM's estimate of the idea, not of Scale Welfare's work.",
  "source": {
   "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_b4fd59ca1f9e44b9917952cd6a87ee4e.pdf",
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
@@ -31,7 +31,14 @@
    "discount_rate": 0.04
   }
  },
- "resources": [],
+ "resources": [
+  {
+   "title": "Archived copy of the report (Zenodo, CC BY 4.0): Milkfish welfare in the Philippines, Charity Entrepreneurship, October 2022",
+   "url": "https://zenodo.org/records/22160633",
+   "type": "evaluation",
+   "note": "Ambitious Impact's own link (source.url) answers 403 to automated readers; this is the same PDF."
+  }
+ ],
  "sections": [
   {
    "id": "wp_model",
@@ -96,7 +103,7 @@
    }
   ]
  },
- "story": {"sentence":"$1,000 gives milkfish on Philippine farms **{1000 * wp_given_sentience_fish / wps_per_fish_year} years of life in ponds with better water**, sparing them **{1000 * pain_days_fish} days of disabling pain**.","questions":{"pond_hectares":"How many hectares of ponds does a typical farm the charity works with have?","fish_stocked_per_hectare":"How many milkfish does a farmer stock in each hectare of pond?","wps_per_fish_year":"On a scale from −100 (the worst life) to 100 (the best), how many points better is a year of a milkfish's life when its pond has enough oxygen?","probability_of_success":"What is the chance the new charity succeeds in getting farmers to improve their water?","fish_lifespan_years":"How many years does a farmed milkfish live before harvest?"},"steps":[{"total":"1000|$","text":"given to a new charity working with milkfish farmers in the Philippines"},{"op":"× {wp_given_sentience_fish / wps_per_fish_year}","text":"years of fish life in better water per dollar, over the charity's 50 years, allowing for the chance it fails"},{"total":"1000 * wp_given_sentience_fish / wps_per_fish_year","text":"years of milkfish life in ponds with better water"},{"op":"× {pain_days_fish / (wp_given_sentience_fish / wps_per_fish_year)}","text":"days of disabling pain spared in each year of a fish's life"},{"total":"1000 * pain_days_fish","text":"days of disabling pain spared for milkfish"},{"op":"× {result / (1000 * pain_days_fish)}","text":"years of healthy life for each, weighing how much a fish can suffer, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {"sentence":"$1,000 gives milkfish on Philippine farms **{1000 * wp_given_sentience_fish / wps_per_fish_year} years of life in ponds with better water**, sparing them **{1000 * pain_days_fish} days of disabling pain**.","questions":{"pond_hectares":"How many hectares of ponds does a typical farm the charity works with have?","fish_stocked_per_hectare":"How many milkfish does a farmer stock in each hectare of pond?","wps_per_fish_year":"On a scale from −100 (the worst life) to 100 (the best), how many points better is a year of a milkfish's life when its pond has enough oxygen?","probability_of_success":"What is the chance the new charity succeeds in getting farmers to improve their water?","fish_lifespan_years":"How many years does a farmed milkfish live before harvest?"},"steps":[{"total":"1000|$","text":"given to a new charity working with milkfish farmers in the Philippines"},{"op":"× {wp_given_sentience_fish / wps_per_fish_year}","text":"years of fish life in better water per dollar, over the charity's 50 years, allowing for the chance it fails"},{"total":"1000 * wp_given_sentience_fish / wps_per_fish_year","text":"years of milkfish life in ponds with better water"},{"op":"× {pain_days_fish / (wp_given_sentience_fish / wps_per_fish_year)}","text":"days of disabling pain spared in each of those years, net of the extra fish farmers may stock"},{"total":"1000 * pain_days_fish","text":"days of disabling pain spared for milkfish, net"},{"op":"× {result / (1000 * pain_days_fish)}","text":"years of healthy life for each, weighing how much a fish can suffer, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "fixed_charity_costs",
@@ -110,7 +117,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1GKIvVnp6veI3khhORGHkmuh3SzA5sieJBg3Q5-NnuSk/edit",
     "cell": "WP model!B4"
    },
-   "explainer": "Ambitious Impact's cost of starting the charity in its first year: \"Fixed costs of starting the charity. $100k set up costs assumed.\" The report (page 26) uses the same $100,000, $250,000 and $400,000 for years one, two and three onwards in every direct-implementation model of its 2022 round.",
+   "explainer": "Ambitious Impact's cost of starting the charity in its first year: \"Fixed costs of starting the charity. $100k set up costs assumed.\" The report (page 26) uses the same $100,000, $250,000 and $400,000 for years one, two and three onwards in every direct-implementation model of its 2022 round. Kept as AIM's round-specific figure for this report, not the shared template's first-year budget for a new charity (facts: new_charity.budget_year_1, $130,000), which our own idea models use.",
    "format": "usd"
   },
   {
@@ -142,7 +149,7 @@
    },
    "explainer": "The year after which, if the charity has not succeeded, it stops: from year 6 the sheet counts its costs only with the probability of success.",
    "format": "number",
-   "unit": "years"
+   "unit": "Year"
   },
   {
    "id": "farms_at_scale",
@@ -211,19 +218,26 @@
    "label": "Fish stocked per hectare (semi-intensive milkfish ponds)",
    "section": "wp_model",
    "value": {
-    "low": 2000.0,
-    "best": 2500.0,
-    "high": 3000.0
+    "low": 8000.0,
+    "best": 10000.0,
+    "high": 12000.0
    },
    "kind": "observed",
    "source": {
-    "title": "Source spreadsheet",
-    "url": "https://docs.google.com/spreadsheets/d/1GKIvVnp6veI3khhORGHkmuh3SzA5sieJBg3Q5-NnuSk/edit",
-    "cell": "WP model!B15"
+    "title": "Sumagaysay-Chavoso (2003), Milkfish grow-out culture in ponds, SEAFDEC Asian Aquaculture 25(3): 22 (the AquaDocs source the sheet cites)",
+    "url": "https://repository.seafdec.org.ph/handle/10862/1622",
+    "quote": "Stocking density for straight run is from 2,000 to 3,000 fish per ha in 2 to 50 ha ponds. Stocking density for modular is 3,000 fish per ha in 1 to 10 ha ponds. ... In semi-intensive culture, fish depends on both natural and artificial feed. Stocking density is from 8,000 to 12,000 fish per ha in 1 to 5 ha ponds. There could be two to three croppings per year",
+    "note": "AIM's figures are in WP model!B15 (=(AVERAGE(2000,3000)*AVERAGE(1,10))/0.7) and its note. FAO's table of Philippine pond culture agrees: semi-intensive milkfish stocked at 0.8-1.2 fish per square metre (https://www.fao.org/4/w6928e/w6928e2c.htm, Table 70).",
+    "retrieved": "2026-12-01"
    },
-   "explainer": "Milkfish grow-out ponds in the Philippines are stocked at 2,000 to 3,000 fish a hectare (AquaDocs, Milkfish grow-out culture in ponds, cited in the sheet's note); the sheet takes the midpoint, AVERAGE(2000,3000). The range is the source's.",
+   "explainer": "Corrected: AIM's figures are the source's extensive systems, not the semi-intensive farms it models. The sheet says the charity works with semi-intensive farms and cites AquaDocs (Milkfish grow-out culture in ponds) for \"2,000-3,000 fish/ha in 1-10 ha ponds\", but that source gives 2,000 to 3,000 fish a hectare for extensive straight-run ponds and \"from 8,000 to 12,000 fish per ha\" for semi-intensive culture; FAO's table for the Philippines agrees (0.8 to 1.2 fish a square metre). Our view takes the source's semi-intensive 10,000 (8,000 to 12,000, the source's range); AIM's 2,500 (2,000 to 3,000) is in `published`, so the evaluator view still reproduces the sheet.",
    "format": "number",
-   "unit": "fish per hectare"
+   "unit": "fish per hectare",
+   "published": {
+    "low": 2000.0,
+    "best": 2500.0,
+    "high": 3000.0
+   }
   },
   {
    "id": "pond_hectares",
@@ -231,19 +245,26 @@
    "label": "Pond area per farm",
    "section": "wp_model",
    "value": {
-    "low": 1.0,
-    "best": 5.5,
-    "high": 10.0
+    "low": 2.0,
+    "best": 3.0,
+    "high": 4.0
    },
    "kind": "observed",
    "source": {
-    "title": "Source spreadsheet",
-    "url": "https://docs.google.com/spreadsheets/d/1GKIvVnp6veI3khhORGHkmuh3SzA5sieJBg3Q5-NnuSk/edit",
-    "cell": "WP model!B15"
+    "title": "Sumagaysay-Chavoso (2003), Milkfish grow-out culture in ponds, SEAFDEC Asian Aquaculture 25(3): 22 (the AquaDocs source the sheet cites)",
+    "url": "https://repository.seafdec.org.ph/handle/10862/1622",
+    "quote": "Stocking density for straight run is from 2,000 to 3,000 fish per ha in 2 to 50 ha ponds. Stocking density for modular is 3,000 fish per ha in 1 to 10 ha ponds. ... In semi-intensive culture, fish depends on both natural and artificial feed. Stocking density is from 8,000 to 12,000 fish per ha in 1 to 5 ha ponds. There could be two to three croppings per year",
+    "note": "AIM's figures are in WP model!B15 (=(AVERAGE(2000,3000)*AVERAGE(1,10))/0.7) and its note. FAO's table of Philippine pond culture agrees: semi-intensive milkfish stocked at 0.8-1.2 fish per square metre (https://www.fao.org/4/w6928e/w6928e2c.htm, Table 70).",
+    "retrieved": "2026-12-01"
    },
-   "explainer": "Semi-intensive farms of 1 to 10 hectares (the sheet's note: \"Assume that this organization works with semi-intensive farms (as FWI does)... in 1-10 ha ponds\"); the sheet takes the midpoint, AVERAGE(1,10). The range is the source's.",
+   "explainer": "Corrected: AIM's 1 to 10 hectares are the source's extensive modular ponds; semi-intensive milkfish culture is \"in 1 to 5 ha ponds\" (same source). A farm here is one pond of the source's size. Our view takes the middle, 3 hectares; the range, 2 to 4, is ours: it is the uncertainty in the average farm among the 70 to 246 the charity works with, narrower than the spread of single ponds (1 to 5). AIM's 5.5 (1 to 10) is in `published`.",
    "format": "number",
-   "unit": "hectares"
+   "unit": "hectares",
+   "published": {
+    "low": 1.0,
+    "best": 5.5,
+    "high": 10.0
+   }
   },
   {
    "id": "survival_rate",
@@ -253,11 +274,13 @@
    "value": 0.7,
    "kind": "observed",
    "source": {
-    "title": "Source spreadsheet",
-    "url": "https://docs.google.com/spreadsheets/d/1GKIvVnp6veI3khhORGHkmuh3SzA5sieJBg3Q5-NnuSk/edit",
-    "cell": "WP model!B15"
+    "title": "Open Philanthropy, Finfish numbers (the sheet the report links for lifespan and survival)",
+    "url": "https://docs.google.com/spreadsheets/d/12pA0UxIbRDcfY5g25XZ7na4duhj6411l-1-_3tRH48k/edit",
+    "cell": "Data!A45:H45",
+    "quote": "Milkfish: harvest age (months) 6; survival rate 70%; mortality rate 30%; data based on Indonesia",
+    "retrieved": "2026-12-01"
    },
-   "explainer": "\"Assumes 70% survival rate (Source: Open Philanthropy)\". The sheet divides the fish stocked by it.",
+   "explainer": "\"Assumes 70% survival rate (Source: Open Philanthropy)\": Open Philanthropy's figure for milkfish, based on Indonesia. The sheet divides the fish stocked by it. With the semi-intensive stocking above, AIM's fish per farm times the half-year lifespan (about 21,400 fish-years a farm-year) is close to the standing stock of two to three crops a year (10,000 a hectare × 3 hectares × about 0.83 of the year stocked × about 0.9 average survival, about 22,400), so the rest of AIM's chain stands.",
    "format": "percent"
   },
   {
@@ -272,7 +295,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1GKIvVnp6veI3khhORGHkmuh3SzA5sieJBg3Q5-NnuSk/edit",
     "cell": "WP model!B15"
    },
-   "explainer": "The sheet's formula, (AVERAGE(2000,3000)*AVERAGE(1,10))/0.7: about 19,643 fish a farm (report, page 27)."
+   "explainer": "The sheet's formula, (AVERAGE(2000,3000)*AVERAGE(1,10))/0.7: about 19,643 fish a farm (report, page 27). In our view, with the semi-intensive stocking and pond size of the source the sheet cites, about 42,900."
   },
   {
    "id": "fish_lifespan_years",
@@ -282,11 +305,13 @@
    "value": 0.5,
    "kind": "observed",
    "source": {
-    "title": "Source spreadsheet",
-    "url": "https://docs.google.com/spreadsheets/d/1GKIvVnp6veI3khhORGHkmuh3SzA5sieJBg3Q5-NnuSk/edit",
-    "cell": "WP model!B16"
+    "title": "Open Philanthropy, Finfish numbers (the sheet the report links for lifespan and survival)",
+    "url": "https://docs.google.com/spreadsheets/d/12pA0UxIbRDcfY5g25XZ7na4duhj6411l-1-_3tRH48k/edit",
+    "cell": "Data!A45:H45",
+    "quote": "Milkfish: harvest age (months) 6; survival rate 70%; mortality rate 30%; data based on Indonesia",
+    "retrieved": "2026-12-01"
    },
-   "explainer": "\"The most common fish farmed in the Philippines is the milkfish (Source: Fishcount). The average harvest age of a milkfish is 0.5 years (Source: Open Philanthropy)\". Welfare points are per year of an animal's life, so the sheet multiplies by it.",
+   "explainer": "\"The most common fish farmed in the Philippines is the milkfish (Source: Fishcount). The average harvest age of a milkfish is 0.5 years (Source: Open Philanthropy)\": Open Philanthropy's harvest age for milkfish, 6 months, based on Indonesia. Welfare points are per year of an animal's life, so the sheet multiplies by it.",
    "format": "number",
    "unit": "years"
   },
@@ -302,23 +327,28 @@
     "url": "https://docs.google.com/spreadsheets/d/1GKIvVnp6veI3khhORGHkmuh3SzA5sieJBg3Q5-NnuSk/edit",
     "cell": "WP model!B17"
    },
-   "explainer": "Farms worked with each year once at scale, reached by year 3: 70, the number Fish Welfare Initiative had worked with in its third year (the source of the figure; report, pages 26-27). Multiplies the welfare points per farm.",
+   "explainer": "Farms worked with each year once at scale, reached by year 3: 70, the number Fish Welfare Initiative had worked with in its third year (the source of the figure; report, pages 26-27). Multiplies the welfare points per farm. The sheet types the same 70 as the farms at scale (B10), so the two are drawn together.",
    "format": "number",
-   "unit": "farms"
+   "unit": "farms",
+   "drawn_with": "farms_at_scale"
   },
   {
    "id": "wps_per_fish_year",
    "domain": "positive",
    "label": "WPs affected from improving dissolved oxygen",
    "section": "wp_model",
-   "value": 21.5,
+   "value": {
+    "low": 10.75,
+    "best": 21.5,
+    "high": 32.0
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1GKIvVnp6veI3khhORGHkmuh3SzA5sieJBg3Q5-NnuSk/edit",
     "cell": "WP model!B18"
    },
-   "explainer": "Welfare points a fish gains for a year of its life when its pond's dissolved oxygen is improved, on Ambitious Impact's −100 to +100 scale; from Charity Entrepreneurship's 2019 report \"Improving environmental conditions\" (the sheet: \"Old WP estimate\").",
+   "explainer": "Welfare points a fish gains for a year of its life when its pond's dissolved oxygen is improved, on Ambitious Impact's −100 to +100 scale; from Charity Entrepreneurship's 2019 report \"Improving environmental conditions\" (the sheet: \"Old WP estimate\"; that report is on AIM's file host, which we can't reach). The range is ours: from half of AIM's 21.5 to 32, about three quarters of the way from a farmed fish's score of −44 (Charity Entrepreneurship's 2018 welfare points) to zero.",
    "format": "number",
    "unit": "welfare points per fish-year"
   },
@@ -1734,12 +1764,69 @@
    "formula": "wp_per_donor_dollar / probability_of_sentience"
   },
   {
-   "id": "pain_days_fish",
+   "id": "pain_days_fish_helped",
    "section": "wp_bridge",
-   "label": "Days of disabling pain spared per dollar you give: milkfish",
+   "label": "Days of disabling pain spared per dollar you give: milkfish in the improved ponds",
    "format": "number",
    "explainer": "Welfare-point-years for milkfish times the days of disabling pain one welfare-point-year stands for (shared figure: 2.1, range 1.09 to 9.09, calibrated on Ambitious Impact's own welfare points and suffering-adjusted days for hens moved out of battery cages). These are the fish's own days, before weighing by species. The bridge from welfare points to days of pain (2.1, 1.09 to 9.09) is our judgment, not Ambitious Impact's figure (facts: aim_wp.pain_days_per_wp_year, kind judgment).",
    "formula": "wp_given_sentience_fish * @aim_wp.pain_days_per_wp_year"
+  },
+  {
+   "id": "extra_fish_share",
+   "domain": "share",
+   "section": "wp_bridge",
+   "label": "Extra fish stocked in the improved ponds, as a share of the fish helped",
+   "value": {
+    "low": 0.0,
+    "best": 0.05,
+    "high": 0.2
+   },
+   "kind": "judgment",
+   "published": 0,
+   "format": "percent",
+   "source": {
+    "title": "Ambitious Impact (Charity Entrepreneurship), Milkfish welfare in the Philippines (October 2022), page 30, 4.5 Externalities",
+    "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_b4fd59ca1f9e44b9917952cd6a87ee4e.pdf",
+    "quote": "there are some risks in interventions in this space, in particular to work on improving water quality, as this may allow farmers to increase stocking densities and therefore may help to proliferate the industry. Steps can be taken to minimize these risks, such as including stocking density limits in any welfare standards that are created.",
+    "note": "Archived copy: https://zenodo.org/records/22160633",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "A side effect the report names but doesn't count: better water may let farmers stock more fish (page 30). Our judgment, 5% more fish (0 to 20%): kept low because the report recommends stocking-density limits in any welfare standard the charity sets, and the semi-intensive ponds are already stocked near what their water allows without aeration. Ambitious Impact counts none (0 in the evaluator view)."
+  },
+  {
+   "id": "farmed_fish_wp_score",
+   "domain": "signed",
+   "section": "wp_bridge",
+   "label": "Welfare score of a farmed fish (traditional aquaculture)",
+   "value": -44.0,
+   "kind": "judgment",
+   "format": "number",
+   "unit": "welfare points",
+   "source": {
+    "title": "Charity Entrepreneurship, welfare points by animal (2018), 'Aggregate different animals' tab",
+    "url": "https://docs.google.com/spreadsheets/d/1dWzh0Se0nhbPxe2Ye3o-tr3BoOBtdiCbMkpPuw2rBFE/edit#gid=14772511",
+    "cell": "Aggregate different animals!C5",
+    "quote": "FF fish – traditional aquaculture: Very High Priority, welfare score -44 (100 to -100)",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "How good a year of a farmed fish's life is on Ambitious Impact's −100 to +100 scale: −44. With better water it gains 21.5 points, so an extra fish stocked in an improved pond still lives a year at about −22.5."
+  },
+  {
+   "id": "pain_days_extra_fish",
+   "section": "wp_bridge",
+   "side_effect": "added",
+   "format": "number",
+   "label": "Days of disabling pain added per dollar you give: extra fish stocked in the improved ponds",
+   "formula": "-(wp_given_sentience_fish / wps_per_fish_year) * extra_fish_share * (-farmed_fish_wp_score - wps_per_fish_year) * @aim_wp.pain_days_per_wp_year",
+   "explainer": "A harm, counted in full (docs/normalization.md 2.16, 2.25: the suffering in lives the work adds always counts): the fish-years the charity improves per dollar, times the extra fish farmers stock, times how far below zero an extra fish's improved life still is (44 − 21.5 points), in days of disabling pain by the same bridge as the main effect."
+  },
+  {
+   "id": "pain_days_fish",
+   "section": "wp_bridge",
+   "label": "Days of disabling pain spared per dollar you give: milkfish, net of the extra fish",
+   "format": "number",
+   "explainer": "The days spared for the fish in the improved ponds, less the days added by the extra fish farmers may stock.",
+   "formula": "pain_days_fish_helped + pain_days_extra_fish"
   },
   {
    "id": "ced_fish",
