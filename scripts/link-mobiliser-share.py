@@ -72,7 +72,18 @@ RULES = {
         ("money moved", r"^better-futures-guide|^cearch", "Moves donors' money to other charities (the shared money rows carry the share)."),
         ("policy", r"^alliance-for-reducing-microbial-resistance|^animal-policy-international|^concentric-policies|^labri",
          "Advocacy: the good is done by a government's law, tax or regulation and those who comply with it."),
-        ("research", r"^lead-research-for-action", "Studies of lead sources: the good is done by the governments and others that act on them."),
+        ("money moved", r"^high-impact-professionals", "Moves professionals' donations to effective charities: the good is done by the charities their money funds."),
+        ("policy", r"^aid-best-buys-advocacy|^center-for-alcohol-policy-solutions|^centre-for-effective-aid-policy|^growth-policy-advocacy"
+                   r"|^headache-services-advocacy|^health-rd-advocacy|^health-technology-funding-advocacy|^lead-exposure-elimination-project"
+                   r"|^radius-institute|^salt-intake-reduction-advocacy|^sugary-drinks-tax|^vehicle-emissions-advocacy"
+                   r"|^dual-use-research-guidelines|^pesticide-phase-out-support|^animal-law-enforcement|^positive-education|^glue-trap-bans|^upstream-policies",
+         "Advocacy: the good is done by a government's law, tax, budget or regulation, or an institution's rules, and those who comply with them."),
+        ("research", r"^lead-research-for-action|^animal-welfare-academic-research|^biotech-poc-tests-ppe",
+         "Research and development: the good is done by whoever acts on or adopts the findings and products."),
+        ("technical assistance", r"^access-to-medicines-initiative|^palliative-pain-relief-lmics|^air-quality-monitoring-lmics",
+         "Supports governments' and local partners' own programmes: the good is done by the services and policies they run."),
+        ("campaign", r"^cage-free-outreach-asia|^footpad-burn-turkeys|^middle-east-cage-free-broiler|^keel-bone-fractures|^silkworm-welfare|^supermarket-plant-protein-ratio|^alt-protein-scale-up-funding",
+         "The good is done by the companies, farmers and funders that change what they do after the campaign."),
         ("delivery", r".", "The charity delivers the service, training or goods itself."),
     ],
     "hli": [
