@@ -1,6 +1,6 @@
 # Audit: meals-on-wheels-charityevals-advocacy, round 3
 Result: -4.932e-5 uov/$ = -0.0214 years of healthy life per 1,000 dollars (range -0.0563 to -0.0000205, 99% of draws at or below zero, as audit-model prints them: the page's); cause median 0.936 (×-0.023). Verdict: pass.
-Model-sha: 529e3e973449de9499c53bc8fd12b3f4d459cb6510de667b78fda8e3c29d0c1c
+Model-sha: bfce5a01033f136ace10cdc88f6de8ff66cbdc72ce40025d895de16d6ad4505f
 Rules: 0.5.1
 Scope: Unchanged since round 2. It covers the national awareness campaigns (990 Part III 4b, $6,223,630), the advocacy half of membership and advocacy, and the fundraising-help share (30%) of the capacity work ($2,174,589), for calendar 2025, `past_average`. `program_spend` is $10,284,276. With the grants model's $10,132,954 the two make `spending.programme` ($20,417,230).
 Preflight: pass, no blocking lines (preflight-meals-on-wheels-charityevals-advocacy-r3.txt). There are three lows: `@meta.prior_vs_cash` alone moves the result from ×0.00125 to ×3, and generated/distributions.json and usage.json are stale.
@@ -59,3 +59,5 @@ The grants model's receipt matches. `npx tsx scripts/audit-receipt.ts meals-on-w
 Re-stamped (29 Nov 2026): the model's source URL is its own page (which model is the charity's main one decides it). Mechanical: headline unchanged, against 4e08b7cc.
 
 Re-stamped (1 Dec 2026): campaign_provider_return now reads the shared judgment @meta.awareness_return_to_members (same 0.2, range 0.03-1), which Feeding America's advocacy model reads too; no value changed. Mechanical: headline unchanged, against 5983fb02.
+
+Re-stamped (1 Dec 2026): @meta.awareness_return_to_members re-anchored (high end on Greenfield's direct-mail acquisition cost, cited second-hand; BBB's 35% kept only as the bound for direct appeals); explainer wording only, no value changed. Mechanical: headline unchanged, against 6f7d42ca.
