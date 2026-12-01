@@ -16,7 +16,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures proposes making the welfare data that farm and slaughterhouse monitoring now produces visible to auditors, researchers and the public, starting with slaughterhouse cameras; this model fills it in, as our own version of its starting point, as a charity in France, the EU's second-largest chicken producer, where scoring broilers' feet at slaughter is not a legal requirement, that gets large slaughterhouse groups and the grocers they supply to pool every flock's camera scores (footpad and hock lesions, birds dead on arrival, condemned carcasses) in a shared data store and to write Danish-style thresholds, with follow-up of the farms above them, into their purchasing terms. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds and the chance that buyers commit, it comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are whether companies that treat the data as commercially sensitive will share it and enforce thresholds, how far a buyer's terms cut painful footpad lesions where Denmark's law cut them sharply, and how much a lesion hurts; with no charity's data yet the model carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Sentient Futures proposes making the welfare data that farm and slaughterhouse monitoring now produces visible to auditors, researchers and the public, starting with slaughterhouse cameras; this model fills it in, as our own version of its starting point, as a charity in France, the EU's second-largest chicken producer, where scoring broilers' feet at slaughter is not a legal requirement, that gets large slaughterhouse groups and the grocers they supply to pool every flock's camera scores (footpad and hock lesions, birds dead on arrival, condemned carcasses) in a shared data store and to write Danish-style thresholds, with follow-up of the farms above them, into their purchasing terms. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds and the chance that buyers commit, it comes to about {{result}} years of healthy life per $1,000, counting only the footpad thresholds; the data's value to auditors, researchers and later rules, the idea's main aim, is not counted. About three draws in four are zero (the buyers don't commit or the charity closes), and the rest span more than a hundredfold. The biggest uncertainties are whether companies that treat the data as commercially sensitive will share it and enforce thresholds, how far a buyer's terms cut painful footpad lesions where Denmark's law cut them sharply, and how much a lesion hurts; with no charity's data yet the model carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Open farm monitoring data, an idea for a new charity (2026)",
@@ -152,7 +152,7 @@
     "sentence": "$1,000 to a new charity getting French chicken buyers to share and act on slaughterhouse welfare data would bring **{1000 * animals_affected_per_year / cost_total} broiler chickens a year** under shared scoring with thresholds, if the charity keeps going and the buyers commit.",
     "questions": {
       "commitment_chance": "How likely are slaughterhouse groups and grocers to share their data and act on thresholds because of the charity?",
-      "severe_lesion_reduction": "How much do thresholds cut painful footpad lesions?",
+      "severe_lesion_reduction": "How much do a buyer's thresholds cut painful footpad lesions?",
       "sads_per_severe_lesion": "How much does a severe footpad lesion hurt a broiler, and for how long?",
       "engaged_share": "What share of France's broilers would the committing buyers cover?",
       "organisation_success": "How likely is a new charity to keep going past its first two years?"
@@ -195,7 +195,7 @@
       "label": "Budget in the first year (US dollars)",
       "format": "usd",
       "formula": "@new_charity.budget_year_1",
-      "explainer": "The shared first-year budget of a newly incubated charity (facts: new_charity.budget_year_1, Ambitious Impact's suggested $130,000): two founders, a year that maps who holds which slaughterhouse data in France, drafts the data-sharing terms with a slaughterhouse group and a buyer, and sets up the shared data store, building on the EU's aWISH project."
+      "explainer": "The shared first-year budget of a newly incubated charity (facts: new_charity.budget_year_1, Ambitious Impact's suggested $130,000): two founders, a year that maps who holds which slaughterhouse data in France, drafts the data-sharing terms with a slaughterhouse group and a buyer, and sets up the shared data store, building on the EU's aWISH project, which ended in October 2026."
     },
     {
       "id": "fixed_costs_at_scale",
@@ -212,18 +212,18 @@
       "label": "Yearly costs of the data trust and the buyer work, years 2 to 5 (US dollars)",
       "format": "usd",
       "value": {
-        "low": 60000,
-        "best": 150000,
-        "high": 350000
+        "low": 150000,
+        "best": 260000,
+        "high": 450000
       },
       "kind": "judgment",
       "source": {
-        "title": "aWISH, the aWISH data platform",
-        "url": "https://www.awish-project.eu/awish-data-platform/",
-        "quote": "the aWISH platform is only available for the aWISH project partners",
+        "title": "Apec, Les rémunérations des cadres dans 111 familles de métiers (2025 edition): median pay of data specialists, as Le Monde Informatique reports it",
+        "url": "https://corporate.apec.fr/files/live/sites/corporate/files/Nos%20etudes/PDF/Les%20remunerations%20des%20cadres%20dans%20111%20familles%20de%20metiers%202025.pdf",
+        "note": "About €54,000 gross a year (plus about €4,000 variable) for data specialists in France; with French employer charges of about 42% to 45%, about €77,000 a post, about $85,000 at the shared rate (fx.usd_per_eur_2025, 1.13).",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of what the programme itself costs each year beyond the team: a data engineer and a data scientist to run the shared data store (hosting, pipelines from each slaughterhouse's camera system, checks that scores agree between plants), legal work on the data-sharing and data-trust agreements, a poultry veterinarian to set thresholds and follow up flocks above them, and travel to slaughterhouses and buyers. About $150,000 a year; from $60,000 (the aWISH partners' platform, which is open only to the project's partners for now, is opened to the charity and the slaughterhouses run their own cameras) to $350,000 (the charity pays for a scoring system at a plant without one, or for independent checks of the camera scores)."
+      "explainer": "Our judgment of what the programme itself costs each year beyond the shared team of four or five: a data engineer and a data scientist to run the shared data store (pipelines from each slaughterhouse's camera system, checks that scores agree between plants), about $85,000 each at French pay with employer charges (the source cited, at the shared euro rate), about $170,000; a poultry veterinarian a third of the time to set thresholds and follow up flocks above them, about $30,000; legal work on the data-sharing and data-trust agreements, about $25,000; hosting and travel to slaughterhouses and buyers, about $35,000. About $260,000 a year; from $150,000 (the aWISH partners open their platform to the charity after the project, so one data post is enough) to $450,000 (the charity pays for scoring at a plant without cameras, or for independent checks of the camera scores)."
     },
     {
       "id": "later_years_scale_share",
@@ -328,18 +328,18 @@
       "label": "Share of those chickens that are conventional (standard) indoor broilers",
       "format": "percent",
       "value": {
-        "low": 0.78,
-        "best": 0.84,
-        "high": 0.9
+        "low": 0.73,
+        "best": 0.79,
+        "high": 0.85
       },
       "kind": "judgment",
       "source": {
-        "title": "SYNALAF, production and consumption of Label Rouge and organic poultry 2022 (Chambre d'agriculture de la Meuse), as given in search summaries; to check against the page, which returned an error",
-        "url": "https://meuse.chambres-agriculture.fr/fileadmin/user_upload/Grand-Est/037_Inst-Meuse/agri_bio/2022_Prod_Conso_Chair_Oeufs_SYNALAF.pdf",
-        "quote": "Dans les abattages de poulets de chair, la part du Label Rouge et de la Bio, en tonnage, est respectivement de 13,9% (-1,1 point/2021) et 1,5% (-0,5 point/2021).",
+        "title": "FranceAgriMer, Fiche filière volaille de chair 2024 (archived copy), as given in search summaries; to check against the page",
+        "url": "https://web.archive.org/web/20240325094756/https://www.franceagrimer.fr/fam/content/download/72899/document/20240130_FICHE_FILIERE_VOLAILLE_DE_CHAIR_2024.pdf",
+        "note": "Search summaries give 80% standard, 14% Label Rouge and 2% organic of 2022 broiler slaughter volumes. SYNALAF's 2022 figures (13.9% Label Rouge, 1.5% organic by weight) agree; their copy at meuse.chambres-agriculture.fr returned 404.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment: Label Rouge and organic chickens, slower-growing birds kept outdoors and slaughtered older, are about 15% of French chicken slaughter by weight (the source cited, 2022), less by head since they are heavier; the rest are conventional indoor broilers (standard, export and 'certified' birds), whose footpads the data would cover. 84% by head, from 78% to 90%."
+      "explainer": "Our judgment: FAOSTAT's chickens slaughtered include spent laying hens and breeders, about 40 to 50 million a year in France (about 48 million laying hens replaced about every 14 months), 5% to 6% of the total, taken out here; Label Rouge and organic chickens, slower-growing birds kept outdoors and slaughtered older, are about 16% of broiler slaughter by volume (the source cited), a little less by head since they are heavier. The rest are conventional indoor broilers (standard, export and 'certified' birds), whose footpads the data would cover. 79% by head, from 73% to 85%."
     },
     {
       "id": "engaged_share",
@@ -359,7 +359,7 @@
         "quote": "LDC revendique 40 % de part de marché (marques et MDD additionnées)",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of the birds covered by the buyers and slaughterhouse groups a team of four or five works with by its fifth year: one large slaughterhouse group, or two or three of the large grocers and the slaughterhouses that supply their own-label chicken. French chicken is concentrated: the largest group claims about 40% of the French poultry market (the article cited, the company's own figure, brands and own labels together). 30%, from 10% (one mid-sized group or one grocer) to 50% (the largest group and a grocer). Whether those buyers commit is commitment_chance's question below, not this row's."
+      "explainer": "Our judgment of the birds covered by the buyers and slaughterhouse groups a team of four or five works with by its fifth year: one large slaughterhouse group, or two or three of the large grocers and the slaughterhouses that supply their own-label chicken. French chicken is concentrated: the largest group claims about 40% of the French poultry market (the article cited; the company's own retail-market figure, brands and own labels together, including its Label Rouge brands and meat it imports, so not a share of conventional broiler slaughter, which is why 30% of conventional slaughter is the best guess here). 30%, from 10% (one mid-sized group or one grocer) to 50% (the largest group and a grocer). Whether those buyers commit is commitment_chance's question below, not this row's."
     },
     {
       "id": "animals_per_year",
@@ -376,18 +376,18 @@
       "label": "Share of those broilers whose flocks are not yet scored at slaughter with thresholds that have consequences",
       "format": "percent",
       "value": {
-        "low": 0.35,
-        "best": 0.6,
-        "high": 0.85
+        "low": 0.2,
+        "best": 0.45,
+        "high": 0.75
       },
       "kind": "judgment",
       "source": {
         "title": "Réussir Volailles (19 March 2020), Une prise en compte des pododermatites en poulet de chair propre à chaque pays",
         "url": "https://www.reussir.fr/volailles/une-prise-en-compte-des-pododermatites-en-poulet-de-chair-propre-chaque-pays",
-        "quote": "l'évaluation du taux de pododermatites n'est pas une obligation légale",
+        "quote": "des groupements et abattoirs l'ont inscrit dans certains cahiers des charges et ont progressivement mis en place une grille de bonus-malus",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment: in France, scoring footpads at slaughter is not a legal requirement; some producer groups and slaughterhouses have written it into their specifications with a graded bonus and penalty, unevenly across the country (the article cited; the official veterinarians' post-mortem check of contact dermatitis under the EU Broiler Directive sets no score or threshold). Flocks already scored against thresholds with consequences would gain little more from the programme, so they are left out. 60% not yet covered, from 35% (most large slaughterhouses already pay on foot scores, since clean paws sell for export) to 85%."
+      "explainer": "Our judgment: in France, scoring footpads at slaughter is not a legal requirement, but producer groups and slaughterhouses have written it into some specifications with a graded bonus and penalty (the article cited; the official veterinarians' post-mortem check of contact dermatitis under the EU Broiler Directive sets no score or threshold). The groups the charity engages are the large ones, whose camera-equipped plants are the likeliest already to score feet and pay on them, since clean paws sell for export. Flocks already scored against thresholds with consequences would gain little more from the programme, so they are left out: 45% not yet covered, from 20% (nearly all the large groups' flocks already paid on foot scores) to 75%."
     },
     {
       "id": "scale_share_if_running",
@@ -406,24 +406,73 @@
       "explainer": "Broilers at the engaged buyers and slaughterhouse groups whose flocks are not yet scored with consequences, at the share of the hoped-for reach a running charity gets."
     },
     {
-      "id": "severe_lesion_reduction",
+      "id": "baseline_severe_share",
       "domain": "share",
       "section": "effect",
-      "label": "Drop in the share of birds with severe footpad lesions at slaughter in flocks newly under shared scoring and thresholds (percentage points)",
+      "label": "Share of birds with severe footpad lesions at slaughter in French conventional flocks not yet scored with consequences",
       "format": "percent",
       "value": {
-        "low": 0.02,
-        "best": 0.08,
-        "high": 0.2
+        "low": 0.1,
+        "best": 0.2,
+        "high": 0.35
       },
       "kind": "judgment",
       "source": {
-        "title": "Lassen and Nielsen (2012), Slagtekyllingers trædepuder: portræt af en reguleringsmæssig succes?, Fødevareøkonomisk Institut rapport 214, p. 11",
+        "title": "Allain et al. (2009), Skin lesions in broiler chickens measured at the slaughterhouse: relationships between lesions and between their prevalence and rearing factors, British Poultry Science 50(4)",
+        "url": "https://doi.org/10.1080/00071660903110901",
+        "quote": "Genotype A (fast-growing) had fewer breast blisters but deeper footpad lesions than B (slower-growing).",
+        "note": "55 flocks in 8 French slaughterhouses, 2005-06; search summaries give 56% of birds with some footpad lesion in this survey (85% in Martrenchar et al. 2002, French flocks in the 1990s); the share of severe lesions could not be read (the paper is paywalled and its HAL copy refused this environment), so the figure is a judgment.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment of the starting point: no recent French figure for severe lesions is published. Anchors: about half of French broilers had some footpad lesion in 2005-06 (the survey cited); before thresholds, just below 40% of Danish broilers had severe lesions in summer (Aviagen's 2012 technical note) and 38.4% of Dutch fast-growing birds (de Jong et al. 2012, https://doi.org/10.3382/ps.2012-02156), against 6% in Sweden before its programme. French flocks not yet scored in the late 2020s, after two decades of paw-price payments at many plants, likely sit below the Danish and Dutch figures: 20%, from 10% to 35%."
+    },
+    {
+      "id": "denmark_relative_fall",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of severe lesions removed in Denmark after its scheme began",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Lassen and Nielsen (2012), Slagtekyllingers trædepuder: portræt af en reguleringsmæssig succes?, Fødevareøkonomisk Institut rapport 214, p. 12",
         "url": "https://foedevarestyrelsen.dk/Media/638567259232790631/FOI_rapport_214_om_traedepudesvidninger.pdf",
         "quote": "den gennemsnitlige gait-score faldt fra godt 90 i 2002 til godt 40 i 2005",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment, anchored on Denmark: when it began scoring a sample of 100 feet from every flock at slaughter in 2002, with limits that brought a warning and then an official report (the report cited, Table 2.1), the average flock score fell from just over 90 to just over 40 points by 2005 and little after (Kyvsgaard et al. 2013, https://doi.org/10.3382/ps.2012-02433). On the score then used (1 point per mild and 2 per severe lesion per 100 feet), and with the fall mostly in severe lesions as in Sweden's programme (Ekstrand et al. 1998, https://doi.org/10.1080/00071669888845), that is up to about 25 percentage points fewer birds with severe lesions, from a starting level just below 40% in summer (Aviagen's 2012 technical note); Dutch fast-growing flocks had 38.4% severe lesions in 2012 before their thresholds (de Jong et al. 2012, https://doi.org/10.3382/ps.2012-02156). A buyer's purchasing terms are weaker than a law that cuts stocking density, and French flocks not yet scored may start lower, so the gain here is about a third of Denmark's: 8 points, from 2 (thresholds set loosely and rarely enforced) to 20 (a Danish-sized response). Whether Denmark's fall was all due to the scheme is evidence_adj's question."
+      "explainer": "Our judgment from Denmark: when it began scoring a sample of 100 feet from every flock at slaughter in 2002, with limits phased in to 2004, the average flock score fell from just over 90 to just over 40 points by 2005 and little after (the report cited; Kyvsgaard et al. 2013, https://doi.org/10.3382/ps.2012-02433). On the score then used (1 point per mild and 2 per severe lesion per 100 feet), with the fall mostly in severe lesions as in Sweden (Ekstrand et al. 1998, https://doi.org/10.1080/00071669888845), that is about 25 of just under 40 points of severe lesions: about 60% of them removed, from 40% (part of the fall in mild lesions) to 75%."
+    },
+    {
+      "id": "buyer_vs_rule_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "A buyer's thresholds' effect against Denmark's scheme",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.65,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Lassen and Nielsen (2012), Slagtekyllingers trædepuder: portræt af en reguleringsmæssig succes?, Fødevareøkonomisk Institut rapport 214, summary (printed p. 8)",
+        "url": "https://foedevarestyrelsen.dk/Media/638567259232790631/FOI_rapport_214_om_traedepudesvidninger.pdf",
+        "quote": "den offentlige regulering ikke har stået alene, men er introduceret side om side med, at slagterierne har 'opdaget' et marked for kyllingefødder i Kina og efterfølgende har gjort afregningen med producenterne afhængig af forekomsten af svidninger",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: Denmark's fall came from two levers together, the law's limits (fines or a lower stocking density) and slaughterhouses paying farmers on foot quality for the Chinese paw market (the report cited, which thinks the rule would hardly have worked without the payments). The charity's terms are the buyer-side lever, with thresholds and follow-up but no power to cut a farm's stocking density: 65% of Denmark's effect, from 35% (thresholds set loosely, though applied) to all of it. Whether the terms are applied at all is implementation_adj's question, not this one's."
+    },
+    {
+      "id": "severe_lesion_reduction",
+      "section": "effect",
+      "label": "Drop in the share of birds with severe footpad lesions at slaughter in flocks newly under shared scoring and thresholds (percentage points)",
+      "format": "percent",
+      "formula": "baseline_severe_share * denmark_relative_fall * buyer_vs_rule_share",
+      "explainer": "The starting share of birds with severe lesions × the share Denmark's scheme removed × a buyer's thresholds' effect against that scheme. Whether Denmark's fall was all due to the scheme is evidence_adj's question."
     },
     {
       "id": "sads_per_severe_lesion",
@@ -482,7 +531,7 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "Lassen and Nielsen (2012), Slagtekyllingers trædepuder: portræt af en reguleringsmæssig succes?, Fødevareøkonomisk Institut rapport 214, Table 2.1",
+        "title": "Lassen and Nielsen (2012), Slagtekyllingers trædepuder: portræt af en reguleringsmæssig succes?, Fødevareøkonomisk Institut rapport 214, Table 2.1 (p. 12)",
         "url": "https://foedevarestyrelsen.dk/Media/638567259232790631/FOI_rapport_214_om_traedepudesvidninger.pdf",
         "quote": "Efter 2004",
         "retrieved": "2026-12-01"
@@ -540,10 +589,10 @@
       "source": {
         "title": "aWISH, the aWISH data platform",
         "url": "https://www.awish-project.eu/awish-data-platform/",
-        "quote": "The project will last 48 months",
+        "quote": "the aWISH platform is only available for the aWISH project partners",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment (I8): no organisation runs this programme, but named work reaches some of the same flocks. The EU's aWISH research project has a broiler pilot at a Plukon slaughterhouse in Chailley, France, and is building a data platform open only to its partners, for four years; the Étiquette Bien-Être Animal label, run by four French animal protection groups, audits outcome criteria on the farms of labelled chicken; slaughterhouse groups may adopt camera scoring for their own reasons. 85% of the flocks would not have been brought under shared scoring with thresholds in the years counted, from 60% to all. The EU's own rules coming later are the years-counted slider's question (docs/normalization.md 2.9), not this one's."
+      "explainer": "Our judgment (I8): no organisation runs this programme, but named work reaches some of the same flocks. The EU's aWISH research project (November 2022 to October 2026) ran a broiler pilot at a Plukon slaughterhouse in Chailley, France, and built a data platform open only to its partners, which its page says is to be used later by farmers, catching teams, transporters, slaughterhouses, researchers and competent authorities (aggregated data), the same channel as this programme's; that planned opening is part of what this share takes out; the Étiquette Bien-Être Animal label, run by four French animal protection groups, audits outcome criteria on the farms of labelled chicken; slaughterhouse groups may adopt camera scoring for their own reasons. 85% of the flocks would not have been brought under shared scoring with thresholds in the years counted, from 60% to all. The EU's own rules coming later are the years-counted slider's question (docs/normalization.md 2.9), not this one's."
     },
     {
       "id": "attribution_share_shared",
@@ -579,7 +628,7 @@
       "format": "percent",
       "credit": "win",
       "formula": "attribution_share_shared * mobiliser_share",
-      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with the hatcheries and buyers that carry out and pay for the change (docs/normalization.md 2.24)."
+      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with the slaughterhouse groups, buyers and farmers that carry out and pay for the change (docs/normalization.md 2.24)."
     },
     {
       "id": "implementation_adj",
@@ -587,7 +636,7 @@
       "label": "Share of a buyer's data and threshold commitment carried out",
       "format": "percent",
       "formula": "@sad_factors.commitment_fulfilment_broiler",
-      "explainer": "The shared rate at which broiler welfare pledges are kept (facts: sad_factors.commitment_fulfilment_broiler, our judgment at ACE's 30%, from 15% to 50%), the one fulfilment rate for a company's broiler pledge. These terms cost a buyer far less than a breed change (most large slaughterhouses already have cameras that score feet), which would argue for more; but thresholds that cost suppliers money are easy to set loosely or leave unenforced, which argues for less."
+      "explainer": "The shared rate at which broiler welfare pledges are kept (facts: sad_factors.commitment_fulfilment_broiler, our judgment at ACE's 30%, from 15% to 50%), the one fulfilment rate for a company's broiler pledge. These terms cost a buyer far less than a breed change (many large slaughterhouses already have cameras that score feet), which would argue for more; but thresholds that cost suppliers money are easy to set loosely or leave unenforced, which argues for less."
     },
     {
       "id": "commitment_chance",
