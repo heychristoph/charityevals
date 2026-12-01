@@ -52,7 +52,48 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 pays for **{1000 / charity_discounted_costs|%} of a campaign** to lower Brazil's urban speed limits to 50 km/h, so that traffic slows and **fewer people are killed or hurt on the roads**.","questions":{"years_counted":"How many years sooner do the lower speed limits come because of the campaign?","mobiliser_share":"How much of the good done with the government's enforcement counts as the campaign's own?","probability_of_success":"What is the chance the campaign wins the lower limits?","speed_reduction_per_speed_limit_change":"How much of a cut in the speed limit shows up in drivers' average speed?","share_of_road_traffic_injuries_due_to_speeding":"What share of road deaths and injuries does speeding cause?","discount_rate":"How much less does good done next year count than good done today?"},"steps":[{"total":"1000|$","text":"given to a new road safety charity, as Ambitious Impact proposed it"},{"op":"÷ {charity_discounted_costs|$}","text":"the cost of its whole campaign, in today's money, allowing that it stops early if it is losing"},{"total":"1000 / charity_discounted_costs|%","text":"of the campaign for lower urban speed limits in Brazil"},{"op":"× {discounted_health_benefit_dalys}","text":"years of healthy life the whole campaign brings, from fewer and less severe crashes, allowing for the chance the law fails"},{"total":"1000 * discounted_health_benefit_dalys / charity_discounted_costs","text":"years of healthy life, as Ambitious Impact counts them"},{"op":"× {result / (1000 * discounted_health_benefit_dalys / charity_discounted_costs)|%}","text":"kept after valuing deaths by age, counting what the government's enforcement money would otherwise have done and sharing credit with the government, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "$1,000 pays for **{1000 / charity_discounted_costs|%} of a campaign** to lower Brazil's urban speed limits to 50 km/h, so that traffic slows and **fewer people are killed or hurt on the roads**.",
+  "questions": {
+   "years_counted": "How many years sooner do the lower speed limits come because of the campaign?",
+   "mobiliser_share": "How much of the good done with the government's enforcement counts as the campaign's own?",
+   "probability_of_success": "What is the chance the campaign wins the lower limits?",
+   "speed_reduction_per_speed_limit_change": "How much of a cut in the speed limit shows up in drivers' average speed?",
+   "share_of_road_traffic_injuries_due_to_speeding": "What share of road deaths and injuries does speeding cause?",
+   "discount_rate": "How much less does good done next year count than good done today?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to a new road safety charity, as Ambitious Impact proposed it"
+   },
+   {
+    "op": "÷ {charity_discounted_costs|$}",
+    "text": "the cost of its whole campaign, in today's money, allowing that it stops early if it is losing"
+   },
+   {
+    "total": "1000 / charity_discounted_costs|%",
+    "text": "of the campaign for lower urban speed limits in Brazil"
+   },
+   {
+    "op": "× {discounted_health_benefit_dalys}",
+    "text": "years of healthy life the whole campaign brings, from fewer and less severe crashes, allowing for the chance the law fails"
+   },
+   {
+    "total": "1000 * discounted_health_benefit_dalys / charity_discounted_costs",
+    "text": "years of healthy life, as Ambitious Impact counts them"
+   },
+   {
+    "op": "× {result / (1000 * discounted_health_benefit_dalys / charity_discounted_costs)|%}",
+    "text": "kept after valuing deaths by age, counting what the government's enforcement money would otherwise have done and sharing credit with the government, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "story": {"sentence":"$1,000 pays for **{1000 / charity_discounted_costs|%} of a campaign** to lower Brazil's urban speed limits to 50 km/h, so that traffic slows and **fewer people are killed or hurt on the roads**.","questions":{"years_counted":"How many years sooner do the lower speed limits come because of the campaign?","mobiliser_share":"How much of the good done with the government's enforcement counts as the campaign's own?","probability_of_success":"What is the chance the campaign wins the lower limits?","speed_reduction_per_speed_limit_change":"How much of a cut in the speed limit shows up in drivers' average speed?","share_of_road_traffic_injuries_due_to_speeding":"What share of road deaths and injuries does speeding cause?","road_traffic_injuries_economic_impact_share_of_gdp":"What share of Brazil's income do road crashes cost each year?","discount_rate":"How much less does good done next year count than good done today?"},"steps":[{"total":"1000|$","text":"given to a new road safety charity, as Ambitious Impact proposed it"},{"op":"÷ {charity_discounted_costs|$}","text":"the cost of its whole campaign, in today's money, allowing that it stops early if it is losing"},{"total":"1000 / charity_discounted_costs|%","text":"of the campaign for lower urban speed limits in Brazil"},{"op":"× {discounted_health_benefit_dalys * our_vs_aim_dalys}","text":"years of healthy life the whole campaign brings, from fewer deaths, injuries and lost income in crashes, allowing for the chance the law fails, with your values"},{"total":"1000 * discounted_health_benefit_dalys * our_vs_aim_dalys / charity_discounted_costs|y","text":"years of healthy life"},{"op":"× {result / (1000 * discounted_health_benefit_dalys * our_vs_aim_dalys / charity_discounted_costs)|%}","text":"kept after counting what the government's enforcement money would otherwise have done, sharing credit with the government, and the discount for an estimate made before any charity's data"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "discount_rate",
@@ -961,7 +1002,7 @@
    "formula": "enforcement_cost_average",
    "expected": 1416294.54,
    "format": "usd",
-   "explainer": "The Calculations tab's average of three seat-belt enforcement costs scaled to Egypt, which Ambitious Impact uses unchanged for enforcing Brazil's lower speed limits. Paid by the government each year once the law has passed, weighted by the chance of success."
+   "explainer": "The Calculations tab's average of three seat-belt enforcement costs scaled to Egypt, which Ambitious Impact uses unchanged for enforcing Brazil's lower speed limits. Paid by the government each year once the law has passed, weighted by the chance of success. Scaled to Egypt's vehicle fleet; Brazil's is several times larger, so the government's cost is probably understated for Brazil. Our view uses it only to net the government's cost from the good."
   },
   {
    "id": "government_costs_year_4",
@@ -1720,7 +1761,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1pyJrEvdkiys81-DZ6nZSuxHJZzlD0mn9ncTvLxpsCa8/edit",
     "cell": "Speed limit-Improved law (witho!B16"
    },
-   "explainer": "Brazil's urban speed limit, WHO Global status report on road safety 2018."
+   "explainer": "Brazil's urban speed limit, WHO Global status report on road safety 2018. This is the top urban speed class (fast urban roads); Ambitious Impact applies the cut from 80 to 50 km/h to all of Brazil's speeding DALYs, rural roads and injuries included."
   },
   {
    "id": "proposed_speed_limit_km_h",
@@ -1759,7 +1800,7 @@
    "formula": "1 - ((current_speed_limit_km_h - (current_speed_limit_km_h - proposed_speed_limit_km_h) * speed_reduction_per_speed_limit_change) / current_speed_limit_km_h) ^ 4",
    "expected": 0.3254842758,
    "format": "percent",
-   "explainer": "The Power Model (Elvik, Christensen and Amundsen 2004): fatal crashes change with the fourth power of average speed. Ambitious Impact applies the fatal-crash reduction to all the DALYs lost to speeding, injuries included."
+   "explainer": "The Power Model (Elvik, Christensen and Amundsen 2004): fatal crashes change with the fourth power of average speed. Ambitious Impact applies the fatal-crash reduction to all the DALYs lost to speeding, injuries included. The Power Model's exponent of 4 is for fatal crashes; serious-injury crashes fall less (a lower exponent)."
   },
   {
    "id": "total_annual_dalys_averted",
@@ -1767,6 +1808,121 @@
    "section": "speed_limit_improved_law_witho",
    "formula": "total_annual_dalys_lost_due_to_speeding * reduction_in_fatalities * probability_of_success",
    "expected": 148198.181
+  },
+  {
+   "id": "per_capita_income",
+   "domain": "positive",
+   "label": "Per capita income (Brazil, US$)",
+   "section": "speed_limit_improved_law_witho",
+   "format": "usd",
+   "value": 6796.84,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pyJrEvdkiys81-DZ6nZSuxHJZzlD0mn9ncTvLxpsCa8/edit",
+    "cell": "Speed limit-Improved law (witho!B24"
+   },
+   "explainer": "World Bank GDP per person (https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=BR). Ambitious Impact values a DALY at 2.8 times this (row 31) to put health and income on one scale; our view uses the site's own values instead (gdp_loss_bearers_consumption, income_years_per_daly)."
+  },
+  {
+   "id": "country_growth_rate",
+   "domain": "signed",
+   "label": "Country growth rate",
+   "section": "speed_limit_improved_law_witho",
+   "format": "percent",
+   "value": 0.02025,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pyJrEvdkiys81-DZ6nZSuxHJZzlD0mn9ncTvLxpsCa8/edit",
+    "cell": "Speed limit-Improved law (witho!B25"
+   },
+   "explainer": "IMF World Economic Outlook 2021, predicted growth 2023-2026 average (the sheet looks it up on its Future growth rates tab with INDEX/MATCH; kept as the looked-up value). Ambitious Impact grows the income benefit with it; no benefit grows with the economy in our view (docs/normalization.md, decision 2026-10-31 #4)."
+  },
+  {
+   "id": "country_gdp",
+   "domain": "positive",
+   "label": "Country GDP (Brazil, US$)",
+   "section": "speed_limit_improved_law_witho",
+   "format": "usd",
+   "value": 1444733260000.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pyJrEvdkiys81-DZ6nZSuxHJZzlD0mn9ncTvLxpsCa8/edit",
+    "cell": "Speed limit-Improved law (witho!B26"
+   },
+   "explainer": "World Bank, Brazil 2020 GDP in current US$ (https://data.worldbank.org/indicator/NY.GDP.MKTP.CD?locations=BR), as the sheet retrieved it in 2021."
+  },
+  {
+   "id": "road_traffic_injuries_economic_impact_share_of_gdp",
+   "domain": "share",
+   "label": "Road traffic injuries economic impact (% of GDP)",
+   "section": "speed_limit_improved_law_witho",
+   "format": "percent",
+   "value": 0.03,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pyJrEvdkiys81-DZ6nZSuxHJZzlD0mn9ncTvLxpsCa8/edit",
+    "cell": "Speed limit-Improved law (witho!B27"
+   },
+   "explainer": "WHO: \"Low- and middle income countries lose approximately 3% of GDP as a result of road traffic crashes\": medical costs, lost work of those killed and injured, and property damage. The report uses the global figure for every country (footnote 13)."
+  },
+  {
+   "id": "share_of_road_traffic_injuries_from_speeding",
+   "label": "% of road traffic injuries from speeding",
+   "section": "speed_limit_improved_law_witho",
+   "format": "percent",
+   "formula": "share_of_road_traffic_injuries_due_to_speeding",
+   "expected": 0.4,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pyJrEvdkiys81-DZ6nZSuxHJZzlD0mn9ncTvLxpsCa8/edit",
+    "cell": "Speed limit-Improved law (witho!B28"
+   }
+  },
+  {
+   "id": "speeding_injuries_economic_impact_share_of_gdp",
+   "label": "Speeding injuries' economic impact (% of GDP)",
+   "section": "speed_limit_improved_law_witho",
+   "format": "percent",
+   "formula": "road_traffic_injuries_economic_impact_share_of_gdp * share_of_road_traffic_injuries_from_speeding",
+   "expected": 0.012,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pyJrEvdkiys81-DZ6nZSuxHJZzlD0mn9ncTvLxpsCa8/edit",
+    "cell": "Speed limit-Improved law (witho!B29"
+   }
+  },
+  {
+   "id": "economic_benefits",
+   "label": "Economic benefits (a year, in expectation)",
+   "section": "speed_limit_improved_law_witho",
+   "format": "usd",
+   "formula": "speeding_injuries_economic_impact_share_of_gdp * country_gdp * reduction_in_fatalities * probability_of_success",
+   "expected": 2687127792,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pyJrEvdkiys81-DZ6nZSuxHJZzlD0mn9ncTvLxpsCa8/edit",
+    "cell": "Speed limit-Improved law (witho!B30"
+   },
+   "explainer": "The GDP lost to speeding crashes, times the share of fatal crashes the lower limits avert, times the chance of success: the yearly income gain in expectation."
+  },
+  {
+   "id": "moral_weight",
+   "domain": "positive",
+   "label": "Moral weight (years of income per DALY)",
+   "section": "speed_limit_improved_law_witho",
+   "format": "number",
+   "value": 2.8,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pyJrEvdkiys81-DZ6nZSuxHJZzlD0mn9ncTvLxpsCa8/edit",
+    "cell": "Speed limit-Improved law (witho!B31"
+   },
+   "explainer": "GiveWell/CE moral weight: 1 DALY equal to 2.8 years of income. The sheet uses it to put health in dollars (and the report its income gains in DALYs); our view uses the shared rate (income_years_per_daly)."
   },
   {
    "id": "health_benefit_dalys_year_4",
@@ -2340,6 +2496,20 @@
    "expected": 323853.7398
   },
   {
+   "id": "discounted_income_benefit",
+   "label": "Discounted income benefit",
+   "section": "speed_limit_improved_law_witho",
+   "format": "usd",
+   "formula": "economic_benefits * probability_of_success * (((1 + country_growth_rate) / (1 + discount_rate + likelihood_law_passes_anyway_each_year)) ^ 4 - ((1 + country_growth_rate) / (1 + discount_rate + likelihood_law_passes_anyway_each_year)) ^ 51) / (1 - (1 + country_growth_rate) / (1 + discount_rate + likelihood_law_passes_anyway_each_year))",
+   "expected": 3308757022,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pyJrEvdkiys81-DZ6nZSuxHJZzlD0mn9ncTvLxpsCa8/edit",
+    "cell": "Speed limit-Improved law (witho!B48"
+   },
+   "explainer": "Row 39 summed and discounted: the sheet's yearly income benefit, years 4 to 50 (columns E to AY), each year economic_benefits × (1 + growth)^year × the chance of success, discounted with NPV at the discount rate plus the yearly chance the law would have passed anyway, like the health benefit. Here the years are summed in closed form, which gives the sheet's figure. Row 39 applies the chance of success a second time (economic_benefits already contains it). The report gives this as \"$3,308,757,022 (or equivalent to 146,933 DALYs)\" and counts it in its \"DALY equivalent\" (footnote 3), but the sheet's cost per DALY (the native figure) leaves it out. Our view reads economic_benefits instead (bottom line)."
+  },
+  {
    "id": "charity_gov_cost_per_life_daly_averted_expected",
    "label": "Charity + gov cost per life DALY averted (expected)",
    "section": "speed_limit_improved_law_witho",
@@ -2393,7 +2563,50 @@
    "format": "percent",
    "formula": "@death_ages.road_injury_yld_share_bra + total_annual_deaths_due_to_road_traffic_injuries / total_annual_dalys_lost_due_to_road_traffic_injuries * death_value_in_dalys",
    "published": 1,
-   "explainer": "**Changed for consistency.** Ambitious Impact counts the Global Burden of Disease's DALYs for road injuries in Brazil: mostly years of life lost to deaths, at GBD's life expectancy, untouched by the value-of-life slider. Our view splits each DALY into the injury part (years lived with disability, kept as DALYs, their share from WHO's estimates for Brazil) and the deaths behind the rest (the sheet's own 46,282 deaths over 2,390,361 DALYs, 51.6 DALYs per death), and values those deaths by age like every death on the site (row above). The evaluator view keeps Ambitious Impact's DALYs (1)."
+   "explainer": "**Changed for consistency.** Ambitious Impact counts the Global Burden of Disease's DALYs for road injuries in Brazil: mostly years of life lost to deaths, at GBD's life expectancy, untouched by the value-of-life slider. Our view splits each DALY into the injury part (years lived with disability, kept as DALYs, their share from WHO's estimates for Brazil) and the deaths behind the rest (the sheet's own 46,282 deaths over 2,390,361 DALYs, 51.6 DALYs per death), and values those deaths by age like every death on the site (row above): AIM's own deaths-to-DALYs ratio, WHO's split by age and disability. The evaluator view keeps Ambitious Impact's DALYs (1)."
+  },
+  {
+   "id": "income_benefit_pv",
+   "section": "bottom_line",
+   "label": "Income gained from fewer crashes (whole campaign, discounted, in expectation, US$)",
+   "format": "usd",
+   "formula": "economic_benefits * discounted_health_benefit_dalys / total_annual_dalys_averted",
+   "explainer": "**Changed for consistency.** Ambitious Impact's yearly income gain (economic_benefits, already weighted by the chance of success) over the same years and with the same discounting as the health benefit (the years the reform counts, from year 4, at the shared discount rate). Ambitious Impact's own sum (discounted_income_benefit) applies the chance of success a second time and grows the gain with Brazil's economy; neither is kept here (no benefit grows with the economy in our view, docs/normalization.md decision 2026-10-31 #4)."
+  },
+  {
+   "id": "income_years_per_daly",
+   "section": "bottom_line",
+   "label": "Years of income worth one healthy year",
+   "format": "number",
+   "formula": "$uov_per_daly / $uov_per_ln_consumption",
+   "published": 2.8,
+   "explainer": "**Changed for consistency.** Ambitious Impact counts one DALY as 2.8 years of income (moral_weight). Our view uses the site's shared values: a year's income at the margin is one unit of log-consumption, worth the shared value of income in units of value, converted to healthy years at the shared rate, so this model moves with both sliders like every income model."
+  },
+  {
+   "id": "gdp_loss_bearers_consumption",
+   "section": "bottom_line",
+   "label": "Consumption per person of those who bear the crash losses ($ a year)",
+   "format": "usd",
+   "formula": "@brazil.consumption_per_person_2020 * @survey_consumption.survey_to_na_bra",
+   "published": 6796.84,
+   "explainer": "**Changed for consistency.** Ambitious Impact values the income gain against Brazil's GDP per person ($6,797). The losses fall on Brazilian households roughly in proportion to income, so a dollar of them is worth one over Brazil's mean consumption: household consumption per person in 2020 (the year of the sheet's GDP, so the dollars match), on the household-survey scale like every consumption baseline on the site (docs/normalization.md 2.14)."
+  },
+  {
+   "id": "economic_dalys",
+   "section": "bottom_line",
+   "label": "Healthy years from income losses averted (whole campaign, discounted, in expectation)",
+   "format": "number",
+   "formula": "income_benefit_pv / (income_years_per_daly * gdp_loss_bearers_consumption)",
+   "explainer": "The income gained, in years of income of those who bear the loss, in healthy years (docs/normalization.md, decision 2026-10-31 #4: AIM's DALY-equivalents decomposed into health and income). Ambitious Impact counts these losses beside the deaths and injuries (report footnote 3); part of WHO's 3%-of-GDP loss is the lost work of the people killed and injured, which the value of their lives may already cover, so this may count some of the same harm twice (AIM's choice, kept)."
+  },
+  {
+   "id": "our_vs_aim_dalys",
+   "section": "bottom_line",
+   "label": "Our healthy years (health and income) per Ambitious Impact health DALY",
+   "format": "percent",
+   "formula": "gbd_daly_revaluation + economic_dalys / discounted_health_benefit_dalys",
+   "published": 1,
+   "explainer": "**Changed for consistency.** The sheet's cost per DALY counts the health DALYs alone; the report's DALY-equivalents add the income gains. Our view counts both, each valued the site's way: the health DALYs with deaths valued by age (gbd_daly_revaluation) plus the income gains in healthy years (economic_dalys), per AIM health DALY. The evaluator view keeps the sheet's figure (1)."
   },
   {
    "id": "adopter_cost_out",
@@ -2409,9 +2622,9 @@
    "section": "bottom_line",
    "label": "Government's costs, at what the money would otherwise have done, as a share of the good done",
    "format": "percent",
-   "formula": "(total_charity_and_gov_discounted_costs - charity_discounted_costs) * @givewell_shared.cf_value_government / $uov_per_daly / (discounted_health_benefit_dalys * gbd_daly_revaluation)",
+   "formula": "(total_charity_and_gov_discounted_costs - charity_discounted_costs) * @givewell_shared.cf_value_government / $uov_per_daly / (discounted_health_benefit_dalys * our_vs_aim_dalys)",
    "published": 0,
-   "explainer": "**Changed for consistency.** The government's discounted cost of enforcing the lower limits (Ambitious Impact's yearly figure, weighted by the chance of success, over the years the reform counts), valued at GiveWell's figure for what a dollar a government in its programme countries spends would otherwise have done (@givewell_shared.cf_value_government, about 1.5 times cash), the site's one figure for redirected government money (docs/normalization.md 2.20), over the healthy years gained. A cost of the resources the advocacy mobilises: netted from the good before the mobiliser's share. Drivers' extra travel time at lower speeds isn't counted (Ambitious Impact doesn't count it either; no regulator's analysis gives it for Brazil). The evaluator view counts the government's costs in the cost instead (0 here)."
+   "explainer": "**Changed for consistency.** The government's discounted cost of enforcing the lower limits (Ambitious Impact's yearly figure, weighted by the chance of success, over the years the reform counts), valued at GiveWell's figure for what a dollar a government in its programme countries spends would otherwise have done (@givewell_shared.cf_value_government, about 1.5 times cash), the site's one figure for redirected government money (docs/normalization.md 2.20), over the healthy years gained (health and income). A cost of the resources the advocacy mobilises: netted from the good before the mobiliser's share. Drivers' extra travel time at lower speeds isn't counted (Ambitious Impact doesn't count it either; no regulator's analysis gives it for Brazil). The evaluator view counts the government's costs in the cost instead (0 here)."
   },
   {
    "id": "mobiliser_share",
@@ -2425,8 +2638,8 @@
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "DALYs averted per dollar",
-   "formula": "((1 / charity_gov_cost_per_life_daly_averted_expected) * donor_cost_share * gbd_daly_revaluation) * adopter_cost_out * (1 - gov_cost_share_of_good) * mobiliser_share",
-   "explainer": "Ambitious Impact's DALYs per dollar of all costs, times our value of each DALY (deaths valued by age), per dollar of the charity's own costs (adopter_cost_out), net of what the government's enforcement costs would otherwise have done, times the charity's share of the good that others carry out (mobiliser_share).\n\nWith credit by share of resources, times the share of the charity's full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "((1 / charity_gov_cost_per_life_daly_averted_expected) * donor_cost_share * our_vs_aim_dalys) * adopter_cost_out * (1 - gov_cost_share_of_good) * mobiliser_share",
+   "explainer": "Ambitious Impact's DALYs per dollar of all costs, times our healthy years per AIM DALY (deaths valued by age, plus the income gained from fewer crashes), per dollar of the charity's own costs (adopter_cost_out), net of what the government's enforcement costs would otherwise have done, times the charity's share of the good that others carry out (mobiliser_share).\n\nWith credit by share of resources, times the share of the charity's full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
  "output": {
@@ -2448,7 +2661,7 @@
    "mobiliser_share": 1
   }
  },
- "summary": "Ambitious Impact's January 2022 estimate for a new charity advocating for lower urban speed limits, from 80 to 50 km/h in Brazil: the speed-limit ask of its road traffic safety report, the first of the two risk areas it recommends. The Radius Institute was founded from this idea. A re-implementation of that tab of AIM's spreadsheet, traced from its cost per DALY counting the charity's and the government's enforcement costs ($42; the charity's costs alone, $3). The report recommends two seat-belt asks beside it without weighting them, left out here: extending seat-belt laws to rear-seat passengers (Egypt, $90; the charity's costs alone, $17) and a new seat-belt law for all occupants (Mexico, $48; $19). The sheet also costs speed limits with traffic calming, speed bumps and cameras (Brazil, $593; $14), which AIM found less promising, and child restraints (Sudan, $318) and drink-driving limits (Indonesia, $2,962), which it ruled out; two country-wide packages (Egypt $59, Brazil $79) are in separate sheets. Health DALYs only: the sheet's income gains are left out of its cost per DALY, as in AIM's own figure. Our view counts the charity's costs alone, nets the government's enforcement costs from the good at what that money would otherwise have done, and credits the charity with the mobiliser's share of the result.",
+ "summary": "Ambitious Impact's January 2022 estimate for a new charity advocating for lower urban speed limits, from 80 to 50 km/h in Brazil: the speed-limit ask of its road traffic safety report, the first of the two risk areas it recommends. The Radius Institute was founded from this idea. A re-implementation of that tab of AIM's spreadsheet, traced from its cost per DALY counting the charity's and the government's enforcement costs ($42; the charity's costs alone, $3). The report recommends two seat-belt asks beside it without weighting them, left out here: extending seat-belt laws to rear-seat passengers (Egypt, $90; the charity's costs alone, $17) and a new seat-belt law for all occupants (Mexico, $48; $19). The sheet also costs speed limits with traffic calming, speed bumps and cameras (Brazil, $593; $14), which AIM found less promising, and child restraints (Sudan, $318) and drink-driving limits (Indonesia, $2,962), which it ruled out; two country-wide packages (Egypt $59, Brazil $79) are in separate sheets. The sheet's cost per DALY counts health alone, but the report's DALY-equivalents add the income saved from fewer crashes (WHO's 3% of GDP lost to road crashes); our view counts both, the income at the site's value of income for Brazilian households, with AIM's chance of success applied once (its sheet applies it twice to income). Our view counts the charity's costs alone, nets the government's enforcement costs from the good at what that money would otherwise have done, and credits the charity with the mobiliser's share of the result.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of the idea, written before the charity existed; not based on the charity's own results.",
   "runs": "The Radius Institute works alongside governments and road safety agencies in sub-Saharan Africa to strengthen their speed camera programmes (speed enforcement, December 2026); AIM modelled lowering Brazil's urban speed limits to 50 km/h.",
