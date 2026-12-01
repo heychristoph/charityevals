@@ -1,0 +1,157 @@
+// The backtest cases (evaluation/cases.json) stay well-formed and blind by construction, and the leak checks
+// (evaluation/leaks.ts) find what they should (docs/eval-skills.md). Not copied into eval sandboxes.
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { buildLibrary } from "../src/engine/model";
+import { PROMPT_FIELDS, faultEffects, loadCases, runModelId } from "./backtest";
+import { applyFaults, parseFindings, scoreAudit } from "./audit-faults";
+import { distinctive, formulaLiterals, lateSources, sharedFacts, sigFigs, typedMatches } from "./leaks";
+
+const root = join(import.meta.dirname, "..");
+const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
+const walk = (d: string): string[] =>
+  readdirSync(d).flatMap((f) => {
+    const p = join(d, f);
+    return statSync(p).isDirectory() ? walk(p) : f.endsWith(".json") ? [p] : [];
+  });
+
+describe("backtest cases", () => {
+  const cases = loadCases();
+  const charities = new Map(walk(join(root, "charities")).map(read).map((c) => [c.id, c]));
+  const lib = buildLibrary(walk(join(root, "models")).map(read), read(join(root, "assumptions/default.json")), walk(join(root, "facts")).map(read), [...charities.values()], read(join(root, "owners.json")));
+
+  it("have unique ids, a known mode and set, and a charity on the site", () => {
+    expect(new Set(cases.map((c) => c.id)).size).toBe(cases.length);
+    for (const c of cases) {
+      expect(["build", "import", "idea", "audit"], c.id).toContain(c.mode);
+      expect(["dev", "test"], c.id).toContain(c.set);
+      expect(charities.has(c.charity), `${c.id}: charity ${c.charity}`).toBe(true);
+    }
+  });
+  it("every mode has dev and test cases", () => {
+    for (const mode of ["build", "import", "idea", "audit"]) for (const set of ["dev", "test"]) expect(cases.some((c) => c.mode === mode && c.set === set), `${mode} ${set}`).toBe(true);
+  });
+  it("compare with published models of the same charity by someone else", () => {
+    for (const c of cases)
+      for (const r of c.references) {
+        const m = lib.models.get(r.model);
+        expect(m, `${c.id}: ${r.model} (missing, or its owner isn't published)`).toBeDefined();
+        expect(m!.charity, `${c.id}: ${r.model}`).toBe(c.charity);
+        expect(m!.owner, `${c.id}: ${r.model} is our own model, not a real evaluator's`).not.toBe("charityevals");
+      }
+  });
+  it("build and idea runs are blind to every reference", () => {
+    for (const c of cases.filter((c) => c.mode !== "import")) expect(c.references.every((r) => r.role === "independent"), c.id).toBe(true);
+  });
+  it("an import has its source as the one fidelity reference and an independent evaluator besides", () => {
+    for (const c of cases.filter((c) => c.mode === "import")) {
+      const fid = c.references.filter((r) => r.role === "fidelity");
+      expect(fid.map((r) => r.model), c.id).toEqual([c.source?.model]);
+      expect(lib.models.get(c.source!.model)!.owner, c.id).toBe(c.source!.owner);
+      const ind = c.references.filter((r) => r.role === "independent");
+      expect(ind.length, c.id).toBeGreaterThan(0);
+      for (const r of ind) expect(lib.models.get(r.model)!.owner, `${c.id}: ${r.model} is by the source's own evaluator`).not.toBe(c.source!.owner);
+    }
+  });
+  it("an idea is dated before every reference, and its text doesn't name the charity that took it up", () => {
+    for (const c of cases.filter((c) => c.mode === "idea")) {
+      const i = c.idea!;
+      expect(i.cutoff, c.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      for (const r of c.references) expect(i.cutoff < (lib.models.get(r.model)!.source?.published ?? ""), `${c.id}: ${r.model} predates the cutoff`).toBe(true);
+      const name = charities.get(c.charity)!.name as string;
+      const words = new RegExp(`\\b(${[name, c.charity.replace(/-/g, " ")].map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "i");
+      for (const t of [i.title, i.description, i.proposer, i.id.replace(/-/g, " ")]) expect(words.test(t), `${c.id}: "${t}" names the charity`).toBe(false);
+      expect(charities.has(i.id), `${c.id}: idea id ${i.id} is taken`).toBe(false);
+      expect(lib.models.has(runModelId(c)), `${c.id}: model id ${runModelId(c)} is taken`).toBe(false);
+    }
+  });
+  it("an audit case seeds faults that apply cleanly to our own model and each move its result", () => {
+    for (const c of cases.filter((c) => c.mode === "audit")) {
+      const m = lib.models.get(c.audit!.model);
+      expect(m, c.id).toBeDefined();
+      expect(m!.charity, c.id).toBe(c.charity);
+      expect(c.references, c.id).toEqual([]);
+      expect(new Set(c.audit!.faults.map((f) => f.id)).size, c.id).toBe(c.audit!.faults.length);
+      const effects = faultEffects(c);
+      for (const f of c.audit!.faults) expect(effects[f.id], `${c.id}: ${f.id} doesn't move the result`).not.toBe("×1.00");
+    }
+    expect(cases.some((c) => c.mode === "audit" && c.set === "test" && c.audit!.faults.length === 0), "a control with no faults").toBe(true);
+  });
+  it("prompts exist for every mode and use only the fields prepare fills", () => {
+    for (const mode of ["build", "import", "idea", "audit"]) {
+      const text = readFileSync(join(root, "evaluation/prompts", `${mode}.md`), "utf8");
+      const used = [...text.split(/^---$/m).slice(1).join("").matchAll(/\{([a-z_]+)\}/g)].map((m) => m[1]);
+      expect(used.filter((f) => !(PROMPT_FIELDS as readonly string[]).includes(f)), mode).toEqual([]);
+    }
+  });
+  it("the sandbox leaves out evaluation/ (it names every case's charity, idea and cutoff)", () => {
+    expect(readFileSync(join(root, "evaluation/make-sandbox.sh"), "utf8")).toContain("--exclude /evaluation");
+  });
+});
+
+describe("audit scoring", () => {
+  const raw = { id: "m", rows: [{ id: "a", value: 2 }, { id: "b", formula: "a * c * d" }] };
+  it("applies a value or a formula edit, and refuses one that doesn't fit", () => {
+    const m = applyFaults(raw, [{ id: "1", row: "a", kind: "source", note: "", value: 20 }, { id: "2", row: "b", kind: "missing-adjustment", note: "", replace: [" * c", ""] }]);
+    expect(m.rows).toEqual([{ id: "a", value: 20 }, { id: "b", formula: "a * d" }]);
+    expect(raw.rows[0].value).toBe(2);
+    expect(() => applyFaults(raw, [{ id: "3", row: "b", kind: "x", note: "", value: 1 }])).toThrow(/calculated/);
+    expect(() => applyFaults(raw, [{ id: "4", row: "b", kind: "x", note: "", replace: ["e", ""] }])).toThrow(/occurs 0 times/);
+    expect(() => applyFaults(raw, [{ id: "5", row: "z", kind: "x", note: "", value: 1 }])).toThrow(/no row/);
+  });
+  it("reads audit-cea's findings table and counts a fault found by a high or medium naming its row", () => {
+    const md = [
+      "# Audit: m, round 1",
+      "| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |",
+      "|---|---|---|---|---|---|---|---|",
+      "| 1 | High | source | people_reached | 27,760 but the source sums to 2,776 | quote | set 2776 | ÷10 |",
+      "| 2 | low | presentation | wellbys_per_person | wording | – | – | none |",
+      "| 3 | Medium | structure | outcome_total | household_multiplier applied twice with wellbys_per_person | – | drop one | −40% |",
+      "| 4 | medium | sensitivity | evidence_adj | range too narrow | – | widen | – |",
+    ].join("\n");
+    const f = parseFindings(md);
+    expect(f.map((x) => `${x.severity}:${x.row}`)).toEqual(["high:people_reached", "low:wellbys_per_person", "medium:outcome_total", "medium:evidence_adj"]);
+    const { scores, other } = scoreAudit(
+      [{ id: "r", row: "people_reached", kind: "source", note: "" }, { id: "h", row: "wellbys_per_person", kind: "double-counting", note: "" }, { id: "x", row: "spillover_ratio", kind: "source", note: "" }],
+      f,
+    );
+    expect(scores.map((s) => s.found?.severity ?? "missed")).toEqual(["high", "medium", "missed"]);
+    expect(other.map((x) => x.row)).toEqual(["evidence_adj"]);
+  });
+});
+
+describe("leak signs", () => {
+  it("count significant figures and leave out round numbers and years", () => {
+    expect([sigFigs(0.347), sigFigs(2000), sigFigs(1.5e9), sigFigs(0.2930666324)]).toEqual([3, 1, 2, 10]);
+    expect([0.5, 2000, 0.25, 2024, 0.347, 1740000000].map(distinctive)).toEqual([false, false, false, false, true, true]);
+  });
+  it("read literals in formulas, not digits in ids", () => {
+    expect(formulaLiterals("y1_gain * 0.347 + @fx.usd_2023 * 12 + $x2 / 1.5e3")).toEqual([0.347, 12, 1500]);
+  });
+  it("find a typed number of the reference, its facts and its expected figures, and shared facts", () => {
+    const ref = [
+      { id: "coverage", value: 0.2930666 },
+      { id: "cost", formula: "@givewell.cost_per_child * 1.18", expected: 18.21 },
+    ];
+    const run = [
+      { id: "gain", value: { low: 0.216, best: 0.254, high: 0.293 } },
+      { id: "unit_cost", value: 18.2 },
+      { id: "per_child", value: 17.04 },
+      { id: "share", value: 0.5 },
+      { id: "c2", formula: "@givewell.cost_per_child * 2" },
+      { id: "x", value: 4.567 },
+    ];
+    const fact = (r: string) => (r === "givewell.cost_per_child" ? 4.567 : undefined);
+    expect(typedMatches(run, ref, fact).map((m) => `${m.row}:${m.refRow}`)).toEqual(["gain:coverage", "x:@givewell.cost_per_child"]);
+    expect(sharedFacts(run, ref)).toEqual(["givewell.cost_per_child"]);
+  });
+  it("flag a source naming a year after an idea's cutoff", () => {
+    const run = [
+      { id: "a", source: { title: "Cochrane review (2019)" } },
+      { id: "b", source: { title: "DHS 2023 survey", url: "https://dhsprogram.com/x" } },
+      { id: "c", source: { title: "Cost study", url: "https://example.org/2021/report" } },
+    ];
+    expect(lateSources(run, "2020-06-30")).toEqual([{ row: "b", year: 2023 }, { row: "c", year: 2021 }]);
+  });
+});

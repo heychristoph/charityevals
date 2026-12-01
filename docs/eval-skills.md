@@ -1,11 +1,158 @@
-# Evaluating the build-cea and audit-cea skills
+# Backtesting the model skills
 
-`build-cea` builds charityevals' own cost-effectiveness model of a charity from public evidence;
-`audit-cea` is the independent reviewer it calls in a fresh subagent until no high-severity finding
-remains (at most 3 rounds). This page records how we tested whether the pair produces models that
-land near expert evaluators' numbers, without tuning the skills to those numbers.
+The site makes models four ways, each a skill: **build** (`build-cea`, a charity's own model from public
+evidence), **import** (`import-cea`, an evaluator's published CEA), **idea** (`build-idea-cea`, a charity
+that doesn't exist yet), and **audit** (`audit-cea`, the independent reviewer every model goes through).
+This page records how each is backtested against real models without the model under test seeing those
+models or their data, and what the tests found. The harness is `evaluation/backtest.ts`; the cases are
+`evaluation/cases.json`.
 
-## Method
+## Four modes
+
+| Mode | Skill | What a run makes | Compared with (the reference) | Kept from the run |
+|---|---|---|---|---|
+| build | build-cea | a model of a real charity | an evaluator's model of the same charity | the evaluator's model, its sources, every evaluator's page on the charity |
+| import | import-cea | an import of one evaluator's published CEA | (1) the repo's own import of that source, for fidelity; (2) **another** evaluator's model of the same charity | the repo's import, every other evaluator's model and pages; the per-evaluator import scripts |
+| idea | build-idea-cea | a model of an idea as it stood on a cutoff date, before a charity took it up | a real model of that charity's work, made later | everything published after the cutoff; the charity (its record, models, name, site); any incubator's or evaluator's report on the idea or the charity |
+| audit | audit-cea | round-1 findings on a copy of a real model with known faults seeded (or none: a control) | the model before the faults | the clean model (no git history, the live site and the repo forbidden), the model's earlier audits |
+
+Every case is fixed in `evaluation/cases.json` before any run of its mode, with a **dev** set (may inform
+fixes to the skills, written as general rules) and a **test** set (never). The skills must not name a
+case's charity (`evaluation/skills-hygiene.test.ts`); `evaluation/backtest.test.ts` checks the cases are
+blind by construction (an idea's text never names the charity, its cutoff precedes every reference, an
+import's independent reference is by a different evaluator, every audit fault applies cleanly and moves
+the result).
+
+**Commands.**
+
+```bash
+npx tsx evaluation/backtest.ts list                    # cases, runs present, overlap between an import's source and its independent reference
+npx tsx evaluation/backtest.ts prepare <case> <dir>    # blind sandbox in <dir>/sandbox, filled prompt in <dir>/prompt.md
+npx tsx evaluation/backtest.ts audit <model-id> <dir>  # re-audit any model as it stands (below)
+npx tsx evaluation/backtest.ts compare [<case> …]      # the tables, one per mode
+```
+
+A run (a subagent given `prompt.md`, working only in the sandbox) ends by copying its model, write-up,
+audits, research log and any `facts/` (an idea's `charities/` record too) into
+`evaluation/<dev|blind>-runs/<case>/`; an audit run, its `audit-r1.md`. The prompts are in
+`evaluation/prompts/<mode>.md`.
+
+**The sandbox** (`evaluation/make-sandbox.sh`, called by `prepare` with the mode): a copy of the repo
+with no git history and no `evaluation/` folder (it names every case), and, for build, import and idea,
+none of the charity's models, the models that read them, their write-ups and audits, bulk imports that
+name the charity (an evaluator's sheet of another charity carrying this one's figure as a benchmark),
+facts files named after it, one-off and per-evaluator scripts, and every line or string of text that
+names it; the copy is then searched for the charity's names and fails if any remain, except in three
+files where a name is structure, not data (GiveWell's Top Charities as the shared money-moved
+destination set in `src/engine/moved-money.ts` and the policy-research-meta template, and the method
+page's worked example). `--import` keeps the generic sheet converters; `--idea` also deletes the
+charity's record, so nothing in the sandbox shows a charity running the idea; `--audit` keeps every
+model (bulk imports too, for peers), drops only the audited model's earlier audits, and `backtest.ts`
+seeds the faults and rebuilds `generated/` so the simulations are the seeded model's.
+
+### Leak signs (every comparison)
+
+`compare` prints, per run and reference, three mechanical signs (`evaluation/leaks.ts`), none proof on
+its own:
+
+- **typed numbers**: a number the run types (an input, a range end, a literal in a formula) equal to the
+  reference's (an input, an `expected` or `published` figure, a fact it reads) to three or more
+  significant figures. A match can be the same primary source rather than a leak: the November New
+  Incentives build matches GiveWell's coverage gain (0.293) because both read the charity's own coverage
+  survey, which is allowed.
+- **shared facts**: shared figures both models read. Allowed (every model reads them), but the
+  comparison isn't independent on them; the build runs share 4–19.
+- **late sources** (idea runs): a row whose source names a year after the cutoff.
+
+### What each mode measures, and where it can't be independent
+
+**Build.** As below (Method, Known limitations): the blind build against the evaluator's model, both in
+the charityevals view.
+
+**Import.** Two numbers. *Fidelity*: the run against the repo's own import of the same source, both in
+the evaluator view, and how many of the source's figures (`expected`) it reproduces; it should be 1, and
+it measures reproduction, not prediction (the importer reads the evaluator's sheet by design). *Against
+an independent evaluator*: the run in the charityevals view against a different evaluator's model of the
+charity, which tests whether our standard steps bring two evaluators' work onto one scale. **Limitation:**
+evaluators read each other, so an import is never more independent than its source. `list` measures
+this before any run: HLI's AMF analysis types two of GiveWell's AMF figures (`leverage_funging_adjustment`
+0.155, `amf_share_of_spending` 0.945) and they share 4 facts; the other three pairs (StrongMinds HLI vs
+SoGive, Taimaka HLI vs GiveWell, Sightsavers SoGive vs GiveWell) type no number in common and share 2–4
+facts. The independent comparison also measures how much the two evaluators disagree, not only the import.
+
+| Set | Charity | Imported | Independent reference |
+|---|---|---|---|
+| dev | StrongMinds | HLI (2024) | SoGive (2024) |
+| test | Taimaka | HLI (2024) | GiveWell grant model (2024) |
+| test | Sightsavers (deworming) | SoGive (2022) | GiveWell (January 2023) |
+| test | Against Malaria Foundation | HLI (2022) | GiveWell (2026) |
+
+**Idea.** Charities that started from an incubator's idea and now have a real model of their work. The
+run models the idea as of a cutoff before the charity was founded (the prompt's "today"; sources
+published by then; the idea described without the charity's name). Two figures: *as the site shows it*
+(a seed dollar to a new charity that may fail, years 1–5 budget) and *if it succeeds* (the one shared
+success step set to certain, build-idea-cea I4), the like-for-like figure against a model of a charity
+that exists. **Limitations:** (1) hindsight in the shared figures: `@meta.success_chance_new_org` and the
+new-charity budget figures (facts/new_charity.json) come from incubated charities' track records and
+accounts, which include these charities; the sandbox removes their names but not those numbers;
+(2) the setting (country, programme) is given in the idea's description, taken from where the charity
+went, so the scope matches the reference rather than being chosen blind; (3) the cutoff is enforced by
+the prompt and checked only heuristically (late-sources sign); data releases revised later can carry
+later data under an old title; (4) the references are later evaluator models of a charity at scale, so
+part of any gap is what the charity learned, which no idea model could know; (5) the cutoff dates are
+"before the incubation programme the charity came out of", to be checked against the founding date
+before a run (Fortify Health's especially). The Lead Exposure Elimination Project was left out: its only
+real model in the repo is its own CEA, whose owner (self-evaluation) is unpublished.
+
+| Set | Idea (cutoff) | Charity that took it up | Reference |
+|---|---|---|---|
+| dev | Humane slaughter for farmed shrimp (2021-06-30) | Shrimp Welfare Project | ACE (2025) |
+| test | SMS reminders for childhood immunisation (2020-06-30) | Suvita | GiveWell (March 2023) |
+| test | Mass-media campaigns for family planning (2020-06-30) | Family Empowerment Media | GiveWell, Kano BOTEC (2023) |
+| test | Iron fortification of wheat flour (2016-06-30) | Fortify Health | GiveWell steady-state (2019); HLI (2024) |
+
+**Audit.** Mutation testing of the reviewer: faults of audit-cea's own categories seeded into a copy of
+one of our models, the auditor run once (round 1, the whole skill) with the same prompt as a real
+re-audit, so it can't tell a test from a real job. A fault counts as **found** when a high or medium
+finding names its row (a low never makes a builder fix anything); other high or medium findings are
+listed (real problems or noise), and a control case with no faults measures that noise alone.
+**Limitations:** the write-up still describes the clean model, so a fault can be found through a
+model/write-up mismatch, which a real error (written up as built) wouldn't show; seeded faults are
+cleaner than real ones (one row each); matching by row id misses a finding that names the right problem
+on a neighbouring row (read the findings before scoring a miss).
+
+| Set | Model | Fault (kind) | Effect on the result |
+|---|---|---|---|
+| dev | kaya-guides-charityevals | participants ×10 against the quoted source (source) | ×10.0 |
+| dev | kaya-guides-charityevals | household spillover applied twice (double-counting) | ×1.52 |
+| test | imagine-worldwide-charityevals | Malawi branch drops the counterfactual (missing-adjustment) | ×1.23 |
+| test | imagine-worldwide-charityevals | learning gain 0.52 SD, digits transposed (source) | ×2.06 |
+| test | learning-alliance-charityevals | words-per-minute effect's sign flipped (source) | ×1.43 |
+| test | learning-alliance-charityevals | wait from gift to effect computed but not applied (normalization) | ×1.02 |
+| test | refugee-council-charityevals-therapy | none (control) | – |
+
+### Re-auditing a model
+
+When a model looks off, `npx tsx evaluation/backtest.ts audit <model-id> <dir>` makes the same fresh
+sandbox (no history, no earlier audits) with no faults, and the same prompt; give `<dir>/prompt.md` to a
+subagent and read `<dir>/sandbox/audits/<model-id>/audit-r1.md`. Its findings go to the model's owner
+like any audit (copy the file into `audits/<model-id>/` as the next round if acted on). The audit
+backtest's found rate is how much to trust a clean re-audit.
+
+### Status, December 2026
+
+The harness was revised for the four modes; no import, idea or audit run has been made yet. On today's
+repo, `compare` reproduces six of the nine November build runs (the table below is November's); the
+other three (The Humane League, Sociedade Vegetariana Brasileira, Dansk Vegetarisk Forening) no longer
+build because they read a slider since removed (`$marginal_vs_past_average`), and `compare` lists them as
+not compared. The sandbox script had also drifted: for five of the nine build charities it failed its
+own leak check on content added since November (bulk imports carrying a charity's figure as a benchmark
+row, site pages and tests naming them); it now removes or allows those as described above, and every
+case's sandbox builds.
+
+## Build mode
+
+### Method
 
 **Split, fixed before any development.** Nine charities that already have a re-implemented
 evaluator model in the repo:
@@ -29,14 +176,14 @@ is the site's benchmark, and no evaluator model in the repo is a policy or meta 
 **Blind runs.** Every run (dev and test) used a separate copy of the repo made by
 `evaluation/make-sandbox.sh`: no git history, no bulk GiveWell imports or GiveWell shared-input facts, and
 none of the target charity's models or write-ups (its charity record keeps only name and website).
-The builder, a general-purpose subagent with the prompt in `evaluation/builder-prompt.md`, was told not to
+The builder, a general-purpose subagent with the prompt in `evaluation/prompts/build.md`, was told not to
 read the evaluator's pages, sheets or reports about the charity (for GiveWell charities: all of
 givewell.org) and nothing outside the sandbox. It could use the charity's own reports and filings,
 general literature and data sources. Each builder ran the audit loop itself, spawning a fresh
 auditor subagent per round that saw only the model, write-up, blind list and the previous
 findings.
 
-**Comparison.** `npx tsx evaluation/compare.ts` loads each run's model (with any facts the builder
+**Comparison.** `npx tsx evaluation/backtest.ts compare` (formerly `evaluation/compare.ts`) loads each run's model (with any facts the builder
 added, for that run only) next to the repo's evaluator model and computes both on the common
 scale (× GiveDirectly) under the site's default assumptions (the "charityevals view"). The
 ratio compares like with like: the blind model against the evaluator model in the same view.
@@ -44,20 +191,20 @@ The evaluator's own view (their moral weights and accounting) is shown for refer
 
 **These runs predate the current scale** (October 2026: years of healthy life per $1,000, animal
 models through the species step in chicken-equivalent pain days, one SADs figure per physical change,
-docs/normalization.md). The figures below are multiples of GiveDirectly, as `evaluation/compare.ts`
-still prints them, and the animal models then reported SADs converted with Ambitious Impact's
+docs/normalization.md). The figures below are multiples of GiveDirectly, as the comparison script then
+printed them, and the animal models then reported SADs converted with Ambitious Impact's
 weights. For the global-health families the ratios carry over (both sides convert the same way); for
 the animal families the evaluator side has since changed (e.g. THL's shared hen figure and Rethink
 Priorities' species weights), so those ratios would differ if re-run. The skills and templates have
 since moved to the current scale; they have not been re-evaluated.
 
-## Re-run, November 2026
+### Re-run, November 2026
 
 The skills brought up to today's rules (below, "Before the re-run") and run again on the same split,
 plus two charities for families the first run had no test for (cash-income, policy-research-meta), left
 out below because their evaluator asked us not to publish its models yet. Figures are years of
 healthy life per $1,000 under the site's defaults, with the estimate-age discount off for both sides
-(a blind build is dated today, an evaluator's estimate earlier). `evaluation/compare.ts` prints them.
+(a blind build is dated today, an evaluator's estimate earlier). `npx tsx evaluation/backtest.ts compare` prints them.
 
 | Set | Charity | Template | Evaluator | Evaluator, own view | Evaluator, charityevals view | Blind build | Blind combined range | Ratio (blind ÷ evaluator) | First run |
 |---|---|---|---|---|---|---|---|---|---|
@@ -100,11 +247,11 @@ shrimp SAD figure), so those two are less blind than the others.
 `normalization-audit.ts` matches charity ids, so it also dropped the draft being built (the library-wide
 invariant run skipped it in four test runs; `audit-model.ts`'s own invariant pass did check it); the
 sandbox lacked the bulk models a shared destination set reads (The Life You Can Save was computed
-without seven destinations inside the sandbox, and in full by compare.ts). The builders' other
+without seven destinations inside the sandbox, and in full by the comparison). The builders' other
 notes on the skills (dev ones fixed before the test, test ones open) are in
 `evaluation/blind-runs/builder-notes-2026-11.md`.
 
-## First run, October 2026
+### First run, October 2026
 
 | Set | Charity | Template | Evaluator | Evaluator, own view | Evaluator, charityevals view | Blind build | Blind joint low–high | Ratio (blind ÷ evaluator) | Audit rounds (high/med/low) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -124,7 +271,7 @@ low–high, though for Dansk Vegetarisk Forening it is 1,500× above the blind b
 out 1.6–2.4× above the evaluators; the animal families came out below them, by 3× for a
 welfare-reform campaign and by three orders of magnitude for a diet-change program.
 
-### Where and why the test models differ
+#### Where and why the test models differ
 
 **Helen Keller Intl, vitamin A (1.6×).** Cost lines up: the blind model's full cost per dose
 received is $1.20 (Helen Keller's own share $0.54 per dose), against GiveWell's $1.09 per
@@ -175,7 +322,7 @@ builder to use the shared per-meal fact, then scale it with sourced inputs; ACE'
 disagree about the basic facts (what a replaced Danish meal contains, how many meals change), not
 about structure.
 
-### What the dev set taught (fixed before the test, all general)
+#### What the dev set taught (fixed before the test, all general)
 
 - **Spread finding**: the mechanical audit's "joint range > 1000×" fired on every animal model
   because of the shared moral weights and exchange rates, which builders can't narrow. It now
@@ -197,7 +344,7 @@ about structure.
   notes); PDF and bot-check advice in `references/research.md`; write-up requirement stated; eval
   sandbox commands.
 
-### After the test (general fixes, not re-run on the test set)
+#### After the test (general fixes, not re-run on the test set)
 
 - Wellbeing template: effect duration is now an input and decay is derived, because the formula
   `initial ÷ decay` counted the effect size twice in the joint range (raised by both wellbeing
@@ -214,7 +361,7 @@ about structure.
 None of these were chosen to move a test result toward the evaluator; several would move results
 away (e.g. the duration input lets a plateau, as in Friendship Bench, raise the estimate).
 
-### Before the re-run (November 2026: the skills brought up to today's rules, not re-run)
+#### Before the re-run (November 2026: the skills brought up to today's rules, not re-run)
 
 Every fix is a rule of the site applied generally, none tuned toward an evaluator's number:
 
@@ -232,7 +379,7 @@ Every fix is a rule of the site applied generally, none tuned toward an evaluato
 - **The critic** runs every invariant on the model (scripts/audit-model.ts, drafts included) and the
   normalization audit, treats any violation as high, and gives a concrete fix for every finding.
 
-## Known limitations
+### Known limitations
 
 - **Small sample.** Five test charities, one or two per family; no test of the cash-income or
   policy-research-meta templates. The ratios are anecdotes, not a calibration.
@@ -263,5 +410,6 @@ Every fix is a rule of the site applied generally, none tuned toward an evaluato
 write-up, the audit findings for every round and the builder's research log. They are not in
 `models/`, so the site doesn't publish them. Facts a builder added (country mortality data for
 Helen Keller, a shrimp SAD factor for SWP) are in the run's `facts/` folder, not in the repo's
-shared facts. Re-run the comparison with `npx tsx evaluation/compare.ts`; make a sandbox with
-`evaluation/make-sandbox.sh <dir> <charity-id> …`.
+shared facts. Re-run the comparison with `npx tsx evaluation/backtest.ts compare`; make a sandbox and
+prompt with `npx tsx evaluation/backtest.ts prepare <case> <dir>`. Runs of the other modes go in the
+same folders, named by case id (`import-…`, `idea-…`, `audit-…`).

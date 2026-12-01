@@ -1,4 +1,4 @@
-// The build-cea / audit-cea / import-cea skills must not learn the evaluation set (docs/eval-skills.md):
+// The build-cea / build-idea-cea / audit-cea / import-cea skills must not learn the evaluation set (docs/eval-skills.md):
 // no dev or test charity is named in them, and each file stays within its word budget, so lessons are
 // written as general rules and the skills stay readable. (Not copied into eval sandboxes.)
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -19,6 +19,9 @@ const EVAL_SET = [
   "village enterprise", "life you can save", "\\bTLYCS\\b",
   // Held out for the new families (docs/top-charities.md): evaluator models a blind build is checked against.
   "breast cancer now", "versus arthritis", "lifeboat institution", "\\bRNLI\\b", "compassion uk", "rainforest nations",
+  // The import, idea and audit backtests' charities (evaluation/cases.json).
+  "taimaka", "sightsavers", "suvita", "family empowerment media", "fortify health", "kaya guides", "imagine worldwide",
+  "learning alliance", "refugee council",
 ].map((s) => new RegExp(s, "i"));
 
 /** Words per file; a lesson that doesn't fit replaces or merges an older one. */
