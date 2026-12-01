@@ -39,8 +39,9 @@ The templates read every shared figure their family needs and pass every check a
   same period, main programme first: branches of one model when they share a family (Convention 4),
   else one model per family (`<charity>-charityevals-<program>`), each matching its line in
   `charities/<id>.json` (`spending`, `lines`: normalization.md 2.17). Grants to sister organisations
-  count as the activities they fund. Never a case study, pilot or other year in place of the programme.
-  Thin or no outcome data: Convention 12, never another model's result.
+  count as the activities they fund; technical assistance: references/technical-assistance.md. Never a
+  case study, pilot or other year in place of the programme. Thin or no outcome data: Convention 12,
+  never another model's result.
 - An Ambitious Impact idea-stage model of this charity (`theoretical`) goes once yours is in models/:
   add its id and reason to `REMOVE` in scripts/aim-theoretical.py and run it. Yours is never `theoretical`.
 

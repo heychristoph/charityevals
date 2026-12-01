@@ -27,7 +27,7 @@ import { lintModel } from "../src/engine/lint";
 import { applyWaivers, checkAll, type Waivers } from "../src/engine/invariants";
 import { simulationCheck } from "../src/engine/simulation-check";
 import { simulate } from "../src/engine/montecarlo";
-import { copiedFigureProblems, creditProblems, kindProblems, peerMentionProblems, PREFLIGHT_WAIVERS, sameJson, sharedFactProblems, simulationProblems, unitProblems, type Problem } from "../src/engine/preflight";
+import { copiedFigureProblems, creditProblems, kindProblems, peerMentionProblems, gapProblems, PREFLIGHT_WAIVERS, sameJson, sharedFactProblems, simulationProblems, unitProblems, type Problem } from "../src/engine/preflight";
 import { templateRowIds, TEMPLATE_DIR } from "../src/engine/template-files";
 import { Model } from "../src/engine/schema";
 
@@ -177,6 +177,7 @@ for (const id of ids) {
     out.push(...unitProblems(lib, m, asCopied(m)), ...kindProblems(lib, m), ...creditProblems(lib, m), ...sharedFactProblems(lib, m, waivers), ...copiedFigureProblems(lib, m, templates.get(m.template ?? ""), waivers, usedPairs));
     const writeup = join(root, "writeups", `${id}.md`);
     out.push(...peerMentionProblems(lib, m, existsSync(writeup) ? readFileSync(writeup, "utf8") : undefined));
+    out.push(...gapProblems(lib, m));
     for (const k of Object.keys(waivers[PREFLIGHT_WAIVERS.pair] ?? {}))
       if (k.split(" = ").some((side) => side.split(" ")[0] === id) && !usedPairs.has(k))
         out.push({ severity: "low", check: "waiver", where: PREFLIGHT_WAIVERS.pair, message: `"${k}" matches no figure typed twice any more: remove it from src/engine/normalization-waivers.json` });

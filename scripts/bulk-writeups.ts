@@ -73,9 +73,11 @@ for (const c of lib.charities.values()) {
   const sheets = models.filter((m) => !m.source?.sheet?.includes("guesstimate"));
   const guess = models.filter((m) => m.source?.sheet?.includes("guesstimate"));
   const dates = models.map((m) => m.source?.published).filter((d): d is string => !!d).sort();
+  // An idea no charity took up (its own record, no `runs`) is an idea, not a charity.
+  const what = main.theoretical && !main.theoretical.runs ? "this idea" : "this charity";
   const lines = [
     MARK,
-    `${owners.length > 2 ? `${owners.slice(0, -1).join(", ")} and ${owners.at(-1)}` : owners.join(" and ")} ${models.length === 1 ? `published one public model of this charity's work, in ${month(main.source?.published)}.` : `published ${models.length} public models of this charity's work, from ${month(dates[0])} to ${month(dates.at(-1))}; the page shows the most recent.`}`,
+    `${owners.length > 2 ? `${owners.slice(0, -1).join(", ")} and ${owners.at(-1)}` : owners.join(" and ")} ${models.length === 1 ? `published one public model of ${what === "this idea" ? what : "this charity's work"}, in ${month(main.source?.published)}.` : `published ${models.length} public models of ${what === "this idea" ? what : "this charity's work"}, from ${month(dates[0])} to ${month(dates.at(-1))}; the page shows the most recent.`}`,
     "",
     "| Model | By | Date | Years of healthy life per $1,000 | Cells reproduced |",
     "| --- | --- | --- | --- | --- |",
@@ -84,12 +86,16 @@ for (const c of lib.charities.values()) {
       return `| [${plainModelName(m.name).replace(/\|/g, "/")}](${url(m)}) | [${lib.owners.get(m.owner)!.short}](/evaluators/${m.owner}) | ${month(m.source?.published)} | ${comparable(lib, m) ? figure(m, main) : result(m, main)} | ${f.reproduced ? `${f.reproduced}${f.fixed ? `, ${f.fixed} kept fixed` : ""}` : "none: built from the published figures"} |`;
     }),
     "",
+    // An idea a charity took up says what that charity does now (`runs`: still running it, pivoted or shut
+    // down); one no charity took up has no `runs` and its own idea record.
     ...(main.theoretical
-      ? [`**Purely theoretical.** ${possessive(lib.owners.get(main.owner)!.name)} estimate is of the idea, written before ${c.name} existed, not of the charity's own results. ` +
-        `It is shown because ${c.name} runs the programme today ([checked ${month(main.theoretical.checked)}](${main.theoretical.url})) and no model of its actual work exists yet.`, ""]
+      ? [main.theoretical.runs
+        ? `**Purely theoretical.** ${possessive(lib.owners.get(main.owner)!.name)} estimate is of the idea, written before ${c.name} existed, not of the charity's own results. ` +
+          `${main.theoretical.runs.replace(/\.?$/, "")} ([checked ${month(main.theoretical.checked)}](${main.theoretical.url})); no model of its actual work exists.`
+        : `**Purely theoretical.** ${possessive(lib.owners.get(main.owner)!.name)} estimate is of an idea no charity has taken up ([checked ${month(main.theoretical.checked)}](${main.theoretical.url})), not of any charity's results.`, ""]
       : []),
     ...(movedMoney(main, c.name) ? [movedMoney(main, c.name)!, ""] : []),
-    `We haven't written our own evaluation of this charity yet. [How imported models work](/method#imported-models).`,
+    `We haven't written our own evaluation of ${what} yet. [How imported models work](/method#imported-models).`,
     "",
   ];
   writeFileSync(file, lines.join("\n"));

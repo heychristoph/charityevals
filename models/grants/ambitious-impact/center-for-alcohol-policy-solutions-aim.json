@@ -1,0 +1,2689 @@
+{
+ "id": "center-for-alcohol-policy-solutions-aim",
+ "name": "Center for Alcohol Policy Solutions: alcohol taxation advocacy (Ambitious Impact, 2020 idea report)",
+ "kind": "charity",
+ "cause": "global-health",
+ "beneficiaries": {"LBR":1},
+ "beneficiaries_note": "The countries the model's summary names: Liberia.",
+ "missing_data": {"thin_share":1,"note":"Thin: an Ambitious Impact idea-stage estimate, made before the charity ran the work: reach and effect are projections from research on other programmes."},
+ "estimate_basis": "marginal",
+ "charity": "center-for-alcohol-policy-solutions",
+ "owner": "ambitious-impact",
+ "mobilised": true,
+ "bulk": true,
+ "source": {
+  "publisher": "Ambitious Impact (Charity Entrepreneurship)",
+  "title": "Health and Development Policy: Alcohol Regulation (CE 2020 report): CEA",
+  "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_9764c3985ff04dcd904471097fc478e7.pdf",
+  "sheet": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+  "published": "2020-08",
+  "retrieved": "2026-12-01",
+  "license": "CC BY 4.0 (Zenodo record 22127021)"
+ },
+ "evaluator": {
+  "name": "Ambitious Impact",
+  "assumptions": {
+   "resource_shares": 0,
+   "discount_rate": 0.04,
+   "uov_per_daly": 2.8,
+   "uov_per_ln_consumption": 1,
+   "mobiliser_share": 1
+  }
+ },
+ "resources": [],
+ "sections": [
+  {
+   "id": "inputs",
+   "title": "CEA point estimate: inputs"
+  },
+  {
+   "id": "calculations",
+   "title": "CEA point estimate: calculations by year"
+  },
+  {
+   "id": "outputs",
+   "title": "CEA point estimate: outputs"
+  },
+  {
+   "id": "staff_pay",
+   "title": "Staff pay below market",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: with credit by share of resources on, staff's forgone pay counts as part of the cost."
+  },
+  {
+   "id": "bottom_line",
+   "title": "Bottom line",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
+  }
+ ],
+ "story": {"sentence":"$1,000 pays for **{1000 / charity_discounted_costs|%} of a campaign** to raise alcohol taxes by half in a sub-Saharan African country, so that people drink less and **fewer fall ill, die or lose income to alcohol**.","questions":{"years_counted":"How many years sooner does the tax rise come because of the campaign?","price_elasticity_of_alcohol":"By how much does alcohol's harm fall when its price rises by 1%?","mobiliser_share":"How much of the good done with the government's tax counts as the campaign's own?","probability_of_success":"What is the chance the campaign gets the tax raised?","average_lag_after_introduction":"How many years after the tax rise do people's health gains begin?","discount_rate":"How much less does good done next year count than good done today?"},"steps":[{"total":"1000|$","text":"given to the campaign"},{"op":"÷ {charity_discounted_costs|$}","text":"the cost of the whole campaign, in today's money"},{"total":"1000 / charity_discounted_costs|%","text":"of the campaign for a higher alcohol tax"},{"op":"× {health_dalys_discounted + income_dalys_discounted}","text":"years of healthy life the whole campaign brings, with the costs of drinking avoided counted as healthy years, allowing for the chance the tax rise fails and the years before health improves"},{"total":"1000 * (health_dalys_discounted + income_dalys_discounted) / charity_discounted_costs","text":"years of healthy life, before credit is shared"},{"op":"× {result / (1000 * (health_dalys_discounted + income_dalys_discounted) / charity_discounted_costs)|%}","text":"kept after valuing deaths by age, netting the government's costs and sharing credit with the government, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "rows": [
+  {
+   "id": "fixed_charity_costs",
+   "domain": "positive",
+   "label": "Fixed charity costs (year 1)",
+   "section": "inputs",
+   "value": {
+    "low": 50000.0,
+    "best": 100000,
+    "high": 150000.0
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B2"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "Fixed costs of starting the charity. $100k set up costs assumed. Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C2:D2, normal).",
+   "format": "usd"
+  },
+  {
+   "id": "ongoing_charity_costs",
+   "domain": "positive",
+   "label": "Ongoing charity costs (years 2 to 5)",
+   "section": "inputs",
+   "value": {
+    "low": 100000,
+    "best": 250000,
+    "high": 400000
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B3"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "Costs roughly based on 4 staff members plus additional buffer. Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C3:D3, normal).",
+   "format": "usd"
+  },
+  {
+   "id": "reduced_ongoing_charity_costs",
+   "label": "Reduced ongoing charity costs (after year 5)",
+   "section": "inputs",
+   "formula": "ongoing_charity_costs / 2",
+   "expected": 125000,
+   "format": "usd",
+   "explainer": "Reduced costs at 50% of the normal ongoing costs, roughly aligned with point at which policy is introduced."
+  },
+  {
+   "id": "charity_years_operating",
+   "domain": "positive",
+   "label": "Charity years operating",
+   "section": "inputs",
+   "value": {
+    "low": 5,
+    "best": 10,
+    "high": 15
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B5"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "Implementation period, from the WHO's guidelines for cost-effectiveness analysis (ten years). Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C5:D5, normal).",
+   "format": "number",
+   "unit": "years"
+  },
+  {
+   "id": "stopping_point_if_unsuccessful",
+   "domain": "positive",
+   "label": "Stopping point if the charity is unsuccessful",
+   "section": "inputs",
+   "value": {
+    "low": 3.0,
+    "best": 5,
+    "high": 7.0
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B6"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "If after 5 years it looks unlikely the charity will be successful, Ambitious Impact assumes it ends its work, so costs after this point are incurred only in expectation (times the chance of success and the counterfactual share). Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C6:D6, normal).",
+   "format": "number",
+   "unit": "years"
+  },
+  {
+   "id": "per_capita_cost_of_regulation",
+   "domain": "positive",
+   "label": "Government's cost of the regulation per person a year",
+   "section": "inputs",
+   "value": {
+    "low": 0.05,
+    "best": 0.084,
+    "high": 0.15
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "kind": "estimate",
+   "published": 0.1,
+   "format": "usd",
+   "source": {
+    "title": "Ambitious Impact, Health and Development Policy: Alcohol Regulation (2020), section 5.2, citing the WHO's costing of scaling up the best buys (Chisholm et al. 2018, the report's reference 8)",
+    "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_9764c3985ff04dcd904471097fc478e7.pdf",
+    "page": "23-24",
+    "quote": "This totals to $0.07 in 2008 prices, or $0.084 in 2020 prices.",
+    "cell": "CEA point estimate!B7"
+   },
+   "explainer": "**Changed for consistency.** The WHO's costing of raising alcohol excise in low- and middle-income countries: $0.004 a person for the tax, $0.01 for monitoring and $0.056 for advocacy and partnerships, $0.07 in 2008 prices, $0.084 in 2020 prices. Ambitious Impact rounds up to the WHO's \"less than $0.10\" to be conservative (its $0.10, kept in the evaluator view); our view takes the costing's own figure as the best guess, as everywhere else. Range: Ambitious Impact's 95% interval ('CEA'!C7:D7, $0.05 to $0.15, normal)."
+  },
+  {
+   "id": "ongoing_cost_of_regulation",
+   "label": "Government's ongoing cost of the regulation a year",
+   "section": "inputs",
+   "formula": "per_capita_cost_of_regulation * population_affected",
+   "expected": 2343478.261,
+   "format": "usd",
+   "explainer": "Cost of regulation per person times the people in the notional country."
+  },
+  {
+   "id": "discount_to_government_costs",
+   "domain": "share",
+   "label": "Discount to government costs",
+   "section": "inputs",
+   "value": {
+    "low": 0.25,
+    "best": 0.5,
+    "high": 0.75
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B9"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "Government expenditure is expected to have less counterfactual impact than philanthropic expenditure, so Ambitious Impact counts the government's costs at 50%, as GiveWell did in its pesticide regulation model. Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C9:D9, normal).",
+   "format": "percent"
+  },
+  {
+   "id": "time_to_introduce_regulation",
+   "domain": "positive",
+   "label": "Years to write and introduce the regulation",
+   "section": "inputs",
+   "value": {
+    "low": 4.0,
+    "best": 7,
+    "high": 10.0
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B10"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "Ambitious Impact's estimate from GiveWell's 3 to 4 years for the Centre for Pesticide Suicide Prevention, expert interviews and its animal-advocacy estimates. Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C10:D10, normal).",
+   "format": "number",
+   "unit": "years"
+  },
+  {
+   "id": "year_regulation_costs_begin",
+   "label": "Year the government's costs begin",
+   "section": "inputs",
+   "formula": "time_to_introduce_regulation * 0.5",
+   "expected": 3.5,
+   "format": "number",
+   "explainer": "Half way between the charity's start and the regulation's introduction.",
+   "unit": "years"
+  },
+  {
+   "id": "discount_rate",
+   "domain": "share",
+   "label": "Discount rate",
+   "section": "inputs",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B12"
+   },
+   "explainer": "Ambitious Impact discounts at 0.04 a year. Linked to the shared discount rate (Your values); the evaluator view pins it to Ambitious Impact's rate.",
+   "format": "percent",
+   "formula": "$discount_rate",
+   "expected": 0.04
+  },
+  {
+   "id": "years_counted",
+   "label": "Years the tax rise counts before it would have come anyway",
+   "section": "inputs",
+   "formula": "$win_years_counted",
+   "format": "number",
+   "explainer": "**Changed for consistency.** Ambitious Impact counts the tax's effects for 20 years once in force (its time horizon, \"impacts assumed to continue for 20 years after regulation introduced\"), and the government's costs for 21 years from year 4 (its sheet's bounds); kept in the evaluator view. Our view reads the shared \"A won reform would have happened anyway … years later\" (5 by default) like every model that credits a won reform: the benefits count for this many years from the first year they are felt, the government's costs for the same number of years from the year they begin (the sheet counts one more: gov_cost_extra_year). Every year is discounted, as the sheet does.",
+   "unit": "years",
+   "published": 20,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B13"
+   }
+  },
+  {
+   "id": "counterfactual_impact",
+   "label": "Share of the impact that would not happen otherwise",
+   "section": "inputs",
+   "formula": "1",
+   "format": "percent",
+   "explainer": "**Changed for consistency.** Ambitious Impact's judgment, 80% (\"an intuitive assumption\"; 65% to 95% in its uncertainty model, 'CEA'!C14:D14), kept in the evaluator view: the share of the impact that would not happen otherwise, high because alcohol policy is neglected and the charity could pick a country where the tax would not otherwise come (report section 5.3). That is whether the tax would have come anyway, the question the shared years a won reform counts already answers (years_counted, docs/normalization.md 2.9: the same question answered once), so it is 1 in our view. It also scales the charity's expected costs in years 6 to 10 and the government's costs, as in the sheet.",
+   "published": 0.8,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B14"
+   }
+  },
+  {
+   "id": "gov_cost_extra_year",
+   "label": "Extra year of government costs beyond the years counted",
+   "section": "inputs",
+   "formula": "0",
+   "format": "number",
+   "explainer": "**Changed for consistency.** Ambitious Impact's sheet counts the government's costs from year 4 to year 24 inclusive (round($B$11) to round($B$13+$B$11)): 21 years for a 20-year horizon, one more than the benefits. Kept in the evaluator view (1); our view counts the government's costs for the same number of years as the benefits.",
+   "unit": "years",
+   "published": 1,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B40"
+   }
+  },
+  {
+   "id": "current_alcohol_consumption",
+   "domain": "positive",
+   "label": "Alcohol drunk per person a year, sub-Saharan Africa (litres of pure alcohol)",
+   "section": "inputs",
+   "value": {
+    "low": 4.24,
+    "best": 6.24,
+    "high": 8.24
+   },
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B15"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "Our World in Data: https://ourworldindata.org/alcohol-consumption Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C15:D15, normal).",
+   "format": "number",
+   "unit": "litres"
+  },
+  {
+   "id": "trend_in_alcohol_consumption",
+   "domain": "signed",
+   "label": "Trend in alcohol consumption a year",
+   "section": "inputs",
+   "value": {
+    "low": -0.005,
+    "best": 0,
+    "high": 0.005
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B16"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "Relatively stable in Africa (WHO Global status report on alcohol and health 2018, chapter 3.1.6); markets in lower-income areas may be growing, so this may be conservative. Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C16:D16, normal).",
+   "format": "percent"
+  },
+  {
+   "id": "price_elasticity_of_alcohol",
+   "label": "Fall in alcohol's harm per 1% rise in its price (as an elasticity)",
+   "section": "inputs",
+   "formula": "-@alcohol.harm_price_response",
+   "format": "number",
+   "explainer": "**Changed for consistency.** Ambitious Impact takes the price elasticity of drinking, -0.5 (e.g. Roodman, The impacts of alcohol taxes), and assumes alcohol's health and economic harm falls in proportion to drinking; kept in the evaluator view. The site answers \"how much does alcohol's harm fall when its price rises\" once for every model (facts: alcohol, harm_price_response): 0.28% per 1% (0.1 to 0.5), the elasticity of heavy drinking, which carries most of the harm (Wagenaar, Salois and Komro 2009). Ambitious Impact's 0.5 is the top of that range (the harm following all drinking).",
+   "published": -0.5,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B17"
+   }
+  },
+  {
+   "id": "alcohol_excise_tax_rate",
+   "domain": "share",
+   "label": "Alcohol excise tax, share of the price (average sub-Saharan African country)",
+   "section": "inputs",
+   "value": {
+    "low": 0.1170718954,
+    "best": 0.3670718954,
+    "high": 0.6170718954
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B18"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "The average of beer, wine and spirits excise rates in the 17 African countries with data in Bird and Wallace (2010) ('Africa excise taxes'!E20, 36.7%). Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C18:D18, normal).",
+   "format": "percent"
+  },
+  {
+   "id": "excise_tax_increase",
+   "domain": "share",
+   "label": "Excise tax increase won",
+   "section": "inputs",
+   "value": {
+    "low": 0.3,
+    "best": 0.5,
+    "high": 0.7
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B19"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "We assume a 50% tax increase will be achieved (the WHO's \"ambitious but feasible\" increase). Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C19:D19, normal).",
+   "format": "percent"
+  },
+  {
+   "id": "price_increase",
+   "label": "Price increase",
+   "section": "inputs",
+   "formula": "alcohol_excise_tax_rate * excise_tax_increase",
+   "expected": 0.1835359477,
+   "format": "percent",
+   "explainer": "Excise tax rate times the rise in the tax rate."
+  },
+  {
+   "id": "recorded_share",
+   "domain": "share",
+   "label": "Recorded (taxed) share of alcohol drunk, sub-Saharan Africa",
+   "section": "inputs",
+   "value": {
+    "low": 0.5,
+    "best": 0.69,
+    "high": 0.85
+   },
+   "kind": "estimate",
+   "published": 1,
+   "format": "percent",
+   "source": {
+    "title": "WHO Global Health Observatory, recorded (SA_0000001747) and unrecorded (SA_0000001821) alcohol per capita, 2019",
+    "url": "https://ghoapi.azureedge.net/api/SA_0000001747?$filter=TimeDim%20eq%202019",
+    "note": "Unrecorded: https://ghoapi.azureedge.net/api/SA_0000001821?$filter=TimeDim%20eq%202019. Recorded over recorded plus unrecorded litres, per country, for the 46 sub-Saharan countries with both (UN M49 Western, Eastern, Middle and Southern Africa), unweighted mean 0.691 (median 0.73; 0 to 1).",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "A step Ambitious Impact leaves out: an excise reaches only recorded alcohol (production, imports, sales), not home-made and informal drink or smuggling, so the price rise applies to that share of drinking, as in charityevals' own alcohol-tax model of Liberia. 69%, the unweighted mean across sub-Saharan countries in WHO's 2019 estimates, for the notional average country; range ours (50% to 85%: the middle of the countries' spread). 1 in the evaluator view."
+  },
+  {
+   "id": "new_alcohol_consumption_level",
+   "label": "New alcohol consumption level (litres per person a year)",
+   "section": "inputs",
+   "formula": "current_alcohol_consumption - current_alcohol_consumption * price_increase * recorded_share * -price_elasticity_of_alcohol",
+   "expected": 5.667367843,
+   "format": "number",
+   "explainer": "The drop in drinking: initial level × price increase × the taxed share (ours) × elasticity. Read as the share of alcohol's harm averted (the next rows)."
+  },
+  {
+   "id": "probability_of_success",
+   "domain": "share",
+   "label": "Probability of success",
+   "section": "inputs",
+   "value": {
+    "low": 0.015,
+    "best": 0.055,
+    "high": 0.095
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B22"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "The probability that the price increase is introduced and stays for the period analysed: the average of Ambitious Impact staff's estimates, low because policy change is hard and the industry will oppose it. Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C22:D22, normal).",
+   "format": "percent",
+   "single_event": true
+  },
+  {
+   "id": "population_in_ssa",
+   "domain": "positive",
+   "label": "Population of sub-Saharan Africa",
+   "section": "inputs",
+   "value": {
+    "low": 970200000,
+    "best": 1078000000,
+    "high": 1185800000
+   },
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B23"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "World Bank: https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZG Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C23:D23, normal).",
+   "format": "number"
+  },
+  {
+   "id": "countries_in_ssa",
+   "domain": "positive",
+   "label": "Countries in sub-Saharan Africa",
+   "section": "inputs",
+   "value": 46,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B24"
+   },
+   "explainer": "The divisor in the sheet's formula for the notional average country.",
+   "format": "number"
+  },
+  {
+   "id": "population_affected",
+   "label": "Population of the notional average country",
+   "section": "inputs",
+   "formula": "population_in_ssa / countries_in_ssa",
+   "expected": 23434782.61,
+   "format": "number"
+  },
+  {
+   "id": "population_growth_rate",
+   "domain": "signed",
+   "label": "Population growth a year",
+   "section": "inputs",
+   "value": {
+    "low": 0.02144,
+    "best": 0.0268,
+    "high": 0.03216
+   },
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B25"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "World Bank: https://data.worldbank.org/indicator/SP.POP.GROW?locations=ZG-ZF (grows the government's costs only). Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C25:D25, normal).",
+   "format": "percent"
+  },
+  {
+   "id": "country_income_per_capita",
+   "domain": "positive",
+   "label": "Income per person, sub-Saharan Africa (international $)",
+   "section": "inputs",
+   "value": {
+    "low": 3527.1,
+    "best": 3919,
+    "high": 4310.9
+   },
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B26"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "World Bank GDP per capita, PPP: https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD?locations=ZG Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C26:D26, normal).",
+   "format": "usd"
+  },
+  {
+   "id": "country_growth_rate",
+   "label": "Growth of the burden with the population a year",
+   "section": "inputs",
+   "formula": "population_growth_rate",
+   "format": "percent",
+   "explainer": "**Changed for consistency.** Ambitious Impact grows the money value of each year's health gain and the economic gain at 2.6% a year, the World Bank's estimate of growth in Africa (kept in the evaluator view); that is the region's GDP growth, about its population growth (2.68%, the row the government's costs grow with). No benefit grows with income per head in our view (docs/normalization.md, decision 2026-10-31 #4), so income per head is held flat and the burden grows with the number of people, more drinkers, as the government's costs assume.",
+   "published": 0.026,
+   "expected": 0.026,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B27"
+   }
+  },
+  {
+   "id": "average_lag_after_introduction",
+   "label": "Average years from the tax rise until its benefits are felt",
+   "section": "inputs",
+   "formula": "@alcohol.health_lag_years",
+   "format": "number",
+   "explainer": "**Changed for consistency.** Ambitious Impact puts the start of the benefits at 7 years plus 15 years for the share of the harm that comes later (82% of the health burden, cancers and heart disease; 61% of the economic costs), so on average 10.7 years after the tax; kept in the evaluator view. The site answers \"how long from less heavy drinking until the health gain\" once (facts: alcohol, health_lag_years): 3 years (0.5 to 8), since injuries, violence and alcohol's part in tuberculosis fall within the year. Used for the economic gains too.",
+   "unit": "years",
+   "published": 10.7419354,
+   "expected": 10.7419354,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B28"
+   }
+  },
+  {
+   "id": "years_until_benefits_felt",
+   "label": "Years until benefits are felt",
+   "section": "inputs",
+   "formula": "time_to_introduce_regulation + average_lag_after_introduction",
+   "expected": 17.7419354,
+   "format": "number",
+   "explainer": "The regulation's introduction plus the average lag. Benefits start the year after this (rounded).",
+   "unit": "years"
+  },
+  {
+   "id": "total_annual_dalys_alcohol_ssa",
+   "domain": "positive",
+   "label": "DALYs a year due to alcohol, sub-Saharan Africa (GBD 2017)",
+   "section": "inputs",
+   "value": {
+    "low": 8260129.123,
+    "best": 12390194,
+    "high": 16520258.25
+   },
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "CEA point estimate!B29"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "Total DALYs due to alcohol use in sub-Saharan Africa, GBD 2017 (the DALYs tab: 46 causes, net of the small protective effect on heart disease). Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C29:D29, normal).",
+   "format": "number"
+  },
+  {
+   "id": "total_annual_dalys_country",
+   "label": "DALYs a year due to alcohol, notional country",
+   "section": "inputs",
+   "formula": "total_annual_dalys_alcohol_ssa * (population_affected / population_in_ssa)",
+   "expected": 269352.0435,
+   "format": "number"
+  },
+  {
+   "id": "dalys_averted",
+   "label": "DALYs averted a year if the tax passes",
+   "section": "inputs",
+   "formula": "total_annual_dalys_country * ((current_alcohol_consumption - new_alcohol_consumption_level) / current_alcohol_consumption)",
+   "expected": 24717.89128,
+   "format": "number",
+   "explainer": "A linear relation between drinking and its harm, all harm gone at no drinking."
+  },
+  {
+   "id": "country_gdp",
+   "label": "GDP of the notional country",
+   "section": "inputs",
+   "formula": "country_income_per_capita * population_affected",
+   "expected": 91840913043,
+   "format": "usd"
+  },
+  {
+   "id": "alcohol_costs_pct_gdp_studies",
+   "domain": "positive",
+   "label": "Tangible costs of alcohol, % of GDP (average of studies)",
+   "section": "inputs",
+   "value": {
+    "low": 0.74859375,
+    "best": 1.4971875,
+    "high": 2.2457812493879996
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "Economic impacts!E27"
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "explainer": "The average across Baumberg (2009), Thavorncharoensap et al. (2009) and Matzopoulos (2014, South Africa), averaging within a country first: health care, criminal justice, criminal damage, absenteeism, unemployment and premature mortality. Range: Ambitious Impact's 95% interval from its uncertainty model ('CEA'!C33:D33, normal).",
+   "format": "number",
+   "unit": "% of GDP"
+  },
+  {
+   "id": "premature_mortality_share_of_costs",
+   "domain": "share",
+   "label": "Premature mortality's share of those costs",
+   "section": "inputs",
+   "value": 0.3464052288,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1McM8tcNOnYwcHshBtrb4WSfyc2AvroWxRoz05OOF_Uw/edit",
+    "cell": "Economic impacts!E45"
+   },
+   "explainer": "Baumberg (2009)'s breakdown (midpoints). Left out of the economic gain: earnings lost to deaths are not counted, the deaths being in the health gain.",
+   "format": "percent"
+  },
+  {
+   "id": "alcohol_economic_impact",
+   "label": "Economic cost of alcohol, share of GDP",
+   "section": "inputs",
+   "formula": "alcohol_costs_pct_gdp_studies * (1 - premature_mortality_share_of_costs) / 100",
+   "expected": 0.009785539216,
+   "format": "percent",
+   "explainer": "Direct and indirect tangible costs, without premature mortality."
+  },
+  {
+   "id": "economic_benefits",
+   "label": "Economic gain a year if the tax passes",
+   "section": "inputs",
+   "formula": "alcohol_economic_impact * country_gdp * ((current_alcohol_consumption - new_alcohol_consumption_level) / current_alcohol_consumption)",
+   "expected": 82473057.89,
+   "format": "usd",
+   "explainer": "Falls in proportion to drinking, as the health harm does."
+  },
+  {
+   "id": "moral_weight",
+   "label": "Years of income per DALY (moral weight)",
+   "section": "inputs",
+   "formula": "$uov_per_daly / $uov_per_ln_consumption",
+   "expected": 2.8,
+   "format": "number",
+   "explainer": "**Changed for consistency.** Ambitious Impact values a DALY at 2.8 years of income (GiveWell's 2019 figure in its Fortify Health model), kept in the evaluator view. It turns the health gain into money and back (so it cancels there) and the economic gain into DALY-equivalents. A gain of a dollar to someone with an income of y is 1/y of log-consumption; our view values that at the shared value of income and converts to healthy years at the shared rate (Your values), so one DALY is $uov_per_daly / $uov_per_ln_consumption years of income, like every income model on the site."
+  },
+  {
+   "id": "first_cost_year",
+   "label": "Year the government's costs begin (rounded)",
+   "section": "calculations",
+   "formula": "round(year_regulation_costs_begin)",
+   "expected": 4,
+   "format": "number",
+   "explainer": "The sheet compares each year with round($B$11) (halves rounded up)."
+  },
+  {
+   "id": "first_benefit_year",
+   "label": "Last year before benefits are felt (rounded)",
+   "section": "calculations",
+   "formula": "round(years_until_benefits_felt)",
+   "expected": 18,
+   "format": "number",
+   "explainer": "The sheet counts benefits in the years after round($B$28)."
+  },
+  {
+   "id": "charity_costs_y1",
+   "label": "Charity costs (year 1)",
+   "section": "calculations",
+   "formula": "fixed_charity_costs",
+   "expected": 100000,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y1",
+   "label": "Government costs (year 1)",
+   "section": "calculations",
+   "formula": "if(1 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 1 * max(0, min(1, years_counted + gov_cost_extra_year - (1 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y1",
+   "label": "Health benefit, DALYs (year 1)",
+   "section": "calculations",
+   "formula": "if(1 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 1 * max(0, min(1, years_counted - (1 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y1",
+   "label": "Health benefit, $ (year 1)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y1 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 1",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y1",
+   "label": "Economic benefit, $ (year 1)",
+   "section": "calculations",
+   "formula": "if(1 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 1 * (1 + country_growth_rate) ^ 1 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (1 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y2",
+   "label": "Charity costs (year 2)",
+   "section": "calculations",
+   "formula": "if(2 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(2 >= stopping_point_if_unsuccessful, 2 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 250000,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y2",
+   "label": "Government costs (year 2)",
+   "section": "calculations",
+   "formula": "if(2 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 2 * max(0, min(1, years_counted + gov_cost_extra_year - (2 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y2",
+   "label": "Health benefit, DALYs (year 2)",
+   "section": "calculations",
+   "formula": "if(2 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 2 * max(0, min(1, years_counted - (2 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y2",
+   "label": "Health benefit, $ (year 2)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y2 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 2",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y2",
+   "label": "Economic benefit, $ (year 2)",
+   "section": "calculations",
+   "formula": "if(2 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 2 * (1 + country_growth_rate) ^ 2 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (2 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y3",
+   "label": "Charity costs (year 3)",
+   "section": "calculations",
+   "formula": "if(3 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(3 >= stopping_point_if_unsuccessful, 3 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 250000,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y3",
+   "label": "Government costs (year 3)",
+   "section": "calculations",
+   "formula": "if(3 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 3 * max(0, min(1, years_counted + gov_cost_extra_year - (3 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y3",
+   "label": "Health benefit, DALYs (year 3)",
+   "section": "calculations",
+   "formula": "if(3 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 3 * max(0, min(1, years_counted - (3 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y3",
+   "label": "Health benefit, $ (year 3)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y3 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 3",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y3",
+   "label": "Economic benefit, $ (year 3)",
+   "section": "calculations",
+   "formula": "if(3 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 3 * (1 + country_growth_rate) ^ 3 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (3 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y4",
+   "label": "Charity costs (year 4)",
+   "section": "calculations",
+   "formula": "if(4 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(4 >= stopping_point_if_unsuccessful, 4 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 250000,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y4",
+   "label": "Government costs (year 4)",
+   "section": "calculations",
+   "formula": "if(4 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 4 * max(0, min(1, years_counted + gov_cost_extra_year - (4 - first_cost_year))), 0)",
+   "expected": 57309.55681,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y4",
+   "label": "Health benefit, DALYs (year 4)",
+   "section": "calculations",
+   "formula": "if(4 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 4 * max(0, min(1, years_counted - (4 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y4",
+   "label": "Health benefit, $ (year 4)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y4 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 4",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y4",
+   "label": "Economic benefit, $ (year 4)",
+   "section": "calculations",
+   "formula": "if(4 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 4 * (1 + country_growth_rate) ^ 4 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (4 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y5",
+   "label": "Charity costs (year 5)",
+   "section": "calculations",
+   "formula": "if(5 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(5 >= stopping_point_if_unsuccessful, 5 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 250000,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y5",
+   "label": "Government costs (year 5)",
+   "section": "calculations",
+   "formula": "if(5 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 5 * max(0, min(1, years_counted + gov_cost_extra_year - (5 - first_cost_year))), 0)",
+   "expected": 58845.45294,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y5",
+   "label": "Health benefit, DALYs (year 5)",
+   "section": "calculations",
+   "formula": "if(5 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 5 * max(0, min(1, years_counted - (5 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y5",
+   "label": "Health benefit, $ (year 5)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y5 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 5",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y5",
+   "label": "Economic benefit, $ (year 5)",
+   "section": "calculations",
+   "formula": "if(5 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 5 * (1 + country_growth_rate) ^ 5 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (5 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y6",
+   "label": "Charity costs (year 6)",
+   "section": "calculations",
+   "formula": "if(6 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(6 >= stopping_point_if_unsuccessful, 6 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 5500,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y6",
+   "label": "Government costs (year 6)",
+   "section": "calculations",
+   "formula": "if(6 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 6 * max(0, min(1, years_counted + gov_cost_extra_year - (6 - first_cost_year))), 0)",
+   "expected": 60422.51108,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y6",
+   "label": "Health benefit, DALYs (year 6)",
+   "section": "calculations",
+   "formula": "if(6 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 6 * max(0, min(1, years_counted - (6 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y6",
+   "label": "Health benefit, $ (year 6)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y6 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 6",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y6",
+   "label": "Economic benefit, $ (year 6)",
+   "section": "calculations",
+   "formula": "if(6 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 6 * (1 + country_growth_rate) ^ 6 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (6 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y7",
+   "label": "Charity costs (year 7)",
+   "section": "calculations",
+   "formula": "if(7 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(7 >= stopping_point_if_unsuccessful, 7 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 5500,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y7",
+   "label": "Government costs (year 7)",
+   "section": "calculations",
+   "formula": "if(7 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 7 * max(0, min(1, years_counted + gov_cost_extra_year - (7 - first_cost_year))), 0)",
+   "expected": 62041.83437,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y7",
+   "label": "Health benefit, DALYs (year 7)",
+   "section": "calculations",
+   "formula": "if(7 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 7 * max(0, min(1, years_counted - (7 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y7",
+   "label": "Health benefit, $ (year 7)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y7 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 7",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y7",
+   "label": "Economic benefit, $ (year 7)",
+   "section": "calculations",
+   "formula": "if(7 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 7 * (1 + country_growth_rate) ^ 7 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (7 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y8",
+   "label": "Charity costs (year 8)",
+   "section": "calculations",
+   "formula": "if(8 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(8 >= stopping_point_if_unsuccessful, 8 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 5500,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y8",
+   "label": "Government costs (year 8)",
+   "section": "calculations",
+   "formula": "if(8 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 8 * max(0, min(1, years_counted + gov_cost_extra_year - (8 - first_cost_year))), 0)",
+   "expected": 63704.55553,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y8",
+   "label": "Health benefit, DALYs (year 8)",
+   "section": "calculations",
+   "formula": "if(8 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 8 * max(0, min(1, years_counted - (8 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y8",
+   "label": "Health benefit, $ (year 8)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y8 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 8",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y8",
+   "label": "Economic benefit, $ (year 8)",
+   "section": "calculations",
+   "formula": "if(8 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 8 * (1 + country_growth_rate) ^ 8 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (8 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y9",
+   "label": "Charity costs (year 9)",
+   "section": "calculations",
+   "formula": "if(9 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(9 >= stopping_point_if_unsuccessful, 9 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 5500,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y9",
+   "label": "Government costs (year 9)",
+   "section": "calculations",
+   "formula": "if(9 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 9 * max(0, min(1, years_counted + gov_cost_extra_year - (9 - first_cost_year))), 0)",
+   "expected": 65411.83762,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y9",
+   "label": "Health benefit, DALYs (year 9)",
+   "section": "calculations",
+   "formula": "if(9 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 9 * max(0, min(1, years_counted - (9 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y9",
+   "label": "Health benefit, $ (year 9)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y9 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 9",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y9",
+   "label": "Economic benefit, $ (year 9)",
+   "section": "calculations",
+   "formula": "if(9 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 9 * (1 + country_growth_rate) ^ 9 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (9 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y10",
+   "label": "Charity costs (year 10)",
+   "section": "calculations",
+   "formula": "if(10 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(10 >= stopping_point_if_unsuccessful, 10 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 5500,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y10",
+   "label": "Government costs (year 10)",
+   "section": "calculations",
+   "formula": "if(10 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 10 * max(0, min(1, years_counted + gov_cost_extra_year - (10 - first_cost_year))), 0)",
+   "expected": 67164.87487,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y10",
+   "label": "Health benefit, DALYs (year 10)",
+   "section": "calculations",
+   "formula": "if(10 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 10 * max(0, min(1, years_counted - (10 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y10",
+   "label": "Health benefit, $ (year 10)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y10 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 10",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y10",
+   "label": "Economic benefit, $ (year 10)",
+   "section": "calculations",
+   "formula": "if(10 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 10 * (1 + country_growth_rate) ^ 10 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (10 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y11",
+   "label": "Charity costs (year 11)",
+   "section": "calculations",
+   "formula": "if(11 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(11 >= stopping_point_if_unsuccessful, 11 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y11",
+   "label": "Government costs (year 11)",
+   "section": "calculations",
+   "formula": "if(11 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 11 * max(0, min(1, years_counted + gov_cost_extra_year - (11 - first_cost_year))), 0)",
+   "expected": 68964.89352,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y11",
+   "label": "Health benefit, DALYs (year 11)",
+   "section": "calculations",
+   "formula": "if(11 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 11 * max(0, min(1, years_counted - (11 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y11",
+   "label": "Health benefit, $ (year 11)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y11 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 11",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y11",
+   "label": "Economic benefit, $ (year 11)",
+   "section": "calculations",
+   "formula": "if(11 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 11 * (1 + country_growth_rate) ^ 11 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (11 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y12",
+   "label": "Charity costs (year 12)",
+   "section": "calculations",
+   "formula": "if(12 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(12 >= stopping_point_if_unsuccessful, 12 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y12",
+   "label": "Government costs (year 12)",
+   "section": "calculations",
+   "formula": "if(12 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 12 * max(0, min(1, years_counted + gov_cost_extra_year - (12 - first_cost_year))), 0)",
+   "expected": 70813.15266,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y12",
+   "label": "Health benefit, DALYs (year 12)",
+   "section": "calculations",
+   "formula": "if(12 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 12 * max(0, min(1, years_counted - (12 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y12",
+   "label": "Health benefit, $ (year 12)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y12 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 12",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y12",
+   "label": "Economic benefit, $ (year 12)",
+   "section": "calculations",
+   "formula": "if(12 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 12 * (1 + country_growth_rate) ^ 12 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (12 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y13",
+   "label": "Charity costs (year 13)",
+   "section": "calculations",
+   "formula": "if(13 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(13 >= stopping_point_if_unsuccessful, 13 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y13",
+   "label": "Government costs (year 13)",
+   "section": "calculations",
+   "formula": "if(13 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 13 * max(0, min(1, years_counted + gov_cost_extra_year - (13 - first_cost_year))), 0)",
+   "expected": 72710.94515,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y13",
+   "label": "Health benefit, DALYs (year 13)",
+   "section": "calculations",
+   "formula": "if(13 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 13 * max(0, min(1, years_counted - (13 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y13",
+   "label": "Health benefit, $ (year 13)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y13 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 13",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y13",
+   "label": "Economic benefit, $ (year 13)",
+   "section": "calculations",
+   "formula": "if(13 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 13 * (1 + country_growth_rate) ^ 13 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (13 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y14",
+   "label": "Charity costs (year 14)",
+   "section": "calculations",
+   "formula": "if(14 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(14 >= stopping_point_if_unsuccessful, 14 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y14",
+   "label": "Government costs (year 14)",
+   "section": "calculations",
+   "formula": "if(14 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 14 * max(0, min(1, years_counted + gov_cost_extra_year - (14 - first_cost_year))), 0)",
+   "expected": 74659.59848,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y14",
+   "label": "Health benefit, DALYs (year 14)",
+   "section": "calculations",
+   "formula": "if(14 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 14 * max(0, min(1, years_counted - (14 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y14",
+   "label": "Health benefit, $ (year 14)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y14 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 14",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y14",
+   "label": "Economic benefit, $ (year 14)",
+   "section": "calculations",
+   "formula": "if(14 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 14 * (1 + country_growth_rate) ^ 14 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (14 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y15",
+   "label": "Charity costs (year 15)",
+   "section": "calculations",
+   "formula": "if(15 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(15 >= stopping_point_if_unsuccessful, 15 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y15",
+   "label": "Government costs (year 15)",
+   "section": "calculations",
+   "formula": "if(15 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 15 * max(0, min(1, years_counted + gov_cost_extra_year - (15 - first_cost_year))), 0)",
+   "expected": 76660.47572,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y15",
+   "label": "Health benefit, DALYs (year 15)",
+   "section": "calculations",
+   "formula": "if(15 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 15 * max(0, min(1, years_counted - (15 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y15",
+   "label": "Health benefit, $ (year 15)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y15 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 15",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y15",
+   "label": "Economic benefit, $ (year 15)",
+   "section": "calculations",
+   "formula": "if(15 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 15 * (1 + country_growth_rate) ^ 15 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (15 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y16",
+   "label": "Charity costs (year 16)",
+   "section": "calculations",
+   "formula": "if(16 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(16 >= stopping_point_if_unsuccessful, 16 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y16",
+   "label": "Government costs (year 16)",
+   "section": "calculations",
+   "formula": "if(16 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 16 * max(0, min(1, years_counted + gov_cost_extra_year - (16 - first_cost_year))), 0)",
+   "expected": 78714.97647,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y16",
+   "label": "Health benefit, DALYs (year 16)",
+   "section": "calculations",
+   "formula": "if(16 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 16 * max(0, min(1, years_counted - (16 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y16",
+   "label": "Health benefit, $ (year 16)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y16 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 16",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y16",
+   "label": "Economic benefit, $ (year 16)",
+   "section": "calculations",
+   "formula": "if(16 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 16 * (1 + country_growth_rate) ^ 16 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (16 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y17",
+   "label": "Charity costs (year 17)",
+   "section": "calculations",
+   "formula": "if(17 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(17 >= stopping_point_if_unsuccessful, 17 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y17",
+   "label": "Government costs (year 17)",
+   "section": "calculations",
+   "formula": "if(17 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 17 * max(0, min(1, years_counted + gov_cost_extra_year - (17 - first_cost_year))), 0)",
+   "expected": 80824.53784,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y17",
+   "label": "Health benefit, DALYs (year 17)",
+   "section": "calculations",
+   "formula": "if(17 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 17 * max(0, min(1, years_counted - (17 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y17",
+   "label": "Health benefit, $ (year 17)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y17 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 17",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y17",
+   "label": "Economic benefit, $ (year 17)",
+   "section": "calculations",
+   "formula": "if(17 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 17 * (1 + country_growth_rate) ^ 17 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (17 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y18",
+   "label": "Charity costs (year 18)",
+   "section": "calculations",
+   "formula": "if(18 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(18 >= stopping_point_if_unsuccessful, 18 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y18",
+   "label": "Government costs (year 18)",
+   "section": "calculations",
+   "formula": "if(18 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 18 * max(0, min(1, years_counted + gov_cost_extra_year - (18 - first_cost_year))), 0)",
+   "expected": 82990.63546,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y18",
+   "label": "Health benefit, DALYs (year 18)",
+   "section": "calculations",
+   "formula": "if(18 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 18 * max(0, min(1, years_counted - (18 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y18",
+   "label": "Health benefit, $ (year 18)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y18 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 18",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y18",
+   "label": "Economic benefit, $ (year 18)",
+   "section": "calculations",
+   "formula": "if(18 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 18 * (1 + country_growth_rate) ^ 18 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (18 - first_benefit_year - 1))))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y19",
+   "label": "Charity costs (year 19)",
+   "section": "calculations",
+   "formula": "if(19 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(19 >= stopping_point_if_unsuccessful, 19 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y19",
+   "label": "Government costs (year 19)",
+   "section": "calculations",
+   "formula": "if(19 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 19 * max(0, min(1, years_counted + gov_cost_extra_year - (19 - first_cost_year))), 0)",
+   "expected": 85214.78449,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y19",
+   "label": "Health benefit, DALYs (year 19)",
+   "section": "calculations",
+   "formula": "if(19 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 19 * max(0, min(1, years_counted - (19 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y19",
+   "label": "Health benefit, $ (year 19)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y19 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 19",
+   "expected": 19435568.29,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y19",
+   "label": "Economic benefit, $ (year 19)",
+   "section": "calculations",
+   "formula": "if(19 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 19 * (1 + country_growth_rate) ^ 19 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (19 - first_benefit_year - 1))))",
+   "expected": 5909689.028,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y20",
+   "label": "Charity costs (year 20)",
+   "section": "calculations",
+   "formula": "if(20 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(20 >= stopping_point_if_unsuccessful, 20 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y20",
+   "label": "Government costs (year 20)",
+   "section": "calculations",
+   "formula": "if(20 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 20 * max(0, min(1, years_counted + gov_cost_extra_year - (20 - first_cost_year))), 0)",
+   "expected": 87498.54071,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y20",
+   "label": "Health benefit, DALYs (year 20)",
+   "section": "calculations",
+   "formula": "if(20 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 20 * max(0, min(1, years_counted - (20 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y20",
+   "label": "Health benefit, $ (year 20)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y20 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 20",
+   "expected": 19940893.07,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y20",
+   "label": "Economic benefit, $ (year 20)",
+   "section": "calculations",
+   "formula": "if(20 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 20 * (1 + country_growth_rate) ^ 20 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (20 - first_benefit_year - 1))))",
+   "expected": 6063340.943,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y21",
+   "label": "Charity costs (year 21)",
+   "section": "calculations",
+   "formula": "if(21 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(21 >= stopping_point_if_unsuccessful, 21 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y21",
+   "label": "Government costs (year 21)",
+   "section": "calculations",
+   "formula": "if(21 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 21 * max(0, min(1, years_counted + gov_cost_extra_year - (21 - first_cost_year))), 0)",
+   "expected": 89843.5016,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y21",
+   "label": "Health benefit, DALYs (year 21)",
+   "section": "calculations",
+   "formula": "if(21 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 21 * max(0, min(1, years_counted - (21 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y21",
+   "label": "Health benefit, $ (year 21)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y21 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 21",
+   "expected": 20459356.29,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y21",
+   "label": "Economic benefit, $ (year 21)",
+   "section": "calculations",
+   "formula": "if(21 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 21 * (1 + country_growth_rate) ^ 21 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (21 - first_benefit_year - 1))))",
+   "expected": 6220987.808,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y22",
+   "label": "Charity costs (year 22)",
+   "section": "calculations",
+   "formula": "if(22 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(22 >= stopping_point_if_unsuccessful, 22 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y22",
+   "label": "Government costs (year 22)",
+   "section": "calculations",
+   "formula": "if(22 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 22 * max(0, min(1, years_counted + gov_cost_extra_year - (22 - first_cost_year))), 0)",
+   "expected": 92251.30745,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y22",
+   "label": "Health benefit, DALYs (year 22)",
+   "section": "calculations",
+   "formula": "if(22 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 22 * max(0, min(1, years_counted - (22 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y22",
+   "label": "Health benefit, $ (year 22)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y22 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 22",
+   "expected": 20991299.55,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y22",
+   "label": "Economic benefit, $ (year 22)",
+   "section": "calculations",
+   "formula": "if(22 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 22 * (1 + country_growth_rate) ^ 22 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (22 - first_benefit_year - 1))))",
+   "expected": 6382733.491,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y23",
+   "label": "Charity costs (year 23)",
+   "section": "calculations",
+   "formula": "if(23 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(23 >= stopping_point_if_unsuccessful, 23 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y23",
+   "label": "Government costs (year 23)",
+   "section": "calculations",
+   "formula": "if(23 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 23 * max(0, min(1, years_counted + gov_cost_extra_year - (23 - first_cost_year))), 0)",
+   "expected": 94723.64249,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y23",
+   "label": "Health benefit, DALYs (year 23)",
+   "section": "calculations",
+   "formula": "if(23 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 23 * max(0, min(1, years_counted - (23 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y23",
+   "label": "Health benefit, $ (year 23)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y23 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 23",
+   "expected": 21537073.34,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y23",
+   "label": "Economic benefit, $ (year 23)",
+   "section": "calculations",
+   "formula": "if(23 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 23 * (1 + country_growth_rate) ^ 23 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (23 - first_benefit_year - 1))))",
+   "expected": 6548684.561,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y24",
+   "label": "Charity costs (year 24)",
+   "section": "calculations",
+   "formula": "if(24 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(24 >= stopping_point_if_unsuccessful, 24 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y24",
+   "label": "Government costs (year 24)",
+   "section": "calculations",
+   "formula": "if(24 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 24 * max(0, min(1, years_counted + gov_cost_extra_year - (24 - first_cost_year))), 0)",
+   "expected": 97262.2361,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y24",
+   "label": "Health benefit, DALYs (year 24)",
+   "section": "calculations",
+   "formula": "if(24 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 24 * max(0, min(1, years_counted - (24 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y24",
+   "label": "Health benefit, $ (year 24)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y24 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 24",
+   "expected": 22097037.24,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y24",
+   "label": "Economic benefit, $ (year 24)",
+   "section": "calculations",
+   "formula": "if(24 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 24 * (1 + country_growth_rate) ^ 24 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (24 - first_benefit_year - 1))))",
+   "expected": 6718950.36,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y25",
+   "label": "Charity costs (year 25)",
+   "section": "calculations",
+   "formula": "if(25 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(25 >= stopping_point_if_unsuccessful, 25 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y25",
+   "label": "Government costs (year 25)",
+   "section": "calculations",
+   "formula": "if(25 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 25 * max(0, min(1, years_counted + gov_cost_extra_year - (25 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y25",
+   "label": "Health benefit, DALYs (year 25)",
+   "section": "calculations",
+   "formula": "if(25 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 25 * max(0, min(1, years_counted - (25 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y25",
+   "label": "Health benefit, $ (year 25)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y25 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 25",
+   "expected": 22671560.21,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y25",
+   "label": "Economic benefit, $ (year 25)",
+   "section": "calculations",
+   "formula": "if(25 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 25 * (1 + country_growth_rate) ^ 25 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (25 - first_benefit_year - 1))))",
+   "expected": 6893643.069,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y26",
+   "label": "Charity costs (year 26)",
+   "section": "calculations",
+   "formula": "if(26 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(26 >= stopping_point_if_unsuccessful, 26 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y26",
+   "label": "Government costs (year 26)",
+   "section": "calculations",
+   "formula": "if(26 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 26 * max(0, min(1, years_counted + gov_cost_extra_year - (26 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y26",
+   "label": "Health benefit, DALYs (year 26)",
+   "section": "calculations",
+   "formula": "if(26 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 26 * max(0, min(1, years_counted - (26 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y26",
+   "label": "Health benefit, $ (year 26)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y26 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 26",
+   "expected": 23261020.78,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y26",
+   "label": "Economic benefit, $ (year 26)",
+   "section": "calculations",
+   "formula": "if(26 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 26 * (1 + country_growth_rate) ^ 26 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (26 - first_benefit_year - 1))))",
+   "expected": 7072877.789,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y27",
+   "label": "Charity costs (year 27)",
+   "section": "calculations",
+   "formula": "if(27 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(27 >= stopping_point_if_unsuccessful, 27 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y27",
+   "label": "Government costs (year 27)",
+   "section": "calculations",
+   "formula": "if(27 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 27 * max(0, min(1, years_counted + gov_cost_extra_year - (27 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y27",
+   "label": "Health benefit, DALYs (year 27)",
+   "section": "calculations",
+   "formula": "if(27 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 27 * max(0, min(1, years_counted - (27 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y27",
+   "label": "Health benefit, $ (year 27)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y27 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 27",
+   "expected": 23865807.32,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y27",
+   "label": "Economic benefit, $ (year 27)",
+   "section": "calculations",
+   "formula": "if(27 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 27 * (1 + country_growth_rate) ^ 27 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (27 - first_benefit_year - 1))))",
+   "expected": 7256772.612,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y28",
+   "label": "Charity costs (year 28)",
+   "section": "calculations",
+   "formula": "if(28 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(28 >= stopping_point_if_unsuccessful, 28 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y28",
+   "label": "Government costs (year 28)",
+   "section": "calculations",
+   "formula": "if(28 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 28 * max(0, min(1, years_counted + gov_cost_extra_year - (28 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y28",
+   "label": "Health benefit, DALYs (year 28)",
+   "section": "calculations",
+   "formula": "if(28 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 28 * max(0, min(1, years_counted - (28 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y28",
+   "label": "Health benefit, $ (year 28)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y28 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 28",
+   "expected": 24486318.31,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y28",
+   "label": "Economic benefit, $ (year 28)",
+   "section": "calculations",
+   "formula": "if(28 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 28 * (1 + country_growth_rate) ^ 28 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (28 - first_benefit_year - 1))))",
+   "expected": 7445448.699,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y29",
+   "label": "Charity costs (year 29)",
+   "section": "calculations",
+   "formula": "if(29 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(29 >= stopping_point_if_unsuccessful, 29 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y29",
+   "label": "Government costs (year 29)",
+   "section": "calculations",
+   "formula": "if(29 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 29 * max(0, min(1, years_counted + gov_cost_extra_year - (29 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y29",
+   "label": "Health benefit, DALYs (year 29)",
+   "section": "calculations",
+   "formula": "if(29 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 29 * max(0, min(1, years_counted - (29 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y29",
+   "label": "Health benefit, $ (year 29)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y29 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 29",
+   "expected": 25122962.59,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y29",
+   "label": "Economic benefit, $ (year 29)",
+   "section": "calculations",
+   "formula": "if(29 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 29 * (1 + country_growth_rate) ^ 29 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (29 - first_benefit_year - 1))))",
+   "expected": 7639030.366,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y30",
+   "label": "Charity costs (year 30)",
+   "section": "calculations",
+   "formula": "if(30 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(30 >= stopping_point_if_unsuccessful, 30 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y30",
+   "label": "Government costs (year 30)",
+   "section": "calculations",
+   "formula": "if(30 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 30 * max(0, min(1, years_counted + gov_cost_extra_year - (30 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y30",
+   "label": "Health benefit, DALYs (year 30)",
+   "section": "calculations",
+   "formula": "if(30 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 30 * max(0, min(1, years_counted - (30 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y30",
+   "label": "Health benefit, $ (year 30)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y30 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 30",
+   "expected": 25776159.61,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y30",
+   "label": "Economic benefit, $ (year 30)",
+   "section": "calculations",
+   "formula": "if(30 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 30 * (1 + country_growth_rate) ^ 30 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (30 - first_benefit_year - 1))))",
+   "expected": 7837645.155,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y31",
+   "label": "Charity costs (year 31)",
+   "section": "calculations",
+   "formula": "if(31 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(31 >= stopping_point_if_unsuccessful, 31 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y31",
+   "label": "Government costs (year 31)",
+   "section": "calculations",
+   "formula": "if(31 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 31 * max(0, min(1, years_counted + gov_cost_extra_year - (31 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y31",
+   "label": "Health benefit, DALYs (year 31)",
+   "section": "calculations",
+   "formula": "if(31 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 31 * max(0, min(1, years_counted - (31 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y31",
+   "label": "Health benefit, $ (year 31)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y31 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 31",
+   "expected": 26446339.76,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y31",
+   "label": "Economic benefit, $ (year 31)",
+   "section": "calculations",
+   "formula": "if(31 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 31 * (1 + country_growth_rate) ^ 31 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (31 - first_benefit_year - 1))))",
+   "expected": 8041423.929,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y32",
+   "label": "Charity costs (year 32)",
+   "section": "calculations",
+   "formula": "if(32 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(32 >= stopping_point_if_unsuccessful, 32 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y32",
+   "label": "Government costs (year 32)",
+   "section": "calculations",
+   "formula": "if(32 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 32 * max(0, min(1, years_counted + gov_cost_extra_year - (32 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y32",
+   "label": "Health benefit, DALYs (year 32)",
+   "section": "calculations",
+   "formula": "if(32 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 32 * max(0, min(1, years_counted - (32 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y32",
+   "label": "Health benefit, $ (year 32)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y32 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 32",
+   "expected": 27133944.6,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y32",
+   "label": "Economic benefit, $ (year 32)",
+   "section": "calculations",
+   "formula": "if(32 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 32 * (1 + country_growth_rate) ^ 32 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (32 - first_benefit_year - 1))))",
+   "expected": 8250500.951,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y33",
+   "label": "Charity costs (year 33)",
+   "section": "calculations",
+   "formula": "if(33 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(33 >= stopping_point_if_unsuccessful, 33 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y33",
+   "label": "Government costs (year 33)",
+   "section": "calculations",
+   "formula": "if(33 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 33 * max(0, min(1, years_counted + gov_cost_extra_year - (33 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y33",
+   "label": "Health benefit, DALYs (year 33)",
+   "section": "calculations",
+   "formula": "if(33 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 33 * max(0, min(1, years_counted - (33 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y33",
+   "label": "Health benefit, $ (year 33)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y33 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 33",
+   "expected": 27839427.16,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y33",
+   "label": "Economic benefit, $ (year 33)",
+   "section": "calculations",
+   "formula": "if(33 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 33 * (1 + country_growth_rate) ^ 33 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (33 - first_benefit_year - 1))))",
+   "expected": 8465013.976,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y34",
+   "label": "Charity costs (year 34)",
+   "section": "calculations",
+   "formula": "if(34 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(34 >= stopping_point_if_unsuccessful, 34 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y34",
+   "label": "Government costs (year 34)",
+   "section": "calculations",
+   "formula": "if(34 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 34 * max(0, min(1, years_counted + gov_cost_extra_year - (34 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y34",
+   "label": "Health benefit, DALYs (year 34)",
+   "section": "calculations",
+   "formula": "if(34 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 34 * max(0, min(1, years_counted - (34 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y34",
+   "label": "Health benefit, $ (year 34)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y34 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 34",
+   "expected": 28563252.26,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y34",
+   "label": "Economic benefit, $ (year 34)",
+   "section": "calculations",
+   "formula": "if(34 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 34 * (1 + country_growth_rate) ^ 34 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (34 - first_benefit_year - 1))))",
+   "expected": 8685104.339,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y35",
+   "label": "Charity costs (year 35)",
+   "section": "calculations",
+   "formula": "if(35 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(35 >= stopping_point_if_unsuccessful, 35 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y35",
+   "label": "Government costs (year 35)",
+   "section": "calculations",
+   "formula": "if(35 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 35 * max(0, min(1, years_counted + gov_cost_extra_year - (35 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y35",
+   "label": "Health benefit, DALYs (year 35)",
+   "section": "calculations",
+   "formula": "if(35 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 35 * max(0, min(1, years_counted - (35 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y35",
+   "label": "Health benefit, $ (year 35)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y35 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 35",
+   "expected": 29305896.82,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y35",
+   "label": "Economic benefit, $ (year 35)",
+   "section": "calculations",
+   "formula": "if(35 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 35 * (1 + country_growth_rate) ^ 35 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (35 - first_benefit_year - 1))))",
+   "expected": 8910917.052,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y36",
+   "label": "Charity costs (year 36)",
+   "section": "calculations",
+   "formula": "if(36 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(36 >= stopping_point_if_unsuccessful, 36 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y36",
+   "label": "Government costs (year 36)",
+   "section": "calculations",
+   "formula": "if(36 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 36 * max(0, min(1, years_counted + gov_cost_extra_year - (36 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y36",
+   "label": "Health benefit, DALYs (year 36)",
+   "section": "calculations",
+   "formula": "if(36 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 36 * max(0, min(1, years_counted - (36 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y36",
+   "label": "Health benefit, $ (year 36)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y36 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 36",
+   "expected": 30067850.14,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y36",
+   "label": "Economic benefit, $ (year 36)",
+   "section": "calculations",
+   "formula": "if(36 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 36 * (1 + country_growth_rate) ^ 36 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (36 - first_benefit_year - 1))))",
+   "expected": 9142600.896,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y37",
+   "label": "Charity costs (year 37)",
+   "section": "calculations",
+   "formula": "if(37 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(37 >= stopping_point_if_unsuccessful, 37 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y37",
+   "label": "Government costs (year 37)",
+   "section": "calculations",
+   "formula": "if(37 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 37 * max(0, min(1, years_counted + gov_cost_extra_year - (37 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y37",
+   "label": "Health benefit, DALYs (year 37)",
+   "section": "calculations",
+   "formula": "if(37 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 37 * max(0, min(1, years_counted - (37 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y37",
+   "label": "Health benefit, $ (year 37)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y37 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 37",
+   "expected": 30849614.24,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y37",
+   "label": "Economic benefit, $ (year 37)",
+   "section": "calculations",
+   "formula": "if(37 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 37 * (1 + country_growth_rate) ^ 37 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (37 - first_benefit_year - 1))))",
+   "expected": 9380308.519,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y38",
+   "label": "Charity costs (year 38)",
+   "section": "calculations",
+   "formula": "if(38 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(38 >= stopping_point_if_unsuccessful, 38 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y38",
+   "label": "Government costs (year 38)",
+   "section": "calculations",
+   "formula": "if(38 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 38 * max(0, min(1, years_counted + gov_cost_extra_year - (38 - first_cost_year))), 0)",
+   "expected": 0,
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y38",
+   "label": "Health benefit, DALYs (year 38)",
+   "section": "calculations",
+   "formula": "if(38 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 38 * max(0, min(1, years_counted - (38 - first_benefit_year - 1))))",
+   "expected": 1087.587216,
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y38",
+   "label": "Health benefit, $ (year 38)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y38 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 38",
+   "expected": 31651704.21,
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y38",
+   "label": "Economic benefit, $ (year 38)",
+   "section": "calculations",
+   "formula": "if(38 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 38 * (1 + country_growth_rate) ^ 38 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (38 - first_benefit_year - 1))))",
+   "expected": 9624196.54,
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y39",
+   "label": "Charity costs (year 39)",
+   "section": "calculations",
+   "formula": "if(39 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(39 >= stopping_point_if_unsuccessful, 39 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y39",
+   "label": "Government costs (year 39)",
+   "section": "calculations",
+   "formula": "if(39 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 39 * max(0, min(1, years_counted + gov_cost_extra_year - (39 - first_cost_year))), 0)",
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y39",
+   "label": "Health benefit, DALYs (year 39)",
+   "section": "calculations",
+   "formula": "if(39 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 39 * max(0, min(1, years_counted - (39 - first_benefit_year - 1))))",
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y39",
+   "label": "Health benefit, $ (year 39)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y39 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 39",
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y39",
+   "label": "Economic benefit, $ (year 39)",
+   "section": "calculations",
+   "formula": "if(39 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 39 * (1 + country_growth_rate) ^ 39 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (39 - first_benefit_year - 1))))",
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y40",
+   "label": "Charity costs (year 40)",
+   "section": "calculations",
+   "formula": "if(40 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(40 >= stopping_point_if_unsuccessful, 40 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y40",
+   "label": "Government costs (year 40)",
+   "section": "calculations",
+   "formula": "if(40 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 40 * max(0, min(1, years_counted + gov_cost_extra_year - (40 - first_cost_year))), 0)",
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y40",
+   "label": "Health benefit, DALYs (year 40)",
+   "section": "calculations",
+   "formula": "if(40 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 40 * max(0, min(1, years_counted - (40 - first_benefit_year - 1))))",
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y40",
+   "label": "Health benefit, $ (year 40)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y40 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 40",
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y40",
+   "label": "Economic benefit, $ (year 40)",
+   "section": "calculations",
+   "formula": "if(40 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 40 * (1 + country_growth_rate) ^ 40 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (40 - first_benefit_year - 1))))",
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y41",
+   "label": "Charity costs (year 41)",
+   "section": "calculations",
+   "formula": "if(41 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(41 >= stopping_point_if_unsuccessful, 41 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y41",
+   "label": "Government costs (year 41)",
+   "section": "calculations",
+   "formula": "if(41 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 41 * max(0, min(1, years_counted + gov_cost_extra_year - (41 - first_cost_year))), 0)",
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y41",
+   "label": "Health benefit, DALYs (year 41)",
+   "section": "calculations",
+   "formula": "if(41 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 41 * max(0, min(1, years_counted - (41 - first_benefit_year - 1))))",
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y41",
+   "label": "Health benefit, $ (year 41)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y41 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 41",
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y41",
+   "label": "Economic benefit, $ (year 41)",
+   "section": "calculations",
+   "formula": "if(41 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 41 * (1 + country_growth_rate) ^ 41 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (41 - first_benefit_year - 1))))",
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y42",
+   "label": "Charity costs (year 42)",
+   "section": "calculations",
+   "formula": "if(42 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(42 >= stopping_point_if_unsuccessful, 42 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y42",
+   "label": "Government costs (year 42)",
+   "section": "calculations",
+   "formula": "if(42 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 42 * max(0, min(1, years_counted + gov_cost_extra_year - (42 - first_cost_year))), 0)",
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y42",
+   "label": "Health benefit, DALYs (year 42)",
+   "section": "calculations",
+   "formula": "if(42 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 42 * max(0, min(1, years_counted - (42 - first_benefit_year - 1))))",
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y42",
+   "label": "Health benefit, $ (year 42)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y42 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 42",
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y42",
+   "label": "Economic benefit, $ (year 42)",
+   "section": "calculations",
+   "formula": "if(42 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 42 * (1 + country_growth_rate) ^ 42 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (42 - first_benefit_year - 1))))",
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y43",
+   "label": "Charity costs (year 43)",
+   "section": "calculations",
+   "formula": "if(43 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(43 >= stopping_point_if_unsuccessful, 43 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y43",
+   "label": "Government costs (year 43)",
+   "section": "calculations",
+   "formula": "if(43 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 43 * max(0, min(1, years_counted + gov_cost_extra_year - (43 - first_cost_year))), 0)",
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y43",
+   "label": "Health benefit, DALYs (year 43)",
+   "section": "calculations",
+   "formula": "if(43 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 43 * max(0, min(1, years_counted - (43 - first_benefit_year - 1))))",
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y43",
+   "label": "Health benefit, $ (year 43)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y43 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 43",
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y43",
+   "label": "Economic benefit, $ (year 43)",
+   "section": "calculations",
+   "formula": "if(43 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 43 * (1 + country_growth_rate) ^ 43 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (43 - first_benefit_year - 1))))",
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y44",
+   "label": "Charity costs (year 44)",
+   "section": "calculations",
+   "formula": "if(44 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(44 >= stopping_point_if_unsuccessful, 44 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y44",
+   "label": "Government costs (year 44)",
+   "section": "calculations",
+   "formula": "if(44 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 44 * max(0, min(1, years_counted + gov_cost_extra_year - (44 - first_cost_year))), 0)",
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y44",
+   "label": "Health benefit, DALYs (year 44)",
+   "section": "calculations",
+   "formula": "if(44 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 44 * max(0, min(1, years_counted - (44 - first_benefit_year - 1))))",
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y44",
+   "label": "Health benefit, $ (year 44)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y44 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 44",
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y44",
+   "label": "Economic benefit, $ (year 44)",
+   "section": "calculations",
+   "formula": "if(44 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 44 * (1 + country_growth_rate) ^ 44 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (44 - first_benefit_year - 1))))",
+   "format": "usd"
+  },
+  {
+   "id": "charity_costs_y45",
+   "label": "Charity costs (year 45)",
+   "section": "calculations",
+   "formula": "if(45 <= round(stopping_point_if_unsuccessful), ongoing_charity_costs, if(and(45 >= stopping_point_if_unsuccessful, 45 <= charity_years_operating), reduced_ongoing_charity_costs * counterfactual_impact * probability_of_success, 0))",
+   "format": "usd"
+  },
+  {
+   "id": "government_costs_y45",
+   "label": "Government costs (year 45)",
+   "section": "calculations",
+   "formula": "if(45 >= first_cost_year, ongoing_cost_of_regulation * discount_to_government_costs * probability_of_success * counterfactual_impact * (1 + population_growth_rate) ^ 45 * max(0, min(1, years_counted + gov_cost_extra_year - (45 - first_cost_year))), 0)",
+   "format": "usd"
+  },
+  {
+   "id": "health_benefit_dalys_y45",
+   "label": "Health benefit, DALYs (year 45)",
+   "section": "calculations",
+   "formula": "if(45 <= first_benefit_year, 0, dalys_averted * counterfactual_impact * probability_of_success * (1 + trend_in_alcohol_consumption) ^ 45 * max(0, min(1, years_counted - (45 - first_benefit_year - 1))))",
+   "format": "number"
+  },
+  {
+   "id": "health_benefit_y45",
+   "label": "Health benefit, $ (year 45)",
+   "section": "calculations",
+   "formula": "health_benefit_dalys_y45 * country_income_per_capita * moral_weight * (1 + country_growth_rate) ^ 45",
+   "format": "usd"
+  },
+  {
+   "id": "economic_benefit_y45",
+   "label": "Economic benefit, $ (year 45)",
+   "section": "calculations",
+   "formula": "if(45 <= first_benefit_year, 0, economic_benefits * (1 + trend_in_alcohol_consumption) ^ 45 * (1 + country_growth_rate) ^ 45 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (45 - first_benefit_year - 1))))",
+   "format": "usd"
+  },
+  {
+   "id": "discounted_health_benefit",
+   "label": "Discounted health benefit ($)",
+   "section": "outputs",
+   "formula": "npv(discount_rate, health_benefit_y1, health_benefit_y2, health_benefit_y3, health_benefit_y4, health_benefit_y5, health_benefit_y6, health_benefit_y7, health_benefit_y8, health_benefit_y9, health_benefit_y10, health_benefit_y11, health_benefit_y12, health_benefit_y13, health_benefit_y14, health_benefit_y15, health_benefit_y16, health_benefit_y17, health_benefit_y18, health_benefit_y19, health_benefit_y20, health_benefit_y21, health_benefit_y22, health_benefit_y23, health_benefit_y24, health_benefit_y25, health_benefit_y26, health_benefit_y27, health_benefit_y28, health_benefit_y29, health_benefit_y30, health_benefit_y31, health_benefit_y32, health_benefit_y33, health_benefit_y34, health_benefit_y35, health_benefit_y36, health_benefit_y37, health_benefit_y38, health_benefit_y39, health_benefit_y40, health_benefit_y41, health_benefit_y42, health_benefit_y43, health_benefit_y44, health_benefit_y45)",
+   "expected": 162705562.6,
+   "format": "usd"
+  },
+  {
+   "id": "discounted_income_benefit",
+   "label": "Discounted income benefit ($)",
+   "section": "outputs",
+   "formula": "npv(discount_rate, economic_benefit_y1, economic_benefit_y2, economic_benefit_y3, economic_benefit_y4, economic_benefit_y5, economic_benefit_y6, economic_benefit_y7, economic_benefit_y8, economic_benefit_y9, economic_benefit_y10, economic_benefit_y11, economic_benefit_y12, economic_benefit_y13, economic_benefit_y14, economic_benefit_y15, economic_benefit_y16, economic_benefit_y17, economic_benefit_y18, economic_benefit_y19, economic_benefit_y20, economic_benefit_y21, economic_benefit_y22, economic_benefit_y23, economic_benefit_y24, economic_benefit_y25, economic_benefit_y26, economic_benefit_y27, economic_benefit_y28, economic_benefit_y29, economic_benefit_y30, economic_benefit_y31, economic_benefit_y32, economic_benefit_y33, economic_benefit_y34, economic_benefit_y35, economic_benefit_y36, economic_benefit_y37, economic_benefit_y38, economic_benefit_y39, economic_benefit_y40, economic_benefit_y41, economic_benefit_y42, economic_benefit_y43, economic_benefit_y44, economic_benefit_y45)",
+   "expected": 49473175.37,
+   "format": "usd"
+  },
+  {
+   "id": "total_discounted_benefit",
+   "label": "Total discounted benefit ($)",
+   "section": "outputs",
+   "formula": "discounted_income_benefit + discounted_health_benefit",
+   "expected": 212178738,
+   "format": "usd"
+  },
+  {
+   "id": "discounted_costs",
+   "label": "Discounted costs, charity and government",
+   "section": "outputs",
+   "formula": "npv(discount_rate, charity_costs_y1, charity_costs_y2, charity_costs_y3, charity_costs_y4, charity_costs_y5, charity_costs_y6, charity_costs_y7, charity_costs_y8, charity_costs_y9, charity_costs_y10, charity_costs_y11, charity_costs_y12, charity_costs_y13, charity_costs_y14, charity_costs_y15, charity_costs_y16, charity_costs_y17, charity_costs_y18, charity_costs_y19, charity_costs_y20, charity_costs_y21, charity_costs_y22, charity_costs_y23, charity_costs_y24, charity_costs_y25, charity_costs_y26, charity_costs_y27, charity_costs_y28, charity_costs_y29, charity_costs_y30, charity_costs_y31, charity_costs_y32, charity_costs_y33, charity_costs_y34, charity_costs_y35, charity_costs_y36, charity_costs_y37, charity_costs_y38, charity_costs_y39, charity_costs_y40, charity_costs_y41, charity_costs_y42, charity_costs_y43, charity_costs_y44, charity_costs_y45) + npv(discount_rate, government_costs_y1, government_costs_y2, government_costs_y3, government_costs_y4, government_costs_y5, government_costs_y6, government_costs_y7, government_costs_y8, government_costs_y9, government_costs_y10, government_costs_y11, government_costs_y12, government_costs_y13, government_costs_y14, government_costs_y15, government_costs_y16, government_costs_y17, government_costs_y18, government_costs_y19, government_costs_y20, government_costs_y21, government_costs_y22, government_costs_y23, government_costs_y24, government_costs_y25, government_costs_y26, government_costs_y27, government_costs_y28, government_costs_y29, government_costs_y30, government_costs_y31, government_costs_y32, government_costs_y33, government_costs_y34, government_costs_y35, government_costs_y36, government_costs_y37, government_costs_y38, government_costs_y39, government_costs_y40, government_costs_y41, government_costs_y42, government_costs_y43, government_costs_y44, government_costs_y45)",
+   "expected": 1896955.691,
+   "format": "usd"
+  },
+  {
+   "id": "net_benefit",
+   "label": "Net benefit",
+   "section": "outputs",
+   "formula": "total_discounted_benefit - discounted_costs",
+   "expected": 210281782.3,
+   "format": "usd"
+  },
+  {
+   "id": "benefit_cost_ratio",
+   "label": "Benefit-cost ratio",
+   "section": "outputs",
+   "formula": "total_discounted_benefit / discounted_costs",
+   "expected": 111.8522373,
+   "format": "number",
+   "explainer": "The report's 115:1 is the mean of the uncertainty tab's simulation (CEA tab); this is the same model at the central inputs."
+  },
+  {
+   "id": "cost_per_daly_equivalent",
+   "label": "Cost per DALY equivalent",
+   "section": "outputs",
+   "formula": "discounted_costs / (total_discounted_benefit / (country_income_per_capita * moral_weight))",
+   "expected": 98.10443017,
+   "format": "usd",
+   "explainer": "Ambitious Impact's bottom line at its central inputs (the point-estimate tab, without its co-founder and funding counterfactuals, which its 'CEA with counterfactuals' tab adds). The report's $96 per DALY equivalent is the mean of the simulation behind its 115:1 benefit-cost ratio."
+  },
+  {
+   "id": "staff_cost_share",
+   "section": "staff_pay",
+   "label": "Staff pay as a share of program cost",
+   "format": "percent",
+   "explainer": "Default for research, technical assistance and policy work: mostly people. Our judgment; we haven't seen this grant's breakdown.",
+   "formula": "@staff_pay.share_research_policy"
+  },
+  {
+   "id": "salary_gap",
+   "section": "staff_pay",
+   "label": "Pay gap versus comparable jobs elsewhere",
+   "format": "percent",
+   "explainer": "Researchers and advisers could typically earn considerably more in consulting or industry. Our judgment.",
+   "formula": "@staff_pay.gap_research_policy"
+  },
+  {
+   "id": "salary_sacrifice",
+   "section": "staff_pay",
+   "label": "Salary forgone by staff per dollar of cost (in-kind donation)",
+   "format": "number",
+   "formula": "staff_cost_share * salary_gap / (1 - salary_gap)"
+  },
+  {
+   "id": "donor_cost_share",
+   "section": "staff_pay",
+   "label": "Share of the full cost paid in cash",
+   "format": "percent",
+   "formula": "1 / (1 + if($resource_shares, salary_sacrifice, 0))",
+   "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%."
+  },
+  {
+   "id": "charity_discounted_costs",
+   "section": "bottom_line",
+   "label": "Charity's discounted costs",
+   "format": "usd",
+   "formula": "npv(discount_rate, charity_costs_y1, charity_costs_y2, charity_costs_y3, charity_costs_y4, charity_costs_y5, charity_costs_y6, charity_costs_y7, charity_costs_y8, charity_costs_y9, charity_costs_y10, charity_costs_y11, charity_costs_y12, charity_costs_y13, charity_costs_y14, charity_costs_y15, charity_costs_y16, charity_costs_y17, charity_costs_y18, charity_costs_y19, charity_costs_y20, charity_costs_y21, charity_costs_y22, charity_costs_y23, charity_costs_y24, charity_costs_y25, charity_costs_y26, charity_costs_y27, charity_costs_y28, charity_costs_y29, charity_costs_y30, charity_costs_y31, charity_costs_y32, charity_costs_y33, charity_costs_y34, charity_costs_y35, charity_costs_y36, charity_costs_y37, charity_costs_y38, charity_costs_y39, charity_costs_y40, charity_costs_y41, charity_costs_y42, charity_costs_y43, charity_costs_y44, charity_costs_y45)",
+   "explainer": "The charity's own costs, discounted as Ambitious Impact discounts them (its sheet sums them with the government's)."
+  },
+  {
+   "id": "adopter_cost_out",
+   "section": "bottom_line",
+   "label": "Cost Ambitious Impact counts per dollar of the charity's own (the government's costs leave the cost)",
+   "format": "number",
+   "formula": "discounted_costs / charity_discounted_costs",
+   "published": 1,
+   "explainer": "**Changed for consistency.** The government that would run the higher alcohol tax does so only because of the charity, so it is credited through the share below (mobiliser_share), not by counting its money in the cost (docs/normalization.md 2.24): counted in both, it would be cut twice. The evaluator view keeps Ambitious Impact's cost (1)."
+  },
+  {
+   "id": "health_dalys_discounted",
+   "section": "bottom_line",
+   "label": "Health gain, discounted DALYs",
+   "format": "number",
+   "formula": "discounted_health_benefit / (country_income_per_capita * moral_weight)",
+   "explainer": "Ambitious Impact's discounted health benefit back in DALYs (with income growth at 0 in our view, the discounted DALYs themselves)."
+  },
+  {
+   "id": "income_dalys_discounted",
+   "section": "bottom_line",
+   "label": "Economic gain, discounted DALY-equivalents",
+   "format": "number",
+   "formula": "discounted_income_benefit / (country_income_per_capita * moral_weight)",
+   "explainer": "The economic gain as a share of a year's income per person, valued at the shared value of income in healthy years (moral_weight, changed for consistency)."
+  },
+  {
+   "id": "death_value_in_dalys",
+   "section": "bottom_line",
+   "label": "Value of one of these deaths averted, by age, in healthy years",
+   "format": "number",
+   "formula": "(@death_ages.alcohol_share_5_14_lbr * @moral_weights.uov_per_death_age_5_14 + @death_ages.alcohol_share_15_49_lbr * @moral_weights.uov_per_death_age_15_49 + @death_ages.alcohol_share_50_69_lbr * @moral_weights.uov_per_death_age_50_74 + @death_ages.alcohol_share_70plus_lbr * 0.5 * (@moral_weights.givewell_age_70_74 + @moral_weights.givewell_age_75_79)) * $life_value_multiplier / $uov_per_daly",
+   "explainer": "Every death the site counts is valued by the age it happens at (docs/normalization.md, decision 2026-10-31 #4): GiveWell's moral weights for 5 to 14, 15 to 49, 50 to 74 (for 50 to 69) and the mean of 70 to 74 and 75 to 79 (for 70 and over), over the ages of alcohol deaths in Liberia (GBD 2023; facts: death_ages), the shared stand-in for a sub-Saharan African country: half of them at 15 to 49. Times how much Your values weigh a life, in healthy years at the shared rate."
+  },
+  {
+   "id": "gbd_daly_revaluation",
+   "section": "bottom_line",
+   "label": "Our value of one of Ambitious Impact's GBD DALYs (deaths valued by age), per DALY",
+   "format": "percent",
+   "formula": "@death_ages.alcohol_yld_share + @death_ages.alcohol_deaths_per_daly_west_africa * death_value_in_dalys",
+   "published": 1,
+   "explainer": "**Changed for consistency.** Ambitious Impact counts the Global Burden of Disease's DALYs for alcohol in sub-Saharan Africa: mostly years of life lost to deaths, at GBD's life expectancy, untouched by the value-of-life slider. Our view splits each DALY into the illness part (alcohol_yld_share, kept as DALYs) and the deaths behind the rest (alcohol_deaths_per_daly_west_africa, about 45 DALYs per alcohol death in Liberia and Guinea-Bissau, a judgment), and values those deaths by age (the row above). The evaluator view keeps 1."
+  },
+  {
+   "id": "harm_to_others_share",
+   "section": "bottom_line",
+   "label": "Side effect: harm to others from heavy drinking averted, as a share of the drinkers' own burden",
+   "format": "percent",
+   "formula": "@alcohol.harm_to_others_share",
+   "side_effect": "added",
+   "published": 0,
+   "explainer": "A step Ambitious Impact leaves out: GBD's alcohol burden is the drinkers' own, so violence against others, others killed on the roads and fetal alcohol harm fall outside it (shared, facts: alcohol). Its economic costs (criminal justice, damage) are already in the economic gain. 0 in the evaluator view."
+  },
+  {
+   "id": "our_dalys_total",
+   "section": "bottom_line",
+   "label": "The good done, in healthy years at our values (discounted)",
+   "format": "number",
+   "formula": "health_dalys_discounted * gbd_daly_revaluation * (1 + harm_to_others_share) + income_dalys_discounted",
+   "explainer": "The health gain valued with deaths by age and the side effect, plus the economic gain."
+  },
+  {
+   "id": "value_ratio",
+   "section": "bottom_line",
+   "label": "Our value of Ambitious Impact's DALY-equivalents, per DALY-equivalent",
+   "format": "percent",
+   "formula": "our_dalys_total / (health_dalys_discounted + income_dalys_discounted)",
+   "published": 1,
+   "explainer": "**Changed for consistency.** The rows above over Ambitious Impact's own count of the same DALY-equivalents; 1 in the evaluator view."
+  },
+  {
+   "id": "gov_cost_share_of_good",
+   "section": "bottom_line",
+   "label": "Government's costs, at what the money would otherwise have done, as a share of the good done",
+   "format": "percent",
+   "formula": "(discounted_costs - charity_discounted_costs) / discount_to_government_costs * @givewell_shared.cf_value_government / $uov_per_daly / our_dalys_total",
+   "published": 0,
+   "explainer": "**Changed for consistency.** The government's discounted cost of running the tax (Ambitious Impact's yearly cost a person ($0.084 in our view, the WHO costing), weighted by the chance of success, over the years the reform counts, without its 50% discount), valued at GiveWell's figure for what a dollar a government spends would otherwise have done (@givewell_shared.cf_value_government), as a share of the good done: the good is net of it, as for every mobilised cost (docs/normalization.md 2.24). Ambitious Impact's 50% discount on these costs answers the same question in its view. A tax is a transfer, so it brings no compliance cost (2.21); the tax revenue raised and drinkers' lost enjoyment are not counted, as in Ambitious Impact's model. 0 in the evaluator view."
+  },
+  {
+   "id": "mobiliser_share",
+   "section": "bottom_line",
+   "label": "This charity's share of the good done with money, work or budgets it brings in",
+   "format": "percent",
+   "formula": "$mobiliser_share",
+   "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): the charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work."
+  },
+  {
+   "id": "dalys_per_dollar",
+   "section": "bottom_line",
+   "label": "DALYs averted per dollar",
+   "formula": "((1 / cost_per_daly_equivalent) * donor_cost_share) * adopter_cost_out * value_ratio * (1 - gov_cost_share_of_good) * mobiliser_share",
+   "explainer": "Ambitious Impact's DALY-equivalents per dollar of all costs, per dollar of the charity's own costs (adopter_cost_out), at our values (value_ratio), net of what the government's costs would otherwise have done, times the charity's share of the good that others carry out (mobiliser_share).\n\nWith credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
+  }
+ ],
+ "output": {
+  "row": "dalys_per_dollar",
+  "unit": "daly",
+  "label": "DALYs averted per dollar",
+  "native": {
+   "row": "cost_per_daly_equivalent",
+   "unit": "$ per DALY equivalent, charity and government costs (50% alcohol excise increase, average sub-Saharan African country)"
+  }
+ },
+ "summary": "Ambitious Impact's 2020 estimate for a new charity advocating for higher alcohol taxes, here a 50% rise in the excise in a notional average sub-Saharan African country. The idea the Center for Alcohol Policy Solutions was founded to run (it has since merged). A re-implementation of the report's point-estimate tab, traced cell by cell from its cost per DALY equivalent counting the charity's and the government's costs ($98; the report's $96 and 115:1 benefit-cost ratio are the mean of its simulation). The benefit is health (about three quarters) and the economic costs of drinking avoided, after a 5.5% chance that the tax passes. Our view values the deaths behind the health gain at the ages of alcohol deaths in Liberia, the shared stand-in for the region.",
+ "theoretical": {
+  "reason": "Ambitious Impact's estimate of the idea, written before the charity existed; not based on the charity's own results.",
+  "runs": "No longer runs it: Ambitious Impact's charity directory lists the Center for Alcohol Policy Solutions (2021 cohort, Sri Lanka) as merged, without naming the partner. Its own site is dated 2021; its last reported work is a Sri Lanka alcohol-policy investment case that Movendi International announced in September 2025 as \"made possible through a grant from Charity Entrepreneurship\", linking to this charity's page (https://movendi.ngo/policy-updates/2025/09/01/first-of-its-kind-investment-case-shows-why-alcohol-policy-delivers-major-returns-for-health-and-development/). AIM modelled an average sub-Saharan African country.",
+  "url": "https://www.ambitiousimpact.com/our-charities",
+  "checked": "2026-12-01"
+ }
+}

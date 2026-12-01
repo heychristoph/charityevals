@@ -1,0 +1,727 @@
+{
+  "id": "fortify-health-hli-blind",
+  "name": "Fortify Health (HLI, 2024)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {
+    "IND": 1
+  },
+  "beneficiaries_note": "Fortify Health's partner mills are in India (the report's \"various Indian states\"; the charity's site names Gujarat, Maharashtra and Madhya Pradesh).",
+  "missing_data": {
+    "thin_share": 1,
+    "note": "Thin: two of the three years' reach are forecasts, and the wellbeing effects come from correlational and Mendelian randomisation studies of anaemia and depression and from one trial of high-dose iron pills in pregnancy, not from studies of fortified flour's effect on wellbeing."
+  },
+  "estimate_basis": "marginal",
+  "charity": "fortify-health",
+  "owner": "hli",
+  "mobilised": false,
+  "summary": "Helps flour mills in India add iron to wheat flour sold on the open market. The Happier Lives Institute's estimate of the wellbeing effects of the next three years of Fortify Health's open-market programme (WELLBYs per $1,000), rebuilt from the tables in its report.",
+  "source": {
+    "publisher": "Happier Lives Institute",
+    "title": "Ironing out wellbeing: a shallow exploration into the wellbeing cost-effectiveness of fortifying wheat with iron (Fortify Health)",
+    "url": "https://www.happierlivesinstitute.org/report/how-iron-fortification-impacts-happiness-a-charity-evaluation-of-fortify-health/",
+    "sheet": "https://docs.google.com/spreadsheets/d/16WypWBxCXP3-QtP4o-H09XR_JinDqMoP445Lot-ACUs/edit",
+    "published": "2024-11-26",
+    "retrieved": "2026-12-01",
+    "license": "© Happier Lives Institute; no licence published. Numbers cited as facts with their source."
+  },
+  "resources": [
+    {
+      "title": "HLI, Ironing out wellbeing: Fortify Health (2024)",
+      "url": "https://www.happierlivesinstitute.org/report/how-iron-fortification-impacts-happiness-a-charity-evaluation-of-fortify-health/",
+      "type": "evaluation",
+      "note": "HLI links a calculations sheet (docs.google.com/spreadsheets/d/16WypWBxCXP3-QtP4o-H09XR_JinDqMoP445Lot-ACUs) that could not be opened for this import, so the model is built from the report's Tables 4 to 10 and text, each figure quoted on its row. Two inputs are set to the values the tables' own totals imply (anaemia prevalence, share pregnant), as their rows say."
+    },
+    {
+      "title": "HLI, Ironing out wellbeing (PDF)",
+      "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+      "type": "evaluation"
+    },
+    {
+      "title": "HLI, Fortify Health comprehensive summary (December 2024)",
+      "url": "https://www.happierlivesinstitute.org/fortify-health-summary/",
+      "type": "evaluation",
+      "note": "HLI's summary page: $46 a WELLBY, 22 WELLBYs per $1,000, \"not rising above 37 to 68\" with economies of scale."
+    },
+    {
+      "title": "Fortify Health",
+      "url": "https://www.fortifyhealth.global",
+      "type": "charity"
+    }
+  ],
+  "evaluator": {
+    "name": "HLI",
+    "assumptions": {
+      "resource_shares": 0,
+      "discount_rate": 0,
+      "daly_per_wellby": 0.575
+    }
+  },
+  "sections": [
+    {
+      "id": "reach",
+      "title": "People fed and cost, next three years (report Tables 4 to 6)",
+      "explainer": "HLI estimates Fortify Health's next three years of the open-market programme (July 2024 to June 2027), from the charity's production and budget forecasts. Government and institutional partnerships are left out, their costs and effects both."
+    },
+    {
+      "id": "anaemia",
+      "title": "Less anaemia while the flour is eaten (Table 7)",
+      "explainer": "Anaemic people are happier while fortified flour cuts their anaemia: the wellbeing burden of anaemia (from its link to depression) times the share of anaemia fortification ends, for each anaemic person fed for a year."
+    },
+    {
+      "id": "in_utero",
+      "title": "Children of mothers who ate fortified flour in pregnancy (Table 9)",
+      "explainer": "A trial of 60 mg iron pills in pregnancy found the children less anxious and depressed at age 12. HLI scales that down to fortification's dose of about 4 mg and for replicability, and counts it for every pregnancy among the people fed."
+    },
+    {
+      "id": "bottom",
+      "title": "HLI's bottom line (Table 10)"
+    },
+    {
+      "id": "per_dollar",
+      "title": "Discounting and what HLI leaves out",
+      "kind": "ours",
+      "explainer": "charityevals' steps, not HLI's. HLI counts a year of better wellbeing the same whenever it comes; in our view the children's later benefit counts less at the discount rate under Your values (the evaluator view sets it to 0). Effects HLI leaves out get a row of their own."
+    },
+    {
+      "id": "staff_pay",
+      "title": "Staff pay and the mills' own costs",
+      "kind": "ours",
+      "explainer": "charityevals' step, not the evaluator's: with credit by share of resources on, staff's pay below what they could earn elsewhere and the mills' own fortification costs count as contributions and get their share of the outcome. Off by default."
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 pays for iron-fortified flour for **{wbp1k_unadjusted / wellbys_per_person_fed} people for a year** in India, making anaemic people happier and helping the children of women who are pregnant.",
+    "questions": {
+      "anaemia_reduction_trials": "How much does iron-fortified flour cut anaemia?",
+      "anaemia_depression_d": "How much less happy is a year with anaemia, in standard deviations?",
+      "wellbys_per_child_60mg": "How much happier over their lives are children whose mothers took high-dose iron in pregnancy?",
+      "replicability_adj": "How much of the studies' effects would hold up if they were repeated?",
+      "inutero_benefit_delay_years": "How many years after the pregnancy do the children mostly benefit?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Fortify Health"
+      },
+      {
+        "op": "÷ {1000 * wellbys_per_person_fed / wbp1k_unadjusted|$}",
+        "text": "per person fed fortified flour for a year"
+      },
+      {
+        "total": "wbp1k_unadjusted / wellbys_per_person_fed",
+        "text": "people fed fortified flour for a year"
+      },
+      {
+        "op": "× {wellbys_per_1000 * wellbys_per_person_fed / wbp1k_unadjusted}",
+        "text": "years of life one point happier each (on a 0 to 10 scale), most of it for anaemic people and unborn children"
+      },
+      {
+        "total": "wellbys_per_1000",
+        "text": "years of life one point happier"
+      },
+      {
+        "op": "× {result / wellbys_per_1000}",
+        "text": "years of healthy life for each, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "people_fed_2024",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People fed fortified flour for a year, July 2024 to June 2025",
+      "format": "number",
+      "unit": "people",
+      "value": 3965764,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Table 4 and Table 6",
+        "quote": "People fed for one year | 3,965,764",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Fortify Health's partner mills' fortified flour, historical (Fortify Health's own production, as HLI's table labels it), after HLI's two cuts: 22% of flour wasted before it is eaten (Fortify Health's estimate) and 10% off for mills that might have fortified without Fortify Health (its CEO says it is responsible for more than 90% of the production). The flour eaten (296,058 tonnes in Table 4) is divided by a daily intake of about 205 g (the 2011–12 national consumption survey for Fortify Health's states) over 365 days; the table's counts imply 204.53 g, so the counts are taken as printed. Only the open-market programme is counted, not Fortify Health's government and institutional partnerships."
+    },
+    {
+      "id": "people_fed_2025",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People fed fortified flour for a year, July 2025 to June 2026",
+      "format": "number",
+      "unit": "people",
+      "value": 5992349,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Table 4 and Table 6",
+        "quote": "People fed for one year | 5,992,349",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Fortify Health's partner mills' fortified flour, forecast, after HLI's two cuts: 22% of flour wasted before it is eaten (Fortify Health's estimate) and 10% off for mills that might have fortified without Fortify Health (its CEO says it is responsible for more than 90% of the production). The flour eaten (447,350 tonnes in Table 4) is divided by a daily intake of about 205 g (the 2011–12 national consumption survey for Fortify Health's states) over 365 days; the table's counts imply 204.53 g, so the counts are taken as printed. Only the open-market programme is counted, not Fortify Health's government and institutional partnerships."
+    },
+    {
+      "id": "people_fed_2026",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People fed fortified flour for a year, July 2026 to June 2027",
+      "format": "number",
+      "unit": "people",
+      "value": 8803040,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Table 4 and Table 6",
+        "quote": "People fed for one year | 8,803,040",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Fortify Health's partner mills' fortified flour, forecast, after HLI's two cuts: 22% of flour wasted before it is eaten (Fortify Health's estimate) and 10% off for mills that might have fortified without Fortify Health (its CEO says it is responsible for more than 90% of the production). The flour eaten (657,177 tonnes in Table 4) is divided by a daily intake of about 205 g (the 2011–12 national consumption survey for Fortify Health's states) over 365 days; the table's counts imply 204.53 g, so the counts are taken as printed. Only the open-market programme is counted, not Fortify Health's government and institutional partnerships."
+    },
+    {
+      "id": "cost_2024",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Open-market programme cost, July 2024 to June 2025",
+      "format": "usd",
+      "unit": "$",
+      "value": 2558512,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Table 5 and Table 6",
+        "quote": "Total cost (w/ discount) | $2,558,512",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Fortify Health's budget for the open-market programme (premix, microdosers, equipment, training, quality testing and expansion to new mills), less 30%: HLI's correction because the programme's costs have come in about 30% under budget in the past. HLI doesn't print the budget before the cut."
+    },
+    {
+      "id": "cost_2025",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Open-market programme cost, July 2025 to June 2026",
+      "format": "usd",
+      "unit": "$",
+      "value": 3211238,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Table 5 and Table 6",
+        "quote": "Total cost (w/ discount) | $3,211,238",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Fortify Health's budget for the open-market programme (premix, microdosers, equipment, training, quality testing and expansion to new mills), less 30%: HLI's correction because the programme's costs have come in about 30% under budget in the past. HLI doesn't print the budget before the cut."
+    },
+    {
+      "id": "cost_2026",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Open-market programme cost, July 2026 to June 2027",
+      "format": "usd",
+      "unit": "$",
+      "value": 3785980,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Table 5 and Table 6",
+        "quote": "Total cost (w/ discount) | $3,785,980",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Fortify Health's budget for the open-market programme (premix, microdosers, equipment, training, quality testing and expansion to new mills), less 30%: HLI's correction because the programme's costs have come in about 30% under budget in the past. HLI doesn't print the budget before the cut."
+    },
+    {
+      "id": "people_fed_avg",
+      "section": "reach",
+      "label": "People fed for a year, average of the next three years",
+      "format": "number",
+      "unit": "people",
+      "formula": "avg(people_fed_2024, people_fed_2025, people_fed_2026)",
+      "expected": 6253717.54,
+      "explainer": "HLI: \"Number of people fed for a year 6,253,717.54\" (Table 7). The average of the three rounded counts above is 0.13 higher."
+    },
+    {
+      "id": "total_expenditure",
+      "section": "reach",
+      "label": "Programme cost a year, average of the next three years",
+      "format": "usd",
+      "unit": "$",
+      "formula": "avg(cost_2024, cost_2025, cost_2026)",
+      "expected": 3185243.55,
+      "explainer": "HLI: \"Total Expenditure 3,185,243.55\" (Table 10)."
+    },
+    {
+      "id": "cost_per_person_2024",
+      "section": "reach",
+      "label": "Cost per person fed for a year, July 2024 to June 2025",
+      "format": "usd",
+      "unit": "$",
+      "formula": "cost_2024 / people_fed_2024",
+      "expected": 0.6451498374588099,
+      "explainer": "HLI's Table 6 prints $0.65."
+    },
+    {
+      "id": "cost_per_person_2025",
+      "section": "reach",
+      "label": "Cost per person fed for a year, July 2025 to June 2026",
+      "format": "usd",
+      "unit": "$",
+      "formula": "cost_2025 / people_fed_2025",
+      "expected": 0.5358896819928212,
+      "explainer": "HLI's Table 6 prints $0.54."
+    },
+    {
+      "id": "cost_per_person_2026",
+      "section": "reach",
+      "label": "Cost per person fed for a year, July 2026 to June 2027",
+      "format": "usd",
+      "unit": "$",
+      "formula": "cost_2026 / people_fed_2026",
+      "expected": 0.4300764281430051,
+      "explainer": "HLI's Table 6 prints $0.43."
+    },
+    {
+      "id": "cost_per_person_avg",
+      "section": "reach",
+      "label": "Cost per person fed for a year, average of the three years",
+      "format": "usd",
+      "unit": "$",
+      "formula": "avg(cost_per_person_2024, cost_per_person_2025, cost_per_person_2026)",
+      "expected": 0.5370386491982121,
+      "explainer": "HLI: \"Average across next 3 years $0.54\" (Table 6). HLI's bottom line divides by each year's cost per person and averages the three results (below), which matches this figure's logic rather than total WELLBYs over total cost."
+    },
+    {
+      "id": "anaemia_depression_d",
+      "domain": "positive",
+      "section": "anaemia",
+      "label": "Wellbeing burden of anaemia, in standard deviations (Cohen's d)",
+      "format": "number",
+      "value": 0.049,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report",
+        "url": "https://www.happierlivesinstitute.org/report/how-iron-fortification-impacts-happiness-a-charity-evaluation-of-fortify-health/",
+        "page": "Section 2 and Table 2; Table 7",
+        "quote": "Effect in Cohen's d of above OR | 0.05",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "HLI's odds ratio of 1.09 between anaemia and depression, converted to a standardised effect with an online converter (escal.site; the report prints 0.049, Table 7 rounds to 0.05). The odds ratio is the geometric mean of two bodies of evidence: four correlational studies (geometric mean 1.53, HLI cutting the excess over 1 by a subjective 75% for reverse causality, to 1.132) and two Mendelian randomisation studies (1.10, cut for replicability to 1.053). The standard formula ln(OR) × √3/π would give 0.048; HLI's 0.049 is kept. A year with anaemia is taken to carry this whole burden."
+    },
+    {
+      "id": "wellbys_per_sd_year",
+      "section": "anaemia",
+      "label": "WELLBYs per standard-deviation-year",
+      "format": "number",
+      "formula": "@wellby_factors.wellbys_per_sd_year",
+      "explainer": "HLI turns standard-deviation-years into WELLBYs at 2 (one SD of life satisfaction is about 2 points on 0–10; report footnote 28). The site's shared fact has the same value, so nothing changes."
+    },
+    {
+      "id": "anaemia_wellby_burden",
+      "section": "anaemia",
+      "label": "WELLBYs lost in a year with anaemia",
+      "format": "number",
+      "formula": "anaemia_depression_d * wellbys_per_sd_year",
+      "expected": 0.098,
+      "explainer": "HLI: \"WELLBY burden of year with anaemia 0.10\" (Table 7): 0.049 × 2, which the total below uses unrounded."
+    },
+    {
+      "id": "anaemia_reduction_trials",
+      "domain": "share",
+      "section": "anaemia",
+      "label": "Fall in anaemia from iron-fortified wheat flour, in trials",
+      "format": "percent",
+      "value": 0.27,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Section 4.2.1 and Table 8",
+        "quote": "Daily iron mg in Field et al. 2021 (fortification) | 10 | 27.00%",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Field et al. (2021), the Cochrane review of wheat flour fortification: iron-fortified flour may cut the risk of anaemia by 27% (risk ratio 0.73, 95% CI 0.55–0.97; 5 trials, low-certainty evidence)."
+    },
+    {
+      "id": "replicability_adj",
+      "domain": "share",
+      "section": "anaemia",
+      "label": "Replicability adjustment (HLI)",
+      "format": "percent",
+      "value": 0.51,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Table 9; Section 4.2",
+        "quote": "Replicability adjustment | 0.51",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "HLI expects effects to be 49% smaller if replicated: a weighted average of replication rates in Camerer et al. (2018), the Open Science Collaboration (2015) and multi-lab studies, as reported by Nosek et al. (2022). HLI applies it to both the anaemia reduction and the in-utero effect. (The report's text once says 13.5%, which is 27% × 0.50; Table 7's 0.14 and its total use 0.51.) An evidence adjustment, so it stays in our view."
+    },
+    {
+      "id": "anaemia_reduction",
+      "section": "anaemia",
+      "label": "Share of anaemia cases fortified flour ends, after replicability",
+      "format": "percent",
+      "formula": "anaemia_reduction_trials * replicability_adj",
+      "expected": 0.13770000000000002,
+      "explainer": "HLI: \"Reduction in anaemia from fortified bread 0.14\" (Table 7): 27% × 0.51 = 13.77%."
+    },
+    {
+      "id": "wellbys_per_anaemic_person_year",
+      "section": "anaemia",
+      "label": "WELLBYs per anaemic person per year of fortified flour",
+      "format": "number",
+      "formula": "anaemia_wellby_burden * anaemia_reduction",
+      "expected": 0.013494600000000002,
+      "explainer": "HLI: \"WELLBY effect per year of iron bread for anaemics 0.01\" (Table 7; 0.013 in the text). The benefit lasts the year the flour is eaten; HLI counts no lasting effect for people anaemic now."
+    },
+    {
+      "id": "anaemia_prevalence",
+      "domain": "share",
+      "section": "anaemia",
+      "label": "Share of the people fed who are anaemic",
+      "format": "percent",
+      "value": 0.40114524,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Table 7",
+        "quote": "Proportion of targeted population with anaemia | 0.40",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "HLI's 40.1%, from anaemia in children under five (51%, Our World in Data), their share of the population (8%, UNICEF), women (53%, Natekar et al. 2022) and men (25%, Saxena and Singh 2023). The value here, 40.114524%, is Table 7's own 2,508,649 anaemic people over its 6,253,717.54 people fed, so that the table's totals reproduce; the report's inputs give 40.0% as written."
+    },
+    {
+      "id": "anaemic_people_fed",
+      "section": "anaemia",
+      "label": "Anaemic people fed fortified flour for a year (average)",
+      "format": "number",
+      "unit": "people",
+      "formula": "people_fed_avg * anaemia_prevalence",
+      "expected": 2508649,
+      "explainer": "HLI: \"Number of anaemic people fed 2,508,649\" (Table 7)."
+    },
+    {
+      "id": "anaemia_wellbys",
+      "section": "anaemia",
+      "label": "WELLBYs a year from less anaemia",
+      "format": "number",
+      "formula": "anaemic_people_fed * wellbys_per_anaemic_person_year",
+      "expected": 33853.21,
+      "explainer": "HLI: \"Total WELLBYs from concurrent anaemia benefits 33,853.21\" (Table 10)."
+    },
+    {
+      "id": "iron_mg_per_day_fortified",
+      "domain": "positive",
+      "section": "in_utero",
+      "label": "Iron a day from fortified flour (mg)",
+      "format": "number",
+      "unit": "mg",
+      "value": 3.71,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Table 9",
+        "quote": "Daily iron from wheat intake for those exposed to fortified atta (mg) | 3.71",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "About 205 g of flour a day at India's fortification standard (14–21 mg of iron per kg; HLI takes about 18). The text rounds it to 4 mg."
+    },
+    {
+      "id": "iron_mg_per_day_trial",
+      "domain": "positive",
+      "section": "in_utero",
+      "label": "Iron a day in the pregnancy trial (mg)",
+      "format": "number",
+      "unit": "mg",
+      "value": 60,
+      "kind": "observed",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Section 2.1 and Table 9",
+        "quote": "WELLBYs per pregnant woman supplemented with 60 mg | 2.99",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The dose in the trial behind the in-utero effect (Zhu et al. 2023): 60 mg of iron with folic acid daily in pregnancy, against folic acid alone."
+    },
+    {
+      "id": "dose_generalisability",
+      "section": "in_utero",
+      "label": "Generalisability from the trial's dose to fortification's",
+      "format": "number",
+      "formula": "sqrt(iron_mg_per_day_fortified / iron_mg_per_day_trial)",
+      "expected": 0.24866309202077683,
+      "explainer": "HLI: \"Adjustment generalisability 0.25\" (Table 9). HLI assumes the effect grows with the square root of the dose, a concave form it checks against two anaemia studies (Table 8: 10 mg cut anaemia 27%, 28 mg cut it 50%; the square-root ratio, 0.59, fits the 0.54 effect ratio better than a log ratio). The text writes √4/√60 = 0.26 and calls it 0.25; the table's 0.25 is √(3.71/60)."
+    },
+    {
+      "id": "share_pregnant",
+      "domain": "share",
+      "section": "in_utero",
+      "label": "Share of the people fed who are pregnant in a year",
+      "format": "percent",
+      "value": 0.017129462,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Table 9",
+        "quote": "Share of population pregnant in a given year | 1.71%",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "India's yearly births (about 25 million, UNICEF) over its population (Our World in Data, 2025). The value here, 1.7129462%, is what Table 10's in-utero total implies with the table's other printed inputs (it prints 1.71%; at exactly 1.71% the total is 0.17% lower, 40,550). Table 9's \"Number of pregnant women served by FH 67,907\" is the first year's 3,965,764 people at about this share, not the three-year average the total uses, so it is not reproduced."
+    },
+    {
+      "id": "pregnancies_reached",
+      "section": "in_utero",
+      "label": "Pregnant women eating fortified flour, a year (average)",
+      "format": "number",
+      "unit": "people",
+      "formula": "people_fed_avg * share_pregnant",
+      "explainer": "{{row:pregnancies_reached}} a year over the three years. HLI's Table 9 prints 67,907, the first year's figure; its total uses this one."
+    },
+    {
+      "id": "wellbys_per_child_60mg",
+      "domain": "positive",
+      "section": "in_utero",
+      "label": "WELLBYs per child whose mother took 60 mg of iron a day in pregnancy",
+      "format": "number",
+      "value": 2.99,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Section 4.2.2 and Table 9",
+        "quote": "WELLBYs per pregnant woman supplemented with 60 mg | 2.99",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "HLI: \"We start with the 3 WELLBY result per person whose mother received supplementation in utero as implied by Zhu et al.\" Zhu et al. (2023) followed a cluster-randomised trial in rural western China: children of mothers given iron and folic acid had 0.11 standard deviations fewer anxiety and depression symptoms at about age 12 (n = 1,284; p = 0.054). HLI doesn't show how the 0.11 SD becomes 2.99 WELLBYs over the child's life (at 2 WELLBYs per SD-year it is about 13.6 years of that effect)."
+    },
+    {
+      "id": "wellbys_per_pregnancy",
+      "section": "in_utero",
+      "label": "WELLBYs per pregnancy reached, after dose and replicability",
+      "format": "number",
+      "formula": "wellbys_per_child_60mg * dose_generalisability * replicability_adj",
+      "expected": 0.3791863490224826,
+      "explainer": "HLI: \"WELLBYs per pregnancy (adjusted for dose and bias) 0.38\" (Table 9; the text rounds the 86% cut to 0.4)."
+    },
+    {
+      "id": "inutero_wellbys",
+      "section": "in_utero",
+      "label": "WELLBYs a year from children exposed in the womb",
+      "format": "number",
+      "formula": "pregnancies_reached * wellbys_per_pregnancy",
+      "expected": 40619.51,
+      "explainer": "HLI: \"Total WELLBYs from in-utero exposure 40,619.51\" (Table 10). Each year's pregnancies are credited with their children's lifetime benefit."
+    },
+    {
+      "id": "total_wellbys",
+      "section": "bottom",
+      "label": "WELLBYs a year, both pathways",
+      "format": "number",
+      "formula": "anaemia_wellbys + inutero_wellbys",
+      "expected": 74472.72,
+      "explainer": "HLI: \"Total WELLBYs produced 74,472.72\" (Table 10)."
+    },
+    {
+      "id": "wellbys_per_person_fed",
+      "section": "bottom",
+      "label": "WELLBYs per person fed for a year",
+      "format": "small",
+      "formula": "total_wellbys / people_fed_avg",
+      "explainer": "Both pathways spread over everyone who eats the flour: {{row:wellbys_per_person_fed}}."
+    },
+    {
+      "id": "wbp1k_unadjusted",
+      "section": "bottom",
+      "label": "WELLBYs per $1,000, before the harm adjustment",
+      "format": "number",
+      "formula": "avg(1000 * wellbys_per_person_fed / cost_per_person_2024, 1000 * wellbys_per_person_fed / cost_per_person_2025, 1000 * wellbys_per_person_fed / cost_per_person_2026)",
+      "expected": 22.789998089515564,
+      "explainer": "HLI: \"Total WBp1k (including pregnancy effects) 22.79\" (Table 10). It is the average of the three years' cost-effectiveness (18.5, 22.2 and 27.7 WELLBYs per $1,000 as each year's cost per person falls), which is how the sheet's 22.79 comes out of the table's figures; the table's total WELLBYs over its total expenditure would give 23.4."
+    },
+    {
+      "id": "harm_adj_healthy",
+      "domain": "share",
+      "section": "bottom",
+      "label": "Adjustment for possible harm to people who aren't iron-deficient",
+      "format": "number",
+      "value": 0.95,
+      "kind": "judgment",
+      "side_effect": "factor",
+      "source": {
+        "title": "HLI report (PDF)",
+        "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Fortifying-wheat-with-iron-Fortify-Health.pdf",
+        "page": "Section 4.3 and Table 10",
+        "quote": "Adjustment for negative effects on healthy | 0.95",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "HLI's \"small subjective adjustment\": weak evidence (Gahagan et al. 2019, East et al. 2022) that iron-replete infants given more iron scored lower in maths and reading 16 years later, and a review of iron's side effects in healthy people (McMillen et al. 2022). A side effect, so it is weighed by the side-effects slider in our view."
+    },
+    {
+      "id": "wellbys_per_1000",
+      "section": "bottom",
+      "label": "WELLBYs per $1,000 (HLI's bottom line)",
+      "format": "number",
+      "formula": "wbp1k_unadjusted * harm_adj_healthy",
+      "expected": 21.650498185039783,
+      "explainer": "HLI: \"Adjusted Total WBp1k 21.65\" (Table 10), the 22 WELLBYs per $1,000 ($46 a WELLBY) of its summary, over the next three years. HLI counts only wellbeing gains, not deaths averted (\"beyond the focus of our project\"). It puts a future in which costs keep falling at 37 or 39 to 68."
+    },
+    {
+      "id": "discount_rate_per_year",
+      "section": "per_dollar",
+      "label": "Discount rate on future wellbeing",
+      "format": "percent",
+      "formula": "$discount_rate",
+      "explainer": "The shared discount rate (Your values). HLI doesn't discount, so the evaluator view pins it at 0."
+    },
+    {
+      "id": "inutero_benefit_delay_years",
+      "domain": "positive",
+      "section": "per_dollar",
+      "label": "Years from the pregnancy to the middle of the child's benefit",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 6,
+        "best": 12,
+        "high": 20
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Zhu et al. (2022), Clinical Nutrition: 14-year follow-up of a cluster-randomised trial of antenatal micronutrients",
+        "url": "https://doi.org/10.1016/j.clnu.2022.12.001",
+        "quote": "the mean (SD) age was 11.8 (0.78) years",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment. The effect HLI uses was measured at about age 12, and 2.99 WELLBYs is about 13.6 years of it: spread around that age, the benefit's middle is about 12 years after the pregnancy. Low 6 (the effect present through childhood), high 20 (it starts at 12 and runs into adulthood). The anaemia benefit comes in the year the flour is eaten and is not discounted."
+    },
+    {
+      "id": "inutero_discount_factor",
+      "section": "per_dollar",
+      "label": "Discount factor for the children's later benefit",
+      "format": "number",
+      "formula": "(1 + discount_rate_per_year) ^ -inutero_benefit_delay_years",
+      "explainer": "The children's WELLBYs valued at the time of the spending: {{row:inutero_discount_factor}} at the defaults; 1 in the evaluator view."
+    },
+    {
+      "id": "discount_factor",
+      "section": "per_dollar",
+      "label": "Discount factor for the whole result",
+      "format": "number",
+      "formula": "(anaemia_wellbys + inutero_wellbys * inutero_discount_factor) / total_wellbys",
+      "explainer": "The anaemia WELLBYs (now) and the children's (later, discounted), as a share of HLI's undiscounted total."
+    },
+    {
+      "id": "other_effects_adj",
+      "domain": "positive",
+      "section": "per_dollar",
+      "label": "Effects HLI leaves out (deaths, children's growth, earnings)",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 1,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Das et al. (2013), Micronutrient fortification of food and its impact on woman and child health: a systematic review",
+        "url": "https://doi.org/10.1186/2046-4053-2-67",
+        "quote": "There was a dearth of evidence for the impact of fortification strategies on morbidity and mortality outcomes in women and children.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: ×1. HLI counts no deaths averted, no lasting benefit for children anaemic now, no benefit for people iron-deficient but not anaemic, no malaria pathway and no earnings. Reviews of fortification find almost no evidence on deaths or illness, and part of the children's later gains already shows in their wellbeing, so nothing is added; the range is ours: up to 1.5 if less anaemia does save mothers' or children's lives or raise children's later earnings beyond what their wellbeing shows, never below 1 since HLI's 5% already covers the known harms."
+    },
+    {
+      "id": "wellbys_per_dollar_discounted",
+      "section": "per_dollar",
+      "label": "WELLBYs per dollar, discounted",
+      "format": "small",
+      "formula": "wellbys_per_1000 / 1000 * discount_factor * other_effects_adj",
+      "explainer": "HLI's figure per dollar, with the children's later benefit discounted. Fortify Health pays for the premix and the dosing machines itself, so the mills' fortification is counted as its own delivery (no mobiliser's share); the mills' own extra work counts below with credit by share of resources."
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "staff_pay",
+      "label": "Staff pay as a share of program cost",
+      "format": "percent",
+      "formula": "@staff_pay.share_research_policy",
+      "explainer": "Default for technical assistance: mostly people. Fortify Health's costs are mostly its staff's work with mills (training, quality testing, recruiting new mills: 58% of 2023 open-market spending went to expansion), with premix about a quarter of the cost per tonne ($1.56 of $5.78–8.67). Our judgment; we haven't seen its breakdown."
+    },
+    {
+      "id": "salary_gap",
+      "section": "staff_pay",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_health_field",
+      "explainer": "Nutrition and field staff at nonprofits often earn somewhat less than in comparable jobs. Our judgment."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "staff_pay",
+      "label": "Salary forgone by staff per dollar of cost (in-kind donation)",
+      "format": "number",
+      "formula": "staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "mill_cost_share",
+      "domain": "positive",
+      "section": "staff_pay",
+      "label": "Partner mills' own fortification costs per dollar Fortify Health spends",
+      "format": "number",
+      "value": {
+        "low": 0.02,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "HLI report",
+        "url": "https://www.happierlivesinstitute.org/report/how-iron-fortification-impacts-happiness-a-charity-evaluation-of-fortify-health/",
+        "page": "Section 3",
+        "quote": "the full costs of the micronutrient premix and microdoser",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment. Fortify Health pays for the premix and dosing machines and the training; the mills add their own staff time to run the dosers, keep records and handle testing, a small cost beside Fortify Health's. They deliver the fortified flour alongside Fortify Health, so with credit by share of resources on they share the outcome by their spending. Off by default."
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "staff_pay",
+      "label": "Share of the full cost paid in cash by Fortify Health's donors",
+      "format": "percent",
+      "formula": "1 / (1 + if($resource_shares, salary_sacrifice + mill_cost_share, 0))",
+      "explainer": "With credit by share of resources, staff's forgone pay and the mills' own costs count as part of the cost, and staff and mills get their share of the outcome. Off, this is 100%."
+    },
+    {
+      "id": "wellbys_per_dollar",
+      "section": "staff_pay",
+      "label": "WELLBYs per dollar",
+      "format": "small",
+      "unit": "WELLBYs per $",
+      "formula": "wellbys_per_dollar_discounted * donor_cost_share",
+      "explainer": "The figure per dollar above; with credit by share of resources, times the share of the full cost paid by Fortify Health's donors."
+    }
+  ],
+  "output": {
+    "row": "wellbys_per_dollar",
+    "unit": "wellby",
+    "label": "WELLBYs per dollar",
+    "native": {
+      "row": "wellbys_per_1000",
+      "unit": "WELLBYs per $1,000"
+    }
+  }
+}

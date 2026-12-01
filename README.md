@@ -32,7 +32,7 @@ scripts/import-resources.sh  refreshes each charity's evidence and sources list
 .claude/skills/build-idea-cea/ Claude skill: model and write up a charity idea no one runs yet (shown on Ideas, never ranked)
 .claude/skills/audit-cea/    Claude skill: independent audit of a model (sources, double counting, sensitivity)
 scripts/audit-model.ts       mechanical audit: template lint, tornado, reference class
-evaluation/                  blind tests of build-cea against evaluator models (docs/eval-skills.md)
+evaluation/                  backtests of build-cea, import-cea, build-idea-cea and audit-cea against real models (docs/eval-skills.md)
 ```
 
 ## Models

@@ -1,0 +1,2242 @@
+{
+ "id": "fortify-health-aim",
+ "name": "Fortify Health: iron-fortified flour through a mental-health lens (Ambitious Impact, 2020 report)",
+ "kind": "charity",
+ "cause": "global-health",
+ "beneficiaries": {"IND":1},
+ "beneficiaries_note": "Fortify Health works with flour mills in India; the sheet models Maharashtra and West Bengal.",
+ "missing_data": {"thin_share":1,"note":"Thin: an Ambitious Impact idea-stage estimate, made before the charity ran the work: reach and effect are projections from research on other programmes."},
+ "estimate_basis": "marginal",
+ "charity": "fortify-health",
+ "owner": "ambitious-impact",
+ "mobilised": false,
+ "bulk": true,
+ "source": {
+  "publisher": "Ambitious Impact (Charity Entrepreneurship)",
+  "title": "Fortify Health (CE 2020 mental health report): CEA, QALY model",
+  "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_eb1290a599f84f91bb8313c564d52c8a.pdf",
+  "sheet": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+  "published": "2020-10",
+  "retrieved": "2026-12-01",
+  "license": "AIM terms of use: non-commercial use and citation with attribution; no open licence found"
+ },
+ "evaluator": {
+  "name": "Ambitious Impact",
+  "assumptions": {
+   "resource_shares": 0,
+   "discount_rate": 0.04,
+   "uov_per_daly": 17.94396817026074
+  }
+ },
+ "resources": [],
+ "sections": [
+  {
+   "id": "costs",
+   "title": "Costs per year (Main Sheet)"
+  },
+  {
+   "id": "reach",
+   "title": "People reached (Main Sheet)"
+  },
+  {
+   "id": "prevalence",
+   "title": "Anaemia and tic disorder prevalence (Anemia Tic prevelence Estimate)"
+  },
+  {
+   "id": "psych",
+   "title": "QALY effect of anaemia via psychiatric disorders (QALY effect of Anemia via psych)"
+  },
+  {
+   "id": "effects",
+   "title": "Effects per person reached (Main Sheet)"
+  },
+  {
+   "id": "counterfactuals",
+   "title": "Counterfactual costs and bottom line (Main Sheet)"
+  },
+  {
+   "id": "staff_pay",
+   "title": "Staff pay below market",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: with credit by share of resources on, staff's forgone pay counts as part of the cost."
+  },
+  {
+   "id": "bottom_line",
+   "title": "Bottom line",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
+  }
+ ],
+ "story": {
+  "sentence": "$1,000 puts iron into the flour of **{1000 * number_of_beneficiaries / total_cost_per_year} people** for a year, from Fortify Health, easing anaemia and the mental illness linked to it.",
+  "questions": {
+   "average_consumption_of_wheat_per_person_g_per_day": "How many grams of wheat flour does a person eat each day?",
+   "metric_tons_of_wheat_fortified_high": "In the busier case, how many tonnes of flour a day do the partner mills fortify?",
+   "metric_tonnes_of_wheat_fortified_low": "In the quieter case, how many tonnes of flour a day do the partner mills fortify?",
+   "risk_ratio_for_iron_deficiency_after_fortification": "By what share does iron-fortified flour cut iron shortage?",
+   "discount_for_lack_of_causal_study": "How much of the link between anaemia and mental illness should be set aside, since the studies don't show cause and effect?",
+   "premix": "What does the vitamin and mineral mix for the mills cost each year, in dollars?",
+   "total_staff_costs": "What do the staff cost each year, in dollars?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to Fortify Health"
+   },
+   {
+    "op": "÷ {total_cost_per_year / number_of_beneficiaries|$}",
+    "text": "per person eating iron-fortified flour for a year"
+   },
+   {
+    "total": "1000 * number_of_beneficiaries / total_cost_per_year",
+    "text": "people eating iron-fortified flour for a year"
+   },
+   {
+    "op": "× {total_direct_effect_qaly / number_of_beneficiaries}",
+    "text": "years of healthy life for each, from less anaemia, fewer mental disorders and higher earnings"
+   },
+   {
+    "total": "1000 * total_direct_effect_qaly / total_cost_per_year",
+    "text": "years of healthy life, before our adjustments"
+   },
+   {
+    "op": "× {result / (1000 * total_direct_effect_qaly / total_cost_per_year)|%}",
+    "text": "kept after allowing for the estimate's age and untested results, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "id": "total_staff_costs",
+   "domain": "positive",
+   "label": "Total staff costs",
+   "section": "costs",
+   "value": 265000.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!B4"
+   },
+   "explainer": "From Fortify Health's 2019-2020 budget (the report, section 5.3).\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QJN8YbrTj0_OLjjrshTUtIp3rcyGgdrcf4wP24JIc-s/edit#gid=330424263",
+   "unit": "$ per year"
+  },
+  {
+   "id": "travel",
+   "domain": "positive",
+   "label": "Travel",
+   "section": "costs",
+   "value": 35800.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!D5"
+   },
+   "explainer": "Source linked in the sheet: https://docs.google.com/spreadsheets/d/1QJN8YbrTj0_OLjjrshTUtIp3rcyGgdrcf4wP24JIc-s/edit#gid=330424263",
+   "unit": "$ per year"
+  },
+  {
+   "id": "business_cost_and_publication_and_printing",
+   "domain": "positive",
+   "label": "Business cost and publication & printing",
+   "section": "costs",
+   "value": 33350.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!D6"
+   },
+   "explainer": "Source linked in the sheet: https://docs.google.com/spreadsheets/d/1QJN8YbrTj0_OLjjrshTUtIp3rcyGgdrcf4wP24JIc-s/edit#gid=330424263",
+   "unit": "$ per year"
+  },
+  {
+   "id": "fees_for_registration_fiscal_sponsorship",
+   "domain": "positive",
+   "label": "Fees for registration/fiscal sponsorship",
+   "section": "costs",
+   "value": 37311.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!D7"
+   },
+   "explainer": "Source linked in the sheet: https://docs.google.com/spreadsheets/d/1QJN8YbrTj0_OLjjrshTUtIp3rcyGgdrcf4wP24JIc-s/edit#gid=330424263",
+   "unit": "$ per year"
+  },
+  {
+   "id": "total_logistics_and_administration_costs",
+   "label": "Total logistics and administration costs",
+   "section": "costs",
+   "formula": "travel + business_cost_and_publication_and_printing + fees_for_registration_fiscal_sponsorship",
+   "expected": 106461.0,
+   "unit": "$ per year"
+  },
+  {
+   "id": "mill_operations_and_quality_control",
+   "domain": "positive",
+   "label": "Mill operations and quality control",
+   "section": "costs",
+   "value": 70000.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!F5"
+   },
+   "explainer": "Source linked in the sheet: https://docs.google.com/spreadsheets/d/1QJN8YbrTj0_OLjjrshTUtIp3rcyGgdrcf4wP24JIc-s/edit#gid=330424263",
+   "unit": "$ per year"
+  },
+  {
+   "id": "premix",
+   "domain": "positive",
+   "label": "Premix",
+   "section": "costs",
+   "value": 234199.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!F6"
+   },
+   "explainer": "The fortification premix (iron, folic acid and vitamin B12) Fortify Health gives its partner mills.\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QJN8YbrTj0_OLjjrshTUtIp3rcyGgdrcf4wP24JIc-s/edit#gid=330424263",
+   "unit": "$ per year"
+  },
+  {
+   "id": "equipment",
+   "domain": "positive",
+   "label": "Equipment",
+   "section": "costs",
+   "value": 145000.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!F7"
+   },
+   "explainer": "Dosing equipment Fortify Health installs at partner mills.\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QJN8YbrTj0_OLjjrshTUtIp3rcyGgdrcf4wP24JIc-s/edit#gid=330424263",
+   "unit": "$ per year"
+  },
+  {
+   "id": "intervention_cost",
+   "label": "Intervention cost",
+   "section": "costs",
+   "formula": "mill_operations_and_quality_control + premix + equipment",
+   "expected": 449199.0,
+   "unit": "$ per year"
+  },
+  {
+   "id": "total_cost_per_year",
+   "label": "Total cost per year",
+   "section": "costs",
+   "formula": "total_staff_costs + total_logistics_and_administration_costs + intervention_cost",
+   "expected": 820660.0,
+   "explainer": "Fortify Health's whole yearly budget for 2019-2020, as the report gives it: staff $265K, logistics and administration $106K, premix, equipment and mill support $449K.",
+   "unit": "$ per year"
+  },
+  {
+   "id": "metric_tons_of_wheat_fortified_high",
+   "domain": "positive",
+   "label": "Metric tons of wheat flour fortified (high)",
+   "section": "reach",
+   "value": 451.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!C12"
+   },
+   "explainer": "Fortify Health's planned daily tonnage, high case (the report: a target of 450 metric tons in the coming year).\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QJN8YbrTj0_OLjjrshTUtIp3rcyGgdrcf4wP24JIc-s/edit#gid=330424263",
+   "unit": "tonnes per day"
+  },
+  {
+   "id": "metric_tonnes_of_wheat_fortified_low",
+   "domain": "positive",
+   "label": "Metric tonnes of wheat flour fortified (low)",
+   "section": "reach",
+   "value": 215.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!D12"
+   },
+   "explainer": "Source linked in the sheet: https://docs.google.com/spreadsheets/d/1QJN8YbrTj0_OLjjrshTUtIp3rcyGgdrcf4wP24JIc-s/edit#gid=330424263",
+   "unit": "tonnes per day"
+  },
+  {
+   "id": "metric_tonnes_of_wheat_fortified",
+   "label": "Metric tonnes of wheat flour fortified",
+   "section": "reach",
+   "formula": "(metric_tons_of_wheat_fortified_high + metric_tonnes_of_wheat_fortified_low) / 2",
+   "expected": 333.0,
+   "unit": "tonnes per day"
+  },
+  {
+   "id": "average_consumption_of_wheat_per_person_g_per_day",
+   "domain": "positive",
+   "label": "Average consumption of wheat per person (g per day)",
+   "section": "reach",
+   "value": 166.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!B11"
+   },
+   "explainer": "Source linked in the sheet: https://fortificationdata.org/map-availability/",
+   "unit": "g per day"
+  },
+  {
+   "id": "number_of_beneficiaries",
+   "label": "Number of beneficiaries",
+   "section": "reach",
+   "formula": "metric_tonnes_of_wheat_fortified * 1000000 / average_consumption_of_wheat_per_person_g_per_day",
+   "expected": 2006024.096,
+   "explainer": "People eating fortified flour every day: the tonnes fortified a day, in grams, over one person's daily wheat.",
+   "unit": "people"
+  },
+  {
+   "id": "female_population_maharashtra",
+   "domain": "positive",
+   "label": "Female population, Maharashtra (2011 census)",
+   "section": "prevalence",
+   "value": 58243056.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!B4"
+   },
+   "explainer": "Source linked in the sheet: https://www.census2011.co.in/census/state/maharashtra.html",
+   "unit": "people"
+  },
+  {
+   "id": "male_population_maharashtra",
+   "domain": "positive",
+   "label": "Male population, Maharashtra (2011 census)",
+   "section": "prevalence",
+   "value": 54131277.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!B5"
+   },
+   "explainer": "Source linked in the sheet: https://www.census2011.co.in/census/state/maharashtra.html",
+   "unit": "people"
+  },
+  {
+   "id": "male_child_population_maharashtra",
+   "domain": "positive",
+   "label": "Male children, Maharashtra (2011 census)",
+   "section": "prevalence",
+   "value": 7035391.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!B6"
+   },
+   "explainer": "Source linked in the sheet: https://www.census2011.co.in/census/state/maharashtra.html",
+   "unit": "people"
+  },
+  {
+   "id": "female_child_population_maharashtra",
+   "domain": "positive",
+   "label": "Female children, Maharashtra (2011 census)",
+   "section": "prevalence",
+   "value": 6291126.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!B7"
+   },
+   "explainer": "Source linked in the sheet: https://www.census2011.co.in/census/state/maharashtra.html",
+   "unit": "people"
+  },
+  {
+   "id": "total_population_maharashtra",
+   "domain": "positive",
+   "label": "Total population, Maharashtra (2011 census)",
+   "section": "prevalence",
+   "value": 112374333.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!B8"
+   },
+   "explainer": "Source linked in the sheet: https://www.census2011.co.in/census/state/maharashtra.html",
+   "unit": "people"
+  },
+  {
+   "id": "female_population_west_bengal",
+   "domain": "positive",
+   "label": "Female population, West Bengal (2011 census)",
+   "section": "prevalence",
+   "value": 44467088.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!E4"
+   },
+   "explainer": "Source linked in the sheet: https://www.census2011.co.in/census/state/west+bengal.html",
+   "unit": "people"
+  },
+  {
+   "id": "male_population_west_bengal",
+   "domain": "positive",
+   "label": "Male population, West Bengal (2011 census)",
+   "section": "prevalence",
+   "value": 46809027.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!E5"
+   },
+   "explainer": "**Corrected.** Ambitious Impact's sheet types West Bengal's female population (44,467,088) here, kept in the evaluator view; the 2011 census gives 46,809,027 men, which our view uses (the state total of 91,276,115 already counts them). It moves the anaemia rate it feeds by well under a percentage point.\n\nSource linked in the sheet: https://www.census2011.co.in/census/state/west+bengal.html",
+   "unit": "people",
+   "published": 44467088.0
+  },
+  {
+   "id": "male_child_population_west_bengal",
+   "domain": "positive",
+   "label": "Male children, West Bengal (2011 census)",
+   "section": "prevalence",
+   "value": 5410396.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!E6"
+   },
+   "explainer": "Source linked in the sheet: https://www.census2011.co.in/census/state/west+bengal.html",
+   "unit": "people"
+  },
+  {
+   "id": "female_child_population_west_bengal",
+   "domain": "positive",
+   "label": "Female children, West Bengal (2011 census)",
+   "section": "prevalence",
+   "value": 5171070.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!E7"
+   },
+   "explainer": "Source linked in the sheet: https://www.census2011.co.in/census/state/west+bengal.html",
+   "unit": "people"
+  },
+  {
+   "id": "total_population_west_bengal",
+   "domain": "positive",
+   "label": "Total population, West Bengal (2011 census)",
+   "section": "prevalence",
+   "value": 91276115.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!E8"
+   },
+   "explainer": "Source linked in the sheet: https://www.census2011.co.in/census/state/west+bengal.html",
+   "unit": "people"
+  },
+  {
+   "id": "anaemic_share_female_maharashtra",
+   "domain": "share",
+   "label": "Share of women anaemic, Maharashtra",
+   "section": "prevalence",
+   "value": 0.48,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!C4"
+   },
+   "explainer": "Source linked in the sheet: https://www.fortifyhealth.global/where-we-work.html",
+   "format": "percent"
+  },
+  {
+   "id": "anaemic_share_male_maharashtra",
+   "domain": "share",
+   "label": "Share of men anaemic, Maharashtra",
+   "section": "prevalence",
+   "value": 0.18,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!C5"
+   },
+   "explainer": "Source linked in the sheet: https://www.fortifyhealth.global/where-we-work.html",
+   "format": "percent"
+  },
+  {
+   "id": "anaemic_share_male_child_maharashtra",
+   "domain": "share",
+   "label": "Share of boys anaemic, Maharashtra",
+   "section": "prevalence",
+   "value": 0.54,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!C6"
+   },
+   "explainer": "Source linked in the sheet: https://www.fortifyhealth.global/where-we-work.html",
+   "format": "percent"
+  },
+  {
+   "id": "anaemic_share_female_child_maharashtra",
+   "domain": "share",
+   "label": "Share of girls anaemic, Maharashtra",
+   "section": "prevalence",
+   "value": 0.54,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!C7"
+   },
+   "explainer": "Source linked in the sheet: https://www.fortifyhealth.global/where-we-work.html",
+   "format": "percent"
+  },
+  {
+   "id": "anaemic_share_female_west_bengal",
+   "domain": "share",
+   "label": "Share of women anaemic, West Bengal",
+   "section": "prevalence",
+   "value": 0.63,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!F4"
+   },
+   "explainer": "Source linked in the sheet: https://www.fortifyhealth.global/where-we-work.html",
+   "format": "percent"
+  },
+  {
+   "id": "anaemic_share_male_west_bengal",
+   "domain": "share",
+   "label": "Share of men anaemic, West Bengal",
+   "section": "prevalence",
+   "value": 0.17,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!F5"
+   },
+   "explainer": "Source linked in the sheet: https://www.fortifyhealth.global/where-we-work.html",
+   "format": "percent"
+  },
+  {
+   "id": "anaemic_share_male_child_west_bengal",
+   "domain": "share",
+   "label": "Share of boys anaemic, West Bengal",
+   "section": "prevalence",
+   "value": 0.54,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!F6"
+   },
+   "explainer": "Source linked in the sheet: https://www.fortifyhealth.global/where-we-work.html",
+   "format": "percent"
+  },
+  {
+   "id": "anaemic_share_female_child_west_bengal",
+   "domain": "share",
+   "label": "Share of girls anaemic, West Bengal",
+   "section": "prevalence",
+   "value": 0.54,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!F7"
+   },
+   "explainer": "Source linked in the sheet: https://www.fortifyhealth.global/where-we-work.html",
+   "format": "percent"
+  },
+  {
+   "id": "anaemic_women_maharashtra",
+   "label": "Anaemic women, Maharashtra (adult women only)",
+   "section": "prevalence",
+   "formula": "(female_population_maharashtra - female_child_population_maharashtra) * anaemic_share_female_maharashtra",
+   "expected": 24936926.4,
+   "unit": "people"
+  },
+  {
+   "id": "anaemic_men_maharashtra",
+   "label": "Anaemic men, Maharashtra (adult men only)",
+   "section": "prevalence",
+   "formula": "(male_population_maharashtra - male_child_population_maharashtra) * anaemic_share_male_maharashtra",
+   "expected": 8477259.48,
+   "unit": "people"
+  },
+  {
+   "id": "anaemic_boys_maharashtra",
+   "label": "Anaemic boys, Maharashtra",
+   "section": "prevalence",
+   "formula": "anaemic_share_male_child_maharashtra * male_child_population_maharashtra",
+   "expected": 3799111.14,
+   "unit": "people"
+  },
+  {
+   "id": "anaemic_girls_maharashtra",
+   "label": "Anaemic girls, Maharashtra",
+   "section": "prevalence",
+   "formula": "anaemic_share_female_child_maharashtra * female_child_population_maharashtra",
+   "expected": 3397208.04,
+   "unit": "people"
+  },
+  {
+   "id": "total_anaemic_maharashtra",
+   "label": "Total anaemic, Maharashtra",
+   "section": "prevalence",
+   "formula": "anaemic_women_maharashtra + anaemic_men_maharashtra + anaemic_boys_maharashtra + anaemic_girls_maharashtra",
+   "expected": 40610505.06,
+   "unit": "people"
+  },
+  {
+   "id": "anaemic_women_west_bengal",
+   "label": "Anaemic women, West Bengal (adult women only)",
+   "section": "prevalence",
+   "formula": "(female_population_west_bengal - female_child_population_west_bengal) * anaemic_share_female_west_bengal",
+   "expected": 24756491.34,
+   "unit": "people"
+  },
+  {
+   "id": "anaemic_men_west_bengal",
+   "label": "Anaemic men, West Bengal (adult men only)",
+   "section": "prevalence",
+   "formula": "(male_population_west_bengal - male_child_population_west_bengal) * anaemic_share_male_west_bengal",
+   "expected": 6639637.64,
+   "unit": "people"
+  },
+  {
+   "id": "anaemic_boys_west_bengal",
+   "label": "Anaemic boys, West Bengal",
+   "section": "prevalence",
+   "formula": "anaemic_share_male_child_west_bengal * male_child_population_west_bengal",
+   "expected": 2921613.84,
+   "unit": "people"
+  },
+  {
+   "id": "anaemic_girls_west_bengal",
+   "label": "Anaemic girls, West Bengal",
+   "section": "prevalence",
+   "formula": "anaemic_share_female_child_west_bengal * female_child_population_west_bengal",
+   "expected": 2792377.8,
+   "unit": "people"
+  },
+  {
+   "id": "total_anaemic_west_bengal",
+   "label": "Total anaemic, West Bengal",
+   "section": "prevalence",
+   "formula": "anaemic_women_west_bengal + anaemic_men_west_bengal + anaemic_boys_west_bengal + anaemic_girls_west_bengal",
+   "expected": 37110120.62,
+   "unit": "people"
+  },
+  {
+   "id": "fortify_health_anaemia_estimate",
+   "label": "Anaemia rate from Fortify Health's numbers (Maharashtra and West Bengal)",
+   "section": "prevalence",
+   "formula": "(total_anaemic_maharashtra + total_anaemic_west_bengal) / (total_population_west_bengal + total_population_maharashtra)",
+   "expected": 0.3816373911,
+   "format": "percent"
+  },
+  {
+   "id": "anaemic_share_men_rural_south_india",
+   "domain": "share",
+   "label": "Share of men anaemic, rural south India (study)",
+   "section": "prevalence",
+   "value": 0.572,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!B12"
+   },
+   "explainer": "Source linked in the sheet: https://www.hindawi.com/journals/anemia/2018/7123976/",
+   "format": "percent"
+  },
+  {
+   "id": "anaemic_share_women_rural_south_india",
+   "domain": "share",
+   "label": "Share of women anaemic, rural south India (study)",
+   "section": "prevalence",
+   "value": 0.393,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!C12"
+   },
+   "explainer": "Source linked in the sheet: https://www.hindawi.com/journals/anemia/2018/7123976/",
+   "format": "percent"
+  },
+  {
+   "id": "female_share_maharashtra_and_west_bengal",
+   "label": "Female share of the population, Maharashtra and West Bengal",
+   "section": "prevalence",
+   "formula": "(female_population_maharashtra + female_population_west_bengal) / (total_population_maharashtra + total_population_west_bengal)",
+   "expected": 0.5043452887,
+   "format": "percent"
+  },
+  {
+   "id": "anaemia_rural_south_india_census_sex_ratio",
+   "label": "Anaemia in a rural population in south India, at the census sex ratio",
+   "section": "prevalence",
+   "formula": "anaemic_share_women_rural_south_india * female_share_maharashtra_and_west_bengal + (1 - female_share_maharashtra_and_west_bengal) * anaemic_share_men_rural_south_india",
+   "expected": 0.4817221933,
+   "format": "percent"
+  },
+  {
+   "id": "tic_prevalence_children",
+   "domain": "share",
+   "label": "Prevalence of tic disorder in children",
+   "section": "prevalence",
+   "value": 0.0077,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!B19"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pubmed/22759682",
+   "format": "percent"
+  },
+  {
+   "id": "tic_prevalence_adults",
+   "domain": "share",
+   "label": "Prevalence of tic disorder in adults",
+   "section": "prevalence",
+   "value": 0.0005,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Anemia Tic prevelence  Estimate!B20"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pubmed/22759682",
+   "format": "percent"
+  },
+  {
+   "id": "total_children_maharashtra_and_west_bengal",
+   "label": "Total children, Maharashtra and West Bengal",
+   "section": "prevalence",
+   "formula": "male_child_population_maharashtra + female_child_population_maharashtra + male_child_population_west_bengal + female_child_population_west_bengal",
+   "expected": 23907983.0,
+   "unit": "people"
+  },
+  {
+   "id": "total_adults_maharashtra_and_west_bengal",
+   "label": "Total adults, Maharashtra and West Bengal",
+   "section": "prevalence",
+   "formula": "(total_population_maharashtra + total_population_west_bengal) - total_children_maharashtra_and_west_bengal",
+   "expected": 179742465.0,
+   "unit": "people"
+  },
+  {
+   "id": "total_tic_in_children",
+   "label": "People with tic disorder, children",
+   "section": "prevalence",
+   "formula": "total_children_maharashtra_and_west_bengal * tic_prevalence_children",
+   "expected": 184091.4691,
+   "unit": "people"
+  },
+  {
+   "id": "total_tic_in_adults",
+   "label": "People with tic disorder, adults",
+   "section": "prevalence",
+   "formula": "total_adults_maharashtra_and_west_bengal * tic_prevalence_adults",
+   "expected": 89871.2325,
+   "unit": "people"
+  },
+  {
+   "id": "tic_prevalence_population",
+   "label": "Tic disorder prevalence across the population",
+   "section": "prevalence",
+   "formula": "(total_tic_in_children + total_tic_in_adults) / (total_population_maharashtra + total_population_west_bengal)",
+   "expected": 0.001345259509,
+   "format": "percent"
+  },
+  {
+   "id": "who_anaemia_estimate_south_east_asia",
+   "domain": "share",
+   "label": "WHO anaemia estimate for South-East Asia",
+   "section": "psych",
+   "value": 0.57,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!B11"
+   },
+   "explainer": "Source linked in the sheet: https://www.who.int/nutrition/publications/guide_food_fortification_micronutrients.pdf",
+   "format": "percent"
+  },
+  {
+   "id": "average_anaemia_rate",
+   "label": "Average anaemia rate in Maharashtra and West Bengal",
+   "section": "psych",
+   "formula": "who_anaemia_estimate_south_east_asia * 0.05 + anaemia_rural_south_india_census_sex_ratio * 0.05 + fortify_health_anaemia_estimate * 0.9",
+   "expected": 0.3960597617,
+   "explainer": "Ambitious Impact's weighting of three anaemia figures: 5% on WHO's South-East Asia estimate, 5% on the rural south India study, 90% on Fortify Health's own state figures.",
+   "format": "percent"
+  },
+  {
+   "id": "dw_mild_depressive_episode",
+   "domain": "share",
+   "label": "Disability weight: mild depressive episode (GBD 2004)",
+   "section": "psych",
+   "value": 0.14,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!B17"
+   },
+   "explainer": "GBD 2004's weight, kept: the site has no shared fact for a mild episode (GBD 2019's is 0.145, nearly the same).\n\nSource linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf"
+  },
+  {
+   "id": "dw_moderate_depressive_episode",
+   "label": "Disability weight: moderate depressive episode (GBD 2004)",
+   "section": "psych",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!B18"
+   },
+   "explainer": "**Changed for consistency.** Ambitious Impact uses GBD 2004's 0.35, kept in the evaluator view; our view reads the shared GBD 2019 weight for a moderate episode of major depression (0.396), the one the site's depression conversion is built on. (sheet cell QALY effect of Anemia via psych!B18)\n\nSource linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf",
+   "formula": "@depression.dw_moderate",
+   "expected": 0.35,
+   "published": 0.35
+  },
+  {
+   "id": "dw_severe_depressive_episode",
+   "label": "Disability weight: severe depressive episode (GBD 2004)",
+   "section": "psych",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!B19"
+   },
+   "explainer": "**Changed for consistency.** Ambitious Impact uses GBD 2004's 0.76, kept in the evaluator view; our view reads the shared GBD 2019 weight for a severe episode of major depression (0.658). (sheet cell QALY effect of Anemia via psych!B19)\n\nSource linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf",
+   "formula": "@depression.dw_severe",
+   "expected": 0.76,
+   "published": 0.76
+  },
+  {
+   "id": "share_mild_mdd",
+   "domain": "share",
+   "label": "Share of major depression that is mild",
+   "section": "psych",
+   "value": 0.25,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!D17"
+   },
+   "format": "percent"
+  },
+  {
+   "id": "share_moderate_mdd",
+   "domain": "share",
+   "label": "Share of major depression that is moderate",
+   "section": "psych",
+   "value": 0.5,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!D18"
+   },
+   "format": "percent"
+  },
+  {
+   "id": "share_severe_mdd",
+   "domain": "share",
+   "label": "Share of major depression that is severe",
+   "section": "psych",
+   "value": 0.25,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!D19"
+   },
+   "format": "percent"
+  },
+  {
+   "id": "dw_major_depressive_disorder",
+   "label": "Disability weight: major depressive disorder (average)",
+   "section": "psych",
+   "formula": "dw_mild_depressive_episode * share_mild_mdd + dw_moderate_depressive_episode * share_moderate_mdd + dw_severe_depressive_episode * share_severe_mdd",
+   "expected": 0.4
+  },
+  {
+   "id": "dw_dysthymia",
+   "domain": "share",
+   "label": "Disability weight: dysthymia (GBD 2004)",
+   "section": "psych",
+   "value": 0.14,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!B20"
+   },
+   "explainer": "Source linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf"
+  },
+  {
+   "id": "mdd_share_of_mental_disorders",
+   "domain": "percent",
+   "label": "Major depression, % of mental disorders in India",
+   "section": "psych",
+   "value": 26.7,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!C16"
+   },
+   "explainer": "Source linked in the sheet: https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(19)30475-4/fulltext"
+  },
+  {
+   "id": "dysthymia_share_of_mental_disorders",
+   "domain": "percent",
+   "label": "Dysthymia, % of mental disorders in India",
+   "section": "psych",
+   "value": 7.1,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!C20"
+   },
+   "explainer": "Source linked in the sheet: https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(19)30475-4/fulltext"
+  },
+  {
+   "id": "qaly_weight_for_depression",
+   "label": "QALY weight for depression",
+   "section": "psych",
+   "formula": "(dw_major_depressive_disorder * mdd_share_of_mental_disorders + dw_dysthymia * dysthymia_share_of_mental_disorders) / (mdd_share_of_mental_disorders + dysthymia_share_of_mental_disorders)",
+   "expected": 0.3453846154,
+   "explainer": "Major depression and dysthymia, weighted by how common each is in India. Ambitious Impact's figure from the GBD 2004 weights; at its 25/50/25 split the GBD 2019 weights the site uses elsewhere (0.145, 0.396, 0.658) give 0.399 for major depression against its 0.4, so we keep it."
+  },
+  {
+   "id": "utility_no_anxiety",
+   "domain": "share",
+   "label": "Health utility, no anxiety",
+   "section": "psych",
+   "value": 0.8,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!H17"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5754075/"
+  },
+  {
+   "id": "utility_mild_anxiety",
+   "domain": "share",
+   "label": "Health utility, mild anxiety",
+   "section": "psych",
+   "value": 0.72,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!H18"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5754075/"
+  },
+  {
+   "id": "utility_moderate_anxiety",
+   "domain": "share",
+   "label": "Health utility, moderate anxiety",
+   "section": "psych",
+   "value": 0.68,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!H19"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5754075/"
+  },
+  {
+   "id": "utility_severe_anxiety",
+   "domain": "share",
+   "label": "Health utility, severe anxiety",
+   "section": "psych",
+   "value": 0.64,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!H20"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5754075/"
+  },
+  {
+   "id": "pct_mild_anxiety",
+   "domain": "percent",
+   "label": "% of anxiety cases that are mild",
+   "section": "psych",
+   "value": 32.3,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!I18"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5754075/"
+  },
+  {
+   "id": "pct_moderate_anxiety",
+   "domain": "percent",
+   "label": "% of anxiety cases that are moderate",
+   "section": "psych",
+   "value": 44.6,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!I19"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5754075/"
+  },
+  {
+   "id": "pct_severe_anxiety",
+   "domain": "percent",
+   "label": "% of anxiety cases that are severe",
+   "section": "psych",
+   "value": 23.1,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!I20"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5754075/"
+  },
+  {
+   "id": "utility_loss_mild_anxiety",
+   "label": "Utility change, mild anxiety",
+   "section": "psych",
+   "formula": "utility_mild_anxiety - utility_no_anxiety",
+   "expected": -0.08
+  },
+  {
+   "id": "utility_loss_moderate_anxiety",
+   "label": "Utility change, moderate anxiety",
+   "section": "psych",
+   "formula": "utility_moderate_anxiety - utility_no_anxiety",
+   "expected": -0.12
+  },
+  {
+   "id": "utility_loss_severe_anxiety",
+   "label": "Utility change, severe anxiety",
+   "section": "psych",
+   "formula": "utility_severe_anxiety - utility_no_anxiety",
+   "expected": -0.16
+  },
+  {
+   "id": "qaly_weight_for_generalised_anxiety_disorder",
+   "label": "QALY weight for generalised anxiety disorder",
+   "section": "psych",
+   "formula": "(@gbd_disability_weights.anxiety_mild * pct_mild_anxiety + @gbd_disability_weights.anxiety_moderate * pct_moderate_anxiety + @gbd_disability_weights.anxiety_severe * pct_severe_anxiety) / (pct_mild_anxiety + pct_moderate_anxiety + pct_severe_anxiety)",
+   "expected": 0.11632,
+   "published": 0.11632,
+   "explainer": "**Changed for consistency.** Ambitious Impact turns anxiety into QALYs from health-utility losses by severity (0.08, 0.12, 0.16 below a utility of 0.8 with no anxiety; =-SUMPRODUCT(G18:G20,I18:I20)/(I18+I19+I20)), 0.116, kept in the evaluator view. Our view uses the shared GBD 2019 disability weights for mild, moderate and severe anxiety disorders (0.03, 0.133, 0.523) at Ambitious Impact's severity shares: about 0.190."
+  },
+  {
+   "id": "adhd_utility_secnik_2005",
+   "domain": "share",
+   "label": "ADHD health utility (parents' view), Secnik 2005",
+   "section": "psych",
+   "value": 0.72,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!M17"
+   },
+   "explainer": "Source linked in the sheet: https://journals.sagepub.com/doi/abs/10.1177/0272989X04273140"
+  },
+  {
+   "id": "adhd_n_secnik_2005",
+   "domain": "positive",
+   "label": "Sample size, Secnik 2005",
+   "section": "psych",
+   "value": 83.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!N17"
+   },
+   "explainer": "Source linked in the sheet: https://journals.sagepub.com/doi/abs/10.1177/0272989X04273140",
+   "unit": "people"
+  },
+  {
+   "id": "adhd_utility_matza_2005",
+   "domain": "share",
+   "label": "ADHD health utility (parents' view), Matza 2005",
+   "section": "psych",
+   "value": 0.74,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!M18"
+   },
+   "explainer": "Matza et al. (2005), Assessment of health state utilities for ADHD (Quality of Life Research); the sheet links an expired academia.edu copy."
+  },
+  {
+   "id": "adhd_n_matza_2005",
+   "domain": "positive",
+   "label": "Sample size, Matza 2005",
+   "section": "psych",
+   "value": 42.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!N18"
+   },
+   "explainer": "Matza et al. (2005); the sheet links an expired academia.edu copy.",
+   "unit": "people"
+  },
+  {
+   "id": "adhd_weight_secnik_2005",
+   "label": "ADHD weight, Secnik 2005",
+   "section": "psych",
+   "formula": "1 - adhd_utility_secnik_2005",
+   "expected": 0.28,
+   "domain": "share"
+  },
+  {
+   "id": "adhd_weight_matza_2005",
+   "label": "ADHD weight, Matza 2005",
+   "section": "psych",
+   "formula": "1 - adhd_utility_matza_2005",
+   "expected": 0.26,
+   "domain": "share"
+  },
+  {
+   "id": "adhd_qaly_weight",
+   "label": "ADHD QALY weight (parents' perception)",
+   "section": "psych",
+   "formula": "(adhd_weight_secnik_2005 * adhd_n_secnik_2005 + adhd_weight_matza_2005 * adhd_n_matza_2005) / (adhd_n_matza_2005 + adhd_n_secnik_2005)",
+   "expected": 0.27328
+  },
+  {
+   "id": "qaly_effect_of_depression",
+   "label": "QALY (DALY) weight: unipolar depressive disorder",
+   "section": "psych",
+   "formula": "qaly_weight_for_depression",
+   "expected": 0.3453846154
+  },
+  {
+   "id": "odds_ratio_with_ida_depression",
+   "domain": "ratio",
+   "label": "Odds ratio of unipolar depressive disorder with iron-deficiency anaemia",
+   "section": "psych",
+   "value": 2.34,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!B6"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pubmed/23735056"
+  },
+  {
+   "id": "prevalence_depression",
+   "domain": "share",
+   "label": "Share of India's population with unipolar depressive disorder",
+   "section": "psych",
+   "value": 0.033,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!B7"
+   },
+   "explainer": "Source linked in the sheet: https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(19)30475-4/fulltext",
+   "format": "percent"
+  },
+  {
+   "id": "net_reduction_depression",
+   "label": "Fall in unipolar depressive disorder prevalence if anaemia fell to 0",
+   "section": "psych",
+   "formula": "prevalence_depression - prevalence_depression / (average_anaemia_rate * odds_ratio_with_ida_depression + (1 - average_anaemia_rate))",
+   "expected": 0.01144151885,
+   "format": "percent"
+  },
+  {
+   "id": "anaemia_effect_depression",
+   "label": "Anaemia's QALY effect through unipolar depressive disorder",
+   "section": "psych",
+   "formula": "qaly_effect_of_depression * net_reduction_depression",
+   "expected": 0.003951724589
+  },
+  {
+   "id": "qaly_effect_of_bipolar",
+   "domain": "share",
+   "label": "QALY (DALY) weight: bipolar disorder",
+   "section": "psych",
+   "value": 0.367,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!C4"
+   },
+   "explainer": "Source linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf"
+  },
+  {
+   "id": "odds_ratio_with_ida_bipolar",
+   "domain": "ratio",
+   "label": "Odds ratio of bipolar disorder with iron-deficiency anaemia",
+   "section": "psych",
+   "value": 5.78,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!C6"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pubmed/23735056"
+  },
+  {
+   "id": "prevalence_bipolar",
+   "domain": "share",
+   "label": "Share of India's population with bipolar disorder",
+   "section": "psych",
+   "value": 0.006,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!C7"
+   },
+   "explainer": "Source linked in the sheet: https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(19)30475-4/fulltext",
+   "format": "percent"
+  },
+  {
+   "id": "net_reduction_bipolar",
+   "label": "Fall in bipolar disorder prevalence if anaemia fell to 0",
+   "section": "psych",
+   "formula": "prevalence_bipolar - prevalence_bipolar / (average_anaemia_rate * odds_ratio_with_ida_bipolar + (1 - average_anaemia_rate))",
+   "expected": 0.003926147099,
+   "format": "percent"
+  },
+  {
+   "id": "anaemia_effect_bipolar",
+   "label": "Anaemia's QALY effect through bipolar disorder",
+   "section": "psych",
+   "formula": "qaly_effect_of_bipolar * net_reduction_bipolar",
+   "expected": 0.001440895985
+  },
+  {
+   "id": "qaly_effect_of_anxiety",
+   "label": "QALY (DALY) weight: anxiety disorder",
+   "section": "psych",
+   "formula": "qaly_weight_for_generalised_anxiety_disorder",
+   "expected": 0.11632
+  },
+  {
+   "id": "odds_ratio_with_ida_anxiety",
+   "domain": "ratio",
+   "label": "Odds ratio of anxiety disorder with iron-deficiency anaemia",
+   "section": "psych",
+   "value": 2.17,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!D6"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pubmed/23735056"
+  },
+  {
+   "id": "prevalence_anxiety",
+   "domain": "share",
+   "label": "Share of India's population with anxiety disorder",
+   "section": "psych",
+   "value": 0.033,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!D7"
+   },
+   "explainer": "Source linked in the sheet: https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(19)30475-4/fulltext",
+   "format": "percent"
+  },
+  {
+   "id": "net_reduction_anxiety",
+   "label": "Fall in anxiety disorder prevalence if anaemia fell to 0",
+   "section": "psych",
+   "formula": "prevalence_anxiety - prevalence_anxiety / (average_anaemia_rate * odds_ratio_with_ida_anxiety + (1 - average_anaemia_rate))",
+   "expected": 0.01044961919,
+   "format": "percent"
+  },
+  {
+   "id": "anaemia_effect_anxiety",
+   "label": "Anaemia's QALY effect through anxiety disorder",
+   "section": "psych",
+   "formula": "qaly_effect_of_anxiety * net_reduction_anxiety",
+   "expected": 0.001215499704
+  },
+  {
+   "id": "qaly_effect_of_autism",
+   "domain": "share",
+   "label": "QALY (DALY) weight: autism spectrum disorder",
+   "section": "psych",
+   "value": 0.34,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!E4"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4270935/"
+  },
+  {
+   "id": "odds_ratio_with_ida_autism",
+   "domain": "ratio",
+   "label": "Odds ratio of autism spectrum disorder with iron-deficiency anaemia",
+   "section": "psych",
+   "value": 3.08,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!E6"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pubmed/23735056"
+  },
+  {
+   "id": "prevalence_autism",
+   "domain": "share",
+   "label": "Share of India's population with autism spectrum disorder",
+   "section": "psych",
+   "value": 0.004,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!E7"
+   },
+   "explainer": "Source linked in the sheet: https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(19)30475-4/fulltext",
+   "format": "percent"
+  },
+  {
+   "id": "net_reduction_autism",
+   "label": "Fall in autism spectrum disorder prevalence if anaemia fell to 0",
+   "section": "psych",
+   "formula": "prevalence_autism - prevalence_autism / (average_anaemia_rate * odds_ratio_with_ida_autism + (1 - average_anaemia_rate))",
+   "expected": 0.001806782235,
+   "format": "percent"
+  },
+  {
+   "id": "anaemia_effect_autism",
+   "label": "Anaemia's QALY effect through autism spectrum disorder",
+   "section": "psych",
+   "formula": "qaly_effect_of_autism * net_reduction_autism",
+   "expected": 0.0006143059599
+  },
+  {
+   "id": "qaly_effect_of_adhd",
+   "label": "QALY (DALY) weight: attention deficit hyperactivity disorder",
+   "section": "psych",
+   "formula": "adhd_qaly_weight",
+   "expected": 0.27328
+  },
+  {
+   "id": "odds_ratio_with_ida_adhd",
+   "domain": "ratio",
+   "label": "Odds ratio of attention deficit hyperactivity disorder with iron-deficiency anaemia",
+   "section": "psych",
+   "value": 1.67,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!F6"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pubmed/23735056"
+  },
+  {
+   "id": "prevalence_adhd",
+   "domain": "share",
+   "label": "Share of India's population with attention deficit hyperactivity disorder",
+   "section": "psych",
+   "value": 0.004,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!F7"
+   },
+   "explainer": "Source linked in the sheet: https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(19)30475-4/fulltext",
+   "format": "percent"
+  },
+  {
+   "id": "net_reduction_adhd",
+   "label": "Fall in attention deficit hyperactivity disorder prevalence if anaemia fell to 0",
+   "section": "psych",
+   "formula": "prevalence_adhd - prevalence_adhd / (average_anaemia_rate * odds_ratio_with_ida_adhd + (1 - average_anaemia_rate))",
+   "expected": 0.0008388443822,
+   "format": "percent"
+  },
+  {
+   "id": "anaemia_effect_adhd",
+   "label": "Anaemia's QALY effect through attention deficit hyperactivity disorder",
+   "section": "psych",
+   "formula": "qaly_effect_of_adhd * net_reduction_adhd",
+   "expected": 0.0002292393928
+  },
+  {
+   "id": "qaly_effect_of_tic",
+   "domain": "share",
+   "label": "QALY (DALY) weight: tic disorder",
+   "section": "psych",
+   "value": 0.006,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!G4"
+   }
+  },
+  {
+   "id": "odds_ratio_with_ida_tic",
+   "domain": "ratio",
+   "label": "Odds ratio of tic disorder with iron-deficiency anaemia",
+   "section": "psych",
+   "value": 1.7,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!G6"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pubmed/23735056"
+  },
+  {
+   "id": "prevalence_tic",
+   "label": "Share of India's population with tic disorder",
+   "section": "psych",
+   "formula": "tic_prevalence_population",
+   "expected": 0.001345259509,
+   "format": "percent"
+  },
+  {
+   "id": "net_reduction_tic",
+   "label": "Fall in tic disorder prevalence if anaemia fell to 0",
+   "section": "psych",
+   "formula": "prevalence_tic - prevalence_tic / (average_anaemia_rate * odds_ratio_with_ida_tic + (1 - average_anaemia_rate))",
+   "expected": 0.000292005948,
+   "format": "percent"
+  },
+  {
+   "id": "anaemia_effect_tic",
+   "label": "Anaemia's QALY effect through tic disorder",
+   "section": "psych",
+   "formula": "qaly_effect_of_tic * net_reduction_tic",
+   "expected": 1.752035688e-06
+  },
+  {
+   "id": "qaly_effect_of_developmental_delay",
+   "domain": "share",
+   "label": "QALY (DALY) weight: developmental delay",
+   "section": "psych",
+   "value": 0.024,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!H4"
+   },
+   "explainer": "Source linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf"
+  },
+  {
+   "id": "odds_ratio_with_ida_developmental_delay",
+   "domain": "ratio",
+   "label": "Odds ratio of developmental delay with iron-deficiency anaemia",
+   "section": "psych",
+   "value": 2.45,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!H6"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pubmed/23735056"
+  },
+  {
+   "id": "prevalence_developmental_delay",
+   "domain": "share",
+   "label": "Share of India's population with developmental delay",
+   "section": "psych",
+   "value": 0.005,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!H7"
+   },
+   "format": "percent"
+  },
+  {
+   "id": "net_reduction_developmental_delay",
+   "label": "Fall in developmental delay prevalence if anaemia fell to 0",
+   "section": "psych",
+   "formula": "prevalence_developmental_delay - prevalence_developmental_delay / (average_anaemia_rate * odds_ratio_with_ida_developmental_delay + (1 - average_anaemia_rate))",
+   "expected": 0.00182395834,
+   "format": "percent"
+  },
+  {
+   "id": "anaemia_effect_developmental_delay",
+   "label": "Anaemia's QALY effect through developmental delay",
+   "section": "psych",
+   "formula": "qaly_effect_of_developmental_delay * net_reduction_developmental_delay",
+   "expected": 0.000576,
+   "published": 0.000576,
+   "explainer": "**Corrected.** Ambitious Impact's cell (H3) multiplies developmental delay's weight by intellectual disability's weight (=I4*H4, 0.024 × 0.024 = 0.000576) instead of by the fall in developmental delay's prevalence, as every other column does. Our view uses weight × fall (0.024 × 0.0018 = 0.0000438); the evaluator view keeps Ambitious Impact's 0.000576. It lowers the psychiatric effect by about 6%, and the whole result by about 1%."
+  },
+  {
+   "id": "qaly_effect_of_intellectual_disability",
+   "label": "QALY (DALY) weight: intellectual disability ('mental retardation' in the sheet)",
+   "section": "psych",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!I4"
+   },
+   "explainer": "**Changed for consistency.** Ambitious Impact uses GBD 2004's 0.024, kept in the evaluator view; our view reads the shared GBD 2019 weight for mild intellectual disability (0.043). (sheet cell QALY effect of Anemia via psych!I4)\n\nSource linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf",
+   "formula": "@gbd_disability_weights.intellectual_disability_mild",
+   "expected": 0.024,
+   "published": 0.024
+  },
+  {
+   "id": "odds_ratio_with_ida_intellectual_disability",
+   "domain": "ratio",
+   "label": "Odds ratio of intellectual disability ('mental retardation' in the sheet) with iron-deficiency anaemia",
+   "section": "psych",
+   "value": 2.7,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!I6"
+   },
+   "explainer": "Source linked in the sheet: https://www.ncbi.nlm.nih.gov/pubmed/23735056"
+  },
+  {
+   "id": "prevalence_intellectual_disability",
+   "domain": "share",
+   "label": "Share of India's population with intellectual disability ('mental retardation' in the sheet)",
+   "section": "psych",
+   "value": 0.045,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "QALY effect of Anemia via psych!I7"
+   },
+   "explainer": "Source linked in the sheet: https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(19)30475-4/fulltext",
+   "format": "percent"
+  },
+  {
+   "id": "net_reduction_intellectual_disability",
+   "label": "Fall in intellectual disability ('mental retardation' in the sheet) prevalence if anaemia fell to 0",
+   "section": "psych",
+   "formula": "prevalence_intellectual_disability - prevalence_intellectual_disability / (average_anaemia_rate * odds_ratio_with_ida_intellectual_disability + (1 - average_anaemia_rate))",
+   "expected": 0.01810705964,
+   "format": "percent"
+  },
+  {
+   "id": "anaemia_effect_intellectual_disability",
+   "label": "Anaemia's QALY effect through intellectual disability ('mental retardation' in the sheet)",
+   "section": "psych",
+   "formula": "qaly_effect_of_intellectual_disability * net_reduction_intellectual_disability",
+   "expected": 0.0004345694313
+  },
+  {
+   "id": "qaly_effect_of_anaemia_via_psychiatric_disorders",
+   "label": "QALY effect of anaemia through a higher risk of psychiatric disorders",
+   "section": "psych",
+   "formula": "anaemia_effect_depression + anaemia_effect_bipolar + anaemia_effect_anxiety + anaemia_effect_autism + anaemia_effect_adhd + anaemia_effect_tic + anaemia_effect_developmental_delay + anaemia_effect_intellectual_disability",
+   "expected": 0.008463987097,
+   "explainer": "Per person, per year: for each of eight conditions, its weight times how much less common it would be without anaemia, from the odds ratio of the condition with iron-deficiency anaemia (an observational association)."
+  },
+  {
+   "id": "reduced_risk_of_anaemia_after_fortification",
+   "domain": "share",
+   "label": "Reduced risk of anaemia after fortification",
+   "section": "effects",
+   "value": 0.41,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!B15"
+   },
+   "explainer": "Source linked in the sheet: https://academic.oup.com/ajcn/article/96/2/309/4576822",
+   "format": "percent"
+  },
+  {
+   "id": "discount_for_lack_of_causal_study",
+   "domain": "share",
+   "label": "Discount for lack of causal study",
+   "section": "effects",
+   "value": 0.75,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!B16"
+   },
+   "explainer": "Ambitious Impact keeps a quarter of the psychiatric effect, as the odds ratios are associations, not causal estimates.",
+   "format": "percent"
+  },
+  {
+   "id": "qaly_from_reduced_risk_of_psychiatric_disorders",
+   "label": "QALY from a reduced risk of psychiatric disorders per recipient",
+   "section": "effects",
+   "formula": "reduced_risk_of_anaemia_after_fortification * (1 - discount_for_lack_of_causal_study) * qaly_effect_of_anaemia_via_psychiatric_disorders",
+   "expected": 0.0008675586775
+  },
+  {
+   "id": "risk_ratio_for_iron_deficiency_after_fortification",
+   "domain": "share",
+   "label": "Fall in iron deficiency after fortification",
+   "section": "effects",
+   "value": {
+    "low": 0.3,
+    "best": 0.4,
+    "high": 0.52
+   },
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!D17"
+   },
+   "explainer": "Labelled 'Risk ratio for iron deficiency after fortification' in the sheet; used as the share of iron-deficiency years of illness averted. Ambitious Impact's 40%, kept. The study it cites (Gera et al. 2012, AJCN) gives a risk ratio of 0.48 for iron deficiency (a 52% fall) and 0.59 for anaemia (a 41% fall), so 40% is a little below both falls. The range, 30% to 52%, is ours: up to the study's fall in iron deficiency.\n\nSource linked in the sheet: https://academic.oup.com/ajcn/article/96/2/309/4576822",
+   "format": "percent"
+  },
+  {
+   "id": "ylds_dietary_iron_deficiency_per_100000_india",
+   "label": "Years lived with disability due to dietary iron deficiency per 100,000 in India (GBD 2017)",
+   "section": "effects",
+   "formula": "@givewell.gbd_dietary_iron_deficiency_ylds_per_100_000_all_ages_bo_2",
+   "expected": 858.96,
+   "published": 858.96,
+   "explainer": "Reads the shared figure (GBD dietary iron deficiency YLDs per 100,000, all ages, both sexes, India 2017, from GiveWell's Fortify Health sheets: 858.959), the same number as this sheet's 858.96, which the evaluator view keeps.\n\nSource linked in the sheet: https://vizhub.healthdata.org/gbd-compare/"
+  },
+  {
+   "id": "reduced_anaemia_morbidity_yld_per_recipient",
+   "label": "Reduced anaemia morbidity, years lived with disability per recipient",
+   "section": "effects",
+   "formula": "risk_ratio_for_iron_deficiency_after_fortification * ylds_dietary_iron_deficiency_per_100000_india / 100000",
+   "expected": 0.00343584
+  },
+  {
+   "id": "qaly_value_of_yld",
+   "domain": "positive",
+   "label": "QALY value of a year lived with disability",
+   "section": "effects",
+   "value": 1.0,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!D15"
+   },
+   "explainer": "Source linked in the sheet: https://www.medicinenet.com/script/main/art.asp?articlekey=7924"
+  },
+  {
+   "id": "qaly_from_reduced_iron_deficiency_morbidity",
+   "label": "QALY from reduced iron-deficiency morbidity per recipient",
+   "section": "effects",
+   "formula": "qaly_value_of_yld * reduced_anaemia_morbidity_yld_per_recipient",
+   "expected": 0.00343584
+  },
+  {
+   "id": "iq_gain_iron_deficient_adult",
+   "domain": "positive",
+   "label": "IQ gain from iron fortification in a person with iron deficiency (points)",
+   "section": "effects",
+   "value": 0.4,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!F21"
+   },
+   "explainer": "Labelled 'Increase in IQ from iron fortification in children with iron deficiency (points)' in the sheet, and used for adults; the next column's labels are swapped the other way. From GiveWell's Fortify Health model.\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324"
+  },
+  {
+   "id": "share_working_age_adults_iron_deficient",
+   "domain": "share",
+   "label": "Proportion of working-age adults with dietary iron deficiency",
+   "section": "effects",
+   "value": 0.245,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!F22"
+   },
+   "explainer": "Source linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324",
+   "format": "percent"
+  },
+  {
+   "id": "share_population_working_age",
+   "domain": "share",
+   "label": "Share of the population of working age",
+   "section": "effects",
+   "value": 0.64,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!F23"
+   },
+   "explainer": "Source linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324",
+   "format": "percent"
+  },
+  {
+   "id": "expected_iq_gain_per_recipient_adults",
+   "label": "Expected IQ gain per recipient (adults)",
+   "section": "effects",
+   "formula": "iq_gain_iron_deficient_adult * share_working_age_adults_iron_deficient * share_population_working_age",
+   "expected": 0.06272
+  },
+  {
+   "id": "income_gain_per_iq_point_adults",
+   "label": "Increase in income for every 1-point increase in IQ (adults)",
+   "section": "effects",
+   "formula": "@givewell_shared.wage_gain_per_iq_point",
+   "expected": 0.01,
+   "published": 0.01,
+   "format": "percent",
+   "explainer": "**Changed for consistency.** Ambitious Impact takes GiveWell's 2019 figure, 1%, kept in the evaluator view. GiveWell's iron sheets have used 0.67% since 2021, the shared figure every model of iron's effect on earnings reads.\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324"
+  },
+  {
+   "id": "resource_sharing_multiplier_adults",
+   "label": "Multiplier for resource sharing (adults)",
+   "section": "effects",
+   "formula": "@givewell_shared.resource_sharing_multiplier",
+   "expected": 2.0,
+   "explainer": "Reads the shared figure (GiveWell's multiplier for resource sharing within households), the same 2 as this sheet's.\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324"
+  },
+  {
+   "id": "consumption_gain_one_year_adults",
+   "label": "% increase in consumption expected from one year of fortification, adults",
+   "section": "effects",
+   "formula": "resource_sharing_multiplier_adults * income_gain_per_iq_point_adults * expected_iq_gain_per_recipient_adults",
+   "expected": 0.0012544,
+   "format": "percent"
+  },
+  {
+   "id": "income_per_capita_adults",
+   "domain": "positive",
+   "label": "Income per capita, India ($)",
+   "section": "effects",
+   "value": 2010.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!F16"
+   },
+   "explainer": "Ambitious Impact's step from a share of income to QALYs: the dollars gained, valued at its value of a QALY. Our view values the gain as a rise in log consumption instead (the next rows).\n\nSource linked in the sheet: https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+   "unit": "$"
+  },
+  {
+   "id": "value_of_qaly_adults",
+   "domain": "positive",
+   "label": "Value of a QALY ($)",
+   "section": "effects",
+   "value": 25000.0,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!F15"
+   },
+   "explainer": "Ambitious Impact's dollar value of a QALY, its exchange rate between income and health in this sheet. Our view uses the site's shared rates instead (the next row).",
+   "unit": "$"
+  },
+  {
+   "id": "qaly_from_income_cognition_adults",
+   "label": "QALY due to higher income from better cognition in adults",
+   "section": "effects",
+   "formula": "ln(1 + consumption_gain_one_year_adults) * $uov_per_ln_consumption / $uov_per_daly",
+   "expected": 0.00010085376,
+   "published": 0.00010085376,
+   "explainer": "**Changed for consistency.** Ambitious Impact turns the income gain into QALYs at its own exchange rate: the dollars gained (the share times India's $2,010 income per head) over $25,000 a QALY, 0.000101 QALYs, kept in the evaluator view (its formula, =F17*F16/F15, uses the two rows above). Our view uses the site's shared values like every income model: the gain in log consumption, valued at the shared value of income and converted to healthy years at the shared rate (Your values). In the evaluator view the healthy-year rate is pinned at AIM's implied one: $25,000 a QALY at India's $2,010 income per head is about 17.9 doubled-income years per healthy year (1.4427 × 25,000 / 2,010), against the shared 2.3."
+  },
+  {
+   "id": "iq_gain_average_child",
+   "domain": "positive",
+   "label": "IQ gain from iron fortification in an iron-deficient child (points)",
+   "section": "effects",
+   "value": 2.73,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!H27"
+   },
+   "explainer": "Labelled 'Increase in IQ from iron fortification in average adult (points)' in the sheet, and used for children; the labels of this and the adults' figure are swapped. From GiveWell's Fortify Health model.\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324"
+  },
+  {
+   "id": "share_children_iron_deficient",
+   "domain": "share",
+   "label": "Proportion of children 0-14 with dietary iron deficiency",
+   "section": "effects",
+   "value": 0.211,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!H28"
+   },
+   "explainer": "Source linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324",
+   "format": "percent"
+  },
+  {
+   "id": "share_population_0_14",
+   "domain": "share",
+   "label": "Share of the population aged 0-14",
+   "section": "effects",
+   "value": 0.309,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!H29"
+   },
+   "explainer": "Source linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324",
+   "format": "percent"
+  },
+  {
+   "id": "expected_iq_gain_per_recipient_children",
+   "label": "Expected IQ gain per recipient (children)",
+   "section": "effects",
+   "formula": "iq_gain_average_child * share_children_iron_deficient * share_population_0_14",
+   "expected": 0.17799327
+  },
+  {
+   "id": "share_of_effect_maintained_into_adulthood",
+   "domain": "share",
+   "label": "% of effect maintained into adulthood",
+   "section": "effects",
+   "value": 0.333,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!H25"
+   },
+   "explainer": "Source linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324",
+   "format": "percent"
+  },
+  {
+   "id": "share_of_effect_per_year_of_fortification",
+   "label": "% of effect achieved per one year of fortification",
+   "section": "effects",
+   "formula": "1 / 16",
+   "expected": 0.0625,
+   "explainer": "One of the 16 years of childhood (0-15) in which fortification works.",
+   "format": "percent"
+  },
+  {
+   "id": "income_gain_per_iq_point_children",
+   "label": "Increase in income for every 1-point increase in IQ (children)",
+   "section": "effects",
+   "formula": "@givewell_shared.wage_gain_per_iq_point",
+   "expected": 0.01,
+   "published": 0.01,
+   "format": "percent",
+   "explainer": "**Changed for consistency.** Ambitious Impact takes GiveWell's 2019 figure, 1%, kept in the evaluator view; the shared figure is GiveWell's 0.67% since 2021.\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324"
+  },
+  {
+   "id": "resource_sharing_multiplier_children",
+   "label": "Multiplier for resource sharing (children)",
+   "section": "effects",
+   "formula": "@givewell_shared.resource_sharing_multiplier",
+   "expected": 2.0,
+   "explainer": "Reads the shared figure (GiveWell's multiplier for resource sharing within households), the same 2 as this sheet's.\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324"
+  },
+  {
+   "id": "consumption_gain_per_year_children",
+   "label": "% increase in consumption per working year from one year of fortification in childhood",
+   "section": "effects",
+   "formula": "expected_iq_gain_per_recipient_children * share_of_effect_maintained_into_adulthood * share_of_effect_per_year_of_fortification * income_gain_per_iq_point_children * resource_sharing_multiplier_children",
+   "expected": 7.408969864e-05,
+   "format": "percent"
+  },
+  {
+   "id": "time_discount_per_year",
+   "label": "Time discount per year",
+   "section": "effects",
+   "formula": "$discount_rate",
+   "expected": 0.04,
+   "format": "percent",
+   "explainer": "Ambitious Impact discounts the later income gain at 4% a year (GiveWell's rate then). Linked to the shared discount rate (Your values); the evaluator view pins it to Ambitious Impact's 4%.\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324"
+  },
+  {
+   "id": "years_until_consumption_benefits",
+   "label": "Mean number of years between fortification and the start of income gains",
+   "section": "effects",
+   "formula": "@givewell_shared.years_until_income_benefits_iron",
+   "expected": 11.0,
+   "published": 11.0,
+   "explainer": "**Changed for consistency.** Ambitious Impact takes 11 years from GiveWell's 2019 sheet, kept in the evaluator view; the shared figure is GiveWell's current one for iron (10 years).\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324"
+  },
+  {
+   "id": "years_of_consumption_benefits",
+   "label": "Median duration of income gains (years)",
+   "section": "effects",
+   "formula": "@givewell_shared.long_term_benefit_years",
+   "expected": 30.0,
+   "published": 30.0,
+   "explainer": "**Changed for consistency.** Ambitious Impact counts 30 years of higher earnings, kept in the evaluator view; the shared figure is GiveWell's current 40 years, which every model of long-term income gains reads.\n\nSource linked in the sheet: https://docs.google.com/spreadsheets/d/1QZNP8J_TSCjLN1iIuOdupR1l_v4r-789jXm2kBFfyNg/edit#gid=154585324"
+  },
+  {
+   "id": "consumption_gain_over_full_effect_children",
+   "label": "Increase in consumption over the full effect, present value (children)",
+   "section": "effects",
+   "formula": "pv(time_discount_per_year, years_until_consumption_benefits + years_of_consumption_benefits, -consumption_gain_per_year_children) - pv(time_discount_per_year, years_until_consumption_benefits, -consumption_gain_per_year_children)",
+   "expected": 0.0008322181041,
+   "explainer": "The yearly gain from the year income starts until it ends, discounted to today.",
+   "format": "number"
+  },
+  {
+   "id": "income_per_capita_children",
+   "domain": "positive",
+   "label": "Income per capita, India ($)",
+   "section": "effects",
+   "value": 2010.0,
+   "kind": "observed",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!H16"
+   },
+   "explainer": "Used only by Ambitious Impact's own conversion to QALYs (kept in the evaluator view).\n\nSource linked in the sheet: https://data.worldbank.org/indicator/NY.GDP.PCAP.CD",
+   "unit": "$"
+  },
+  {
+   "id": "value_of_qaly_children",
+   "domain": "positive",
+   "label": "Value of a QALY ($)",
+   "section": "effects",
+   "value": 25000.0,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!H15"
+   },
+   "explainer": "Ambitious Impact's dollar value of a QALY. Our view uses the site's shared rates instead (the next row).",
+   "unit": "$"
+  },
+  {
+   "id": "qaly_from_income_cognition_children",
+   "label": "QALY due to higher income from better cognition in children",
+   "section": "effects",
+   "formula": "ln(1 + consumption_gain_per_year_children) / consumption_gain_per_year_children * consumption_gain_over_full_effect_children * $uov_per_ln_consumption / $uov_per_daly",
+   "expected": 6.691033557e-05,
+   "published": 6.691033557e-05,
+   "explainer": "**Changed for consistency.** Ambitious Impact values the discounted income gain at India's $2,010 income per head over $25,000 a QALY (=H17*H16/H15), 0.0000669 QALYs, kept in the evaluator view. Our view takes each year's gain as a rise in log consumption (ln(1 + gain) per year, discounted the same way), valued at the shared value of income and converted to healthy years at the shared rate (Your values). In the evaluator view the healthy-year rate is pinned at AIM's implied one: $25,000 a QALY at India's $2,010 income per head is about 17.9 doubled-income years per healthy year (1.4427 × 25,000 / 2,010), against the shared 2.3."
+  },
+  {
+   "id": "total_qaly_effect_per_recipient",
+   "label": "Total QALY effect per recipient",
+   "section": "effects",
+   "formula": "qaly_from_reduced_risk_of_psychiatric_disorders + qaly_from_reduced_iron_deficiency_morbidity + qaly_from_income_cognition_adults + qaly_from_income_cognition_children",
+   "expected": 0.004471162773,
+   "explainer": "Labelled 'Total SWLS Effect per recipient' in the sheet, a label left over from the report's life-satisfaction model; the four parts it adds are QALYs."
+  },
+  {
+   "id": "total_direct_effect_qaly",
+   "label": "Total direct effect, QALYs per year",
+   "section": "effects",
+   "formula": "number_of_beneficiaries * total_qaly_effect_per_recipient",
+   "expected": 8969.260262,
+   "explainer": "Labelled 'Total Direct effect SWLS' in the sheet; it is QALYs."
+  },
+  {
+   "id": "share_of_funding_from_high_impact_charities",
+   "domain": "share",
+   "label": "% of funding that would have gone to high-impact charities",
+   "section": "counterfactuals",
+   "value": 0.75,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!J16"
+   },
+   "format": "percent"
+  },
+  {
+   "id": "funding_lost_per_year_high_impact",
+   "label": "$ of funding lost per year, high-impact charities",
+   "section": "counterfactuals",
+   "formula": "share_of_funding_from_high_impact_charities * total_cost_per_year",
+   "expected": 615495.0,
+   "unit": "$ per year"
+  },
+  {
+   "id": "cost_per_qaly_of_high_impact_charities",
+   "domain": "positive",
+   "label": "Estimated cost per QALY of high-impact charities ($)",
+   "section": "counterfactuals",
+   "value": 100.0,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!J17"
+   },
+   "unit": "$ per QALY"
+  },
+  {
+   "id": "share_of_funding_from_medium_impact_charities",
+   "domain": "share",
+   "label": "% of funding that would have gone to medium-impact charities",
+   "section": "counterfactuals",
+   "value": 0.25,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!J19"
+   },
+   "format": "percent"
+  },
+  {
+   "id": "funding_lost_per_year_medium_impact",
+   "label": "$ of funding lost per year, medium-impact charities",
+   "section": "counterfactuals",
+   "formula": "share_of_funding_from_medium_impact_charities * total_cost_per_year",
+   "expected": 205165.0,
+   "unit": "$ per year"
+  },
+  {
+   "id": "cost_per_qaly_of_medium_impact_charities",
+   "domain": "positive",
+   "label": "Estimated cost per QALY of medium-impact charities ($)",
+   "section": "counterfactuals",
+   "value": 500.0,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!J20"
+   },
+   "unit": "$ per QALY"
+  },
+  {
+   "id": "funding_counterfactual_cost",
+   "label": "Funding counterfactual cost (QALYs)",
+   "section": "counterfactuals",
+   "formula": "funding_lost_per_year_high_impact / cost_per_qaly_of_high_impact_charities + funding_lost_per_year_medium_impact / cost_per_qaly_of_medium_impact_charities",
+   "expected": 6565.28
+  },
+  {
+   "id": "value_of_co_founders_elsewhere",
+   "domain": "positive",
+   "label": "Value of co-founders at another (high-impact) charity or earning to give ($)",
+   "section": "counterfactuals",
+   "value": 25000.0,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!L15"
+   },
+   "unit": "$ per year"
+  },
+  {
+   "id": "number_of_founders",
+   "domain": "positive",
+   "label": "Number of founders",
+   "section": "counterfactuals",
+   "value": 2.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!L16"
+   },
+   "unit": "people"
+  },
+  {
+   "id": "value_of_staff_elsewhere",
+   "domain": "positive",
+   "label": "Value of staff at another (medium-impact) charity or earning to give ($)",
+   "section": "counterfactuals",
+   "value": 25000.0,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!L17"
+   },
+   "unit": "$ per year"
+  },
+  {
+   "id": "number_of_other_staff",
+   "domain": "positive",
+   "label": "Number of other staff",
+   "section": "counterfactuals",
+   "value": 8.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!L18"
+   },
+   "unit": "people"
+  },
+  {
+   "id": "value_of_volunteer_time",
+   "domain": "positive",
+   "label": "Value of volunteer time ($ per hour)",
+   "section": "counterfactuals",
+   "value": 5.0,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!L19"
+   },
+   "unit": "$ per hour"
+  },
+  {
+   "id": "number_of_volunteer_hours",
+   "domain": "positive",
+   "label": "Number of volunteer hours",
+   "section": "counterfactuals",
+   "value": 0.0,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
+    "cell": "Main Sheet!L20"
+   },
+   "unit": "hours"
+  },
+  {
+   "id": "staff_counterfactual_cost",
+   "label": "Staff counterfactual cost (QALYs)",
+   "section": "counterfactuals",
+   "formula": "(value_of_co_founders_elsewhere * number_of_founders) / cost_per_qaly_of_high_impact_charities + (value_of_staff_elsewhere * number_of_other_staff) / cost_per_qaly_of_medium_impact_charities + (value_of_volunteer_time * number_of_volunteer_hours) / cost_per_qaly_of_high_impact_charities",
+   "expected": 900.0
+  },
+  {
+   "id": "total_counterfactual_qaly_loss",
+   "label": "Total counterfactual QALY loss",
+   "section": "counterfactuals",
+   "formula": "0",
+   "expected": 7465.28,
+   "published": 7465.28,
+   "explainer": "**Changed for consistency.** Ambitious Impact subtracts what the programme's funding and its founders and staff would have achieved elsewhere: 7,465 QALYs a year (its funding and staff counterfactual rows above; =J14+L14), Ambitious Impact's own figure, kept in the evaluator view. It is most of the programme's 8,969 QALYs, because the sheet assumes three quarters of the money would otherwise have gone to charities at $100 a QALY. No other evaluator does this, and it double-counts the comparison the ranking itself makes, so our view leaves it out (owner decision 2026-10-31). Staff's forgone pay is counted instead by our staff-pay step under credit by share of resources."
+  },
+  {
+   "id": "per_qaly_total",
+   "label": "$ per QALY, total",
+   "section": "counterfactuals",
+   "formula": "total_cost_per_year / (total_direct_effect_qaly - total_counterfactual_qaly_loss)",
+   "expected": 545.6587569,
+   "explainer": "Ambitious Impact's bottom line, the report's 'Google Sheets QALY model, total estimate: $545 per QALY' (cell B1), with every cost and the counterfactuals. Its other figure, the 'intervention estimate' of $50.1 per QALY (J1), counts only premix, equipment and mill support and leaves out staff, logistics and counterfactuals. Our view keeps all costs and leaves out the counterfactuals: $91.5 per QALY at Ambitious Impact's own rates.",
+   "unit": "$ per QALY"
+  },
+  {
+   "id": "staff_cost_share",
+   "section": "staff_pay",
+   "label": "Staff pay as a share of program cost",
+   "format": "percent",
+   "formula": "total_staff_costs / total_cost_per_year",
+   "explainer": "The programme's own budget in the sheet: $265K of staff costs out of $821K a year."
+  },
+  {
+   "id": "salary_gap",
+   "section": "staff_pay",
+   "label": "Pay gap versus comparable jobs elsewhere",
+   "format": "percent",
+   "formula": "@staff_pay.gap_local_delivery",
+   "explainer": "Fortify Health's staff are mostly hired in India at local rates, so the gap is small; the same default as GiveWell's Fortify Health model on this site. Our judgment."
+  },
+  {
+   "id": "salary_sacrifice",
+   "section": "staff_pay",
+   "label": "Salary forgone by staff per dollar of cost (in-kind donation)",
+   "format": "number",
+   "formula": "staff_cost_share * salary_gap / (1 - salary_gap)"
+  },
+  {
+   "id": "donor_cost_share",
+   "section": "staff_pay",
+   "label": "Share of the full cost paid in cash",
+   "format": "percent",
+   "formula": "1 / (1 + if($resource_shares, salary_sacrifice, 0))",
+   "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%."
+  },
+  {
+   "id": "dalys_per_dollar",
+   "section": "bottom_line",
+   "label": "DALYs averted per dollar",
+   "formula": "(1 / per_qaly_total) * donor_cost_share",
+   "explainer": "We read a QALY gained as a DALY averted. With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest). No discounting step of ours: every benefit but the children's later income comes in the year of fortification, and that one is discounted above at the shared rate."
+  }
+ ],
+ "output": {
+  "row": "dalys_per_dollar",
+  "unit": "daly",
+  "label": "DALYs averted per dollar",
+  "native": {
+   "row": "per_qaly_total",
+   "unit": "$ per QALY gained (total estimate, with counterfactual costs)"
+  }
+ },
+ "summary": "Ambitious Impact's 2020 estimate of Fortify Health's iron-fortified wheat flour in India, from its mental-health research: a benchmark for new mental-health charities. It counts fewer psychiatric disorders linked to anaemia, less illness from iron deficiency and higher earnings from better cognition. Its bottom line is the total cost per QALY with counterfactual costs (what the funding, founders and staff would have achieved elsewhere), which our view leaves out for consistency; we read a QALY gained as a DALY averted. Only iron is counted: the folic acid and vitamin B12 in the same flour are left out (the report puts iron at up to 98% of the effect).",
+ "theoretical": {
+  "reason": "Ambitious Impact's 2020 estimate of the programme from its mental-health research, not based on the charity's own results.",
+  "runs": "Fortify Health gives flour mills in India premix, equipment, testing and training to fortify wheat flour with iron, folic acid and vitamin B12, reaching over 20 million people a month, and brings fortified flour into government programmes such as PM POSHAN school meals.",
+  "url": "https://www.fortifyhealth.global",
+  "checked": "2026-12-01"
+ }
+}

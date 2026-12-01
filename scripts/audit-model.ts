@@ -56,7 +56,12 @@ if (!raw) {
 const charities = walk(join(root, "charities")).map(read);
 const localFacts = factsDir ?? (path && existsSync(join(dirname(path), "facts")) ? join(dirname(path), "facts") : undefined);
 const extraFacts = localFacts ? walk(localFacts).map(read) : [];
-const facts = [...walk(join(root, "facts")).map(read).filter((f) => !extraFacts.some((e) => e.id === f.id)), ...extraFacts];
+// A local facts file may hold only the rows a run added or changed (evaluation/backtest.ts collect): its
+// rows replace the repo file's rows of the same id, the rest of the repo file stays.
+const facts = [...walk(join(root, "facts")).map(read).filter((f) => !extraFacts.some((e) => e.id === f.id)), ...extraFacts.map((e) => {
+  const base = walk(join(root, "facts")).map(read).find((f) => f.id === e.id);
+  return base ? { ...base, rows: [...base.rows.filter((x: any) => !e.rows.some((y: any) => y.id === x.id)), ...e.rows] } : e;
+})];
 if (!charities.some((c) => c.id === raw.charity)) charities.push({ id: raw.charity, name: raw.charity, cause: raw.cause });
 const lib = buildLibrary(
   [...repoModels.filter((m) => m.id !== raw.id && !exclude.has(m.id) && !(exclude.has(m.charity) && m.owner !== "charityevals")), raw],
