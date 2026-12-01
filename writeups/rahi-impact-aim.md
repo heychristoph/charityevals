@@ -2,7 +2,7 @@
 
 Rahi Impact was founded in Ambitious Impact's late-2024 cohort to make labour migration from South Asia cheaper and safer, through a digital platform helping people find temporary work abroad without paying recruiters' inflated fees. Ambitious Impact's February 2024 estimate of the idea, modelled for Nepal, comes to **{{result}} years of healthy life per $1,000** in our view.
 
-**Purely theoretical.** Ambitious Impact's estimate is of the idea, written before Rahi Impact existed, not of the charity's own results. Rahi Impact did not keep the platform: it became Setuwelt, which places low-income young people from India in German apprenticeships ([checked December 2026](http://web.archive.org/web/20260612141242/https://www.charityentrepreneurship.com/track-record-charities/setuwelt)). The estimate is shown on the Ideas page and never ranked.
+**Purely theoretical.** Ambitious Impact's estimate is of the idea, written before Rahi Impact existed, not of the charity's own results. Rahi Impact did not keep the platform: it became Setuwelt, which places low-income young people from India in German apprenticeships ([checked December 2026](https://web.archive.org/web/20260612141242/https://www.charityentrepreneurship.com/track-record-charities/setuwelt)). The estimate is shown on the Ideas page and never ranked.
 
 | Model | By | Date | Years of healthy life per $1,000 | Cells reproduced |
 | --- | --- | --- | --- | --- |
