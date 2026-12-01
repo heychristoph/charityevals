@@ -37,7 +37,7 @@
   {
    "id": "summary",
    "title": "Summary (CEA tab)",
-   "explainer": "Ambitious Impact's bottom line: the expected dollars spent over the charity's first nine years (a test year, then eight years at scale) over the expected unintended births averted, both weighted by its chances that the charity gets that far. Its other summary figures (cost per DALY of maternal illness averted, income generated, carbon and animal welfare effects) are side outcomes it reports separately; they are not imported."
+   "explainer": "Ambitious Impact's bottom line: the expected dollars spent over the charity's first nine years (a test year, then eight years at scale) over the expected unintended births averted, both weighted by its chances that the charity gets that far (in our view the test year's spending is counted in full, since it is spent whatever comes after). Its other summary figures (cost per DALY of maternal illness averted, income generated, carbon and animal welfare effects) are side outcomes it reports separately; they are not imported."
   },
   {
    "id": "costs",
@@ -121,15 +121,16 @@
    "id": "expected_total_spent",
    "label": "Expected total spent throughout the nonprofit's life",
    "section": "summary",
-   "formula": "p_testing_success * p_fundraising_success * total_spent",
+   "formula": "testing_cost + p_testing_success * p_fundraising_success * scale_up_cost",
    "expected": 1067208.148,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1tpgaXnlh__4YD11WjcGg2Iz1z3NqZHb-WMAnv4XDxHo/edit",
     "cell": "CEA!B151"
    },
-   "explainer": "CEA!B6 shows this figure from B151: the total budget times the chances that the test succeeds and the scale-up is funded. The same two chances weigh the births averted, so they cancel in the bottom line; only the chance of executing the scale-up well is left.",
-   "unit": "$"
+   "explainer": "**Changed for consistency.** CEA!B6 shows this figure from B151: Ambitious Impact multiplies the whole budget, the $150,000 test year included, by the chances that the test succeeds and the scale-up is funded: $1,067,208, kept in the evaluator view. But the test year is spent whatever comes after it, so our view counts it in full and weighs only the scale-up money by those two chances: about $1,207,800. The same two chances weigh the births averted, so for the scale-up money they cancel; the chance of executing the scale-up well (B141) weighs only the births, as in Ambitious Impact's sheet (that money is spent even if the campaign fails).",
+   "unit": "$",
+   "published": 1067208.148
   },
   {
    "id": "cost_per_additional_user",
@@ -1119,7 +1120,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1tpgaXnlh__4YD11WjcGg2Iz1z3NqZHb-WMAnv4XDxHo/edit",
     "cell": "CEA!B140"
    },
-   "explainer": "25% if existing content could be used (CEA!C140). Cancels in the bottom line: it weighs the money spent as well as the births averted.",
+   "explainer": "25% if existing content could be used (CEA!C140). For the scale-up money it cancels in the bottom line: it weighs that money as well as the births averted. The test year's money is spent whatever happens (our view; see the expected total spent).",
    "format": "percent"
   },
   {
@@ -1170,8 +1171,8 @@
    "unit": "years of use / $"
   },
   {
-   "id": "wait_years",
-   "label": "Wait between the spending and the extra use, in years",
+   "id": "effect_delay_years",
+   "label": "Delay before the campaign takes effect, in years",
    "section": "contraception_value",
    "value": 0.5,
    "kind": "estimate",
@@ -1183,7 +1184,39 @@
     "url": "https://docs.google.com/spreadsheets/d/1tpgaXnlh__4YD11WjcGg2Iz1z3NqZHb-WMAnv4XDxHo/edit",
     "cell": "CEA!B77"
    },
-   "explainer": "Ambitious Impact's own half year (the 0.5 in CEA!B77): the campaign takes effect half a year after the charity starts spending at scale. Otherwise the spending and the years of use it buys run side by side, so nothing else needs discounting."
+   "explainer": "Ambitious Impact's own half year (the 0.5 in CEA!B77): the campaign takes effect half a year after the charity starts spending at scale."
+  },
+  {
+   "id": "testing_years",
+   "label": "Duration of the testing period (in years)",
+   "section": "contraception_value",
+   "value": 1.0,
+   "kind": "estimate",
+   "domain": "positive",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1tpgaXnlh__4YD11WjcGg2Iz1z3NqZHb-WMAnv4XDxHo/edit",
+    "cell": "CEA!B26"
+   },
+   "explainer": "Ambitious Impact's one-year test before the scale-up.",
+   "unit": "years"
+  },
+  {
+   "id": "testing_share_of_spending",
+   "label": "Test year's share of the expected spending",
+   "section": "contraception_value",
+   "formula": "testing_cost / expected_total_spent",
+   "explainer": "The test year's $150,000 over the expected total spent (our view: the test year counted in full).",
+   "format": "percent"
+  },
+  {
+   "id": "wait_years",
+   "label": "Average wait between the spending and the extra use, in years",
+   "section": "contraception_value",
+   "formula": "effect_delay_years / 2 + testing_share_of_spending * (testing_years + years_at_scale) / 2",
+   "explainer": "How much later, on average, the years of use come than the money spent on them. Spending at scale runs evenly over the eight years and the use over the last seven and a half, so the use comes a quarter of a year later on average (half of Ambitious Impact's half-year delay). The test year's money comes before all of it, about (1 + 8) / 2 years earlier than the scale-up money on average, for its share of the expected spending. Otherwise the spending and the years of use run side by side, so nothing else needs discounting.",
+   "format": "number",
+   "unit": "years"
   },
   {
    "id": "wait_discount",
