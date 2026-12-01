@@ -91,6 +91,14 @@ export function modelUrl(lib: Library, m: ResolvedModel): string {
   return primaryOf(lib, m.charity)?.id === m.id ? `/${m.charity}` : `/${m.charity}/${m.id}`;
 }
 
+/** Where a link to the charity itself goes: its page here when the site has a model of its actual work,
+ * else its own website (a charity whose only model is an estimate of the idea it was founded from has no
+ * page of its own: its page here is that estimate's). */
+export function charityHref(lib: Library, charity: string): string | undefined {
+  const m = primaryOf(lib, charity);
+  return m && !m.theoretical ? `/${charity}` : lib.charities.get(charity)?.website;
+}
+
 /** The model's file in the repo: bulk imports live under models/grants/<owner>/. */
 export function modelFile(m: ResolvedModel): string {
   return m.bulk ? `models/grants/${m.owner}/${m.id}.json` : `models/${m.cause}/${m.id}.json`;
