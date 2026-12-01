@@ -845,7 +845,7 @@
     {
       "id": "meat_per_meal_kg",
       "section": "effect",
-      "label": "Health: meat per meal, carcass weight",
+      "label": "Health and climate: meat per meal, carcass weight",
       "format": "number",
       "formula": "@diet_effects.meat_per_meal_kg",
       "unit": "kg / meal",
@@ -876,7 +876,7 @@
       "format": "number",
       "formula": "(1 - fish_share_other_meals) * @diet_effects.us_dairy_kg_co2e_per_serving + fish_share_other_meals * fish_meal_kg_co2e",
       "unit": "kg CO2e / meal",
-      "explainer": "The meals without land meat that participants give up, by their own mix: egg and dairy meals at the shared US dairy serving (facts: diet_effects.us_dairy_kg_co2e_per_serving; an egg dish is about the same), fish meals at their own judgment, weighted by the share that are fish."
+      "explainer": "The meals without land meat that participants give up, by their own mix: egg and dairy meals at the shared US dairy serving (facts: diet_effects.us_dairy_kg_co2e_per_serving; an egg dish is about the same), fish meals at the shared seafood portion times the shared emissions per kg (fish_meal_kg_co2e), weighted by the share that are fish."
     },
     {
       "id": "land_meat_meal_share",
@@ -899,7 +899,7 @@
       "format": "number",
       "formula": "land_meat_meal_share * meat_per_meal_kg * us_kg_co2e_per_kg_meat + (1 - land_meat_meal_share) * other_meal_kg_co2e",
       "unit": "kg CO2e / meal",
-      "explainer": "Meat meals at the shared US figure per kg times the shared meat per meal, the other meals at their own judgment: about 1 kg."
+      "explainer": "Meat meals at the shared US figure per kg times the shared meat per meal, the other meals at their mix of dairy, eggs and fish above: about 1 kg."
     },
     {
       "id": "health_dalys_per_kg_meat",
@@ -913,7 +913,7 @@
     {
       "id": "seafood_per_meal_kg",
       "section": "effect",
-      "label": "Health: fish per fish meal, live weight",
+      "label": "Health and climate: fish per fish meal, live weight",
       "format": "number",
       "formula": "@diet_effects.seafood_per_meal_kg",
       "unit": "kg / meal",
@@ -932,7 +932,7 @@
       "id": "fish_share_other_meals",
       "domain": "share",
       "section": "effect",
-      "label": "Health: share of the meals given up without land meat that contain fish",
+      "label": "Health and climate: share of the meals given up without land meat that contain fish",
       "format": "percent",
       "value": {
         "low": 0.04,
@@ -1338,6 +1338,11 @@
       "what": "The species split of the meals given up",
       "handling": "stand-in",
       "note": "The animals' side uses the site's shared per-meal figure and species split (92% of the suffering fish), as the site does until a programme reports what its meals contained. The trial found fish only 4% to 11% of the social arm's reduction (0.068, 0.104 and 0.030 occasions per three days at the endline, one and three months, none significant; Supplementary Table 6.5c). With fish SADs at a third of the shared split the result would be about 4.5% lower, with none about 6% lower; the climate and health sides already count meat, eggs, dairy and fish by their own shares."
+    },
+    {
+      "what": "Seafood's emissions per kg for US eaters",
+      "handling": "stand-in",
+      "note": "The fish meal reads the shared global figure (facts: diet_effects.seafood_net_kg_co2e_per_kg, best 4 kg CO2e per kg live weight), which mixes farmed and wild fish about half and half. US eaters buy more farmed shrimp and salmon (Poore and Nemecek: farmed prawns 26.87 kg CO2e per kg of product, farmed fish 13.63), so a US fish meal is probably above 4; the range up to 8 covers it. At 6 the result would be about 1% higher."
     },
     {
       "what": "The invited friends' and household's own change",
