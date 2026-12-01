@@ -21,12 +21,15 @@ const lib = buildLibrary(walk(join(root, "models")).map(read), read(join(root, "
 const aim = [...lib.models.values()].filter((m) => m.owner === "ambitious-impact");
 
 describe("purely theoretical models", () => {
-  it("every Ambitious Impact model is marked theoretical, with the evidence that the charity runs the programme", () => {
+  it("every Ambitious Impact model is marked theoretical, with the evidence that the charity runs the programme, or is an idea of its own", () => {
     expect(aim.length).toBeGreaterThan(0);
     for (const m of aim) {
       expect(m.theoretical, m.id).toBeDefined();
       expect(m.theoretical!.url, m.id).toMatch(/^https:\/\//);
-      expect(m.theoretical!.runs?.length ?? 0, m.id).toBeGreaterThan(20);
+      // An idea no charity took up has a charity record of its own and no `runs` (docs/normalization.md,
+      // "Decided 2026-10-31", item 1); one a charity took up says what that charity does today.
+      if (m.theoretical!.runs === undefined) expect(isIdeaCharity(lib, m.charity), m.id).toBe(true);
+      else expect(m.theoretical!.runs.length, m.id).toBeGreaterThan(20);
     }
   });
 
@@ -49,11 +52,11 @@ describe("purely theoretical models", () => {
     expect(modelFlags(lib, other, modelRange(lib, other, headline(lib, other, av), av)).some((x) => x.short === "purely theoretical")).toBe(false);
   });
 
-  it("the inventory lists every Ambitious Impact entry as imported (and theoretical) or not shown, with a reason", () => {
+  it("the inventory lists every Ambitious Impact entry as imported (and theoretical) or not shown or imported, with a reason", () => {
     const inv = read(join(root, "inventory/ambitious-impact-models.json")) as { status: string; model_id?: string; theoretical?: string }[];
     for (const e of inv.filter((x) => x.model_id)) {
       if (lib.models.has(e.model_id!)) expect(e.status.startsWith("imported") && !!e.theoretical, e.model_id).toBe(true);
-      else expect(e.status, e.model_id).toMatch(/^not shown: .{20,}/);
+      else expect(e.status, e.model_id).toMatch(/^not (shown|imported): .{20,}/);
     }
   });
 });
@@ -80,7 +83,7 @@ describe("charityevals' idea models (build-idea-cea)", () => {
       expect(modelsOf(lib, m.charity).map((x) => x.id), m.id).toEqual([m.id]);
       expect(isIdeaCharity(lib, m.charity), m.id).toBe(true);
     }
-    // A charity that runs an idea (Ambitious Impact's kept models) is no idea: it stays in the lists.
-    for (const m of aim) expect(isIdeaCharity(lib, m.charity), m.id).toBe(false);
+    // A charity that runs an idea (an Ambitious Impact estimate with `runs`) is no idea: it stays in the lists.
+    for (const m of aim.filter((x) => x.theoretical?.runs)) expect(isIdeaCharity(lib, m.charity), m.id).toBe(false);
   });
 });
