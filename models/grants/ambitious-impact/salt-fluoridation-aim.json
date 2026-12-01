@@ -3,9 +3,14 @@
  "name": "Salt fluoridation to prevent tooth decay: fluoridating iodized salt in Togo (Ambitious Impact, 2023 idea report)",
  "kind": "charity",
  "cause": "global-health",
- "beneficiaries": {"TGO":1},
+ "beneficiaries": {
+  "TGO": 1
+ },
  "beneficiaries_note": "The model's name: Salt fluoridation to prevent tooth decay: fluoridating iodized salt in Togo (Ambitious Impact, 2023 idea report).",
- "missing_data": {"thin_share":1,"note":"Thin: an Ambitious Impact idea-stage estimate, made before the charity ran the work: reach and effect are projections from research on other programmes."},
+ "missing_data": {
+  "thin_share": 1,
+  "note": "Thin: an Ambitious Impact idea-stage estimate, made before the charity ran the work: reach and effect are projections from research on other programmes."
+ },
  "charity": "salt-fluoridation",
  "owner": "ambitious-impact",
  "mobilised": false,
@@ -13,7 +18,7 @@
  "estimate_basis": "marginal",
  "source": {
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
-  "title": "Salt fluoridation to prevent tooth decay (CE 2023 research report, Large-Scale Global Health): CEA, Salt fluoridation - Togo",
+  "title": "Salt fluoridation to prevent tooth decay (CE 2023 research report, Large-Scale Global Health): CEA, Salt fluoridation - Togo (no publication date printed; dated by its references, accessed up to 27 February 2023; the sheet was revised after the report)",
   "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_80bedf941c3048e38bdae502e638137a.pdf",
   "sheet": "https://docs.google.com/spreadsheets/d/1QIdU7H_qL1VjA_yJzaCSMXAziJ3U4wvl4ssadm_AOuM/edit",
   "published": "2023-02",
@@ -39,7 +44,7 @@
    "id": "side_effects",
    "title": "Side effects Ambitious Impact models beside its headline",
    "kind": "ours",
-   "explainer": "charityevals' step: Ambitious Impact's headline counts dental pain only. Its sheet's last row (cell B110) also counts fewer heart disease and diabetes cases and the IQ harm of fluoride, phased in as children exposed from birth reach working age. Our view counts them as side effects, through the shared side-effects weight (Your values)."
+   "explainer": "charityevals' step: Ambitious Impact's headline counts dental pain only. Its sheet's last row (cell B110) also counts fewer heart disease and diabetes cases and the IQ harm of fluoride, phased in as children exposed from birth reach working age. Our view counts them as side effects, through the shared side-effects weight (Your values): the heart disease and diabetes gains as AIM has them; the IQ harm as a best guess rather than AIM's worst case (times a chance that it is real), with the dependants who share earners' income and the harm that falls after year 50; and the effects the report names but doesn't size, each at 1 with its reason."
   },
   {
    "id": "staff_pay",
@@ -54,7 +59,40 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"Adding fluoride to iodized salt in Togo would spare a year of healthy life lost to **tooth pain** for about **{net_present_costs / net_present_benefits_dalys_adjusted|$}**, but the fluoride may also **lower children's IQ**.","questions":{"reduction_in_cavities_due_to_fluoridation":"How much does fluoridated salt cut tooth decay?","of_population_with_untreated_caries":"What share of people in Togo have untreated tooth decay?","probability_of_success":"How likely is the new charity to get salt plants fluoridating?","iq_points_lost":"How many IQ points might a child exposed to fluoridated salt lose?","discount_multiplier_for_how_much_we_trust_this":"How far should the studies of fluoride and IQ be trusted?","fixed_costs_scale":"What does running the charity cost each year?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {net_present_costs / net_present_benefits_dalys_adjusted|$}","text":"per year of healthy life lost to tooth pain that is spared, over 50 years"},{"total":"1000 * net_present_benefits_dalys_adjusted / net_present_costs","text":"years of healthy life lost to tooth pain spared, as Ambitious Impact counts them"},{"op":"× {result / (1000 * net_present_benefits_dalys_adjusted / net_present_costs)}","text":"after a little less heart disease and diabetes, less the IQ harm, and the site's adjustments for an untested idea"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "Adding fluoride to iodized salt in Togo would spare a year of healthy life lost to **tooth pain** for about **{net_present_costs / net_present_benefits_dalys_adjusted|$}**, but the fluoride may also **lower children's IQ**.",
+  "questions": {
+   "adjusted_daly_disability_weight": "How bad is the pain of untreated tooth decay, as a share of a year in full health?",
+   "reduction_in_cavities_due_to_fluoridation": "How much does fluoridated salt cut tooth decay?",
+   "iq_harm_chance_real": "How likely is it that fluoride at these doses lowers children's IQ?",
+   "iq_harm_after_horizon": "How much of the IQ harm falls after the 50 years modelled?",
+   "of_population_with_untreated_caries": "What share of people in Togo have untreated tooth decay?",
+   "probability_of_success": "How likely is the new charity to get salt plants fluoridating?",
+   "fixed_costs_scale": "What does running the charity cost each year?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to the new charity"
+   },
+   {
+    "op": "÷ {net_present_costs / net_present_benefits_dalys_adjusted|$}",
+    "text": "per year of healthy life lost to tooth pain that is spared, over 50 years"
+   },
+   {
+    "total": "1000 * net_present_benefits_dalys_adjusted / net_present_costs",
+    "text": "years of healthy life lost to tooth pain spared, as Ambitious Impact counts them"
+   },
+   {
+    "op": "× {result / (1000 * net_present_benefits_dalys_adjusted / net_present_costs)}",
+    "text": "after a little less heart disease and diabetes, less the IQ harm times the chance it is real, and the site's adjustments for an untested, four-year-old idea and for how much a long shot counts"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
  "rows": [
   {
    "id": "discount_rate_costs_and_benefits",
@@ -471,6 +509,7 @@
   },
   {
    "id": "probability_of_success",
+   "single_event": true,
    "domain": "share",
    "label": "Probability of success",
    "section": "salt_fluoridation_togo",
@@ -481,7 +520,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1QIdU7H_qL1VjA_yJzaCSMXAziJ3U4wvl4ssadm_AOuM/edit",
     "cell": "Salt fluoridation - Togo!B78"
    },
-   "explainer": "Best guess",
+   "explainer": "Ambitious Impact's best guess that the new charity succeeds (cell B78). One go/no-go event: an unsuccessful charity stops after three years (cell C74: \"If after 3 years it looks unlikely the charity will be successful, we assume they will end the operation\"), so a failed draw is the first three years' costs for no benefit; from year 4 costs and benefits are both times this chance.",
    "format": "percent"
   },
   {
@@ -2661,10 +2700,22 @@
   },
   {
    "id": "adjusted_daly_disability_weight",
-   "label": "Adjusted DALY disability weight",
+   "domain": "share",
+   "label": "Adjusted DALY disability weight of untreated tooth decay",
    "section": "salt_fluoridation_togo",
-   "formula": "0.01 * 0.25 + 0.027 * 0.5 + 0.136 * 0.25",
-   "expected": 0.05
+   "value": {
+    "low": 0.01,
+    "best": 0.05,
+    "high": 0.08
+   },
+   "kind": "judgment",
+   "format": "number",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1QIdU7H_qL1VjA_yJzaCSMXAziJ3U4wvl4ssadm_AOuM/edit",
+    "cell": "Salt fluoridation - Togo!B34"
+   },
+   "explainer": "Ambitious Impact's estimate (cell B34, =0.01*0.25 + 0.027*0.5 + 0.136*0.25): GBD may underestimate dental pain, so it scales GBD's mild weight (0.01) by the ratios of low back pain's mild, moderate and severe weights, and weights them 25/50/25 (Kakoei et al. 2013, \"made slightly more conservative\"). The low end is AIM's other case, the GBD weight itself (cell B33; report p. 40, case I). The high end is ours: half moderate and half severe pain, the split before AIM's conservative shading (0.0815)."
   },
   {
    "id": "reduction_in_cavities_due_to_fluoridation",
@@ -3635,41 +3686,129 @@
    "explainer": "Ambitious Impact's headline: net present costs over net present DALYs from dental pain, with its adjusted disability weight (cell B105). The report (written before the sheet's last revision) quotes $35.84 per DALY for this case and $10.24 per WELLBY; the sheet now gives {{row:per_daly_pain_only_adjusted_disability_weight:evaluator}} and $27.04 per WELLBY. The site counts one outcome once, so the WELLBY figure is left out."
   },
   {
+   "id": "other_health_ratio",
+   "section": "side_effects",
+   "format": "number",
+   "label": "Healthy years from dental pain, heart disease and diabetes, per healthy year from dental pain",
+   "formula": "(pain_adjusted_weight + cvd_cases_averted_at_scale * disability_weight_for_cardiovascular_disease_cvd + diabetes_cases_averted_at_scale * disability_weight_for_diabetes) / pain_adjusted_weight",
+   "explainer": "AIM's heart disease and diabetes gains (rows 67-68) beside the pain averted (row 66). They follow pain's time profile in the sheet, so the ratio of yearly amounts is the ratio of present values."
+  },
+  {
+   "id": "iq_harm_if_real",
+   "section": "side_effects",
+   "format": "number",
+   "label": "IQ harm, per healthy year from dental pain, if fluoride lowers IQ at these doses (Ambitious Impact's case)",
+   "formula": "other_health_ratio - net_present_benefits_all_effects / net_present_benefits_dalys_adjusted",
+   "explainer": "The present value of the IQ harm in AIM's last row (cell B110: row 93 less pain, heart disease and diabetes), over the present value of the pain averted. AIM's case: fluoride at the dose of 0.7 mg/l in water lowers IQ by 2.3 points, less 20% for publication bias, and each point lowers earnings by 0.67%."
+  },
+  {
+   "id": "iq_resource_sharing",
+   "section": "side_effects",
+   "format": "number",
+   "label": "People whose consumption falls, per working-age earner",
+   "formula": "1 / proportion_of_population_that_is_of_working_age_in_togo",
+   "published": 1,
+   "explainer": "**Changed.** The sheet computes this multiplier (cells B54-B55, \"Following GiveWell's reasoning: Each working adult's income benefits multiple people\") but its total (B69) counts working-age adults only. Every earner's wage falls by the same share, so the dependants who share it consume less too. The evaluator view keeps AIM's 1."
+  },
+  {
+   "id": "iq_harm_after_horizon",
+   "domain": "positive",
+   "section": "side_effects",
+   "format": "percent",
+   "label": "IQ harm after year 50, as a share of the harm within the 50 years",
+   "value": {
+    "low": 0.2,
+    "best": 0.36,
+    "high": 0.6
+   },
+   "kind": "judgment",
+   "published": 0,
+   "explainer": "The model stops at year 50, but people exposed in years 30 to 50 earn less until years 95 to 115, while the pain averted happens with the exposure. Continuing AIM's own phase-in past year 50 (the harmed share of earners holding its year-50 value, 0.76, then falling to zero over a 55-year working life), discounted at 4%, adds 36% to the present value of the harm within the horizon. The range is ours: the low end for a faster decline, the high end for people working past 64 or a slower decline. The evaluator view keeps AIM's cut-off (0)."
+  },
+  {
    "id": "side_effects_factor",
    "section": "side_effects",
    "label": "Healthy years with heart disease, diabetes and the IQ harm, per healthy year from dental pain alone",
    "format": "number",
    "side_effect": "factor",
-   "formula": "net_present_benefits_all_effects / net_present_benefits_dalys_adjusted",
-   "explainer": "The present value of Ambitious Impact's DALYs with every effect it models (dental pain, under 1% more from fewer heart disease and diabetes cases, less the IQ harm), over that of dental pain alone: below 1 because the IQ harm outweighs the heart disease and diabetes gains. The report calls the IQ effect its worst case but still reasonable, from low-quality observational studies (Duan et al. 2018, Grandjean et al. 2022) with a 20% discount for publication bias, and recommends against founding the charity on its account. At AIM's own values this takes its {{row:per_daly_pain_only_adjusted_disability_weight:evaluator}} per DALY to {{row:per_daly_all_effects_discounted:evaluator}} (cell B110). The side-effects weight (Your values) scales how much it counts."
+   "formula": "other_health_ratio - iq_harm_chance_real * iq_harm_if_real * iq_resource_sharing * (1 + iq_harm_after_horizon)",
+   "explainer": "AIM's heart disease and diabetes gains, less the IQ harm times the chance it is real, counting the dependants who share earners' income and the harm after year 50. In the evaluator view (chance 1, no dependants, no harm after year 50) this is AIM's own: its {{row:per_daly_pain_only_adjusted_disability_weight:evaluator}} per DALY becomes {{row:per_daly_all_effects_discounted:evaluator}} (cell B110). The side-effects weight (Your values) scales how much it counts."
+  },
+  {
+   "id": "iq_harm_chance_real",
+   "single_event": true,
+   "domain": "share",
+   "section": "side_effects",
+   "format": "percent",
+   "label": "Chance that fluoride at these doses lowers IQ as Ambitious Impact's case assumes",
+   "value": {
+    "low": 0.1,
+    "best": 0.4,
+    "high": 0.7
+   },
+   "kind": "judgment",
+   "published": 1,
+   "explainer": "Our judgment. AIM built the IQ harm as \"the worst-case (but still reasonable scenario)\", \"under the assumption that it is actually neurotoxic\" (report p. 47), from observational studies at higher doses extended linearly to zero, while the same sheet discounts its other observational links for the chance they aren't causal (heart disease 0.4, diabetes 0.5, after Bettle 2022). The best guess sits with those. The low end: the US National Toxicology Program's 2024 monograph has moderate confidence in lower IQ only above 1.5 mg/l and found the data insufficient at 0.7 mg/l, and a 2026 US cohort study (PNAS) found no association with community water fluoridation. The high end: Spînu et al. (2022) give sodium fluoride a \"medium\" probability of being a developmental neurotoxicant. One event: either it lowers IQ or not. The evaluator view counts AIM's case in full (1)."
+  },
+  {
+   "id": "fluorosis_adj",
+   "side_effect": "factor",
+   "domain": "positive",
+   "section": "side_effects",
+   "format": "number",
+   "label": "Dental fluorosis",
+   "value": 1,
+   "kind": "judgment",
+   "explainer": "Counted as 1. At fluoridation doses fluorosis is mostly mild and cosmetic, and goes with fewer caries (report pp. 43-44); severe and skeletal fluorosis come above 1.5 mg/l. Areas with high groundwater fluoride are excluded (cell B27) and measured first (B16)."
+  },
+  {
+   "id": "endocrine_adj",
+   "side_effect": "factor",
+   "domain": "positive",
+   "section": "side_effects",
+   "format": "number",
+   "label": "Possible effects on the thyroid and other hormones",
+   "value": 1,
+   "kind": "judgment",
+   "explainer": "Counted as 1. The report cites one review (Skórka-Majewicz et al. 2020, p. 44), with no dose-response evidence at these levels to size it."
+  },
+  {
+   "id": "iodization_support_adj",
+   "side_effect": "factor",
+   "domain": "positive",
+   "section": "side_effects",
+   "format": "number",
+   "label": "Support for salt iodization and other salt fortification",
+   "value": 1,
+   "kind": "judgment",
+   "explainer": "Counted as 1. The report names it as a possible positive externality (section 8.9, p. 49) but doesn't size it, and it would need a programme of its own."
+  },
+  {
+   "id": "cvd_diabetes_life_years_adj",
+   "side_effect": "factor",
+   "domain": "positive",
+   "section": "side_effects",
+   "format": "number",
+   "label": "Years of life the averted heart disease and diabetes cases would add",
+   "value": 1,
+   "kind": "judgment",
+   "explainer": "Counted as 1. AIM counts only the disability of the heart disease and diabetes cases averted (rows 67-68); the years of life they might add are not sized, and these terms are under 1% of the pain averted, so they would add little."
   },
   {
    "id": "staff_cost_share",
-   "domain": "share",
    "section": "staff_pay",
    "label": "Staff pay as a share of program cost",
    "format": "percent",
-   "value": {
-    "low": 0.45,
-    "best": 0.6,
-    "high": 0.75
-   },
-   "kind": "judgment",
-   "explainer": "Default for research, technical assistance and policy work: mostly people. Our judgment; we haven't seen this grant's breakdown."
+   "explainer": "Shared default for research, technical assistance and policy work, mostly people: the charity advises salt plants and the government. Our judgment; there is no budget breakdown for an idea.",
+   "formula": "@staff_pay.share_research_policy"
   },
   {
    "id": "salary_gap",
-   "domain": "share",
    "section": "staff_pay",
    "label": "Pay gap versus comparable jobs elsewhere",
    "format": "percent",
-   "value": {
-    "low": 0.15,
-    "best": 0.3,
-    "high": 0.45
-   },
-   "kind": "judgment",
-   "explainer": "Researchers and advisers could typically earn considerably more in consulting or industry. Our judgment."
+   "explainer": "Shared default for technical assistance and policy staff. Our judgment.",
+   "formula": "@staff_pay.gap_research_policy"
   },
   {
    "id": "salary_sacrifice",
@@ -3690,7 +3829,7 @@
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "DALYs averted per dollar",
-   "formula": "(1 / per_daly_pain_only_adjusted_disability_weight) * side_effects_factor * donor_cost_share",
+   "formula": "(1 / per_daly_pain_only_adjusted_disability_weight) * side_effects_factor * fluorosis_adj * endocrine_adj * iodization_support_adj * cvd_diabetes_life_years_adj * donor_cost_share",
    "explainer": "Ambitious Impact's DALYs from dental pain per dollar, times the side effects it models beside them (heart disease, diabetes, the IQ harm), and with credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
@@ -3703,7 +3842,7 @@
    "unit": "$ per DALY averted (Togo, dental pain only, adjusted disability weight)"
   }
  },
- "summary": "Ambitious Impact's 2023 estimate for a new charity that would help salt plants in Togo add fluoride to iodized salt, preventing tooth decay and the pain it causes. No charity took the idea up: Ambitious Impact recommended against founding one, because studies suggest fluoride may lower children's IQ. Its headline is the cost per DALY of the dental pain averted, with its own disability weight for dental pain (0.05, five times the GBD figure): {{row:per_daly_pain_only_adjusted_disability_weight:evaluator}} in the sheet ($35.84 in the report). Its sheet also models fewer heart disease and diabetes cases and the IQ harm, through lower adult earnings, which together take it to {{row:per_daly_all_effects_discounted:evaluator}}; our view counts them as side effects, the IQ harm at the shared value of income.",
+ "summary": "Ambitious Impact's 2023 estimate for a new charity that would help salt plants in Togo add fluoride to iodized salt, preventing tooth decay and the pain it causes. No charity took the idea up: Ambitious Impact recommended against founding one, because studies suggest fluoride may lower children's IQ. Its headline is the cost per DALY of the dental pain averted, with its own disability weight for dental pain (0.05, five times the GBD figure): {{row:per_daly_pain_only_adjusted_disability_weight:evaluator}} in the sheet ($35.84 in the report). Its sheet also models fewer heart disease and diabetes cases and the IQ harm, through lower adult earnings, which together take it to {{row:per_daly_all_effects_discounted:evaluator}}; our view counts them as side effects, the IQ harm (Ambitious Impact's worst case) times a judged chance of {{row:iq_harm_chance_real}} that it is real, with the dependants who share earners' income and the harm after year 50, at the shared value of income.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of an idea no charity took up: it recommended against founding one.",
   "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_80bedf941c3048e38bdae502e638137a.pdf",
