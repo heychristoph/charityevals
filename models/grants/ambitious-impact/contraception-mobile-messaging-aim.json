@@ -37,7 +37,7 @@
   {
    "id": "summary",
    "title": "Summary (CEA tab)",
-   "explainer": "Ambitious Impact's bottom line: the expected dollars spent over the charity's first nine years (a test year, then eight years at scale) over the expected unintended births averted, both weighted by its chances that the charity gets that far. The sheet has two models side by side, recruitment at health facilities (Model 2, column C, the bottom line here) and door to door (Model 1, column B, its own section below). Its other summary figures (cost per DALY averted, income generated, carbon and animal welfare effects) and its counterfactual block (CEA rows 158-178) are side outcomes it reports separately; they are not imported."
+   "explainer": "Ambitious Impact's bottom line: the expected dollars spent over the charity's first nine years (a test year, then eight years at scale) over the expected unintended births averted, both weighted by its chances that the charity gets that far (in our view the test year's money counts in full, since it is spent whatever comes after). The sheet has two models side by side, recruitment at health facilities (Model 2, column C, the bottom line here) and door to door (Model 1, column B, its own section below). Its other summary figures (cost per DALY averted, income generated, carbon and animal welfare effects) and its counterfactual block (CEA rows 158-178) are side outcomes it reports separately; they are not imported."
   },
   {
    "id": "costs",
@@ -168,15 +168,16 @@
    "id": "expected_total_spent",
    "label": "Expected total spent throughout the nonprofit's life",
    "section": "summary",
-   "formula": "p_testing_success * p_fundraising_success * total_spent",
+   "formula": "testing_cost + p_testing_success * p_fundraising_success * scale_up_cost",
    "expected": 2966377.523,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1VkoCuWzIoJ5PD2_Aa8jCt6rHnvUqt6qFx1t6JR61Kds/edit",
     "cell": "CEA!C156"
    },
-   "explainer": "CEA!C6 shows this figure from C156: the total budget times the chances that the test succeeds and the scale-up is funded. The same two chances weigh the births averted, so they cancel in the bottom line; only the chance of executing the scale-up well is left.",
-   "unit": "$"
+   "explainer": "**Changed for consistency.** CEA!C6 shows AIM's figure from C156: the whole budget, the test year included, times the chances that the test succeeds and the scale-up is funded ($2,966,378). But the $120,000 for the test year is spent whatever comes after it, so our view counts it in full and weighs only the scale-up money by those two chances ($3,055,778, 3% more). The same two chances weigh the births averted, so they cancel in the bottom line for the scale-up money only; the chance of executing the scale-up well weighs the births alone (the money is spent either way). The evaluator view keeps AIM's figure.",
+   "unit": "$",
+   "published": 2966377.523
   },
   {
    "id": "cost_per_additional_user",
@@ -1342,7 +1343,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1VkoCuWzIoJ5PD2_Aa8jCt6rHnvUqt6qFx1t6JR61Kds/edit",
     "cell": "CEA!C145"
    },
-   "explainer": "Cancels in the bottom line: it weighs the money spent as well as the births averted.",
+   "explainer": "Weighs the scale-up money as well as the births averted, so it cancels in the bottom line for the scale-up money; the test year's money is spent either way.",
    "format": "percent"
   },
   {
@@ -1667,13 +1668,14 @@
    "label": "Years of protection per extra user, at present value",
    "section": "contraception_value",
    "formula": "larc_share_of_effect * iferror((1 - (1 + $discount_rate) ^ -(larc_duration)) / ln(1 + $discount_rate), larc_duration) + short_share_of_effect * iferror((1 - (1 + $discount_rate) ^ -(short_duration)) / ln(1 + $discount_rate), short_duration)",
-   "explainer": "Ambitious Impact's own method mix and durations: 10% of the extra users take up a long-acting method (implant or IUD) that protects for 3.88 years, 90% a short-term method for one year, so each extra user gets about 1.29 years of protection. The later years of a long-acting method count less at the shared discount rate (Your values; the evaluator view pins it at 0).",
+   "explainer": "Ambitious Impact's own method mix and durations: 10% of the extra users take up a long-acting method (implant or IUD) that protects for 3.88 years, 90% a short-term method for one year, so each extra user gets about 1.29 years of protection. The later years of a long-acting method count less at the shared discount rate (Your values; the evaluator view pins it at 0). Ambitious Impact turns each extra user into births averted through its own method mix rather than valuing years of protection, so the evaluator view counts one year per extra user, as its births per extra user (above) already carry the 3.88 years.",
    "format": "number",
-   "unit": "years of protection / extra user"
+   "unit": "years of protection / extra user",
+   "published": 1
   },
   {
-   "id": "wait_years",
-   "label": "Wait between the spending and the extra use, in years",
+   "id": "enrolment_lag_years",
+   "label": "Lag from signing a woman up to her extra use, in years",
    "section": "contraception_value",
    "value": {
     "low": 0.25,
@@ -1690,7 +1692,24 @@
     "cell": "CEA!C84",
     "note": "The sheet counts the extra use (CEA!C84) in the same year as the spending, with no wait."
    },
-   "explainer": "Our judgment; the range is ours. The lag from signing a woman up to her extra use of contraception: in Harrington et al. (2019), the Kenyan trial the programme copies, the weekly messages ran from pregnancy and uptake was measured at about 16 to 24 weeks after birth. Women are signed up through each year at scale, so we take half a year on average (a quarter to a full year). Otherwise the spending and the extra users it buys run side by side over the eight years. Ambitious Impact's sheet has no wait."
+   "explainer": "Our judgment; the range is ours. The lag from signing a woman up to her extra use of contraception: in Harrington et al. (2019), the Kenyan trial the programme copies, the weekly messages ran from pregnancy and uptake was measured at about 16 to 24 weeks after birth. Women are signed up through each year at scale, so we take half a year on average (a quarter to a full year). Ambitious Impact's sheet has no wait."
+  },
+  {
+   "id": "testing_share_of_spending",
+   "label": "Test year's share of the expected spending",
+   "section": "contraception_value",
+   "formula": "testing_cost / expected_total_spent",
+   "explainer": "The test year's money over all the expected spending: it comes before any women are signed up at scale.",
+   "format": "percent"
+  },
+  {
+   "id": "wait_years",
+   "label": "Wait between the spending and the extra use, in years",
+   "section": "contraception_value",
+   "formula": "enrolment_lag_years + testing_share_of_spending * (testing_years + years_at_scale) / 2",
+   "explainer": "The lag from enrolment to use, plus the test year's money coming on average (1 + 8) / 2 = 4.5 years before the extra use, weighted by its share of the spending. The scale-up money and the extra users it buys otherwise run side by side over the eight years.",
+   "format": "number",
+   "unit": "years"
   },
   {
    "id": "wait_discount",
