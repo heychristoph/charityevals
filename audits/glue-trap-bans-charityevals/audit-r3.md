@@ -1,6 +1,6 @@
 # Audit: glue-trap-bans-charityevals, round 3
 Result: 0.02039 ced/$ = 2.328e-6 years of healthy life per 1,000 dollars (range -1.147e-8–5.480e-5, 27% of draws at or below zero, as audit-model prints them: the page's); cause median 2.199e-4 (×0.0106). Verdict: pass.
-Model-sha: 228d1f59657b11e1e2b4da20ed8f38e3d88827d1be0b579135ffa229247064e1
+Model-sha: 307cad6e05b464da86be1506afa602e86f6b2ee6e3ceec5888425ac98201e9f2
 Rules: 0.5.11
 Scope: unchanged from rounds 1 and 2. An idea model (build-idea-cea) of Ambitious Impact's own example: a new California charity that persuades large businesses to switch from glue traps to snap traps, then campaigns for a state ban. Budget about $1.57M over five years. Reach about 0.76M rodents a year. Businesses end 1.2% of use; the ban covers the rest at a 12% chance.
 Preflight: pass (no blocking line). The three lows are expected. One is the simulation line: the glue-trap SADs alone swing the result through zero, a net near zero by design. The other two are generated/ not regenerated in this run. `npm run check`: "all models valid"; only generated/browser-models.json is out of date (expected). src/lib/own-source-url.test.ts passes with the new `source.url`. audit-model: one medium (far-below, ×0.0106 the cause median), traced in round 2 to the per-rodent gain and unchanged; one low (spread), which the summary states; no invariant violation.
@@ -61,3 +61,5 @@ Next comes the rodenticide fact, whose high end is now 9.6 (2.8e-7 at that end),
 Peers (in the audit, never in site text): ×0.0106 the ranked animal-welfare median, as in round 2. The gap is in the effect per rodent: 1.28 SADs spared under a ban and 1.62 under a business's switch, against farm models' 11–30 SADs per animal-year. The evidence supports the gap, so it is a note, not a finding.
 
 Verdict: pass. Round 2's only high, the missing `gaps` entries, is resolved, and no high or medium remains open. The three lows above are the builder's to fix, and none of them moves the result by more than 2%.
+
+Re-stamped (1 Dec 2026): Round 3 lows fixed without changing a value: Ventura's March 2026 ban named and cited, the bait-exposure study cited, the lobbying anchor's wording. Mechanical: headline unchanged, against b8d8426b.
