@@ -26,7 +26,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: the AI-first version of consultation work for farmed animals, the charityevals owner's idea of AI-first animal welfare charities, which we fill in as a small team whose AI watches the consultations, draft rules and bills on farmed animals of the EU institutions, the UK's four nations and the ten member states with the most farmed animals, triages them and drafts evidence-based submissions in the local language, each checked, signed and sent by a human policy lead or adapted by a partner group under its own name, never as mass or astroturf comments, and tracks what happened to each. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, which buys about {{row:submissions_total}} submissions, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000: a net harm, because the farms and shoppers who pay for the welfare changes a submission helps win lose more, at the site's default weight of a chicken's pain against a person's, than the animals gain, and the sign turns only with chickens weighed about a hundred times higher. The biggest uncertainties are how many animals a typical consultation's rule covers and how much of the flock a won ask changes, what a day of suffering spared costs the payers, and how often a submission's ask reaches the final text because of it; no study measures that rate for animal groups or for AI-drafted submissions, so the result carries the site's missing-data discount, and the AI's drafting quality is its own ranged row.",
+  "summary": "An idea, not a charity: the AI-first version of consultation work for farmed animals, the charityevals owner's idea of AI-first animal welfare charities, which we fill in as a small team whose AI watches the consultations, draft rules and bills on farmed animals of the EU institutions, the UK's four nations and the ten member states with the most farmed animals, triages them and drafts evidence-based submissions in the local language, each checked, signed and sent by a human policy lead or adapted by a partner group under its own name, never as mass or astroturf comments, and tracks what happened to each. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, which buys about {{row:submissions_total}} submissions, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, a net harm. Its sign at the defaults comes from the site's weights, not from the AI or the reach: the welfare changes the submissions help win cost the farms and shoppers who pay for them (read species by species from the shared costs of whole reforms, about {{row:compliance_cost_per_sad}} per suffering-adjusted day spared, most of it the pigs') more, at the site's default weight of a chicken's pain against a person's, than the animals gain, and it turns positive only with chickens weighed about {{row:sign_turn_weight_multiple}} times higher. The result is mostly uncertainty: how large the harm is spans several orders of magnitude, though not its sign, above all with how many animals a typical consultation's rule covers, how many of them a won ask reaches and how much it changes each; no study measures how often an animal group's submission changes a final rule, or how officials treat AI-drafted ones, so the result carries the site's missing-data discount, and the AI's drafting quality is its own ranged row.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI-first consultation and legislative engagement, an idea for a new charity (2026)",
@@ -100,10 +100,11 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity whose AI drafts, and whose staff check and send, submissions to farmed-animal consultations, sparing animals **{1000 * (ced_chicken + ced_pig + ced_fish)} days of suffering**, but making food cost more.",
+    "sentence": "$1,000 to a new charity whose AI drafts, and whose staff check and send, submissions to farmed-animal consultations would spare animals **{1000 * (ced_chicken + ced_pig + ced_fish)} days of suffering**, but cost the farms and shoppers who pay for the changes more, if the charity succeeds.",
     "questions": {
-      "compliance_cost_per_sad": "How much does sparing a day of suffering cost the farms and shoppers who pay for it?",
       "animals_under_rule": "How many animals does a typical consultation's rule cover?",
+      "share_of_animals_touched": "How many of them does a won ask reach?",
+      "step_vs_reform_cost_ratio": "Does a won step cost more or less per day of suffering spared than a whole reform?",
       "ask_in_final_text_share": "How often does a submission's ask end up in the final rule?"
     },
     "steps": [
@@ -177,7 +178,7 @@
       "source": {
         "title": "Anthropic, Claude API pricing (model pricing and batch processing tables)",
         "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "quote": "Claude Opus 5.5 | $4 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok | $20 / MTok",
+        "quote": "Claude Opus 5.5 … $4 / MTok … $20 / MTok",
         "note": "Claude Sonnet 5.5 $2 / $10 and Claude Haiku 5.5 $0.10 / $0.50 per million input / output tokens (prompts up to 100,000 tokens); the Batch API takes 50% off both.",
         "retrieved": "2026-12-01"
       },
@@ -442,19 +443,20 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "European Commission, eggs market dashboard (July 2025)",
+        "title": "European Commission, eggs market dashboard (updated 25 November 2026)",
         "url": "https://agriculture.ec.europa.eu/document/download/9bdf9842-1eb6-41a2-8845-49738b812b2b_en",
-        "quote": "391.4 million laying hens in the EU in 2024, 38.1% in enriched cages",
-        "note": "Read from a search summary, to check against the page. Eurostat put the EU's pigs at about 132 million at the end of 2024 (thepoultrysite.com, June 2025, from Eurostat). The UK has about 45 million laying hens (British Egg Information Service) and raises about 1 billion broilers a year (The Humane League UK).",
+        "page": "p. 9, laying hens by farming method, 2025",
+        "quote": "TOTAL 391,580,323 100% 34.5% 42.3% 16.6% 6.5%",
+        "note": "The EU's 391.6 million laying hens in 2025: 34.5% in enriched cages, 42.3% in barns, 16.6% free range, 6.5% organic. Eurostat put the EU's pigs at about 132 million at the end of 2024 (thepoultrysite.com, June 2025, from Eurostat). The UK has about 45 million laying hens (British Egg Information Service) and raises about 1 billion broilers a year (The Humane League UK).",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of the animals alive at a time under the rule a typical consultation in the setting would change: an EU-wide rule on one species covers hundreds of millions (391 million laying hens, 132 million pigs), a UK rule tens of millions (45 million hens; about 1 billion broilers a year, some 120 million alive at a time), a rule in one member state a tenth of the EU's or less, and many consultations cover one practice, region or type of farm. Most consultations answered are national: 15 million, from 1 million to 150 million."
+      "explainer": "Our judgment of the animals alive at a time under the rule a typical consultation in the setting would change: an EU-wide rule on one species covers hundreds of millions (391.6 million laying hens, 132 million pigs), a UK rule tens of millions (45 million hens; about 1 billion broilers a year, some 120 million alive at a time), a rule in one member state a tenth of the EU's or less, and many consultations cover one practice, region or type of farm. Most consultations answered are national: 15 million, from 1 million to 150 million."
     },
     {
       "id": "share_of_animals_touched",
       "domain": "share",
       "section": "reach",
-      "label": "Share of the animals under the rule whose conditions a typical won ask changes",
+      "label": "Breadth: share of the animals under the rule whose conditions a typical won ask changes at all",
       "format": "percent",
       "value": {
         "low": 0.005,
@@ -462,7 +464,7 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Our judgment: a won ask is usually one change to the text (an exemption narrowed, a category of farm or animal brought in, a deadline or a stocking density), not the whole rule, so it touches part of the animals under it. 5%, from 0.5% to 30%."
+      "explainer": "Our judgment of which animals a won ask reaches, not how much it changes each one (the depth, sads_per_animal_year_changed): a won ask sets a requirement for a category, region or type of farm, or for one practice that only some animals go through (long journeys, catching, an on-farm killing method). Anchors in the setting: the UK's proposed colony-cage ban reaches about 4 million of some 45 million laying hens (9%; Defra's consultation, facts: uk_laying_hen_cage_ban_cost_per_year_gbp); the EU's enriched cages hold 34.5% of its hens (the source); journeys over eight hours, the target of the transport asks in Animal Ask's EU case, are a small share of the animals moved; and many asks reach one type of farm (outdoor pigs, small poultry units) or one member state's part of an EU rule. 5%, from 0.5% (a narrow exemption) to 30% (a whole housing system)."
     },
     {
       "id": "units_affected_per_year",
@@ -476,7 +478,7 @@
       "id": "sads_per_animal_year_changed",
       "domain": "positive",
       "section": "effect",
-      "label": "Suffering averted per animal-year by a typical won ask (SADs, 2024 version)",
+      "label": "Depth: suffering averted per animal-year for the animals a typical won ask reaches (SADs, 2024 version)",
       "format": "number",
       "value": {
         "low": 0.2,
@@ -484,7 +486,29 @@
         "high": 5
       },
       "kind": "judgment",
-      "explainer": "Our judgment, as a share of the site's shared figures for whole reforms (2024 SADs, species weight inside): a hen moved from a battery cage to an aviary 17.49 SADs a year (facts: sad_factors.sads_per_hen_year_cage_to_aviary), a sow from crates to group housing 16.71 (sads_per_sow_year_group_housing), an enriched-cage hen to an aviary 3.05 in the 2025 version (about 4 in 2024 SADs), a broiler given more space alone about 0.1 a bird (some 0.9 a bird-year). A won ask in a consultation is usually a step within such a change (a stocking density cut by a few kilograms, a transition shortened, an exemption for a type of farm removed, a stunning or transport detail): about a twentieth of a whole cage or crate reform, 1 SAD per animal-year, from 0.2 to 5 (a quarter of one)."
+      "explainer": "Our judgment of how much a won ask changes each animal it reaches (which animals it reaches is the breadth, share_of_animals_touched), anchored on the site's shared figures for whole changes per animal (2024 SADs, species weight inside): a hen moved from a battery cage to an aviary 17.49 SADs a year (facts: sad_factors.sads_per_hen_year_cage_to_aviary), a sow from crates to group housing 16.71 (sads_per_sow_year_group_housing), an enriched-cage hen to an aviary 3.05 in the 2025 version (about 4 in 2024 SADs), a broiler given more space alone 0.1 a bird (sads_per_broiler_space_only; some 0.6 to 0.9 a bird-year at six or seven crops a year), the full Better Chicken Commitment 0.64 a bird (about 4 to 5 a bird-year). The asks won in a consultation are mostly partial changes to the animal's conditions: a stocking density cut by a few kilograms, a shorter maximum journey, a stunning parameter, enrichment added, a transition brought forward by a year (which counts its year's whole change, spread over the years counted). About a broiler's space-only change a year, or a quarter of the hen's enriched-cage move: 1 SAD per animal-year, from 0.2 (a stunning or handling detail) to 5 (a whole enriched-cage or broiler reform)."
+    },
+    {
+      "id": "asks_won_per_successful_submission",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Asks won per submission with at least one ask in the final text",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 1.3,
+        "high": 2
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Shapiro (2013), When Will They Listen? Public Comment and Highly Salient Regulations, Mercatus Center working paper 13-15 (also SSRN 3191327, 2018)",
+        "url": "https://mercatus.org/media/53696/download",
+        "page": "abstract, p. 1",
+        "quote": "on 42 percent of the issues raised by commenters. However, there are some revealing patterns in the type of comments that agencies respond to. Comments merely requesting clarifications in language",
+        "note": "The abstract goes on: substantive comments 'lead to changes at a significantly lower rate'. The SSRN copy (https://doi.org/10.2139/ssrn.3191327) refuses automated readers; this is the Mercatus copy of the same paper.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: an evidence-based submission usually carries several asks, one per point of the draft it answers, and where one reaches the final text others sometimes do too, though substantive asks succeed far less often than clarifications (Shapiro: agencies changed course on 42% of issues on salient rules, at 'a significantly lower rate' for substantive ones, the source); asks in one submission are related, so a win on one often comes with a partial win on another. 1.3 asks, from 1 to 2."
     },
     {
       "id": "ask_in_final_text_share",
@@ -499,9 +523,11 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "Shapiro (2018), When Will They Listen? Public Comment and Highly Salient Regulations, SSRN",
-        "url": "https://doi.org/10.2139/ssrn.3191327",
-        "quote": "I find that agencies make changes in response to comments on highly salient rules (as defined by the regulation's economic impact) on 42 percent of the issues raised by commenters.",
+        "title": "Shapiro (2013), When Will They Listen? Public Comment and Highly Salient Regulations, Mercatus Center working paper 13-15 (also SSRN 3191327, 2018)",
+        "url": "https://mercatus.org/media/53696/download",
+        "page": "abstract, p. 1",
+        "quote": "on 42 percent of the issues raised by commenters. However, there are some revealing patterns in the type of comments that agencies respond to. Comments merely requesting clarifications in language",
+        "note": "The abstract goes on: substantive comments 'lead to changes at a significantly lower rate'. The SSRN copy (https://doi.org/10.2139/ssrn.3191327) refuses automated readers; this is the Mercatus copy of the same paper.",
         "retrieved": "2026-12-01"
       },
       "explainer": "Our judgment of the share of evidence-based submissions by an animal group with at least one welfare ask that the final text reflects, whatever caused it. Anchors: on salient US rules agencies changed course on 42% of the issues commenters raised, but on substantive asks 'at a significantly lower rate' than on requests for clarification (the quote); business comments move final US rules and others' are not detectable (Yackee and Yackee 2006, https://doi.org/10.1111/j.1468-2508.2006.00375.x); the EPA's rules were generally not consistent with the changes mass campaigns asked for (Balla and others 2020, https://doi.org/10.1111/rego.12318); in EU consultations, demands near the middle and for less regulation succeed more, NGOs' less than business's (Bunea 2013, https://doi.org/10.1080/13501763.2012.726467; Klüver 2011, https://doi.org/10.1177/1465116511413163); 62% of US environmental reviews changed substantively in response to comments as a whole (Stava and others 2025, https://doi.org/10.1088/1748-9326/addee5). A submission carries several asks; one in five sees one of them in the text, from 8% to 40%. A share across many submissions, not one event."
@@ -513,9 +539,9 @@
       "label": "Share of those asks in the final text that the submission caused",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.6
+        "low": 0.15,
+        "best": 0.4,
+        "high": 0.7
       },
       "kind": "judgment",
       "source": {
@@ -524,15 +550,15 @@
         "quote": "Analyzing 854 federal rules from 2017 to 2023, I show that agencies systematically cite comments they ultimately reject, particularly from well-resourced groups.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment: an ask that ends up in the text was often already intended by the officials, pressed by others in meetings, or a coincidence: agencies cite comments they then reject (the quote), and engagement goes with revision across rulemakings but not clearly within one (Fan and Yao 2026, https://doi.org/10.1145/3846167.3848608), so the studies above measure agreement, not cause. Early, specific and evidence-based comments do best (Naughton and others 2009, https://doi.org/10.1002/pam.20426), as do diverse coalitions (Dwidar 2021, https://doi.org/10.1111/psj.12431). 30%, from 10% to 60%. Whether another group's submission would have won it anyway is the counterfactual below."
+      "explainer": "Our judgment of one question only: was the change in the text because a submission asked for it, or would the officials have made it anyway (they already intended it, an internal review or the minister's office pressed for it, or it came by coincidence)? Other animal groups' submissions and pressure are the counterfactual below (counterfactual_adj), partner groups' part the attribution share, so neither is cut here. Anchors: agencies cite comments they then reject (the quote), and engagement goes with revision across rulemakings but not clearly within one (Fan and Yao 2026, https://doi.org/10.1145/3846167.3848608), so the studies above measure agreement, not cause; early, specific and evidence-based comments do best (Naughton and others 2009, https://doi.org/10.1002/pam.20426), as do diverse coalitions (Dwidar 2021, https://doi.org/10.1111/psj.12431). 40%, from 15% to 70%."
     },
     {
       "id": "p_success",
       "section": "effect",
-      "label": "Chance a submission wins a welfare change in the final text",
-      "format": "percent",
-      "formula": "ask_in_final_text_share * caused_share",
-      "explainer": "The share of submissions with an ask in the final text, times the share of those the submission caused. A share across many submissions, not one event."
+      "label": "Asks won per submission because of it",
+      "format": "number",
+      "formula": "ask_in_final_text_share * asks_won_per_successful_submission * caused_share",
+      "explainer": "The share of submissions with an ask in the final text, times the asks won in each such submission, times the share the submission caused: the expected number of welfare changes a submission wins. An average across many submissions, not one event."
     },
     {
       "id": "years_of_impact",
@@ -581,7 +607,7 @@
       "label": "Suffering averted by the won changes, before adjustments (SADs)",
       "format": "number",
       "formula": "units_affected_per_year * sads_per_animal_year_changed * p_success * discounted_years",
-      "explainer": "Animal-years a year under the changes asked for × the suffering averted per animal-year × the chance a submission wins its change × the years counted, discounted."
+      "explainer": "Animal-years a year under the changes asked for × the suffering averted per animal-year × the changes a submission wins because of it × the years counted, discounted."
     },
     {
       "id": "evidence_adj",
@@ -785,7 +811,7 @@
       "label": "Effects not modelled, as a share of the result",
       "format": "percent",
       "formula": "se_ai_reputation_share",
-      "explainer": "The reputational side effect above. Not counted (gaps): what the tracking of outcomes teaches the movement about which engagement moves text, partner groups' growing capacity, precedent across jurisdictions, and public money (farm subsidies) the submissions redirect."
+      "explainer": "The reputational side effect above: fewer welfare changes won, so it applies to their costs as well as their gain (compliance_uov). Not counted (gaps): what the tracking of outcomes teaches the movement about which engagement moves text, partner groups' growing capacity and precedent across jurisdictions."
     },
     {
       "id": "outcome_total",
@@ -810,26 +836,113 @@
       "label": "Share of the suffering averted that comes from changes farms or taxpayers pay for",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.6,
-        "high": 0.9
+        "low": 0.5,
+        "best": 0.75,
+        "high": 0.95
       },
       "kind": "judgment",
-      "explainer": "Our judgment: most won asks make farms keep animals differently (space, housing, enrichment, transport, slaughter), which costs them and, through prices, shoppers; some cost little (a clearer label, an inspection rule, a stunning detail on a line that has the equipment) or move public money that is spent anyway. 60%, from 30% to 90%."
+      "source": {
+        "title": "GOV.UK, policy papers and consultations: Department for Environment, Food and Rural Affairs, consultations updated in 2025",
+        "url": "https://www.gov.uk/search/policy-papers-and-consultations?content_store_document_type%5B%5D=open_consultations&content_store_document_type%5B%5D=closed_consultations&organisations%5B%5D=department-for-environment-food-rural-affairs&public_timestamp%5Bfrom%5D=01%2F01%2F2025&public_timestamp%5Bto%5D=31%2F12%2F2025",
+        "quote": "29 results",
+        "note": "Of the 29, those touching farmed animals: Poultry catching and handling: proposed changes to permitted methods; Fairer food labelling; Changes to bovine identification, registration and movement in England; Amending poultry meat marketing regulations in England and Scotland (plus five plans for wild fisheries).",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment, a share of the suffering averted (not of the asks), anchored on the farmed-animal consultations in the setting classified as costly or not: of Defra's four in 2025 (the source), poultry catching and handling (crews' time, equipment) costs farms, poultry meat marketing and bovine identification are mostly administrative, and fairer food labelling costs little directly; the Commission's 2023 transport proposal (journey times, space, temperatures) and the asks in Animal Ask's cases (the EU's welfare revision, UK transport) are housing, handling and transport changes that all cost farms or hauliers. Weighted by the suffering each spares, the costly ones dominate: a label or an inspection rule spares little directly. Changes paid from public money (a farm-policy scheme rewarding higher welfare) count as costly at the same cost per SAD, as the money's forgone use elsewhere (docs/normalization.md 2.20, 2.23). 75%, from 50% to 95%."
+    },
+    {
+      "id": "eu_import_caged_hens",
+      "domain": "positive",
+      "section": "outcome",
+      "label": "Caged hens behind the EU's egg imports in 2025 (the hens the shared egg-import cost is for)",
+      "format": "integer",
+      "value": {
+        "low": 7000000,
+        "best": 9300000,
+        "high": 11500000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Animal Policy International, Closing the Welfare Gap on Imported Eggs (October 2026)",
+        "url": "https://www.animalpolicyinternational.org/_files/ugd/71ce25_77d2ab3f8d734be7a3b2cb6771532e82.pdf",
+        "page": "The effect of limiting the requirement to shell eggs",
+        "quote": "Of the estimated 9.3 million caged hens whose products were imported into the EU in 2025, 2.3 million had their products imported in the form of dried or liquid eggs.",
+        "retrieved": "2026-11-18"
+      },
+      "explainer": "Animal Policy International's estimate from EU trade data and the exporting countries' production systems, the hens whose eggs the shared cost figure prices (facts: compliance_costs.eu_cage_free_egg_imports_cost_per_year_eur); range ours, ±25%: their conversion of trade data through production systems and laying rates, not independently checked."
+    },
+    {
+      "id": "eu_import_hen_years_per_hen",
+      "domain": "positive",
+      "section": "outcome",
+      "label": "Hen-years per hen behind a year's imports (laying life)",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 1.15,
+        "high": 1.4
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: Animal Policy International turns the laying-hen years behind a year's imports into hens by the laying life, which for a commercial hen is about 55 to 70 weeks. 1.15, from 1 to 1.4."
+    },
+    {
+      "id": "eu_battery_cost_ratio",
+      "domain": "positive",
+      "section": "outcome",
+      "label": "Cost of moving a battery-caged hen against an enriched-caged one",
+      "format": "multiple",
+      "value": {
+        "low": 1.3,
+        "best": 1.4,
+        "high": 1.5
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Animal Policy International, The Cost of Cage-Free Egg Imports (November 2026)",
+        "url": "https://www.animalpolicyinternational.org/_files/ugd/71ce25_663c9ebe1509429e8cfc42b91d2a5b24.pdf",
+        "page": "p. 4",
+        "quote": "Van Horne and Bondt (2023) estimate that production costs in barn or aviary systems are 15% higher than in enriched cages and 21% higher than in barren battery cages.",
+        "retrieved": "2026-11-18"
+      },
+      "explainer": "21% over 15%, from the production-cost study the source cites: the shared egg-import cost is at the enriched-cage gap, and a battery-caged hen's move costs this much more. The two gaps are on slightly different bases; as shares of a barn hen's cost the ratio is about 1.3. Range ours: 1.3 to 1.5."
+    },
+    {
+      "id": "cost_per_sad_hen",
+      "section": "outcome",
+      "label": "Cost per SAD averted of a whole hen-housing reform (US dollars, 2024)",
+      "format": "usd",
+      "formula": "@compliance_costs.eu_cage_free_egg_imports_cost_per_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * eu_battery_cost_ratio / (eu_import_caged_hens * eu_import_hen_years_per_hen) / @sad_factors.sads_per_hen_year_cage_to_aviary",
+      "explainer": "The shared cost of the EU's cage-free rule on imported eggs (facts: compliance_costs.eu_cage_free_egg_imports_cost_per_year_eur), at the battery-cage cost gap, per hen-year behind the imports, in 2024 dollars, over the shared SADs of a hen moved from a battery cage to an aviary (sad_factors.sads_per_hen_year_cage_to_aviary, the 2024 version this model counts in). The same rule's cost from enriched cages, over the enriched-cage figure (a 2025 SAD), is about three times as much per SAD, about $1.6; the UK's proposed colony-cage ban, Defra's bound of about £3 million a year (uk_laying_hen_cage_ban_cost_per_year_gbp) over about 4 million hens, about half, about $0.24. The battery reading sits between them, and it is in the model's own SAD version, so no species weight is read outside the species step (the enriched figure would need the 2025-to-2024 hen weights). Broilers, ducks and turkeys take this figure too: the site has no shared cost of a broiler reform (gaps)."
+    },
+    {
+      "id": "cost_per_sad_sow",
+      "section": "outcome",
+      "label": "Cost per SAD averted of a whole sow-housing reform (US dollars, 2024)",
+      "format": "usd",
+      "formula": "@compliance_costs.ca_prop12_net_cost_per_year * (1 - @farm_animal_laws.ca_prop12_cost_egg_share) / @farm_animal_laws.ca_prop12_sows * @cpi.usa_2024 / @cpi.usa_2020 / @sad_factors.sads_per_sow_year_group_housing",
+      "explainer": "The regulator's net cost of California's Proposition 12 (shared), its pork part, over the sows that supply California (shared), in 2024 dollars, over the shared SADs of a sow moved from crates to group housing: the site's one cost of a pig reform. Cattle, sheep and rabbits take it too (gaps)."
+    },
+    {
+      "id": "step_vs_reform_cost_ratio",
+      "domain": "positive",
+      "section": "outcome",
+      "label": "Cost per SAD of a won step against a whole reform's",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: a won ask is a step within a reform (a density cut, a shorter journey, enrichment), and whether a step costs more or less per SAD than the whole reform has no study. Some steps are cheap for what they spare (a stunning parameter on equipment farms have, a transition brought forward on farms already converting); others cost more (the first kilograms of a density cut cost a whole house's output, transport limits add journeys). Compared with the whole reforms the site prices, there is no reason to expect either way: 1, from 0.3 to 3."
     },
     {
       "id": "compliance_cost_per_sad",
-      "domain": "positive",
       "section": "outcome",
-      "label": "Compliance cost of a welfare change per SAD averted (US dollars, 2024)",
+      "label": "Compliance cost of a won change per SAD averted, by the model's species mix (US dollars, 2024)",
       "format": "usd",
-      "value": {
-        "low": 0.2,
-        "best": 1.5,
-        "high": 20
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment, anchored on the regulators' and analysts' own costs of whole reforms that the site holds as shared figures (facts/compliance_costs.json), each over the shared SADs of the same change: the UK's proposed ban on colony cages, Defra's de minimis bound of about £3 million a year (uk_laying_hen_cage_ban_cost_per_year_gbp) over about 4 million caged hens at about 4 SADs (2024 version) each, about $0.25 a SAD; the EU's cage-free rule on imported eggs (eu_cage_free_egg_imports_cost_per_year_eur, Animal Policy International's estimate for 9.3 million hens), about $1.6 a SAD from enriched cages and about $0.5 from battery cages; California's Proposition 12 for sows (ca_prop12_net_cost_per_year, its pork part over 700,000 sows), about $23 a SAD. No analysis costs the typical won ask itself, so this is a judgment that it costs per SAD about what whole reforms do: $1.5, from $0.2 to $20. Not discounted for transfers: the figures are already net of retailers' margins."
+      "formula": "(chicken_share * cost_per_sad_hen + (1 - chicken_share) * pig_share_of_rest * cost_per_sad_sow + (1 - chicken_share) * (1 - pig_share_of_rest) * cost_per_sad_hen) * step_vs_reform_cost_ratio",
+      "explainer": "Each species' cost per SAD from the shared facts, weighted by the model's own species mix of the suffering averted (the species rows below), times the step against a whole reform. Farmed fish take the hens' figure, a stand-in (gaps): no shared figure prices a fish welfare reform. Not discounted for transfers: the figures are already net of retailers' margins (normalization.md 2.21)."
     },
     {
       "id": "payer_eu_share",
@@ -843,7 +956,7 @@
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Our judgment, from the setting and compared with the flocks: the UK keeps about 45 million laying hens against the EU's 391 million, and its four nations are a fifth or less of the consultations answered, so the UK is about a fifth of the costs, from a tenth to two fifths."
+      "explainer": "Our judgment, from the setting and compared with the flocks: the UK keeps about 45 million laying hens against the EU's 391.6 million, and its four nations are a fifth or less of the consultations answered, so the UK is about a fifth of the costs, from a tenth to two fifths."
     },
     {
       "id": "payer_consumption",
@@ -859,15 +972,15 @@
       "label": "Adjustments that apply to the costs",
       "format": "percent",
       "formula": "counterfactual_adj * attribution_share * implementation_adj * success_adj * missing_data_adj",
-      "explainer": "A won rule's costs take the same counterfactual, credit, delivered share, success step and missing-data step as its gain, but not the evidence adjustment (docs/normalization.md 2.21), which is 1 here anyway, nor the side effect on officials' trust."
+      "explainer": "A won rule's costs take the same counterfactual, credit, delivered share, success step and missing-data step as its gain, but not the evidence adjustment (docs/normalization.md 2.21), which is 1 here anyway; the side effect on officials' trust, fewer changes won, applies to both in compliance_uov."
     },
     {
       "id": "compliance_uov",
       "section": "outcome",
       "label": "Compliance costs of the won changes (units of value, negative)",
       "format": "number",
-      "formula": "-units_affected_per_year * sads_per_animal_year_changed * p_success * discounted_years * cost_adj * costly_change_share * compliance_cost_per_sad * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * payer_consumption)",
-      "explainer": "A won rule's compliance costs (docs/normalization.md 2.21): the suffering the changes avert, over the same chance, years, wait and adjustments, times the share that farms or taxpayers pay for and the cost per SAD averted, valued as money lost by those who bear it (farm owners and shoppers: the shared payer multiple times consumption per person) on the log scale. At the site's default weight of a chicken against a person this term outweighs the animals' gain."
+      "formula": "-units_affected_per_year * sads_per_animal_year_changed * p_success * discounted_years * cost_adj * costly_change_share * compliance_cost_per_sad * (1 + unmodelled_benefits_adj) * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * payer_consumption)",
+      "explainer": "A won rule's compliance costs (docs/normalization.md 2.21): the suffering the changes avert, over the same chance, years, wait and adjustments, less the reputational side effect's changes not won, times the share that farms or taxpayers pay for and the cost per SAD averted, valued as money lost by those who bear it (farm owners and shoppers: the shared payer multiple times consumption per person) on the log scale. At the site's default weight of a chicken against a person this term outweighs the animals' gain."
     },
     {
       "id": "people_uov",
@@ -929,7 +1042,7 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Our judgment: chickens are most of the farmed land animals in the setting (391 million laying hens in the EU, some 120 million broilers alive at a time in the UK alone) and of the consultations on welfare; turkeys and ducks are counted with them. 60%, from 40% to 80%."
+      "explainer": "Our judgment: chickens are most of the farmed land animals in the setting (391.6 million laying hens in the EU, some 120 million broilers alive at a time in the UK alone) and of the consultations on welfare; turkeys and ducks are counted with them. 60%, from 40% to 80%."
     },
     {
       "id": "pig_share_of_rest",
@@ -1010,6 +1123,14 @@
       "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the people side reaches healthy years through the shared money conversion, not the animal one."
     },
     {
+      "id": "sign_turn_weight_multiple",
+      "section": "species",
+      "label": "How many times higher the weight of a chicken against a person would have to be for the result to turn positive",
+      "format": "number",
+      "formula": "-ced_from_uov / (ced_chicken + ced_pig + ced_fish)",
+      "explainer": "The payers' loss over the animals' gain, both in chicken pain days: the effect on people scales with one over the weight of a chicken against a person, the animals' gain does not, so the result turns positive at this multiple of the weight set. Not on the result's path; it says where the sign turns."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
@@ -1056,17 +1177,12 @@
     {
       "what": "Reputational and astroturf risk",
       "handling": "partial",
-      "note": "The side-effect row takes a small share off for officials discounting AI-drafted submissions or a backlash against the movement; harms beyond the charity's own submissions (a rule against AI-drafted responses, damage to partners' standing) are not counted. Either way it moves the result toward zero."
+      "note": "The side-effect row takes a small share off the changes won, gain and costs alike, for officials discounting AI-drafted submissions or trusting animal groups less; harms beyond submissions (a rule against AI-drafted responses, damage to partners' standing elsewhere) are not counted. With fewer changes won the net harm is smaller, so the row moves the result toward zero."
     },
     {
       "what": "Planning and permit objections to new farms",
       "handling": "left-out",
       "note": "The same desk work could object to permits for new intensive farms, a different chain (animals never bred) that this model does not price; it would add benefits and costs of its own."
-    },
-    {
-      "what": "Public money: farm subsidies and procurement",
-      "handling": "left-out",
-      "note": "Some consultations are on subsidy schemes (the CAP strategic plans) where a submission moves public money rather than costs on farms; its value and its cost of public funds are not counted."
     },
     {
       "what": "Insect farming consultations",
@@ -1086,12 +1202,17 @@
     {
       "what": "Cattle, sheep, goats and rabbits",
       "handling": "stand-in",
-      "note": "Counted with pigs at the pig's suffering weight; the share of SADs is small next to chickens and pigs."
+      "note": "Counted with pigs at the pig's suffering weight and the sow-housing cost per SAD; their share of SADs is small next to chickens and pigs."
     },
     {
-      "what": "Ducks, turkeys and other poultry",
+      "what": "Broilers, ducks, turkeys and other poultry",
       "handling": "stand-in",
-      "note": "Counted with chickens at the chicken's suffering weight."
+      "note": "Counted with laying hens at the chicken's suffering weight and the hen-housing cost per SAD: the site has no shared cost of a broiler reform. A broiler reform's cost per SAD could be higher or lower."
+    },
+    {
+      "what": "Farmed fish's compliance costs",
+      "handling": "stand-in",
+      "note": "Fish welfare changes take the hens' cost per SAD: no shared figure prices a fish welfare reform."
     },
     {
       "what": "Jurisdictions outside the EU and the UK",
