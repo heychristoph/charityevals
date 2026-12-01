@@ -30,8 +30,8 @@
   "assumptions": {
    "resource_shares": 0,
    "discount_rate": 0.04,
-   "uov_per_daly": 2.3,
-   "daly_per_child_death": 50.54461739130435
+   "uov_per_daly": 2.5400665255518597,
+   "daly_per_child_death": 45.76754932619047
   }
  },
  "resources": [],
@@ -81,7 +81,47 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 helps set up and staff kangaroo care wards in large hospitals, where mothers hold their babies skin to skin for hours a day, for **{1000 * four_hospitals_dalys_averted_npv / (four_hospitals_cost_npv * ((1 - chance_change_would_have_happened_anyway) * risk_of_death_lbw * mortality_reduction_kc * dalys_per_neonatal_death_averted + morbidity_dalys_of_lbw * morbidity_effect_of_kc))} low birth weight babies**, so fewer of them die.","questions":{"mortality_reduction_kc":"In the newest review of trials, by what share did kangaroo care cut deaths of low birth weight babies?","risk_of_death_lbw":"What share of low birth weight babies die in their first month without it?","probability_of_success":"What is the chance the charity gets hospitals and officials on board and sets up its wards?","cost_per_treatment_rice":"What does a similar programme in India spend per baby treated?","share_suitable_for_kc":"What share of low birth weight babies are well enough for kangaroo care?","morbidity_effect_of_kc":"By what share does kangaroo care cut the lasting illness of being born small?"},"steps":[{"total":"1000|$","text":"given to Ansh"},{"op":"÷ {four_hospitals_cost_npv * ((1 - chance_change_would_have_happened_anyway) * risk_of_death_lbw * mortality_reduction_kc * dalys_per_neonatal_death_averted + morbidity_dalys_of_lbw * morbidity_effect_of_kc) / four_hospitals_dalys_averted_npv|$}","text":"per low birth weight baby given kangaroo care, over the programme's 25 years in four hospitals"},{"total":"1000 * four_hospitals_dalys_averted_npv / (four_hospitals_cost_npv * ((1 - chance_change_would_have_happened_anyway) * risk_of_death_lbw * mortality_reduction_kc * dalys_per_neonatal_death_averted + morbidity_dalys_of_lbw * morbidity_effect_of_kc))","text":"babies given kangaroo care"},{"op":"× {(1 - chance_change_would_have_happened_anyway) * risk_of_death_lbw * mortality_reduction_kc * dalys_per_neonatal_death_averted + morbidity_dalys_of_lbw * morbidity_effect_of_kc}","text":"years of healthy life for each, from fewer deaths and less lasting illness"},{"total":"1000 * four_hospitals_dalys_averted_npv / four_hospitals_cost_npv","text":"years of healthy life, before allowing for the estimate"},{"op":"× {result / (1000 * four_hospitals_dalys_averted_npv / four_hospitals_cost_npv)|%}","text":"kept after allowing for the estimate's age and untested results, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "$1,000 helps set up and staff kangaroo care wards in large hospitals, where mothers hold their babies skin to skin for hours a day, for **{1000 * four_hospitals_dalys_averted_npv / (four_hospitals_cost_npv * ((1 - chance_change_would_have_happened_anyway) * risk_of_death_lbw * mortality_reduction_kc * dalys_per_neonatal_death_averted + morbidity_dalys_of_lbw * morbidity_effect_of_kc))} low birth weight babies**, so fewer of them die.",
+  "questions": {
+   "mortality_reduction_kc": "In the newest review of trials, by what share did kangaroo care cut deaths of low birth weight babies?",
+   "risk_of_death_lbw": "What share of low birth weight babies die in their first month without it?",
+   "probability_of_success": "What is the chance the charity gets hospitals and officials on board and sets up its wards?",
+   "cost_per_treatment_rice": "What does a similar programme in India spend per baby treated?",
+   "share_suitable_for_kc": "What share of low birth weight babies are well enough for kangaroo care?",
+   "morbidity_effect_of_kc": "By what share does kangaroo care cut the lasting illness of being born small?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to Ansh"
+   },
+   {
+    "op": "÷ {four_hospitals_cost_npv * ((1 - chance_change_would_have_happened_anyway) * risk_of_death_lbw * mortality_reduction_kc * dalys_per_neonatal_death_averted + morbidity_dalys_of_lbw * morbidity_effect_of_kc) / four_hospitals_dalys_averted_npv|$}",
+    "text": "per low birth weight baby given kangaroo care, over the programme's 25 years in four hospitals"
+   },
+   {
+    "total": "1000 * four_hospitals_dalys_averted_npv / (four_hospitals_cost_npv * ((1 - chance_change_would_have_happened_anyway) * risk_of_death_lbw * mortality_reduction_kc * dalys_per_neonatal_death_averted + morbidity_dalys_of_lbw * morbidity_effect_of_kc))",
+    "text": "babies given kangaroo care"
+   },
+   {
+    "op": "× {(1 - chance_change_would_have_happened_anyway) * risk_of_death_lbw * mortality_reduction_kc * dalys_per_neonatal_death_averted + morbidity_dalys_of_lbw * morbidity_effect_of_kc}",
+    "text": "years of healthy life for each, from fewer deaths and less lasting illness"
+   },
+   {
+    "total": "1000 * four_hospitals_dalys_averted_npv / four_hospitals_cost_npv",
+    "text": "years of healthy life, before allowing for the estimate"
+   },
+   {
+    "op": "× {result / (1000 * four_hospitals_dalys_averted_npv / four_hospitals_cost_npv)|%}",
+    "text": "kept after allowing for the estimate's age and untested results, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
  "rows": [
   {
    "id": "fixed_costs_year_1",
@@ -344,8 +384,8 @@
    "id": "dalys_per_neonatal_death_averted",
    "label": "DALYs per neonatal death averted",
    "section": "inputs",
-   "explainer": "**Changed for consistency.** Ambitious Impact counts 33.07 DALYs for a neonatal death averted (its own figure, from GiveWell's 2017 cost-effectiveness analysis, \"standard\" moral weights version; kept in the evaluator view). Our view values every death the site counts the same way: GiveWell's value of averting the death of a child under five (@moral_weights, GiveWell's moral weights by age; this death is a newborn), scaled by how much Your values weigh a life, in healthy years at the shared rate.",
-   "formula": "@moral_weights.uov_per_death_under5 * $life_value_multiplier / $uov_per_daly",
+   "explainer": "**Changed for consistency.** AIM counts 33.07 DALYs for a neonatal death averted (its own figure, kept in the evaluator view), citing \"Copy of 2017 GiveWell Cost-Effectiveness Analysis — 'standard' moral weights version\" (Main CEA!G33): GiveWell's neonatal value, 84 units of value at 2.54 a DALY. Our view values a death in the first 28 days at GiveWell's neonatal moral weight (@moral_weights.givewell_neonatal), as GiveWell's own kangaroo care model of Ansh does, scaled by how much Your values weigh a life, in healthy years at the shared rate.",
+   "formula": "@moral_weights.givewell_neonatal * $life_value_multiplier / $uov_per_daly",
    "expected": 33.07,
    "published": 33.07,
    "source": {
@@ -365,9 +405,24 @@
     "url": "https://docs.google.com/spreadsheets/d/1Smf5LEKXschvMvZUquuRFZfqrncoS9d0JINyiwb_JOU/edit",
     "cell": "Main CEA!B34"
    },
-   "explainer": "AIM's judgment: \"This is a fairly complex intervention, so I expect it to be at the lower end.\" It scales the number of babies treated in every year and the costs from year 4 (a charity that fails stops after three years).",
+   "explainer": "AIM's judgment: \"This is a fairly complex intervention, so I expect it to be at the lower end.\" It scales the number of babies treated in every year (and so the variable costs) and the fixed costs from year 4 (a charity that fails stops after three years, B29). AIM's sheet also multiplies the variable costs from year 4 by it a second time; see the row below.",
    "format": "percent",
    "domain": "share"
+  },
+  {
+   "id": "variable_costs_success_repeat",
+   "label": "Chance of success applied again to variable costs from year 4 (AIM's repeat)",
+   "section": "inputs",
+   "format": "percent",
+   "formula": "1",
+   "published": 0.65,
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1Smf5LEKXschvMvZUquuRFZfqrncoS9d0JINyiwb_JOU/edit",
+    "cell": "Main CEA!E42"
+   },
+   "explainer": "**Changed for consistency.** AIM's sheet applies the chance of success to variable costs from year 4 a second time (Main CEA!E42:Z42, E52:Z52, E62:Z62, E72:Z72: cost per treatment × treatments × B34, while the treatments rows 44, 54, 64 and 74 already carry B34; years 2 and 3, C42:D42, show the single form). So from year 4 costs counted at 0.65² of the successful case while babies treated counted at 0.65. Our view applies the chance once (1 here); the evaluator view keeps AIM's 0.65, so the sheet still reproduces."
   },
   {
    "id": "chance_change_would_have_happened_anyway",
@@ -380,7 +435,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1Smf5LEKXschvMvZUquuRFZfqrncoS9d0JINyiwb_JOU/edit",
     "cell": "Main CEA!B36"
    },
-   "explainer": "This is a subjective best guess",
+   "explainer": "AIM's judgment: \"This is a subjective best guess.\" AIM's formula applies it to deaths averted only (Main CEA!B45 × (1 − B36)); the morbidity term of the DALYs (B46: treatments × lifetime morbidity × 15%) leaves it out, and the import keeps AIM's formula. AIM's sheet also lists a baseline kangaroo care coverage of 11% (B35, \"an extremely rough proxy\" from newborns put on the mother's skin right after birth, DHS 2017-18) that its model does not use.",
    "format": "percent",
    "domain": "share"
   },
@@ -2178,7 +2233,7 @@
    "id": "karachi_variable_costs_y4",
    "label": "Karachi: Variable costs, year 4",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y4 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y4 * variable_costs_success_repeat",
    "expected": 101202.7986,
    "format": "usd"
   },
@@ -2186,7 +2241,7 @@
    "id": "karachi_variable_costs_y5",
    "label": "Karachi: Variable costs, year 5",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y5 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y5 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2194,7 +2249,7 @@
    "id": "karachi_variable_costs_y6",
    "label": "Karachi: Variable costs, year 6",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y6 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y6 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2202,7 +2257,7 @@
    "id": "karachi_variable_costs_y7",
    "label": "Karachi: Variable costs, year 7",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y7 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y7 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2210,7 +2265,7 @@
    "id": "karachi_variable_costs_y8",
    "label": "Karachi: Variable costs, year 8",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y8 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y8 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2218,7 +2273,7 @@
    "id": "karachi_variable_costs_y9",
    "label": "Karachi: Variable costs, year 9",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y9 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y9 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2226,7 +2281,7 @@
    "id": "karachi_variable_costs_y10",
    "label": "Karachi: Variable costs, year 10",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y10 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y10 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2234,7 +2289,7 @@
    "id": "karachi_variable_costs_y11",
    "label": "Karachi: Variable costs, year 11",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y11 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y11 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2242,7 +2297,7 @@
    "id": "karachi_variable_costs_y12",
    "label": "Karachi: Variable costs, year 12",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y12 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y12 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2250,7 +2305,7 @@
    "id": "karachi_variable_costs_y13",
    "label": "Karachi: Variable costs, year 13",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y13 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y13 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2258,7 +2313,7 @@
    "id": "karachi_variable_costs_y14",
    "label": "Karachi: Variable costs, year 14",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y14 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y14 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2266,7 +2321,7 @@
    "id": "karachi_variable_costs_y15",
    "label": "Karachi: Variable costs, year 15",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y15 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y15 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2274,7 +2329,7 @@
    "id": "karachi_variable_costs_y16",
    "label": "Karachi: Variable costs, year 16",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y16 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y16 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2282,7 +2337,7 @@
    "id": "karachi_variable_costs_y17",
    "label": "Karachi: Variable costs, year 17",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y17 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y17 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2290,7 +2345,7 @@
    "id": "karachi_variable_costs_y18",
    "label": "Karachi: Variable costs, year 18",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y18 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y18 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2298,7 +2353,7 @@
    "id": "karachi_variable_costs_y19",
    "label": "Karachi: Variable costs, year 19",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y19 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y19 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2306,7 +2361,7 @@
    "id": "karachi_variable_costs_y20",
    "label": "Karachi: Variable costs, year 20",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y20 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y20 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2314,7 +2369,7 @@
    "id": "karachi_variable_costs_y21",
    "label": "Karachi: Variable costs, year 21",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y21 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y21 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2322,7 +2377,7 @@
    "id": "karachi_variable_costs_y22",
    "label": "Karachi: Variable costs, year 22",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y22 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y22 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2330,7 +2385,7 @@
    "id": "karachi_variable_costs_y23",
    "label": "Karachi: Variable costs, year 23",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y23 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y23 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2338,7 +2393,7 @@
    "id": "karachi_variable_costs_y24",
    "label": "Karachi: Variable costs, year 24",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y24 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y24 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -2346,7 +2401,7 @@
    "id": "karachi_variable_costs_y25",
    "label": "Karachi: Variable costs, year 25",
    "section": "karachi",
-   "formula": "cost_per_treatment * karachi_treatments_y25 * probability_of_success",
+   "formula": "cost_per_treatment * karachi_treatments_y25 * variable_costs_success_repeat",
    "expected": 134937.0648,
    "format": "usd"
   },
@@ -4148,7 +4203,7 @@
    "id": "lahore_variable_costs_y4",
    "label": "Lahore: Variable costs, year 4",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y4 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y4 * variable_costs_success_repeat",
    "expected": 205113.1007,
    "format": "usd"
   },
@@ -4156,7 +4211,7 @@
    "id": "lahore_variable_costs_y5",
    "label": "Lahore: Variable costs, year 5",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y5 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y5 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4164,7 +4219,7 @@
    "id": "lahore_variable_costs_y6",
    "label": "Lahore: Variable costs, year 6",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y6 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y6 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4172,7 +4227,7 @@
    "id": "lahore_variable_costs_y7",
    "label": "Lahore: Variable costs, year 7",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y7 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y7 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4180,7 +4235,7 @@
    "id": "lahore_variable_costs_y8",
    "label": "Lahore: Variable costs, year 8",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y8 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y8 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4188,7 +4243,7 @@
    "id": "lahore_variable_costs_y9",
    "label": "Lahore: Variable costs, year 9",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y9 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y9 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4196,7 +4251,7 @@
    "id": "lahore_variable_costs_y10",
    "label": "Lahore: Variable costs, year 10",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y10 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y10 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4204,7 +4259,7 @@
    "id": "lahore_variable_costs_y11",
    "label": "Lahore: Variable costs, year 11",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y11 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y11 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4212,7 +4267,7 @@
    "id": "lahore_variable_costs_y12",
    "label": "Lahore: Variable costs, year 12",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y12 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y12 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4220,7 +4275,7 @@
    "id": "lahore_variable_costs_y13",
    "label": "Lahore: Variable costs, year 13",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y13 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y13 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4228,7 +4283,7 @@
    "id": "lahore_variable_costs_y14",
    "label": "Lahore: Variable costs, year 14",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y14 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y14 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4236,7 +4291,7 @@
    "id": "lahore_variable_costs_y15",
    "label": "Lahore: Variable costs, year 15",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y15 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y15 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4244,7 +4299,7 @@
    "id": "lahore_variable_costs_y16",
    "label": "Lahore: Variable costs, year 16",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y16 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y16 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4252,7 +4307,7 @@
    "id": "lahore_variable_costs_y17",
    "label": "Lahore: Variable costs, year 17",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y17 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y17 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4260,7 +4315,7 @@
    "id": "lahore_variable_costs_y18",
    "label": "Lahore: Variable costs, year 18",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y18 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y18 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4268,7 +4323,7 @@
    "id": "lahore_variable_costs_y19",
    "label": "Lahore: Variable costs, year 19",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y19 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y19 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4276,7 +4331,7 @@
    "id": "lahore_variable_costs_y20",
    "label": "Lahore: Variable costs, year 20",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y20 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y20 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4284,7 +4339,7 @@
    "id": "lahore_variable_costs_y21",
    "label": "Lahore: Variable costs, year 21",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y21 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y21 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4292,7 +4347,7 @@
    "id": "lahore_variable_costs_y22",
    "label": "Lahore: Variable costs, year 22",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y22 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y22 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4300,7 +4355,7 @@
    "id": "lahore_variable_costs_y23",
    "label": "Lahore: Variable costs, year 23",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y23 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y23 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4308,7 +4363,7 @@
    "id": "lahore_variable_costs_y24",
    "label": "Lahore: Variable costs, year 24",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y24 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y24 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -4316,7 +4371,7 @@
    "id": "lahore_variable_costs_y25",
    "label": "Lahore: Variable costs, year 25",
    "section": "lahore",
-   "formula": "cost_per_treatment * lahore_treatments_y25 * probability_of_success",
+   "formula": "cost_per_treatment * lahore_treatments_y25 * variable_costs_success_repeat",
    "expected": 273484.1342,
    "format": "usd"
   },
@@ -6118,7 +6173,7 @@
    "id": "peshawar_variable_costs_y4",
    "label": "Peshawar: Variable costs, year 4",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y4 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y4 * variable_costs_success_repeat",
    "expected": 53243.18664,
    "format": "usd"
   },
@@ -6126,7 +6181,7 @@
    "id": "peshawar_variable_costs_y5",
    "label": "Peshawar: Variable costs, year 5",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y5 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y5 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6134,7 +6189,7 @@
    "id": "peshawar_variable_costs_y6",
    "label": "Peshawar: Variable costs, year 6",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y6 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y6 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6142,7 +6197,7 @@
    "id": "peshawar_variable_costs_y7",
    "label": "Peshawar: Variable costs, year 7",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y7 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y7 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6150,7 +6205,7 @@
    "id": "peshawar_variable_costs_y8",
    "label": "Peshawar: Variable costs, year 8",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y8 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y8 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6158,7 +6213,7 @@
    "id": "peshawar_variable_costs_y9",
    "label": "Peshawar: Variable costs, year 9",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y9 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y9 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6166,7 +6221,7 @@
    "id": "peshawar_variable_costs_y10",
    "label": "Peshawar: Variable costs, year 10",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y10 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y10 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6174,7 +6229,7 @@
    "id": "peshawar_variable_costs_y11",
    "label": "Peshawar: Variable costs, year 11",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y11 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y11 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6182,7 +6237,7 @@
    "id": "peshawar_variable_costs_y12",
    "label": "Peshawar: Variable costs, year 12",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y12 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y12 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6190,7 +6245,7 @@
    "id": "peshawar_variable_costs_y13",
    "label": "Peshawar: Variable costs, year 13",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y13 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y13 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6198,7 +6253,7 @@
    "id": "peshawar_variable_costs_y14",
    "label": "Peshawar: Variable costs, year 14",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y14 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y14 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6206,7 +6261,7 @@
    "id": "peshawar_variable_costs_y15",
    "label": "Peshawar: Variable costs, year 15",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y15 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y15 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6214,7 +6269,7 @@
    "id": "peshawar_variable_costs_y16",
    "label": "Peshawar: Variable costs, year 16",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y16 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y16 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6222,7 +6277,7 @@
    "id": "peshawar_variable_costs_y17",
    "label": "Peshawar: Variable costs, year 17",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y17 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y17 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6230,7 +6285,7 @@
    "id": "peshawar_variable_costs_y18",
    "label": "Peshawar: Variable costs, year 18",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y18 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y18 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6238,7 +6293,7 @@
    "id": "peshawar_variable_costs_y19",
    "label": "Peshawar: Variable costs, year 19",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y19 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y19 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6246,7 +6301,7 @@
    "id": "peshawar_variable_costs_y20",
    "label": "Peshawar: Variable costs, year 20",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y20 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y20 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6254,7 +6309,7 @@
    "id": "peshawar_variable_costs_y21",
    "label": "Peshawar: Variable costs, year 21",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y21 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y21 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6262,7 +6317,7 @@
    "id": "peshawar_variable_costs_y22",
    "label": "Peshawar: Variable costs, year 22",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y22 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y22 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6270,7 +6325,7 @@
    "id": "peshawar_variable_costs_y23",
    "label": "Peshawar: Variable costs, year 23",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y23 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y23 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6278,7 +6333,7 @@
    "id": "peshawar_variable_costs_y24",
    "label": "Peshawar: Variable costs, year 24",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y24 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y24 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -6286,7 +6341,7 @@
    "id": "peshawar_variable_costs_y25",
    "label": "Peshawar: Variable costs, year 25",
    "section": "peshawar",
-   "formula": "cost_per_treatment * peshawar_treatments_y25 * probability_of_success",
+   "formula": "cost_per_treatment * peshawar_treatments_y25 * variable_costs_success_repeat",
    "expected": 70990.91552,
    "format": "usd"
   },
@@ -8088,7 +8143,7 @@
    "id": "quetta_variable_costs_y4",
    "label": "Quetta: Variable costs, year 4",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y4 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y4 * variable_costs_success_repeat",
    "expected": 87783.57038,
    "format": "usd"
   },
@@ -8096,7 +8151,7 @@
    "id": "quetta_variable_costs_y5",
    "label": "Quetta: Variable costs, year 5",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y5 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y5 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8104,7 +8159,7 @@
    "id": "quetta_variable_costs_y6",
    "label": "Quetta: Variable costs, year 6",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y6 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y6 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8112,7 +8167,7 @@
    "id": "quetta_variable_costs_y7",
    "label": "Quetta: Variable costs, year 7",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y7 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y7 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8120,7 +8175,7 @@
    "id": "quetta_variable_costs_y8",
    "label": "Quetta: Variable costs, year 8",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y8 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y8 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8128,7 +8183,7 @@
    "id": "quetta_variable_costs_y9",
    "label": "Quetta: Variable costs, year 9",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y9 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y9 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8136,7 +8191,7 @@
    "id": "quetta_variable_costs_y10",
    "label": "Quetta: Variable costs, year 10",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y10 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y10 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8144,7 +8199,7 @@
    "id": "quetta_variable_costs_y11",
    "label": "Quetta: Variable costs, year 11",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y11 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y11 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8152,7 +8207,7 @@
    "id": "quetta_variable_costs_y12",
    "label": "Quetta: Variable costs, year 12",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y12 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y12 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8160,7 +8215,7 @@
    "id": "quetta_variable_costs_y13",
    "label": "Quetta: Variable costs, year 13",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y13 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y13 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8168,7 +8223,7 @@
    "id": "quetta_variable_costs_y14",
    "label": "Quetta: Variable costs, year 14",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y14 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y14 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8176,7 +8231,7 @@
    "id": "quetta_variable_costs_y15",
    "label": "Quetta: Variable costs, year 15",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y15 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y15 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8184,7 +8239,7 @@
    "id": "quetta_variable_costs_y16",
    "label": "Quetta: Variable costs, year 16",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y16 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y16 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8192,7 +8247,7 @@
    "id": "quetta_variable_costs_y17",
    "label": "Quetta: Variable costs, year 17",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y17 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y17 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8200,7 +8255,7 @@
    "id": "quetta_variable_costs_y18",
    "label": "Quetta: Variable costs, year 18",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y18 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y18 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8208,7 +8263,7 @@
    "id": "quetta_variable_costs_y19",
    "label": "Quetta: Variable costs, year 19",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y19 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y19 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8216,7 +8271,7 @@
    "id": "quetta_variable_costs_y20",
    "label": "Quetta: Variable costs, year 20",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y20 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y20 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8224,7 +8279,7 @@
    "id": "quetta_variable_costs_y21",
    "label": "Quetta: Variable costs, year 21",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y21 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y21 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8232,7 +8287,7 @@
    "id": "quetta_variable_costs_y22",
    "label": "Quetta: Variable costs, year 22",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y22 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y22 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8240,7 +8295,7 @@
    "id": "quetta_variable_costs_y23",
    "label": "Quetta: Variable costs, year 23",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y23 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y23 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8248,7 +8303,7 @@
    "id": "quetta_variable_costs_y24",
    "label": "Quetta: Variable costs, year 24",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y24 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y24 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -8256,7 +8311,7 @@
    "id": "quetta_variable_costs_y25",
    "label": "Quetta: Variable costs, year 25",
    "section": "quetta",
-   "formula": "cost_per_treatment * quetta_treatments_y25 * probability_of_success",
+   "formula": "cost_per_treatment * quetta_treatments_y25 * variable_costs_success_repeat",
    "expected": 117044.7605,
    "format": "usd"
   },
@@ -9132,7 +9187,7 @@
    "unit": "$ per DALY averted (four-hospital programme, Pakistan)"
   }
  },
- "summary": "Ambitious Impact's 2023 estimate for a new charity that sets up and staffs kangaroo care wards for low birth weight babies inside large public hospitals, modelled for four hospitals in Pakistan over 25 years. The idea Ansh was founded to run (Ansh works in Rajasthan, India). A re-implementation of AIM's spreadsheet, traced cell by cell from the bottom line its report quotes: the four-hospital programme with the charity's fixed costs counted once, about $98 per DALY averted. Skin-to-skin care costs little per baby, and trials found it cuts deaths among low birth weight newborns, who are among the most likely to die.",
+ "summary": "Ambitious Impact's 2023 estimate for a new charity that sets up and staffs kangaroo care wards for low birth weight babies inside large public hospitals, modelled for four hospitals in Pakistan over 25 years. The idea Ansh was founded to run (Ansh works in Rajasthan, India). A re-implementation of AIM's spreadsheet, traced cell by cell from the bottom line its report quotes: the four-hospital programme with the charity's fixed costs counted once, about $98 per DALY averted as AIM counts it; our view counts the chance of success once on the costs, where AIM's sheet applies it twice from year 4. Skin-to-skin care costs little per baby, and trials found it cuts deaths among low birth weight newborns, who are among the most likely to die.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of the idea, written before the charity existed; not based on the charity's own results.",
   "runs": "Ansh runs kangaroo mother care units in government district hospitals in Rajasthan, India (12 hospitals in Giving What We Can's listing), with follow-up calls after discharge; AIM modelled four hospitals in Pakistan.",
