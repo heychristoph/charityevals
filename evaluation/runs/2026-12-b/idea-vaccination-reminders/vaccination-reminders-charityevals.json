@@ -1,0 +1,1088 @@
+{
+  "id": "vaccination-reminders-charityevals",
+  "name": "SMS and voice reminders for childhood vaccination: reminders to caregivers in Angola (charityevals idea model, 2023)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {
+    "AGO": 1
+  },
+  "beneficiaries_note": "Our idea model: the new charity is placed in Angola, where the children it would enrol live.",
+  "template": "direct-health",
+  "estimate_basis": "marginal",
+  "charity": "vaccination-reminders",
+  "owner": "charityevals",
+  "theoretical": {
+    "reason": "An idea for a new charity that no one runs yet: an incubator's 2023 idea list proposes SMS and voice reminders for childhood vaccination.",
+    "url": "https://www.charityentrepreneurship.com/",
+    "checked": "2023-09-30"
+  },
+  "summary": "An idea, not a charity: a new charity in Angola would enrol caregivers at their child's first vaccination visit and send SMS and voice reminders before each later dose, so more children complete their pentavalent, pneumococcal, rotavirus and measles vaccinations. Counting a dollar as part of the new charity's first five years, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per 1,000 dollars. The biggest uncertainties are how many more children complete their doses because of reminders, how many children a new charity enrols, and how many of them would die of these diseases without the later doses.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: SMS and voice reminders for childhood vaccination, an idea for a new charity (2023)",
+    "url": "https://charityevals.org/vaccination-reminders",
+    "published": "2023-09-30",
+    "retrieved": "2023-09-30"
+  },
+  "resources": [
+    {
+      "title": "Eze et al. (2021), SMS reminders and childhood immunisation in low- and middle-income countries: systematic review and meta-analysis",
+      "url": "https://doi.org/10.1136/bmjgh-2021-005035",
+      "type": "study",
+      "note": "The pooled effect of SMS reminders on coverage behind the shared effect figure."
+    },
+    {
+      "title": "Angola IIMS 2015-16 (Demographic and Health Survey), key findings",
+      "url": "https://dhsprogram.com/pubs/pdf/SR238/SR238.pdf",
+      "type": "data",
+      "note": "Vaccination, child mortality and phone ownership in Angola."
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "A new charity's first five years: the shared first-year budget, then the shared fixed costs plus the programme's own costs, growing into full size."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "bridges",
+      "title": "Other outcomes, in this model's unit",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit (units of value for income and deaths, WELLBYs for life satisfaction, tonnes of CO₂e, chicken pain days) and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. So each moves only with its own sliders, exactly as in a model of its own unit. The rows are fixed; don't edit them."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "rows": [
+    {
+      "id": "years_counted",
+      "section": "cost",
+      "label": "Years of the new charity's work counted",
+      "format": "number",
+      "formula": "@new_charity.years_counted",
+      "explainer": "The shared span every idea model counts (facts: new_charity.years_counted): the dollar donated is a dollar of the new charity's budget over its first five years, the years seed money and early grants pay for."
+    },
+    {
+      "id": "budget_year_1",
+      "section": "cost",
+      "label": "Budget in the first year (US dollars)",
+      "format": "usd",
+      "formula": "@new_charity.budget_year_1",
+      "explainer": "The shared first-year budget of a newly incubated charity (facts: new_charity.budget_year_1): two founders in Angola, permission and a partnership with the national immunisation programme (Programa Alargado de Vacinação), a message system in Portuguese and the main local languages, and a pilot in a few clinics of one province."
+    },
+    {
+      "id": "fixed_costs_at_scale",
+      "section": "cost",
+      "label": "Yearly fixed costs once running (US dollars)",
+      "format": "usd",
+      "formula": "@new_charity.fixed_costs_at_scale",
+      "explainer": "The shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale, from incubated charities' accounts in years 2 to 5): the team, office, travel and administration, here a small team in Luanda with a programme manager, a developer and provincial coordinators."
+    },
+    {
+      "id": "enrolment_cost_per_child",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Programme cost per child enrolled: enrolment at the clinic and the reminders (US dollars)",
+      "unit": "US dollars / child",
+      "format": "usd",
+      "value": {
+        "low": 0.7,
+        "best": 1.5,
+        "high": 3.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Brown and Oluwatosin (2017), Feasibility and cost of phone-call immunization reminders, south-west Nigeria, BMC Health Services Research 17:654",
+        "url": "https://doi.org/10.1186/s12913-017-2639-8",
+        "quote": "The mean cost of each call in US Dollars was about 5 cents",
+        "note": "Other anchors: the health system's cost to register a user of an SMS programme in Gauteng, South Africa, US$0.08 (LeFevre et al. 2018, JMIR mHealth and uHealth, https://doi.org/10.2196/mhealth.8185), whose five-year cost was 31% SMS delivery; an average cost of US$0.50 for SMS parental reminder interventions (Hamina et al. 2022, Healthcare 10:1996, https://doi.org/10.3390/healthcare10101996). No Angolan SMS or voice price, nor clinic enrolment staff pay, was found.",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment of the costs that grow with each child: about 15 messages and calls over a year (a reminder before each of the doses at 10 and 14 weeks and 9 months, and a recall when a dose is missed), at about 5 cents a voice call and less for an SMS, about $0.5 a child; enrolment at the first vaccination visit by clinic staff trained and paid a small fee, or by the charity's own enrollers in busy clinics, with tablets and supervision, about $1 a child. $1.5, from $0.7 (enrolment by nurses in their routine, SMS only) to $3.5 (the charity's own enrollers in every clinic, voice calls throughout)."
+    },
+    {
+      "id": "variable_costs_later_years",
+      "section": "cost",
+      "label": "Yearly programme costs, years 2 to 5, at the reach a running charity gets (US dollars)",
+      "format": "usd",
+      "formula": "enrolled_per_year * scale_share_if_running * enrolment_cost_per_child",
+      "explainer": "The costs that grow with the work: the children enrolled in a full-size year (reach below), at the share of the hoped-for scale a running new charity reaches (scale_share_if_running, as reach is), times the cost of enrolling each and sending the reminders. A charity that stays smaller sends fewer messages; its fixed costs stay whole."
+    },
+    {
+      "id": "later_years_scale_share",
+      "section": "cost",
+      "label": "Average size of years 2 to 5 against the full-size budget",
+      "format": "percent",
+      "formula": "@new_charity.later_years_scale_share",
+      "explainer": "The shared growth of a new charity into its full budget (facts: new_charity.later_years_scale_share): the later years average this share of the full-size budget, and the same share of the full-size enrolment (reach below)."
+    },
+    {
+      "id": "later_year_budget",
+      "section": "cost",
+      "label": "Budget in each of years 2 to 5 (US dollars)",
+      "format": "usd",
+      "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
+      "explainer": "The full-size budget (the shared fixed costs plus the programme's own costs) times the later years' average size."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total budget over the years counted (US dollars)",
+      "format": "usd",
+      "formula": "budget_year_1 + (years_counted - 1) * later_year_budget",
+      "explainer": "The first year's budget plus each later year's. Costs are not discounted: the dollar is given now and spent over the years counted."
+    },
+    {
+      "id": "programme_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the budget spent on the programme",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.85,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Gauteng SMS programme's five-year costs (LeFevre et al. 2018, JMIR mHealth and uHealth 6(7):e8185)",
+        "url": "https://doi.org/10.2196/mhealth.8185",
+        "quote": "five-year program cost of US $1.2 million",
+        "note": "17% of that programme's cost went to development and 31% to SMS delivery; no audited accounts of a small reminder charity before the cutoff were found.",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment, anchored on small health charities a few years after founding: 85% on the programme, from 70% to 95%. It does not move the result: the overhead ratio puts the whole budget back into the cost."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Programme spending over the years counted (US dollars)",
+      "format": "usd",
+      "formula": "total_expenses * programme_share",
+      "explainer": "The budget's programme share."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on the reminder programme over the years counted (US dollars)",
+      "format": "usd",
+      "formula": "program_expenses",
+      "explainer": "The whole programme: the new charity runs only the reminders."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ program expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads management and fundraising over programs in proportion to their cost, as GiveWell and ACE do."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost: the new charity's whole budget over the years counted (US dollars)",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio",
+      "explainer": "The programme's spending with its share of management and fundraising: the whole budget, not discounted (the dollar is given now)."
+    },
+    {
+      "id": "births_per_year",
+      "section": "reach",
+      "label": "Children born in Angola a year",
+      "format": "number",
+      "formula": "@angola.births_2022",
+      "explainer": "The shared figure (facts: angola.births_2022): about 1.36 million births a year."
+    },
+    {
+      "id": "share_cohort_enrolled",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of Angola's yearly births the charity enrols in a full-size year",
+      "format": "percent",
+      "value": {
+        "low": 0.04,
+        "best": 0.12,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Chandir et al. (2018), Zindagi Mehfooz (Safe Life): a digital immunization registry with SMS reminders in Sindh, Pakistan, JMIR Public Health and Surveillance 4(3):e11770",
+        "url": "https://doi.org/10.2196/11770",
+        "quote": "as of July 2018, over 700,000 children between 0-2 years have been enrolled in the Registry",
+        "note": "Province-wide scale-up from October 2017 by Interactive Research and Development with the provincial government's 1,589 to 2,521 vaccinators; 2.4 million children by December 2019 (Siddiqi et al. 2021, https://doi.org/10.1016/j.ijmedinf.2021.104413). Angola: DTP1 63% (2022), households with a phone 63% (2015-16; 83% urban, 31% rural).",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment of what a new charity that reaches its hoped-for scale enrols in a full-size year (years 2 to 5): about 12% of Angola's births, some 160,000 children, for example most first vaccination visits in Luanda and two other provinces. The ceiling is about 45% of births: 63% reach the first visit and about 70% of their caregivers can be reached by phone. Reference class: a new SMS programme for mothers in Gauteng, South Africa (MAMA) enrolled about 1% and 3% of the province's pregnancies in its first two years (LeFevre et al. 2018), the low end; programmes run with a government's own workforce reach much more, the high end: a digital registry with SMS reminders in Sindh enrolled over 700,000 children in its first nine months of province-wide scale-up (about 30% and 83% of the 2017 and 2018 cohorts), run by an established organisation with the government's vaccinators, and South Africa's MomConnect reached most first antenatal visits within three years. From 4% (one province) to 30% (a national partnership by year three). The charities that stay smaller are scale_share_if_running's, not this row's."
+    },
+    {
+      "id": "enrolled_per_year",
+      "section": "reach",
+      "label": "Children enrolled in a full-size year",
+      "format": "number",
+      "formula": "births_per_year * share_cohort_enrolled",
+      "explainer": "Births times the share enrolled at full size."
+    },
+    {
+      "id": "pilot_year_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Enrolment in the first year, as a share of a full-size year's",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.08,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Domek et al. (2016), SMS text message reminders to improve infant vaccination coverage in Guatemala: a pilot randomized controlled trial, Vaccine 34",
+        "url": "https://doi.org/10.1016/j.vaccine.2016.03.065",
+        "quote": "non-statistically significant higher percentage of children in the intervention completing both visit 2 (95.0% vs. 90.1%, p=.12)",
+        "note": "A pilot of 321 children; reminder programmes start with a few clinics.",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment: the first year is research, setup and a pilot in a few clinics, enrolling a few thousand children, about 8% of a full-size year (2% to 20%)."
+    },
+    {
+      "id": "enrolment_years",
+      "section": "reach",
+      "label": "Full-size years of enrolment over the years counted",
+      "format": "number",
+      "formula": "pilot_year_share + (years_counted - 1) * later_years_scale_share",
+      "explainer": "The pilot year plus each later year at the same average size as the budget (the shared later-years share of full size): reach and costs grow together. Only children enrolled within the years counted are counted, each for the doses due after enrolment."
+    },
+    {
+      "id": "scale_share_if_running",
+      "section": "reach",
+      "label": "Share of the hoped-for reach a running new charity gets",
+      "format": "percent",
+      "formula": "@meta.success_chance_new_org / @new_charity.survival_chance",
+      "explainer": "The shared chance of success for a new organisation (facts: meta.success_chance_new_org) over the shared chance it keeps running (new_charity.survival_chance): of the new charities that keep going, some reach the scale hoped for and some stay small (Ambitious Impact counts those a quarter). The closing itself is the success step's single event below, so the expected success is the one shared chance."
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "Children enrolled over the years counted, if the charity keeps going",
+      "format": "number",
+      "formula": "enrolled_per_year * enrolment_years * scale_share_if_running",
+      "explainer": "Children enrolled at their first vaccination visit whose caregivers get reminders, over the five years, at the share of the hoped-for scale a running new charity reaches."
+    },
+    {
+      "id": "cost_per_person",
+      "section": "reach",
+      "label": "Cost per child enrolled (US dollars)",
+      "format": "usd",
+      "formula": "cost_total / people_reached",
+      "explainer": "Context: the whole budget over the children enrolled, fixed costs included."
+    },
+    {
+      "id": "baseline_completion",
+      "section": "effect",
+      "label": "Share of children enrolled at the first visit who would complete the later doses anyway",
+      "formula": "avg(@angola.dtp3_coverage_2022, @angola.mcv1_coverage_2022) / @angola.dtp1_coverage_2022",
+      "explainer": "Of the children who come to the first visit (DTP1, 63% in 2022), the share who go on to the third dose (48%) and the first measles dose (50%): about 78%. Those with phones are somewhat better off, which the external validity allows for."
+    },
+    {
+      "id": "reminder_rr",
+      "section": "effect",
+      "label": "Relative rise in completion with reminders",
+      "formula": "@immunisation.reminder_completion_rr",
+      "explainer": "The shared figure for reminders (facts: immunisation.reminder_completion_rr): the pooled effect in low- and middle-income countries, about 13%."
+    },
+    {
+      "id": "completion_gain",
+      "section": "effect",
+      "label": "Extra share of enrolled children who complete the later doses",
+      "format": "percent",
+      "formula": "min(1 - baseline_completion, baseline_completion * (reminder_rr - 1))",
+      "explainer": "The relative rise applied to the share who would complete anyway, at most everyone: about 10 percentage points. Trials found 4 to 25 points, largest where coverage was lowest (Kano, Nigeria, 34% to 59%), smallest above 85%."
+    },
+    {
+      "id": "u5_mortality",
+      "section": "effect",
+      "label": "Chance a child in Angola dies before five",
+      "format": "small",
+      "formula": "@angola.u5_mortality_2021",
+      "explainer": "The shared figure (facts: angola.u5_mortality_2021)."
+    },
+    {
+      "id": "vpd_share",
+      "section": "effect",
+      "label": "Share of those deaths from the six main vaccine-preventable pathogens",
+      "format": "percent",
+      "formula": "@angola.vpd_share_u5_deaths",
+      "explainer": "The shared judgment (facts: angola.vpd_share_u5_deaths): the six main vaccine-preventable pathogens (pneumococcus, rotavirus, pertussis, measles, Hib and influenza); the shares averted below give influenza no weight."
+    },
+    {
+      "id": "unprotected_risk_ratio",
+      "section": "effect",
+      "label": "Risk of those deaths for an unvaccinated child, against the average child",
+      "formula": "1 / (1 - @angola.dtp1_coverage_2022 * @immunisation.first_doses_share_of_vpd_deaths_averted - @angola.dtp3_coverage_2022 * mortality_reduction * share_averted_after_doses)",
+      "explainer": "The deaths are counted over all children: 63% have the first visit's doses, which avert part of the risk (facts: immunisation.first_doses_share_of_vpd_deaths_averted), and 48% the later ones too (mortality_reduction, for the deaths after they are given). The population's risk is an unvaccinated child's times (1 − the protection the average child has); this ratio turns it back into an unvaccinated child's risk, the basis both shares averted are worked on."
+    },
+    {
+      "id": "enrolled_risk_ratio",
+      "domain": "share",
+      "section": "effect",
+      "label": "Risk of a child enrolled with a phone against Angola's average child",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Angola IIMS 2015-16 (DHS), key findings (2017)",
+        "url": "https://dhsprogram.com/pubs/pdf/SR238/SR238.pdf",
+        "quote": "Under-5 mortality: urban 68, rural 98 (deaths per 1,000 live births)",
+        "note": "By wealth quintile, lowest to highest: 102, 103, 73, 66, 39 per 1,000. 63% of households have a mobile phone (urban 83%, rural 31%).",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment: enrolled children reach a clinic and their caregivers have phones, so they are more urban and better off than the average child, whose risk the death rate gives: in the 2015-16 survey under-five mortality was 68 per 1,000 in towns against 98 in the countryside, and fell from about 102 in the poorest fifth to 39 in the richest. 0.8, from 0.6 to 1."
+    },
+    {
+      "id": "baseline_mortality_rate",
+      "section": "effect",
+      "label": "Chance an enrolled child, if unvaccinated, dies of these pathogens before five",
+      "format": "small",
+      "formula": "u5_mortality * vpd_share * unprotected_risk_ratio * enrolled_risk_ratio",
+      "explainer": "Deaths per child, to age five (a risk over the years under five, so counted once, not per year): under-five mortality × the pathogens' share × an unvaccinated child's higher risk × the enrolled child's lower risk.",
+      "unit": "deaths / child"
+    },
+    {
+      "id": "mortality_reduction",
+      "section": "effect",
+      "label": "Share of an unvaccinated child's risk the later doses avert",
+      "format": "percent",
+      "formula": "@immunisation.later_doses_share_of_vpd_deaths_averted",
+      "explainer": "The shared judgment (facts: immunisation.later_doses_share_of_vpd_deaths_averted): about {{row:mortality_reduction}}."
+    },
+    {
+      "id": "share_averted_after_doses",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of those deaths that come after the later doses are given",
+      "value": {
+        "low": 0.8,
+        "best": 0.86,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Wahl et al. (2018), Burden of Streptococcus pneumoniae and Haemophilus influenzae type b disease in children in the era of conjugate vaccines, Lancet Global Health 6",
+        "url": "https://doi.org/10.1016/s2214-109x(18)30247-x",
+        "quote": "294 000 pneumococcal deaths (uncertainty range [UR] 192 000-366 000) and 29 500 Hib deaths (18 400-40 700) in HIV-uninfected children aged 1-59 months in 2015",
+        "note": "Pneumococcal and Hib deaths are counted from one month to five years; rotavirus deaths fall mostly from 3 to 24 months (Troeger et al. 2018, https://doi.org/10.1001/jamapediatrics.2018.1960); about half of under-five pertussis deaths are in infants (Yeung et al. 2017), many before the third dose; measles deaths partly before nine months. Worked: pneumococcus 45% × 0.9 after 14 weeks + rotavirus 18% × 0.9 + pertussis 12% × 0.6 + measles 12% × 0.8 + Hib 4% × 0.9, over the 91% with a vaccine, about 0.85 (0.86 used, inside the range).",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment: a dose protects only after it is given (the third pentavalent and pneumococcal doses at 14 weeks, measles at nine months), so the deaths of these pathogens before then can't be averted by a reminder for it: the pertussis deaths of young infants (about half of under-five pertussis deaths are in infancy, WHO's model, Yeung et al. 2017), some measles deaths before nine months and some pneumonia in the first months. About 86% come after, from 80% to 95%."
+    },
+    {
+      "id": "indirect_deaths_ratio",
+      "section": "effect",
+      "label": "Deaths these diseases bring on indirectly, per direct death",
+      "formula": "@givewell.mortalities_indirectly_attributable_to_vaccine_preventable_d",
+      "explainer": "The site's shared figure (GiveWell's) for vaccine-preventable diseases: measles wipes out immune memory and infections leave children malnourished, raising deaths from other causes."
+    },
+    {
+      "id": "deaths_averted_per_person",
+      "section": "effect",
+      "label": "Deaths averted per child enrolled",
+      "format": "small",
+      "formula": "completion_gain * baseline_mortality_rate * mortality_reduction * share_averted_after_doses * (1 + indirect_deaths_ratio)",
+      "explainer": "The extra share completing × each one's averted risk of dying before five (the later doses' share of an unvaccinated child's risk, for the deaths after the doses are given), direct and indirect."
+    },
+    {
+      "id": "share_under5",
+      "section": "effect",
+      "label": "Share of the deaths averted that are under five",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "All the deaths counted are before five; protection after five is in the unmodelled share."
+    },
+    {
+      "id": "share_5_14_of_over5",
+      "section": "effect",
+      "label": "Of deaths at five or older, share aged 5 to 14",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "Not used: no deaths at five or older are counted."
+    },
+    {
+      "id": "share_15_49_of_over15",
+      "section": "effect",
+      "label": "Of deaths at 15 or older, share aged 15 to 49",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "Not used: no deaths at 15 or older are counted."
+    },
+    {
+      "id": "morbidity_value_ratio",
+      "section": "effect",
+      "label": "Illness averted, as a share of the deaths' value",
+      "format": "percent",
+      "explainer": "The site's shared supplementary share for illness averted by the routine vaccines (GiveWell's).",
+      "formula": "@givewell_common.morbidity_effects_from_directly_incentivized_vaccines_a"
+    },
+    {
+      "id": "stillbirths_averted_per_person",
+      "section": "effect",
+      "label": "Stillbirths averted per person reached (before adjustments)",
+      "format": "small",
+      "explainer": "0: the programme reaches infants, not pregnancies.",
+      "formula": "0"
+    },
+    {
+      "id": "ln_income_gain_per_year",
+      "section": "effect",
+      "label": "Later-life income gain per person reached, ln(consumption) per year",
+      "format": "small",
+      "unit": "ln / year",
+      "explainer": "0: no study linking these vaccines to adult income is used; left out (see gaps).",
+      "formula": "0"
+    },
+    {
+      "id": "years_until_income_gain",
+      "section": "effect",
+      "label": "Years until the income gain starts",
+      "format": "number",
+      "unit": "years",
+      "explainer": "Not used: there is no income gain.",
+      "formula": "0"
+    },
+    {
+      "id": "years_income_gain_lasts",
+      "section": "effect",
+      "label": "Years the long-term income gain lasts",
+      "format": "number",
+      "formula": "@givewell_shared.long_term_benefit_years",
+      "unit": "years",
+      "explainer": "The site's one figure for how long a long-term income gain lasts (GiveWell's working years, 40), read by every model that counts one (INV-13)."
+    },
+    {
+      "id": "ln_income_gain_per_person",
+      "section": "effect",
+      "label": "Later-life income gain per person reached, present value",
+      "format": "small",
+      "formula": "pv_annuity_due(ln_income_gain_per_year, $discount_rate, years_income_gain_lasts) / (1 + $discount_rate) ^ years_until_income_gain",
+      "unit": "ln-years",
+      "explainer": "Discounted at the shared rate, the wait included, so the result moves with it. Never type in a present value worked out elsewhere: rebuild it from its inputs."
+    },
+    {
+      "id": "resource_sharing_multiplier",
+      "section": "effect",
+      "label": "Resource sharing within households (multiplier on an earner's gain)",
+      "format": "multiple",
+      "formula": "@givewell_shared.resource_sharing_multiplier",
+      "explainer": "The site's one figure (GiveWell's): an earner's income gain is shared with the household, so it counts this many times. Read by every model that values a long-term income gain (INV-13)."
+    },
+    {
+      "id": "internal_validity_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "How far the reminder trials measured the effect they report",
+      "value": {
+        "low": 0.75,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Mekonnen et al. (2019), Effect of mobile text message reminders on routine childhood vaccination: a systematic review and meta-analysis, Systematic Reviews 8:154",
+        "url": "https://doi.org/10.1186/s13643-019-1054-0",
+        "quote": "The results from the Harbord test suggested that there is no evidence for publication bias (P = 0.340)",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment of named doubts about the pooled effect: several trials measured coverage from vaccination cards or caregivers' reports, which can overstate doses in either arm, and the outcomes are counted at a fixed age. The review cited tested for publication bias and found none (Harbord test, P = 0.34), and the shared figure's best guess is the randomised trials' pooled estimate, so neither is cut here; heterogeneity is in the shared figure's range. 0.9, from 0.75 to 1."
+    },
+    {
+      "id": "external_validity_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "How far the trials' effect carries to Angola at scale",
+      "value": {
+        "low": 0.55,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Obi-Jeff et al. (2022), Implementing SMS reminders for routine immunization in Kebbi State, Nigeria: a qualitative study, BMC Public Health 22:2370",
+        "url": "https://doi.org/10.1186/s12889-022-14822-1",
+        "quote": "low mobile phone ownership and the inability to read text messages due to the low literacy level were the main barriers during implementation",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment: trial reminders were written and run by researchers for a few hundred caregivers; at scale in Angola about 4 in 10 women cannot read (IIMS 2015-16), several languages are spoken and vaccine stockouts or closed clinics can turn reminded caregivers away. Voice messages answer part of the literacy gap, and Angola's low completion leaves room like the trials that found the largest effects. (Phones and numbers that fail are implementation_adj's.) 0.8, from 0.55 to 1."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment",
+      "format": "percent",
+      "formula": "internal_validity_adj * external_validity_adj",
+      "explainer": "The product of its two parts."
+    },
+    {
+      "id": "counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the extra completed doses that wouldn't have come anyway",
+      "value": {
+        "low": 0.7,
+        "best": 0.85,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Kawakatsu et al. (2020), Cost-effectiveness of SMS appointment reminders in increasing vaccination uptake in Lagos, Nigeria: a multi-centered randomized controlled trial, Vaccine 38",
+        "url": "https://doi.org/10.1016/j.vaccine.2020.07.075",
+        "quote": "higher (p < 0.001) by 4.8% - 6.0% than that in the control group",
+        "note": "The gain held consistently across timings from on schedule to three months after the appointment, in 33 primary health centres. Ekhaguere et al. (2019, BMJ Global Health): pentavalent-3 RR 1.05 by 18 weeks, measles RR 1.12 by 12 months.",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment of what the government's own work would have given these children after the trials' measurement age: Angola's measles follow-up campaigns reach some children who missed the routine measles dose, and a few catch up on the later doses after 12 months. The at-scale trial in Lagos found the reminders' gain unchanged up to three months after the due date, so general catch-up is small. No other reminder programme in Angola was found (searches of the literature; the incubator's own report not read), so none is taken out. 0.85, from 0.7 to 0.95."
+    },
+    {
+      "id": "reach_cost_per_extra_child",
+      "section": "adjustments",
+      "label": "The charity's cost per extra child completing the later doses (US dollars)",
+      "format": "usd",
+      "formula": "cost_total / (people_reached * completion_gain * evidence_adj * counterfactual_adj * implementation_adj)",
+      "explainer": "The whole budget over the extra children who complete only because of the reminders (after the evidence adjustment), per child actually vaccinated, like the vaccine's cost below."
+    },
+    {
+      "id": "later_doses_vaccine_cost_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the schedule's vaccine cost that the later doses carry",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "UNICEF Supply Division, vaccine price data (pneumococcal conjugate, pentavalent, rotavirus and measles vaccines, per dose)",
+        "url": "https://www.unicef.org/supply/vaccines-pricing-data",
+        "note": "Not opened in this run, to check against the page: the split rests on the pneumococcal conjugate vaccine costing several times a pentavalent or measles dose. The later doses are two of three pneumococcal conjugate doses, two of three pentavalent, the second rotavirus dose and the measles doses; the total is the shared figure for Gavi's costs per child vaccinated (facts: givewell_common.gavi_costs_incurred_per_child_counterfactually_vaccinat).",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment: the later doses are about 60% (40% to 75%) of the cost of the schedule's vaccines, most of it the second and third pneumococcal doses."
+    },
+    {
+      "id": "others_cost_per_extra_child",
+      "section": "adjustments",
+      "label": "Vaccines and their delivery for one extra child completing the later doses, paid by Angola and Gavi (US dollars)",
+      "format": "usd",
+      "formula": "@givewell_common.gavi_costs_incurred_per_child_counterfactually_vaccinat * later_doses_vaccine_cost_share",
+      "explainer": "The shared figure for the vaccine cost of a child vaccinated, times the later doses' share. The clinics' staff time is left out (small; the sessions run anyway)."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "The charity's share of the resources behind the extra doses",
+      "formula": "reach_cost_per_extra_child / (reach_cost_per_extra_child + others_cost_per_extra_child)",
+      "explainer": "The charity's cost per extra child against everyone's: the vaccines that the government and Gavi supply for the extra doses (Convention 2, as co-funders of the delivery). It follows the chain: fewer extra children per dollar means a larger share of a smaller good."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Attribution share used",
+      "formula": "attribution_share_shared",
+      "explainer": "The charity's share of the resources behind the outcome.",
+      "credit": "delivery"
+    },
+    {
+      "id": "implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of enrolled caregivers who get the reminders as in the trials",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Kazi et al. (2018), Effect of mobile phone text message reminders on routine immunization uptake in Pakistan, JMIR Public Health and Surveillance 4(1):e20",
+        "url": "https://doi.org/10.2196/publichealth.7026",
+        "quote": "94.1% (318/338) of the participants had a working mobile phone",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment: at scale, numbers are mistyped, phones are shared, lost or changed and messages fail on the network more often than in trials that checked numbers at enrolment; a programme with monitoring and voice calls keeps most of it. 80%, from 60% to 95%."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Leverage and funging: others' spending the gift displaces or adds",
+      "value": {
+        "low": 0.9,
+        "best": 1,
+        "high": 1.05
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Obi-Jeff et al. (2022), BMC Public Health 22:2370",
+        "url": "https://doi.org/10.1186/s12889-022-14822-1",
+        "quote": "involvement of health workers in supporting SMS reminder registration",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment: no funder was found paying for reminders in Angola, so the gift displaces little (1); from 0.9 (a donor or the government would have started a reminder system) to 1.05 (the government takes some enrolment into its own clinics' routine)."
+    },
+    {
+      "id": "years_until_enrolment",
+      "section": "adjustments",
+      "label": "Years from the gift to a child's enrolment, on average",
+      "format": "number",
+      "formula": "(pilot_year_share * 0.5 + later_years_scale_share * (years_counted - 1) * (years_counted + 1) * 0.5) / enrolment_years",
+      "explainer": "Children are enrolled through the five years, the pilot year little and each later year alike: the average wait, weighted by enrolment, is about three years.",
+      "unit": "years"
+    },
+    {
+      "id": "gift_to_grant_years",
+      "section": "adjustments",
+      "label": "Wait from the gift to enrolment (years)",
+      "format": "number",
+      "formula": "years_until_enrolment",
+      "explainer": "The new charity spends as it goes; the wait is until the children are enrolled.",
+      "unit": "years"
+    },
+    {
+      "id": "delay_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Wait from enrolment to the later doses (years)",
+      "unit": "years",
+      "format": "number",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Ekhaguere et al. (2019), Automated phone call and text reminders for childhood immunisations (PRIMM): a randomised controlled trial in Nigeria, BMJ Global Health 4:e001232",
+        "url": "https://doi.org/10.1136/bmjgh-2018-001232",
+        "quote": "At 12 months, 220 (74%) and 196 (66%) (RR 1.12, 95% CI 1.01 to 1.25; p=0.04) ... received the measles vaccine",
+        "note": "The routine schedule in the region: pentavalent at 6, 10 and 14 weeks, measles at 9 months (the trial's outcomes by 18 weeks and 12 months); Angola's own schedule page (WHO immunization data) was not opened, to check.",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Enrolment at the first visit (6 weeks) to the later doses: the third pentavalent dose two months later, measles at nine months. About 0.4 years, from 0.2 to 0.7."
+    },
+    {
+      "id": "benefit_midpoint_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Wait from the doses to the middle of the deaths they avert (years)",
+      "unit": "years",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1.6
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Troeger et al. (2018), Rotavirus vaccination and the global burden of rotavirus diarrhea among children younger than 5 years, JAMA Pediatrics 172",
+        "url": "https://doi.org/10.1001/jamapediatrics.2018.1960",
+        "quote": "Rotavirus infection was responsible for an estimated 128 500 deaths (95% UI, 104 500-155 600) among children younger than 5 years",
+        "note": "Pneumococcal and Hib deaths are counted over 1-59 months (Wahl et al. 2018, https://doi.org/10.1016/s2214-109x(18)30247-x), most in the first two years.",
+        "retrieved": "2023-09-30"
+      },
+      "explainer": "Our judgment: the template's 0 is for an effect that comes at once; here the deaths averted are spread over the years under five after the doses, mostly the first two years of life, as the age patterns of pneumonia and rotavirus deaths show, so they come on average about a year after the doses (0.5 to 1.6)."
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Discount for the wait until the benefits come",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years + benefit_midpoint_years)",
+      "explainer": "Every wait is discounted at the shared rate, like every future benefit (the income gain's own wait is counted from delivery, in ln_income_gain_per_person)."
+    },
+    {
+      "id": "organisation_success",
+      "section": "adjustments",
+      "label": "Chance the new charity keeps going past its first two years",
+      "format": "percent",
+      "single_event": true,
+      "formula": "@new_charity.survival_chance",
+      "explainer": "The shared chance that a newly founded charity keeps running rather than closing within two years having done little (facts: new_charity.survival_chance), drawn as one event. A running charity's smaller-than-hoped reach is scale_share_if_running."
+    },
+    {
+      "id": "failure_money_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "What a charity that closes still achieves, as a share of success",
+      "format": "percent",
+      "value": 0,
+      "kind": "observed",
+      "source": {
+        "title": "Ambitious Impact's track record of its incubated charities, as used in its Better Futures Guide CEA (2025), 'Probability of Success' tab",
+        "url": "https://docs.google.com/spreadsheets/d/1YGItQcdngy4HXZw-oUjlOWTVgO06UseqXQ9TkO3XSJo/edit",
+        "cell": "Probability of Success!B28",
+        "quote": "About ⅕ shut down in their first 24 months without having a significant impact.",
+        "retrieved": "2026-11-29"
+      },
+      "explainer": "The failure branch of the shared success step. The charities that close do so 'without having a significant impact', so none of the modelled good; the meta models' 20% (facts: meta.failure_money_share) is the good of an organisation that is unsuccessful but runs on, which here is the smaller reach of scale_share_if_running."
+    },
+    {
+      "id": "failure_cost_share",
+      "section": "adjustments",
+      "label": "Share of the budget a failing charity spends",
+      "format": "percent",
+      "formula": "(budget_year_1 + (@new_charity.closing_years - 1) * later_year_budget) / total_expenses",
+      "explainer": "A charity that closes spends its first years' budget before it does: the shared years a closing new charity runs (facts: new_charity.closing_years, about two) out of the five counted."
+    },
+    {
+      "id": "success_adj",
+      "section": "adjustments",
+      "label": "Success step",
+      "format": "percent",
+      "formula": "(organisation_success + (1 - organisation_success) * failure_money_share) / (organisation_success + (1 - organisation_success) * failure_cost_share)",
+      "explainer": "The site's one success step for a not-yet-proven organisation (src/engine/moved-money.ts), word for word: the expected good over the expected spending, success and failure alike."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured for this charity",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no one runs this in Angola, so the children enrolled are judged from the budget and comparable programmes, and the effect comes from trials of other programmes; the shared missing-data step applies."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "Total adjustment",
+      "format": "percent",
+      "formula": "evidence_adj * counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * success_adj * missing_data_adj",
+      "explainer": "The product of the adjustments above, the wait, the success step and the missing-data step included."
+    },
+    {
+      "id": "treatment_costs_share",
+      "section": "adjustments",
+      "label": "Treatment costs averted, as a share of modelled value",
+      "format": "percent",
+      "formula": "@givewell_shared.treatment_costs_averted",
+      "explainer": "The site's one figure (GiveWell's supplementary adjustment) for prevention: illness prevented saves its treatment."
+    },
+    {
+      "id": "rebound_share",
+      "section": "adjustments",
+      "label": "Rebound malaria from lost immunity, as a share of value lost",
+      "format": "percent",
+      "explainer": "0: vaccines don't weaken natural immunity the way malaria prevention does.",
+      "formula": "0"
+    },
+    {
+      "id": "investment_of_income_share",
+      "section": "adjustments",
+      "label": "Investment of income increases, as a share of modelled value",
+      "format": "percent",
+      "explainer": "The site's shared figure for most programmes: income families don't spend on a sick or dying child is partly invested.",
+      "formula": "@givewell_shared.investment_of_income_increases"
+    },
+    {
+      "id": "herd_immunity_share",
+      "section": "adjustments",
+      "label": "Herd protection of others",
+      "format": "percent",
+      "formula": "@givewell_common.herd_immunity",
+      "explainer": "GiveWell's shared figure for vaccines' herd protection."
+    },
+    {
+      "id": "infecting_others_share",
+      "section": "adjustments",
+      "label": "Fewer infections passed on",
+      "format": "percent",
+      "formula": "@givewell_common.lower_likelihood_of_infecting_others",
+      "explainer": "GiveWell's shared figure, listed beside herd immunity in its vaccine sheets."
+    },
+    {
+      "id": "timeliness_share",
+      "section": "adjustments",
+      "label": "Earlier vaccination of children who would have caught up",
+      "format": "percent",
+      "formula": "@givewell_common.increased_timeliness_of_vaccination",
+      "explainer": "GiveWell's shared figure for earlier vaccination: the children whose later doses would have come anyway (out in the counterfactual adjustment) get them sooner, and reminders raise timeliness more than coverage (Eze et al. 2021)."
+    },
+    {
+      "id": "other_vaccines_share",
+      "section": "adjustments",
+      "label": "Other vaccines given at the same visits",
+      "format": "percent",
+      "formula": "@givewell.mortality_effects_of_indirectly_incentivized_vaccines_beside",
+      "explainer": "GiveWell's shared figure for deaths averted by the other vaccines given at the visits the extra children attend (polio, yellow fever with measles in Angola), beside those modelled."
+    },
+    {
+      "id": "polio_outbreaks_share",
+      "section": "adjustments",
+      "label": "Vaccine-derived polio outbreaks",
+      "format": "percent",
+      "formula": "@givewell_common.vaccine_derived_polio_outbreaks",
+      "explainer": "GiveWell's shared figure, a small harm: more oral polio doses add a little to the risk of vaccine-derived outbreaks.",
+      "side_effect": "added"
+    },
+    {
+      "id": "other_unmodelled_share",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Other benefits and harms not modelled, as a share of modelled value",
+      "format": "percent",
+      "explainer": "Our judgment of what else the reminders do: protection after the fifth birthday, mostly measles and pertussis (+, about 2%, since most vaccine deaths averted are under five), vitamin A and growth checks at the extra visits (+, about 1%); against them, message fatigue or distrust of messages (−) and funging inside a new charity (small). +3%, from −5% to +10%.",
+      "value": {
+        "low": -0.05,
+        "best": 0.03,
+        "high": 0.1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Li et al. (2021), Estimating the health impact of vaccination against ten pathogens in 98 low-income and middle-income countries, The Lancet 397",
+        "url": "https://doi.org/10.1016/S0140-6736(20)32657-X",
+        "quote": "Most of this impact is concentrated in a reduction in mortality among children younger than 5 years",
+        "retrieved": "2023-09-30"
+      }
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Unmodelled effects, as a share of modelled value",
+      "format": "percent",
+      "formula": "treatment_costs_share + rebound_share + investment_of_income_share + herd_immunity_share + infecting_others_share + timeliness_share + other_vaccines_share + polio_outbreaks_share + other_unmodelled_share",
+      "explainer": "GiveWell-style supplementary adjustments for vaccines, each its own row, summed: they add to the modelled value as one share, as in GiveWell's sheets."
+    },
+    {
+      "id": "deaths_averted",
+      "section": "outcome",
+      "label": "Deaths averted",
+      "format": "number",
+      "formula": "people_reached * deaths_averted_per_person * total_adj"
+    },
+    {
+      "id": "value_per_death",
+      "section": "outcome",
+      "label": "Value of a death averted (units of value)",
+      "format": "number",
+      "formula": "(share_under5 * @moral_weights.uov_per_death_under5 + (1 - share_under5) * (share_5_14_of_over5 * @moral_weights.uov_per_death_age_5_14 + (1 - share_5_14_of_over5) * (share_15_49_of_over15 * @moral_weights.uov_per_death_age_15_49 + (1 - share_15_49_of_over15) * @moral_weights.uov_per_death_age_50_74))) * $life_value_multiplier",
+      "unit": "units of value",
+      "explainer": "GiveWell's moral weights for the age band of each death averted (under five, 5–14, 15–49, 50 and over), times your multiplier on the value of a life: the site's one value of a death (docs/normalization.md 2.7)."
+    },
+    {
+      "id": "uov_deaths",
+      "section": "outcome",
+      "label": "Units of value from deaths averted",
+      "format": "number",
+      "formula": "deaths_averted * value_per_death",
+      "unit": "units of value"
+    },
+    {
+      "id": "uov_stillbirths",
+      "section": "outcome",
+      "label": "Units of value from stillbirths averted",
+      "format": "number",
+      "formula": "people_reached * stillbirths_averted_per_person * total_adj * @givewell_shared.uov_per_stillbirth * $life_value_multiplier",
+      "unit": "units of value",
+      "explainer": "A stillbirth averted at the site's one value (@givewell_shared.uov_per_stillbirth, GiveWell's), times your multiplier on the value of a life."
+    },
+    {
+      "id": "uov_income",
+      "section": "outcome",
+      "label": "Units of value from later-life income",
+      "format": "number",
+      "formula": "people_reached * ln_income_gain_per_person * resource_sharing_multiplier * total_adj * $uov_per_ln_consumption",
+      "unit": "units of value"
+    },
+    {
+      "id": "uov_morbidity",
+      "section": "outcome",
+      "label": "Units of value from illness averted",
+      "format": "number",
+      "formula": "(uov_deaths + uov_income) * morbidity_value_ratio",
+      "unit": "units of value",
+      "explainer": "A share of the deaths' and income's value, the base GiveWell's supplementary share has."
+    },
+    {
+      "id": "dalys_illness_averted_per_person",
+      "section": "effect",
+      "label": "Illness averted per person reached, in DALYs (before adjustments)",
+      "format": "small",
+      "unit": "DALYs",
+      "explainer": "0: illness is counted as GiveWell's supplementary share (morbidity_value_ratio).",
+      "formula": "0"
+    },
+    {
+      "id": "dalys_bridged",
+      "section": "bridges",
+      "label": "Illness averted, in DALYs",
+      "format": "number",
+      "formula": "people_reached * dalys_illness_averted_per_person * total_adj",
+      "unit": "DALYs"
+    },
+    {
+      "id": "uov_from_daly",
+      "section": "bridges",
+      "label": "Illness averted, in units of value",
+      "format": "number",
+      "formula": "dalys_bridged * ($uov_per_daly)",
+      "unit": "units of value",
+      "explainer": "The bridge from DALYs into units of value: the unit's conversion cancels it, so illness counts as healthy years whatever \"Healthy year vs doubled-income year\" is set to."
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Total units of value",
+      "format": "number",
+      "formula": "(uov_deaths + uov_stillbirths + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_morbidity",
+      "unit": "units of value",
+      "explainer": "Illness and the other supplementary shares add to the modelled value side by side, as one sum of shares does in GiveWell's sheets; illness counted in DALYs comes in through its bridge, inside the side-effect share like every other outcome."
+    },
+    {
+      "id": "uov_per_dollar",
+      "section": "outcome",
+      "label": "Units of value per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total",
+      "unit": "units of value / $"
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of program cost",
+      "format": "percent",
+      "explainer": "The shared default for media and messaging programmes (@staff_pay.share_media): a message system run by a small team, with enrolment by clinic staff.",
+      "formula": "@staff_pay.share_media"
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "explainer": "The shared pay gap for health and field staff at nonprofits (@staff_pay.gap_health_field), the founders' forgone pay included (I5).",
+      "formula": "@staff_pay.gap_health_field"
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "uov_per_donor_dollar",
+      "section": "donor",
+      "label": "Units of value per dollar you give",
+      "format": "small",
+      "formula": "uov_per_dollar * donor_cost_share",
+      "unit": "Units of value / $"
+    }
+  ],
+  "output": {
+    "row": "uov_per_donor_dollar",
+    "unit": "uov",
+    "label": "Units of value per dollar you give",
+    "native": {
+      "row": "uov_per_dollar",
+      "unit": "uov"
+    }
+  },
+  "story": {
+    "sentence": "$1,000 to a new charity sending vaccination reminders in Angola would enrol **{1000 * people_reached / cost_total} children** whose caregivers get reminders, if the charity keeps going; every **{cost_total / deaths_averted|$}** would save a child's life.",
+    "questions": {
+      "reminder_rr": "How many more children complete their vaccinations when caregivers get reminders?",
+      "share_cohort_enrolled": "What share of Angola's newborns could a new charity enrol?",
+      "vpd_share": "What share of child deaths in Angola come from the main vaccine-preventable diseases?",
+      "mortality_reduction": "How much of that risk do the later doses avert?",
+      "counterfactual_adj": "How many of the extra doses would have come later anyway?",
+      "organisation_success": "How likely is a new charity to keep going past its first two years?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to the new charity in its first five years"
+      },
+      {
+        "op": "÷ {cost_total / people_reached|$}",
+        "text": "per child enrolled, over the five years"
+      },
+      {
+        "total": "1000 * people_reached / cost_total",
+        "text": "children enrolled, if the charity keeps going"
+      },
+      {
+        "op": "× {deaths_averted / people_reached|%}",
+        "text": "saved from dying before five, once adjusted"
+      },
+      {
+        "total": "1000 * deaths_averted / cost_total",
+        "text": "children's lives saved"
+      },
+      {
+        "op": "× {result / (1000 * deaths_averted / cost_total)}",
+        "text": "years of healthy life for each, illness averted and other effects included"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "what": "Vaccines' supplementary effects (treatment costs, herd protection, fewer infections passed on, earlier vaccination, other vaccines at the visits, polio outbreaks, protection after five)",
+      "handling": "catch-all",
+      "note": "GiveWell's shared supplementary shares for vaccines and a small judgment, summed in unmodelled_benefits_adj (about half of the deaths' value); they raise the result."
+    },
+    {
+      "what": "Children enrolled at birth, and first doses",
+      "handling": "left-out",
+      "note": "The model enrols children at the first vaccination visit, so only later doses rise; enrolling at birth in maternity wards could also raise first doses (DTP1 63%). Would raise the result if done."
+    },
+    {
+      "what": "Later-life income of children protected",
+      "handling": "left-out",
+      "note": "No shared figure links these vaccines to adult income; leaving it out lowers the result slightly."
+    },
+    {
+      "what": "The clinics' staff time for the extra doses",
+      "handling": "left-out",
+      "note": "Only the vaccines' cost counts as others' resources in the attribution share; the sessions run anyway. Counting staff time would lower the result slightly."
+    },
+    {
+      "what": "Deaths of children enrolled after the five years counted",
+      "handling": "left-out",
+      "note": "Reach bought after the budget ends is never counted (I1)."
+    }
+  ]
+}
