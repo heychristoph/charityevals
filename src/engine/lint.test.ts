@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { comparableNames, comparisons, lintModel } from "./lint";
-import { filled, load as loadAll, templateFiles } from "./test-library";
+import { filled, load as loadAll, root, templateFiles } from "./test-library";
 
 const files = templateFiles();
 const load = (raw: Record<string, unknown>) => {
@@ -86,6 +88,15 @@ describe("lint", () => {
   });
   it("flags pledges kept not read from the shared fulfilment rate", () => {
     expect(codes(withRow(base(), "implementation_adj", typed("implementation_adj", { low: 0.6, best: 0.8, high: 0.95 })))).toContain("shared:implementation_adj");
+  });
+  it("accepts a ranged judgment for a chicken change that is no pledge, named positively, and only then", () => {
+    const judged = withRow(base(), "implementation_adj", typed("implementation_adj", { low: 0.6, best: 0.8, high: 0.95 }));
+    const ovo = withRow(judged, "sads_per_animal_year", { formula: "@sad_factors.sads_per_male_chick_cull_averted" });
+    expect(codes(ovo)).not.toContain("shared:implementation_adj");
+    const mixed = withRow(judged, "sads_per_animal_year", { formula: "@sad_factors.sads_per_male_chick_cull_averted + @sad_factors.sads_per_hen_year_cage_to_aviary" });
+    expect(codes(mixed)).toContain("shared:implementation_adj");
+    const typedSads = withRow(judged, "sads_per_animal_year", typed("sads_per_animal_year", { low: 10, best: 17, high: 29 }));
+    expect(codes(typedSads)).toContain("shared:implementation_adj");
   });
   it("accepts implementation_adj = 1 for observed switches only, not a typed rate", () => {
     expect(codes(withRow(base(), "implementation_adj", { formula: "1" }))).not.toContain("shared:implementation_adj");
@@ -207,5 +218,67 @@ describe("site text never compares", () => {
       "Newborns of low birth weight are among the most likely to die.",
       "The result is about 0.11 years of healthy life per $1,000, over nine tenths of it the cash.",
     ]) expect(comparisons(text, names), text).toEqual([]);
+  });
+});
+
+// An idea no charity runs yet (build-idea-cea): the family's skeleton with the idea rows of
+// .claude/skills/build-idea-cea/references/idea-rows.json, filled in the way a builder would.
+describe("idea models (theoretical, no charity runs them)", () => {
+  const ideaRows = JSON.parse(readFileSync(join(root, ".claude/skills/build-idea-cea/references/idea-rows.json"), "utf8")) as { rows: Row[]; remove: string[]; total_adj_factor: string; reach_factor: string; reach_factor_into: Record<string, string> };
+  const asIdea = (raw: Raw): Raw => {
+    const fill = (r: Row): Row => ({
+      ...r,
+      explainer: String(r.explainer ?? "").replace(/IDEA: ?/g, "") + " Filled in for the test with a rationale long enough to pass.",
+      ...(r.source ? { source: { ...(r.source as Row), title: String((r.source as Row).title).replace(/IDEA: ?/g, ""), url: String((r.source as Row).url).replace("https://example.org/IDEA", "https://example.org/source"), quote: "a quote" } } : {}),
+    });
+    const reach = ideaRows.reach_factor_into[raw.template as string];
+    let rows = (raw.rows as Row[]).filter((r) => !ideaRows.remove.includes(r.id as string));
+    for (const r of ideaRows.rows.map(fill)) {
+      const at = rows.findIndex((x) => x.id === r.id);
+      if (at >= 0) rows[at] = r;
+      else rows.splice(rows.findIndex((x) => x.id === (r.section === "cost" ? "total_expenses" : r.section === "reach" ? reach : "total_adj")), 0, r);
+    }
+    rows = rows.map((r) =>
+      r.id === "total_adj" ? { ...r, formula: `${r.formula} * ${ideaRows.total_adj_factor}` }
+      : r.id === reach ? { ...r, formula: `${r.formula} * ${ideaRows.reach_factor}` }
+      : r.id === "sads_per_donor_dollar" ? { ...r, formula: "sads_per_dollar * donor_cost_share" } : r);
+    return { ...raw, estimate_basis: "marginal", theoretical: { reason: "An idea for a new charity that no one runs yet.", url: "https://example.org/idea", checked: "2026-11-28" }, rows };
+  };
+  const idea = () => asIdea(filled(files["corporate-campaign"]));
+  const ideaCodes = (raw: Raw) => codes(raw).filter((c) => c.startsWith("idea:") || c.startsWith("theoretical:") || c.startsWith("placeholder:"));
+
+  it("an idea built from the skeleton and the idea rows passes", () => {
+    expect(ideaCodes(idea())).toEqual([]);
+    const { lib, m } = load(idea());
+    expect(lintModel(lib, m).filter((f) => f.severity === "high")).toEqual([]);
+  });
+  it("a charityevals model of a running charity is never theoretical", () => {
+    expect(ideaCodes({ ...idea(), theoretical: { reason: "r", runs: "It runs the programme in Kenya today.", url: "https://example.org/x", checked: "2026-11-28" } })).toContain("theoretical:");
+  });
+  it("an idea's dollar is a forecast", () => {
+    expect(ideaCodes({ ...idea(), estimate_basis: "unit_cost" })).toContain("idea:");
+  });
+  it("the new charity's success is the one shared chance, its closing drawn as one event, once", () => {
+    expect(ideaCodes(withRow(idea(), "organisation_success", { single_event: undefined }))).toContain("idea:");
+    expect(ideaCodes(withRow(idea(), "scale_share_if_running", { formula: "0.7" }))).toContain("idea:");
+    expect(ideaCodes(withRow(idea(), "scale_share_if_running", { formula: "@meta.success_chance_new_org / @new_charity.survival_chance", single_event: true }))).toContain("idea:");
+    // The reach factor without the division by survival counts the closing twice.
+    expect(ideaCodes(withRow(idea(), "scale_share_if_running", { formula: "@meta.success_chance_new_org" }))).toContain("idea:scale_share_if_running");
+    // A second survival event.
+    expect(ideaCodes(withRow(idea(), "implementation_adj", { formula: "@new_charity.survival_chance", value: undefined, kind: undefined, source: undefined, single_event: true }))).toContain("idea:");
+    // Another success step than the shared one.
+    expect(ideaCodes(withRow(idea(), "success_adj", { formula: "organisation_success" }))).toContain("idea:success_adj");
+  });
+  it("every branch of an idea is thin", () => {
+    expect(ideaCodes(withRow(idea(), "missing_data_adj", { formula: "1", explainer: "Measured, says the builder, with a rationale long enough to pass the check." }))).toContain("idea:missing_data_adj");
+  });
+  it("counts the shared years and leaves no idea-row placeholder", () => {
+    expect(ideaCodes(withRow(idea(), "years_counted", { formula: "5" }))).toContain("idea:");
+    expect(ideaCodes(withRow(idea(), "variable_costs_later_years", { explainer: "IDEA: the costs that grow with the work, left as the skeleton has it." }))).toContain("placeholder:variable_costs_later_years");
+  });
+  it("reads the shared growth into the full budget", () => {
+    const typed = { formula: undefined, domain: "share", value: { low: 0.6, best: 0.8, high: 1 }, kind: "judgment", source: { title: "A template", url: "https://example.org/source", retrieved: "2026-11-28" } };
+    expect(ideaCodes(withRow(idea(), "later_years_scale_share", typed))).toContain("idea:later_years_scale_share");
+    expect(ideaCodes(withRow(idea(), "later_years_scale_share", { ...typed, kind: "estimate" }))).not.toContain("idea:later_years_scale_share");
   });
 });

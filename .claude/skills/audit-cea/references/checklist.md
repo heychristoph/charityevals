@@ -77,3 +77,4 @@ Each item is a way a model can count something twice, miss a step or mix units; 
 - [ ] Canonical rows compared with other charityevals models of the same family.
 - [ ] Ranges: judgment ranges reflect real disagreement (cite the disagreeing sources), not a
       reflexive ±20%.
+

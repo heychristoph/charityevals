@@ -5,36 +5,34 @@ description: Independently audit a charityevals cost-effectiveness model (models
 
 # Audit a CEA
 
-Checks one model (result in **years of healthy life per $1,000**) and lists findings, each with a
-severity and a concrete fix: the audit step of build-cea's loop (fresh subagent) and of any import.
+Checks one model (result in **years of healthy life per $1,000**) and lists findings with a severity and a concrete fix: the audit step of build-cea's loop and of any import.
 Terms: [glossary](../build-cea/references/templates.md#glossary).
 
 You are the independent reviewer: check explainers, don't trust them, and **don't edit the model**.
 Never read the builder's notes.
 
-Inputs: the model path; optionally the write-up path, the preflight output, the previous round's
+Inputs: the model path; optionally the write-up, preflight output, previous round's
 findings, a blind list (sources and model ids you must not read; pass the ids to `--exclude`).
 
 ## Rounds
 
-- **Round 1** (opus): this whole skill.
-- **Round 2 and later** (sonnet), a scoped verification: only the previous round's highs and mediums
+- **Round 1** (the strongest model: opus or fable): this whole skill.
+- **Round 2 and later**, a scoped verification, on the strongest model when the fixes touched a top-5
+  driver, the sign or a money row; sonnet only for text or sources: only the previous round's highs and mediums
   and the changes made for them, each resolved or not (a note is not a fix), plus any new high or
-  medium those changes introduced. No full re-audit. Lows are the builder's to fix and never re-open a
+  medium those changes introduced. Lows are the builder's to fix and never re-open a
   round; a round with no open high or medium passes.
 
 The rules: docs/normalization.md (standard steps, shared versions, invariants in section 3, owner
 decisions), import-cea (evaluator models), build-cea's SKILL.md and references/templates.md
-(charityevals models). The principles: **one consistent way** (every shared concept the site's one way,
-every slider moving every model it concerns), **best guesses**, and **fix,
+(charityevals models). The principles: **one consistent way** (the site's one way for every shared concept), **best guesses**, and **fix,
 don't flag**: every finding names the concrete fix.
 
 ## 1. Mechanical pass (any blocking line is high)
 
 Read the preflight output (`npx tsx scripts/preflight.ts <id>`; run it yourself only if none was given
 or the model changed since): copy every blocking line as a high, don't re-run its checks by hand. For
-an evaluator model, the lint codes for charityevals models only don't apply. A waiver is acceptable
-only for a checked false positive, with its reason. Then `npx tsx scripts/audit-model.ts <path>
+an evaluator model, the lint codes for charityevals models only don't apply. Waivers: only checked false positives, with the reason. Then `npx tsx scripts/audit-model.ts <path>
 [--exclude id,id]` for the result, range, tornado, peers and the cause's median.
 
 Then go further: a rule broken under other words is yours to find. Reading shared facts and sliders is
@@ -88,7 +86,7 @@ Each item breached is a finding with a concrete fix (the row, the shared figure,
     is a branch at the slider whose reach the charity counts and whose effect is an RCT's of the same
     intervention delivered the same way (thin over-applied); a judged baseline or counterfactual never makes it thin;
   - best guesses, every subjective choice a ranged `judgment` naming its anchor;
-  - an idea-stage model only while no model of the charity's actual work exists, `theoretical`; ours never;
+  - an idea-stage model only while no model of the charity's actual work exists, `theoretical`; ours only as an idea (references/idea-models.md);
   - an import unchanged except visible overwrites.
 
 - **Story** (docs/story.md): its words, not its arithmetic (`npm run check`); misleading is medium.
@@ -110,28 +108,26 @@ A mismatch or unsupported number among the top 5 swings is **high**; elsewhere *
 
 ## 4. Reasoning checks
 
-Work through [references/checklist.md](references/checklist.md). For each suspected problem, compute
-its effect on the result (change the value in a scratch copy, re-run `scripts/audit-model.ts` on it),
+Work through build-cea's references/common-misses.md, then [references/checklist.md](references/checklist.md).
+For each suspected problem and each fix you propose, compute its effect on the result (change the value in a scratch copy, re-run `scripts/audit-model.ts` on it),
 so the severity rests on a number.
 
 ## 5. Sensitivity and peers
 
 - Name the 3–5 inputs that drive the result and whether each is sourced or a judgment (one that
   drives it needs a reference class).
-- Ranges: real uncertainty or arbitrary ±? Anything uncertain left as a point value? Judge the spread
-  on the model's own ranges (audit-model's joint low–high with shared assumptions and facts at their
-  best): the shared ones are the site's, not the builder's.
-- Peers: where the result sits among models in the same unit, intervention and cause (audit-model
-  prints the median), and which row explains the gap. Over 10× the cause's median or under a tenth of
-  it: find that row and check scope, reach and persistence first; a gap that comes from a different
-  programme, year or counting rule than the site's is a finding with its fix, a gap the evidence
-  supports is noted in the audit. Never in the summary or write-up: site text never compares with other
-  charities, a median, an average or peers (the lint's `comparison` code). Never tune toward a peer's
+- Ranges: real uncertainty or arbitrary ±? Anything uncertain left as a point value? Judge the spread on the model's own ranges
+  (audit-model's joint low–high, shared figures at their best).
+- Peers: where the result sits among models of the same unit, intervention and cause (audit-model
+  prints the median), and which row explains the gap. Over 10× the median or under a tenth: find that
+  row (scope, reach, persistence first); a gap from a different programme, year or counting rule is a
+  finding with its fix, one the evidence supports a note. Never in the summary or write-up: site text never compares with other
+  charities, a median, an average or peers. Never tune toward a peer's
   or an evaluator's number: the fix is the rule, not the result.
 
 - **Sanity check**: read the model as its page shows it (figure, range, chance of no good or harm,
-  flags, gap to the evaluator). Anything a donor would find odd is a finding until you've traced it
-  to its cause, wherever that is: an input, a shared figure, or the site's own code.
+  flags, gap to the evaluator). Anything a donor would find odd is a finding until traced to its cause:
+  an input, a shared figure or the site's code.
 
 ## 6. Severity
 
@@ -146,7 +142,8 @@ so the severity rests on a number.
   class; range clearly too narrow or wide; a gap with peers (over 10× or under a tenth of the cause's
   median) whose row isn't found; an odd result whose cause isn't found; a sign convention broken; a write-up with a stale or non-live result, or a result
   as a multiple of GiveDirectly.
-- **low**: wording, context, cosmetic structure, better sources.
+- **low**: wording, context, cosmetic structure, better sources; disagreeing with an owner decision (a note
+  for the owner).
 
 ## 7. Output
 
@@ -171,4 +168,4 @@ Previous round: <each earlier high and medium: resolved / not resolved>
 
 Categories: structure, scope, normalization, source, double-counting, missing-adjustment, units,
 plausibility, sensitivity, comparability, presentation. Every finding has a concrete fix ("set X to Y,
-citing Z p. 12"), never "consider revisiting" or "flag". "Pass": no high findings.
+citing Z p. 12"), never "consider revisiting" or "flag". "Pass": no open high or medium.

@@ -1,0 +1,26 @@
+# Common misses
+
+The findings audits raise most often. Builders check them before the first audit and after every fix
+round; auditors check them in round 1 and wherever a later fix touched them.
+
+1. **Someone already does it.** Another organisation runs the programme in the same place, or a
+   charity already runs the idea. Search funders' grants, incubators' lists and the web first; name
+   what you find; credit only what is added.
+2. **Money moving between people** (transfers, subsidies, taxes, fees, shifted donations, lost
+   margins). A transfer counts only the gap between what a dollar is worth to each side
+   (normalization.md 2.8, 2.20–2.23), never a gain to one side; the same people get the same
+   multiple in every row. Check the sign at the defaults and at the ends of the driving ranges.
+3. **An optimistic top driver.** It needs a numbered anchor. Measure a change against what happens
+   anyway (trends, other actors' plans), and make a chance and the effect it multiplies describe the
+   same event. Far above the cause's median, recompute the chain by hand.
+4. **Text left behind by numbers.** After every value change, reread the summary, story and write-up
+   against `scripts/audit-model.ts`. Use placeholders; state the arithmetic of any figure that can't
+   be one. Write files with the Edit tool or a quoted heredoc, which keeps `$` amounts intact.
+5. **Shared facts twice.** Grep facts/ by concept and by value before adding one; a value typed in two
+   models is a shared fact. A value the owner decided (normalization.md) isn't reopened: disagreement
+   is a note for the owner.
+6. **An untested fix.** Every fix an auditor proposes gives its effect from a scratch run and the rule
+   it follows; a builder who finds it breaks a rule fixes it the rule's way and says so.
+
+Severity: high when it sets the sign, moves the result over 25% or breaks a rule; medium for 10–25%,
+or text that no longer matches; low for wording and arithmetic stated loosely.

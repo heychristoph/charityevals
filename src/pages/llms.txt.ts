@@ -2,7 +2,7 @@
 // don't run the page's JavaScript. Generated from the same models as the pages.
 import type { APIRoute } from "astro";
 import { lib, modelUrl, primaryOf, rankable } from "../lib/data";
-import { comparable, modelsOf } from "../engine/model";
+import { comparable, isIdeaCharity, modelsOf } from "../engine/model";
 import { abs, charityDefaultYears } from "../lib/seo";
 import { formatYears, plainModelName, possessive } from "../lib/format";
 import { repo } from "../lib/site";
@@ -10,7 +10,7 @@ import { repo } from "../lib/site";
 const CAUSES = [["global-health", "Global health"], ["animal-welfare", "Animal welfare"], ["catastrophic-risk", "Catastrophic risk"], ["climate", "Climate"]] as const;
 
 export const GET: APIRoute = () => {
-  const charities = [...lib.charities.values()].filter((c) => primaryOf(lib, c.id));
+  const charities = [...lib.charities.values()].filter((c) => primaryOf(lib, c.id) && !isIdeaCharity(lib, c.id));
   const line = (id: string) => {
     const c = lib.charities.get(id)!;
     const models = modelsOf(lib, id);

@@ -93,6 +93,72 @@
       "explainer": "Several UK supermarkets (Tesco, Aldi, Co-op, Lidl, Morrisons) committed in 2023-24 to the Better Chicken Commitment's space requirement only, keeping fast-growing breeds. More space helps (less contact dermatitis, more room to move), but the lameness and heart failure behind most of a broiler's pain come from the breed. Our judgment: about a sixth of the breed change's gain, 0.1 SADs per bird (0.03 to 0.22), until a study splits the standard by component."
     },
     {
+      "id": "sads_per_broiler_welfare_selection_per_generation",
+      "domain": "positive",
+      "label": "SADs averted per broiler chicken of a fast-growing line, for each generation its breeder selects harder for welfare",
+      "change": "one generation (about a year) of a breeding company putting more weight on leg health, walking ability, heart health and livability (and less on further growth) in a conventional fast-growing line than its existing breeding goal, per commercial broiler of the line, raised to the same slaughter weight",
+      "unit": "SADs / chicken / generation",
+      "format": "number",
+      "value": {
+        "low": 0.001,
+        "best": 0.0037,
+        "high": 0.02
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Aviagen, Decades of Breeding for Welfare and Sustainability (2023), Figure 11",
+        "url": "https://aviagen.com/assets/Welfare/AviagenDecades-of-WelfareReport_2023.pdf",
+        "quote": "Ross 308 broilers showed a steady gait improvement from 2016 to 2022.",
+        "note": "2025 SADs, like the full-standard figure it is a share of (sads_per_broiler_bcc, 0.64 SADs per bird, mostly the breed change: Welfare Footprint's 33 hours of disabling and 79 of hurtful pain averted per bird, from lameness, cardiopulmonary disorders, behavioural deprivation and thermal stress): models divide it by Ambitious Impact's 2025 hen weight. The gain is the extra over a line that keeps improving under its existing goal, in the years the build-up runs (about 7 to 22 years from the gift), not against today's gap. The chain, each step a judgment with its anchor: (1) Extra weight, the expected size of a commitment won: the breeder already puts 'over one third of the selection focus' on health and welfare traits (Aviagen's welfare page). A substantial commitment might take that to about 45% (a 35% larger welfare response), a token one to little more than today; a breeder's likeliest commitment is the cheaper one, so over the commitments won the expected extra response is about 25% (10% to 100%), matching the chance in the models, which is of any public, checkable commitment. (2) The existing goal's response in those years: birds with acceptable gait at Aviagen's trials farm (Bristol scores 0 to 3, fixed weight 2.3 kg) rose 5 to 6 percentage points a year in 2016 to 2019 and 1.3 a year in 2019 to 2022 (Figure 11), and ascites condemnations of Canadian broilers have been flat at 6 to 9 per 10,000 since about 2008 (Figure 17): the response slows as prevalence nears its floor, as crooked toes and hock burn levelled off after a decade in Kapell et al. (2012). About 0.7 points a year (0.3 to 1.5), on the same Bristol cut-off. (3) The extra response: 25% × 0.7 = about 0.18 points a generation (0.03 to 1.5). (4) Suffering per point: today's gap in birds walking poorly between fast- and slower-growing strains is about 15 points (Knowles et al. 2008: 27.6% at score 3 and above at 40 days, better since; slower-growing strains a few percent, Nicol et al. 2024), and lameness with heart and lung disorders are about half of the breed gap's averted pain (35% to 70%; behavioural deprivation and heat stress, which Welfare Footprint puts above cardiopulmonary pain, come with slower growth and more activity, which selection within a fast-growing line changes little): 0.5 × 0.64 ÷ 15 = about 0.021 SADs per point. 0.18 × 0.021 = about 0.0037 SADs per bird a generation. Low end: 0.001 (a token weight on a small response). High end: 0.02 (a substantial commitment, a response near 2016-19's). The build-up stops at what selection can still close (broiler_welfare_selection_max_share).",
+        "retrieved": "2026-11-30"
+      },
+      "explainer": "How much suffering one generation of harder selection for welfare spares each broiler chicken of a mainstream fast-growing line: its breeding company puts more weight on leg health, walking ability, heart and lung health and livability, and less on further growth, than its existing breeding goal (which already selects for some of these and keeps improving the line). In suffering-adjusted days (2025 version), per bird raised, for each generation (about a year) of the extra selection, the extra over the line under its existing goal.\n\nThe gain builds up: after n generations a bird carries n times this, until it levels off (facts: sad_factors.broiler_welfare_selection_buildup_generations), and never past what selection can still close (sad_factors.broiler_welfare_selection_max_share). Models count it the site's way for a change that builds up and is brought forward (the democracy models' form): the whole build-up moves earlier by the years a won change counts.\n\nNo study measures this: the figure is our judgment, built step by step from the expected extra weight of a commitment won, the breeder's own slowing trend in walking ability in the years the change would run, and the suffering per point of the gap to slower-growing breeds (the source's note). 0.0037 SADs per bird a generation, from 0.001 to 0.02. A bird moved to a slower-growing breed is counted under the breed change, never also here, while more space alone acts mostly on other sources of pain and adds to this."
+    },
+    {
+      "id": "broiler_welfare_selection_buildup_generations",
+      "domain": "positive",
+      "label": "Generations until the gain of harder selection for broiler welfare levels off",
+      "change": "the generations (about a year each) over which the extra gain of a broiler breeding goal that weighs welfare more keeps growing before it levels off",
+      "unit": "generations",
+      "format": "number",
+      "value": {
+        "low": 5,
+        "best": 10,
+        "high": 20
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Kapell et al. (2012), Twenty-five years of selection for improved leg health in purebred broiler lines and underlying genetic parameters, Poultry Science",
+        "url": "https://doi.org/10.3382/ps.2012-02578",
+        "quote": "The prevalence of CT and HB decreased mainly in the first decade (range among lines -1.2 to -2.3% and -1.3 to -1.5% per year, respectively), after which it stabilized at low levels.",
+        "note": "Reference class: in Aviagen's pure lines, crooked toes and hock burn fell mainly over the first ten years of selection and then levelled off (the quote), while long-bone deformities and tibial dyschondroplasia were still falling after 25 years. Our judgment: 10 generations (one a year), from 5 (the easy gains taken quickly) to 20 (slowly heritable traits such as gait, heritability 0.14 to 0.24, Kapell et al. 2025).",
+        "retrieved": "2026-11-30"
+      },
+      "explainer": "How long the extra gain of a broiler breeding goal that weighs welfare more keeps growing, a generation (about a year) at a time, before it levels off: the gain of each generation (sad_factors.sads_per_broiler_welfare_selection_per_generation) adds up over these generations. Our judgment, anchored on a breeder's own 25 years of selecting for leg health, where some disorders fell mainly in the first decade and others were still falling: 10 generations, from 5 to 20."
+    },
+    {
+      "id": "broiler_welfare_selection_max_share",
+      "domain": "share",
+      "label": "Share of the fast- to slower-growing breed gap that harder selection within a fast-growing line can still close",
+      "change": "the most that a breeding goal weighing welfare more can, at its full build-up, spare a broiler of a line that stays fast-growing, as a share of the breed change's gain (sads_per_broiler_bcc)",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.17,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Kapell et al. (2012), Twenty-five years of selection for improved leg health in purebred broiler lines and underlying genetic parameters, Poultry Science",
+        "url": "https://doi.org/10.3382/ps.2012-02578",
+        "quote": "The prevalence of CT and HB decreased mainly in the first decade (range among lines -1.2 to -2.3% and -1.3 to -1.5% per year, respectively), after which it stabilized at low levels.",
+        "note": "Our judgment, two parts: (1) the part of the breed gap that selection within a fast-growing line acts on, lameness and heart and lung disorders, about half (35% to 70%) of Welfare Footprint's averted pain (sads_per_broiler_welfare_selection_per_generation's note, step 4); (2) the part of that the line under its existing goal will not already have closed by the years the change runs: about 5 of today's 15 points of birds walking poorly, a third (Aviagen 2023, Figure 11: the gait trend slowing from 5 to 6 points a year to 1.3; disorders levelling off at low levels, the quote). 0.5 × 0.35 = about 0.17; from 0.05 (little left) to 0.5 (the whole selectable part still open).",
+        "retrieved": "2026-11-30"
+      },
+      "explainer": "The ceiling on the build-up of harder selection for broiler welfare: a line that stays fast-growing can close only the part of the gap to a slower-growing breed that selection reaches (lameness, heart and lung disorders, about half) and that its existing breeding goal has not already closed by the time the change runs (about a third). Our judgment: 17% of the breed change's gain (sads_per_broiler_bcc), from 5% to 50%."
+    },
+    {
       "id": "sads_per_meal_replaced",
       "domain": "positive",
       "label": "SADs averted per animal-product meal replaced by a plant-based meal",
@@ -559,6 +625,137 @@
       },
       "kind": "judgment",
       "explainer": "Our judgment from hours and intensity: wild capture and shipping, about 2 days of hurtful distress for most hours (≈ 0.2), holding at the supplier for 2 to 3 weeks with a few hours a day of hurtful distress (≈ 0.4), and the killing (≈ 0.1 to 0.3): about 0.8, from 0.2 to 4 (long holding, crowding, slow killing). 2026 SADs: days of pain weighted by intensity only (disabling 1, hurtful about 0.1, annoying about 0.01), with no species weight (normalization.md 2.4); Ambitious Impact publishes no figure for this change."
+    },
+    {
+      "id": "sads_per_juvenile_fish_nursery_reform",
+      "domain": "positive",
+      "label": "SADs averted per carp larva alive through a hatchery nursery under better welfare practices",
+      "change": "nursing a carp larva (spawn) to fry in a hatchery nursery under better practices: stocking density, water quality, feeding and handling",
+      "unit": "SADs / larva alive through the nursery",
+      "format": "small",
+      "value": {
+        "low": 0.03,
+        "best": 0.17,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Misra et al. (2026), Effect of stocking density on growth, survival and economic return during the nursery rearing of rohu larvae in hapa production systems, Fishery Technology 63(1)",
+        "url": "https://doi.org/10.56093/ft.v63i1.167006",
+        "quote": "Carp nursery rearing is mainly recommended for a period of 15-20 days from larvae to fry with stocking density of 3-5 million/ha in earthen ponds and 10-20 million/ha in ferro-cement tanks",
+        "note": "2026 SADs (days of pain weighted by intensity, no species weight). Days in the nursery, larva to fry: 17 (15 to 20), the period cited, as in Jena et al. (1998, Indian Journal of Fisheries: 15 days for catla, rohu and mrigal, survival highest at the lowest density). Disabling-pain-equivalent days averted per larva-day: 0.01 (0.002 to 0.04), anchored on the shared broiler figure for a management change alone, more space (sads_per_broiler_space_only 0.1 over a broiler's about 42 days, Ambitious Impact's 2025 hen weight 0.347 taken out: 0.0069 a day), times about 1.5 for the nursery changes beyond density (water quality, feeding, handling); not the full broiler standard (0.044 a day), whose gain is mostly its breed change. 17 × 0.01 = 0.17; ends 15 × 0.002 = 0.03 and 20 × 0.04 = 0.8. Per larva alive through the whole nursery: a model counting larvae stocked multiplies by the share of the period they live (those that die live part of it), and the suffering of dying is left inside the per-day figure's range.",
+        "retrieved": "2026-11-29"
+      },
+      "explainer": "Suffering spared when a carp larva is nursed to fry (the 15 to 20 days from first feeding to the fry a hatchery sells) in a nursery that keeps a lower stocking density, water within range, enough food and gentle handling, in suffering-adjusted days with no species weight (2026 version).\n\nNo study measures this: the figure is our judgment, the days in the nursery times the pain those management changes spare each day, set at about one and a half times what more space alone spares a broiler each day (the shared figure), since density is one of several nursery changes. The range runs from a third of that for 15 days to six times it for 20. Whether a larva that young can suffer is the shared young-fish weight (sad_factors.young_fish_capacity_vs_adult), not part of this figure."
+    },
+    {
+      "id": "young_fish_capacity_vs_adult",
+      "domain": "share",
+      "label": "A young fish's capacity to suffer, from first feeding to fingerling, against an adult fish's",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "López-Luna et al. (2017), Impact of stress, fear and anxiety on the nociceptive responses of larval zebrafish, PLoS ONE",
+        "url": "https://doi.org/10.1371/journal.pone.0181010",
+        "quote": "Both adult and larval zebrafish have been demonstrated to show behavioural responses to noxious stimulation but also to potentially stress- and fear or anxiety- eliciting situations.",
+        "note": "Our judgment. Larvae five days after fertilisation respond to noxious stimuli, and stress and fear dampen the response as in adults (stress-induced analgesia), which the authors read as an antinociceptive mechanism already in place; they add that further evidence is needed before felt pain at that age can be settled. Best guess half an adult's capacity; from 15% (nociception without much felt pain) to an adult's.",
+        "retrieved": "2026-11-29"
+      },
+      "explainer": "How far a fish weeks after hatching (larvae from first feeding, fry and fingerlings; not eggs or yolk-sac larvae) can suffer compared with the adult fish Rethink Priorities' welfare range describes. It applies only to fish of that stage counted as such (fish larvae and fry in hatcheries and nurseries: docs/normalization.md 2.4); it sits here, not in welfare_ranges.json, because only the species step reads those (INV-3); animals counted through their whole farmed life (broiler chicks, shrimp from post-larva) take their species' weight alone. A judgment: young fish respond to noxious stimuli days after hatching, but evidence that they feel pain is thinner than for adults."
+    },
+    {
+      "id": "sads_per_male_chick_cull_averted",
+      "domain": "positive",
+      "label": "SADs averted per male layer chick sexed out in the egg instead of hatched and killed at a South Asian hatchery",
+      "change": "a male layer embryo identified and destroyed in the egg before it can feel pain (in-ovo sexing, by day 12 or 13 of incubation) instead of hatching and being sorted and killed at the hatchery by the methods used in India",
+      "unit": "SADs / male chick",
+      "format": "small",
+      "value": {
+        "low": 0.004,
+        "best": 0.04,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Deccan Chronicle (22 February 2017), AP, Telangana hatcheries are living hell for chicks: PETA India's investigation of hatcheries in Andhra Pradesh and Telangana",
+        "url": "https://www.deccanchronicle.com/nation/current-affairs/220217/ap-telangana-hatcheries-are-living-hell-for-chicks.html",
+        "quote": "Drowning: Unwanted chicks are also drowned in drums — chicks struggle for at least 30 minutes.",
+        "note": "2026 SADs (days in disabling-pain equivalents, no species weight). Our judgment, in hours of disabling-pain equivalent per male chick: the sorting, vent sexing and holding before death, about a quarter of an hour (minutes of handling pain, hours of milder distress); then the killing. The investigation cited found drowning in drums (at least 30 minutes of struggle), crushing and suffocation in drums, burning, live chicks thrown to fish, and grinding; Humane Society International India told Business Standard in 2014 that most of India's 180 million male chicks a year were macerated and that some firms suffocate them in plastic bags (https://www.business-standard.com/article/companies/crushing-the-chicks-right-after-they-are-hatched-114092200497_1.html). Taking about half of the males killed by the slow methods, at half an hour to an hour between disabling and excruciating pain (counted as about one and a half hours of disabling pain), and half by grinding: about 0.75 hours, so about 1 hour in all, 0.04 days. Low end: grinding or immersion in high CO2 alone, with loss of posture within a minute or two (Baker-Cook et al. 2019, https://doi.org/10.3382/ps/pey581), after brief handling: about 6 minutes, 0.004. High end: most males drowned, suffocated or dumped alive in drums, dying over hours: about 6 hours, 0.25. The embryo destroyed in the egg is counted as feeling nothing: meaningful EEG activity begins from day 13 of incubation and nocifensive behaviour from day 15 (the Technical University of Munich studies of 2023, as summarised by Faunalytics 2026, https://faunalytics.org/global-chick-culling-2019-2024), and commercial machines sex by day 12 or 13; a later machine would leave a little of the gain inside the low end.",
+        "retrieved": "2026-11-29"
+      },
+      "explainer": "Suffering spared when a male layer embryo is identified in the egg and destroyed before it can feel pain, instead of hatching and being killed at the hatchery, in suffering-adjusted days with no species weight (2026 version). For hatcheries in India and the countries near it, where investigations have found male chicks drowned, crushed, suffocated, burned and ground; a hatchery that kills by gas or grinding alone is at the low end.\n\nNo study measures this: the figure is our judgment, the minutes of handling and the minutes to hours of the killing, weighted toward the slow methods' intensity. The range runs about sixty-fold, from a quick death after brief handling (six minutes of disabling-pain equivalent) to a slow one (six hours). Male chicks that are sold live and reared are not counted here: their lives are sads_per_layer_cockerel_reared."
+    },
+    {
+      "id": "sads_per_layer_cockerel_reared",
+      "domain": "positive",
+      "label": "SADs in the life of a male layer chick reared for meat in a small or backyard flock, to slaughter",
+      "change": "a male layer chick reared for meat for its weeks of life and slaughtered, counted whole (a life that never starts when the embryo is sexed out in the egg)",
+      "unit": "SADs / cockerel reared",
+      "format": "number",
+      "value": {
+        "low": 1.5,
+        "best": 4,
+        "high": 7.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Popova et al. (2024), Performance, carcass composition, and meat quality during frozen storage in male layer-type chickens, Agriculture 14(2)",
+        "url": "https://doi.org/10.3390/agriculture14020185",
+        "quote": "We found that rearing this type of bird until 9 weeks of age resulted in lower costs and higher economic efficiency.",
+        "note": "2026 SADs (days in disabling-pain equivalents, no species weight). Our judgment: days of life times the suffering of each. Days: about 63 (nine weeks, the study cited; lives.lifespan_days_layer_cockerel). Per day: 0.065 (0.03 to 0.12) disabling-pain-equivalent days, anchored on the shared figures for chickens reared for meat: a conventional broiler's life is 2.53 SADs in 2024 SADs (lives.sads_per_broiler) over Ambitious Impact's 2024 hen weight 0.464, 5.45 intensity-weighted days over 44.5 days (lives.lifespan_days_broiler), 0.12 a day, the high end; a slower-growing broiler under the Better Chicken Commitment is spared 0.64 2025 SADs of it (sads_per_broiler_bcc, over the 2025 weight 0.347: 1.84 days), leaving 3.6 days, about 0.08 a day, and a layer cockerel, spared fast growth's leg and heart problems like a slower-growing breed but kept in small flocks, crammed into boxes for transport and slaughtered without stunning (PETA India's 2023 hatchery report, pp. 12-14), is set a little below it, 0.065, the best guess; the low end, 0.03, is a free-ranging bird with little disease. 63 × 0.065 = 4.1, about 4; ends 63 × 0.03 = 1.9 and 63 × 0.12 = 7.6, taken as 1.5 (the low end also holds males dyed and sold to children that die within days, PETA India 2023 p. 11) and 7.5.",
+        "retrieved": "2026-11-29"
+      },
+      "explainer": "The suffering of a male layer chick that a hatchery sells live to be reared for meat instead of killing it, over its weeks of life to slaughter, in suffering-adjusted days with no species weight (2026 version). When in-ovo sexing removes the male embryo, this life never starts; by the site's rule its suffering always counts and its good counts only at the slider for lives that never start (docs/normalization.md 2.25), so sparing it is a gain at the default.\n\nNo study measures it: the figure is our judgment, the weeks such a bird is reared times a daily rate set a little below a slower-growing broiler's, from the shared figures for chickens reared for meat."
+    },
+    {
+      "id": "sads_per_farmed_bsf_larva",
+      "domain": "positive",
+      "label": "SADs in the farmed life of a black soldier fly larva, from hatching to slaughter",
+      "change": "a black soldier fly larva that is never farmed: the days from hatching through the nursery and grow-out to harvest, and its slaughter",
+      "unit": "SADs / larva alive through rearing",
+      "format": "small",
+      "value": {
+        "low": 0.05,
+        "best": 0.3,
+        "high": 1.6
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Barrett, Chia, Fischer and Tomberlin (2023), Welfare considerations for farming black soldier flies, Hermetia illucens (Diptera: Stratiomyidae): a model for the insects as food and feed industry, Journal of Insects as Food and Feed 9(2)",
+        "url": "https://doi.org/10.3920/jiff2022.0041",
+        "quote": "Current methods of slaughter for BSF larvae include: freezing (in air or liquid nitrogen), baking in a convection oven, roasting in sand or sunshine, microwaving, boiling/blanching, asphyxiation, and grinding/shredding",
+        "note": "2026 SADs (days of pain weighted by intensity, no species weight). Days farmed: 16 (12 to 21), a five-day nursery then about one to two weeks of grow-out to harvest: 5 days plus 12 days of waste treatment in Eawag's guide (Dortmans et al. 2017, https://www.eawag.ch/fileadmin/Domain1/Abteilungen/sandec/publikationen/SWM/BSF/BSF_Biowaste_Processing_LR.pdf: 'After 12 days of waste treatment by BSF larvae, each larvero is harvested'), 12 days in Eggink et al. 2022 (https://doi.org/10.1371/journal.pone.0275213: '5-days old larvae were reared for seven days'). Disabling-pain-equivalent days a day while reared: 0.015 (0.004 to 0.06), about a ninth (a thirtieth to a half) of a broiler's whole-life figure a day, 2.53 SADs over about 42 days in Ambitious Impact's 2024 SADs (ACE's global meal replacement estimates 2024, 'SADs per year (global)', farmed birds lower bound; the 2024 hen weight 0.464 taken out: 5.45 days, 0.13 a day): larvae live in their feed, in the dark and aggregated as in the wild, but crowding, overheating, disease and the 24 to 48 hours without food before harvest are the review's welfare concerns, and a fifth to a third die before pupating (about 70% survival at each stage in the Indonesian facility of Dortmans et al. 2017). The low end is the view that larvae living in their feed, in the dark and aggregated, feel almost nothing on most days (the review finds no direct measure of their affective states either way). Slaughter: 0.05 (0.002 to 0.3), from near-instant (boiling small batches, fine grinding; Barrett et al. 2024, https://doi.org/10.1017/awf.2024.10: 54% to 84% die instantly in a meat grinder by plate size) to hours (freezing in air, roasting in the sun, asphyxiation), or being eaten alive by poultry, how Kenyan smallholders use most of their wet larvae (FAO value-chain study, 2023: about 80% of wet larvae are not sold but fed on the farm or returned to colonies). 16 x 0.015 + 0.05 = 0.29, rounded to 0.3; ends 12 x 0.004 + 0.002 = 0.05 and 21 x 0.06 + 0.3 = 1.56. The breeding colony (a few per cent of larvae kept to pupate, adult flies living one to two weeks without food) adds a few per cent, inside the range. Per larva alive through the whole rearing: a model counting larvae hatched multiplies by the share of the period they live.",
+        "retrieved": "2026-11-29"
+      },
+      "explainer": "The suffering in a farmed black soldier fly larva's life, from hatching to slaughter, in suffering-adjusted days with no species weight (2026 version): what a larva that is never farmed is spared.\n\nNo study measures it: the figure is our judgment, the days a larva is reared (about 16) times the pain each day holds, set at about a ninth of what a broiler's life holds each day (the shared broiler figure), plus its death, from near-instant boiling or grinding to hours of freezing or drying in the sun, or being eaten alive by chickens. The range runs about thirty-fold. Whether and how far a black soldier fly can suffer is its shared welfare range (welfare_ranges.black_soldier_fly_vs_chicken), read in the species step, not part of this figure."
+    },
+    {
+      "id": "sads_per_wild_fish_caught",
+      "domain": "positive",
+      "label": "SADs in the capture and death of a small wild fish caught for feed",
+      "change": "a small wild fish (a silver cyprinid, sardine or anchovy) caught and left to die out of water",
+      "unit": "SADs / fish caught",
+      "format": "small",
+      "value": {
+        "low": 0.02,
+        "best": 0.15,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "ACE, Global meal replacement estimates (2024), 'SADs per year (global)' tab, row 'Wild-caught fishes': lower bound 'Salmon slaughter only'",
+        "url": "https://docs.google.com/spreadsheets/d/1aih91kFSwOc09TJl34gJxmJY6WHOZfwHtwML2OfS9Rg/edit",
+        "cell": "SADs per year (global)!C2:D2",
+        "quote": "Wild-caught fishes, 78.77, Salmon slaughter only, 0.03, Cleaner fish, 38.31",
+        "note": "2026 SADs (days of pain weighted by intensity, no species weight). Anchor: Ambitious Impact's SADs for a farmed salmon's slaughter alone, 0.03 in 2024 SADs, with its 2024 fish weight (0.274, facts: aim_sads.fish_2024) taken out: 0.11 intensity-weighted days, about 2.6 hours of disabling pain. A small wild fish caught at night by light-fishing and seines and landed to die out of water or on drying racks dies of asphyxiation and crushing over minutes to hours, unstunned: best guess a little above the salmon slaughter, 0.15 (about 3.6 hours); from 0.02 (half an hour) to 1 (a day of disabling-equivalent pain). ACE's upper bound for wild-caught fish, a cleaner fish's whole farmed life (38.31), is not a capture and is left out. Only the capture and death: the shortened wild life, whose welfare has no sourced figure, is not counted (docs/normalization.md 2.25).",
+        "retrieved": "2026-11-29"
+      },
+      "explainer": "The suffering of a small wild fish's capture and death when it is caught for animal feed, in suffering-adjusted days with no species weight (2026 version): our judgment, anchored on the figure inside Ambitious Impact's suffering-adjusted days for a farmed salmon's slaughter alone, raised a little for a death by asphyxiation without stunning. Used where a change in feed demand changes how many such fish are caught; how far a fish can suffer is the shared fish welfare range, read in the species step."
     }
   ]
 }

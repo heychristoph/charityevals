@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { assumptionValues, buildLibrary, headline, modelsOf } from "./model";
+import { assumptionValues, buildLibrary, headline, isIdeaCharity, modelsOf, ranks } from "./model";
 import { THEORETICAL_TEXT } from "./sensitivity";
 import { modelFlags, modelRange } from "./figures";
 
@@ -24,7 +24,7 @@ describe("purely theoretical models", () => {
     for (const m of aim) {
       expect(m.theoretical, m.id).toBeDefined();
       expect(m.theoretical!.url, m.id).toMatch(/^https:\/\//);
-      expect(m.theoretical!.runs.length, m.id).toBeGreaterThan(20);
+      expect(m.theoretical!.runs?.length ?? 0, m.id).toBeGreaterThan(20);
     }
   });
 
@@ -48,5 +48,32 @@ describe("purely theoretical models", () => {
       if (lib.models.has(e.model_id!)) expect(e.status === "imported" && !!e.theoretical, e.model_id).toBe(true);
       else expect(e.status, e.model_id).toMatch(/^not shown: .{20,}/);
     }
+  });
+});
+
+describe("charityevals' idea models (build-idea-cea)", () => {
+  const ideas = [...lib.models.values()].filter((m) => m.owner === "charityevals" && m.theoretical);
+  const av = assumptionValues(lib.assumptions);
+
+  it("are ideas no charity runs yet: no `runs`, the idea's own write-up linked, never ranked, flagged first", () => {
+    expect(ideas.length).toBeGreaterThan(0);
+    for (const m of ideas) {
+      expect(m.theoretical!.runs, m.id).toBeUndefined();
+      expect(m.theoretical!.url, m.id).toMatch(/^https:\/\//);
+      expect(m.estimate_basis, m.id).toBe("marginal");
+      expect(ranks(lib, m, av), m.id).toBe(false);
+      const f = modelFlags(lib, m, modelRange(lib, m, headline(lib, m, av), av));
+      expect(f[0]?.short, m.id).toBe("purely theoretical");
+    }
+  });
+
+  it("each has a charity record of its own that no other owner models", () => {
+    for (const m of ideas) {
+      expect(lib.charities.has(m.charity), m.id).toBe(true);
+      expect(modelsOf(lib, m.charity).map((x) => x.id), m.id).toEqual([m.id]);
+      expect(isIdeaCharity(lib, m.charity), m.id).toBe(true);
+    }
+    // A charity that runs an idea (Ambitious Impact's kept models) is no idea: it stays in the lists.
+    for (const m of aim) expect(isIdeaCharity(lib, m.charity), m.id).toBe(false);
   });
 });

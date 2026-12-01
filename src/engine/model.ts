@@ -920,6 +920,14 @@ export function ranks(lib: Library, m: ResolvedModel, a: Record<string, number>)
   return !m.theoretical && !tooOld(lib, m, a);
 }
 
+/** An idea's charity record (build-idea-cea): the hypothetical new charity, whose every model is an idea
+ * no charity runs yet (`theoretical` without `runs`). It has its pages and sits on the Ideas page, but
+ * not in the lists of charities (owner decision, 2026-11-29). */
+export function isIdeaCharity(lib: Library, charity: string): boolean {
+  const ms = modelsOf(lib, charity);
+  return ms.length > 0 && ms.every((m) => !!m.theoretical && !m.theoretical.runs);
+}
+
 export function tooOld(lib: Library, m: ResolvedModel, a: Record<string, number>): boolean {
   const cutoff = lib.assumptions.common.old_estimate_years;
   if (!a[IGNORE_OLD] || cutoff === undefined) return false;

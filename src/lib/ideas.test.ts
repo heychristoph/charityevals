@@ -1,0 +1,36 @@
+// The Ideas page lists every purely theoretical model (schema `theoretical`), whoever made it, a row each,
+// with the figure its own page shows; none of them is on the rankings.
+import { describe, expect, it } from "vitest";
+import { lib, modelUrl } from "./data";
+import { assumptionValues } from "../engine/model";
+import { modelFigure } from "../engine/figures";
+import { ideaResults, rankingsAt } from "./use-results";
+
+describe("the Ideas page", () => {
+  const av = assumptionValues(lib.assumptions);
+  const site = rankingsAt(av);
+  const ideas = ideaResults(site.pages);
+  const theoretical = [...lib.models.values()].filter((m) => m.theoretical);
+
+  it("lists every theoretical model once, Ambitious Impact's included, best first", () => {
+    expect(theoretical.length).toBeGreaterThan(0);
+    expect(ideas.map((r) => r.model.id).sort()).toEqual(theoretical.map((m) => m.id).sort());
+    for (const m of lib.models.values()) if (m.owner === "ambitious-impact") expect(ideas.some((r) => r.model === m), m.id).toBe(true);
+    expect(ideas.map((r) => r.central)).toEqual([...ideas.map((r) => r.central)].sort((a, b) => b - a));
+  });
+
+  it("gives each idea its model page's figure, its owner and a link to the model", () => {
+    for (const r of ideas) {
+      const f = modelFigure(lib, r.model, av);
+      expect(r.central, r.model.id).toBeCloseTo(f.central, 9);
+      expect(r.evaluators.map((e) => e.owner)).toEqual([r.model.owner]);
+      expect(modelUrl(lib, r.model)).toMatch(/^\/[a-z0-9-]+/);
+      expect(r.idea).not.toMatch(/\(|^\s*$/);
+    }
+  });
+
+  it("keeps the ideas off the rankings", () => {
+    const ranked = new Set(site.results.map((r) => r.charity.id));
+    for (const r of ideas) expect(ranked.has(r.charity.id), r.charity.id).toBe(false);
+  });
+});

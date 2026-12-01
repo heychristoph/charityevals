@@ -1,0 +1,58 @@
+---
+// Ideas: every purely theoretical model (schema `theoretical`), an estimate of a charity idea from before
+// any charity ran it. They never rank (docs/normalization.md), so the rankings leave them out; here they
+// sit on the same scale, at the reader's values, laid out like the rankings.
+import Base from "../layouts/Base.astro";
+import Rankings from "../components/Rankings.tsx";
+import AssumptionsPanel from "../components/AssumptionsPanel.tsx";
+---
+
+<Base
+  title="Charity ideas"
+  description="Estimates of charity ideas, made before any charity ran them, on the same scale as the rankings and re-computed with your own values."
+  active="ideas"
+>
+  <div class="page layout">
+    <div class="main">
+      <header class="intro">
+        <h1>Charity ideas</h1>
+        <p class="dek">
+          Estimates of ideas for new charities, made before any charity ran them. They sit on the same scale as the
+          rankings but aren't ranked against charities: an estimate of an idea says little about the charity that
+          takes it up. <a href="/method#theoretical">More</a>
+        </p>
+      </header>
+      <Rankings client:load ideas />
+    </div>
+    <aside class="side" aria-label="Assumptions">
+      <AssumptionsPanel client:load />
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: var(--s7);
+    align-items: start;
+    padding-top: var(--s6);
+  }
+  .intro {
+    display: grid;
+    gap: var(--s3);
+    margin-bottom: var(--s6);
+  }
+  .dek {
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+  @media (max-width: 1000px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: var(--s6);
+    }
+  }
+</style>

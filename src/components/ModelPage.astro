@@ -74,7 +74,7 @@ const audit = auditOf(model.id);
 const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { year: "numeric", month: "long" }) : undefined);
 ---
 
-<Base title={meta.title} description={meta.description} schema={modelSchema(model, meta.description)} active="rankings">
+<Base title={meta.title} description={meta.description} schema={modelSchema(model, meta.description)} active={model.theoretical ? "ideas" : "rankings"}>
   <div class="page layout simple" style={`--cause: var(--cause-${model.cause})`} data-track-charity={charity.id} data-track-model={model.id}>
     <div class="main">
       <nav class="crumbs small" aria-label="Breadcrumb"><a href="/">Rankings</a> / <a href={`/causes/${charity.cause}`}>{CAUSE[charity.cause]}</a>{model.kind === "variant" && <> / <a href={modelUrl(lib, lib.models.get(model.extends!)!)}>{charity.name}</a></>}</nav>
@@ -108,12 +108,20 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
       </header>
       {model.theoretical && (
         <aside class="theory-note" role="note" aria-label="Purely theoretical estimate">
-          <p>
-            <strong>Purely theoretical.</strong> This is {possessive(owner.name)} estimate of the idea, written before {charity.name} existed, not of
-            the charity's own results. We show it because {charity.name} runs this programme today
-            (<a href={model.theoretical.url} rel="noopener">checked {fmtDate(model.theoretical.checked)}</a>: {model.theoretical.runs.replace(/\.$/, "")})
-            and no model of its actual work exists yet.
-          </p>
+          {model.theoretical.runs ? (
+            <p>
+              <strong>Purely theoretical.</strong> This is {possessive(owner.name)} estimate of the idea, written before {charity.name} existed, not of
+              the charity's own results. We show it because {charity.name} runs this programme today
+              (<a href={model.theoretical.url} rel="noopener">checked {fmtDate(model.theoretical.checked)}</a>: {model.theoretical.runs.replace(/\.$/, "")})
+              and no model of its actual work exists yet.
+            </p>
+          ) : (
+            <p>
+              <strong>Purely theoretical.</strong> This is {possessive(owner.name)} estimate of an idea for a new charity that no one runs yet
+              (<a href={model.theoretical.url} rel="noopener">the idea</a>, checked {fmtDate(model.theoretical.checked)}), not of any charity's
+              results. It never ranks.
+            </p>
+          )}
         </aside>
       )}
       {/* A model the browser has only as a summary (lib/browser-models.ts) hydrates once its full file has

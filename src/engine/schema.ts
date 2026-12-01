@@ -371,14 +371,18 @@ export const Model = z
     /** A purely theoretical estimate: written about an idea before the charity existed (Ambitious
      * Impact's idea reports), not from the charity's own results. Shown only while the charity runs the
      * modelled programme and no model of its actual work exists (owner decision 2026-10-31); the site
-     * flags it wherever the model or its dot appears. */
+     * flags it wherever the model or its dot appears. Without `runs`, an idea no charity runs yet
+     * (charityevals' own idea models, build-idea-cea): its charity record is the hypothetical new
+     * charity's. Never ranked (`ranks()`, src/engine/model.ts). */
     theoretical: z
       .object({
         /** Why it is theoretical, in one sentence. */
         reason: z.string(),
-        /** Evidence the charity runs the modelled programme today (what it runs, where). */
-        runs: z.string(),
-        /** The page that evidence is from. */
+        /** Evidence the charity runs the modelled programme today (what it runs, where). None for an
+         * idea no charity runs yet. */
+        runs: z.string().optional(),
+        /** The page that evidence is from; for an idea no charity runs yet, the idea's own write-up
+         * (the incubator's or funder's page that proposes it). */
         url: z.string().url(),
         /** When it was checked (YYYY-MM-DD). */
         checked: z.string(),
