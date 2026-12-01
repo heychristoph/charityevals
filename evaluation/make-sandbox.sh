@@ -45,7 +45,8 @@ mkdir -p "$dest/generated" # scripts write there (scripts/summaries.ts)
 if [ "$mode" = audit ]; then
   rsync -a "$src/models/grants/" "$dest/models/grants/" # an audit compares with peers, bulk imports included
   for id in "$@"; do rm -rf "$dest/audits/$id"; done
-  git_init
+  # No git here: the caller seeds the faults first, then makes the one commit (evaluation/backtest.ts), so
+  # no clean copy of the model is left in the sandbox's git objects.
   echo "sandbox (audit) at $dest without earlier audits of: $*"
   exit 0
 fi

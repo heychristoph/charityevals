@@ -255,6 +255,12 @@ function prepareAudit(modelId: string, dir: string, faults: Fault[] = []) {
     const text = readFileSync(src, "utf8");
     writeFileSync(join(sandbox, rel), JSON.stringify(applyFaults(raw, faults), null, text.startsWith('{\n "') ? 1 : 2) + "\n");
   }
+  // The sandbox's one commit, after the seeding: scripts read `git ls-files`, and no clean copy of the
+  // model may sit in its history.
+  const git = (...a: string[]) => execFileSync("git", ["-C", sandbox, "-c", "user.name=sandbox", "-c", "user.email=sandbox@localhost", ...a], { stdio: "ignore" });
+  git("init", "-q");
+  git("add", "-A");
+  git("commit", "-q", "-m", "sandbox");
   // generated/ (simulations, summaries) from the sandbox's own models, so the page figures the audit
   // tools print are the seeded model's, and the clean model's figures aren't left lying there.
   execFileSync("npx", ["tsx", "scripts/summaries.ts"], { cwd: sandbox, stdio: ["ignore", "ignore", "inherit"] });
