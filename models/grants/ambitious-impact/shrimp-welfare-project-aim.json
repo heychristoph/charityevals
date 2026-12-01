@@ -1,0 +1,127 @@
+{
+ "id": "shrimp-welfare-project-aim",
+ "name": "Shrimp Welfare Project: subsidised aeration on Vietnamese shrimp farms (Ambitious Impact, 2020 idea report)",
+ "kind": "charity",
+ "cause": "animal-welfare",
+ "beneficiaries": {"VNM":1},
+ "beneficiaries_note": "The countries the model's summary names: Vietnam.",
+ "missing_data": {"thin_share": 1, "note": "Thin: an Ambitious Impact idea-stage estimate, made before the charity ran the work: reach and effect are projections from research on other programmes."},
+ "estimate_basis": "marginal",
+ "charity": "shrimp-welfare-project",
+ "owner": "ambitious-impact",
+ "mobilised": false,
+ "bulk": true,
+ "summary": "Ambitious Impact's 2020 estimate (as Charity Entrepreneurship) for a new charity that pays part of the cost of aerating ponds on whiteleg shrimp farms in Vietnam, so the shrimp live with enough dissolved oxygen. The idea the Shrimp Welfare Project was founded on, though it never ran these subsidies. A minimal model from the report's text: its 160 welfare points per dollar before its counterfactual costs (36 after them, the figure kept in the evaluator view), with its 12% chance that shrimp are sentient divided back out. The report already counts the welfare lost if farmers stock more shrimp once the water is better. Its Guesstimate model is public but, as it stands, doesn't give the report's figures. Welfare points have no exchange rate to the site's scale, so a bridge of ours turns them into days of disabling pain, weighed by Rethink Priorities' welfare range for shrimp.",
+ "source": {
+  "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_e180d0f6ed634523a1e5ffa6f56c1dcf.pdf",
+  "publisher": "Ambitious Impact (Charity Entrepreneurship)",
+  "title": "Research Report: Animal Welfare – Shrimp Welfare (CE 2020 recommended idea), section 5: cost-effectiveness analysis",
+  "published": "2020-08",
+  "retrieved": "2026-12-01",
+  "license": "CC BY 4.0 (Zenodo record 22126409, https://zenodo.org/records/22126409)"
+ },
+ "evaluator": {"name": "Ambitious Impact", "assumptions": {"resource_shares": 0}},
+ "resources": [],
+ "sections": [
+  {"id": "cea", "title": "Cost-effectiveness analysis (report, section 5)", "explainer": "Ambitious Impact's figures as the report states them. Its Guesstimate model (getguesstimate.com/models/16040, last edited 5 August 2020) holds the inputs (farms reached, shrimp per farm, welfare points gained per shrimp-year, aeration costs, a 50% chance of success over ten years), but run as it stands it gives about 44 welfare points per dollar before counterfactual costs and a negative figure after them, not the report's 160 and 36, so this model starts from the report's stated figures."},
+  {"id": "staff_pay", "title": "Staff pay below market", "kind": "ours", "explainer": "charityevals' step, not Ambitious Impact's: with credit by share of resources on, staff's forgone pay counts as part of the cost."},
+  {"id": "wp_bridge", "title": "From welfare points to days of pain (ours)", "kind": "ours", "explainer": "charityevals' bridge, not Ambitious Impact's. Ambitious Impact's welfare points (used until 2023) count one point of an animal's welfare score (−100 to +100) for one year, times its chance that the animal is sentient. We take the sentience discount out (Rethink Priorities' weight below already allows for it) and turn each welfare-point-year into days of disabling pain on the shrimp's own scale (shared figure, with a range)."},
+  {"id": "species", "title": "In chicken pain days", "kind": "ours", "explainer": "charityevals' species step, the same for every animal model: days of pain for each species, weighed by how much it can suffer relative to a chicken (Rethink Priorities)."}
+ ],
+ "story": {"sentence":"$1,000 helps a new charity pay for aerating shrimp ponds on Vietnamese farms, giving **{1000 * shrimp_per_dollar} farmed shrimp** enough oxygen in the water and sparing them **{1000 * pain_days_shrimp} days of disabling pain**.","questions":{"wp_per_dollar_before_counterfactuals":"On a welfare scale from −100 to 100 points, how many points a year, times the years each shrimp lives and the chance it can feel, does each dollar gain for farmed shrimp?","probability_of_sentience":"What is the chance that shrimp can feel pain at all?","pain_days_shrimp":"How many days of disabling pain is one point of welfare for one year worth?","ced_shrimp":"How much can a shrimp suffer, compared with a chicken?"},"steps":[{"total":"1000|$","text":"given to a new charity subsidising aeration on shrimp farms, the idea the Shrimp Welfare Project was founded on"},{"op":"× {shrimp_per_dollar}","text":"shrimp helped per dollar, as Ambitious Impact counts them"},{"total":"1000 * shrimp_per_dollar","text":"farmed shrimp living with enough oxygen in the water"},{"op":"× {pain_days_shrimp / shrimp_per_dollar}","text":"days of disabling pain spared for each, allowing for the chance the charity fails and for the extra shrimp farmed if farmers stock more"},{"total":"1000 * pain_days_shrimp","text":"days of disabling pain spared for farmed shrimp"},{"op":"× {result / (1000 * pain_days_shrimp)}","text":"years of healthy life for each, weighing how much a shrimp can suffer, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "rows": [
+  {
+   "id": "wp_per_dollar_before_counterfactuals",
+   "domain": "positive",
+   "label": "Welfare points affected per dollar, with subsidised aeration, before counterfactual costs",
+   "section": "cea",
+   "unit": "welfare points per dollar",
+   "format": "number",
+   "value": 160,
+   "kind": "estimate",
+   "source": {
+    "title": "CE Research Report: Shrimp Welfare (2020), section 5.1 Overview",
+    "url": "https://zenodo.org/records/22126409",
+    "cell": "PDF page 28, section 5.1",
+    "quote": "Improving dissolved oxygen levels for farmed whiteleg shrimp may affect a total of ~160 welfare points (WP) per dollar when subsidizing aeration. Put another way, we can positively impact the lives of roughly 450 individual shrimps per dollar."
+   },
+   "explainer": "Ambitious Impact's headline: welfare points affected per dollar of the new charity's expected costs over ten years, with the charity paying for farmers' aeration. It counts the shrimp's better lives with enough dissolved oxygen (the report's direct effects, about 130 million welfare points) net of the welfare lost if farmers use the better water to stock more shrimp (it assumes they raise stocking by a quarter of what the extra aeration allows), and its 50% chance the charity succeeds. Welfare points are already multiplied by the 12% chance that shrimp are sentient (below). The report gives no range for this figure."
+  },
+  {
+   "id": "shrimp_per_dollar",
+   "domain": "positive",
+   "label": "Shrimp whose lives are improved per dollar",
+   "section": "cea",
+   "unit": "shrimp per dollar",
+   "format": "number",
+   "value": 450,
+   "kind": "estimate",
+   "source": {
+    "title": "CE Research Report: Shrimp Welfare (2020), section 5.1 Overview",
+    "url": "https://zenodo.org/records/22126409",
+    "cell": "PDF page 28, section 5.1",
+    "quote": "Put another way, we can positively impact the lives of roughly 450 individual shrimps per dollar."
+   },
+   "explainer": "The same result counted in shrimp rather than welfare points (not discounted by the chance they are sentient). Shown for the story; the result reads the welfare points."
+  },
+  {
+   "id": "counterfactual_wp_per_dollar",
+   "label": "Welfare points per dollar lost to the co-founders' and funding's counterfactuals",
+   "section": "cea",
+   "unit": "welfare points per dollar",
+   "format": "number",
+   "formula": "0",
+   "expected": 124,
+   "published": 124,
+   "explainer": "**Changed for consistency.** Ambitious Impact subtracts what the co-founders and the funding would have achieved elsewhere: 74 million welfare points for the co-founders and 18 million for the funding (report section 5.7), which bring the 160 welfare points per dollar down to 36 (section 5.1: \"If we include counterfactual costs of funding and co-founders, we can expect to affect 36 welfare points per dollar\"). The report gives the result both ways but not this step per dollar, so Ambitious Impact's figure here is the difference of its two results, 160 − 36 = 124, kept in the evaluator view. No other evaluator does this, and it double-counts the comparison the ranking itself makes, so our view leaves it out (owner decision 2026-10-31). Staff's forgone pay is counted instead by our staff-pay step under credit by share of resources."
+  },
+  {
+   "id": "wp_per_dollar",
+   "label": "Welfare points affected per dollar, with subsidised aeration",
+   "section": "cea",
+   "unit": "welfare points per dollar",
+   "format": "number",
+   "formula": "wp_per_dollar_before_counterfactuals - counterfactual_wp_per_dollar",
+   "expected": 36,
+   "explainer": "Ambitious Impact's bottom line with its counterfactual costs (36 welfare points per dollar, report section 5.1). In our view, which leaves those out, this is the {{row:wp_per_dollar}} before them."
+  },
+  {
+   "id": "probability_of_sentience",
+   "domain": "share",
+   "label": "Probability that shrimp are sentient",
+   "section": "cea",
+   "format": "percent",
+   "value": 0.12,
+   "kind": "judgment",
+   "source": {
+    "title": "CE Research Report: Shrimp Welfare (2020), section 5.4 Direct effects",
+    "url": "https://zenodo.org/records/22126409",
+    "cell": "PDF page 30, section 5.4",
+    "quote": "Note that welfare points are discounted by sentience, whereas number of shrimp helped is not. We estimate a 12% probability that shrimp are sentient, based on a discounted average estimate of the sentience of crustaceans found by reports by Open Philanthropy and Rethink Priorities."
+   },
+   "explainer": "Ambitious Impact's chance that shrimp are sentient, already multiplied into its welfare points (its Guesstimate's 5,000 draws average 11.9%). Our bridge divides it back out, since Rethink Priorities' welfare range used below already allows for the chance. The report also says it treated a shrimp as of equal moral weight to a chicken; our species step uses Rethink Priorities' welfare range instead."
+  },
+  {"id": "staff_cost_share", "section": "staff_pay", "label": "Staff pay as a share of program cost", "format": "percent", "explainer": "Default for programs where staff deliver the help themselves: the modelled charity's costs are mostly its staff (two co-founders and four local staff working with farmers), with the aeration subsidies about a fifth (the report's $160,000 over ten years). Our judgment; the report gives no exact breakdown.", "formula": "@staff_pay.share_staff_delivered"},
+  {"id": "salary_gap", "section": "staff_pay", "label": "Pay gap versus comparable jobs elsewhere", "format": "percent", "explainer": "Field staff at nonprofits often earn somewhat less than in comparable jobs. Our judgment.", "formula": "@staff_pay.gap_health_field"},
+  {"id": "salary_sacrifice", "section": "staff_pay", "label": "Salary forgone by staff per dollar of cost (in-kind donation)", "format": "number", "formula": "staff_cost_share * salary_gap / (1 - salary_gap)"},
+  {"id": "donor_cost_share", "section": "staff_pay", "label": "Share of the full cost paid in cash", "format": "percent", "formula": "1 / (1 + if($resource_shares, salary_sacrifice, 0))", "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%."},
+  {"id": "wp_per_donor_dollar", "section": "staff_pay", "label": "Welfare points affected per dollar you give", "format": "number", "formula": "wp_per_dollar * donor_cost_share", "explainer": "Ambitious Impact's welfare points per dollar (in our view without its counterfactual costs, so {{row:wp_per_dollar}}), times the share of the full cost paid in cash. Ambitious Impact neither discounts the welfare points nor the costs of its ten years; both come year by year in about the same proportion (about ten farms a year), so discounting both would change the ratio little and none is added."},
+  {"id": "wp_given_sentience_shrimp", "section": "wp_bridge", "label": "Welfare points per dollar you give, before the sentience discount: farmed shrimp", "format": "number", "formula": "wp_per_donor_dollar / probability_of_sentience", "explainer": "Ambitious Impact's welfare points, all for farmed whiteleg shrimp, with its 12% probability that shrimp are sentient divided back out."},
+  {"id": "pain_days_shrimp", "section": "wp_bridge", "label": "Days of disabling pain spared per dollar you give: farmed shrimp", "format": "number", "formula": "wp_given_sentience_shrimp * @aim_wp.pain_days_per_wp_year", "explainer": "Welfare-point-years for farmed shrimp times the days of disabling pain one welfare-point-year stands for (shared figure: 2.1, range 1.09 to 9.09, calibrated on Ambitious Impact's own welfare points and suffering-adjusted days for hens moved out of battery cages). These are the shrimp's own days, before weighing by species. The bridge from welfare points to days of pain (2.1, 1.09 to 9.09) is our judgment, not Ambitious Impact's figure (facts: aim_wp.pain_days_per_wp_year, kind judgment)."},
+  {"id": "ced_shrimp", "section": "species", "label": "Chicken-equivalent pain days averted per dollar you give: farmed shrimp", "format": "number", "formula": "pain_days_shrimp * @welfare_ranges.shrimp_vs_chicken", "explainer": "The days of pain for farmed shrimp, weighed by how much a shrimp can suffer relative to a chicken (Rethink Priorities' median, about a tenth of a chicken, with a very wide range). **Changed for consistency:** Ambitious Impact treated a shrimp as of equal moral weight to a chicken, beyond its 12% chance of sentience."},
+  {"id": "ced_per_donor_dollar", "section": "species", "label": "Chicken-equivalent pain days averted per dollar you give", "format": "number", "formula": "ced_shrimp", "explainer": "Days of disabling pain spared, counted as a chicken's. The charity pays for the aeration itself (own delivery), so no mobiliser's share applies. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."}
+ ],
+ "output": {
+  "row": "ced_per_donor_dollar",
+  "unit": "ced",
+  "label": "Chicken-equivalent pain days averted per dollar you give",
+  "native": {"row": "wp_per_dollar", "unit": "welfare points per dollar (subsidised aeration, after counterfactual costs)"},
+  "species": ["shrimp"]
+ },
+ "theoretical": {
+  "reason": "Ambitious Impact's estimate of the idea, written before the charity existed; not based on the charity's own results.",
+  "runs": "The Shrimp Welfare Project works with shrimp producers, seafood suppliers and retailers on higher-welfare farming, above all at harvest and slaughter; its Humane Slaughter Initiative gives producers electrical stunners at little or no cost, and its Sustainable Shrimp Farming in India programme trains farmers (sludge removal, chilling instead of suffocation, lower stocking densities). It never ran the aeration subsidies for Vietnamese farms that this estimate models.",
+  "url": "https://www.shrimpwelfareproject.org/",
+  "checked": "2026-12-01"
+ }
+}
