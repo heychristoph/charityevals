@@ -1,6 +1,6 @@
 ### Summary
 
-This is an idea, not a charity. It is the AI-first version of farm-level fish welfare work: a new charity in Andhra Pradesh, India, would give carp farmers an adviser on WhatsApp, in Telugu and by voice, that reads the water tests they take at dawn and tells them at once how to correct low oxygen and poor water, with a few field officers who recruit farms and check a sample instead of visiting every farm each month. Counting a dollar as part of the new charity's first five years, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about **{{result}} years of healthy life per 1,000 dollars**. At the site's default weight of a fish against a person, most of that is the farmers' income gain; the fish's own part is {{row:sads_per_dollar}} suffering-adjusted days averted per dollar. Almost every number is a judgment: no one runs this yet, and no study measures how much better pond water spares a farmed carp.
+This is an idea, not a charity. It is the AI-first version of farm-level fish welfare work: a new charity in Andhra Pradesh, India, would give carp farmers an adviser on WhatsApp, in Telugu and by voice, that reads the water tests they take at dawn and tells them at once how to correct low oxygen and poor water, with a few field officers who recruit farms and check a sample instead of visiting every farm each month. Counting a dollar as part of the new charity's first five years, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about **{{result}} years of healthy life per 1,000 dollars**. **This is filed as an animal welfare idea, but at the site's default weights almost all of that figure is people's income: {{row:farmers_share_of_result}} is the carp farmers' income gain and only {{row:fish_share_of_result}} is the fish's suffering averted.** The fish's own result is {{row:sads_per_dollar}} suffering-adjusted days averted per dollar (the model's native unit); it would dominate only at a far higher weight of a fish's suffering against a person's than the site's default. Almost every number is a judgment: no one runs this yet, and no study measures how much better pond water spares a farmed carp.
 
 ### What the idea is
 
@@ -22,39 +22,40 @@ What the AI changes:
 - **Who answers.** The adviser answers each reading at once, at any hour, in the farmer's language; a person reviews a sample of answers and every answer about chemicals, drugs or mass deaths.
 - **What the field staff do.** They recruit and train farms and re-check a sample, about {{row:farms_per_field_officer}} farms each rather than the farms one officer can visit every month.
 - **Costs.** The AI itself costs a few dollars a farm a year at today's published prices; field officers, test kits and human review make up the rest of the programme's costs, about {{row:variable_costs_later_years}} a year at full size on top of the small team.
-- **Reach.** About {{row:farms_reached}} farms by year five, several times what a visit-based programme reaches in the same time.
+- **Reach.** About {{row:farms_reached}} farms by year five, about 2.7 times the fish a visit-based programme monitors after five years.
 
 What it may lose: farmers may act less on a bot's advice than a visitor's, and a wrong answer can harm fish. Both are explicit rows below.
 
-Farmers also gain: fewer fish lost to oxygen crashes and disease, fewer emergency harvests sold at half price. That gain is counted too.
+Farmers also gain: fewer fish lost to oxygen crashes and disease, fewer emergency harvests sold at under half price. That gain is counted too, and at the site's default weights it is most of the result.
 
 ### How the model works
 
 - **What a dollar is**: a dollar of the new charity's budget over its first five years (the site's shared span for ideas). Year one costs the shared first-year budget of an incubated charity, spent building and piloting the adviser; later years the shared fixed costs plus the programme's own costs, growing into full size. Those costs are built from their parts: field officers at about {{row:field_officer_cost}} a year each, one for every {{row:farms_per_field_officer}} farms; test kits at {{row:test_kit_cost_per_farm}}, AI running costs at {{row:ai_cost_per_farm}} and human review at {{row:review_cost_per_farm}} a farm a year. That is about {{row:cost_total}} in all.
 - **Reach**: {{row:share_reached}} of Andhra Pradesh's carp ponds by year five, about {{row:farms_reached}} farms with {{row:fish_per_farm}} fish each; {{row:share_not_yet_compliant}} of those fish are on farms that do not already test and correct their water.
-- **Effect**: the shared figure for this change, {{row:sads_per_animal_year}} suffering-adjusted days averted a fish-year (our judgment: about 30 days a year of poor water, a few hours of distress on each, three fifths averted, plus chronic stress and disease).
-- **Years**: each farm counts the years it uses the adviser within the budget, {{row:years_served_per_farm}} on average, capped by the site's standard years a change counts, from about {{row:years_until_effect}} years after the money is given, discounted.
-- **Adjustments**: no study's effect is used, so there is no validity adjustment; the thin evidence is the site's missing-data discount. Then other advisers reaching the same farms ({{row:counterfactual_adj}} left), the charity's share among those doing the work and the mobiliser's share for the farmers who act; the share of the full practice a farm keeps up under visit-based advice ({{row:implementation_adj}}); and the **AI-quality row**, {{row:ai_vs_visit_adoption}} of that under the AI-first design, anchored on a randomised trial in which a smartphone app achieved about two thirds of in-person extension's effect on adoption.
+- **Effect**: the shared figure for this change, {{row:sads_per_animal_year}} suffering-adjusted days averted a fish-year (our judgment: about 25 days a year of poor water, a few hours of distress on each, three fifths averted, plus chronic stress and disease).
+- **Years**: the farm-years served within the budget, {{row:years_served_per_farm}} for each farm on the adviser in year five (a delivery flow, never capped by the setting for won reforms), plus the {{row:practice_kept_after_share}} of the practice farms keep after the service ends, counted until the site's standard years a change counts run out from adoption: {{row:years_of_impact}} years in all, from about {{row:years_until_effect}} years after the money is given, discounted.
+- **Adjustments**: no study's effect is used, so there is no validity adjustment; the thin evidence is the site's missing-data discount. Then other advisers reaching the same farms during the years served ({{row:counterfactual_adj}} left) and the charity's share among those doing the work; for the fish, also the mobiliser's share for the farmers who carry the change out (not for their own income, where they are a service's users); the share of the full practice a farm keeps up under visit-based advice ({{row:implementation_adj}}); and the **AI-quality row**, {{row:ai_vs_visit_adoption}} of that under the AI-first design, anchored on a randomised trial in which a smartphone app achieved about two thirds of in-person extension's effect on adoption.
 - **Side effects**: farmers stocking or growing more fish once they can keep oxygen up ({{row:intensification_side_effect}} of the result), and harm from wrong AI answers ({{row:ai_error_side_effect}}).
-- **Farmers**: the same fish-years and adjustments, times the crop's value per fish ({{row:crop_value_usd_per_fish}}), the net gain at full practice ({{row:farmer_net_gain_share}} of it) and its value to a carp-farming household, whose consumption is about {{row:farmer_consumption_multiple}} times India's survey mean.
+- **Farmers**: the same fish-years and adjustments without the mobiliser's share, times the crop's value per fish ({{row:crop_value_usd_per_fish}}) and the net gain at full practice, {{row:farmer_net_gain_share}} of it: built from the FAO survey's own figures as {{row:crop_lost_to_water_share}} of the crop lost to poor water (deaths and emergency harvests), {{row:loss_averted_share}} of it averted, less {{row:added_pumping_cost_share}} of added pumping (all power and diesel is 1.7% of the crop). Valued for a carp-farming household whose consumption is about {{row:farmer_consumption_multiple}} times India's survey mean, from the survey's margins for lessees and owners, and less the losses wrong AI answers cause.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for scale on average. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Animals**: the fish's suffering is counted in fish's days of pain and converted with the site's fish welfare range; the farmers' gain enters through the site's money conversion.
 
 ### What drives the result
 
-- the farmers' net gain from keeping their water right, and how well-off they are;
-- the mobiliser's share and the missing-data discount (shared);
+- the missing-data discount (shared);
+- the share of the crop poor water costs an ordinary farm, and how much of it testing saves;
 - the share of the state's carp farms the charity signs up;
 - how many farmers act on the AI's advice, and how much a visited farm does;
+- how well-off the farmers are, and the conversion of money into healthy years (shared);
 - at other weights of a fish against a person, the suffering better water spares a carp.
 
-About one draw in five of the simulation is zero, where the new charity closes, and some more are below zero, where pumping costs outweigh the fish saved.
+About one draw in five of the simulation is zero, where the new charity closes.
 
 ### Biggest uncertainties
 
 - **How much better water spares a fish.** No study measures it; the shared figure runs from 0.3 to 10 suffering-adjusted days a fish-year.
 - **Whether farmers act on a bot.** The trials compare phone and app advice with in-person extension for crops, not fish, and generative advisers are new; one trial of an AI mentor found it helped stronger businesses and hurt weaker ones.
-- **The farmers' gain.** Phone advice raised crop yields about 4% on average, but a voice hotline in India found no yield gain; this row decides most of the result at the default weights.
+- **The farmers' gain.** No study measures what Andhra Pradesh carp farms lose to poor water; the model builds it from the FAO survey's harvest weights, emergency-harvest prices and pumping costs. The crop-advice trials (yields up about 4% on average, none in a voice-hotline trial in India) are averages over all farmers offered advice and only context. This decides most of the result at the default weights.
 - **Reach.** Whether five field officers can sign up a thousand farms that keep testing is a guess.
 
 ### What isn't modelled
@@ -63,17 +64,18 @@ About one draw in five of the simulation is zero, where the new charity closes, 
 - **Provider, platform and data rules**: a model provider's or WhatsApp's terms and prices, and India's data-protection rules for farmers' data.
 - **Reputational harm from an AI error**: a fish kill blamed on the bot could cost farmers' trust; the direct harm to fish is a row, the loss of trust is not.
 - **Density and handling advice**: the adviser would also give density limits and gentler netting, but density cannot be checked by phone and the shared figure covers water only.
-- **Practices kept afterwards and farms served after year five**: later money's, or uncounted.
+- **Farms served after year five**: later money's. The part of the practice farms keep after the service ends is counted, with a judged share.
 - **Shrimp and other states**: a shrimp version needs its own figure and model.
 - **Antibiotics and chemicals**: better water may cut treatments, or advice may prompt them.
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site; the founders' forgone pay counts when credit by share of resources is on.
 
 ### How this model was checked
 
-Preflight passes. The independent audit (audit-cea, idea models) is run by the orchestrator of this batch; its rounds will be recorded here.
+Preflight passes. An independent audit (audit-cea, idea models) found in its first round: the farmers' own income gain cut by the mobiliser's share, as if they were a third party in their own gain (now credited as a service's users, the fish keeping the mobiliser's share); the years a farm is served capped by the setting for won reforms (the served years are now a delivery flow, never capped; only the part of the practice kept after the service ends is counted until that setting runs out, a better fix than dropping the setting, which the template requires and which has a real question to answer there); the farmers' net gain a bare judgment (now built from the FAO survey's own losses and pumping costs, which raised it); the farmers' consumption above the survey's margins (now from them, lowered); and, smaller, the years served per farm, the reach against Fish Welfare Initiative's in fish, the AI-error harm to farmers, the shared figure's case against fewer poor-water days, and some sources.
 
 ### Sources
 
+- Fabregas et al. (2024), [six experiments in East Africa](https://doi.org/10.2139/ssrn.4709123); Larochelle et al. (2019), [text reminders](https://doi.org/10.1080/00220388.2017.1393522): whether advice lasts.
 - Fish Welfare Initiative, [2025 Monitoring and Evaluation Report](https://www.fishwelfareinitiative.org/post/m-e-january2026), [July 2026 report](https://www.fishwelfareinitiative.org/post/m-e-july2026), [programme updates](https://www.fishwelfareinitiative.org/post/ara-updates), [dissolved-oxygen study](https://www.fishwelfareinitiative.org/post/do-findings), [data release](https://www.fishwelfareinitiative.org/post/data-release-2026) and [Form 990s](https://projects.propublica.org/nonprofits/organizations/852065536): the non-AI version of the work.
 - FAO Fisheries and Aquaculture Technical Paper 578, [Feeding and feed management of Indian major carps in Andhra Pradesh](https://www.fao.org/4/i3146e/i3146e.pdf) (2013): area, stocking, yields, low oxygen.
 - Giulivi et al. (2022), [Getting the message out](https://doi.org/10.1111/ajae.12348); Gouroubera et al. (2025), [mobile phone-mediated scaling of agricultural technologies](https://doi.org/10.3389/fsufs.2024.1514546); Fabregas, Kremer and Schilbach (2019), [the case of agricultural advice](https://doi.org/10.1126/science.aay3038); Cole and Fernando (2021), ['Mobile'izing agricultural advice](https://doi.org/10.1093/ej/ueaa084); Otis et al. (2024), [the uneven impact of generative AI on entrepreneurial performance](https://doi.org/10.1287/mnsc.2024.06909): phone and AI advice against in-person.
