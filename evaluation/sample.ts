@@ -14,6 +14,7 @@
 // in a case of the same mode, unpublished owners.
 
 import { buildLibrary, headline, assumptionValues, type Library, type ResolvedModel } from "../src/engine/model";
+import { isSideSheet } from "../src/engine/ranking";
 import { applyFaults, type Fault } from "./audit-faults";
 import type { Case, Mode } from "./backtest";
 import type { Num } from "./leaks";
@@ -44,7 +45,8 @@ export type Repo = { models: any[]; facts: any[]; charities: any[]; owners: any[
 export function evaluatorModels(lib: Library): Map<string, ResolvedModel[]> {
   const out = new Map<string, ResolvedModel[]>();
   for (const m of lib.models.values()) {
-    if (!m.output || m.owner === "charityevals" || m.theoretical || !m.charity) continue;
+    // Side sheets (upper bounds, breakeven, value of information) test a decision; they never rank, so never a reference.
+    if (!m.output || m.owner === "charityevals" || m.theoretical || !m.charity || isSideSheet(m)) continue;
     (out.get(m.charity) ?? out.set(m.charity, []).get(m.charity)!).push(m);
   }
   return out;

@@ -28,7 +28,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { assumptionValues, buildLibrary, compute, headline, type Library, type ResolvedModel } from "../src/engine/model";
+import { assumptionValues, buildLibrary, compute, headline, type Distribution, type Library, type ResolvedModel } from "../src/engine/model";
 import { modelRange, storedDistribution } from "../src/engine/figures";
 import { checkModel } from "../src/engine/check-model";
 import { simulate } from "../src/engine/montecarlo";
@@ -141,12 +141,17 @@ function libraryWith(raw: any, dir: string): Library {
     })],
     [...r.charities.filter((c) => !runCharities.some((e) => e.id === c.id)), ...runCharities],
     r.owners,
+    { distributions: storedSims() },
   );
 }
+/** The simulations the site stores (generated/distributions.json): the risk factor and ranges of the models
+ * a compared model reads live come from them, as on the site. figure() simulates the compared model itself. */
+let sims: Record<string, Distribution> | undefined;
+const storedSims = () => (sims ??= existsSync(join(root, "generated/distributions.json")) ? read(join(root, "generated/distributions.json")) : {});
 let repoLib: Library | undefined;
 const library = () => {
   const r = loadRepo();
-  return (repoLib ??= buildLibrary(r.models, r.assumptions, r.facts, r.charities, r.owners));
+  return (repoLib ??= buildLibrary(r.models, r.assumptions, r.facts, r.charities, r.owners, { distributions: storedSims() }));
 };
 
 // --- Leak signs between two models of a library -------------------------------------------------------
@@ -277,9 +282,13 @@ type Fig = { mid: number; lo: number; hi: number };
 /** Central figure and range; with `inputs`, the range is simulated again with those rows fixed (so an
  * idea's "if it succeeds" range carries no failure draws). */
 function figure(lib: Library, m: ResolvedModel, av: Record<string, number>, inputs: Record<string, number> = {}): Fig {
-  const mid = headline(lib, m, av, inputs);
+  // The model's own simulation goes into the library before the headline, which reads its risk factor
+  // from it (riskNode), as the site's does from the stored one.
   const dist = Object.keys(inputs).length ? simulate(lib, m, 2000, av, inputs) : storedDistribution(lib, m);
-  const { low, high } = modelRange(dist ? { ...lib, distributions: { [m.id]: dist } } : lib, m, mid, av, undefined, inputs);
+  const { [m.id]: _stale, ...others } = lib.distributions ?? {};
+  const withSim: Library = { ...lib, distributions: dist ? { ...others, [m.id]: dist } : others };
+  const mid = headline(withSim, m, av, inputs);
+  const { low, high } = modelRange(withSim, m, mid, av, undefined, inputs);
   return { mid, lo: low, hi: high };
 }
 const figCell = (f: Fig) => `${fmt(f.mid)} (${fmt(f.lo)}–${fmt(f.hi)})`;
