@@ -428,9 +428,12 @@ function collect(caseId: string, dirArg: string) {
   const copy = (from: string, to: string) => { if (existsSync(from)) { mkdirSync(join(to, ".."), { recursive: true }); writeFileSync(to, readFileSync(from)); return true; } return false; };
   const id = runModelId(c);
   const audits = [join(sb, "audits", id), join(sb, "audits")].filter((d) => existsSync(d));
-  for (const d of audits) for (const f of readdirSync(d).filter((f) => /^audit-r\d+\.md$/.test(f))) copy(join(d, f), join(out, f));
+  const fresh = audits.flatMap((d) => readdirSync(d).filter((f) => /^audit-r\d+\.md$/.test(f)).map((f) => join(d, f)));
+  // An audit run is its findings: check this sandbox made them, before an earlier run's copy is replaced.
+  if (c.mode === "audit" && !fresh.some((p) => p.endsWith("/audit-r1.md"))) throw new Error(`${caseId}: no audit-r1.md in ${sb}/audits/${id}`);
+  for (const f of readdirSync(out).filter((f) => /^audit-r\d+\.md$/.test(f))) rmSync(join(out, f)); // no stale rounds
+  for (const p of fresh) copy(p, join(out, p.slice(p.lastIndexOf("/") + 1)));
   if (c.mode === "audit") {
-    if (!existsSync(join(out, "audit-r1.md"))) throw new Error(`${caseId}: no audit-r1.md in ${sb}/audits/${id}`);
     console.log(`collected ${caseId}`);
     return;
   }
