@@ -53,6 +53,12 @@
    "title": "Results - Chad (Main CEA rows 200 to 203)"
   },
   {
+   "id": "left_out",
+   "title": "Effects Ambitious Impact's main model leaves out",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: the good the programme does beyond the deaths AIM counts."
+  },
+  {
    "id": "staff_pay",
    "title": "Staff pay below market",
    "kind": "ours",
@@ -65,7 +71,49 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 gives oral rehydration salts and zinc to families of young children in Chad, averting **{1000 * deaths_averted_npv / cost_npv} deaths of children** from diarrhoea.","questions":{"ors_current_treatment_rate_chad":"How many children with diarrhoea in Chad get oral rehydration salts today?","chw_compliance_to_intervention":"What share of health workers hand out the co-packs?","ors_mortality_effect":"How much do oral rehydration salts cut deaths from diarrhoea?","share_of_population_reached_at_scale":"What share of Chad's young children does the charity reach at full scale?","probability_of_success":"How likely is the charity to win over health workers and officials?","ors_treatment_rate_increase_assumed":"How fast does the use of oral rehydration salts rise each year?"},"steps":[{"total":"1000|$","text":"given to Clear Solutions"},{"op":"÷ {cost_npv / deaths_averted_npv|$}","text":"per child's death from diarrhoea averted, over 13 years"},{"total":"1000 * deaths_averted_npv / cost_npv","text":"deaths of children averted"},{"op":"× {result / (1000 * deaths_averted_npv / cost_npv)}","text":"years of healthy life for each, after weighing the evidence, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "$1,000 gives oral rehydration salts and zinc to families of young children in Chad, averting **{1000 * deaths_averted_npv / cost_npv} deaths of children** from diarrhoea.",
+  "questions": {
+   "ors_current_treatment_rate_chad": "How many children with diarrhoea in Chad get oral rehydration salts today?",
+   "chw_compliance_to_intervention": "What share of health workers hand out the co-packs?",
+   "ors_mortality_effect": "How much do oral rehydration salts cut deaths from diarrhoea?",
+   "share_of_population_reached_at_scale": "What share of Chad's young children does the charity reach at full scale?",
+   "probability_of_success": "How likely is the charity to win over health workers and officials?",
+   "ors_treatment_rate_increase_assumed": "By how much does the use of oral rehydration salts rise each year, as a share of today's rate?",
+   "morbidity_adj": "How much do fewer and shorter illnesses add to the years saved by averting deaths?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to Clear Solutions"
+   },
+   {
+    "op": "÷ {cost_npv / deaths_averted_npv|$}",
+    "text": "per child's death from diarrhoea averted, over 13 years"
+   },
+   {
+    "total": "1000 * deaths_averted_npv / cost_npv",
+    "text": "deaths of children averted"
+   },
+   {
+    "op": "× {1000 * dalys_per_dollar / (1000 * deaths_averted_npv / cost_npv)}",
+    "text": "years of healthy life for each death averted, with fewer and shorter illnesses"
+   },
+   {
+    "total": "1000 * dalys_per_dollar",
+    "text": "years of healthy life, before weighing results nobody has measured yet"
+   },
+   {
+    "op": "× {result / (1000 * dalys_per_dollar)|%}",
+    "text": "kept after weighing results nobody has measured yet, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "story": {"sentence":"$1,000 gives oral rehydration salts and zinc to families of young children in Chad, averting **{1000 * deaths_averted_npv / cost_npv} deaths of children** from diarrhoea.","questions":{"ors_current_treatment_rate_chad":"How many children with diarrhoea in Chad get oral rehydration salts today?","chw_compliance_to_intervention":"What share of health workers hand out the co-packs?","ors_mortality_effect":"How much do oral rehydration salts cut deaths from diarrhoea?","share_of_population_reached_at_scale":"What share of Chad's young children does the charity reach at full scale?","probability_of_success":"How likely is the charity to win over health workers and officials?","ors_treatment_rate_increase_assumed":"By how much does the use of oral rehydration salts rise each year, as a share of today's rate?","morbidity_adj":"How much do fewer and shorter illnesses add to the years saved by averting deaths?"},"steps":[{"total":"1000|$","text":"given to Clear Solutions"},{"op":"÷ {cost_npv / deaths_averted_npv|$}","text":"per child's death from diarrhoea averted, over 13 years"},{"total":"1000 * deaths_averted_npv / cost_npv","text":"deaths of children averted"},{"op":"× {1000 * dalys_per_dollar / (1000 * deaths_averted_npv / cost_npv)}","text":"years of healthy life for each death averted, with fewer and shorter illnesses"},{"total":"1000 * dalys_per_dollar","text":"years of healthy life, before weighing results nobody has measured yet"},{"op":"× {result / (1000 * dalys_per_dollar)|%}","text":"kept after weighing results nobody has measured yet, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "discount_rate",
@@ -290,7 +338,8 @@
    "section": "main_cea",
    "formula": "chw_labour_cost_per_treatment",
    "expected": 0.1823717138,
-   "format": "usd"
+   "format": "usd",
+   "explainer": "The report's text gives \"~USD 0.04/treatment\" for paying health workers (p. 24); that is not Chad's figure. The sheet's Chad figure, $0.18 per treatment (Calculations!B22: 12 minutes per household visit over the children treated, at the health worker's pay), is the one used."
   },
   {
    "id": "logistics_cost_as_proportion_of_p_treatment_cost",
@@ -362,16 +411,21 @@
    "id": "share_of_population_reached_at_scale",
    "label": "Share of the population reached at scale",
    "section": "main_cea",
-   "value": 0.65,
+   "value": {
+    "low": 0.4,
+    "best": 0.65,
+    "high": 0.8
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1spYMqtEloMloUAYJov8bfGDi6WOyt738-NXLqx85gHk/edit",
     "cell": "Main CEA!B98"
    },
-   "explainer": "Assumed best guess",
+   "explainer": "Assumed best guess\n\nRange is ours: 40% to 80% of Chad's young children reached at full scale, around AIM's 65% \"assumed best guess\".",
    "format": "percent",
-   "domain": "share"
+   "domain": "share",
+   "interval": 0.9
   },
   {
    "id": "time_spent_preparing_intervention_year",
@@ -854,16 +908,21 @@
    "id": "probability_of_success",
    "label": "Probability of success: the charity aligns stakeholders (health worker buy-in and so on)",
    "section": "main_cea",
-   "value": 0.8,
+   "value": {
+    "low": 0.6,
+    "best": 0.8,
+    "high": 0.95
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1spYMqtEloMloUAYJov8bfGDi6WOyt738-NXLqx85gHk/edit",
     "cell": "Main CEA!B111"
    },
-   "explainer": "Best guess",
+   "explainer": "Best guess\n\nRange is ours: 60% to 95% around AIM's 80% best guess that the new charity wins over health workers and officials.",
    "format": "percent",
-   "domain": "share"
+   "domain": "share",
+   "interval": 0.9
   },
   {
    "id": "fixed_costs_y4",
@@ -1502,16 +1561,21 @@
    "id": "chw_compliance_to_intervention",
    "label": "CHW Compliance to intervention",
    "section": "main_cea",
-   "value": 0.6,
+   "value": {
+    "low": 0.4,
+    "best": 0.6,
+    "high": 0.8
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1spYMqtEloMloUAYJov8bfGDi6WOyt738-NXLqx85gHk/edit",
     "cell": "Main CEA!B112"
    },
-   "explainer": "Relatively pessimistic complicance rate in RCT The role of price and convenience in use of oral rehydration salts to treat child diarrhea: A cluster randomized trial in Uganda - PMC",
+   "explainer": "Relatively pessimistic complicance rate in RCT The role of price and convenience in use of oral rehydration salts to treat child diarrhea: A cluster randomized trial in Uganda - PMC\n\nRange is ours, around the 60% of households reached in Wagner et al.'s trial (AIM calls it a relatively pessimistic compliance rate): 40% to 80%.",
    "format": "percent",
-   "domain": "share"
+   "domain": "share",
+   "interval": 0.9
   },
   {
    "id": "deaths_averted_y1",
@@ -1543,33 +1607,43 @@
   },
   {
    "id": "ors_treatment_rate_increase_assumed",
-   "label": "ORS - Treatment Rate % Increase Assumed",
+   "label": "Yearly rise in ORS treatment, as a share of today's rate (AIM's projection)",
    "section": "main_cea",
-   "value": 0.36,
-   "kind": "estimate",
+   "value": {
+    "low": 0.1,
+    "best": 0.36,
+    "high": 0.5
+   },
+   "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1spYMqtEloMloUAYJov8bfGDi6WOyt738-NXLqx85gHk/edit",
     "cell": "Main CEA!B92"
    },
-   "explainer": "In Wagner 2019 the effect on ORS of free & preemptive delivery rates was a 36% increase The role of price and convenience in use of oral rehydration salts to treat child diarrhea: A cluster randomized trial in Uganda - PMC",
+   "explainer": "Wagner et al. (2019), a cluster randomised trial in Uganda, found that free pre-emptive delivery of ORS raised its use once, by 20 percentage points (36%). Ambitious Impact assumes the same rise is added again every year, 36% of today's rate each year, until treatment reaches its 70% roof (report p. 22: \"we model a year-on-year 36% increase in ORS treatment rates\"); in Chad that takes treatment from 17.4% to 70% by year 10. This assumption drives most of the result: a single rise that then holds would cut it by about five-sixths. Range is ours: 10% a year (a modest yearly gain after the trial's single rise) to 50% (AIM's 36% plus half again).",
    "format": "percent",
-   "domain": "ratio"
+   "domain": "ratio",
+   "interval": 0.9
   },
   {
    "id": "ors_assumed_roof_for_ors_treatment",
    "label": "ORS - Assumed Roof for ORS Treatment",
    "section": "main_cea",
-   "value": 0.7,
+   "value": {
+    "low": 0.5,
+    "best": 0.7,
+    "high": 0.8
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1spYMqtEloMloUAYJov8bfGDi6WOyt738-NXLqx85gHk/edit",
     "cell": "Main CEA!B91"
    },
-   "explainer": "I assume ORS treatment rates will not reach more than 70% (Roughly based on the current ORS treatment rates in the best performing countries in SSA)",
+   "explainer": "I assume ORS treatment rates will not reach more than 70% (Roughly based on the current ORS treatment rates in the best performing countries in SSA)\n\nRange is ours: 50% to 80% of cases treated at most. AIM bases its 70% roof on the best-performing countries in sub-Saharan Africa; the report gives Malawi at \"over 60%\" (p. 17).",
    "format": "percent",
-   "domain": "share"
+   "domain": "share",
+   "interval": 0.9
   },
   {
    "id": "treatment_rate_y2",
@@ -1875,12 +1949,31 @@
    "explainer": "Ambitious Impact's bottom line for Chad, the country its report leads with ($57 per DALY in the report's table 2). The sheet models seven countries side by side; this model follows Chad only. Its $57.86 differs from the report's $57.4 ($43,289,843 / 753,957) only through the live exchange rate in the labour and manager costs."
   },
   {
+   "id": "morbidity_adj",
+   "section": "left_out",
+   "label": "Healthy years from fewer and shorter illnesses, as a multiple of those from deaths averted",
+   "format": "number",
+   "domain": "positive",
+   "value": {
+    "low": 1.03,
+    "best": 1.15,
+    "high": 1.39
+   },
+   "interval": 0.9,
+   "kind": "judgment",
+   "source": {
+    "title": "Ambitious Impact, Scaling up ORS and zinc co-packs (2023), Model 3, p. 25",
+    "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_61985f93081447ad8f3eb28844256696.pdf"
+   },
+   "explainer": "AIM's main model counts only deaths from diarrhoea averted; it leaves out shorter and fewer bouts of illness and the growth faltering diarrhoea causes (report p. 23-24). AIM itself adds 15% to the DALYs averted for this burden in its Model 3 (\"We adjusted the DALYs averted by 15% to reflect this burden\", p. 25), our best guess. Range is ours: 1.03 (the small direct share of years lived with disability in under-five diarrhoea, GBD) to 1.39 (Troeger et al. 2018: the burden of diarrhoea rises 39% once the long-term effects of undernutrition are added, quoted p. 24). Two other omissions stay at 1: zinc's own effect on deaths, which AIM leaves out \"to avoid double counting\" with ORS, and deaths with more than one cause, since AIM counts direct diarrhoea deaths only (p. 24) and the shared values would count the same deaths twice."
+  },
+  {
    "id": "staff_cost_share",
    "section": "staff_pay",
    "label": "Staff pay as a share of program cost",
    "format": "percent",
-   "explainer": "Default for programs that mostly buy and hand out goods (nets, drugs, supplements, vaccines, water treatment): staff pay is a small part of the cost. Our judgment; we haven't seen this program's breakdown.",
-   "formula": "@staff_pay.share_goods"
+   "explainer": "From the model's own costs in year 6, the first full year at scale: the health workers' managers and the fixed costs (mostly the charity's own staff) as a share of the year's cost. The health workers' own time is paid to partner organisations and is already part of the cost, so it isn't the charity's staff pay.",
+   "formula": "(population_under5_chad * (1 + population_growth_rate_chad) ^ year_6 / children_per_manager * chw_manager_cost_chad + fixed_costs_y6) / total_costs_y6"
   },
   {
    "id": "salary_gap",
@@ -1909,8 +2002,8 @@
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "DALYs averted per dollar",
-   "formula": "(1 / cost_per_daly) * donor_cost_share",
-   "explainer": "With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "(1 / cost_per_daly) * donor_cost_share * morbidity_adj",
+   "explainer": "With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest), and times the healthy years from fewer and shorter illnesses."
   }
  ],
  "output": {
@@ -1922,10 +2015,10 @@
    "unit": "$ per DALY averted (Chad, model 1)"
   }
  },
- "summary": "Ambitious Impact's 2023 estimate for a new charity that gives households free oral rehydration salts and zinc co-packs for children's diarrhoea through community health workers, modelled over 13 years in Chad, the country its report leads with. The idea Clear Solutions was founded to run. A re-implementation of the Chad columns of AIM's spreadsheet, traced from its cost per DALY averted ($57.86 in the sheet, $57 in the report); only deaths from diarrhoea averted count, with no benefit from shorter or fewer illnesses. ORS is cheap, Chad's treatment rate is low (17%) and its children die of diarrhoea often, so each co-pack delivered goes a long way.",
+ "summary": "Ambitious Impact's 2023 estimate for a new charity that gives households free oral rehydration salts and zinc co-packs for children's diarrhoea through community health workers, modelled over 13 years in Chad, the country its report leads with. The idea Clear Solutions was founded to run. A re-implementation of the Chad columns of AIM's spreadsheet, traced from its cost per DALY averted ($57.86 in the sheet, $57 in the report); Chad is the most cost-effective of the seven countries in AIM's main model, which average $188 per DALY. AIM counts only deaths from diarrhoea averted; our view adds AIM's own 15% for fewer and shorter illnesses. AIM assumes treatment rises by a further 36% of today's rate every year until 70% of cases in year 10; the trial it rests on measured one such rise. ORS is cheap, and Chad's treatment rate is low (17%) and its children die of diarrhoea often.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of the idea, written before the charity existed; not based on the charity's own results.",
-  "runs": "Clear Solutions gives families oral rehydration salts and zinc for children's diarrhoea in Nigeria and Chad, through community health worker organisations and by adding co-packs to mass campaigns (Malaria Consortium's seasonal malaria chemoprevention rounds, Helen Keller International's vitamin A campaign in Taraba); it reports over 900,000 children reached by October 2026. AIM modelled Chad.",
+  "runs": "Clear Solutions gives families oral rehydration salts and zinc for children's diarrhoea in Nigeria and Chad, through community health worker organisations and by adding co-packs to mass campaigns (Malaria Consortium's seasonal malaria chemoprevention rounds, Helen Keller International's vitamin A campaign in Taraba), and vouchers for ORS and zinc in Kano; it reports over 900,000 children reached by October 2026. AIM modelled Chad.",
   "url": "https://clearsolutions.global",
   "checked": "2026-12-01"
  }
