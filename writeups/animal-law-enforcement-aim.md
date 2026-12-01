@@ -16,7 +16,7 @@ EU law has banned routine tail docking of pigs since 2008 (Directive 2008/120/EC
 ### Where we differ from Ambitious Impact
 
 - **Years a win counts**: Ambitious Impact counts 3 years of earlier compliance; our view reads the site's shared years a won reform counts.
-- **Pounds to dollars**: the site's 2022 average rate (1.233) instead of the sheet's 1.21.
+- **Pounds to dollars**: the shared exchange rate for 2022 (IRS yearly rate, 1.233 dollars per pound) instead of the sheet's 1.21.
 - **From welfare points to pain**: welfare points have no exchange rate to the site's scale, so a shared bridge of ours turns a welfare-point-year into days of disabling pain, weighed by Rethink Priorities' welfare range for pigs. This tab doesn't discount for the chance pigs are sentient, so nothing is divided out.
 - **Credit**: the courts, inspectors and farmers who carry out the change share the credit through the site's mobiliser's share. With credit by share of resources on, the charity gets its share of the French groups' resources against docking (half, our judgment; Ambitious Impact credits it with the whole win), and staff's forgone pay counts as part of the cost.
 
