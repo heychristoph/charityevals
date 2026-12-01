@@ -54,7 +54,7 @@ At the site's defaults the greenhouse gases avoided carry about two thirds of th
 
 ### How this model was checked
 
-Built with the build-idea-cea skill and checked by independent audits (audit-cea, idea models); the rounds and what changed are in the audit receipts.
+Built with the build-idea-cea skill. An independent audit (audit-cea, idea models) found in its first round no high finding and eight mediums: the share of the market committed asked the counterfactual question a second time (now counted before others' work, which the counterfactual step alone takes out), its best guess didn't follow from its stated chances and its range spanned single outcomes (now chain by chain, 0.08 to 0.33), the campaign costs couldn't pay for the items listed (now built from them, about $225,000 a year), the Dutch tracker was read further than it goes (the 2023 base leaves out the largest chain; the best guess for a chain's fall moved from 5% to 3%), a citation didn't match its page, the story said "if the charity succeeds" of an expected figure, and the beneficiaries left out the climate share. Its second round found all eight resolved and the model passing.
 
 ### Sources
 
