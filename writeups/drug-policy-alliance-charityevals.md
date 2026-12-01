@@ -25,13 +25,12 @@ The model has three branches, one for each kind of win in the period.
 - **Cost.** The value of a whole win is spread over the five years of spending. It is set against an average year's cost, $12.5 million in 2025 prices.
 - **Time in custody.** Valued with the site's shared figures for a year in prison: both lost wellbeing and the deaths it causes, which are discounted for the wait until they come.
 - **Deaths and income.** Overdose deaths are valued at the ages of US overdose deaths, traffic deaths at ages 15 to 49. Income gains, users' gains and deaths go through the site's shared conversions.
-- **Side effects.** Five things count as side effects, so the side-effect slider changes how much they weigh:
+- **Side effects.** Four things count as side effects, so the side-effect slider changes how much they weigh:
   - the rise in cannabis use disorder;
   - traffic deaths;
   - the centres' other services;
-  - families spared an arrest;
-  - the setback Measure 110's troubles and repeal dealt decriminalisation in other states: a loss of {{row:ue_m110_backlash}} of the measure's own arrest value (a judgment, from none to as much again). Donors behind a planned Washington ballot measure like Oregon's were "spooked by the backlash" (ACLU of Washington, quoted by Stateline, 2023). Most such campaigns were inspired by Measure 110 itself, so only the setback beyond a world without it counts.
-  Measure 110's possible overdose deaths are the outcome it meant to improve, so they stay in its branch.
+  - families spared an arrest.
+  Measure 110's possible overdose deaths are the outcome it meant to improve, so they stay in its branch. So does the setback its troubles and repeal dealt decriminalisation in other states, a backfire of the win itself: a loss of {{row:ue_m110_backlash}} of the measure's own arrest value (a judgment, from none to as much again), anchored on Stateline's forecast (2023) that the repeal was "a prospect likely to slow movements in other states". Most such efforts were inspired by Measure 110 itself, so only the setback beyond a world without it counts.
 - **Adjustments.** Each branch is discounted for missing data and for DPA's share. The doubt about the harm per arrest applies to the arrest terms only: the harms, users' gain and records have their own.
 - **The next dollar.** DPA has about a year of spending in available assets, so the next dollar is taken to do 49% as much as the average one.
 
@@ -73,7 +72,7 @@ Round 2's fixes:
 
 Round 3 added a five-year study of traffic deaths, gave Measure 110's share of DPA's work in the period a range, and counted the later harm-reduction laws' campaigns as mostly inside the period.
 
-Method fix (1 December 2026): the setback to decriminalisation elsewhere after Measure 110's repeal had been left out as "a lost future gain, not a harm". A gain the work makes less likely is a harm against a world without the work, and the site counts backlash where the record shows it, so it is now a side effect of the Measure 110 branch. The result moved from −0.001291 to −0.001296. The change needs a verification round.
+Method fix (1 December 2026): the setback to decriminalisation elsewhere after Measure 110's repeal had been left out as "a lost future gain, not a harm". A gain the work makes less likely is a harm against a world without the work, and the site counts backlash where the record shows it, so it is now a backfire row in the Measure 110 branch (moved out of the side effects in audit round 8). The result moved from −0.001291 to −0.001296. The change needs a verification round.
 
 ### Sources
 
