@@ -30,7 +30,7 @@
   "assumptions": {
    "resource_shares": 0,
    "discount_rate": 0.04,
-   "uov_per_daly": 2
+   "uov_per_daly": 17.94396817026074
   }
  },
  "resources": [],
@@ -72,7 +72,48 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 puts iron into the flour of **{1000 * number_of_beneficiaries / total_cost_per_year} people** for a year, from Fortify Health, easing anaemia and the mental illness linked to it.","questions":{"average_consumption_of_wheat_per_person_g_per_day":"How many grams of wheat flour does a person eat each day?","metric_tons_of_wheat_fortified_high":"In the busier case, how many tonnes of flour a day do the partner mills fortify?","metric_tonnes_of_wheat_fortified_low":"In the quieter case, how many tonnes of flour a day do the partner mills fortify?","risk_ratio_for_iron_deficiency_after_fortification":"By what share does iron-fortified flour cut iron shortage?","discount_for_lack_of_causal_study":"How much of the link between anaemia and mental illness should be set aside, since the studies don't show cause and effect?","premix":"What does the vitamin and mineral mix for the mills cost each year, in dollars?","total_staff_costs":"What do the staff cost each year, in dollars?"},"steps":[{"total":"1000|$","text":"given to Fortify Health"},{"op":"÷ {total_cost_per_year / number_of_beneficiaries|$}","text":"per person eating iron-fortified flour for a year"},{"total":"1000 * number_of_beneficiaries / total_cost_per_year","text":"people eating iron-fortified flour for a year"},{"op":"× {total_direct_effect_qaly / number_of_beneficiaries}","text":"years of healthy life for each, from less anaemia, fewer mental disorders and higher earnings"},{"total":"1000 * total_direct_effect_qaly / total_cost_per_year","text":"years of healthy life, before our adjustments"},{"op":"× {result / (1000 * total_direct_effect_qaly / total_cost_per_year)|%}","text":"kept after allowing for the estimate's age and untested results, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "$1,000 puts iron into the flour of **{1000 * number_of_beneficiaries / total_cost_per_year} people** for a year, from Fortify Health, easing anaemia and the mental illness linked to it.",
+  "questions": {
+   "average_consumption_of_wheat_per_person_g_per_day": "How many grams of wheat flour does a person eat each day?",
+   "metric_tons_of_wheat_fortified_high": "In the busier case, how many tonnes of flour a day do the partner mills fortify?",
+   "metric_tonnes_of_wheat_fortified_low": "In the quieter case, how many tonnes of flour a day do the partner mills fortify?",
+   "risk_ratio_for_iron_deficiency_after_fortification": "By what share does iron-fortified flour cut iron shortage?",
+   "discount_for_lack_of_causal_study": "How much of the link between anaemia and mental illness should be set aside, since the studies don't show cause and effect?",
+   "premix": "What does the vitamin and mineral mix for the mills cost each year, in dollars?",
+   "total_staff_costs": "What do the staff cost each year, in dollars?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to Fortify Health"
+   },
+   {
+    "op": "÷ {total_cost_per_year / number_of_beneficiaries|$}",
+    "text": "per person eating iron-fortified flour for a year"
+   },
+   {
+    "total": "1000 * number_of_beneficiaries / total_cost_per_year",
+    "text": "people eating iron-fortified flour for a year"
+   },
+   {
+    "op": "× {total_direct_effect_qaly / number_of_beneficiaries}",
+    "text": "years of healthy life for each, from less anaemia, fewer mental disorders and higher earnings"
+   },
+   {
+    "total": "1000 * total_direct_effect_qaly / total_cost_per_year",
+    "text": "years of healthy life, before our adjustments"
+   },
+   {
+    "op": "× {result / (1000 * total_direct_effect_qaly / total_cost_per_year)|%}",
+    "text": "kept after allowing for the estimate's age and untested results, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
  "rows": [
   {
    "id": "total_staff_costs",
@@ -361,15 +402,16 @@
    "domain": "positive",
    "label": "Male population, West Bengal (2011 census)",
    "section": "prevalence",
-   "value": 44467088.0,
+   "value": 46809027.0,
    "kind": "observed",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
     "cell": "Anemia Tic prevelence  Estimate!E5"
    },
-   "explainer": "Ambitious Impact's sheet types West Bengal's female population here; the 2011 census gives about 46.8 million men. Kept as the sheet has it (it moves the anaemia rate it feeds by well under a percentage point).\n\nSource linked in the sheet: https://www.census2011.co.in/census/state/west+bengal.html",
-   "unit": "people"
+   "explainer": "**Corrected.** Ambitious Impact's sheet types West Bengal's female population (44,467,088) here, kept in the evaluator view; the 2011 census gives 46,809,027 men, which our view uses (the state total of 91,276,115 already counts them). It moves the anaemia rate it feeds by well under a percentage point.\n\nSource linked in the sheet: https://www.census2011.co.in/census/state/west+bengal.html",
+   "unit": "people",
+   "published": 44467088.0
   },
   {
    "id": "male_child_population_west_bengal",
@@ -776,35 +818,35 @@
     "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
     "cell": "QALY effect of Anemia via psych!B17"
    },
-   "explainer": "Source linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf"
+   "explainer": "GBD 2004's weight, kept: the site has no shared fact for a mild episode (GBD 2019's is 0.145, nearly the same).\n\nSource linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf"
   },
   {
    "id": "dw_moderate_depressive_episode",
-   "domain": "share",
    "label": "Disability weight: moderate depressive episode (GBD 2004)",
    "section": "psych",
-   "value": 0.35,
-   "kind": "observed",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
     "cell": "QALY effect of Anemia via psych!B18"
    },
-   "explainer": "Source linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf"
+   "explainer": "**Changed for consistency.** Ambitious Impact uses GBD 2004's 0.35, kept in the evaluator view; our view reads the shared GBD 2019 weight for a moderate episode of major depression (0.396), the one the site's depression conversion is built on. (sheet cell QALY effect of Anemia via psych!B18)\n\nSource linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf",
+   "formula": "@depression.dw_moderate",
+   "expected": 0.35,
+   "published": 0.35
   },
   {
    "id": "dw_severe_depressive_episode",
-   "domain": "share",
    "label": "Disability weight: severe depressive episode (GBD 2004)",
    "section": "psych",
-   "value": 0.76,
-   "kind": "observed",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
     "cell": "QALY effect of Anemia via psych!B19"
    },
-   "explainer": "Source linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf"
+   "explainer": "**Changed for consistency.** Ambitious Impact uses GBD 2004's 0.76, kept in the evaluator view; our view reads the shared GBD 2019 weight for a severe episode of major depression (0.658). (sheet cell QALY effect of Anemia via psych!B19)\n\nSource linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf",
+   "formula": "@depression.dw_severe",
+   "expected": 0.76,
+   "published": 0.76
   },
   {
    "id": "share_mild_mdd",
@@ -1028,8 +1070,10 @@
    "id": "qaly_weight_for_generalised_anxiety_disorder",
    "label": "QALY weight for generalised anxiety disorder",
    "section": "psych",
-   "formula": "-(utility_loss_mild_anxiety * pct_mild_anxiety + utility_loss_moderate_anxiety * pct_moderate_anxiety + utility_loss_severe_anxiety * pct_severe_anxiety) / (pct_mild_anxiety + pct_moderate_anxiety + pct_severe_anxiety)",
-   "expected": 0.11632
+   "formula": "(@gbd_disability_weights.anxiety_mild * pct_mild_anxiety + @gbd_disability_weights.anxiety_moderate * pct_moderate_anxiety + @gbd_disability_weights.anxiety_severe * pct_severe_anxiety) / (pct_mild_anxiety + pct_moderate_anxiety + pct_severe_anxiety)",
+   "expected": 0.11632,
+   "published": 0.11632,
+   "explainer": "**Changed for consistency.** Ambitious Impact turns anxiety into QALYs from health-utility losses by severity (0.08, 0.12, 0.16 below a utility of 0.8 with no anxiety; =-SUMPRODUCT(G18:G20,I18:I20)/(I18+I19+I20)), 0.116, kept in the evaluator view. Our view uses the shared GBD 2019 disability weights for mild, moderate and severe anxiety disorders (0.03, 0.133, 0.523) at Ambitious Impact's severity shares: about 0.190."
   },
   {
    "id": "adhd_utility_secnik_2005",
@@ -1492,17 +1536,17 @@
   },
   {
    "id": "qaly_effect_of_intellectual_disability",
-   "domain": "share",
    "label": "QALY (DALY) weight: intellectual disability ('mental retardation' in the sheet)",
    "section": "psych",
-   "value": 0.024,
-   "kind": "observed",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
     "cell": "QALY effect of Anemia via psych!I4"
    },
-   "explainer": "Source linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf"
+   "explainer": "**Changed for consistency.** Ambitious Impact uses GBD 2004's 0.024, kept in the evaluator view; our view reads the shared GBD 2019 weight for mild intellectual disability (0.043). (sheet cell QALY effect of Anemia via psych!I4)\n\nSource linked in the sheet: https://www.who.int/healthinfo/global_burden_disease/GBD2004_DisabilityWeights.pdf",
+   "formula": "@gbd_disability_weights.intellectual_disability_mild",
+   "expected": 0.024,
+   "published": 0.024
   },
   {
    "id": "odds_ratio_with_ida_intellectual_disability",
@@ -1598,14 +1642,18 @@
    "domain": "share",
    "label": "Fall in iron deficiency after fortification",
    "section": "effects",
-   "value": 0.4,
+   "value": {
+    "low": 0.3,
+    "best": 0.4,
+    "high": 0.52
+   },
    "kind": "observed",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1pcB1ICEd-JV2O9srheibdTivuN0EHAt3CtaOXfkb1xw/edit",
     "cell": "Main Sheet!D17"
    },
-   "explainer": "Labelled 'Risk ratio for iron deficiency after fortification' in the sheet; used as the share of iron-deficiency years of illness averted.\n\nSource linked in the sheet: https://academic.oup.com/ajcn/article/96/2/309/4576822",
+   "explainer": "Labelled 'Risk ratio for iron deficiency after fortification' in the sheet; used as the share of iron-deficiency years of illness averted. Ambitious Impact's 40%, kept. The study it cites (Gera et al. 2012, AJCN) gives a risk ratio of 0.48 for iron deficiency (a 52% fall) and 0.59 for anaemia (a 41% fall), so 40% is a little below both falls. The range, 30% to 52%, is ours: up to the study's fall in iron deficiency.\n\nSource linked in the sheet: https://academic.oup.com/ajcn/article/96/2/309/4576822",
    "format": "percent"
   },
   {
@@ -1759,7 +1807,7 @@
    "formula": "ln(1 + consumption_gain_one_year_adults) * $uov_per_ln_consumption / $uov_per_daly",
    "expected": 0.00010085376,
    "published": 0.00010085376,
-   "explainer": "**Changed for consistency.** Ambitious Impact turns the income gain into QALYs at its own exchange rate: the dollars gained (the share times India's $2,010 income per head) over $25,000 a QALY, 0.000101 QALYs, kept in the evaluator view (its formula, =F17*F16/F15, uses the two rows above). Our view uses the site's shared values like every income model: the gain in log consumption, valued at the shared value of income and converted to healthy years at the shared rate (Your values)."
+   "explainer": "**Changed for consistency.** Ambitious Impact turns the income gain into QALYs at its own exchange rate: the dollars gained (the share times India's $2,010 income per head) over $25,000 a QALY, 0.000101 QALYs, kept in the evaluator view (its formula, =F17*F16/F15, uses the two rows above). Our view uses the site's shared values like every income model: the gain in log consumption, valued at the shared value of income and converted to healthy years at the shared rate (Your values). In the evaluator view the healthy-year rate is pinned at AIM's implied one: $25,000 a QALY at India's $2,010 income per head is about 17.9 doubled-income years per healthy year (1.4427 × 25,000 / 2,010), against the shared 2.3."
   },
   {
    "id": "iq_gain_average_child",
@@ -1935,7 +1983,7 @@
    "formula": "ln(1 + consumption_gain_per_year_children) / consumption_gain_per_year_children * consumption_gain_over_full_effect_children * $uov_per_ln_consumption / $uov_per_daly",
    "expected": 6.691033557e-05,
    "published": 6.691033557e-05,
-   "explainer": "**Changed for consistency.** Ambitious Impact values the discounted income gain at India's $2,010 income per head over $25,000 a QALY (=H17*H16/H15), 0.0000669 QALYs, kept in the evaluator view. Our view takes each year's gain as a rise in log consumption (ln(1 + gain) per year, discounted the same way), valued at the shared value of income and converted to healthy years at the shared rate (Your values)."
+   "explainer": "**Changed for consistency.** Ambitious Impact values the discounted income gain at India's $2,010 income per head over $25,000 a QALY (=H17*H16/H15), 0.0000669 QALYs, kept in the evaluator view. Our view takes each year's gain as a rise in log consumption (ln(1 + gain) per year, discounted the same way), valued at the shared value of income and converted to healthy years at the shared rate (Your values). In the evaluator view the healthy-year rate is pinned at AIM's implied one: $25,000 a QALY at India's $2,010 income per head is about 17.9 doubled-income years per healthy year (1.4427 × 25,000 / 2,010), against the shared 2.3."
   },
   {
    "id": "total_qaly_effect_per_recipient",
@@ -2189,10 +2237,10 @@
    "unit": "$ per QALY gained (total estimate, with counterfactual costs)"
   }
  },
- "summary": "Ambitious Impact's 2020 estimate of Fortify Health's iron-fortified wheat flour in India, from its mental-health research: a benchmark for new mental-health charities. It counts fewer psychiatric disorders linked to anaemia, less illness from iron deficiency and higher earnings from better cognition. Its bottom line is the total cost per QALY with counterfactual costs (what the funding, founders and staff would have achieved elsewhere), which our view leaves out for consistency; we read a QALY gained as a DALY averted.",
+ "summary": "Ambitious Impact's 2020 estimate of Fortify Health's iron-fortified wheat flour in India, from its mental-health research: a benchmark for new mental-health charities. It counts fewer psychiatric disorders linked to anaemia, less illness from iron deficiency and higher earnings from better cognition. Its bottom line is the total cost per QALY with counterfactual costs (what the funding, founders and staff would have achieved elsewhere), which our view leaves out for consistency; we read a QALY gained as a DALY averted. Only iron is counted: the folic acid and vitamin B12 in the same flour are left out (the report puts iron at up to 98% of the effect).",
  "theoretical": {
   "reason": "Ambitious Impact's 2020 estimate of the programme from its mental-health research, not based on the charity's own results.",
-  "runs": "Fortify Health gives flour mills in India premix, equipment, testing and training to fortify wheat flour with iron, folic acid and vitamin B12, reaching over 20 million people a month on the open market, and brings fortified flour into government programmes such as PM POSHAN school meals.",
+  "runs": "Fortify Health gives flour mills in India premix, equipment, testing and training to fortify wheat flour with iron, folic acid and vitamin B12, reaching over 20 million people a month, and brings fortified flour into government programmes such as PM POSHAN school meals.",
   "url": "https://www.fortifyhealth.global",
   "checked": "2026-12-01"
  }
