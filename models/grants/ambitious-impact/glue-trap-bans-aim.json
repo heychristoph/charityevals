@@ -6,7 +6,7 @@
  "beneficiaries": {
   "USA": 1
  },
- "beneficiaries_note": "California: the sheet models a ban there (sized from glue-trap sales in Victoria, Australia).",
+ "beneficiaries_note": "California: the sheet models a ban there, sized from Victoria's 2005 glue-trap counts (before its 2008 ban), grown with a California rat-complaint trend.",
  "missing_data": {
   "thin_share": 1,
   "note": "Thin: an Ambitious Impact idea-stage estimate, made before the charity ran the work: reach and effect are projections from research on other programmes."
@@ -16,7 +16,7 @@
  "mobilised": true,
  "bulk": true,
  "estimate_basis": "marginal",
- "summary": "Ambitious Impact's (then Charity Entrepreneurship's) 2020 estimate for a new charity that would get rats and mice killed some other way than on glue traps, where they can take a day or more to die: first persuading large businesses to switch to snap traps, then campaigning for a ban on glue traps in California, which it gives a 77% chance. No charity was founded to run it. A re-implementation of AIM's spreadsheet, traced from its welfare points per dollar (133.6, after subtracting what the co-founders and the money would have achieved elsewhere); its Summary tab also lists 140 from a Guesstimate version of the idea, which differs in its inputs and, run today, gives about 75. Welfare points have no exchange rate to the site's scale, so a bridge of ours turns them into days of pain, weighed with the site's stand-in for rodents (a chicken's capacity to suffer, with a range from a fish's to a pig's). Our view leaves out the counterfactual costs, counts the ban and the businesses' switch for the shared years a won reform counts, discounted, and credits the charity a share of the good the government and businesses carry out.",
+ "summary": "Ambitious Impact's (then Charity Entrepreneurship's) 2020 estimate for a new charity that would get rats and mice killed some other way than on glue traps, where they can take a day or more to die: first persuading large businesses to switch to snap traps, then campaigning for a ban on glue traps in California, which it gives a 77% chance. The number of rodents is sized from Victoria's 2005 glue-trap counts (before its 2008 ban), grown with a California rat-complaint trend. No charity was founded to run it. A re-implementation of AIM's spreadsheet, traced from its welfare points per dollar (133.6, after subtracting what the co-founders and the money would have achieved elsewhere); its Summary tab also lists 140 from a Guesstimate version of the idea, which differs in its inputs and, run today, gives about 75. Welfare points have no exchange rate to the site's scale, so a bridge of ours turns them into days of pain, weighed with the site's stand-in for rodents (a chicken's capacity to suffer, with a range from a fish's to a pig's). Our view leaves out the counterfactual costs; allows for a ban moving some users to poisons, which are worse than glue traps (by AIM's own breakdown of replacements), and for imperfect compliance; counts the ban and the businesses' switch for the shared years a won reform counts, discounted, and credits the charity a share of the good the government and businesses carry out.",
  "source": {
   "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_670d3c093f754938997ce6231956e812.pdf",
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
@@ -34,6 +34,12 @@
   }
  },
  "resources": [
+  {
+   "title": "Glue traps CEA (Google Sheet)",
+   "url": "https://docs.google.com/spreadsheets/d/1dtLdHbkNntb791fnqXs3gyOL2PSn4nDlfeAqmn9sk8E/edit",
+   "type": "model",
+   "note": "Ambitious Impact's public spreadsheet behind the report: the source of every figure here (the report PDF on AIM's file host can't be fetched)."
+  },
   {
    "title": "Promoting Snap Traps over Glue Traps, Charity Entrepreneurship 2020 (report, 5 pages)",
    "url": "https://docs.google.com/document/d/1JmmaH8urAvXbbIlTP0xvlBAVDPPIcBdLRTkxqrFra0E/edit",
@@ -158,6 +164,7 @@
    "explainer": "charityevals' species step, the same for every animal model: days of pain for each species, weighed by how much it can suffer relative to a chicken (Rethink Priorities, with the site's stand-in for animals it didn't estimate)."
   }
  ],
+ "story": {"sentence":"$1,000 pays for **{1000 / total_costs|%} of a new charity's six-year campaign** to end glue traps in California, sparing **{1000 * deaths_averted / total_costs} rats and mice** a slow death on a glue trap.","questions":{"ban_years_counted":"How many years sooner does California ban glue traps because of the campaign?","mobiliser_share":"How much of the good done by the government's ban and the businesses' switch counts as the campaign's own?","government_success_probability":"What is the chance California bans glue traps?","wp_per_death_averted":"On a scale from −100 (the worst life) to 100 (the best), how many points does a rat or mouse gain by dying some other way than on a glue trap?","salary_staff":"What does each staff member earn a year, in dollars?","years_until_in_force":"How many years after the campaign starts does the ban take effect?"},"steps":[{"total":"1000|$","text":"given to a new charity working to end glue traps"},{"op":"÷ {total_costs|$}","text":"the cost of its first six years"},{"total":"1000 / total_costs|%","text":"of its six years of work with businesses and for a ban in California"},{"op":"× {deaths_averted}","text":"rats and mice the whole campaign spares a glue-trap death, allowing for the chance the ban fails and counting later years for less"},{"total":"1000 * deaths_averted / total_costs","text":"rats and mice that die some other way than on a glue trap"},{"op":"× {result / (1000 * deaths_averted / total_costs)}","text":"years of healthy life for each, from the suffering spared, weighing how much a rodent can suffer, adding other places' bans made likelier, and sharing credit with the government and businesses, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "number_of_founders",
@@ -587,30 +594,40 @@
   {
    "id": "usage_rats_2020",
    "domain": "positive",
-   "label": "Estimated annual usage of glue traps for rats (Victoria, 2020)",
+   "label": "Estimated annual usage of glue traps for rats (Victoria, 2020, had it not banned them)",
    "section": "data",
-   "value": 580326.0,
-   "kind": "estimate",
+   "value": {
+    "low": 180996,
+    "best": 580326.0,
+    "high": 725407.5
+   },
+   "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1dtLdHbkNntb791fnqXs3gyOL2PSn4nDlfeAqmn9sk8E/edit",
     "cell": "Glue traps!E47"
    },
-   "unit": "traps"
+   "unit": "traps",
+   "explainer": "Not a 2020 count: Victoria banned glue traps in 2008. Ambitious Impact takes Victoria's 2005 pre-ban count (140,000 rat traps, row above) and grows it by the yearly change in rat service requests in a California advocacy report (Guesstimate getguesstimate.com/models/15300: the 2007–2018 changes year by year, 12.4% a year, their average, for 2005–2007 and 2018–2020; 4.15× in all), then takes mice at 0.857 per rat. Filed as AIM's judgment. Range is ours: low, the 2005 count grown only with Victoria's population (5.02 million in 2005 to the sheet's 6.49 million); high, AIM's figure × 1.25."
   },
   {
    "id": "usage_mice_2020",
    "domain": "positive",
-   "label": "Estimated annual usage of glue traps for mice (Victoria, 2020)",
+   "label": "Estimated annual usage of glue traps for mice (Victoria, 2020, had it not banned them)",
    "section": "data",
-   "value": 497423.0,
-   "kind": "estimate",
+   "value": {
+    "low": 155139,
+    "best": 497423.0,
+    "high": 621778.75
+   },
+   "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1dtLdHbkNntb791fnqXs3gyOL2PSn4nDlfeAqmn9sk8E/edit",
     "cell": "Glue traps!F47"
    },
-   "unit": "traps"
+   "unit": "traps",
+   "explainer": "Not a 2020 count: Victoria banned glue traps in 2008. Ambitious Impact takes Victoria's 2005 pre-ban count (120,000 mouse traps, row above) and grows it by the yearly change in rat service requests in a California advocacy report (Guesstimate getguesstimate.com/models/15300: the 2007–2018 changes year by year, 12.4% a year, their average, for 2005–2007 and 2018–2020; 4.15× in all), then takes mice at 0.857 per rat. Filed as AIM's judgment. Range is ours: low, the 2005 count grown only with Victoria's population (5.02 million in 2005 to the sheet's 6.49 million); high, AIM's figure × 1.25."
   },
   {
    "id": "rats_per_trap",
@@ -886,7 +903,7 @@
    "value": {
     "low": 0.2,
     "best": 0.77,
-    "high": 0.77
+    "high": 0.9
    },
    "kind": "judgment",
    "source": {
@@ -895,7 +912,7 @@
     "cell": "Glue traps!A29"
    },
    "format": "percent",
-   "explainer": "Ambitious Impact's guess in the sheet. Its Guesstimate of the same idea uses 20% (from getguesstimate.com/models/15282); the range runs from that figure to the sheet's (range from Ambitious Impact's two models, not ours)."
+   "explainer": "Ambitious Impact's guess in the sheet. Its base-rate model for this question (getguesstimate.com/models/15282) counts 5 successes in 8 attempts to ban glue traps (Ireland, New Zealand, the ACT, Tasmania and Victoria did; a UK campaign by HSI, a European Parliament motion and Massachusetts didn't): 62.5%. Range: low 20%, the figure in Ambitious Impact's Guesstimate of the same idea (15165); high 90%, our judgment, as the report expects little organised opposition."
   },
   {
    "id": "exemptions_per_year",
@@ -975,9 +992,9 @@
    "label": "Discount on the businesses' years, as a share of the years counted",
    "section": "direct",
    "format": "percent",
-   "formula": "pv_annuity_due(1, $discount_rate, business_years_counted) / business_years_counted",
+   "formula": "(1 + $discount_rate) ^ -1 * pv_annuity_due(1, $discount_rate, business_years_counted) / business_years_counted",
    "published": 1,
-   "explainer": "Ours: the years counted, discounted at \"Good done next year counts less\" from the first year. Ambitious Impact's sheet doesn't discount (1 in the evaluator view)."
+   "explainer": "Ours: the years counted, discounted at \"Good done next year counts less\" from the second year (the first is the founders' alone). Ambitious Impact's sheet doesn't discount (1 in the evaluator view)."
   },
   {
    "id": "ban_years_counted",
@@ -999,10 +1016,47 @@
    "explainer": "Ours: the six years until the ban takes effect (E29 + F29) and every year it counts, discounted at \"Good done next year counts less\" (docs/normalization.md 2.9). Ambitious Impact's sheet doesn't discount (1 in the evaluator view)."
   },
   {
+   "id": "ban_compliance",
+   "domain": "share",
+   "label": "Share of glue-trap use the ban actually ends",
+   "section": "direct",
+   "format": "percent",
+   "value": {
+    "low": 0.6,
+    "best": 0.85,
+    "high": 1
+   },
+   "kind": "judgment",
+   "published": 1,
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1dtLdHbkNntb791fnqXs3gyOL2PSn4nDlfeAqmn9sk8E/edit",
+    "cell": "Glue traps!D29",
+    "note": "The sheet nets only the exemptions (D29: 50 in New Zealand over six years)."
+   },
+   "explainer": "Ours, not Ambitious Impact's: a ban on selling and using a cheap consumer product still leaves out-of-state and online purchases, stockpiles and unpermitted use, beyond the permitted exemptions the sheet already nets out. Judgment, 85% (60% to 100%); Ambitious Impact assumes full compliance (1 in the evaluator view). Applied to California's ban and to other places' bans."
+  },
+  {
+   "id": "deaths_averted_business",
+   "label": "Glue trap deaths averted by businesses switching",
+   "section": "direct",
+   "format": "number",
+   "formula": "(rats_saved_business + mice_saved_business) * business_years_counted * business_discount",
+   "explainer": "The business part of the sheet's B23: the businesses' yearly rodents times the years counted."
+  },
+  {
+   "id": "deaths_averted_ban",
+   "label": "Glue trap deaths averted by the ban",
+   "section": "direct",
+   "format": "number",
+   "formula": "(rats_saved_ban + mice_saved_ban) * ban_years_counted * ban_discount * ban_compliance",
+   "explainer": "The ban part of the sheet's B23: the ban's yearly rodents times the years counted, and in our view the share of use the ban ends."
+  },
+  {
    "id": "deaths_averted",
    "label": "Total glue trap deaths averted",
    "section": "direct",
-   "formula": "(rats_saved_business + mice_saved_business) * business_years_counted * business_discount + (rats_saved_ban + mice_saved_ban) * ban_years_counted * ban_discount",
+   "formula": "deaths_averted_business + deaths_averted_ban",
    "expected": 20506896.13,
    "source": {
     "title": "Source spreadsheet",
@@ -1016,7 +1070,11 @@
    "domain": "positive",
    "label": "Welfare points gained when a rodent dies by another method of pest control instead of on a glue trap",
    "section": "direct",
-   "value": 10.4875,
+   "value": {
+    "low": 0.5,
+    "best": 10.4875,
+    "high": 11
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -1024,32 +1082,55 @@
     "cell": "Glue traps!C23"
    },
    "format": "number",
-   "explainer": "Ambitious Impact's welfare-point estimate for the change, linked from its Guesstimate to a sheet that scores each alternative (live and snap traps, electrocution, poisons) by death, preference, anxiety and other parts of the welfare score (https://docs.google.com/spreadsheets/d/12HrYtdgHgG5o21l2guDJMOxqQlsYczUfX39915qwrAw/edit). That sheet's weighted average now reads 4.55, so the 10.4875 comes from an earlier version of it; the sheet's figure is kept. No probability of sentience is applied to it."
+   "explainer": "Ambitious Impact's welfare-point estimate for the change, linked from its Guesstimate to a sheet that scores each alternative (live and snap traps, electrocution, poisons) by death, preference, anxiety and other parts of the welfare score (https://docs.google.com/spreadsheets/d/12HrYtdgHgG5o21l2guDJMOxqQlsYczUfX39915qwrAw/edit). That sheet's weighted average now reads 4.55, so the 10.4875 comes from an earlier version of it; the CEA's figure is kept as the gain of a switch to snap traps or similar, and our view weighs the ban's replacements separately (replacement_mix_adj). No probability of sentience is applied to it. Range is ours: low 0.5, about one day of disabling pain per death through the welfare-point bridge (the dying itself is extreme for hours, sometimes days); high 11, snap traps' own score in the breakdown."
+  },
+  {
+   "id": "replacement_mix_adj",
+   "domain": "share",
+   "label": "Welfare gain from what replaces glue traps under a ban, as a share of the gain from switching to snap traps",
+   "section": "direct",
+   "format": "percent",
+   "value": {
+    "low": 0.315,
+    "best": 0.434,
+    "high": 1
+   },
+   "kind": "judgment",
+   "published": 1,
+   "source": {
+    "title": "Ambitious Impact, welfare points gained by alternative methods of pest control",
+    "url": "https://docs.google.com/spreadsheets/d/12HrYtdgHgG5o21l2guDJMOxqQlsYczUfX39915qwrAw/edit",
+    "cell": "Summary!B2:C13",
+    "quote": "Snap traps 11 WP (39.97% of replacement sales 34.97%); Rodenticides -3.13 (39.89%); Weighted average WP change 4.5547"
+   },
+   "explainer": "Ours, not Ambitious Impact's: under a ban, glue-trap users switch to whatever else they use, not all to snap traps. Ambitious Impact's own breakdown, the sheet its Guesstimate links for this figure, weighs each replacement by its share of sales: 40% of replacement sales are rodenticides, which score worse than glue traps (−3.13 welfare points). Its weighted average reads 4.55 welfare points per death, 43.4% of the 10.4875 the CEA uses (best guess). Its formula multiplies the rodenticide term by the exclusion term (zero) where a plus is meant, so the low end, 31.5%, is the same average with that typo fixed (3.31); high, 100%, every user switches to snap traps or better. Applied to the ban and to other places' bans; businesses that switch take snap traps by design and keep the full figure. 1 in the evaluator view."
   },
   {
    "id": "wp_direct",
    "label": "Total welfare points affected, direct",
    "section": "direct",
-   "formula": "deaths_averted * wp_per_death_averted",
+   "formula": "(deaths_averted_business + deaths_averted_ban * replacement_mix_adj) * wp_per_death_averted",
    "expected": 215066073.2,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1dtLdHbkNntb791fnqXs3gyOL2PSn4nDlfeAqmn9sk8E/edit",
     "cell": "Glue traps!A23"
-   }
+   },
+   "explainer": "The sheet's B23 × C23; in our view the ban's part counts the welfare gain of the actual replacement mix."
   },
   {
    "id": "animals_other_campaign",
    "label": "Total number of animals helped by a governmental campaign elsewhere, a year",
    "section": "indirect",
-   "formula": "rats_killed_california * efficacy_rats * rats_per_trap + mice_killed_california * efficacy_mice * mice_per_trap - rats_killed_exemptions - mice_killed_exemptions",
+   "formula": "rats_killed_california + mice_killed_california - rats_killed_exemptions - mice_killed_exemptions",
    "expected": 3173609.689,
+   "published": 3173609.689,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1dtLdHbkNntb791fnqXs3gyOL2PSn4nDlfeAqmn9sk8E/edit",
     "cell": "Glue traps!D52"
    },
-   "explainer": "As in the sheet, California's rodents killed on glue traps times the trap efficacy and catch per trap again (both already in the California figures), less the exemptions: Ambitious Impact's way of sizing another place's ban."
+   "explainer": "Changed for consistency: another place's ban is sized as California's rodents killed on glue traps, less the exemptions. Ambitious Impact's sheet multiplies California's figures by the trap efficacy and catch per trap a second time (both are already in them), giving 3.17 million; its figure is kept for the evaluator view."
   },
   {
    "id": "other_success_with",
@@ -1119,16 +1200,26 @@
    "explainer": "Ours: the wait until another place's ban takes effect and every year it counts, discounted at \"Good done next year counts less\". Ambitious Impact's sheet doesn't discount (1 in the evaluator view)."
   },
   {
+   "id": "indirect_needs_california_win",
+   "label": "Chance California's ban passes, which the push to other bans needs",
+   "section": "indirect",
+   "format": "percent",
+   "formula": "government_success_probability",
+   "published": 1,
+   "explainer": "Ours: the lift in other places' chances (80% against 75%) comes only if California bans glue traps, so it is weighted by that chance. Ambitious Impact's sheet counts it as certain (1 in the evaluator view)."
+  },
+  {
    "id": "wp_indirect",
    "label": "Counterfactual welfare points gained from making other bans likelier",
    "section": "indirect",
-   "formula": "(animals_other_campaign * other_success_with - animals_other_campaign * other_success_without) * wp_per_death_averted * other_ban_years_counted * other_ban_discount",
+   "formula": "(animals_other_campaign * other_success_with - animals_other_campaign * other_success_without) * indirect_needs_california_win * ban_compliance * replacement_mix_adj * wp_per_death_averted * other_ban_years_counted * other_ban_discount",
    "expected": 19969938.97,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1dtLdHbkNntb791fnqXs3gyOL2PSn4nDlfeAqmn9sk8E/edit",
     "cell": "Glue traps!A52"
-   }
+   },
+   "explainer": "The sheet's A52; in our view weighted by the chance California's ban passes, the share of use a ban ends and the welfare gain of the actual replacement mix."
   },
   {
    "id": "wp_per_non_target",
@@ -1165,17 +1256,27 @@
    "explainer": "Ambitious Impact's best guess; the low end is one California wildlife hospital's dozen glue-trap cases a year. Range from Ambitious Impact's own Guesstimate of the same idea (getguesstimate.com/models/15165, its 90% interval); the best guess is the sheet's."
   },
   {
+   "id": "non_target_years",
+   "label": "Years the non-target animals spared are counted",
+   "section": "non_target",
+   "unit": "years",
+   "format": "number",
+   "formula": "ban_years_counted * ban_discount",
+   "published": 6,
+   "explainer": "Changed for consistency: the birds and other wild animals are spared once the ban is in force, for the years it counts, discounted like the ban. Ambitious Impact counts the six years the charity operates (E5), undiscounted; kept for the evaluator view."
+  },
+  {
    "id": "wp_non_target",
    "label": "Total welfare points gained from non-target animals",
    "section": "non_target",
-   "formula": "wp_per_non_target * non_target_per_year * years_operating",
+   "formula": "wp_per_non_target * non_target_per_year * non_target_years",
    "expected": 1548.0,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1dtLdHbkNntb791fnqXs3gyOL2PSn4nDlfeAqmn9sk8E/edit",
     "cell": "Glue traps!A56"
    },
-   "explainer": "Kept as Ambitious Impact's: the birds and other wild animals spared over the six years the charity operates. Under a millionth of the welfare points, too small to change the result."
+   "explainer": "The birds and other wild animals spared: under a millionth of the welfare points, too small to change the result."
   },
   {
    "id": "funding_share_high",
