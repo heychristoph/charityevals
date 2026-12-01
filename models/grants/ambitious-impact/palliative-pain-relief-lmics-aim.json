@@ -3,18 +3,7 @@
  "name": "Pain relief in palliative care: opioid access in low- and middle-income countries (Ambitious Impact, 2026 idea report)",
  "kind": "charity",
  "cause": "global-health",
- "beneficiaries": {
-  "IND": 0.1,
-  "NGA": 0.1,
-  "LSO": 0.1,
-  "SWZ": 0.1,
-  "ZMB": 0.1,
-  "MOZ": 0.1,
-  "TZA": 0.1,
-  "MWI": 0.1,
-  "ETH": 0.1,
-  "KEN": 0.1
- },
+ "beneficiaries": {"IND":0.1,"NGA":0.1,"LSO":0.1,"SWZ":0.1,"ZMB":0.1,"MOZ":0.1,"TZA":0.1,"MWI":0.1,"ETH":0.1,"KEN":0.1},
  "beneficiaries_note": "The locations the sheet's bottom line reads (row labels naming India, Nigeria, Lesotho, Eswatini, Zambia, Mozambique, Tanzania, Malawi, Ethiopia, Kenya), sharing equally.",
  "missing_data": {
   "thin_share": 1,
@@ -23,7 +12,7 @@
  "estimate_basis": "marginal",
  "charity": "palliative-pain-relief-lmics",
  "owner": "ambitious-impact",
- "mobilised": false,
+ "mobilised": true,
  "bulk": true,
  "summary": "Ambitious Impact's December 2025 estimate for a new charity, not yet founded, that would work with governments in low- and middle-income countries to ease the rules on opioid pain medicines, train health workers to prescribe them and set up a morphine supply, so that people in palliative care get relief from severe pain. A re-implementation of AIM's spreadsheet, traced cell by cell from its headline: about $151 per DALY averted, the average costs over the average DALYs of its ten priority countries (India, Nigeria, Lesotho, Eswatini, Zambia, Mozambique, Tanzania, Malawi, Ethiopia and Kenya; $145 in Nigeria to $1,096 in Eswatini), after a 50% chance of success and the chance the change would come anyway. The DALYs are two weeks of pain relieved per patient, plus a spillover to the patient's household borrowed from psychotherapy, which is about a third of the total.",
  "source": {
@@ -39,7 +28,8 @@
   "name": "Ambitious Impact",
   "assumptions": {
    "resource_shares": 0,
-   "discount_rate": 0.014
+   "discount_rate": 0.014,
+   "mobiliser_share": 1
   }
  },
  "theoretical": {
@@ -48,6 +38,47 @@
   "checked": "2026-12-01"
  },
  "resources": [],
+ "story": {
+  "sentence": "$1,000 to this new charity would, if its work with governments succeeds, bring **{1000 * years_of_impact * avg(patients_india, patients_nigeria, patients_lesotho, patients_eswatini, patients_zambia, patients_mozambique, patients_tanzania, patients_malawi, patients_ethiopia, patients_kenya) / total_cost_average} people in palliative care** two weeks of morphine for severe pain.",
+  "questions": {
+   "treatment_days": "How many days of pain relief does each patient get?",
+   "chance_of_success": "How likely is the new charity to get the rules changed and the programme to scale?",
+   "household_spillover_share": "How much does each family member gain when a patient's pain is relieved, compared with the patient?",
+   "disability_weight_palliative": "How bad is the illness of someone in palliative care, as a share of a year in full health?",
+   "chance_change_anyway_per_year": "How likely is it, each year, that opioid access would improve without the charity?",
+   "years_of_impact": "By how many years does the charity bring access forward?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to the new charity"
+   },
+   {
+    "op": "÷ {total_cost_average / dalys_discounted_average|$}",
+    "text": "per year of healthy life from pain relieved, if it succeeds"
+   },
+   {
+    "total": "1000 * dalys_discounted_average / total_cost_average|y",
+    "text": "years of healthy life, if it succeeds"
+   },
+   {
+    "op": "× {chance_of_success * (1 - chance_change_within_years)|%}",
+    "text": "chance it succeeds and access would not have improved anyway"
+   },
+   {
+    "total": "1000 / cost_per_daly|y",
+    "text": "years of healthy life, as Ambitious Impact counts them"
+   },
+   {
+    "op": "× {result / (1000 / cost_per_daly)|%}",
+    "text": "kept after the missing-data discount, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
  "sections": [
   {
    "id": "assumptions_and_guidance",
@@ -86,7 +117,7 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 to this new charity would, if its work with governments succeeds, bring **{1000 * years_of_impact * avg(patients_india, patients_nigeria, patients_lesotho, patients_eswatini, patients_zambia, patients_mozambique, patients_tanzania, patients_malawi, patients_ethiopia, patients_kenya) / total_cost_average} people in palliative care** two weeks of morphine for severe pain.","questions":{"treatment_days":"How many days of pain relief does each patient get?","chance_of_success":"How likely is the new charity to get the rules changed and the programme to scale?","household_spillover_share":"How much does each family member gain when a patient's pain is relieved, compared with the patient?","disability_weight_palliative":"How bad is the illness of someone in palliative care, as a share of a year in full health?","chance_change_anyway_per_year":"How likely is it, each year, that opioid access would improve without the charity?","years_of_impact":"By how many years does the charity bring access forward?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {total_cost_average / dalys_discounted_average|$}","text":"per year of healthy life from pain relieved, if it succeeds"},{"total":"1000 * dalys_discounted_average / total_cost_average|y","text":"years of healthy life, if it succeeds"},{"op":"× {chance_of_success * (1 - chance_change_within_years)|%}","text":"chance it succeeds and access would not have improved anyway"},{"total":"1000 / cost_per_daly|y","text":"years of healthy life, as Ambitious Impact counts them"},{"op":"× {result / (1000 / cost_per_daly)|%}","text":"kept after the missing-data discount, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {"sentence":"$1,000 to this new charity would, if its work with governments succeeds, bring **{1000 * years_of_impact * avg(patients_india, patients_nigeria, patients_lesotho, patients_eswatini, patients_zambia, patients_mozambique, patients_tanzania, patients_malawi, patients_ethiopia, patients_kenya) / total_cost_average} people in palliative care** two weeks of morphine for severe pain.","questions":{"treatment_days":"How many days of pain relief does each patient get?","chance_of_success":"How likely is the new charity to get the rules changed and the programme to scale?","household_spillover_share":"How much does each family member gain when a patient's pain is relieved, compared with the patient?","disability_weight_palliative":"How bad is the illness of someone in palliative care, as a share of a year in full health?","years_to_scale":"How many years until the charity's work reaches patients at scale?","years_of_impact":"For how many years does a won change count before it would have come anyway?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {total_cost_average / dalys_discounted_average|$}","text":"per year of healthy life from pain relieved, if it succeeds"},{"total":"1000 * dalys_discounted_average / total_cost_average|y","text":"years of healthy life, if it succeeds"},{"op":"× {chance_of_success * (1 - chance_change_within_years)|%}","text":"chance it succeeds (and access would not have improved anyway)"},{"total":"1000 / cost_per_daly|y","text":"years of healthy life by Ambitious Impact's sheet, at the shared discount rate and years a won change counts"},{"op":"× {mobiliser_share|%}","text":"the charity's share of the good governments carry out"},{"total":"1000 / cost_per_daly * mobiliser_share|y","text":"years of healthy life credited to the charity"},{"op":"× {result / (1000 / cost_per_daly * mobiliser_share)|%}","text":"kept after the discounts for missing data and the estimate's age, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "discount_rate_health",
@@ -164,11 +195,7 @@
    "domain": "share",
    "label": "Chance the change happens anyway, per year",
    "section": "tractability_and_counterfactuals",
-   "value": {
-    "low": 0.01,
-    "best": 0.05,
-    "high": 0.07
-   },
+   "value": 0,
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
@@ -176,17 +203,28 @@
     "cell": "Tractability & Counterfactuals!F8"
    },
    "format": "percent",
-   "explainer": "Ambitious Impact's subjective yearly chance that opioid access would improve without the new charity: 5%, \"given policy is the first step in the sequencing of the theory of change\". The range is the template's own suggestion for policy work (1% to 7%)."
+   "explainer": "**Changed for consistency.** Ambitious Impact takes a 5% yearly chance that opioid access would improve without the new charity (\"given policy is the first step in the sequencing of the theory of change\"; the template suggests 1% to 7% for policy work), and divides its result by the chance this hasn't happened by the time the charity reaches scale; kept in the evaluator view. Our view answers the same question with the shared years a won reform counts before it would have come anyway (years of impact, below), so this is 0 and the same thing isn't cut twice.",
+   "published": 0.05
   },
   {
    "id": "years_to_scale",
+   "domain": "positive",
    "label": "Years to reach at-scale delivery or policy implementation",
    "section": "tractability_and_counterfactuals",
-   "formula": "rounddown(avg(10, 2, 4), 0)",
-   "expected": 5,
+   "value": {
+    "low": 2,
+    "best": 5,
+    "high": 10
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/156-AVQqVeM0eBu9lovsOgWAW_pdGzvf1fTaUj9XUB4E/edit",
+    "cell": "Tractability & Counterfactuals!F9"
+   },
    "format": "number",
-   "unit": "Year",
-   "explainer": "The rounded-down average of three durations: about a decade for the median success of the organisations HLI (2023) looked at, and the 2 to 4 years the Pain and Policy Studies Group's International Pain Policy Fellowships usually ran. Costs and benefits both start this many years out."
+   "unit": "years",
+   "explainer": "Ambitious Impact's sheet takes the rounded-down average of three durations, `ROUNDDOWN(AVERAGE(10, 2, 4))` = 5 (its note, B9): about a decade for the median success of the organisations HLI (2023) looked at, and the 2 to 4 years the Pain and Policy Studies Group's International Pain Policy Fellowships usually ran. The range, 2 to 10 years, is those durations' span; the report says it \"could be as much as 10 years\". Costs and benefits both start this many years out, and the lab and first-year costs are spread over them."
   },
   {
    "id": "chance_change_within_years",
@@ -1001,7 +1039,7 @@
     "cell": "Effects!F21"
    },
    "format": "percent",
-   "explainer": "Ambitious Impact expects 90% of patients to respond to opioids (Paice et al. 2023; Wiffen et al. 2017), a figure the report calls conservative."
+   "explainer": "Ambitious Impact expects 90% of patients to respond to opioids (Paice et al. 2023; Wiffen et al. 2017). The report calls it conservative, but it is about the best guess: in the Cochrane review about 19 in 20 people who tolerate oral morphine get relief, and about 1 in 20 stop for intolerable side effects (19/20 × 19/20 ≈ 0.9)."
   },
   {
    "id": "pain_relief_among_responders",
@@ -1188,23 +1226,18 @@
   },
   {
    "id": "years_of_impact",
-   "domain": "positive",
-   "label": "Years the benefit is spread over (years by which the charity speeds up access)",
+   "label": "Years the won change counts (years by which the charity brings access forward)",
    "section": "effects",
-   "value": {
-    "low": 5,
-    "best": 6.5,
-    "high": 8
-   },
-   "kind": "judgment",
+   "unit": "years",
+   "format": "number",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/156-AVQqVeM0eBu9lovsOgWAW_pdGzvf1fTaUj9XUB4E/edit",
     "cell": "Effects!F33"
    },
-   "format": "number",
-   "unit": "years",
-   "explainer": "Pallium India estimates its advocacy sped up access by 5 to 8 years (HLI thinks that is an underestimate); Ambitious Impact counts the middle, 6.5 years of patients at scale."
+   "formula": "$win_years_counted",
+   "published": 6.5,
+   "explainer": "**Changed for consistency.** Ambitious Impact counts 6.5 years of patients at scale, the middle of the 5 to 8 years by which Pallium India estimates its advocacy sped up access (HLI thinks that an underestimate); kept in the evaluator view. Our view reads the shared \"Years a won reform counts before it would have come anyway\" (Your values), like every model that credits a won reform, so the chance the change would have come anyway (above) is 0 here. The years are discounted as in Ambitious Impact's sheet, at the shared rate."
   },
   {
    "id": "dalys_discounted_india",
@@ -2856,11 +2889,19 @@
    "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%."
   },
   {
+   "id": "mobiliser_share",
+   "section": "bottom_line",
+   "label": "This charity's share of the good done with money, work or budgets it brings in",
+   "format": "percent",
+   "formula": "$mobiliser_share",
+   "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): the charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work. Here the charity is a technical partner to governments: after its first year at scale, which is the cost Ambitious Impact counts, the morphine, training and health workers' time in the years of benefit are governments' and health systems' (the report's \"sustainable financing for state-ownership in the long term\"), so the good is credited to the charity at this share. The evaluator view keeps all of it (100%)."
+  },
+  {
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "DALYs averted per dollar",
-   "formula": "(1 / cost_per_daly) * donor_cost_share",
-   "explainer": "Ambitious Impact's DALYs here are years lived with pain (disability only, no deaths and no income), so they are healthy years as the site counts them. With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "(1 / cost_per_daly) * donor_cost_share * mobiliser_share",
+   "explainer": "Ambitious Impact's DALYs here are years lived with pain (disability only, no deaths and no income), so they are healthy years as the site counts them. With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest); times the charity's share of the good that governments carry out (mobiliser_share)."
   }
  ],
  "output": {
