@@ -467,7 +467,7 @@ function sampleCmd(args: string[]) {
   const seed = opt("seed", NaN);
   if (!Number.isInteger(seed)) throw new Error("sample needs --seed <integer> (recorded with each case, so the draw can be repeated)");
   const pool = read(join(root, "evaluation/idea-pool/pool.json"));
-  const textOf = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? textOf(p) : /\.(md|py)$/.test(f) ? [readFileSync(p, "utf8")] : []; });
+  const textOf = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? textOf(p) : /\.(md|py|json)$/.test(f) ? [readFileSync(p, "utf8")] : []; });
   const cases = loadCases();
   const drawn = sample(loadRepo(), cases, {
     seed, counts: { build: opt("build", 0), import: opt("import", 0), idea: opt("idea", 0), audit: opt("audit", 0) }, controls: opt("controls", 0), ideas: pool.ideas,
