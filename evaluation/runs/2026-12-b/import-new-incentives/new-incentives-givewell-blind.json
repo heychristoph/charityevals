@@ -1,0 +1,2157 @@
+{
+  "id": "new-incentives-givewell-blind",
+  "name": "New Incentives",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {
+    "NGA": 1
+  },
+  "beneficiaries_note": "The location the page shows: Nigeria (Jigawa State).",
+  "missing_data": {
+    "thin_share": 0,
+    "note": "Measured: New Incentives counts the infants it enrols, and the effect on vaccination is from a randomised trial of its own incentives in three of the states it works in (IDinsight, 2017–2020); the vaccines' effect is from trials of the same vaccines."
+  },
+  "estimate_basis": "marginal",
+  "charity": "new-incentives",
+  "owner": "givewell",
+  "mobilised": false,
+  "summary": "Small cash incentives for caregivers who bring their infants for routine vaccinations in northern Nigeria. A re-implementation of GiveWell's model, shown for Jigawa State (GiveWell models 9 states where New Incentives works and 31 it might expand to). About $18 per infant enrolled raises vaccination among children who would otherwise miss it, averting deaths from pneumonia, tuberculosis, diarrhoea, measles and other vaccine-preventable diseases.",
+  "source": {
+    "publisher": "GiveWell",
+    "title": "New Incentives cost-effectiveness analysis (September 2026)",
+    "url": "https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/cost-effectiveness-models",
+    "sheet": "https://docs.google.com/spreadsheets/d/1mTKQuZRyVMie-K_KUppeCq7eBbXX15Of3jV7uo3z-PM/edit",
+    "published": "2026-09-01",
+    "retrieved": "2026-12-01",
+    "license": "CC BY-NC-SA 3.0 US"
+  },
+  "sections": [
+    {
+      "id": "grantee_costs",
+      "title": "Grantee costs"
+    },
+    {
+      "id": "cost_per_child_enrolled",
+      "title": "Cost per child enrolled"
+    },
+    {
+      "id": "total_children_enrolled",
+      "title": "Total children enrolled"
+    },
+    {
+      "id": "counterfactual_vaccination_coverage",
+      "title": "Counterfactual vaccination coverage"
+    },
+    {
+      "id": "effect_on_vaccination_coverage",
+      "title": "Effect of the program on vaccination coverage"
+    },
+    {
+      "id": "children_vaccinated",
+      "title": "Number of children vaccinated as a result of New Incentives' program"
+    },
+    {
+      "id": "mortality_under_5",
+      "title": "Mortality reduction among people under age 5"
+    },
+    {
+      "id": "mortality_age_5_to_14",
+      "title": "Mortality reduction among people age 5 through age 14"
+    },
+    {
+      "id": "mortality_age_15_to_49",
+      "title": "Mortality reduction among people age 15 through age 49"
+    },
+    {
+      "id": "mortality_age_50_to_74",
+      "title": "Mortality reduction among people age 50 through age 74"
+    },
+    {
+      "id": "long_term_income_increases",
+      "title": "Long-term income increases"
+    },
+    {
+      "id": "consumption_increases",
+      "title": "Consumption increases"
+    },
+    {
+      "id": "value_of_outcomes",
+      "title": "Value of outcomes"
+    },
+    {
+      "id": "summary_of_outcomes",
+      "title": "Summary of outcomes"
+    },
+    {
+      "id": "initial_cost_effectiveness",
+      "title": "Initial cost-effectiveness (before final adjustments)"
+    },
+    {
+      "id": "proportion_of_impact",
+      "title": "Proportion of impact attributed to different outcomes"
+    },
+    {
+      "id": "cost_per_life_saved",
+      "title": "Cost per life saved (before final adjustments)"
+    },
+    {
+      "id": "grantee_level_adjustments",
+      "title": "Supplemental grantee-level adjustments"
+    },
+    {
+      "id": "intervention_level_adjustments",
+      "title": "Supplemental intervention-level adjustments"
+    },
+    {
+      "id": "leveraged_costs",
+      "title": "Leveraged government and Gavi costs (LeverageFunging tab)"
+    },
+    {
+      "id": "counterfactual_funding_scenarios",
+      "title": "Counterfactual funding scenarios (LeverageFunging tab)"
+    },
+    {
+      "id": "value_of_spending",
+      "title": "Value of spending (LeverageFunging tab)"
+    },
+    {
+      "id": "scenario_government_replaces",
+      "title": "Scenario 1: domestic governments would replace philanthropic spending (LeverageFunging tab)"
+    },
+    {
+      "id": "scenario_unfunded",
+      "title": "Scenario 2: the grantee program would go unfunded (LeverageFunging tab)"
+    },
+    {
+      "id": "final_leverage_and_funging",
+      "title": "Final leverage and funging adjustment (LeverageFunging tab)"
+    },
+    {
+      "id": "leverage_and_funging_adjustment",
+      "title": "Leverage and funging adjustment"
+    },
+    {
+      "id": "cost_effectiveness_after_all_adjustments",
+      "title": "Cost-effectiveness after all adjustments"
+    },
+    {
+      "id": "counterfactual_outputs_and_outcomes",
+      "title": "Counterfactual impact"
+    },
+    {
+      "id": "staff_pay",
+      "title": "Staff pay below market",
+      "kind": "ours"
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 enrols **{1000 * total_children_enrolled_in_the_program / total_spending_contributed_by_grantee} infants** in cash incentives for their vaccinations. Every **{total_spending_contributed_by_grantee / deaths_averted_u5|$}** saves a young child's life.",
+    "questions": {
+      "reduction_in_unvaccinated_rct": "Of the children who would miss their vaccines, how many does the incentive bring in?",
+      "baseline_vaccination_coverage": "How many children in the state were already vaccinated before the programme?",
+      "p_vpd_death_u5": "How many young children die of the diseases these vaccines prevent?",
+      "incidence_averted_by_full_vaccination_u5": "How well do the vaccines prevent these diseases?",
+      "cost_per_infant_enrolled_in_the_program": "How much does it cost to enrol an infant?",
+      "internal_validity_adjustment": "How far might the trial overstate the programme's effect?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to New Incentives"
+      },
+      {
+        "op": "÷ {total_spending_contributed_by_grantee / total_children_enrolled_in_the_program|$}",
+        "text": "per infant enrolled"
+      },
+      {
+        "total": "1000 * total_children_enrolled_in_the_program / total_spending_contributed_by_grantee",
+        "text": "infants enrolled"
+      },
+      {
+        "op": "× {children_counterfactually_vaccinated / total_children_enrolled_in_the_program|%}",
+        "text": "would not have been vaccinated otherwise"
+      },
+      {
+        "total": "1000 * children_counterfactually_vaccinated / total_spending_contributed_by_grantee",
+        "text": "children vaccinated because of the incentives"
+      },
+      {
+        "op": "÷ {children_counterfactually_vaccinated / deaths_averted_u5}",
+        "text": "children newly vaccinated for each young child's life saved"
+      },
+      {
+        "total": "1000 * deaths_averted_u5 / total_spending_contributed_by_grantee",
+        "text": "young children's lives saved"
+      },
+      {
+        "op": "× {result / (1000 * deaths_averted_u5 / total_spending_contributed_by_grantee)}",
+        "text": "years of healthy life for each, counting older ages, later income and the cash, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "what": "The 31 prospective states GiveWell also models",
+      "handling": "left-out",
+      "note": "GiveWell's sheet has columns for states New Incentives might expand to; they are far less cost-effective (about 1–5 times GiveWell's benchmark) and are not where its grants go, so this model shows one current state (Jigawa, the middle of the nine by GiveWell's result); no per-state siblings were built, so the other eight current states (GiveWell: about half to twice Jigawa's figure) are not shown."
+    },
+    {
+      "what": "Routine data and advocacy work with state governments",
+      "handling": "left-out",
+      "note": "New Incentives also supports government immunisation systems around its clinics; GiveWell's model credits only the vaccinations the incentives cause, so any wider effect is left out. Its share of spending is not published; probably small."
+    }
+  ],
+  "rows": [
+    {
+      "id": "grant_size",
+      "domain": "positive",
+      "label": "Grant size",
+      "value": 1000000,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H8"
+      },
+      "format": "usd",
+      "explainer": "GiveWell's sheet models a hypothetical $1 million grant (\"arbitrary value\", cell Inputs!H8); the result per dollar doesn't depend on it.",
+      "section": "grantee_costs"
+    },
+    {
+      "id": "total_spending_contributed_by_grantee",
+      "label": "Total spending contributed by grantee",
+      "formula": "grant_size",
+      "expected": 1000000,
+      "format": "usd",
+      "section": "grantee_costs"
+    },
+    {
+      "id": "cost_per_infant_enrolled_in_the_program",
+      "domain": "positive",
+      "label": "Cost per infant enrolled in the program",
+      "value": {
+        "low": 13.008000000000003,
+        "best": 16.26,
+        "high": 19.512
+      },
+      "interval": 0.5,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H11"
+      },
+      "format": "usd",
+      "explainer": "New Incentives' own figure from its summary of funding-gap estimates (unpublished; cell Inputs!H11): what it spends per infant enrolled, cash incentives included. Range: GiveWell's 25th–75th percentiles, ±20% (Confidence intervals tab, row 9).",
+      "section": "cost_per_child_enrolled"
+    },
+    {
+      "id": "adjustment_for_repeat_enrollments",
+      "domain": "share",
+      "label": "Adjustment for repeat enrollments",
+      "value": 0.107211,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H12"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's analysis of New Incentives' cost per infant immunized (cell Inputs!H12): about 11% of enrolments are the same infants enrolled again, so the cost per distinct infant is higher.",
+      "section": "cost_per_child_enrolled"
+    },
+    {
+      "id": "adjusted_cost_per_infant_enrolled_in_the_program",
+      "label": "Adjusted cost per infant enrolled in the program",
+      "formula": "cost_per_infant_enrolled_in_the_program / (1 - adjustment_for_repeat_enrollments)",
+      "expected": 18.21258998,
+      "format": "usd",
+      "section": "cost_per_child_enrolled"
+    },
+    {
+      "id": "total_children_enrolled_in_the_program",
+      "label": "Total children enrolled in the program",
+      "formula": "total_spending_contributed_by_grantee / adjusted_cost_per_infant_enrolled_in_the_program",
+      "expected": 54907.07257,
+      "format": "integer",
+      "section": "total_children_enrolled"
+    },
+    {
+      "id": "baseline_vaccination_coverage",
+      "domain": "share",
+      "label": "Proportion of children in the target population who would be vaccinated in the absence of the program, aggregated across vaccines, at baseline (Jigawa)",
+      "value": 0.5448827819,
+      "kind": "observed",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Aggregation across vaccines'!K36"
+      },
+      "format": "percent",
+      "explainer": "Baseline coverage of the incentivised vaccines in Jigawa, from survey data (MICS/DHS and New Incentives' rapid assessments, adjusted for self-report bias), each vaccine weighted by the share of vaccine-preventable deaths it could prevent. GiveWell's 'Aggregation across vaccines' tab, cell K36, built on its 'Vaccine coverage' and 'Disease burden' tabs.",
+      "section": "counterfactual_vaccination_coverage"
+    },
+    {
+      "id": "effective_year_of_baseline_measurement",
+      "domain": "positive",
+      "label": "Effective year of baseline measurement",
+      "value": 2021.5,
+      "kind": "observed",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Aggregation across vaccines'!K38"
+      },
+      "format": "number",
+      "unit": "Year",
+      "explainer": "The year the baseline coverage was measured, from GiveWell's 'Vaccine coverage' tab (cell K15).",
+      "section": "counterfactual_vaccination_coverage"
+    },
+    {
+      "id": "counterfactual_change_in_unvaccinated_per_year",
+      "domain": "signed",
+      "label": "Counterfactual change in the proportion of unvaccinated children per year in the absence of New Incentives",
+      "value": -0.05,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H80"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's guess that, without the programme, the share of unvaccinated children would fall 5% a year (cell Inputs!H80).",
+      "section": "counterfactual_vaccination_coverage"
+    },
+    {
+      "id": "middle_year_of_grant_period",
+      "domain": "positive",
+      "label": "Middle year of grant period",
+      "value": 2026.0,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Aggregation across vaccines'!H40"
+      },
+      "format": "number",
+      "unit": "Year",
+      "explainer": "The middle year of the grant period GiveWell models (cell 'Aggregation across vaccines'!H40).",
+      "section": "counterfactual_vaccination_coverage"
+    },
+    {
+      "id": "proportion_unvaccinated_absent_program_at_grant",
+      "label": "Proportion of children in the target population who would not be vaccinated in the absence of the program, in the middle year of the grant",
+      "formula": "(1 - baseline_vaccination_coverage) * (1 + counterfactual_change_in_unvaccinated_per_year) ^ (middle_year_of_grant_period - effective_year_of_baseline_measurement)",
+      "expected": 0.3613095908,
+      "format": "percent",
+      "section": "counterfactual_vaccination_coverage"
+    },
+    {
+      "id": "proportion_vaccinated_absent_program",
+      "label": "Proportion of children in the target population who would be vaccinated in the absence of the program",
+      "formula": "1 - proportion_unvaccinated_absent_program_at_grant",
+      "expected": 0.6386904092,
+      "format": "percent",
+      "domain": "share",
+      "section": "counterfactual_vaccination_coverage"
+    },
+    {
+      "id": "proportion_not_vaccinated_absent_program",
+      "label": "Corresponding proportion of children who would not be vaccinated in the absence of the program",
+      "formula": "1 - proportion_vaccinated_absent_program",
+      "expected": 0.3613095908,
+      "format": "percent",
+      "domain": "share",
+      "section": "counterfactual_vaccination_coverage"
+    },
+    {
+      "id": "reduction_in_unvaccinated_rct",
+      "domain": "share",
+      "label": "Reduction in the proportion of children who are unvaccinated as a result of New Incentives' program, based on GiveWell's analysis of the RCT",
+      "value": 0.3330302641,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Treatment effect'!H84"
+      },
+      "format": "percent",
+      "explainer": "From IDinsight's randomised trial of New Incentives in Jigawa, Katsina and Zamfara (2017–2020): the rise in coverage of each incentivised dose (BCG 16.4, Penta1–3 20.9/26.6/27.5, PCV1–3 22.3/27.3/24.7 and measles 14.3 points), weighted by the share of vaccine-preventable deaths each dose could prevent, divided by the control group's share unvaccinated (coverage adjusted 27.7% down for self-report bias); then blended with an 85% guessed effect on the second measles dose. GiveWell's 'Treatment effect' tab, cells H52–H84.",
+      "section": "effect_on_vaccination_coverage"
+    },
+    {
+      "id": "internal_validity_adjustment",
+      "domain": "signed",
+      "label": "Internal validity adjustment",
+      "value": -0.12,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H236"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's internal validity adjustment for the New Incentives RCT (2024; cell Inputs!H236): a 12% discount for the chance the trial overstates the true effect.",
+      "section": "effect_on_vaccination_coverage"
+    },
+    {
+      "id": "reduction_in_unvaccinated_adjusted",
+      "label": "Reduction in the proportion of children who are unvaccinated as a result of New Incentives' program, adjusted for internal validity",
+      "formula": "reduction_in_unvaccinated_rct * (1 + internal_validity_adjustment)",
+      "expected": 0.2930666324,
+      "format": "percent",
+      "section": "effect_on_vaccination_coverage"
+    },
+    {
+      "id": "increase_in_vaccinated",
+      "label": "Corresponding increase in the proportion of children who are vaccinated as a result of New Incentives' program",
+      "formula": "proportion_not_vaccinated_absent_program * reduction_in_unvaccinated_adjusted",
+      "expected": 0.1058877851,
+      "format": "percent",
+      "section": "effect_on_vaccination_coverage"
+    },
+    {
+      "id": "total_proportion_vaccinated",
+      "label": "Total proportion of children in the target population who are vaccinated",
+      "formula": "proportion_vaccinated_absent_program + increase_in_vaccinated",
+      "expected": 0.7445781942,
+      "format": "percent",
+      "section": "effect_on_vaccination_coverage"
+    },
+    {
+      "id": "children_in_the_target_population",
+      "label": "Children in the target population",
+      "formula": "total_children_enrolled_in_the_program / total_proportion_vaccinated",
+      "expected": 73742.52026,
+      "format": "integer",
+      "explainer": "GiveWell assumes the children enrolled are the vaccinated children of the area, so the population they come from is the enrolled over the share vaccinated with the programme.",
+      "section": "children_vaccinated"
+    },
+    {
+      "id": "children_counterfactually_vaccinated",
+      "label": "Children counterfactually vaccinated",
+      "formula": "children_in_the_target_population * increase_in_vaccinated",
+      "expected": 7808.432134,
+      "format": "integer",
+      "section": "children_vaccinated",
+      "range": {
+        "low": 743.6602032380952,
+        "high": 14873.204064761905,
+        "note": "GiveWell's 25th–75th percentiles of the share of enrolled children who would be vaccinated anyway (0.729–0.986, best 0.858; Confidence intervals tab, row 28), carried to the children vaccinated because of the programme, which scale with one minus that share."
+      },
+      "interval": 0.5
+    },
+    {
+      "id": "mortalities_indirectly_attributable_per_direct",
+      "label": "Mortalities indirectly attributable to vaccine-preventable disease per mortality directly caused by vaccine-preventable disease",
+      "formula": "@givewell.mortalities_indirectly_attributable_to_vaccine_preventable_d",
+      "expected": 0.75,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H241"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's guess (cell Inputs!H241, repeated in Main CEA rows 45, 55, 68 and 81): for every death these diseases cause directly, 0.75 more die of other causes the infection made worse. Reads the shared fact `@givewell.mortalities_indirectly_attributable_to_vaccine_preventable_d`, the same number.",
+      "section": "mortality_under_5"
+    },
+    {
+      "id": "ratio_mortality_to_incidence_reduction",
+      "domain": "positive",
+      "label": "Ratio of the reduction in vaccine-preventable disease mortality to the reduction in vaccine-preventable disease incidence",
+      "value": 1,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H242"
+      },
+      "format": "number",
+      "explainer": "GiveWell's guess (cell Inputs!H242, repeated in Main CEA rows 47, 57, 70 and 83): deaths fall in proportion to cases.",
+      "section": "mortality_under_5"
+    },
+    {
+      "id": "p_vpd_death_u5",
+      "domain": "share",
+      "label": "Probability that a person will die of a vaccine-preventable cause before reaching age 5, adjusted for deaths outside the age band (Jigawa)",
+      "value": {
+        "low": 0.017703823748,
+        "best": 0.02723665192,
+        "high": 0.036769480092000005
+      },
+      "interval": 0.5,
+      "kind": "observed",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Disease burden'!K184"
+      },
+      "format": "percent",
+      "explainer": "From the Global Burden of Disease 2021 (IHME) for Jigawa: deaths from the causes the incentivised vaccines address (tuberculosis, diphtheria, pertussis, tetanus, Hib and pneumococcal infections, rotavirus, measles), as a chance of dying of them over the age band. GiveWell's 'Disease burden' tab, cell K184. Range: GiveWell's 25th–75th percentiles, ±35% (Confidence intervals tab).",
+      "section": "mortality_under_5"
+    },
+    {
+      "id": "share_vaccinated_in_gbd_u5",
+      "domain": "share",
+      "label": "Proportion of people aged 0–4 represented in GBD 2021 disease burden estimates who were vaccinated (Jigawa)",
+      "value": 0.4472928066,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Aggregation across vaccines'!K74"
+      },
+      "format": "percent",
+      "explainer": "How many of the people behind the GBD death rates were already vaccinated, so the rate can be scaled up to an unvaccinated child's. GiveWell's 'Aggregation across vaccines' tab, cell K74.",
+      "section": "mortality_under_5"
+    },
+    {
+      "id": "incidence_averted_by_full_vaccination_u5",
+      "domain": "share",
+      "label": "Proportion of vaccine-preventable disease incidence averted by full vaccination among people aged 0–4, aggregated across vaccines (Jigawa)",
+      "value": {
+        "low": 0.44067400096000003,
+        "best": 0.5508425012,
+        "high": 0.66101100144
+      },
+      "interval": 0.5,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Aggregation across vaccines'!K63"
+      },
+      "format": "percent",
+      "explainer": "The efficacy of each vaccine (meta-analyses: BCG Abubakar et al. 2013, DTP and PCV from the Lives Saved Tool, Hib Thumburu et al. 2015, rotavirus, measles adjusted for Nigeria's lower measured efficacy) weighted by the share of these deaths each could prevent. GiveWell's 'Aggregation across vaccines' tab, cell K63. Range: GiveWell's 25th–75th percentiles, ±20% (Confidence intervals tab).",
+      "section": "mortality_under_5"
+    },
+    {
+      "id": "p_vpd_death_unvaccinated_u5",
+      "label": "Probability that an unvaccinated person will die of a vaccine-preventable cause before reaching age 5",
+      "formula": "p_vpd_death_u5 / ((1 - share_vaccinated_in_gbd_u5) + (share_vaccinated_in_gbd_u5 * (1 - incidence_averted_by_full_vaccination_u5)))",
+      "expected": 0.03614147318,
+      "format": "percent",
+      "section": "mortality_under_5"
+    },
+    {
+      "id": "p_vpd_death_unvaccinated_incl_indirect_u5",
+      "label": "Probability that an unvaccinated person will die of a vaccine-preventable cause before reaching age 5, including indirect deaths",
+      "formula": "p_vpd_death_unvaccinated_u5 * (1 + mortalities_indirectly_attributable_per_direct)",
+      "expected": 0.06324757807,
+      "format": "percent",
+      "section": "mortality_under_5"
+    },
+    {
+      "id": "deaths_averted_u5",
+      "label": "Total deaths averted among people under age 5",
+      "formula": "children_counterfactually_vaccinated * incidence_averted_by_full_vaccination_u5 * p_vpd_death_unvaccinated_incl_indirect_u5 * ratio_mortality_to_incidence_reduction",
+      "expected": 272.0415129,
+      "format": "number",
+      "section": "mortality_under_5"
+    },
+    {
+      "id": "discount_rate_for_deaths_averted_in_the_future",
+      "label": "Discount rate for deaths averted in the future",
+      "formula": "$discount_rate",
+      "published": 0.005,
+      "expected": 0.005,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H245"
+      },
+      "explainer": "Changed for consistency: deaths averted years from now are discounted at your discount rate (Timing, under Your values), as every model discounts future good. GiveWell's sheet discounts these later deaths at 0.5% a year (cell Inputs!H245, repeated in Main CEA rows 59, 72 and 85); the evaluator view keeps 0.5%.",
+      "format": "percent",
+      "section": "mortality_age_5_to_14"
+    },
+    {
+      "id": "p_vpd_death_5_14",
+      "domain": "share",
+      "label": "Probability that a 5-year-old will die of a vaccine-preventable cause before reaching age 15, adjusted for deaths outside the age band (Jigawa)",
+      "value": {
+        "low": 0.0009058624824,
+        "best": 0.002264656206,
+        "high": 0.0036234499296
+      },
+      "interval": 0.5,
+      "kind": "observed",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Disease burden'!K229"
+      },
+      "format": "percent",
+      "explainer": "From the Global Burden of Disease 2021 (IHME) for Jigawa: deaths from the causes the incentivised vaccines address (tuberculosis, diphtheria, pertussis, tetanus, Hib and pneumococcal infections, rotavirus, measles), as a chance of dying of them over the age band. GiveWell's 'Disease burden' tab, cell K229. Range: GiveWell's ±60% on mortality after age five (Confidence intervals tab, row 15), applied here to each older age band.",
+      "section": "mortality_age_5_to_14"
+    },
+    {
+      "id": "share_vaccinated_in_gbd_5_14",
+      "domain": "share",
+      "label": "Proportion of people aged 5–14 represented in GBD 2021 disease burden estimates who were vaccinated (Jigawa)",
+      "value": 0.25310031,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Aggregation across vaccines'!K107"
+      },
+      "format": "percent",
+      "explainer": "How many of the people behind the GBD death rates were already vaccinated, so the rate can be scaled up to an unvaccinated child's. GiveWell's 'Aggregation across vaccines' tab, cell K107.",
+      "section": "mortality_age_5_to_14"
+    },
+    {
+      "id": "incidence_averted_by_full_vaccination_5_14",
+      "domain": "share",
+      "label": "Proportion of vaccine-preventable disease incidence averted by full vaccination among people aged 5–14, aggregated across vaccines (Jigawa)",
+      "value": 0.5328850853,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Aggregation across vaccines'!K95"
+      },
+      "format": "percent",
+      "explainer": "The efficacy of each vaccine (meta-analyses: BCG Abubakar et al. 2013, DTP and PCV from the Lives Saved Tool, Hib Thumburu et al. 2015, rotavirus, measles adjusted for Nigeria's lower measured efficacy), waning with age, weighted by the share of these deaths each could prevent. GiveWell's 'Aggregation across vaccines' tab, cell K95.",
+      "section": "mortality_age_5_to_14"
+    },
+    {
+      "id": "p_vpd_death_unvaccinated_5_14",
+      "label": "Probability that an unvaccinated person will die of a vaccine-preventable cause before reaching age 15",
+      "formula": "p_vpd_death_5_14 / ((1 - share_vaccinated_in_gbd_5_14) + (share_vaccinated_in_gbd_5_14 * (1 - incidence_averted_by_full_vaccination_5_14)))",
+      "expected": 0.002617716475,
+      "format": "percent",
+      "section": "mortality_age_5_to_14"
+    },
+    {
+      "id": "p_vpd_death_unvaccinated_incl_indirect_5_14",
+      "label": "Probability that an unvaccinated person will die of a vaccine-preventable cause before reaching age 15, including indirect deaths",
+      "formula": "p_vpd_death_unvaccinated_5_14 * (1 + mortalities_indirectly_attributable_per_direct)",
+      "expected": 0.004581003832,
+      "format": "percent",
+      "section": "mortality_age_5_to_14"
+    },
+    {
+      "id": "deaths_averted_5_14",
+      "label": "Deaths averted among people aged 5 through 14",
+      "formula": "children_counterfactually_vaccinated * incidence_averted_by_full_vaccination_5_14 * p_vpd_death_unvaccinated_incl_indirect_5_14 * ratio_mortality_to_incidence_reduction",
+      "expected": 19.06154331,
+      "format": "number",
+      "section": "mortality_age_5_to_14"
+    },
+    {
+      "id": "years_until_death_5_14",
+      "domain": "positive",
+      "label": "Average years between vaccination and a mortality occurring among 5–15-year-olds",
+      "value": 10,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H246"
+      },
+      "format": "number",
+      "explainer": "The middle of the age band (cell Inputs!H246): GiveWell's assumption for when, on average, these deaths would have happened.",
+      "section": "mortality_age_5_to_14"
+    },
+    {
+      "id": "discounted_deaths_averted_5_14",
+      "label": "Discounted deaths averted among people aged 5 through 14",
+      "formula": "deaths_averted_5_14 * (1 / (1 + discount_rate_for_deaths_averted_in_the_future)) ^ years_until_death_5_14",
+      "expected": 18.13415998,
+      "format": "number",
+      "section": "mortality_age_5_to_14"
+    },
+    {
+      "id": "p_vpd_death_15_49",
+      "domain": "share",
+      "label": "Probability that a 15-year-old will die of a vaccine-preventable cause before reaching age 50, adjusted for deaths outside the age band (Jigawa)",
+      "value": {
+        "low": 0.003492692746,
+        "best": 0.008731731865,
+        "high": 0.013970770984
+      },
+      "interval": 0.5,
+      "kind": "observed",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Disease burden'!K273"
+      },
+      "format": "percent",
+      "explainer": "From the Global Burden of Disease 2021 (IHME) for Jigawa: deaths from the causes the incentivised vaccines address (tuberculosis, diphtheria, pertussis, tetanus, Hib and pneumococcal infections, rotavirus, measles), as a chance of dying of them over the age band. GiveWell's 'Disease burden' tab, cell K273. Range: GiveWell's ±60% on mortality after age five (Confidence intervals tab, row 15), applied here to each older age band.",
+      "section": "mortality_age_15_to_49"
+    },
+    {
+      "id": "share_vaccinated_in_gbd_15_49",
+      "domain": "share",
+      "label": "Proportion of people aged 15–49 represented in GBD 2021 disease burden estimates who were vaccinated (Jigawa)",
+      "value": 0.09519096544,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Aggregation across vaccines'!K138"
+      },
+      "format": "percent",
+      "explainer": "How many of the people behind the GBD death rates were already vaccinated, so the rate can be scaled up to an unvaccinated child's. GiveWell's 'Aggregation across vaccines' tab, cell K138.",
+      "section": "mortality_age_15_to_49"
+    },
+    {
+      "id": "incidence_averted_by_full_vaccination_15_49",
+      "domain": "share",
+      "label": "Proportion of vaccine-preventable disease incidence averted by full vaccination among people aged 15–49, aggregated across vaccines (Jigawa)",
+      "value": 0.1685454603,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Aggregation across vaccines'!K126"
+      },
+      "format": "percent",
+      "explainer": "The efficacy of each vaccine (meta-analyses: BCG Abubakar et al. 2013, DTP and PCV from the Lives Saved Tool, Hib Thumburu et al. 2015, rotavirus, measles adjusted for Nigeria's lower measured efficacy), waning with age, weighted by the share of these deaths each could prevent. GiveWell's 'Aggregation across vaccines' tab, cell K126.",
+      "section": "mortality_age_15_to_49"
+    },
+    {
+      "id": "p_vpd_death_unvaccinated_15_49",
+      "label": "Probability that an unvaccinated person will die of a vaccine-preventable cause before reaching age 50",
+      "formula": "p_vpd_death_15_49 / ((1 - share_vaccinated_in_gbd_15_49) + (share_vaccinated_in_gbd_15_49 * (1 - incidence_averted_by_full_vaccination_15_49)))",
+      "expected": 0.0088741081,
+      "format": "percent",
+      "section": "mortality_age_15_to_49"
+    },
+    {
+      "id": "p_vpd_death_unvaccinated_incl_indirect_15_49",
+      "label": "Probability that an unvaccinated person will die of a vaccine-preventable cause before reaching age 50, including indirect deaths",
+      "formula": "p_vpd_death_unvaccinated_15_49 * (1 + mortalities_indirectly_attributable_per_direct)",
+      "expected": 0.01552968918,
+      "format": "percent",
+      "section": "mortality_age_15_to_49"
+    },
+    {
+      "id": "deaths_averted_15_49",
+      "label": "Deaths averted among people aged 15 through 49",
+      "formula": "children_counterfactually_vaccinated * incidence_averted_by_full_vaccination_15_49 * p_vpd_death_unvaccinated_incl_indirect_15_49 * ratio_mortality_to_incidence_reduction",
+      "expected": 20.43824792,
+      "format": "number",
+      "section": "mortality_age_15_to_49"
+    },
+    {
+      "id": "years_until_death_15_49",
+      "domain": "positive",
+      "label": "Average years between vaccination and a mortality occurring among 15–50-year-olds",
+      "value": 32.5,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H247"
+      },
+      "format": "number",
+      "explainer": "The middle of the age band (cell Inputs!H247): GiveWell's assumption for when, on average, these deaths would have happened.",
+      "section": "mortality_age_15_to_49"
+    },
+    {
+      "id": "discounted_deaths_averted_15_49",
+      "label": "Discounted deaths averted among people aged 15 through 49",
+      "formula": "deaths_averted_15_49 * (1 / (1 + discount_rate_for_deaths_averted_in_the_future)) ^ years_until_death_15_49",
+      "expected": 17.37987529,
+      "format": "number",
+      "section": "mortality_age_15_to_49"
+    },
+    {
+      "id": "p_vpd_death_50_74",
+      "domain": "share",
+      "label": "Probability that a 50-year-old will die of a vaccine-preventable cause before reaching age 75, adjusted for deaths outside the age band (Jigawa)",
+      "value": {
+        "low": 0.011988547724000001,
+        "best": 0.02997136931,
+        "high": 0.047954190896000004
+      },
+      "interval": 0.5,
+      "kind": "observed",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Disease burden'!K318"
+      },
+      "format": "percent",
+      "explainer": "From the Global Burden of Disease 2021 (IHME) for Jigawa: deaths from the causes the incentivised vaccines address (tuberculosis, diphtheria, pertussis, tetanus, Hib and pneumococcal infections, rotavirus, measles), as a chance of dying of them over the age band. GiveWell's 'Disease burden' tab, cell K318. Range: GiveWell's ±60% on mortality after age five (Confidence intervals tab, row 15), applied here to each older age band.",
+      "section": "mortality_age_50_to_74"
+    },
+    {
+      "id": "share_vaccinated_in_gbd_50_74",
+      "domain": "share",
+      "label": "Proportion of people aged 50–74 represented in GBD 2021 disease burden estimates who were vaccinated (Jigawa)",
+      "value": 0.04594883691,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Aggregation across vaccines'!K169"
+      },
+      "format": "percent",
+      "explainer": "How many of the people behind the GBD death rates were already vaccinated, so the rate can be scaled up to an unvaccinated child's. GiveWell's 'Aggregation across vaccines' tab, cell K169.",
+      "section": "mortality_age_50_to_74"
+    },
+    {
+      "id": "incidence_averted_by_full_vaccination_50_74",
+      "domain": "share",
+      "label": "Proportion of vaccine-preventable disease incidence averted by full vaccination among people aged 50–74, aggregated across vaccines (Jigawa)",
+      "value": 0.08175287359,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "'Aggregation across vaccines'!K157"
+      },
+      "format": "percent",
+      "explainer": "The efficacy of each vaccine (meta-analyses: BCG Abubakar et al. 2013, DTP and PCV from the Lives Saved Tool, Hib Thumburu et al. 2015, rotavirus, measles adjusted for Nigeria's lower measured efficacy), waning with age, weighted by the share of these deaths each could prevent. GiveWell's 'Aggregation across vaccines' tab, cell K157.",
+      "section": "mortality_age_50_to_74"
+    },
+    {
+      "id": "p_vpd_death_unvaccinated_50_74",
+      "label": "Probability that an unvaccinated person will die of a vaccine-preventable cause before reaching age 75",
+      "formula": "p_vpd_death_50_74 / ((1 - share_vaccinated_in_gbd_50_74) + (share_vaccinated_in_gbd_50_74 * (1 - incidence_averted_by_full_vaccination_50_74)))",
+      "expected": 0.03008437976,
+      "format": "percent",
+      "section": "mortality_age_50_to_74"
+    },
+    {
+      "id": "p_vpd_death_unvaccinated_incl_indirect_50_74",
+      "label": "Probability that an unvaccinated person will die of a vaccine-preventable cause before reaching age 75, including indirect deaths",
+      "formula": "p_vpd_death_unvaccinated_50_74 * (1 + mortalities_indirectly_attributable_per_direct)",
+      "expected": 0.05264766459,
+      "format": "percent",
+      "section": "mortality_age_50_to_74"
+    },
+    {
+      "id": "deaths_averted_50_74",
+      "label": "Deaths averted among people aged 50 through 74",
+      "formula": "children_counterfactually_vaccinated * incidence_averted_by_full_vaccination_50_74 * p_vpd_death_unvaccinated_incl_indirect_50_74 * ratio_mortality_to_incidence_reduction",
+      "expected": 33.6082561,
+      "format": "number",
+      "section": "mortality_age_50_to_74"
+    },
+    {
+      "id": "years_until_death_50_74",
+      "domain": "positive",
+      "label": "Average years between vaccination and a mortality occurring among 50–75-year-olds",
+      "value": 62.5,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H248"
+      },
+      "format": "number",
+      "explainer": "The middle of the age band (cell Inputs!H248): GiveWell's assumption for when, on average, these deaths would have happened.",
+      "section": "mortality_age_50_to_74"
+    },
+    {
+      "id": "discounted_deaths_averted_50_74",
+      "label": "Discounted deaths averted among people aged 50 through 74",
+      "formula": "deaths_averted_50_74 * (1 / (1 + discount_rate_for_deaths_averted_in_the_future)) ^ years_until_death_50_74",
+      "expected": 24.60747872,
+      "format": "number",
+      "section": "mortality_age_50_to_74"
+    },
+    {
+      "id": "ratio_income_to_mortality_value_smc",
+      "label": "Ratio of value generated from income increases to value generated from mortalities averted among people under age 15 by seasonal malaria chemoprevention",
+      "formula": "@givewell_shared.income_to_mortality_value_ratio",
+      "expected": 0.30647,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H251"
+      },
+      "explainer": "GiveWell takes the ratio of income value to death value from its SMC model (cell Inputs!H251) and assumes vaccination's long-term income gains relate to the child deaths it averts in the same proportion. Reads the shared fact `@givewell_shared.income_to_mortality_value_ratio`, the same number.",
+      "section": "long_term_income_increases"
+    },
+    {
+      "id": "adjustment_income_vs_smc",
+      "domain": "signed",
+      "label": "Adjustment for income increases generated by New Incentives' program compared to SMC",
+      "value": 0,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H252"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's guess (cell Inputs!H252): no adjustment, the same ratio as SMC. Its sensitivity analysis varies the developmental benefit by ±100% (Confidence intervals tab, row 16).",
+      "section": "long_term_income_increases"
+    },
+    {
+      "id": "ratio_income_to_mortality_value",
+      "label": "Ratio of value generated from income increases to value generated from mortalities averted, New Incentives",
+      "formula": "ratio_income_to_mortality_value_smc * (1 + adjustment_income_vs_smc)",
+      "expected": 0.30647,
+      "format": "number",
+      "section": "long_term_income_increases",
+      "range": {
+        "low": 0.0,
+        "high": 0.61294,
+        "note": "GiveWell's 25th–75th percentiles of the developmental benefit, ±100% (Confidence intervals tab, row 16)."
+      },
+      "interval": 0.5
+    },
+    {
+      "id": "ratio_income_to_mortality_value_at_shared_values",
+      "label": "Ratio of value generated from income increases to value generated from mortalities averted, at your discount rate and values",
+      "formula": "ratio_income_to_mortality_value * pv($discount_rate, @givewell_shared.long_term_benefit_years, -1) / (1 + $discount_rate) ^ @givewell_shared.years_until_income_benefits_smc / (pv(@givewell_shared.income_discount_rate, @givewell_shared.long_term_benefit_years, -1) / (1 + @givewell_shared.income_discount_rate) ^ @givewell_shared.years_until_income_benefits_smc) * $uov_per_ln_consumption * ln(2) / $life_value_multiplier",
+      "published": 0.30647,
+      "format": "number",
+      "explainer": "Changed for consistency. GiveWell values long-term income here as a fixed share of the value of the deaths averted, a ratio taken from its SMC model at its own values: income discounted at 4% over 40 years starting 12.5 years on, 1/ln 2 units of value per unit of ln(consumption), and its weight on a death. Held fixed, the income gain would grow with the weight on a life and ignore the discount rate. Our view rescales the ratio: the present value of those 40 years at your discount rate over the same at 4%, times the income slider over 1/ln 2, divided by the weight on a life (which the value of deaths it multiplies already carries). At the defaults it is the sheet's ratio (0.30647); the evaluator view keeps it.",
+      "section": "long_term_income_increases"
+    },
+    {
+      "id": "value_of_averting_a_death_under_5",
+      "label": "Value assigned to averting a death from vaccine-preventable disease of a person under age 5",
+      "formula": "@moral_weights.uov_per_death_under5 * $life_value_multiplier",
+      "expected": 116.25262,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H272"
+      },
+      "explainer": "GiveWell's moral weight, 116.253 units of value (cell Inputs!H272, repeated in Main CEA rows 93, 124 and 158). Reads the shared value of a death under five, times \"A child's life vs doubled-income year\" (Your values); at the defaults the same number.",
+      "section": "long_term_income_increases"
+    },
+    {
+      "id": "value_of_averting_a_death_age_5_14",
+      "label": "Value assigned to averting a death from vaccine-preventable disease of a person age 5-14",
+      "formula": "@moral_weights.uov_per_death_age_5_14 * $life_value_multiplier",
+      "published": 133.7,
+      "expected": 133.7,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H273"
+      },
+      "explainer": "Changed for consistency: the site values a death by the age it happens at, the same in every model (facts: moral_weights.uov_per_death_age_5_14, 134 units of value), times \"A child's life vs doubled-income year\" (Your values). GiveWell's sheet uses 133.7 (cell Inputs!H273, repeated in Main CEA rows 94, 128 and 159); the evaluator view keeps it.",
+      "section": "long_term_income_increases"
+    },
+    {
+      "id": "uov_from_deaths_averted_under_15",
+      "label": "Units of value generated from deaths averted among people under age 15",
+      "formula": "deaths_averted_u5 * value_of_averting_a_death_under_5 + discounted_deaths_averted_5_14 * value_of_averting_a_death_age_5_14",
+      "expected": 34050.07581,
+      "format": "number",
+      "section": "long_term_income_increases"
+    },
+    {
+      "id": "uov_from_long_term_income_increases_calc",
+      "label": "Units of value generated from long-term income increases",
+      "formula": "uov_from_deaths_averted_under_15 * ratio_income_to_mortality_value_at_shared_values",
+      "expected": 10435.32673,
+      "format": "number",
+      "section": "long_term_income_increases"
+    },
+    {
+      "id": "travel_cost_per_visit_naira",
+      "domain": "positive",
+      "label": "Travel cost of bringing a child to a health clinic for vaccination (when travel is not free)",
+      "value": 298,
+      "kind": "observed",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H255"
+      },
+      "format": "number",
+      "unit": "NGN",
+      "explainer": "New Incentives' monitoring results (cell Inputs!H255), in naira.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "share_of_disbursements_with_no_transport_cost",
+      "domain": "share",
+      "label": "Percentage of disbursements where a caregiver reported no transportation cost",
+      "value": 0.6772,
+      "kind": "observed",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H256"
+      },
+      "format": "percent",
+      "explainer": "New Incentives' monitoring results (cell Inputs!H256).",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "number_of_incentivized_visits",
+      "domain": "positive",
+      "label": "Number of routine vaccination visits incentivized by New Incentives' program",
+      "value": 6,
+      "kind": "observed",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H257"
+      },
+      "format": "integer",
+      "explainer": "New Incentives' vaccine timeline (cell Inputs!H257): birth, 6, 10 and 14 weeks, 9 and 15 months.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "total_travel_costs_naira",
+      "label": "Total travel costs of bringing a child to all incentivized vaccination visits",
+      "formula": "travel_cost_per_visit_naira * number_of_incentivized_visits * (1 - share_of_disbursements_with_no_transport_cost)",
+      "expected": 577.1664,
+      "format": "number",
+      "unit": "NGN",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "cash_transfer_birth",
+      "label": "Size of cash transfer disbursed for the routine vaccination visit at birth",
+      "formula": "@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination",
+      "expected": 1000,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H258"
+      },
+      "explainer": "New Incentives' vaccine timeline (cell Inputs!H258): 1,000 naira. Reads the shared figure `@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination` (1,000 naira per visit), the same number.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "cash_transfer_6_weeks",
+      "label": "Size of cash transfer disbursed for the routine vaccination visit at 6 weeks",
+      "formula": "@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination",
+      "expected": 1000,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H259"
+      },
+      "explainer": "New Incentives' vaccine timeline (cell Inputs!H259): 1,000 naira. Reads the shared figure `@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination` (1,000 naira per visit), the same number.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "cash_transfer_10_weeks",
+      "label": "Size of cash transfer disbursed for the routine vaccination visit at 10 weeks",
+      "formula": "@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination",
+      "expected": 1000,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H260"
+      },
+      "explainer": "New Incentives' vaccine timeline (cell Inputs!H260): 1,000 naira. Reads the shared figure `@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination` (1,000 naira per visit), the same number.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "cash_transfer_14_weeks",
+      "label": "Size of cash transfer disbursed for the routine vaccination visit at 14 weeks",
+      "formula": "@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination",
+      "expected": 1000,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H261"
+      },
+      "explainer": "New Incentives' vaccine timeline (cell Inputs!H261): 1,000 naira. Reads the shared figure `@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination` (1,000 naira per visit), the same number.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "cash_transfer_9_months",
+      "label": "Size of cash transfer disbursed for the routine vaccination visit at 9 months",
+      "formula": "@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination",
+      "expected": 1000,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H262"
+      },
+      "explainer": "New Incentives' vaccine timeline (cell Inputs!H262): 1,000 naira. Reads the shared figure `@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination` (1,000 naira per visit), the same number.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "cash_transfer_15_months",
+      "label": "Size of cash transfer disbursed for the routine vaccination visit at 15 months",
+      "formula": "@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination",
+      "expected": 1000,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H263"
+      },
+      "explainer": "New Incentives' vaccine timeline (cell Inputs!H263): 1,000 naira. Reads the shared figure `@givewell.size_of_cash_transfer_disbursed_for_the_routine_vaccination` (1,000 naira per visit), the same number.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "cash_transfer_completion",
+      "label": "Size of cash transfer for completion of the full routine immunization schedule",
+      "formula": "@givewell_common.size_of_cash_transfer_for_completion_of_the_full_routin",
+      "expected": 5000,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H264"
+      },
+      "explainer": "New Incentives' programme additions proposal (cell Inputs!H264): a 5,000 naira bonus for completing the schedule. Reads the shared figure `@givewell_common.size_of_cash_transfer_for_completion_of_the_full_routin`, the same number.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "total_cash_transfer_naira",
+      "label": "Total cash transfer disbursed across the full routine immunization schedule",
+      "formula": "cash_transfer_birth + cash_transfer_6_weeks + cash_transfer_10_weeks + cash_transfer_14_weeks + cash_transfer_9_months + cash_transfer_15_months + cash_transfer_completion",
+      "expected": 11000,
+      "format": "number",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "naira_per_us_dollar",
+      "domain": "positive",
+      "label": "Nigerian naira per U.S. dollar",
+      "value": 1165,
+      "kind": "observed",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H265"
+      },
+      "format": "number",
+      "unit": "NGN / USD",
+      "explainer": "Central Bank of Nigeria rate (cell Inputs!H265), a 2026 rate. Kept as GiveWell's: facts/fx.json has no 2026 naira rate (the World Bank's 2025 average, 1,518 naira, is for another year, before the naira's 2026 rise), and the transfers are 2026 naira.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "total_travel_costs_usd",
+      "label": "Total travel costs of bringing a child to all incentivized vaccination visits (in U.S. dollars)",
+      "formula": "total_travel_costs_naira / naira_per_us_dollar",
+      "expected": 0.4954218026,
+      "format": "usd",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "total_cash_transfer_usd",
+      "label": "Total cash transfer disbursed across the full routine immunization schedule (in U.S. dollars)",
+      "formula": "total_cash_transfer_naira / naira_per_us_dollar",
+      "expected": 9.442060086,
+      "format": "usd",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "net_increase_in_household_consumption",
+      "label": "Net increase in household consumption from bringing a child to all incentivized vaccination visits",
+      "formula": "total_cash_transfer_usd - total_travel_costs_usd",
+      "expected": 8.946638283,
+      "format": "usd",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "average_people_per_household",
+      "label": "Average number of people per household",
+      "formula": "@household_size.nigeria_jigawa",
+      "published": 6.7,
+      "expected": 6.7,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H266"
+      },
+      "explainer": "Changed for consistency: the site's household size for Jigawa State (`@household_size.nigeria_jigawa`, from the national survey data its facts use), so every model that spreads a household's gain over its members uses one figure per place. GiveWell's sheet uses 6.7, its own analysis of household size in Northern Nigeria (cell Inputs!H266), for every state; the evaluator view keeps it.",
+      "format": "number",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "increase_in_consumption_per_person",
+      "label": "Increase in consumption per person",
+      "formula": "net_increase_in_household_consumption / average_people_per_household",
+      "expected": 1.335319147,
+      "format": "usd",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "baseline_annual_consumption_per_capita",
+      "label": "Baseline annual consumption per capita",
+      "formula": "@givewell.baseline_annual_consumption_per_capita",
+      "expected": 285.92,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H267"
+      },
+      "format": "usd",
+      "explainer": "From GiveWell's GiveDirectly model (cell Inputs!H267). Reads the shared figure `@givewell.baseline_annual_consumption_per_capita`, the same number.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "increase_in_ln_consumption_per_person",
+      "label": "Increase in ln(consumption) per person",
+      "formula": "ln(increase_in_consumption_per_person + baseline_annual_consumption_per_capita) - ln(baseline_annual_consumption_per_capita)",
+      "expected": 0.004659382628,
+      "format": "small",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "total_units_of_increase_in_ln_consumption",
+      "label": "Total units of increase in ln(consumption)",
+      "formula": "total_children_enrolled_in_the_program * average_people_per_household * increase_in_ln_consumption_per_person",
+      "expected": 1714.081503,
+      "format": "number",
+      "explainer": "Every enrolled child's household gains the net transfer for a year, shared by everyone in it.",
+      "section": "consumption_increases"
+    },
+    {
+      "id": "uov_from_under_5_deaths_averted",
+      "label": "Units of value from under-5 deaths averted (before accounting for leverage and funging)",
+      "formula": "deaths_averted_u5 * value_of_averting_a_death_under_5",
+      "expected": 31625.53862,
+      "format": "number",
+      "section": "value_of_outcomes"
+    },
+    {
+      "id": "uov_from_5_14_deaths_averted",
+      "label": "Units of value from 5-14 deaths averted (before accounting for leverage and funging)",
+      "formula": "discounted_deaths_averted_5_14 * value_of_averting_a_death_age_5_14",
+      "expected": 2424.537189,
+      "format": "number",
+      "section": "value_of_outcomes"
+    },
+    {
+      "id": "value_of_averting_a_death_age_15_49",
+      "label": "Value assigned to averting a death from vaccine-preventable disease of a person age 15-49",
+      "formula": "@moral_weights.uov_per_death_age_15_49 * $life_value_multiplier",
+      "published": 103.58571,
+      "expected": 103.58571,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H274"
+      },
+      "explainer": "Changed for consistency: the site values a death by the age it happens at, the same in every model (facts: moral_weights.uov_per_death_age_15_49, 104 units of value), times \"A child's life vs doubled-income year\" (Your values). GiveWell's sheet uses 103.586 (cell Inputs!H274); the evaluator view keeps it.",
+      "section": "value_of_outcomes"
+    },
+    {
+      "id": "uov_from_15_49_deaths_averted",
+      "label": "Units of value from 15-49 deaths averted (before accounting for leverage and funging)",
+      "formula": "discounted_deaths_averted_15_49 * value_of_averting_a_death_age_15_49",
+      "expected": 1800.306722,
+      "format": "number",
+      "section": "value_of_outcomes"
+    },
+    {
+      "id": "value_of_averting_a_death_age_50_74",
+      "label": "Value assigned to averting a death from vaccine-preventable disease of a person age 50-74",
+      "formula": "@moral_weights.uov_per_death_age_50_74 * $life_value_multiplier",
+      "published": 42.44,
+      "expected": 42.44,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H275"
+      },
+      "explainer": "Changed for consistency: the site values a death by the age it happens at, the same in every model (facts: moral_weights.uov_per_death_age_50_74, 42 units of value), times \"A child's life vs doubled-income year\" (Your values). GiveWell's sheet uses 42.44 (cell Inputs!H275); the evaluator view keeps it.",
+      "section": "value_of_outcomes"
+    },
+    {
+      "id": "uov_from_50_74_deaths_averted",
+      "label": "Units of value from 50-74 deaths averted (before accounting for leverage and funging)",
+      "formula": "discounted_deaths_averted_50_74 * value_of_averting_a_death_age_50_74",
+      "expected": 1044.341397,
+      "format": "number",
+      "section": "value_of_outcomes"
+    },
+    {
+      "id": "uov_from_long_term_income_per_child_vaccinated",
+      "label": "Units of value generated from long-term income increases per infant counterfactually vaccinated",
+      "formula": "uov_from_long_term_income_increases_calc / children_counterfactually_vaccinated",
+      "expected": 1.336417677,
+      "format": "number",
+      "section": "value_of_outcomes"
+    },
+    {
+      "id": "uov_from_long_term_income_increases",
+      "label": "Units of value from long-term income increases (before accounting for leverage and funging)",
+      "formula": "children_counterfactually_vaccinated * uov_from_long_term_income_per_child_vaccinated",
+      "expected": 10435.32673,
+      "format": "number",
+      "section": "value_of_outcomes"
+    },
+    {
+      "id": "value_of_increasing_ln_consumption",
+      "label": "Value assigned to increasing ln(consumption) by one unit for one person for one year",
+      "formula": "$uov_per_ln_consumption",
+      "expected": 1.442695041,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H277"
+      },
+      "explainer": "GiveWell's moral weight, 1/ln 2 = 1.4427 units of value (cell Inputs!H277). Reads your value of doubling an income for a year (Your values); at the defaults the same number.",
+      "section": "value_of_outcomes"
+    },
+    {
+      "id": "uov_from_consumption_increases",
+      "label": "Units of value from consumption increases (before accounting for leverage and funging)",
+      "formula": "total_units_of_increase_in_ln_consumption * value_of_increasing_ln_consumption",
+      "expected": 2472.896884,
+      "format": "number",
+      "section": "value_of_outcomes",
+      "range": {
+        "low": 1236.448442,
+        "high": 3709.3453259999997,
+        "note": "GiveWell's 25th–75th percentiles, ±50% (Confidence intervals tab, row 17)."
+      },
+      "interval": 0.5
+    },
+    {
+      "id": "people_benefiting_from_consumption_increases",
+      "label": "People benefiting from consumption increases",
+      "formula": "total_children_enrolled_in_the_program * average_people_per_household",
+      "expected": 367877.3862,
+      "format": "integer",
+      "section": "summary_of_outcomes"
+    },
+    {
+      "id": "value_per_person_benefiting_from_consumption",
+      "label": "Value generated per person benefiting from consumption increases",
+      "formula": "increase_in_ln_consumption_per_person * value_of_increasing_ln_consumption",
+      "expected": 0.006722068212,
+      "format": "small",
+      "section": "summary_of_outcomes"
+    },
+    {
+      "id": "total_uov_before_final_adjustments",
+      "label": "Total units of value from all outcomes (before final adjustments)",
+      "formula": "uov_from_under_5_deaths_averted + uov_from_5_14_deaths_averted + uov_from_15_49_deaths_averted + uov_from_50_74_deaths_averted + uov_from_long_term_income_increases + uov_from_consumption_increases",
+      "expected": 49802.94755,
+      "format": "number",
+      "explainer": "The sheet's rows 166–171 repeat rows 125–145 through its summary section; this sums the same values.",
+      "section": "initial_cost_effectiveness"
+    },
+    {
+      "id": "uov_per_dollar_before_final_adjustments",
+      "label": "Units of value generated per dollar (before final adjustments)",
+      "formula": "total_uov_before_final_adjustments / total_spending_contributed_by_grantee",
+      "expected": 0.04980294755,
+      "format": "small",
+      "section": "initial_cost_effectiveness"
+    },
+    {
+      "id": "uov_per_dollar_benchmark",
+      "domain": "positive",
+      "label": "Units of value per dollar spent, benchmark",
+      "value": 0.00333,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H282"
+      },
+      "format": "small",
+      "explainer": "GiveWell's benchmark since November 2025 (cell Inputs!H282): 0.00333 units of value per dollar, close to its earlier GiveDirectly cash benchmark. Used only for the sheet's multiples; our view doesn't read it.",
+      "section": "initial_cost_effectiveness"
+    },
+    {
+      "id": "multiple_of_benchmark_before_final_adjustments",
+      "label": "Cost-effectiveness in terms of multiples of our benchmark (before final adjustments)",
+      "formula": "uov_per_dollar_before_final_adjustments / uov_per_dollar_benchmark",
+      "expected": 14.95584011,
+      "format": "multiple",
+      "section": "initial_cost_effectiveness"
+    },
+    {
+      "id": "share_of_value_under_5",
+      "label": "Proportion of total units of value attributed to mortality reduction among people under age 5",
+      "formula": "uov_from_under_5_deaths_averted / total_uov_before_final_adjustments",
+      "expected": 0.6350133914,
+      "format": "percent",
+      "section": "proportion_of_impact"
+    },
+    {
+      "id": "share_of_value_5_14",
+      "label": "Proportion of total units of value attributed to mortality reduction among 5-14-year-olds",
+      "formula": "uov_from_5_14_deaths_averted / total_uov_before_final_adjustments",
+      "expected": 0.04868260431,
+      "format": "percent",
+      "section": "proportion_of_impact"
+    },
+    {
+      "id": "share_of_value_15_49",
+      "label": "Proportion of total units of value attributed to mortality reduction among 15-49-year-olds",
+      "formula": "uov_from_15_49_deaths_averted / total_uov_before_final_adjustments",
+      "expected": 0.03614859783,
+      "format": "percent",
+      "section": "proportion_of_impact"
+    },
+    {
+      "id": "share_of_value_50_74",
+      "label": "Proportion of total units of value attributed to mortality reduction among 50-74-year-olds",
+      "formula": "uov_from_50_74_deaths_averted / total_uov_before_final_adjustments",
+      "expected": 0.02096946964,
+      "format": "percent",
+      "section": "proportion_of_impact"
+    },
+    {
+      "id": "share_of_value_income",
+      "label": "Proportion of total units of value attributed to long-term income increases",
+      "formula": "uov_from_long_term_income_increases / total_uov_before_final_adjustments",
+      "expected": 0.2095323118,
+      "format": "percent",
+      "section": "proportion_of_impact"
+    },
+    {
+      "id": "share_of_value_consumption",
+      "label": "Proportion of total units of value attributed to consumption increases",
+      "formula": "uov_from_consumption_increases / total_uov_before_final_adjustments",
+      "expected": 0.04965362504,
+      "format": "percent",
+      "section": "proportion_of_impact"
+    },
+    {
+      "id": "total_lives_saved_before_final_adjustments",
+      "label": "Total lives saved (before final adjustments)",
+      "formula": "deaths_averted_u5 + discounted_deaths_averted_5_14 + discounted_deaths_averted_15_49 + discounted_deaths_averted_50_74",
+      "expected": 332.1630269,
+      "format": "number",
+      "section": "cost_per_life_saved"
+    },
+    {
+      "id": "cost_per_life_saved_before_final_adjustments",
+      "label": "Cost per life saved (before final adjustments)",
+      "formula": "total_spending_contributed_by_grantee / total_lives_saved_before_final_adjustments",
+      "expected": 3010.569868,
+      "format": "usd",
+      "section": "cost_per_life_saved"
+    },
+    {
+      "id": "double_treatment",
+      "domain": "signed",
+      "label": "Double treatment",
+      "value": 0,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H288"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's guess (cell Inputs!H288).",
+      "section": "grantee_level_adjustments"
+    },
+    {
+      "id": "ineffective_goods",
+      "domain": "signed",
+      "label": "Ineffective goods",
+      "value": 0,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H289"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's guess (cell Inputs!H289).",
+      "section": "grantee_level_adjustments"
+    },
+    {
+      "id": "goods_left_in_storage",
+      "domain": "signed",
+      "label": "Goods purchased and left in storage until they expire / recipients don't receive cash or it is taken back from them inappropriately",
+      "value": 0,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H290"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's guess (cell Inputs!H290).",
+      "section": "grantee_level_adjustments"
+    },
+    {
+      "id": "incomplete_or_unrepresentative_monitoring",
+      "domain": "signed",
+      "label": "Incomplete or unrepresentative monitoring results",
+      "value": 0,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H292"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's guess (cell Inputs!H292).",
+      "section": "grantee_level_adjustments"
+    },
+    {
+      "id": "biased_monitoring_results",
+      "label": "Biased monitoring results",
+      "formula": "@givewell_common.biased_monitoring_results",
+      "expected": -0.02,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H293"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's guess (cell Inputs!H293). Reads the shared figure `@givewell_common.biased_monitoring_results`, the same number. Range: GiveWell varies the grantee-level adjustments together by ±70% (Confidence intervals tab, row 21).",
+      "section": "grantee_level_adjustments"
+    },
+    {
+      "id": "change_of_priorities",
+      "domain": "signed",
+      "label": "Change of priorities",
+      "value": 0,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H295"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's guess (cell Inputs!H295).",
+      "section": "grantee_level_adjustments"
+    },
+    {
+      "id": "non_funding_bottlenecks",
+      "label": "Non-funding bottlenecks",
+      "formula": "@givewell_common.non_funding_bottlenecks",
+      "expected": -0.05,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H296"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's guess (cell Inputs!H296). Reads the shared figure `@givewell_common.non_funding_bottlenecks`, the same number. Range: GiveWell varies the grantee-level adjustments together by ±70% (Confidence intervals tab, row 21).",
+      "section": "grantee_level_adjustments"
+    },
+    {
+      "id": "within_org_fungibility",
+      "domain": "signed",
+      "label": "Within-org fungibility",
+      "value": 0,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H297"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's guess (cell Inputs!H297).",
+      "section": "grantee_level_adjustments"
+    },
+    {
+      "id": "total_grantee_level_adjustment",
+      "label": "Total supplemental grantee-level adjustment",
+      "formula": "double_treatment + ineffective_goods + goods_left_in_storage + incomplete_or_unrepresentative_monitoring + biased_monitoring_results + change_of_priorities + non_funding_bottlenecks + within_org_fungibility",
+      "expected": -0.07,
+      "format": "percent",
+      "section": "grantee_level_adjustments",
+      "range": {
+        "low": -0.119,
+        "high": -0.021,
+        "note": "GiveWell's 25th–75th percentiles (Confidence intervals tab, row 39)."
+      },
+      "interval": 0.5
+    },
+    {
+      "id": "morbidity_effects_directly_incentivized_vaccines",
+      "label": "Morbidity effects from directly incentivized vaccines and rotavirus",
+      "formula": "@givewell_common.morbidity_effects_from_directly_incentivized_vaccines_a",
+      "expected": 0.06,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H300"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H300). Reads the shared figure `@givewell_common.morbidity_effects_from_directly_incentivized_vaccines_a`, the same number. A side effect: counted through \"Side effects count … %\" in our view.",
+      "side_effect": "added",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "morbidity_effects_indirectly_incentivized_vaccines",
+      "label": "Morbidity effects of indirectly incentivized vaccines besides rotavirus (i.e., polio, yellow fever, rubella, mumps, varicella, meningitis A)",
+      "formula": "@givewell_common.morbidity_effects_of_indirectly_incentivized_vaccines_b",
+      "expected": 0.007,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H301"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H301). Reads the shared figure `@givewell_common.morbidity_effects_of_indirectly_incentivized_vaccines_b`, the same number. A side effect: counted through \"Side effects count … %\" in our view.",
+      "side_effect": "added",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "inflation",
+      "label": "Inflation",
+      "formula": "@givewell_common.inflation",
+      "expected": -0.05,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H302"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H302). Reads the shared figure `@givewell_common.inflation`, the same number.",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "treatment_costs_averted_from_prevention",
+      "label": "Treatment costs averted from prevention",
+      "formula": "@givewell_shared.treatment_costs_averted",
+      "expected": 0.2,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H303"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H303). Reads the shared figure `@givewell_shared.treatment_costs_averted`, the same number. A side effect: counted through \"Side effects count … %\" in our view.",
+      "side_effect": "added",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "investment_of_income_increases",
+      "label": "Investment of income increases",
+      "formula": "@givewell_shared.investment_of_income_increases",
+      "expected": 0.05,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H304"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H304). Reads the shared figure `@givewell_shared.investment_of_income_increases`, the same number. A side effect: counted through \"Side effects count … %\" in our view.",
+      "side_effect": "added",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "increased_clinic_utilization",
+      "domain": "signed",
+      "label": "Increased clinic utilization",
+      "value": 0,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H305"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H305): none. A side effect: counted through \"Side effects count … %\" in our view.",
+      "side_effect": "added",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "lower_likelihood_of_infecting_others",
+      "label": "Lower likelihood of infecting others",
+      "formula": "@givewell_common.lower_likelihood_of_infecting_others",
+      "expected": 0.06,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H306"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H306). Reads the shared figure `@givewell_common.lower_likelihood_of_infecting_others`, the same number. A side effect: counted through \"Side effects count … %\" in our view.",
+      "side_effect": "added",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "herd_immunity",
+      "label": "Herd immunity",
+      "formula": "@givewell_common.herd_immunity",
+      "expected": 0.125,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H307"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H307). Reads the shared figure `@givewell_common.herd_immunity`, the same number. A side effect: counted through \"Side effects count … %\" in our view.",
+      "side_effect": "added",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "mortality_effects_indirectly_incentivized_vaccines",
+      "label": "Mortality effects of indirectly incentivized vaccines besides rotavirus (i.e., polio, yellow fever, rubella, mumps, varicella, meningitis A)",
+      "formula": "@givewell.mortality_effects_of_indirectly_incentivized_vaccines_beside",
+      "expected": 0.036,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H308"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H308). Reads the shared figure `@givewell.mortality_effects_of_indirectly_incentivized_vaccines_beside`, the same number. A side effect: counted through \"Side effects count … %\" in our view.",
+      "side_effect": "added",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "effects_during_outbreaks",
+      "label": "Effects during outbreaks",
+      "formula": "@givewell_common.effects_during_outbreaks",
+      "expected": 0.04,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H309"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H309). Reads the shared figure `@givewell_common.effects_during_outbreaks`, the same number. A side effect: counted through \"Side effects count … %\" in our view.",
+      "side_effect": "added",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "vaccine_derived_polio_outbreaks",
+      "label": "Vaccine-derived polio outbreaks",
+      "formula": "@givewell_common.vaccine_derived_polio_outbreaks",
+      "expected": -0.02,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H310"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H310). Reads the shared figure `@givewell_common.vaccine_derived_polio_outbreaks`, the same number. A side effect: counted through \"Side effects count … %\" in our view.",
+      "side_effect": "added",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "serotype_replacement",
+      "label": "Serotype replacement",
+      "formula": "@givewell_common.serotype_replacement",
+      "expected": -0.04,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H311"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H311). Reads the shared figure `@givewell_common.serotype_replacement`, the same number. A side effect: counted through \"Side effects count … %\" in our view.",
+      "side_effect": "added",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "increased_timeliness_of_vaccination",
+      "label": "Increased timeliness of vaccination",
+      "formula": "@givewell_common.increased_timeliness_of_vaccination",
+      "expected": 0.035,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H312"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's supplemental adjustment (cell Inputs!H312). Reads the shared figure `@givewell_common.increased_timeliness_of_vaccination`, the same number.",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "post_program_effects",
+      "domain": "signed",
+      "label": "Post-program effects (Jigawa)",
+      "value": 0,
+      "kind": "estimate",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!K313"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's analysis of post-programme effects for New Incentives (cell Inputs!K313), a state-specific adjustment that is 0% in the current states, Jigawa included, and non-zero in some prospective states (Yobe −11%).",
+      "section": "intervention_level_adjustments"
+    },
+    {
+      "id": "total_intervention_level_adjustment",
+      "label": "Total supplemental intervention-level adjustment",
+      "formula": "morbidity_effects_directly_incentivized_vaccines + morbidity_effects_indirectly_incentivized_vaccines + inflation + treatment_costs_averted_from_prevention + investment_of_income_increases + increased_clinic_utilization + lower_likelihood_of_infecting_others + herd_immunity + mortality_effects_indirectly_incentivized_vaccines + effects_during_outbreaks + vaccine_derived_polio_outbreaks + serotype_replacement + increased_timeliness_of_vaccination + post_program_effects",
+      "expected": 0.503,
+      "format": "percent",
+      "explainer": "GiveWell's sum of the supplemental intervention-level adjustments. Its sensitivity analysis varies the total by ±55% (Confidence intervals tab, row 20).",
+      "section": "intervention_level_adjustments",
+      "range": {
+        "low": 0.22635,
+        "high": 0.77965,
+        "note": "GiveWell's 25th–75th percentiles, ±55% (Confidence intervals tab, row 38)."
+      },
+      "interval": 0.5
+    },
+    {
+      "id": "government_costs_per_child_vaccinated",
+      "label": "Domestic government costs incurred per child counterfactually vaccinated",
+      "formula": "@givewell_common.domestic_government_costs_incurred_per_child_counterfac",
+      "expected": 34.28598,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H318"
+      },
+      "format": "usd",
+      "explainer": "GiveWell's analysis of New Incentives' cost per infant immunized (cell Inputs!H318): what Nigeria's government spends on the extra doses and clinic visits. Reads the shared figure, the same number.",
+      "section": "leveraged_costs"
+    },
+    {
+      "id": "gavi_costs_per_child_vaccinated",
+      "label": "Gavi costs incurred per child counterfactually vaccinated",
+      "formula": "@givewell_common.gavi_costs_incurred_per_child_counterfactually_vaccinat",
+      "expected": 28.63798,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H319"
+      },
+      "format": "usd",
+      "explainer": "GiveWell's analysis (cell Inputs!H319): what Gavi spends on the extra vaccines. Reads the shared figure, the same number.",
+      "section": "leveraged_costs"
+    },
+    {
+      "id": "costs_incurred_by_government",
+      "label": "Costs incurred by the domestic government as a result of a grant",
+      "formula": "government_costs_per_child_vaccinated * children_counterfactually_vaccinated",
+      "expected": 267719.748,
+      "format": "usd",
+      "section": "leveraged_costs"
+    },
+    {
+      "id": "costs_incurred_by_gavi",
+      "label": "Costs incurred by Gavi as a result of a grant",
+      "formula": "gavi_costs_per_child_vaccinated * children_counterfactually_vaccinated",
+      "expected": 223617.7233,
+      "format": "usd",
+      "section": "leveraged_costs"
+    },
+    {
+      "id": "total_spending_by_all_contributors",
+      "label": "Total spending by all contributors",
+      "formula": "total_spending_contributed_by_grantee + costs_incurred_by_government + costs_incurred_by_gavi",
+      "expected": 1491337.471,
+      "format": "usd",
+      "explainer": "The grant plus the government's and Gavi's costs for the extra vaccinations it causes (LeverageFunging rows 18–27). With credit by share of resources, the result is divided by this.",
+      "section": "leveraged_costs"
+    },
+    {
+      "id": "p_government_would_replace_costs",
+      "label": "Scenario 1: Domestic governments would replace the grantee's costs",
+      "formula": "@givewell_common.scenario_1_domestic_governments_would_replace_the_grant",
+      "expected": 0.1,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!K322"
+      },
+      "format": "percent",
+      "explainer": "GiveWell's analysis (cell Inputs!K322): a 10% chance that, without philanthropic money, Nigeria's government would pay for the programme itself. Reads the shared figure, the same number. Range: GiveWell's ±70% on the funging adjustment (Confidence intervals tab, row 22).",
+      "section": "counterfactual_funding_scenarios"
+    },
+    {
+      "id": "p_program_would_go_unfunded",
+      "label": "Scenario 2: Distributions would go unfunded",
+      "formula": "1 - p_government_would_replace_costs",
+      "expected": 0.9,
+      "format": "percent",
+      "domain": "share",
+      "section": "counterfactual_funding_scenarios"
+    },
+    {
+      "id": "share_of_program_still_occurring_scenario_1",
+      "domain": "share",
+      "label": "Proportion of the program that would still occur: domestic governments would replace the grantee's costs",
+      "value": 1,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H325"
+      },
+      "format": "percent",
+      "explainer": "Value from GiveWell's sheet, cell Inputs!H325.",
+      "section": "counterfactual_funding_scenarios"
+    },
+    {
+      "id": "share_of_program_still_occurring_scenario_2",
+      "domain": "share",
+      "label": "Proportion of the program that would still occur: distributions would go unfunded",
+      "value": 0,
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H326"
+      },
+      "format": "percent",
+      "explainer": "Value from GiveWell's sheet, cell Inputs!H326.",
+      "section": "counterfactual_funding_scenarios"
+    },
+    {
+      "id": "uov_per_dollar_after_supplemental_adjustments",
+      "label": "Units of value generated per dollar donated to grantee (after supplemental adjustments)",
+      "formula": "uov_per_dollar_before_final_adjustments * (1 + total_grantee_level_adjustment) * (1 + total_intervention_level_adjustment)",
+      "expected": 0.06961406206,
+      "format": "small",
+      "section": "value_of_spending"
+    },
+    {
+      "id": "lives_saved_after_supplemental_adjustments",
+      "label": "Total lives saved (after supplemental adjustments)",
+      "formula": "total_lives_saved_before_final_adjustments * (1 + total_grantee_level_adjustment) * (1 + total_intervention_level_adjustment_lives)",
+      "expected": 381.8147561,
+      "format": "number",
+      "section": "value_of_spending"
+    },
+    {
+      "id": "cf_value_government_spending",
+      "label": "Counterfactual value per dollar spent by domestic governments on immunization programs",
+      "formula": "@givewell_shared.cf_value_government",
+      "expected": 0.005057,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H329"
+      },
+      "format": "small",
+      "explainer": "GiveWell's analysis of the counterfactual value of other actors' spending (cell Inputs!H329). Reads the shared figure `@givewell_shared.cf_value_government`, the same number.",
+      "section": "value_of_spending"
+    },
+    {
+      "id": "cf_value_gavi_spending",
+      "label": "Counterfactual value per dollar spent by Gavi",
+      "formula": "@givewell_shared.cf_value_gavi",
+      "expected": 0.007,
+      "source": {
+        "title": "GiveWell",
+        "cell": "Inputs!H330"
+      },
+      "format": "small",
+      "explainer": "GiveWell's analysis (cell Inputs!H330). Reads the shared figure `@givewell_shared.cf_value_gavi`, the same number.",
+      "section": "value_of_spending"
+    },
+    {
+      "id": "net_value_shifting_government_spending_to_program",
+      "label": "Net value generated by shifting government spending to the grantee program",
+      "formula": "total_spending_contributed_by_grantee * uov_per_dollar_after_supplemental_adjustments - total_spending_contributed_by_grantee * cf_value_government_spending",
+      "expected": 64557.06206,
+      "format": "number",
+      "explainer": "If the government would have paid instead (LeverageFunging rows 61–64): the programme's value, less what that government money would have done elsewhere.",
+      "section": "scenario_government_replaces"
+    },
+    {
+      "id": "change_in_value_scenario_1",
+      "label": "Change in value generated by the grantee program if this scenario represented the true counterfactual",
+      "formula": "-net_value_shifting_government_spending_to_program",
+      "expected": -64557.06206,
+      "format": "number",
+      "section": "scenario_government_replaces"
+    },
+    {
+      "id": "expected_change_scenario_1",
+      "label": "Expected change in value generated by the grantee program (funging)",
+      "formula": "change_in_value_scenario_1 * p_government_would_replace_costs",
+      "expected": -6455.706206,
+      "format": "number",
+      "section": "scenario_government_replaces"
+    },
+    {
+      "id": "net_value_government_spending_shifted_away",
+      "label": "Net value generated by shifting government spending away from the grantee program",
+      "formula": "costs_incurred_by_government * cf_value_government_spending",
+      "expected": 1353.858766,
+      "format": "number",
+      "section": "scenario_unfunded"
+    },
+    {
+      "id": "net_value_gavi_spending_shifted_away",
+      "label": "Net value generated by shifting Gavi spending away from the grantee program",
+      "formula": "costs_incurred_by_gavi * cf_value_gavi_spending",
+      "expected": 1565.324063,
+      "format": "number",
+      "section": "scenario_unfunded"
+    },
+    {
+      "id": "change_in_value_scenario_2",
+      "label": "Change in value generated by the grantee program if this scenario represented the true counterfactual",
+      "formula": "-(net_value_government_spending_shifted_away + net_value_gavi_spending_shifted_away)",
+      "expected": -2919.182829,
+      "format": "number",
+      "explainer": "If the programme would otherwise go unfunded, the grant pulls the government's and Gavi's money for the extra vaccinations away from what it would have done (LeverageFunging rows 70–81).",
+      "section": "scenario_unfunded"
+    },
+    {
+      "id": "expected_change_scenario_2",
+      "label": "Expected change in value generated by the program (leverage)",
+      "formula": "change_in_value_scenario_2 * p_program_would_go_unfunded",
+      "expected": -2627.264546,
+      "format": "number",
+      "section": "scenario_unfunded"
+    },
+    {
+      "id": "value_before_leverage_and_funging",
+      "label": "Total value generated by grantee spending before adjusting for leverage and funging",
+      "formula": "total_spending_contributed_by_grantee * uov_per_dollar_after_supplemental_adjustments",
+      "expected": 69614.06206,
+      "format": "number",
+      "section": "final_leverage_and_funging"
+    },
+    {
+      "id": "leverage_adjustment_givewell",
+      "label": "Adjustment for the possibility of crowding funding into the program (leverage), GiveWell",
+      "formula": "expected_change_scenario_2 / value_before_leverage_and_funging",
+      "expected": -0.0377404287,
+      "format": "percent",
+      "section": "final_leverage_and_funging"
+    },
+    {
+      "id": "funging_adjustment_givewell",
+      "label": "Adjustment for the possibility of crowding funding out of the program (funging), GiveWell",
+      "formula": "expected_change_scenario_1 / value_before_leverage_and_funging",
+      "expected": -0.0927356631,
+      "format": "percent",
+      "section": "final_leverage_and_funging"
+    },
+    {
+      "id": "leverage_and_funging_adjustment_givewell",
+      "label": "Overall adjustment for leverage and funging, GiveWell",
+      "formula": "(expected_change_scenario_1 + expected_change_scenario_2) / value_before_leverage_and_funging",
+      "expected": -0.1304760918,
+      "format": "percent",
+      "section": "final_leverage_and_funging",
+      "range": {
+        "low": -0.1953914287,
+        "high": -0.0655611287,
+        "note": "GiveWell's 25th–75th percentiles of the funging adjustment, ±70% (Confidence intervals tab, row 40), added to the leverage adjustment."
+      },
+      "interval": 0.5
+    },
+    {
+      "id": "leverage_and_funging_for_counterfactual_estimates_givewell",
+      "label": "Leverage and funging adjustment for counterfactual impact estimates, GiveWell",
+      "formula": "(min(change_in_value_scenario_1, 0) * p_government_would_replace_costs + expected_change_scenario_2) / value_before_leverage_and_funging",
+      "expected": -0.1304760918,
+      "format": "percent",
+      "section": "final_leverage_and_funging"
+    },
+    {
+      "id": "adjustment_for_leverage",
+      "label": "Adjustment for the possibility of crowding funding into the program (leverage)",
+      "formula": "if($resource_shares, 0, leverage_adjustment_givewell)",
+      "expected": -0.0377404287,
+      "format": "percent",
+      "explainer": "Switched off when credit is shared by share of resources: the government's and Gavi's money then shares the outcome through the divisor instead.",
+      "section": "leverage_and_funging_adjustment"
+    },
+    {
+      "id": "adjustment_for_funging",
+      "label": "Adjustment for the possibility of crowding funding out of the program (funging)",
+      "formula": "if($resource_shares, 0, funging_adjustment_givewell)",
+      "expected": -0.0927356631,
+      "format": "percent",
+      "explainer": "Switched off when credit is shared by share of resources: the government's and Gavi's money then shares the outcome through the divisor instead.",
+      "section": "leverage_and_funging_adjustment"
+    },
+    {
+      "id": "overall_adjustment_for_leverage_and_funging",
+      "label": "Overall adjustment for leverage and funging",
+      "formula": "if($resource_shares, 0, leverage_and_funging_adjustment_givewell)",
+      "expected": -0.1304760918,
+      "format": "percent",
+      "explainer": "Switched off when credit is shared by share of resources: the government's and Gavi's money then shares the outcome through the divisor instead.",
+      "section": "leverage_and_funging_adjustment"
+    },
+    {
+      "id": "total_value_after_all_adjustments",
+      "label": "Total value generated by grantee spending after adjusting for leverage and funging",
+      "formula": "total_uov_before_final_adjustments * (1 + total_grantee_level_adjustment) * (1 + total_intervention_level_adjustment) * (1 + overall_adjustment_for_leverage_and_funging)",
+      "expected": 60531.0913,
+      "format": "number",
+      "section": "cost_effectiveness_after_all_adjustments"
+    },
+    {
+      "id": "uov_per_dollar_after_all_adjustments",
+      "label": "Units of value generated per dollar spent by the grantee, after accounting for all adjustments",
+      "formula": "total_value_after_all_adjustments / if($resource_shares, total_spending_by_all_contributors, total_spending_contributed_by_grantee)",
+      "expected": 0.0605310913,
+      "format": "small",
+      "explainer": "GiveWell's bottom line in units of value per dollar. With credit by share of resources, divided by everyone's spending on the extra vaccinations (the grant, the government's and Gavi's), not just the grant.",
+      "section": "cost_effectiveness_after_all_adjustments"
+    },
+    {
+      "id": "multiple_of_benchmark_after_all_adjustments",
+      "label": "Cost-effectiveness in terms of multiples of our benchmark, after all adjustments",
+      "formula": "uov_per_dollar_after_all_adjustments / uov_per_dollar_benchmark",
+      "expected": 18.1775049,
+      "format": "multiple",
+      "explainer": "GiveWell's headline for this state, in multiples of its benchmark.",
+      "section": "cost_effectiveness_after_all_adjustments"
+    },
+    {
+      "id": "overall_adjustment_for_program_outputs",
+      "label": "Overall adjustment for program outputs",
+      "formula": "(1 + total_grantee_level_adjustment) * (1 + if($resource_shares, 0, leverage_and_funging_for_counterfactual_estimates_givewell)) - 1",
+      "expected": -0.1913427654,
+      "format": "percent",
+      "section": "counterfactual_outputs_and_outcomes"
+    },
+    {
+      "id": "total_intervention_level_adjustment_lives",
+      "label": "Total supplemental intervention-level adjustment affecting lives saved",
+      "formula": "lower_likelihood_of_infecting_others + herd_immunity + mortality_effects_indirectly_incentivized_vaccines + effects_during_outbreaks + vaccine_derived_polio_outbreaks + serotype_replacement + increased_timeliness_of_vaccination + post_program_effects",
+      "expected": 0.236,
+      "format": "percent",
+      "section": "counterfactual_outputs_and_outcomes"
+    },
+    {
+      "id": "overall_adjustment_for_program_outcomes",
+      "label": "Overall adjustment for program outcomes",
+      "formula": "(1 + total_grantee_level_adjustment) * (1 + total_intervention_level_adjustment_lives) * (1 + if($resource_shares, 0, leverage_and_funging_for_counterfactual_estimates_givewell)) - 1",
+      "expected": -0.0004996580029,
+      "format": "percent",
+      "section": "counterfactual_outputs_and_outcomes"
+    },
+    {
+      "id": "people_vaccinated_counterfactually_after_adjustments",
+      "label": "Total people vaccinated who wouldn't have been vaccinated otherwise",
+      "formula": "children_counterfactually_vaccinated * (1 + overall_adjustment_for_program_outputs)",
+      "expected": 6314.345137,
+      "format": "integer",
+      "section": "counterfactual_outputs_and_outcomes"
+    },
+    {
+      "id": "cost_per_person_counterfactually_vaccinated",
+      "label": "Cost per person counterfactually vaccinated",
+      "formula": "total_spending_contributed_by_grantee / people_vaccinated_counterfactually_after_adjustments",
+      "expected": 158.3695503,
+      "format": "usd",
+      "section": "counterfactual_outputs_and_outcomes"
+    },
+    {
+      "id": "deaths_averted_counterfactually_after_adjustments",
+      "label": "Total deaths averted that wouldn't have been averted otherwise",
+      "formula": "total_lives_saved_before_final_adjustments * (1 + overall_adjustment_for_program_outcomes)",
+      "expected": 331.997059,
+      "format": "number",
+      "section": "counterfactual_outputs_and_outcomes"
+    },
+    {
+      "id": "cost_per_death_counterfactually_averted",
+      "label": "Cost per death counterfactually averted",
+      "formula": "total_spending_contributed_by_grantee / deaths_averted_counterfactually_after_adjustments",
+      "expected": 3012.074875,
+      "format": "usd",
+      "section": "counterfactual_outputs_and_outcomes"
+    },
+    {
+      "id": "staff_cost_share",
+      "label": "Staff pay as a share of program cost",
+      "format": "percent",
+      "formula": "@staff_pay.share_goods",
+      "explainer": "Most of the cost is the cash incentives themselves (about $9.40 of the $18.20 per infant) and the vaccines are the government's; staff pay is a modest part, so the default for programs that mostly hand out goods or cash. Our judgment; we haven't seen New Incentives' cost breakdown.",
+      "section": "staff_pay"
+    },
+    {
+      "id": "salary_gap",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_local_delivery",
+      "explainer": "New Incentives' field officers are hired locally at local rates, so the gap is small. Our judgment.",
+      "section": "staff_pay"
+    },
+    {
+      "id": "salary_sacrifice",
+      "label": "Salary forgone by staff per dollar of cost (in-kind donation)",
+      "format": "number",
+      "formula": "staff_cost_share * salary_gap / (1 - salary_gap)",
+      "section": "staff_pay"
+    },
+    {
+      "id": "donor_cost_share",
+      "label": "Share of the full cost paid in cash",
+      "format": "percent",
+      "formula": "1 / (1 + if($resource_shares, salary_sacrifice, 0))",
+      "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%.",
+      "section": "staff_pay"
+    },
+    {
+      "id": "uov_per_donor_dollar",
+      "label": "Units of value per dollar you give",
+      "formula": "uov_per_dollar_after_all_adjustments * donor_cost_share",
+      "explainer": "With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest).",
+      "section": "staff_pay"
+    }
+  ],
+  "output": {
+    "row": "uov_per_donor_dollar",
+    "unit": "uov",
+    "label": "Units of value per dollar",
+    "native": {
+      "row": "uov_per_dollar_after_all_adjustments",
+      "unit": "uov"
+    }
+  },
+  "evaluator": {
+    "name": "GiveWell",
+    "assumptions": {
+      "daly_per_child_death": 50.54461739130435,
+      "uov_per_daly": 2.3,
+      "uov_per_ln_consumption": 1.4426950408889634,
+      "resource_shares": 0,
+      "discount_rate": 0.04
+    }
+  },
+  "resources": [
+    {
+      "title": "GiveWell's cost-effectiveness spreadsheet",
+      "url": "https://docs.google.com/spreadsheets/d/1mTKQuZRyVMie-K_KUppeCq7eBbXX15Of3jV7uo3z-PM/edit",
+      "type": "model",
+      "note": "The model this page reproduces (September 2026)."
+    },
+    {
+      "title": "GiveWell's cost-effectiveness models",
+      "url": "https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/cost-effectiveness-models",
+      "type": "evaluation"
+    },
+    {
+      "title": "GiveWell charity review",
+      "url": "https://www.givewell.org/charities/new-incentives",
+      "type": "evaluation",
+      "note": "The full evaluation."
+    },
+    {
+      "title": "GiveWell's moral weights",
+      "url": "https://docs.google.com/spreadsheets/d/1IXCpVlrAggTdt94ETR4KbQxcKkDYC13bFgEHbBBilb8/edit",
+      "type": "model",
+      "note": "How GiveWell values deaths averted against income gains."
+    },
+    {
+      "title": "New Incentives",
+      "url": "https://www.newincentives.org",
+      "type": "charity"
+    }
+  ]
+}
