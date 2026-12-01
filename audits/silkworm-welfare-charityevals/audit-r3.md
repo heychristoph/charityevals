@@ -1,7 +1,7 @@
 # Audit: silkworm-welfare-charityevals, round 3
 Result: 636.8 ced/$ = 0.0727 years of healthy life per 1,000 dollars (range 0.000–0.535, 18% of draws at or below zero, as audit-model prints them: the page's); cause median 0.000220 (×331). Verdict: **pass** (no open high or medium).
-Model-sha: 24a6b09488fe7892b67c905bf2f9ec155baaf37e09ce50b42e4fd5ae681037e9
-Rules: 0.5.12 (`npx tsx scripts/rules-version.ts --check`: "rules 0.5.12: current")
+Model-sha: 68d9abd6043b0d5c29c83ad2daa9b34ad378ef532cb650384a599f1bc322e5ed
+Rules: 0.5.12
 Scope: a scoped verification (audit-cea "Rounds"): round 2's one medium (N1) and the changes made for it, plus round 2's lows L1–L3 as the builder fixed them (checked, not re-opened), and whether the new text introduced any new high or medium. Text-only changes: every value, the headline (636.8 ced/$, 0.0727) and the tornado are as in round 2.
 Preflight: pass (no blocking line; run at 22:28:49, after the model's and write-up's last change at 22:28:40). Its one low, generated/distributions.json out of date, is expected (this build leaves generated/ alone). audit-model: the same two mediums as round 2, far-above (331×, explained by the rearers' income, round 2's Drivers) and spread (686,937×; the summary says the range is wide), neither new.
 
@@ -34,3 +34,5 @@ No source changed in this round. `implementation_adj`'s IJZAB 2025 survey (https
 
 ## Drivers
 Unchanged from round 2 (no value moved): `$win_years_counted`, `$missing_data_discount`, `share_reached`, `$uov_per_daly`, `baseline_disease_mortality`, then `disease_deaths_averted_share`, `implementation_adj`, `net_gain_share`. Peers: 331× the animal-welfare median, from the rearers' income (round 2's Drivers); a note for the audit only, not for the summary or write-up.
+
+Re-stamped (1 Dec 2026): Round 3's receipt carried a fingerprint that matches no saved version; the audited model is commit 84a038b9 (unchanged since round 3 began). Re-stamped after two explainer wordings from round 3's lows (R1 per-family cost over four years, R2 gap note); no value moved. Mechanical: headline unchanged, against HEAD.
