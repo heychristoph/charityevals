@@ -3,15 +3,15 @@
  "name": "Ceramic water filters for safer drinking water (Ambitious Impact, 2023 idea report)",
  "kind": "charity",
  "cause": "global-health",
- "beneficiaries": {"NGA":0.25,"KEN":0.25,"MWI":0.25,"UGA":0.25},
- "beneficiaries_note": "The countries the model's summary names, sharing equally: Nigeria, Kenya, Malawi, Uganda.",
+ "beneficiaries": {"NGA":1},
+ "beneficiaries_note": "The location the sheet's bottom line reads (row labels naming Nigeria).",
  "missing_data": {"thin_share":1,"note":"Thin: an Ambitious Impact idea-stage estimate, made before the charity ran the work: reach and effect are projections from research on other programmes."},
  "estimate_basis": "marginal",
  "charity": "ceramic-water-filters",
  "owner": "ambitious-impact",
  "mobilised": false,
  "bulk": true,
- "summary": "Ambitious Impact's estimate (November 2023 research report) for a new charity that makes and hands out free household ceramic water filters, which remove the bacteria and protozoa behind much diarrhoea, in Nigeria, Kenya, Malawi and Uganda. No charity has been founded from it. AIM's spreadsheet is not public, so this minimal model starts from the report's results table: about $77 per DALY averted on average ($15 in Nigeria to $118 in Uganda).",
+ "summary": "Ambitious Impact's estimate (November 2023 research report) for a new charity that makes or buys household ceramic water filters, which strain out the bacteria and protozoa behind much diarrhoea, and gives them free in countries with a high burden of such diarrhoea and large households; the report recommends Nigeria, Burundi, Cameroon, Eritrea and Mali. No charity has been founded from it. AIM's spreadsheet is not public, so this minimal model starts from the report's results table and takes AIM's figure for Nigeria, the only recommended country it modelled: about $15 per DALY averted. (AIM's headline $77 averages Nigeria with Kenya, Malawi and Uganda, which it modelled as a benchmark for chlorinated water.)",
  "source": {
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
   "title": "Ceramic filters for improving water quality (CE research report)",
@@ -29,16 +29,14 @@
   }
  ],
  "theoretical": {
-  "reason": "Ambitious Impact's estimate of an idea for a new charity, written before any charity ran it; no charity has been founded from it (AIM's list of incubated charities, checked December 2026).",
+  "reason": "Ambitious Impact's estimate of an idea for a new charity, written before any charity ran it. No charity had been founded from it as of December 2026: the latest cohort on AIM's list of incubated charities is 2026 H1, and charities from its later programme weren't listed when checked.",
   "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_98362d974b1942aab99c4dc66d6e828c.pdf",
   "checked": "2026-12-01"
  },
  "evaluator": {
   "name": "Ambitious Impact",
   "assumptions": {
-   "resource_shares": 0,
-   "uov_per_daly": 2.3,
-   "daly_per_child_death": 50.54461739130435
+   "resource_shares": 0
   }
  },
  "sections": [
@@ -46,12 +44,6 @@
    "id": "aim_results",
    "title": "Ambitious Impact's results",
    "explainer": "AIM models a charity that buys or makes ceramic filters (about $17.62 each, lasting about two years) and gives one to each household, with minimal training on use and cleaning, in four countries. Benefits follow GiveWell's water-quality model: fewer diarrhoea deaths and illness for children and adults, later earnings from better childhood health, and medical costs averted. AIM added fixed costs, a 3.5-year ramp-up and discounting to the research fellows' original model."
-  },
-  {
-   "id": "revalue",
-   "title": "Valuing AIM's DALY-equivalents",
-   "kind": "ours",
-   "explainer": "charityevals' step, not Ambitious Impact's: the health in AIM's DALY-equivalents follows how much Your values weigh a life."
   },
   {
    "id": "staff_pay",
@@ -71,11 +63,11 @@
   "unit": "daly",
   "label": "DALYs averted per dollar",
   "native": {
-   "row": "usd_per_daly_average",
-   "unit": "$ per DALY averted (average of Kenya, Malawi, Uganda and Nigeria)"
+   "row": "usd_per_daly_bottom_line",
+   "unit": "$ per DALY averted (Nigeria, the report's top tractable country)"
   }
  },
- "story": {"sentence":"A charity giving households **free ceramic water filters** would avert a year of healthy life, mostly children's, for about **{usd_per_daly_average|$}**, by Ambitious Impact's estimate.","questions":{"usd_per_daly_average":"What does each year of healthy life cost through the filters?","income_share_of_value":"How much of the good is money saved on treatment and earned later, rather than health?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {usd_per_daly_average|$}","text":"per year of healthy life, as Ambitious Impact counts it"},{"total":"1000 / usd_per_daly_average","text":"years of healthy life, as Ambitious Impact counts them"},{"op":"× {result / (1000 / usd_per_daly_average)}","text":"after valuing lives your way and counting what isn't measured yet"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {"sentence":"A charity giving households in Nigeria **free ceramic water filters** would avert a year of healthy life, mostly children's, for about **{usd_per_daly_bottom_line|$}**, by Ambitious Impact's estimate.","questions":{"usd_per_daly_nigeria":"What does each year of healthy life cost through the filters in Nigeria?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {usd_per_daly_bottom_line|$}","text":"per year of healthy life in Nigeria, as Ambitious Impact counts it"},{"total":"1000 / usd_per_daly_bottom_line","text":"years of healthy life, as Ambitious Impact counts them"},{"op":"× {result / (1000 / usd_per_daly_bottom_line)}","text":"after counting what isn't measured yet and the estimate's age"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "usd_per_daly_kenya",
@@ -92,7 +84,7 @@
     "quote": "Table 5 - Cost-effectiveness of ceramic water filter manufacture and distribution in Kenya, Malawi, Uganda, and Nigeria ... Kenya 74.23",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Ambitious Impact's result for Kenya, free ceramic filters with minimal education on their use and cleaning, after its adjustments for fixed costs, the charity's time to reach scale and discounting at 1.4% a year. Its spreadsheet is not public, so the figure is taken from the report's table."
+   "explainer": "Ambitious Impact's result for Kenya, modelled as a benchmark for chlorinated water there, not as a country the charity would work in (p. 34). Kept for reference; AIM's spreadsheet is not public, so the figure is taken from the report's table."
   },
   {
    "id": "usd_per_daly_malawi",
@@ -109,7 +101,7 @@
     "quote": "Table 5 - Cost-effectiveness of ceramic water filter manufacture and distribution in Kenya, Malawi, Uganda, and Nigeria ... Malawi 99.95",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Ambitious Impact's result for Malawi, free ceramic filters with minimal education on their use and cleaning, after its adjustments for fixed costs, the charity's time to reach scale and discounting at 1.4% a year. Its spreadsheet is not public, so the figure is taken from the report's table."
+   "explainer": "Ambitious Impact's result for Malawi, modelled as a benchmark for chlorinated water there, not as a country the charity would work in (p. 34). Kept for reference; AIM's spreadsheet is not public, so the figure is taken from the report's table."
   },
   {
    "id": "usd_per_daly_uganda",
@@ -126,7 +118,7 @@
     "quote": "Table 5 - Cost-effectiveness of ceramic water filter manufacture and distribution in Kenya, Malawi, Uganda, and Nigeria ... Uganda 118.14",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Ambitious Impact's result for Uganda, free ceramic filters with minimal education on their use and cleaning, after its adjustments for fixed costs, the charity's time to reach scale and discounting at 1.4% a year. Its spreadsheet is not public, so the figure is taken from the report's table."
+   "explainer": "Ambitious Impact's result for Uganda, modelled as a benchmark for chlorinated water there, not as a country the charity would work in (p. 34). Kept for reference; AIM's spreadsheet is not public, so the figure is taken from the report's table."
   },
   {
    "id": "usd_per_daly_nigeria",
@@ -134,7 +126,11 @@
    "section": "aim_results",
    "label": "Cost per DALY averted: Nigeria",
    "format": "usd",
-   "value": 14.88,
+   "value": {
+    "low": 7.5,
+    "best": 14.88,
+    "high": 45
+   },
    "kind": "estimate",
    "source": {
     "title": "Ambitious Impact, Ceramic filters for improving water quality (CE research report, November 2023)",
@@ -143,7 +139,7 @@
     "quote": "Table 5 - Cost-effectiveness of ceramic water filter manufacture and distribution in Kenya, Malawi, Uganda, and Nigeria ... Nigeria 14.88",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Ambitious Impact's result for Nigeria, free ceramic filters with minimal education on their use and cleaning, after its adjustments for fixed costs, the charity's time to reach scale and discounting at 1.4% a year. Its spreadsheet is not public, so the figure is taken from the report's table."
+   "explainer": "Ambitious Impact's result for Nigeria, \"the top tractable option in our geographic assessment\" (p. 34) and the only one of its five recommended countries (Nigeria, Burundi, Cameroon, Eritrea, Mali) that it modelled: free ceramic filters with minimal education on their use and cleaning, after AIM's adjustments for fixed costs, the charity's 3.5 years to reach scale and discounting at 1.4% a year. AIM's spreadsheet is not public, so the figure is taken from the report's table. Range is ours: AIM gives no interval for Nigeria. Down by half and up by three times, wider towards higher cost because the report's main doubts (whether deaths fall with episodes of diarrhoea, p. 36; use beyond the trials' year of follow-up, p. 14) would lower the effect."
   },
   {
    "id": "usd_per_daly_average",
@@ -152,41 +148,16 @@
    "format": "usd",
    "formula": "(usd_per_daly_kenya + usd_per_daly_malawi + usd_per_daly_uganda + usd_per_daly_nigeria) / 4",
    "expected": 76.8,
-   "range": {
-    "low": 14.88,
-    "high": 118.14,
-    "note": "Ambitious Impact's range across the four countries modelled (Nigeria to Uganda)."
-   },
-   "explainer": "Ambitious Impact's headline: \"an average estimated cost-effectiveness of $77 per DALY (ranging from $15-$118 depending on the country modeled)\" (p. 40). The four countries are equally weighted, as AIM averages them."
+   "explainer": "Ambitious Impact's headline: \"an average estimated cost-effectiveness of $77 per DALY (ranging from $15-$118 depending on the country modeled)\" (p. 40). It averages Nigeria, the report's top tractable country, with Kenya, Malawi and Uganda, which AIM modelled as a benchmark for chlorinated water rather than as countries the charity would work in (p. 34). Kept for reference; the bottom line is Nigeria's figure, where the charity would work."
   },
   {
-   "id": "income_share_of_value",
-   "domain": "share",
-   "section": "revalue",
-   "label": "Share of the benefit that is money: medical costs averted and later earnings",
-   "format": "percent",
-   "value": {
-    "low": 0.39,
-    "best": 0.47,
-    "high": 0.53
-   },
-   "kind": "judgment",
-   "source": {
-    "title": "Ambitious Impact, Ceramic filters for improving water quality (CE research report, November 2023)",
-    "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_98362d974b1942aab99c4dc66d6e828c.pdf",
-    "page": "p. 13 (section 4.2)",
-    "quote": "they attribute 24% of the value of the intervention to medical costs averted and 29% to development effects ... For Dispensers for Safe Water, these proportions vary from 22% (Uganda) to 33% (Kenya) for medical costs averted; and from 17% (Uganda and Malawi) to 20% (Kenya) for development effects.",
-    "retrieved": "2026-12-01"
-   },
-   "explainer": "AIM's spreadsheet isn't public, so how its DALY-equivalents split between health and money isn't known. AIM says it defers to GiveWell on medical costs averted and developmental effects (later earnings); GiveWell puts them at 53% of the value of in-line chlorination in Kenya and 39% to 53% for chlorine dispensers in Kenya, Malawi and Uganda. Our judgment takes 47%, with that span as the range; the rest is deaths and illness averted. AIM's own update counted fewer child deaths (a case-fatality method), which may lower the health share in its final figures."
-  },
-  {
-   "id": "aim_daly_revaluation",
-   "section": "revalue",
-   "label": "Our value of one of Ambitious Impact's DALY-equivalents",
-   "format": "number",
-   "formula": "(1 - income_share_of_value) * $life_value_multiplier + income_share_of_value",
-   "explainer": "AIM's DALY-equivalents mix health (mostly deaths averted) and money. The health part moves with how much Your values weigh a life (the site's value-of-life lever, 1 at the defaults and in the evaluator view, as for every Ambitious Impact model). The money part stays as AIM counts it: AIM values a year of doubled consumption at 1/2.3 of a DALY, which is the site's default rate, but without AIM's spreadsheet the money can't be separated out to follow the income lever. Nor can the deaths be valued by age with GiveWell's moral weights (docs/normalization.md, decisions of 2026-10-31, 4): AIM counts 36.53 DALYs per child death, the site about 50 at the defaults, so the health part is likely undervalued here."
+   "id": "usd_per_daly_bottom_line",
+   "section": "aim_results",
+   "label": "Ambitious Impact's figure for the charity: cost per DALY averted in Nigeria",
+   "format": "usd",
+   "formula": "usd_per_daly_nigeria",
+   "expected": 14.88,
+   "explainer": "The bottom line: AIM's figure for Nigeria, where the report would have the charity start."
   },
   {
    "id": "staff_cost_share",
@@ -194,7 +165,7 @@
    "label": "Staff pay as a share of program cost",
    "format": "percent",
    "formula": "@staff_pay.share_goods",
-   "explainer": "Default for programs that mostly buy and hand out goods: the filters are most of the cost. Our judgment; AIM publishes no cost breakdown."
+   "explainer": "The report's costs are mostly the filters ($17.62 each), delivery at about half the filter's cost and fixed costs including the co-founders' salaries (pp. 34-35); the shared default for programmes that mostly buy and hand out goods is kept, its range reaching a quarter of the cost. Our judgment."
   },
   {
    "id": "salary_gap",
@@ -223,8 +194,8 @@
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "DALYs averted per dollar",
-   "formula": "(1 / usd_per_daly_average) * aim_daly_revaluation * donor_cost_share",
-   "explainer": "AIM's average cost per DALY, turned into DALYs per dollar, with the health in AIM's DALY-equivalents moving with how much Your values weigh a life, and with credit by share of resources, times the share of the full cost paid in cash."
+   "formula": "(1 / usd_per_daly_bottom_line) * donor_cost_share",
+   "explainer": "AIM's cost per DALY in Nigeria, turned into DALYs per dollar, with credit by share of resources, times the share of the full cost paid in cash. AIM's DALY-equivalents are taken as DALYs: without its spreadsheet the deaths and money inside them can't be separated to value them at the site's rates (see the write-up)."
   }
  ]
 }

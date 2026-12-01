@@ -12,9 +12,9 @@ Ambitious Impact relied on GiveWell's back-of-the-envelope calculation, which pu
 
 ### Where we differ from Ambitious Impact
 
-- **The value of a life.** The DALY-equivalents mix health (mostly children's deaths averted) with money (medical costs averted and later earnings). Our view lets the health part move with how much Your values weigh a life. With no model behind the figure, the money share is our judgment, {{row:income_share_of_value}} (range {{range:income_share_of_value}}), from GiveWell's split for its water-treatment models.
+- **A floor.** Ambitious Impact's figure is a ceiling on the cost, so our view gives at least the result shown. The range runs from the trial team's lower figure for the DRC ($41 per DALY) to the ceiling, and is ours.
 - **Staff pay below market**, counted as part of the cost when credit by share of resources is on.
-- **Evidence not yet measured.** As an idea, nothing has been measured on the charity's own work, so the whole result counts at the site's discount for missing data.
+- **Evidence not yet measured.** As an idea, nothing has been measured on the charity's own work, so the whole result counts at the site's discount for missing data, and at the discount for the estimate's age.
 
 ### Biggest uncertainties
 
@@ -24,7 +24,7 @@ Ambitious Impact relied on GiveWell's back-of-the-envelope calculation, which pu
 
 ### What isn't modelled
 
-With no model behind the figure, the deaths and the money inside it can't be separated: the deaths aren't valued by age with the site's moral weights, and the money doesn't follow the income lever. There is no discounting step, because the benefits come within about a year.
+With no model behind the figure, the deaths, illness and money inside Ambitious Impact's DALY-equivalents (deaths and illness averted, medical costs averted, later earnings) can't be separated, so our view takes them as DALYs at GiveWell's and Ambitious Impact's own rates: the deaths aren't valued by age with the site's moral weights, the money doesn't follow the income lever, and the later earnings stay discounted at GiveWell's rate rather than the site's. The sliders for these values therefore don't move this model.
 
 ### Sources
 
