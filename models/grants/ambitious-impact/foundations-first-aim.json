@@ -68,10 +68,10 @@
    "unit": "$ per year of doubled consumption (Philippines, sheet's 10% income gain per SD)"
   }
  },
- "summary": "Ambitious Impact's 2025 estimate for a new charity that helps schools teach children at their actual learning level rather than their grade (differentiated learning, as in Pratham's Teaching at the Right Level), modelled for the Philippines. The idea Foundations First was founded to run (AIM's 2026 cohort; it pilots in Kenya). A re-implementation of AIM's spreadsheet, traced cell by cell from its bottom line: about $45 per year of doubled consumption, the sheet's case that a child's later income rises 10% for each standard deviation of test scores gained. The report quotes $12 to $45, the $12 end for a 40% rise per standard deviation; the sheet as published carries only the 10% case, so we follow it and give the 40% case as the range. Earnings gains start nine years after a child takes part and last a 45-year working life.",
+ "summary": "Ambitious Impact's 2025 estimate for a new charity that helps schools teach children at their actual learning level rather than their grade (differentiated learning, as in Pratham's Teaching at the Right Level), modelled for the Philippines. The idea Foundations First was founded to run (AIM's 2026 cohort; it pilots in Kenya). A re-implementation of AIM's spreadsheet, traced cell by cell from its bottom line: about $45 per year of doubled consumption. That is AIM's pessimistic case, a 10% rise in a child's later income for each standard deviation of test scores gained, which is the one the sheet carries today; the report quotes $12 to $45, the $12 end for its optimistic 40%. Our view reads the site's shared earnings figure instead (20% per standard deviation of adult skill, 40% of the gain lasting), with the shared household-sharing multiplier and years of benefit. Earnings gains start nine years after a child takes part.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of the idea, written before the charity existed; not based on the charity's own results.",
-  "runs": "Foundations First trains and coaches teachers to assess pupils and teach them in groups by learning level (differentiated learning), piloting in 10 public primary schools in Kajiado, Kenya (35 teachers, about 1,450 children) and planning a 20-30 school pilot with the Ministry of Education; AIM modelled the Philippines.",
+  "runs": "Foundations First trains and coaches teachers to assess pupils and teach them in groups by learning level (differentiated learning), piloting in 10 public primary schools in Kajiado, Kenya (35 teachers, about 1,450 children), and plans a 20-30 school pilot in Kenya, aiming to work with the Ministry of Education to build the approach into public schools; AIM modelled the Philippines.",
   "url": "https://foundations-first.org/",
   "checked": "2026-12-01"
  },
@@ -88,7 +88,7 @@
   "steps": [
    {
     "total": "1000|$",
-    "text": "given to Foundations First"
+    "text": "given to a new charity running this idea (AIM's Philippines case)"
    },
    {
     "op": "÷ {total_cost_per_person_consumption_doubling|$}",
@@ -116,6 +116,7 @@
    }
   ]
  },
+ "story": {"sentence":"$1,000 helps schools in the Philippines teach **{1000 / total_cost_per_person_consumption_doubling} children** at their actual learning level; their higher earnings as adults add up to **{1000 / r4_cost_effectiveness_per_year_impact} years of a person's consumption doubled**.","questions":{"income_increase_from_1_sd_increase_in_test_scores_consumptio":"How much more does an adult earn for each standard deviation of test scores gained as a child?","effect_of_volunteer_led_programs_sd":"How much do volunteer-led catch-up classes raise test scores?","effect_of_teacher_led_programs_sd":"How much do teacher-led catch-up classes raise test scores?","internal_validity_effect_suggest_range_0_to_80_e_g_40_consum":"How much of the effect is lost to imperfect uptake and delivery?","delay_on_impact_starting_from_intervention_date_suggest_0":"How many years after the classes do the children start earning?","estimate_2_cost_of_tarl_in_a_lower_middle_income_country_202":"What does teaching a child at their level cost in a lower-middle-income country?"},"steps":[{"total":"1000|$","text":"given to a new charity running this idea (AIM's Philippines case)"},{"op":"÷ {total_cost_per_person_consumption_doubling|$}","text":"per child taught at their level for a year"},{"total":"1000 / total_cost_per_person_consumption_doubling","text":"children taught"},{"op":"× {(1000 / r4_cost_effectiveness_per_year_impact) / (1000 / total_cost_per_person_consumption_doubling)}","text":"years of a person's consumption doubled for each child, over a working life and shared with the household, after the charity's running costs"},{"total":"1000 / r4_cost_effectiveness_per_year_impact","text":"years of a person's consumption doubled"},{"op":"× {result / (1000 / r4_cost_effectiveness_per_year_impact)}","text":"years of healthy life for each, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "fixed_costs_period_1_scaling_costs_please_fill",
@@ -573,17 +574,17 @@
   },
   {
    "id": "usd_inflation_2020_2024",
-   "label": "USD inflation 2020-2024",
+   "label": "US price rise, 2020 to 2024",
    "section": "main_cea",
-   "value": 1.22,
-   "kind": "observed",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1_aj1K6JH9XhlwWBIRm3mJpmwbqRVkn8ognzyAcKbDKw/edit",
     "cell": "Main CEA!B32"
    },
-   "explainer": "multiplier https://www.usinflationcalculator.com/",
-   "domain": "positive"
+   "explainer": "**Changed for consistency.** Puts the 2020 cost per child into 2024 dollars. Ambitious Impact typed 1.22 (usinflationcalculator.com; kept in the evaluator view); our view reads the site's US consumer price index (@cpi.usa_2024 / @cpi.usa_2020).",
+   "formula": "@cpi.usa_2024 / @cpi.usa_2020",
+   "published": 1.22,
+   "format": "multiple"
   },
   {
    "id": "total_cost_per_person_consumption_doubling",
@@ -633,7 +634,7 @@
   },
   {
    "id": "philippines_southeast_asia_3",
-   "label": "Primary-school-age population, Philippines (log10, Country data tab)",
+   "label": "School-age population 5-14, Philippines (log10, Country data tab)",
    "section": "country_data",
    "value": 7.392406027,
    "kind": "observed",
@@ -646,7 +647,7 @@
   },
   {
    "id": "philippines_southeast_asia_2",
-   "label": "Children eligible for differentiated learning, Philippines (70% of the primary-school-age population)",
+   "label": "Children reached if eligible: 70% of the 5-14 school population, Philippines",
    "section": "country_data",
    "formula": "10 ^ philippines_southeast_asia_3 * 7 / 10",
    "expected": 17278421.61
@@ -3886,20 +3887,15 @@
    "id": "income_increase_from_1_sd_increase_in_test_scores_consumptio",
    "label": "Income increase from 1 SD increase in test scores",
    "section": "main_cea",
-   "value": {
-    "low": 0.1,
-    "best": 0.1,
-    "high": 0.4
-   },
-   "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1_aj1K6JH9XhlwWBIRm3mJpmwbqRVkn8ognzyAcKbDKw/edit",
     "cell": "Main CEA!B49"
    },
-   "explainer": "How much a child's later earnings rise for each standard deviation of test scores gained. The sheet uses 10%, the lower end of the most cited estimate (10-45%), as in AIM's structured pedagogy report. The report calls this the pessimistic case and gives an optimistic one at 40% ($12 per doubling instead of $45); the range is those two cases, the report's own. The Country data tab's pasted results column shows $11.60 for the Philippines, the 40% case; the sheet's live inputs are the 10% case.",
+   "explainer": "**Changed for consistency.** How much a child's later earnings rise for each standard deviation of test scores gained. Ambitious Impact gives no best guess: the sheet uses 10% (\"lower end estimate\" of the most cited study's 10-45%), which the report calls its pessimistic scenario ($45 per doubling), beside an optimistic 40% ($12; report p. 36; the Country data tab's pasted $11.60 for the Philippines). AIM's 10% is kept in the evaluator view. Our view reads the site's one figure for every education model in low- and middle-income countries: a 20% earnings gain per SD of skill held in adult life (@education.earnings_gain_per_sd_adult_skills_lmic, 10% to 30%) times the 40% of a childhood test gain that lasts into adult life (@education.test_gain_persistence_to_adulthood, 20% to 70%).",
    "format": "percent",
-   "domain": "positive"
+   "formula": "@education.earnings_gain_per_sd_adult_skills_lmic * @education.test_gain_persistence_to_adulthood",
+   "published": 0.1
   },
   {
    "id": "increased_income_per_sd_improvement_in_learning_consumption",
@@ -4014,25 +4010,13 @@
    "format": "percent"
   },
   {
-   "id": "future_fertility_in_the_philippines_rough_projection",
-   "label": "Future fertility in the Philippines (rough projection)",
-   "section": "main_cea",
-   "value": 1.9,
-   "kind": "judgment",
-   "source": {
-    "title": "Source spreadsheet",
-    "url": "https://docs.google.com/spreadsheets/d/1_aj1K6JH9XhlwWBIRm3mJpmwbqRVkn8ognzyAcKbDKw/edit",
-    "cell": "Main CEA!B63"
-   },
-   "explainer": "https://www.macrotrends.net/global-metrics/countries/PHL/philippines/fertility-rate Note that this should vary by country. Future users should update this (either for all countries, or by simply plugging in an input for a specific country of interest.",
-   "domain": "positive"
-  },
-  {
    "id": "multiplier_for_resource_sharing",
-   "label": "Multiplier for resource sharing",
+   "label": "Multiplier for resource sharing within the household",
    "section": "main_cea",
-   "formula": "(2 + future_fertility_in_the_philippines_rough_projection) / 2",
-   "expected": 1.95
+   "formula": "@givewell_shared.resource_sharing_multiplier",
+   "published": 1.95,
+   "explainer": "**Changed for consistency.** Ambitious Impact multiplies the earner's gain by (2 + 1.9) / 2 = 1.95, its adaptation of GiveWell's household-sharing multiplier with the Philippines' projected fertility in 2055 (1.9; kept in the evaluator view). Our view reads the shared figure (@givewell_shared.resource_sharing_multiplier), as in every model of later-life income.",
+   "format": "multiple"
   },
   {
    "id": "education_effects_of_tarl_consumption_doubling",
@@ -4064,17 +4048,18 @@
   },
   {
    "id": "number_of_years_that_impact_spread_over_suggest_1_40_min_1",
-   "label": "Number of years that impact spread over [Suggest: 1-40; Min: 1]",
+   "label": "Years the earnings gain lasts",
    "section": "main_cea",
-   "value": 45.0,
-   "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1_aj1K6JH9XhlwWBIRm3mJpmwbqRVkn8ognzyAcKbDKw/edit",
     "cell": "Main CEA!B69"
    },
-   "explainer": "years Assuming 45 years of a working career",
-   "domain": "positive"
+   "explainer": "**Changed for consistency.** Ambitious Impact counts the earnings gain for 45 years, a working career (kept in the evaluator view). Our view reads the shared figure for how long later-life income gains last (@givewell_shared.long_term_benefit_years), as in every model of later-life income.",
+   "formula": "@givewell_shared.long_term_benefit_years",
+   "published": 45,
+   "format": "number",
+   "unit": "years"
   },
   {
    "id": "delay_on_impact_starting_from_intervention_date_suggest_0",
@@ -4239,10 +4224,19 @@
    "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%."
   },
   {
+   "id": "non_income_gains_share",
+   "section": "bottom_line",
+   "label": "Good of better learning beyond earnings, as a share of the earnings gain",
+   "format": "percent",
+   "formula": "0",
+   "side_effect": "added",
+   "explainer": "0% (the result ×1), charityevals' step. Ambitious Impact counts only later earnings and leaves out other good of better learning: \"improved health outcomes, higher civic engagement, and reduced crime ... are not included\" (report p. 35). We don't add them either: most of that evidence is about years of school rather than test gains, and part of it is already in the earnings figure. Kept as a visible step so the omission isn't silent."
+  },
+  {
    "id": "uov_per_dollar",
    "section": "bottom_line",
    "label": "Units of value per dollar",
-   "formula": "(1 / r4_cost_effectiveness_per_year_impact * ln(2) * $uov_per_ln_consumption) * donor_cost_share",
+   "formula": "(1 / r4_cost_effectiveness_per_year_impact * ln(2) * $uov_per_ln_consumption) * (1 + non_income_gains_share) * donor_cost_share",
    "explainer": "Ambitious Impact counts income in years of doubled consumption. A doubling for a year is ln 2 of log-consumption, which is one GiveWell unit of value at the shared value of income, so the result ranks with the GiveWell models. With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
   }
  ]
