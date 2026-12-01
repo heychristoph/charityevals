@@ -1371,7 +1371,8 @@
       "section": "species",
       "label": "Health: eaters' healthy years per dollar you give",
       "format": "number",
-      "formula": "dalys_total / cost_total * donor_cost_share * marginal_vs_past_average"
+      "formula": "dalys_total / cost_total * donor_cost_share * marginal_vs_past_average * (1 + $discount_rate) ^ -@diet.meat_health_lag_years",
+      "explainer": "Eaters' health gains come years after the diet change (@diet.meat_health_lag_years), discounted at the shared rate, as in every model that counts them."
     },
     {
       "id": "ced_from_daly",
