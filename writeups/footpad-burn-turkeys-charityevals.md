@@ -35,7 +35,7 @@ There is a cost. A company carrying out a turkey pledge spends welfare budget an
 - the share of US turkeys the pledges won would cover, and the chance of winning them;
 - how much the turkey pledges slow the same companies' broiler pledges.
 
-Most draws of the simulation are zero: no company pledges, or the new charity closes. At the defaults the broilers' loss takes about a fifth off the turkeys' gain; at the high end of the slowdown it takes most of it, and with a high overlap as well, or with the low end of the turkey figure, the result turns negative.
+Most draws of the simulation are zero: no company pledges, or the new charity closes. At the defaults the broilers' loss takes about a fifth off the turkeys' gain; at the high end of the slowdown it takes about three-fifths, and at the low end of the turkey figure nearly all of it; with a high slowdown on a high overlap the result turns negative.
 
 ### Biggest uncertainties
 
