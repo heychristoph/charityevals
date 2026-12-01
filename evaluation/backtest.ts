@@ -22,7 +22,7 @@
 // estimate-age discount, which is off for both sides: a run is dated today (an idea run: its cutoff) and the
 // reference earlier or later, and the comparison is of what each model estimates, not of when.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { assumptionValues, buildLibrary, compute, headline, type Library, type ResolvedModel } from "../src/engine/model";
 import { modelRange, storedDistribution } from "../src/engine/figures";
@@ -420,11 +420,17 @@ function collect(caseId: string, dirArg: string) {
   // Facts rows the builder added or changed. A sandbox's facts are the repo's with rows naming the charity
   // removed: a row missing from the sandbox is that redaction, not an edit, so only rows present there and
   // new or different are kept (libraryWith merges them into the repo's file).
-  const repoRows = new Map(loadRepo().facts.map((f: any) => [f.id, new Map(f.rows.map((r: any) => [r.id, JSON.stringify(r.value)]))]));
+  // A row counts as changed when anything the engine reads changes (value, interval, shape, domain…);
+  // prose fields are left out, since the sandbox rewrote those that named the charity.
+  const PROSE = new Set(["source", "explainer", "note", "label", "name", "description", "title"]);
+  const key = (r: any) => JSON.stringify(Object.entries(r).filter(([k]) => !PROSE.has(k)).sort(([a], [b]) => a.localeCompare(b)));
+  const repoRows = new Map(loadRepo().facts.map((f: any) => [f.id, new Map(f.rows.map((r: any) => [r.id, key(r)]))]));
+  // Rebuilt from the sandbox each time, so a collect after a revert leaves no stale override.
+  rmSync(join(out, "facts"), { recursive: true, force: true });
   for (const p of walk(join(sb, "facts"))) {
     const f = read(p);
     const base = repoRows.get(f.id);
-    const rows = f.rows.filter((r: any) => base?.get(r.id) !== JSON.stringify(r.value));
+    const rows = f.rows.filter((r: any) => base?.get(r.id) !== key(r));
     if (!rows.length) continue;
     const to = join(out, "facts", p.slice(join(sb, "facts").length + 1));
     mkdirSync(join(to, ".."), { recursive: true });
