@@ -16,7 +16,7 @@
  "mobilised": true,
  "bulk": true,
  "estimate_basis": "marginal",
- "summary": "Ambitious Impact's February 2024 estimate for a new charity, not yet founded, that would press Indonesia's government for mandatory limits on the sodium in processed food, in line with the World Health Organization's benchmarks, and then help large food companies reformulate: less salt lowers blood pressure, and with it strokes and heart attacks. No charity has taken the idea up. A re-implementation of the Indonesia tab of AIM's spreadsheet, the report's main estimate, traced from its DALYs averted per $1,000 of the charity's costs: 839 as the sheet stands today (about $1.19 per DALY), where the report gives 866 from its simulation and 873 from the model as written then. For Georgia, the report's other country, AIM's own figure is 13.8 DALYs per $1,000 (about $72 per DALY): the charity's costs are mostly fixed, and Georgia has about 4 million people against Indonesia's 277 million. In our view the won policy counts for the shared years a won reform counts rather than for ever, the deaths inside the DALYs are valued by age, and the charity shares the credit with the government and food companies that carry the policy out.",
+ "summary": "Ambitious Impact's February 2024 estimate for a new charity, not yet founded, that would press Indonesia's government for mandatory limits on the sodium in processed food, in line with the World Health Organization's benchmarks, and then help large food companies reformulate: less salt lowers blood pressure, and with it strokes and heart attacks. No charity has taken the idea up. A re-implementation of the Indonesia tab of AIM's spreadsheet, the report's main estimate, traced from its DALYs averted per $1,000 of the charity's costs: 839 as the sheet stands today (about $1.19 per DALY), where the report gives 866 from its simulation and 873 from the model as written then. For Georgia, the report's other country, AIM's own figure is 17 DALYs per $1,000 from the model (about $59 per DALY; 13.8 from its simulation): the charity's costs are mostly fixed, and Georgia has about 4 million people against Indonesia's 277 million. In our view the won policy counts for the shared years a won reform counts rather than for ever, the deaths inside the DALYs are valued by age, and the charity shares the credit with the government and food companies that carry the policy out.",
  "source": {
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
   "title": "Advocacy for salt intake reduction (CE 2024 research report): CEA",
@@ -48,10 +48,10 @@
  "story": {
   "sentence": "$1,000 helps a new charity win limits on the salt in Indonesia's packaged food, giving Indonesians **{1000 * number_of_people_reached_total_npv / cost_total_npv} years of less salty food** and so **fewer strokes and heart attacks**.",
   "questions": {
-   "expected_reduction_in_risk_of_cvd_event_per_2_15_gram_sodium": "By what share does eating 2.15 grams less sodium a day cut the risk of a stroke or heart attack?",
+   "expected_reduction_in_risk_of_cvd_event_per_2_15_gram_sodium": "By what share does eating 2.15 grams less salt a day cut the risk of a stroke or heart attack?",
    "mobiliser_share": "How much of the good done by the government's rule and the food companies' work counts as the charity's own?",
    "years_counted": "How many years sooner does the salt limit come because of the charity?",
-   "expected_reduction_in_sodium_consumption_per_person": "How many grams less sodium a day does each person eat once food is reformulated?",
+   "expected_reduction_in_sodium_consumption_per_person": "How many grams less salt a day does each person eat once food is reformulated?",
    "probability_of_success_caused_by_the_work_of_the_charity_exp": "What is the chance the charity gets the government to bring in the limits?",
    "years_support_is_given_expected": "For how many years does the charity help each food company reformulate?",
    "number_of_industry_players_reached_expected": "How many large food companies does the charity help?"
@@ -79,7 +79,7 @@
    },
    {
     "op": "× {result / (1000 * daly_impact_total_npv / cost_total_npv)|%}",
-    "text": "kept after sharing credit with the government and food companies and allowing for an estimate nobody has tested, with your values"
+    "text": "kept after sharing credit with the government and food companies and allowing for an estimate nobody has tested and for the estimate's age, with your values"
    },
    {
     "total": "result|y",
@@ -87,6 +87,7 @@
    }
   ]
  },
+ "story": {"sentence":"$1,000 helps a new charity win limits on the salt in Indonesia's packaged food, giving Indonesians **{1000 * number_of_people_reached_total_npv / cost_total_npv} years of less salty food** and so **fewer strokes and heart attacks**.","questions":{"expected_reduction_in_risk_of_cvd_event_per_2_15_gram_sodium":"By what share does eating 2.15 grams less salt a day cut the risk of a stroke or heart attack?","mobiliser_share":"How much of the good done by the government's rule and the food companies' work counts as the charity's own?","years_counted":"How many years sooner does the salt limit come because of the charity?","expected_reduction_in_sodium_consumption_per_person":"How many grams less salt a day does each person eat once food is reformulated?","probability_of_success_caused_by_the_work_of_the_charity_exp":"What is the chance the charity gets the government to bring in the limits?","years_support_is_given_expected":"For how many years does the charity help each food company reformulate?","number_of_industry_players_reached_expected":"How many large food companies does the charity help?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {cost_total_npv / number_of_people_reached_total_npv|$}","text":"per year of one Indonesian's food made less salty, counting the campaigns that fail"},{"total":"1000 * number_of_people_reached_total_npv / cost_total_npv","text":"years of less salty food for Indonesians, over the years the limits come sooner"},{"op":"× {daly_impact_per_person_reached_per_year}","text":"years of healthy life for each, from fewer strokes and heart attacks (deaths valued by age), less the cost of reformulating"},{"total":"1000 * daly_impact_total_npv / cost_total_npv","text":"years of healthy life"},{"op":"× {result / (1000 * daly_impact_total_npv / cost_total_npv)|%}","text":"kept after sharing credit with the government and food companies and allowing for an estimate nobody has tested and for the estimate's age, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "cost_of_technical_assistance_labor_expected",
@@ -171,12 +172,22 @@
    "domain": "positive"
   },
   {
+   "id": "variable_costs_wait",
+   "label": "Discount for the wait until the advisers are paid (from year 4)",
+   "section": "r_1_a_main_indonesia_cea",
+   "format": "percent",
+   "formula": "(1 - discount_rate_for_costs) ^ (cost_period_2_begins_in_year - 1)",
+   "published": 1,
+   "explainer": "**Changed for consistency.** The technical advice is paid after the policy is won, from year 4 like the charity's other period-2 costs, which Ambitious Impact discounts from year 4; its sheet leaves the advisers' costs undiscounted. Our view discounts them at the shared rate (Your values) for the same wait. The evaluator view keeps AIM's undiscounted costs (1)."
+  },
+  {
    "id": "total_variable_costs_npv",
    "label": "Total variable costs, NPV",
    "section": "r_1_a_main_indonesia_cea",
-   "formula": "cost_of_technical_assistance_labor_expected * (ratio_technician_to_industry_player_expected * number_of_industry_players_reached_expected) * years_support_is_given_expected",
+   "formula": "(cost_of_technical_assistance_labor_expected * (ratio_technician_to_industry_player_expected * number_of_industry_players_reached_expected) * years_support_is_given_expected) * variable_costs_wait",
    "expected": 2651643.0,
-   "format": "usd"
+   "format": "usd",
+   "explainer": "The advisers' costs. In our view discounted for the wait until they are paid (variable_costs_wait, 1 in the evaluator view): the sheet calls the row NPV but has no discount factor."
   },
   {
    "id": "annual_costs_at_period_1_end_growth_in_operational_costs_exp",
@@ -604,24 +615,26 @@
   },
   {
    "id": "expected_reduction_in_sodium_consumption_per_person",
-   "label": "Expected reduction in sodium consumption, per person",
+   "label": "Expected reduction in salt consumption, per person (grams of salt a day)",
    "section": "r_1_a_main_indonesia_cea",
    "value": {
-    "low": 0.1545,
-    "best": 0.7796666666666666,
-    "high": 1.42
+    "low": 0.1614,
+    "best": 1.1061,
+    "high": 2.8232
    },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1cAfQyfg0ZQplaTV3cxIl6X11ds3LZ_VOXcIA4yeUiIs/edit",
-    "cell": "1.a MAIN Indonesia CEA!B63"
+    "cell": "1.a MAIN Indonesia CEA!B63",
+    "note": "Sheet \"4. Benefits\"!B6:F12; CEARCH, Tan (2023b), Deep Report on Hypertension: https://drive.google.com/file/d/1R2ul47NtD-dJ7D7rcHFZ0z7h0JqcFxK_/view"
    },
-   "explainer": "How much less sodium each person eats a day once processed food is reformulated, in grams: Ambitious Impact's weighted average of the studies of reformulation it reviewed (report, section 7.1). Range: Ambitious Impact's own 90% interval (columns D and E of the sheet, its Monte Carlo inputs).",
+   "explainer": "**Changed for consistency: unit corrected.** How much less salt each person eats a day once processed food is reformulated. Ambitious Impact's figure, 0.78 g (range 0.15 to 1.42), is a weighted average of six studies (sheet tab \"4. Benefits\", B6:F12) that mixes units: Gressier et al. (2021, 0.57), Hyseni et al. (2017, 1.5), Charlton et al. (2021, 1.15) and McLaren et al. (2016, 0.74) report grams of salt, while Federici et al. (2019, 0.7265, \"reported result in Na g/day\") and CEARCH's Tan (2023, mandatory reformulation \"by -226 mg/person/day\" of sodium) report grams of sodium. The risk it is scaled by, He and MacGregor's 2.15 g (row below), is grams of salt. Our view converts the two sodium figures to salt (x 58.44/22.99 = 2.54) and keeps AIM's weights (2, 2, 1, 1, 2, 1): 1.106 g of salt; range from AIM's own ends converted the same way (sheet D12/E12: Federici 0.009 to 1.82 g sodium, Gressier 0.25 to 0.89, McLaren 0.35 to 1.15): 0.161 to 2.823. The evaluator view keeps AIM's 0.78.",
    "interval": 0.9,
    "shape": "normal",
    "domain": "positive",
-   "unit": "g sodium / person / day"
+   "unit": "g salt / person / day",
+   "published": 0.7796666666666666
   },
   {
    "id": "internal_validity_effect_suggest_range_0_to_80_e_g_40",
@@ -634,7 +647,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1cAfQyfg0ZQplaTV3cxIl6X11ds3LZ_VOXcIA4yeUiIs/edit",
     "cell": "1.a MAIN Indonesia CEA!B64"
    },
-   "explainer": "Ambitious Impact cuts the sodium effect by half: most of the evidence comes from poor-quality studies likely to overstate it. A validity adjustment, kept in our view.",
+   "explainer": "Ambitious Impact cuts the salt effect by half: most of the evidence comes from poor-quality studies likely to overstate it. A validity adjustment, kept in our view.",
    "format": "percent",
    "domain": "signed"
   },
@@ -649,20 +662,20 @@
     "url": "https://docs.google.com/spreadsheets/d/1cAfQyfg0ZQplaTV3cxIl6X11ds3LZ_VOXcIA4yeUiIs/edit",
     "cell": "1.a MAIN Indonesia CEA!B65"
    },
-   "explainer": "A 20% cut for applying mostly high-income countries' evidence to Indonesia, kept small because Indonesians already eat more sodium than people in most of those countries. A validity adjustment, kept in our view.",
+   "explainer": "A 20% cut for applying mostly high-income countries' evidence to Indonesia, kept small because Indonesians already eat more salt than people in most of those countries. A validity adjustment, kept in our view.",
    "format": "percent",
    "domain": "signed"
   },
   {
    "id": "discounted_reduction_in_sodium_consumption_per_person",
-   "label": "Discounted reduction in sodium consumption, per person",
+   "label": "Discounted reduction in salt consumption, per person (grams of salt a day)",
    "section": "r_1_a_main_indonesia_cea",
    "formula": "expected_reduction_in_sodium_consumption_per_person * (1 + internal_validity_effect_suggest_range_0_to_80_e_g_40) * (1 + external_validity_effect_suggest_range_40_to_80_e_g_10)",
    "expected": 0.3118666667
   },
   {
    "id": "expected_reduction_in_risk_of_cvd_event_per_2_15_gram_sodium",
-   "label": "Expected reduction in risk of CVD event, per 2.15 gram sodium reduction",
+   "label": "Expected reduction in risk of CVD event, per 2.15 grams of salt less a day",
    "section": "r_1_a_main_indonesia_cea",
    "value": {
     "low": 0.01,
@@ -675,7 +688,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1cAfQyfg0ZQplaTV3cxIl6X11ds3LZ_VOXcIA4yeUiIs/edit",
     "cell": "1.a MAIN Indonesia CEA!B70"
    },
-   "explainer": "The fall in the risk of a cardiovascular event per 2.15 g less sodium a day (He and MacGregor's 2011 meta-analysis, as Ambitious Impact reads it); AIM assumes the risk falls in proportion to the sodium cut. Range: Ambitious Impact's own 90% interval (columns D and E of the sheet, its Monte Carlo inputs).",
+   "explainer": "The fall in the risk of a cardiovascular event per 2.15 g less salt a day: He and MacGregor's 2011 meta-analysis, a risk ratio of 0.80 (0.64 to 0.99) for 2 to 2.3 g less salt (report p. 42; Taylor et al. 2011, 27 to 39 mmol of sodium less a day). Ambitious Impact assumes the risk falls in proportion to the salt cut. Range: Ambitious Impact's own 90% interval (columns D and E of the sheet, its Monte Carlo inputs).",
    "format": "percent",
    "interval": 0.9,
    "shape": "beta",
@@ -683,7 +696,7 @@
   },
   {
    "id": "expected_reduction_in_risk_of_cvd_event_per_sodium_reduction_2",
-   "label": "Expected reduction in risk of CVD event, per sodium reduction in intervention",
+   "label": "Expected reduction in risk of CVD event, per salt reduction in intervention",
    "section": "r_1_a_main_indonesia_cea",
    "formula": "discounted_reduction_in_sodium_consumption_per_person * expected_reduction_in_risk_of_cvd_event_per_2_15_gram_sodium / 2.15",
    "expected": 0.02901085271,
@@ -717,11 +730,11 @@
    },
    "format": "percent",
    "domain": "signed",
-   "explainer": "A 20% cut: smoking, the population's age and other factors may change how far less sodium lowers heart and stroke risk in Indonesia. A validity adjustment, kept in our view."
+   "explainer": "A 20% cut: smoking, the population's age and other factors may change how far less salt lowers heart and stroke risk in Indonesia. A validity adjustment, kept in our view."
   },
   {
    "id": "expected_reduction_in_risk_of_cvd_event_per_sodium_reduction",
-   "label": "Expected reduction in risk of CVD event, per sodium reduction in intervention",
+   "label": "Expected reduction in risk of CVD event, per salt reduction in intervention (after validity adjustments)",
    "section": "r_1_a_main_indonesia_cea",
    "formula": "expected_reduction_in_risk_of_cvd_event_per_sodium_reduction_2 * (1 + internal_validity_effect_suggest_range_0_to_80_e_g_40_2) * (1 + external_validity_effect_suggest_range_40_to_80_e_g_10_2)",
    "expected": 0.0139252093,
@@ -798,10 +811,26 @@
    "expected": 0.0008165167108
   },
   {
+   "id": "omitted_effects_adj",
+   "label": "Effects of less salt Ambitious Impact leaves out (kidney disease, stomach cancer, treatment costs)",
+   "section": "r_1_a_main_indonesia_cea",
+   "domain": "ratio",
+   "format": "multiple",
+   "value": {
+    "low": 1,
+    "best": 1,
+    "high": 1.15
+   },
+   "kind": "judgment",
+   "side_effect": "factor",
+   "published": 1,
+   "explainer": "Less salt is also linked to less chronic kidney disease and stomach cancer, and the strokes and heart attacks averted no longer need treating; against that, people who live longer cost the health system more (report, Table 10). Ambitious Impact counts none of them. Each is small next to the cardiovascular burden and no source sizes them for Indonesia, and the cost effects roughly offset, so the best guess is 1 (nothing added), up to 15% more health gain at the top of the range (ours). A side effect: it counts at the side-effects weight (Your values)."
+  },
+  {
    "id": "daly_impact_per_person_reached_per_year",
    "label": "[DALY/$/impact] per person reached per year",
    "section": "r_1_a_main_indonesia_cea",
-   "formula": "total_net_health_consumption_impact_per_person_per_year",
+   "formula": "total_net_health_consumption_impact_per_person_per_year * omitted_effects_adj",
    "expected": 0.0008165167108
   },
   {
