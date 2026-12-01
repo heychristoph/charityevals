@@ -1,9 +1,11 @@
-"""Owner decision 2026-10-31: Ambitious Impact's models are mostly estimates written before the charity existed.
-A model is shown only if the charity runs the modelled programme today (checked on its website and recent reports)
-and no model based on actual data exists for the charity (another evaluator's or our own). Otherwise it is removed
-and recorded in inventory/ambitious-impact-models.json as "not shown: <reason>"; kept models get `theoretical`.
+"""Ambitious Impact's models are estimates written before any charity ran the idea: every one is `theoretical`,
+shown on the Ideas page and never ranked (owner, 2026-12-01; docs/normalization.md, decisions of 2026-10-31, 1).
+Until then (owner decision 2026-10-31) a model was shown only if its charity ran the modelled programme and no model
+of the charity's actual work existed; the rest were removed. REMOVE keeps those reasons as the record of why each
+was hidden; the script no longer deletes anything, and only writes an inventory status for a model that isn't in
+the repository (a model in models/ is imported, whatever REMOVE says).
 
-    python3 scripts/aim-theoretical.py     # idempotent: removes what REMOVE names, marks what KEEP names
+    python3 scripts/aim-theoretical.py     # idempotent: marks what KEEP names, records the rest in the inventory
 
 Checked 2026-10-31. Then run npx tsx scripts/summaries.ts and npx tsx scripts/bulk-writeups.ts.
 """
@@ -69,18 +71,11 @@ INV = ROOT / "inventory/ambitious-impact-models.json"
 
 def main():
     inv = json.loads(INV.read_text())
-    gone = set()
     for mid, why in REMOVE.items():
-        p = DIR / f"{mid}.json"
-        if p.exists():
-            m = json.loads(p.read_text())
-            gone.add(m["charity"])
-            p.unlink()
-        w = ROOT / "writeups" / f"{mid}.md"
-        if w.exists() and w.read_text().startswith("<!-- generated"):
-            w.unlink()
+        if (DIR / f"{mid}.json").exists():
+            continue
         for e in inv:
-            if e.get("model_id") == mid:
+            if e.get("model_id") == mid and not e["status"].startswith("imported"):
                 e["status"] = f"not shown: {why}"
     for mid, (url, quote) in KEEP.items():
         p = DIR / f"{mid}.json"
@@ -95,18 +90,6 @@ def main():
                 e["status"] = "imported"
                 e["theoretical"] = f"purely theoretical (pre-founding estimate); the charity runs the programme today: {quote} {url}"
     INV.write_text(json.dumps(inv, indent=1, ensure_ascii=False) + "\n")
-    # Charities with no model left: their record and generated write-up go too.
-    used = set()
-    for p in (ROOT / "models").rglob("*.json"):
-        c = json.loads(p.read_text()).get("charity")
-        if c:
-            used.add(c)
-    for c in sorted(gone - used):
-        (ROOT / "charities" / f"{c}.json").unlink(missing_ok=True)
-        print("removed charity", c)
-    links = ROOT / "scripts/aim-links.json"
-    cfg = json.loads(links.read_text())
-    links.write_text(json.dumps({k: v for k, v in cfg.items() if k not in REMOVE}, indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
