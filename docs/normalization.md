@@ -1846,14 +1846,19 @@ The site never keeps an evaluator's own conversion, exchange rate or weight in o
 version: the row reads ours (a shared assumption or fact), `published` or a pin keeps the evaluator's, and the
 evaluator view still reproduces every `expected`. Every slider moves every model.
 
-1. **Purely theoretical models.** A model of an idea written before the charity existed (Ambitious Impact's idea
-   reports) is shown only if the charity runs the modelled programme today (cited on the model, `theoretical`) and
-   no model of its actual work exists (another evaluator's or ours). Otherwise it is removed and listed in
-   inventory/ambitious-impact-models.json as "not shown: <reason>" (scripts/aim-theoretical.py). Kept ones are
-   flagged "purely theoretical" on the model and charity pages and in the model lists, and never ranked
-   (decided 2026-11-18: an estimate of an idea says little about the charity running it; `ranks()` in
-   src/engine/model.ts leaves it out, and the rankings list such charities as not ranked). A charity with only
-   theoretical models gets our own model of its actual work where it has operating data to build one from.
+1. **Purely theoretical models.** A model of an idea written before any charity ran it (Ambitious Impact's idea
+   reports) is `theoretical` and never ranks (decided 2026-11-18: an estimate of an idea says little about the
+   charity running it; `ranks()` in src/engine/model.ts leaves it out). Every one an evaluator published is
+   shown on the Ideas page (owner, 2026-12-01: the earlier rule, showing it only while a charity ran the idea and
+   no model of its actual work existed, was meant for the rankings): AIM's estimate of an idea a charity took up
+   keeps that charity as its `charity`, with `runs` saying what the charity does today (or what became of it:
+   shut down, pivoted), and is never the charity's main model while a model of its actual work exists
+   (`primaryModel` in src/engine/ranking.ts); an idea no charity took up gets a charity record of its own, as
+   our idea models below, `theoretical` without `runs`. Ids are `<charity>-aim` (`-aim-<year>` for an older
+   report of the same idea) and `source.published` is the report's month, the date the ideas backtest
+   (evaluation/) takes as the idea's cutoff. inventory/ambitious-impact-models.json lists each with its model
+   id. They are flagged "purely theoretical" on the model and charity pages and in the model lists. A charity with
+   only theoretical models gets our own model of its actual work where it has operating data to build one from.
    *Our own idea models* (November 2026, build-idea-cea): an idea no charity runs yet is `theoretical` without
    `runs`, on a charity record of its own (the hypothetical new charity), shown on the Ideas page and never
    ranked, its charity record kept out of the lists of charities (llms.txt, similar charities; the full data files keep
