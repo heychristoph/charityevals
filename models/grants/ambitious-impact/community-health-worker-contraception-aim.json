@@ -37,7 +37,7 @@
   {
    "id": "summary",
    "title": "Summary (CEA tab)",
-   "explainer": "Ambitious Impact's bottom line: the expected dollars spent over the charity's first nine and a half years (a year and a half of testing, then eight years at scale) over the expected unintended births averted, both weighted by its chances that the charity gets that far. Its other summary figures (cost per DALY of maternal illness averted, income generated, carbon and animal welfare effects) and its counterfactual block (donor funding, government spending, co-founders) are side outcomes it reports separately; they are not imported."
+   "explainer": "Ambitious Impact's bottom line: the expected dollars spent over the charity's first nine and a half years (a year and a half of testing, then eight years at scale) over the expected unintended births averted, both weighted by its chances that the charity gets that far. Our view counts the testing money in full, since it is spent whatever comes after the test. Its other summary figures (cost per DALY of maternal illness averted, income generated, carbon and animal welfare effects) and its counterfactual block (donor funding, government spending, co-founders) are side outcomes it reports separately; they are not imported."
   },
   {
    "id": "costs",
@@ -79,9 +79,9 @@
   },
   {
    "id": "government_supplies",
-   "title": "Government's contraceptive supplies",
+   "title": "Government's contraceptive supplies and health workers' time",
    "kind": "ours",
-   "explainer": "charityevals' step, not Ambitious Impact's bottom line: the government's community health workers hand out the government's contraceptives. Ambitious Impact's sheet costs these supplies at $15 per extra user a year in a side figure (its $271 per birth averted 'accounting for government spending'); its bottom line leaves them out. Off (the default), credit by share of resources counts what that government money would otherwise have done; on, the government's spending shares the outcome. The workers' own time is the government's too, but Ambitious Impact doesn't cost it (they are already paid, and family planning is added to their work), so it isn't counted here."
+   "explainer": "charityevals' step, not Ambitious Impact's bottom line. The charity is own delivery, not a mobiliser: it pays for most of the costed resources (training, supervision, monitoring), and the government's community health workers and contraceptives are in-kind help, counted here as co-funding. The workers hand out the government's contraceptives, which Ambitious Impact's sheet costs at $15 per extra user a year in a side figure (its $271 per birth averted 'accounting for government spending'); its bottom line leaves them out. The workers' time on family planning is taken from their other health work (the report, p. 24); Ambitious Impact doesn't cost it, so our view adds it. Off (the default), credit by share of resources counts what that government money and time would otherwise have done; on, the government's share of all spending shares the outcome."
   },
   {
    "id": "staff_pay",
@@ -111,7 +111,40 @@
   "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_b8c25e079dfa402883d3e664134768c6.pdf",
   "checked": "2026-12-01"
  },
- "story": {"sentence":"$1,000 would pay for training and monitoring that get women using modern contraception from government community health workers for **{1000 * user_years_per_dollar} more years** in all, by Ambitious Impact's 2020 estimate for Côte d'Ivoire.","questions":{"gap_reduction":"How much of the gap in women's use of modern contraception did community health workers close in the trials?","value_per_user_year":"How much good does a year of modern contraception do, counted as years of doubled income for one person?","share_of_chws":"What share of the country's community health workers could the charity work with?","chw_coverage":"What share of the people in their area do the health workers actually reach?","p_execution_success":"What is the chance that the scaled-up programme works as planned?","government_cost_per_user_year":"What does the government spend on supplies for each extra woman using contraception for a year, in dollars?"},"steps":[{"total":"1000|$","text":"given to a new charity running the idea"},{"op":"÷ {1 / user_years_per_dollar|$}","text":"per extra year a woman uses modern contraception, allowing for the chance the programme fails"},{"total":"1000 * user_years_per_dollar","text":"extra years of modern contraception"},{"op":"× {result / (1000 * user_years_per_dollar)}","text":"years of healthy life for each, from healthier mothers and babies, women's earnings and more for their children, less what the government's money for the supplies would have done elsewhere, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "$1,000 would pay for training and monitoring that get women using modern contraception from government community health workers for **{1000 * user_years_per_dollar} more years** in all, by Ambitious Impact's 2020 estimate for Côte d'Ivoire.",
+  "questions": {
+   "gap_reduction": "How much of the gap in women's use of modern contraception did community health workers close in the trials?",
+   "value_per_user_year": "How much good does a year of modern contraception do, counted as years of doubled income for one person?",
+   "share_of_chws": "What share of the country's community health workers could the charity work with?",
+   "chw_coverage": "What share of the people in their area do the health workers actually reach?",
+   "p_execution_success": "What is the chance that the scaled-up programme works as planned?",
+   "government_cost_per_user_year": "What does the government spend on supplies for each extra woman using contraception for a year, in dollars?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to a new charity running the idea"
+   },
+   {
+    "op": "÷ {1 / user_years_per_dollar|$}",
+    "text": "per extra year a woman uses modern contraception, allowing for the chance the programme fails"
+   },
+   {
+    "total": "1000 * user_years_per_dollar",
+    "text": "extra years of modern contraception"
+   },
+   {
+    "op": "× {result / (1000 * user_years_per_dollar)}",
+    "text": "years of healthy life for each, from healthier mothers and babies, women's earnings and more for their children, less what the government's money for the supplies would have done elsewhere, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "story": {"sentence":"$1,000 would pay for training and monitoring that get women using modern contraception from government community health workers for **{1000 * user_years_per_dollar} more years** in all, by Ambitious Impact's 2020 estimate for Côte d'Ivoire.","questions":{"gap_reduction":"How much of the gap in women's use of modern contraception did community health workers close in the trials?","value_per_user_year":"How much good does a year of modern contraception do, counted as years of doubled income for one person?","share_of_chws":"What share of the country's community health workers could the charity work with?","p_execution_success":"What is the chance that the scaled-up programme works as planned?","government_cost_per_user_year":"What does the government spend on supplies for each extra woman using contraception for a year, in dollars?","chw_hours_fp_per_month":"How many hours a month does each health worker spend on family planning?"},"steps":[{"total":"1000|$","text":"given to a new charity running the idea"},{"op":"÷ {1 / user_years_per_dollar|$}","text":"per extra year a woman uses modern contraception, allowing for the chance the programme fails"},{"total":"1000 * user_years_per_dollar","text":"extra years of modern contraception"},{"op":"× {result / (1000 * user_years_per_dollar)}","text":"years of healthy life for each, from healthier mothers and babies, women's earnings and more for their children, less what the government's money for the supplies and its health workers' time would have done elsewhere, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "cost_per_birth_averted",
@@ -144,15 +177,16 @@
    "id": "expected_total_spent",
    "label": "Expected total spent throughout the nonprofit's life",
    "section": "summary",
-   "formula": "total_spent * p_testing_success * p_fundraising_success * p_government_partnership",
+   "formula": "testing_cost * testing_years + scale_up_cost * p_testing_success * p_fundraising_success * p_government_partnership",
    "expected": 274493.0534,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1H1Q9Iln3O1AVJChJKgaWftgzG5mQCfDcXpKf6eXZZLk/edit",
     "cell": "CEA !B159"
    },
-   "explainer": "CEA!B6 shows this figure from B159: the total budget times the chances that the test succeeds, the scale-up is funded and the government agrees to a partnership. The same three chances weigh the births averted, so they cancel in the bottom line; only the chance of executing the scale-up well is left.",
-   "unit": "$"
+   "explainer": "**Corrected.** Ambitious Impact's B159 multiplies the whole budget, the testing phase included, by the chances that the test succeeds, the scale-up is funded and the government agrees to a partnership. The testing money ($225,000) is spent whatever comes after the test, so our view weights only the scale-up money by those chances; the evaluator view keeps Ambitious Impact's $274,493. The three chances weigh the births averted too, so they cancel for the scale-up money only; the chance of executing the scale-up well weighs only the births (the money is spent even if the scale-up fails).",
+   "unit": "$",
+   "published": 274493.0534
   },
   {
    "id": "cost_per_additional_user",
@@ -509,7 +543,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1H1Q9Iln3O1AVJChJKgaWftgzG5mQCfDcXpKf6eXZZLk/edit",
     "cell": "CEA !B57"
    },
-   "explainer": "132,000 to 336,000 in the sheet (C57), from the share of workers the charity could work with (Inputs and calculations C36:D36)."
+   "explainer": "480,348 women of reproductive age a year in our view (264,000 to 672,000 over the share of workers the charity could work with), after correcting the share counted twice in the sheet (see Inputs and calculations B38 below); Ambitious Impact's 240,174, with its range of 132,000 to 336,000 (C57), are low the same way. The costs of field enumerators and their travel scale with it."
   },
   {
    "id": "cost_per_person_reached",
@@ -556,20 +590,26 @@
     "url": "https://docs.google.com/spreadsheets/d/1H1Q9Iln3O1AVJChJKgaWftgzG5mQCfDcXpKf6eXZZLk/edit",
     "cell": "CEA !B63"
    },
-   "format": "percent"
+   "format": "percent",
+   "explainer": "The pooled estimate's standard deviation (0.87 percentage points in the report's text); it set Ambitious Impact's generalizability discount (next row)."
   },
   {
    "id": "generalizability_discount",
    "label": "Generalizability discount",
    "section": "effect",
-   "formula": "max(0, 1 - effect_sd / gap_reduction)",
-   "expected": 0.8085106383,
+   "value": {
+    "low": 0.6,
+    "best": 0.8085106383,
+    "high": 0.95
+   },
+   "kind": "judgment",
+   "domain": "share",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1H1Q9Iln3O1AVJChJKgaWftgzG5mQCfDcXpKf6eXZZLk/edit",
     "cell": "CEA !B64"
    },
-   "explainer": "Ambitious Impact shrinks the pooled effect by one standard deviation, to allow for a new charity in a new country doing less well. A validity adjustment for this programme, so our view keeps it. The sheet's formula is 1 − SD / effect; the floor at zero is ours, so that a draw of the effect below one standard deviation counts as no effect rather than a harm (it doesn't change the best guess).",
+   "explainer": "Ambitious Impact shrinks the pooled effect to allow for a new charity in a new country doing less well: its formula is 1 − SD / effect (0.009 / 0.047, B63 over B62; the report's text gives the standard deviation as 0.87 percentage points), so the effect less one standard deviation, 81% of it. A validity adjustment for this programme, so our view keeps it. Here it is an input at Ambitious Impact's value, with a range that is ours (60% to 95%): the pooled estimate's own uncertainty is already in the effect's range, and taking off one standard deviation from every draw of it would count that uncertainty twice.",
    "format": "percent"
   },
   {
@@ -842,14 +882,15 @@
    "id": "women_offered_fp",
    "label": "Total number of women of reproductive age offered FP services as a result of this intervention",
    "section": "reach_inputs",
-   "formula": "people_per_chw * chw_coverage * women_reproductive_age_share * share_of_chws * chws_offering_fp",
+   "formula": "people_per_chw * chw_coverage * women_reproductive_age_share * chws_offering_fp",
    "expected": 240174,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1H1Q9Iln3O1AVJChJKgaWftgzG5mQCfDcXpKf6eXZZLk/edit",
     "cell": "Inputs and calculations!B38"
    },
-   "explainer": "As in the sheet, the share of workers the charity could work with enters twice, once in the number of workers (B37) and again here, so each worker reaches 33 women of reproductive age a year rather than the 66 that 375 people × 80% × 22% gives. The report's text gives the formula with the share once but uses the sheet's 240,000 women a year; we keep Ambitious Impact's figure in both views."
+   "explainer": "**Corrected.** In Ambitious Impact's sheet (B38 = B33 × B34 × B35 × B36 × B37) the share of workers the charity could work with (B36, 50%) enters twice: once in the number of workers (B37 = B32 × B36) and again here, so each worker reaches 33 women of reproductive age a year rather than the 66 that 375 people × 80% × 22% gives. The report's own formula (p. 35) has the share once. Our view counts it once: 480,348 women a year (264,000 to 672,000 over the sheet's range of the share). The evaluator view keeps Ambitious Impact's 240,174 (its 132,000 to 336,000 range is low the same way).",
+   "published": 240174
   },
   {
    "id": "women_per_chw",
@@ -861,7 +902,8 @@
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1H1Q9Iln3O1AVJChJKgaWftgzG5mQCfDcXpKf6eXZZLk/edit",
     "cell": "Inputs and calculations!B39"
-   }
+   },
+   "explainer": "66 in our view, 33 in Ambitious Impact's sheet (the share of workers counted twice, row above)."
   },
   {
    "id": "average_wage_india",
@@ -1394,7 +1436,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1H1Q9Iln3O1AVJChJKgaWftgzG5mQCfDcXpKf6eXZZLk/edit",
     "cell": "CEA !B147"
    },
-   "explainer": "Cancels in the bottom line: it weighs the money spent as well as the births averted.",
+   "explainer": "Weighs the scale-up money as well as the births averted, so it cancels for that money (not for the testing money, spent either way).",
    "format": "percent"
   },
   {
@@ -1425,7 +1467,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1H1Q9Iln3O1AVJChJKgaWftgzG5mQCfDcXpKf6eXZZLk/edit",
     "cell": "CEA !B149"
    },
-   "explainer": "Experts told Ambitious Impact the government might push back or have other priorities (the sheet notes 15% to 30%, a range that leaves out its own best guess, so none is imported). Cancels in the bottom line, like the testing and fundraising chances.",
+   "explainer": "Experts told Ambitious Impact the government might push back or have other priorities (the sheet notes 15% to 30%, a range that leaves out its own best guess, so none is imported). Like the testing and fundraising chances, it weighs the scale-up money as well as the births, so it cancels for that money but not for the testing money, which is spent either way.",
    "format": "percent"
   },
   {
@@ -1463,8 +1505,8 @@
    "id": "wait_years",
    "label": "Wait between the spending and the extra use, in years",
    "section": "contraception_value",
-   "formula": "testing_cost * testing_years / total_spent * (testing_years + years_at_scale) / 2",
-   "explainer": "Our estimate from Ambitious Impact's timeline: the year and a half of testing (about 9% of the budget) comes before any extra use, while the eight years at scale and the use they buy run side by side. The money's average date is this much earlier than the use's.",
+   "formula": "testing_cost * testing_years / expected_total_spent * (testing_years + years_at_scale) / 2",
+   "explainer": "Our estimate from Ambitious Impact's timeline: the year and a half of testing comes before any extra use, while the eight years at scale and the use they buy run side by side. The testing money is nearly half of the expected spending in our view (it is spent whatever comes after the test, while the scale-up money is weighted by its chances), so the expected money's average date is about two years earlier than the use's: the testing share times half the nine and a half years.",
    "format": "number",
    "unit": "years"
   },
@@ -1515,11 +1557,48 @@
    "format": "usd"
   },
   {
-   "id": "government_dollars_per_dollar",
-   "label": "Government spending on supplies per dollar the charity spends",
+   "id": "chw_hours_fp_per_month",
+   "label": "Hours a month each health worker spends on family planning",
    "section": "government_supplies",
-   "formula": "government_cost_per_user_year * discounted_user_years_per_dollar",
-   "explainer": "The government's added spending on contraceptives for the extra users, per dollar the charity spends.",
+   "value": {
+    "low": 1,
+    "best": 2,
+    "high": 4
+   },
+   "kind": "judgment",
+   "domain": "positive",
+   "unit": "hours a month",
+   "source": {
+    "title": "Ambitious Impact, report p. 24",
+    "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_b8c25e079dfa402883d3e664134768c6.pdf"
+   },
+   "explainer": "Our judgment (value and range are ours): each worker counsels about 66 women of reproductive age a year (33 in the sheet) and restocks those using pills, injectables or condoms, about two hours a month in all. The report notes that this time is taken from the workers' other health counselling (p. 24)."
+  },
+  {
+   "id": "chw_hourly_cost",
+   "label": "Value of an hour of a health worker's time",
+   "section": "government_supplies",
+   "formula": "average_wage_cdi_monthly / 173",
+   "format": "usd",
+   "unit": "$ an hour",
+   "explainer": "Côte d'Ivoire's average monthly wage in Ambitious Impact's sheet ($580, Inputs and calculations C42) over 173 working hours a month. Our judgment; community health workers are often paid less (the report notes low incentives, p. 23), so this may value their time high."
+  },
+  {
+   "id": "chw_time_cost_per_user_year",
+   "label": "Health workers' time on family planning per extra user a year",
+   "section": "government_supplies",
+   "formula": "chws_reached * chw_hours_fp_per_month * 12 * chw_hourly_cost / (pp_effect_cdi * women_reached_per_year)",
+   "published": 0,
+   "format": "usd",
+   "unit": "$ per extra user a year",
+   "explainer": "The workers' yearly time on family planning over the extra women using modern contraception each year. Ambitious Impact leaves it out (0 in the evaluator view)."
+  },
+  {
+   "id": "government_dollars_per_dollar",
+   "label": "Government spending on supplies and health workers' time per dollar the charity spends",
+   "section": "government_supplies",
+   "formula": "(government_cost_per_user_year + chw_time_cost_per_user_year) * discounted_user_years_per_dollar",
+   "explainer": "The government's added spending on contraceptives for the extra users, and its health workers' time, per dollar the charity spends.",
    "format": "number"
   },
   {
@@ -1536,7 +1615,7 @@
    "label": "Good the government's money would have done elsewhere, per dollar",
    "section": "government_supplies",
    "formula": "if($resource_shares, 0, government_dollars_per_dollar * government_dollar_value)",
-   "explainer": "Credit by share of resources off (the default): the government's spending on the supplies would otherwise have done some good, which is subtracted. On, the government's spending shares the outcome instead (next row).",
+   "explainer": "Credit by share of resources off (the default): the government's spending on the supplies and its workers' time would otherwise have done some good, which is subtracted. On, the government's spending shares the outcome instead (next row).",
    "format": "number",
    "unit": "units of value / $"
   },
@@ -1545,7 +1624,7 @@
    "label": "Charity's share of all spending",
    "section": "government_supplies",
    "formula": "if($resource_shares, 1 / (1 + government_dollars_per_dollar), 1)",
-   "explainer": "Credit by share of resources on: the charity's money over its own and the government's spending on the supplies. Off, 100%.",
+   "explainer": "Credit by share of resources on: the charity's money over its own and the government's spending on the supplies and workers' time. Off, 100%.",
    "format": "percent"
   },
   {
