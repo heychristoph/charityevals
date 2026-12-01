@@ -16,7 +16,7 @@
   "COM": 0.020833,
   "CIV": 0.020833,
   "COD": 0.020833,
-  "DJI": 0.020833,
+  "SDN": 0.020833,
   "GNQ": 0.020833,
   "ERI": 0.020833,
   "SWZ": 0.020833,
@@ -94,6 +94,12 @@
    "title": "Outputs (CEA point estimate tab)"
   },
   {
+   "id": "income_gap",
+   "title": "Income gap the faster growth builds",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: its scenario (growth two points faster for eight years, the same policies otherwise adopted some years later) counted as the income gap it builds between the two paths, where Ambitious Impact's sheet counts one year's increment of growth for each year."
+  },
+  {
    "id": "staff_pay",
    "title": "Staff pay below market",
    "kind": "ours",
@@ -106,7 +112,7 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 pays for **{1000 / discounted_costs|%} of a new charity** that would look for policies to speed up economic growth in a sub-Saharan African country and press its government to adopt them; counting the small chance that this works, it adds **{1000 * discounted_income_benefit / discounted_costs / country_income_per_capita} years of a person's income** there.","questions":{"growth_acceleration":"How many points a year faster would the economy grow with the new policies?","mobiliser_share":"How much of the good done through the government's new policies counts as the charity's own?","years_counted":"How many years later would the country have adopted such policies anyway?","ongoing_charity_costs":"How much does the charity cost to run each year?","probability_of_success":"What is the chance that the charity finds growth policies and the government adopts them?","stopping_point_if_charity_is_unsuccessful":"After how many years does the charity close if it is not succeeding?"},"steps":[{"total":"1000|$","text":"given to a new growth policy charity"},{"op":"÷ {discounted_costs|$}","text":"the cost of running it for up to ten years, in today's money"},{"total":"1000 / discounted_costs|%","text":"of the charity's work"},{"op":"× {discounted_income_benefit / country_income_per_capita}","text":"years of a person's income that faster growth adds, allowing for the small chance it succeeds, the ten-year wait and the years the policies count before they would have come anyway"},{"total":"1000 * discounted_income_benefit / discounted_costs / country_income_per_capita","text":"years of a person's income added"},{"op":"× {result / (1000 * discounted_income_benefit / discounted_costs / country_income_per_capita)}","text":"years of healthy life for each, after sharing credit with the government that carries the policies out, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {"sentence":"$1,000 pays for **{1000 / discounted_costs|%} of a new charity** that would look for policies to speed up economic growth in a sub-Saharan African country and press its government to adopt them; counting the small chance that this works, the richer economy adds **{1000 * discounted_log_income_gap / discounted_costs} years of a person's income** there.","questions":{"growth_acceleration":"How many points a year faster would the economy grow with the new policies?","mobiliser_share":"How much of the good done through the government's new policies counts as the charity's own?","years_counted":"How many years later would the country have adopted such policies anyway?","ongoing_charity_costs":"How much does the charity cost to run each year?","probability_of_success":"What is the chance that the charity finds growth policies and the government adopts them?","years_increased_growth_period_continues":"For how many years does the economy grow faster?"},"steps":[{"total":"1000|$","text":"given to a new growth policy charity"},{"op":"÷ {discounted_costs|$}","text":"the cost of running it for up to ten years, in today's money"},{"total":"1000 / discounted_costs|%","text":"of the charity's work"},{"op":"× {discounted_log_income_gap}","text":"years of a person's income that the richer economy adds until the policies would have come anyway, allowing for the small chance it succeeds and the ten-year wait"},{"total":"1000 * discounted_log_income_gap / discounted_costs","text":"years of a person's income added"},{"op":"× {result / (1000 * discounted_log_income_gap / discounted_costs)}","text":"years of healthy life for each, after sharing credit with the government that carries the policies out, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "fixed_charity_costs",
@@ -227,7 +233,18 @@
     "cell": "CEA!B8"
    },
    "format": "percent",
-   "explainer": "Ambitious Impact: \"the proportion of the impact which can be assigned to the charity which would not happen otherwise\": less than 100% for \"some chance that the country would counterfactually implement an alternative set of policies which would also lead to increased growth.\" It is a one-off share of the benefit, kept in our view beside the years the reform counts (below): that row asks when the same policies would have come anyway, this one whether other growth-raising policies would have. The sheet also multiplies the charity's costs after year five by it (next rows), kept as Ambitious Impact's (it moves the cost by about 0.2%).\n\nRange: Ambitious Impact's own minimum and maximum (CEA tab, columns C and D); its simulation draws a normal distribution with them about 1.96 standard deviations either side, so they are read as a 95% interval."
+   "explainer": "Ambitious Impact: \"the proportion of the impact which can be assigned to the charity which would not happen otherwise\": less than 100% for \"some chance that the country would counterfactually implement an alternative set of policies which would also lead to increased growth.\" Our view answers that question once, with the shared years the reform counts, so the benefit reads the next row instead; this 80% stays in the evaluator view and, as the sheet has it, in the charity's costs after year five (about 0.2% of the cost).\n\nRange: Ambitious Impact's own minimum and maximum (CEA tab, columns C and D); its simulation draws a normal distribution with them about 1.96 standard deviations either side, so they are read as a 95% interval."
+  },
+  {
+   "id": "counterfactual_share_ours",
+   "domain": "share",
+   "label": "Share of the growth benefit that would not have come anyway (our view)",
+   "section": "inputs",
+   "value": 1,
+   "published": 0.8,
+   "kind": "judgment",
+   "format": "percent",
+   "explainer": "**Changed for consistency.** The shared years a won reform counts (below) already answer whether the growth would have come anyway (docs/normalization.md 2.9: the same question answered once), so our view doesn't also cut the benefit by Ambitious Impact's 80% counterfactual impact; its 80% is kept in the evaluator view and in the charity's later-year costs, as its sheet has it."
   },
   {
    "id": "probability_of_success",
@@ -287,6 +304,27 @@
    "explainer": "Ambitious Impact models a notional average country: sub-Saharan Africa's population over its 46 countries. The report notes a new organisation would choose the country with most potential and might influence several, so this may understate the reach."
   },
   {
+   "id": "population_growth_rate",
+   "domain": "share",
+   "label": "Population growth rate a year",
+   "section": "inputs",
+   "value": {
+    "low": 0.02144,
+    "best": 0.0268,
+    "high": 0.03216
+   },
+   "interval": 0.95,
+   "shape": "normal",
+   "kind": "observed",
+   "source": {
+    "title": "World Bank, population growth (annual %), sub-Saharan Africa (SP.POP.GROW, ZG), via the sheet",
+    "url": "https://data.worldbank.org/indicator/SP.POP.GROW?locations=ZG-ZF",
+    "cell": "CEA!B12"
+   },
+   "format": "percent",
+   "explainer": "The World Bank's population growth for sub-Saharan Africa, which Ambitious Impact lists but doesn't use. Our view grows the benefit with the number of people (next rows).\n\nRange: Ambitious Impact's own minimum and maximum (CEA tab, columns C and D); its simulation draws a normal distribution with them about 1.96 standard deviations either side, so they are read as a 95% interval."
+  },
+  {
    "id": "country_income_per_capita",
    "domain": "positive",
    "label": "Income per person in the country",
@@ -329,6 +367,15 @@
    "explainer": "The World Bank's estimate of growth in Africa, assumed to continue for the whole period.\n\nRange: Ambitious Impact's own minimum and maximum (CEA tab, columns C and D); its simulation draws a normal distribution with them about 1.96 standard deviations either side, so they are read as a 95% interval."
   },
   {
+   "id": "benefit_people_growth",
+   "label": "Yearly growth of the benefit before the acceleration (people)",
+   "section": "inputs",
+   "format": "percent",
+   "formula": "population_growth_rate",
+   "published": 0.026,
+   "explainer": "**Changed for consistency.** Ambitious Impact grows each year's benefit with the whole economy (the country's 2.6% growth), kept in the evaluator view. Our view lets no benefit grow with the economy (decision 2026-10-31, item 4); the economy's growth here is in substance population growth (2.6% against 2.68%: income per person flat), so the benefit grows with the number of people instead."
+  },
+  {
    "id": "growth_acceleration",
    "domain": "signed",
    "label": "Growth acceleration the policies bring (percentage points a year)",
@@ -340,14 +387,14 @@
    },
    "interval": 0.95,
    "shape": "normal",
-   "kind": "estimate",
+   "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1I2oODK-XZVl6KVTX754kTW3RGlIEhKRIqQfoVELadSw/edit",
     "cell": "CEA!B15"
    },
    "format": "percent",
-   "explainer": "Ambitious Impact's sheet writes the growth rate with the policy as the country's rate plus 0.02: the minimum definition of a growth acceleration in Pritchett, Hausmann and Rodrik (2016), a 2-point rise sustained for eight years. The report notes most accelerations are larger, so this could be conservative. Range: Ambitious Impact's range for the growth rate with the policy (2.3% to 6.9%, a 95% interval) less the country's 2.6%: the low end below zero is the report's point that recommended policies could also lower growth."
+   "explainer": "Ambitious Impact's chosen scenario, not an estimate from data of what policies would achieve (\"not modeled as a particularly realistic scenario as we do not specify a policy\"): its sheet writes the growth rate with the policy as the country's rate plus 0.02, the minimum of the definition of a growth acceleration in Hausmann, Pritchett and Rodrik (2005), \"Growth Accelerations\", Journal of Economic Growth 10(4): 303-329 (growth at least two points faster for at least eight years). The report notes most accelerations are larger, so this could be conservative; Pritchett, Sen, Kar and Raihan (2016), \"Trillions gained and lost\", Economic Modelling 55: 279-291, its source on the size of growth episodes, values them by the income gap they build. Range: Ambitious Impact's range for the growth rate with the policy (2.3% to 6.9%, a 95% interval) less the country's 2.6%: the low end below zero is the report's point that recommended policies could also lower growth."
   },
   {
    "id": "growth_rate_with_policy",
@@ -397,14 +444,14 @@
    },
    "interval": 0.95,
    "shape": "normal",
-   "kind": "estimate",
+   "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1I2oODK-XZVl6KVTX754kTW3RGlIEhKRIqQfoVELadSw/edit",
     "cell": "CEA!B17"
    },
    "format": "number",
-   "explainer": "Minimum definition of a growth acceleration in Pritchett, Hausmann and Rodrik (2016): eight years. Ambitious Impact counts the extra growth for these years and nothing after, though a country that grew faster for eight years stays richer.\n\nRange: Ambitious Impact's own minimum and maximum (CEA tab, columns C and D); its simulation draws a normal distribution with them about 1.96 standard deviations either side, so they are read as a 95% interval."
+   "explainer": "Ambitious Impact's chosen scenario: the minimum length in the definition of a growth acceleration, Hausmann, Pritchett and Rodrik (2005), \"Growth Accelerations\", Journal of Economic Growth 10(4): 303-329: eight years. Ambitious Impact counts the extra growth for these years and nothing after; our view counts the income gap the faster years leave (section \"Income gap the faster growth builds\").\n\nRange: Ambitious Impact's own minimum and maximum (CEA tab, columns C and D); its simulation draws a normal distribution with them about 1.96 standard deviations either side, so they are read as a 95% interval."
   },
   {
    "id": "country_gdp",
@@ -441,7 +488,7 @@
    "format": "number",
    "formula": "ln(2) * $uov_per_ln_consumption / $uov_per_daly",
    "expected": 0.35714285714285715,
-   "explainer": "**Changed for consistency.** Ambitious Impact turns a year of a person's income into 1/2.8 DALYs (\"GiveWell/CE moral weight\", from GiveWell's Fortify Health model: 2.8 years of income are worth one DALY), its own exchange rate, kept in the evaluator view. Our view uses the site's shared values: a doubling for a year is ln 2 of log-consumption, valued at the shared value of income (Your values), and converted to healthy years at the shared rate, so this model moves with both sliders like every income model."
+   "explainer": "**Changed for consistency.** Ambitious Impact turns a year of a person's income into 1/2.8 DALYs (\"GiveWell/CE moral weight\", from GiveWell's Fortify Health model: 2.8 years of income are worth one DALY), its own exchange rate, kept in the evaluator view. Our view uses the site's shared values: a doubling for a year is ln 2 of log-consumption, valued at the shared value of income (Your values), and converted to healthy years at the shared rate, so this model moves with both sliders like every income model. For a gain spread thinly over a whole population (a small share of everyone's income), a year of income is worth about one unit of log consumption rather than ln 2, so on the site's log-consumption rule our view may understate this benefit by about 1.44 times; that is a question for the site's rule (decision 2026-10-31, item 4), kept as the rule states it here."
   },
   {
    "id": "moral_weight",
@@ -998,9 +1045,9 @@
     "cell": "'CEA point estimate'!B27"
    },
    "format": "usd",
-   "formula": "if(1 <= round(years_until_benefits_will_be_felt, 0), 0, if(1 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 1 * (1 + country_growth_rate) ^ 1 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (1 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(1 <= round(years_until_benefits_will_be_felt, 0), 0, if(1 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 1 * (1 + benefit_people_growth) ^ 1 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (1 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0,
-   "explainer": "From the year after the wait (year 11) for the years the growth continues: the year's economic benefit grown by both growth rates to that year, times the counterfactual share and the chance of success, as Ambitious Impact's sheet does. Our view also counts each year only within the years the reform counts (the weight max(0, min(1, years counted − years since the benefit began)); 1 for all eight years in the evaluator view)."
+   "explainer": "Ambitious Impact's yearly benefit: from the year after the wait (year 11) for the years the growth continues, the year's economic benefit (two points of GDP) grown to that year, times the counterfactual share and the chance of success. Our view grows it with the number of people (benefit_people_growth), takes the counterfactual share as 1 (counterfactual_share_ours) and counts each year only within the years the reform counts (1 for all eight years in the evaluator view). Our result itself is counted from the income gap the faster growth builds (section \"Income gap the faster growth builds\"), not from these yearly increments."
   },
   {
    "id": "economic_benefit_2",
@@ -1012,7 +1059,7 @@
     "cell": "'CEA point estimate'!C27"
    },
    "format": "usd",
-   "formula": "if(2 <= round(years_until_benefits_will_be_felt, 0), 0, if(2 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 2 * (1 + country_growth_rate) ^ 2 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (2 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(2 <= round(years_until_benefits_will_be_felt, 0), 0, if(2 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 2 * (1 + benefit_people_growth) ^ 2 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (2 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1025,7 +1072,7 @@
     "cell": "'CEA point estimate'!D27"
    },
    "format": "usd",
-   "formula": "if(3 <= round(years_until_benefits_will_be_felt, 0), 0, if(3 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 3 * (1 + country_growth_rate) ^ 3 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (3 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(3 <= round(years_until_benefits_will_be_felt, 0), 0, if(3 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 3 * (1 + benefit_people_growth) ^ 3 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (3 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1038,7 +1085,7 @@
     "cell": "'CEA point estimate'!E27"
    },
    "format": "usd",
-   "formula": "if(4 <= round(years_until_benefits_will_be_felt, 0), 0, if(4 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 4 * (1 + country_growth_rate) ^ 4 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (4 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(4 <= round(years_until_benefits_will_be_felt, 0), 0, if(4 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 4 * (1 + benefit_people_growth) ^ 4 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (4 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1051,7 +1098,7 @@
     "cell": "'CEA point estimate'!F27"
    },
    "format": "usd",
-   "formula": "if(5 <= round(years_until_benefits_will_be_felt, 0), 0, if(5 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 5 * (1 + country_growth_rate) ^ 5 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (5 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(5 <= round(years_until_benefits_will_be_felt, 0), 0, if(5 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 5 * (1 + benefit_people_growth) ^ 5 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (5 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1064,7 +1111,7 @@
     "cell": "'CEA point estimate'!G27"
    },
    "format": "usd",
-   "formula": "if(6 <= round(years_until_benefits_will_be_felt, 0), 0, if(6 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 6 * (1 + country_growth_rate) ^ 6 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (6 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(6 <= round(years_until_benefits_will_be_felt, 0), 0, if(6 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 6 * (1 + benefit_people_growth) ^ 6 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (6 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1077,7 +1124,7 @@
     "cell": "'CEA point estimate'!H27"
    },
    "format": "usd",
-   "formula": "if(7 <= round(years_until_benefits_will_be_felt, 0), 0, if(7 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 7 * (1 + country_growth_rate) ^ 7 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (7 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(7 <= round(years_until_benefits_will_be_felt, 0), 0, if(7 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 7 * (1 + benefit_people_growth) ^ 7 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (7 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1090,7 +1137,7 @@
     "cell": "'CEA point estimate'!I27"
    },
    "format": "usd",
-   "formula": "if(8 <= round(years_until_benefits_will_be_felt, 0), 0, if(8 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 8 * (1 + country_growth_rate) ^ 8 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (8 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(8 <= round(years_until_benefits_will_be_felt, 0), 0, if(8 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 8 * (1 + benefit_people_growth) ^ 8 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (8 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1103,7 +1150,7 @@
     "cell": "'CEA point estimate'!J27"
    },
    "format": "usd",
-   "formula": "if(9 <= round(years_until_benefits_will_be_felt, 0), 0, if(9 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 9 * (1 + country_growth_rate) ^ 9 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (9 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(9 <= round(years_until_benefits_will_be_felt, 0), 0, if(9 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 9 * (1 + benefit_people_growth) ^ 9 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (9 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1116,7 +1163,7 @@
     "cell": "'CEA point estimate'!K27"
    },
    "format": "usd",
-   "formula": "if(10 <= round(years_until_benefits_will_be_felt, 0), 0, if(10 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 10 * (1 + country_growth_rate) ^ 10 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (10 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(10 <= round(years_until_benefits_will_be_felt, 0), 0, if(10 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 10 * (1 + benefit_people_growth) ^ 10 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (10 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1129,7 +1176,7 @@
     "cell": "'CEA point estimate'!L27"
    },
    "format": "usd",
-   "formula": "if(11 <= round(years_until_benefits_will_be_felt, 0), 0, if(11 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 11 * (1 + country_growth_rate) ^ 11 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (11 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(11 <= round(years_until_benefits_will_be_felt, 0), 0, if(11 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 11 * (1 + benefit_people_growth) ^ 11 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (11 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 24231429.37
   },
   {
@@ -1142,7 +1189,7 @@
     "cell": "'CEA point estimate'!M27"
    },
    "format": "usd",
-   "formula": "if(12 <= round(years_until_benefits_will_be_felt, 0), 0, if(12 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 12 * (1 + country_growth_rate) ^ 12 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (12 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(12 <= round(years_until_benefits_will_be_felt, 0), 0, if(12 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 12 * (1 + benefit_people_growth) ^ 12 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (12 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 25358675.47
   },
   {
@@ -1155,7 +1202,7 @@
     "cell": "'CEA point estimate'!N27"
    },
    "format": "usd",
-   "formula": "if(13 <= round(years_until_benefits_will_be_felt, 0), 0, if(13 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 13 * (1 + country_growth_rate) ^ 13 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (13 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(13 <= round(years_until_benefits_will_be_felt, 0), 0, if(13 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 13 * (1 + benefit_people_growth) ^ 13 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (13 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 26538361.05
   },
   {
@@ -1168,7 +1215,7 @@
     "cell": "'CEA point estimate'!O27"
    },
    "format": "usd",
-   "formula": "if(14 <= round(years_until_benefits_will_be_felt, 0), 0, if(14 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 14 * (1 + country_growth_rate) ^ 14 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (14 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(14 <= round(years_until_benefits_will_be_felt, 0), 0, if(14 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 14 * (1 + benefit_people_growth) ^ 14 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (14 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 27772925.61
   },
   {
@@ -1181,7 +1228,7 @@
     "cell": "'CEA point estimate'!P27"
    },
    "format": "usd",
-   "formula": "if(15 <= round(years_until_benefits_will_be_felt, 0), 0, if(15 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 15 * (1 + country_growth_rate) ^ 15 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (15 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(15 <= round(years_until_benefits_will_be_felt, 0), 0, if(15 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 15 * (1 + benefit_people_growth) ^ 15 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (15 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 29064922.1
   },
   {
@@ -1194,7 +1241,7 @@
     "cell": "'CEA point estimate'!Q27"
    },
    "format": "usd",
-   "formula": "if(16 <= round(years_until_benefits_will_be_felt, 0), 0, if(16 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 16 * (1 + country_growth_rate) ^ 16 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (16 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(16 <= round(years_until_benefits_will_be_felt, 0), 0, if(16 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 16 * (1 + benefit_people_growth) ^ 16 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (16 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 30417022.28
   },
   {
@@ -1207,7 +1254,7 @@
     "cell": "'CEA point estimate'!R27"
    },
    "format": "usd",
-   "formula": "if(17 <= round(years_until_benefits_will_be_felt, 0), 0, if(17 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 17 * (1 + country_growth_rate) ^ 17 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (17 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(17 <= round(years_until_benefits_will_be_felt, 0), 0, if(17 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 17 * (1 + benefit_people_growth) ^ 17 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (17 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 31832022.16
   },
   {
@@ -1220,7 +1267,7 @@
     "cell": "'CEA point estimate'!S27"
    },
    "format": "usd",
-   "formula": "if(18 <= round(years_until_benefits_will_be_felt, 0), 0, if(18 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 18 * (1 + country_growth_rate) ^ 18 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (18 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(18 <= round(years_until_benefits_will_be_felt, 0), 0, if(18 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 18 * (1 + benefit_people_growth) ^ 18 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (18 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 33312847.83
   },
   {
@@ -1233,7 +1280,7 @@
     "cell": "'CEA point estimate'!T27"
    },
    "format": "usd",
-   "formula": "if(19 <= round(years_until_benefits_will_be_felt, 0), 0, if(19 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 19 * (1 + country_growth_rate) ^ 19 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (19 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(19 <= round(years_until_benefits_will_be_felt, 0), 0, if(19 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 19 * (1 + benefit_people_growth) ^ 19 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (19 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1246,7 +1293,7 @@
     "cell": "'CEA point estimate'!U27"
    },
    "format": "usd",
-   "formula": "if(20 <= round(years_until_benefits_will_be_felt, 0), 0, if(20 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 20 * (1 + country_growth_rate) ^ 20 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (20 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(20 <= round(years_until_benefits_will_be_felt, 0), 0, if(20 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 20 * (1 + benefit_people_growth) ^ 20 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (20 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1259,7 +1306,7 @@
     "cell": "'CEA point estimate'!V27"
    },
    "format": "usd",
-   "formula": "if(21 <= round(years_until_benefits_will_be_felt, 0), 0, if(21 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 21 * (1 + country_growth_rate) ^ 21 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (21 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(21 <= round(years_until_benefits_will_be_felt, 0), 0, if(21 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 21 * (1 + benefit_people_growth) ^ 21 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (21 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1272,7 +1319,7 @@
     "cell": "'CEA point estimate'!W27"
    },
    "format": "usd",
-   "formula": "if(22 <= round(years_until_benefits_will_be_felt, 0), 0, if(22 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 22 * (1 + country_growth_rate) ^ 22 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (22 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(22 <= round(years_until_benefits_will_be_felt, 0), 0, if(22 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 22 * (1 + benefit_people_growth) ^ 22 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (22 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1285,7 +1332,7 @@
     "cell": "'CEA point estimate'!X27"
    },
    "format": "usd",
-   "formula": "if(23 <= round(years_until_benefits_will_be_felt, 0), 0, if(23 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 23 * (1 + country_growth_rate) ^ 23 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (23 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(23 <= round(years_until_benefits_will_be_felt, 0), 0, if(23 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 23 * (1 + benefit_people_growth) ^ 23 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (23 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1298,7 +1345,7 @@
     "cell": "'CEA point estimate'!Y27"
    },
    "format": "usd",
-   "formula": "if(24 <= round(years_until_benefits_will_be_felt, 0), 0, if(24 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 24 * (1 + country_growth_rate) ^ 24 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (24 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(24 <= round(years_until_benefits_will_be_felt, 0), 0, if(24 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 24 * (1 + benefit_people_growth) ^ 24 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (24 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1311,7 +1358,7 @@
     "cell": "'CEA point estimate'!Z27"
    },
    "format": "usd",
-   "formula": "if(25 <= round(years_until_benefits_will_be_felt, 0), 0, if(25 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 25 * (1 + country_growth_rate) ^ 25 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (25 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(25 <= round(years_until_benefits_will_be_felt, 0), 0, if(25 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 25 * (1 + benefit_people_growth) ^ 25 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (25 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1324,7 +1371,7 @@
     "cell": "'CEA point estimate'!AA27"
    },
    "format": "usd",
-   "formula": "if(26 <= round(years_until_benefits_will_be_felt, 0), 0, if(26 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 26 * (1 + country_growth_rate) ^ 26 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (26 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(26 <= round(years_until_benefits_will_be_felt, 0), 0, if(26 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 26 * (1 + benefit_people_growth) ^ 26 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (26 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1337,7 +1384,7 @@
     "cell": "'CEA point estimate'!AB27"
    },
    "format": "usd",
-   "formula": "if(27 <= round(years_until_benefits_will_be_felt, 0), 0, if(27 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 27 * (1 + country_growth_rate) ^ 27 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (27 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(27 <= round(years_until_benefits_will_be_felt, 0), 0, if(27 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 27 * (1 + benefit_people_growth) ^ 27 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (27 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1350,7 +1397,7 @@
     "cell": "'CEA point estimate'!AC27"
    },
    "format": "usd",
-   "formula": "if(28 <= round(years_until_benefits_will_be_felt, 0), 0, if(28 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 28 * (1 + country_growth_rate) ^ 28 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (28 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(28 <= round(years_until_benefits_will_be_felt, 0), 0, if(28 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 28 * (1 + benefit_people_growth) ^ 28 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (28 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1363,7 +1410,7 @@
     "cell": "'CEA point estimate'!AD27"
    },
    "format": "usd",
-   "formula": "if(29 <= round(years_until_benefits_will_be_felt, 0), 0, if(29 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 29 * (1 + country_growth_rate) ^ 29 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (29 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(29 <= round(years_until_benefits_will_be_felt, 0), 0, if(29 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 29 * (1 + benefit_people_growth) ^ 29 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (29 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1376,7 +1423,7 @@
     "cell": "'CEA point estimate'!AE27"
    },
    "format": "usd",
-   "formula": "if(30 <= round(years_until_benefits_will_be_felt, 0), 0, if(30 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 30 * (1 + country_growth_rate) ^ 30 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (30 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(30 <= round(years_until_benefits_will_be_felt, 0), 0, if(30 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 30 * (1 + benefit_people_growth) ^ 30 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (30 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1389,7 +1436,7 @@
     "cell": "'CEA point estimate'!AF27"
    },
    "format": "usd",
-   "formula": "if(31 <= round(years_until_benefits_will_be_felt, 0), 0, if(31 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 31 * (1 + country_growth_rate) ^ 31 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (31 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(31 <= round(years_until_benefits_will_be_felt, 0), 0, if(31 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 31 * (1 + benefit_people_growth) ^ 31 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (31 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1402,7 +1449,7 @@
     "cell": "'CEA point estimate'!AG27"
    },
    "format": "usd",
-   "formula": "if(32 <= round(years_until_benefits_will_be_felt, 0), 0, if(32 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 32 * (1 + country_growth_rate) ^ 32 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (32 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(32 <= round(years_until_benefits_will_be_felt, 0), 0, if(32 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 32 * (1 + benefit_people_growth) ^ 32 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (32 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1415,7 +1462,7 @@
     "cell": "'CEA point estimate'!AH27"
    },
    "format": "usd",
-   "formula": "if(33 <= round(years_until_benefits_will_be_felt, 0), 0, if(33 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 33 * (1 + country_growth_rate) ^ 33 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (33 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(33 <= round(years_until_benefits_will_be_felt, 0), 0, if(33 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 33 * (1 + benefit_people_growth) ^ 33 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (33 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1428,7 +1475,7 @@
     "cell": "'CEA point estimate'!AI27"
    },
    "format": "usd",
-   "formula": "if(34 <= round(years_until_benefits_will_be_felt, 0), 0, if(34 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 34 * (1 + country_growth_rate) ^ 34 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (34 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(34 <= round(years_until_benefits_will_be_felt, 0), 0, if(34 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 34 * (1 + benefit_people_growth) ^ 34 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (34 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1441,7 +1488,7 @@
     "cell": "'CEA point estimate'!AJ27"
    },
    "format": "usd",
-   "formula": "if(35 <= round(years_until_benefits_will_be_felt, 0), 0, if(35 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 35 * (1 + country_growth_rate) ^ 35 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (35 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(35 <= round(years_until_benefits_will_be_felt, 0), 0, if(35 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 35 * (1 + benefit_people_growth) ^ 35 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (35 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1454,7 +1501,7 @@
     "cell": "'CEA point estimate'!AK27"
    },
    "format": "usd",
-   "formula": "if(36 <= round(years_until_benefits_will_be_felt, 0), 0, if(36 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 36 * (1 + country_growth_rate) ^ 36 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (36 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(36 <= round(years_until_benefits_will_be_felt, 0), 0, if(36 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 36 * (1 + benefit_people_growth) ^ 36 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (36 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1467,7 +1514,7 @@
     "cell": "'CEA point estimate'!AL27"
    },
    "format": "usd",
-   "formula": "if(37 <= round(years_until_benefits_will_be_felt, 0), 0, if(37 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 37 * (1 + country_growth_rate) ^ 37 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (37 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(37 <= round(years_until_benefits_will_be_felt, 0), 0, if(37 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 37 * (1 + benefit_people_growth) ^ 37 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (37 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1480,7 +1527,7 @@
     "cell": "'CEA point estimate'!AM27"
    },
    "format": "usd",
-   "formula": "if(38 <= round(years_until_benefits_will_be_felt, 0), 0, if(38 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 38 * (1 + country_growth_rate) ^ 38 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (38 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(38 <= round(years_until_benefits_will_be_felt, 0), 0, if(38 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 38 * (1 + benefit_people_growth) ^ 38 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (38 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1493,7 +1540,7 @@
     "cell": "'CEA point estimate'!AN27"
    },
    "format": "usd",
-   "formula": "if(39 <= round(years_until_benefits_will_be_felt, 0), 0, if(39 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 39 * (1 + country_growth_rate) ^ 39 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (39 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(39 <= round(years_until_benefits_will_be_felt, 0), 0, if(39 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 39 * (1 + benefit_people_growth) ^ 39 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (39 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1506,7 +1553,7 @@
     "cell": "'CEA point estimate'!AO27"
    },
    "format": "usd",
-   "formula": "if(40 <= round(years_until_benefits_will_be_felt, 0), 0, if(40 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 40 * (1 + country_growth_rate) ^ 40 * counterfactual_impact * probability_of_success * max(0, min(1, years_counted - (40 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
+   "formula": "if(40 <= round(years_until_benefits_will_be_felt, 0), 0, if(40 > round(years_until_benefits_will_be_felt + years_increased_growth_period_continues, 0), 0, economic_benefits * (1 + (growth_rate_with_policy - country_growth_rate)) ^ 40 * (1 + benefit_people_growth) ^ 40 * counterfactual_share_ours * probability_of_success * max(0, min(1, years_counted - (40 - 1 - round(years_until_benefits_will_be_felt, 0))))))",
    "expected": 0
   },
   {
@@ -1548,7 +1595,7 @@
    "format": "number",
    "formula": "discounted_income_benefit / discounted_costs",
    "expected": 131.8795805,
-   "explainer": "Ambitious Impact's point estimate, 132:1. The report quotes 176:1 (90% interval 1:1 to 504:1), the mean of the sheet's 1,000 random draws (Uncertainty analysis tab); its median draw is 63:1."
+   "explainer": "Ambitious Impact's point estimate, 132:1. The report quotes 176:1 (90% interval 1:1 to 504:1), the mean of the sheet's 1,000 random draws (Uncertainty analysis tab); the report gives a median of 63:1, while the sheet's stored draws have a median of 126:1."
   },
   {
    "id": "cost_per_daly_equivalent",
@@ -1563,6 +1610,374 @@
    "formula": "country_income_per_capita * moral_weight / benefit_cost_ratio",
    "expected": 83.20620945,
    "explainer": "Ambitious Impact's bottom line at its best-guess inputs: the income worth one DALY (2.8 years of a person's income) over the benefit-cost ratio. The report quotes $62 (CEA tab), the same formula over the mean of its simulation's benefit-cost ratios rather than the ratio at its best-guess inputs."
+  },
+  {
+   "id": "log_income_gap_1",
+   "label": "Income gap, people × log consumption (year 1)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 1 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(1 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(1 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))",
+   "explainer": "With the charity, the policies start after the wait (year 11) and the economy grows faster for the years the growth continues; without it, the same policies come the shared years a reform counts later. Each year, the gap between the two paths is the number of years of faster growth one path has had and the other hasn't, each a step of ln(1.046 / 1.026) in everyone's log income, for a population growing at the population rate, times the chance of success. It rises over years 11 to 15 at the defaults, holds to year 18 and closes by year 23. Fifty years cover the ranges' far ends (a 15-year wait, 12 years of growth, 20 years counted)."
+  },
+  {
+   "id": "log_income_gap_2",
+   "label": "Income gap, people × log consumption (year 2)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 2 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(2 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(2 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_3",
+   "label": "Income gap, people × log consumption (year 3)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 3 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(3 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(3 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_4",
+   "label": "Income gap, people × log consumption (year 4)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 4 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(4 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(4 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_5",
+   "label": "Income gap, people × log consumption (year 5)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 5 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(5 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(5 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_6",
+   "label": "Income gap, people × log consumption (year 6)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 6 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(6 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(6 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_7",
+   "label": "Income gap, people × log consumption (year 7)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 7 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(7 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(7 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_8",
+   "label": "Income gap, people × log consumption (year 8)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 8 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(8 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(8 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_9",
+   "label": "Income gap, people × log consumption (year 9)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 9 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(9 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(9 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_10",
+   "label": "Income gap, people × log consumption (year 10)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 10 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(10 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(10 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_11",
+   "label": "Income gap, people × log consumption (year 11)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 11 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(11 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(11 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_12",
+   "label": "Income gap, people × log consumption (year 12)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 12 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(12 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(12 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_13",
+   "label": "Income gap, people × log consumption (year 13)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 13 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(13 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(13 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_14",
+   "label": "Income gap, people × log consumption (year 14)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 14 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(14 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(14 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_15",
+   "label": "Income gap, people × log consumption (year 15)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 15 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(15 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(15 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_16",
+   "label": "Income gap, people × log consumption (year 16)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 16 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(16 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(16 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_17",
+   "label": "Income gap, people × log consumption (year 17)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 17 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(17 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(17 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_18",
+   "label": "Income gap, people × log consumption (year 18)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 18 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(18 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(18 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_19",
+   "label": "Income gap, people × log consumption (year 19)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 19 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(19 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(19 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_20",
+   "label": "Income gap, people × log consumption (year 20)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 20 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(20 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(20 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_21",
+   "label": "Income gap, people × log consumption (year 21)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 21 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(21 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(21 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_22",
+   "label": "Income gap, people × log consumption (year 22)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 22 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(22 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(22 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_23",
+   "label": "Income gap, people × log consumption (year 23)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 23 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(23 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(23 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_24",
+   "label": "Income gap, people × log consumption (year 24)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 24 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(24 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(24 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_25",
+   "label": "Income gap, people × log consumption (year 25)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 25 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(25 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(25 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_26",
+   "label": "Income gap, people × log consumption (year 26)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 26 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(26 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(26 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_27",
+   "label": "Income gap, people × log consumption (year 27)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 27 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(27 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(27 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_28",
+   "label": "Income gap, people × log consumption (year 28)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 28 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(28 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(28 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_29",
+   "label": "Income gap, people × log consumption (year 29)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 29 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(29 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(29 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_30",
+   "label": "Income gap, people × log consumption (year 30)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 30 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(30 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(30 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_31",
+   "label": "Income gap, people × log consumption (year 31)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 31 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(31 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(31 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_32",
+   "label": "Income gap, people × log consumption (year 32)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 32 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(32 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(32 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_33",
+   "label": "Income gap, people × log consumption (year 33)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 33 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(33 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(33 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_34",
+   "label": "Income gap, people × log consumption (year 34)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 34 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(34 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(34 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_35",
+   "label": "Income gap, people × log consumption (year 35)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 35 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(35 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(35 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_36",
+   "label": "Income gap, people × log consumption (year 36)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 36 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(36 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(36 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_37",
+   "label": "Income gap, people × log consumption (year 37)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 37 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(37 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(37 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_38",
+   "label": "Income gap, people × log consumption (year 38)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 38 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(38 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(38 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_39",
+   "label": "Income gap, people × log consumption (year 39)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 39 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(39 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(39 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_40",
+   "label": "Income gap, people × log consumption (year 40)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 40 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(40 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(40 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_41",
+   "label": "Income gap, people × log consumption (year 41)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 41 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(41 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(41 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_42",
+   "label": "Income gap, people × log consumption (year 42)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 42 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(42 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(42 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_43",
+   "label": "Income gap, people × log consumption (year 43)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 43 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(43 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(43 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_44",
+   "label": "Income gap, people × log consumption (year 44)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 44 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(44 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(44 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_45",
+   "label": "Income gap, people × log consumption (year 45)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 45 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(45 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(45 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_46",
+   "label": "Income gap, people × log consumption (year 46)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 46 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(46 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(46 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_47",
+   "label": "Income gap, people × log consumption (year 47)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 47 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(47 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(47 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_48",
+   "label": "Income gap, people × log consumption (year 48)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 48 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(48 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(48 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_49",
+   "label": "Income gap, people × log consumption (year 49)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 49 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(49 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(49 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "log_income_gap_50",
+   "label": "Income gap, people × log consumption (year 50)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "probability_of_success * counterfactual_share_ours * population_affected * (1 + population_growth_rate) ^ 50 * ln((1 + growth_rate_with_policy) / (1 + country_growth_rate)) * (min(max(50 - round(years_until_benefits_will_be_felt, 0), 0), round(years_increased_growth_period_continues, 0)) - min(max(50 - round(years_until_benefits_will_be_felt, 0) - years_counted, 0), round(years_increased_growth_period_continues, 0)))"
+  },
+  {
+   "id": "discounted_log_income_gap",
+   "label": "Discounted income gap (people × log consumption)",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "npv(discount_rate, log_income_gap_1, log_income_gap_2, log_income_gap_3, log_income_gap_4, log_income_gap_5, log_income_gap_6, log_income_gap_7, log_income_gap_8, log_income_gap_9, log_income_gap_10, log_income_gap_11, log_income_gap_12, log_income_gap_13, log_income_gap_14, log_income_gap_15, log_income_gap_16, log_income_gap_17, log_income_gap_18, log_income_gap_19, log_income_gap_20, log_income_gap_21, log_income_gap_22, log_income_gap_23, log_income_gap_24, log_income_gap_25, log_income_gap_26, log_income_gap_27, log_income_gap_28, log_income_gap_29, log_income_gap_30, log_income_gap_31, log_income_gap_32, log_income_gap_33, log_income_gap_34, log_income_gap_35, log_income_gap_36, log_income_gap_37, log_income_gap_38, log_income_gap_39, log_income_gap_40, log_income_gap_41, log_income_gap_42, log_income_gap_43, log_income_gap_44, log_income_gap_45, log_income_gap_46, log_income_gap_47, log_income_gap_48, log_income_gap_49, log_income_gap_50)",
+   "explainer": "The yearly gaps discounted to today at the shared rate, as the sheet discounts its benefit."
+  },
+  {
+   "id": "our_vs_aim_dalys",
+   "label": "Our healthy years per Ambitious Impact DALY-equivalent",
+   "section": "income_gap",
+   "format": "percent",
+   "formula": "discounted_log_income_gap * one_year_of_doubled_consumption_to_dalys / (discounted_income_benefit / country_income_per_capita / moral_weight)",
+   "published": 1,
+   "explainer": "**Changed for consistency, and a correction of Ambitious Impact's arithmetic against its own scenario.** Ambitious Impact states the benefit as growth two points faster sustained for eight years, but its sheet counts only each year's increment (two points of that year's GDP), never the gap the faster years build and leave behind; its own source on growth episodes (Pritchett, Sen, Kar and Raihan 2016) values them by that gap. Our view counts the gap: a unit of log income for one person for a year is about a year of that person's income (ln(1 + s) ≈ s for a small share s), valued as Ambitious Impact values a year of income, at the shared doubling rate (row \"One year of doubled consumption to DALYs\"). This is ours over Ambitious Impact's DALY-equivalents (as our view computes them); the evaluator view keeps Ambitious Impact's (1)."
   },
   {
    "id": "staff_cost_share",
@@ -1596,6 +2011,17 @@
    "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%."
   },
   {
+   "id": "growth_side_effects",
+   "label": "Growth's side effects (added meat consumption and emissions)",
+   "section": "bottom_line",
+   "domain": "ratio",
+   "value": 1,
+   "kind": "judgment",
+   "side_effect": "factor",
+   "format": "number",
+   "explainer": "None counted: the report names growth's harms (more meat eaten and more CO₂ as incomes rise, environmental damage, inequality), but Ambitious Impact's sheet counts none and no shared figure prices growth's added meat and emissions. A row so the step is visible (×1)."
+  },
+  {
    "id": "mobiliser_share",
    "section": "bottom_line",
    "label": "This charity's share of the good done with money, work or budgets it brings in",
@@ -1607,8 +2033,8 @@
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "DALYs averted per dollar",
-   "formula": "((1 / cost_per_daly_equivalent) * donor_cost_share) * mobiliser_share",
-   "explainer": "Ambitious Impact's DALY-equivalents per dollar, all of them income gains converted at the shared rate (row \"One year of doubled consumption to DALYs\"), times the charity's share of the good the government carries out (mobiliser_share). The government's own costs of the policies are not in Ambitious Impact's sheet and are not netted here.\n\nWith credit by share of resources, times the share of the charity's full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "(1 / cost_per_daly_equivalent) * our_vs_aim_dalys * growth_side_effects * donor_cost_share * mobiliser_share",
+   "explainer": "Ambitious Impact's DALY-equivalents per dollar, re-counted as the income gap its growth scenario builds and valued at the shared rate (our_vs_aim_dalys), with growth's side effects (none counted), times the charity's share of the good the government carries out (mobiliser_share). The government's own costs of the policies are not in Ambitious Impact's sheet and are not netted here.\n\nWith credit by share of resources, times the share of the charity's full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
  "output": {
@@ -1620,7 +2046,7 @@
    "unit": "$ per DALY-equivalent averted (income gains of a growth acceleration in an average sub-Saharan African country; point estimate)"
   }
  },
- "summary": "Ambitious Impact's 2020 estimate (as Charity Entrepreneurship) for a new charity that would research which policies speed up economic growth and lobby a government to adopt them, modelled for a notional average sub-Saharan African country. A considered idea Ambitious Impact did not recommend, mainly for its low chance of success; no charity was founded to run it. A re-implementation of the sheet's point-estimate tab, traced from its cost per DALY-equivalent at Ambitious Impact's best-guess inputs ($83, a benefit-cost ratio of 132:1); the report quotes $62 (176:1), the mean of the sheet's 1,000 random draws of the same model. The whole benefit is income: growth two points a year faster for eight years from year 11, at an assumed 1% chance of success (Ambitious Impact's reference point, not its belief), counted at 2.8 years of income per DALY, which our view replaces with the shared values.",
+ "summary": "Ambitious Impact's 2020 estimate (as Charity Entrepreneurship) for a new charity that would research which policies speed up economic growth and lobby a government to adopt them, modelled for a notional average sub-Saharan African country. A considered idea Ambitious Impact did not recommend, mainly for its low chance of success; no charity was founded to run it. A re-implementation of the sheet's point-estimate tab, traced from its cost per DALY-equivalent at Ambitious Impact's best-guess inputs ($83, a benefit-cost ratio of 132:1); the report quotes $62 (176:1), the mean of the sheet's 1,000 random draws of the same model. The whole benefit is income: growth two points a year faster for eight years from year 11, at an assumed 1% chance of success (Ambitious Impact's reference point, not its belief). Our view corrects Ambitious Impact's arithmetic against its own scenario: the sheet counts each year's increment of growth, not the income gap that eight faster years build and leave until the policies would have come anyway, so our view counts that gap; it also values income at the shared rates, grows the benefit with the population rather than the economy, and drops the 80% counterfactual share that the shared years counted already cover.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of an idea it considered in 2020 and did not recommend; no charity was founded to run it, so it rests on no charity's results.",
   "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_d25a6bda420043ada0b3c400b340b3ec.pdf",
