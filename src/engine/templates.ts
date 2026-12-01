@@ -57,6 +57,7 @@ export const SAD_FACT_VERSION: Record<string, string> = {
   "sad_factors.sads_per_wild_fish_caught": "2026",
   "sad_factors.sads_per_silkworm_disease_death": "2026",
   "sad_factors.sads_silkworm_survivor_to_stifling": "2026",
+  "sad_factors.sads_per_turkey_footpad_standard": "2026",
 };
 
 /** Shared by every family. */
