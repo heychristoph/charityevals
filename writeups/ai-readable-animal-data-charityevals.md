@@ -70,6 +70,8 @@ The lows were fixed too: the US salary anchor for the data costs, USDA's current
 
 The second round (audit-r2.md) confirmed those fixes and found one medium problem: the extra chickens the new chicken leakage implies were left out unsized, though on the model's own figures they would turn the result negative by about ten times its size. They are now sized in the summary, the story and What isn't modelled, and filed as a site-wide proposal, as the breeds' emissions were. The platforms' wait now follows the hosted data's (a lag of about a year, within the budget's years), and the remaining wording was fixed.
 
+The third round (audit-r3.md) confirmed the fixes and found no high or medium problem.
+
 ### Sources
 
 - Sentient Futures, [Residency 2027: project idea gallery](https://www.sentientfutures.ai/residency/), "Build animal data that AI can find and use" (retrieved 1 December 2026).
