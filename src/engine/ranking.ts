@@ -340,7 +340,10 @@ export function evaluatorFigureModels(lib: Library, owner: string, charity: stri
  * (build-cea: `<charity>-charityevals` and `-<program>` siblings) show the programme with the most
  * weight, the charity's main model, whatever order the files load in. */
 export function primaryModel(lib: Library, charity: string): ResolvedModel | undefined {
-  const parts = rankingPlan(lib, charity)[0]?.parts ?? [];
+  // An idea's estimate (`theoretical`) is never the charity's main model while a model of its actual work
+  // exists: Ambitious Impact comes before most owners, and its pre-founding estimates stay on the Ideas page.
+  const plans = rankingPlan(lib, charity);
+  const parts = (plans.find((p) => p.parts.some((x) => !x.model.theoretical)) ?? plans[0])?.parts.filter((x, _, all) => !x.model.theoretical || all.every((y) => y.model.theoretical)) ?? [];
   const main = parts[0]?.model.owner === "charityevals" ? [...parts].sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0))[0] : parts[0];
   return main?.model ?? modelsOf(lib, charity)[0];
 }

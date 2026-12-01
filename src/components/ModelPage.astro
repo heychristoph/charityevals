@@ -14,7 +14,7 @@ import { programsOf } from "../lib/whole";
 import { sourcesOf, writeupIdOf } from "../lib/page-text";
 import ModelReuse from "./ModelReuse.astro";
 import { plainModelName, possessive } from "../lib/format";
-import { lib, rankable, modelUrl, historyUrl, modelFile, primaryOf, summarised } from "../lib/data";
+import { lib, rankable, modelUrl, historyUrl, modelFile, primaryOf, summarised, charityHref } from "../lib/data";
 import { similarTo } from "../lib/similar";
 import { auditOf, latestRules } from "../lib/audits";
 import { repo } from "../lib/site";
@@ -57,6 +57,9 @@ const CAUSE = { "global-health": "Global health", "animal-welfare": "Animal welf
 const meta = modelMeta(model);
 // The charity's main page headlines the evaluator's figure as the rankings combine it (Headline).
 const main = primaryOf(lib, charity.id)?.id === model.id;
+// An idea a charity runs today links that charity: its page here, or its website if it has none.
+const runBy = model.theoretical?.runs ? charityHref(lib, charity.id) : undefined;
+const actual = !!runBy?.startsWith("/");
 // A charity of several programmes that split its money: $1,000 split across them on its main page
 // (WholeLayers); their full files load before the page hydrates (client:model with every summarised
 // programme's id). Any other page shows its own model (ModelView).
@@ -111,9 +114,8 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
           {model.theoretical.runs ? (
             <p>
               <strong>Purely theoretical.</strong> This is {possessive(owner.name)} estimate of the idea, written before {charity.name} existed, not of
-              the charity's own results. We show it because {charity.name} runs this programme today
-              (<a href={model.theoretical.url} rel="noopener">checked {fmtDate(model.theoretical.checked)}</a>: {model.theoretical.runs.replace(/\.$/, "")})
-              and no model of its actual work exists yet.
+              the charity's own results, and it never ranks. {runBy ? <a href={runBy} rel={runBy.startsWith("/") ? undefined : "noopener"}>{charity.name}</a> : charity.name} took the idea up
+              (<a href={model.theoretical.url} rel="noopener">checked {fmtDate(model.theoretical.checked)}</a>: {model.theoretical.runs.replace(/\.$/, "")}){actual ? <>; <a href={`/${charity.id}`}>its page</a> has the estimate of its actual work.</> : "."}
             </p>
           ) : (
             <p>
