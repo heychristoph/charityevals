@@ -27,7 +27,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes finding who designs AI-run farm systems and learning what persuades them to design for higher welfare; this model fills it in, as our version, as a charity in Europe that gets the makers of broiler house climate, weighing and camera systems, and the farm assurance schemes, to build welfare outcomes (activity and gait, litter and foot condition, heat stress) into the systems' default targets and alarms. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds and our chance that a maker commits, it comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are whether a maker would commit, how much suffering an alarm acted on spares a bird, and how fast bird-level monitoring spreads; with no charity's data yet, the result carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes finding who designs AI-run farm systems and learning what persuades them to design for higher welfare; this model fills it in, as our version, as a charity in Europe that gets the makers of broiler house climate, weighing and camera systems, and the farm assurance schemes, to build welfare outcomes (activity and gait, litter and foot condition, heat stress) into the systems' default targets and alarms. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds and our chance that a maker commits, it comes to about {{result}} years of healthy life per $1,000. Most draws of the simulation are zero (no maker commits, or the charity closes), and the result is mostly uncertainty. The biggest uncertainties are whether a maker would commit, how much suffering an alarm acted on spares a bird, and how fast bird-level monitoring spreads; with no charity's data yet, the result carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Influence designers of future farm systems, an idea for a new charity (2026)",
@@ -125,7 +125,7 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity working with the makers of AI-run broiler house systems would put **{1000 * animals_affected_per_year / cost_total} broiler chickens a year** in houses whose systems watch for their welfare problems by default, if the charity keeps going and a maker commits.",
+    "sentence": "$1,000 to a new charity working with the makers of AI-run broiler house systems would put **{1000 * animals_affected_per_year / cost_total} broiler chickens a year** under a maker's commitment to welfare defaults, if the charity keeps going and a maker commits.",
     "questions": {
       "commitment_chance": "How likely is a system maker to commit to welfare defaults because of the charity?",
       "sads_per_animal_year": "How much suffering does a welfare alarm acted on spare a broiler?",
@@ -140,15 +140,15 @@
       },
       {
         "op": "× {animals_affected_per_year / cost_total}",
-        "text": "broilers a year in houses with welfare defaults per dollar, if a maker commits"
+        "text": "broilers a year under a maker's commitment to welfare defaults per dollar, if a maker commits"
       },
       {
         "total": "1000 * animals_affected_per_year / cost_total",
-        "text": "broilers a year whose house system watches for their welfare problems, if the charity keeps going and a maker commits"
+        "text": "broilers a year under a maker's commitment to welfare defaults, if the charity keeps going and a maker commits"
       },
       {
         "op": "× {result / (1000 * animals_affected_per_year / cost_total)}",
-        "text": "years of healthy life for each, over the years the change counts, after the chances that no maker commits, that alarms go unheeded and that the charity closes"
+        "text": "years of healthy life for each, over the years the change counts, after the chances that no maker commits, that the defaults aren't shipped or kept, that alarms go unheeded and that the charity closes"
       },
       {
         "total": "result|y",
@@ -169,8 +169,8 @@
     },
     {
       "what": "Catastrophic system failures (ventilation or power) caught by alarms",
-      "handling": "partial",
-      "note": "Left out of the shared per-bird figure; only the side effect's upper end allows for them. Would raise the result a little."
+      "handling": "left-out",
+      "note": "Alarms that also catch ventilation or power failures, which can kill whole flocks, are left out of the shared per-bird figure and of the side effect. Would raise the result a little."
     },
     {
       "what": "Farmers' costs of acting on alarms, and any effect on the price of chicken and the number of birds raised",
@@ -221,7 +221,7 @@
         "quote": "Schaal 11: €4.925 to €6.682 gross per month",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of what the programme costs each year beyond the team: a part-time animal welfare scientist to write and check the design asks and the scorecard (half a post at a Dutch university's scale 11, about €5,800 a month, with employer costs about $55,000 a year), simulator and data experiments that show a vendor what its system misses (contract engineering, about $20,000), stands and travel at the trade fairs where the systems are sold (EuroTier, VIV Europe, the Poultry Tech Summit, about $20,000) and the scorecard's data, about $100,000 a year in all; from $40,000 (academic partners do the science) to $250,000 (a full-time scientist and a commissioned on-farm trial)."
+      "explainer": "Our judgment of what the programme costs each year beyond the team: a part-time animal welfare scientist to write and check the design asks and the scorecard (half a post at a Dutch university's scale 11, about €5,800 a month, with employer costs about $55,000 a year), simulator and data experiments that show a vendor what its system misses (contract engineering, about $20,000), stands and travel at the trade fairs where the systems are sold (EuroTier, VIV Europe, the Poultry Tech Summit, about $20,000) and the scorecard's data and publication (about $5,000), about $100,000 a year in all; from $40,000 (academic partners do the science) to $250,000 (a full-time scientist and a commissioned on-farm trial)."
     },
     {
       "id": "later_years_scale_share",
@@ -323,21 +323,21 @@
       "id": "ai_system_share",
       "domain": "share",
       "section": "reach",
-      "label": "Share of those chickens raised in houses run with camera or sensor monitoring of the birds, in the years the change counts",
+      "label": "Share of those chickens raised in houses with camera or sound monitoring of the birds, in the years the change counts",
       "format": "percent",
       "value": {
-        "low": 0.03,
-        "best": 0.1,
-        "high": 0.3
+        "low": 0.01,
+        "best": 0.06,
+        "high": 0.25
       },
       "kind": "judgment",
       "source": {
-        "title": "Brassó, Komlósi and Várszegi (2025), Modern Technologies for Improving Broiler Production and Welfare: A Review, Animals",
-        "url": "https://doi.org/10.3390/ani15040493",
-        "quote": "Information on the prevalence of PLF systems on broiler farms is not available in the literature.",
+        "title": "Chai et al. (2022), Application of Imaging Systems for Monitoring Poultry Well-being, University of Georgia Cooperative Extension Circular 1256",
+        "url": "https://fieldreport.caes.uga.edu/publications/C1256/",
+        "quote": "Currently, no validated systems are available for automated assessment of broiler chicken welfare in commercial houses.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of the share of European broilers whose house is run by a system that watches the birds themselves (cameras, sound, automated weighing feeding the climate and lighting control), the AI layer whose defaults the charity would shape, averaged over the years the change counts (about 2031 to 2036). Computer climate control is near universal in European broiler houses, but bird-level monitoring is still rare: the review cited finds no count of it, a 2019 systematic review found poultry PLF 'yet to become a widespread commercial reality' (Rowe et al., https://doi.org/10.3390/ani9090614), and a 2026 meta-analysis puts the uptake of any single PLF technology at about 17% (12% to 22%) across livestock (Akinyemi and Siegford, https://doi.org/10.1016/j.compag.2026.112280). 10%, from 3% (it stays in pilots) to 30% (camera monitoring becomes standard in new houses and retrofits, as the idea expects)."
+      "explainer": "Our judgment of the share of European broilers whose house runs camera or sound monitoring of the birds themselves (their activity, distribution, gait or calls), the layer whose defaults the charity would shape, averaged over the years the change counts (about 2031 to 2036). Bird scales and climate computers, common in European houses, cannot see gait or foot condition and are not counted. Anchors: in 2022 no validated system for automated welfare assessment was in commercial broiler houses (the source); published deployments of the commercial camera systems are trials of a few to a few dozen houses (Silvera et al. 2017, https://doi.org/10.3382/ps/pex023: 16 flocks on five farms in four countries); no count of PLF on broiler farms exists (Brassó et al. 2025, https://doi.org/10.3390/ani15040493); poultry precision farming lags behind dairy (Rowe et al. 2019, https://doi.org/10.3390/ani9090614). So today's share is well under 1%; the idea's premise is that AI-run houses spread over the next decade. 6% on average in those years, from 1% (it stays in pilots) to 25% (camera monitoring becomes standard in new houses and retrofits)."
     },
     {
       "id": "engaged_vendor_share",
@@ -346,18 +346,19 @@
       "label": "Share of those houses whose system comes from the makers that would commit",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.6
+        "low": 0.08,
+        "best": 0.25,
+        "high": 0.5
       },
       "kind": "judgment",
       "source": {
-        "title": "Sentient Futures, Residency 2027 project ideas: Influence designers of future farm systems",
-        "url": "https://www.sentientfutures.ai/residency/",
-        "quote": "Find who is designing AI-run farm systems and learn what persuades them to design for higher welfare.",
+        "title": "Intel Market Research (3 March 2026), Poultry House Climate Controller Market",
+        "url": "https://www.intelmarketresearch.com/poultry-house-climate-controller-market-36146",
+        "quote": "The poultry house climate controller market is dominated by established agricultural equipment specialists",
+        "note": "The page names Big Dutchman as the segment leader without a figure; its shares are behind a paywall. Market-research listings name about ten main suppliers of poultry house climate control (Big Dutchman, SKOV, Munters, Fancom, Hotraco, Stienen, Vencomatic, Chore-Time, Cumberland and others; a search summary of Deep Insights Research's 2026 report, whose page blocks automated access, to check against the page), and Munters bought Hotraco Agri in 2024. Big Dutchman's revenue was €1.55 billion in 2025, across pig, poultry and egg equipment (Wikipedia, infobox).",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment: a handful of mostly Dutch, Danish and German firms make the climate computers, bird scales and camera systems of European broiler houses (Fancom, Big Dutchman, Munters, SKOV, Hotraco, Stienen, Agrologic, Vencomatic, and camera start-ups), and no source we found gives their market shares. If the makers commit, a commitment would come from one or two of them, or from a farm assurance scheme whose rules reach its members' houses: 30% of the AI-run houses, from 10% (one small maker) to 60% (two large makers, or a large scheme's rule)."
+      "explainer": "Our judgment: the camera and control systems of European broiler houses come from a concentrated group of established equipment makers (the source), about ten of them, led by Big Dutchman, with SKOV, Munters (now with Hotraco) and Fancom the other large ones; no source gives their shares. If an even split among the six largest is a fair first guess, one large maker is about a sixth of the houses and two about a third; camera start-ups would be smaller. A commitment would come from one or two makers, or from a farm assurance scheme for its members' houses: 25%, from 8% (one smaller maker or a small scheme) to 50% (the leader and another large maker, or a large scheme's rule)."
     },
     {
       "id": "outside_europe_ratio",
@@ -405,7 +406,7 @@
         "quote": "More publications had animal health and welfare than production as either one of or the only goal",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment: some systems already watch welfare outcomes (activity and gait in Fancom's eYeNamic, flock movement in the OpticFlock system Oxford developed with Munters and Tyson), and research has aimed at welfare as often as production (the review cited); but products are sold on growth, feed conversion and labour, and only 18 of 129 retailed welfare sensors had been externally validated (Stygar et al. 2021, https://doi.org/10.3389/fvets.2021.634338). 75% of the houses counted do not yet run welfare outcomes as default targets and alarms, from 50% to 95%."
+      "explainer": "Our judgment: some systems already watch welfare outcomes (activity and gait in Fancom's eYeNamic, flock movement in the OpticFlock system Oxford developed with Munters and Tyson), and research has aimed at welfare as often as production (the review cited); but products are sold on growth, feed conversion and labour, and only 18 of 129 retailed welfare sensors for dairy cattle had been externally validated (Stygar et al. 2021, https://doi.org/10.3389/fvets.2021.634338). 75% of the houses counted do not yet run welfare outcomes as default targets and alarms, from 50% to 95%."
     },
     {
       "id": "scale_share_if_running",
@@ -506,10 +507,10 @@
       "source": {
         "title": "German Agricultural Society (DLG), Two EuroTier innovations honoured with the Animal Welfare Award 2026",
         "url": "https://www.dlg.org/en/detail/-two-eurotier-innovations-honoured-with-the-animal-welfare-award-2026-for-advancing-animal-welfare-livestock",
-        "quote": "the award goes to products with exceptional benefits for animal welfare and health",
+        "quote": "products are selected that demonstrate exceptional benefits for animal welfare and animal health",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment: a maker that adds welfare defaults would do so under several pressures: welfare scientists showing the data pay (Dawkins et al. 2025), the industry's own awards (the DLG and veterinarians' award since 2018, won in 2026 by an AI-run farrowing pen), retailers' and assurance schemes' standards, and the European Commission's review of broiler rules. The new charity would be the one bringing the specific asks and the scorecard, so half the credit among those who pressed, from 25% to 80%. The maker that builds the change is mobilised, under the mobiliser's share below."
+      "explainer": "Our judgment: a maker that adds welfare defaults would do so under several pressures: welfare scientists showing the data pay (Dawkins et al. 2025), the industry's own awards (the DLG and veterinarians' award since 2018, won in 2026 by an AI-supported farrowing pen), retailers' and assurance schemes' standards, and the European Commission's review of broiler rules. The new charity would be the one bringing the specific asks and the scorecard, so half the credit among those who pressed, from 25% to 80%. The maker that builds the change is mobilised, under the mobiliser's share below."
     },
     {
       "id": "mobiliser_share",
@@ -535,17 +536,19 @@
       "label": "Share of flagged welfare problems that farmers act on in time",
       "format": "percent",
       "value": {
-        "low": 0.15,
-        "best": 0.4,
-        "high": 0.7
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
       },
       "kind": "judgment",
       "source": {
-        "title": "Tuyttens, Molento and Benaissa (2022), Twelve Threats of Precision Livestock Farming (PLF) for Animal Welfare, Frontiers in Veterinary Science",
-        "url": "https://doi.org/10.3389/fvets.2022.889623",
+        "title": "Eckelkamp and Bewley (2020), On-farm use of disease alerts generated by precision dairy technology, Journal of Dairy Science 103(2):1566-1582",
+        "url": "https://doi.org/10.3168/jds.2019-16888",
+        "quote": "producers visually checked cows for only 21% of alerts, varying from 2 to 45% between farms",
+        "note": "1,171 cows on four Kentucky farms, October 2015 to October 2016, 24,012 alerts; producers became more likely to ignore alerts as the year went on. Read from the abstract (publisher's page blocks automated access; abstract records via the University of Kentucky's bibliography and library catalogues).",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment: an alarm spares a bird only if the stockperson acts, by adding litter, changing the ventilation, calling the vet or culling a lame bird. The review cited names over- and under-reliance on alerts, less time with the animals and lost stockmanship among the twelve threats of precision farming; alarm fatigue is common with sensor systems. 40%, from 15% to 70%."
+      "explainer": "Our judgment: an alarm spares a bird only if the stockperson acts, by adding litter, changing the ventilation, calling the vet or culling a lame bird. The one measured rate we found: dairy farmers visually checked the cow for 21% of 24,012 sensor alerts over a year, from 2% to 45% by farm, and ignored more of them as the year went on (the study cited). A broiler house's alarms are fewer (a flock-level alarm a day or two, against dozens of cow alerts a day; the study found more response where alerts were fewer), and the stockperson walks the house daily anyway, which argues for more; Tuyttens et al. 2022 (https://doi.org/10.3389/fvets.2022.889623) list over- and under-reliance on alerts and less time with the animals among the threats of precision farming. 30%, from 10% to 60%."
     },
     {
       "id": "implementation_adj",
@@ -562,17 +565,19 @@
       "label": "Chance a system maker or assurance scheme commits to welfare defaults, given the charity's campaign at the influence hoped for, within the years counted",
       "format": "percent",
       "value": {
-        "low": 0.05,
-        "best": 0.2,
-        "high": 0.45
+        "low": 0.04,
+        "best": 0.15,
+        "high": 0.4
       },
       "kind": "judgment",
       "source": {
-        "title": "Dawkins et al. (2025), The benefits of smart farming: broiler chicken welfare is indicated earlier and more accurately with automated measurements of flock behaviour, Smart Agricultural Technology",
-        "url": "https://doi.org/10.1016/j.atech.2025.101500",
+        "title": "Poultry World (1 April 2014), The new eYeNamic from Fancom",
+        "url": "https://www.foodagribusiness.world/poultry/the-new-eyenamic-from-fancom",
+        "quote": "Analysis software translates these images into an index for animal migration and activity in the house.",
+        "note": "Reference class (i), makers adding welfare monitoring on their own: Fancom launched camera monitoring of broiler activity in 2014, described as 'valuable indicators of animal welfare', Munters worked with Oxford and Tyson on OpticFlock, and the DLG and the German veterinarians' association have given an Animal Welfare Award to livestock equipment since 2018; yet in 2022 'no validated systems are available for automated assessment of broiler chicken welfare in commercial houses' (Chai et al., University of Georgia Extension Circular 1256, https://fieldreport.caes.uga.edu/publications/C1256/). Reference class (ii), suppliers under campaign pressure: the two broiler breeding groups have made no public change to a mainstream breeding goal after ten years of the Better Chicken and European Chicken Commitment campaigns (our web search, 2026-11-30), though they built slower-growing lines for buyers who asked.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of one event: at least one maker of broiler house systems (or a farm assurance scheme for its members' houses) commits, publicly and checkably, to put welfare outcomes (activity and gait, litter and foot condition, thermal comfort) into its systems' default targets and alarms, given a running charity that reaches the influence hoped for (a charity that stays small is scale_share_if_running's question). For: the asks cost a maker little, the study cited shows camera data predicts mortality, foot pad dermatitis and hock burn along with feed conversion, welfare features already win industry awards, and the makers are few. Against: farmers buy on productivity and profit (in a 2025 Tennessee survey of broiler producers, nearly half had never heard of precision farming; Klingberg et al., https://doi.org/10.1016/j.japr.2025.100548, from a search summary, to check against the page), a default alarm costs farmers' time, and no advocacy group has yet won such a commitment, so there is no record to anchor on. 20%, from 5% to 45%. It is separate from the charity keeping going (the success step below).",
+      "explainer": "Our judgment of one event: at least one maker of broiler house systems (or a farm assurance scheme for its members' houses) commits, publicly and checkably, to put welfare outcomes (activity and gait, litter and foot condition, thermal comfort) into its systems' default targets and alarms, given a running charity that reaches the influence hoped for (a charity that stays small is scale_share_if_running's question). Two reference classes. (i) Makers already build welfare monitoring where it may sell: Fancom's camera activity index since 2014, Munters' work on OpticFlock, an industry welfare award since 2018; but eight years on, no validated system for automated welfare assessment was in commercial broiler houses (the source's note), so the makers move when a feature sells, and a default alarm that costs the farmer's time does not obviously sell. (ii) Suppliers pressed by campaigns: ten years of the broiler campaigns, dozens of organisations with far larger budgets, won slower-growing lines from the breeders but no change to their mainstream goal. For more: the asks cost a maker little, at least ten makers could commit where the breeders are two, and camera data also predicts feed conversion (Dawkins et al. 2025, https://doi.org/10.1016/j.atech.2025.101500). For less: no advocacy group has yet won any commitment from these makers, and farmers buy on productivity and profit (Klingberg et al. 2025, https://doi.org/10.1016/j.japr.2025.100548: 'This survey identified a lack of familiarity with PLF among broiler producers, but that they would be willing to adopt PLF if it proved to increase farm productivity and profitability'). 15%, from 4% to 40%. It is separate from the charity keeping going (the success step below).",
       "single_event": true
     },
     {
@@ -642,7 +647,7 @@
       "value": {
         "low": -0.3,
         "best": -0.05,
-        "high": 0.05
+        "high": 0
       },
       "kind": "judgment",
       "source": {
@@ -650,7 +655,7 @@
         "url": "https://doi.org/10.3389/fvets.2022.889623",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of a side effect: systems sold as watching welfare may make large, automated houses with fewer stockpeople easier to sell to farmers, retailers and regulators, which the review cited lists among the threats of precision farming (intensification, less time with the animals, housing adapted to the technology). The charity's asks are about what the systems watch, not about selling more of them, so the best guess is a small loss of 5%, from a 30% loss to a 5% gain (alarms that also catch ventilation failures, which the shared figure leaves out).",
+      "explainer": "Our judgment of a side effect: systems sold as watching welfare may make large, automated houses with fewer stockpeople easier to sell to farmers, retailers and regulators, which the review cited lists among the threats of precision farming (intensification, less time with the animals, housing adapted to the technology). The charity's asks are about what the systems watch, not about selling more of them, so the best guess is a small loss of 5%, from a 30% loss to none. Alarms that also catch ventilation or power failures are a gain left out (the model's gaps).",
       "side_effect": "added"
     },
     {
