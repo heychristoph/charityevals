@@ -20,9 +20,11 @@ Ambitious Impact modelled one technology, far-UVC sterilisation, as an example.
 ### What drives the result
 
 - how much of the death toll of a pandemic far-UVC would avert, the part of the model Ambitious Impact is least sure of;
+- how much the charity raises the chance that governments fund the technology ({{row:p_funding_without}} to {{row:p_funding_with}}): in most cases it changes nothing and its costs are spent for nothing;
 - the share of the good credited to the charity rather than the funders who pay for the research;
 - the years the won funding counts before it would have come anyway;
-- the chance of a pandemic that ends humanity's future, which carries most of the expected deaths.
+- the chance of a pandemic that ends humanity's future, which carries most of the expected deaths;
+- the site's discount for an estimate with no data from a running programme.
 
 ### Where we differ from Ambitious Impact
 
@@ -31,9 +33,9 @@ Ambitious Impact modelled one technology, far-UVC sterilisation, as an example.
 - **A fix to the sheet**: Ambitious Impact counts the funders' payments in full but the deaths averted only at the charity's added chance of the funding (7.5 points); our view weights the payments by that chance too, where they are netted.
 - **Years counted** (changed for consistency): Ambitious Impact counts the payments and the benefit to the end of its 50 years; our view uses the site's shared years a won reform counts (5 by default).
 - **Value of a death**: Ambitious Impact stops at deaths averted; our view values each at GiveWell's moral weights by age, at the world's age mix for large pandemics and COVID-19's for smaller ones. Where you count lives that never start, the future an extinction-level pandemic would take counts too (0 by default).
-- **Seasonal influenza** (ours, a side effect): far-UVC running between pandemics would also cut ordinary influenza deaths; our view counts half the pandemic cut against Ambitious Impact's own figure of about 450,000 such deaths a year.
-- **Harms** (ours, a side effect): the report warns of dual-use technology, of advocacy that backfires if the topic is politicised, and of money pulled from other good spending; our view takes 3% off.
-- **Discounting**: Ambitious Impact discounts at 4% a year; our view uses the shared rate (4% at the defaults).
+- **Seasonal influenza** (ours, a side effect): far-UVC running between pandemics would also cut ordinary influenza deaths; our view counts {{row:endemic_use_vs_pandemic}} of the pandemic cut against Ambitious Impact's own figure of about 450,000 such deaths a year.
+- **Harms** (ours, a side effect): the report warns of dual-use technology, of advocacy that backfires if the topic is politicised, and of money pulled from other good spending; our view takes off {{row:harm_share}}.
+- **Discounting**: Ambitious Impact discounts at 4% a year; our view uses the shared rate ({{row:discount_rate}}).
 - **Staff pay**: with credit by share of resources, staff's forgone pay counts as part of the cost.
 - **Untested idea**: the site's discounts for an estimate made with no data from a running programme, and for its age, apply.
 
@@ -47,6 +49,7 @@ Ambitious Impact modelled one technology, far-UVC sterilisation, as an example.
 
 - Ambitious Impact's three other approaches (how many years the funding must speed up the technology to match GiveWell's top charities, 3.9; a benefit-cost ratio of 10 to 75 from other research; its direct R&D report's $5,000 per death) are comparisons, not part of its bottom line.
 - Other technologies the charity would advocate for at the same time (diagnostics, vaccine platforms), and other respiratory infections far-UVC would cut.
+- The cost of buying, installing and running the lights once developed (deferred site-wide, docs/normalization.md 2.24).
 - Illness and economic losses from pandemics beyond deaths (the site's shared figure for them is 0 by default).
 - What the founders and funders would have done otherwise is not subtracted, as for every charity on the site.
 

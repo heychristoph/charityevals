@@ -76,7 +76,48 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 would help persuade governments to fund pandemic technology such as far-UVC lights that kill airborne viruses, averting about **{1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted} deaths** in expectation, most of them in rare pandemics that kill millions.","questions":{"uvc_risk_reduction":"What share of pandemic deaths would far-UVC avert?","p_funding_with":"How likely are governments to fund the technology with the charity's advocacy?","p_funding_without":"How likely are they to fund it anyway?","p_product":"How likely is the funded research to produce a useful product?","at_scale_charity_costs":"What does the charity cost a year at full size?","endemic_use_vs_pandemic":"How much would the same lights cut ordinary flu deaths?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {cost_per_death_averted / (adopter_cost_out * shared_scale_vs_aim)|$}","text":"per pandemic death averted, the charity's costs and the deaths over 50 years, discounted"},{"total":"1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted","text":"deaths averted, in expectation"},{"op":"× {dalys_per_death_averted}","text":"years of healthy life for each, at the ages pandemics kill, with the flu deaths averted alongside"},{"total":"1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted","text":"years of healthy life"},{"op":"× {result / (1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted)|%}","text":"kept after the funders' share of the credit, their cost to taxpayers and the adjustments for an untested idea"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "$1,000 would help persuade governments to fund pandemic technology such as far-UVC lights that kill airborne viruses, averting about **{1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted} deaths** in expectation, most of them in rare pandemics that kill millions.",
+  "questions": {
+   "uvc_risk_reduction": "What share of pandemic deaths would far-UVC avert?",
+   "p_funding_with": "How likely are governments to fund the technology with the charity's advocacy?",
+   "p_funding_without": "How likely are they to fund it anyway?",
+   "p_product": "How likely is the funded research to produce a useful product?",
+   "at_scale_charity_costs": "What does the charity cost a year at full size?",
+   "endemic_use_vs_pandemic": "How much would the same lights cut ordinary flu deaths?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to the new charity"
+   },
+   {
+    "op": "÷ {cost_per_death_averted / (adopter_cost_out * shared_scale_vs_aim)|$}",
+    "text": "per pandemic death averted, the charity's costs and the deaths over 50 years, discounted"
+   },
+   {
+    "total": "1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted",
+    "text": "deaths averted, in expectation"
+   },
+   {
+    "op": "× {dalys_per_death_averted}",
+    "text": "years of healthy life for each, at the ages pandemics kill, with the flu deaths averted alongside"
+   },
+   {
+    "total": "1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted",
+    "text": "years of healthy life"
+   },
+   {
+    "op": "× {result / (1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted)|%}",
+    "text": "kept after the funders' share of the credit, their cost to taxpayers and the adjustments for an untested idea"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "story": {"sentence":"$1,000 would help persuade governments to fund pandemic technology such as far-UVC lights that kill airborne viruses, averting about **{1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted} deaths** in expectation, most of them in rare pandemics that kill millions.","questions":{"uvc_risk_reduction":"What share of pandemic deaths would far-UVC avert?","p_funding_with":"How likely are governments to fund the technology with the charity's advocacy?","p_funding_without":"How likely are they to fund it anyway?","p_product":"How likely is the funded research to produce a useful product?","at_scale_charity_costs":"What does the charity cost a year at full size?","endemic_use_vs_pandemic":"How much would the same lights cut ordinary flu deaths?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {cost_per_death_averted / (adopter_cost_out * shared_scale_vs_aim)|$}","text":"per pandemic death averted: the charity's costs, and the deaths over the years the won funding counts, discounted"},{"total":"1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted","text":"deaths averted, in expectation"},{"op":"× {dalys_per_death_averted}","text":"years of healthy life for each, at the ages pandemics kill, with the flu deaths averted alongside"},{"total":"1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted","text":"years of healthy life"},{"op":"× {result / (1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted)|%}","text":"kept after the funders' share of the credit, their cost to taxpayers, and the discounts for an untested idea and the estimate's age"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "fixed_charity_costs",
@@ -800,10 +841,11 @@
     "page": "p. 24",
     "quote": "the likelihood a government investing in UVC development with this organization would be 25%"
    },
-   "explainer": "Ambitious Impact's judgment: the charity raises the chance from 17.5% to 25%. Drawn as one event: in most draws the funding doesn't come because of the charity, and its costs are spent for nothing. The sheet also runs the charity on in years 6 to 10 at this chance (cost rows).",
+   "explainer": "Ambitious Impact's judgment: the charity raises the chance from 17.5% to 25%. Drawn as one event: in most draws the funding doesn't come because of the charity, and its costs are spent for nothing. The sheet also runs the charity on in years 6 to 10 at this chance (cost rows). Drawn with the chance without the charity, so the charity's added chance keeps its sign; backfire is the harm row.",
    "single_event": {
     "with": "funding"
-   }
+   },
+   "drawn_with": "p_funding_without"
   },
   {
    "id": "p_product",
@@ -1419,9 +1461,10 @@
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kEdKIjtvGN_3uatmJoij_Fn50zA56aZcMc4yumXbCpA/edit",
-    "cell": "Deaths from Pandemics!G11"
+    "cell": "Deaths from Pandemics!G11",
+    "note": "Range: Iuliano et al. 2018, Estimates of global seasonal influenza-associated respiratory mortality, Lancet 391:1285-1300, https://doi.org/10.1016/S0140-6736(17)33293-2: \"291 243–645 832 seasonal influenza-associated respiratory deaths\" a year."
    },
-   "explainer": "Ambitious Impact's own note beside its pandemic estimates: \"Influenza kills ~450,000 each year in its non-pandemic form.\" The range is WHO's estimate of seasonal influenza's respiratory deaths, 290,000 to 650,000 a year (Iuliano et al. 2018).",
+   "explainer": "Ambitious Impact's own note beside its pandemic estimates: \"Influenza kills ~450,000 each year in its non-pandemic form.\" The range is Iuliano et al. 2018's estimate of seasonal influenza's respiratory deaths, about 290,000 to 650,000 a year (source note).",
    "unit": "deaths / year"
   },
   {
@@ -1550,16 +1593,17 @@
    "label": "What the funders' payments cost those who pay them, units of value (negative)",
    "format": "number",
    "formula": "-funder_discounted_costs * funding_caused_chance * public_payer_uov_per_dollar",
-   "explainer": "The funders' discounted payments over the years the won funding counts, times the share the charity causes, at what they cost taxpayers. A cost of the resources the advocacy mobilises: netted from the good before the mobiliser's share."
+   "explainer": "The funders' discounted payments over the years the won funding counts, times the share the charity causes, at what they cost taxpayers. A cost of the resources the advocacy mobilises: subtracted from the good before the mobiliser's share. The evaluator view counts the payments in the cost instead (0 here).",
+   "published": 0
   },
   {
    "id": "gov_cost_share_of_good",
    "section": "bottom_line",
-   "label": "Funders' payments, at their cost to taxpayers, as a share of the good done",
+   "label": "Funders' payments, at their cost to taxpayers, as a share of the good done (for reference)",
    "format": "percent",
-   "formula": "-gov_public_cost_uov / $uov_per_daly / (discounted_deaths_averted * shared_scale_vs_aim * dalys_per_death_averted)",
+   "formula": "if(discounted_deaths_averted > 0, -gov_public_cost_uov / $uov_per_daly / (discounted_deaths_averted * shared_scale_vs_aim * dalys_per_death_averted), 0)",
    "published": 0,
-   "explainer": "**Changed for consistency.** The cost of the mobilised public money over the healthy years gained, both discounted: well under 1%, since rich countries' taxpayers lose little per dollar on the log scale. The evaluator view counts the payments in the cost instead (0 here)."
+   "explainer": "For reference, not on the result's path (the cost is subtracted in the bottom line): the cost of the mobilised public money over the healthy years gained, both discounted, well under 1%, since rich countries' taxpayers lose little per dollar on the log scale. 0 where the charity averts nothing. The evaluator view counts the payments in the cost instead (0 here)."
   },
   {
    "id": "mobiliser_share",
@@ -1573,8 +1617,8 @@
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "Years of healthy life per dollar",
-   "formula": "(1 / cost_per_death_averted) * adopter_cost_out * shared_scale_vs_aim * dalys_per_death_averted * (1 - gov_cost_share_of_good) * mobiliser_share * donor_cost_share",
-   "explainer": "Ambitious Impact's deaths averted per dollar of all costs, per dollar of the charity's own costs (adopter_cost_out), rescaled to the shared pandemic forecasts, times our years of healthy life per death averted, net of what the funders' payments cost taxpayers, times the charity's share of the good that the funders carry out (mobiliser_share). With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "((1 / cost_per_death_averted) * adopter_cost_out * shared_scale_vs_aim * dalys_per_death_averted + gov_public_cost_uov / $uov_per_daly / charity_discounted_costs) * mobiliser_share * donor_cost_share",
+   "explainer": "Ambitious Impact's deaths averted per dollar of all costs, per dollar of the charity's own costs (adopter_cost_out), rescaled to the shared pandemic forecasts, times our years of healthy life per death averted, less what the funders' payments cost taxpayers per dollar of the charity's costs, times the charity's share of the good that the funders carry out (mobiliser_share). With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
  "output": {
@@ -1591,46 +1635,5 @@
   "reason": "Ambitious Impact's estimate of an idea no charity took up: it considered the idea for its 2023 incubation round in health security but did not recommend it, and none of the charities it incubated works on it.",
   "url": "https://370b8129-500b-4a5d-99f2-ce6886702186.usrfiles.com/ugd/370b81_644f2932cee64288bc899b7943282efc.pdf",
   "checked": "2026-12-01"
- },
- "story": {
-  "sentence": "$1,000 would help persuade governments to fund pandemic technology such as far-UVC lights that kill airborne viruses, averting about **{1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted} deaths** in expectation, most of them in rare pandemics that kill millions.",
-  "questions": {
-   "uvc_risk_reduction": "What share of pandemic deaths would far-UVC avert?",
-   "p_funding_with": "How likely are governments to fund the technology with the charity's advocacy?",
-   "p_funding_without": "How likely are they to fund it anyway?",
-   "p_product": "How likely is the funded research to produce a useful product?",
-   "at_scale_charity_costs": "What does the charity cost a year at full size?",
-   "endemic_use_vs_pandemic": "How much would the same lights cut ordinary flu deaths?"
-  },
-  "steps": [
-   {
-    "total": "1000|$",
-    "text": "given to the new charity"
-   },
-   {
-    "op": "÷ {cost_per_death_averted / (adopter_cost_out * shared_scale_vs_aim)|$}",
-    "text": "per pandemic death averted, the charity's costs and the deaths over 50 years, discounted"
-   },
-   {
-    "total": "1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted",
-    "text": "deaths averted, in expectation"
-   },
-   {
-    "op": "× {dalys_per_death_averted}",
-    "text": "years of healthy life for each, at the ages pandemics kill, with the flu deaths averted alongside"
-   },
-   {
-    "total": "1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted",
-    "text": "years of healthy life"
-   },
-   {
-    "op": "× {result / (1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted)|%}",
-    "text": "kept after the funders' share of the credit, their cost to taxpayers and the adjustments for an untested idea"
-   },
-   {
-    "total": "result|y",
-    "text": "years of healthy life per $1,000"
-   }
-  ]
  }
 }
