@@ -170,6 +170,8 @@ describe("sampling and agreement", () => {
     expect(agreement({ mid: 12, lo: 6, hi: 24 }, ref).z).toBeCloseTo(Math.log(1.2) / Math.hypot(logSigma(6, 24), logSigma(5, 20)));
     expect(agreement({ mid: 100, lo: 90, hi: 110 }, ref)).toMatchObject({ overlap: false });
     expect(Math.abs(agreement({ mid: 100, lo: 90, hi: 110 }, ref).z)).toBeGreaterThan(1.645);
+    // A range reaching zero (an idea that may fail) has no lognormal spread: no z, the overlap still read.
+    expect(agreement({ mid: 2, lo: 0, hi: 8 }, ref)).toMatchObject({ z: NaN, overlap: true });
   });
 });
 
