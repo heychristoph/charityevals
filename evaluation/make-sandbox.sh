@@ -52,7 +52,9 @@ const [dest, src, namesFile, mode, ...ids] = process.argv.slice(2);
 // Short names the docs use for a charity besides its id and name.
 const ALIASES = { "against-malaria-foundation": ["AMF"], "the-humane-league": ["THL"], "sociedade-vegetariana-brasileira": ["SVB"],
   "dansk-vegetarisk-forening": ["DVF"], "shrimp-welfare-project": ["SWP"], "helen-keller-intl": ["Helen Keller"], "the-life-you-can-save": ["TLYCS"],
-  "family-empowerment-media": ["FEM"] };
+  "family-empowerment-media": ["FEM"],
+  // "EA" alone is also effective altruism, which skills mention; the sheet labels are Evidence Action's.
+  "evidence-action": ["EA India", "EA Beta", "EA syphilis", "EA incubator"] };
 const walk = (d) => fs.readdirSync(d).flatMap((f) => {
   const p = path.join(d, f);
   return fs.statSync(p).isDirectory() ? walk(p) : f.endsWith(".json") ? [p] : [];
