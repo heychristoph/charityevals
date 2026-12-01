@@ -1,0 +1,745 @@
+{
+  "id": "icddr-b-hli-blind",
+  "name": "icddr,b Reach Up (HLI, 2024)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {
+    "BGD": 1
+  },
+  "beneficiaries_note": "The country the model's summary names: Bangladesh.",
+  "missing_data": {
+    "thin_share": 1,
+    "note": "Thin: the parents trained are icddr,b's own count, but the long-run wellbeing effect is from two trials of other home-visiting programmes and US preschool studies, not from Reach Up in Bangladesh."
+  },
+  "estimate_basis": "unit_cost",
+  "charity": "icddr-b",
+  "owner": "hli",
+  "mobilised": false,
+  "summary": "Trains mothers of young children in rural Bangladesh, through government health workers in community clinics (the Reach Up programme), to play with and stimulate their children. The Happier Lives Institute's speculative estimate of the long-run wellbeing effect (WELLBYs per $1,000), rebuilt from its report and sheet.",
+  "source": {
+    "publisher": "Happier Lives Institute",
+    "title": "Does improving parenting practices in childhood lead to happier adults?",
+    "url": "https://www.happierlivesinstitute.org/report/does-improving-parenting-practices-in-childhood-lead-to-happier-adults/",
+    "published": "2024-11-27",
+    "retrieved": "2026-12-01",
+    "license": "© Happier Lives Institute; no licence published. Numbers cited as facts with their source."
+  },
+  "resources": [
+    {
+      "title": "HLI, Does improving parenting practices in childhood lead to happier adults? (2024)",
+      "url": "https://www.happierlivesinstitute.org/report/does-improving-parenting-practices-in-childhood-lead-to-happier-adults/",
+      "type": "evaluation",
+      "note": "HLI's shallow report (about 90 hours). The model reproduces the report's Table 6 and Table 7 (PDF)."
+    },
+    {
+      "title": "HLI, report PDF",
+      "url": "https://www.happierlivesinstitute.org/wp-content/uploads/2025/11/HLI-Does-improving-parenting-practices-in-childhood-lead-to-happier-adults.pdf",
+      "type": "evaluation"
+    },
+    {
+      "title": "HLI, parenting CEA sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+      "type": "evaluation",
+      "note": "Linked from the report. Its CEA tab has since been edited for later, unpublished work (an LMIC weight of 75%, a household of 4: 56.35 WELLBYs per $1,000); the model follows the published report, taking formulas and the cost interpolation from the sheet."
+    },
+    {
+      "title": "icddr,b",
+      "url": "https://www.icddrb.org",
+      "type": "charity"
+    }
+  ],
+  "evaluator": {
+    "name": "HLI",
+    "assumptions": {
+      "resource_shares": 0,
+      "discount_rate": 0,
+      "daly_per_wellby": 0.575
+    }
+  },
+  "sections": [
+    {
+      "id": "effect",
+      "title": "The child's long-run effect (report §3.1–3.3)",
+      "explainer": "No trial measures the wellbeing of children who got Reach Up in Bangladesh as adults. HLI estimates the long-run effect on depression from two trials of home visiting in poorer countries and four studies of early-childhood programmes in the US, weighted equally."
+    },
+    {
+      "id": "household",
+      "title": "Household spillover (report §3.4)"
+    },
+    {
+      "id": "adjustments",
+      "title": "Discounts and adjustments (report §3.5)"
+    },
+    {
+      "id": "cost",
+      "title": "Cost per child (report §4.1, Table 7)"
+    },
+    {
+      "id": "bottom",
+      "title": "HLI's bottom line"
+    },
+    {
+      "id": "per_dollar",
+      "title": "Discounting and funging",
+      "kind": "ours",
+      "explainer": "charityevals' steps, not HLI's. HLI counts a year of better wellbeing the same whenever it comes. In our view, later years count less at the discount rate under Your values; the evaluator view sets the rate to 0, so HLI's figure is unchanged there. The funging row stands for what other funders would have paid anyway."
+    },
+    {
+      "id": "staff_pay",
+      "title": "Staff pay below market",
+      "kind": "ours",
+      "explainer": "charityevals' step, not the evaluator's: with credit by share of resources on, staff's pay below what they could earn elsewhere counts as an in-kind contribution and gets its share of the outcome. Off by default."
+    }
+  ],
+  "gaps": [
+    {
+      "what": "icddr,b's other work (research, its hospitals and clinics)",
+      "handling": "left-out",
+      "note": "HLI's estimate is for a donation restricted to the Reach Up programme, about 2% of icddr,b's programme spending (HLI's 14,000 children a year at $98 each, against $66.5 million in 2024); its research, hospitals and laboratories have no model here.",
+      "share": 0.979,
+      "of": "spending"
+    },
+    {
+      "what": "Gains other than wellbeing (schooling, earnings, health)",
+      "handling": "left-out",
+      "note": "HLI counts only the effect on depression and life satisfaction; earnings and other gains found in the Jamaica trial are assumed to show up in wellbeing, so nothing is added."
+    },
+    {
+      "what": "Mothers' own depression beyond the household spillover",
+      "handling": "partial",
+      "note": "Counted only through HLI's 16% household spillover, which HLI calls conservative given trials' 0.09–0.24 SD effects on mothers."
+    },
+    {
+      "what": "icddr,b's push to have the government deliver the programme",
+      "handling": "left-out",
+      "note": "HLI notes a government scale-up would multiply the reach; not valued."
+    },
+    {
+      "what": "Funging: other funders' money a gift might free up",
+      "handling": "partial",
+      "note": "A row at 1 (HLI's reasoning: most of icddr,b's money is restricted to projects). HLI found no way yet to restrict a gift to this programme; if gifts can't be restricted, part of one may be offset, lowering the result."
+    }
+  ],
+  "rows": [
+    {
+      "id": "lr_effect_lmic_sd",
+      "domain": "signed",
+      "section": "effect",
+      "label": "Long-run effect on depression, home-visiting trials in low- and middle-income countries (SDs)",
+      "format": "number",
+      "value": {
+        "low": -0.36,
+        "best": 0.28,
+        "high": 0.92
+      },
+      "interval": 0.95,
+      "shape": "normal",
+      "kind": "estimate",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "'Tables and CEA'!D2",
+        "retrieved": "2026-12-01",
+        "page": "Report §3.1.4 and Table 5",
+        "quote": "The meta-analytic effect combining results of the Jamaica and South Africa studies is 0.28 (95% CI: -0.36, 0.92) SDs after an average of around 20 years"
+      },
+      "explainer": "HLI's meta-analysis of the two trials that followed children of a home-visiting parenting programme into adolescence or adulthood: the Jamaica trial that Reach Up is based on (effects of 0.47, 0.42 and 0.58 SDs on depression 14, 19 and 29 years later, n about 100) and a briefer programme in South Africa (0.08 SDs after 12.5 years, n = 333). Not statistically significant. The range is HLI's 95% confidence interval, which runs below zero."
+    },
+    {
+      "id": "lr_effect_hic_sd",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Long-run effect on depression, early-childhood programmes in high-income countries (SDs)",
+      "format": "number",
+      "value": {
+        "low": 0.05,
+        "best": 0.17,
+        "high": 0.29
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "'Tables and CEA'!D3",
+        "retrieved": "2026-12-01",
+        "page": "Report §3.2.1 and Table 5",
+        "quote": "The combined effect (0.17 SDs) displayed in Figure 4, is around half the size of the long-term effect found in LMICs (0.28 SDs)"
+      },
+      "explainer": "HLI's meta-analysis of four US preschool and early-education programmes (Child-Parent Centers, Head Start, the Abecedarian Project, BEEP; n = 2,502) measured 10 to 35 years later. Statistically significant; HLI notes its shallow search probably found an optimistic sample. Range is ours, kept above zero as the pooled effect is significant (p < 0.05); HLI's text gives no interval."
+    },
+    {
+      "id": "weight_lmic",
+      "domain": "share",
+      "section": "effect",
+      "label": "Weight on the low- and middle-income evidence",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "'Tables and CEA'!E2",
+        "retrieved": "2026-12-01",
+        "page": "Report §3.3",
+        "quote": "We assigned 50% of the weight to the long-run evidence from LMICs, and 50% to the long-run evidence from HICs."
+      },
+      "explainer": "HLI's subjective weight: the two trials are the more relevant evidence, the US studies far better powered. The rest of the weight goes to the high-income evidence. Range is ours: from the mirror image of HLI's later, unpublished 75% (live sheet 'Individual effect size'!E2) to that 75%."
+    },
+    {
+      "id": "individual_effect_sd",
+      "section": "effect",
+      "label": "Long-run effect on the child's depression (SDs)",
+      "format": "number",
+      "formula": "weight_lmic * lr_effect_lmic_sd + (1 - weight_lmic) * lr_effect_hic_sd",
+      "expected": 0.225,
+      "explainer": "HLI's weighted average (sheet 'Tables and CEA'!D4), shown rounded as 0.23 in the report. HLI assumes it holds flat from the end of the programme: a conservative reading, HLI argues, because effects that decay would be larger earlier on."
+    },
+    {
+      "id": "metareg_intercept",
+      "domain": "positive",
+      "section": "effect",
+      "label": "High-income meta-regression: effect at the end of the programme (SDs)",
+      "format": "number",
+      "value": 0.5298,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "Inputs!B3",
+        "retrieved": "2026-12-01",
+        "page": "Report §3.3",
+        "quote": "= 0.5298 / 0.0164"
+      },
+      "explainer": "The intercept of HLI's meta-regression of the high-income effects on years since the programme."
+    },
+    {
+      "id": "metareg_decay_per_year",
+      "domain": "positive",
+      "section": "effect",
+      "label": "High-income meta-regression: decline per year (SDs)",
+      "format": "number",
+      "value": {
+        "low": 0.0082,
+        "best": 0.0164,
+        "high": 0.0328
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "Inputs!B3",
+        "retrieved": "2026-12-01",
+        "page": "Report §3.3",
+        "quote": "= 0.5298 / 0.0164"
+      },
+      "explainer": "The slope of the same meta-regression (not significant in the trials from poorer countries, where the trend rises). Range is ours, a duration of about 16 to 65 years: roughly the 90% interval of the slope (standard error about 0.0067) when HLI's regression is rerun on the sheet's 'HIC LR effects' tab; HLI states no standard error."
+    },
+    {
+      "id": "duration_years",
+      "section": "effect",
+      "label": "Years the effect lasts",
+      "format": "number",
+      "unit": "years",
+      "formula": "metareg_intercept / metareg_decay_per_year",
+      "expected": 32.30487805,
+      "explainer": "When the high-income trend reaches zero: HLI's \"32.30 In years (from HIC LR meta-regression)\" (Table 6). HLI applies the flat 0.225 SD effect over the whole of it."
+    },
+    {
+      "id": "wellbys_per_sd_year",
+      "section": "effect",
+      "label": "WELLBYs per standard-deviation-year",
+      "format": "number",
+      "formula": "@wellby_factors.wellbys_per_sd_year",
+      "explainer": "HLI's conversion of 2 (\"based on a conversion factor of 2 – where the 2 represents the global average SD of life-satisfaction\", §3.3), the shared fact every HLI model reads: the same number."
+    },
+    {
+      "id": "individual_wellbys",
+      "section": "effect",
+      "label": "WELLBYs for the child",
+      "format": "number",
+      "formula": "individual_effect_sd * duration_years * wellbys_per_sd_year",
+      "expected": 14.53719512,
+      "explainer": "HLI: \"0.23 * 32 * 2.0 = 14.54 WELLBYs. This is huge\" (§3.3)."
+    },
+    {
+      "id": "spillover_ratio",
+      "section": "household",
+      "label": "Spillover to each other household member, as a share of the child's effect",
+      "format": "percent",
+      "formula": "@wellby_factors.household_spillover_ratio_psychotherapy",
+      "published": 0.16,
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "CEA!B8",
+        "retrieved": "2026-12-01",
+        "page": "Report §3.4 and Table 6",
+        "quote": "Household spillover effect 16% From our psychotherapy report"
+      },
+      "explainer": "**Changed for consistency.** HLI borrows the spillover of its psychotherapy report, rounded to 16%; the site's one figure for it is that report's 16.24% (`@wellby_factors.household_spillover_ratio_psychotherapy`). HLI calls it conservative: trials of Reach Up find mothers' depression falls 0.09 SDs, and a 12-year follow-up in South Africa 0.24."
+    },
+    {
+      "id": "household_size",
+      "section": "household",
+      "label": "Household size, rural Bangladesh",
+      "format": "number",
+      "unit": "people",
+      "formula": "@household_size.bangladesh_rural",
+      "published": 3.98,
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "'Tables and CEA'!B13",
+        "retrieved": "2026-12-01",
+        "page": "Report §3.4",
+        "quote": "The average household size of Bangladesh ... is 3.98"
+      },
+      "explainer": "**Changed for consistency.** HLI extrapolates UN household-size data for Bangladesh to 2024 (3.98); every model reads one figure per place. Reach Up runs through rural community clinics, so ours is the 2022 Demographic and Health Survey's figure for rural Bangladesh, 4.2 (`@household_size.bangladesh_rural`)."
+    },
+    {
+      "id": "other_members",
+      "section": "household",
+      "label": "Other household members",
+      "format": "number",
+      "formula": "household_size - 1",
+      "expected": 2.98
+    },
+    {
+      "id": "member_wellbys",
+      "section": "household",
+      "label": "WELLBYs for each other household member",
+      "format": "number",
+      "formula": "individual_wellbys * spillover_ratio",
+      "expected": 2.32595122,
+      "explainer": "HLI assumes the spillover lasts as long as the child's effect (Table 6: 2.3)."
+    },
+    {
+      "id": "household_wellbys",
+      "section": "household",
+      "label": "WELLBYs for the rest of the household",
+      "format": "number",
+      "formula": "member_wellbys * other_members",
+      "expected": 6.931334634,
+      "side_effect": "added",
+      "explainer": "A spillover beyond the child, weighed by the side-effects slider in our view. HLI's Table 6 shows 6.94 (2.33 × 2.98 with the member figure rounded)."
+    },
+    {
+      "id": "total_wellbys",
+      "section": "household",
+      "label": "WELLBYs for the child and household, before adjustments",
+      "format": "number",
+      "formula": "individual_wellbys + household_wellbys",
+      "expected": 21.46852976,
+      "explainer": "HLI: \"14.54 (recipient) + 6.94 (other household members) = 21.48 WELLBYs in total\" (§3.4); unrounded 21.47."
+    },
+    {
+      "id": "reach_up_replicability",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Reach Up replication adjustment",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.45,
+        "high": 0.78
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "CEA!B14",
+        "retrieved": "2026-12-01",
+        "page": "Report §3.1.2, §3.5 and Table 6",
+        "quote": "Reach-Up specific replicability adjustment 0.45 From comparing Jervis et al. (2023) with Grantham-McGregor et al. (1991)"
+      },
+      "explainer": "Across 18 trials of Reach Up (Jervis et al. 2023) the effects on language and cognition, fine and gross motor skills averaged 45% of the original Jamaica trial's (sheet 'Reach up'!E7: 0.4533, typed as 0.45 in the CEA). HLI's reasoning: the long-run wellbeing effect, if it replicates, is probably as much smaller. Range is ours: the three ratios HLI averages run from 0.15 (gross motor) to 0.78 (language and cognition), sheet 'Reach up'!E6:G6."
+    },
+    {
+      "id": "general_replicability",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "General replication adjustment",
+      "format": "percent",
+      "value": 0.51,
+      "kind": "judgment",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "CEA!B15",
+        "retrieved": "2026-12-01",
+        "page": "Report §3.5, footnote 27",
+        "quote": "we apply the standard 51% replicability discount to these findings"
+      },
+      "explainer": "HLI's standard adjustment: the weighted average share of effect sizes that held up in large replication projects in the social sciences (Camerer 2018, Open Science Collaboration 2015, Many Labs; Nosek et al. 2022). HLI notes it may be harsh here, as 11 of 18 Reach Up trials had pre-analysis plans, and that the two adjustments may overlap. A trial-transfer adjustment, so it stays in our view (docs/normalization.md 2.12)."
+    },
+    {
+      "id": "total_adjustment",
+      "section": "adjustments",
+      "label": "Total adjustment",
+      "format": "percent",
+      "formula": "reach_up_replicability * general_replicability",
+      "expected": 0.2295,
+      "explainer": "HLI's 77% discount (\"primarily for replicability concerns\")."
+    },
+    {
+      "id": "adjusted_wellbys",
+      "section": "adjustments",
+      "label": "WELLBYs per child, after adjustments",
+      "format": "number",
+      "formula": "total_wellbys * total_adjustment",
+      "expected": 4.927027579,
+      "explainer": "HLI: \"0.51*0.45*21.5 = 4.93 WELLBY effect\" (§3.5)."
+    },
+    {
+      "id": "rct_children_group",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Children in the group-delivery trial in Bangladesh",
+      "format": "number",
+      "value": 715,
+      "kind": "observed",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "'Costs (log interpolation)'!B2",
+        "retrieved": "2026-12-01",
+        "page": "Report §4.1",
+        "quote": "one of a group format (Mehrin et al. 2021, n = 715)"
+      }
+    },
+    {
+      "id": "rct_children_home",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Children in the pair-session trial in Bangladesh (HLI: home visits)",
+      "format": "number",
+      "value": 599,
+      "kind": "observed",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "'Costs (log interpolation)'!B2",
+        "retrieved": "2026-12-01",
+        "page": "Report §4.1",
+        "quote": "home visit programme (Hossain et al. 2022, n = 599)"
+      }
+    },
+    {
+      "id": "rct_cost_group",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Cost per child in the group-delivery trial",
+      "format": "usd",
+      "value": 156,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "'Costs (log interpolation)'!D2",
+        "retrieved": "2026-12-01",
+        "page": "Report §4.1",
+        "quote": "the costs of the programme in the RCTs were $156 for the group intervention and $136 for the home visiting programme"
+      },
+      "explainer": "Micro-costing of icddr,b's two trials by Hossain et al. (2025; HLI cites the 2024 preprint), in 2022 US dollars from the provider's perspective: icddr,b's programme costs and the government clinics' staff time. Government health workers ran the sessions in community clinics, mothers and children coming in groups or in pairs every fortnight for a year."
+    },
+    {
+      "id": "rct_cost_home",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Cost per child in the pair-session trial (HLI: home visits)",
+      "format": "usd",
+      "value": 136,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "'Costs (log interpolation)'!D2",
+        "retrieved": "2026-12-01",
+        "page": "Report §4.1",
+        "quote": "$136 for the home visiting programme"
+      }
+    },
+    {
+      "id": "scale_children",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Children reached a year at national scale",
+      "format": "number",
+      "value": 416000,
+      "kind": "estimate",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "'Costs (log interpolation)'!B11",
+        "retrieved": "2026-12-01",
+        "page": "Report §4.1",
+        "quote": "at scale (416,000 children) the costs would decline to $44 and $47 per child"
+      },
+      "explainer": "Hossain et al.'s (2024) projection from the capacity of Bangladesh's 13,000 community clinics."
+    },
+    {
+      "id": "scale_cost_group",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Cost per child at scale, group delivery",
+      "format": "usd",
+      "value": {
+        "low": 44,
+        "best": 61,
+        "high": 76
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Hossain et al. (2025), Cost-effectiveness analysis of two integrated early childhood development programs into Bangladeshi primary health-care services, Lancet Regional Health Southeast Asia",
+        "url": "https://doi.org/10.1016/j.lansea.2025.100564",
+        "quote": "Under potential scale up scenarios, the economic cost per child could reduce substantially to US$ 61 and US$ 77 for group and pair interventions, respectively.",
+        "retrieved": "2026-12-01",
+        "note": "HLI's figure: sheet 'Costs (log interpolation)'!D11 = AVERAGE(44,47); report §4.1"
+      },
+      "published": 44,
+      "explainer": "**Corrected.** HLI takes $44, the primary source's cheapest scale-up scenario, which leaves out both icddr,b's programme costs (supervision, monitoring) and the clinics' facility costs; the trial costs at the other end of HLI's interpolation include both, so part of the fall HLI books as economies of scale is cost categories dropped. Our view uses the same source's scale-up scenario 1, which keeps the clinics' facility costs and a tenth of icddr,b's programme costs,, $61 (Hossain et al. (2025), Cost-effectiveness analysis of two integrated early childhood development programs into Bangladeshi primary health-care services, Lancet Regional Health Southeast Asia: \"Under potential scale up scenarios, the economic cost per child could reduce substantially to US$ 61 and US$ 77 for group and pair interventions\"). The range runs from HLI's figure (scenario 2) to the paper's +25% cost sensitivity. The evaluator view keeps $44."
+    },
+    {
+      "id": "scale_cost_home",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Cost per child at scale, pair sessions (HLI: home visits)",
+      "format": "usd",
+      "value": {
+        "low": 47,
+        "best": 77,
+        "high": 96
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Hossain et al. (2025), Cost-effectiveness analysis of two integrated early childhood development programs into Bangladeshi primary health-care services, Lancet Regional Health Southeast Asia",
+        "url": "https://doi.org/10.1016/j.lansea.2025.100564",
+        "quote": "Under potential scale up scenarios, the economic cost per child could reduce substantially to US$ 61 and US$ 77 for group and pair interventions, respectively.",
+        "retrieved": "2026-12-01",
+        "note": "HLI's figure: sheet 'Costs (log interpolation)'!D11 = AVERAGE(44,47); report §4.1"
+      },
+      "published": 47,
+      "explainer": "**Corrected.** HLI takes $47, the primary source's cheapest scale-up scenario, which leaves out both icddr,b's programme costs (supervision, monitoring) and the clinics' facility costs; the trial costs at the other end of HLI's interpolation include both, so part of the fall HLI books as economies of scale is cost categories dropped. Our view uses the same source's scale-up scenario 1, which keeps the clinics' facility costs and a tenth of icddr,b's programme costs,, $77 (Hossain et al. (2025), Cost-effectiveness analysis of two integrated early childhood development programs into Bangladeshi primary health-care services, Lancet Regional Health Southeast Asia: \"Under potential scale up scenarios, the economic cost per child could reduce substantially to US$ 61 and US$ 77 for group and pair interventions\"). The range runs from HLI's figure (scenario 2) to the paper's +25% cost sensitivity. The evaluator view keeps $47."
+    },
+    {
+      "id": "current_children",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Children icddr,b reaches a year now",
+      "format": "number",
+      "value": {
+        "low": 5000,
+        "best": 14000,
+        "high": 40000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "HLI parenting CEA sheet",
+        "url": "https://docs.google.com/spreadsheets/d/1M3dyz40jQP3KDa-GsopFwQcuim1aOimIqKqfkhfELo4/edit",
+        "cell": "'Costs (log interpolation)'!B12",
+        "retrieved": "2026-12-01",
+        "page": "Report §4.1",
+        "quote": "more than 14,000 caregivers of children aged 6-36 months have so far been trained [unclear since when]"
+      },
+      "explainer": "HLI reads icddr,b's count of caregivers trained so far (June 2024) as its yearly scale. Range is ours: HLI itself notes it is unclear over how many years the 14,000 were trained, and icddr,b is seeking to expand."
+    },
+    {
+      "id": "rct_children",
+      "section": "cost",
+      "label": "Children per trial (average)",
+      "format": "number",
+      "formula": "avg(rct_children_group, rct_children_home)",
+      "expected": 657
+    },
+    {
+      "id": "rct_cost",
+      "section": "cost",
+      "label": "Cost per child in the trials (average)",
+      "format": "usd",
+      "formula": "avg(rct_cost_group, rct_cost_home)",
+      "expected": 146
+    },
+    {
+      "id": "scale_cost",
+      "section": "cost",
+      "label": "Cost per child at scale (average)",
+      "format": "usd",
+      "formula": "avg(scale_cost_group, scale_cost_home)",
+      "expected": 45.5
+    },
+    {
+      "id": "cost_per_child",
+      "section": "cost",
+      "label": "Cost per child at icddr,b's current scale",
+      "format": "usd",
+      "formula": "rct_cost - (ln(current_children) - ln(rct_children)) / (ln(scale_children) - ln(rct_children)) * (rct_cost - scale_cost)",
+      "expected": 98.34009805,
+      "explainer": "HLI interpolates between the trials' cost and the projected cost at scale, assuming each doubling of children reached cuts the cost by the same amount (Table 7): $98.34 in the evaluator view. In our view the at-scale costs keep the facility costs and part of the programme costs (above). Both are provider costs, including government health workers' time, not only icddr,b's own spending. HLI thinks the cost probably conservative, as StrongMinds' costs fell nearly tenfold as it grew, but Reach Up is more intensive."
+    },
+    {
+      "id": "wellbys_per_1000",
+      "section": "bottom",
+      "label": "WELLBYs per $1,000",
+      "format": "number",
+      "formula": "adjusted_wellbys / cost_per_child * 1000",
+      "expected": 50.10191851,
+      "explainer": "HLI: \"this would lead to an estimated 4.93 * (1000/98.34) = 50 WELLBYs per $1,000 donated\" (§4.1); Table 6 shows 50.12, from intermediate figures rounded (6.94, 21.48). HLI calls it \"a promising, albeit speculative funding opportunity\" but does not recommend it, as there is no way yet to give to the programme directly. HLI's live sheet now shows 56.35, from later, unpublished edits (a 75/25 weighting and a household of 4 made for its work on another parenting programme); this model follows the published report."
+    },
+    {
+      "id": "discount_rate_per_year",
+      "section": "per_dollar",
+      "label": "Discount rate on future wellbeing",
+      "format": "percent",
+      "formula": "$discount_rate",
+      "explainer": "The shared discount rate (Your values). HLI doesn't discount, so the evaluator view pins it at 0."
+    },
+    {
+      "id": "delivery_wait_years",
+      "domain": "positive",
+      "section": "per_dollar",
+      "label": "Years from the gift until the effect is counted",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Hossain et al. (2025), Cost-effectiveness analysis of two integrated early childhood development programs into Bangladeshi primary health-care services, Lancet Regional Health Southeast Asia",
+        "url": "https://doi.org/10.1016/j.lansea.2025.100564",
+        "quote": "the duration of the intervention was 12 months for each individual participant in both studies",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "HLI's 32 years run from the end of the programme, which lasts a year for each family in icddr,b's trials. Our judgment: one year, from half a year to two (courses of 12 to 24 months)."
+    },
+    {
+      "id": "discount_factor",
+      "section": "per_dollar",
+      "label": "Discount factor for benefits spread evenly over the years the effect lasts",
+      "format": "number",
+      "formula": "(1 + discount_rate_per_year) ^ -delivery_wait_years * pv_annuity_due(1, discount_rate_per_year, duration_years) / duration_years",
+      "explainer": "HLI's effect holds flat for 32 years from the end of the programme, for the child and household alike; the present value of an equal benefit each of those years, starting after the course, as a share of the undiscounted total. 1 at a 0% rate."
+    },
+    {
+      "id": "funging_adj",
+      "domain": "share",
+      "section": "per_dollar",
+      "label": "Share of the gift not offset by other funding (funging)",
+      "format": "percent",
+      "value": 1,
+      "kind": "judgment",
+      "published": 1,
+      "explainer": "A step HLI raises but leaves out of its figure: in a large organisation a gift may free money for other work. HLI judges this less of a worry here because most of icddr,b's money is restricted to particular projects (86% of 2024 revenue, Annual Report 2024, p. 51); we take that at 1. HLI also found no way yet to restrict a gift to this programme, which would make funging likelier.",
+      "source": {
+        "title": "icddr,b Annual Report 2024, Finance",
+        "url": "http://dspace.icddrb.org/jspui/bitstream/123456789/11894/2/icddrb_Annual_Report_2024.pdf",
+        "page": "p. 51",
+        "quote": "66.2 (86%) Restricted grant contributions",
+        "note": "HLI report footnote 28: \"Fungibility may be less of an issue due to the large share of restricted funding.\"",
+        "retrieved": "2026-12-01"
+      }
+    },
+    {
+      "id": "wellbys_per_dollar_discounted",
+      "section": "per_dollar",
+      "label": "WELLBYs per dollar, discounted, after funging",
+      "format": "small",
+      "formula": "wellbys_per_1000 / 1000 * discount_factor * funging_adj"
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "staff_pay",
+      "label": "Staff pay as a share of program cost",
+      "format": "percent",
+      "formula": "@staff_pay.share_staff_delivered",
+      "explainer": "Default for programs where staff deliver the help themselves: health workers' home visits and group sessions are most of Reach Up's cost. Our judgment; we haven't seen this program's breakdown."
+    },
+    {
+      "id": "salary_gap",
+      "section": "staff_pay",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_health_field",
+      "explainer": "Health workers and field staff at nonprofits often earn somewhat less than in comparable jobs. Our judgment."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "staff_pay",
+      "label": "Salary forgone by staff per dollar of cost (in-kind donation)",
+      "format": "number",
+      "formula": "staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "staff_pay",
+      "label": "Share of the full cost paid in cash",
+      "format": "percent",
+      "formula": "1 / (1 + if($resource_shares, salary_sacrifice, 0))",
+      "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%."
+    },
+    {
+      "id": "wellbys_per_dollar",
+      "section": "staff_pay",
+      "label": "WELLBYs per dollar",
+      "format": "small",
+      "unit": "WELLBYs per $",
+      "formula": "wellbys_per_dollar_discounted * donor_cost_share",
+      "explainer": "The figure per dollar above; with credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
+    }
+  ],
+  "output": {
+    "row": "wellbys_per_dollar",
+    "unit": "wellby",
+    "label": "WELLBYs per dollar",
+    "native": {
+      "row": "wellbys_per_1000",
+      "unit": "WELLBYs per $1,000"
+    }
+  },
+  "story": {
+    "sentence": "$1,000 trains the parents of **{1000 / cost_per_child} young children** in Bangladesh to play with and stimulate them, which may leave the children **less depressed as adults**.",
+    "questions": {
+      "lr_effect_lmic_sd": "How much less depressed, years later, are children whose parents got home visits?",
+      "weight_lmic": "How much weight goes on the two trials from poorer countries?",
+      "total_adjustment": "How much of the trials' effect would hold up in practice?",
+      "current_children": "How many children does the programme reach a year now?",
+      "duration_years": "For how many years does the benefit last?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to icddr,b's Reach Up programme"
+      },
+      {
+        "op": "÷ {cost_per_child|$}",
+        "text": "per child whose parents are trained"
+      },
+      {
+        "total": "1000 / cost_per_child",
+        "text": "children reached"
+      },
+      {
+        "op": "× {adjusted_wellbys}",
+        "text": "years of one point more life satisfaction, for each child and household"
+      },
+      {
+        "total": "1000 * adjusted_wellbys / cost_per_child",
+        "text": "years of one point more life satisfaction"
+      },
+      {
+        "op": "× {result / (1000 * adjusted_wellbys / cost_per_child)}",
+        "text": "years of healthy life each is worth, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  }
+}
