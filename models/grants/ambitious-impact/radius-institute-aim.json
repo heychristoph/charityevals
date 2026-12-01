@@ -2572,20 +2572,20 @@
   {
    "id": "income_years_per_daly",
    "section": "bottom_line",
-   "label": "Years of income worth one healthy year",
+   "label": "Years of doubled income worth one healthy year",
    "format": "number",
-   "formula": "$uov_per_daly / $uov_per_ln_consumption",
+   "formula": "$uov_per_daly / (ln(2) * $uov_per_ln_consumption)",
    "published": 2.8,
-   "explainer": "**Changed for consistency.** Ambitious Impact counts one DALY as 2.8 years of income (moral_weight). Our view uses the site's shared values: a year's income at the margin is one unit of log-consumption, worth the shared value of income in units of value, converted to healthy years at the shared rate, so this model moves with both sliders like every income model."
+   "explainer": "**Changed for consistency.** Ambitious Impact counts one DALY as 2.8 years of income (moral_weight), kept in the evaluator view. Our view uses the site's shared values (docs/normalization.md, decision 2026-10-31 #4): a year of income counts as a doubling of consumption for a year, ln 2 of log-consumption at the shared value of income in units of value, converted to healthy years at the shared rate, so this model moves with both sliders like every income model."
   },
   {
    "id": "gdp_loss_bearers_consumption",
    "section": "bottom_line",
-   "label": "Consumption per person of those who bear the crash losses ($ a year)",
+   "label": "Income per person of those who bear the crash losses (Brazil's GDP per person, $ a year)",
    "format": "usd",
-   "formula": "@brazil.consumption_per_person_2020 * @survey_consumption.survey_to_na_bra",
+   "formula": "@brazil.gdp_per_person_2020",
    "published": 6796.84,
-   "explainer": "**Changed for consistency.** Ambitious Impact values the income gain against Brazil's GDP per person ($6,797). The losses fall on Brazilian households roughly in proportion to income, so a dollar of them is worth one over Brazil's mean consumption: household consumption per person in 2020 (the year of the sheet's GDP, so the dollars match), on the household-survey scale like every consumption baseline on the site (docs/normalization.md 2.14)."
+   "explainer": "**Changed for consistency.** Ambitious Impact values the income gain against Brazil's GDP per person as its sheet retrieved it ($6,797). The crash losses are a share of GDP, spread over Brazilians roughly in proportion to income, so a dollar of them is a share of GDP per person: the World Bank's current figure for 2020, the year of the sheet's GDP, so the dollars match (decision 2026-10-31 #4, as in the site's other AIM GDP-loss imports)."
   },
   {
    "id": "economic_dalys",
@@ -2593,7 +2593,7 @@
    "label": "Healthy years from income losses averted (whole campaign, discounted, in expectation)",
    "format": "number",
    "formula": "income_benefit_pv / (income_years_per_daly * gdp_loss_bearers_consumption)",
-   "explainer": "The income gained, in years of income of those who bear the loss, in healthy years (docs/normalization.md, decision 2026-10-31 #4: AIM's DALY-equivalents decomposed into health and income). WHO's crash costs include the lost work of those killed, which the value of their lives already counts: that part (23.7% of crash costs in IPEA's costing) is taken out in crash_income_reduction, so deaths are counted once. The lost work of the injured stays: the injury DALYs value their health, not their earnings."
+   "explainer": "The income gained, as a share of a year's income per person of those who bear the loss, in healthy years (docs/normalization.md, decision 2026-10-31 #4: AIM's DALY-equivalents decomposed into health and income). WHO's crash costs include the lost work of those killed, which the value of their lives already counts: that part (23.7% of crash costs in IPEA's costing) is taken out in crash_income_reduction, so deaths are counted once. The lost work of the injured stays: the injury DALYs value their health, not their earnings."
   },
   {
    "id": "our_vs_aim_dalys",
@@ -2687,7 +2687,7 @@
    "mobiliser_share": 1
   }
  },
- "summary": "Ambitious Impact's January 2022 estimate for a new charity advocating for lower urban speed limits, from 80 to 50 km/h in Brazil: the speed-limit ask of its road traffic safety report, the first of the two risk areas it recommends. The Radius Institute was founded from this idea. A re-implementation of that tab of AIM's spreadsheet, traced from its cost per DALY counting the charity's and the government's enforcement costs ($42; the charity's costs alone, $3). The report recommends two seat-belt asks beside it without weighting them, left out here: extending seat-belt laws to rear-seat passengers (Egypt, $90; the charity's costs alone, $17) and a new seat-belt law for all occupants (Mexico, $48; $19). The sheet also costs speed limits with traffic calming, speed bumps and cameras (Brazil, $593; $14), which AIM found less promising, and child restraints (Sudan, $318) and drink-driving limits (Indonesia, $2,962), which it ruled out; two country-wide packages (Egypt $59, Brazil $79) are in separate sheets. The sheet's cost per DALY counts health alone, but the report's DALY-equivalents add the income saved from fewer crashes (WHO's 3% of GDP lost to road crashes); our view counts both, the income at the site's value of income for Brazilian households, with AIM's chance of success applied once (its sheet applies it twice to income), net of the lost work of those killed, already in the value of their lives, each crash cost cut by its own severity's fall rather than the fatal-crash share, and Brazil's own crash costs (IPEA) beside WHO's 3% of GDP. Our view counts the charity's costs alone, nets the government's enforcement costs from the good at what that money would otherwise have done, and credits the charity with the mobiliser's share of the result.",
+ "summary": "Ambitious Impact's January 2022 estimate for a new charity advocating for lower urban speed limits, from 80 to 50 km/h in Brazil: the speed-limit ask of its road traffic safety report, the first of the two risk areas it recommends. The Radius Institute was founded from this idea. A re-implementation of that tab of AIM's spreadsheet, traced from its cost per DALY counting the charity's and the government's enforcement costs ($42; the charity's costs alone, $3). The report recommends two seat-belt asks beside it without weighting them, left out here: extending seat-belt laws to rear-seat passengers (Egypt, $90; the charity's costs alone, $17) and a new seat-belt law for all occupants (Mexico, $48; $19). The sheet also costs speed limits with traffic calming, speed bumps and cameras (Brazil, $593; $14), which AIM found less promising, and child restraints (Sudan, $318) and drink-driving limits (Indonesia, $2,962), which it ruled out; two country-wide packages (Egypt $59, Brazil $79) are in separate sheets. The sheet's cost per DALY counts health alone, but the report's DALY-equivalents add the income saved from fewer crashes (WHO's 3% of GDP lost to road crashes); our view counts both, the income at the site's value of income (a doubling a year) over Brazil's GDP per person, with AIM's chance of success applied once (its sheet applies it twice to income), net of the lost work of those killed, already in the value of their lives, each crash cost cut by its own severity's fall rather than the fatal-crash share, and Brazil's own crash costs (IPEA) beside WHO's 3% of GDP. Our view counts the charity's costs alone, nets the government's enforcement costs from the good at what that money would otherwise have done, and credits the charity with the mobiliser's share of the result.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of the idea, written before the charity existed; not based on the charity's own results.",
   "runs": "The Radius Institute works alongside governments and road safety agencies in sub-Saharan Africa to strengthen their speed camera programmes (speed enforcement, December 2026); AIM modelled lowering Brazil's urban speed limits to 50 km/h.",
