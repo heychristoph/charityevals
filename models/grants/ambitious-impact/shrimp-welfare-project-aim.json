@@ -4,14 +4,17 @@
  "kind": "charity",
  "cause": "animal-welfare",
  "beneficiaries": {"VNM":1},
- "beneficiaries_note": "The countries the model's summary names: Vietnam.",
- "missing_data": {"thin_share": 1, "note": "Thin: an Ambitious Impact idea-stage estimate, made before the charity ran the work: reach and effect are projections from research on other programmes."},
+ "beneficiaries_note": "The location the sheet's bottom line reads (row labels naming Vietnam).",
+ "missing_data": {
+  "thin_share": 1,
+  "note": "Thin: an Ambitious Impact idea-stage estimate, made before the charity ran the work: reach and effect are projections from research on other programmes."
+ },
  "estimate_basis": "marginal",
  "charity": "shrimp-welfare-project",
  "owner": "ambitious-impact",
  "mobilised": false,
  "bulk": true,
- "summary": "Ambitious Impact's 2020 estimate (as Charity Entrepreneurship) for a new charity that pays part of the cost of aerating ponds on whiteleg shrimp farms in Vietnam, so the shrimp live with enough dissolved oxygen. The idea the Shrimp Welfare Project was founded on, though it never ran these subsidies. A minimal model from the report's text: its 160 welfare points per dollar before its counterfactual costs (36 after them, the figure kept in the evaluator view), with its 12% chance that shrimp are sentient divided back out. The report already counts the welfare lost if farmers stock more shrimp once the water is better. Its Guesstimate model is public but, as it stands, doesn't give the report's figures. Welfare points have no exchange rate to the site's scale, so a bridge of ours turns them into days of disabling pain, weighed by Rethink Priorities' welfare range for shrimp.",
+ "summary": "Ambitious Impact's 2020 estimate (as Charity Entrepreneurship) for a new charity that trains whiteleg shrimp farmers in Vietnam and pays for the electricity to run their aerators, so the shrimp live with enough dissolved oxygen. The idea the Shrimp Welfare Project was founded on, though it never ran these subsidies. A minimal model from the report's text: its 160 welfare points per dollar before its counterfactual costs (36 after them, the figure kept in the evaluator view), with its 12% chance that shrimp are sentient divided back out, and the spread of its Guesstimate model as the range. The report already counts the welfare lost if farmers stock more shrimp once the water is better. Welfare points have no exchange rate to the site's scale, so a bridge of ours turns them into days of disabling pain, weighed by Rethink Priorities' welfare range for shrimp. Our view also counts what the report leaves out: the farmers' extra income from fewer shrimp dying (a side effect, valued on the log scale of Vietnamese consumption), which at the site's default weight of a chicken against a person is most of the result, and it discounts the ten years at the shared rate.",
  "source": {
   "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_e180d0f6ed634523a1e5ffa6f56c1dcf.pdf",
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
@@ -20,15 +23,115 @@
   "retrieved": "2026-12-01",
   "license": "CC BY 4.0 (Zenodo record 22126409, https://zenodo.org/records/22126409)"
  },
- "evaluator": {"name": "Ambitious Impact", "assumptions": {"resource_shares": 0}},
- "resources": [],
- "sections": [
-  {"id": "cea", "title": "Cost-effectiveness analysis (report, section 5)", "explainer": "Ambitious Impact's figures as the report states them. Its Guesstimate model (getguesstimate.com/models/16040, last edited 5 August 2020) holds the inputs (farms reached, shrimp per farm, welfare points gained per shrimp-year, aeration costs, a 50% chance of success over ten years), but run as it stands it gives about 44 welfare points per dollar before counterfactual costs and a negative figure after them, not the report's 160 and 36, so this model starts from the report's stated figures."},
-  {"id": "staff_pay", "title": "Staff pay below market", "kind": "ours", "explainer": "charityevals' step, not Ambitious Impact's: with credit by share of resources on, staff's forgone pay counts as part of the cost."},
-  {"id": "wp_bridge", "title": "From welfare points to days of pain (ours)", "kind": "ours", "explainer": "charityevals' bridge, not Ambitious Impact's. Ambitious Impact's welfare points (used until 2023) count one point of an animal's welfare score (−100 to +100) for one year, times its chance that the animal is sentient. We take the sentience discount out (Rethink Priorities' weight below already allows for it) and turn each welfare-point-year into days of disabling pain on the shrimp's own scale (shared figure, with a range)."},
-  {"id": "species", "title": "In chicken pain days", "kind": "ours", "explainer": "charityevals' species step, the same for every animal model: days of pain for each species, weighed by how much it can suffer relative to a chicken (Rethink Priorities)."}
+ "evaluator": {
+  "name": "Ambitious Impact",
+  "assumptions": {
+   "resource_shares": 0,
+   "discount_rate": 0
+  }
+ },
+ "resources": [
+  {
+   "title": "CE Research Report: Animal Welfare – Shrimp Welfare (2020), Zenodo copy (CC BY 4.0)",
+   "url": "https://zenodo.org/records/22126409",
+   "type": "evaluation",
+   "note": "The same file as Ambitious Impact's own address in the source, which no longer answers."
+  },
+  {
+   "title": "Charity Entrepreneurship's Guesstimate model behind the report (models/16040)",
+   "url": "https://www.getguesstimate.com/models/16040",
+   "type": "model",
+   "note": "Readable through https://api.getguesstimate.com/spaces/16040. Holds the inputs and ranges; run as it stands it doesn't give the report's figures (see the first section)."
+  },
+  {
+   "title": "Engle et al. (2017), Economics of sustainable intensification of aquaculture: evidence from shrimp farms in Vietnam and Thailand, Journal of the World Aquaculture Society 48(2)",
+   "url": "https://doi.org/10.1111/jwas.12423",
+   "type": "study",
+   "note": "Enterprise budgets of 43 Vietnamese farms (2015 survey), cited by the Guesstimate for crops a year; source of our farm-gate price and feed cost per kilogram."
+  }
  ],
- "story": {"sentence":"$1,000 helps a new charity pay for aerating shrimp ponds on Vietnamese farms, giving **{1000 * shrimp_per_dollar} farmed shrimp** enough oxygen in the water and sparing them **{1000 * pain_days_shrimp} days of disabling pain**.","questions":{"wp_per_dollar_before_counterfactuals":"On a welfare scale from −100 to 100 points, how many points a year, times the years each shrimp lives and the chance it can feel, does each dollar gain for farmed shrimp?","probability_of_sentience":"What is the chance that shrimp can feel pain at all?","pain_days_shrimp":"How many days of disabling pain is one point of welfare for one year worth?","ced_shrimp":"How much can a shrimp suffer, compared with a chicken?"},"steps":[{"total":"1000|$","text":"given to a new charity subsidising aeration on shrimp farms, the idea the Shrimp Welfare Project was founded on"},{"op":"× {shrimp_per_dollar}","text":"shrimp helped per dollar, as Ambitious Impact counts them"},{"total":"1000 * shrimp_per_dollar","text":"farmed shrimp living with enough oxygen in the water"},{"op":"× {pain_days_shrimp / shrimp_per_dollar}","text":"days of disabling pain spared for each, allowing for the chance the charity fails and for the extra shrimp farmed if farmers stock more"},{"total":"1000 * pain_days_shrimp","text":"days of disabling pain spared for farmed shrimp"},{"op":"× {result / (1000 * pain_days_shrimp)}","text":"years of healthy life for each, weighing how much a shrimp can suffer, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "sections": [
+  {
+   "id": "cea",
+   "title": "Cost-effectiveness analysis (report, section 5)",
+   "explainer": "Ambitious Impact's figures as the report states them. Its Guesstimate model (getguesstimate.com/models/16040, last edited 5 August 2020) holds the inputs (farms reached, shrimp per farm, welfare points gained per shrimp-year, aeration costs, a 50% chance of success over ten years), but run as it stands it gives about 44 welfare points per dollar before counterfactual costs and a negative figure after them, not the report's 160 and 36. The reason: the live Guesstimate counts each farm's shrimp for one year (74 million shrimp) while paying subsidies for every farm-year (its TFY row, about 468 farm-years on success); the report's 360 million shrimp match the farm-years (about 228 farm-years of 1.58 million shrimp), so the report's figures are the coherent ones and this model starts from them."
+  },
+  {
+   "id": "guesstimate",
+   "title": "Inputs from Ambitious Impact's Guesstimate (read by our steps)",
+   "explainer": "Ambitious Impact's own inputs, from the Guesstimate model behind the report: the farms, costs and shrimp per farm our timing and farmers' steps need. Its 90% ranges are kept where it gives them. They don't change Ambitious Impact's figures above."
+  },
+  {
+   "id": "staff_pay",
+   "title": "Staff pay below market",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: with credit by share of resources on, staff's forgone pay counts as part of the cost."
+  },
+  {
+   "id": "timing",
+   "title": "When the good and the costs come (ours)",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: Ambitious Impact counts ten years of welfare points and costs without discounting. The good grows with the farms reached, while the costs are mostly flat staff pay, so discounting both at the shared rate lowers the ratio a little."
+  },
+  {
+   "id": "wp_bridge",
+   "title": "From welfare points to days of pain (ours)",
+   "kind": "ours",
+   "explainer": "charityevals' bridge, not Ambitious Impact's. Ambitious Impact's welfare points (used until 2023) count one point of an animal's welfare score (−100 to +100) for one year, times its chance that the animal is sentient. We take the sentience discount out (Rethink Priorities' weight below already allows for it) and turn each welfare-point-year into days of disabling pain on the shrimp's own scale (shared figure, with a range)."
+  },
+  {
+   "id": "farmers",
+   "title": "Farmers' extra income (ours)",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's. The report says \"farmers as well as shrimp will benefit from this intervention due to reduced mortality and disease rate\" (section 5.2) but doesn't count it. Better oxygen means fewer shrimp die, so a farm sells more shrimp from about the same pond; the charity pays the aeration's running cost, so the farmer's gain is the extra sales less the extra feed. Valued like every change in people's money on the site: on the log scale of their consumption (docs/normalization.md 2.16, 2.21). A projection for an idea that was never run, like the rest of the model."
+  },
+  {
+   "id": "species",
+   "title": "In chicken pain days",
+   "kind": "ours",
+   "explainer": "charityevals' species step, the same for every animal model: days of pain for each species, weighed by how much it can suffer relative to a chicken (Rethink Priorities)."
+  }
+ ],
+ "story": {
+  "sentence": "$1,000 helps a new charity pay for aerating shrimp ponds on Vietnamese farms, giving **{1000 * shrimp_per_dollar} farmed shrimp** enough oxygen in the water and sparing them **{1000 * pain_days_shrimp} days of disabling pain**.",
+  "questions": {
+   "wp_per_dollar_before_counterfactuals": "On a welfare scale from −100 to 100 points, how many points a year, times the years each shrimp lives and the chance it can feel, does each dollar gain for farmed shrimp?",
+   "probability_of_sentience": "What is the chance that shrimp can feel pain at all?",
+   "pain_days_shrimp": "How many days of disabling pain is one point of welfare for one year worth?",
+   "ced_shrimp": "How much can a shrimp suffer, compared with a chicken?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to a new charity subsidising aeration on shrimp farms, the idea the Shrimp Welfare Project was founded on"
+   },
+   {
+    "op": "× {shrimp_per_dollar}",
+    "text": "shrimp helped per dollar, as Ambitious Impact counts them"
+   },
+   {
+    "total": "1000 * shrimp_per_dollar",
+    "text": "farmed shrimp living with enough oxygen in the water"
+   },
+   {
+    "op": "× {pain_days_shrimp / shrimp_per_dollar}",
+    "text": "days of disabling pain spared for each, allowing for the chance the charity fails and for the extra shrimp farmed if farmers stock more"
+   },
+   {
+    "total": "1000 * pain_days_shrimp",
+    "text": "days of disabling pain spared for farmed shrimp"
+   },
+   {
+    "op": "× {result / (1000 * pain_days_shrimp)}",
+    "text": "years of healthy life for each, weighing how much a shrimp can suffer, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "story": {"sentence":"$1,000 helps a new charity pay for aerating shrimp ponds on Vietnamese farms, giving **{1000 * shrimp_per_dollar} farmed shrimp** enough oxygen in the water and sparing them **{1000 * pain_days_shrimp} days of disabling pain**, while fewer shrimp dying earns the farmers **{1000 * farmer_net_gain_per_dollar|$} more**.","questions":{"survival_gain_factor":"How much more of the shrimp survive to harvest with enough oxygen in the water, as a multiple of today?","farmgate_price_usd_per_kg":"What does a farmer get for a kilogram of shrimp, in dollars?","feed_cost_usd_per_kg":"What does the feed for a kilogram of shrimp cost, in dollars?","wp_per_dollar_before_counterfactuals":"On a welfare scale from −100 to 100 points, how many points a year, times the years each shrimp lives and the chance it can feel, does each dollar gain for farmed shrimp?","ced_shrimp":"How much can a shrimp suffer, compared with a chicken?","discount_rate":"How much less does good done next year count than good done today?"},"steps":[{"total":"1000|$","text":"given to a new charity subsidising aeration on shrimp farms, the idea the Shrimp Welfare Project was founded on"},{"op":"× {shrimp_per_dollar}","text":"shrimp helped per dollar, as Ambitious Impact counts them"},{"total":"1000 * shrimp_per_dollar","text":"farmed shrimp living with enough oxygen in the water"},{"op":"× {pain_days_shrimp / shrimp_per_dollar}","text":"days of disabling pain spared for each, allowing for the chance the charity fails, the extra shrimp farmed if farmers stock more, and discounting"},{"total":"1000 * pain_days_shrimp","text":"days of disabling pain spared for farmed shrimp"},{"op":"× {result * ced_shrimp / ced_per_donor_dollar / (1000 * pain_days_shrimp)}","text":"years of healthy life for each, weighing how much a shrimp can suffer, with your values"},{"total":"result * ced_shrimp / ced_per_donor_dollar|y","text":"years of healthy life from the shrimp"},{"op":"+ {result * ced_from_uov / ced_per_donor_dollar|y}","text":"from the farmers' extra income, as fewer shrimp die before harvest"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "wp_per_dollar_before_counterfactuals",
@@ -37,15 +140,22 @@
    "section": "cea",
    "unit": "welfare points per dollar",
    "format": "number",
-   "value": 160,
+   "value": {
+    "low": 53,
+    "best": 160,
+    "high": 295
+   },
    "kind": "estimate",
    "source": {
     "title": "CE Research Report: Shrimp Welfare (2020), section 5.1 Overview",
     "url": "https://zenodo.org/records/22126409",
     "cell": "PDF page 28, section 5.1",
-    "quote": "Improving dissolved oxygen levels for farmed whiteleg shrimp may affect a total of ~160 welfare points (WP) per dollar when subsidizing aeration. Put another way, we can positively impact the lives of roughly 450 individual shrimps per dollar."
+    "quote": "Improving dissolved oxygen levels for farmed whiteleg shrimp may affect a total of ~160 welfare points (WP) per dollar when subsidizing aeration. Put another way, we can positively impact the lives of roughly 450 individual shrimps per dollar.",
+    "note": "Range from the Guesstimate (models/16040): its welfare points per dollar before the sentience and counterfactual steps, ((TWA4 − TWL) / QJ), run 200,000 times with its own 90% ranges, have a 5th to 95th percentile of 0.33 to 1.85 times their mean; applied to the report's 160."
    },
-   "explainer": "Ambitious Impact's headline: welfare points affected per dollar of the new charity's expected costs over ten years, with the charity paying for farmers' aeration. It counts the shrimp's better lives with enough dissolved oxygen (the report's direct effects, about 130 million welfare points) net of the welfare lost if farmers use the better water to stock more shrimp (it assumes they raise stocking by a quarter of what the extra aeration allows), and its 50% chance the charity succeeds. Welfare points are already multiplied by the 12% chance that shrimp are sentient (below). The report gives no range for this figure."
+   "explainer": "Ambitious Impact's headline: welfare points affected per dollar of the new charity's expected costs over ten years, with the charity paying for farmers' aeration. It counts the shrimp's better lives with enough dissolved oxygen (the report's direct effects, about 130 million welfare points) net of the welfare lost if farmers use the better water to stock more shrimp (the report: 160 holds \"even when accounting for a potential increase in stocking density\"; in the Guesstimate that loss is about 4% of the direct gain, with stocking raised by a quarter of what the extra aeration allows), and its 50% chance the charity succeeds. Section 5.5's \"⅔ of the aggregate welfare benefits\" goes with its 18 million and 27 million welfare points, which don't match the 130 million direct welfare points, so the headline doesn't rest on them. Welfare points are already multiplied by the 12% chance that shrimp are sentient (below). The report's figures don't all add up on cost: 160 and 450 per dollar both imply about $0.8 million of expected cost (130 million welfare points ÷ 160; 360 million shrimp ÷ 450), which the Guesstimate's $118,000 a year matches (about $775,000 in all), while the report's stated \"Charity costs per year: $280K\" would give about $1.5 million and about 87 welfare points per dollar, inside the range. The range is the Guesstimate's spread (source note); the report gives none.",
+   "interval": 0.9,
+   "shape": "lognormal"
   },
   {
    "id": "shrimp_per_dollar",
@@ -101,22 +211,592 @@
    },
    "explainer": "Ambitious Impact's chance that shrimp are sentient, already multiplied into its welfare points (its Guesstimate's 5,000 draws average 11.9%). Our bridge divides it back out, since Rethink Priorities' welfare range used below already allows for the chance. The report also says it treated a shrimp as of equal moral weight to a chicken; our species step uses Rethink Priorities' welfare range instead."
   },
-  {"id": "staff_cost_share", "section": "staff_pay", "label": "Staff pay as a share of program cost", "format": "percent", "explainer": "Default for programs where staff deliver the help themselves: the modelled charity's costs are mostly its staff (two co-founders and four local staff working with farmers), with the aeration subsidies about a fifth (the report's $160,000 over ten years). Our judgment; the report gives no exact breakdown.", "formula": "@staff_pay.share_staff_delivered"},
-  {"id": "salary_gap", "section": "staff_pay", "label": "Pay gap versus comparable jobs elsewhere", "format": "percent", "explainer": "Field staff at nonprofits often earn somewhat less than in comparable jobs. Our judgment.", "formula": "@staff_pay.gap_health_field"},
-  {"id": "salary_sacrifice", "section": "staff_pay", "label": "Salary forgone by staff per dollar of cost (in-kind donation)", "format": "number", "formula": "staff_cost_share * salary_gap / (1 - salary_gap)"},
-  {"id": "donor_cost_share", "section": "staff_pay", "label": "Share of the full cost paid in cash", "format": "percent", "formula": "1 / (1 + if($resource_shares, salary_sacrifice, 0))", "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%."},
-  {"id": "wp_per_donor_dollar", "section": "staff_pay", "label": "Welfare points affected per dollar you give", "format": "number", "formula": "wp_per_dollar * donor_cost_share", "explainer": "Ambitious Impact's welfare points per dollar (in our view without its counterfactual costs, so {{row:wp_per_dollar}}), times the share of the full cost paid in cash. Ambitious Impact neither discounts the welfare points nor the costs of its ten years; both come year by year in about the same proportion (about ten farms a year), so discounting both would change the ratio little and none is added."},
-  {"id": "wp_given_sentience_shrimp", "section": "wp_bridge", "label": "Welfare points per dollar you give, before the sentience discount: farmed shrimp", "format": "number", "formula": "wp_per_donor_dollar / probability_of_sentience", "explainer": "Ambitious Impact's welfare points, all for farmed whiteleg shrimp, with its 12% probability that shrimp are sentient divided back out."},
-  {"id": "pain_days_shrimp", "section": "wp_bridge", "label": "Days of disabling pain spared per dollar you give: farmed shrimp", "format": "number", "formula": "wp_given_sentience_shrimp * @aim_wp.pain_days_per_wp_year", "explainer": "Welfare-point-years for farmed shrimp times the days of disabling pain one welfare-point-year stands for (shared figure: 2.1, range 1.09 to 9.09, calibrated on Ambitious Impact's own welfare points and suffering-adjusted days for hens moved out of battery cages). These are the shrimp's own days, before weighing by species. The bridge from welfare points to days of pain (2.1, 1.09 to 9.09) is our judgment, not Ambitious Impact's figure (facts: aim_wp.pain_days_per_wp_year, kind judgment)."},
-  {"id": "ced_shrimp", "section": "species", "label": "Chicken-equivalent pain days averted per dollar you give: farmed shrimp", "format": "number", "formula": "pain_days_shrimp * @welfare_ranges.shrimp_vs_chicken", "explainer": "The days of pain for farmed shrimp, weighed by how much a shrimp can suffer relative to a chicken (Rethink Priorities' median, about a tenth of a chicken, with a very wide range). **Changed for consistency:** Ambitious Impact treated a shrimp as of equal moral weight to a chicken, beyond its 12% chance of sentience."},
-  {"id": "ced_per_donor_dollar", "section": "species", "label": "Chicken-equivalent pain days averted per dollar you give", "format": "number", "formula": "ced_shrimp", "explainer": "Days of disabling pain spared, counted as a chicken's. The charity pays for the aeration itself (own delivery), so no mobiliser's share applies. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."}
+  {
+   "id": "first_year_farms",
+   "domain": "positive",
+   "label": "Farms the charity works with in its first year",
+   "section": "guesstimate",
+   "unit": "farms",
+   "format": "number",
+   "value": {
+    "low": 1,
+    "best": 1.73,
+    "high": 3
+   },
+   "interval": 0.9,
+   "shape": "lognormal",
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "NOF1",
+    "quote": "Number of farms we can work with in first year: 1 to 3",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Ambitious Impact's 1 to 3 farms in year one (the Guesstimate's 90% range; best guess the middle of a lognormal, 1.73)."
+  },
+  {
+   "id": "farms_added_per_year",
+   "domain": "positive",
+   "label": "Farms added each further year",
+   "section": "guesstimate",
+   "unit": "farms",
+   "format": "number",
+   "value": 10,
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "NOF2",
+    "quote": "Number of farms we can work with each additional year: 10",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Ten more farms a year from year two (the report: \"we would only work with ~10 farms each year\", section 6.4); each stays in the programme to year ten."
+  },
+  {
+   "id": "p_success",
+   "domain": "share",
+   "label": "Chance the charity succeeds",
+   "section": "guesstimate",
+   "format": "percent",
+   "value": 0.5,
+   "kind": "judgment",
+   "source": {
+    "title": "CE Research Report: Shrimp Welfare (2020)",
+    "url": "https://zenodo.org/records/22126409",
+    "cell": "PDF page 29, section 5.2",
+    "quote": "We assume a 50% chance of success, based on an average of probability estimates from our research team."
+   },
+   "explainer": "Ambitious Impact's 50% chance of success (report section 5.2); on failure only the first year's farms are reached."
+  },
+  {
+   "id": "first_year_cost",
+   "domain": "positive",
+   "label": "Cost of the first year",
+   "section": "guesstimate",
+   "format": "usd",
+   "value": 79000,
+   "kind": "estimate",
+   "source": {
+    "title": "CE Research Report: Shrimp Welfare (2020)",
+    "url": "https://zenodo.org/records/22126409",
+    "cell": "PDF page 31, section 5.6",
+    "quote": "First year costs: $79K"
+   },
+   "explainer": "The report's first-year cost (co-founders' pay, travel, office, subscriptions and subsidies); the Guesstimate's own figure is $77,800."
+  },
+  {
+   "id": "charity_cost_per_year",
+   "domain": "positive",
+   "label": "Charity's running cost a year after the first, before subsidies",
+   "section": "guesstimate",
+   "format": "usd",
+   "value": 117814,
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "CCP1",
+    "note": "CCP1 = STA + LAD; STA = 2 × co-founder cost (25K to 40K) + 4 × 10K.",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "The Guesstimate's yearly cost at its inputs' means: two co-founders at $25,000 to $40,000, four staff at $10,000, travel, office and subscriptions. The report states $280,000 a year, which doesn't match its own per-dollar figures (see the first row); the Guesstimate's figure does, so the timing step uses it."
+  },
+  {
+   "id": "subsidy_cost_per_lb",
+   "domain": "positive",
+   "label": "Aeration cost subsidised per pound of shrimp",
+   "section": "guesstimate",
+   "format": "usd",
+   "value": {
+    "low": 0.0102,
+    "best": 0.0153,
+    "high": 0.023
+   },
+   "interval": 0.9,
+   "shape": "lognormal",
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "SCP1",
+    "quote": "Subsidization costs per lb (subsidizing aeration): 0.0102 to 0.0230",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "What running the extra aeration costs per pound of shrimp, which the charity pays (the Guesstimate's 90% range, $0.0102 to $0.0230)."
+  },
+  {
+   "id": "shrimp_weight_lb",
+   "domain": "positive",
+   "label": "Weight of a whiteleg shrimp at harvest (pounds)",
+   "section": "guesstimate",
+   "unit": "lb",
+   "format": "number",
+   "value": 0.02858264784,
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "WSW",
+    "quote": "Whiteleg shrimp weight (lb): 0.02858264784",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "13 grams, about 77 shrimp to the kilogram."
+  },
+  {
+   "id": "pl_per_m2",
+   "domain": "positive",
+   "label": "Stocking density before the programme (post-larvae per square metre)",
+   "section": "guesstimate",
+   "unit": "post-larvae / m²",
+   "format": "number",
+   "value": {
+    "low": 50,
+    "best": 80.62,
+    "high": 130
+   },
+   "interval": 0.9,
+   "shape": "lognormal",
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "PL",
+    "quote": "PL/m2: 50 to 130",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Ambitious Impact's 50 to 130 post-larvae a square metre (90% range)."
+  },
+  {
+   "id": "farm_area_m2",
+   "domain": "positive",
+   "label": "Pond area of a farm (square metres)",
+   "section": "guesstimate",
+   "unit": "m²",
+   "format": "number",
+   "value": {
+    "low": 6908,
+    "best": 9769,
+    "high": 13816
+   },
+   "interval": 0.9,
+   "shape": "lognormal",
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "AFS2",
+    "quote": "Average farm size (m2): 6907.999091 to 13815.99818",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "About a hectare (the Guesstimate's 90% range, 6,908 to 13,816 square metres)."
+  },
+  {
+   "id": "crops_per_year",
+   "domain": "positive",
+   "label": "Crops a year",
+   "section": "guesstimate",
+   "unit": "crops",
+   "format": "number",
+   "value": 2,
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "NOC",
+    "quote": "Number of crops per year: 2",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Two crops a year, as in the farm survey below (Engle et al. 2017)."
+  },
+  {
+   "id": "survival_before",
+   "domain": "share",
+   "label": "Survival from stocking to harvest, before",
+   "section": "guesstimate",
+   "format": "percent",
+   "value": 0.7982,
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "SUR",
+    "quote": "Survival rate: 79.81971429%",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Share of post-larvae stocked that survive to harvest with today's oxygen levels."
+  },
+  {
+   "id": "survival_gain_factor",
+   "domain": "positive",
+   "label": "Survival with enough oxygen, as a multiple of today's",
+   "section": "guesstimate",
+   "format": "multiple",
+   "value": {
+    "low": 1.08,
+    "best": 1.136974479,
+    "high": 1.2
+   },
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "SUR1",
+    "quote": "Survival rate (after intervention): =SUR*1.136974479",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Ambitious Impact's 13.7% higher survival with dissolved oxygen at the optimum (its table of welfare indicators in section 2.3: mortality about 14.8% lower per 1 mg/L more oxygen). The Guesstimate gives a point; the range, 8% to 20% better survival, is ours. Below about 10% the stocking increase Ambitious Impact assumes would leave farmers harvesting less, not more. The report also finds bigger shrimp (about 2.2 grams more per 1 mg/L) and less feed per kilogram with more oxygen; neither is counted here, as Ambitious Impact's model leaves them out.",
+   "interval": 0.9,
+   "shape": "lognormal"
+  },
+  {
+   "id": "survival_drop_denser",
+   "domain": "share",
+   "label": "Fall in survival when stocking is raised",
+   "section": "guesstimate",
+   "format": "percent",
+   "value": 0.066,
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "DIS",
+    "quote": "Decrease in survival rate with increased stocking density: 6.6%",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Ambitious Impact's 6.6-point fall in survival if farmers stock more densely, which it assumes they do."
+  },
+  {
+   "id": "stocking_increase_pl_per_m2",
+   "domain": "positive",
+   "label": "Extra post-larvae stocked per square metre",
+   "section": "guesstimate",
+   "unit": "post-larvae / m²",
+   "format": "number",
+   "value": 1.15,
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "IIS",
+    "note": "IIS = SDI × HNT × FOM; HNT = (ODL − CDL) × HHN; FOM 25%, PTS 100%.",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Ambitious Impact assumes every farmer raises stocking by a quarter of what the extra aeration allows: 2.5 post-larvae per square metre per horsepower × 0.9 horsepower per mg/L × the 2 mg/L of oxygen added × 25%, about 1.15 (the Guesstimate at its inputs' means)."
+  },
+  {
+   "id": "days_alive_dying",
+   "domain": "positive",
+   "label": "Days a shrimp that dies during the crop lives",
+   "section": "guesstimate",
+   "unit": "days",
+   "format": "number",
+   "value": 47.5,
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "ANO",
+    "quote": "Average number of days alive: 0 to 95",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "The Guesstimate's average days alive of the shrimp that die (normal, 0 to 95)."
+  },
+  {
+   "id": "days_per_crop",
+   "domain": "positive",
+   "label": "Days per crop",
+   "section": "guesstimate",
+   "unit": "days",
+   "format": "number",
+   "value": 88.74,
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "NOD",
+    "quote": "Number of days per crop: 75 to 105",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "75 to 105 days (the Guesstimate's 90% range; best guess the middle, 88.7)."
+  },
+  {
+   "id": "shrimp_produced_before",
+   "section": "guesstimate",
+   "label": "Shrimp harvested per farm a year, before",
+   "format": "number",
+   "formula": "pl_per_m2 * farm_area_m2 * crops_per_year * survival_before",
+   "explainer": "Post-larvae stocked times survival (Guesstimate TNO7)."
+  },
+  {
+   "id": "shrimp_stocked_after",
+   "section": "guesstimate",
+   "label": "Post-larvae stocked per farm a year, after",
+   "format": "number",
+   "formula": "(pl_per_m2 + stocking_increase_pl_per_m2) * farm_area_m2 * crops_per_year",
+   "explainer": "With the stocking increase Ambitious Impact assumes (Guesstimate TNO13)."
+  },
+  {
+   "id": "survival_after",
+   "section": "guesstimate",
+   "label": "Survival from stocking to harvest, after",
+   "format": "percent",
+   "formula": "survival_before * survival_gain_factor - survival_drop_denser",
+   "explainer": "Better oxygen raises survival; denser stocking takes some of it back (Guesstimate SUR2)."
+  },
+  {
+   "id": "shrimp_produced_after",
+   "section": "guesstimate",
+   "label": "Shrimp harvested per farm a year, after",
+   "format": "number",
+   "formula": "shrimp_stocked_after * survival_after",
+   "explainer": "Guesstimate TNO14."
+  },
+  {
+   "id": "shrimp_farmed_per_farm_year",
+   "section": "guesstimate",
+   "label": "Shrimp farmed per farm a year, after (counting those that die by their days alive)",
+   "format": "number",
+   "formula": "(shrimp_stocked_after - shrimp_produced_after) * days_alive_dying / days_per_crop + shrimp_produced_after",
+   "explainer": "The shrimp Ambitious Impact counts as helped on each farm in a year (Guesstimate ANO1, 1.58 million at its inputs' means)."
+  },
+  {
+   "id": "subsidy_per_farm_year",
+   "section": "guesstimate",
+   "label": "Aeration subsidy per farm a year",
+   "format": "usd",
+   "formula": "subsidy_cost_per_lb * shrimp_weight_lb * shrimp_farmed_per_farm_year",
+   "explainer": "As the Guesstimate's subsidy cost (SUB) counts it per farm-year: cost per pound times the pounds of shrimp farmed."
+  },
+  {
+   "id": "staff_cost_share",
+   "domain": "share",
+   "section": "staff_pay",
+   "label": "Staff pay as a share of program cost",
+   "format": "percent",
+   "value": 0.69,
+   "kind": "estimate",
+   "source": {
+    "title": "Charity Entrepreneurship, Guesstimate model 16040: Crustacean Water Quality CEA (dissolved oxygen, aeration and stocking density), last edited 5 August 2020",
+    "url": "https://www.getguesstimate.com/models/16040",
+    "cell": "STA, FYC, CCP1, QJ",
+    "note": "(2 co-founders × $32,000 in year one + 50% × 9 years × $104,000 of staff pay) ÷ $775,000 of expected cost = 0.69, at the inputs' means.",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Staff pay as a share of the charity's expected cost in Ambitious Impact's Guesstimate: about 69% (co-founders and four local staff; the rest is travel, office and the aeration subsidies). The pay gap stays at the shared figure."
+  },
+  {
+   "id": "salary_gap",
+   "section": "staff_pay",
+   "label": "Pay gap versus comparable jobs elsewhere",
+   "format": "percent",
+   "explainer": "Field staff at nonprofits often earn somewhat less than in comparable jobs. Our judgment.",
+   "formula": "@staff_pay.gap_health_field"
+  },
+  {
+   "id": "salary_sacrifice",
+   "section": "staff_pay",
+   "label": "Salary forgone by staff per dollar of cost (in-kind donation)",
+   "format": "number",
+   "formula": "staff_cost_share * salary_gap / (1 - salary_gap)"
+  },
+  {
+   "id": "donor_cost_share",
+   "section": "staff_pay",
+   "label": "Share of the full cost paid in cash",
+   "format": "percent",
+   "formula": "1 / (1 + if($resource_shares, salary_sacrifice, 0))",
+   "explainer": "With credit by share of resources, staff's forgone pay counts as part of the cost, and staff get their share of the outcome. Off, this is 100%."
+  },
+  {
+   "id": "discount_rate",
+   "section": "timing",
+   "label": "Discount rate",
+   "format": "percent",
+   "formula": "$discount_rate",
+   "explainer": "The shared rate at which next year's good counts less (Your values). Ambitious Impact doesn't discount: the evaluator view pins it to 0, which makes the timing factor 1."
+  },
+  {
+   "id": "benefit_timing",
+   "section": "timing",
+   "label": "Share of the good left after discounting",
+   "format": "percent",
+   "formula": "npv(discount_rate, first_year_farms, p_success * (first_year_farms + farms_added_per_year * 1), p_success * (first_year_farms + farms_added_per_year * 2), p_success * (first_year_farms + farms_added_per_year * 3), p_success * (first_year_farms + farms_added_per_year * 4), p_success * (first_year_farms + farms_added_per_year * 5), p_success * (first_year_farms + farms_added_per_year * 6), p_success * (first_year_farms + farms_added_per_year * 7), p_success * (first_year_farms + farms_added_per_year * 8), p_success * (first_year_farms + farms_added_per_year * 9)) / sum(first_year_farms, p_success * (first_year_farms + farms_added_per_year * 1), p_success * (first_year_farms + farms_added_per_year * 2), p_success * (first_year_farms + farms_added_per_year * 3), p_success * (first_year_farms + farms_added_per_year * 4), p_success * (first_year_farms + farms_added_per_year * 5), p_success * (first_year_farms + farms_added_per_year * 6), p_success * (first_year_farms + farms_added_per_year * 7), p_success * (first_year_farms + farms_added_per_year * 8), p_success * (first_year_farms + farms_added_per_year * 9))",
+   "explainer": "The good comes with the farms in the programme each year (expected): the first year's farms, then, if the charity succeeds (50%), ten more each year, each staying to year ten. Discounted to the first year."
+  },
+  {
+   "id": "cost_timing",
+   "section": "timing",
+   "label": "Share of the cost left after discounting",
+   "format": "percent",
+   "formula": "npv(discount_rate, first_year_cost, p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 1)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 2)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 3)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 4)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 5)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 6)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 7)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 8)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 9))) / sum(first_year_cost, p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 1)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 2)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 3)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 4)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 5)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 6)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 7)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 8)), p_success * (charity_cost_per_year + subsidy_per_farm_year * (first_year_farms + farms_added_per_year * 9)))",
+   "explainer": "The costs by year (expected): the first year's cost, then, if the charity succeeds, the yearly running cost plus the subsidy for each farm in the programme. Discounted to the first year."
+  },
+  {
+   "id": "timing_factor",
+   "section": "timing",
+   "label": "Discounting: the good's share over the cost's",
+   "format": "percent",
+   "formula": "benefit_timing / cost_timing",
+   "explainer": "The good per dollar after discounting both at the shared rate, relative to Ambitious Impact's undiscounted ratio. Below 1 because the good grows with the farms reached while the costs are mostly flat staff pay."
+  },
+  {
+   "id": "wp_per_donor_dollar",
+   "section": "staff_pay",
+   "label": "Welfare points affected per dollar you give",
+   "format": "number",
+   "formula": "wp_per_dollar * donor_cost_share * timing_factor",
+   "explainer": "Ambitious Impact's welfare points per dollar (in our view without its counterfactual costs, so {{row:wp_per_dollar}}), times the share of the full cost paid in cash, times the discounting step."
+  },
+  {
+   "id": "wp_given_sentience_shrimp",
+   "section": "wp_bridge",
+   "label": "Welfare points per dollar you give, before the sentience discount: farmed shrimp",
+   "format": "number",
+   "formula": "wp_per_donor_dollar / probability_of_sentience",
+   "explainer": "Ambitious Impact's welfare points, all for farmed whiteleg shrimp, with its 12% probability that shrimp are sentient divided back out."
+  },
+  {
+   "id": "pain_days_shrimp",
+   "section": "wp_bridge",
+   "label": "Days of disabling pain spared per dollar you give: farmed shrimp",
+   "format": "number",
+   "formula": "wp_given_sentience_shrimp * @aim_wp.pain_days_per_wp_year",
+   "explainer": "Welfare-point-years for farmed shrimp times the days of disabling pain one welfare-point-year stands for (shared figure: 2.1, range 1.09 to 9.09, calibrated on Ambitious Impact's own welfare points and suffering-adjusted days for hens moved out of battery cages). These are the shrimp's own days, before weighing by species. The bridge from welfare points to days of pain (2.1, 1.09 to 9.09) is our judgment, not Ambitious Impact's figure (facts: aim_wp.pain_days_per_wp_year, kind judgment)."
+  },
+  {
+   "id": "farm_years_per_dollar",
+   "section": "farmers",
+   "label": "Farm-years in the programme per dollar",
+   "format": "small",
+   "formula": "shrimp_per_dollar / shrimp_farmed_per_farm_year",
+   "explainer": "The report's shrimp helped per dollar over the shrimp farmed on one farm in a year: about 228 farm-years for about $0.8 million (360 million shrimp ÷ 1.58 million a farm-year; 360 million ÷ 450 per dollar), chance of success included."
+  },
+  {
+   "id": "extra_kg_per_farm_year",
+   "section": "farmers",
+   "label": "Extra shrimp harvested per farm a year (kilograms)",
+   "format": "number",
+   "formula": "(shrimp_produced_after - shrimp_produced_before) * shrimp_weight_lb * 0.45359237",
+   "explainer": "Ambitious Impact's own scenario, the one its welfare points rest on: survival up 13.7%, stocking raised by a quarter of what the extra aeration allows, survival 6.6 points lower for it. About 7% more shrimp, some 1.2 tonnes a farm-year (0.45359237 kilograms to the pound). Without the stocking increase Ambitious Impact holds the harvest fixed and has farmers stock fewer post-larvae, a smaller saving."
+  },
+  {
+   "id": "farmgate_price_usd_per_kg",
+   "domain": "positive",
+   "section": "farmers",
+   "label": "Farm-gate price of whiteleg shrimp, Vietnam (2020 dollars a kilogram)",
+   "format": "usd",
+   "value": {
+    "low": 2.9,
+    "best": 4.5,
+    "high": 7.1
+   },
+   "interval": 0.9,
+   "shape": "lognormal",
+   "kind": "judgment",
+   "source": {
+    "title": "Engle et al. (2017), Journal of the World Aquaculture Society, Table 5 (Vietnam, L. vannamei, high and very high intensity); Viet Nam News Agency via Vietstock, 'Mekong Delta shrimp prices fall as COVID-19 hits demand' (28 March 2020)",
+    "url": "https://doi.org/10.1111/jwas.12423",
+    "quote": "Gross receipts $90,405 (high) and $151,695 (very high) per ha per year, yields 6,974 and 11,702 kg/ha/crop, 2 crops; 'white leg shrimp of 100 shrimp per kilogramme size now cost VND65,000 – 70,000 (US$2.74 - 2.95), around VND20,000 – 25,000 less than a year ago.'",
+    "note": "2015 survey: $90,405 ÷ 13,948 kg = $6.48 a kg for 59 to 72 shrimp a kg, $7.08 in 2020 dollars (US CPI 118.691 / 108.696). March 2020 (COVID low, smaller 100-a-kg shrimp): $2.74 to 2.95; a year earlier about VND 85,000 to 95,000 ($3.7 to 4.1). Vietstock: https://en.vietstock.vn/2020/03/mekong-delta-shrimp-prices-fall-as-covid-19-hits-demand-970-387164.htm",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "What a farmer gets for a kilogram of 13-gram whiteleg shrimp. Our judgment, $4.5 a kilogram in 2020 dollars, between the March 2020 price of smaller shrimp at the pandemic's low ($2.9) and the 2015 farm survey's average ($7.1 in 2020 dollars). Range ours."
+  },
+  {
+   "id": "feed_cost_usd_per_kg",
+   "domain": "positive",
+   "section": "farmers",
+   "label": "Feed cost per kilogram of shrimp harvested (2020 dollars)",
+   "format": "usd",
+   "value": {
+    "low": 1.6,
+    "best": 2.0,
+    "high": 2.5
+   },
+   "interval": 0.9,
+   "shape": "lognormal",
+   "kind": "estimate",
+   "source": {
+    "title": "Engle et al. (2017), Journal of the World Aquaculture Society, Table 5 (Vietnam, L. vannamei, high intensity)",
+    "url": "https://doi.org/10.1111/jwas.12423",
+    "quote": "Feed cost $25,615 per ha per year; yield 6,974 kg/ha/crop, 2 crops; feed conversion ratio 1.31",
+    "note": "$25,615 ÷ 13,948 kg = $1.84 a kg (2015), $2.01 in 2020 dollars. The report (section 4.1) puts the feed conversion ratio for extra shrimp at 1.5 and Vietnamese feed 10-15% dearer than elsewhere, the high end.",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "The feed an extra kilogram of shrimp needs, the main cost that grows with the harvest. The aeration's running cost is paid by the charity's subsidy; post-larvae for the extra stocking (about $90 a farm-year) and labour are left out as small. Range ours."
+  },
+  {
+   "id": "farmer_net_gain_per_dollar",
+   "section": "farmers",
+   "label": "Farmers' extra income per dollar of the charity's cost",
+   "format": "number",
+   "formula": "farm_years_per_dollar * extra_kg_per_farm_year * (farmgate_price_usd_per_kg - feed_cost_usd_per_kg)",
+   "explainer": "Extra shrimp sold less their feed, over the farm-years each dollar pays for.",
+   "unit": "dollars per dollar"
+  },
+  {
+   "id": "vnm_consumption_per_person",
+   "section": "farmers",
+   "label": "Consumption per person in Viet Nam (2020 US dollars a year, survey scale)",
+   "format": "usd",
+   "formula": "@survey_consumption.vnm_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.vnm_real_growth_survey_to_2024 - 1)) * @survey_consumption.vnm_consumption_price_level_2024 * @cpi.usa_2020 / @cpi.usa_2024",
+   "explainer": "Viet Nam's household-survey mean consumption, the site's one scale for money gained or lost by people (docs/normalization.md 2.14), in 2020 dollars like the costs and prices it is set against."
+  },
+  {
+   "id": "farmer_uov_per_dollar",
+   "section": "farmers",
+   "label": "Value per dollar a shrimp farmer gains (units of value)",
+   "format": "small",
+   "formula": "$uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * vnm_consumption_per_person)",
+   "explainer": "A dollar to a shrimp-farming family on the log scale of its consumption: the shared value of a doubled income over its consumption, at the shared multiple for owners and producers (docs/normalization.md 2.21). Most of the farms are family farms (report section 4.1)."
+  },
+  {
+   "id": "farmer_income_uov",
+   "section": "farmers",
+   "label": "Side effect: farmers' extra income per dollar you give (units of value)",
+   "format": "small",
+   "side_effect": "added",
+   "formula": "farmer_net_gain_per_dollar * farmer_uov_per_dollar * donor_cost_share * timing_factor",
+   "explainer": "A side effect Ambitious Impact names but doesn't count, at full weight by default (Your values): the farmers' gain per dollar you give, with the same share of the cost paid in cash and the same discounting as the shrimp. Ambitious Impact counts none of it (0 in the evaluator view).",
+   "published": 0
+  },
+  {
+   "id": "ced_shrimp",
+   "section": "species",
+   "label": "Chicken-equivalent pain days averted per dollar you give: farmed shrimp",
+   "format": "number",
+   "formula": "pain_days_shrimp * @welfare_ranges.shrimp_vs_chicken",
+   "explainer": "The days of pain for farmed shrimp, weighed by how much a shrimp can suffer relative to a chicken (Rethink Priorities' median, about a tenth of a chicken, with a very wide range). **Changed for consistency:** Ambitious Impact treated a shrimp as of equal moral weight to a chicken, beyond its 12% chance of sentience."
+  },
+  {
+   "id": "ced_from_uov",
+   "section": "species",
+   "label": "Farmers' extra income, in chicken pain days per dollar you give",
+   "format": "number",
+   "formula": "farmer_income_uov / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+   "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the farmers' income reaches healthy years through the shared money conversion, not the animal one."
+  },
+  {
+   "id": "ced_per_donor_dollar",
+   "section": "species",
+   "label": "Chicken-equivalent pain days averted per dollar you give",
+   "format": "number",
+   "formula": "ced_shrimp + ced_from_uov",
+   "explainer": "The days of disabling pain spared for shrimp, counted as a chicken's, plus the farmers' extra income on the same scale. The charity pays for the aeration itself (own delivery), so no mobiliser's share applies. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
+  }
  ],
  "output": {
   "row": "ced_per_donor_dollar",
   "unit": "ced",
   "label": "Chicken-equivalent pain days averted per dollar you give",
-  "native": {"row": "wp_per_dollar", "unit": "welfare points per dollar (subsidised aeration, after counterfactual costs)"},
-  "species": ["shrimp"]
+  "native": {
+   "row": "wp_per_dollar",
+   "unit": "welfare points per dollar (subsidised aeration, after counterfactual costs)"
+  },
+  "species": [
+   "shrimp"
+  ]
  },
  "theoretical": {
   "reason": "Ambitious Impact's estimate of the idea, written before the charity existed; not based on the charity's own results.",
