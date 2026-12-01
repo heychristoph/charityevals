@@ -1,6 +1,6 @@
 # Audit: ai-fish-farmer-advisory-charityevals, round 4 (scoped verification)
 Result: 298.9 ced/$ = 0.03412 years of healthy life per 1,000 dollars (range 0.000–0.2491, 22% of draws at or below zero, as audit-model prints them: the page's); cause median 0.0002199 (×155.2). Verdict: pass.
-Model-sha: 992ec3f3a1db56b8075c9b682f34497b6c636cf232c758887fb7f489b3f3afda
+Model-sha: 46e074d1de56c886f4d014eb8d10e39ea709056206682bf3a777f12b01e083ef
 Rules: 0.5.11
 Scope: round 3's one medium and the changes made in commit daf5de64 (model and write-up), plus any new high or medium those changes brought in. The changes are: `farm_household_size` = `@household_size.india * farm_household_ratio` (new judgment, 1.0, 0.8–1.3); `farmer_consumption_multiple` = `farm_household_consumption_multiple` (new judgment, 12.5, 7.5–25) / `farm_household_size`; and the log taken of the gain each farm achieves (new row `farmer_gain_achieved_per_farm_year` = full-practice gain × `implementation_adj` × `ai_vs_visit_adoption`, with those two taken out of `farmers_total_adj`). The programme is unchanged: a Telugu WhatsApp adviser for Andhra Pradesh carp grow-out farms, 800 farms by year five, four field officers, $1.612M over five years. Lows do not re-open a round. Round 3's low was checked in passing.
 Preflight: pass (no blocking line). I re-ran it on this sha and got the same output as preflight-r4.txt. Lows only: generated/distributions.json is missing and usage.json is stale (run `npx tsx scripts/summaries.ts`). audit-model: no invariant violation, no high lint, no household-size lint. Its one medium is "far-above" (×155 the cause's median). That is the farmers' income channel at the default weight of a chicken against a person. Rounds 1 to 3 ruled it right, and this round lowers it (ruling below).
@@ -35,3 +35,5 @@ Previous round:
 5. `farm_household_consumption_multiple` (judgment from FAO Table 25's margins, 0.017–0.056), with `loss_averted_share` and `averted_loss_margin_share` close behind.
 
 What would most improve the model: any measured mortality or emergency-harvest loss on unadvised Andhra Pradesh carp ponds, to replace the 8% judgment. After that, a survey of carp-farm household size and income in Andhra Pradesh, such as the NSS Situation Assessment Survey's land-class tables, would pin both household rows.
+
+Re-stamped (1 Dec 2026): Round 4's low fixed: the two AI-quality explainers say how they apply to the fish and to the farmers (wording only). Mechanical: headline unchanged, against daf5de64.
