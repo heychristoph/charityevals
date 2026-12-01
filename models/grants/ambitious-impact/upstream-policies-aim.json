@@ -3,8 +3,10 @@
  "name": "Upstream Policies: banning live bait fish in US states (Ambitious Impact, 2022 idea report)",
  "kind": "charity",
  "cause": "animal-welfare",
- "beneficiaries": {"USA":1},
- "beneficiaries_note": "The model's name: Upstream Policies: banning live bait fish in US states (Ambitious Impact, 2022 idea report).",
+ "beneficiaries": {
+  "USA": 1
+ },
+ "beneficiaries_note": "Farmed bait fish in Ohio, and the invertebrates and wild fish anglers would use instead.",
  "missing_data": {
   "thin_share": 1,
   "note": "Thin: an Ambitious Impact idea-stage estimate, made before the charity ran the work: reach and effect are projections from research on other programmes."
@@ -68,7 +70,7 @@
    "id": "credit",
    "title": "Costs counted (ours)",
    "kind": "ours",
-   "explainer": "charityevals' step, not Ambitious Impact's. Ambitious Impact reports welfare points per dollar of the charity's costs, and separately per dollar of the charity's and the government's costs (the state pays to enforce the ban). Our view keeps the figure per dollar of the charity's costs: the state acts only because of the campaign, so it is credited through the mobiliser's share, not as a co-funder."
+   "explainer": "charityevals' step, not Ambitious Impact's. Ambitious Impact reports welfare points per dollar of the charity's costs, and separately per dollar of the charity's and the government's costs (the state pays to enforce the ban). Our view keeps the figure per dollar of the charity's costs: the state acts only because of the campaign, so it is credited through the mobiliser's share, not as a co-funder, and its enforcement cost is netted from the good below."
   },
   {
    "id": "staff_pay",
@@ -89,12 +91,19 @@
    "explainer": "charityevals' bridge, not Ambitious Impact's. Ambitious Impact's welfare points (used until 2023) count one point of an animal's welfare score (−100 to +100) for one year, times its chance that the animal is sentient. We take the sentience discount out (Rethink Priorities' weights below already include it) and turn each welfare-point-year into days of disabling pain on the animal's own scale (shared figure, with a range)."
   },
   {
+   "id": "enforcement",
+   "title": "Ohio's enforcement cost (ours)",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's. The state enforces the ban only because of the campaign, so its money is a mobilised resource (docs/normalization.md 2.24): the charity is credited its share of the good less what that money costs Ohio's taxpayers, not of the good alone. The cost follows the report's own rule (10% of Ohio's bait fish sales a year) over the years the ban counts."
+  },
+  {
    "id": "species",
    "title": "In chicken pain days",
    "kind": "ours",
    "explainer": "charityevals' species step, the same for every animal model: days of pain for each species, weighed by how much it can suffer relative to a chicken (Rethink Priorities)."
   }
  ],
+ "story": {"sentence":"$1,000 pays for **{1000 / charity_discounted_costs|%} of a campaign** for Ohio to ban fishing with live bait fish, sparing farmed bait fish **{1000 * pain_days_fish} days of disabling pain**, less the pain of the worms and maggots anglers would use instead.","questions":{"years_counted":"How many years sooner does the state ban live bait fish because of the campaign?","mobiliser_share":"How much of the good done by the state's ban counts as the campaign's own?","probability_of_success":"What is the chance the campaign wins a ban?","invertebrates_per_bait_fish":"How many worms or maggots does an angler use in place of one bait fish?","share_to_invertebrates":"What share of anglers switch to live worms, maggots or leeches?","welfare_gain_per_fish":"On a scale from −100 (the worst life) to 100 (the best), how far below zero is a farmed bait fish's life?","days_farmed_fish":"For how many days does a farmed bait fish suffer?"},"steps":[{"total":"1000|$","text":"given to Upstream Policies"},{"op":"÷ {charity_discounted_costs|$}","text":"the cost of a whole state campaign, in today's money"},{"total":"1000 / charity_discounted_costs|%","text":"of a campaign for Ohio to ban live bait fish"},{"op":"× {charity_discounted_costs * pain_days_fish}","text":"days of disabling pain the whole campaign spares fish, allowing for the chance it fails and anglers who catch their own"},{"total":"1000 * pain_days_fish","text":"days of disabling pain spared for fish"},{"op":"× {result * ced_fish / (ced_fish + ced_insect + enforcement_ced) / (1000 * pain_days_fish)}","text":"years of healthy life for each, weighing how much a fish can suffer and sharing credit with the state, with your values"},{"total":"result * ced_fish / (ced_fish + ced_insect + enforcement_ced)|y","text":"years of healthy life from the fish"},{"op":"− {-result * ced_insect / (ced_fish + ced_insect + enforcement_ced)|y}","text":"for the worms, maggots and leeches anglers would use instead"},{"op":"− {-result * enforcement_ced / (ced_fish + ced_insect + enforcement_ced)|y}","text":"for what enforcing the ban costs Ohio's taxpayers"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "discount_rate",
@@ -137,7 +146,11 @@
    "unit": "years",
    "format": "number",
    "domain": "positive",
-   "value": 5,
+   "value": {
+    "low": 3,
+    "best": 5,
+    "high": 8
+   },
    "kind": "judgment",
    "source": {
     "title": "Charity Entrepreneurship, Ban the use of live-bait fish (research report, October 2022)",
@@ -146,7 +159,7 @@
     "note": "AIM's own copy answers 403; read in the full copy the US National Aquaculture Association hosts (https://nationalaquacultureassociation.growthzoneapp.com/ap/CloudFile/Download/pRmEAjYr).",
     "quote": "We estimated the time taken for a campaign to be successful as five years."
    },
-   "explainer": "Ambitious Impact's judgment, the same for all its 2022 animal welfare reports. Its welfare points start in year 6 and every year is discounted from today, as in its sister sheet for the 2022 import-ban idea."
+   "explainer": "Ambitious Impact's judgment, the same for all its 2022 animal welfare reports. Its welfare points start in year 6 and every year is discounted from today, as in its sister sheet for the 2022 import-ban idea. The range (3 to 8 years) is ours, around Ambitious Impact's figure for all its 2022 policy ideas."
   },
   {
    "id": "years_counted",
@@ -155,8 +168,8 @@
    "unit": "years",
    "format": "number",
    "formula": "$win_years_counted",
-   "published": 35,
-   "explainer": "Changed for consistency: reads the shared \"Years a won reform counts before it would have come anyway\" (5 by default), like every model that credits a won reform (docs/normalization.md 2.9). Ambitious Impact's total of 8.69 billion welfare points if the campaign succeeds is 35 years of a constant yearly figure, years 6 to 40, discounted at 4% (the structure of its 2022 sheets; the report's figures reproduce with it), as if Ohio would never ban live bait fish otherwise; those 35 years are kept as the evaluator's and used in the evaluator view. The five years until the ban and every year counted are discounted at \"Next year's good counts less by\", as Ambitious Impact does."
+   "published": 45,
+   "explainer": "Changed for consistency: reads the shared \"Years a won reform counts before it would have come anyway\" (5 by default), like every model that credits a won reform (docs/normalization.md 2.9). Ambitious Impact's total of 8.69 billion welfare points if the campaign succeeds is 45 years, years 6 to 50, of its yearly 510 million, discounted at 4% (8,685,484,766 / 17.030 = 510,000,000.02, a round number, so this is the sheet's span), as if Ohio would never ban live bait fish otherwise; those 45 years are kept as the evaluator's and used in the evaluator view. The five years until the ban and every year counted are discounted at \"Next year's good counts less by\", as Ambitious Impact does."
   },
   {
    "id": "annual_wps_if_successful",
@@ -164,16 +177,16 @@
    "section": "cea",
    "format": "number",
    "domain": "signed",
-   "value": 566163365.8,
+   "value": 510000000,
    "kind": "estimate",
    "source": {
     "title": "Charity Entrepreneurship, Ban the use of live-bait fish (research report, October 2022)",
     "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_9561fda2fca64c9e832bf5d602d61f71.pdf",
-    "page": "18",
-    "note": "AIM's own copy answers 403; read in the full copy the US National Aquaculture Association hosts (https://nationalaquacultureassociation.growthzoneapp.com/ap/CloudFile/Download/pRmEAjYr). Not stated by the report: backed out of its total, which is this yearly figure over years 6 to 40 discounted at 4% (8,685,484,766 / 15.341). The sheet itself is no longer public (401 on 2026-12-01).",
-    "quote": "Total WPs affected (if campaign is successful) 8,685,484,766"
+    "page": "24 and 18",
+    "note": "AIM's own copy answers 403; read in the full copy the US National Aquaculture Association hosts (https://nationalaquacultureassociation.growthzoneapp.com/ap/CloudFile/Download/pRmEAjYr). The sheet's figure is 510 million: the report's total if successful, 8,685,484,766, is exactly 510,000,000 over years 6 to 50 discounted at 4%, and the report's per-dollar interval (−115.83 to 1,263.58 around 537.02) scaled to 510 million gives −110.0 million to 1,200.0 million, the interval quoted. The sheet itself is no longer public (401 on 2026-12-01).",
+    "quote": "We estimate a welfare point gain of 500M points, with a 95% CI of -110M to 1.2B."
    },
-   "explainer": "Welfare points gained by bait fish no longer farmed in Ohio, less those lost by the extra invertebrates (worms, maggots, leeches) anglers would use instead and by the wild fish they would catch as bait, in a year once the ban is in force. The report states the inputs (section 8.2) and the total over the years, not this yearly figure: we back it out of the total. It is about 19% above what the report's stated best guesses give through its Guesstimate model's formulas (477 million; see the bridge below): the sheet seems to carry the Guesstimate model's simulated mean, which runs above the medians when inputs are skewed. The report's 90% interval for the result (−115.83 to 1,263.58 welfare points per dollar) puts this yearly figure between about −122 million and 1.33 billion: the ban could do net harm if many anglers switch to live invertebrates."
+   "explainer": "Welfare points gained by bait fish no longer farmed in Ohio, less those lost by the extra invertebrates (worms, maggots, leeches) anglers would use instead and by the wild fish they would catch as bait, in a year once the ban is in force: the mean of Ambitious Impact's Guesstimate model (\"500M\" in the report's text, 510 million in the sheet), 90% interval −110 million to 1.2 billion: the ban could do net harm if many anglers switch to live invertebrates. The report's stated best guesses through the Guesstimate formulas give 477 million, 6.5% less (medians against the simulation's mean). The interval isn't drawn here, because our split below divides by this figure; the parts carry the uncertainty instead."
   },
   {
    "id": "discounted_wps_if_successful",
@@ -294,7 +307,7 @@
     "note": "AIM's own copy answers 403; read in the full copy the US National Aquaculture Association hosts (https://nationalaquacultureassociation.growthzoneapp.com/ap/CloudFile/Download/pRmEAjYr). Backed out of the report's two results (expected welfare points / 439.78, less the charity's discounted costs).",
     "quote": "we took a conservative estimate that enforcement of a use ban would roughly cost 10% of the total value of the total industry size of bait fish in Ohio where sales of bait fish totalled $2,131,000 in 2018"
    },
-   "explainer": "Ohio's cost of enforcing the ban (audits, routine visits), which Ambitious Impact puts at 10% of the state's $2.131 million bait fish sales (2018) a year. The report doesn't give the discounted total, and the sheet is no longer public, so we back it out of the report's two results: $357,618. Charged at the chance of success over years 6 to 40, as the charity's later years are, 10% of $2.131 million would come to $326,916, which would give 446 rather than 439.78 welfare points per dollar: the sheet must have counted somewhat more (perhaps an inflation adjustment). Our view doesn't use this figure (see Costs counted)."
+   "explainer": "Ohio's cost of enforcing the ban (audits, routine visits), which Ambitious Impact puts at 10% of the state's $2.131 million bait fish sales (2018) a year. The report doesn't give the discounted total, and the sheet is no longer public, so we back it out of the report's two results: $357,618. Charged at the chance of success over years 6 to 50, as the welfare points are, 10% of $2.131 million would come to $362,917, which would give 438.6 rather than 439.78 welfare points per dollar: the sheet counted somewhat less, in a way the report doesn't say. Our view doesn't use this figure: it nets the state's cost from the report's rule over the years it counts (section \"Ohio's enforcement cost\")."
   },
   {
    "id": "total_discounted_costs",
@@ -325,7 +338,7 @@
    "label": "Welfare points affected per dollar of the costs counted",
    "format": "number",
    "formula": "wps_charity_costs",
-   "explainer": "Ambitious Impact's figure per dollar of the charity's costs. Ohio would enforce the ban only because of the campaign, so it is no co-funder: it is credited through the mobiliser's share below (docs/normalization.md 2.24), and its enforcement costs stay out of the cost with credit by share of resources on or off (Ambitious Impact's figure per dollar of all costs is 439.78). Its enforcement money isn't netted from the good: welfare points have no money value (redirected public money outside money moved, aid and climate is not yet netted, 2.24). Compliance costs (docs/normalization.md 2.21): none counted, as no analysis gives one: no state has assessed a ban on live bait fish, and the bait fish farmers' lost sales (Ohio's $2.1 million a year) have no regulatory impact analysis."
+   "explainer": "Ambitious Impact's figure per dollar of the charity's costs. Ohio would enforce the ban only because of the campaign, so it is no co-funder: it is credited through the mobiliser's share below (docs/normalization.md 2.24), and its enforcement costs stay out of the cost with credit by share of resources on or off (Ambitious Impact's figure per dollar of all costs is 439.78). Instead, as 2.24's Costs rule asks for an adopter's spending, the state's enforcement money is netted from the good, valued as what it costs Ohio's taxpayers, and the mobiliser's share applies to the good less that cost (section \"Ohio's enforcement cost\"). Compliance costs (docs/normalization.md 2.21): none counted, as no analysis gives one: no state has assessed a ban on live bait fish, and the bait fish farmers' lost sales (Ohio's $2.1 million a year) have no regulatory impact analysis."
   },
   {
    "id": "staff_cost_share",
@@ -381,7 +394,7 @@
     "quote": "the number of bait fish in Ohio was estimated to be 78M (60M-100M)",
     "cell": "Guesstimate 20381!NOB"
    },
-   "explainer": "From Ohio's $2.131 million of bait fish sales in 2018 (USDA) at an average 37.05 bait fish per dollar.",
+   "explainer": "From Ohio's $2.131 million of bait fish sales in 2018 (USDA) at an average 37.05 bait fish per dollar. This counts the bait fish Ohio's farms sell, not the bait fish Ohio's anglers use, part of which come from other states (most US freshwater bait fish are raised in Arkansas); the two may differ either way.",
    "value": {
     "low": 60000000.0,
     "best": 78000000.0,
@@ -502,7 +515,7 @@
    "label": "Share of anglers switching to live invertebrates",
    "format": "percent",
    "domain": "share",
-   "kind": "estimate",
+   "kind": "judgment",
    "source": {
     "title": "Charity Entrepreneurship, Ban the use of live-bait fish (research report, October 2022)",
     "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_9561fda2fca64c9e832bf5d602d61f71.pdf",
@@ -511,7 +524,7 @@
     "quote": "we subjectively settled on a point estimate of 30%, with a CI of 25% to 35%",
     "cell": "Guesstimate 20381!POA1"
    },
-   "explainer": "From Rethink Priorities' survey of over 2,000 anglers for this report: 33.3% would buy invertebrates (25% weighting by how much bait they buy).",
+   "explainer": "Ambitious Impact's choice, \"subjectively settled\" between the two survey figures: in Rethink Priorities' survey of over 2,000 anglers for this report, 33.3% would buy invertebrates (25% weighting by how much bait they buy).",
    "value": {
     "low": 0.25,
     "best": 0.3,
@@ -524,21 +537,21 @@
    "label": "Invertebrates used per bait fish replaced",
    "format": "number",
    "domain": "positive",
-   "kind": "judgment",
+   "kind": "estimate",
    "source": {
     "title": "Charity Entrepreneurship, Ban the use of live-bait fish (research report, October 2022)",
     "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_9561fda2fca64c9e832bf5d602d61f71.pdf",
-    "page": "22",
-    "note": "AIM's own copy answers 403; read in the full copy the US National Aquaculture Association hosts (https://nationalaquacultureassociation.growthzoneapp.com/ap/CloudFile/Download/pRmEAjYr). The same input in AIM's Guesstimate model of the idea (https://www.getguesstimate.com/models/20381, cell HMN), which gives the range as a 90% interval.",
-    "quote": "we took a conservative estimate of 100 invertebrates per bait fish, with a CI of 40 to 200",
-    "cell": "Guesstimate 20381!HMN"
+    "page": "21 to 22",
+    "note": "AIM's own copy answers 403; read in the full copy the US National Aquaculture Association hosts (https://nationalaquacultureassociation.growthzoneapp.com/ap/CloudFile/Download/pRmEAjYr). Ambitious Impact's own figure, 100 (\"we took a conservative estimate of 100 invertebrates per bait fish, with a CI of 40 to 200\", p.22; Guesstimate cell HMN, https://www.getguesstimate.com/models/20381), is kept for the evaluator view.",
+    "quote": "The average quantity was 39.72, with a median of 20, a mode of 50, and a 25% quartile of 5 and 75% quartile of 50."
    },
-   "explainer": "Rethink Priorities' follow-up survey gave a mean of 39.72 (median 20); maggots sell 500 to 2,500 to the pint. Ambitious Impact chose 100 as a conservative figure.",
+   "explainer": "Changed for consistency: our view takes the best guess where a source gives one, not a conservative case. Rethink Priorities' follow-up survey of anglers who said they would switch to worms or maggots asked how many they would buy for each bait fish: a mean of 39.72, a median of 20. We use the mean, because the figure multiplies a total over all anglers; the median, 20, is the low end, and Ambitious Impact's conservative 100 (which allows for maggots sold 500 to 2,500 to the pint) the high end. Ambitious Impact's 100 is used in the evaluator view.",
    "value": {
-    "low": 40,
-    "best": 100,
-    "high": 200
-   }
+    "low": 20,
+    "best": 39.72,
+    "high": 100
+   },
+   "published": 100
   },
   {
    "id": "welfare_loss_per_invertebrate",
@@ -608,7 +621,7 @@
    "label": "Share of bait fish anglers would catch themselves instead",
    "format": "percent",
    "domain": "share",
-   "kind": "estimate",
+   "kind": "judgment",
    "source": {
     "title": "Charity Entrepreneurship, Ban the use of live-bait fish (research report, October 2022)",
     "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_9561fda2fca64c9e832bf5d602d61f71.pdf",
@@ -617,7 +630,7 @@
     "quote": "we subjectively settled on a point estimate of 13% of anglers catching their own bait fish, with a CI of 8.3%-20.0%",
     "cell": "Guesstimate 20381!POB"
    },
-   "explainer": "Rethink Priorities' survey: 8.2% of US respondents would catch their own bait fish, 18.6% to 19.5% weighting by how much bait they buy.",
+   "explainer": "Ambitious Impact's choice, \"subjectively settled\" between the survey figures: in Rethink Priorities' survey, 8.2% of US respondents would catch their own bait fish, 18.6% to 19.5% weighting by how much bait they buy.",
    "value": {
     "low": 0.082,
     "best": 0.13,
@@ -664,28 +677,46 @@
    }
   },
   {
+   "id": "production_response",
+   "section": "parts",
+   "label": "Fall in production per bait animal no longer bought",
+   "format": "percent",
+   "formula": "@sad_factors.production_response",
+   "published": 1,
+   "explainer": "Changed for consistency: when fewer farmed animals are bought, prices fall and others buy a little more, so production falls by less (0.76 per unit, Norwood and Lusk; facts: sad_factors.production_response). The site's rule for every animals-spared path (docs/normalization.md 2.9) was written for diet change; it applies here because the ban works through demand: fewer farmed bait fish bought in Ohio, more farmed invertebrates bought instead. Ambitious Impact counts one animal less bought as one less bred (1), kept in the evaluator view. The wild fish anglers catch themselves are no market response and don't take it."
+  },
+  {
+   "id": "harm_compliance_share",
+   "section": "parts",
+   "label": "Share of anglers whose bait changes (complying with the ban), applied to the harms",
+   "format": "percent",
+   "formula": "compliance_rate",
+   "published": 1,
+   "explainer": "Our correction of Ambitious Impact's formula: its good counts only the anglers who comply with the ban (75%), but its harms are computed on all bait fish. Anglers who don't comply keep using bait fish, so they don't switch to invertebrates or catch their own; the survey shares answer \"if you could no longer buy bait fish\". So the harms take the same compliance share. Ambitious Impact's Guesstimate model leaves it out (1), kept in the evaluator view."
+  },
+  {
    "id": "benefit_wp_year",
    "section": "parts",
    "label": "Welfare points gained a year by farmed bait fish not bred",
    "format": "number",
-   "formula": "bait_fish_per_year * share_factory_farmed * compliance_rate * welfare_gain_per_fish * sentience_fish * days_farmed_fish / 365",
-   "explainer": "The Guesstimate model's formula (cell EM) at the report's best guesses."
+   "formula": "bait_fish_per_year * share_factory_farmed * compliance_rate * welfare_gain_per_fish * sentience_fish * days_farmed_fish / 365 * production_response",
+   "explainer": "The Guesstimate model's formula (cell EM) at the report's best guesses, times the fall in production. AIM's welfare score is the fish's net welfare, standing in for its suffering, so the good counted is a floor: the suffering spared alone would be larger (docs/normalization.md 2.25 counts the suffering in lives that never start, and no source splits the score)."
   },
   {
    "id": "invertebrate_harm_wp_year",
    "section": "parts",
    "label": "Welfare points lost a year by invertebrates used as bait instead",
    "format": "number",
-   "formula": "bait_fish_per_year * share_to_invertebrates * invertebrates_per_bait_fish * welfare_loss_per_invertebrate * days_invertebrate / 365 * sentience_invertebrates",
-   "explainer": "The Guesstimate model's formula (cell HDT2) at the report's best guesses. Its base is all bait fish, before the compliance and factory-farmed shares, as in Ambitious Impact's model."
+   "formula": "bait_fish_per_year * harm_compliance_share * share_to_invertebrates * invertebrates_per_bait_fish * welfare_loss_per_invertebrate * days_invertebrate / 365 * sentience_invertebrates * production_response",
+   "explainer": "The Guesstimate model's formula (cell HDT2) at the report's best guesses, its base all bait fish, times the share of anglers complying (our correction) and the rise in production. AIM's welfare score for the invertebrates is net welfare, standing in for their suffering, so this harm is a floor too."
   },
   {
    "id": "wild_caught_harm_wp_year",
    "section": "parts",
    "label": "Welfare points lost a year by wild fish caught for bait instead",
    "format": "number",
-   "formula": "bait_fish_per_year * share_catching_own * welfare_loss_wild_caught * days_wild_caught / 365 * sentience_fish",
-   "explainer": "The Guesstimate model's formula (cell HDT3) at the report's best guesses."
+   "formula": "bait_fish_per_year * harm_compliance_share * share_catching_own * welfare_loss_wild_caught * days_wild_caught / 365 * sentience_fish",
+   "explainer": "The Guesstimate model's formula (cell HDT3) at the report's best guesses, times the share of anglers complying (our correction)."
   },
   {
    "id": "wp_per_dollar_per_wp_year",
@@ -693,7 +724,7 @@
    "label": "Welfare points per dollar you give, per welfare point a year once the ban is in force",
    "format": "small",
    "formula": "wp_per_donor_dollar / annual_wps_if_successful",
-   "explainer": "What one welfare point a year, once the ban is in force, is worth per dollar given, after the chance of success, the years counted, discounting and costs. Multiplying each part below by it splits the result by animal.\n\nThe parts come from the report's stated best guesses, which net 477 million welfare points a year against the 566 million behind Ambitious Impact's result: our view follows the stated inputs, so it counts about 16% fewer welfare points than Ambitious Impact's figure at the same steps. We can't split Ambitious Impact's own figure, as the sheet that holds it is no longer public."
+   "explainer": "What one welfare point a year, once the ban is in force, is worth per dollar given, after the chance of success, the years counted, discounting and costs. Multiplying each part below by it splits the result by animal.\n\nThe parts come from the report's stated best guesses, with our changes (the survey's mean for invertebrates per bait fish, compliance on the harms, the production response). At AIM's own inputs they net 477 million welfare points a year, 6.5% below the 510 million behind Ambitious Impact's result (the Guesstimate model's simulated mean, against our medians); with our changes they net about 497 million. We can't split Ambitious Impact's own figure, as the sheet that holds it is no longer public."
   },
   {
    "id": "wp_given_sentience_fish",
@@ -741,7 +772,74 @@
    "label": "Chicken-equivalent pain days averted per dollar you give: invertebrates used as bait (negative)",
    "format": "number",
    "formula": "pain_days_insect * @welfare_ranges.insect_vs_chicken",
-   "explainer": "The days of pain added for bait invertebrates, weighed by how much an insect can suffer relative to a chicken. The weight is a stand-in, our judgment: Rethink Priorities' black soldier fly, with the silkworm and the bee as the range (facts: welfare_ranges.insect_vs_chicken, kind judgment). Maggots are fly larvae, so the fly fits them; Rethink Priorities estimated no earthworm or leech, and the insect weight stands in for them too."
+   "explainer": "The days of pain added for bait invertebrates, weighed by how much an insect can suffer relative to a chicken. The weight is a stand-in, our judgment: Rethink Priorities' black soldier fly, with the silkworm and the bee as the range (facts: welfare_ranges.insect_vs_chicken, kind judgment). Maggots are fly larvae, so the fly fits them; Rethink Priorities estimated no earthworm or leech (annelids, not insects), and the insect weight stands in for them too. Earthworms (nightcrawlers) are probably most of the live invertebrate bait sold in the US, so if they can suffer less than a fly, this weight overstates the harm."
+  },
+  {
+   "id": "ohio_bait_fish_sales",
+   "section": "enforcement",
+   "label": "Ohio's bait fish sales a year",
+   "format": "usd",
+   "domain": "positive",
+   "value": 2131000,
+   "kind": "observed",
+   "source": {
+    "title": "Charity Entrepreneurship, Ban the use of live-bait fish (research report, October 2022)",
+    "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_9561fda2fca64c9e832bf5d602d61f71.pdf",
+    "page": "19",
+    "note": "AIM's own copy answers 403; read in the full copy the US National Aquaculture Association hosts (https://nationalaquacultureassociation.growthzoneapp.com/ap/CloudFile/Download/pRmEAjYr).",
+    "quote": "sales of bait fish totalled $2,131,000 in 2018 (USDA, 2018c)"
+   },
+   "explainer": "USDA's 2018 census of aquaculture, as the report gives it."
+  },
+  {
+   "id": "enforcement_cost_share",
+   "section": "enforcement",
+   "label": "Enforcement cost, as a share of the bait fish industry's sales",
+   "format": "percent",
+   "domain": "share",
+   "value": 0.1,
+   "kind": "judgment",
+   "source": {
+    "title": "Charity Entrepreneurship, Ban the use of live-bait fish (research report, October 2022)",
+    "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_9561fda2fca64c9e832bf5d602d61f71.pdf",
+    "page": "19",
+    "note": "AIM's own copy answers 403; read in the full copy the US National Aquaculture Association hosts (https://nationalaquacultureassociation.growthzoneapp.com/ap/CloudFile/Download/pRmEAjYr).",
+    "quote": "we took a conservative estimate that enforcement of a use ban would roughly cost 10% of the total value of the total industry size of bait fish in Ohio"
+   },
+   "explainer": "Ambitious Impact's judgment: it found no data on the cost of audits or the revenue from penalties."
+  },
+  {
+   "id": "enforcement_cost_per_year",
+   "section": "enforcement",
+   "label": "Ohio's cost of enforcing the ban, a year",
+   "format": "usd",
+   "formula": "ohio_bait_fish_sales * enforcement_cost_share"
+  },
+  {
+   "id": "gov_costs_ours",
+   "section": "enforcement",
+   "label": "Ohio's enforcement cost, discounted, over the years the ban counts",
+   "format": "usd",
+   "formula": "enforcement_cost_per_year * probability_of_success * pv_annuity_due(1, discount_rate, years_counted) / (1 + discount_rate) ^ (years_until_effect + 1)",
+   "explainer": "The yearly cost at the chance of success, over the same years as the good (the shared years a won reform counts, after the five-year campaign), discounted from today. In the evaluator view (45 years) this comes to $362,917 against the $357,618 implied by the report's two results."
+  },
+  {
+   "id": "enforcement_uov_per_donor_dollar",
+   "section": "enforcement",
+   "label": "Ohio's enforcement cost per dollar you give, units of value (negative)",
+   "format": "small",
+   "unit": "uov / $",
+   "formula": "-gov_costs_ours / charity_discounted_costs * donor_cost_share * $uov_per_ln_consumption * @public_funds.mcpf / (@public_funds.us_state_local_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+   "explainer": "The state's money spent on enforcement, per dollar of the charity's costs (and of your gift), valued as what it costs Ohio's taxpayers: each dollar of public money costs them the marginal cost of public funds (facts: public_funds.mcpf), on the log scale of their consumption (US household spending per person, facts: united_states.ce_expenditure_per_person_2024, times how state and local taxes fall, facts: public_funds.us_state_local_payer_multiple), as docs/normalization.md 2.23 and 2.24 value public money. Negative: a cost."
+  },
+  {
+   "id": "enforcement_ced",
+   "section": "enforcement",
+   "label": "Ohio's enforcement cost, in chicken-equivalent pain days per dollar you give (negative)",
+   "format": "number",
+   "formula": "enforcement_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+   "published": 0,
+   "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the taxpayers' cost reaches healthy years through the shared money conversion, not the animal one. Ambitious Impact counts the state's cost only in its second figure (439.78 per dollar of all costs), not by netting it (0 in the evaluator view)."
   },
   {
    "id": "mobiliser_share",
@@ -756,8 +854,8 @@
    "section": "species",
    "label": "Chicken-equivalent pain days averted per dollar you give",
    "format": "number",
-   "formula": "(ced_fish + ced_insect) * mobiliser_share",
-   "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nDays of disabling pain spared, fish less invertebrates, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
+   "formula": "(ced_fish + ced_insect + enforcement_ced) * mobiliser_share",
+   "explainer": "Times the charity's share of the good that others carry out (mobiliser_share), applied to the good less the state's enforcement cost (docs/normalization.md 2.24, Costs).\n\nDays of disabling pain spared, fish less invertebrates, counted as a chicken's, less the state's cost in the same unit. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
   }
  ],
  "output": {
@@ -775,7 +873,7 @@
  },
  "theoretical": {
   "reason": "Ambitious Impact's estimate of the idea, written before the charity existed; not based on the charity's own results.",
-  "runs": "Upstream Policies, set up in 2023 with Charity Entrepreneurship's funding, backs state bills and petitions to restrict imports and use of live freshwater baitfish (minnows), framed around invasive species and fish diseases: New Hampshire's HB 720 (voted down 2025), New York's A03330 (in committee), Delaware's HB 431 (signed 2024, letting the state regulate live bait) and a Colorado petition (2025), according to the American Sportfishing Association's 2025 brief, an opposing industry source. Its site gives its mission as keeping waters healthy and native fish populations strong.",
+  "runs": "Upstream Policies, set up in 2023 with Charity Entrepreneurship's funding, backs state bills and petitions to restrict live freshwater baitfish (minnows), mostly by banning their import from other states, framed around invasive species and fish diseases rather than fish welfare: New Hampshire's HB 720 (voted down 2025), New York's A03330 (in committee), Delaware's HB 431 (signed 2024, letting the state regulate live bait) and a Colorado petition (filed 2025, denied in August 2025), according to the American Sportfishing Association's 2025 brief, an opposing industry source. Its site gives its mission as keeping waters healthy and native fish populations strong.",
   "url": "https://www.upstreampolicies.org/",
   "checked": "2026-12-01"
  },
@@ -812,16 +910,20 @@
     "text": "days of disabling pain spared for fish"
    },
    {
-    "op": "× {result * ced_fish / (ced_fish + ced_insect) / (1000 * pain_days_fish)}",
+    "op": "× {result * ced_fish / (ced_fish + ced_insect + enforcement_ced) / (1000 * pain_days_fish)}",
     "text": "years of healthy life for each, weighing how much a fish can suffer and sharing credit with the state, with your values"
    },
    {
-    "total": "result * ced_fish / (ced_fish + ced_insect)|y",
+    "total": "result * ced_fish / (ced_fish + ced_insect + enforcement_ced)|y",
     "text": "years of healthy life from the fish"
    },
    {
-    "op": "− {-result * ced_insect / (ced_fish + ced_insect)|y}",
+    "op": "− {-result * ced_insect / (ced_fish + ced_insect + enforcement_ced)|y}",
     "text": "for the worms, maggots and leeches anglers would use instead"
+   },
+   {
+    "op": "− {-result * enforcement_ced / (ced_fish + ced_insect + enforcement_ced)|y}",
+    "text": "for what enforcing the ban costs Ohio's taxpayers"
    },
    {
     "total": "result|y",
