@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseUnit } from "./units";
-import { charityAliases, copiedFigureProblems, kindProblems, pairKey, peerMentionProblems, sharedFactProblems, simulationProblems, typedValue, unitProblems } from "./preflight";
+import { charityAliases, copiedFigureProblems, gapProblems, kindProblems, pairKey, peerMentionProblems, sharedFactProblems, simulationProblems, typedValue, unitProblems } from "./preflight";
 import { CONTEXT_ONLY, lintModel } from "./lint";
 import { checkModel } from "./check-model";
 import { assumptionValues } from "./model";
@@ -283,5 +283,27 @@ describe("peer mentions", () => {
   it("checks the summary and write-up without repeating lint's and check.ts's comparisons", () => {
     const ps = texts([], { summary: "Lower than the Against Malaria Foundation model. The AMF model reads the same." }, "As in our New Incentives model.");
     expect(ps.map((p) => `${p.where}: ${phrases([p])[0]}`)).toEqual(["summary: The AMF model", "write-up: As in our New Incentives model"]);
+  });
+});
+
+describe("gaps", () => {
+  const catchAll = { id: "unmodelled_benefits_adj", label: "Benefits not modelled", value: { low: 0.1, best: 0.3, high: 0.5 }, kind: "judgment", explainer: "Other outcomes of the same programme, as in its evaluations." };
+  const gap = { what: "Teacher training", handling: "catch-all", share: 0.3, of: "result", note: "Folded into the catch-all share: no recipe fits." };
+  it("wants our own model to say what it leaves out, an empty list when nothing", () => {
+    expect(gapProblems(one(model([])).lib, one(model([])).m).map((p) => p.severity)).toEqual(["high"]);
+    const none = one(model([], { gaps: [] }));
+    expect(gapProblems(none.lib, none.m)).toEqual([]);
+  });
+  it("wants a catch-all of a fifth or more of the result listed", () => {
+    const silent = one(model([catchAll], { gaps: [] }));
+    expect(where(gapProblems(silent.lib, silent.m), "gaps")).toEqual(["unmodelled_benefits_adj"]);
+    const listed = one(model([catchAll], { gaps: [gap] }));
+    expect(gapProblems(listed.lib, listed.m)).toEqual([]);
+  });
+  it("asks what a share is of, and leaves evaluators' models alone", () => {
+    const loose = one(model([], { gaps: [{ ...gap, of: undefined }] }));
+    expect(gapProblems(loose.lib, loose.m).map((p) => p.severity)).toEqual(["low"]);
+    const theirs = one(model([], { id: "unit-test-givewell", owner: "givewell" }));
+    expect(gapProblems(theirs.lib, theirs.m)).toEqual([]);
   });
 });

@@ -17,7 +17,7 @@ bridges      (ours) other units' outcomes into the output unit, fixed rows (norm
 extras       deaths (wellbeing), moved_money and careers (policy-research-meta), conversion (climate)
 ```
 
-Skeletons: `../templates/<family>.json` (from `../scripts/gen-templates.py`); src/engine/templates.ts
+Skeletons: `../templates/<family>.json`; src/engine/templates.ts
 lists each family's required rows, bounds, basis and shared reads, which the lint enforces.
 
 ## Glossary
@@ -25,7 +25,7 @@ lists each family's required rows, bounds, basis and shared reads, which the lin
 - **DALY**: disability-adjusted life year, a year of healthy life lost; the site's scale is DALYs averted per $1,000.
 - **uov** (units of value): GiveWell's unit for income and deaths on one scale; `$uov_per_daly` (2) make one healthy year.
 - **WELLBY**: one point of life satisfaction (0–10) for one person for a year; × `$daly_per_wellby` gives healthy years.
-- **SAD** (suffering-adjusted day, Ambitious Impact's): a day of an animal's disabling pain, milder pain as a fraction, AIM's species weight built in (the 2024 and 2025 versions differ in it).
+- **SAD** (suffering-adjusted day, Ambitious Impact's): a day of an animal's disabling pain, milder pain as a fraction, AIM's species weight built in (versions differ in it).
 - **ced** (chicken-equivalent pain day): a day of disabling pain in a chicken; animal models' output unit.
 - **Species step**: the fixed `sads_<s>` → `ced_<s>` row pair per species, swapping AIM's species weight for Rethink Priorities' (normalization.md 2.4).
 - **Our view / evaluator view**: our view reads the shared facts and sliders; the evaluator view reproduces an imported sheet at its own rates. A charityevals model has only ours.
@@ -113,6 +113,7 @@ lists each family's required rows, bounds, basis and shared reads, which the lin
     `$missing_data_discount` when thin, 1 when measured (glossary), naming the count and the trial.
 13. **Several outcome units**: each in its own unit, entering the output unit only through the
     template's bridge rows (`uov_bridged` → `dalys_from_uov`; normalization.md 2.6).
+14. **What isn't modelled**: `gaps` (common-misses.md 7).
 
 ## direct-health (uov, unit_cost)
 

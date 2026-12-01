@@ -1539,6 +1539,9 @@ party have committed it without the organisation?**
   and companies' compliance spending that carry it out. Adoption of research by labs, funders and health
   systems is mobilised too.
 - **Never a party**: beneficiaries' own time and money in using a service, as in every standard.
+- **Loans**: capital lent and repaid is not spent. A lender that offers a loan because of the organisation
+  is mobilised for its net cost only (staff and losses less fees and interest); the borrowers' repayments
+  are their own money.
 
 The two settings are mutually exclusive and exhaustive by construction: a party is either in a pro-rata
 denominator or under s, never both. The rule is the same for our builds and for evaluators' models.

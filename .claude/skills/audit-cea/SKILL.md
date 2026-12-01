@@ -78,7 +78,7 @@ Each item breached is a finding with a concrete fix (the row, the shared figure,
   - signs and one question per adjustment (Convention 5);
   - every way the work does good or harm is a row: side effects tagged `side_effect`
     (normalization.md 2.16), never-started lives' good `never_started` (2.25), an evaluator's omitted
-    step a row in our section; a known effect left out is missing-adjustment;
+    step a row in our section; a known effect left out is missing-adjustment, high if `gaps` omits it;
   - the simulation (2.18): each input's `domain` its real kind; ranges' `interval` and `shape` as stated;
     one-off chances `single_event`, no yearly rate or share of many; no range on a year or remainder;
   - a past average's `@next_dollar` figure sourced and dated within a year (2.10);

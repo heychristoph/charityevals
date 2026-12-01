@@ -10,6 +10,9 @@ round; auditors check them in round 1 and wherever a later fix touched them.
    margins). A transfer counts only the gap between what a dollar is worth to each side
    (normalization.md 2.8, 2.20–2.23), never a gain to one side; the same people get the same
    multiple in every row. Check the sign at the defaults and at the ends of the driving ranges.
+   Money lent and repaid isn't spent: a lender's mobilised resource is its net cost only (often about
+   zero, then no `$mobiliser_share` on the borrowers' gain), and repayments are the borrowers' own money
+   (never a party, normalization.md 2.24), already netted in a measured gain.
 3. **An optimistic top driver.** It needs a numbered anchor. Measure a change against what happens
    anyway (trends, other actors' plans), and make a chance and the effect it multiplies describe the
    same event. Far above the cause's median, recompute the chain by hand.
@@ -21,6 +24,16 @@ round; auditors check them in round 1 and wherever a later fix touched them.
    is a note for the owner.
 6. **An untested fix.** Every fix an auditor proposes gives its effect from a scratch run and the rule
    it follows; a builder who finds it breaks a rule fixes it the rule's way and says so.
+7. **Something not modelled, said nowhere** (templates.md Convention 14). The model's `gaps` lists each
+   programme, outcome or cost left out, carried by a catch-all share, given a stand-in because no recipe
+   fits, or modelled in part (`handling`), with its `share` of spending or of the result where it can be
+   told and a `note`: why, and which way it moves the result. `[]` only when there is none; preflight
+   checks a catch-all of a fifth or more and any programme line without a model.
+8. **The main channel in a catch-all.** Before fixing the chain, list how the intervention's research
+   and its evaluators value it, and size each channel from its own anchor (crime: victims of non-fatal
+   crime, homicides, the offender's own life, custody; an asset: its yearly return over its life). A
+   channel worth a fifth or more of the value gets its own branch, never a catch-all share; one that
+   can't be sized is a `gaps` entry with the size the research gives.
 
 Severity: high when it sets the sign, moves the result over 25% or breaks a rule; medium for 10–25%,
 or text that no longer matches; low for wording and arithmetic stated loosely.

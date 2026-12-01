@@ -9,18 +9,17 @@ This skill turns an evaluator's published cost-effectiveness analysis into a cha
 with two views: the **evaluator view** reproduces every number of their sheet; **our view** carries
 their bottom line on to **years of healthy life per 1,000 dollars donated**, the site's one scale, by the
 same steps as every other model, so charities rated by different evaluators can be ranked side by
-side. The loop: import, check every number reproduces (`scripts/preflight.ts`), fix. Terms (uov, SAD,
-`published`, INV-n): [glossary](../build-cea/references/templates.md#glossary).
+side. Terms: [glossary](../build-cea/references/templates.md#glossary).
 
 Job: **reproduce the evaluator's model faithfully, then normalise it.** Their rows, numbers and
 rates stay theirs (layer E, the evaluator's rows, checked in the evaluator view); our standard steps
 come after their bottom line (layers A–C: shared accounting levers, bridges to a standard outcome, the
 conversion to the scale; normalization.md section 1). Disagreements never go silently into their
-numbers, so a reader can find the exact cell where we stop agreeing.
+numbers: a reader can find the cell where we stop agreeing.
 
 Read first: **docs/normalization.md** (the principle, the conversion per outcome kind, shared
 conversions 2.7, money moved 2.8, won reforms 2.9, the invariants in section 3, the owner decisions of
-2026-10-30 and 2026-10-31). It is the rulebook; this skill only says how to apply it. The checks are
+2026-10-30 and 2026-10-31). The checks are
 src/engine/invariants.ts; the schema is src/engine/schema.ts.
 
 Worked examples to copy: the newest import of the same evaluator and kind of sheet (its links are the
@@ -186,7 +185,7 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
   no `expected` (INV-7).
 - **Every way the work has impact** is in the model: a step the evaluator leaves out (what would have
   happened anyway, the charity's credit, a side effect) gets a row in our section, ×1 with its reason or a
-  value.
+  value; a programme or outcome neither models goes in `gaps` (build-cea Convention 14).
 - The `summary` and write-up give the model's own reasons and never compare with other charities, a
   median, an average or peers: those move whenever models land (lint code `comparison`). Linking is fine.
 - **Animals: the species step** (INV-3, normalization.md 2.4). Split SADs by species (`sads_<s>`,
@@ -210,15 +209,16 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
   (hand-built first on the same date). Side sheets never count (skeleton, value-of-information,
   breakeven, optionality, threshold, sensitivity copies: they test a decision, not estimate the
   charity), found by content as well as title (INV-16).
-  The bottom line is the grant's own location column and the best-guess column, never a bound or
-  scenario column (INV-16 checks the location against the sheet's title). One dot
+  The bottom line is the best-guess column at the grant's location or, for a sheet of many locations,
+  the median of all of them, funded or not (the others as variants); never a bound or scenario column
+  (INV-16 checks the location against the title). One dot
   per evaluator; the charity's row shows its primary evaluator's figure. Where the charity has `lines`,
   your model id must match a line's `models` pattern (edit the pattern), or it doesn't rank.
 - charities/<id>.json gets `spending` (programme expenses, USD, the year, the accounts' URL and page) and
   `lines` (the accounts' finest split, each with `dollars`, `source` and, where a model of it exists, a
   `models` pattern over model ids), summing to programme spending (normalization.md 2.17); other
   currencies at facts/fx.json's rate. Each evaluator's figure stands alone, never blended with another's;
-  under 90% coverage it carries a caveat. A model with location variants gets `locations` (every
+  under 90% coverage, a caveat. A model with location variants gets `locations` (every
   location, unfunded ones at 0, each with `weight_source`). Never guess a figure.
 
 ## 7. Write-up

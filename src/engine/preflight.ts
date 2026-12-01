@@ -658,3 +658,35 @@ export function sameJson(a: unknown, b: unknown, rel = 1e-9): boolean {
   }
   return a === b;
 }
+
+// --- Gaps --------------------------------------------------------------------------------------------
+
+/** What a model leaves out or approximates is said, not dropped silently (`gaps`, src/engine/schema.ts):
+ * our own models and ideas must carry the list (empty when there is none); a catch-all share of a fifth
+ * or more, and a programme line of the charity no model covers with a tenth or more of its spending, must
+ * be on it. */
+export function gapProblems(lib: Library, m: ResolvedModel): Problem[] {
+  if (m.owner !== "charityevals" || m.kind === "template" || m.extends) return [];
+  const out: Problem[] = [];
+  const how = "templates.md, Convention 14";
+  if (!m.gaps)
+    return [{ severity: "high", check: "gaps", where: "gaps", message: `no gaps list: name every programme, outcome or cost the model leaves out, carries in a catch-all share or models with a stand-in because no recipe fits, with its share of spending or of the result and which way it moves the result; [] if there is none (${how})` }];
+  const has = (h: string) => m.gaps!.some((g) => g.handling === h);
+  const u = m.byId.get("unmodelled_benefits_adj");
+  const uv = u ? typedValue(u) : undefined;
+  if (uv !== undefined && Math.abs(uv) >= 0.2 && !has("catch-all"))
+    out.push({ severity: "high", check: "gaps", where: "unmodelled_benefits_adj", message: `a catch-all of ${fmt(uv)} carries a fifth or more of the result: list what it stands for in gaps (handling "catch-all"), or model it (${how})` });
+  const c = lib.charities.get(m.charity) as { spending?: { programme?: number }; lines?: { id: string; label?: string; models?: string; dollars?: number }[] } | undefined;
+  const total = c?.spending?.programme;
+  for (const l of c?.lines ?? []) {
+    if (!total || !l.dollars || l.dollars / total < 0.1) continue;
+    let re: RegExp | undefined;
+    try { re = l.models ? new RegExp(l.models) : undefined; } catch { re = undefined; }
+    const covered = re && [...lib.models.keys()].some((id) => re!.test(id));
+    if (!covered && !m.gaps.some((g) => g.handling === "left-out" && (g.what.includes(l.id) || (l.label && g.what.toLowerCase().includes(l.label.toLowerCase().slice(0, 20))))))
+      out.push({ severity: "medium", check: "gaps", where: `charities/${m.charity}.json ${l.id}`, message: `the programme line "${l.label ?? l.id}" (${fmt(l.dollars / total)} of spending) has no model: model it, or list it in gaps as "left-out" naming the line (${how})` });
+  }
+  for (const g of m.gaps)
+    if (g.share !== undefined && !g.of) out.push({ severity: "low", check: "gaps", where: "gaps", message: `"${g.what}": say whether its share is of spending or of the result (of)` });
+  return out;
+}
