@@ -4,7 +4,7 @@ This is an idea, not a charity. Ambitious Impact recommends founding a new chari
 
 ### What the idea is
 
-A digital version of the WHO's Step-by-Step: an illustrated course in five sessions, delivered by app or chatbot, with a guide who calls each person for about fifteen minutes a week. Ambitious Impact's report (December 2025) costs a charity of two co-founders and fifteen staff, about 245 guides and their supervisors, reaching 100,000 people a year by its fifth year, and models it for India and the ten countries it ranks highest on need, connectivity and cost: Pakistan, China, Nigeria, Bangladesh, Indonesia, Egypt, Brazil, Tajikistan, Ethiopia and Malaysia. No charity has been founded from the idea yet (Ambitious Impact's list of incubated charities, checked December 2026).
+A digital version of the WHO's Step-by-Step: an illustrated course in five sessions, delivered by app or chatbot, with a guide who calls each person for about fifteen minutes a week. Ambitious Impact's report (December 2025) costs a charity of two co-founders and fifteen staff, about 245 guides and their supervisors, reaching 100,000 people a year by its fifth year, and models it for India and the ten other countries Ambitious Impact picked on need, connectivity, cost and household size: Pakistan, China, Nigeria, Bangladesh, Indonesia, Egypt, Brazil, Tajikistan, Ethiopia and Malaysia. No charity has been founded from the idea yet (Ambitious Impact's list of incubated charities, checked December 2026).
 
 ### How the model works
 
@@ -20,23 +20,25 @@ A digital version of the WHO's Step-by-Step: an illustrated course in five sessi
 - **Method 2, WELLBYs to healthy years** (changed for consistency): Ambitious Impact converts at Founders Pledge's 3.82 WELLBYs per DALY. The site counts a fall in depression on the Global Burden of Disease weights: a standard deviation of depression for a year is 4.21 PHQ-9 points at 0.031 healthy years a point, 0.131 healthy years, or 0.065 per WELLBY, a quarter of Ambitious Impact's rate. Method 2 falls from Ambitious Impact's 0.116 DALYs per person to {{row:adjusted_effect_size_dalys_2}}. This is the biggest difference.
 - **Method 1, PHQ-9 scores to healthy years** (changed for consistency): Ambitious Impact looks each trial's scores up in its own table of GBD 2023 weights, interpolated score by score, giving 0.125 DALYs per person before adjustments. The site's one rate, 0.031 healthy years per PHQ-9 point for a year, gives {{row:net_dalys_per_person_reached_studies_weighted_3_months_multi}} on the same fall.
 - **Discounting** (changed for consistency): Ambitious Impact discounts the five years to full size at 4% for costs and 1.4% for health. Our view uses the shared rate for both, so the wait shrinks costs and benefits alike; at Ambitious Impact's rates costs shrink more, which favours the idea by about 14%.
-- **Household sizes** (changed for consistency): for India, Nigeria, Bangladesh and Egypt the model reads the site's household sizes (DHS: 4.4, 4.5, 4.1, 4.1) instead of Ambitious Impact's census figures (4.4, 4.8, 4.9, 3.86). The other seven countries keep Ambitious Impact's.
+- **Household sizes** (changed for consistency): for India, Pakistan, Nigeria, Bangladesh, Indonesia, Egypt, Tajikistan and Ethiopia the model reads the site's household sizes (the latest DHS surveys: 4.4, 6.6, 4.5, 4.1, 3.9, 4.1, 5.6, 4.4) instead of Ambitious Impact's census figures (4.4, 6.3, 4.8, 4.9, 4.0, 3.86, 2.8, 4.8). China, Brazil and Malaysia, which DHS doesn't survey, keep Ambitious Impact's.
+- **Dollar year** (changed for consistency): costs are turned from 2025 into 2023 dollars with the site's US price index (0.947) instead of Ambitious Impact's factor (0.957).
+- **Ethiopia's price level**: the sheet's lookup found no figure for Ethiopia, so its phone and call costs came out at zero. Our view uses the World Bank's 2024 figure (0.328 of US prices); Ambitious Impact's view keeps the zero.
 - **Household spillover and WELLBYs per standard-deviation-year**: read the site's shared figures, the same numbers as Ambitious Impact's (16.24%, 2).
 - **Staff pay**: with credit by share of resources on, staff's forgone pay counts as part of the cost. Staff pay is about {{row:staff_cost_share}} of the cost here, from Ambitious Impact's own cost lines. Ambitious Impact doesn't count it.
 - **Our steps on every model**: the site's missing-data discount for an estimate made before anyone ran the work, and the discount for the estimate's age.
 
 ### Biggest uncertainties
 
-- **How long the relief lasts.** The trials followed people for three months; Ambitious Impact assumes a year without fading. The result is proportional to it: at three months it would be a quarter.
+- **How long the relief lasts.** The trials followed people for three months; Ambitious Impact assumes a year without fading, and calls this the most decision-relevant uncertainty. The result is proportional to it: at three months it would be a quarter. Our range of half a year to a year and a half is ours, from Ambitious Impact's own cases of an effect fading over one to two years; years beyond the first are discounted.
 - **What a point less of depression is worth.** The shared rate of 0.031 healthy years per PHQ-9 point for a year ranges from 0.024 to 0.044.
 - **Real-world uptake.** About a quarter of people reached finish all five sessions; the effect is counted over everyone reached, as in the trials.
-- **Costs by country.** Ambitious Impact's sheet has no price level for Ethiopia, so its call costs there are zero, and its household size for Tajikistan (2.8) is low for the country; both are kept as Ambitious Impact's.
+- **Costs by country.** Staff and call costs are scaled from India's by each country's price level, not costed in each country.
 
 ### What isn't modelled
 
 - Effects beyond a year, on anxiety, on work or school, and on suicide.
 - Any harm: the course is free and remote, so Ambitious Impact counts none, and neither do we.
-- The chance the charity fails before reaching full size, which Ambitious Impact sets at none for a direct-delivery charity.
+- The chance the charity fails before reaching full size: Ambitious Impact puts the chance of reaching it at 100%, citing Kaya Guides, the WHO's pilots and Friendship Bench.
 
 ### Sources
 
