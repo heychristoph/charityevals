@@ -16,7 +16,7 @@
   "url": "https://www.sentientfutures.ai/residency/",
   "checked": "2026-12-01"
  },
- "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes mapping the biggest animal welfare datasets and making them structured and readable by AI, since AI agents increasingly decide from what they can read. This model fills it in as a charity in the US that opens welfare certification and product data (the certifiers', ASPCA ShopKind's and others') to the AI shopping agents that will choose more and more of the eggs and chicken people buy, so that agents told to prefer higher-welfare products can find them; that version, and counting only the agents' purchases, is ours. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. At the site's default settings the cage-free hens' extra greenhouse gases (the shared figure) cancel what the hens gain, so the result rests on the meat chickens moved to certified farms; the extra emissions of slower-growing chicken breeds, which no broiler model on the site counts yet, could turn it negative, and we propose counting them in every such model. The other big uncertainties are how many grocery purchases AI agents will make, how many of their users ask for higher welfare, and whether the platforms' agents take in the charity's data; its other aims (AI models that know about corporate pledges and farm conditions, better welfare tools) aren't counted, and with no charity's data yet it carries the site's missing-data discount.",
+ "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes mapping the biggest animal welfare datasets and making them structured and readable by AI, since AI agents increasingly decide from what they can read. This model fills it in as a charity in the US that opens welfare certification and product data (the certifiers', ASPCA ShopKind's and others') to the AI shopping agents that will choose more and more of the eggs and chicken people buy, so that agents told to prefer higher-welfare products can find them; that version, and counting only the agents' purchases, is ours. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. At the site's default settings the cage-free hens' extra greenhouse gases (the shared figure) cancel what the hens gain, so the result rests on the meat chickens moved to certified farms; two effects that no model on the site counts yet could turn it negative, and we propose settling both site-wide: the extra chickens still raised for other buyers when agents switch (the larger, about −3e-5 on the model's own leakage) and the extra emissions of slower-growing breeds. The other big uncertainties are how many grocery purchases AI agents will make, how many of their users ask for higher welfare, and whether the platforms' agents take in the charity's data; its other aims (AI models that know about corporate pledges and farm conditions, better welfare tools) aren't counted, and with no charity's data yet it carries the site's missing-data discount.",
  "source": {
   "publisher": "charityevals",
   "title": "charityevals' estimate: Build animal data that AI can find and use, an idea for a new charity (2026)",
@@ -95,9 +95,9 @@
    "note": "se_chk_leakage_share reads the shared production response for chicken (Norwood and Lusk, about 0.76), measured for meat not bought at all; here it stands in for conventional chicken not bought because a certified one is bought instead."
   },
   {
-   "what": "The extra higher-welfare animals raised because of the leakage, their suffering and their emissions",
+   "what": "The extra higher-welfare animals raised because of the leakage, their suffering and their emissions (proposed for every model with a market leakage)",
    "handling": "left-out",
-   "note": "Where conventional hens and chickens are still raised for other buyers, the cage-free hens and certified chickens the agents buy are extra animals, each still with some suffering and a whole animal's emissions; the leakage rows count only the welfare gain lost. Lowers the result."
+   "note": "Where conventional hens and chickens are still raised for other buyers, the cage-free hens and certified chickens the agents buy are extra animals, each still with most of its suffering and a whole animal's emissions; the leakage rows count only the welfare gain lost. On the model's own leakage, about 0.24 extra chickens per switch at about 6 kg CO2e each would take the result to about −3e-5 years per $1,000 (about −3.3e-5 with their remaining suffering); even 5% extra birds turns it negative (about −4e-6), and the eggs' 10% leakage adds more of the same. The other view: feed, housing and other inputs are shared across welfare tiers, so conventional supply may fall nearly one for one and few extra birds are raised. No model with a market leakage counts these animals, so they are left out here too, and we propose that the site either counts them in every such model or rules that a switch between welfare tiers raises no extra animals (.claude/skills/build-cea/templates/proposals/2026-12-01-leakage-extra-animals.md). The largest effect not counted; lowers the result, likely below zero."
   },
   {
    "what": "Extra greenhouse gases of slower-growing chicken breeds (proposed for every broiler model)",
@@ -150,7 +150,7 @@
   }
  ],
  "story": {
-  "sentence": "$1,000 to a new charity opening welfare data to AI shopping agents would let agents switch purchases covering up to **{1000 * animals_affected_per_year / cost_total} hens and chickens a year** to better farms, if the charity keeps going; the hens' extra greenhouse gases cancel their gain, so the result rests on the chickens, and counting slower-growing breeds' extra emissions could turn it negative.",
+  "sentence": "$1,000 to a new charity opening welfare data to AI shopping agents would let agents switch purchases covering up to **{1000 * animals_affected_per_year / cost_total} hens and chickens a year** to better farms, if the charity keeps going; the hens' extra greenhouse gases cancel their gain, so the result rests on the chickens; counting slower-growing breeds' extra emissions, or the extra chickens still raised for other buyers, could turn it negative.",
   "questions": {
    "ai_purchase_share": "What share of eggs and chicken will AI agents pick for shoppers in the early 2030s?",
    "share_reached": "How many of those agents will read the data the charity opens?",
@@ -606,6 +606,7 @@
     "title": "Sentient Futures, residency 2027 project gallery: Build animal data that AI can find and use",
     "url": "https://www.sentientfutures.ai/residency/",
     "quote": "Collect and structure the data, and work with publishers to keep it accessible",
+    "note": "Passage read on the gallery page itself (fetched for this model).",
     "retrieved": "2026-12-01"
    },
    "explainer": "Our judgment of how the reach (share_reached) splits by what lasts. Part comes through grocery platforms and assistants that build the certification attributes into their own product catalogues: a won change, which stays once made. The rest comes from agents reading the charity's own hosted data (its open dataset, query service and database entries), a flow that lasts only while the charity keeps the data current. Anchored on share_reached's own ends: 3% from web search by general assistants alone (all hosted) against 40% from two large platforms taking the certifications into their catalogues (mostly platform). 50%, from 20% to 80%."
@@ -618,35 +619,6 @@
    "formula": "$win_years_counted",
    "explainer": "The site's one answer to how many years a won change counts before it would have come anyway (Your values → How impact is counted; docs/normalization.md 2.9). It applies to the platform part only: platforms that have built welfare certifications into their catalogues keep them; that agents would read welfare facts some years later anyway is this slider's question. The hosted part counts only the budget's years (hosted_years).",
    "unit": "years"
-  },
-  {
-   "id": "platform_years_until_effect",
-   "domain": "positive",
-   "section": "effect",
-   "label": "Years from the gift until platforms' catalogues carry the data",
-   "format": "number",
-   "value": {
-    "low": 2.5,
-    "best": 3.5,
-    "high": 5
-   },
-   "kind": "judgment",
-   "source": {
-    "title": "Sentient Futures, residency 2027 project gallery: Build animal data that AI can find and use",
-    "url": "https://www.sentientfutures.ai/residency/",
-    "quote": "Find the largest welfare-relevant datasets, who holds the rights, and whether crawlers and agents can reach them",
-    "retrieved": "2026-12-01"
-   },
-   "explainer": "Our judgment: platforms adopt after the data exists and has users, so later than the hosted data; the gift's year-5 reach is the level platforms reach by about the fourth year. 3.5 years, from 2.5 to 5. The wait is discounted at the shared rate.",
-   "unit": "years"
-  },
-  {
-   "id": "platform_wait_discount",
-   "section": "effect",
-   "label": "Discount for the wait until platforms carry the data",
-   "format": "percent",
-   "formula": "(1 + $discount_rate) ^ -platform_years_until_effect",
-   "explainer": "The wait discounted at the shared rate, like every future benefit."
   },
   {
    "id": "years_until_effect",
@@ -664,6 +636,7 @@
     "title": "Sentient Futures, residency 2027 project gallery: Build animal data that AI can find and use",
     "url": "https://www.sentientfutures.ai/residency/",
     "quote": "Find the largest welfare-relevant datasets, who holds the rights, and whether crawlers and agents can reach them",
+    "note": "Passage read on the gallery page itself (fetched for this model).",
     "retrieved": "2026-12-01"
    },
    "explainer": "Our judgment: the first year maps the data and signs publishers up; the hosted data goes into open databases and is read by agents from years two to four. 2.5 years on average, from 1.5 to 4. The wait is discounted at the shared rate.",
@@ -675,6 +648,45 @@
    "label": "Discount for the wait until the hosted data is in use",
    "format": "percent",
    "formula": "(1 + $discount_rate) ^ -years_until_effect",
+   "explainer": "The wait discounted at the shared rate, like every future benefit."
+  },
+  {
+   "id": "platform_lag_years",
+   "domain": "positive",
+   "section": "effect",
+   "label": "Years from the hosted data being in use until platforms' catalogues carry it",
+   "format": "number",
+   "value": {
+    "low": 0.5,
+    "best": 1,
+    "high": 2
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Sentient Futures, residency 2027 project gallery: Build animal data that AI can find and use",
+    "url": "https://www.sentientfutures.ai/residency/",
+    "quote": "Collect and structure the data, and work with publishers to keep it accessible",
+    "note": "Passage read on the gallery page itself (fetched for this model).",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Our judgment: platforms adopt after the data exists and has users, so later than the hosted data. 1 year, from half a year to 2.",
+   "unit": "years"
+  },
+  {
+   "id": "platform_years_until_effect",
+   "section": "effect",
+   "label": "Years from the gift until platforms' catalogues carry the data",
+   "format": "number",
+   "formula": "min(years_until_effect + platform_lag_years, years_counted)",
+   "explainer": "The hosted data's wait plus the platforms' lag, at most the five years the budget pays for: the platform part is credited as a change adopted within the budget's years (build-idea-cea I1).",
+   "unit": "years"
+  },
+  {
+   "id": "platform_wait_discount",
+   "section": "effect",
+   "label": "Discount for the wait until platforms carry the data",
+   "format": "percent",
+   "formula": "(1 + $discount_rate) ^ -platform_years_until_effect",
    "explainer": "The wait discounted at the shared rate, like every future benefit."
   },
   {
