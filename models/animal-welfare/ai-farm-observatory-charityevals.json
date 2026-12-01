@@ -3,8 +3,8 @@
  "name": "AI-run farm observatory: an AI-built open map of intensive farms and their planning applications in England and Wales, with evidence packs for objections (charityevals idea model, 2026)",
  "kind": "charity",
  "cause": "animal-welfare",
- "beneficiaries": {"GBR":1},
- "beneficiaries_note": "Our idea model: the observatory is placed in England and Wales, where the farms it maps and objects to are, the farms' owners and shoppers who bear the loss live, and the advocacy spending it informs is spent. The animal-welfare portfolio and the shifted money's counterfactual are read as destinations without their own weight (destination_reads).",
+ "beneficiaries": "world",
+ "beneficiaries_note": "Our idea model, by share of the result at the defaults: about nine tenths of it is the greenhouse gases and farm ammonia of the meat and eggs never produced, whose harm falls worldwide (spread by population); the animals spared and the advocacy spending informed are in England and Wales, where the observatory is placed. The animal-welfare portfolio and the shifted money's counterfactual are read as destinations without their own weight (destination_reads).",
  "template": "policy-research-meta",
  "estimate_basis": "marginal",
  "charity": "ai-farm-observatory",
@@ -14,7 +14,7 @@
   "url": "https://charityevals.org/ideas",
   "checked": "2026-12-01"
  },
- "summary": "An idea, not a charity: the AI-first version of a farm observatory, the charityevals owner's idea of AI-first animal welfare charities (unrelated to the Spanish charity Animal Welfare Observatory), which we fill in as a small team in England and Wales whose AI keeps an open map of every intensive pig and poultry unit, built from planning applications, environmental permits, compliance records, court rulings, reports and satellite imagery, and drafts evidence packs on new and larger units' planning applications, each checked and signed by a planning analyst and used by residents' groups and partner organisations to object; the same data informs campaigners', journalists', researchers' and funders' choices. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, which packs about {{row:packs_total}} applications, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. A farm not built is mostly made up by other farms and imports, so only about a quarter of its animals are never raised; the spending the data informs, valued live at the animal welfare charities' average, and the farms' owners' and applicants' loss, are the other terms. The result is mostly uncertainty: no study measures how often an evidence-backed objection keeps an intensive unit from being built, so the result carries the site's missing-data discount, and the AI's accuracy is its own ranged row.",
+ "summary": "An idea, not a charity: the AI-first version of a farm observatory, the charityevals owner's idea of AI-first animal welfare charities (unrelated to the Spanish charity Animal Welfare Observatory), which we fill in as a small team in England and Wales whose AI keeps an open map of every intensive pig and poultry unit, built from planning applications, environmental permits, compliance records, court rulings, reports and satellite imagery, and drafts evidence packs on new and larger units' planning applications, each checked and signed by a planning analyst and used by residents' groups and partner organisations to object; the same data informs campaigners', journalists', researchers' and funders' choices. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, which packs about {{row:packs_total}} applications, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. A farm not built is mostly made up by other farms and imports, so only about a quarter of its broilers and pigs and a tenth of its laying hens are never raised; most of the result is the greenhouse gases and ammonia of the meat and eggs never produced, valued through the site's climate conversion, with the animals' suffering averted and the spending the data informs the smaller terms. No loss to the farms' owners or applicants is counted, as for other supply cuts won plant by plant, since no regulator's analysis costs one. The result is mostly uncertainty: no study measures how often an evidence-backed objection keeps an intensive unit from being built, so the result carries the site's missing-data discount, and the AI's accuracy is its own ranged row.",
  "source": {
   "publisher": "charityevals",
   "title": "charityevals' estimate: AI-run farm observatory, an idea for a new charity (2026)",
@@ -94,11 +94,11 @@
   }
  ],
  "story": {
-  "sentence": "$1,000 to a new AI-run observatory of intensive farms in England and Wales would keep about **{1000 * animals_never_raised / cost_total} chickens and pigs** from ever being raised and steer **{1000 * informed_money / cost_total|$}** of campaign spending, if the charity succeeds.",
+  "sentence": "$1,000 to a new AI-run observatory of intensive farms in England and Wales would be credited with keeping about **{1000 * animals_never_raised_if_running / cost_total} chickens and pigs** from being raised, the greenhouse gases of their meat and eggs with them, and with steering **{1000 * informed_money / cost_total|$}** of campaign spending, if the charity keeps going.",
   "questions": {
    "p_success": "How much of a packed application's capacity does the pack keep from being built?",
    "share_not_covered": "How many applications would no existing group meet with such an objection?",
-   "surplus_lost_share": "How much do farms' owners and shoppers lose when a unit is not built?",
+   "layer_share_of_poultry_places": "How many of the poultry places applied for are laying hens'?",
    "share_changed": "How much of the informed spending does the data change?",
    "ai_quality_adj": "Does an AI-built, staff-checked pack do as well as a staff-built one?"
   },
@@ -116,12 +116,16 @@
     "text": "days of suffering spared"
    },
    {
+    "op": "+ {1000 * ced_from_tco2e}",
+    "text": "the greenhouse gases and ammonia of the meat and eggs never produced, in the same days"
+   },
+   {
     "op": "+ {1000 * ced_from_uov}",
-    "text": "the effect on people in the same days: the campaign spending the data steers, less what farms' owners, shoppers and applicants lose"
+    "text": "the campaign spending the data steers, in the same days"
    },
    {
     "total": "1000 * ced_per_donor_dollar",
-    "text": "days of suffering spared, net"
+    "text": "days of suffering spared, all told"
    },
    {
     "op": "÷ {1000 * ced_per_donor_dollar / result}",
@@ -142,7 +146,7 @@
   {
    "what": "Falls in compute and imagery prices",
    "handling": "left-out",
-   "note": "Priced at published 2026 prices; compute is about one per cent of the budget, so falling prices hardly move the result."
+   "note": "Priced at published 2026 prices; compute is about two per cent of the budget, so falling prices hardly move the result."
   },
   {
    "what": "Model-provider policy risk",
@@ -155,9 +159,14 @@
    "note": "Publishing records about named operators (often sole traders) needs UK GDPR compliance and careful wording; its cost is a row, a claim against the charity is the AI-error side effect, and a ruling that stops publication is not counted."
   },
   {
-   "what": "Neighbours' environmental and health gains from units not built",
+   "what": "What a unit not built costs its owner, shoppers and the applicant",
    "handling": "left-out",
-   "note": "Less ammonia, odour and phosphate in rivers such as the Wye near the units kept from being built; partly moved to where production is made up. It would add to the result."
+   "note": "The owner's lost margin on a site, the shoppers' small loss as other farms and imports make up the output, and the applicant's added reports and appeals. No regulator's analysis costs a unit refused or withdrawn plant by plant, so none is counted (docs/normalization.md 2.21), as for coal retirements; whether the site should count such supply cuts' losses is an open question for the site's rules. It would lower the result."
+  },
+  {
+   "what": "Neighbours' local gains from units not built",
+   "handling": "left-out",
+   "note": "Less phosphate in rivers such as the Wye and less odour near the units kept from being built; partly moved to where production is made up. The ammonia's fine particles and the greenhouse gases are counted (tco2e_total). It would add to the result."
   },
   {
    "what": "Enforcement complaints from compliance records",
@@ -170,14 +179,19 @@
    "note": "Welfare inspection results are not published in the UK, so the map holds what permits, audits, investigations and certification show; campaigns that use it are in the spending informed."
   },
   {
+   "what": "Stocking densities against corporate commitments",
+   "handling": "left-out",
+   "note": "Planning documents give shed areas and bird numbers, so the record could check stocking densities against companies' welfare commitments; not counted, for want of evidence that such checks change delivery."
+  },
+  {
    "what": "Teaching, journalism and public opinion",
    "handling": "left-out",
    "note": "Uses beyond the advocacy and research spending informed (school and university teaching, news coverage, public attitudes) are not counted; they would add to the result."
   },
   {
-   "what": "Laying hens, turkeys and ducks",
+   "what": "Turkeys, ducks and the male chicks of laying flocks",
    "handling": "stand-in",
-   "note": "Poultry places count as broiler places at the broiler's crops and suffering; a free-range laying unit holds fewer, longer-lived birds."
+   "note": "Turkey and duck places count as broiler places at the broiler's crops and suffering; the male chick culled at hatch for each laying hen is not counted."
   },
   {
    "what": "Cattle and dairy units",
@@ -455,6 +469,7 @@
     "title": "Robinson, Chugg, Anderson, Lavista Ferres and Ho (2022), Mapping industrial poultry operations at scale with deep learning and aerial imagery, IEEE JSTARS 15",
     "url": "https://doi.org/10.1109/jstars.2022.3191544",
     "quote": "We show that our model is able to obtain recall of 87% and precision of up to 83%.",
+    "note": "Unreachable at the round-1 audit (the publisher's page shows a bot check, and the arXiv abstract, 2112.10988, does not carry the figures): to check against the page.",
     "retrieved": "2026-12-01"
    },
    "explainer": "Our judgment: every planning authority publishes a weekly list and the documents, so an AI reading every list misses few; the misses are applications described vaguely ('agricultural building'), portals that block automated reading and short consultation windows. A barn-detection model on imagery finds 87% of poultry sites (the source), a back-stop for sites built without notice. 90%, from 70% to 98%."
@@ -587,6 +602,27 @@
    "explainer": "Our judgment of the bird places a typical poultry application would add if built, new units and extensions together. Anchors: Powys approved 152 applications for 5.68 million places, about 37,000 each (the source), many of them free-range laying units; Sustain's review counted only applications over the 85,000-broiler threshold for an environmental statement; Animal Rising's 14 new applications threaten over 10 million animals a year (source in counterfactual_adj), about 95,000 broiler places each at seven or eight crops a year. 55,000, from 25,000 to 150,000."
   },
   {
+   "id": "layer_share_of_poultry_places",
+   "section": "reach",
+   "label": "Share of the poultry places applied for that are laying-hen places",
+   "format": "percent",
+   "value": {
+    "low": 0.15,
+    "best": 0.3,
+    "high": 0.45
+   },
+   "kind": "judgment",
+   "domain": "share",
+   "source": {
+    "title": "Campaign for the Protection of Rural Wales, Brecon and Radnor branch, Powys Intensive Poultry Units update (January 2024)",
+    "url": "https://www.brecon-and-radnor-cprw.wales/?page_id=2822",
+    "quote": "Powys approved 152 separate applications for 5,680,649 more chicken-places.",
+    "note": "Since mid-2015. Also: '24, out of the 36 of those applications either withdrawn or refused, were resubmitted'; no new applications in Powys in 2023 after the Welsh Government's holding directions on 13 applications.",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Our judgment of the laying units' share of the bird places in the poultry applications packed (the rest broiler places; turkey and duck units are counted as broiler places, gaps). Anchors: in the UK flock, laying hens and pullets are roughly a third of the birds housed at a time and table chickens most of the rest (Defra's June survey); Powys's 152 approvals since 2015 were many of them free-range laying units (the source), while in England the large permitted units, and the applications over the 85,000-broiler threshold in Sustain's review (the desmog source in applications_per_year), are mostly broiler units; free-range laying units are often below the permit threshold of 40,000 places. 30%, from 15% to 45%."
+  },
+  {
    "id": "crops_per_year",
    "section": "reach",
    "label": "Broiler crops a year per place",
@@ -603,10 +639,24 @@
     "url": "https://www.wildlifetrusts.org/sites/default/files/2026-04/26MAR_Counting_Chickens_Report_V3.pdf",
     "page": "section 7, study methods",
     "quote": "Broiler production involves 7-8 crops of birds a year",
-    "note": "Permits in four counties hold 106.7 million birds at a time against 48.3 million in the Agricultural Survey; each permit was ground-truthed on satellite imagery (Google, Bing, MAGIC) and sites not built were dropped.",
+    "note": "Permits in four counties hold 106.7 million birds at a time against 48.3 million in the Agricultural Survey; each permit was ground-truthed on satellite imagery (Google, Bing, MAGIC) and sites not built were dropped. Unreachable at the round-1 audit (the PDF returned 403 to an automated fetch): to check against the page.",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Seven or eight crops of broilers a year per place (the source), about six weeks' growing and a week's cleaning each. Laying units, which turn over once in 13 to 18 months, take this figure too, a stand-in (gaps): their places count as broiler places."
+   "explainer": "Seven or eight crops of broilers a year per broiler place (the source), about six weeks' growing and a week's cleaning each. Laying places turn over much more slowly (hens_per_layer_place_year)."
+  },
+  {
+   "id": "hens_per_layer_place_year",
+   "section": "reach",
+   "label": "Laying hens a year through a laying place",
+   "format": "number",
+   "value": {
+    "low": 0.75,
+    "best": 0.85,
+    "high": 0.95
+   },
+   "kind": "judgment",
+   "domain": "positive",
+   "explainer": "Our judgment: a hen is housed in the laying unit at 16 to 18 weeks and taken out at 72 to 80 weeks (facts: lives.lifespan_days_laying_hen, 532 days from hatch), so a flock holds a place for about 58 weeks, plus three or four weeks' cleaning: about 0.85 hens a year per place, from 0.75 (longer flocks, as in many free-range units) to 0.95. The hen's rearing as a pullet, in another unit, is part of the life whose suffering counts."
   },
   {
    "id": "pig_places_per_application",
@@ -637,21 +687,54 @@
    "explainer": "Our judgment: pigs reach slaughter at 22 to 24 weeks (facts: lives.lifespan_days_pig) and a finishing place holds each from about 30 kg, 12 to 15 weeks, with a week's cleaning: about 3.3 batches a year, from 2.8 to 3.8."
   },
   {
+   "id": "broilers_per_application_year",
+   "section": "reach",
+   "label": "Broilers a year a packed application would add if built",
+   "format": "number",
+   "formula": "poultry_share_of_applications * poultry_places_per_application * (1 - layer_share_of_poultry_places) * crops_per_year",
+   "explainer": "The poultry applications' share × their places × the broiler share of the places × the crops a year."
+  },
+  {
+   "id": "layer_hens_per_application_year",
+   "section": "reach",
+   "label": "Laying hens a year a packed application would add if built",
+   "format": "number",
+   "formula": "poultry_share_of_applications * poultry_places_per_application * layer_share_of_poultry_places * hens_per_layer_place_year",
+   "explainer": "The poultry applications' share × their places × the laying share of the places × the hens a year through a place."
+  },
+  {
+   "id": "pigs_per_application_year",
+   "section": "reach",
+   "label": "Pigs a year a packed application would add if built",
+   "format": "number",
+   "formula": "(1 - poultry_share_of_applications) * pig_places_per_application * pigs_per_place_year",
+   "explainer": "The pig applications' share × their finishing places × the pigs a year through a place."
+  },
+  {
    "id": "animals_per_application_year",
    "section": "reach",
    "label": "Animals a year a packed application would add if built",
    "format": "number",
-   "formula": "poultry_share_of_applications * poultry_places_per_application * crops_per_year + (1 - poultry_share_of_applications) * pig_places_per_application * pigs_per_place_year",
-   "explainer": "Chickens a year from the poultry places plus pigs a year from the pig places, weighted by the mix of applications."
+   "formula": "broilers_per_application_year + layer_hens_per_application_year + pigs_per_application_year",
+   "explainer": "Broilers, laying hens and pigs a year, weighted by the mix of applications."
   },
   {
-   "id": "ns_good_chicken_per_application_year",
+   "id": "ns_good_broiler_per_application_year",
    "section": "reach",
-   "label": "Good of the chickens' lives that never start, per application-year (SADs; counted only with your settings)",
+   "label": "Good of the broilers' lives that never start, per application-year (SADs; counted only with your settings)",
    "format": "number",
    "never_started": true,
-   "formula": "$pain_free_time_good / (365 * $daly_per_sad) * poultry_share_of_applications * poultry_places_per_application * crops_per_year * (@lives.lifespan_days_broiler - @lives.sads_per_broiler / @aim_sads.chicken_2024) * @aim_sads.chicken_2024",
-   "explainer": "Chickens never raised are lives that never start (docs/normalization.md 2.25): their suffering counts in full below; their pain-free days (the broiler's days alive, facts: lives.lifespan_days_broiler, less its days of disabling pain, the shared SADs over the chicken's AIM weight) count as good only with the settings for lives that never start and for an animal's pain-free time (both 0% by default), each such day a healthy day at the chicken's weight, here in the 2024 SADs of the rows below (× the AIM weight, which the species step divides back out)."
+   "formula": "$pain_free_time_good / (365 * $daly_per_sad) * broilers_per_application_year * (@lives.lifespan_days_broiler - @lives.sads_per_broiler / @aim_sads.chicken_2024) * @aim_sads.chicken_2024",
+   "explainer": "Animals never raised are lives that never start (docs/normalization.md 2.25): their suffering counts in full below; their pain-free days (the broiler's days alive, facts: lives.lifespan_days_broiler, less its days of disabling pain, the shared SADs over the chicken's AIM weight) count as good only with the settings for lives that never start and for an animal's pain-free time (both 0% by default), each such day a healthy day at the chicken's weight, here in the 2024 SADs of the rows below (× the AIM weight, which the species step divides back out)."
+  },
+  {
+   "id": "ns_good_layer_per_application_year",
+   "section": "reach",
+   "label": "Good of the laying hens' lives that never start, per application-year (SADs; counted only with your settings)",
+   "format": "number",
+   "never_started": true,
+   "formula": "$pain_free_time_good / (365 * $daly_per_sad) * layer_hens_per_application_year * (@lives.lifespan_days_laying_hen - @lives.sads_per_laying_hen / @aim_sads.chicken_2024) * @aim_sads.chicken_2024",
+   "explainer": "As for the broilers: a laying hen never raised counts its suffering below and its pain-free days (facts: lives.lifespan_days_laying_hen less its days of disabling pain) only with your settings for lives that never start and an animal's pain-free time, at the chicken's weight in 2024 SADs."
   },
   {
    "id": "ns_good_pig_per_application_year",
@@ -659,41 +742,67 @@
    "label": "Good of the pigs' lives that never start, per application-year (SADs; counted only with your settings)",
    "format": "number",
    "never_started": true,
-   "formula": "$pain_free_time_good / (365 * $daly_per_sad) * (1 - poultry_share_of_applications) * pig_places_per_application * pigs_per_place_year * (@lives.lifespan_days_pig - @lives.sads_per_piglet / @aim_sads.pig_2024) * @aim_sads.pig_2024",
+   "formula": "$pain_free_time_good / (365 * $daly_per_sad) * pigs_per_application_year * (@lives.lifespan_days_pig - @lives.sads_per_piglet / @aim_sads.pig_2024) * @aim_sads.pig_2024",
    "explainer": "As for the chickens: a pig never raised counts its suffering below and its pain-free days (facts: lives.lifespan_days_pig less its days of disabling pain) only with your settings for lives that never start and an animal's pain-free time, at the pig's weight in 2024 SADs."
   },
   {
-   "id": "sads_chicken_per_application_year",
+   "id": "sads_broiler_per_application_year",
    "section": "reach",
-   "label": "Chickens' suffering a year in a packed application's places, net of any good counted (SADs)",
+   "label": "Broilers' suffering a year in a packed application's places, net of any good counted (SADs)",
    "format": "number",
-   "formula": "poultry_share_of_applications * poultry_places_per_application * crops_per_year * @lives.sads_per_broiler - ns_good_chicken_per_application_year",
-   "explainer": "The chickens a year times the suffering in a broiler's life (facts: lives.sads_per_broiler, ACE's figure in 2024 SADs), less the good of the lives that never start (0 at the defaults)."
+   "formula": "broilers_per_application_year * @lives.sads_per_broiler - ns_good_broiler_per_application_year",
+   "explainer": "The broilers a year times the suffering in a broiler's life (facts: lives.sads_per_broiler, ACE's figure in 2024 SADs), less the good of the lives that never start (0 at the defaults)."
+  },
+  {
+   "id": "sads_layer_per_application_year",
+   "section": "reach",
+   "label": "Laying hens' suffering a year in a packed application's places, net of any good counted (SADs)",
+   "format": "number",
+   "formula": "layer_hens_per_application_year * @lives.sads_per_laying_hen - ns_good_layer_per_application_year",
+   "explainer": "The laying hens a year times the suffering in a laying hen's life (facts: lives.sads_per_laying_hen, ACE's figure in 2024 SADs), less the good of the lives that never start (0 at the defaults). The male chick culled at hatch for each hen is not counted (gaps)."
   },
   {
    "id": "sads_pig_per_application_year",
    "section": "reach",
    "label": "Pigs' suffering a year in a packed application's places, net of any good counted (SADs)",
    "format": "number",
-   "formula": "(1 - poultry_share_of_applications) * pig_places_per_application * pigs_per_place_year * @lives.sads_per_piglet - ns_good_pig_per_application_year",
+   "formula": "pigs_per_application_year * @lives.sads_per_piglet - ns_good_pig_per_application_year",
    "explainer": "The pigs a year times the suffering in a pig's life raised for meat (facts: lives.sads_per_piglet, ACE's figure in 2024 SADs; a pig never bred spares its whole life, not only its weeks in the finishing place), less the good of the lives that never start (0 at the defaults)."
+  },
+  {
+   "id": "net_production_fall",
+   "section": "reach",
+   "label": "Fall in chickens raised for meat per broiler place kept from being built",
+   "format": "percent",
+   "domain": "share",
+   "formula": "1 - @sad_factors.production_response",
+   "explainer": "A farm that is not built is a cut in supply, not in demand: other farms and imports make up most of its output. With the same supply and demand elasticities as the shared production response (facts: sad_factors.production_response, Norwood and Lusk's cumulative elasticity factor, 0.76 for chicken meat: the share of a fall in demand that becomes a fall in production), a cut in supply lowers the quantity sold by one minus that factor, the rest made up elsewhere: about a quarter for chicken meat. Where the rest is raised, and how it is treated, is the side effect se_displacement_welfare_share."
+  },
+  {
+   "id": "net_production_fall_eggs",
+   "section": "reach",
+   "label": "Fall in laying hens kept per laying place kept from being built",
+   "format": "percent",
+   "domain": "share",
+   "formula": "1 - @sad_factors.production_response_eggs",
+   "explainer": "As for chicken meat, with eggs' own production response (facts: sad_factors.production_response_eggs, 0.91): people buy about as many eggs whatever the price, so a laying unit not built is almost all made up elsewhere, and only about {{row:net_production_fall_eggs}} of its hens are never kept."
+  },
+  {
+   "id": "net_production_fall_pork",
+   "section": "reach",
+   "label": "Fall in pigs raised per pig place kept from being built",
+   "format": "percent",
+   "domain": "share",
+   "formula": "1 - @sad_factors.production_response_pork",
+   "explainer": "As for chicken meat, with pork's own production response (facts: sad_factors.production_response_pork, 0.74): about a quarter of a pig unit's pigs are never raised."
   },
   {
    "id": "units_affected_per_year",
    "section": "reach",
-   "label": "Suffering a year in the places of all applications packed (SADs a year)",
+   "label": "Suffering a year of the animals the packed applications' places would add and no one else would raise (SADs a year)",
    "format": "number",
-   "formula": "packs_total * (sads_chicken_per_application_year + sads_pig_per_application_year)",
-   "explainer": "The applications packed over the five years times the suffering a year in the places each would add if built. How much of that capacity the packs keep from being built, and for how long, follows in the effect section."
-  },
-  {
-   "id": "net_production_fall",
-   "section": "effect",
-   "label": "Fall in animals raised per place kept from being built",
-   "format": "percent",
-   "domain": "share",
-   "formula": "1 - @sad_factors.production_response",
-   "explainer": "A farm that is not built is a cut in supply, not in demand: other farms and imports make up most of its output. With the same supply and demand elasticities as the shared production response (facts: sad_factors.production_response, Norwood and Lusk's cumulative elasticity factor, 0.76 for chicken: the share of a fall in demand that becomes a fall in production), a cut in supply lowers the quantity sold by one minus that factor, the rest made up elsewhere: about a quarter, from 9% (eggs) to 44% (milk). Where the rest is raised, and how it is treated, is the side effect se_displacement_welfare_share."
+   "formula": "packs_total * (net_production_fall * sads_broiler_per_application_year + net_production_fall_eggs * sads_layer_per_application_year + net_production_fall_pork * sads_pig_per_application_year)",
+   "explainer": "The applications packed over the five years times, for each kind of animal, the suffering a year in the places each would add if built times the share of it not made up elsewhere. How much of that capacity the packs keep from being built, and for how long, follows in the effect section."
   },
   {
    "id": "p_success",
@@ -714,7 +823,7 @@
     "note": "A planning agent for farmers (Ian Pick, Harrison Pick): over the past 12 months only about 11 local planning authorities 'have been willing to decide an intensive livestock application', and 'an application that should be decided in 16 weeks is now taking about 18 months to two years'; where councils conceded a challenge after the Finch judgment, the farmer's permission was lost.",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment of the added share of the capacity never built (refused, withdrawn, quashed in court or cut in size, net of refusals later reversed on appeal or approved on resubmission) when the residents' group or partner that files the objection has the observatory's evidence pack, against the same objection without it. Anchors: of the 35 large applications in Sustain's review, four were refused (the desmog source in applications_per_year: about 11%); in Powys 36 of 188 applications were refused or withdrawn and 24 of them resubmitted (CPRW); objections from residents alone change few decisions (Moore and Caporale 2023, https://doi.org/10.1080/07352166.2023.2195664; Aitken and others 2008, https://doi.org/10.1080/09640560802423566), but objections that reach councillors raise refusals (Taylor and others 2016, https://doi.org/10.1080/08111146.2015.1081845), and since the Supreme Court's Finch judgment (2024) objections on a missing or thin greenhouse gas, ammonia or nutrient assessment win refusals (King's Lynn and West Norfolk, April 2025; Breckland, October 2025) and challenges that councils concede (in 10 of 11 cases, the source), though most applicants then resubmit with the assessment. A pack adds the material grounds, the operator's permit and compliance record and the cumulative effect with nearby sites: 3 points, from half a point to 10. A share of many applications, not one event."
+   "explainer": "Our judgment of the added share of the capacity never built (refused, withdrawn, quashed in court or cut in size, net of refusals later reversed on appeal or approved on resubmission) when the residents' group or partner that files the objection has the observatory's evidence pack, against the same objection without it. Anchors: of the 35 large applications in Sustain's review, four were refused (the desmog source in applications_per_year: about 11%); in Powys 36 of 188 applications were refused or withdrawn and 24 of them resubmitted (CPRW); objections from residents alone change few decisions (Moore and Caporale 2023, https://doi.org/10.1080/07352166.2023.2195664; Aitken and others 2008, https://doi.org/10.1080/09640560802423566), but objections that reach councillors raise refusals (Taylor and others 2016, https://doi.org/10.1080/08111146.2015.1081845), and since the Supreme Court's Finch judgment (2024) objections on a missing or thin greenhouse gas, ammonia or nutrient assessment win refusals (King's Lynn and West Norfolk, April 2025; Breckland, October 2025) and challenges that councils concede (in 10 of 11 cases, the source), though most applicants then resubmit with the assessment. A pack adds the material grounds, the operator's permit and compliance record and the cumulative effect with nearby sites: 3 points, from half a point to 10. A share of many applications, not one event. No regulator's analysis gives a cost for a unit refused or withdrawn plant by plant, so none is counted for the farms' owners, their shoppers or the applicants (docs/normalization.md 2.21), as for coal retirements won plant by plant."
   },
   {
    "id": "added_delay_years",
@@ -786,8 +895,84 @@
    "section": "effect",
    "label": "Suffering averted before adjustments (SADs)",
    "format": "number",
-   "formula": "units_affected_per_year * net_production_fall * (p_success * discounted_years + delay_years_discounted)",
-   "explainer": "Suffering a year in the packed applications' places × the fall in animals raised per place not running × (the share of the capacity never built over the years counted + the added delay), discounted."
+   "formula": "units_affected_per_year * (p_success * discounted_years + delay_years_discounted)",
+   "explainer": "Suffering a year of the animals the packed applications' places would add and no one else would raise × (the share of the capacity never built over the years counted + the added delay), discounted."
+  },
+  {
+   "id": "kg_carcass_broiler",
+   "section": "effect",
+   "label": "Carcass weight of a broiler (kg)",
+   "format": "number",
+   "unit": "kg",
+   "value": {
+    "low": 1.4,
+    "best": 1.6,
+    "high": 1.8
+   },
+   "kind": "judgment",
+   "domain": "positive",
+   "explainer": "Our judgment: UK standard broilers are slaughtered at about 2.2 to 2.3 kg live weight at 37 to 39 days, and the carcass is about 70 to 73% of it: about 1.6 kg, from 1.4 (lighter birds, as in many free-range and slower-growing systems) to 1.8."
+  },
+  {
+   "id": "kg_eggs_per_layer_place_year",
+   "section": "effect",
+   "label": "Eggs a year from a laying place (kg)",
+   "format": "number",
+   "unit": "kg",
+   "value": {
+    "low": 15,
+    "best": 17.5,
+    "high": 19
+   },
+   "kind": "judgment",
+   "domain": "positive",
+   "explainer": "Our judgment: a hen in lay gives about 300 to 320 eggs over a year at about 62 g each, about 19 kg, less the weeks the place stands empty between flocks: about 17.5 kg a place-year, from 15 to 19 (the shared climate fact's explainer uses 18 kg a hen-year)."
+  },
+  {
+   "id": "kg_carcass_pig",
+   "section": "effect",
+   "label": "Carcass weight of a finished pig (kg)",
+   "format": "number",
+   "unit": "kg",
+   "value": {
+    "low": 85,
+    "best": 92,
+    "high": 100
+   },
+   "kind": "estimate",
+   "domain": "positive",
+   "source": {
+    "title": "Philippe and Nicks (2014), Review on greenhouse gas emissions from pig houses, Agriculture, Ecosystems and Environment 199, e10-e25 (author's copy, ORBi Liège)",
+    "url": "https://orbi.uliege.be/bitstream/2268/172178/1/2015_AGEE.pdf",
+    "page": "Table 5, note",
+    "quote": "Based on carcass weight of 92 kg (liveweight of 118 kg and dressing percentage of 78%)",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "A finished pig of about 118 kg live weight gives a carcass of about 92 kg (the source); UK pigs are slaughtered at a similar weight, about 90 kg deadweight on average. 92, from 85 to 100."
+  },
+  {
+   "id": "kg_per_tonne",
+   "section": "effect",
+   "label": "Kilograms per tonne",
+   "format": "number",
+   "value": 1000,
+   "kind": "observed",
+   "domain": "positive",
+   "source": {
+    "title": "NIST, SI units: mass",
+    "url": "https://www.nist.gov/pml/owm/si-units-mass",
+    "quote": "1 tonne (metric ton) = 1000 kilograms",
+    "retrieved": "2026-11-15"
+   }
+  },
+  {
+   "id": "tco2e_per_application_year",
+   "section": "effect",
+   "label": "Greenhouse gases a year from the animals a packed application's places would add and no one else would raise (tonnes CO2e)",
+   "format": "number",
+   "unit": "tCO2e",
+   "formula": "(net_production_fall * broilers_per_application_year * kg_carcass_broiler * @diet_effects.kg_co2e_per_kg_chicken_carcass + net_production_fall_eggs * poultry_share_of_applications * poultry_places_per_application * layer_share_of_poultry_places * kg_eggs_per_layer_place_year * @diet_effects.kg_co2e_per_kg_eggs + net_production_fall_pork * pigs_per_application_year * kg_carcass_pig * @diet_effects.kg_co2e_per_kg_pork_carcass) / kg_per_tonne",
+   "explainer": "The chicken meat, eggs and pork a year the places would produce, each times the share not made up elsewhere and its greenhouse gases per kg (the shared figures, facts: diet_effects, from feed to retail). The output made up at other farms or by imports emits about as much per kg, so only the fall in what is eaten counts."
   },
   {
    "id": "evidence_adj",
@@ -803,9 +988,9 @@
    "label": "Share of the packed applications no existing group would have met with an equally evidenced objection",
    "format": "percent",
    "value": {
-    "low": 0.2,
-    "best": 0.45,
-    "high": 0.75
+    "low": 0.15,
+    "best": 0.3,
+    "high": 0.6
    },
    "kind": "judgment",
    "domain": "share",
@@ -813,10 +998,10 @@
     "title": "Animal Rising (24 July 2026), Breaking: fourteen new factory farms",
     "url": "https://animalrising.substack.com/p/breaking-fourteen-new-factory-farms",
     "quote": "With this latest wave of applications, we’re now fighting more than 60 factory farm proposals across the UK.",
-    "note": "Also: over the past year 'we’ve delayed 47 applications'; the 14 new applications 'threaten well over 10 million animals a year'.",
+    "note": "Also: over the past year 'we’ve delayed 47 applications'; the 14 new applications 'threaten well over 10 million animals a year'; and 'Our monitoring software has just flagged a new wave of factory farm applications landing across the UK: fourteen sites in five counties'.",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment of existing work reaching the same applications (Convention I8). Communities Against Factory Farming lists live applications for people to object to and has brought the post-Finch challenges; Animal Rising fights more than 60 proposals at a time and delayed 47 in a year (the source); Sustain maps applications in the hotspots that lack a greenhouse gas assessment (with Feedback and Agtivist it also mined permit breaches); Scrap Factory Farming tracks applications; the Campaign for the Protection of Rural Wales, River Action, the Woodland Trust and local campaigns cover the Wye and Welsh borders; Compassion in World Farming's factory farming map and Only Glass Walls map existing sites. Open Paws builds AI tools for advocates but runs no farm map or planning monitoring. They cover the largest applications in the hotspots well, and extensions, units below the environmental statement threshold and applications outside the hotspots less. 45%, from 20% to 75%."
+   "explainer": "Our judgment of existing work reaching the same applications (Convention I8). Animal Rising already runs monitoring software that flags new intensive farm applications across the UK ('fourteen sites in five counties' in one wave), fights more than 60 proposals at a time and delayed 47 in a year (the source); Communities Against Factory Farming lists live applications for people to object to and has brought the post-Finch challenges; Sustain maps applications in the hotspots that lack a greenhouse gas assessment (with Feedback and Agtivist it also mined permit breaches); Scrap Factory Farming tracks applications; the Campaign for the Protection of Rural Wales, River Action, the Woodland Trust and local campaigns cover the Wye and Welsh borders; Compassion in World Farming's factory farming map and Only Glass Walls map existing sites. Open Paws builds AI tools for advocates but runs no farm map or planning monitoring. So finding the applications is largely covered already; what the observatory adds is the evidence in the pack (the permit and compliance record, the cumulative load with nearby sites, the full technical check), and the applications these groups find are covered for finding and partly for evidence. What is left uncovered is mostly extensions, units below the environmental statement threshold, and the Welsh and northern applications their groups do not fight: 30%, from 15% (their monitoring and objections reach nearly all) to 60% (they fight only the largest new units)."
   },
   {
    "id": "added_share_when_covered",
@@ -1033,7 +1218,7 @@
    "label": "Effects not modelled, as a share of the result",
    "format": "percent",
    "formula": "se_displacement_welfare_share + se_ai_error_share",
-   "explainer": "The two side effects above. The AI-error side effect means fewer units kept from being built, so it applies to the people's side too (people_loss_uov); the displacement side effect is only the animals'. Not counted (gaps): the environmental and health gains to neighbours of units not built, enforcement complaints from the compliance records, and the teaching and reporting uses beyond the spending informed."
+   "explainer": "The two side effects above. The AI-error side effect means fewer units kept from being built, so it applies to the tonnes too (tco2e_total); the displacement side effect is only the animals'. Not counted (gaps): the local gains to neighbours of units not built (river phosphate, odour), enforcement complaints from the compliance records, and the teaching and reporting uses beyond the spending informed."
   },
   {
    "id": "advocacy_spending_per_year",
@@ -1101,7 +1286,7 @@
     "url": "https://www.wildlifetrusts.org/sites/default/files/2026-04/26MAR_Counting_Chickens_Report_V3.pdf",
     "page": "section 7, study methods",
     "quote": "Broiler production involves 7-8 crops of birds a year",
-    "note": "Permits in four counties hold 106.7 million birds at a time against 48.3 million in the Agricultural Survey; each permit was ground-truthed on satellite imagery (Google, Bing, MAGIC) and sites not built were dropped.",
+    "note": "Permits in four counties hold 106.7 million birds at a time against 48.3 million in the Agricultural Survey; each permit was ground-truthed on satellite imagery (Google, Bing, MAGIC) and sites not built were dropped. Unreachable at the round-1 audit (the PDF returned 403 to an automated fetch): to check against the page.",
     "retrieved": "2026-12-01"
    },
    "explainer": "Our judgment (Convention I8): Compassion in World Farming's factory farming and ammonia maps (from permits), the Wildlife Trusts' counts (the source, which ground-truthed every permit in four counties on imagery), the Bureau of Investigative Journalism's and the Guardian's mapping and Only Glass Walls' map already inform some of these choices. What the observatory adds is a single current record across England and Wales with planned units, compliance records and court outcomes: half, from a quarter to 80%."
@@ -1170,129 +1355,37 @@
    "explainer": "Suffering averted per dollar of the new charity's first five years."
   },
   {
+   "id": "tco2e_total",
+   "section": "outcome",
+   "label": "Tonnes of CO2e avoided",
+   "format": "number",
+   "unit": "tCO2e",
+   "formula": "packs_total * tco2e_per_application_year * (p_success * discounted_years + delay_years_discounted) * total_adj * (1 + se_ai_error_share)",
+   "explainer": "The animals never raised are meat and eggs never produced, whose feed, manure and energy emissions are avoided (every way the work does good is a row, docs/normalization.md 2.16): part of the main result, since the fall in production that spares the animals is the same fall that avoids the emissions. The same capacity never built and added delay as the suffering averted, after the same adjustments and the AI-error side effect (fewer units kept from being built); not the displacement side effect, which is about how the animals made up elsewhere are kept. The tonnes' own conversion discounts the heat deaths from when they would have been emitted."
+  },
+  {
    "id": "animals_never_raised",
    "section": "outcome",
-   "label": "Chickens and pigs never raised because of the observatory",
+   "label": "Chickens, laying hens and pigs never raised, credited to the observatory",
    "format": "number",
-   "formula": "packs_total * animals_per_application_year * net_production_fall * (p_success * discounted_years + delay_years_discounted) * total_adj * (1 + unmodelled_benefits_adj)",
-   "explainer": "For reading only: the animals the suffering above belongs to, after the same steps."
+   "formula": "packs_total * (net_production_fall * broilers_per_application_year + net_production_fall_eggs * layer_hens_per_application_year + net_production_fall_pork * pigs_per_application_year) * (p_success * discounted_years + delay_years_discounted) * total_adj * (1 + unmodelled_benefits_adj)",
+   "explainer": "For reading only: the animals the suffering above belongs to, after the same steps (in expectation, the success step and the credit share included)."
   },
   {
-   "id": "broiler_value_gbp",
+   "id": "animals_never_raised_if_running",
    "section": "outcome",
-   "label": "Value of a broiler at slaughter age (pounds)",
+   "label": "Animals never raised, credited to the observatory, if it keeps going",
    "format": "number",
-   "value": {
-    "low": 2.2,
-    "best": 2.45,
-    "high": 2.75
-   },
-   "kind": "estimate",
-   "domain": "positive",
-   "source": {
-    "title": "Department of Agriculture, Environment and Rural Affairs (Northern Ireland), valuation table: commercial broilers (standard), valid from 30 June 2026",
-    "url": "https://www.daera-ni.gov.uk/sites/default/files/2026-06/NI%20Valuation%20Table%20Indoor%20broilers%20standard-%20June%202026.PDF",
-    "quote": "All valuations are expressed in pence per bird",
-    "note": "As-hatched birds at 37 to 39 days: 236.83, 244.78 and 252.86 pence; standard broilers stocked at 39 kg/m² for off-farm processing.",
-    "retrieved": "2026-12-01"
-   },
-   "explainer": "The UK government's valuation of a standard broiler at 37 to 39 days, 237 to 253 pence (the source, June 2026 prices, as-hatched), its value at the farm gate; range ours, £2.20 to £2.75, for other ages and contract prices."
-  },
-  {
-   "id": "pig_value_gbp",
-   "section": "outcome",
-   "label": "Value of a finished pig (pounds)",
-   "format": "number",
-   "value": {
-    "low": 160,
-    "best": 180,
-    "high": 200
-   },
-   "kind": "estimate",
-   "domain": "positive",
-   "source": {
-    "title": "Farmers Weekly (10 February 2026), Falling pig prices leave producers struggling to break even",
-    "url": "https://www.fwi.co.uk/business/markets-and-trends/meat-prices/falling-pig-prices-leave-producers-struggling-to-break-even",
-    "quote": "with an average margin per slaughter pig of 11p/kg deadweight towards the end of last year.",
-    "note": "Also: 'The Standard Pig Price (SPP) stood at 190.35p/kg deadweight at the end of January', and 'the full economic cost of production for the final quarter of 2025 was estimated by the AHDB at 190p/kg deadweight'.",
-    "retrieved": "2026-12-01"
-   },
-   "explainer": "The Standard Pig Price, 190 pence a kilogram deadweight in January 2026 (the source), times a carcase of about 90 to 95 kg: about £180, from £160 to £200 as prices move."
-  },
-  {
-   "id": "output_usd_per_animal",
-   "section": "outcome",
-   "label": "Farm-gate value of an animal not raised (2024 US dollars)",
-   "format": "number",
-   "formula": "(poultry_share_of_applications * poultry_places_per_application * crops_per_year * broiler_value_gbp + (1 - poultry_share_of_applications) * pig_places_per_application * pigs_per_place_year * pig_value_gbp) / animals_per_application_year * @fx.usd_per_gbp_2025 * @cpi.usa_2024 / @cpi.usa_2025",
-   "explainer": "The animals' farm-gate values weighted by the mix, in 2024 dollars (the 2025 rate, prices of 2025 and 2026 taken as 2025's)."
-  },
-  {
-   "id": "surplus_lost_share",
-   "section": "outcome",
-   "label": "Owners' and shoppers' net loss per animal's output kept from being raised, as a share of its value",
-   "format": "percent",
-   "value": {
-    "low": 0.003,
-    "best": 0.015,
-    "high": 0.06
-   },
-   "kind": "judgment",
-   "domain": "share",
-   "source": {
-    "title": "Farmers Weekly (10 February 2026), Falling pig prices leave producers struggling to break even",
-    "url": "https://www.fwi.co.uk/business/markets-and-trends/meat-prices/falling-pig-prices-leave-producers-struggling-to-break-even",
-    "quote": "with an average margin per slaughter pig of 11p/kg deadweight towards the end of last year.",
-    "note": "Also: 'The Standard Pig Price (SPP) stood at 190.35p/kg deadweight at the end of January', and 'the full economic cost of production for the final quarter of 2025 was estimated by the AHDB at 190p/kg deadweight'.",
-    "retrieved": "2026-12-01"
-   },
-   "explainer": "Our judgment, no regulator's analysis costing a refused unit (docs/normalization.md 2.21: there is none, so the loss is estimated here from margins). A unit not built loses its owner the margin over what the land, money and labour would earn elsewhere, on the output it would have sold; most of that output is made up at other farms, which earn the margin instead, so the loss is the specific site's advantage (an extension on an existing farm costs less than a new site) and the small loss of shoppers who buy less. Margins are thin: pig producers averaged 11p/kg over a full economic cost of about 180p/kg late in 2025, about 6%, and were near break-even in January 2026 (the source), so a few per cent over the cycle; broiler growers on contract earn a few pence on a bird worth about £2.45. The site's advantage is part of that margin, about half: 1.5% of the output value of the whole capacity kept from running, from 0.3% (the next site is as good) to 6% (a full margin on every unit, nothing made up at the same cost)."
-  },
-  {
-   "id": "applicant_cost_per_pack",
-   "section": "outcome",
-   "label": "Applicants' added costs per packed application (2024 US dollars)",
-   "format": "usd",
-   "value": {
-    "low": 1000,
-    "best": 5000,
-    "high": 25000
-   },
-   "kind": "judgment",
-   "domain": "positive",
-   "explainer": "Our judgment of what a pack costs the applicant on average across all packed applications, beyond what it would have spent: further reports (ammonia, nutrients, the greenhouse gas assessment), a planning consultant's and lawyer's time at committee or appeal, and the cost of capital waiting during a delay. Most packed applications see little extra; a contested one may cost tens of thousands of pounds. $5,000, from $1,000 to $25,000. Applications that would have needed these reports anyway under the law are part of what the counterfactual step nets out."
-  },
-  {
-   "id": "payer_consumption",
-   "section": "outcome",
-   "label": "Consumption per person of the farms' owners and shoppers (2024 US dollars, survey scale)",
-   "format": "usd",
-   "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
-   "explainer": "The UK's household consumption per person on the survey scale (the site's one rich-country figure), for the owners and shoppers who bear the loss."
-  },
-  {
-   "id": "cost_adj",
-   "section": "outcome",
-   "label": "Adjustments that apply to the people's loss",
-   "format": "percent",
-   "formula": "counterfactual_adj * attribution_share * implementation_adj * success_adj * missing_data_adj * (1 + se_ai_error_share)",
-   "explainer": "The loss takes the same counterfactual, credit, delivered share, success step and missing-data step as the animals' gain, but not the evidence adjustment (docs/normalization.md 2.21), which is 1 here anyway, nor the displacement side effect, which is about the animals; the AI-error side effect, fewer units kept from being built, applies to both."
-  },
-  {
-   "id": "people_loss_uov",
-   "section": "outcome",
-   "label": "Owners' and shoppers' loss from capacity not built, and applicants' added costs (units of value, negative)",
-   "format": "number",
-   "formula": "-(packs_total * animals_per_application_year * (p_success * discounted_years + delay_years_discounted) * output_usd_per_animal * surplus_lost_share + packs_total * applicant_cost_per_pack * (1 + $discount_rate) ^ -years_until_use) * cost_adj * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * payer_consumption)",
-   "explainer": "A harm of the work, in the main chain (docs/normalization.md 2.16, 2.21): the output of the whole capacity kept from running (not only the part not made up elsewhere: the site's advantage is lost on all of it) over the same years and wait, times the net share lost, plus the applicants' added costs, paid when the packs are used (years_until_use), both through the same adjustments as the gain and valued as money lost by those who bear it (the shared payer multiple times consumption per person) on the log scale."
+   "formula": "animals_never_raised / success_adj",
+   "explainer": "For reading only (the story): the animals above without the success step, so per dollar of the full budget if the charity keeps going."
   },
   {
    "id": "people_uov",
    "section": "outcome",
    "label": "Effect on people (units of value)",
    "format": "number",
-   "formula": "moved_value + people_loss_uov",
-   "explainer": "The value of the spending the data changes, less the farms' owners', shoppers' and applicants' loss."
+   "formula": "moved_value",
+   "explainer": "The value of the spending the data changes. No loss to the farms' owners, their shoppers or the applicants is counted: no regulator's analysis costs a unit refused or withdrawn plant by plant (docs/normalization.md 2.21; see p_success)."
   },
   {
    "id": "staff_cost_share",
@@ -1339,8 +1432,8 @@
    "section": "species",
    "label": "Chickens' share of the suffering averted",
    "format": "percent",
-   "formula": "sads_chicken_per_application_year / (sads_chicken_per_application_year + sads_pig_per_application_year)",
-   "explainer": "From the model's own rows: the chickens' suffering in the places packed over all of it (laying hens, turkeys and ducks counted as broilers, gaps). The side effect of displacement is taken in the same mix."
+   "formula": "(net_production_fall * sads_broiler_per_application_year + net_production_fall_eggs * sads_layer_per_application_year) / (net_production_fall * sads_broiler_per_application_year + net_production_fall_eggs * sads_layer_per_application_year + net_production_fall_pork * sads_pig_per_application_year)",
+   "explainer": "From the model's own rows: the broilers' and laying hens' suffering never raised over all of it (turkeys and ducks counted as broilers, gaps). The side effect of displacement is taken in the same mix."
   },
   {
    "id": "sads_chicken",
@@ -1380,7 +1473,7 @@
    "label": "Effect on people per dollar you give (units of value)",
    "format": "small",
    "formula": "people_uov / cost_total * donor_cost_share",
-   "explainer": "The spending informed less the people's loss, per dollar you give."
+   "explainer": "The value of the spending informed, per dollar you give."
   },
   {
    "id": "ced_from_uov",
@@ -1391,20 +1484,59 @@
    "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the people side reaches healthy years through the shared money conversion, not the animal one."
   },
   {
-   "id": "sign_turn_weight_multiple",
+   "id": "methane_share",
    "section": "species",
-   "label": "Multiple of the chicken's weight at which the result turns positive",
+   "label": "Share of these tonnes that are methane",
+   "format": "percent",
+   "value": {
+    "low": 0.1,
+    "best": 0.2,
+    "high": 0.35
+   },
+   "kind": "judgment",
+   "domain": "share",
+   "explainer": "Our judgment: chicken meat's and eggs' emissions are mostly feed (carbon dioxide and nitrous oxide), with little manure methane (eggs about 15%, facts: climate.egg_supply_chain_methane_share); pork's carry more, from slurry stores (about a third in FAO's GLEAM split for pigs). Weighted by the tonnes here (about three fifths chicken meat, three tenths pork, the rest eggs), about a sixth to a fifth: 20%, from 10% to 35%. The shared figure for diets (facts: diet_effects.methane_share, 45%) is weighted by beef's enteric methane, which is not in these tonnes."
+  },
+  {
+   "id": "air_pollution_weight",
+   "section": "species",
+   "label": "Air pollution these tonnes cut, relative to an average fossil-fuel tonne",
    "format": "number",
-   "formula": "-ced_from_uov / (ced_chicken + ced_pig)",
-   "explainer": "The effect on people over the animals' gain, both in chicken pain days: the people's loss scales with one over the weight of a chicken against a person, the animals' gain does not, so the result changes sign at about this multiple of the weight set (about, because the spending informed is valued at the animal charities' average, which moves with the weight too). Not on the result's path; it says where the sign turns."
+   "formula": "@diet_effects.air_pollution_weight",
+   "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects: the ammonia from manure and feed crops, which forms fine particles. The post-Finch objections the packs carry are about these units' ammonia and greenhouse gases."
+  },
+  {
+   "id": "extra_deaths_per_tco2e",
+   "section": "species",
+   "label": "Air-pollution deaths averted per tonne, counted directly (none here)",
+   "format": "small",
+   "formula": "0",
+   "explainer": "0: the ammonia's deaths are in air_pollution_weight, so nothing is counted twice."
+  },
+  {
+   "id": "tco2e_bridged",
+   "section": "species",
+   "label": "Tonnes of CO2e avoided per dollar you give",
+   "format": "small",
+   "unit": "tCO2e / $",
+   "formula": "tco2e_total / cost_total * donor_cost_share",
+   "explainer": "The tonnes per dollar of the new charity's budget, times your dollar's share. An idea's dollar is a forecast (estimate_basis marginal), so no next-dollar step applies."
+  },
+  {
+   "id": "ced_from_tco2e",
+   "section": "species",
+   "label": "Tonnes avoided, in chicken-equivalent pain days per dollar you give",
+   "format": "number",
+   "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+   "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6), the site's tonnes bridge word for word: the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one."
   },
   {
    "id": "ced_per_donor_dollar",
    "section": "species",
    "label": "Chicken-equivalent pain days averted per dollar you give",
    "format": "number",
-   "formula": "ced_chicken + ced_pig + ced_from_uov",
-   "explainer": "The animals' suffering averted plus the effect on people (the spending informed less the owners', shoppers' and applicants' loss), all in chicken pain days."
+   "formula": "ced_chicken + ced_pig + ced_from_uov + ced_from_tco2e",
+   "explainer": "The animals' suffering averted, plus the spending informed and the tonnes avoided, all in chicken pain days."
   }
  ]
 }
