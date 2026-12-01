@@ -1,0 +1,69 @@
+{
+  "id": "lead",
+  "label": "Lead exposure (shared)",
+  "rows": [
+    {
+      "id": "iq_points_per_ln_bll",
+      "domain": "positive",
+      "label": "IQ points lost per unit of log blood lead (natural log, µg/dL), children",
+      "unit": "IQ points / ln(µg/dL)",
+      "format": "number",
+      "value": {
+        "low": 0.8,
+        "best": 2.73,
+        "high": 3.72
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Lanphear BP et al. (2005), Low-level environmental lead exposure and children's intellectual function: an international pooled analysis, Environmental Health Perspectives 113(7): 894-899 (abstract, Europe PMC; published 2005)",
+        "url": "https://europepmc.org/article/MED/16002379",
+        "quote": "Using a log-linear model, we found a 6.9 IQ point decrement [95% confidence interval (CI), 4.2-9.4] associated with an increase in concurrent blood lead levels from 2.4 to 30 microg/dL.",
+        "note": "6.9 points over ln(30/2.4) = 2.53 is 2.73 points per unit of log blood lead (the 95% CI gives 1.66 to 3.72). The low end, 0.8, applies the same ratio as the shared per-µg/dL figure's low end to its best guess (0.15 against 0.5: GiveWell's Pure Earth BOTEC), so the two figures agree at about 5 µg/dL (2.73 / 5 = 0.55 a µg/dL).",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "How many IQ points a child loses as blood lead rises, on the log scale the pooled analysis fits best: about 2.7 points each time blood lead rises by a factor of e (2.7), so the loss per µg/dL shrinks as levels rise. For children far above the 2.4 to 10 µg/dL range of iq_points_per_ug_dl (near lead smelters, mines and recycling sites) a change in blood lead is valued with this figure: points lost = this × ln(higher level / lower level). 2.73 (0.8 to 3.72): the pooled analysis's 95% interval at the top, the same discount as the per-µg/dL figure's low end at the bottom. Read by every model of ours that values a proportional fall in highly exposed children's blood lead."
+    },
+    {
+      "id": "ulab_smelting_stop_bll_drop_share",
+      "domain": "share",
+      "label": "Share of nearby children's blood lead that goes when informal lead-acid battery smelting at a site stops (without soil remediation)",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.35,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Ericson B et al. (2017), The global burden of lead toxicity attributable to informal used lead-acid battery sites, Annals of Global Health 82(5): 686-699 (published online 8 March 2017; sites as of 2013)",
+        "url": "https://doi.org/10.1016/j.aogh.2016.10.015",
+        "quote": "geometric mean BLL for children at ULAB sites of 31.15 µg/dL (range: 19.5-55.8 µg/dL)",
+        "note": "Active sites (modelled, 2013): 31 µg/dL in children. Abandoned sites: children within 200 m of the abandoned recycling sites of Kathgora, Bangladesh had a median of 21.3 µg/dL in 2017 (Chowdhury et al. 2021, Environmental Research 194: 110689, https://doi.org/10.1016/j.envres.2020.110689), about a third lower. Emission cuts at formal smelters: children's mean fell from 11.5 to 5.9 µg/dL in three years after Trail, Canada's new smelter (Hilts 2003, Science of the Total Environment, https://doi.org/10.1016/s0048-9697(02)00357-1), about half; Torreón, Mexico's median from 10.1 to 4.4 over five years of emission and dust controls (2011, Environmental Health 10: 66, https://doi.org/10.1186/1476-069x-10-66), with cleaning as well.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment of how far children's blood lead near an informal battery-recycling site falls when smelting there stops but its contaminated soil stays (no clean-up): the fresh fumes and dust go, the legacy soil does not. Anchors: children near Kathgora's abandoned sites in Bangladesh were about a third below the modelled level at active sites (21 against 31 µg/dL, different methods and years); cutting a formal smelter's emissions halved nearby children's levels in Trail, Canada and Torreón, Mexico, where soil was less contaminated than at backyard sites. 35%, from 15% (soil dominates, as at Kathgora before its clean-up) to 60% (fumes dominate, as near the smelters). Read by every model of ours that values ending informal lead-acid battery recycling at a site."
+    },
+    {
+      "id": "ulab_adult_risk_vs_world",
+      "domain": "positive",
+      "label": "Lead-attributable death risk that ending a nearby informal battery-recycling site removes for an older adult, against the world's average lead-attributable risk",
+      "unit": "multiple",
+      "format": "multiple",
+      "value": {
+        "low": 0.03,
+        "best": 0.15,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Ericson B et al. (2017), The global burden of lead toxicity attributable to informal used lead-acid battery sites, Annals of Global Health 82(5): 686-699 (published online 8 March 2017; sites as of 2013)",
+        "url": "https://doi.org/10.1016/j.aogh.2016.10.015",
+        "quote": "Total cardiovascular diseases 35,017 191,208",
+        "note": "Adults at the modelled sites: 21.2 µg/dL (9.7 to 49.5), against a few µg/dL for the average adult in low- and middle-income countries. Cardiovascular disease is 12% to 28% of the DALYs Ericson et al. attribute to the sites (Table 2), the rest children's intellectual disability and adults' other effects.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment. Lead's deaths worldwide (deaths_2023_world) are mostly heart disease from a lifetime of exposure, an average risk per older adult. An adult living by an informal smelter carries far more (about 21 µg/dL against a few), and ending the smelting cuts that by ulab_smelting_stop_bll_drop_share. How much of the world's average risk that removes depends on the dose-response: on a log scale (as the Global Burden of Disease models blood pressure) a third off 21 µg/dL is a small step against the long way down from a few µg/dL to near zero, about 0.1 of the average; on a straight line it is more than the whole average, about 2. 0.15, from 0.03 to 1, nearer the log scale the burden estimates use. Read by every model of ours that values adults' lead deaths averted near battery recycling."
+    }
+  ]
+}
