@@ -1,0 +1,33 @@
+# Audit: peta-charityevals, round 4
+Result: 6.896e-4 ced/$ = 7.873e-8 years of healthy life per 1,000 dollars (range 6.023e-9 – 5.145e-7, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 1.368e-4 (×5.8e-4). Verdict: fix needed (one medium, presentation).
+Model-sha: 86febf8b403791e3d62faf8a20e6047eb1ce1a91b4bf590405d5ab097ef211fe
+Rules: 0.5.1
+Scope: This is a scoped verification (round 4). The scope is unchanged: PETA, Inc., the year to 31 July 2025, the company and institution campaigns, program_spend $19,530,000 in cash. The frog branch is now 5% of the result (7.464e-8 with `lab_frogs_given` at 0), down from 51% in r3. Fur is now the largest branch.
+Preflight: pass. The output was read from the r4 preflight file (15:49, the model's last change). The `implementation_adj` medium lint is the same checked false positive as in r3: the pledges stop buying a material or a test, for which no shared fulfilment record exists, and the owner proposal is filed. The lows are that generated/ is out of date. audit-model shows `far-below` (×5.8e-4). It is traced and supported, as in r3: the reach is about 12,000 animals a year net, each spared days to weeks.
+Previous round (r3):
+- r3-1 (high, the Kind Frog branch on judgments PETA's own materials contradict): **resolved in the model**. `lab_frogs_spared_per_model_year` and `lab_frogs_model_years` are gone. `lab_frogs_net` = `lab_frogs_given` 8,000 × `lab_frogs_used_share` 0.5 (0.2–0.8, the release's conference giveaways against class orders) × `lab_frogs_replaced_per_model` 2 (1–5, the guide's scalpel cuts and "won't be reused") × `lab_frogs_counterfactual` 0.6 = 4,800 frogs. They are counted once, and `frog_raw` takes no annuity and no years-counted multiplier (checked in `outcome_total`). The counterfactual question is asked only in `lab_frogs_counterfactual`. The write-up's company-wins sentence and "What drives the result" are restated. But the model's own summary still says "10,000 silicone frogs replaced dissected ones" (finding 1).
+- r3-2 (medium, dissection frogs on the laboratory rodent's figure): **resolved**. The new shared `@sad_factors.sads_per_dissection_frog_2026` is 0.8 (0.2–4). It is built from hours × intensity: capture and shipping about 2 days × 0.1 ≈ 0.2; 2–3 weeks of holding at a few hours a day × 0.1 ≈ 0.3–0.4; the killing 0.1–0.3. The parts add up to the best guess. It is read in `frog_sads_per_frog` and in `sads_per_animal_year`, and `lab_sads_per_other` no longer mentions frogs. The result is 7.873e-8, against the 7.98e-8 r3 predicted for findings 1 and 2 together.
+- r3 lows 3–5: fixed. The write-up's welfare-range sentence matches `pig_days`. `fur_evidence_adj` names Fairmont and Max Mara. The primate fact quotes the fiscal-2024 row, "Nonhuman Primates 44375 33654 25547 1232 104808", and says 24% and 1.2%. `fur_us_retail_animals` points at the esmis mirror.
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | medium | presentation | summary | **The model's summary still states the frog claim r3 found misleading.** It says "10,000 silicone frogs replaced dissected ones". The model now counts 8,000 given by 31 July, half used in class, and about 4,800 frogs spared net. The write-up was restated ("about 8,000 silicone frogs given to teachers, some used in place of dissected frogs"), but the summary, which the page shows, was not. This is part of r3-1's fix and was left undone. | Model `summary`; `lab_frogs_given`, `lab_frogs_used_share`, `lab_frogs_net`; writeups/peta-charityevals.md "What the charity does". | In the summary, replace "10,000 silicone frogs replaced dissected ones" with "about 8,000 silicone frogs given to teachers, some used in place of dissected frogs", the write-up's wording. | none |
+| 2 | low | presentation | story.questions.lab_others_per_year | The question still asks "How many mice, rats and frogs a year did the companies' and schools' pledges spare?". The frogs are now their own branch (`lab_frogs_net`), and the row's label says rodents and other animals. | Story; row label. | Ask "How many mice, rats and other animals a year did the companies' pledges spare?". You could add a question on `lab_frogs_used_share` ("How many of the silicone frogs PETA gave were used in place of a dissection?"). | none |
+| 3 | low | normalization | frog_raw | The frogs a model replaces in later school years (2 over its life) are credited in the year undiscounted. At 4% this overstates a branch worth 5% of the result by a few per cent. | `lab_frogs_replaced_per_model` explainer ("reused one to three times"). | Multiply `frog_raw` by the average discount over a model's uses, `(1 + $discount_rate) ^ -1` for one year's average wait, or say in the explainer why it is left out. | < 0.5% |
+
+## Sources checked
+| Row | URL | Status | Note |
+|---|---|---|---|
+| lab_frogs_used_share | PETA release, 17 March 2025 (peta.org/media/news-releases/…kind-frog…) | verified (r3 fetch; same quote) | "given away more than seven thousand Kind Frogs to educators at science teacher conferences and when they sign up for the pilot program"; hundreds ordered for classes |
+| lab_frogs_replaced_per_model | https://www.peta.org/wp-content/uploads/2024/09/kind-frog-dissection-teacher-guide.pdf | verified (r3 fetch; same quote) | "won't be reused", scalpel incision per student |
+| lab_frogs_given | Form 990 Part III 4b (ProPublica) | verified (r3) | "MORE THAN 10,000 WERE DISTRIBUTED TO SCHOOLS NATIONWIDE IN 2025": the source of the summary's stale "10,000" |
+| @sad_factors.sads_per_lab_primate_year_2026 | https://aphis-prod.azureedge.us/sites/default/files/fy2024-research-animal-use-summary.pdf | verified (r3) | the note now carries fiscal-2024 counts |
+| fur_us_retail_animals | https://esmis.nal.usda.gov/sites/default/release-files/2227mp65f/5x21wc32d/2n49w1142/mink0725.txt | verified (r3) | 771,200 pelts |
+
+## Drivers
+- `$chicken_vs_person`, `$mobiliser_share`, `$win_years_counted`, `$daly_per_sad`, `$missing_data_discount`: shared settings.
+- `@welfare_ranges.pig_vs_chicken`: shared, on fur, primates, goats and rabbits.
+- `@sad_factors.sads_per_fur_animal_not_farmed_2026`: a shared judgment, built from hours and intensity in r2.
+- `fur_shein_share`, `fur_vonmaur_share`, `fur_not_bought_elsewhere`, `fur_partner_share`: judgments, anchored on the US fur market in r2.
+
+The gap to the cause median (×5.8e-4) is supported. It comes from the reach: about 12,000 animals a year, each spared days to weeks. What would most improve the model: the retailers' own fur volumes, and PETA's count of Kind Frogs ordered for classes against those handed out.

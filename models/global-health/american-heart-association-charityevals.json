@@ -1,0 +1,1399 @@
+{
+  "id": "american-heart-association-charityevals",
+  "name": "American Heart Association: research, public education and advocacy (charityevals, 2025-26)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {"world":0.39,"USA":0.61},
+  "beneficiaries_note": "Our build: research valued as a share of the world's cardiovascular burden (39% of the result at the defaults, spread by world population), US heart, stroke and tobacco policy wins and US public health education (61%).",
+  "template": "medical-research",
+  "estimate_basis": "past_average",
+  "charity": "american-heart-association",
+  "owner": "charityevals",
+  "summary": "The American Heart Association is the largest US charity for heart disease and stroke. This model covers its research grants ({{row:research_spend}} in the year to June 30, 2026) and its public health education, which includes its advocacy ({{row:phe_spend}}). Research is valued as the charity's share of the world's cardiovascular research funding, industry included (about {{row:research_attribution_share_shared}}), applied to the burden a year of the field's research averts sooner. Advocacy is valued as its share of a typical year's US heart, stroke and tobacco policy wins. Public education is valued from campaign studies. In every branch the deaths averted are valued by age. The result is about {{result}} years of healthy life per $1,000. It is low because research pays off after about {{row:years_until_effect}} years and is shared with a field spending {{row:world_research_funding}} a year, policy and education gains fall mostly on older people and are shared, and the next dollar counts at {{row:marginal_vs_past_average}} of the past average. All four branches take the missing-data discount, since the charity measures no health outcome of its own spending. The result is dominated by judgment: the share of the burden a year of research averts, how far the campaigns change behaviour, and the share of the burden policy wins avert. Community services and the fee-funded professional education and CPR training are separate models.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: American Heart Association research, public education and advocacy",
+    "url": "https://charityevals.org/american-heart-association",
+    "published": "2026-11-27",
+    "retrieved": "2026-11-27"
+  },
+  "resources": [
+    {
+      "title": "American Heart Association, Consolidated Financial Statements, June 30, 2026 and 2025",
+      "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+      "type": "charity",
+      "note": "Audited: statement of activities (p. 4), functional expenses (p. 6), contributed nonfinancial assets (note 1(i), p. 13-14), revenue from contracts with customers (p. 12), joint costs (note 9), research awards payable (note 10)."
+    },
+    {
+      "title": "American Heart Association, 2025-26 Annual Report",
+      "url": "https://www.heart.org/en/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Annual_Report.pdf",
+      "type": "charity",
+      "note": "Research awards, advocacy victories, CPR and school programmes, guidelines."
+    },
+    {
+      "title": "American Heart Association, Form 990 for the year to June 30, 2025",
+      "url": "https://www.heart.org/-/media/Annual-Report/2024-2025-Annual-Report-Files/AHA_2024_2025_IRS_Form_990.pdf",
+      "type": "charity",
+      "note": "Programme descriptions (Part III and Schedule O) and lobbying (Schedule C)."
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "Research and public health education (which includes advocacy) in the year to June 30, 2026, at the charity's own spending (donated goods off), with management and fundraising spread over all programmes by cost. From the audited accounts."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "The burden the work addresses: the world's cardiovascular disease for research, whose results are used worldwide; the US burden for advocacy and public education."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "Research: the share of the burden a year of the field's research averts once adopted, how many years sooner, after the wait from funding to practice. Advocacy: the share of the US burden a typical year's heart, stroke and tobacco policy wins avert. Public education: people reached, the share who make a lasting change, and how much that lowers their risk."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Each branch has its own trust in the evidence, share of credit and missing-data step (Convention 4): the charity's share of the world's cardiovascular research funding for research, of the campaigning groups' resources for advocacy, of the campaigns' resources (less donated media) for public education. The canonical rows are their DALY-weighted averages, for reading only."
+    },
+    {
+      "id": "bridges",
+      "title": "Other outcomes, in this model's unit",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit (units of value for income and deaths, WELLBYs for life satisfaction, tonnes of CO₂e, chicken pain days) and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. So each moves only with its own sliders, exactly as in a model of its own unit. The rows are fixed; don't edit them."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "Years of healthy life from the year's research, advocacy and public education, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only. The result is a past average (a year's grants and campaigns, by what past work of the kind achieved), so the next dollar is valued at the charity's own share of it."
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 funds heart and stroke research, public health campaigns and advocacy for healthier laws. Every **{1 / dalys_per_donor_dollar|$}** adds a year of healthy life.",
+    "questions": {
+      "share_burden_averted_per_research_year": "How much of the world's heart disease burden does a year of research avert once in use?",
+      "years_brought_forward": "How many years sooner does an advance arrive because the field is funded this year?",
+      "edu_change_share": "How many of the people the campaigns reach make a lasting change?",
+      "adv_share_burden_averted": "How much of the US heart and stroke burden do a year's policy wins remove?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to the American Heart Association"
+      },
+      {
+        "op": "× {dalys_per_dollar}",
+        "text": "years of healthy life per dollar, at its past average"
+      },
+      {
+        "total": "1000 * dalys_per_dollar",
+        "text": "years of healthy life, at its past average"
+      },
+      {
+        "op": "× {dalys_per_donor_dollar / dalys_per_dollar|%}",
+        "text": "for the next dollar"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "research_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Research expenses, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 211163000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 6, consolidated statement of functional expenses, 2026, Research column",
+        "quote": "Total functional expenses before direct donor benefits 211,163 376,455 445,098 81,560 1,114,276",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Research grants to scientists at US universities and hospitals ($175.1M of awards, net of cancellations and the discount on multi-year awards, note 10) and the staff and peer review that run them."
+    },
+    {
+      "id": "phe_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Public health education expenses, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 376455000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 6, consolidated statement of functional expenses, 2026, Public Health Education column",
+        "quote": "Total functional expenses before direct donor benefits 211,163 376,455 445,098 81,560 1,114,276",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Public education (Go Red for Women, stroke warning signs, Life's Essential 8, the Hands-Only CPR and Nation of Lifesavers campaigns, heart.org, the Kids Heart Challenge in schools) and the advocacy programme, which the accounts include here. $172.8M of it is the educational share of joint activities with fundraising appeals, mostly Heart Walks, Heart Balls, Go Red events and direct mail (note 9, p. 27): counted as the accounts allocate it."
+    },
+    {
+      "id": "research_inkind",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated goods and services used in research, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 10200000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 14, note 1(i), contributed nonfinancial assets allocated by function, 2026",
+        "quote": "Research 10,200 9,596",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Contributed nonfinancial assets the accounts book as both revenue and research expense. Donated goods and services are other people's resources, not the charity's spending (templates.md Convention 2): they come off the cost, and the attribution step credits the charity only its own share."
+    },
+    {
+      "id": "phe_inkind",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated advertising and other goods used in public health education, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 53624000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 13-14, note 1(i), contributed nonfinancial assets",
+        "quote": "Public health education 53,624$ 57,432$",
+        "retrieved": "2026-11-27",
+        "note": "Mostly donated public service announcements and advertising space ($58.6M across functions; $39M of public service announcements in printing, publication and digital media)."
+      },
+      "explainer": "Media companies' donated airtime and space for the campaigns: their resources, valued at fair value by the accounts. Off the cost (Convention 2); edu_cash_share credits the campaigns' results by the charity's own share of their resources."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on research and public health education, less donated goods, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "formula": "research_spend + phe_spend - research_inkind - phe_inkind",
+      "explainer": "The two programmes this model covers, at the charity's own spending. Community services and professional education and training are separate models."
+    },
+    {
+      "id": "total_functional",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, programmes and supporting services, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 1358768000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 4, consolidated statement of activities, 2026",
+        "quote": "Total program and supporting services expenses 1,358,768 - 1,358,768",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Before direct donor benefits (the $40.6M of meals and goods at fundraising events, netted against event revenue)."
+    },
+    {
+      "id": "all_inkind",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated goods and services, all functions, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 96460000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 14, note 1(i), total contributed nonfinancial assets",
+        "quote": "Total contributed nonfinancial assets 96,460$ 94,764$",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "program_services",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Programme services, all four programmes, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 1114276000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 4, consolidated statement of activities, 2026",
+        "quote": "Total program services 1,114,276 - 1,114,276",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "program_inkind",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated goods and services used in the four programmes, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 92773000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 14, note 1(i): public health education 53,624, professional education 27,033, research 10,200, community services 1,916",
+        "quote": "Public health education 53,624$ 57,432$ Professional education 27,033 24,430 Research 10,200 9,596",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "53,624 + 27,033 + 10,200 + 1,916 (thousands)."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total expenses less donated goods (US$)",
+      "format": "usd",
+      "formula": "total_functional - all_inkind",
+      "explainer": "Donated goods come off both sides of the overhead ratio (Convention 2)."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Programme expenses less donated goods (US$)",
+      "format": "usd",
+      "formula": "program_services - program_inkind"
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ program expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Management and general ($120.9M) and fundraising ($123.6M) spread over all four programmes by cost."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of research and public health education, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "research_cost_share",
+      "section": "cost",
+      "label": "Research's share of the cost (for reading)",
+      "format": "percent",
+      "formula": "(research_spend - research_inkind) / program_spend"
+    },
+    {
+      "id": "disease_dalys_per_year",
+      "section": "reach",
+      "label": "World burden of cardiovascular disease, DALYs per year (GBD 2023)",
+      "format": "integer",
+      "formula": "@death_ages.cvd_dalys_world",
+      "unit": "DALYs / year",
+      "explainer": "Heart and circulatory disease worldwide (ischaemic heart disease, stroke, heart failure and the rest), GBD 2023 (shared, facts: death_ages). The whole world, because the research's results (drugs, devices, guidelines) are used wherever such advances reach; uptake outside rich countries is lower, and that is in the share averted, not here."
+    },
+    {
+      "id": "usa_cvd_dalys",
+      "section": "reach",
+      "label": "US burden of cardiovascular disease, DALYs per year",
+      "format": "integer",
+      "formula": "@death_ages.cvd_dalys_usa",
+      "unit": "DALYs / year",
+      "explainer": "The burden the US policy wins and public education act on (shared, facts: death_ages: GBD 2019's 16.1 million carried to 2023)."
+    },
+    {
+      "id": "us_population",
+      "section": "reach",
+      "label": "US population, 2024",
+      "format": "integer",
+      "formula": "@united_states.population_2024",
+      "explainer": "The site's US population (World Bank), to turn the US burden into a burden per person."
+    },
+    {
+      "id": "cvd_dalys_per_person",
+      "section": "reach",
+      "label": "US cardiovascular DALYs per person a year",
+      "format": "small",
+      "formula": "usa_cvd_dalys / us_population"
+    },
+    {
+      "id": "share_burden_averted_per_research_year",
+      "section": "effect",
+      "label": "Share of the burden the advances from one year of the field's research avert each year once in use",
+      "format": "percent",
+      "formula": "@cardiovascular_research.share_burden_averted_per_research_year",
+      "explainer": "The shared figure for the cardiovascular research field (facts: cardiovascular_research): coronary death rates in rich countries fell about 4% a year over two decades, 42% of it from treatments (IMPACT); rich countries carry a fifth of the world's burden, uptake elsewhere is lower, and about half of the gain is uptake of older advances. About {{row:share_burden_averted_per_research_year}} a year, with a wide range."
+    },
+    {
+      "id": "share_burden_addressable",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of that burden the advances from a year of the field's research avert once adopted",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.05,
+        "high": 0.1
+      },
+      "kind": "judgment",
+      "explainer": "For reading: the share of the burden the kind of advances funded (a new drug class, a device, a care pathway) address at the uptake they reach, a few percent each (SGLT2 inhibitors or PCSK9 inhibitors in their indications, primary angioplasty). The result reads only its product with p_success (share_burden_averted_per_research_year), so this split doesn't add a second range."
+    },
+    {
+      "id": "p_success",
+      "section": "effect",
+      "label": "Implied probability a year's portfolio of the field turns into such an advance in practice (for reading)",
+      "format": "percent",
+      "formula": "share_burden_averted_per_research_year / share_burden_addressable"
+    },
+    {
+      "id": "years_brought_forward",
+      "section": "effect",
+      "label": "Years sooner the advance arrives because the field is funded this year",
+      "format": "number",
+      "formula": "@medical_research.years_brought_forward",
+      "explainer": "Without a year of funding, the same advances would come later from the following years' research, industry and other countries; this is how much later. Its credit is split by the charity's share of the field's funding (research_attribution_share_shared), and it already answers \"would it have happened anyway\" (Convention 5), so there is no counterfactual adjustment as well. Anchored on the returns-to-research reference class: with the rest of the chain, 5 years makes a dollar of the charity's research give about half the healthy years the 9% health-gain return of UK cardiovascular research implies in UK gains alone (ref_dalys_per_usd against research_dalys_per_usd_credited); 2 to 15 years. Shared by every model of a medical research funder (facts: medical_research).",
+      "unit": "years"
+    },
+    {
+      "id": "years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from the funding until the result is in practice",
+      "format": "number",
+      "value": {
+        "low": 10,
+        "best": 17,
+        "high": 20
+      },
+      "kind": "estimate",
+      "explainer": "The lag the UK study of cardiovascular research found between research spending and health benefit; UK cancer research had about 15 years (Glover et al. 2014), and guideline work is quicker (Morris, Wooding and Grant 2011). Much of the American Heart Association's portfolio is early-career and basic science (fellowships, career development awards, its Strategically Focused Research Networks), the slower end. Discounted at the shared rate.",
+      "unit": "years",
+      "source": {
+        "title": "News-Medical, New report shows the financial and social value of investing in medical research (on HERG, OHE and RAND Europe, Medical Research: What's it worth?, 2008)",
+        "url": "https://www.news-medical.net/news/2008/11/21/43295.aspx",
+        "quote": "a time lag between research expenditure and eventual health benefits of approximately 17 years.",
+        "retrieved": "2026-11-03"
+      }
+    },
+    {
+      "id": "wait_discount",
+      "section": "effect",
+      "label": "Discount for the wait until the result is in practice",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -years_until_effect"
+    },
+    {
+      "id": "discounted_years",
+      "section": "effect",
+      "label": "Discounted years brought forward",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_brought_forward) * wait_discount",
+      "unit": "years"
+    },
+    {
+      "id": "world_value_70plus",
+      "section": "effect",
+      "label": "Research: value of a cardiovascular death at 70 or older (world, units of value)",
+      "format": "number",
+      "formula": "(1 - @death_ages.cvd_share_80plus_of_70plus_world) * 0.5 * (@moral_weights.givewell_age_70_74 + @moral_weights.givewell_age_75_79) + @death_ages.cvd_share_80plus_of_70plus_world * @moral_weights.givewell_age_80_84",
+      "explainer": "GiveWell's five-year weights for 70-74 and 75-79 (their mean) and for 80 and over, mixed by the share of these deaths at 80 or older (facts: death_ages)."
+    },
+    {
+      "id": "research_value_per_death",
+      "section": "effect",
+      "label": "Research: value of a death averted (units of value)",
+      "format": "number",
+      "formula": "(@death_ages.cvd_share_under5_world * @moral_weights.uov_per_death_under5 + @death_ages.cvd_share_5_14_world * @moral_weights.uov_per_death_age_5_14 + @death_ages.cvd_share_15_49_world * @moral_weights.uov_per_death_age_15_49 + @death_ages.cvd_share_50_69_world * @moral_weights.uov_per_death_age_50_74 + @death_ages.cvd_share_70plus_world * world_value_70plus) * $life_value_multiplier",
+      "explainer": "Every death the site counts is valued by the age it happens at (docs/normalization.md, decision 2026-10-31 #4): GiveWell's moral weights by age over the ages of world cardiovascular deaths (GBD 2023, facts: death_ages), times the value-of-a-life slider."
+    },
+    {
+      "id": "research_deaths_per_daly",
+      "section": "effect",
+      "label": "Research: deaths per DALY",
+      "format": "small",
+      "formula": "@death_ages.cvd_deaths_per_daly_world",
+      "explainer": "GBD 2023 (facts: death_ages): turns the world burden's DALYs back into the deaths behind them."
+    },
+    {
+      "id": "research_yld_share",
+      "section": "effect",
+      "label": "Research: share of each DALY that is illness, not death",
+      "format": "percent",
+      "formula": "@death_ages.cvd_yld_share_world",
+      "explainer": "Shared (facts: death_ages); kept as DALYs."
+    },
+    {
+      "id": "research_dalys",
+      "section": "effect",
+      "label": "Expected DALYs averted by the year's research of the whole field (before adjustments)",
+      "format": "number",
+      "formula": "disease_dalys_per_year * share_burden_addressable * p_success * discounted_years",
+      "unit": "DALYs"
+    },
+    {
+      "id": "ref_health_irr",
+      "domain": "share",
+      "section": "effect",
+      "label": "Reference class: health-gain return on UK cardiovascular research (internal rate of return)",
+      "format": "percent",
+      "value": {
+        "low": 0.09,
+        "best": 0.09,
+        "high": 0.1
+      },
+      "kind": "estimate",
+      "explainer": "Context, for reading only (not on the result's path): the sanity bound of references/families/medical-research.md, UK cardiovascular research's return in UK health gains, 9% a year; cancer's 10% is the high end.",
+      "source": {
+        "title": "Glover et al. (2014), BMC Medicine 12:99 (Europe PMC full text)",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4058434/fullTextXML",
+        "quote": "This produced a best-estimate IRR of 10%, compared with 9% previously estimated for cardiovascular disease research.",
+        "retrieved": "2026-11-03"
+      }
+    },
+    {
+      "id": "ref_lag_years",
+      "section": "effect",
+      "label": "Reference class: lag from research spending to health gain",
+      "format": "number",
+      "formula": "years_until_effect",
+      "unit": "years",
+      "explainer": "The same lag as the chain."
+    },
+    {
+      "id": "ref_value_per_qaly_gbp",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Reference class: the study's value of a QALY (£)",
+      "format": "integer",
+      "value": 25000,
+      "kind": "observed",
+      "source": {
+        "title": "News-Medical, New report shows the financial and social value of investing in medical research (on Medical Research: What's it worth?, 2008)",
+        "url": "https://www.news-medical.net/news/2008/11/21/43295.aspx",
+        "quote": "Quality Adjusted Life Years (QALY), estimated by NICE to be worth around £25,000 each.",
+        "retrieved": "2026-11-03"
+      },
+      "unit": "GBP",
+      "explainer": "Context, for reading only (not on the result's path): the study's own conversion from health to money, used only to turn its return back into QALYs for the check."
+    },
+    {
+      "id": "ref_dalys_per_usd",
+      "section": "effect",
+      "label": "Reference class: UK healthy years per US$ of research the return implies (for reading)",
+      "format": "small",
+      "formula": "ref_health_irr * (1 + ref_health_irr) ^ ref_lag_years / (ref_value_per_qaly_gbp * @fx.usd_per_gbp_2025) / $discount_rate * (1 + $discount_rate) ^ -ref_lag_years",
+      "explainer": "A 9% return with a 17-year lag means each pound buys a stream of about £0.39 of UK health a year from year 17 on; at £25,000 a QALY (in dollars at the site's 2025 rate) and the shared discount rate, that many healthy years per dollar, in the UK alone, with UK research credited with 17% of UK gains (Glover et al.)."
+    },
+    {
+      "id": "research_dalys_per_usd_credited",
+      "section": "effect",
+      "label": "The chain's healthy years per US$ of the charity's research, after its adjustments (for reading)",
+      "format": "small",
+      "formula": "research_dalys * research_evidence_adj * research_attribution_share_shared / (research_spend - research_inkind)",
+      "explainer": "In GBD's DALYs, before the deaths are valued by age, so in the reference's own units. Against ref_dalys_per_usd: the chain gives about half of it. The reference credits UK research with 17% of UK gains, far above the UK's share of the world's cardiovascular research funding, while the chain credits the charity its funding share of world gains, so we take the closeness as the check and add no spillover on top."
+    },
+    {
+      "id": "adv_people_affected_per_year",
+      "section": "effect",
+      "label": "Advocacy: people in the United States",
+      "format": "integer",
+      "formula": "us_population",
+      "explainer": "The policies are US federal, state and local laws and budgets."
+    },
+    {
+      "id": "adv_share_burden_averted",
+      "domain": "share",
+      "section": "effect",
+      "label": "Cardiovascular advocacy: share of US cardiovascular DALYs the year's non-tobacco policy wins avert once in full effect",
+      "format": "percent",
+      "value": {
+        "low": 0.0001,
+        "best": 0.0005,
+        "high": 0.002
+      },
+      "kind": "judgment",
+      "explainer": "The charity reports 208 state and community advocacy victories and 17 federal policy successes in the year (annual report 2025-26, p. 6): cardiac emergency response plans and CPR in schools (CPR is a graduation requirement in 40 states and Washington, D.C., which it worked for), sugary drink taxes (Santa Cruz in 2024-25), school-meal nutrition standards, front-of-package labelling, Medicaid and marketplace coverage, and research budgets (NIH, the Congenital Heart Futures Reauthorization Act). Worked out: a typical year adds a few such state and local laws and protects some federal ones; each reaches a part of the population and cuts its cardiovascular risk by well under 1% (a sugary drink tax lowers purchases by about 15-20% in the taxed city; school CPR raises bystander CPR a little; coverage lowers deaths among the few who gain it), about 0.05% of the US burden in all. 0.05%, 0.01% to 0.2%. Tobacco is the tob_ branch. School CPR laws are counted for the training schools give on their own; the charity's own school trainings are in the community-services model.",
+      "source": {
+        "title": "American Heart Association, 2025-26 Annual Report",
+        "url": "https://www.heart.org/en/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Annual_Report.pdf",
+        "page": "p. 6, letter from the chief executive officer",
+        "quote": "We helped secure 208 state and community advocacy victories and 17 federal policy successes, advancing policies that support healthier lives.",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "adv_years_until_health",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Cardiovascular advocacy: years from a policy taking effect until its health gain",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 3,
+        "high": 8
+      },
+      "kind": "judgment",
+      "explainer": "Diet and coverage policies lower risk factors within a year or two, but heart attacks and strokes averted come over the following years; school CPR pays off when trained students are at an arrest. No study measures the lag; 3 years, 1 to 8.",
+      "unit": "years"
+    },
+    {
+      "id": "adv_dalys_per_person_year",
+      "section": "effect",
+      "label": "Advocacy: DALYs averted per person per year of the wins in effect",
+      "format": "small",
+      "formula": "cvd_dalys_per_person * adv_share_burden_averted * (1 + $discount_rate) ^ -adv_years_until_health"
+    },
+    {
+      "id": "adv_p_success",
+      "section": "effect",
+      "label": "Advocacy: share of a typical year's wins that a year's work produces",
+      "format": "number",
+      "formula": "1",
+      "explainer": "1: a typical year's wins against a year's spending, in the steady state; the charity's share of the credit is adv_attribution_share_shared."
+    },
+    {
+      "id": "adv_years_of_impact",
+      "section": "effect",
+      "label": "Advocacy: years a won reform counts",
+      "format": "number",
+      "formula": "$win_years_counted",
+      "unit": "years"
+    },
+    {
+      "id": "adv_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Advocacy: years from the win until the policy takes effect",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "No study measures this lag beyond the laws' own dates: state laws and budgets usually take effect within a year of passing, school requirements with the next school year.",
+      "unit": "years"
+    },
+    {
+      "id": "adv_discounted_years",
+      "section": "effect",
+      "label": "Advocacy: discounted years of impact",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, adv_years_of_impact) * (1 + $discount_rate) ^ -adv_years_until_effect",
+      "unit": "years"
+    },
+    {
+      "id": "advocacy_dalys",
+      "section": "effect",
+      "label": "Expected DALYs averted by advocacy (before adjustments)",
+      "format": "number",
+      "formula": "adv_people_affected_per_year * adv_dalys_per_person_year * adv_p_success * adv_discounted_years",
+      "unit": "DALYs"
+    },
+    {
+      "id": "usa_value_70plus",
+      "section": "effect",
+      "label": "US: value of a cardiovascular death at 70 or older (units of value)",
+      "format": "number",
+      "formula": "(1 - @death_ages.cvd_share_80plus_of_70plus_usa) * 0.5 * (@moral_weights.givewell_age_70_74 + @moral_weights.givewell_age_75_79) + @death_ages.cvd_share_80plus_of_70plus_usa * @moral_weights.givewell_age_80_84",
+      "explainer": "GiveWell's five-year weights for 70-74 and 75-79 (their mean) and for 80 and over, mixed by the share of these deaths at 80 or older (facts: death_ages)."
+    },
+    {
+      "id": "adv_value_per_death",
+      "section": "effect",
+      "label": "US: value of a cardiovascular death averted (units of value)",
+      "format": "number",
+      "formula": "(@death_ages.cvd_share_under5_usa * @moral_weights.uov_per_death_under5 + @death_ages.cvd_share_5_14_usa * @moral_weights.uov_per_death_age_5_14 + @death_ages.cvd_share_15_49_usa * @moral_weights.uov_per_death_age_15_49 + @death_ages.cvd_share_50_69_usa * @moral_weights.uov_per_death_age_50_74 + @death_ages.cvd_share_70plus_usa * usa_value_70plus) * $life_value_multiplier",
+      "explainer": "Every death the site counts is valued by the age it happens at (docs/normalization.md, decision 2026-10-31 #4): GiveWell's moral weights by age over the ages of US cardiovascular deaths (GBD 2023, facts: death_ages), times the value-of-a-life slider."
+    },
+    {
+      "id": "adv_deaths_per_daly",
+      "section": "effect",
+      "label": "US: deaths per cardiovascular DALY",
+      "format": "small",
+      "formula": "@death_ages.cvd_deaths_per_daly_usa",
+      "explainer": "Shared (facts: death_ages): turns US cardiovascular DALYs back into deaths."
+    },
+    {
+      "id": "adv_yld_share",
+      "section": "effect",
+      "label": "US: share of cardiovascular DALYs that are illness",
+      "format": "percent",
+      "formula": "@death_ages.cvd_yld_share_usa",
+      "explainer": "Shared judgment (facts: death_ages); kept as DALYs."
+    },
+    {
+      "id": "tob_smoking_dalys",
+      "section": "reach",
+      "label": "Tobacco advocacy: smoking DALYs a year, United States (2023)",
+      "format": "number",
+      "formula": "@tobacco.smoking_dalys_usa",
+      "unit": "DALYs",
+      "explainer": "The burden the charity's tobacco work (state tax rises, flavour and e-cigarette rules, smoke-free laws, the FDA's nicotine and flavour rules) works on: all DALYs GBD attributes to smoking, heart, cancer and lung disease together (shared, facts: tobacco)."
+    },
+    {
+      "id": "tob_share_burden_averted",
+      "section": "effect",
+      "label": "Tobacco advocacy: share of US smoking DALYs a typical year's US tobacco-control wins avert once in full effect",
+      "format": "percent",
+      "formula": "@tobacco.us_wins_share_smoking_burden_averted",
+      "explainer": "The shared figure (facts: tobacco) for the wins of everyone working on US tobacco control in a year. The charity's part of the credit is tob_attribution_share_shared."
+    },
+    {
+      "id": "tob_health_lag_discount",
+      "section": "effect",
+      "label": "Tobacco advocacy: discount for the wait from the policy to the health gain",
+      "format": "number",
+      "formula": "@tobacco.quit_share_of_policy_effect * (1 + $discount_rate) ^ -@tobacco.quit_lag_years + (1 - @tobacco.quit_share_of_policy_effect) * (1 + $discount_rate) ^ -@tobacco.never_start_lag_years",
+      "explainer": "About half of a tobacco policy's long-run cut in smoking comes from smokers quitting, whose gain comes about 8 years later, the rest from young people who never start, about 40 years later (shared figures, facts: tobacco), each discounted at the shared rate."
+    },
+    {
+      "id": "tob_p_success",
+      "section": "effect",
+      "label": "Tobacco advocacy: share of a typical year's wins that a year's work produces",
+      "format": "number",
+      "formula": "1",
+      "explainer": "1, as for the other advocacy: a typical year's wins against a year's spending."
+    },
+    {
+      "id": "tob_years_until_effect",
+      "section": "effect",
+      "label": "Tobacco advocacy: years from the win until the policy takes effect",
+      "format": "number",
+      "formula": "@tobacco.policy_years_until_effect",
+      "explainer": "Shared (facts: tobacco)."
+    },
+    {
+      "id": "tob_discounted_years",
+      "section": "effect",
+      "label": "Tobacco advocacy: discounted years of impact",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, adv_years_of_impact) * (1 + $discount_rate) ^ -tob_years_until_effect"
+    },
+    {
+      "id": "tob_dalys",
+      "section": "effect",
+      "label": "Tobacco advocacy: DALYs averted by a typical year's US tobacco wins (all groups', before credit)",
+      "format": "number",
+      "formula": "tob_smoking_dalys * tob_share_burden_averted * tob_health_lag_discount * tob_p_success * tob_discounted_years",
+      "unit": "DALYs"
+    },
+    {
+      "id": "tob_value_70plus",
+      "section": "effect",
+      "label": "Tobacco advocacy: value of a smoking death at 70 or older (United States, units of value)",
+      "format": "number",
+      "formula": "(1 - @death_ages.smoking_share_80plus_of_70plus_usa) * 0.5 * (@moral_weights.givewell_age_70_74 + @moral_weights.givewell_age_75_79) + @death_ages.smoking_share_80plus_of_70plus_usa * @moral_weights.givewell_age_80_84",
+      "explainer": "GiveWell's five-year weights for 70-74 and 75-79 (their mean) and for 80 and over, mixed by the share of these deaths at 80 or older (facts: death_ages)."
+    },
+    {
+      "id": "tob_value_per_death",
+      "section": "effect",
+      "label": "Tobacco advocacy: value of a smoking death averted (units of value)",
+      "format": "number",
+      "formula": "(@death_ages.smoking_share_15_49_usa * @moral_weights.uov_per_death_age_15_49 + @death_ages.smoking_share_50_69_usa * @moral_weights.uov_per_death_age_50_74 + @death_ages.smoking_share_70plus_usa * tob_value_70plus) * $life_value_multiplier",
+      "explainer": "GiveWell's moral weights by age over the ages of US smoking deaths (GBD 2023, facts: death_ages), times the value-of-a-life slider."
+    },
+    {
+      "id": "tob_deaths_per_daly",
+      "section": "effect",
+      "label": "Tobacco advocacy: smoking deaths per smoking DALY (United States)",
+      "format": "small",
+      "formula": "@death_ages.smoking_deaths_per_daly_usa",
+      "explainer": "GBD 2023 (facts: death_ages)."
+    },
+    {
+      "id": "tob_yld_share",
+      "section": "effect",
+      "label": "Tobacco advocacy: share of smoking DALYs that are illness",
+      "format": "percent",
+      "formula": "@death_ages.smoking_yld_share",
+      "explainer": "Shared judgment (facts: death_ages)."
+    },
+    {
+      "id": "edu_people_reached",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Public education: people in the US who take in the campaigns' health messages in a year",
+      "format": "integer",
+      "value": {
+        "low": 20000000,
+        "best": 50000000,
+        "high": 100000000
+      },
+      "kind": "judgment",
+      "explainer": "No count of people reached is published. Anchors: the charity counts more than 35 million volunteers, donors and supporters (annual report, p. 7); over 16,000 schools ran the Kids Heart Challenge and American Heart Challenge (p. 26); its most-seen CPR post reached 6.3 million accounts (p. 20); heart.org and the American Stroke Association's sites, the Go Red for Women and stroke-signs campaigns and the donated public service announcements reach tens of millions more, with much overlap. 50 million people a year, 20 to 100 million.",
+      "source": {
+        "title": "American Heart Association, 2025-26 Annual Report",
+        "url": "https://www.heart.org/en/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Annual_Report.pdf",
+        "page": "p. 7 and p. 26",
+        "quote": "Over 16,000 schools participated in Kids Heart Challenge and American Heart Challenge this school year",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "edu_change_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Public education: share of the people reached who make a lasting change that lowers their heart and stroke risk",
+      "format": "percent",
+      "value": {
+        "low": 0.002,
+        "best": 0.01,
+        "high": 0.03
+      },
+      "kind": "judgment",
+      "explainer": "Reference class: Snyder et al.'s meta-analysis of 48 US health campaigns (J Health Commun 2004) found campaigns change behaviour in about 5 percentage points more of the people they reach than in those they don't, less for adults' diet and exercise; the effects fade, and most of this reach is light exposure (a post, an event, a page). Awareness of heart disease as women's leading cause of death rose from 30% in 1997 to 65% in 2009 alongside Go Red, then fell to 44% by 2019 (Cushman et al., Circulation 2021), so awareness alone moves little. A fifth of the campaigns' average, 1%, from 0.2% to 3%: blood pressure checked and treated, a quit attempt that lasts, a better diet, or calling 911 sooner for a stroke."
+    },
+    {
+      "id": "edu_risk_cut",
+      "domain": "share",
+      "section": "effect",
+      "label": "Public education: fall in the cardiovascular risk of a person who makes such a change",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "One change: controlled blood pressure (a 10 mmHg fall cuts major cardiovascular events by about a fifth, Blood Pressure Lowering Treatment Trialists' Collaboration, Lancet 2021), quitting smoking (halves the excess risk within a few years) or a better diet (a few percent). Most changes are partial and some don't hold: 10%, 3% to 25%."
+    },
+    {
+      "id": "edu_effect_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Public education: years the change lasts",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 3,
+        "high": 8
+      },
+      "kind": "judgment",
+      "explainer": "Behaviour changes after campaigns fade; quitting and controlled blood pressure last longer. 3 years, 1 to 8.",
+      "unit": "years"
+    },
+    {
+      "id": "edu_adult_burden_multiple",
+      "section": "effect",
+      "label": "Public education: cardiovascular burden of the adults reached against the average person's",
+      "format": "multiple",
+      "formula": "1 / @united_states.adult_share_2024",
+      "explainer": "The campaigns reach adults (the school programmes' children are counted for their families and for CPR) and nearly all the burden is in adults, so the burden per person is divided by the share of Americans who are adults."
+    },
+    {
+      "id": "edu_dalys",
+      "section": "effect",
+      "label": "Public education: DALYs averted by a year's campaigns (before adjustments)",
+      "format": "number",
+      "formula": "edu_people_reached * edu_change_share * cvd_dalys_per_person * edu_adult_burden_multiple * edu_risk_cut * pv_annuity_due(1, $discount_rate, edu_effect_years)",
+      "unit": "DALYs"
+    },
+    {
+      "id": "research_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Research: evidence adjustment, a multiplier",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "The research chain rests on judgments calibrated to returns-to-research studies, which their authors call best-case estimates (they credit research with health gains that also came from changes in behaviour and care, and take the best-documented diseases). 0.7, as the template's default for a chain anchored on aggregate studies rather than this charity's own results; the range runs to face value."
+    },
+    {
+      "id": "world_research_funding",
+      "section": "adjustments",
+      "label": "All funders' spending on cardiovascular research a year, industry included (US$)",
+      "format": "usd",
+      "formula": "@cardiovascular_research.world_funding_usd",
+      "explainer": "Shared (facts: cardiovascular_research): the NIH, European, Asian and charity funders, about $5-6bn, plus about 7% of drug companies' R&D."
+    },
+    {
+      "id": "research_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Research: the charity's share of the world's cardiovascular research funding",
+      "format": "percent",
+      "formula": "(research_spend - research_inkind) / world_research_funding",
+      "explainer": "The years brought forward are the whole field's, so the charity is credited with its share of all funders' spending on it: its own research spending over the field's ({{row:world_research_funding}} a year, industry counted in full). The American Heart Association is the largest non-government funder of cardiovascular research in the US, after the NIH's $2.9bn."
+    },
+    {
+      "id": "tob_evidence_adj",
+      "section": "adjustments",
+      "label": "Tobacco advocacy: evidence adjustment, a multiplier",
+      "format": "multiple",
+      "formula": "@tobacco.us_wins_evidence_adj",
+      "explainer": "The shared figure for US tobacco wins (facts: tobacco)."
+    },
+    {
+      "id": "tob_implementation_adj",
+      "section": "adjustments",
+      "label": "Tobacco advocacy: share of the wins enforced as written",
+      "format": "percent",
+      "formula": "@tobacco.us_wins_implementation_adj",
+      "explainer": "Shared (facts: tobacco)."
+    },
+    {
+      "id": "tob_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Tobacco advocacy: the American Heart Association's share among the groups behind the wins",
+      "format": "percent",
+      "value": {
+        "low": 0.08,
+        "best": 0.15,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Its share among the groups that campaign on US tobacco control: the American Cancer Society Cancer Action Network, the Campaign for Tobacco-Free Kids, the American Lung Association, Truth Initiative and state and local coalitions. Legislators and the agencies that carry out the laws are under the mobiliser's share, not here. The charity is one of the four national health groups in most state tobacco coalitions and a plaintiff and amicus in the e-cigarette court cases, but tobacco is one of several policy areas for it, and its whole lobbying spending was $8.5M (Form 990 for 2024-25, Schedule C). No count of the members' spending exists: about an equal share of five national groups less a little, 15%, 8% to 25%.",
+      "source": {
+        "title": "American Heart Association, Form 990 for the year to June 30, 2025, Schedule C Part II-B",
+        "url": "https://www.heart.org/-/media/Annual-Report/2024-2025-Annual-Report-Files/AHA_2024_2025_IRS_Form_990.pdf",
+        "page": "Schedule C, p. 30, line 1j",
+        "quote": "8,503,872",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "tob_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Tobacco advocacy: share that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: answered by the years a win counts ($win_years_counted) (Convention 5)."
+    },
+    {
+      "id": "tob_missing_data_adj",
+      "section": "adjustments",
+      "label": "Tobacco advocacy: missing-data step",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no change in smoking from the charity's own wins is measured; the share averted is a shared judgment from price elasticities (templates.md Convention 12)."
+    },
+    {
+      "id": "adv_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Advocacy: evidence adjustment, a multiplier",
+      "format": "multiple",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Sugary drink taxes' effect on purchases is well measured (city evaluations in Philadelphia, Berkeley and Seattle), their effect on heart disease modelled; school CPR, coverage and nutrition standards' effects on deaths are less well measured. 0.6, 0.35 to 0.9."
+    },
+    {
+      "id": "adv_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Cardiovascular advocacy: the American Heart Association's share among the groups behind the wins",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.35,
+        "high": 0.55
+      },
+      "kind": "judgment",
+      "explainer": "On heart and stroke policy (CPR and AEDs in schools, sugary drink taxes, school nutrition, coverage) the charity is usually the lead group, with its Heart Powered grassroots network (nearly 3,300 advocates at lawmakers' offices in 44 cities, Form 990 Schedule O; their time, and other groups' volunteers, are inside this judgment), alongside the Center for Science in the Public Interest, the National Alliance for Nutrition and Activity, the NFL's Smart Heart Sports Coalition, medical societies and local coalitions. Lawmakers and agencies are under the mobiliser's share. No count of the members' spending exists: 35%, 20% to 55%."
+    },
+    {
+      "id": "adv_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Advocacy: share that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: answered by the years a win counts ($win_years_counted) (Convention 5)."
+    },
+    {
+      "id": "adv_missing_data_adj",
+      "section": "adjustments",
+      "label": "Advocacy: missing-data step",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the charity counts its wins but measures no health outcome of them; the share of the burden averted is our judgment."
+    },
+    {
+      "id": "edu_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Public education: evidence adjustment, a multiplier",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Campaign effects come from non-randomised comparisons of exposed and unexposed people, which overstate them (people who notice health messages are already more health-minded), and self-reported change overstates real change. 0.5, 0.3 to 0.8."
+    },
+    {
+      "id": "edu_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Public education: share that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: edu_change_share is already the change beyond what unexposed people make (Convention 5)."
+    },
+    {
+      "id": "edu_cash_share",
+      "section": "adjustments",
+      "label": "Public education: the charity's own share of the campaigns' resources",
+      "format": "percent",
+      "formula": "(phe_spend - phe_inkind) / phe_spend",
+      "explainer": "Media companies donate airtime and space worth {{row:phe_inkind}} a year (Convention 2): the charity's own share of the money and donated media, {{row:edu_cash_share}}, before volunteers' time (edu_attribution_share_shared)."
+    },
+    {
+      "id": "us_hour_value",
+      "section": "adjustments",
+      "label": "Value of an hour of unpaid time, US (US$)",
+      "format": "usd",
+      "formula": "@united_states.volunteer_hour_value_2024",
+      "explainer": "The site's US value of an hour of unpaid time, 2024 (Independent Sector: the BLS wage plus fringe benefits)."
+    },
+    {
+      "id": "edu_volunteer_hours",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Public education: volunteers' hours on the campaigns in a year",
+      "format": "integer",
+      "value": {
+        "low": 500000,
+        "best": 2000000,
+        "high": 6000000
+      },
+      "kind": "judgment",
+      "explainer": "The charity counts 32.6 million volunteers (Form 990 for 2024-25, Part I), most of them walk and event participants, who are not the campaigns' resources. Programme volunteering is the coordinators of the 16,000 schools in the Kids Heart Challenge and American Heart Challenge (a few days each), Go Red and local board volunteers in every region, and health speakers: about 2 million hours, 0.5 to 6 million. The audited accounts record none of it (note 1(i)).",
+      "unit": "hours",
+      "source": {
+        "title": "American Heart Association, Form 990 for the year to June 30, 2025, Part I line 6 (IRS e-file)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2024-2025-Annual-Report-Files/AHA_2024_2025_IRS_Form_990.pdf",
+        "page": "p. 1, Part I, line 6",
+        "quote": "32,641,955",
+        "retrieved": "2026-11-28"
+      }
+    },
+    {
+      "id": "edu_volunteer_value",
+      "section": "adjustments",
+      "label": "Public education: value of the volunteers' time (US$)",
+      "format": "usd",
+      "formula": "edu_volunteer_hours * us_hour_value"
+    },
+    {
+      "id": "edu_attribution_share_shared",
+      "section": "adjustments",
+      "label": "Public education: the charity's share of the resources behind the change",
+      "format": "percent",
+      "formula": "(phe_spend - phe_inkind) / (phe_spend + edu_volunteer_value)",
+      "explainer": "Its own spending over its own plus the donated media and the volunteers' time (Convention 2). Other campaigns (the CDC's Million Hearts, doctors' advice) are in edu_change_share, which counts only the change beyond what unexposed people make."
+    },
+    {
+      "id": "edu_missing_data_adj",
+      "section": "adjustments",
+      "label": "Public education: missing-data step",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the charity reports reach in pieces and no measured change from its campaigns; the effect is from campaign studies in general."
+    },
+    {
+      "id": "research_counterfactual_adj",
+      "section": "adjustments",
+      "label": "Research: share that wouldn't have happened anyway",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: years_brought_forward already answers it (Convention 5)."
+    },
+    {
+      "id": "research_missing_data_adj",
+      "section": "adjustments",
+      "label": "Research: missing-data step",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no health outcome of the charity's own grants is measured; the chain is calibrated on returns-to-research studies."
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "adjustments",
+      "label": "This charity's share of the good done with money, work or budgets it brings in",
+      "format": "percent",
+      "formula": "$mobiliser_share"
+    },
+    {
+      "id": "research_attribution_share",
+      "section": "adjustments",
+      "label": "Research: the charity's share of the credit",
+      "format": "percent",
+      "formula": "research_attribution_share_shared * mobiliser_share",
+      "credit": "research"
+    },
+    {
+      "id": "adv_attribution_share",
+      "section": "adjustments",
+      "label": "Advocacy: the charity's share of the credit",
+      "format": "percent",
+      "formula": "adv_attribution_share_shared * mobiliser_share",
+      "credit": "win"
+    },
+    {
+      "id": "tob_attribution_share",
+      "section": "adjustments",
+      "label": "Tobacco advocacy: the charity's share of the credit",
+      "format": "percent",
+      "formula": "tob_attribution_share_shared * mobiliser_share",
+      "credit": "win"
+    },
+    {
+      "id": "edu_attribution_share",
+      "section": "adjustments",
+      "label": "Public education: the charity's share of the credit",
+      "format": "percent",
+      "formula": "edu_attribution_share_shared",
+      "credit": "delivery"
+    },
+    {
+      "id": "research_total_adj",
+      "section": "adjustments",
+      "label": "Research: product of adjustments",
+      "format": "multiple",
+      "formula": "research_evidence_adj * research_counterfactual_adj * research_attribution_share * research_missing_data_adj"
+    },
+    {
+      "id": "adv_total_adj",
+      "section": "adjustments",
+      "label": "Advocacy: product of adjustments",
+      "format": "multiple",
+      "formula": "adv_evidence_adj * adv_counterfactual_adj * adv_attribution_share * adv_missing_data_adj"
+    },
+    {
+      "id": "tob_total_adj",
+      "section": "adjustments",
+      "label": "Tobacco advocacy: product of adjustments",
+      "format": "multiple",
+      "formula": "tob_evidence_adj * tob_counterfactual_adj * tob_attribution_share * tob_implementation_adj * tob_missing_data_adj"
+    },
+    {
+      "id": "edu_total_adj",
+      "section": "adjustments",
+      "label": "Public education: product of adjustments",
+      "format": "multiple",
+      "formula": "edu_evidence_adj * edu_counterfactual_adj * edu_attribution_share * edu_missing_data_adj"
+    },
+    {
+      "id": "tob_secondhand_smoke_share",
+      "section": "adjustments",
+      "label": "Tobacco advocacy side effect: second-hand smoke averted, as a share of the smoking burden averted",
+      "format": "percent",
+      "formula": "@tobacco.shs_dalys_usa / @tobacco.smoking_dalys_usa",
+      "explainer": "Fewer smokers means less second-hand smoke for the people around them, which GBD counts apart from smoking (US 2023: 1.0 million DALYs against 9.4 million, facts: tobacco); smoke-free laws cut it directly. Taken as falling in step with smoking and valued with the smokers' ages.",
+      "side_effect": "added"
+    },
+    {
+      "id": "research_illness_credited",
+      "section": "adjustments",
+      "label": "Research: illness averted, credited (DALYs)",
+      "format": "number",
+      "formula": "research_dalys * research_yld_share * research_total_adj",
+      "unit": "DALYs"
+    },
+    {
+      "id": "research_uov_credited",
+      "section": "adjustments",
+      "label": "Research: deaths averted, credited and valued by age (units of value)",
+      "format": "number",
+      "formula": "research_dalys * research_deaths_per_daly * research_value_per_death * research_total_adj",
+      "unit": "UoV"
+    },
+    {
+      "id": "adv_illness_credited",
+      "section": "adjustments",
+      "label": "Advocacy: illness averted, credited (DALYs)",
+      "format": "number",
+      "formula": "advocacy_dalys * adv_yld_share * adv_total_adj",
+      "unit": "DALYs"
+    },
+    {
+      "id": "adv_uov_credited",
+      "section": "adjustments",
+      "label": "Advocacy: deaths averted, credited and valued by age (units of value)",
+      "format": "number",
+      "formula": "advocacy_dalys * adv_deaths_per_daly * adv_value_per_death * adv_total_adj",
+      "unit": "UoV"
+    },
+    {
+      "id": "tob_illness_credited",
+      "section": "adjustments",
+      "label": "Tobacco advocacy: illness averted, credited (DALYs)",
+      "format": "number",
+      "formula": "tob_dalys * tob_yld_share * tob_total_adj * (1 + tob_secondhand_smoke_share)",
+      "unit": "DALYs"
+    },
+    {
+      "id": "tob_uov_credited",
+      "section": "adjustments",
+      "label": "Tobacco advocacy: deaths averted, credited and valued by age (units of value)",
+      "format": "number",
+      "formula": "tob_dalys * tob_deaths_per_daly * tob_value_per_death * tob_total_adj * (1 + tob_secondhand_smoke_share)",
+      "unit": "UoV"
+    },
+    {
+      "id": "edu_illness_credited",
+      "section": "adjustments",
+      "label": "Public education: illness averted, credited (DALYs)",
+      "format": "number",
+      "formula": "edu_dalys * adv_yld_share * edu_total_adj",
+      "unit": "DALYs"
+    },
+    {
+      "id": "edu_uov_credited",
+      "section": "adjustments",
+      "label": "Public education: deaths averted, credited and valued by age (units of value)",
+      "format": "number",
+      "formula": "edu_dalys * adv_deaths_per_daly * adv_value_per_death * edu_total_adj",
+      "unit": "UoV"
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "This charity's share of the resources behind the outcome (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(research_dalys * research_attribution_share_shared + advocacy_dalys * adv_attribution_share_shared + tob_dalys * tob_attribution_share_shared + edu_dalys * edu_attribution_share_shared) / (research_dalys + advocacy_dalys + tob_dalys + edu_dalys)"
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(research_dalys * research_attribution_share + advocacy_dalys * adv_attribution_share + tob_dalys * tob_attribution_share + edu_dalys * edu_attribution_share) / (research_dalys + advocacy_dalys + tob_dalys + edu_dalys)"
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(research_dalys * research_evidence_adj + advocacy_dalys * adv_evidence_adj + tob_dalys * tob_evidence_adj + edu_dalys * edu_evidence_adj) / (research_dalys + advocacy_dalys + tob_dalys + edu_dalys)"
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share of the outcome that wouldn't have happened anyway (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(research_dalys * research_counterfactual_adj + advocacy_dalys * adv_counterfactual_adj + tob_dalys * tob_counterfactual_adj + edu_dalys * edu_counterfactual_adj) / (research_dalys + advocacy_dalys + tob_dalys + edu_dalys)"
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(research_dalys * research_missing_data_adj + advocacy_dalys * adv_missing_data_adj + tob_dalys * tob_missing_data_adj + edu_dalys * edu_missing_data_adj) / (research_dalys + advocacy_dalys + tob_dalys + edu_dalys)"
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(research_dalys * research_total_adj + advocacy_dalys * adv_total_adj + tob_dalys * tob_total_adj + edu_dalys * edu_total_adj) / (research_dalys + advocacy_dalys + tob_dalys + edu_dalys)"
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": -0.05,
+        "best": 0.08,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Benefits not counted: the annual Heart Disease and Stroke Statistics report, which health departments and researchers use; the research workforce its fellowships train (the Scholars programme's 500 students among them); the CPR awareness the public campaigns spread (Nation of Lifesavers; the hands-on community trainings are the community-services model's); the Social Impact Funds' and Health Care by Food grants paid from these lines. Harms: research effort drawn from other diseases, health messages that crowd out others, and sugary drink and tobacco taxes' loss to consumers beyond the transfer (small). Positive on balance: 8%, -5% to 25%.",
+      "side_effect": "added"
+    },
+    {
+      "id": "uov_bridged",
+      "section": "bridges",
+      "label": "Deaths averted in every branch, valued by age, in GiveWell units of value (before adjustments)",
+      "format": "number",
+      "formula": "research_uov_credited + adv_uov_credited + tob_uov_credited + edu_uov_credited",
+      "unit": "UoV"
+    },
+    {
+      "id": "dalys_from_uov",
+      "section": "bridges",
+      "label": "Deaths averted in every branch, valued by age, in healthy years",
+      "format": "number",
+      "formula": "uov_bridged / ($uov_per_daly)",
+      "unit": "DALYs"
+    },
+    {
+      "id": "wellbys_bridged",
+      "section": "bridges",
+      "label": "Life satisfaction (none measured), in wellbeing-adjusted life years (before adjustments)",
+      "format": "number",
+      "formula": "0",
+      "unit": "WELLBYs"
+    },
+    {
+      "id": "dalys_from_wellby",
+      "section": "bridges",
+      "label": "Life satisfaction (none measured), in healthy years",
+      "format": "number",
+      "formula": "wellbys_bridged * ($daly_per_wellby * $uov_per_daly) / ($uov_per_daly)",
+      "unit": "DALYs"
+    },
+    {
+      "id": "dalys_direct",
+      "section": "outcome",
+      "label": "Healthy years counted directly: the illness part of each branch's DALYs (before adjustments)",
+      "format": "number",
+      "formula": "research_dalys * research_yld_share + advocacy_dalys * adv_yld_share + tob_dalys * tob_yld_share + edu_dalys * adv_yld_share",
+      "unit": "DALYs"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Years of healthy life",
+      "format": "number",
+      "formula": "(research_illness_credited + adv_illness_credited + tob_illness_credited + edu_illness_credited + dalys_from_uov + dalys_from_wellby * total_adj) * (1 + unmodelled_benefits_adj)",
+      "unit": "DALYs",
+      "explainer": "Each branch's illness part, credited, plus its deaths valued by age through the bridge, then the unmodelled share. No compliance costs are counted for the won rules: tobacco and sugary drink taxes are transfers, and the cost of school emergency plans, CPR lessons and labelling is small next to their health effect; the tax's loss to consumers is in unmodelled_benefits_adj."
+    },
+    {
+      "id": "dalys_per_dollar",
+      "section": "outcome",
+      "label": "Years of healthy life per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total",
+      "unit": "DALYs / $"
+    },
+    {
+      "id": "staff_research",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Salaries, taxes and benefits in research, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 14221000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 6, statement of functional expenses, 2026, Salaries, taxes, and benefits row",
+        "quote": "Salaries, taxes, and benefits 14,221$ 195,882$ 131,868$ 39,841$ 381,812$ 91,183$ 78,812$ 169,995$ 551,807$",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "staff_phe",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Salaries, taxes and benefits in public health education, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 195882000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 6, statement of functional expenses, 2026, Salaries, taxes, and benefits row",
+        "quote": "Salaries, taxes, and benefits 14,221$ 195,882$ 131,868$ 39,841$ 381,812$ 91,183$ 78,812$ 169,995$ 551,807$",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "staff_support",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Salaries, taxes and benefits in management and fundraising, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 169995000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 6, statement of functional expenses, 2026, Salaries row, supporting services subtotal",
+        "quote": "Salaries, taxes, and benefits 14,221$ 195,882$ 131,868$ 39,841$ 381,812$ 91,183$ 78,812$ 169,995$ 551,807$",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "support_total",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Management and fundraising expenses, year to June 30, 2026 (US$)",
+      "format": "usd",
+      "value": 244492000,
+      "kind": "observed",
+      "source": {
+        "title": "American Heart Association, Inc., Consolidated Financial Statements, June 30, 2026 and 2025 (audited)",
+        "url": "https://www.heart.org/-/media/Annual-Report/2025-2026-Annual-Report-Files/FY_25_26_American_Heart_Association_Audited_Financial_Statements.pdf",
+        "page": "p. 4, statement of activities, 2026",
+        "quote": "Total supporting services 244,492 - 244,492",
+        "retrieved": "2026-11-27"
+      }
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "The charity's own staff pay as a share of the full cost",
+      "format": "percent",
+      "formula": "(staff_research + staff_phe + (cost_total - program_spend) * staff_support / support_total) / cost_total",
+      "explainer": "From the functional expenses (Convention 1): the two programmes' salaries, taxes and benefits plus the staff share of the overhead spread on them. The researchers the grants pay are university staff, whose pay is the grants' cost."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_media",
+      "explainer": "Most of the staff here are public education, event and communications staff (the joint activities with fundraising alone are $172.8M of public health education): the site's figure for producers and researchers in media programmes."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "marginal_vs_past_average",
+      "section": "donor",
+      "label": "How much the American Heart Association's next dollar does compared with its average so far",
+      "format": "percent",
+      "formula": "@next_dollar.american_heart_association",
+      "explainer": "The charity's own figure (facts: next_dollar, normalization.md 2.10): about a year of spending in liquid reserves and a surplus in the year, so money is not the main constraint. Public education is a yearly flow rather than a past average, but it shares the same budget and reserves, so the one figure applies to the whole model.",
+      "published": 1
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "dalys_per_donor_dollar",
+      "section": "donor",
+      "label": "Years of healthy life per dollar you give",
+      "format": "small",
+      "formula": "dalys_per_dollar * donor_cost_share * marginal_vs_past_average",
+      "unit": "Years of healthy life / $"
+    }
+  ],
+  "output": {
+    "row": "dalys_per_donor_dollar",
+    "unit": "daly",
+    "label": "Years of healthy life per dollar you give",
+    "native": {
+      "row": "dalys_per_dollar",
+      "unit": "daly"
+    }
+  }
+}

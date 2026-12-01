@@ -170,33 +170,21 @@
     },
     {
       "id": "meat_per_meal_kg",
-      "domain": "positive",
       "section": "reach",
       "label": "Meat in one meat meal (kg, carcass weight)",
       "format": "number",
-      "unit": "kg",
-      "value": {
-        "low": 0.1,
-        "best": 0.15,
-        "high": 0.25
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment, to count meat as meals: a portion of about 100 g of retail meat is about 0.15 kg in carcass weight (retail cuts are roughly 60-75% of the carcass). Range 0.1 kg (smaller portions, mixed dishes) to 0.25 kg (US-sized portions)."
+      "formula": "@diet_effects.meat_per_meal_kg",
+      "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects.",
+      "unit": "kg"
     },
     {
       "id": "seafood_per_meal_kg",
-      "domain": "positive",
       "section": "reach",
       "label": "Fish in one seafood meal (kg, live weight)",
       "format": "number",
-      "unit": "kg",
-      "value": {
-        "low": 0.15,
-        "best": 0.2,
-        "high": 0.3
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment, for seafood meals' emissions and health effect (which are per kg of live weight): a 100 g edible portion of fish is about 0.2 kg live weight (fillets and edible meat are roughly 35-60% of a fish's live weight). Range 0.15 to 0.3."
+      "formula": "@diet_effects.seafood_per_meal_kg",
+      "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects.",
+      "unit": "kg"
     },
     {
       "id": "world_meat_meals",
@@ -409,17 +397,11 @@
     },
     {
       "id": "dairy_kg_co2e_per_meal",
-      "domain": "positive",
       "section": "effect",
       "label": "Greenhouse gases avoided per dairy meal replaced, net (kg CO2e)",
       "format": "number",
-      "value": {
-        "low": 0.2,
-        "best": 0.55,
-        "high": 1.5
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment from Poore and Nemecek (2018, Our World in Data's copy): milk 3.15 kg CO2e per kg against soy milk 0.98, so a 250 ml serving saves about 0.55. Range 0.2 (milk in tea and coffee) to 1.5 (cheese, about ten litres of milk per kg)."
+      "formula": "@diet_effects.dairy_kg_co2e_per_meal",
+      "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects."
     },
     {
       "id": "egg_kg_co2e_per_meal",
@@ -453,35 +435,21 @@
     },
     {
       "id": "health_dalys_per_kg_meat",
-      "domain": "signed",
       "section": "effect",
       "label": "Healthy years gained by eaters per kg of meat displaced",
       "format": "small",
-      "value": {
-        "low": -5e-06,
-        "best": 1e-05,
-        "high": 6e-05
-      },
-      "shape": "normal",
-      "kind": "judgment",
-      "side_effect": "added",
-      "explainer": "A side effect on the eaters' health (land meat only), our judgment. GBD 2021 attributes 2.41 million DALYs a year to diets high in red meat through breast cancer alone (PMC12107595), and more through colorectal cancer, diabetes and heart disease; over about 220 million tonnes of red meat that is at least 0.00001 per kg for breast cancer alone. But poultry, a large part of what is displaced, carries no such risk, the evidence for unprocessed red meat is weak (Burden of Proof, Lescinsky et al. 2022, one star), and the alternatives are processed foods with salt and fat of their own. Best guess 0.00001 per kg of carcass, range -0.000005 (a small net harm) to 0.00006 (the larger GBD burden in full)."
+      "formula": "@diet_effects.health_dalys_per_kg_meat",
+      "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects.",
+      "side_effect": "added"
     },
     {
       "id": "seafood_health_dalys_per_kg",
-      "domain": "signed",
       "section": "effect",
       "label": "Healthy years gained by eaters per kg of fish displaced (live weight)",
       "format": "small",
-      "value": {
-        "low": -2e-05,
-        "best": -5e-06,
-        "high": 2e-06
-      },
-      "shape": "normal",
-      "kind": "judgment",
-      "side_effect": "added",
-      "explainer": "A side effect on eaters' health, our judgment: replacing fish loses its omega-3 fatty acids (GBD counts a diet low in seafood omega-3 as a risk) unless the alternative is fortified, and fish carries no cancer risk like red meat's. A small loss, -0.000005 per kg live weight, range -0.00002 to a small gain (0.000002, fortified alternatives and less mercury)."
+      "formula": "@diet_effects.seafood_health_dalys_per_kg",
+      "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects.",
+      "side_effect": "added"
     },
     {
       "id": "dalys_per_meal",
@@ -978,17 +946,11 @@
     },
     {
       "id": "air_pollution_weight",
-      "domain": "positive",
       "section": "species",
       "label": "Air pollution these tonnes cut, relative to an average fossil-fuel tonne",
       "format": "number",
-      "value": {
-        "low": 0.05,
-        "best": 0.2,
-        "high": 0.45
-      },
-      "kind": "judgment",
-      "explainer": "Read by the tonnes' bridge, as by the tco2e unit's conversion. Livestock burn little fuel, but manure and fertiliser for feed release ammonia, which forms fine particles: Domingo et al. (2021, PNAS) find 15,900 US deaths a year from the air pollution of food production, 80% from animal-based foods, about 12,700. Over the roughly 400 million tonnes of CO2e a year of US animal agriculture (EPA's Inventory of US Greenhouse Gas Emissions 1990-2022: enteric fermentation 192.6 million tonnes in 2022, manure management about 82, and our judged share, about 40%, of agricultural soil management's nitrous oxide for feed crops, about 120, out of the sector's 593.4) that is about 0.3 deaths per 10,000 tonnes, about 0.2 of the fossil-fuel average's 1.46. Range 0.05 to 0.45 (places with more or fewer people near farms; Lelieveld et al. 2015 put agriculture at a fifth of outdoor air-pollution deaths worldwide)."
+      "formula": "@diet_effects.air_pollution_weight",
+      "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects."
     },
     {
       "id": "extra_deaths_per_tco2e",
@@ -1000,17 +962,11 @@
     },
     {
       "id": "methane_share",
-      "domain": "share",
       "section": "species",
       "label": "Share of these tonnes that are methane",
       "format": "percent",
-      "value": {
-        "low": 0.3,
-        "best": 0.45,
-        "high": 0.55
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: FAO's 2013 assessment of livestock emissions (Tackling Climate Change Through Livestock) put methane at about 44% of the sector's emissions, with nitrous oxide and carbon dioxide the rest; its 2023 GLEAM update puts enteric and manure emissions (methane and nitrous oxide) at about 60%. Weighted by tonnes, beef's enteric methane dominates. Range 0.3 (alternatives displace mostly chicken and pork, whose emissions are mostly feed and energy) to 0.55."
+      "formula": "@diet_effects.methane_share",
+      "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects."
     },
     {
       "id": "tco2e_bridged",
@@ -1033,7 +989,8 @@
       "section": "species",
       "label": "Healthy years gained by eaters per dollar you give",
       "format": "small",
-      "formula": "dalys_total / cost_total * donor_cost_share * marginal_vs_past_average"
+      "formula": "dalys_total / cost_total * donor_cost_share * marginal_vs_past_average * (1 + $discount_rate) ^ -@diet.meat_health_lag_years",
+      "explainer": "The eaters' health gain comes years after the meat they don't eat (the shared lag, facts/diet.json), discounted at the shared rate."
     },
     {
       "id": "ced_from_daly",

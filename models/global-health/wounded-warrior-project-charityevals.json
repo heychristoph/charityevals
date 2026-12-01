@@ -9,7 +9,7 @@
   "estimate_basis": "unit_cost",
   "charity": "wounded-warrior-project",
   "owner": "charityevals",
-  "summary": "Wounded Warrior Project serves post-9/11 veterans injured in service and their families in the United States: it wins VA disability benefits for them, places them in jobs, gives emergency grants and financial counselling, runs social and fitness events, pays for in-home care for the most severely injured, funds other veteran charities and lobbies Congress. Our model of every programme but mental health in fiscal 2025 ($175.9M of $274.6M programme spending; mental health is wounded-warrior-project-charityevals-mental-health) values the benefits won, jobs, grants and care on the site's log-income scale, the benefits net of what they cost taxpayers, the events by life satisfaction, and the Major Richard Star Act's chance of passing; it comes to about {{result}} years of healthy life per $1,000, low because the help goes to US households that already consume about $27,000 a person, and most VA awards it helps win would have come through another free representative or later. About four-fifths of the result is the benefits service ($263.7M of awards in WWP's own unexplained 'economic impact' figure), net of what the awards cost taxpayers, with credit shared with the VA's own cost of deciding the claims. Every branch but the emergency grants is discounted for missing data: benefits, Warriors to Work, financial readiness, connection, physical health, the Independence Program, community partnerships and advocacy. The biggest uncertainties are how many years of payments an award adds over what veterans would have won anyway and how far below average the veterans' consumption is; with every judgment at its ends the result spans over a thousandfold, so it is mostly uncertainty.",
+  "summary": "Wounded Warrior Project serves post-9/11 veterans injured in service and their families in the United States: it wins VA disability benefits for them, places them in jobs, gives emergency grants and financial counselling, runs social and fitness events, pays for in-home care for the most severely injured, funds other veteran charities and lobbies Congress. Our model of every programme but mental health in fiscal 2025 ($175.9M of $274.6M programme spending; mental health is wounded-warrior-project-charityevals-mental-health) values the benefits won, jobs, grants and care on the site's log-income scale, the benefits net of what they cost taxpayers, the events by life satisfaction, and the Major Richard Star Act's chance of passing; it comes to about {{result}} years of healthy life per $1,000, low because the help goes to US households that already consume about $27,000 a person, and most VA awards it helps win would have come through another free representative or later. About seven-tenths of the result is the benefits service ($263.7M of awards in WWP's own unexplained 'economic impact' figure), net of what the new awards and the work they discourage cost taxpayers, with credit shared with the VA's own cost of deciding the claims and their medical exams. Every branch but the emergency grants is discounted for missing data: benefits, Warriors to Work, financial readiness, connection, physical health, the Independence Program, community partnerships and advocacy. The biggest uncertainties are how many years of payments an award adds over what veterans would have won anyway and how far below average the veterans' consumption is; with every judgment at its ends the result spans over a thousandfold, so it is mostly uncertainty.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Wounded Warrior Project, programmes other than mental health",
@@ -88,7 +88,7 @@
       "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
     }
   ],
-  "story": {"sentence":"Every **{cost_total / (ben_people + people_reached + emp_placed * household_size)|$}** helps one person in a veteran's household win disability benefits, get an emergency grant or find a job.","questions":{"ben_consumption_share":"How well off are the households helped to a benefit award, compared with the average?","ben_income_years":"For how many years does an award bring added payments?","ben_counterfactual_adj":"How many of these awards would not have been won without its help?","fing_counterfactual_adj":"How many emergency grants would not have been paid without it?"},"steps":[{"total":"1000|$","text":"given to Wounded Warrior Project"},{"op":"÷ {cost_total / (ben_people + people_reached + emp_placed * household_size)|$}","text":"per person in a household helped with a benefit, grant or job"},{"total":"1000 * (ben_people + people_reached + emp_placed * household_size) / cost_total","text":"people in households helped"},{"op":"× {result / (1000 * (ben_people + people_reached + emp_placed * household_size) / cost_total)}","text":"years of healthy life for each, from higher incomes and wider help"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {"sentence":"Every **{cost_total / (ben_people + people_reached + emp_placed * household_size)|$}** helps one person in a veteran's household win disability benefits, get an emergency grant or find a job.","questions":{"ben_consumption_share":"How well off are the households helped to a benefit award, compared with the average?","ben_never_share":"Of the awards WWP changes, how many would never have come without it?","ben_counterfactual_adj":"How many of these awards would not have been won without its help?","fing_counterfactual_adj":"How many emergency grants would not have been paid without it?"},"steps":[{"total":"1000|$","text":"given to Wounded Warrior Project"},{"op":"÷ {cost_total / (ben_people + people_reached + emp_placed * household_size)|$}","text":"per person in a household helped with a benefit, grant or job"},{"total":"1000 * (ben_people + people_reached + emp_placed * household_size) / cost_total","text":"people in households helped"},{"op":"× {result / (1000 * (ben_people + people_reached + emp_placed * household_size) / cost_total)}","text":"years of healthy life for each, from higher incomes and wider help"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
   "rows": [
     {
       "id": "con_spend",
@@ -372,7 +372,7 @@
         "high": 1.1
       },
       "kind": "judgment",
-      "explainer": "Anchors: the poorest fifth spends 0.45 of the average household (@united_states.ce_lowest_quintile_vs_all_2024), the second fifth 0.64. Post-9/11 veterans with service-connected injuries mostly work or draw military retirement or VA pay, but WWP's own survey finds 67% of its warriors had 'not enough money in the past 12 months' and 75% call their debts somewhat or very unmanageable (annual report p. 14). 0.8 of the average (0.5-1.1)."
+      "explainer": "Anchors: the poorest fifth spends 0.45 of the average household (@united_states.ce_lowest_quintile_vs_all_2024), the second fifth 0.64. Post-9/11 veterans with service-connected injuries mostly work or draw military retirement or VA pay, but WWP's own survey finds 67% of its warriors had 'not enough money in the past 12 months' and 75% call their debts somewhat or very unmanageable (annual report p. 14). 0.8 of the average (0.5-1.1). The site's shared figure for claimants of all eras (@veterans_benefits.claimants_consumption_share, 0.9) is for an older mix with smaller households; WWP's claimants are post-9/11 veterans in their thirties and forties with families, so this model keeps its own figure."
     },
     {
       "id": "ben_baseline_consumption",
@@ -382,26 +382,77 @@
       "formula": "consumption_mean * ben_consumption_share"
     },
     {
-      "id": "ben_income_years",
+      "id": "ben_never_share",
+      "section": "effect",
+      "label": "Of the awards WWP's help changes, share that would never have come without it",
+      "format": "percent",
+      "formula": "@veterans_benefits.never_share_of_changed_awards",
+      "explainer": "The site's shared figure (facts/veterans_benefits.json), anchored on Keiser and Miller's cross-state finding that strong veterans' groups raise award rates by 11%: new awards, not only faster ones. The rest would have come later with back pay (another representative, a supplemental claim, an appeal); awards that would have come only through a new claim filed later are counted with those (a slight undercount)."
+    },
+    {
+      "id": "ben_award_years",
       "domain": "positive",
       "section": "effect",
-      "label": "Years of added payments an award brings, averaged over the awards WWP's help changes",
+      "label": "Years an award that would never have come pays, undiscounted",
       "format": "number",
       "value": {
-        "low": 3,
-        "best": 10,
-        "high": 25
+        "low": 25,
+        "best": 35,
+        "high": 42
       },
       "kind": "judgment",
-      "explainer": "Service-connected ratings are rarely reduced and are paid for life: a 40-year-old US man expects about 38 more years (Social Security period life table), about 20 years discounted at the shared rate. But most awards WWP's help changes would have come later anyway, through another representative, a supplemental claim (decided in about four to five months) or an appeal to the Board (years); for those the gain is the months or years brought forward. 10 years (3-25) averaged over both, discounted below; whether an award would have come at the same time without WWP is ben_counterfactual_adj."
+      "unit": "years",
+      "explainer": "Service-connected ratings are rarely reduced and are paid for life: a 40-year-old US man expects about 38 more years (Social Security period life table), and WWP's post-9/11 warriors are mostly in their thirties and forties, with somewhat higher mortality after severe injuries. 35 years (25-42), discounted below."
+    },
+    {
+      "id": "ben_forward_years",
+      "section": "effect",
+      "label": "Years an award is brought forward when it would have come later with back pay",
+      "format": "number",
+      "formula": "@veterans_benefits.forward_years",
+      "unit": "years",
+      "explainer": "The site's shared figure (facts/veterans_benefits.json): about 2 years (0.5-4). Back pay makes good the money, so only the share of it lost by waiting counts (ben_delay_loss_share)."
     },
     {
       "id": "ben_ln_gain_per_person",
       "section": "effect",
       "label": "ln(consumption) gain per person, benefits branch, discounted",
       "format": "number",
-      "formula": "ln(1 + ben_value_per_person / ben_baseline_consumption) * pv_annuity_due(1, $discount_rate, ben_income_years)",
-      "explainer": "The site's one log-income scale at the veterans' own consumption, over the years the payments run, discounted."
+      "formula": "ben_never_share * ln(1 + ben_value_per_person / ben_baseline_consumption) * pv_annuity_due(1, $discount_rate, ben_award_years) + (1 - ben_never_share) * ln(1 + ben_value_per_person * ben_delay_loss_share / ben_baseline_consumption) * pv_annuity_due(1, $discount_rate, ben_forward_years)",
+      "explainer": "Awards that would never have come: the payments over the veteran's remaining life; awards brought forward: only the use of the money lost while waiting for back pay. Both on the veterans' own log scale, discounted (the shared figures of facts/veterans_benefits.json)."
+    },
+    {
+      "id": "ben_new_money_years",
+      "section": "effect",
+      "label": "Discounted years of new payments per changed award (the part that would never have come)",
+      "format": "number",
+      "formula": "ben_never_share * pv_annuity_due(1, $discount_rate, ben_award_years)",
+      "unit": "years",
+      "explainer": "Only these payments are new money from taxpayers; awards merely brought forward are paid anyway."
+    },
+    {
+      "id": "earnings_response",
+      "section": "effect",
+      "label": "Fall in earnings per dollar of compensation",
+      "format": "percent",
+      "formula": "@veterans_benefits.earnings_response_per_dollar",
+      "explainer": "The site's shared figure (Autor et al. 2016): veterans work a little less once compensated. Their own loss is offset by the time it frees; the taxes on it are a cost to taxpayers (ben_work_tax_uov)."
+    },
+    {
+      "id": "tax_rate_lost_earnings",
+      "section": "effect",
+      "label": "Taxes lost per dollar of earnings given up",
+      "format": "percent",
+      "formula": "@veterans_benefits.marginal_tax_rate_lost_earnings",
+      "explainer": "The site's shared figure."
+    },
+    {
+      "id": "va_care_per_dollar",
+      "section": "effect",
+      "label": "Added VA health spending per dollar of new compensation",
+      "format": "multiple",
+      "formula": "@veterans_benefits.va_care_per_dollar",
+      "explainer": "The site's shared figure (Autor et al. 2016)."
     },
     {
       "id": "mcpf",
@@ -443,23 +494,11 @@
     },
     {
       "id": "vba_cost_per_claim",
-      "domain": "positive",
       "section": "adjustments",
       "label": "VA's cost of deciding a disability claim (US$)",
       "format": "usd",
-      "value": {
-        "low": 700,
-        "best": 1000,
-        "high": 1400
-      },
-      "kind": "judgment",
-      "explainer": "The Veterans Benefits Administration's General Operating Expenses account was $3,899M in 2025 (VA 2026 Budget in Brief) and it completed 3,001,734 disability compensation and pension claims in fiscal 2025 (VA's figure, reported by GovCIO): about $1,300 a claim. Part of the account pays for education, home loans and other benefits, so a disability claim's share is lower: $1,000 (700-1,400), the government staff time behind each award (Convention 2). Sources: https://department.va.gov/wp-content/uploads/2025/06/2026-Budget-in-Brief.pdf ; https://govciomedia.com/va-uses-automation-ai-to-process-record-benefits-claims/",
-      "source": {
-        "title": "US Department of Veterans Affairs (June 2025), 2026 Budget in Brief (General Operating Expenses, Veterans Benefits Administration)",
-        "url": "https://department.va.gov/wp-content/uploads/2025/06/2026-Budget-in-Brief.pdf",
-        "retrieved": "2026-11-14",
-        "quote": "General Operating Expenses, Veterans Benefits Administration 3,869 3,899 3,879"
-      }
+      "formula": "@veterans_benefits.vba_cost_per_claim",
+      "explainer": "The site's shared figure (facts/veterans_benefits.json): the VA's cost of deciding a disability claim, {{row:vba_cost_per_claim}} (2,500-4,200: the Veterans Benefits Administration's operating cost over its rating claims, less other benefit lines, plus the medical disability exams most decisions need), the government's resources behind each award (Convention 2)."
     },
     {
       "id": "ben_attribution_share",
@@ -468,7 +507,7 @@
       "credit": "delivery",
       "format": "percent",
       "formula": "fin_spend * ben_team_share * overhead_ratio / (fin_spend * ben_team_share * overhead_ratio + vba_cost_per_claim * ben_households * ben_counterfactual_adj)",
-      "explainer": "WWP's cost of the benefits service against the VA's cost of deciding the claims whose award WWP changes: about 0.8 at the best guesses."
+      "explainer": "WWP's cost of the benefits service against the VA's cost of deciding the claims whose award WWP changes: {{row:ben_attribution_share}} at the best guesses."
     },
     {
       "id": "deaths_averted_per_person",
@@ -1463,7 +1502,7 @@
       "id": "ben_counterfactual_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Share of the outcome that wouldn't have happened anyway, benefits service",
+      "label": "Share of WWP's awards that its help changes (would not have come at all, or later)",
       "format": "percent",
       "value": {
         "low": 0.2,
@@ -1471,7 +1510,7 @@
         "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "Free VA-accredited representation is everywhere: DAV, the VFW, the American Legion and county veteran service officers file most claims, and veterans can file alone. WWP reports an 83% approval rate on its claims in fiscal 2024 (87% in fiscal 2022, impact reports), against the VA's 64.6% grant rate for claims decided in fiscal 2024 to July, but much of that gap is which claims a representative takes on and who seeks help. WWP's help changes the award, or its timing (counted in ben_income_years), for perhaps 40% of its awards (20-70%).",
+      "explainer": "Free VA-accredited representation is everywhere: DAV, the VFW, the American Legion and county veteran service officers file most claims, and veterans can file alone. WWP reports an 83% approval rate on its claims in fiscal 2024 (87% in fiscal 2022, impact reports), against the VA's 64.6% grant rate for claims decided in fiscal 2024 to July, but much of that gap is which claims a representative takes on and who seeks help. WWP's help changes the award, or its timing, for perhaps 40% of its awards (20-70%); which of those would never have come and which only later with back pay is ben_never_share.",
       "source": {
         "title": "US Department of Veterans Affairs, as reported by the American Legion (24 July 2024), VA surpasses record for veterans, survivors granted benefits",
         "url": "https://www.legion.org/information-center/news/veterans-benefits/2024/july/va-surpasses-record-for-veterans-survivors-granted-benefits",
@@ -1894,23 +1933,37 @@
       "section": "bridges",
       "label": "Benefits service: the taxpayers' cost, units of value (adjusted, negative)",
       "format": "number",
-      "formula": "0 - ben_economic_impact / ben_years_in_figure * pv_annuity_due(1, $discount_rate, ben_income_years) * taxpayer_ln_loss_per_dollar * $uov_per_ln_consumption * ben_total_adj",
+      "formula": "0 - ben_economic_impact / ben_years_in_figure * ben_new_money_years * taxpayer_ln_loss_per_dollar * $uov_per_ln_consumption * ben_total_adj",
       "unit": "UoV",
-      "explainer": "The same dollars over the same years, at the marginal cost of public funds, spread over taxpayers: a transfer counts only by moving money from richer payers to poorer veterans."
+      "explainer": "The new payments (the awards that would never have come, over their years), at the marginal cost of public funds, spread over taxpayers: a transfer counts only by moving money from richer payers to veterans. Awards merely brought forward cost taxpayers nothing extra."
+    },
+    {
+      "id": "ben_work_tax_uov",
+      "section": "bridges",
+      "label": "Benefits service: taxes lost as compensated veterans work less, units of value (adjusted, negative)",
+      "format": "number",
+      "formula": "0 - ben_economic_impact / ben_years_in_figure * ben_new_money_years * earnings_response * tax_rate_lost_earnings * taxpayer_ln_loss_per_dollar * $uov_per_ln_consumption * ben_total_adj",
+      "unit": "UoV",
+      "side_effect": "added",
+      "explainer": "Each dollar of new compensation cuts earnings by the shared response; the taxes on those earnings are lost to taxpayers."
+    },
+    {
+      "id": "ben_va_care_uov",
+      "section": "bridges",
+      "label": "Benefits service: VA health care the award opens, net of its cost to taxpayers, units of value (adjusted)",
+      "format": "number",
+      "formula": "ben_economic_impact / ben_years_in_figure * ben_new_money_years * va_care_per_dollar * (ind_inkind_equivalence / ben_baseline_consumption - taxpayer_ln_loss_per_dollar) * $uov_per_ln_consumption * ben_total_adj",
+      "unit": "UoV",
+      "side_effect": "added",
+      "explainer": "The added VA care per dollar of new compensation (averaged over veterans enrolled before and not), valued at the in-kind rate for services on the veterans' scale, less its cost to taxpayers, linear at these small sums."
     },
     {
       "id": "ben_queue_delay_months",
-      "domain": "positive",
       "section": "effect",
       "label": "Months other claimants' awards are delayed per claim WWP's help adds",
       "format": "number",
-      "value": {
-        "low": 0,
-        "best": 0.3,
-        "high": 1.5
-      },
-      "kind": "judgment",
-      "explainer": "Each claim added to the VA's queue delays others slightly; the VA's backlog of claims over 125 days varied between about 100,000 and 400,000 in 2022-2025 with its workload. A claim that wouldn't otherwise have been filed adds about a day of work for the system's claims staff; spread over the queue, it delays one other award by roughly 0.3 months (0-1.5)."
+      "formula": "@veterans_benefits.queue_delay_months",
+      "explainer": "The site's shared figure (facts/veterans_benefits.json): an added claim delays one other award by about 0.3 months (0-1.5)."
     },
     {
       "id": "ben_queue_uov",
@@ -1924,24 +1977,18 @@
     },
     {
       "id": "ben_delay_loss_share",
-      "domain": "share",
       "section": "effect",
       "label": "Share of a delayed award that is lost to the veteran (not repaid as back pay)",
       "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "explainer": "Back pay restores the money but not its use when needed: the cost of waiting is borrowing, arrears and missed spending, about 0.3 of the month's value (0.1-0.6)."
+      "formula": "@veterans_benefits.delay_loss_share",
+      "explainer": "The site's shared figure (facts/veterans_benefits.json): the part of a delayed month's award lost to the veteran despite back pay, 0.3 (0.1-0.6)."
     },
     {
       "id": "ben_uov",
       "section": "bridges",
       "label": "Benefits service, net, units of value",
       "format": "number",
-      "formula": "ben_gross_uov + ben_taxpayer_uov + ben_queue_uov",
+      "formula": "ben_gross_uov + ben_taxpayer_uov + ben_work_tax_uov + ben_va_care_uov + ben_queue_uov",
       "unit": "UoV"
     },
     {

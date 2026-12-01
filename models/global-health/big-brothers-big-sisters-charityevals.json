@@ -1,0 +1,1082 @@
+{
+  "id": "big-brothers-big-sisters-charityevals",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {"USA":1},
+  "beneficiaries_note": "Our build: young people mentored by the local agencies BBBSA funds and supports, all in the US.",
+  "template": "domestic-services",
+  "estimate_basis": "unit_cost",
+  "charity": "big-brothers-big-sisters",
+  "owner": "charityevals",
+  "summary": "Big Brothers Big Sisters of America (BBBSA) is the national office of about 230 independent local agencies that match some 88,000 young people a year, mostly from low-income families, with volunteer mentors in the US. In the year to June 2025 it spent $54 million on programmes, about half in grants to agencies (much of it federal mentoring money) and half on training, standards, technology and national volunteer recruitment; all of it is modelled, as BBBSA's share of the network's mentored years at the network's cost of about {{row:network_cost_per_little}} a young person a year. The good done is the mentored young people's higher adult earnings, from a 1990s randomised trial of BBBS linked to tax records and a comparison of matched with unmatched applicants (about 15% higher wages, counted at about 60%), and their higher life satisfaction in a recent randomised trial of today's programme; both rest on the network's own count of young people served and BBBS's own trials, so no missing-data discount applies. The result, about {{result}} years of healthy life per $1,000, is driven by how far the earnings gain is real and lasts, the discount rate (the earnings come a decade and more later) and the cost per young person.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: Big Brothers Big Sisters of America",
+    "url": "https://charityevals.org/big-brothers-big-sisters",
+    "published": "2026-11-27",
+    "retrieved": "2026-11-27"
+  },
+  "resources": [
+    {
+      "type": "data",
+      "title": "Big Brothers Big Sisters of America, consolidated financial statements and single audit report, years ended 30 June 2025 and 2024 (audited by Crowe LLP, report dated 20 February 2026)",
+      "url": "https://live-new-bbbsa.pantheonsite.io/wp-content/uploads/2026/05/BBBSA-FY25-Combined-Financial-Statements-and-Single-Audit-Final.pdf"
+    },
+    {
+      "type": "data",
+      "title": "Big Brothers Big Sisters of America, Annual Report FY2025",
+      "url": "https://live-new-bbbsa.pantheonsite.io//wp-content/uploads/2026/08/BBBS-AnnualReport-FY25.pdf"
+    },
+    {
+      "type": "data",
+      "title": "Big Brothers Big Sisters of America, Form 990 for the year beginning July 2024 (public disclosure copy)",
+      "url": "https://live-new-bbbsa.pantheonsite.io/wp-content/uploads/2026/06/2024-BBBSA-Form-990-PDC.pdf"
+    },
+    {
+      "type": "data",
+      "title": "Big Brothers Big Sisters of America, Annual Impact Report 2023 (Mahoney and Fain, BBBSA Program and Impact Team)",
+      "url": "https://www.bbbs.org/wp-content/uploads/2025/10/2023-BBBSA-Annual-Impact-Report-edited.pdf"
+    },
+    {
+      "type": "study",
+      "title": "Bell and Petkova, 'The Long-Term Impacts of Mentors: Evidence from Experimental and Administrative Data', working paper, 22 October 2023 (AEA 2024 conference draft)",
+      "url": "https://www.aeaweb.org/conference/2024/program/paper/YHYtyrKi"
+    },
+    {
+      "type": "study",
+      "title": "DuBois, Herrera, Rivera, Brechling and Root, 'Randomized Controlled Trial of the Effects of the Big Brothers Big Sisters Community-Based Mentoring Program on Crime and Delinquency: Four-Year Findings', June 2025",
+      "url": "https://youthrex.com/wp-content/uploads/2025/10/YRS-4-Year-Report_062025.pdf"
+    },
+    {
+      "type": "study",
+      "title": "Herrera, Grossman, Kauh and McMaken, 'Mentoring in schools: an impact study of Big Brothers Big Sisters school-based mentoring', Child Development 2011",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21291446/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "bridges",
+      "title": "Other outcomes, in this model's unit",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit (units of value for income and deaths, WELLBYs for life satisfaction, tonnes of CO₂e, chicken pain days) and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. So each moves only with its own sliders, exactly as in a model of its own unit. The rows are fixed; don't edit them."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 pays for part of the national support behind volunteer mentoring matches. Every **{1000 / (1000 * little_years_credited / cost_total)|$}** pays for **one young person's year with a mentor**.",
+    "questions": {
+      "earn_gain_per_match": "How much does being matched with a mentor raise a young person's adult earnings?",
+      "earn_internal_validity": "How far do you trust that earnings gain, which rests mostly on a comparison of matched and unmatched applicants?",
+      "agency_cost_per_little": "How much do local agencies spend per young person each year?",
+      "nat_vs_agency_value": "How much is a dollar of the national office's training and support worth against a dollar spent by a local agency?",
+      "site_vs_community": "How much do school- and workplace-based matches do, against matches that meet in the community?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Big Brothers Big Sisters of America"
+      },
+      {
+        "op": "÷ {cost_total / little_years_credited|$}",
+        "text": "per young person's year with a mentor credited to it, overhead included"
+      },
+      {
+        "total": "1000 * little_years_credited / cost_total",
+        "text": "years of mentoring"
+      },
+      {
+        "op": "× {result / (1000 * little_years_credited / cost_total)}",
+        "text": "years of healthy life for each, from later earnings and life satisfaction, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Programme spending modelled, FY2025 (all three programme lines, donated advertising left out)",
+      "format": "usd",
+      "formula": "program_expenses",
+      "explainer": "All of BBBSA's programme spending in the year to 30 June 2025, modelled together: its grants to local agencies (grants_to_agencies) and its own services to the network (nat_spend). The donated advertising time is a co-funder's resource, not BBBSA's spending (Convention 2), so it is out of the cost and counted in the credit instead (attribution_share_shared)."
+    },
+    {
+      "id": "program_expenses_reported",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Programme services as reported, FY2025 (US$)",
+      "format": "usd",
+      "value": 54171252,
+      "kind": "observed",
+      "source": {
+        "title": "Big Brothers Big Sisters of America, consolidated financial statements and single audit report, years ended 30 June 2025 and 2024 (audited by Crowe LLP, report dated 20 February 2026)",
+        "url": "https://live-new-bbbsa.pantheonsite.io/wp-content/uploads/2026/05/BBBSA-FY25-Combined-Financial-Statements-and-Single-Audit-Final.pdf",
+        "page": "Consolidated statement of activities, year ended June 30, 2025, p. 4 (PDF p. 6, an image)",
+        "quote": "Program services: Program implementation 19,398,221; Agency services, support and development 30,367,352; Child safety, standards and compliance 4,405,679; 54,171,252",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Programme implementation $19,398,221, agency services, support and development $30,367,352, and child safety, standards and compliance $4,405,679: $54,171,252, including the donated advertising (inkind_media) booked as brand development."
+    },
+    {
+      "id": "inkind_media",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated advertising time and printing, FY2025 (US$)",
+      "format": "usd",
+      "value": 2283557,
+      "kind": "observed",
+      "source": {
+        "title": "Big Brothers Big Sisters of America, consolidated financial statements and single audit report, years ended 30 June 2025 and 2024 (audited by Crowe LLP, report dated 20 February 2026)",
+        "url": "https://live-new-bbbsa.pantheonsite.io/wp-content/uploads/2026/05/BBBSA-FY25-Combined-Financial-Statements-and-Single-Audit-Final.pdf",
+        "page": "Note 1, In-Kind Contributions, p. 11 (PDF p. 13)",
+        "quote": "The Organization received $2,283,557 and $2,943,550 in 2025 and 2024, respectively, of contributed advertising time and printing to promote its mission.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Public-service advertising and printing given to BBBSA and recognised at fair value as revenue and as programme expense (brand development); most of it promotes volunteering as a Big. Taken off both programme and total expenses (Convention 2: goods at market value never in the cost); its value is in the credit (attribution_share_shared). The donated office rent ($83,105) is left in: small."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Programme services less donated advertising, FY2025 (US$)",
+      "format": "usd",
+      "formula": "program_expenses_reported - inkind_media",
+      "explainer": "Reported programme services less the donated advertising."
+    },
+    {
+      "id": "total_expenses_reported",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses as reported, FY2025 (US$)",
+      "format": "usd",
+      "value": 64058570,
+      "kind": "observed",
+      "source": {
+        "title": "Big Brothers Big Sisters of America, consolidated financial statements and single audit report, years ended 30 June 2025 and 2024 (audited by Crowe LLP, report dated 20 February 2026)",
+        "url": "https://live-new-bbbsa.pantheonsite.io/wp-content/uploads/2026/05/BBBSA-FY25-Combined-Financial-Statements-and-Single-Audit-Final.pdf",
+        "page": "Consolidated statement of activities, year ended June 30, 2025, p. 4 (PDF p. 6, an image)",
+        "quote": "Total expenses 64,058,570 - 64,058,570",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Programme services plus management and general ($4,174,818) and fundraising ($5,712,500)."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total expenses less donated advertising, FY2025 (US$)",
+      "format": "usd",
+      "formula": "total_expenses_reported - inkind_media",
+      "explainer": "Reported total expenses less the donated advertising, so the overhead ratio is on cash spending on both sides."
+    },
+    {
+      "id": "grants_to_agencies",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Grants to local agencies, FY2025 (US$)",
+      "format": "usd",
+      "value": 28874688,
+      "kind": "observed",
+      "source": {
+        "title": "Big Brothers Big Sisters of America, consolidated financial statements and single audit report, years ended 30 June 2025 and 2024 (audited by Crowe LLP, report dated 20 February 2026)",
+        "url": "https://live-new-bbbsa.pantheonsite.io/wp-content/uploads/2026/05/BBBSA-FY25-Combined-Financial-Statements-and-Single-Audit-Final.pdf",
+        "page": "Consolidated statement of functional expenses, year ended June 30, 2025, p. 7 (PDF p. 9, an image)",
+        "quote": "Grants to local agencies 14,437,344 14,437,344 - 28,874,688 - - - 28,874,688",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Grants to the independent local BBBS agencies, split evenly between two programme lines in the accounts. Of it, $11,718,292 is the US Department of Justice's mentoring money (OJJDP Juvenile Mentoring Program, assistance listing 16.726) passed to agencies as subawards (schedule of expenditures of federal awards, p. 6 of the single audit); the rest is foundation and corporate money BBBSA raises for agencies. Agencies spend it on matches, so it is modelled as the mentoring it pays for (domestic-services pitfalls: grants to member charities)."
+    },
+    {
+      "id": "nat_spend",
+      "section": "cost",
+      "label": "BBBSA's own services to the network, FY2025 (US$)",
+      "format": "usd",
+      "formula": "program_spend - grants_to_agencies",
+      "explainer": "Programme spending other than grants: national staff and contractors who train agency staff, run the matching database and youth-outcome surveys, set and audit the Standards of Practice and child-safety rules, recruit volunteers through national campaigns, and help start or relaunch agencies."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead ratio (total ÷ programme expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads management and fundraising over programs in proportion to their cost, as GiveWell and ACE do."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Total cost, overhead included (US$)",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio",
+      "explainer": ""
+    },
+    {
+      "id": "littles_served",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Littles (mentored young people, ages 5 to 25) served by the network, 2023, unduplicated",
+      "format": "integer",
+      "value": 88441,
+      "kind": "observed",
+      "source": {
+        "title": "Big Brothers Big Sisters of America, Annual Impact Report 2023 (Mahoney and Fain, BBBSA Program and Impact Team)",
+        "url": "https://www.bbbs.org/wp-content/uploads/2025/10/2023-BBBSA-Annual-Impact-Report-edited.pdf",
+        "page": "Research methods, slide 16",
+        "quote": "Data for this report come from 88,441 * Littles, their families, and Bigs* engaged in BBBS mentoring during 2023.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Young people in a one-to-one community- or site-based match at any of the 230 local agencies in calendar 2023, an unduplicated count from the agencies' shared match database: the latest published count. BBBSA said in 2025 that the network serves 'over 85,000 children each year' (OJJDP grantee profile) and that it 'increased the number of youth served' in FY2025 (annual report p. 10) without a number. Used for the network's cost per Little and per-Little resources; the cost-per-Little anchors are from the same years."
+    },
+    {
+      "id": "agency_cost_per_little",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Local agencies' spending per Little per year (US$, 2023-25)",
+      "format": "usd",
+      "value": {
+        "low": 2300,
+        "best": 3300,
+        "high": 4800
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: no network-wide accounts are published. Anchors: Big Brothers Big Sisters of Colorado spent $4,737,196 in the year to September 2023 (Form 990 Part IX, IRS e-file, EIN 23-7161796) and served 1,366 youth in 2023 (its 2022-23 impact report, https://biglittlecolorado.org/wp-content/uploads/2025/03/BBBS-2023-AR.pdf): about $3,470 each; the Boston affiliate spent $6,783,022 in 2016 with 2,441 active matches, $2,778 a match (Bell and Petkova 2023, footnote 32), about $3,700 in 2025 prices; BBBSA puts programme costs at 'approximately $2,000 to $3,000 per year per youth' (press release of 27 January 2025, https://www.bbbs.org/mentorship-has-a-big-impact/); the Washington State Institute for Public Policy's cash cost of BBBS community-based mentoring is $1,675 per participant in 2016 dollars (https://www.wsipp.wa.gov/BenefitCost/Program/765). Site-based matches cost less than community-based ones. Every anchor is per young person served in the year (Boston's 'active matches' are the matches open at some time in the year, the same basis). $3,300, from $2,300 to $4,800. Each agency's total expenses, its overhead included; the membership fees agencies pay BBBSA (about $60 a Little) sit inside this and inside nat_spend, a small overlap within the range."
+    },
+    {
+      "id": "network_cost_per_little",
+      "section": "reach",
+      "label": "The network's spending per Little per year, BBBSA's own services included (US$)",
+      "format": "usd",
+      "formula": "agency_cost_per_little + nat_spend / littles_served",
+      "explainer": "Agencies' spending per Little plus BBBSA's own services spread over the Littles served."
+    },
+    {
+      "id": "nat_vs_agency_value",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Value of a dollar of BBBSA's own services against a dollar of agency spending",
+      "format": "multiple",
+      "value": {
+        "low": 0.4,
+        "best": 1,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, Convention 2 (credit by share of resources): BBBSA's training, standards, matching database, national volunteer recruitment and help for new agencies are part of the resources behind the network's matches, credited at the network's average cost per Little (1). Reference class: DuBois, Holloway, Valentine and Cooper's meta-analysis of 55 evaluations of youth mentoring (American Journal of Community Psychology 2002, https://doi.org/10.1023/A:1014628810714) finds that 'Program effects are enhanced significantly ... when greater numbers of both theory-based and empirically based best practices are utilized' (screening, training, ongoing supervision and monitoring of matches, expectations for contact: what BBBSA's Standards of Practice, training and match database supply) and that poorly implemented programmes can harm at-risk youth; and BBBS's matches have lengthened by 6.1 months over the decade to 2023 (impact report 2023, slide 27), match length being the dose the earnings evidence rises with. At par, BBBSA's own services (about 7% of the network's spending) need only raise the network's matches' value by about 7%, or add 7% more matches through national volunteer recruitment, a size the meta-analysis's contrast between programmes with more and fewer best practices makes plausible. The range is the doubt either way: national support is overhead to the agencies and could do less than a dollar of caseworker time (0.4), or standards and recruitment raise many agencies' matches at once (1.5)."
+    },
+    {
+      "id": "littles_credited",
+      "section": "reach",
+      "label": "Littles served credited to BBBSA's spending",
+      "format": "number",
+      "formula": "(grants_to_agencies + nat_spend * nat_vs_agency_value) / network_cost_per_little",
+      "explainer": "BBBSA's grants and its own services (weighted by nat_vs_agency_value) over the network's spending per Little served: its share of the network's Littles served in a year, by share of resources."
+    },
+    {
+      "id": "households_reached",
+      "section": "reach",
+      "label": "Littles' households reached (one Little each)",
+      "format": "integer",
+      "formula": "littles_credited",
+      "explainer": "Littles served credited, one per household."
+    },
+    {
+      "id": "little_years_per_little_served",
+      "section": "reach",
+      "label": "Years in a match per Little served in a year",
+      "format": "number",
+      "formula": "match_years / (match_years + 1)",
+      "explainer": "Littles served is an unduplicated count of everyone in a match at any time in the year, and the cost anchors are per young person served. A match lasting D years (match_years) appears in about D + 1 calendar years' counts (it starts and ends part-way through a year), so the Littles served in a year spend on average D / (D + 1) of it in a match: about {{row:little_years_per_little_served}}. An approximation: it takes matches as starting evenly through the year."
+    },
+    {
+      "id": "little_years_credited",
+      "section": "reach",
+      "label": "Years of mentoring credited to BBBSA's spending",
+      "format": "number",
+      "formula": "littles_credited * little_years_per_little_served",
+      "explainer": "Littles served credited times the years in a match each represents: the unit the per-year effects below are counted in."
+    },
+    {
+      "id": "household_size",
+      "section": "reach",
+      "label": "Household size (US)",
+      "format": "number",
+      "formula": "@household_size.united_states",
+      "unit": "people",
+      "explainer": "The site's US household size, for the family branch (people_reached), which is 0 here: BBBS gives the family no service with a money value. Each Little's own gains are counted once per Little (littles_credited); the later earnings are shared with the household through GiveWell's resource-sharing multiplier."
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "People in the Littles' households",
+      "format": "integer",
+      "formula": "households_reached * household_size",
+      "explainer": "Context for the family branch, which is 0."
+    },
+    {
+      "id": "cost_per_person",
+      "section": "reach",
+      "label": "Cost per person in the Littles' households (US$)",
+      "format": "usd",
+      "formula": "cost_total / people_reached",
+      "explainer": "Context: BBBSA's full cost per person in the credited Littles' households."
+    },
+    {
+      "id": "cost_per_little_credited",
+      "section": "reach",
+      "label": "BBBSA's cost per Little served credited, overhead included (US$)",
+      "format": "usd",
+      "formula": "cost_total / littles_credited",
+      "explainer": "Context: BBBSA's own full cost (its overhead included) over the Littles served credited to it."
+    },
+    {
+      "id": "cost_per_little_year_credited",
+      "section": "reach",
+      "label": "BBBSA's cost per year of mentoring credited, overhead included (US$)",
+      "format": "usd",
+      "formula": "cost_total / little_years_credited",
+      "explainer": "Context: BBBSA's full cost over the years of mentoring credited to it."
+    },
+    {
+      "id": "earn_gain_per_match",
+      "domain": "share",
+      "section": "effect",
+      "label": "Earnings: gain in adult log wages from a match (log points)",
+      "format": "number",
+      "value": {
+        "low": 0.037,
+        "best": 0.15,
+        "high": 0.25
+      },
+      "kind": "observed",
+      "interval": 0.95,
+      "shape": "normal",
+      "source": {
+        "title": "Bell and Petkova, 'The Long-Term Impacts of Mentors: Evidence from Experimental and Administrative Data', working paper, 22 October 2023 (AEA 2024 conference draft)",
+        "url": "https://www.aeaweb.org/conference/2024/program/paper/YHYtyrKi",
+        "page": "Table 9: Combined Treatment Effect Estimates, Log Wages, p. 26",
+        "quote": "Using log wages, the combined estimator predicts a 15% increase in wages (with bounds of 4% to 25%).",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Bell and Petkova's precision-weighted combination of two estimates of the effect of being matched through BBBS community-based mentoring on log wages: the 1991-93 randomised trial of eight agencies linked to tax records (883 youth, ages 10 to 14 at application; intention-to-treat effect on wages at 25 to 30 of -5.3%, standard error 12%) and a comparison of matched with unmatched applicants in the Boston agency's records (about 3,800 youth, controls for parents' income, birth and application year and Census tract; +19.8% income at 20 to 25, standard error 6.2%), which reproduces the trial's 10 percentage-point effect on college attendance. Combined 0.15 log points (about 16% higher wages), 95% interval 0.037 to 0.25. The observational design carries about four fifths of the weight; the doubts about it are in earn_internal_validity."
+    },
+    {
+      "id": "match_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Average length of a match (years)",
+      "format": "number",
+      "value": 2.3,
+      "kind": "observed",
+      "unit": "years",
+      "source": {
+        "title": "Big Brothers Big Sisters of America, Annual Impact Report 2023 (Mahoney and Fain, BBBSA Program and Impact Team)",
+        "url": "https://www.bbbs.org/wp-content/uploads/2025/10/2023-BBBSA-Annual-Impact-Report-edited.pdf",
+        "page": "Match length, slide 26",
+        "quote": "The average match length for 2023 is 2.3 years (27.6 months) for all matches (community- and site-based), but some last much longer.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "All matches, community- and site-based, 2023; Boston's matches in the study averaged 2.4 years (Bell and Petkova p. 26), so a match today is about the dose studied. A year in a match is 1/2.3 of a match."
+    },
+    {
+      "id": "earn_years_until_gain",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Earnings: years from a year of mentoring to the start of the earnings gain",
+      "format": "number",
+      "value": {
+        "low": 6,
+        "best": 8,
+        "high": 11
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: Littles' average age was 13.1 in 2023 (impact report slide 40) and the gains were measured from age 20 (Boston, 20 to 25) and 25 to 30 (the trial); about 8 years from a year of mentoring to the first year of higher earnings, from 6 to 11 (46.6% of Littles are 5 to 12). Every year is discounted at the shared rate."
+    },
+    {
+      "id": "earn_ln_gain_per_match",
+      "section": "effect",
+      "label": "Earnings: discounted log-earnings gain per match, shared with the household",
+      "format": "number",
+      "formula": "earn_gain_per_match * pv_annuity_due(1, $discount_rate, @givewell_shared.long_term_benefit_years) / (1 + $discount_rate) ^ earn_years_until_gain * @givewell_shared.resource_sharing_multiplier",
+      "explainer": "The gain in log wages (already on the log scale, so used as it is) for each of the shared working years (@givewell_shared.long_term_benefit_years), discounted back to the year of mentoring at the shared rate and shared with the household (GiveWell's resource-sharing multiplier: higher earnings raise the whole household's consumption). The gain measured in the early 20s is assumed to last in proportion: Bell and Petkova find the percentage gap roughly constant from 20 to 30 (p. 25); fade-out later is a doubt in earn_internal_validity."
+    },
+    {
+      "id": "earn_ln_gain_per_little_year",
+      "section": "effect",
+      "label": "Earnings: discounted log-earnings gain per year of mentoring",
+      "format": "number",
+      "formula": "earn_ln_gain_per_match / match_years",
+      "explainer": "A match's gain over the years a match lasts: each year in a match is one 2.3rd of a match."
+    },
+    {
+      "id": "wb_ls_effect_sd",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Wellbeing: effect on life satisfaction at four years, intention to treat (SD)",
+      "format": "number",
+      "value": {
+        "low": 0.13,
+        "best": 0.275,
+        "high": 0.42
+      },
+      "kind": "observed",
+      "interval": 0.95,
+      "shape": "normal",
+      "source": {
+        "title": "DuBois, Herrera, Rivera, Brechling and Root, 'Randomized Controlled Trial of the Effects of the Big Brothers Big Sisters Community-Based Mentoring Program on Crime and Delinquency: Four-Year Findings', June 2025",
+        "url": "https://youthrex.com/wp-content/uploads/2025/10/YRS-4-Year-Report_062025.pdf",
+        "page": "Table 5, Protective factors: mental health and well-being, p. 41",
+        "quote": "Life satisfaction (YR) .275 -- -- .0003",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The randomised trial of today's community-based programme (17 agencies, 1,353 youth aged 10 and over enrolled 2018-20; three in four offered a Big at once, one in four after four years): youth-reported life satisfaction on the 0-10 Cantril ladder was 0.275 standard deviations higher in the group offered mentoring four years after enrolment (p = .0003). The 95% interval, 0.13 to 0.42, is from the p-value (standard error about 0.076). Depressive symptoms were 0.24 SD lower and positive affect 0.28 SD higher, the same change seen another way, so not added."
+    },
+    {
+      "id": "wb_ever_matched",
+      "domain": "share",
+      "section": "effect",
+      "label": "Wellbeing: share of the trial's treatment group ever matched",
+      "format": "percent",
+      "value": 0.68,
+      "kind": "observed",
+      "source": {
+        "title": "DuBois, Herrera, Rivera, Brechling and Root, 'Randomized Controlled Trial of the Effects of the Big Brothers Big Sisters Community-Based Mentoring Program on Crime and Delinquency: Four-Year Findings', June 2025",
+        "url": "https://youthrex.com/wp-content/uploads/2025/10/YRS-4-Year-Report_062025.pdf",
+        "page": "Executive summary, p. 5",
+        "quote": "By the 4-year follow-up, 68 percent of youth in the treatment group had been paired with a mentor through the CBM program at some point since study enrollment",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Converts the intention-to-treat effect into the effect of a match (divided by the share matched, with no effect on those offered but not matched)."
+    },
+    {
+      "id": "ls_gain_per_person_year",
+      "section": "effect",
+      "label": "Wellbeing: life-satisfaction gain per matched Little while it lasts (points, 0-10)",
+      "format": "number",
+      "formula": "wb_ls_effect_sd * @wellby_factors.wellbys_per_sd_year / wb_ever_matched",
+      "unit": "points",
+      "explainer": "The trial's effect in standard deviations at the site's one rate of WELLBYs per standard deviation-year (@wellby_factors.wellbys_per_sd_year, so every wellbeing model converts the same way; the trial's own ladder had a baseline standard deviation of 2.27 to 2.31 points), over the share matched: about {{row:ls_gain_per_person_year}} points on the 0-10 ladder for a matched Little."
+    },
+    {
+      "id": "ls_effect_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Wellbeing: years the life-satisfaction gain lasts, per match",
+      "format": "number",
+      "value": {
+        "low": 1.5,
+        "best": 3,
+        "high": 5
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: the gain was measured four years after enrolment, when the average first match had lasted 22.5 months and one in five was still matched (trial executive summary); no earlier or later measure of life satisfaction exists. Counted as 3 years at the measured size, from 1.5 (a gain that grew to its four-year size late) to 5 (one that lasts a year or more past the follow-up)."
+    },
+    {
+      "id": "wellbys_per_person",
+      "section": "effect",
+      "label": "Wellbeing: WELLBYs per year of mentoring",
+      "format": "number",
+      "formula": "ls_gain_per_person_year * pv_annuity_due(1, $discount_rate, ls_effect_years) / match_years",
+      "unit": "WELLBYs",
+      "explainer": "Point-years per match, discounted at the shared rate, over the years a match lasts (match_years): the WELLBYs one year in a match brings."
+    },
+    {
+      "id": "value_per_person",
+      "section": "effect",
+      "label": "Family: money value of the service to the Little's household per person (US$)",
+      "format": "usd",
+      "formula": "0",
+      "explainer": "0: BBBS gives families no goods or care with a money value. Outings are paid by the Bigs (in unmodelled_benefits_adj); the Little's own later earnings are the earnings branch."
+    },
+    {
+      "id": "consumption_mean",
+      "section": "effect",
+      "label": "US consumption per person, 2024 (US$)",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024",
+      "explainer": "The Consumer Expenditure Survey's consumption per person, 2024."
+    },
+    {
+      "id": "poorest_fifth_consumption_share",
+      "section": "effect",
+      "label": "Poorest fifth's consumption per person, share of the average",
+      "format": "percent",
+      "formula": "@united_states.ce_lowest_quintile_vs_all_2024 * @household_size.united_states / @household_size.united_states_lowest_quintile",
+      "explainer": "Context: the poorest fifth spend 45% of the average household's (BLS 2024), in smaller households: per person about 0.67 of the average."
+    },
+    {
+      "id": "clients_vs_poorest_fifth",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Littles' families' consumption per person against the poorest fifth's",
+      "format": "multiple",
+      "value": {
+        "low": 0.8,
+        "best": 1.05,
+        "high": 1.4
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, context only (the family branch is 0 and a proportional earnings gain is the same on the log scale at any income): 68% of Littles get free or reduced-price school lunch and 66% of families earn under $40,000 (impact report 2023, slide 43), and half live with one parent. 1.05 of the poorest fifth's level, from 0.8 to 1.4."
+    },
+    {
+      "id": "recipients_consumption_share",
+      "section": "effect",
+      "label": "Littles' families' consumption per person, share of the US average",
+      "format": "percent",
+      "formula": "poorest_fifth_consumption_share * clients_vs_poorest_fifth",
+      "explainer": "The anchor times the judgment above."
+    },
+    {
+      "id": "baseline_consumption",
+      "section": "effect",
+      "label": "Littles' families' consumption per person (US$ a year)",
+      "format": "usd",
+      "formula": "consumption_mean * recipients_consumption_share",
+      "explainer": ""
+    },
+    {
+      "id": "income_years",
+      "section": "effect",
+      "label": "Family: years the money value counts",
+      "format": "number",
+      "formula": "1",
+      "unit": "years",
+      "explainer": "1: not used while the family branch is 0."
+    },
+    {
+      "id": "ln_gain_per_person",
+      "section": "effect",
+      "label": "Family: log-consumption gain per person",
+      "format": "number",
+      "formula": "ln(1 + value_per_person / baseline_consumption) * pv_annuity_due(1, $discount_rate, income_years)",
+      "explainer": "The site's one log-income scale at the families' own consumption; 0 while value_per_person is 0."
+    },
+    {
+      "id": "dalys_averted_per_person",
+      "section": "effect",
+      "label": "Health gained other than deaths (DALYs per year of mentoring)",
+      "format": "small",
+      "formula": "0",
+      "unit": "DALYs",
+      "explainer": "0 in the main chain: depressive symptoms are the life-satisfaction change seen another way (counted there); substance use and suicidal thoughts, lower in the trial, have no measured health outcome and are in unmodelled_benefits_adj."
+    },
+    {
+      "id": "deaths_averted_per_person",
+      "section": "effect",
+      "label": "Deaths averted per year of mentoring",
+      "format": "small",
+      "formula": "0",
+      "explainer": "0: the trial found suicidal thoughts lower (16.6% against 28.4% at four years) but measured no deaths, and youth suicide is rare (about 1 in 10,000 a year at these ages), so a few deaths per 100,000 years of mentoring at most (about 1 in 10,000 × a third of the excess removed × 3 years: under 1 in 10,000 a match, worth under 0.1% of the result): in unmodelled_benefits_adj."
+    },
+    {
+      "id": "share_under5",
+      "section": "effect",
+      "label": "Deaths' age split: under 5",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "Context at zero weight (no deaths counted): Littles are 5 to 25."
+    },
+    {
+      "id": "share_5_14_of_over5",
+      "domain": "share",
+      "section": "effect",
+      "label": "Deaths' age split: 5 to 14, of those over 5",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.6,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Context at zero weight (no deaths counted): 46.6% of Littles are 5 to 12 and 47.5% 13 to 18 (impact report 2023, slide 37), so about 0.6 are under 15."
+    },
+    {
+      "id": "share_15_49_of_over15",
+      "section": "effect",
+      "label": "Deaths' age split: 15 to 49, of those over 15",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "Context at zero weight: every Little is under 26."
+    },
+    {
+      "id": "value_per_death",
+      "section": "effect",
+      "label": "Value of a death averted (units of value)",
+      "format": "number",
+      "formula": "(share_under5 * @moral_weights.uov_per_death_under5 + (1 - share_under5) * (share_5_14_of_over5 * @moral_weights.uov_per_death_age_5_14 + (1 - share_5_14_of_over5) * (share_15_49_of_over15 * @moral_weights.uov_per_death_age_15_49 + (1 - share_15_49_of_over15) * @moral_weights.uov_per_death_age_50_74))) * $life_value_multiplier",
+      "unit": "units of value",
+      "explainer": "GiveWell's moral weights by the age band of each death, times your value of a life: the site's one value of a death."
+    },
+    {
+      "id": "site_based_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of matches that are site-based (schools, workplaces), 2023",
+      "format": "percent",
+      "value": 0.36,
+      "kind": "observed",
+      "source": {
+        "title": "Big Brothers Big Sisters of America, Annual Impact Report 2023 (Mahoney and Fain, BBBSA Program and Impact Team)",
+        "url": "https://www.bbbs.org/wp-content/uploads/2025/10/2023-BBBSA-Annual-Impact-Report-edited.pdf",
+        "page": "Types of matches in 2023, slide 25",
+        "quote": "64%* Community-Based Matches 36%* Site-Based Matches",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Site-based matches meet at a school or workplace, often during the school year only; the trials behind both branches are of community-based mentoring."
+    },
+    {
+      "id": "site_vs_community",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Effect of a site-based match against a community-based one",
+      "format": "multiple",
+      "value": {
+        "low": 0.1,
+        "best": 0.35,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: BBBS's own randomised trial of school-based mentoring (Herrera, Grossman, Kauh and McMaken, Child Development 2011, 1,139 youth in 10 cities, https://pubmed.ncbi.nlm.nih.gov/21291446/) found better grades and a 'special adult' after the first school year but no change in problem behaviour or relationships, and 'Academic improvements were also not sustained into the second school year'; site-based matches are shorter and tied to the school year (impact report 2023, slide 28). 0.35 of a community-based match's effect, from 0.1 to 0.7."
+    },
+    {
+      "id": "programme_mix_factor",
+      "section": "adjustments",
+      "label": "Today's mix of matches against the trials' community-based matches",
+      "format": "multiple",
+      "formula": "(1 - site_based_share) + site_based_share * site_vs_community",
+      "explainer": "External validity for both branches: community-based matches at full effect, site-based at site_vs_community."
+    },
+    {
+      "id": "earn_internal_validity",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Earnings: trust in the 0.15 log-wage gain (internal validity and persistence)",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. Against the 0.15 log points: the randomised trial alone finds no earnings gain (-0.05, interval -0.29 to +0.18), and four fifths of the combined weight is on a comparison of matched with unmatched Boston applicants, where staff chose whom to match (the authors check it against the trial's college effect, which it reproduces); it is an unpublished working paper; the authors' own reckoning from the trial's college and behaviour effects predicts 2% (schooling alone) to 9% (all outcomes) (p. 24); and the gain is measured only to age 30 but counted over 40 working years. For it: the trial's college effect (+10 points) is precise, and the dose-response by match length points the same way. 0.6, from 0.3 to 0.9: about 0.09 log points (9%) after this step, the authors' upper reckoning from behaviour."
+    },
+    {
+      "id": "wb_internal_validity",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Wellbeing: trust in the measured life-satisfaction gain",
+      "format": "multiple",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: a single self-reported item from young people who know they were mentored (not blinded), 77% of the sample answering, and one of dozens of outcomes (though p = .0003 survives correction); the study's leads advise BBBSA (disclosed, p. 4); the earlier randomised trial of the same programme in two agencies (Herrera and others 2023, 654 youth, summarised in the four-year report p. 11) found fewer depressive symptoms at 13 months but no effect on the other youth-reported outcomes it tested, and measured no life satisfaction. 0.6, from 0.35 to 0.9."
+    },
+    {
+      "id": "earn_evidence_adj",
+      "section": "adjustments",
+      "label": "Earnings: evidence adjustment (internal × external validity)",
+      "format": "multiple",
+      "formula": "earn_internal_validity * programme_mix_factor",
+      "explainer": ""
+    },
+    {
+      "id": "wb_evidence_adj",
+      "section": "adjustments",
+      "label": "Wellbeing: evidence adjustment (internal × external validity)",
+      "format": "multiple",
+      "formula": "wb_internal_validity * programme_mix_factor",
+      "explainer": ""
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Counterfactual adjustment",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: both effects are against randomised control groups (waiting lists) whose young people did what they would otherwise do, other mentoring programmes included; the observational earnings comparison is against unmatched applicants. BBBSA's money could be replaced by others: leverage_funging_adj."
+    },
+    {
+      "id": "volunteer_hours_2023",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Hours Bigs spent with Littles and families, 2023",
+      "format": "integer",
+      "value": 3300000,
+      "kind": "observed",
+      "source": {
+        "title": "Big Brothers Big Sisters of America, Annual Impact Report 2023 (Mahoney and Fain, BBBSA Program and Impact Team)",
+        "url": "https://www.bbbs.org/wp-content/uploads/2025/10/2023-BBBSA-Annual-Impact-Report-edited.pdf",
+        "page": "Overview, slide 5",
+        "quote": "Provided more than 3.3 million hours with Littles and their Families",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Context, a cross-check for volunteer_hours_per_little: reported by agencies from match records."
+    },
+    {
+      "id": "reported_hours_per_little",
+      "section": "adjustments",
+      "label": "Reported hours with a Big per Little per year",
+      "format": "number",
+      "formula": "volunteer_hours_2023 / littles_served",
+      "unit": "hours",
+      "explainer": "Context for the judgment below (per Little served; per year in a match it is about a third higher)."
+    },
+    {
+      "id": "volunteer_hours_per_little",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Hours a Big gives per year in a match",
+      "format": "number",
+      "value": {
+        "low": 45,
+        "best": 60,
+        "high": 100
+      },
+      "kind": "judgment",
+      "unit": "hours",
+      "explainer": "Our judgment: the agencies' records give {{row:reported_hours_per_little}} hours per Little served, about 50 per year in a match (little_years_per_little_served), a floor since outings go unlogged; the matches in the 1990s trial met about four hours a week, some 220 hours over a match lasting a few years (Bell and Petkova p. 3). 60 hours per year in a match, from 45 to 100. The Bigs' own spending on outings is left out (unmodelled)."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "Paid spending's share of the resources behind a match",
+      "format": "percent",
+      "formula": "network_cost_per_little / (network_cost_per_little + volunteer_hours_per_little * little_years_per_little_served * @united_states.volunteer_hour_value_2025 + inkind_media / littles_served)",
+      "explainer": "Convention 2: the network's paid spending per Little served over all resources behind it: the Big's hours (per year in a match × years in a match per Little served) at the US value of a volunteer hour (2025) and the donated advertising spread over the Littles added. Government and foundation grants to agencies are in the paid spending and already shared through the cost per Little."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Attribution share used",
+      "format": "percent",
+      "formula": "attribution_share_shared",
+      "credit": "delivery",
+      "explainer": "The charity's share of the resources behind the outcome; it applies whichever way credit is shared."
+    },
+    {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Delivery against the trials' dose",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1 (Convention 5: dose lowers delivery only where the evidence shows a dose-response): the dose-response found is by match length (Bell and Petkova Table 10: +2.8% income per year matched; impact report 2023: improvements stronger as matches last longer), and today's matches last about as long as the studied ones (2.3 against 2.4 years). Bigs log fewer hours than the 1990s trial's weekly outings (reported_hours_per_little, a floor since outings go unlogged), but no study of BBBS matches shows outcomes rising with hours, and the life-satisfaction trial is of today's programme at today's dose."
+    },
+    {
+      "id": "federal_subawards",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Federal mentoring money passed to agencies, FY2025 (US$)",
+      "format": "usd",
+      "value": 11718292,
+      "kind": "observed",
+      "source": {
+        "title": "Big Brothers Big Sisters of America, consolidated financial statements and single audit report, years ended 30 June 2025 and 2024 (audited by Crowe LLP, report dated 20 February 2026)",
+        "url": "https://live-new-bbbsa.pantheonsite.io/wp-content/uploads/2026/05/BBBSA-FY25-Combined-Financial-Statements-and-Single-Audit-Final.pdf",
+        "page": "Single audit report, schedule of expenditures of federal awards, p. 6",
+        "quote": "Total U.S. Department of Justice 12,863,747 11,718,292",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The Department of Justice's Juvenile Mentoring Program awards that BBBSA passed to local agencies as subawards: part of grants_to_agencies."
+    },
+    {
+      "id": "agency_replacement_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of a lost private BBBSA grant that agencies would raise elsewhere",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: an agency that loses a BBBSA grant raises some of it from its own donors (Andreoni and Payne, 'Is crowding out due entirely to fundraising?', Journal of Public Economics 2011, find charities cut fundraising by roughly three quarters of a government grant, so a lost grant is partly made good by more fundraising); BBBSA's grants are mostly restricted national foundation and corporate money for expansion, which local donors replace less readily. 25%, from 5% to 50%. Federal subawards and BBBSA's own services are not replaced by the agencies; where the money would otherwise go is the comparison the ranking itself makes, so it is not counted here."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Leverage and funging",
+      "format": "multiple",
+      "formula": "1 - (grants_to_agencies - federal_subawards) / program_spend * agency_replacement_share",
+      "explainer": "1 less the private grants' share of programme spending (grants_to_agencies − federal_subawards, about a third) times the share agencies would replace: about {{row:leverage_funging_adj}}."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1, measured (Convention 12, glossary): the network counts who got the intervention (88,441 Littles served in 2023, an unduplicated count from the agencies' shared match database, impact report 2023 slide 16), and both effects come from BBBS's own controlled evaluations of the same programme (the 2018-20 randomised trial of today's community-based mentoring, DuBois and others 2025; the 1991-93 trial with the Boston agency's records, Bell and Petkova 2023; Herrera and others 2011 for site-based matches). Only BBBSA's share of the network is judged (agency_cost_per_little, nat_vs_agency_value), which is an attribution. The doubts about the observational earnings design are in earn_internal_validity."
+    },
+    {
+      "id": "earn_total_adj",
+      "section": "adjustments",
+      "label": "Earnings: product of the adjustments",
+      "format": "multiple",
+      "formula": "earn_evidence_adj * counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * missing_data_adj",
+      "explainer": ""
+    },
+    {
+      "id": "wb_total_adj",
+      "section": "adjustments",
+      "label": "Wellbeing: product of the adjustments",
+      "format": "multiple",
+      "formula": "wb_evidence_adj * counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * missing_data_adj",
+      "explainer": ""
+    },
+    {
+      "id": "earn_uov",
+      "section": "adjustments",
+      "label": "Earnings: units of value before adjustments",
+      "format": "number",
+      "formula": "little_years_credited * earn_ln_gain_per_little_year * $uov_per_ln_consumption",
+      "unit": "UoV",
+      "explainer": ""
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(dalys_from_uov / earn_total_adj * earn_evidence_adj + dalys_from_wellby / wb_total_adj * wb_evidence_adj) / (dalys_from_uov / earn_total_adj + dalys_from_wellby / wb_total_adj)",
+      "explainer": "Outcome-weighted average of the two branches' evidence adjustments (weights: each branch's healthy years before its adjustments), for reading only (Convention 4)."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "Total adjustment (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(dalys_from_uov + dalys_from_wellby) / (dalys_from_uov / earn_total_adj + dalys_from_wellby / wb_total_adj)",
+      "explainer": "Outcome-weighted average of the two branches' adjustments, for reading only (Convention 4)."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Effects not modelled, signed share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": -0.05,
+        "best": 0.08,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "explainer": "Our judgment, each with its sign: less violence and property crime by Littles, good for those they would have harmed (+; four-year trial: violence-related delinquency 29.6% against 43.0%, property-related 26.4% against 34.1%; arrests 9.4% against 13.4%, not significant); less recurring substance use (18.2% against 31.4%) and suicidal thinking (16.6% against 28.4%), whose health effects beyond life satisfaction are not counted (+); fewer teen births (Bell and Petkova: -5 points, weakly significant) (+); what the Bigs gain from volunteering and spend on outings (+, small); BBBSA's advocacy for federal mentoring money, a few hundred thousand dollars of its cost (+ or -, small); and harm to children from a rare abusive or failed match, which BBBSA's child-safety spending works against (-). Mentoring the controls found elsewhere is already netted by both trials' control groups. The low end is the Washington State Institute for Public Policy's meta-analysis of BBBS community-based mentoring, which finds no effect on crime (effect size 0.009) and a crime value of -$249 a participant (https://www.wsipp.wa.gov/BenefitCost/Program/765). +8%, from -5% to +25%."
+    },
+    {
+      "id": "uov_bridged",
+      "section": "bridges",
+      "label": "Income and deaths, adjusted (units of value)",
+      "format": "number",
+      "formula": "earn_uov * earn_total_adj + people_reached * ln_gain_per_person * $uov_per_ln_consumption * earn_total_adj + little_years_credited * deaths_averted_per_person * value_per_death * earn_total_adj",
+      "unit": "UoV",
+      "explainer": "Each branch times its own adjustments (Convention 4): the Littles' later earnings, the family's money value (0) and deaths (0)."
+    },
+    {
+      "id": "dalys_from_uov",
+      "section": "bridges",
+      "label": "Income and deaths in healthy years",
+      "format": "number",
+      "formula": "uov_bridged / ($uov_per_daly)",
+      "unit": "DALYs",
+      "explainer": "The bridge from UoV into healthy years (docs/normalization.md 2.6): fixed, don't edit."
+    },
+    {
+      "id": "wellbys_bridged",
+      "section": "bridges",
+      "label": "Life satisfaction, adjusted (WELLBYs)",
+      "format": "number",
+      "formula": "little_years_credited * wellbys_per_person * wb_total_adj",
+      "unit": "WELLBYs",
+      "explainer": ""
+    },
+    {
+      "id": "dalys_from_wellby",
+      "section": "bridges",
+      "label": "Life satisfaction in healthy years",
+      "format": "number",
+      "formula": "wellbys_bridged * ($daly_per_wellby * $uov_per_daly) / ($uov_per_daly)",
+      "unit": "DALYs",
+      "explainer": "The bridge from WELLBYs into healthy years (docs/normalization.md 2.6): fixed, don't edit."
+    },
+    {
+      "id": "dalys_direct",
+      "section": "outcome",
+      "label": "Health in healthy years (0)",
+      "format": "number",
+      "formula": "little_years_credited * dalys_averted_per_person * wb_total_adj",
+      "unit": "DALYs",
+      "explainer": ""
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Years of healthy life, all branches",
+      "format": "number",
+      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj)",
+      "unit": "DALYs",
+      "explainer": "Every outcome in healthy years by its own unit's conversion, each branch already times its adjustments in the bridges, plus the effects not modelled as a share."
+    },
+    {
+      "id": "earn_share_of_result",
+      "section": "outcome",
+      "label": "Earnings' share of the result",
+      "format": "percent",
+      "formula": "dalys_from_uov / (dalys_from_uov + dalys_from_wellby)",
+      "explainer": "Context: the earnings branch's healthy years over both branches'."
+    },
+    {
+      "id": "wb_share_of_result",
+      "section": "outcome",
+      "label": "Life satisfaction's share of the result",
+      "format": "percent",
+      "formula": "dalys_from_wellby / (dalys_from_uov + dalys_from_wellby)",
+      "explainer": "Context: the wellbeing branch's healthy years over both branches'."
+    },
+    {
+      "id": "dalys_per_dollar",
+      "section": "outcome",
+      "label": "Years of healthy life per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total",
+      "unit": "DALYs / $",
+      "explainer": ""
+    },
+    {
+      "id": "salaries_and_related",
+      "domain": "positive",
+      "section": "donor",
+      "label": "BBBSA's salaries, payroll taxes, pension and benefits, FY2025 (US$)",
+      "format": "usd",
+      "value": 16533998,
+      "kind": "observed",
+      "source": {
+        "title": "Big Brothers Big Sisters of America, consolidated financial statements and single audit report, years ended 30 June 2025 and 2024 (audited by Crowe LLP, report dated 20 February 2026)",
+        "url": "https://live-new-bbbsa.pantheonsite.io/wp-content/uploads/2026/05/BBBSA-FY25-Combined-Financial-Statements-and-Single-Audit-Final.pdf",
+        "page": "Consolidated statement of functional expenses, year ended June 30, 2025, p. 7 (PDF p. 9, an image), Total column",
+        "quote": "Salaries and wages 14,077,184; Payroll taxes 894,407; Employee pension 360,141; Insurance benefits 1,202,266",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Salaries and wages $14,077,184, payroll taxes $894,407, employee pension $360,141 and insurance benefits $1,202,266."
+    },
+    {
+      "id": "program_professional_services",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Professional services in the programme lines, FY2025 (US$)",
+      "format": "usd",
+      "value": 6891711,
+      "kind": "observed",
+      "source": {
+        "title": "Big Brothers Big Sisters of America, consolidated financial statements and single audit report, years ended 30 June 2025 and 2024 (audited by Crowe LLP, report dated 20 February 2026)",
+        "url": "https://live-new-bbbsa.pantheonsite.io/wp-content/uploads/2026/05/BBBSA-FY25-Combined-Financial-Statements-and-Single-Audit-Final.pdf",
+        "page": "Consolidated statement of functional expenses, year ended June 30, 2025, p. 7 (PDF p. 9, an image), Total program services column",
+        "quote": "Professional services 153,157 6,036,476 702,078 6,891,711",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Contracted work charged to the three programme lines (Convention 1: contractors who work like staff count)."
+    },
+    {
+      "id": "contractor_staff_like_share",
+      "domain": "share",
+      "section": "donor",
+      "label": "Share of programme professional services that is staff-like contracted work",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: most of agency services' $6.0 million of professional services is consultants and contracted trainers, technology and marketing staff working alongside BBBSA's own; some is software licences, audit-like services and agencies' media buys. 50%, from 20% to 80%."
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay's share of total expenses",
+      "format": "percent",
+      "formula": "(salaries_and_related + program_professional_services * contractor_staff_like_share) / total_expenses",
+      "explainer": "BBBSA's own salaries and related costs, plus staff-like contracted programme work, over its total cash expenses: about {{row:staff_cost_share}}. Agencies' staff are theirs, inside the cost per Little, not BBBSA's."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap against the market",
+      "format": "percent",
+      "formula": "@staff_pay.gap_local_delivery",
+      "explainer": "The shared gap for staff delivering services locally in rich countries: BBBSA's staff train and support agency caseworkers."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Staff's forgone pay (US$)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)",
+      "explainer": ""
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Your dollar's share of the full cost",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))",
+      "explainer": ""
+    },
+    {
+      "id": "dalys_per_donor_dollar",
+      "section": "donor",
+      "label": "Years of healthy life per dollar you give",
+      "format": "small",
+      "formula": "dalys_per_dollar * donor_cost_share",
+      "unit": "Years of healthy life / $",
+      "explainer": ""
+    }
+  ],
+  "output": {
+    "row": "dalys_per_donor_dollar",
+    "unit": "daly",
+    "label": "Years of healthy life per dollar you give",
+    "native": {
+      "row": "dalys_per_dollar",
+      "unit": "daly"
+    }
+  },
+  "name": "charityevals' estimate: Big Brothers Big Sisters of America"
+}

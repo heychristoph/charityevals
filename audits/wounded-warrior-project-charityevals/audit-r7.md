@@ -1,6 +1,6 @@
 # Audit: wounded-warrior-project-charityevals, round 7 (verification)
 Result: 6.4620e-6 daly/$ = 0.006462 years of healthy life per 1,000 dollars. Verdict: pass.
-Model-sha: d3327ac95700f0f5f632e471662411ad212d6e5ef31a78440fd9336aa610a5a1
+Model-sha: 6247e1962f1353f526f04540a398843dbd17a720e6097463e199991b551458d1
 Rules: 0.3.13
 Scope: only the change of commit 480880ba: `phys_event_years` 0.25 (0.05-0.5) -> 0.125 (0.05-0.25) with a new explainer.
 Mechanical: preflight no high or medium lines (two lows: a simulation note on the shared payer multiple, stale generated distributions); lint 0 high/0 medium; headline 0.0064628 -> 0.00646196.
@@ -37,3 +37,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (27 Nov 2026): vba_cost_per_claim, ben_queue_delay_months and ben_delay_loss_share now read the new shared facts in facts/veterans_benefits.json (same values and ranges), shared with disabled-american-veterans-charityevals. Mechanical: headline unchanged, against 1be90087.

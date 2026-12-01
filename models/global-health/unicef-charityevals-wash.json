@@ -1,0 +1,1039 @@
+{
+  "id": "unicef-charityevals-wash",
+  "name": "UNICEF: water, sanitation, hygiene and climate (charityevals' estimate)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {"PSE":0.095,"UKR":0.09,"LBN":0.086,"ETH":0.081,"SDN":0.076,"AFG":0.071,"COD":0.067,"SYR":0.062,"BGD":0.057,"SOM":0.052,"MOZ":0.048,"SSD":0.043,"JOR":0.038,"NGA":0.033,"MDG":0.029,"YEM":0.024,"HTI":0.019,"PAK":0.014,"MMR":0.01,"FJI":0.005},
+  "beneficiaries_note": "Our build: the 20 countries with the most spending on this goal area in UNICEF's 2025 results report (Goal Area 4 report's figure A13, Global Annual Results Report 2025), weighted by their rank (the figure's bars give no numbers in the text), the largest first; the rest of the spending, in over a hundred other countries, is left out. A judgment.",
+  "template": "humanitarian-relief",
+  "estimate_basis": "unit_cost",
+  "charity": "unicef",
+  "owner": "charityevals",
+  "summary": "UNICEF's water, sanitation and hygiene work in 2025 ({{row:program_spend}}, about half of it emergency funding): temporary drinking water for 21 million people in emergencies (trucking, repairs, treatment in Gaza, Sudan, Yemen and elsewhere), lasting water supply for 34.5 million people (15.2 million of them in humanitarian settings) and sanitation for 17 million, and climate, disaster-risk and environment work. Valued as the diarrhoeal deaths and illness the water averts and the time it saves (sanitation and hygiene within the effects not modelled), at UNICEF's share of the cost, with the climate work at the site's shared value of development aid, it comes to about {{result}} years of healthy life per $1,000 given through UNICEF USA. UNICEF counts people reached but publishes no controlled evaluation, so the water branches rest on household trials and judged death rates and the climate work is valued at the site's figure for development aid rather than from trials; all are discounted for missing data. The biggest uncertainties are how much time the water saves, how long new supplies keep working, and how far the community-supply evidence can be trusted.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: UNICEF, water, sanitation, hygiene and climate (2025)",
+    "url": "https://charityevals.org/unicef/unicef-charityevals-wash",
+    "published": "2026-11-27",
+    "retrieved": "2026-11-27"
+  },
+  "resources": [
+    {
+      "title": "UNICEF, Global Annual Results Report 2025: Goal Area 4",
+      "url": "https://www.unicef.org/media/182966/file/UNICEF-GARR_GA4_FINAL_WEB.pdf.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "UNICEF, Annual report for 2025 of the Executive Director (E/ICEF/2026/10)",
+      "url": "https://www.unicef.org/executiveboard/media/38016/file/2026-10-EDAR-EN-ODS-2026-06-04.PDF",
+      "type": "charity"
+    },
+    {
+      "title": "UNICEF, Annual report on UNICEF humanitarian action 2025 (E/ICEF/2026/13)",
+      "url": "https://www.unicef.org/executiveboard/media/37811/file/2026-13-Humanitarian-annual-report-EN-ODS.PDF",
+      "type": "charity"
+    },
+    {
+      "title": "Wolf et al. (2022), Effectiveness of interventions to improve drinking water, sanitation, and handwashing with soap on risk of diarrhoeal disease in children in low-income and middle-income settings: a systematic review and meta-analysis, The Lancet",
+      "url": "https://doi.org/10.1016/S0140-6736(22)00937-0",
+      "type": "study"
+    },
+    {
+      "title": "Kremer et al. (2023), Water treatment and child mortality: a meta-analysis and cost-effectiveness analysis, NBER Working Paper 30835",
+      "url": "https://www.nber.org/papers/w30835",
+      "type": "study"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "bridges",
+      "title": "Other outcomes, in this model's unit",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit (units of value for income and deaths, WELLBYs for life satisfaction, tonnes of CO₂e, chicken pain days) and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. So each moves only with its own sliders, exactly as in a model of its own unit. The rows are fixed; don't edit them."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "output": {
+    "row": "dalys_per_donor_dollar",
+    "unit": "daly",
+    "label": "Years of healthy life per dollar you give",
+    "native": {
+      "row": "dalys_per_dollar",
+      "unit": "daly"
+    }
+  },
+  "story": {
+    "sentence": "For every $1,000 of UNICEF's water, sanitation and climate spending (UNICEF USA's cost included), **{1000 * (emw_people + dvw_people) / cost_total} people** in emergencies and poor communities get water.",
+    "questions": {
+      "time_saved_share": "How much time does water nearby save a family?",
+      "dvw_years": "How many years does a new water supply keep working?",
+      "dvw_reduction": "How many diarrhoeal deaths does lasting water supply avert?",
+      "dvw_evidence_adj": "How far can we trust the studies of community water supply?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given through UNICEF USA"
+      },
+      {
+        "op": "÷ {cost_total / (emw_people + dvw_people)|$}",
+        "text": "per person given water"
+      },
+      {
+        "total": "1000 * (emw_people + dvw_people) / cost_total",
+        "text": "people given water"
+      },
+      {
+        "op": "× {result / (1000 * (emw_people + dvw_people) / cost_total)}",
+        "text": "years of healthy life for each, from diarrhoea averted and time saved"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "UNICEF total expenses, 2025",
+      "format": "usd",
+      "formula": "@unicef.total_expenses_2025",
+      "explainer": "All of UNICEF's 2025 spending by its audited accounts (@unicef.total_expenses_2025): programmes, management and oversight, and private-sector fundraising."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "UNICEF programme expenses, 2025 (the five goal areas)",
+      "format": "usd",
+      "formula": "@unicef.ga1_expenses_2025 + @unicef.ga2_expenses_2025 + @unicef.ga3_expenses_2025 + @unicef.ga4_expenses_2025 + @unicef.ga5_expenses_2025",
+      "explainer": "The five Strategic Plan goal areas' expenses as UNICEF reports them (its Global Annual Results Reports 2025), each with its share of programme support and humanitarian spending: health and nutrition, education, child protection, water and sanitation with climate, and social protection. What is left of the total (about $0.9 billion) is management, oversight, private-sector fundraising and other institutional costs."
+    },
+    {
+      "id": "national_committee_cost_ratio",
+      "section": "cost",
+      "label": "Cost of the route a gift takes: UNICEF USA's revenue per dollar of it that reaches UNICEF",
+      "format": "multiple",
+      "formula": "@unicef.uusa_revenue_fy2025 / (@unicef.uusa_revenue_fy2025 - (@unicef.uusa_total_expenses_fy2025 - @unicef.uusa_grants_to_unicef_fy2025))",
+      "explainer": "A donor in the United States who gives on unicef.org is sent to UNICEF USA (the US Fund for UNICEF), a separate US charity that raises money for UNICEF and passes it on as grants; most rich countries have such a National Committee. Of each dollar it raised in its year to June 2025, its own spending other than grants to UNICEF (fundraising, management, US public information, advocacy and grants to US groups) used a part, and the rest reaches UNICEF, that year or later (the later part's wait is in gift_to_grant_years, so the cost is charged per dollar raised, not per dollar wired that year): about {{row:national_committee_cost_ratio}} dollars given per dollar that reaches UNICEF. UNICEF USA's US programmes are counted as part of the route's cost, since they are paid from the same gifts and their good isn't valued in these models. We count the donor's dollar at UNICEF's programmes, so this cost is added on top of UNICEF's own overhead. A gift made straight to UNICEF from a country with no committee skips it (a ratio of 1); other committees may keep up to a quarter of what they raise (up to 1.33). The prior year's Form 990 reports grants only in total (US and foreign together), so one year is used."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (UNICEF's and UNICEF USA's)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses * national_committee_cost_ratio",
+      "explainer": "UNICEF's management, oversight and fundraising spread over its programmes in proportion to their cost, times the cost of the National Committee route a US donor's gift takes."
+    },
+    {
+      "id": "wash_services_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Safe and equitable WASH services and practices, 2025",
+      "format": "usd",
+      "value": 705000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 4",
+        "url": "https://www.unicef.org/media/182966/file/UNICEF-GARR_GA4_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A11: Goal Area 4 - Expenses by Result Area, 2025",
+        "quote": "34-01 Safe and equitable water, sanitation and hygiene services and practices US$705 M 57%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 34-01: water supply, sanitation and hygiene for communities, schools and health facilities, in emergencies and development."
+    },
+    {
+      "id": "wash_systems_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "WASH systems and empowerment of communities, 2025",
+      "format": "usd",
+      "value": 249000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 4",
+        "url": "https://www.unicef.org/media/182966/file/UNICEF-GARR_GA4_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A11: Goal Area 4 - Expenses by Result Area, 2025",
+        "quote": "34-02 Water, sanitation and hygiene systems and empowerment of communities US$249 M 20%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 34-02: sector policy, finance, regulation and monitoring, and communities' management of their water points."
+    },
+    {
+      "id": "clm_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Climate change, disaster risks and environmental degradation, 2025",
+      "format": "usd",
+      "value": 289000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 4",
+        "url": "https://www.unicef.org/media/182966/file/UNICEF-GARR_GA4_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A11: Goal Area 4 - Expenses by Result Area, 2025",
+        "quote": "34-03 Climate change, disaster risks and envionmental degradation US$289 M 23%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 34-03: climate-resilient services (solar-powered water systems, solarised health facilities), disaster-risk reduction, child-sensitive climate policy, air pollution and lead."
+    },
+    {
+      "id": "emw_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Emergency funding in the goal area, 2025 (water and sanitation in emergencies)",
+      "format": "usd",
+      "value": 601000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 4",
+        "url": "https://www.unicef.org/media/182966/file/UNICEF-GARR_GA4_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A12: Goal Area 4 - Expenses by Fund Type, 2025",
+        "quote": "Other Resources - Emergency US$601 M 48%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The goal area's other resources - emergency, spent on water, sanitation and hygiene in emergencies; the emergency branch's cost. Humanitarian action in the goal area was larger ($0.88 billion, the Executive Director's report), the rest paid from regular and development funds and counted with lasting supply below."
+    },
+    {
+      "id": "dvw_spend",
+      "section": "cost",
+      "label": "Lasting water and sanitation services and systems, 2025",
+      "format": "usd",
+      "formula": "wash_services_spend + wash_systems_spend - emw_spend",
+      "explainer": "The WASH result areas less the emergency funding: new and repaired water systems, sanitation, and sector systems, in development and protracted crises."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on the modelled programme, 2025",
+      "format": "usd",
+      "formula": "emw_spend + dvw_spend + clm_spend",
+      "explainer": "All of Goal Area 4, the three result areas (rounding to UNICEF's reported total, @unicef.ga4_expenses_2025, within $1 million). One model with branches (Convention 4) for one goal-area line: the emergency branch follows the humanitarian-relief chain, the lasting-supply branch direct-health's water chain (deaths at a regional diarrhoea rate over a service life), so the development work is valued as a direct-health model would."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled programme, overhead included",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "emw_all_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People given drinking water services in emergencies, 2025",
+      "format": "integer",
+      "value": 36200000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Annual report on UNICEF humanitarian action 2025 (E/ICEF/2026/13)",
+        "url": "https://www.unicef.org/executiveboard/media/37811/file/2026-13-Humanitarian-annual-report-EN-ODS.PDF",
+        "page": "paragraph 3(a)",
+        "quote": "Drinking water services for 36.2 million people",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count of humanitarian water services: trucking, repaired networks, treatment and storage, and durable solutions, for people in crises (Gaza, Sudan, Yemen, the DRC, Afghanistan, Ukraine and others)."
+    },
+    {
+      "id": "emw_durable_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People given durable water solutions in humanitarian settings, 2025",
+      "format": "integer",
+      "value": 15200000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 4",
+        "url": "https://www.unicef.org/media/182966/file/UNICEF-GARR_GA4_FINAL_WEB.pdf.pdf",
+        "page": "Result area 1, water (p. 14)",
+        "quote": "Approximately 19.3 million people were reached through development-focused interventions, while 15.2 million were reached through durable water solutions in humanitarian settings.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count of the people in humanitarian settings reached with lasting supply (new or rehabilitated systems), part of the 36.2 million; counted with lasting supply below, so not twice."
+    },
+    {
+      "id": "emw_people",
+      "section": "reach",
+      "label": "People given temporary drinking water in emergencies",
+      "format": "integer",
+      "formula": "emw_all_people - emw_durable_people",
+      "explainer": "The humanitarian water count less the durable solutions: trucking, emergency treatment and repairs, valued over the months served."
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "People reached with emergency water (the main branch)",
+      "format": "integer",
+      "formula": "emw_people"
+    },
+    {
+      "id": "cost_per_person",
+      "section": "reach",
+      "label": "Cost per person reached in emergencies",
+      "format": "usd",
+      "formula": "emw_spend * overhead_ratio / emw_people"
+    },
+    {
+      "id": "dvw_dev_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People reached with water through development-focused work, 2025",
+      "format": "integer",
+      "value": 19300000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 4",
+        "url": "https://www.unicef.org/media/182966/file/UNICEF-GARR_GA4_FINAL_WEB.pdf.pdf",
+        "page": "Result area 1, water (p. 14)",
+        "quote": "Approximately 19.3 million people were reached through development-focused interventions, while 15.2 million were reached through durable water solutions in humanitarian settings.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count of people gaining at least basic water through development programmes (17 million gained basic sanitation and 15 million basic hygiene, many of them the same people)."
+    },
+    {
+      "id": "dvw_people",
+      "section": "reach",
+      "label": "People with lasting new water supply",
+      "format": "integer",
+      "formula": "dvw_dev_people + emw_durable_people",
+      "explainer": "Development work and durable solutions in humanitarian settings: UNICEF's 34.5 million gaining at least basic water (GARR GA4 p. 14). The branches' spending is split by fund type (emergency funds against the rest), so durable humanitarian supply paid from emergency funds sits in the other branch's cost; the result is the whole goal area's value over its whole cost, so the split moves only the outcome-weighted reading rows."
+    },
+    {
+      "id": "baseline_mortality_rate",
+      "section": "effect",
+      "label": "Normal death rate in the crisis countries",
+      "format": "percent",
+      "formula": "avg(@sudan.crude_death_rate_2024, @drc.crude_death_rate_2024, @yemen.crude_death_rate_2024)",
+      "explainer": "UN World Population Prospects crude death rates of three of UNICEF's largest emergency WASH operations (shared facts), for reading the crisis rate against."
+    },
+    {
+      "id": "crisis_mortality_rate",
+      "domain": "share",
+      "section": "effect",
+      "label": "Death rate in the crisis sites (for reading only)",
+      "format": "percent",
+      "value": {
+        "low": 0.012,
+        "best": 0.02,
+        "high": 0.04
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.02 a person-year (0.012-0.04), for reading only: Sphere's emergency threshold is 1 death per 10,000 a day (0.037 a year); UNICEF's emergency water spans acute crises above it (Gaza, Sudan) and protracted ones near the normal rate. The branch counts diarrhoeal deaths only (emw_diarrhoea_mortality)."
+    },
+    {
+      "id": "emw_diarrhoea_mortality",
+      "section": "effect",
+      "label": "Emergency water: diarrhoeal deaths per person-year in the crisis sites",
+      "format": "small",
+      "formula": "@humanitarian_response.wash_crisis_diarrhoea_deaths_per_person_year",
+      "explainer": "The shared figure for crisis sites (@humanitarian_response.wash_crisis_diarrhoea_deaths_per_person_year)."
+    },
+    {
+      "id": "emw_reduction",
+      "section": "effect",
+      "label": "Emergency water: share of those deaths averted",
+      "format": "percent",
+      "formula": "@humanitarian_response.wash_crisis_diarrhoea_death_reduction",
+      "explainer": "The shared figure for emergency WASH (@humanitarian_response.wash_crisis_diarrhoea_death_reduction, {{row:emw_reduction}})."
+    },
+    {
+      "id": "indirect_deaths_ratio",
+      "section": "effect",
+      "label": "Deaths from other causes per diarrhoeal death averted",
+      "format": "number",
+      "formula": "@givewell_shared.indirect_deaths_per_direct_diarrhea_death",
+      "explainer": "GiveWell's shared ratio for water: deaths from other causes that diarrhoea makes more likely, among children (it comes from GiveWell's child-health sheets), so applied to the under-five share of the deaths."
+    },
+    {
+      "id": "years_exposed",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Emergency water: years a person is served",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment half a year (3 months to a year): trucking and emergency supplies run for months; repaired networks in protracted crises longer (counted with lasting supply where it is new access)."
+    },
+    {
+      "id": "deaths_averted_per_person",
+      "section": "effect",
+      "label": "Emergency water: deaths averted per person",
+      "format": "small",
+      "formula": "emw_diarrhoea_mortality * emw_reduction * (1 + indirect_deaths_ratio * share_under5) * years_exposed"
+    },
+    {
+      "id": "share_excess_averted",
+      "section": "effect",
+      "label": "Share of the crisis's excess deaths averted (for reading only)",
+      "format": "percent",
+      "formula": "deaths_averted_per_person / ((crisis_mortality_rate - baseline_mortality_rate) * years_exposed)",
+      "explainer": "For reading only: the diarrhoeal deaths averted as a share of all excess deaths in the sites."
+    },
+    {
+      "id": "share_under5",
+      "section": "effect",
+      "label": "Share of diarrhoeal deaths under five",
+      "format": "percent",
+      "formula": "@death_ages.diarrhoea_ssa_share_under5",
+      "explainer": "The site's WHO-based age split of diarrhoeal deaths in sub-Saharan Africa (facts/death_ages.json)."
+    },
+    {
+      "id": "share_5_14_of_over5",
+      "section": "effect",
+      "label": "Share of the older deaths at 5-14",
+      "format": "percent",
+      "formula": "@death_ages.diarrhoea_ssa_share_5_14 / (1 - share_under5)"
+    },
+    {
+      "id": "share_15_49_of_over15",
+      "section": "effect",
+      "label": "Share of the adult deaths at 15-49",
+      "format": "percent",
+      "formula": "@death_ages.diarrhoea_ssa_share_15_49 / (@death_ages.diarrhoea_ssa_share_15_49 + @death_ages.diarrhoea_ssa_share_50plus)"
+    },
+    {
+      "id": "value_per_death",
+      "section": "effect",
+      "label": "Value of a diarrhoeal death averted",
+      "format": "number",
+      "formula": "(share_under5 * @moral_weights.uov_per_death_under5 + (1 - share_under5) * (share_5_14_of_over5 * @moral_weights.uov_per_death_age_5_14 + (1 - share_5_14_of_over5) * (share_15_49_of_over15 * @moral_weights.uov_per_death_age_15_49 + (1 - share_15_49_of_over15) * @moral_weights.uov_per_death_age_50_74))) * $life_value_multiplier",
+      "explainer": "The site's value of a death by age band, by the age split above, times your value of a life."
+    },
+    {
+      "id": "episode_years",
+      "section": "effect",
+      "label": "Length of a diarrhoea episode (years)",
+      "format": "small",
+      "formula": "@humanitarian_response.acute_illness_episode_years",
+      "explainer": "The shared figure (@humanitarian_response.acute_illness_episode_years)."
+    },
+    {
+      "id": "emw_episodes_averted",
+      "section": "effect",
+      "label": "Emergency water: diarrhoea episodes averted per person-year",
+      "format": "number",
+      "formula": "@humanitarian_response.wash_crisis_diarrhoea_episodes_averted",
+      "explainer": "The shared figure for emergency WASH."
+    },
+    {
+      "id": "dalys_illness_per_person",
+      "section": "effect",
+      "label": "Emergency water: healthy years of illness averted per person",
+      "format": "small",
+      "formula": "emw_episodes_averted * years_exposed * episode_years * @gbd_disability_weights.diarrhoea_moderate",
+      "explainer": "Episodes averted × the time served × their length × GBD's disability weight for moderate diarrhoea."
+    },
+    {
+      "id": "time_saved_share",
+      "section": "effect",
+      "label": "Time saved fetching water, as a share of consumption",
+      "format": "percent",
+      "formula": "@water.time_saved_consumption_share",
+      "explainer": "The shared figure (@water.time_saved_consumption_share), mostly women's and girls' time."
+    },
+    {
+      "id": "value_delivered_per_person",
+      "section": "effect",
+      "label": "Goods delivered per person, valued as consumption",
+      "format": "usd",
+      "formula": "0",
+      "explainer": "0: water is valued as the deaths and illness it averts and the time it saves, not as goods."
+    },
+    {
+      "id": "ppp_factor",
+      "section": "effect",
+      "label": "PPP factor (unused)",
+      "format": "multiple",
+      "formula": "@drc.ppp_factor_2017",
+      "explainer": "Unused: no goods are valued; the DRC's shared factor stands in."
+    },
+    {
+      "id": "baseline_consumption",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Consumption of people in the crisis sites (PPP $ a year, for reading only)",
+      "format": "usd",
+      "value": {
+        "low": 400,
+        "best": 700,
+        "high": 1200
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $700 PPP a year ($400-1,200), for reading only: displaced and crisis-hit households around the extreme-poverty line. The time saved is a share of consumption, so its level cancels."
+    },
+    {
+      "id": "ln_gain_per_person",
+      "section": "effect",
+      "label": "Emergency water: time saved, ln consumption per person",
+      "format": "small",
+      "formula": "ln(1 + time_saved_share) * years_exposed",
+      "explainer": "Time freed for work, school or care, over the months served: part of the water's main value, not a side effect: time is a direct gain to the people served (@water.time_saved_consumption_share)."
+    },
+    {
+      "id": "dvw_africa_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People gaining water in UNICEF's two African regions, 2025 (millions)",
+      "format": "number",
+      "value": 6.4,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 4",
+        "url": "https://www.unicef.org/media/182966/file/UNICEF-GARR_GA4_FINAL_WEB.pdf.pdf",
+        "page": "Result area 1, figure 2 (p. 15)",
+        "quote": "MENAR 16.5, ECAR 7.6, ESAR 3.8, WCAR 2.6, SAR 2.4, LACR 1.3, EAPR 0.5",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Eastern and Southern Africa 3.8 million and West and Central Africa 2.6 million of the 34.7 million gaining water; the Middle East and North Africa had 16.5 million and Europe and Central Asia 7.6 million."
+    },
+    {
+      "id": "dvw_all_regions_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People gaining water in all regions, 2025 (millions)",
+      "format": "number",
+      "value": 34.7,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 4",
+        "url": "https://www.unicef.org/media/182966/file/UNICEF-GARR_GA4_FINAL_WEB.pdf.pdf",
+        "page": "Result area 1, figure 2 (p. 15)",
+        "quote": "MENAR 16.5, ECAR 7.6, ESAR 3.8, WCAR 2.6, SAR 2.4, LACR 1.3, EAPR 0.5",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The regional counts' total (figure 2)."
+    },
+    {
+      "id": "dvw_other_diarrhoea_mortality",
+      "domain": "share",
+      "section": "effect",
+      "label": "Lasting supply: diarrhoeal deaths per person-year outside Africa where UNICEF works",
+      "format": "small",
+      "value": {
+        "low": 5e-05,
+        "best": 0.00012,
+        "high": 0.0003
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.00012 (0.00005-0.0003): the IHME GBD 2021 results tool (https://vizhub.healthdata.org/gbd-results/) puts all-age diarrhoeal deaths at roughly 0.2-0.4 per 1,000 a year in Yemen, Sudan and Afghanistan and in South Asia, and near zero in Ukraine and the rest of Europe and Central Asia; the Middle East's reach (16.5 million) mixes the two, and Europe and Central Asia's (7.6 million) is almost all at the low end."
+    },
+    {
+      "id": "dvw_diarrhoea_mortality",
+      "section": "effect",
+      "label": "Lasting supply: diarrhoeal deaths per person-year, weighted by where the people are",
+      "format": "small",
+      "formula": "(dvw_africa_people * @sub_saharan_africa.diarrhoea_deaths_per_person_2021 + (dvw_all_regions_people - dvw_africa_people) * dvw_other_diarrhoea_mortality) / dvw_all_regions_people",
+      "explainer": "Sub-Saharan Africa's rate (@sub_saharan_africa.diarrhoea_deaths_per_person_2021) for the people in UNICEF's two African regions, the judged rate above for the rest, weighted by UNICEF's regional counts."
+    },
+    {
+      "id": "dvw_reduction",
+      "domain": "share",
+      "section": "effect",
+      "label": "Lasting supply: share of diarrhoeal deaths averted",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.2,
+        "high": 0.3
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Wolf et al. (2022), The Lancet",
+        "url": "https://doi.org/10.1016/S0140-6736(22)00937-0",
+        "page": "table 1",
+        "quote": "Improved source, not on premises ... Unimproved RR (95% CI) 0·81 (0·70–0·94)",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The Lancet meta-analysis's risk ratio for an improved community source against an unimproved one is 0.81 (0.70-0.94), on premises 0.79, sanitation 0.76 and handwashing 0.70 (Wolf et al. 2022): about 20% (10-30%) for UNICEF's mix of mostly community supply with some sanitation and hygiene, taken for deaths as for illness. The studies' low certainty (unblinded, mostly non-randomised) is in dvw_evidence_adj only."
+    },
+    {
+      "id": "dvw_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Lasting supply: service life of a new water supply (years)",
+      "format": "number",
+      "value": {
+        "low": 5,
+        "best": 10,
+        "high": 20
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 10 years (5-20), the service life only, breakdowns and lapses included: surveys of rural water points in sub-Saharan Africa find about a third of handpumps not working at any time (Rural Water Supply Network, https://www.rural-water-supply.net/en/resources/details/226), many failing within a few years and others working for decades with repairs; piped and solar systems with management and the utility networks UNICEF rehabilitates last longer. Whether people would have got access anyway is in dvw_counterfactual_adj only."
+    },
+    {
+      "id": "dvw_years_pv",
+      "section": "effect",
+      "label": "Lasting supply: discounted years of service",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, dvw_years)"
+    },
+    {
+      "id": "dvw_deaths_per_person",
+      "section": "effect",
+      "label": "Lasting supply: deaths averted per person",
+      "format": "small",
+      "formula": "dvw_diarrhoea_mortality * dvw_reduction * (1 + indirect_deaths_ratio * share_under5) * dvw_years_pv"
+    },
+    {
+      "id": "dvw_dalys_illness_per_person",
+      "section": "effect",
+      "label": "Lasting supply: healthy years of illness averted per person",
+      "format": "small",
+      "formula": "emw_episodes_averted * dvw_reduction / emw_reduction * dvw_years_pv * episode_years * @gbd_disability_weights.diarrhoea_moderate",
+      "explainer": "The emergency figure for episodes averted, scaled by the lasting supply's smaller reduction, over its years."
+    },
+    {
+      "id": "dvw_ln_gain_per_person",
+      "section": "effect",
+      "label": "Lasting supply: time saved, ln consumption per person",
+      "format": "small",
+      "formula": "ln(1 + time_saved_share) * dvw_years_pv",
+      "explainer": "Time saved over the years of service, part of the main value, not a side effect."
+    },
+    {
+      "id": "clm_value_vs_cash",
+      "section": "effect",
+      "label": "Climate and disaster-risk work: value per dollar, as a multiple of cash",
+      "format": "multiple",
+      "formula": "@aid_value.development_vs_cash",
+      "explainer": "The site's figure for development aid outside health and relief (@aid_value.development_vs_cash): capacity building, policy, climate-resilient infrastructure. No reach or outcome of this result area can be valued on its own; the solar water systems it pays for serve people counted above."
+    },
+    {
+      "id": "clm_wash_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Climate work: share of its spending on water systems whose users are counted above",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 30% (15-50%): the climate result area paid for 1,767 solar-powered water systems in 2025 (E/ICEF/2026/10, paragraph 56), whose users are in the water counts (GARR GA4 p. 16 puts 9.1 million people in its whole climate-resilient category, of which these systems are part); at a judged $30,000-80,000 a system (no unit cost is published) that is $53-141 million of the $289 million. Their benefit is already in the water branches, so only the rest of the climate spending is valued here."
+    },
+    {
+      "id": "emw_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Emergency water: trust in the effect",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.65,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.65 (0.4-1): the fall in deaths rests on meta-analyses of household water and sanitation trials, not on emergency delivery, and on a judged crisis death rate."
+    },
+    {
+      "id": "dvw_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Lasting supply: trust in the effect",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.75,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.75 (0.5-0.95): GiveWell takes 0.9 for the randomised water-treatment trials' effect on diarrhoea (@givewell_common.internal_validity_adjustment_for_morbidity); community supply's evidence is weaker, graded very low certainty by Wolf et al. (2022) for being unblinded, mostly non-randomised and on self-reported diarrhoea, so lower. The years of service and access anyway are in their own rows."
+    },
+    {
+      "id": "emw_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Emergency water: share that wouldn't have happened anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.45,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 70% (45-90%): UNICEF's 2025 appeal was 31% funded and UNICEF leads the WASH cluster, so others rarely fill the gap it leaves; in better-funded places more would have come."
+    },
+    {
+      "id": "dvw_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Lasting supply: share of the years of service people wouldn't have had anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 80% (60-95%), the only place for access others would have brought: basic water coverage rises by about one percentage point a year in low-income countries (WHO/UNICEF Joint Monitoring Programme), so of people unserved today a small share would be served each year, about 10-20% over the service life, more where governments, utilities and other donors (the World Bank, WaterAid) work in the same communities."
+    },
+    {
+      "id": "attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "UNICEF's share of the resources behind the water and sanitation",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 70% (50-90%), Convention 2: UNICEF pays contractors and partners for most of the work; utilities, local authorities and communities contribute labour, land, operation and part of the capital cost (community contributions of 5-20% of capital cost are common in rural water policies). UNICEF publishes no co-financing share for its WASH work, so the range is wide."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used",
+      "format": "percent",
+      "formula": "attribution_share_shared",
+      "explainer": "The charity's share of the resources behind the outcome: its own services and grants (delivery).",
+      "credit": "delivery"
+    },
+    {
+      "id": "implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Delivered as counted",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.85,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 85% (70-95%): only water points not working at hand-over, trucked water below standard and people counted twice across responses; breakdowns later are in dvw_years and losses are in the other rows."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "section": "adjustments",
+      "label": "Leverage and funging",
+      "format": "number",
+      "formula": "@unicef.leverage_funging",
+      "explainer": "The shared figure for a private gift to UNICEF (@unicef.leverage_funging)."
+    },
+    {
+      "id": "gift_to_grant_years",
+      "section": "adjustments",
+      "label": "Years from the gift to its spending",
+      "format": "number",
+      "formula": "@unicef.gift_to_spend_years",
+      "explainer": "The shared figure for UNICEF (@unicef.gift_to_spend_years, {{row:gift_to_grant_years}} years): cash held by UNICEF and by UNICEF USA before it is spent."
+    },
+    {
+      "id": "delay_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Years from spending to delivery",
+      "format": "number",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.3 years (0.1-0.6): from spending to water flowing; construction takes longer, trucking less."
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Discount for the waits",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years)",
+      "explainer": "Every wait is discounted at the shared rate; the years of service are discounted in each branch."
+    },
+    {
+      "id": "emw_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount, emergency water",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: people reached are UNICEF's count, but the death and illness effects come from household trials, not emergency delivery."
+    },
+    {
+      "id": "dvw_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount, lasting supply",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: people gaining access are counted, but the effect and the years of service are judgments from other studies."
+    },
+    {
+      "id": "clm_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount, climate and disaster risk",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no reach or outcome is published; valued at the site's figure for development aid."
+    },
+    {
+      "id": "emw_total_adj",
+      "section": "adjustments",
+      "label": "Emergency water: all adjustments",
+      "format": "small",
+      "formula": "emw_evidence_adj * emw_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * emw_missing_data_adj"
+    },
+    {
+      "id": "dvw_total_adj",
+      "section": "adjustments",
+      "label": "Lasting supply: all adjustments",
+      "format": "small",
+      "formula": "dvw_evidence_adj * dvw_counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * dvw_missing_data_adj"
+    },
+    {
+      "id": "clm_total_adj",
+      "section": "adjustments",
+      "label": "Climate and disaster risk: all adjustments",
+      "format": "small",
+      "formula": "leverage_funging_adj * wait_discount * clm_missing_data_adj",
+      "explainer": "The aid figure already allows for delivery, others' shares and what would have happened anyway; only the gift's wait, funging and the missing-data step are added."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Trust in the effects (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(emw_dalys_unadj * emw_evidence_adj + dvw_dalys_unadj * dvw_evidence_adj + clm_dalys_unadj * 1) / (emw_dalys_unadj + dvw_dalys_unadj + clm_dalys_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Would-not-have-happened share (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(emw_dalys_unadj * emw_counterfactual_adj + dvw_dalys_unadj * dvw_counterfactual_adj + clm_dalys_unadj * 1) / (emw_dalys_unadj + dvw_dalys_unadj + clm_dalys_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(emw_dalys_unadj * emw_missing_data_adj + dvw_dalys_unadj * dvw_missing_data_adj + clm_dalys_unadj * clm_missing_data_adj) / (emw_dalys_unadj + dvw_dalys_unadj + clm_dalys_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments (outcome-weighted average of the branches, for reading only)",
+      "format": "small",
+      "formula": "(emw_dalys_unadj * emw_total_adj + dvw_dalys_unadj * dvw_total_adj + clm_dalys_unadj * clm_total_adj) / (emw_dalys_unadj + dvw_dalys_unadj + clm_dalys_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Effects not modelled (net)",
+      "format": "percent",
+      "value": {
+        "low": -0.05,
+        "best": 0.15,
+        "high": 0.35
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "explainer": "Judgment +15% (-5% to +35%). Not modelled (+): sanitation and hygiene for people not also counted with water (17 million gained basic sanitation and 15 million basic hygiene, 7 million each in emergencies; Wolf et al. 2022 find sanitation cuts diarrhoea by 24% and handwashing by 30%), cholera outbreaks contained beyond the average diarrhoea rate, WASH in 5,500 schools and 2,800 health facilities (infection control at births), menstrual hygiene for 9 million women and girls, dignity and safety (latrines, lighting), and sector finance leveraged. Against them (-): spending that crowds out utilities' own investment beyond what the counterfactual row holds. Failures, access anyway and diversion are in their own rows."
+    },
+    {
+      "id": "emw_uov",
+      "section": "bridges",
+      "label": "Emergency water: deaths averted and time saved, in units of value",
+      "format": "number",
+      "formula": "people_reached * (deaths_averted_per_person * value_per_death + ln_gain_per_person * $uov_per_ln_consumption) * emw_total_adj"
+    },
+    {
+      "id": "dvw_uov",
+      "section": "bridges",
+      "label": "Lasting supply: deaths averted and time saved, in units of value",
+      "format": "number",
+      "formula": "dvw_people * (dvw_deaths_per_person * value_per_death + dvw_ln_gain_per_person * $uov_per_ln_consumption) * dvw_total_adj"
+    },
+    {
+      "id": "clm_uov",
+      "section": "bridges",
+      "label": "Climate and disaster risk: value, in units of value",
+      "format": "number",
+      "formula": "clm_spend * (1 - clm_wash_share) * clm_value_vs_cash * @cash.uov_per_dollar * clm_total_adj",
+      "explainer": "The result area's spending other than the water systems counted above × the shared value of development aid as a multiple of cash × the value of a dollar of cash (@cash.uov_per_dollar), after the gift's wait and the missing-data step. Its share of overhead is in the cost."
+    },
+    {
+      "id": "uov_bridged",
+      "section": "bridges",
+      "label": "Units of value from all branches",
+      "format": "number",
+      "formula": "emw_uov + dvw_uov + clm_uov"
+    },
+    {
+      "id": "dalys_from_uov",
+      "section": "bridges",
+      "label": "Healthy years from units of value",
+      "format": "number",
+      "formula": "uov_bridged / ($uov_per_daly)",
+      "explainer": "The fixed bridge (docs/normalization.md 2.6)."
+    },
+    {
+      "id": "wellbys_bridged",
+      "section": "bridges",
+      "label": "WELLBYs",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: no wellbeing outcome is counted."
+    },
+    {
+      "id": "dalys_from_wellby",
+      "section": "bridges",
+      "label": "Healthy years from WELLBYs",
+      "format": "number",
+      "formula": "wellbys_bridged * ($daly_per_wellby * $uov_per_daly) / ($uov_per_daly)",
+      "explainer": "The fixed bridge (docs/normalization.md 2.6)."
+    },
+    {
+      "id": "emw_dalys_from_uov",
+      "section": "bridges",
+      "label": "Emergency water: healthy years from units of value",
+      "format": "number",
+      "formula": "emw_uov / ($uov_per_daly)",
+      "explainer": "The branch's units of value through the fixed bridge, only to weigh the canonical adjustment rows; the result goes through uov_bridged."
+    },
+    {
+      "id": "dvw_dalys_from_uov",
+      "section": "bridges",
+      "label": "Lasting supply: healthy years from units of value",
+      "format": "number",
+      "formula": "dvw_uov / ($uov_per_daly)",
+      "explainer": "The branch's units of value through the fixed bridge, only to weigh the canonical adjustment rows; the result goes through uov_bridged."
+    },
+    {
+      "id": "clm_dalys_from_uov",
+      "section": "bridges",
+      "label": "Climate: healthy years from units of value",
+      "format": "number",
+      "formula": "clm_uov / ($uov_per_daly)",
+      "explainer": "The branch's units of value through the fixed bridge, only to weigh the canonical adjustment rows; the result goes through uov_bridged."
+    },
+    {
+      "id": "emw_dalys_unadj",
+      "section": "bridges",
+      "label": "Emergency water: healthy years before adjustments",
+      "format": "number",
+      "formula": "(emw_dalys_from_uov + people_reached * dalys_illness_per_person * emw_total_adj) / emw_total_adj",
+      "explainer": "For the outcome-weighted averages only."
+    },
+    {
+      "id": "dvw_dalys_unadj",
+      "section": "bridges",
+      "label": "Lasting supply: healthy years before adjustments",
+      "format": "number",
+      "formula": "(dvw_dalys_from_uov + dvw_people * dvw_dalys_illness_per_person * dvw_total_adj) / dvw_total_adj",
+      "explainer": "For the outcome-weighted averages only."
+    },
+    {
+      "id": "clm_dalys_unadj",
+      "section": "bridges",
+      "label": "Climate: healthy years before adjustments",
+      "format": "number",
+      "formula": "clm_dalys_from_uov / clm_total_adj",
+      "explainer": "For the outcome-weighted averages only."
+    },
+    {
+      "id": "dalys_direct",
+      "section": "outcome",
+      "label": "Healthy years of illness averted",
+      "format": "number",
+      "formula": "people_reached * dalys_illness_per_person * emw_total_adj + dvw_people * dvw_dalys_illness_per_person * dvw_total_adj",
+      "explainer": "Diarrhoeal illness averted by both water branches, each after its adjustments."
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Total healthy years",
+      "format": "number",
+      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * (1 + unmodelled_benefits_adj)",
+      "explainer": "The branches' healthy years, each already adjusted, plus the effects not modelled."
+    },
+    {
+      "id": "dalys_per_dollar",
+      "section": "outcome",
+      "label": "Healthy years per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total"
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of cost",
+      "format": "percent",
+      "formula": "@unicef.employee_benefits_2025 / @unicef.total_expenses_2025",
+      "explainer": "UNICEF's own share from its audited accounts (Convention 1): employee benefits over total expenses, about {{row:staff_cost_share}}."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs",
+      "format": "percent",
+      "formula": "@staff_pay.gap_local_delivery",
+      "explainer": "UNICEF pays United Nations salary scales, set to match the best-paying national civil service for international staff and the best local employers for national staff, so its staff give up little pay: the lowest of the shared gaps, for locally hired delivery staff (@staff_pay.gap_local_delivery), and it only matters with credit by share of resources on."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Staff's forgone pay",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Your dollar's share of the full cost",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "dalys_per_donor_dollar",
+      "section": "donor",
+      "label": "Per dollar you give",
+      "format": "small",
+      "formula": "dalys_per_dollar * donor_cost_share"
+    }
+  ]
+}

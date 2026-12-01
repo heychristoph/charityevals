@@ -2594,6 +2594,559 @@
         "retrieved": "2026-11-18"
       },
       "explainer": "Alcohol-attributable deaths in Liberia by age (GBD 2023), for charityevals' Concentric Policies model: each death is valued by age. None under 5."
+    },
+    {
+      "id": "cvd_dalys_usa",
+      "domain": "positive",
+      "label": "DALYs a year from cardiovascular diseases, stroke included (United States)",
+      "unit": "DALYs / year",
+      "format": "integer",
+      "value": {
+        "low": 15000000,
+        "best": 16100000,
+        "high": 18500000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Ballreich, Gross, Powe and Anderson (2021), Allocation of National Institutes of Health Funding by Disease Category in 2008 and 2019, JAMA Network Open 4(1):e2034890, table 1 (US Burden of Disease, GBD 2019)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7841468/table/zoi201056t1/",
+        "retrieved": "2026-11-27",
+        "page": "Table 1, 2019 column: Cardiovascular, Total 12 281 658; Stroke (in the neurologic group) 3 826 274",
+        "quote": "Cardiovascular Total 10 888 855 (11.6) 12 281 658 (11.1)",
+        "note": "GBD 2019 for the US: cardiovascular 12,281,658 DALYs plus stroke 3,826,274 (which the table groups with neurologic disorders and GBD counts as cardiovascular) = 16,107,932, taken as it stands. GBD 2023 counts 900,760 US cardiovascular deaths (see cvd_share_70plus_usa), a few percent more than in 2019 by the trend, which only widens the high end; GBD 2023's own US total (Our World in Data indicator 1156614) can't be downloaded (its licence bars redistribution)."
+      },
+      "explainer": "The US burden of heart disease and stroke: what US policy, public education and community programmes act on. GBD 2019's 16.1 million, from 15 million to 18.5 million (a newer round with more deaths and more years lived with disability)."
+    },
+    {
+      "id": "cvd_deaths_per_daly_usa",
+      "domain": "positive",
+      "label": "Deaths per DALY from cardiovascular diseases (United States)",
+      "unit": "deaths per DALY",
+      "format": "small",
+      "value": 0.0559,
+      "kind": "estimate",
+      "source": {
+        "title": "IHME, Global Burden of Disease 2023 (deaths by age, via Our World in Data) over the US cardiovascular DALYs above",
+        "url": "https://ourworldindata.org/grapher/cardiovascular-disease-deaths-by-age?tab=table&country=~USA&time=2023",
+        "retrieved": "2026-11-27",
+        "note": "900,760 US cardiovascular deaths in 2023 (GBD 2023, the sum behind cvd_share_*_usa) over 16,107,932 DALYs (GBD 2019, cvd_dalys_usa): 0.0559, 17.9 DALYs per death. A point: the deaths are observed and the uncertainty is the DALYs', so a range here would draw the deaths behind a branch independently of its DALYs."
+      },
+      "explainer": "Turns US cardiovascular DALYs back into the deaths behind them, so each can be valued by age. Close to the UK's 0.055."
+    },
+    {
+      "id": "cvd_yld_share_usa",
+      "domain": "share",
+      "label": "Share of cardiovascular DALYs that are years lived with disability (United States)",
+      "unit": "share of DALYs",
+      "format": "percent",
+      "value": {
+        "low": 0.09,
+        "best": 0.13,
+        "high": 0.18
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, anchored on GBD 2021: 14% in the United Kingdom (cvd_yld_share_gbr) and 7.6% worldwide (cvd_yld_share_world), where more of the burden is early death. US deaths come a little younger than the UK's, so a little below: 13%, 9% to 18%. It stays a DALY when the deaths are valued by age."
+    },
+    {
+      "id": "cvd_dalys_world",
+      "domain": "positive",
+      "label": "DALYs a year from cardiovascular diseases (GBD 2023, world)",
+      "unit": "DALYs / year",
+      "format": "integer",
+      "value": {
+        "low": 400000000,
+        "best": 436235460,
+        "high": 470000000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "IHME, Global Burden of Disease 2023 (DALYs by cause), via Our World in Data",
+        "url": "https://ourworldindata.org/grapher/burden-of-disease-by-cause",
+        "retrieved": "2026-11-04",
+        "cell": "World, 2023, indicator 1156614 (Total number of DALYs from cardiovascular diseases)",
+        "note": "World, 2023: 436,235,460 DALYs from cardiovascular diseases (the figure behind cvd_deaths_per_daly_world); GBD 2023's 95% uncertainty interval is 401 to 465 million."
+      },
+      "explainer": "The world's burden of heart and circulatory disease, which research results reach wherever they are adopted: read by every model of cardiovascular research funders."
+    },
+    {
+      "id": "preterm_deaths_per_daly_world",
+      "domain": "positive",
+      "label": "Deaths per DALY from preterm birth complications (WHO GHE 2023, world)",
+      "unit": "deaths per DALY",
+      "format": "small",
+      "value": 0.00919687,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World, 2023, both sexes: deaths from preterm birth complications 881,125: first 28 days 830,785; 1-11 months 43,085; 1-4 years 7,211; 5 and over 44. DALYs 95,806,998, of which YLD 14,210,779 and YLL 81,596,219. Summed over the 183 countries' rows for all ages (DIM_AGEGROUP_CODE TOTAL) and the age groups D0T27, M1T11, Y1T4 and older.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "881,125 deaths over 95,806,998 DALYs (109 DALYs per death): turns preterm-birth DALYs back into deaths, so each can be valued by age (@moral_weights; docs/normalization.md, decision 2026-10-31 #4). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_world",
+      "domain": "share",
+      "label": "Share of preterm-birth DALYs that are years lived with disability (WHO GHE 2023, world)",
+      "unit": "share of DALYs",
+      "format": "percent",
+      "value": 0.148327,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World, 2023, both sexes: deaths from preterm birth complications 881,125: first 28 days 830,785; 1-11 months 43,085; 1-4 years 7,211; 5 and over 44. DALYs 95,806,998, of which YLD 14,210,779 and YLL 81,596,219. Summed over the 183 countries' rows for all ages (DIM_AGEGROUP_CODE TOTAL) and the age groups D0T27, M1T11, Y1T4 and older.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Years lived with disability over all DALYs from preterm birth complications (world): the illness part (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay among survivors), kept as DALYs when the deaths are valued by age."
+    },
+    {
+      "id": "preterm_share_neonatal_world",
+      "domain": "share",
+      "label": "Share of preterm-birth deaths in the first 28 days (WHO GHE 2023, world)",
+      "unit": "share of deaths",
+      "format": "percent",
+      "value": 0.942869,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World, 2023, both sexes: deaths from preterm birth complications 881,125: first 28 days 830,785; 1-11 months 43,085; 1-4 years 7,211; 5 and over 44. DALYs 95,806,998, of which YLD 14,210,779 and YLL 81,596,219. Summed over the 183 countries' rows for all ages (DIM_AGEGROUP_CODE TOTAL) and the age groups D0T27, M1T11, Y1T4 and older.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "How preterm-birth deaths are spread over ages, so they are valued at GiveWell's neonatal weight (@moral_weights.givewell_neonatal) and the rest at the post-neonatal and 1-4 weights."
+    },
+    {
+      "id": "preterm_share_postneonatal_world",
+      "domain": "share",
+      "label": "Share of preterm-birth deaths at 1 to 11 months (WHO GHE 2023, world)",
+      "unit": "share of deaths",
+      "format": "percent",
+      "value": 0.0488975,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World, 2023, both sexes: deaths from preterm birth complications 881,125: first 28 days 830,785; 1-11 months 43,085; 1-4 years 7,211; 5 and over 44. DALYs 95,806,998, of which YLD 14,210,779 and YLL 81,596,219. Summed over the 183 countries' rows for all ages (DIM_AGEGROUP_CODE TOTAL) and the age groups D0T27, M1T11, Y1T4 and older.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Valued at GiveWell's post-neonatal weight (@moral_weights.givewell_age_post_neonatal); the remainder (1 year and over, almost all at 1-4) at the 1-4 weight."
+    },
+    {
+      "id": "preterm_deaths_per_daly_usa",
+      "domain": "positive",
+      "label": "Deaths per DALY from preterm birth complications (WHO GHE 2023, United States)",
+      "unit": "deaths per DALY",
+      "format": "small",
+      "value": 0.0058536,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: deaths from preterm birth complications 5,936: first 28 days 5,427; 1-11 months 445; 1-4 years 53; 5 and over 11. DALYs 1,014,040, of which YLD 464,573 and YLL 549,467. From the USA rows for all ages (DIM_AGEGROUP_CODE TOTAL) and the age groups D0T27, M1T11, Y1T4 and older.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "5,936 deaths over 1,014,040 DALYs (171 DALYs per death): turns preterm-birth DALYs back into deaths, so each can be valued by age (@moral_weights; docs/normalization.md, decision 2026-10-31 #4). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_usa",
+      "domain": "share",
+      "label": "Share of preterm-birth DALYs that are years lived with disability (WHO GHE 2023, United States)",
+      "unit": "share of DALYs",
+      "format": "percent",
+      "value": 0.45814,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: deaths from preterm birth complications 5,936: first 28 days 5,427; 1-11 months 445; 1-4 years 53; 5 and over 11. DALYs 1,014,040, of which YLD 464,573 and YLL 549,467. From the USA rows for all ages (DIM_AGEGROUP_CODE TOTAL) and the age groups D0T27, M1T11, Y1T4 and older.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Years lived with disability over all DALYs from preterm birth complications (United States): the illness part (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay among survivors), kept as DALYs when the deaths are valued by age."
+    },
+    {
+      "id": "preterm_share_neonatal_usa",
+      "domain": "share",
+      "label": "Share of preterm-birth deaths in the first 28 days (WHO GHE 2023, United States)",
+      "unit": "share of deaths",
+      "format": "percent",
+      "value": 0.914227,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: deaths from preterm birth complications 5,936: first 28 days 5,427; 1-11 months 445; 1-4 years 53; 5 and over 11. DALYs 1,014,040, of which YLD 464,573 and YLL 549,467. From the USA rows for all ages (DIM_AGEGROUP_CODE TOTAL) and the age groups D0T27, M1T11, Y1T4 and older.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "How preterm-birth deaths are spread over ages, so they are valued at GiveWell's neonatal weight (@moral_weights.givewell_neonatal) and the rest at the post-neonatal and 1-4 weights."
+    },
+    {
+      "id": "preterm_share_postneonatal_usa",
+      "domain": "share",
+      "label": "Share of preterm-birth deaths at 1 to 11 months (WHO GHE 2023, United States)",
+      "unit": "share of deaths",
+      "format": "percent",
+      "value": 0.0749725,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: deaths from preterm birth complications 5,936: first 28 days 5,427; 1-11 months 445; 1-4 years 53; 5 and over 11. DALYs 1,014,040, of which YLD 464,573 and YLL 549,467. From the USA rows for all ages (DIM_AGEGROUP_CODE TOTAL) and the age groups D0T27, M1T11, Y1T4 and older.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Valued at GiveWell's post-neonatal weight (@moral_weights.givewell_age_post_neonatal); the remainder (1 year and over, almost all at 1-4) at the 1-4 weight."
+    },
+    {
+      "id": "maternal_deaths_per_daly_world",
+      "domain": "positive",
+      "label": "Deaths per DALY from maternal conditions (WHO GHE 2023, world)",
+      "unit": "deaths per DALY",
+      "format": "small",
+      "value": 0.0148106,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, maternal conditions (GHE cause 420), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20420%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World, 2023, both sexes: deaths from maternal conditions 208,687, of which 208,687 at ages 15-49 (WHO assigns none outside 15-49). DALYs 14,090,403, of which YLD 1,012,372 and YLL 13,078,030. Summed over the 183 countries' rows.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "208,687 deaths over 14,090,403 DALYs (68 DALYs per death): turns maternal DALYs back into deaths, valued at the 15-49 weight (@moral_weights.uov_per_death_age_15_49), the band every maternal death falls in. Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "maternal_yld_share_world",
+      "domain": "share",
+      "label": "Share of maternal-condition DALYs that are years lived with disability (WHO GHE 2023, world)",
+      "unit": "share of DALYs",
+      "format": "percent",
+      "value": 0.0718483,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, maternal conditions (GHE cause 420), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20420%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World, 2023, both sexes: deaths from maternal conditions 208,687, of which 208,687 at ages 15-49 (WHO assigns none outside 15-49). DALYs 14,090,403, of which YLD 1,012,372 and YLL 13,078,030. Summed over the 183 countries' rows.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Years lived with disability over all DALYs from maternal conditions (world): the illness part, kept as DALYs when the deaths are valued by age."
+    },
+    {
+      "id": "maternal_deaths_per_daly_usa",
+      "domain": "positive",
+      "label": "Deaths per DALY from maternal conditions (WHO GHE 2023, United States)",
+      "unit": "deaths per DALY",
+      "format": "small",
+      "value": 0.0112625,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, maternal conditions (GHE cause 420), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20420%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: deaths from maternal conditions 641, of which 641 at ages 15-49 (WHO assigns none outside 15-49). DALYs 56,929, of which YLD 18,762 and YLL 38,167. From the USA rows.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "641 deaths over 56,929 DALYs (89 DALYs per death): turns maternal DALYs back into deaths, valued at the 15-49 weight (@moral_weights.uov_per_death_age_15_49), the band every maternal death falls in. Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "maternal_yld_share_usa",
+      "domain": "share",
+      "label": "Share of maternal-condition DALYs that are years lived with disability (WHO GHE 2023, United States)",
+      "unit": "share of DALYs",
+      "format": "percent",
+      "value": 0.329573,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, maternal conditions (GHE cause 420), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20420%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: deaths from maternal conditions 641, of which 641 at ages 15-49 (WHO assigns none outside 15-49). DALYs 56,929, of which YLD 18,762 and YLL 38,167. From the USA rows.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Years lived with disability over all DALYs from maternal conditions (United States): the illness part, kept as DALYs when the deaths are valued by age."
+    },
+    {
+      "id": "preterm_yld_share_under5_world",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages under 5 (WHO GHE 2023, world)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.129083,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World (sum over the 183 countries), 2023, both sexes: years lived with disability from preterm birth complications 14,210,779, by age: under 5 1,834,366; 5 to 14 3,213,544; 15 to 29 3,974,947; 30 to 49 3,623,942; 50 to 69 1,423,136; 70 and over 140,858. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_5_14_world",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages 5 to 14 (WHO GHE 2023, world)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.226134,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World (sum over the 183 countries), 2023, both sexes: years lived with disability from preterm birth complications 14,210,779, by age: under 5 1,834,366; 5 to 14 3,213,544; 15 to 29 3,974,947; 30 to 49 3,623,942; 50 to 69 1,423,136; 70 and over 140,858. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_15_29_world",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages 15 to 29 (WHO GHE 2023, world)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.279714,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World (sum over the 183 countries), 2023, both sexes: years lived with disability from preterm birth complications 14,210,779, by age: under 5 1,834,366; 5 to 14 3,213,544; 15 to 29 3,974,947; 30 to 49 3,623,942; 50 to 69 1,423,136; 70 and over 140,858. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_30_49_world",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages 30 to 49 (WHO GHE 2023, world)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.255014,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World (sum over the 183 countries), 2023, both sexes: years lived with disability from preterm birth complications 14,210,779, by age: under 5 1,834,366; 5 to 14 3,213,544; 15 to 29 3,974,947; 30 to 49 3,623,942; 50 to 69 1,423,136; 70 and over 140,858. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_50_69_world",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages 50 to 69 (WHO GHE 2023, world)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.100145,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World (sum over the 183 countries), 2023, both sexes: years lived with disability from preterm birth complications 14,210,779, by age: under 5 1,834,366; 5 to 14 3,213,544; 15 to 29 3,974,947; 30 to 49 3,623,942; 50 to 69 1,423,136; 70 and over 140,858. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_70plus_world",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages 70 and over (WHO GHE 2023, world)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.00991208,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "World (sum over the 183 countries), 2023, both sexes: years lived with disability from preterm birth complications 14,210,779, by age: under 5 1,834,366; 5 to 14 3,213,544; 15 to 29 3,974,947; 30 to 49 3,623,942; 50 to 69 1,423,136; 70 and over 140,858. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_under5_usa",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages under 5 (WHO GHE 2023, United States)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.0754115,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: years lived with disability from preterm birth complications 464,573, by age: under 5 35,034; 5 to 14 79,905; 15 to 29 119,436; 30 to 49 139,203; 50 to 69 79,022; 70 and over 11,972. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_5_14_usa",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages 5 to 14 (WHO GHE 2023, United States)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.171998,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: years lived with disability from preterm birth complications 464,573, by age: under 5 35,034; 5 to 14 79,905; 15 to 29 119,436; 30 to 49 139,203; 50 to 69 79,022; 70 and over 11,972. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_15_29_usa",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages 15 to 29 (WHO GHE 2023, United States)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.257089,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: years lived with disability from preterm birth complications 464,573, by age: under 5 35,034; 5 to 14 79,905; 15 to 29 119,436; 30 to 49 139,203; 50 to 69 79,022; 70 and over 11,972. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_30_49_usa",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages 30 to 49 (WHO GHE 2023, United States)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.299637,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: years lived with disability from preterm birth complications 464,573, by age: under 5 35,034; 5 to 14 79,905; 15 to 29 119,436; 30 to 49 139,203; 50 to 69 79,022; 70 and over 11,972. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_50_69_usa",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages 50 to 69 (WHO GHE 2023, United States)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.170096,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: years lived with disability from preterm birth complications 464,573, by age: under 5 35,034; 5 to 14 79,905; 15 to 29 119,436; 30 to 49 139,203; 50 to 69 79,022; 70 and over 11,972. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "preterm_yld_share_70plus_usa",
+      "domain": "share",
+      "label": "Share of preterm-birth years lived with disability at ages 70 and over (WHO GHE 2023, United States)",
+      "unit": "share of YLD",
+      "format": "percent",
+      "value": 0.0257693,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates (deaths, YLL, YLD and DALYs by cause, age and country), 2023, preterm birth complications (GHE cause 500), via WHO's public data API",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "United States, 2023, both sexes: years lived with disability from preterm birth complications 464,573, by age: under 5 35,034; 5 to 14 79,905; 15 to 29 119,436; 30 to 49 139,203; 50 to 69 79,022; 70 and over 11,972. Field VAL_YLD_COUNT_NUMERIC, summed over WHO's age groups (D0T27 ... Y_GE85).",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "WHO counts preterm birth's illness (cerebral palsy, chronic lung disease, vision and hearing loss, developmental delay) in the year each survivor lives it, at every age. A birth cohort spared it gains those healthy years over decades, so models discount the illness part by this age profile (band midpoint years after the birth, at the shared rate). Used by charityevals' models of March of Dimes."
+    },
+    {
+      "id": "age_band_midpoint_under5",
+      "domain": "positive",
+      "label": "Midpoint of the age band under 5 (years after birth)",
+      "unit": "years",
+      "format": "number",
+      "value": 2.5,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates 2023, age groups of the public data API (DIM_AGEGROUP_CODE)",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "The band groups WHO's age groups for ages 0 to 4: the first five years; its midpoint is 2.5 years.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "How many years after a birth a band's illness falls, for discounting an illness that lasts a lifetime by its age profile (preterm_yld_share_<band>_<place>)."
+    },
+    {
+      "id": "age_band_midpoint_5_14",
+      "domain": "positive",
+      "label": "Midpoint of the age band 5 to 14 (years after birth)",
+      "unit": "years",
+      "format": "number",
+      "value": 10,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates 2023, age groups of the public data API (DIM_AGEGROUP_CODE)",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "The band groups WHO's age groups for ages 5 to 14; its midpoint is 10 years.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "How many years after a birth a band's illness falls, for discounting an illness that lasts a lifetime by its age profile (preterm_yld_share_<band>_<place>)."
+    },
+    {
+      "id": "age_band_midpoint_15_29",
+      "domain": "positive",
+      "label": "Midpoint of the age band 15 to 29 (years after birth)",
+      "unit": "years",
+      "format": "number",
+      "value": 22.5,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates 2023, age groups of the public data API (DIM_AGEGROUP_CODE)",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "The band groups WHO's age groups for ages 15 to 29; its midpoint is 22.5 years.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "How many years after a birth a band's illness falls, for discounting an illness that lasts a lifetime by its age profile (preterm_yld_share_<band>_<place>)."
+    },
+    {
+      "id": "age_band_midpoint_30_49",
+      "domain": "positive",
+      "label": "Midpoint of the age band 30 to 49 (years after birth)",
+      "unit": "years",
+      "format": "number",
+      "value": 40,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates 2023, age groups of the public data API (DIM_AGEGROUP_CODE)",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "The band groups WHO's age groups for ages 30 to 49; its midpoint is 40 years.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "How many years after a birth a band's illness falls, for discounting an illness that lasts a lifetime by its age profile (preterm_yld_share_<band>_<place>)."
+    },
+    {
+      "id": "age_band_midpoint_50_69",
+      "domain": "positive",
+      "label": "Midpoint of the age band 50 to 69 (years after birth)",
+      "unit": "years",
+      "format": "number",
+      "value": 60,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates 2023, age groups of the public data API (DIM_AGEGROUP_CODE)",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "The band groups WHO's age groups for ages 50 to 69; its midpoint is 60 years.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "How many years after a birth a band's illness falls, for discounting an illness that lasts a lifetime by its age profile (preterm_yld_share_<band>_<place>)."
+    },
+    {
+      "id": "age_band_midpoint_70plus",
+      "domain": "positive",
+      "label": "Midpoint of the age band 70 and over (years after birth)",
+      "unit": "years",
+      "format": "number",
+      "value": 77.5,
+      "kind": "observed",
+      "source": {
+        "title": "WHO Global Health Estimates 2023, age groups of the public data API (DIM_AGEGROUP_CODE)",
+        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
+        "note": "The band groups WHO's age groups for ages 70 to 85, WHO's last group being 85 and over, where almost none of preterm birth's illness falls; its midpoint is 77.5 years.",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "How many years after a birth a band's illness falls, for discounting an illness that lasts a lifetime by its age profile (preterm_yld_share_<band>_<place>)."
     }
   ]
 }

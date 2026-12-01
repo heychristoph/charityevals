@@ -28,7 +28,7 @@ BHF's 651 shops lost £6.7m on trading this year, so they don't pay for the char
 Research is the medical-research template's chain:
 
 - **Burden:** the world's cardiovascular burden, 436 million DALYs a year (GBD 2023).
-- **Share averted:** what a year of the field's research averts once adopted, 0.3% a year (one judgment, 0.05% to 1%). Coronary deaths in England and Wales fell about 4% a year from 1981 to 2000, and treatments explain 42% of that. Rich countries carry a fifth of the world's burden, uptake elsewhere is lower, and about half of the gain is uptake of older advances rather than new research.
+- **Share averted:** what a year of the field's research averts once adopted, {{row:share_burden_averted_per_research_year}} a year (a judgment shared by every model of heart research, 0.05% to 1%). Coronary deaths in England and Wales fell about 4% a year from 1981 to 2000, and treatments explain 42% of that. Rich countries carry a fifth of the world's burden, uptake elsewhere is lower, and about half of the gain is uptake of older advances rather than new research.
 - **Timing:** brought forward 5 years, after a 17-year wait.
 - **Adjustments:** our trust in the evidence (0.7), then BHF's share of the world's cardiovascular research funding, industry's included (about {{row:research_attribution_share_shared}}).
 - **Check:** a 9% return in UK health gains with a 17-year lag, the figure for UK cardiovascular research, implies about twice the healthy years per pound of the chain. The model shows both rows.
@@ -61,7 +61,7 @@ The result divides spending by what past work of the kind achieved, so it is a p
 - **The share of the burden a year of research averts:** moves the result about 14 times across its range.
 - **The missing-data discount and the next dollar against the past average** (your value judgments).
 - **Years brought forward:** 2 to 15 years.
-- **BHF's share of the field:** {{low:research_attribution_share_shared}} to {{high:research_attribution_share_shared}}.
+- **BHF's share of the field:** its research spending over the field's size, a shared figure with a wide range.
 - **The discount rate:** a 17-year wait makes the result sensitive to it.
 
 Research gives most of the result, then policy; the pilots give little. The policy gains come 40 years out and BHF is one of many groups behind the law. The pilots are a small budget, and few pilots spread.
@@ -115,6 +115,8 @@ Rebuild, independent audit round 2: no high findings, 1 medium, 10 low. The audi
 Change of method (2026-11-13): industry's part of the field is now global pharmaceutical R&D times cardiovascular's share of it (about 7%, a judgment), instead of the share industry pays of all US medical research. BHF's share of the field fell from 1% to 0.5%, and the result by about half.
 
 Shared tobacco figures (2026-11-14), verified in audits/british-heart-foundation-charityevals/audit-r1.md: the policy branch reads the site's shared tobacco figures, with credit as BHF's share of the campaigning groups' share, and second-hand smoke and vaping as side-effect rows in place of part of the unmodelled share. The result moved by under 1%.
+
+Shared field figures (2026-11-28): the share of the field now reads the shared field-funding figure (about {{row:research_attribution_share_shared}}; the field's size $17bn to $40bn a year, industry at 4% to 12% of its R&D), the share of the burden a year of research averts and the world burden read the shared GBD and research figures (facts: cardiovascular_research, death_ages). The result moved by about 2%. Independent audit round 4: pass, 2 low (wording), fixed.
 
 ### Sources
 

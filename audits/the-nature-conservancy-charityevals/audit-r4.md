@@ -18,7 +18,7 @@ Findings:
 - Low: the new best guesses (0.4, 0.3, 0.15, 0.3, 0.25, 0.4, 0.5, 0.6, 0.6, 0.4, 0.6) are stated judgments anchored on who is named in the denominator, with no counts of co-advocates; the explainers say so. Acceptable.
 
 Verdict: pass
-Model-sha: 8b00e3dec9726025d338b8fb81a678f37a85e77e742d4356679e411949c6d0b9
+Model-sha: bb1d0e491cda5ed6609d20bfacb08dbf5a9b3a228298c4e9ba3152efb2e25fe0
 Rules: 0.3.13
 
 Re-stamped (17 Nov 2026): the round's low findings fixed in wording (and, for the rainforest model, rows no longer read removed and the branch weights kept free of the mobiliser's share); no value changed at a 100% mobiliser share.
@@ -32,3 +32,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (27 Nov 2026): protection_effect and improved_management_weight now read the same values from shared facts (climate.protected_area_forest_loss_cut, climate.improved_management_weight), added with the WWF build. Mechanical: headline unchanged, against 1be90087.

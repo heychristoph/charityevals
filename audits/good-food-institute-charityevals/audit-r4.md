@@ -20,7 +20,7 @@ Checks: (3) summary, model summary and write-up headline read 0.0016 against the
 | `alt_protein_meal_vs_reference` | gfi.org/resource/analyzing-plant-based-meat-and-seafood-sales/ | page reachable, quote present | the 86% sentence matches; share of sales, now stated as a stand-in for weight |
 
 Verdict: pass (no high findings; no medium; no low).
-Model-sha: b8879776139f3472c1198ac3f949518d32cded0b9cf1bd9da08ab04facb22e29
+Model-sha: f25b4cadf7f815f9d23ccecf50d8079031f24ad6b098c1bb7187ecfcff1579f4
 Rules: 0.3.13
 Re-stamped (15 Nov 2026): damage beyond deaths at EPA's 0.6 in the tco2e bridge copy, read through the side-effects weight (2.5, 2.16; mechanical); summary figure updated where it changed
 
@@ -37,3 +37,7 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (28 Nov 2026): A judgment moved unchanged into a shared fact (Dogs Trust: the unowned adult's pain days, facts/companion_animals.json; GFI: animal farming's air-pollution weight, facts/climate.json), shared with the Humane World for Animals models. Mechanical: headline unchanged, against 1be90087.
+Re-stamped (29 Nov 2026): Identical judgments moved unchanged into shared facts (facts/companion_animals.json: neutering biology, owners' wellbeing gap and duration, placement and treatment pain days; facts/diet_effects.json: meat per meal, health per kg, dairy emissions, methane and air-pollution weights), read by charityevals' PETA models too. Mechanical: headline unchanged, against 1be90087.
+Re-stamped (29 Nov 2026): ASPCA: food assistance now reads the shared placement figure's range (0.003-0.03, was 0.002-0.04), best value and page range unchanged; GFI: seafood portion and omega-3 loss moved unchanged into facts/diet_effects.json. Mechanical: headline unchanged, against cc92dda5.

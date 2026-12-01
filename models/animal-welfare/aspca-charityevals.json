@@ -299,17 +299,11 @@
     },
     {
       "id": "reh_suffering_share_avoided",
-      "domain": "share",
       "section": "effect",
       "label": "Placements: suffering averted per day of the animal's new life, in days of disabling pain",
       "format": "percent",
-      "value": {
-        "low": 0.003,
-        "best": 0.01,
-        "high": 0.03
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment on Ambitious Impact's pain scale (disabling 1, hurtful 0.1, annoying 0.01): a screened home with vet care against the likely alternative (a crowded shelter, the street, a home that gave the animal up, private resale) is about two hours of hurtful-level distress a day less plus untreated illness, 0.01 days of disabling pain a day, from 0.003 (animals whose alternative was a settled home) to 0.03 (animals with untreated illness or severe stress). An animal that would otherwise have been put down counts nothing either way: deaths are not suffering. Net of a relocated animal's transport stress and disease risk (a day or two of hurtful distress against years of the new life, under 0.1% of the gain). No study measures it."
+      "formula": "@companion_animals.placement_suffering_share_avoided",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "reh_placed_share",
@@ -327,24 +321,11 @@
     },
     {
       "id": "reh_years_better_life",
-      "domain": "positive",
       "section": "effect",
       "label": "Placements: years the animal's better life lasts",
       "format": "number",
-      "value": {
-        "low": 3,
-        "best": 6,
-        "high": 9
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "Teng et al. 2022, Life tables of annual life expectancy and mortality for companion dogs in the United Kingdom, Scientific Reports 12:6415",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9050668",
-        "page": "Abstract",
-        "quote": "life expectancy at age 0 was 11.23 [95% confidence interval (CI): 11.19–11.27] years",
-        "retrieved": "2026-11-13"
-      },
-      "explainer": "Dogs live about 11 years from birth (VetCompass, the best cohort study; US and cat figures are similar), cats a little longer. Placed animals are mostly young (a judgment: about 1 to 4 years old), leaving about 8 years, times the share that stay in the new home: 6, from 3 (older animals and horses placed for a few years, returns) to 9.",
+      "formula": "@companion_animals.placement_years_better_life",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it.",
       "unit": "years"
     },
     {
@@ -493,17 +474,11 @@
     },
     {
       "id": "vet_pain_days_per_animal",
-      "domain": "positive",
       "section": "effect",
       "label": "Veterinary care: days of disabling pain spared per animal treated",
       "format": "number",
-      "value": {
-        "low": 0.5,
-        "best": 3,
-        "high": 15
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: a treated infection, injury, dental disease or behavioural crisis shortens weeks of hurtful pain (0.1 a day) to days; about a month of hurtful pain spared is 3 days of disabling pain, from 0.5 (vaccinations, check-ups) to 15 (surgery that ends weeks of severe pain). Spread over weeks, so not discounted.",
+      "formula": "@companion_animals.treatment_pain_days_per_animal",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it.",
       "unit": "days"
     },
     {
@@ -770,74 +745,44 @@
     },
     {
       "id": "neu_female_share",
-      "domain": "share",
       "section": "effect",
       "label": "Neutering: share of surgeries on females",
       "format": "percent",
-      "value": {
-        "low": 0.45,
-        "best": 0.55,
-        "high": 0.65
-      },
-      "kind": "judgment",
-      "explainer": "Trap-neuter-return programmes see slightly more females: 53.4% intact females against 44.3% intact males among 103,643 cats in seven US programmes (Wallace and Levy 2006, J Feline Med Surg), 55% of the surgeries; 57% female among 5,323 cats in a Florida programme (Scott, Levy and Crawford 2002, JAVMA). The ASPCA publishes no split, so 55%, from 45% to 65%. Males avert births only through the females they would have mated; that is in the rebound row."
+      "formula": "@companion_animals.neuter_female_share",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_litters_per_year",
-      "domain": "positive",
       "section": "effect",
       "label": "Neutering: litters a year an unneutered female would have",
       "format": "number",
-      "value": {
-        "low": 1,
-        "best": 1.4,
-        "high": 2
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment, anchored on Nutter et al. 2004's free-roaming cats (TNR clinic and colony cohort) for cats, which can have two or three a year, and fewer for owned dogs and cats kept apart from males."
+      "formula": "@companion_animals.litters_per_year_unneutered",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_young_per_litter",
-      "domain": "positive",
       "section": "effect",
       "label": "Neutering: kittens or puppies per litter",
       "format": "number",
-      "value": {
-        "low": 2.5,
-        "best": 3.5,
-        "high": 4.5
-      },
-      "kind": "judgment",
-      "explainer": "Free-roaming cats in managed colonies raised a median of 3 kittens a litter (Nutter, Levine and Stoskopf 2004, JAVMA), and pregnant cats at trap-neuter-return surgery carried 3.6 to 4.1 fetuses (Scott and colleagues 2002; Wallace and Levy 2006); dogs average 5.4 puppies (10,810 litters of 224 breeds, Borge and colleagues 2011), 3.5 in miniature breeds. Mostly cats here (neu_share_dog), first litters smaller: 3.5, from 2.5 to 4.5."
+      "formula": "@companion_animals.young_per_litter",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_breeding_years",
-      "domain": "positive",
       "section": "effect",
       "label": "Neutering: years the animal would have bred before being neutered or dying anyway",
       "format": "number",
-      "value": {
-        "low": 1,
-        "best": 2,
-        "high": 5
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment; no study measures it directly. Colony cats can live many years (Boone and colleagues' 2019 population model, Frontiers in Veterinary Science, takes 10% of adults dying a year), but strays and free-roaming cats die younger, and owned animals are often neutered later anyway (the counterfactual row takes the share that would be neutered soon). 2 years, widened to 1 to 5 for the thin evidence.",
+      "formula": "@companion_animals.breeding_years_unneutered",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it.",
       "unit": "years"
     },
     {
       "id": "neu_net_of_rebound",
-      "domain": "share",
       "section": "effect",
       "label": "Neutering: births averted net of the population refilling",
       "format": "percent",
-      "value": {
-        "low": 0.2,
-        "best": 0.5,
-        "high": 0.8
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: where neutering coverage is low, the remaining animals breed more and survive better, refilling part of the gap; the ASPCA's high-volume clinics target areas of high shelter intake. 50%, 20% to 80%."
+      "formula": "@companion_animals.births_net_of_rebound",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_unowned_share",
@@ -862,53 +807,28 @@
     },
     {
       "id": "neu_young_death_share",
-      "domain": "share",
       "section": "effect",
       "label": "Neutering: share of free-roaming kittens that die before six months",
       "format": "number",
-      "value": {
-        "low": 0.6,
-        "best": 0.75,
-        "high": 0.85
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "Nutter, Levine and Stoskopf 2004, Reproductive capacity of free-roaming domestic cats and kitten survival rate, JAVMA 225(9):1399-1402",
-        "url": "https://doi.org/10.2460/javma.2004.225.1399",
-        "page": "Abstract, results",
-        "quote": "127 of 169 (75%) kittens died or disappeared before 6 months of age",
-        "retrieved": "2026-11-13"
-      },
-      "explainer": "Kittens born to free-roaming cats in North Carolina; 60% to 85% for other places and for puppies."
+      "formula": "@companion_animals.unowned_young_death_share",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "neu_pain_days_early_death",
-      "domain": "positive",
       "section": "effect",
       "label": "Neutering: days of disabling pain in a kitten or puppy that dies young",
       "format": "number",
-      "value": {
-        "low": 2,
-        "best": 8,
-        "high": 25
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment for free-roaming young: disease, starvation and trauma (the commonest cause of death in the Nutter et al. study) over days to weeks.",
+      "formula": "@companion_animals.pain_days_unowned_early_death",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it.",
       "unit": "days"
     },
     {
       "id": "neu_pain_days_adult_life",
-      "domain": "positive",
       "section": "effect",
       "label": "Neutering: days of disabling pain in the life of an unowned adult",
       "format": "number",
-      "value": {
-        "low": 15,
-        "best": 50,
-        "high": 150
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment for free-roaming adults, with no reference class: injuries, parasites, infections, hunger and cold over a few years.",
+      "formula": "@companion_animals.pain_days_unowned_adult_life",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it.",
       "unit": "days"
     },
     {
@@ -1042,17 +962,11 @@
     },
     {
       "id": "dis_pain_days_per_animal",
-      "domain": "positive",
       "section": "effect",
       "label": "Disaster response: days of disabling pain spared per animal",
       "format": "number",
-      "value": {
-        "low": 0.5,
-        "best": 3,
-        "high": 15
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: rescue, emergency sheltering and treatment spares days to weeks of hunger, injury and exposure; the same scale as treatment (3 days, 0.5 to 15). Spread over weeks, so not discounted.",
+      "formula": "@companion_animals.treatment_pain_days_per_animal",
+      "explainer": "Rescue, emergency sheltering and treatment spare days to weeks of hunger, injury and exposure: the same scale as treatment, the shared figure (facts/companion_animals.json treatment_pain_days_per_animal). Spread over weeks, so not discounted.",
       "unit": "days"
     },
     {
@@ -1101,17 +1015,11 @@
     },
     {
       "id": "food_suffering_per_pet_day",
-      "domain": "share",
       "section": "effect",
       "label": "Pet food assistance: suffering averted per animal-day fed, in days of disabling pain",
       "format": "percent",
-      "value": {
-        "low": 0.002,
-        "best": 0.01,
-        "high": 0.04
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: the food goes to owners short of money and to animals in disasters; without it some animals go hungry for some days or are given up. About 0.01 days of disabling pain a day fed, as for a placement's daily gain, 0.002 to 0.04."
+      "formula": "@companion_animals.placement_suffering_share_avoided",
+      "explainer": "The food goes to owners short of money and to animals in disasters; without it some animals go hungry for some days or are given up: as for a placement's daily gain, the shared figure (facts/companion_animals.json placement_suffering_share_avoided)."
     },
     {
       "id": "dis_raw",
@@ -2225,38 +2133,19 @@
     },
     {
       "id": "own_burden_gap_sd",
-      "domain": "share",
       "section": "effect",
       "label": "People: owners' wellbeing gap while a pet is sick or at risk, in standard deviations",
       "format": "number",
-      "value": {
-        "low": 0.1,
-        "best": 0.33,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment from a reference class. Spitznagel et al. (Veterinary Record 2017) compared 119 owners of sick animals with 119 owners of healthy ones and found higher caregiver burden, stress and depression and lower quality of life (p<0.001), which at that sample size implies a gap of at least about 0.3 to 0.45 SD; they report scale scores, not effect sizes. A third of an SD, 0.1 (a mild worry) to 0.6.",
-      "source": {
-        "title": "Spitznagel et al. 2017, Caregiver burden in owners of a sick companion animal: a cross-sectional observational study, Veterinary Record 181(12)",
-        "url": "https://doi.org/10.1136/vr.104295",
-        "page": "Title and abstract",
-        "quote": "Caregiver burden in owners of a sick companion animal: a cross-sectional observational study",
-        "retrieved": "2026-11-13"
-      }
+      "formula": "@companion_animals.owner_burden_gap_sd",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "own_years_burdened",
-      "domain": "positive",
       "section": "effect",
       "label": "People: years the burden lasts without the help",
       "format": "number",
-      "value": {
-        "low": 0.03,
-        "best": 0.1,
-        "high": 0.3
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: an untreated illness, a hungry or at-risk pet, or a scare weighs on the owner for weeks to months: a tenth of a year, from 0.03 (about two weeks) to 0.3 (a long illness or a pet kept from surrender).",
+      "formula": "@companion_animals.owner_years_burdened",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it.",
       "unit": "years"
     },
     {
@@ -2284,32 +2173,20 @@
     },
     {
       "id": "pets_per_household",
-      "domain": "positive",
       "section": "effect",
       "label": "People: pets per household helped with food or in a disaster",
       "format": "number",
-      "value": {
-        "low": 1.2,
-        "best": 1.6,
-        "high": 2.5
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: households with pets have on average more than one (US pet-ownership surveys put dogs and cats at about 1.5 to 2 per owning household); 1.6, 1.2 to 2.5. The food and disaster counts are of animals, so one owner per this many.",
+      "formula": "@companion_animals.pets_per_household_helped",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it.",
       "unit": "pets"
     },
     {
       "id": "own_share_burdened_need",
-      "domain": "share",
       "section": "effect",
       "label": "People: share of owners given food, disaster, poison-control or grant help who faced a problem that weighed on them",
       "format": "percent",
-      "value": {
-        "low": 0.7,
-        "best": 0.9,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: unlike the clinics, where half the visits are preventive, these kinds of help come when the owner is already in trouble (no money for food, a disaster, a suspected poisoning, a pet at risk of surrender); 90%, 70% to 100%."
+      "formula": "@companion_animals.owner_share_burdened",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "dis_owned_share",
@@ -2366,8 +2243,8 @@
       "section": "outcome",
       "label": "WELLBYs for owners whose pets are treated, fed, rescued or kept at home",
       "format": "number",
-      "formula": "own_ls_gain * (own_share_eased * vet_animals_helped * vet_owned_share * vet_counterfactual_adj * vet_attribution_share * vet_implementation_adj + own_share_burdened_need * (food_meals * (1 - food_disaster_share) / food_meals_per_pet_day / food_days_per_household / pets_per_household * dis_counterfactual_adj * dis_attribution_share * dis_implementation_adj + (dis_animals_helped - crl_animals_helped) * dis_owned_share / pets_per_household * dis_counterfactual_adj * dis_attribution_share * dis_implementation_adj + apc_animals_helped * apc_owner_gain_share * apc_counterfactual_adj * apc_attribution_share * apc_implementation_adj + grt_outcomes * grt_kept_share * grt_counterfactual_adj * grt_attribution_share * grt_implementation_adj)) * people_missing_data_adj",
-      "explainer": "Owners the work aims at (the ASPCA's 'keep pets and people together'), so not a side effect: owners of pets treated at the clinics and hospital, households given pet food, families whose pets were rescued or sheltered in disasters, callers to poison control and owners kept with their pets by surrender-prevention grants. Each carries its branch's counterfactual, credit and delivery.",
+      "formula": "(own_burden_gap_sd * @wellby_factors.wellbys_per_sd_year * min(own_years_burdened, food_days_per_household / 365) * own_share_burdened_need * food_meals * (1 - food_disaster_share) / food_meals_per_pet_day / food_days_per_household / pets_per_household * dis_counterfactual_adj * dis_attribution_share * dis_implementation_adj + own_ls_gain * (own_share_eased * vet_animals_helped * vet_owned_share * vet_counterfactual_adj * vet_attribution_share * vet_implementation_adj + own_share_burdened_need * ((dis_animals_helped - crl_animals_helped) * dis_owned_share / pets_per_household * dis_counterfactual_adj * dis_attribution_share * dis_implementation_adj + apc_animals_helped * apc_owner_gain_share * apc_counterfactual_adj * apc_attribution_share * apc_implementation_adj + grt_outcomes * grt_kept_share * grt_counterfactual_adj * grt_attribution_share * grt_implementation_adj))) * people_missing_data_adj",
+      "explainer": "Owners the work aims at (the ASPCA's 'keep pets and people together'), so not a side effect: owners of pets treated at the clinics and hospital, households given pet food, families whose pets were rescued or sheltered in disasters, callers to poison control and owners kept with their pets by surrender-prevention grants. Each carries its branch's counterfactual, credit and delivery. A household given pet food is eased only for the days the food lasts, at most the burden's length.",
       "unit": "WELLBYs"
     },
     {
@@ -2402,17 +2279,11 @@
     },
     {
       "id": "neu_share_dog",
-      "domain": "share",
       "section": "species",
       "label": "Dogs' share of the births the neutering branch averts",
       "format": "percent",
-      "value": {
-        "low": 0.15,
-        "best": 0.3,
-        "high": 0.5
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: the unowned births averted are mostly kittens of community cats; among owned pets at high-volume spay-neuter clinics dogs and cats come in about equal numbers (2,154 dogs and 1,902 cats in Rowan and colleagues' 2018 client survey), and dogs' larger litters (5.4 puppies against about 3 kittens) add a little. 30%, from 15% to 50%."
+      "formula": "@companion_animals.dog_share_of_births_averted",
+      "explainer": "The shared figure (facts/companion_animals.json), one value for every companion-animal model that reads it."
     },
     {
       "id": "share_dog",

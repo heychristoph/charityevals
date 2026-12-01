@@ -1,0 +1,1791 @@
+{
+  "id": "unicef-charityevals",
+  "name": "UNICEF: child survival and health (charityevals' estimate)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {"AFG":0.095,"SDN":0.09,"SSD":0.086,"NGA":0.081,"COD":0.076,"ETH":0.071,"YEM":0.067,"SOM":0.062,"PAK":0.057,"PSE":0.052,"TCD":0.048,"NER":0.043,"IND":0.038,"BGD":0.033,"MOZ":0.029,"MLI":0.024,"SYR":0.019,"CIV":0.014,"BFA":0.01,"MDG":0.005},
+  "beneficiaries_note": "Our build: the 20 countries with the most spending on this goal area in UNICEF's 2025 results report (Goal Area 1 report's figure A13, Global Annual Results Report 2025), weighted by their rank (the figure's bars give no numbers in the text), the largest first; the rest of the spending, in over a hundred other countries, is left out. A judgment.",
+  "template": "direct-health",
+  "estimate_basis": "unit_cost",
+  "charity": "unicef",
+  "owner": "charityevals",
+  "summary": "UNICEF's child-survival work in 2025 ({{row:program_spend}} of its spending): support to national immunization programmes, treatment of severe wasting (9 million children admitted), vitamin A and other nutrition, and primary health care for mothers, newborns and children, much of it in crises. Valued as the deaths it averts at UNICEF's share of what everyone spends on the same work, it comes to about {{result}} years of healthy life per $1,000 given through UNICEF USA, mostly from immunization and the treatment of severe wasting. UNICEF publishes counts of children reached but no controlled evaluation of its own, so the branches rest on global estimates and other studies and all but vitamin A (its count meets the trials of the same supplements) are discounted for missing data; the biggest uncertainties are how much of the vaccination and treatment would happen without UNICEF's money and what primary-health spending adds.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: UNICEF, child survival and health (2025)",
+    "url": "https://charityevals.org/unicef",
+    "published": "2026-11-27",
+    "retrieved": "2026-11-27"
+  },
+  "resources": [
+    {
+      "title": "UNICEF, Financial report and audited financial statements for the year ended 31 December 2025 (A/81/5/Add.3)",
+      "url": "https://documents.un.org/doc/undoc/gen/n26/144/09/pdf/n2614409.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume I: Health",
+      "url": "https://www.unicef.org/media/183016/file/UNICEF-GARR_GA1_Health_FINAL_WEB.pdf.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume II: Nutrition",
+      "url": "https://www.unicef.org/media/182721/file/Global-annual-results-report-GA1-vol-II-Nutrition-2025.pdf.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "UNICEF, Annual report for 2025 of the Executive Director (E/ICEF/2026/10)",
+      "url": "https://www.unicef.org/executiveboard/media/38016/file/2026-10-EDAR-EN-ODS-2026-06-04.PDF",
+      "type": "charity"
+    },
+    {
+      "title": "United States Fund for UNICEF, Form 990, July 2024 to June 2025",
+      "url": "https://gt990datalake-rawdata.s3.amazonaws.com/EfileData/XmlFiles/202630309349300223_public.xml",
+      "type": "charity"
+    },
+    {
+      "title": "Shattock et al. (2024), Contribution of vaccination to improved survival and health: modelling 50 years of the Expanded Programme on Immunization, The Lancet",
+      "url": "https://doi.org/10.1016/s0140-6736(24)00850-x",
+      "type": "study"
+    },
+    {
+      "title": "Ikilezi et al. (2021), Estimating total spending by source of funding on routine and supplementary immunisation activities in low-income and middle-income countries, 2000-17, The Lancet",
+      "url": "https://europepmc.org/article/PMC/PMC8844562",
+      "type": "study"
+    },
+    {
+      "title": "WHO and UNICEF, Estimates of National Immunization Coverage 2025 (press release, 15 July 2026)",
+      "url": "https://www.unicef.org/press-releases/global-childhood-immunization-coverage-inches-forward-despite-conflict-and-hesitancy",
+      "type": "data"
+    },
+    {
+      "title": "Imdad et al. (2022), Vitamin A supplementation for preventing morbidity and mortality in children from six months to five years of age, Cochrane Database of Systematic Reviews",
+      "url": "https://doi.org/10.1002/14651858.CD008524.pub4",
+      "type": "study"
+    },
+    {
+      "title": "Lassi et al. (2015), Community-based care to improve maternal, newborn, and child health, Disease Control Priorities",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK361898/",
+      "type": "study"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "bridges",
+      "title": "Other outcomes, in this model's unit",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit (units of value for income and deaths, WELLBYs for life satisfaction, tonnes of CO₂e, chicken pain days) and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. So each moves only with its own sliders, exactly as in a model of its own unit. The rows are fixed; don't edit them."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "output": {
+    "row": "uov_per_donor_dollar",
+    "unit": "uov",
+    "label": "Units of value per dollar you give",
+    "native": {
+      "row": "uov_per_dollar",
+      "unit": "uov"
+    }
+  },
+  "story": {
+    "sentence": "$1,000 given through UNICEF USA pays UNICEF's share of vaccinating, treating and feeding children, and every **{cost_total / deaths_averted|$}** averts a child's death.",
+    "questions": {
+      "imm_counterfactual_adj": "How much of the vaccination UNICEF supports would happen without its money?",
+      "imm_spend_growth_2017_2025": "How much has spending on immunization grown since 2017?",
+      "imm_evidence_adj": "How far can we trust the global estimate of deaths vaccines avert?",
+      "sam_full_cost_per_child": "What does it cost to treat a severely wasted child, all payers together?",
+      "sam_base_mortality": "How often do young children die where UNICEF treats wasting?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given through UNICEF USA"
+      },
+      {
+        "op": "÷ {cost_total / deaths_averted|$}",
+        "text": "per child's death averted, at UNICEF's share of the cost"
+      },
+      {
+        "total": "1000 * deaths_averted / cost_total",
+        "text": "deaths averted"
+      },
+      {
+        "op": "× {result / (1000 * deaths_averted / cost_total)}",
+        "text": "years of healthy life for each, with illness and stillbirths"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "UNICEF total expenses, 2025",
+      "format": "usd",
+      "formula": "@unicef.total_expenses_2025",
+      "explainer": "All of UNICEF's 2025 spending by its audited accounts (@unicef.total_expenses_2025): programmes, management and oversight, and private-sector fundraising."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "UNICEF programme expenses, 2025 (the five goal areas)",
+      "format": "usd",
+      "formula": "@unicef.ga1_expenses_2025 + @unicef.ga2_expenses_2025 + @unicef.ga3_expenses_2025 + @unicef.ga4_expenses_2025 + @unicef.ga5_expenses_2025",
+      "explainer": "The five Strategic Plan goal areas' expenses as UNICEF reports them (its Global Annual Results Reports 2025), each with its share of programme support and humanitarian spending: health and nutrition, education, child protection, water and sanitation with climate, and social protection. What is left of the total (about $0.9 billion) is management, oversight, private-sector fundraising and other institutional costs."
+    },
+    {
+      "id": "national_committee_cost_ratio",
+      "section": "cost",
+      "label": "Cost of the route a gift takes: UNICEF USA's revenue per dollar of it that reaches UNICEF",
+      "format": "multiple",
+      "formula": "@unicef.uusa_revenue_fy2025 / (@unicef.uusa_revenue_fy2025 - (@unicef.uusa_total_expenses_fy2025 - @unicef.uusa_grants_to_unicef_fy2025))",
+      "explainer": "A donor in the United States who gives on unicef.org is sent to UNICEF USA (the US Fund for UNICEF), a separate US charity that raises money for UNICEF and passes it on as grants; most rich countries have such a National Committee. Of each dollar it raised in its year to June 2025, its own spending other than grants to UNICEF (fundraising, management, US public information, advocacy and grants to US groups) used a part, and the rest reaches UNICEF, that year or later (the later part's wait is in gift_to_grant_years, so the cost is charged per dollar raised, not per dollar wired that year): about {{row:national_committee_cost_ratio}} dollars given per dollar that reaches UNICEF. UNICEF USA's US programmes are counted as part of the route's cost, since they are paid from the same gifts and their good isn't valued in these models. We count the donor's dollar at UNICEF's programmes, so this cost is added on top of UNICEF's own overhead. A gift made straight to UNICEF from a country with no committee skips it (a ratio of 1); other committees may keep up to a quarter of what they raise (up to 1.33). The prior year's Form 990 reports grants only in total (US and foreign together), so one year is used."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (UNICEF's and UNICEF USA's)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses * national_committee_cost_ratio",
+      "explainer": "UNICEF's management, oversight and fundraising spread over its programmes in proportion to their cost, times the cost of the National Committee route a US donor's gift takes."
+    },
+    {
+      "id": "imm_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Immunization, 2025",
+      "format": "usd",
+      "value": 773000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume I: Health",
+        "url": "https://www.unicef.org/media/183016/file/UNICEF-GARR_GA1_Health_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A11: Goal Area 1 - Expenses by result area, 2025 (p. 58, PDF p. 62)",
+        "quote": "31-02 Immunization services as part of primary health care US$773 M 23%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 31-02, immunization services as part of primary health care: supply and cold chain, campaign operations, polio eradication, demand and data work. Vaccines UNICEF buys with Gavi's and governments' money ($2.4 billion of procurement in 2025) are not in it."
+    },
+    {
+      "id": "sam_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Early detection and treatment of malnutrition, 2025",
+      "format": "usd",
+      "value": 393000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume I: Health",
+        "url": "https://www.unicef.org/media/183016/file/UNICEF-GARR_GA1_Health_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A11: Goal Area 1 - Expenses by result area, 2025 (p. 58, PDF p. 62)",
+        "quote": "31-08 Early detection and treatment of malnutrition US$393 M 12%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 31-08: ready-to-use therapeutic food, screening and outpatient treatment of severe wasting, mostly through governments' clinics and partners."
+    },
+    {
+      "id": "nutp_child_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Nutrition in early childhood, 2025",
+      "format": "usd",
+      "value": 436000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume I: Health",
+        "url": "https://www.unicef.org/media/183016/file/UNICEF-GARR_GA1_Health_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A11: Goal Area 1 - Expenses by result area, 2025 (p. 58, PDF p. 62)",
+        "quote": "31-06 Nutrition in early childhood US$436 M 13%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 31-06: vitamin A supplementation, infant and young child feeding counselling, micronutrient powders, food systems and policy for young children."
+    },
+    {
+      "id": "nutp_women_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Nutrition of adolescents and women, 2025",
+      "format": "usd",
+      "value": 116000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume I: Health",
+        "url": "https://www.unicef.org/media/183016/file/UNICEF-GARR_GA1_Health_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A11: Goal Area 1 - Expenses by result area, 2025 (p. 58, PDF p. 62)",
+        "quote": "31-07 Nutrition of adolescents and women US$116 M 4%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 31-07: iron and folic acid and multiple micronutrient supplements for girls and pregnant women, school nutrition."
+    },
+    {
+      "id": "nutp_spend",
+      "section": "cost",
+      "label": "Nutrition prevention, 2025",
+      "format": "usd",
+      "formula": "nutp_child_spend + nutp_women_spend"
+    },
+    {
+      "id": "phc_core_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Primary health care and high-impact health interventions, 2025",
+      "format": "usd",
+      "value": 1427000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume I: Health",
+        "url": "https://www.unicef.org/media/183016/file/UNICEF-GARR_GA1_Health_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A11: Goal Area 1 - Expenses by result area, 2025 (p. 58, PDF p. 62)",
+        "quote": "31-01 Strengthening primary health care and high-impact health interventions US$1,427 M 43%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 31-01, the largest: maternal and newborn care, integrated management of childhood illness, community health workers, health supplies, outbreak response (cholera, Ebola, mpox) and health-system support."
+    },
+    {
+      "id": "ecd_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Health and development in early childhood and adolescence, 2025",
+      "format": "usd",
+      "value": 132000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume I: Health",
+        "url": "https://www.unicef.org/media/183016/file/UNICEF-GARR_GA1_Health_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A11: Goal Area 1 - Expenses by result area, 2025 (p. 58, PDF p. 62)",
+        "quote": "31-04 Health and development in early childhood and adolescence US$132 M 4%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 31-04: early stimulation and parenting through health services, adolescent health."
+    },
+    {
+      "id": "hiv_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "HIV/AIDS, 2025",
+      "format": "usd",
+      "value": 36000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume I: Health",
+        "url": "https://www.unicef.org/media/183016/file/UNICEF-GARR_GA1_Health_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A11: Goal Area 1 - Expenses by result area, 2025 (p. 58, PDF p. 62)",
+        "quote": "31-03 Fast-track the end of HIV/AIDS US$36 M 1%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 31-03: preventing mother-to-child transmission and paediatric HIV treatment."
+    },
+    {
+      "id": "mhpss_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Mental health and psychosocial well-being (health sector), 2025",
+      "format": "usd",
+      "value": 13000000,
+      "kind": "observed",
+      "unit": "USD",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume I: Health",
+        "url": "https://www.unicef.org/media/183016/file/UNICEF-GARR_GA1_Health_FINAL_WEB.pdf.pdf",
+        "page": "Financial annex, figure A11: Goal Area 1 - Expenses by result area, 2025 (p. 58, PDF p. 62)",
+        "quote": "31-05 Mental health and psychosocial well-being US$13 M 0%",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Result area 31-05."
+    },
+    {
+      "id": "phc_spend",
+      "section": "cost",
+      "label": "Primary health care, early childhood, HIV and mental health, 2025",
+      "format": "usd",
+      "formula": "phc_core_spend + ecd_spend + hiv_spend + mhpss_spend",
+      "explainer": "Valued together in the primary-health-care branch: the smaller result areas (early childhood, HIV, mental health; 11% of it) have no reach count of their own that could be valued, so they count at the branch's value per dollar."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on the modelled programme, 2025",
+      "format": "usd",
+      "formula": "imm_spend + sam_spend + nutp_spend + phc_spend",
+      "explainer": "All of Goal Area 1 (every child survives and thrives), the four branches below; it equals UNICEF's reported total for the goal area (@unicef.ga1_expenses_2025)."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled programme, overhead included",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "imm_infants_dtp3_2025",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Infants worldwide who completed three doses of DTP vaccine, 2025",
+      "format": "integer",
+      "value": 110000000,
+      "kind": "observed",
+      "source": {
+        "title": "WHO and UNICEF, Global childhood immunization coverage inches forward despite conflict and hesitancy (press release on WUENIC 2025)",
+        "url": "https://www.unicef.org/press-releases/global-childhood-immunization-coverage-inches-forward-despite-conflict-and-hesitancy",
+        "page": "first paragraph",
+        "quote": "In 2025, 90 per cent of infants globally – or nearly 116 million – received at least one dose of a diphtheria, tetanus and pertussis (DTP) vaccine, and 85 per cent – or 110 million – completed the full three-dose series",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "WHO and UNICEF's estimates of national immunization coverage: the yearly cohort of fully vaccinated infants (85% of the world's), the children routine immunization reaches. Campaign doses (measles, polio) reach many of the same children again."
+    },
+    {
+      "id": "imm_lmic_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of them in low- and middle-income countries",
+      "format": "percent",
+      "value": {
+        "low": 0.85,
+        "best": 0.9,
+        "high": 0.94
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 90% (85-94%): high-income countries have about 10 million of the world's 132 million births a year (UN World Population Prospects); their programmes run without UNICEF and are costed apart. The deaths averted and costs below are the low- and middle-income countries' too."
+    },
+    {
+      "id": "imm_children",
+      "section": "reach",
+      "label": "Children vaccinated in low- and middle-income countries in a year",
+      "format": "integer",
+      "formula": "imm_infants_dtp3_2025 * imm_lmic_share",
+      "explainer": "The yearly cohort of the immunization programmes UNICEF supports in low- and middle-income countries. UNICEF's credit is its share of their cost (imm_attribution_share)."
+    },
+    {
+      "id": "sam_children",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Children with severe wasting admitted for treatment, 2025",
+      "format": "integer",
+      "value": 9000000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume II: Nutrition",
+        "url": "https://www.unicef.org/media/182721/file/Global-annual-results-report-GA1-vol-II-Nutrition-2025.pdf.pdf",
+        "page": "Result area 3, early detection and treatment of wasting (printed p. 29, PDF p. 33)",
+        "quote": "Of those screened, 9 million children with severe wasting were admitted for life-saving treatment",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count of admissions in the programmes it supports in 54 countries (6.6 million in humanitarian crises), about three quarters of the children who need treatment worldwide by its estimate; 89% recovered."
+    },
+    {
+      "id": "vas_children",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Children given two doses of vitamin A, 2025",
+      "format": "integer",
+      "value": 310900000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Global Annual Results Report 2025: Goal Area 1, Volume II: Nutrition",
+        "url": "https://www.unicef.org/media/182721/file/Global-annual-results-report-GA1-vol-II-Nutrition-2025.pdf.pdf",
+        "page": "Result area 1, vitamin A (p. 14)",
+        "quote": "In 2025, UNICEF delivered 487.8 million vitamin A capsules to 75 countries, which helped reach more than 310.9 million children with two doses of VAS in 2025",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count: it delivered 487.8 million capsules (the vitamin A capsule donation programme) to 75 countries, which governments gave, mostly in campaigns."
+    },
+    {
+      "id": "phc_births",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Births in health facilities UNICEF supported, 2025",
+      "format": "integer",
+      "value": 39000000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Annual report for 2025 of the Executive Director (E/ICEF/2026/10)",
+        "url": "https://www.unicef.org/executiveboard/media/38016/file/2026-10-EDAR-EN-ODS-2026-06-04.PDF",
+        "page": "paragraph 11",
+        "quote": "The organization supported life-saving care at scale: 39 million births in health facilities and 51.9 million children reached with services for integrated management of neonatal and childhood illnesses.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count of births in the facilities and programmes it supported."
+    },
+    {
+      "id": "phc_children",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Children reached with integrated management of childhood illness, 2025",
+      "format": "integer",
+      "value": 51900000,
+      "kind": "observed",
+      "source": {
+        "title": "UNICEF, Annual report for 2025 of the Executive Director (E/ICEF/2026/10)",
+        "url": "https://www.unicef.org/executiveboard/media/38016/file/2026-10-EDAR-EN-ODS-2026-06-04.PDF",
+        "page": "paragraph 11",
+        "quote": "The organization supported life-saving care at scale: 39 million births in health facilities and 51.9 million children reached with services for integrated management of neonatal and childhood illnesses.",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's own count of children reached with services for integrated management of newborn and childhood illness (pneumonia, diarrhoea, malaria, danger signs), through facilities and community health workers."
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "Children and births reached (for reading only)",
+      "format": "integer",
+      "formula": "imm_children + sam_children + vas_children + phc_births + phc_children",
+      "explainer": "For reading only: the branches reach children in very different ways (a vaccination cohort, treatments, supplement rounds, births), and many children are in more than one, so this sum is not a count of children helped."
+    },
+    {
+      "id": "cost_per_person",
+      "section": "reach",
+      "label": "Cost per child or birth reached (for reading only)",
+      "format": "usd",
+      "formula": "cost_total / people_reached"
+    },
+    {
+      "id": "years_of_coverage",
+      "section": "reach",
+      "label": "Years of protection counted per child",
+      "format": "number",
+      "formula": "1",
+      "explainer": "1: every branch counts one year's flow against one year's spending (Convention 3): a year's vaccination cohort with the deaths its vaccines avert, a year's treatments and supplement rounds, a year's births and sick children."
+    },
+    {
+      "id": "imm_global_deaths_averted",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Deaths averted each year by immunization worldwide",
+      "format": "integer",
+      "value": {
+        "low": 3500000,
+        "best": 4200000,
+        "high": 5000000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "UNICEF, Annual report for 2025 of the Executive Director (E/ICEF/2026/10)",
+        "url": "https://www.unicef.org/executiveboard/media/38016/file/2026-10-EDAR-EN-ODS-2026-06-04.PDF",
+        "page": "paragraph 8",
+        "quote": "global maternal mortality has dropped by about one third since 2000, while immunization now saves nearly 4.2 million lives every year",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "UNICEF's figure from the modelling of 50 years of the Expanded Programme on Immunization (Shattock et al. 2024, The Lancet: 154 million deaths averted since 1974, 146 million of them under five). The models count each year's vaccinations against no vaccination, herd protection included; in a steady state a year's vaccinations avert about a year's figure. WHO's own range is 3.5 to 5 million."
+    },
+    {
+      "id": "imm_lmic_death_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of those deaths in low- and middle-income countries",
+      "format": "percent",
+      "value": {
+        "low": 0.93,
+        "best": 0.97,
+        "high": 0.99
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 97% (93-99%): vaccine-preventable deaths are almost all in poorer countries (measles alone, 60% of the deaths vaccination averts in the model, kills almost no one in rich ones)."
+    },
+    {
+      "id": "imm_deaths_per_child",
+      "section": "effect",
+      "label": "Deaths averted per child vaccinated",
+      "format": "small",
+      "formula": "imm_global_deaths_averted * imm_lmic_death_share / imm_children",
+      "explainer": "The yearly deaths averted in low- and middle-income countries over the yearly cohort vaccinated there: about {{row:imm_deaths_per_child}}, an average over every vaccine in the schedule and every campaign that reaches the cohort."
+    },
+    {
+      "id": "imm_share_under5",
+      "domain": "share",
+      "section": "effect",
+      "label": "Immunization: share of the deaths averted under five",
+      "format": "percent",
+      "value": {
+        "low": 0.8,
+        "best": 0.9,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 90% (80-95%), anchored on Shattock et al. (2024): 146 of the 154 million deaths averted since 1974 (95%) were of children under five; hepatitis B vaccine's deaths averted come in adult life and weigh more in today's schedule."
+    },
+    {
+      "id": "imm_share_5_14_of_over5",
+      "domain": "share",
+      "section": "effect",
+      "label": "Immunization: share of the older deaths at 5-14",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 40% (20-60%): measles and pertussis deaths after five are mostly in later childhood; hepatitis B and HPV deaths averted are in adults."
+    },
+    {
+      "id": "imm_share_15_49_of_over15",
+      "domain": "share",
+      "section": "effect",
+      "label": "Immunization: share of the adult deaths at 15-49",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 40% (20-60%): hepatitis B's liver cancer and cirrhosis and HPV's cervical cancer kill mostly after 40."
+    },
+    {
+      "id": "imm_value_per_death",
+      "section": "effect",
+      "label": "Immunization: value of a death averted",
+      "format": "number",
+      "formula": "(imm_share_under5 * @moral_weights.uov_per_death_under5 + (1 - imm_share_under5) * (imm_share_5_14_of_over5 * @moral_weights.uov_per_death_age_5_14 + (1 - imm_share_5_14_of_over5) * (imm_share_15_49_of_over15 * @moral_weights.uov_per_death_age_15_49 + (1 - imm_share_15_49_of_over15) * @moral_weights.uov_per_death_age_50_74))) * $life_value_multiplier",
+      "explainer": "The site's value of a death by age band (@moral_weights), mixed by the shares above, times your value of a life."
+    },
+    {
+      "id": "imm_years_to_deaths",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Immunization: years from vaccination to the deaths it averts (middle)",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 3,
+        "high": 8
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 3 years (1-8): most deaths averted are in the first years of life (measles in the second, pneumococcus and rotavirus in the first two), a few decades later (hepatitis B, HPV)."
+    },
+    {
+      "id": "sam_mortality_ratio",
+      "section": "effect",
+      "label": "Severe wasting: death rate untreated against other children",
+      "format": "multiple",
+      "formula": "@givewell_chad.mortality_ratio_for_children_6_59_months_with_untreated_sam",
+      "explainer": "The site's figure (GiveWell's, from cohort studies of untreated severe acute malnutrition, @givewell_chad.mortality_ratio_for_children_6_59_months_with_untreated_sam): about 7 times."
+    },
+    {
+      "id": "sam_base_mortality",
+      "domain": "share",
+      "section": "effect",
+      "label": "Severe wasting: yearly death rate of other children 6-59 months where UNICEF treats",
+      "format": "percent",
+      "value": {
+        "low": 0.006,
+        "best": 0.01,
+        "high": 0.016
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 1% a year (0.6-1.6%): in sub-Saharan Africa deaths from one month to five years are 4.3% of live births (@sub_saharan_africa.deaths_1_59m_per_birth_2023); taking the 6-59-month window (under-five less infant deaths, plus about half the deaths from one to eleven months) over 4.5 years gives about 0.6-0.9% a year there, and more in the high-burden countries with most admissions (Nigeria, the DRC, Sudan, Chad, Niger, Somalia; under-five mortality 100-110 per 1,000, UN IGME 2024) and in crises, two thirds of admissions."
+    },
+    {
+      "id": "sam_untreated_years",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Severe wasting: years a case lasts untreated",
+      "format": "number",
+      "value": {
+        "low": 0.4,
+        "best": 0.75,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.75 years (0.4-1): untreated children recover, die or stay wasted for months; the excess risk runs from detection to recovery or death."
+    },
+    {
+      "id": "sam_years_to_deaths",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Severe wasting: months from admission to the deaths averted, in years",
+      "format": "number",
+      "value": {
+        "low": 0.1,
+        "best": 0.2,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment about 2.5 months (1-6): deaths among severely wasted children come within weeks to months of detection; treatment lasts about two months."
+    },
+    {
+      "id": "half_year",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Vitamin A and primary care: years from delivery to the middle of the deaths averted",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Judgment half a year (3-9 months): a vitamin A dose protects for about six months; care at birth and for sick children averts deaths within weeks, and supplies delivered are used over the following months."
+    },
+    {
+      "id": "sam_cfr_untreated",
+      "section": "effect",
+      "label": "Severe wasting: deaths per child without treatment",
+      "format": "percent",
+      "formula": "sam_mortality_ratio * sam_base_mortality * sam_untreated_years",
+      "explainer": "About {{row:sam_cfr_untreated}}: the excess-risk chain above. Hospital cohorts of untreated children found 10-20%; community cohorts lower."
+    },
+    {
+      "id": "sam_share_averted",
+      "section": "effect",
+      "label": "Severe wasting: share of those deaths treatment averts",
+      "format": "percent",
+      "formula": "@relief_development.sam_treatment_deaths_averted_share",
+      "explainer": "The site's figure for community treatment of severe acute malnutrition (@relief_development.sam_treatment_deaths_averted_share, {{row:sam_share_averted}}): treated children die at 3-5% against about 10% untreated."
+    },
+    {
+      "id": "sam_deaths_per_child",
+      "section": "effect",
+      "label": "Severe wasting: deaths averted per child treated",
+      "format": "small",
+      "formula": "sam_cfr_untreated * sam_share_averted"
+    },
+    {
+      "id": "vas_mortality",
+      "domain": "share",
+      "section": "effect",
+      "label": "Vitamin A: yearly death rate of children 6-59 months where it is given",
+      "format": "percent",
+      "value": {
+        "low": 0.004,
+        "best": 0.007,
+        "high": 0.012
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.7% a year (0.4-1.2%): vitamin A goes mostly to sub-Saharan Africa and South Asia, where deaths from one month to five years are 2-4.5% of live births (UN IGME), over 4.5 years."
+    },
+    {
+      "id": "vas_pooled_reduction",
+      "domain": "share",
+      "section": "effect",
+      "label": "Vitamin A: fewer deaths from all causes in the trials",
+      "format": "percent",
+      "value": {
+        "low": 0.07,
+        "best": 0.12,
+        "high": 0.17
+      },
+      "kind": "estimate",
+      "interval": 0.95,
+      "source": {
+        "title": "Imdad et al. (2022), Cochrane Database of Systematic Reviews",
+        "url": "https://doi.org/10.1002/14651858.CD008524.pub4",
+        "page": "abstract, main results",
+        "quote": "A meta-analysis for all-cause mortality included 19 trials (1,202,382 children) ... (risk ratio (RR) 0.88, 95% confidence interval (CI) 0.83 to 0.93; high-certainty evidence)",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "The Cochrane review's mortality meta-analysis of 19 trials (1.2 million children): risk ratio 0.88 (0.83-0.93), so 12% fewer deaths, with the 95% confidence interval as the range."
+    },
+    {
+      "id": "vas_deficiency_now",
+      "domain": "share",
+      "section": "effect",
+      "label": "Vitamin A: share of children 6-59 months deficient where UNICEF supplies it",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.4,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 40% (25-50%): Stevens et al. (2015, The Lancet Global Health) estimated deficiency in 2013 at 48% in sub-Saharan Africa and 44% in South Asia, where most of the 310.9 million children are, and 29% across low- and middle-income countries; fortification and supplementation have lowered it since."
+    },
+    {
+      "id": "vas_mortality_reduction",
+      "section": "effect",
+      "label": "Vitamin A: share of deaths averted today",
+      "format": "percent",
+      "formula": "vas_pooled_reduction * vas_deficiency_now / @givewell.vitamin_a_deficiency_prevalence_in_the_populations_studied_b",
+      "explainer": "The trials' effect scaled by today's deficiency against the deficiency in the trials' populations (@givewell.vitamin_a_deficiency_prevalence_in_the_populations_studied_b), GiveWell's step for vitamin A."
+    },
+    {
+      "id": "vas_deaths_per_child",
+      "section": "effect",
+      "label": "Vitamin A: deaths averted per child given a year of it",
+      "format": "small",
+      "formula": "vas_mortality * vas_mortality_reduction"
+    },
+    {
+      "id": "nutp_vas_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of nutrition-prevention spending on vitamin A",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.12,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 12% (5-25%): UNICEF publishes no split. Capsules cost a few cents and are donated (Canada's vitamin A donation programme); UNICEF's spending is the capsules, transport and campaign support in 75 countries, a small part of nutrition work that is mostly counselling, supplements for women, food-systems and policy work."
+    },
+    {
+      "id": "nutp_other_relative_value",
+      "domain": "share",
+      "section": "effect",
+      "label": "Other nutrition prevention: value per dollar against vitamin A",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.25,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 25% (5-80%): the rest (infant and young child feeding counselling, micronutrient supplements for pregnant women, iron and folic acid for girls, food and school-nutrition policy) has trial evidence of smaller effects per dollar: multiple micronutrient supplements in pregnancy cut low birthweight by about 12% (Keats et al. 2019) and counselling raises breastfeeding, with little measured effect on deaths. Counted as a share of vitamin A's deaths averted per dollar."
+    },
+    {
+      "id": "phc_neonatal_mortality",
+      "domain": "share",
+      "section": "effect",
+      "label": "Primary health care: neonatal deaths per birth where UNICEF supports facilities",
+      "format": "percent",
+      "value": {
+        "low": 0.015,
+        "best": 0.022,
+        "high": 0.03
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 2.2% (1.5-3%): neonatal mortality is 2.7% of births in sub-Saharan Africa and about 2.2% in South Asia (UN IGME 2024, @sub_saharan_africa.neonatal_mortality_2023), lower in the middle-income countries UNICEF also supports."
+    },
+    {
+      "id": "phc_newborn_share_averted",
+      "domain": "share",
+      "section": "effect",
+      "label": "Primary health care: share of neonatal deaths averted by the care UNICEF's support adds",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.06,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 6% (2-15%). A full community package of maternal and newborn care cuts neonatal deaths by a quarter (@newborn_care.community_package_neonatal_rr, relative risk 0.75), but most of the 39 million births would be in a facility anyway; UNICEF's support adds supplies, training, newborn corners and kangaroo care to care that exists. A quarter of the package's effect for the births it changes, at most three fifths."
+    },
+    {
+      "id": "phc_child_mortality",
+      "domain": "share",
+      "section": "effect",
+      "label": "Primary health care: yearly deaths per child 1-59 months where UNICEF supports care",
+      "format": "percent",
+      "value": {
+        "low": 0.005,
+        "best": 0.008,
+        "high": 0.012
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.8% a year (0.5-1.2%): deaths from one month to five years are 4.3% of live births in sub-Saharan Africa (@sub_saharan_africa.deaths_1_59m_per_birth_2023), lower in South Asia and much lower in middle-income countries, spread over 4.9 years."
+    },
+    {
+      "id": "phc_child_share_averted",
+      "domain": "share",
+      "section": "effect",
+      "label": "Primary health care: share of child deaths averted by the care UNICEF's support adds",
+      "format": "percent",
+      "value": {
+        "low": 0.01,
+        "best": 0.04,
+        "high": 0.1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 4% (1-10%): community case management of pneumonia cuts pneumonia deaths by about a third (Theodoratou et al. 2010) and pneumonia, diarrhoea and malaria are about half of deaths after the first month; the Cochrane review of integrated management of childhood illness found 15% fewer deaths in infancy with wide uncertainty (Gera et al. 2016). Most children counted were reached by existing services that UNICEF's support strengthens, so a small part of that."
+    },
+    {
+      "id": "phc_stillbirth_rate",
+      "section": "effect",
+      "label": "Primary health care: stillbirths per birth",
+      "format": "percent",
+      "formula": "@sub_saharan_africa.stillbirth_rate_2021",
+      "explainer": "The site's figure for sub-Saharan Africa (@sub_saharan_africa.stillbirth_rate_2021); South Asia's is similar."
+    },
+    {
+      "id": "phc_stillbirth_share_averted",
+      "section": "effect",
+      "label": "Primary health care: share of stillbirths averted by the care UNICEF's support adds",
+      "format": "percent",
+      "formula": "phc_newborn_share_averted * (1 - @newborn_care.community_package_stillbirth_rr) / (1 - @newborn_care.community_package_neonatal_rr)",
+      "explainer": "The newborn share above, scaled by the community package's effect on stillbirths against neonatal deaths (@newborn_care: relative risks 0.81 and 0.75)."
+    },
+    {
+      "id": "phc_deaths_per_child",
+      "section": "effect",
+      "label": "Primary health care: deaths averted per birth and child reached",
+      "format": "small",
+      "formula": "(phc_births * phc_neonatal_mortality * phc_newborn_share_averted + phc_children * phc_child_mortality * phc_child_share_averted) / (phc_births + phc_children)"
+    },
+    {
+      "id": "baseline_mortality_rate",
+      "section": "effect",
+      "label": "Death rate the work addresses (weighted, for reading only)",
+      "format": "small",
+      "formula": "(imm_children * imm_deaths_per_child + sam_children * sam_cfr_untreated + vas_children * vas_mortality + phc_births * phc_neonatal_mortality + phc_children * phc_child_mortality) / people_reached",
+      "explainer": "For reading only: each branch's death rate, weighted by its reach (for immunization, the deaths vaccines avert per child, since the global estimate is against no vaccination)."
+    },
+    {
+      "id": "mortality_reduction",
+      "section": "effect",
+      "label": "Share of those deaths averted (weighted, for reading only)",
+      "format": "percent",
+      "formula": "(imm_deaths_unadj + sam_deaths_unadj + vas_deaths_unadj + nuo_deaths_unadj + phc_deaths_unadj) / (people_reached * baseline_mortality_rate)",
+      "explainer": "For reading only."
+    },
+    {
+      "id": "indirect_deaths_ratio",
+      "section": "effect",
+      "label": "Indirect deaths averted per direct death",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: every branch's effect is on deaths from all causes (the vaccination estimates count measles' later deaths; the vitamin A and care effects are all-cause), so nothing is added."
+    },
+    {
+      "id": "deaths_averted_per_person",
+      "section": "effect",
+      "label": "Deaths averted per child reached, before adjustments (for reading only)",
+      "format": "small",
+      "formula": "baseline_mortality_rate * mortality_reduction * (1 + indirect_deaths_ratio) * years_of_coverage"
+    },
+    {
+      "id": "share_under5",
+      "section": "effect",
+      "label": "Share of deaths averted under five (for reading only)",
+      "format": "percent",
+      "formula": "(imm_deaths * imm_share_under5 + sam_deaths + vas_deaths + nuo_deaths + phc_deaths) / deaths_averted",
+      "explainer": "The branches' own shares weighted by their deaths averted: all but immunization's are of young children."
+    },
+    {
+      "id": "share_5_14_of_over5",
+      "section": "effect",
+      "label": "Share of the older deaths at 5-14 (for reading only)",
+      "format": "percent",
+      "formula": "imm_share_5_14_of_over5",
+      "explainer": "Only immunization averts deaths after five."
+    },
+    {
+      "id": "share_15_49_of_over15",
+      "section": "effect",
+      "label": "Share of the adult deaths at 15-49 (for reading only)",
+      "format": "percent",
+      "formula": "imm_share_15_49_of_over15",
+      "explainer": "Only immunization averts deaths after five."
+    },
+    {
+      "id": "morbidity_value_ratio",
+      "section": "effect",
+      "label": "Illness averted, as a share of the deaths' value (weighted)",
+      "format": "percent",
+      "formula": "(imm_uov * imm_morbidity + (sam_uov + vas_uov + nuo_uov + phc_uov) * @relief_development.health_programme_illness_value_ratio) / (imm_uov + sam_uov + vas_uov + nuo_uov + phc_uov)",
+      "explainer": "Immunization takes GiveWell's share for vaccines (imm_morbidity); the other branches the site's figure for health programmes abroad (@relief_development.health_programme_illness_value_ratio, {{row:health_illness_ratio_read}}): pneumonia, diarrhoea and wasting episodes, and stunting, averted beside the deaths. Weighted by each branch's value."
+    },
+    {
+      "id": "imm_morbidity",
+      "section": "effect",
+      "label": "Immunization: illness averted, as a share of the deaths' value",
+      "format": "percent",
+      "formula": "@givewell_common.morbidity_effects_from_directly_incentivized_vaccines_a",
+      "explainer": "GiveWell's shared figure for illness averted by childhood vaccines."
+    },
+    {
+      "id": "health_illness_ratio_read",
+      "section": "effect",
+      "label": "Other branches: illness averted, as a share of the deaths' value",
+      "format": "percent",
+      "formula": "@relief_development.health_programme_illness_value_ratio",
+      "explainer": "The site's figure for health programmes abroad."
+    },
+    {
+      "id": "stillbirths_averted_per_person",
+      "section": "effect",
+      "label": "Stillbirths averted per child reached, before adjustments (for reading only)",
+      "format": "small",
+      "formula": "phc_births * phc_stillbirth_rate * phc_stillbirth_share_averted / people_reached"
+    },
+    {
+      "id": "ln_income_gain_per_year",
+      "section": "effect",
+      "label": "Later-life income gain per child (ln consumption a year)",
+      "format": "small",
+      "formula": "0",
+      "explainer": "0: no branch's later income gain is counted on its own; the income of children who survive is in investment_of_income_share, and the growth gains of better nutrition in the illness share."
+    },
+    {
+      "id": "years_until_income_gain",
+      "section": "effect",
+      "label": "Years until the income gain starts",
+      "format": "number",
+      "formula": "@givewell_shared.years_until_income_benefits_iron",
+      "explainer": "Unused (no income gain): the shared figure for childhood nutrition."
+    },
+    {
+      "id": "years_income_gain_lasts",
+      "section": "effect",
+      "label": "Years the income gain lasts",
+      "format": "number",
+      "formula": "@givewell_shared.long_term_benefit_years",
+      "explainer": "Unused (no income gain)."
+    },
+    {
+      "id": "ln_income_gain_per_person",
+      "section": "effect",
+      "label": "Income gain per child, discounted",
+      "format": "small",
+      "formula": "pv_annuity_due(ln_income_gain_per_year, $discount_rate, years_income_gain_lasts) / (1 + $discount_rate) ^ years_until_income_gain"
+    },
+    {
+      "id": "resource_sharing_multiplier",
+      "section": "effect",
+      "label": "Resource sharing in the household",
+      "format": "multiple",
+      "formula": "@givewell_shared.resource_sharing_multiplier",
+      "explainer": "The site's one figure (unused here)."
+    },
+    {
+      "id": "dalys_illness_averted_per_person",
+      "section": "effect",
+      "label": "Healthy years of illness averted per child, counted directly",
+      "format": "small",
+      "formula": "0",
+      "explainer": "0: illness is counted as a share of the deaths' value (morbidity_value_ratio)."
+    },
+    {
+      "id": "imm_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Immunization: trust in the global estimate",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.8 (0.6-1): the deaths averted come from disease models (the Vaccine Impact Modelling Consortium's and others'), fitted to surveillance and trials of each vaccine, not measured; independent models differ by up to a third for some vaccines (Toor et al. 2021), and the figure is UNICEF's own summary."
+    },
+    {
+      "id": "imm_global_cost_usd",
+      "section": "adjustments",
+      "label": "Yearly spending on immunization in low- and middle-income countries, all payers, 2025 (US$)",
+      "format": "usd",
+      "formula": "imm_lmic_spend_2017 * @cpi.usa_2025 / @cpi.usa_2019 * imm_spend_growth_2017_2025",
+      "explainer": "Ikilezi et al.'s 2017 spending in 2019 dollars, put in 2025 prices by the site's US price index (@cpi, Convention 8) and grown by the real change since 2017."
+    },
+    {
+      "id": "imm_lmic_spend_2017",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Spending on immunization in low- and middle-income countries, all payers, 2017 (US$, 2019 prices)",
+      "format": "usd",
+      "value": {
+        "low": 9200000000,
+        "best": 9600000000,
+        "high": 10100000000
+      },
+      "kind": "estimate",
+      "interval": 0.95,
+      "unit": "USD",
+      "source": {
+        "title": "Ikilezi et al. (2021), Estimating total spending by source of funding on routine and supplementary immunisation activities in low-income and middle-income countries, 2000-17, The Lancet",
+        "url": "https://europepmc.org/article/PMC/PMC8844562",
+        "page": "results (findings text and figure 1 caption)",
+        "quote": "Immunisation spending in low-income and middle-income countries increased from $5·9 billion (95% UI 5·6–6·2) in 2010 to $9·6 billion (9·2–10·1) in 2017",
+        "retrieved": "2026-11-27"
+      },
+      "explainer": "Routine immunization and campaigns in 135 low- and middle-income countries, by every payer (governments, households, Gavi and other development assistance), with its 95% uncertainty interval: the measured spending behind the vaccinations whose deaths averted the numerator counts (all low- and middle-income countries, as imm_lmic_death_share)."
+    },
+    {
+      "id": "imm_spend_growth_2017_2025",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Real growth of immunization spending from 2017 to 2025",
+      "format": "multiple",
+      "value": {
+        "low": 1.0,
+        "best": 1.15,
+        "high": 1.4
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 1.15 (1.0-1.4): the same study's spending rose in real terms by about 60% from 2010 to 2017 ($5.9bn to $9.6bn), and since 2017 HPV, malaria, pneumococcal and rotavirus vaccines have reached more countries under Gavi 5.0, against flat or falling donor money after 2023; Sriudomporn et al. (2023)'s costing of the Immunization Agenda 2030 is the cross-check for the top end."
+    },
+    {
+      "id": "imm_attribution_share",
+      "section": "adjustments",
+      "label": "Immunization: UNICEF's share of the resources behind the vaccinations",
+      "format": "percent",
+      "formula": "imm_spend / imm_global_cost_usd",
+      "explainer": "Convention 2: UNICEF's own immunization spending over everyone's spending on immunization in low- and middle-income countries, about {{row:imm_attribution_share}}. Gavi's and governments' vaccines (bought through UNICEF), government health workers and WHO's support are the rest; UNICEF's spending is credited only with its share.",
+      "credit": "delivery"
+    },
+    {
+      "id": "imm_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Immunization: share of UNICEF's own immunization work no one else would do without its money",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 60% (35-85%), one question only: if UNICEF's own spending (supply chain and cold chain, campaign operations, polio eradication, outreach to unvaccinated children) were gone, how much of that work would others take over? Co-funders' shares are already in imm_attribution_share. Anchor: development assistance pays 28% of immunization in low- and middle-income countries and 69% in low-income ones (Ikilezi et al. 2021), so UNICEF's role is financed by donors and is replaceable mainly by Gavi's and WHO's partner funding, which were themselves cut in 2025; the top end is for work others would readily take over."
+    },
+    {
+      "id": "imm_years_wait",
+      "section": "adjustments",
+      "label": "Immunization: years from the gift to the middle of the deaths averted",
+      "format": "number",
+      "formula": "gift_to_grant_years + delay_years + imm_years_to_deaths"
+    },
+    {
+      "id": "imm_wait_discount",
+      "section": "adjustments",
+      "label": "Immunization: discount for the wait",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -imm_years_wait"
+    },
+    {
+      "id": "imm_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount, immunization",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the deaths averted are a global model's average over all vaccination, not a count of children UNICEF's spending vaccinated meeting a measured effect, so the branch is counted less by the shared slider (docs/normalization.md 2.12)."
+    },
+    {
+      "id": "imm_total_adj",
+      "section": "adjustments",
+      "label": "Immunization: all adjustments (no delivery step: the deaths averted are those of vaccination as delivered and the cost share is of everyone's actual spending, so wastage is already netted out)",
+      "format": "small",
+      "formula": "imm_evidence_adj * imm_counterfactual_adj * imm_attribution_share * leverage_funging_adj * imm_wait_discount * imm_missing_data_adj"
+    },
+    {
+      "id": "sam_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Severe wasting: trust in the effect",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.8 (0.6-0.95): treatment can't be tested against none, so both the untreated death rate and the share averted come from cohorts; the shared share is from community programmes like UNICEF's, so only the cohorts' biases are left."
+    },
+    {
+      "id": "sam_full_cost_per_child",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Severe wasting: full cost of treating a child, all payers (US$)",
+      "format": "usd",
+      "value": {
+        "low": 90,
+        "best": 160,
+        "high": 300
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $160 ($90-300): costing studies of community treatment put the cost per child treated at about $100-300, therapeutic food (about $50 a child) a third to a half, the rest health workers' time, transport and supervision paid by governments and partners (reviewed by Njuguna et al. 2020). Crisis settings, two thirds of the admissions, sit high."
+    },
+    {
+      "id": "sam_attribution_share",
+      "section": "adjustments",
+      "label": "Severe wasting: UNICEF's share of the resources behind the treatment",
+      "format": "percent",
+      "formula": "min(1, sam_spend / sam_children / sam_full_cost_per_child)",
+      "explainer": "Convention 2: UNICEF's spending per child admitted (about {{row:sam_unicef_cost_per_child}}) over the full cost of treating one; governments' clinics and staff, WFP and NGO partners and therapeutic food bought with others' money are the rest.",
+      "credit": "delivery"
+    },
+    {
+      "id": "sam_unicef_cost_per_child",
+      "section": "adjustments",
+      "label": "Severe wasting: UNICEF's spending per child admitted",
+      "format": "usd",
+      "formula": "sam_spend / sam_children"
+    },
+    {
+      "id": "sam_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Severe wasting: share of the treatments that wouldn't happen without UNICEF's money",
+      "format": "percent",
+      "value": {
+        "low": 0.45,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 70% (45-90%): UNICEF supplies most of the world's therapeutic food and its programmes reach about three quarters of the children who need treatment worldwide, so few would be treated by others in its place; some governments and WFP would take on part."
+    },
+    {
+      "id": "sam_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Severe wasting: admissions treated as in the studies",
+      "format": "percent",
+      "value": {
+        "low": 0.75,
+        "best": 0.88,
+        "high": 0.97
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 88% (75-97%): 89% of children treated recovered (UNICEF's monitoring); defaulters and over-diagnosis (mid-upper arm circumference screening admits some children who aren't severely wasted) get less of the effect."
+    },
+    {
+      "id": "sam_wait_discount",
+      "section": "adjustments",
+      "label": "Severe wasting: discount for the wait",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years + sam_years_to_deaths)",
+      "explainer": "The gift's and delivery's waits, and the months from admission to the deaths averted (sam_years_to_deaths)."
+    },
+    {
+      "id": "sam_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount, severe wasting",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: UNICEF counts the children admitted, but the effect is from cohorts of other programmes, not a controlled evaluation of this work."
+    },
+    {
+      "id": "sam_total_adj",
+      "section": "adjustments",
+      "label": "Severe wasting: all adjustments",
+      "format": "small",
+      "formula": "sam_evidence_adj * sam_counterfactual_adj * sam_attribution_share * sam_implementation_adj * leverage_funging_adj * sam_wait_discount * sam_missing_data_adj"
+    },
+    {
+      "id": "vas_evidence_adj",
+      "section": "adjustments",
+      "label": "Vitamin A: trust in the effect",
+      "format": "percent",
+      "formula": "@givewell_common.internal_validity_adjustment_vas_iron",
+      "explainer": "GiveWell's shared internal-validity figure for vitamin A ({{row:vas_evidence_adj}}); the fall in deficiency since the trials is in the effect itself (vas_mortality_reduction)."
+    },
+    {
+      "id": "vas_full_cost_per_child",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Vitamin A: full cost of a child's year of supplements, all payers (US$)",
+      "format": "usd",
+      "value": {
+        "low": 1.2,
+        "best": 2,
+        "high": 3.5
+      },
+      "kind": "judgment",
+      "explainer": "Judgment $2 ($1.2-3.5): about $1 per dose delivered in campaigns (GiveWell's costing of Helen Keller's programmes), two doses a year; governments' health workers and campaign costs are most of it."
+    },
+    {
+      "id": "vas_attribution_share",
+      "section": "adjustments",
+      "label": "Vitamin A: UNICEF's share of the resources behind the supplements",
+      "format": "percent",
+      "formula": "min(1, nutp_spend * nutp_vas_share / (vas_children * implementation_adj * vas_full_cost_per_child))",
+      "explainer": "Convention 2: UNICEF's vitamin A spending over everyone's spending on the children's supplements, about {{row:vas_attribution_share}}. The full cost is per supplement actually given, so the children counted are taken at the delivery adjustment, or the shortfall would count twice (templates.md, direct-health).",
+      "credit": "delivery"
+    },
+    {
+      "id": "vas_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Vitamin A: share of the supplements that wouldn't happen without the programmes",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.65,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 65% (40-85%): GiveWell's costing assumes about 30% of children would get vitamin A without the campaigns; some of UNICEF's role (procurement, campaign support) would be filled by others."
+    },
+    {
+      "id": "vas_wait_discount",
+      "section": "adjustments",
+      "label": "Vitamin A: discount for the wait",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years + half_year)",
+      "explainer": "Half a year of protection (half_year)."
+    },
+    {
+      "id": "vas_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount, vitamin A",
+      "format": "number",
+      "formula": "1",
+      "explainer": "1, measured (docs/normalization.md 2.12): UNICEF's own count of 310.9 million children given two doses meets the effect of the 19 mortality trials of the same intervention delivered the same way (capsules every four to six months; Imdad et al. 2022); the scaling for today's deficiency is an evidence step, which never makes a branch thin."
+    },
+    {
+      "id": "nuo_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount, other nutrition prevention",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: the rest of the nutrition spending (counselling, supplements for women, food policy) has no count of people reached that could meet an effect, and is valued by a judged ratio to vitamin A's value per dollar."
+    },
+    {
+      "id": "vas_total_adj",
+      "section": "adjustments",
+      "label": "Vitamin A: all adjustments",
+      "format": "small",
+      "formula": "vas_evidence_adj * vas_counterfactual_adj * vas_attribution_share * implementation_adj * leverage_funging_adj * vas_wait_discount * vas_missing_data_adj"
+    },
+    {
+      "id": "nuo_total_adj",
+      "section": "adjustments",
+      "label": "Other nutrition prevention: all adjustments",
+      "format": "small",
+      "formula": "vas_evidence_adj * vas_counterfactual_adj * vas_attribution_share * implementation_adj * leverage_funging_adj * vas_wait_discount * nuo_missing_data_adj",
+      "explainer": "The same steps as vitamin A, whose value per dollar it is judged against, with its own missing-data step."
+    },
+    {
+      "id": "phc_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Primary health care: trust in the effect",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.7 (0.4-0.95): the packages' effects are from trials of new community programmes; system support to existing services is less studied, and UNICEF's counts are of children and births in the services it supports, not of those its support changed."
+    },
+    {
+      "id": "phc_attribution_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Primary health care: UNICEF's share of the resources behind the support it adds",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "credit": "delivery",
+      "explainer": "Judgment 60% (35-85%), Convention 2: the effect rows above already count only what UNICEF's support (supplies, training, newborn care corners, community health workers' kits, outbreak response) adds to care that governments' staff and facilities give anyway, so the share is among those who pay for that added support, not for the whole system: UNICEF's own spending is most of it, with governments' supervision and staff time, and the Global Fund, Gavi's health-system grants and the World Bank funding similar strengthening in the same districts."
+    },
+    {
+      "id": "phc_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Primary health care: share of UNICEF's support no one else would provide",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 60% (35-85%), replacement only (what care would happen anyway is in the effect rows): much of the support (supplies in stock-outs, outbreak response in crises) has no ready replacement, but other donors fund similar health-system work and would take on part of it."
+    },
+    {
+      "id": "phc_wait_discount",
+      "section": "adjustments",
+      "label": "Primary health care: discount for the wait",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years + half_year)",
+      "explainer": "Half a year from the care to the deaths averted (half_year)."
+    },
+    {
+      "id": "phc_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount, primary health care",
+      "format": "number",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: births and children in supported services are counted, but what UNICEF's support adds to their survival is a judgment from trials of other programmes."
+    },
+    {
+      "id": "phc_total_adj",
+      "section": "adjustments",
+      "label": "Primary health care: all adjustments",
+      "format": "small",
+      "formula": "phc_evidence_adj * phc_counterfactual_adj * phc_attribution_share * implementation_adj * leverage_funging_adj * phc_wait_discount * phc_missing_data_adj"
+    },
+    {
+      "id": "implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Nutrition prevention and primary care: spending delivered as studied",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.85,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 85% (70-95%): supplies lost or expired, campaigns missing children counted as reached, money diverted or delayed in conflict settings (UNICEF's internal audits and the Board of Auditors' 2025 report on cash transfers). Immunization and severe wasting have their own."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "section": "adjustments",
+      "label": "Leverage and funging",
+      "format": "number",
+      "formula": "@unicef.leverage_funging",
+      "explainer": "The shared figure for a private gift to UNICEF (@unicef.leverage_funging): earmarked money may cover the same work at the margin; regular resources also enable earmarked grants."
+    },
+    {
+      "id": "gift_to_grant_years",
+      "section": "adjustments",
+      "label": "Years from the gift to its spending",
+      "format": "number",
+      "formula": "@unicef.gift_to_spend_years",
+      "explainer": "The shared figure for UNICEF (@unicef.gift_to_spend_years, {{row:gift_to_grant_years}} years): cash held by UNICEF and by UNICEF USA before it is spent."
+    },
+    {
+      "id": "delay_years",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Years from spending to delivery",
+      "format": "number",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Judgment 0.3 years (0.1-0.6): from UNICEF's spending to the vaccines, food and supplies reaching children (supplies are ordered months ahead; the cost is booked on delivery to partners)."
+    },
+    {
+      "id": "benefit_midpoint_years",
+      "section": "adjustments",
+      "label": "Years to the middle of the benefit (weighted, for reading only)",
+      "format": "number",
+      "formula": "(imm_deaths * imm_years_to_deaths + sam_deaths * sam_years_to_deaths + (vas_deaths + nuo_deaths + phc_deaths) * half_year) / deaths_averted",
+      "explainer": "Each branch's own wait is in its discount."
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Discount for the waits (weighted, for reading only)",
+      "format": "percent",
+      "formula": "(imm_deaths_unadj * imm_wait_discount + sam_deaths_unadj * sam_wait_discount + (vas_deaths_unadj + nuo_deaths_unadj) * vas_wait_discount + phc_deaths_unadj * phc_wait_discount) / (imm_deaths_unadj + sam_deaths_unadj + vas_deaths_unadj + nuo_deaths_unadj + phc_deaths_unadj)",
+      "explainer": "Outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "internal_validity_adj",
+      "section": "adjustments",
+      "label": "Trust in the effects (weighted, for reading only)",
+      "format": "percent",
+      "formula": "evidence_adj",
+      "explainer": "The branches' evidence adjustments are single judgments; see evidence_adj."
+    },
+    {
+      "id": "external_validity_adj",
+      "section": "adjustments",
+      "label": "External validity (in each branch's effect)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: each branch's effect is set for UNICEF's settings (the death rates where it works, today's lower vitamin A deficiency), so nothing is left to transfer here."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Trust in the effects (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(imm_deaths_unadj * imm_evidence_adj + sam_deaths_unadj * sam_evidence_adj + vas_deaths_unadj * vas_evidence_adj + nuo_deaths_unadj * vas_evidence_adj + phc_deaths_unadj * phc_evidence_adj) / (imm_deaths_unadj + sam_deaths_unadj + vas_deaths_unadj + nuo_deaths_unadj + phc_deaths_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Would-not-have-happened share (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(imm_deaths_unadj * imm_counterfactual_adj + sam_deaths_unadj * sam_counterfactual_adj + vas_deaths_unadj * vas_counterfactual_adj + nuo_deaths_unadj * vas_counterfactual_adj + phc_deaths_unadj * phc_counterfactual_adj) / (imm_deaths_unadj + sam_deaths_unadj + vas_deaths_unadj + nuo_deaths_unadj + phc_deaths_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "UNICEF's share of the resources (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(imm_deaths_unadj * imm_attribution_share + sam_deaths_unadj * sam_attribution_share + vas_deaths_unadj * vas_attribution_share + nuo_deaths_unadj * vas_attribution_share + phc_deaths_unadj * phc_attribution_share) / (imm_deaths_unadj + sam_deaths_unadj + vas_deaths_unadj + nuo_deaths_unadj + phc_deaths_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "attribution_share_shared",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own share of the resources behind the outcome (all delivery: UNICEF's own spending, supplies and services).",
+      "credit": "delivery"
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data discount (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(imm_deaths_unadj * imm_missing_data_adj + sam_deaths_unadj * sam_missing_data_adj + vas_deaths_unadj * vas_missing_data_adj + nuo_deaths_unadj * nuo_missing_data_adj + phc_deaths_unadj * phc_missing_data_adj) / (imm_deaths_unadj + sam_deaths_unadj + vas_deaths_unadj + nuo_deaths_unadj + phc_deaths_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments (outcome-weighted average of the branches, for reading only)",
+      "format": "small",
+      "formula": "(imm_deaths_unadj * imm_total_adj + sam_deaths_unadj * sam_total_adj + vas_deaths_unadj * vas_total_adj + nuo_deaths_unadj * nuo_total_adj + phc_deaths_unadj * phc_total_adj) / (imm_deaths_unadj + sam_deaths_unadj + vas_deaths_unadj + nuo_deaths_unadj + phc_deaths_unadj)",
+      "explainer": "The outcome-weighted average of the branches, for reading only: each branch applies its own."
+    },
+    {
+      "id": "treatment_costs_share",
+      "section": "adjustments",
+      "label": "Treatment costs averted (prevention branches)",
+      "format": "percent",
+      "formula": "@givewell_shared.treatment_costs_averted * (imm_uov + vas_uov + nuo_uov) / (imm_uov + sam_uov + vas_uov + nuo_uov + phc_uov)",
+      "explainer": "GiveWell's shared supplementary share for treatment costs averted by prevention (@givewell_shared.treatment_costs_averted), on the vaccination and nutrition-prevention branches' value only: treatment of wasting and sick children averts none."
+    },
+    {
+      "id": "rebound_share",
+      "section": "adjustments",
+      "label": "Rebound in immunity",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "0: rebound immunity applies to malaria prevention only."
+    },
+    {
+      "id": "investment_of_income_share",
+      "section": "adjustments",
+      "label": "Investment of income gains",
+      "format": "percent",
+      "formula": "(vas_uov * @givewell_shared.investment_of_income_increases_vas + (imm_uov + sam_uov + nuo_uov + phc_uov) * @givewell_shared.investment_of_income_increases) / uov_deaths",
+      "explainer": "GiveWell's shared shares for income invested by families of children who survive: vitamin A's own (@givewell_shared.investment_of_income_increases_vas), the general one for the rest (@givewell_shared.investment_of_income_increases), weighted by branch value."
+    },
+    {
+      "id": "other_unmodelled_share",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Other effects not modelled (net)",
+      "format": "percent",
+      "value": {
+        "low": -0.08,
+        "best": 0.03,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "explainer": "Judgment +3% (-8% to +15%). Not modelled (+): maternal deaths averted by facility births and emergency obstetric care, polio eradication's future savings beyond the deaths counted, outbreak responses (cholera, Ebola, mpox) beyond the children counted, and UNICEF's advocacy for Gavi's replenishment ($9 billion pledged in 2025); HIV and early childhood work are counted in the primary-care branch instead. The branches reach many of the same children and each counts its all-cause effect alone; GiveWell finds the overlap of vitamin A and vaccines small (@givewell_common.interaction_between_vas_and_vaccines), so it is a small minus here. Against them (-): spending lost to diversion and fraud in conflict settings, programmes that crowd out government budgets, and vaccine-derived polio outbreaks."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Unmodelled benefits",
+      "format": "percent",
+      "formula": "treatment_costs_share + rebound_share + investment_of_income_share + other_unmodelled_share",
+      "explainer": "GiveWell-style supplementary adjustments, each its own row, summed; side effects (normalization.md 2.16), read at the shared side-effect weight as in the template.",
+      "side_effect": "added"
+    },
+    {
+      "id": "child_value_per_death",
+      "section": "outcome",
+      "label": "Value of a death of a young child",
+      "format": "number",
+      "formula": "@moral_weights.uov_per_death_under5 * $life_value_multiplier",
+      "explainer": "The site's value of a death under five (@moral_weights.uov_per_death_under5) times your value of a life."
+    },
+    {
+      "id": "imm_deaths_unadj",
+      "section": "outcome",
+      "label": "Immunization: deaths averted before adjustments",
+      "format": "integer",
+      "formula": "imm_children * imm_deaths_per_child"
+    },
+    {
+      "id": "sam_deaths_unadj",
+      "section": "outcome",
+      "label": "Severe wasting: deaths averted before adjustments",
+      "format": "integer",
+      "formula": "sam_children * sam_deaths_per_child"
+    },
+    {
+      "id": "vas_deaths_unadj",
+      "section": "outcome",
+      "label": "Vitamin A: deaths averted before adjustments",
+      "format": "integer",
+      "formula": "vas_children * vas_deaths_per_child"
+    },
+    {
+      "id": "nuo_deaths_unadj",
+      "section": "outcome",
+      "label": "Other nutrition prevention: deaths averted before adjustments",
+      "format": "integer",
+      "formula": "vas_children * vas_deaths_per_child * nutp_other_relative_value * (1 - nutp_vas_share) / nutp_vas_share",
+      "explainer": "The rest of the nutrition spending valued at its judged share of vitamin A's deaths averted per dollar."
+    },
+    {
+      "id": "phc_neo_deaths_unadj",
+      "section": "outcome",
+      "label": "Primary health care: newborn deaths averted before adjustments",
+      "format": "integer",
+      "formula": "phc_births * phc_neonatal_mortality * phc_newborn_share_averted"
+    },
+    {
+      "id": "phc_child_deaths_unadj",
+      "section": "outcome",
+      "label": "Primary health care: child deaths averted before adjustments",
+      "format": "integer",
+      "formula": "phc_children * phc_child_mortality * phc_child_share_averted"
+    },
+    {
+      "id": "phc_deaths_unadj",
+      "section": "outcome",
+      "label": "Primary health care: deaths averted before adjustments",
+      "format": "integer",
+      "formula": "phc_neo_deaths_unadj + phc_child_deaths_unadj"
+    },
+    {
+      "id": "imm_deaths",
+      "section": "outcome",
+      "label": "Immunization: deaths averted",
+      "format": "integer",
+      "formula": "imm_deaths_unadj * imm_total_adj"
+    },
+    {
+      "id": "sam_deaths",
+      "section": "outcome",
+      "label": "Severe wasting: deaths averted",
+      "format": "integer",
+      "formula": "sam_deaths_unadj * sam_total_adj"
+    },
+    {
+      "id": "vas_deaths",
+      "section": "outcome",
+      "label": "Vitamin A: deaths averted",
+      "format": "integer",
+      "formula": "vas_deaths_unadj * vas_total_adj"
+    },
+    {
+      "id": "nuo_deaths",
+      "section": "outcome",
+      "label": "Other nutrition prevention: deaths averted",
+      "format": "integer",
+      "formula": "nuo_deaths_unadj * nuo_total_adj"
+    },
+    {
+      "id": "phc_deaths",
+      "section": "outcome",
+      "label": "Primary health care: deaths averted",
+      "format": "integer",
+      "formula": "phc_deaths_unadj * phc_total_adj"
+    },
+    {
+      "id": "deaths_averted",
+      "section": "outcome",
+      "label": "Deaths averted",
+      "format": "integer",
+      "formula": "imm_deaths + sam_deaths + vas_deaths + nuo_deaths + phc_deaths"
+    },
+    {
+      "id": "imm_uov",
+      "section": "outcome",
+      "label": "Immunization: value of deaths averted",
+      "format": "number",
+      "formula": "imm_deaths * imm_value_per_death"
+    },
+    {
+      "id": "sam_uov",
+      "section": "outcome",
+      "label": "Severe wasting: value of deaths averted",
+      "format": "number",
+      "formula": "sam_deaths * child_value_per_death"
+    },
+    {
+      "id": "vas_uov",
+      "section": "outcome",
+      "label": "Vitamin A: value of deaths averted",
+      "format": "number",
+      "formula": "vas_deaths * child_value_per_death"
+    },
+    {
+      "id": "nuo_uov",
+      "section": "outcome",
+      "label": "Other nutrition prevention: value of deaths averted",
+      "format": "number",
+      "formula": "nuo_deaths * child_value_per_death"
+    },
+    {
+      "id": "neonatal_value_per_death",
+      "section": "outcome",
+      "label": "Value of a newborn's death",
+      "format": "number",
+      "formula": "@moral_weights.givewell_neonatal * $life_value_multiplier",
+      "explainer": "The site's value of a neonatal death (@moral_weights.givewell_neonatal) times your value of a life."
+    },
+    {
+      "id": "phc_uov",
+      "section": "outcome",
+      "label": "Primary health care: value of deaths averted",
+      "format": "number",
+      "formula": "(phc_neo_deaths_unadj * neonatal_value_per_death + phc_child_deaths_unadj * child_value_per_death) * phc_total_adj",
+      "explainer": "Newborn deaths at the site's neonatal value, child deaths at the under-five value."
+    },
+    {
+      "id": "uov_deaths",
+      "section": "outcome",
+      "label": "Value of deaths averted",
+      "format": "number",
+      "formula": "imm_uov + sam_uov + vas_uov + nuo_uov + phc_uov"
+    },
+    {
+      "id": "value_per_death",
+      "section": "outcome",
+      "label": "Value of a death averted (average)",
+      "format": "number",
+      "formula": "uov_deaths / deaths_averted"
+    },
+    {
+      "id": "imm_share_of_value",
+      "section": "outcome",
+      "label": "Immunization's share of the value of deaths averted (for reading only)",
+      "format": "percent",
+      "formula": "imm_uov / uov_deaths"
+    },
+    {
+      "id": "sam_share_of_value",
+      "section": "outcome",
+      "label": "Severe wasting's share of the value of deaths averted (for reading only)",
+      "format": "percent",
+      "formula": "sam_uov / uov_deaths"
+    },
+    {
+      "id": "phc_share_of_spend",
+      "section": "outcome",
+      "label": "Primary health care's share of the spending (for reading only)",
+      "format": "percent",
+      "formula": "phc_spend / program_spend"
+    },
+    {
+      "id": "phc_share_of_value",
+      "section": "outcome",
+      "label": "Primary health care's share of the value of deaths averted (for reading only)",
+      "format": "percent",
+      "formula": "phc_uov / uov_deaths"
+    },
+    {
+      "id": "uov_stillbirths",
+      "section": "outcome",
+      "label": "Value of stillbirths averted",
+      "format": "number",
+      "formula": "phc_births * phc_stillbirth_rate * phc_stillbirth_share_averted * phc_total_adj * @givewell_shared.uov_per_stillbirth * $life_value_multiplier",
+      "explainer": "Stillbirths averted by the care at births, at the site's value of a stillbirth (@givewell_shared.uov_per_stillbirth)."
+    },
+    {
+      "id": "uov_income",
+      "section": "outcome",
+      "label": "Value of later-life income",
+      "format": "number",
+      "formula": "people_reached * ln_income_gain_per_person * resource_sharing_multiplier * total_adj * $uov_per_ln_consumption",
+      "explainer": "0: no income gain is counted directly."
+    },
+    {
+      "id": "uov_morbidity",
+      "section": "outcome",
+      "label": "Value of illness averted",
+      "format": "number",
+      "formula": "(uov_deaths + uov_income) * morbidity_value_ratio"
+    },
+    {
+      "id": "dalys_bridged",
+      "section": "bridges",
+      "label": "Healthy years counted directly",
+      "format": "number",
+      "formula": "people_reached * dalys_illness_averted_per_person * total_adj"
+    },
+    {
+      "id": "uov_from_daly",
+      "section": "bridges",
+      "label": "Healthy years in units of value",
+      "format": "number",
+      "formula": "dalys_bridged * ($uov_per_daly)"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Total value",
+      "format": "number",
+      "formula": "(uov_deaths + uov_stillbirths + uov_income + uov_from_daly) * (1 + unmodelled_benefits_adj) + uov_morbidity"
+    },
+    {
+      "id": "uov_per_dollar",
+      "section": "outcome",
+      "label": "Units of value per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total"
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of cost",
+      "format": "percent",
+      "formula": "@unicef.employee_benefits_2025 / @unicef.total_expenses_2025",
+      "explainer": "UNICEF's own share from its audited accounts (Convention 1): employee benefits over total expenses, about {{row:staff_cost_share}}."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs",
+      "format": "percent",
+      "formula": "@staff_pay.gap_local_delivery",
+      "explainer": "UNICEF pays United Nations salary scales, set to match the best-paying national civil service for international staff and the best local employers for national staff, so its staff give up little pay: the lowest of the shared gaps, for locally hired delivery staff (@staff_pay.gap_local_delivery), and it only matters with credit by share of resources on."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Staff's forgone pay",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Your dollar's share of the full cost",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "uov_per_donor_dollar",
+      "section": "donor",
+      "label": "Per dollar you give",
+      "format": "small",
+      "formula": "uov_per_dollar * donor_cost_share"
+    }
+  ]
+}

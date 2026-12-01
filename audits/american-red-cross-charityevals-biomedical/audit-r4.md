@@ -1,6 +1,6 @@
 # Audit: american-red-cross-charityevals-biomedical, round 4
 Result: 3.621e-5 uov/$ = 0.0181 years of healthy life per 1,000 dollars (combined range 0.0027–0.121); cause median 0.1085 (×0.167). Verdict: pass.
-Model-sha: e38be45dd52680d43ddc003e81c5a42bc9d00f9b98374acccb78412a9960b3cf
+Model-sha: 5a12c17c3aa4f909af30d5c16975566466faa75aae1c7b8b9754fe8986bfccb8
 Rules: 0.3.13
 Scope: scoped to the changes since round 3 (`git diff a0d083b9 b76ba3ed`): `bld_rbc_revenue_share` (0.6 → 0.55, range 0.5–0.7 → 0.45–0.7, explainer) and the write-up's headline 0.018, plus whether the summary's "about a third of the resources" and "about 3% of the raw outcome" still hold. Everything else is as in round 3 and not rechecked.
 Mechanical: lint 0 high / 0 medium / 1 low (the spread, which the summary states). Invariants: none. check.ts: all valid. Simulation stable: 5% 0.22×, 50% 1×, 95% 4.07× the best guess. Nothing written to generated/.
@@ -38,3 +38,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (27 Nov 2026): Rows that typed the cardiovascular research field's yearly result, the bystander-CPR survival gain, US cardiac arrests and survivors' ages now read the shared facts added with the American Heart Association build (facts: cardiovascular_research, cardiac_arrest); best values unchanged (the Red Cross's survival-gain range widens to the 3.3-5.3 points its own interval implies). Mechanical: headline unchanged, against 1be90087.

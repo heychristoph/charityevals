@@ -1,0 +1,951 @@
+{
+  "id": "toys-for-tots-charityevals",
+  "name": "Toys for Tots: toys and books for children (charityevals' estimate)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {"USA":1},
+  "beneficiaries_note": "Our build: toys and books for low-income children in the US, Puerto Rico and the US territories.",
+  "template": "domestic-services",
+  "estimate_basis": "unit_cost",
+  "charity": "toys-for-tots",
+  "owner": "charityevals",
+  "summary": "Toys for Tots, the Marine Corps Reserve's holiday toy drive and the Marine Toys for Tots Foundation that raises money for it, buys toys and supports its local campaigns, handed toys and books to about {{row:children_served}} low-income children across the US in 2025. Valued at what the gifts save the families on the site's log-income scale, and credited by the Foundation's share of the resources behind them (its own cash against the public's donated toys and the volunteers', Marines' and partner agencies' time), it comes to about {{result}} years of healthy life per $1,000. It is low because the families are in the US, where a toy is a small share of what even a poor household spends, and because most of the toys are the public's gifts rather than the Foundation's; the biggest uncertainties are how many of the gifts families would have got anyway, how poor they are and what a donated toy is worth to them, and the one branch is discounted for missing data.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: Toys for Tots (2025)",
+    "url": "https://charityevals.org/toys-for-tots",
+    "published": "2026-11-28",
+    "retrieved": "2026-11-28"
+  },
+  "resources": [
+    {
+      "type": "data",
+      "title": "Marine Toys for Tots Foundation, Form 990 for 2025 (IRS e-file XML)",
+      "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip"
+    },
+    {
+      "type": "other",
+      "title": "BBB Wise Giving Alliance, charity review of Marine Toys for Tots Foundation (from the 2025 audited statements)",
+      "url": "https://give.org/charity-reviews/children-and-youth/marine-toys-for-tots-foundation-in-triangle-va-1599"
+    },
+    {
+      "type": "charity",
+      "title": "Marine Toys for Tots Foundation, financial documents and annual reports",
+      "url": "https://www.toysfortots.org/about-marine-corps-toys-for-tots/financial-documents"
+    },
+    {
+      "type": "data",
+      "title": "Marine Toys for Tots Foundation, audited financial statements for 2025",
+      "url": "https://www.toysfortots.org/wp-content/uploads/2026/04/Marine-Toys-for-Tots-Foundation_25-FS_Final.pdf"
+    },
+    {
+      "type": "charity",
+      "title": "Marine Toys for Tots Foundation, 2025 annual report",
+      "url": "https://www.toysfortots.org/wp-content/uploads/2026/05/WEBFnl_2025-AnnRpt.pdf"
+    },
+    {
+      "type": "data",
+      "title": "National Center for Children in Poverty, fact sheet on children in low-income families (March 2025)",
+      "url": "https://www.nccp.org/wp-content/uploads/2025/03/NCCP_FactSheets_Under-9-Years_2025_031425.pdf"
+    },
+    {
+      "type": "study",
+      "title": "Waldfogel, 'The Deadweight Loss of Christmas', American Economic Review 83(5), 1993",
+      "url": "https://www.jstor.org/stable/2117583"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "bridges",
+      "title": "Other outcomes, in this model's unit",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit (units of value for income and deaths, WELLBYs for life satisfaction, tonnes of CO₂e, chicken pain days) and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. So each moves only with its own sliders, exactly as in a model of its own unit. The rows are fixed; don't edit them."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 gives Christmas toys and books to **{1000 * children_served / cost_total} children** in low-income families in the US.",
+    "questions": {
+      "counterfactual_adj": "What share of the gifts would the families not have got from other toy drives or relatives?",
+      "recipients_consumption_share": "How poor are the families, as a share of what an average American spends?",
+      "inkind_cash_equivalence": "What is a dollar of donated toys worth to a family, against a dollar in cash?",
+      "unmodelled_benefits_adj": "How much do the gifts do beyond the money they save the family, such as a child's happiness at Christmas?",
+      "volunteer_hours_each": "How many hours does each volunteer give in a year?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Toys for Tots"
+      },
+      {
+        "op": "÷ {cost_total / children_served|$}",
+        "text": "of the Foundation's own money per child given toys"
+      },
+      {
+        "total": "1000 * children_served / cost_total",
+        "text": "children given toys or books"
+      },
+      {
+        "op": "× {result / (1000 * children_served / cost_total)}",
+        "text": "years of healthy life for each, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "program_expenses_reported",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Program service expenses as reported, donated toys included, 2025",
+      "format": "usd",
+      "value": 391946605,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Part IX line 25, column (B): 391,946,605"
+      },
+      "explainer": "All programme spending in the year to 31 December 2025, the latest with audited accounts (the audit's own total, $400.2 million, adds $11.0 million of donated media, storage and legal services that the Form 990 leaves out; Schedule D Part XII line 2a). It includes the toys handed out at their recorded value, donated and bought alike."
+    },
+    {
+      "id": "total_expenses_reported",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses as reported, donated toys included, 2025",
+      "format": "usd",
+      "value": 405633766,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Part IX line 25, column (A): 405,633,766"
+      },
+      "explainer": "Programme, management and fundraising, same year and form."
+    },
+    {
+      "id": "toys_distributed",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Toys and books handed out, at their recorded value, 2025",
+      "format": "usd",
+      "value": 370693492,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Part IX line 24a, 'Toys distributed', columns (A) and (B): 370,693,492"
+      },
+      "explainer": "Every toy and book the local campaigns and the Foundation handed out in the year, donated and bought, at the value booked when they came in."
+    },
+    {
+      "id": "donated_toys_received",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated toys received, at their recorded value, 2025",
+      "format": "usd",
+      "value": 335389627,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Schedule M line 25 (other: 'Toys'): 24,017,675 items, 335,389,627, method 'Vendor and statistic'"
+      },
+      "explainer": "The toys members of the public and companies gave in the year (24.0 million items), valued from vendors' prices and the Foundation's statistical average per toy. The audited statements give the same figure (Give.org's summary of them)."
+    },
+    {
+      "id": "inventory_boy",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Toys in stock at the start of 2025",
+      "format": "usd",
+      "value": 29853687,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Part X line 8, column (A): 29,853,687"
+      },
+      "explainer": "Inventories for use: toys held at the start of the year."
+    },
+    {
+      "id": "inventory_eoy",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Toys in stock at the end of 2025",
+      "format": "usd",
+      "value": 50642333,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Part X line 8, column (B): 50,642,333"
+      },
+      "explainer": "Inventories for use at the end of the year: the stock grew, so some of the year's toys were not yet handed out."
+    },
+    {
+      "id": "toys_acquired",
+      "section": "cost",
+      "label": "Toys acquired in 2025 (handed out plus added to stock)",
+      "format": "usd",
+      "formula": "toys_distributed + inventory_eoy - inventory_boy",
+      "explainer": "What came in during the year: the toys handed out plus the growth in stock."
+    },
+    {
+      "id": "donated_share_of_toys",
+      "section": "cost",
+      "label": "Share of the toys that were donated rather than bought",
+      "format": "percent",
+      "formula": "donated_toys_received / toys_acquired",
+      "explainer": "Donated toys over all the toys acquired; the rest the Foundation bought with its cash. The accounts don't split the toys handed out, so they are taken to be donated in the same share as those acquired."
+    },
+    {
+      "id": "donated_toys_distributed",
+      "section": "cost",
+      "label": "Donated toys handed out, at their recorded value",
+      "format": "usd",
+      "formula": "toys_distributed * donated_share_of_toys",
+      "explainer": "Other people's gifts in kind: they leave the cost and enter the credit share below (Convention 2)."
+    },
+    {
+      "id": "donated_boxes",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Donated collection boxes, at their recorded value, 2025",
+      "format": "usd",
+      "value": 517588,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Schedule M line 25 (other: 'Collect. boxes'): 19,243,836 items, 517,588, valued by vendor"
+      },
+      "explainer": "Cardboard collection boxes a supplier gave: in kind, so out of the cost and into the credit share."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Programme spending in the Foundation's own money, 2025",
+      "format": "usd",
+      "formula": "program_expenses_reported - donated_toys_distributed - donated_boxes",
+      "explainer": "The toy and book distribution, literacy and public-information programmes in the Foundation's own cash: the toys it bought, shipping, warehousing, support to the local campaigns and its public-information work (joint costs with fundraising appeals, $6.1 million, Part III line 4b, part of running the campaign). The donated toys and boxes are others' resources and enter the credit share below instead. All of the Foundation's programmes are this one model."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total expenses in the Foundation's own money, 2025",
+      "format": "usd",
+      "formula": "total_expenses_reported - donated_toys_distributed - donated_boxes",
+      "explainer": "All expenses less the donated toys and boxes (off both sides of the overhead ratio, Convention 2)."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Program expenses in the Foundation's own money (all programmes)",
+      "format": "usd",
+      "formula": "program_expenses_reported - donated_toys_distributed - donated_boxes",
+      "explainer": "The base over which management and fundraising are spread: every programme, in cash."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ program expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads management and fundraising over programs in proportion to their cost, as GiveWell and ACE do."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled program, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "children_served",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Children given toys or books, 2025",
+      "format": "integer",
+      "value": 10700000,
+      "kind": "observed",
+      "source": {
+        "title": "BBB Wise Giving Alliance, charity review of Marine Toys for Tots Foundation (issued May 2026, from the 2025 audited financial statements)",
+        "url": "https://give.org/charity-reviews/children-and-youth/marine-toys-for-tots-foundation-in-triangle-va-1599",
+        "retrieved": "2026-11-28",
+        "page": "Programs",
+        "quote": "In 2025, Toys for Tots reports that it distributed 24 million toys and books to over 10.7 million children."
+      },
+      "explainer": "The charity's own count, summed over about 870 local campaigns that sign children up through social-service agencies, schools and churches (the Form 990 says over 10 million, Part III line 4a). Some families sign up with more than one campaign or programme: that is in implementation_adj."
+    },
+    {
+      "id": "children_per_family",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Children served per family",
+      "format": "number",
+      "value": {
+        "low": 1.5,
+        "best": 1.9,
+        "high": 2.4
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the site's household sizes for US families with children (@household_size.united_states_one_parent_with_children 3.0 and @household_size.united_states_married_with_children_6_17 4.2, persons per household) leave about two children per family after the parents, and the Census Bureau's average of own children per family with children has stayed just under two since 1990 (Current Population Survey, Figure FM-3). Most campaigns serve children up to 12 or 14, so some older siblings get nothing: 1.9, range 1.5 to 2.4.",
+      "unit": "children"
+    },
+    {
+      "id": "households_reached",
+      "section": "reach",
+      "label": "Families given toys, 2025",
+      "format": "integer",
+      "formula": "children_served / children_per_family",
+      "explainer": "Children over the children per family: the gift is the family's, and its money value is spread over everyone in the household."
+    },
+    {
+      "id": "one_parent_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of the families with one parent",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.55,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the families are low-income families with children, referred by agencies; in Census poverty tables, more of the poor children live with one parent than with a married couple. 55%, range 40% to 70%."
+    },
+    {
+      "id": "household_size",
+      "section": "reach",
+      "label": "People per household",
+      "format": "number",
+      "formula": "one_parent_share * @household_size.united_states_one_parent_with_children + (1 - one_parent_share) * @household_size.united_states_married_with_children_6_17",
+      "explainer": "The site's household sizes for one-parent families and married couples with children of school age, mixed by the share above.",
+      "unit": "people"
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "People reached",
+      "format": "integer",
+      "formula": "households_reached * household_size"
+    },
+    {
+      "id": "cost_per_person",
+      "section": "reach",
+      "label": "Cost per person reached",
+      "format": "usd",
+      "formula": "cost_total / people_reached",
+      "explainer": "Context: the Foundation's own cost, with overhead, per person in the families given toys."
+    },
+    {
+      "id": "ls_gain_per_person_year",
+      "section": "effect",
+      "label": "Life satisfaction gained per person per year while the effect lasts (points, 0-10)",
+      "format": "number",
+      "unit": "points",
+      "explainer": "0: the toys are counted as the money they save the family on the log-income scale below, as the family recipe asks; a wellbeing effect of the same gift would count the same change twice, and no study measures the life satisfaction of children or parents given holiday toys against a control group. The joy of a gift beyond what the family would pay for it is in unmodelled_benefits_adj.",
+      "formula": "0"
+    },
+    {
+      "id": "ls_effect_years",
+      "section": "effect",
+      "label": "Years the wellbeing effect lasts",
+      "format": "number",
+      "unit": "years",
+      "explainer": "1: no wellbeing branch (above), so this only keeps the template's row.",
+      "formula": "1"
+    },
+    {
+      "id": "wellbys_per_person",
+      "section": "effect",
+      "label": "WELLBYs per person reached, discounted",
+      "format": "number",
+      "formula": "ls_gain_per_person_year * pv_annuity_due(1, $discount_rate, ls_effect_years)",
+      "unit": "WELLBYs",
+      "explainer": "Point-years, discounted at the shared rate."
+    },
+    {
+      "id": "toys_market_value",
+      "section": "effect",
+      "label": "Toys handed out, at what they would cost in a shop",
+      "format": "usd",
+      "formula": "donated_toys_distributed * @united_states.donated_new_toys_value_vs_recorded + (toys_distributed - donated_toys_distributed)",
+      "explainer": "The donated toys at the shared ratio of market value to recorded value for new toys the public gives (@united_states.donated_new_toys_value_vs_recorded, 1, range 0.75 to 1.1): they are bought in shops shortly before they are given, and the Foundation books them at a statistical average per toy, about $14 an item in 2025 and $23 in 2024 (Schedule M of each year's Form 990). The toys the Foundation bought at their cost."
+    },
+    {
+      "id": "inkind_cash_equivalence",
+      "section": "effect",
+      "label": "What a dollar of toys is worth to the family, against a dollar of cash",
+      "format": "percent",
+      "formula": "@aid_value.inkind_goods_vs_cash",
+      "explainer": "The shared figure for goods given in kind (@aid_value.inkind_goods_vs_cash, 0.7, range 0.45 to 0.9): a toy chosen by someone else is worth less to the family than its price, though most low-income parents would have spent some money on presents anyway. Waldfogel's survey of Christmas gifts (American Economic Review, 1993) found recipients value gifts at roughly two thirds to nine tenths of their price, within the range."
+    },
+    {
+      "id": "gift_value",
+      "section": "effect",
+      "label": "The toys' value to the families who got them",
+      "format": "usd",
+      "formula": "toys_market_value * inkind_cash_equivalence"
+    },
+    {
+      "id": "value_per_person",
+      "section": "effect",
+      "label": "Value received per person in the year (US$)",
+      "format": "usd",
+      "explainer": "The toys' value to the families, spread over everyone in them, in the year.",
+      "formula": "gift_value / people_reached"
+    },
+    {
+      "id": "consumption_mean",
+      "section": "effect",
+      "label": "Average consumption per person in the country by the household survey (US$)",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024",
+      "explainer": "The Consumer Expenditure Survey's spending per person in the US, 2024: the household-survey base whose ratio for the people served scales it."
+    },
+    {
+      "id": "recipients_consumption_share",
+      "section": "effect",
+      "label": "The people served's consumption per person, as a share of the average",
+      "format": "percent",
+      "explainer": "The shared figure for people getting US food aid (@united_states.food_aid_recipients_consumption_share, range 20-50%): local campaigns set their own rules, take families referred by social-service agencies, schools and churches, and those that publish a rule use limits like food aid's: Madison's campaign uses the WIC income standards (185% of the poverty line; a family of four under $45,510 in 2017) and asks for proof of income such as WIC papers (Madison365, 12 October 2017, https://madison365.com/toys-tots-now-requires-person-preregistration-two-forms-id-child/, retrieved 2026-11-28), and Nebraska 211's listings for the Omaha and Lincoln campaigns accept a Medicaid letter or food-stamp card as proof (search.ne211.org). So the same people food pantries and SNAP serve.",
+      "formula": "@united_states.food_aid_recipients_consumption_share"
+    },
+    {
+      "id": "baseline_consumption",
+      "section": "effect",
+      "label": "The people served's consumption per person (US$)",
+      "format": "usd",
+      "formula": "consumption_mean * recipients_consumption_share"
+    },
+    {
+      "id": "income_years",
+      "section": "effect",
+      "label": "Years the help keeps its money value for the people served",
+      "format": "number",
+      "unit": "years",
+      "explainer": "1: the gift frees what the family would have spent on presents in the year, and a toy is used up within about that time on the site's yearly scale.",
+      "formula": "1"
+    },
+    {
+      "id": "ln_gain_per_person",
+      "section": "effect",
+      "label": "ln(consumption) gain per person, discounted",
+      "format": "number",
+      "formula": "ln(1 + value_per_person / baseline_consumption) * pv_annuity_due(1, $discount_rate, income_years)",
+      "explainer": "The site's one log-income scale at the clients' own consumption: a dollar does far less for a US household than for one living on a few dollars a day."
+    },
+    {
+      "id": "dalys_averted_per_person",
+      "section": "effect",
+      "label": "Illness averted per person reached, in DALYs (before adjustments)",
+      "format": "small",
+      "unit": "DALYs",
+      "explainer": "0: no evidence that holiday toys change children's or parents' health.",
+      "formula": "0"
+    },
+    {
+      "id": "deaths_averted_per_person",
+      "section": "effect",
+      "label": "Deaths averted per person reached (before adjustments)",
+      "format": "small",
+      "explainer": "0: toys avert no deaths; the template's age rows below only keep the shared value of a death.",
+      "formula": "0"
+    },
+    {
+      "id": "share_under5",
+      "section": "effect",
+      "label": "Share of the deaths averted that are of children under five",
+      "format": "percent",
+      "explainer": "0: no deaths are counted (above); kept so the shared value of a death stays in the model.",
+      "formula": "0"
+    },
+    {
+      "id": "share_5_14_of_over5",
+      "section": "effect",
+      "label": "Of the deaths averted at five or older, share aged 5 to 14",
+      "format": "percent",
+      "explainer": "0: no deaths are counted (above); kept so the shared value of a death stays in the model.",
+      "formula": "0"
+    },
+    {
+      "id": "share_15_49_of_over15",
+      "section": "effect",
+      "label": "Of the deaths averted at 15 or older, share aged 15 to 49",
+      "format": "percent",
+      "explainer": "Half: no deaths are counted (above), so this has no effect; kept so the shared value of a death stays in the model.",
+      "formula": "0.5"
+    },
+    {
+      "id": "value_per_death",
+      "section": "effect",
+      "label": "Value of a death averted (units of value)",
+      "format": "number",
+      "formula": "(share_under5 * @moral_weights.uov_per_death_under5 + (1 - share_under5) * (share_5_14_of_over5 * @moral_weights.uov_per_death_age_5_14 + (1 - share_5_14_of_over5) * (share_15_49_of_over15 * @moral_weights.uov_per_death_age_15_49 + (1 - share_15_49_of_over15) * @moral_weights.uov_per_death_age_50_74))) * $life_value_multiplier",
+      "unit": "units of value",
+      "explainer": "GiveWell's moral weights by the age band of each death, times your value of a life: the site's one value of a death."
+    },
+    {
+      "id": "evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Evidence adjustment (how far the toys' value can be trusted), a multiplier",
+      "format": "multiple",
+      "value": {
+        "low": 0.9,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. The toys handed out are audited; their valuation is the shared market-value ratio for donated new toys (toys_market_value), and how well a gift chosen by someone else suits the child is the shared in-kind ratio (inkind_cash_equivalence), so neither is asked again here (Convention 5). 1, low 0.9 for items booked above any shop price (books and small items averaged with larger toys)."
+    },
+    {
+      "id": "counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the gifts the families wouldn't have got anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, anchored on the other drives' size against the need. About 35% of US children under 18 live in low-income families, below twice the poverty line (National Center for Children in Poverty, fact sheet of March 2025, https://www.nccp.org/wp-content/uploads/2025/03/NCCP_FactSheets_Under-9-Years_2025_031425.pdf, p. 1), about 25 million of roughly 73 million children, and Toys for Tots reaches 10.7 million of them; The Salvation Army counts 2,562,029 holiday-assistance touchpoints, Angel Tree gifts and holiday meals together (The Salvation Army USA, 2026 National Annual Report, p. 21, https://dam.redshieldtoolkit.org/asset/3f64b200-2662-4124-b458-e21cb70e49cc/2026-National-Annual-Report.pdf), and churches, schools and fire departments run smaller drives. Some campaigns turn away families signed up with any similar programme (Madison365, 12 October 2017), so the two mostly serve different families. Without Toys for Tots, the other drives could take on a fraction of its 10.7 million children, more if the public's toys moved to them, and relatives would give some families more: 60% of the gifts not replaced, range 35% (the public's toys and drives mostly move over) to 85% (the other drives stay their size). What parents would have bought themselves is not here: the gift frees that money, counted above."
+    },
+    {
+      "id": "volunteers",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Volunteers, 2025",
+      "format": "integer",
+      "value": 61968,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Part I line 6: 61,968"
+      },
+      "explainer": "The Foundation's count of the volunteers behind the local campaigns: coordinators (often Marine Corps League members and veterans), drivers, sorters and the people who staff distribution days."
+    },
+    {
+      "id": "volunteer_hours_each",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Hours each volunteer gives in the year",
+      "format": "number",
+      "value": {
+        "low": 5,
+        "best": 15,
+        "high": 40
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: most volunteers sort or hand out toys for a few shifts in November and December, while local coordinators work for weeks. 15 hours, range 5 to 40.",
+      "unit": "hours"
+    },
+    {
+      "id": "volunteer_hour_value",
+      "section": "adjustments",
+      "label": "Value of a volunteer hour (US$)",
+      "format": "usd",
+      "formula": "@united_states.volunteer_hour_value_2025",
+      "explainer": "The shared US volunteer hour (average private-sector earnings outside farm and management jobs): the local wage Convention 2 asks for."
+    },
+    {
+      "id": "marine_hours",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Hours Marines give to the campaigns on duty in the year",
+      "format": "integer",
+      "value": {
+        "low": 100000,
+        "best": 300000,
+        "high": 1000000
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. Toys for Tots has been an official mission of the Marine Corps Reserve since 1995 (Wikipedia, citing the program's chronology): reserve units and their active-duty staff run the campaigns where they are based, and Marine Corps League detachments run most of the rest. About 870 local campaigns; if about 300 are run by units with a handful of Marines giving 100 to 300 hours each in the season, about 300,000 hours, range 100,000 to 1 million. Valued at the US volunteer hour, roughly a junior Marine's pay and benefits. The government pays it and would run the program with or without the Foundation (it did from 1947 to 1991), so it is a co-funder's resource (Convention 2).",
+      "unit": "hours"
+    },
+    {
+      "id": "agency_cost_per_child",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Partner agencies' cost of signing up and handing out to a child (US$)",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 2,
+        "high": 5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: social-service agencies, schools and churches check families' eligibility and often hand out the toys; a caseworker's quarter hour per family at about $30 an hour is about $4 a child at two children a family, and much of it is done by staff already meeting the family. $2, range $0.50 to $5."
+    },
+    {
+      "id": "donated_services",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Donated media, storage and legal services, 2025",
+      "format": "usd",
+      "value": 11042560,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Schedule D Part XII line 2a, donated services and use of facilities: 11,042,560"
+      },
+      "explainer": "Advertising time and space donated for the campaign ($10.7 million), warehouse space and legal work (Give.org's summary of the audited statements): in the audited accounts but not the Form 990, and others' resources."
+    },
+    {
+      "id": "donated_toys_market",
+      "section": "adjustments",
+      "label": "Donated toys at market value (others' resources)",
+      "format": "usd",
+      "formula": "donated_toys_distributed * @united_states.donated_new_toys_value_vs_recorded",
+      "explainer": "The same market value the effect uses, as Convention 2 asks."
+    },
+    {
+      "id": "others_resources",
+      "section": "adjustments",
+      "label": "Others' resources behind the gifts (US$)",
+      "format": "usd",
+      "formula": "donated_toys_market + donated_boxes + donated_services + volunteers * volunteer_hours_each * volunteer_hour_value + marine_hours * volunteer_hour_value + children_served * agency_cost_per_child",
+      "explainer": "The public's and companies' donated toys and boxes, donated services, volunteers' and Marines' hours and the partner agencies' work."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "This charity's share of the resources behind the outcome",
+      "format": "percent",
+      "explainer": "Convention 2: the Foundation's own cash (with overhead) over that plus everyone else's resources behind the same gifts. Most of the toys are the public's, so the Foundation is credited with a small share of their value.",
+      "formula": "cost_total / (cost_total + others_resources)"
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used",
+      "format": "percent",
+      "formula": "attribution_share_shared",
+      "explainer": "The charity's share of the resources behind the outcome; it applies whichever way credit is shared."
+    },
+    {
+      "id": "implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the toys handed out that reach a child at all",
+      "format": "percent",
+      "value": {
+        "low": 0.95,
+        "best": 0.98,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: only toys that reach no one (damaged, lost or thrown away before use) are a loss here. A family signed up with several campaigns still gets the value of the toys it is given, so duplicate counting of children changes the value per person, not the total (and barely moves it); families above the income limits are in recipients_consumption_share; and a toy given away unopened still reaches someone, its loss priced in the in-kind ratio. 98%, range 95% to 100%."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Leverage and funging",
+      "format": "multiple",
+      "value": {
+        "low": 0.9,
+        "best": 1,
+        "high": 1.05
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: 1. No government would pay for the toys if the Foundation didn't, and the Marine Corps' own time is in the credit share; the Foundation's support may pull in more public donations (above 1) or its bought toys may replace some the public would have given (below)."
+    },
+    {
+      "id": "net_assets",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Net assets at the end of 2025",
+      "format": "usd",
+      "value": 236644805,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Part X line 33, column (B): 236,644,805"
+      },
+      "explainer": "Everything the Foundation holds, the endowment included."
+    },
+    {
+      "id": "endowment",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Endowment fund at the end of 2025",
+      "format": "usd",
+      "value": 225997426,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Schedule D Part V line 1a, column (a), end of year balance: 225,997,426 (99.2% board-designated)"
+      },
+      "explainer": "Board-designated quasi-endowment whose earnings pay staff and support costs (Schedule D Part XIII): a new gift for the campaign doesn't wait behind it."
+    },
+    {
+      "id": "endowment_additions",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Money added to the endowment in 2025",
+      "format": "usd",
+      "value": 20788646,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Schedule D Part V line 1b, column (a), contributions: 20,788,646"
+      },
+      "explainer": "What the board moved into the endowment in the year, from the year's gifts or surplus. Context: the anchor of endowment_share_of_gifts, shown for reference."
+    },
+    {
+      "id": "cash_contributions",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Cash gifts received in 2025",
+      "format": "usd",
+      "value": 90116888,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Part VIII line 1h, total contributions 426,024,103, less line 1g, noncash contributions 335,907,215"
+      },
+      "explainer": "Gifts of money in the year, the toys and boxes given in kind left out. Context: the anchor of endowment_share_of_gifts, shown for reference."
+    },
+    {
+      "id": "endowment_share_of_gifts",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of a new gift that goes into the endowment",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.23,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, anchored on 2025: the board moved {{row:endowment_additions}} into the endowment, about 23% of the year's cash gifts (endowment_additions / cash_contributions). Low 0 (a gift for the campaign is spent in the season), high 1 (every new dollar ends up behind the endowment)."
+    },
+    {
+      "id": "gift_to_grant_years",
+      "section": "adjustments",
+      "label": "Years from a gift to its use",
+      "format": "number",
+      "formula": "(net_assets - endowment) / total_expenses + endowment_share_of_gifts * endowment / total_expenses",
+      "explainer": "Money available for operations over a year's cash spending (a gift spent within the campaign), plus, for the share of a gift that goes into the endowment, the endowment over a year's cash spending. The endowment pays the staff and support costs (Schedule D), and spends about 2% of itself a year.",
+      "unit": "years"
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Discount for the wait before a gift is spent",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ (0 - gift_to_grant_years)",
+      "explainer": "The wait discounted at the shared rate."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured for this charity",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin (the shared missing-data step): the toys handed out are audited and the children counted by the charity, but what the gifts are worth to the families (their market value, the in-kind ratio, how poor the families are) is shared figures and judgment, with no measurement for Toys for Tots."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined",
+      "format": "multiple",
+      "formula": "evidence_adj * counterfactual_adj * attribution_share * implementation_adj * leverage_funging_adj * wait_discount * missing_data_adj",
+      "explainer": "The product of the adjustments above."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Benefits and harms not modelled, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": -0.05,
+        "best": 0.05,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "explainer": "Not modelled, with signs: the joy of a Christmas present for a child and the relief for parents who couldn't afford one, beyond what the family would pay for the toy (+; some studies find people value gifts above their price, List and Shogren 1998); books from the literacy programme encouraging reading (+); volunteers' and Marines' own satisfaction (+); donated toys displacing some shop sales, and the plastic and packaging thrown away (-). +5%, range -5% to +20%.",
+      "side_effect": "added"
+    },
+    {
+      "id": "uov_bridged",
+      "section": "bridges",
+      "label": "Income gained and deaths averted, in GiveWell units of value (before adjustments)",
+      "format": "number",
+      "formula": "people_reached * (ln_gain_per_person * $uov_per_ln_consumption + deaths_averted_per_person * value_per_death)",
+      "unit": "UoV"
+    },
+    {
+      "id": "dalys_from_uov",
+      "section": "bridges",
+      "label": "Income gained and deaths averted, in healthy years",
+      "format": "number",
+      "formula": "uov_bridged / ($uov_per_daly)",
+      "unit": "DALYs",
+      "explainer": "The bridge from UoV into healthy years (docs/normalization.md 2.6): fixed, don't edit."
+    },
+    {
+      "id": "wellbys_bridged",
+      "section": "bridges",
+      "label": "Life satisfaction gained, in wellbeing-adjusted life years (before adjustments)",
+      "format": "number",
+      "formula": "people_reached * wellbys_per_person",
+      "unit": "WELLBYs"
+    },
+    {
+      "id": "dalys_from_wellby",
+      "section": "bridges",
+      "label": "Life satisfaction gained, in healthy years",
+      "format": "number",
+      "formula": "wellbys_bridged * ($daly_per_wellby * $uov_per_daly) / ($uov_per_daly)",
+      "unit": "DALYs",
+      "explainer": "The bridge from WELLBYs into healthy years (docs/normalization.md 2.6): fixed, don't edit."
+    },
+    {
+      "id": "dalys_direct",
+      "section": "outcome",
+      "label": "Healthy years counted directly (before adjustments)",
+      "format": "number",
+      "formula": "people_reached * dalys_averted_per_person",
+      "unit": "DALYs"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Years of healthy life",
+      "format": "number",
+      "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * total_adj * (1 + unmodelled_benefits_adj)",
+      "unit": "DALYs",
+      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments."
+    },
+    {
+      "id": "dalys_per_dollar",
+      "section": "outcome",
+      "label": "Years of healthy life per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total",
+      "unit": "DALYs / $"
+    },
+    {
+      "id": "staff_pay",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Staff pay and benefits, 2025",
+      "format": "usd",
+      "value": 4139647,
+      "kind": "observed",
+      "source": {
+        "title": "Marine Toys for Tots Foundation, Form 990 for the year ended 31 December 2025 (IRS e-file XML, object 202621179349301422)",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2026/2026_TEOS_XML_05A.zip",
+        "retrieved": "2026-11-28",
+        "page": "Part IX lines 5, 7, 8, 9, 10, column (A): 2,150,819 + 1,432,549 + 161,306 + 157,669 + 237,304"
+      },
+      "explainer": "Officers' and other salaries, pension contributions, benefits and payroll taxes of the Foundation's 30 staff."
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of program cost",
+      "format": "percent",
+      "formula": "staff_pay / total_expenses",
+      "explainer": "The Foundation's own staff pay over its cash expenses, its figure in place of the shared default (Convention 1)."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_local_delivery",
+      "explainer": "The shared gap for staff delivering services at home: the Foundation's staff run logistics, fundraising and support for the campaigns at US nonprofit pay."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "dalys_per_donor_dollar",
+      "section": "donor",
+      "label": "Years of healthy life per dollar you give",
+      "format": "small",
+      "formula": "dalys_per_dollar * donor_cost_share",
+      "unit": "Years of healthy life / $"
+    }
+  ],
+  "output": {
+    "row": "dalys_per_donor_dollar",
+    "unit": "daly",
+    "label": "Years of healthy life per dollar you give",
+    "native": {
+      "row": "dalys_per_dollar",
+      "unit": "daly"
+    }
+  }
+}
