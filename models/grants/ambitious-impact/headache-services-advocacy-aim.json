@@ -48,7 +48,7 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 pays for **{1000 / charity_discounted_costs|%} of a campaign** for Ukraine's government to open specialist headache clinics, so that **people with migraine get diagnosed and treated**; the government's money for the clinics would have done more good where it was.","questions":{"years_counted":"How many years sooner do the clinics come because of the campaign?","mobiliser_share":"How much of the good and harm done with the government's money counts as the campaign's own?","probability_of_success":"What is the chance the campaign gets the government to open the clinics?","expected_adherence_to_treatment":"What share of patients stick to the treatment?","disability_weight_for_migraine":"How bad is living with migraine, from 0 (full health) to 1 (as bad as death)?","discount_rate":"How much less does good done next year count than good done today?"},"steps":[{"total":"1000|$","text":"given to a new charity advocating for government headache clinics, as Ambitious Impact proposed it"},{"op":"÷ {charity_discounted_costs|$}","text":"the cost of its whole campaign, in today's money, allowing that it stops early if it is losing"},{"total":"1000 / charity_discounted_costs|%","text":"of the campaign for headache clinics in Ukraine"},{"op":"× {discounted_health_benefit_dalys}","text":"years of healthy life the clinics bring people with migraine over the years they count, allowing for the campaign's small chance of success"},{"total":"1000 * discounted_health_benefit_dalys / charity_discounted_costs","text":"years of healthy life the clinics bring, as Ambitious Impact counts them"},{"op":"− {1000 * discounted_health_benefit_dalys * gov_cost_share_of_good / charity_discounted_costs}","text":"years of healthy life the government's money for the clinics would have brought where it was"},{"total":"1000 * discounted_health_benefit_dalys * (1 - gov_cost_share_of_good) / charity_discounted_costs","text":"years of healthy life on balance: a loss"},{"op":"× {result / (1000 * discounted_health_benefit_dalys * (1 - gov_cost_share_of_good) / charity_discounted_costs)|%}","text":"the campaign's share of what is done with the government's money, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {"sentence":"$1,000 pays for **{1000 / charity_discounted_costs|%} of a campaign** for Ukraine's government to open specialist headache clinics, so that **people with migraine get diagnosed and treated**; the government's money for the clinics would have done more good where it was.","questions":{"years_counted":"How many years sooner do the clinics come because of the campaign?","mobiliser_share":"How much of the good and harm done with the government's money counts as the campaign's own?","probability_of_success":"What is the chance the campaign gets the government to open the clinics?","migraine_attack_time_share":"What share of the year does a clinic patient spend in a migraine attack?","discount_rate":"How much less does good done next year count than good done today?"},"steps":[{"total":"1000|$","text":"given to a new charity advocating for government headache clinics, as Ambitious Impact proposed it"},{"op":"÷ {charity_discounted_costs|$}","text":"the cost of its whole campaign, in today's money, allowing that it stops early if it is losing"},{"total":"1000 / charity_discounted_costs|%","text":"of the campaign for headache clinics in Ukraine"},{"op":"× {discounted_health_benefit_dalys}","text":"years of healthy life the clinics bring people with migraine over the years they count, allowing for the campaign's small chance of success"},{"total":"1000 * discounted_health_benefit_dalys / charity_discounted_costs","text":"years of healthy life the clinics bring, as Ambitious Impact counts them"},{"op":"− {1000 * discounted_health_benefit_dalys * gov_cost_share_of_good / charity_discounted_costs}","text":"years of healthy life the government's money for the clinics would have brought where it was"},{"total":"1000 * discounted_health_benefit_dalys * (1 - gov_cost_share_of_good) / charity_discounted_costs","text":"years of healthy life on balance: a loss"},{"op":"× {(1000 * discounted_health_benefit_dalys * (1 - gov_cost_share_of_good) * mobiliser_share / charity_discounted_costs) / (1000 * discounted_health_benefit_dalys * (1 - gov_cost_share_of_good) / charity_discounted_costs)|%}","text":"the campaign's share of what is done with the government's money"},{"total":"1000 * discounted_health_benefit_dalys * (1 - gov_cost_share_of_good) * mobiliser_share / charity_discounted_costs|y","text":"years of healthy life on balance credited to the campaign"},{"op":"× {result / (1000 * discounted_health_benefit_dalys * (1 - gov_cost_share_of_good) * mobiliser_share / charity_discounted_costs)|%}","text":"less for thin evidence and the estimate's age, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "discount_rate",
@@ -157,9 +157,10 @@
     "url": "https://docs.google.com/spreadsheets/d/1y7xNcMv1kFNqQ4tHKaPWt-lTuTpG583fEKUJpjbGwV4/edit",
     "cell": "Main CEA (without education cam!B21"
    },
-   "explainer": "Ambitious Impact's best guess that the campaign wins government headache clinics. Experts it spoke to named the lack of government support as the main barrier: even successful clinics in Georgia got no government backing. From the fifth year the charity's costs are also weighted by this chance: it is assumed to stop after four years if it is not succeeding. Not drawn as one event (normalization.md 2.18) here: at a 5% chance whose result in our view is a net harm, every 5% to 95% point of the drawn results is a miss, which the simulation check reads as broken draws; it is drawn as an uncertain chance instead.",
+   "explainer": "Ambitious Impact's best guess that the campaign wins government headache clinics. Experts it spoke to named the lack of government support as the main barrier: even successful clinics in Georgia got no government backing. From the fifth year the charity's costs are also weighted by this chance: it is assumed to stop after four years if it is not succeeding. Drawn as one event (normalization.md 2.18): the campaign wins the clinics or it doesn't; a miss also stops the charity after year 4 (the years 5 to 7 costs read this row).",
    "format": "percent",
-   "domain": "share"
+   "domain": "share",
+   "single_event": true
   },
   {
    "id": "charity_costs_year_5",
@@ -867,7 +868,7 @@
    "format": "number",
    "formula": "$win_years_counted",
    "published": 47,
-   "explainer": "Changed for consistency: reads the shared \"Years a won reform counts before it would have come anyway\" (5 by default), like every model that credits a won reform. Ambitious Impact counts the government's clinics for every year of its sheet once they open, years 4 to 50 (47 years), the health benefit and the government's costs cut each year by its 5% chance that the government would have opened them anyway (the next row); that span is kept as the evaluator's and used in the evaluator view. Our view counts the health benefit and the government's costs for this many years from year 4. The wait and every year counted are discounted at \"Next year's good counts less by\", as Ambitious Impact's sheet does."
+   "explainer": "Changed for consistency: reads the shared \"Years a won reform counts before it would have come anyway\" (5 by default), like every model that credits a won reform. Ambitious Impact counts the government's clinics for every year of its sheet once they open, years 4 to 50 (47 years), the health benefit and the government's costs cut each year by its 5% chance that the government would have opened them anyway (the next row); that span is kept as the evaluator's and used in the evaluator view. Our view counts the clinics as brought forward by this many years: each year's benefit and government cost is AIM's ramp (six more clinics a year from year 4, all of about 61 from year 13) less the same ramp starting this many years later, so the years counted add up to this many years of the full system, as with a change that takes effect at once. The wait and every year counted are discounted at \"Next year's good counts less by\", as Ambitious Impact's sheet does."
   },
   {
    "id": "likelihood_law_passes_anyway_each_year",
@@ -1220,7 +1221,7 @@
    "label": "Number of clinics opened per year",
    "section": "main_cea_without_education_cam",
    "value": 6.0,
-   "kind": "estimate",
+   "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1y7xNcMv1kFNqQ4tHKaPWt-lTuTpG583fEKUJpjbGwV4/edit",
@@ -1248,7 +1249,7 @@
    "id": "government_costs_year_4",
    "label": "Government costs, year 4",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (4 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success * max(0, min(1, years_counted - 0))",
+   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (4 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 4 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 182094.2199,
    "format": "usd",
    "source": {
@@ -1261,7 +1262,7 @@
    "id": "government_costs_year_5",
    "label": "Government costs, year 5",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (5 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success * max(0, min(1, years_counted - 1))",
+   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (5 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 5 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 364188.4398,
    "format": "usd",
    "source": {
@@ -1274,7 +1275,7 @@
    "id": "government_costs_year_6",
    "label": "Government costs, year 6",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (6 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success * max(0, min(1, years_counted - 2))",
+   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (6 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 6 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 546282.6597,
    "format": "usd",
    "source": {
@@ -1287,7 +1288,7 @@
    "id": "government_costs_year_7",
    "label": "Government costs, year 7",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (7 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success * max(0, min(1, years_counted - 3))",
+   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (7 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 7 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 728376.8796,
    "format": "usd",
    "source": {
@@ -1300,7 +1301,7 @@
    "id": "government_costs_year_8",
    "label": "Government costs, year 8",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (8 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success * max(0, min(1, years_counted - 4))",
+   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (8 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 8 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 910471.0995,
    "format": "usd",
    "source": {
@@ -1313,7 +1314,7 @@
    "id": "government_costs_year_9",
    "label": "Government costs, year 9",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (9 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success * max(0, min(1, years_counted - 5))",
+   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (9 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 9 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1092565.319,
    "format": "usd",
    "source": {
@@ -1326,7 +1327,7 @@
    "id": "government_costs_year_10",
    "label": "Government costs, year 10",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (10 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success * max(0, min(1, years_counted - 6))",
+   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (10 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 10 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1274659.539,
    "format": "usd",
    "source": {
@@ -1339,7 +1340,7 @@
    "id": "government_costs_year_11",
    "label": "Government costs, year 11",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (11 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success * max(0, min(1, years_counted - 7))",
+   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (11 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 11 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1456753.759,
    "format": "usd",
    "source": {
@@ -1352,7 +1353,7 @@
    "id": "government_costs_year_12",
    "label": "Government costs, year 12",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (12 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success * max(0, min(1, years_counted - 8))",
+   "formula": "cost_to_government_of_opening_clinic * (number_of_clinics_opened_per_year * (12 - time_taken_for_campaign_to_be_a_success_on_average)) * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 12 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1638847.979,
    "format": "usd",
    "source": {
@@ -1396,7 +1397,7 @@
    "label": "FTE per clinic",
    "section": "main_cea_without_education_cam",
    "value": 4.0,
-   "kind": "estimate",
+   "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1y7xNcMv1kFNqQ4tHKaPWt-lTuTpG583fEKUJpjbGwV4/edit",
@@ -1425,7 +1426,7 @@
    "id": "government_costs_year_13",
    "label": "Government costs, year 13",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 9))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 13 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1439,7 +1440,7 @@
    "id": "government_costs_year_14",
    "label": "Government costs, year 14",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 10))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 14 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1453,7 +1454,7 @@
    "id": "government_costs_year_15",
    "label": "Government costs, year 15",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 11))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 15 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1467,7 +1468,7 @@
    "id": "government_costs_year_16",
    "label": "Government costs, year 16",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 12))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 16 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1481,7 +1482,7 @@
    "id": "government_costs_year_17",
    "label": "Government costs, year 17",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 13))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 17 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1495,7 +1496,7 @@
    "id": "government_costs_year_18",
    "label": "Government costs, year 18",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 14))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 18 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1509,7 +1510,7 @@
    "id": "government_costs_year_19",
    "label": "Government costs, year 19",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 15))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 19 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1523,7 +1524,7 @@
    "id": "government_costs_year_20",
    "label": "Government costs, year 20",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 16))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 20 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1537,7 +1538,7 @@
    "id": "government_costs_year_21",
    "label": "Government costs, year 21",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 17))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 21 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1551,7 +1552,7 @@
    "id": "government_costs_year_22",
    "label": "Government costs, year 22",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 18))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 22 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1565,7 +1566,7 @@
    "id": "government_costs_year_23",
    "label": "Government costs, year 23",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 19))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 23 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1579,7 +1580,7 @@
    "id": "government_costs_year_24",
    "label": "Government costs, year 24",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 20))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 24 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1593,7 +1594,7 @@
    "id": "government_costs_year_25",
    "label": "Government costs, year 25",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 21))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 25 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1607,7 +1608,7 @@
    "id": "government_costs_year_26",
    "label": "Government costs, year 26",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 22))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 26 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1621,7 +1622,7 @@
    "id": "government_costs_year_27",
    "label": "Government costs, year 27",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 23))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 27 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1635,7 +1636,7 @@
    "id": "government_costs_year_28",
    "label": "Government costs, year 28",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 24))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 28 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1649,7 +1650,7 @@
    "id": "government_costs_year_29",
    "label": "Government costs, year 29",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 25))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 29 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1663,7 +1664,7 @@
    "id": "government_costs_year_30",
    "label": "Government costs, year 30",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 26))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 30 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1677,7 +1678,7 @@
    "id": "government_costs_year_31",
    "label": "Government costs, year 31",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 27))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 31 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1691,7 +1692,7 @@
    "id": "government_costs_year_32",
    "label": "Government costs, year 32",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 28))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 32 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1705,7 +1706,7 @@
    "id": "government_costs_year_33",
    "label": "Government costs, year 33",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 29))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 33 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1719,7 +1720,7 @@
    "id": "government_costs_year_34",
    "label": "Government costs, year 34",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 30))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 34 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1733,7 +1734,7 @@
    "id": "government_costs_year_35",
    "label": "Government costs, year 35",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 31))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 35 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1747,7 +1748,7 @@
    "id": "government_costs_year_36",
    "label": "Government costs, year 36",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 32))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 36 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1761,7 +1762,7 @@
    "id": "government_costs_year_37",
    "label": "Government costs, year 37",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 33))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 37 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1775,7 +1776,7 @@
    "id": "government_costs_year_38",
    "label": "Government costs, year 38",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 34))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 38 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1789,7 +1790,7 @@
    "id": "government_costs_year_39",
    "label": "Government costs, year 39",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 35))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 39 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1803,7 +1804,7 @@
    "id": "government_costs_year_40",
    "label": "Government costs, year 40",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 36))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 40 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1817,7 +1818,7 @@
    "id": "government_costs_year_41",
    "label": "Government costs, year 41",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 37))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 41 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1831,7 +1832,7 @@
    "id": "government_costs_year_42",
    "label": "Government costs, year 42",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 38))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 42 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1845,7 +1846,7 @@
    "id": "government_costs_year_43",
    "label": "Government costs, year 43",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 39))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 43 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1859,7 +1860,7 @@
    "id": "government_costs_year_44",
    "label": "Government costs, year 44",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 40))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 44 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1873,7 +1874,7 @@
    "id": "government_costs_year_45",
    "label": "Government costs, year 45",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 41))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 45 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1887,7 +1888,7 @@
    "id": "government_costs_year_46",
    "label": "Government costs, year 46",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 42))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 46 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1901,7 +1902,7 @@
    "id": "government_costs_year_47",
    "label": "Government costs, year 47",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 43))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 47 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1915,7 +1916,7 @@
    "id": "government_costs_year_48",
    "label": "Government costs, year 48",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 44))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 48 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1929,7 +1930,7 @@
    "id": "government_costs_year_49",
    "label": "Government costs, year 49",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 45))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 49 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -1943,7 +1944,7 @@
    "id": "government_costs_year_50",
    "label": "Government costs, year 50",
    "section": "main_cea_without_education_cam",
-   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success * max(0, min(1, years_counted - 46))",
+   "formula": "cost_to_government_of_opening_all_clinics_required * probability_of_success - cost_to_government_of_opening_clinic * probability_of_success * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 50 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 1841737.446,
    "format": "usd",
    "source": {
@@ -2023,18 +2024,33 @@
    "explainer": "Nothing before the campaign succeeds (3 years on average): the clinics, their costs and their benefits start in year 4."
   },
   {
+   "id": "migraine_attack_time_share",
+   "label": "Share of the year a clinic patient spends in a migraine attack",
+   "section": "main_cea_without_education_cam",
+   "domain": "share",
+   "format": "percent",
+   "kind": "judgment",
+   "value": {
+    "low": 0.09,
+    "best": 0.15,
+    "high": 0.3
+   },
+   "published": 1,
+   "explainer": "Our judgment, changed for consistency (Ambitious Impact counts the whole year: 1). The low end is GBD 2019's average for migraine sufferers in Ukraine: the sheet's own 274,522 migraine DALYs (Calculations!B32) over 15.72% of 44.1 million people is 0.040 a year, 0.441 × 0.090. Patients of a specialist clinic have more frequent attacks than the average sufferer (in Georgia's clinics 41% of migraine patients had headache on 6 to 15 days a month before treatment; Giorgadze et al. 2018, report p. 4), hence the best guess and high end above it."
+  },
+  {
    "id": "disability_weight_for_migraine",
    "label": "Disability weight for migraine",
    "section": "main_cea_without_education_cam",
-   "value": 0.441,
-   "kind": "observed",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1y7xNcMv1kFNqQ4tHKaPWt-lTuTpG583fEKUJpjbGwV4/edit",
     "cell": "Main CEA (without education cam!B12"
    },
-   "explainer": "Global Burden of Disease Study 2019 (GBD 2019) disability weights: migraine. GBD applies this weight to the time a person spends in a migraine attack, not to the whole year; Ambitious Impact applies it to every patient's whole year (its Calculations tab notes that the GBD burden divided by sufferers gives about 0.04, and puts that down to the prevalence figures). Kept as Ambitious Impact's.",
-   "domain": "share"
+   "explainer": "**Changed for consistency.** GBD's migraine weight (0.441) is for time in a migraine attack, and GBD counts it only for the share of the year spent in attacks; Ambitious Impact applies it to every patient's whole year (its Calculations tab notes that Ukraine's GBD burden over its sufferers gives about 0.04 a year, and puts the gap down to prevalence). Our view reads the shared GBD weight times the share of the year a clinic patient spends in attacks (row above); the evaluator view keeps Ambitious Impact's 0.441.",
+   "domain": "share",
+   "formula": "@gbd_disability_weights.migraine * migraine_attack_time_share",
+   "published": 0.441
   },
   {
    "id": "number_of_patients_seen_per_clinic_per_year",
@@ -2080,7 +2096,7 @@
    "id": "health_benefit_dalys_year_4",
    "label": "Health benefit (DALYs), year 4",
    "section": "main_cea_without_education_cam",
-   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (4 - time_taken_for_campaign_to_be_a_success_on_average)) * max(0, min(1, years_counted - 0))",
+   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (4 - time_taken_for_campaign_to_be_a_success_on_average)) - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 4 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 73.11243174,
    "source": {
     "title": "Source spreadsheet",
@@ -2092,7 +2108,7 @@
    "id": "health_benefit_dalys_year_5",
    "label": "Health benefit (DALYs), year 5",
    "section": "main_cea_without_education_cam",
-   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (5 - time_taken_for_campaign_to_be_a_success_on_average)) * max(0, min(1, years_counted - 1))",
+   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (5 - time_taken_for_campaign_to_be_a_success_on_average)) - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 5 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 146.2248635,
    "source": {
     "title": "Source spreadsheet",
@@ -2104,7 +2120,7 @@
    "id": "health_benefit_dalys_year_6",
    "label": "Health benefit (DALYs), year 6",
    "section": "main_cea_without_education_cam",
-   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (6 - time_taken_for_campaign_to_be_a_success_on_average)) * max(0, min(1, years_counted - 2))",
+   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (6 - time_taken_for_campaign_to_be_a_success_on_average)) - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 6 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 219.3372952,
    "source": {
     "title": "Source spreadsheet",
@@ -2116,7 +2132,7 @@
    "id": "health_benefit_dalys_year_7",
    "label": "Health benefit (DALYs), year 7",
    "section": "main_cea_without_education_cam",
-   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (7 - time_taken_for_campaign_to_be_a_success_on_average)) * max(0, min(1, years_counted - 3))",
+   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (7 - time_taken_for_campaign_to_be_a_success_on_average)) - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 7 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 292.449727,
    "source": {
     "title": "Source spreadsheet",
@@ -2128,7 +2144,7 @@
    "id": "health_benefit_dalys_year_8",
    "label": "Health benefit (DALYs), year 8",
    "section": "main_cea_without_education_cam",
-   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (8 - time_taken_for_campaign_to_be_a_success_on_average)) * max(0, min(1, years_counted - 4))",
+   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (8 - time_taken_for_campaign_to_be_a_success_on_average)) - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 8 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 365.5621587,
    "source": {
     "title": "Source spreadsheet",
@@ -2140,7 +2156,7 @@
    "id": "health_benefit_dalys_year_9",
    "label": "Health benefit (DALYs), year 9",
    "section": "main_cea_without_education_cam",
-   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (9 - time_taken_for_campaign_to_be_a_success_on_average)) * max(0, min(1, years_counted - 5))",
+   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (9 - time_taken_for_campaign_to_be_a_success_on_average)) - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 9 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 438.6745905,
    "source": {
     "title": "Source spreadsheet",
@@ -2152,7 +2168,7 @@
    "id": "health_benefit_dalys_year_10",
    "label": "Health benefit (DALYs), year 10",
    "section": "main_cea_without_education_cam",
-   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (10 - time_taken_for_campaign_to_be_a_success_on_average)) * max(0, min(1, years_counted - 6))",
+   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (10 - time_taken_for_campaign_to_be_a_success_on_average)) - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 10 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 511.7870222,
    "source": {
     "title": "Source spreadsheet",
@@ -2164,7 +2180,7 @@
    "id": "health_benefit_dalys_year_11",
    "label": "Health benefit (DALYs), year 11",
    "section": "main_cea_without_education_cam",
-   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (11 - time_taken_for_campaign_to_be_a_success_on_average)) * max(0, min(1, years_counted - 7))",
+   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (11 - time_taken_for_campaign_to_be_a_success_on_average)) - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 11 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 584.899454,
    "source": {
     "title": "Source spreadsheet",
@@ -2176,7 +2192,7 @@
    "id": "health_benefit_dalys_year_12",
    "label": "Health benefit (DALYs), year 12",
    "section": "main_cea_without_education_cam",
-   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (12 - time_taken_for_campaign_to_be_a_success_on_average)) * max(0, min(1, years_counted - 8))",
+   "formula": "dalys_averted_per_clinic * (number_of_clinics_opened_per_year * (12 - time_taken_for_campaign_to_be_a_success_on_average)) - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 12 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 658.0118857,
    "source": {
     "title": "Source spreadsheet",
@@ -2195,7 +2211,7 @@
    "id": "health_benefit_dalys_year_13",
    "label": "Health benefit (DALYs), year 13",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 9))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 13 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2208,7 +2224,7 @@
    "id": "health_benefit_dalys_year_14",
    "label": "Health benefit (DALYs), year 14",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 10))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 14 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2221,7 +2237,7 @@
    "id": "health_benefit_dalys_year_15",
    "label": "Health benefit (DALYs), year 15",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 11))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 15 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2234,7 +2250,7 @@
    "id": "health_benefit_dalys_year_16",
    "label": "Health benefit (DALYs), year 16",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 12))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 16 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2247,7 +2263,7 @@
    "id": "health_benefit_dalys_year_17",
    "label": "Health benefit (DALYs), year 17",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 13))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 17 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2260,7 +2276,7 @@
    "id": "health_benefit_dalys_year_18",
    "label": "Health benefit (DALYs), year 18",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 14))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 18 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2273,7 +2289,7 @@
    "id": "health_benefit_dalys_year_19",
    "label": "Health benefit (DALYs), year 19",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 15))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 19 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2286,7 +2302,7 @@
    "id": "health_benefit_dalys_year_20",
    "label": "Health benefit (DALYs), year 20",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 16))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 20 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2299,7 +2315,7 @@
    "id": "health_benefit_dalys_year_21",
    "label": "Health benefit (DALYs), year 21",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 17))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 21 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2312,7 +2328,7 @@
    "id": "health_benefit_dalys_year_22",
    "label": "Health benefit (DALYs), year 22",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 18))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 22 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2325,7 +2341,7 @@
    "id": "health_benefit_dalys_year_23",
    "label": "Health benefit (DALYs), year 23",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 19))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 23 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2338,7 +2354,7 @@
    "id": "health_benefit_dalys_year_24",
    "label": "Health benefit (DALYs), year 24",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 20))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 24 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2351,7 +2367,7 @@
    "id": "health_benefit_dalys_year_25",
    "label": "Health benefit (DALYs), year 25",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 21))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 25 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2364,7 +2380,7 @@
    "id": "health_benefit_dalys_year_26",
    "label": "Health benefit (DALYs), year 26",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 22))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 26 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2377,7 +2393,7 @@
    "id": "health_benefit_dalys_year_27",
    "label": "Health benefit (DALYs), year 27",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 23))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 27 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2390,7 +2406,7 @@
    "id": "health_benefit_dalys_year_28",
    "label": "Health benefit (DALYs), year 28",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 24))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 28 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2403,7 +2419,7 @@
    "id": "health_benefit_dalys_year_29",
    "label": "Health benefit (DALYs), year 29",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 25))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 29 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2416,7 +2432,7 @@
    "id": "health_benefit_dalys_year_30",
    "label": "Health benefit (DALYs), year 30",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 26))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 30 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2429,7 +2445,7 @@
    "id": "health_benefit_dalys_year_31",
    "label": "Health benefit (DALYs), year 31",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 27))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 31 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2442,7 +2458,7 @@
    "id": "health_benefit_dalys_year_32",
    "label": "Health benefit (DALYs), year 32",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 28))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 32 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2455,7 +2471,7 @@
    "id": "health_benefit_dalys_year_33",
    "label": "Health benefit (DALYs), year 33",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 29))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 33 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2468,7 +2484,7 @@
    "id": "health_benefit_dalys_year_34",
    "label": "Health benefit (DALYs), year 34",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 30))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 34 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2481,7 +2497,7 @@
    "id": "health_benefit_dalys_year_35",
    "label": "Health benefit (DALYs), year 35",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 31))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 35 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2494,7 +2510,7 @@
    "id": "health_benefit_dalys_year_36",
    "label": "Health benefit (DALYs), year 36",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 32))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 36 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2507,7 +2523,7 @@
    "id": "health_benefit_dalys_year_37",
    "label": "Health benefit (DALYs), year 37",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 33))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 37 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2520,7 +2536,7 @@
    "id": "health_benefit_dalys_year_38",
    "label": "Health benefit (DALYs), year 38",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 34))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 38 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2533,7 +2549,7 @@
    "id": "health_benefit_dalys_year_39",
    "label": "Health benefit (DALYs), year 39",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 35))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 39 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2546,7 +2562,7 @@
    "id": "health_benefit_dalys_year_40",
    "label": "Health benefit (DALYs), year 40",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 36))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 40 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2559,7 +2575,7 @@
    "id": "health_benefit_dalys_year_41",
    "label": "Health benefit (DALYs), year 41",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 37))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 41 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2572,7 +2588,7 @@
    "id": "health_benefit_dalys_year_42",
    "label": "Health benefit (DALYs), year 42",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 38))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 42 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2585,7 +2601,7 @@
    "id": "health_benefit_dalys_year_43",
    "label": "Health benefit (DALYs), year 43",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 39))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 43 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2598,7 +2614,7 @@
    "id": "health_benefit_dalys_year_44",
    "label": "Health benefit (DALYs), year 44",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 40))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 44 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2611,7 +2627,7 @@
    "id": "health_benefit_dalys_year_45",
    "label": "Health benefit (DALYs), year 45",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 41))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 45 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2624,7 +2640,7 @@
    "id": "health_benefit_dalys_year_46",
    "label": "Health benefit (DALYs), year 46",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 42))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 46 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2637,7 +2653,7 @@
    "id": "health_benefit_dalys_year_47",
    "label": "Health benefit (DALYs), year 47",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 43))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 47 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2650,7 +2666,7 @@
    "id": "health_benefit_dalys_year_48",
    "label": "Health benefit (DALYs), year 48",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 44))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 48 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2663,7 +2679,7 @@
    "id": "health_benefit_dalys_year_49",
    "label": "Health benefit (DALYs), year 49",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 45))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 49 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2676,7 +2692,7 @@
    "id": "health_benefit_dalys_year_50",
    "label": "Health benefit (DALYs), year 50",
    "section": "main_cea_without_education_cam",
-   "formula": "total_dalys_averted_from_all_clinics * max(0, min(1, years_counted - 46))",
+   "formula": "total_dalys_averted_from_all_clinics - dalys_averted_per_clinic * min(number_of_clinics_required, number_of_clinics_opened_per_year * max(0, 50 - years_counted - time_taken_for_campaign_to_be_a_success_on_average))",
    "expected": 739.4737922,
    "source": {
     "title": "Source spreadsheet",
@@ -2762,7 +2778,7 @@
    "section": "bottom_line",
    "label": "DALYs averted per dollar",
    "formula": "((1 / charity_gov_cost_per_life_daly_averted_expected) * donor_cost_share) * adopter_cost_out * (1 - gov_cost_share_of_good) * mobiliser_share",
-   "explainer": "Ambitious Impact's DALYs per dollar of all costs, per dollar of the charity's own costs (adopter_cost_out), net of what the government's money for the clinics would otherwise have done, times the charity's share of the good that others carry out (mobiliser_share). Health DALYs only: the sheet's income gains (worth about 171 DALYs beside its 4,311) are left out of its cost per DALY, as in Ambitious Impact's own figure.\n\nWith credit by share of resources, times the share of the charity's full cost paid in cash (staff's forgone pay is the rest)."
+   "explainer": "Ambitious Impact's DALYs per dollar of all costs, per dollar of the charity's own costs (adopter_cost_out), net of what the government's money for the clinics would otherwise have done, times the charity's share of the good that others carry out (mobiliser_share). Health DALYs only, as in Ambitious Impact's own figure. AIM's income gains are left out: its figure assumes every sufferer in Ukraine is treated and counts the chance of success twice; scaled to the clinics' 116,000 patients a year they would add under 1%.\n\nWith credit by share of resources, times the share of the charity's full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
  "output": {
@@ -2783,7 +2799,7 @@
    "mobiliser_share": 1
   }
  },
- "summary": "Ambitious Impact's March 2022 estimate (as Charity Entrepreneurship) for a new charity advocating for the government to open specialist headache clinics that diagnose and treat migraine, modelled for Ukraine: the first of three headache interventions in its pain relief report, all of which it ruled out; no charity was founded to run it. A re-implementation of the sheet's main tab, without the education campaign, traced from its cost per DALY counting the charity's and the government's costs ($2,664, the report's figure; the charity's costs alone, $173). The sheet's other tab adds a government education campaign on self-treating tension-type headache to the clinics, the report's second intervention ($3,822; $40); the third, training primary care staff, has no estimate. Health DALYs only: the sheet's income gains are left out of its cost per DALY, as in AIM's own figure. Our view counts the clinics for the shared years a won reform counts, counts the charity's costs alone, nets the government's clinic costs from the good at what that money would otherwise have done, which outweighs the good the clinics do (a net harm), and credits the charity with the mobiliser's share of the result.",
+ "summary": "Ambitious Impact's March 2022 estimate (as Charity Entrepreneurship) for a new charity advocating for the government to open specialist headache clinics that diagnose and treat migraine, modelled for Ukraine: the first of three headache interventions in its pain relief report, all of which it ruled out; no charity was founded to run it. A re-implementation of the sheet's main tab, without the education campaign, traced from its cost per DALY counting the charity's and the government's costs ($2,664, the report's figure; the charity's costs alone, $173). The sheet's other tab adds a government education campaign on self-treating tension-type headache to the clinics, the report's second intervention ($3,822; $40); the third, training primary care staff, has no estimate. Health DALYs only: the sheet's income gains are left out of its cost per DALY, as in AIM's own figure. Our view counts GBD's migraine weight for the share of the year a clinic patient spends in attacks (AIM counts the whole year), counts the clinics as brought forward by the shared years a won reform counts, counts the charity's costs alone, nets the government's clinic costs from the good at what that money would otherwise have done, which outweighs the good the clinics do (a net harm), and credits the charity with the mobiliser's share of the result.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of an idea no charity was founded to run; not based on any charity's results.",
   "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_680a807706da4ac2b9fc98c2f282abb2.pdf",
