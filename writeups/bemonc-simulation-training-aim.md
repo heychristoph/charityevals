@@ -22,6 +22,8 @@ All 417 of the spreadsheet's numbers on the path to the headline reproduce in th
 - **Maternal deaths** (changed for consistency): AIM counts 31 DALYs (the average of its years of life lost at ages 15 and 30); ours is GiveWell's value for ages 15 to 49, {{row:dalys_per_maternal_death_age_15}}.
 - **Stillbirths** (changed for consistency): AIM counts a stillbirth during labour at 0.9 of a newborn death, {{row:dalys_per_stillbirth_averted:evaluator}} DALYs; ours is the site's shared value of averting a stillbirth, {{row:dalys_per_stillbirth_averted}}.
 - **Discounting** (changed for consistency): AIM discounts health benefits at {{row:discount_rate_health_impact:evaluator}} a year over the years to scale; ours uses the shared discount rate.
+- **Health effects beyond deaths** (our step): AIM counts deaths only (1 in the evaluator view); our view multiplies by {{row:excluded_health_effects}} for averted illness in mothers and newborns and long-term effects on surviving children, anchored on GiveWell's maternal and newborn health adjustments (3% and 10%), from no gain (survivors of birth asphyxia may be left impaired) to the +25% GiveWell applies, which AIM cites.
+- **Chance of success**: AIM models the charity as if it reaches scale (a 100% chance of success, its convention for direct-delivery ideas); our view keeps that, as for the other Ambitious Impact idea estimates.
 - **Value of a life**: all three death values move with the weight Your values put on a life.
 - **Staff pay**: with credit by share of resources on, staff's forgone pay counts as part of the cost (staff are {{row:staff_cost_share}} of AIM's costs).
 - **Thin evidence**: an idea-stage estimate with projected reach and effects gets the site's missing-data discount.
@@ -37,7 +39,6 @@ All 417 of the spreadsheet's numbers on the path to the headline reproduce in th
 
 ### What isn't modelled
 
-- Illness short of death in mothers and babies, and long-term disability in surviving newborns (which AIM notes could cut either way).
 - Effects on families of a mother's death, and income gains.
 - Effects lasting beyond the year of training (AIM assumes none without retraining).
 - Chad and Guinea-Bissau, which AIM's headline drops.
