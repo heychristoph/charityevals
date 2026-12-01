@@ -42,12 +42,10 @@ every `expected` (the sheet's cached values).
 - Don't import unfinished work (the evaluator doesn't stand behind it yet): a sheet or tab marked "in
   progress", "draft" or "WIP" that the evaluator hasn't published. Record it in `inventory/` as "not
   imported: unfinished".
-- An estimate made before any charity ran the idea (an idea or incubation report) is imported and
-  marked `theoretical` (`{ reason, runs?, url, checked }`): shown on the Ideas page, never ranked
-  (normalization.md, decisions of 2026-10-31, 1). Where a charity took the idea up, `charity` is that
-  charity and `runs` says what it does today, cited (or that it shut down or pivoted); where none did,
-  `charity` is a record of the idea's own (as build-idea-cea's), with no `runs`. Id `<charity>-aim` for
-  AIM; `source.published` the report's month (the ideas backtest's cutoff).
+- An idea or incubation report's estimate is `theoretical` (`{ reason, runs?, url, checked }`): on the
+  Ideas page, never ranked (normalization.md, decisions of 2026-10-31, 1). `charity` is the charity that
+  took the idea up (`runs`: what it does today, cited) or the idea's own record (no `runs`). AIM ids
+  `<charity>-aim`; `published` the report's month.
 - An owner with `published: false` in owners.json asked us not to publish its models yet: don't import
   them; record them in `inventory/` as "not imported: owner's request".
 - The evaluator's write-up and its sheet. Record publisher, title, URL, sheet URL, `published`
