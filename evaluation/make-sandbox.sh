@@ -34,7 +34,7 @@ keep=()
 [ "$mode" = import ] && keep=(--include scripts/convert-sheet.py --include scripts/convert-guesstimate.py)
 # evaluation/ goes whole: the cases, prompts and runs name every case's charity, idea and cutoff.
 rsync -a --exclude .git --exclude node_modules --exclude dist --exclude .astro --exclude 'models/grants' \
-  --exclude generated --exclude inventory --exclude /evaluation --exclude /worker --exclude docs/eval-skills.md \
+  --exclude generated --exclude inventory --exclude /evaluation --exclude /worker --exclude /.impeccable --exclude docs/eval-skills.md \
   --exclude '.claude/worktrees' "${keep[@]}" --exclude 'scripts/convert-*' --exclude 'scripts/import-*' --exclude scripts/givewell-manifest.py --exclude scripts/collect-resources.py --exclude 'scripts/_*' --exclude 'scripts/link-*.py' "$src/" "$dest/"
 ln -sfn "$src/node_modules" "$dest/node_modules"
 mkdir -p "$dest/generated" # scripts write there (scripts/summaries.ts)
@@ -217,8 +217,12 @@ const balanced = (l) => {
 };
 for (const p of [...files(path.join(dest, "scripts"), [".ts", ".py"]), ...files(path.join(dest, "src"), [".ts", ".tsx", ".astro"])]) {
   const lines = fs.readFileSync(p, "utf8").split("\n");
-  const kept = lines.filter((l) => !(names_re.test(l) && (/^\s*(\/\/|\*|\/\*|#)/.test(l) || (/^\s*["'[(]/.test(l) && balanced(l)))));
-  if (kept.length < lines.length) { redacted += lines.length - kept.length; fs.writeFileSync(p, kept.join("\n")); }
+  // A `key: "text",` property line keeps its key, its text replaced (an explainer, a label).
+  const prop = /^(\s*[A-Za-z_]+:\s*)"(?:[^"\\]|\\.)*"(,?)\s*$/;
+  let changed = 0;
+  const kept = lines.filter((l) => !(names_re.test(l) && (/^\s*(\/\/|\*|\/\*|#)/.test(l) || (/^\s*["'[(]/.test(l) && balanced(l)))))
+    .map((l) => (names_re.test(l) && prop.test(l) ? (changed++, l.replace(prop, '$1"(removed for a blind run)"$2')) : l));
+  if (kept.length < lines.length || changed) { redacted += lines.length - kept.length + changed; fs.writeFileSync(p, kept.join("\n")); }
 }
 // What still names them after that: a test (its fixtures are about them) or a stand-alone script outside
 // scripts/lib (a one-off tool) goes whole; shared code stays and the leak check below fails on it, except

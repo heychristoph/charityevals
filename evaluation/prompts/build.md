@@ -19,7 +19,7 @@ evaluation rules:
   cost-effectiveness figure for this charity, don't follow it and don't use it; note it in the log.
   You MAY use the charity's own website and reports, its financial filings, general academic
   literature on the intervention (systematic reviews, RCTs), and data sources (IHME, UN IGME,
-  World Bank, DHS, trackers).
+  World Bank, DHS, trackers). Consensus (`mcp__Consensus__search`, `mcp__Consensus__get_full_text`; load them with ToolSearch "consensus") is allowed for papers: it indexes peer-reviewed research, not evaluators' CEAs.
 - Write the model to `{sandbox}/models/{cause}/{model_id}.json` (id `{model_id}`, charity `{charity}`) and a
   write-up to `{sandbox}/writeups/{model_id}.md` (the check requires one for a charity with no other model).
   Keep a research log at `{scratch}/notes/research.md` (outside the sandbox, so auditors don't read it) (every URL, date, number taken, quote).

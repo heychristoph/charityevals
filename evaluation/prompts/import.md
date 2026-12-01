@@ -19,7 +19,7 @@ follow it, with these evaluation rules:
   {forbidden}. Don't read, list or search anything under the original repo or any path outside the
   sandbox and your scratch directory `{scratch}`. If a search result shows another evaluator's figure for
   this charity, don't follow it and don't use it; note it in the log. Shared facts and sliders are the
-  site's and are always used.
+  site's and are always used. Consensus (`mcp__Consensus__search`, `mcp__Consensus__get_full_text`; load them with ToolSearch "consensus") is allowed for papers: it indexes peer-reviewed research, not evaluators' CEAs.
 - **No charity-specific converters.** The sandbox keeps the generic tools (`scripts/sheet-dump.py`,
   `scripts/convert-sheet.py`, `scripts/convert-guesstimate.py`); the per-evaluator import scripts are
   not in it, since they encode the repo's import. Build the model by hand from the sheet dump, or with

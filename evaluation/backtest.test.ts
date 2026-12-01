@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import { buildLibrary } from "../src/engine/model";
 import { PROMPT_FIELDS, faultEffects, loadCases, runModelId } from "./backtest";
 import { applyFaults, parseFindings, scoreAudit } from "./audit-faults";
-import { distinctive, formulaLiterals, lateSources, sharedFacts, sigFigs, typedMatches } from "./leaks";
+import { agreement, distinctive, formulaLiterals, lateSources, logSigma, sharedFacts, sigFigs, typedMatches } from "./leaks";
+import { faultCandidates, rng, shuffle } from "./sample";
 
 const root = join(import.meta.dirname, "..");
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
@@ -118,6 +119,33 @@ describe("audit scoring", () => {
     );
     expect(scores.map((s) => s.found?.severity ?? "missed")).toEqual(["high", "medium", "missed"]);
     expect(other.map((x) => x.row)).toEqual(["evidence_adj"]);
+  });
+});
+
+describe("sampling and agreement", () => {
+  it("draws the same sample from the same seed, and a sampled case records it", () => {
+    expect(shuffle([1, 2, 3, 4, 5, 6], rng(7))).toEqual(shuffle([1, 2, 3, 4, 5, 6], rng(7)));
+    expect(shuffle([1, 2, 3, 4, 5, 6], rng(7))).not.toEqual(shuffle([1, 2, 3, 4, 5, 6], rng(8)));
+    for (const c of loadCases().filter((c) => c.sampled)) {
+      expect(Number.isInteger(c.sampled!.seed), c.id).toBe(true);
+      expect(c.set, `${c.id}: a sampled case is a test case`).toBe("test");
+    }
+  });
+  it("offers faults of audit-cea's categories on a model's inputs and adjustments", () => {
+    const raw = { id: "m", rows: [
+      { id: "reach", value: 2776, kind: "observed", source: { title: "t" } },
+      { id: "share", value: { low: 0.2, best: 0.3, high: 0.4 }, format: "percent", kind: "estimate", source: { title: "t" } },
+      { id: "j", value: 0.5, kind: "judgment", source: { title: "t" } },
+      { id: "total_adj", formula: "evidence_adj * counterfactual_adj" },
+    ] };
+    expect(faultCandidates(raw).map((f) => f.id)).toEqual(["reach-x10", "share-x10", "share-percent", "total_adj-without-evidence_adj", "total_adj-evidence_adj-twice", "total_adj-without-counterfactual_adj", "total_adj-counterfactual_adj-twice"]);
+  });
+  it("reads each range as a 90% interval and measures the gap against both", () => {
+    expect(logSigma(1, Math.exp(2 * 1.6449))).toBeCloseTo(1);
+    const ref = { mid: 10, lo: 5, hi: 20 };
+    expect(agreement({ mid: 12, lo: 6, hi: 24 }, ref).z).toBeCloseTo(Math.log(1.2) / Math.hypot(logSigma(6, 24), logSigma(5, 20)));
+    expect(agreement({ mid: 100, lo: 90, hi: 110 }, ref)).toMatchObject({ overlap: false });
+    expect(Math.abs(agreement({ mid: 100, lo: 90, hi: 110 }, ref).z)).toBeGreaterThan(1.645);
   });
 });
 

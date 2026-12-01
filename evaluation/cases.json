@@ -1,85 +1,766 @@
 {
   "note": "Backtest cases (docs/eval-skills.md). mode: build (build-cea, a charity from public evidence), import (import-cea, an evaluator's published CEA), idea (build-idea-cea, an idea modelled as it stood before a charity took it up), audit (audit-cea on a copy of an existing model with known faults seeded, or none for a control: does the auditor find them?). references: the repo's real models the run is compared with; role 'independent' means the run must not see that model or its data (the sandbox removes it, the prompt forbids its sources), role 'fidelity' (import only) is the repo's own import of the same source, so agreement measures reproduction, not prediction. set: dev cases may inform fixes to the skills; test cases may not. A run lives in evaluation/<set>-runs/<id>/ (dev-runs, blind-runs for test) as one model JSON, its write-up, audits and research log, plus facts/ the builder added. Fixed before any run of the mode; see docs/eval-skills.md for why each case was chosen.",
   "cases": [
-    { "id": "against-malaria-foundation", "mode": "build", "set": "dev", "charity": "against-malaria-foundation",
-      "references": [{ "model": "against-malaria-foundation", "role": "independent" }] },
-    { "id": "the-humane-league", "mode": "build", "set": "dev", "charity": "the-humane-league",
-      "references": [{ "model": "the-humane-league", "role": "independent" }] },
-    { "id": "strongminds", "mode": "build", "set": "dev", "charity": "strongminds",
-      "references": [{ "model": "strongminds", "role": "independent" }] },
-    { "id": "sociedade-vegetariana-brasileira", "mode": "build", "set": "dev", "charity": "sociedade-vegetariana-brasileira",
-      "references": [{ "model": "sociedade-vegetariana-brasileira", "role": "independent" }] },
-    { "id": "helen-keller-intl", "mode": "build", "set": "test", "charity": "helen-keller-intl",
-      "references": [{ "model": "helen-keller-vas", "role": "independent" }] },
-    { "id": "new-incentives", "mode": "build", "set": "test", "charity": "new-incentives",
-      "references": [{ "model": "new-incentives", "role": "independent" }] },
-    { "id": "shrimp-welfare-project", "mode": "build", "set": "test", "charity": "shrimp-welfare-project",
-      "references": [{ "model": "shrimp-welfare-project", "role": "independent" }] },
-    { "id": "dansk-vegetarisk-forening", "mode": "build", "set": "test", "charity": "dansk-vegetarisk-forening",
-      "references": [{ "model": "dansk-vegetarisk-forening", "role": "independent" }] },
-    { "id": "friendship-bench", "mode": "build", "set": "test", "charity": "friendship-bench",
-      "references": [{ "model": "friendship-bench", "role": "independent" }] },
-
-    { "id": "import-strongminds", "mode": "import", "set": "dev", "charity": "strongminds",
-      "source": { "owner": "hli", "model": "strongminds" },
-      "references": [{ "model": "strongminds", "role": "fidelity" }, { "model": "strongminds-sogive-march-2024", "role": "independent" }] },
-    { "id": "import-taimaka", "mode": "import", "set": "test", "charity": "taimaka",
-      "source": { "owner": "hli", "model": "taimaka-hli" },
-      "references": [{ "model": "taimaka-hli", "role": "fidelity" }, { "model": "taimaka-malnutrition-treatment-2024", "role": "independent" }] },
-    { "id": "import-sightsavers", "mode": "import", "set": "test", "charity": "sightsavers",
-      "source": { "owner": "sogive", "model": "sightsavers-deworming-sogive-2022" },
-      "references": [{ "model": "sightsavers-deworming-sogive-2022", "role": "fidelity" }, { "model": "sightsavers-cost-effectiveness-january-2023", "role": "independent" }] },
-    { "id": "import-against-malaria-foundation", "mode": "import", "set": "test", "charity": "against-malaria-foundation",
-      "source": { "owner": "hli", "model": "against-malaria-foundation-hli" },
-      "references": [{ "model": "against-malaria-foundation-hli", "role": "fidelity" }, { "model": "against-malaria-foundation", "role": "independent" }] },
-
-    { "id": "idea-shrimp-welfare-project", "mode": "idea", "set": "dev", "charity": "shrimp-welfare-project",
-      "idea": { "id": "shrimp-stunning", "title": "Humane slaughter for farmed shrimp",
+    {
+      "id": "against-malaria-foundation",
+      "mode": "build",
+      "set": "dev",
+      "charity": "against-malaria-foundation",
+      "references": [
+        {
+          "model": "against-malaria-foundation",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "the-humane-league",
+      "mode": "build",
+      "set": "dev",
+      "charity": "the-humane-league",
+      "references": [
+        {
+          "model": "the-humane-league",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "strongminds",
+      "mode": "build",
+      "set": "dev",
+      "charity": "strongminds",
+      "references": [
+        {
+          "model": "strongminds",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "sociedade-vegetariana-brasileira",
+      "mode": "build",
+      "set": "dev",
+      "charity": "sociedade-vegetariana-brasileira",
+      "references": [
+        {
+          "model": "sociedade-vegetariana-brasileira",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "helen-keller-intl",
+      "mode": "build",
+      "set": "test",
+      "charity": "helen-keller-intl",
+      "references": [
+        {
+          "model": "helen-keller-vas",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "new-incentives",
+      "mode": "build",
+      "set": "test",
+      "charity": "new-incentives",
+      "references": [
+        {
+          "model": "new-incentives",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "shrimp-welfare-project",
+      "mode": "build",
+      "set": "test",
+      "charity": "shrimp-welfare-project",
+      "references": [
+        {
+          "model": "shrimp-welfare-project",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "dansk-vegetarisk-forening",
+      "mode": "build",
+      "set": "test",
+      "charity": "dansk-vegetarisk-forening",
+      "references": [
+        {
+          "model": "dansk-vegetarisk-forening",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "friendship-bench",
+      "mode": "build",
+      "set": "test",
+      "charity": "friendship-bench",
+      "references": [
+        {
+          "model": "friendship-bench",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "import-strongminds",
+      "mode": "import",
+      "set": "dev",
+      "charity": "strongminds",
+      "source": {
+        "owner": "hli",
+        "model": "strongminds"
+      },
+      "references": [
+        {
+          "model": "strongminds",
+          "role": "fidelity"
+        },
+        {
+          "model": "strongminds-sogive-march-2024",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "import-taimaka",
+      "mode": "import",
+      "set": "test",
+      "charity": "taimaka",
+      "source": {
+        "owner": "hli",
+        "model": "taimaka-hli"
+      },
+      "references": [
+        {
+          "model": "taimaka-hli",
+          "role": "fidelity"
+        },
+        {
+          "model": "taimaka-malnutrition-treatment-2024",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "import-sightsavers",
+      "mode": "import",
+      "set": "test",
+      "charity": "sightsavers",
+      "source": {
+        "owner": "sogive",
+        "model": "sightsavers-deworming-sogive-2022"
+      },
+      "references": [
+        {
+          "model": "sightsavers-deworming-sogive-2022",
+          "role": "fidelity"
+        },
+        {
+          "model": "sightsavers-cost-effectiveness-january-2023",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "import-against-malaria-foundation",
+      "mode": "import",
+      "set": "test",
+      "charity": "against-malaria-foundation",
+      "source": {
+        "owner": "hli",
+        "model": "against-malaria-foundation-hli"
+      },
+      "references": [
+        {
+          "model": "against-malaria-foundation-hli",
+          "role": "fidelity"
+        },
+        {
+          "model": "against-malaria-foundation",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "idea-shrimp-welfare-project",
+      "mode": "idea",
+      "set": "dev",
+      "charity": "shrimp-welfare-project",
+      "idea": {
+        "id": "shrimp-stunning",
+        "title": "Humane slaughter for farmed shrimp",
         "description": "A new charity that works with shrimp farmers and processors in a major farmed-shrimp producing country in Asia to adopt higher-welfare practices, starting with electrical stunning before slaughter.",
-        "proposer": "an incubator's 2021 idea list", "cutoff": "2021-06-30",
-        "cutoff_note": "Before the 2021 incubation programme the charity came out of." },
-      "references": [{ "model": "shrimp-welfare-project", "role": "independent" }] },
-    { "id": "idea-suvita", "mode": "idea", "set": "test", "charity": "suvita",
-      "idea": { "id": "sms-immunisation-reminders", "title": "SMS reminders for childhood immunisation",
+        "proposer": "an incubator's 2021 idea list",
+        "cutoff": "2021-06-30",
+        "cutoff_note": "Before the 2021 incubation programme the charity came out of."
+      },
+      "references": [
+        {
+          "model": "shrimp-welfare-project",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "idea-suvita",
+      "mode": "idea",
+      "set": "test",
+      "charity": "suvita",
+      "idea": {
+        "id": "sms-immunisation-reminders",
+        "title": "SMS reminders for childhood immunisation",
         "description": "A new charity that sends caregivers SMS reminders for their children's routine immunisation appointments, working with state health departments in India.",
-        "proposer": "an incubator's 2020 idea list", "cutoff": "2020-06-30",
-        "cutoff_note": "Before the 2020 incubation programme the charity came out of." },
-      "references": [{ "model": "suvita-march-2023", "role": "independent" }] },
-    { "id": "idea-family-empowerment-media", "mode": "idea", "set": "test", "charity": "family-empowerment-media",
-      "idea": { "id": "family-planning-radio", "title": "Mass-media campaigns for family planning",
+        "proposer": "an incubator's 2020 idea list",
+        "cutoff": "2020-06-30",
+        "cutoff_note": "Before the 2020 incubation programme the charity came out of."
+      },
+      "references": [
+        {
+          "model": "suvita-march-2023",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "idea-family-empowerment-media",
+      "mode": "idea",
+      "set": "test",
+      "charity": "family-empowerment-media",
+      "idea": {
+        "id": "family-planning-radio",
+        "title": "Mass-media campaigns for family planning",
         "description": "A new charity that runs radio campaigns to increase uptake of modern contraception in a northern Nigerian state with high unmet need for family planning.",
-        "proposer": "an incubator's 2020 idea list", "cutoff": "2020-06-30",
-        "cutoff_note": "Before the 2020 incubation programme the charity came out of." },
-      "references": [{ "model": "family-empowerment-media-planning-radio-campaigns-with-fem-kano", "role": "independent" }] },
-    { "id": "idea-fortify-health", "mode": "idea", "set": "test", "charity": "fortify-health",
-      "idea": { "id": "wheat-flour-iron-fortification", "title": "Iron fortification of wheat flour",
+        "proposer": "an incubator's 2020 idea list",
+        "cutoff": "2020-06-30",
+        "cutoff_note": "Before the 2020 incubation programme the charity came out of."
+      },
+      "references": [
+        {
+          "model": "family-empowerment-media-planning-radio-campaigns-with-fem-kano",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "idea-fortify-health",
+      "mode": "idea",
+      "set": "test",
+      "charity": "fortify-health",
+      "idea": {
+        "id": "wheat-flour-iron-fortification",
+        "title": "Iron fortification of wheat flour",
         "description": "A new charity that helps wheat flour mills in India add iron and folic acid to the flour they sell, supplying premix, equipment and technical help.",
-        "proposer": "an incubator's 2016 research on micronutrient fortification", "cutoff": "2016-06-30",
-        "cutoff_note": "Before the charity was founded out of that research; check the founding date before a run." },
-      "references": [{ "model": "fortify-health-steady-state-iron-fortification-june", "role": "independent" }, { "model": "fortify-health-hli", "role": "independent" }] },
-
-    { "id": "audit-kaya-guides", "mode": "audit", "set": "dev", "charity": "kaya-guides", "references": [],
-      "audit": { "model": "kaya-guides-charityevals", "faults": [
-        { "id": "reach-x10", "row": "people_reached", "kind": "source", "value": 27760,
-          "note": "Participants typed as 27,760 where the quoted source sums to 2,776." },
-        { "id": "household-twice", "row": "wellbys_per_person", "kind": "double-counting",
-          "replace": ["* @wellby_factors.wellbys_per_sd_year", "* @wellby_factors.wellbys_per_sd_year * household_multiplier"],
-          "note": "The household spillover multiplies the per-person WELLBYs and again in outcome_total." } ] } },
-    { "id": "audit-imagine-worldwide", "mode": "audit", "set": "test", "charity": "imagine-worldwide", "references": [],
-      "audit": { "model": "imagine-worldwide-charityevals", "faults": [
-        { "id": "no-counterfactual-malawi", "row": "mw_total_adj", "kind": "missing-adjustment",
-          "replace": ["evidence_adj * counterfactual_adj * ", "evidence_adj * "],
-          "note": "The Malawi branch's total adjustment leaves out the counterfactual the other branch applies." },
-        { "id": "effect-transposed", "row": "rct_learning_gain_sd", "kind": "source", "value": { "low": 0.3, "best": 0.52, "high": 0.7 },
-          "note": "The learning gain typed as 0.52 SD (digits transposed) against the trial's quoted effect sizes." } ] } },
-    { "id": "audit-learning-alliance", "mode": "audit", "set": "test", "charity": "learning-alliance", "references": [],
-      "audit": { "model": "learning-alliance-charityevals", "faults": [
-        { "id": "sign-flipped", "row": "wpm_effect_sd", "kind": "source", "value": { "low": -0.05, "best": 0.11, "high": 0.26 },
-          "note": "The words-per-minute effect's sign flipped: the quoted regression shows a negative coefficient." },
-        { "id": "wait-undiscounted", "row": "total_adj", "kind": "normalization",
-          "replace": [" * wait_discount", ""],
-          "note": "The wait from gift to effect is computed but no longer applied, so the benefit isn't discounted." } ] } },
-    { "id": "audit-refugee-council-control", "mode": "audit", "set": "test", "charity": "refugee-council", "references": [],
-      "audit": { "model": "refugee-council-charityevals-therapy", "faults": [] } }
+        "proposer": "an incubator's 2016 research on micronutrient fortification",
+        "cutoff": "2016-06-30",
+        "cutoff_note": "Before the charity was founded out of that research; check the founding date before a run."
+      },
+      "references": [
+        {
+          "model": "fortify-health-steady-state-iron-fortification-june",
+          "role": "independent"
+        },
+        {
+          "model": "fortify-health-hli",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "idea-taimaka",
+      "mode": "idea",
+      "set": "test",
+      "charity": "taimaka",
+      "idea": {
+        "id": "community-malnutrition-treatment",
+        "title": "Community treatment of acute malnutrition",
+        "description": "A new charity that runs outpatient treatment of severe and moderate acute malnutrition for young children (screening, ready-to-use therapeutic food, follow-up) in a northern Nigerian state with high wasting and low treatment coverage.",
+        "proposer": "a 2018 proposal to start a malnutrition treatment programme",
+        "cutoff": "2018-12-31",
+        "cutoff_note": "Before the charity started treating children; check the founding date before a run."
+      },
+      "references": [
+        {
+          "model": "taimaka-malnutrition-treatment-2024",
+          "role": "independent"
+        },
+        {
+          "model": "taimaka-hli",
+          "role": "independent"
+        }
+      ]
+    },
+    {
+      "id": "audit-kaya-guides",
+      "mode": "audit",
+      "set": "dev",
+      "charity": "kaya-guides",
+      "references": [],
+      "audit": {
+        "model": "kaya-guides-charityevals",
+        "faults": [
+          {
+            "id": "reach-x10",
+            "row": "people_reached",
+            "kind": "source",
+            "value": 27760,
+            "note": "Participants typed as 27,760 where the quoted source sums to 2,776."
+          },
+          {
+            "id": "household-twice",
+            "row": "wellbys_per_person",
+            "kind": "double-counting",
+            "replace": [
+              "* @wellby_factors.wellbys_per_sd_year",
+              "* @wellby_factors.wellbys_per_sd_year * household_multiplier"
+            ],
+            "note": "The household spillover multiplies the per-person WELLBYs and again in outcome_total."
+          }
+        ]
+      }
+    },
+    {
+      "id": "audit-imagine-worldwide",
+      "mode": "audit",
+      "set": "test",
+      "charity": "imagine-worldwide",
+      "references": [],
+      "audit": {
+        "model": "imagine-worldwide-charityevals",
+        "faults": [
+          {
+            "id": "no-counterfactual-malawi",
+            "row": "mw_total_adj",
+            "kind": "missing-adjustment",
+            "replace": [
+              "evidence_adj * counterfactual_adj * ",
+              "evidence_adj * "
+            ],
+            "note": "The Malawi branch's total adjustment leaves out the counterfactual the other branch applies."
+          },
+          {
+            "id": "effect-transposed",
+            "row": "rct_learning_gain_sd",
+            "kind": "source",
+            "value": {
+              "low": 0.3,
+              "best": 0.52,
+              "high": 0.7
+            },
+            "note": "The learning gain typed as 0.52 SD (digits transposed) against the trial's quoted effect sizes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "audit-learning-alliance",
+      "mode": "audit",
+      "set": "test",
+      "charity": "learning-alliance",
+      "references": [],
+      "audit": {
+        "model": "learning-alliance-charityevals",
+        "faults": [
+          {
+            "id": "sign-flipped",
+            "row": "wpm_effect_sd",
+            "kind": "source",
+            "value": {
+              "low": -0.05,
+              "best": 0.11,
+              "high": 0.26
+            },
+            "note": "The words-per-minute effect's sign flipped: the quoted regression shows a negative coefficient."
+          },
+          {
+            "id": "wait-undiscounted",
+            "row": "total_adj",
+            "kind": "normalization",
+            "replace": [
+              " * wait_discount",
+              ""
+            ],
+            "note": "The wait from gift to effect is computed but no longer applied, so the benefit isn't discounted."
+          }
+        ]
+      }
+    },
+    {
+      "id": "audit-refugee-council-control",
+      "mode": "audit",
+      "set": "test",
+      "charity": "refugee-council",
+      "references": [],
+      "audit": {
+        "model": "refugee-council-charityevals-therapy",
+        "faults": []
+      }
+    },
+    {
+      "id": "precision-development",
+      "mode": "build",
+      "set": "test",
+      "charity": "precision-development",
+      "references": [
+        {
+          "model": "precision-development-agriculture-intervention-report",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "evidence-action",
+      "mode": "build",
+      "set": "test",
+      "charity": "evidence-action",
+      "references": [
+        {
+          "model": "evidence-action-syphilis-screening-treatment-in",
+          "role": "independent"
+        },
+        {
+          "model": "evidence-action-deworm-the-world-sogive-2022",
+          "role": "independent"
+        },
+        {
+          "model": "evidence-action-tlycs-dispensers-for-safe-water",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "jhpiego",
+      "mode": "build",
+      "set": "test",
+      "charity": "jhpiego",
+      "references": [
+        {
+          "model": "jhpiego-seasonal-malaria-chemoprevention-smc",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "world-spine-care",
+      "mode": "build",
+      "set": "test",
+      "charity": "world-spine-care",
+      "references": [
+        {
+          "model": "world-spine-care-hli",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "sinergia-animal",
+      "mode": "build",
+      "set": "test",
+      "charity": "sinergia-animal",
+      "references": [
+        {
+          "model": "sinergia-animal-ace-2026",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "import-evidence-action",
+      "mode": "import",
+      "set": "test",
+      "charity": "evidence-action",
+      "source": {
+        "owner": "sogive",
+        "model": "evidence-action-deworm-the-world-sogive-2022"
+      },
+      "references": [
+        {
+          "model": "evidence-action-deworm-the-world-sogive-2022",
+          "role": "fidelity"
+        },
+        {
+          "model": "evidence-action-syphilis-screening-treatment-in",
+          "role": "independent"
+        },
+        {
+          "model": "evidence-action-tlycs-dispensers-for-safe-water",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "import-helen-keller-intl",
+      "mode": "import",
+      "set": "test",
+      "charity": "helen-keller-intl",
+      "source": {
+        "owner": "the-life-you-can-save",
+        "model": "helen-keller-intl-tlycs"
+      },
+      "references": [
+        {
+          "model": "helen-keller-intl-tlycs",
+          "role": "fidelity"
+        },
+        {
+          "model": "helen-keller-vas",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "import-fortify-health",
+      "mode": "import",
+      "set": "test",
+      "charity": "fortify-health",
+      "source": {
+        "owner": "hli",
+        "model": "fortify-health-hli"
+      },
+      "references": [
+        {
+          "model": "fortify-health-hli",
+          "role": "fidelity"
+        },
+        {
+          "model": "fortify-health-iron-fortification-december-2021",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "import-malaria-consortium",
+      "mode": "import",
+      "set": "test",
+      "charity": "malaria-consortium",
+      "source": {
+        "owner": "the-life-you-can-save",
+        "model": "malaria-consortium-tlycs-emergency-response-ethiopia"
+      },
+      "references": [
+        {
+          "model": "malaria-consortium-tlycs-emergency-response-ethiopia",
+          "role": "fidelity"
+        },
+        {
+          "model": "malaria-consortium-smc",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "import-one-acre-fund",
+      "mode": "import",
+      "set": "test",
+      "charity": "one-acre-fund",
+      "source": {
+        "owner": "the-life-you-can-save",
+        "model": "one-acre-fund-tlycs"
+      },
+      "references": [
+        {
+          "model": "one-acre-fund-tlycs",
+          "role": "fidelity"
+        },
+        {
+          "model": "one-acre-fund-updated-value-information-rwanda",
+          "role": "independent"
+        }
+      ],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      }
+    },
+    {
+      "id": "audit-feeding-america-charityevals",
+      "mode": "audit",
+      "set": "test",
+      "charity": "feeding-america",
+      "references": [],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      },
+      "audit": {
+        "model": "feeding-america-charityevals",
+        "faults": []
+      }
+    },
+    {
+      "id": "audit-ican-charityevals",
+      "mode": "audit",
+      "set": "test",
+      "charity": "ican",
+      "references": [],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      },
+      "audit": {
+        "model": "ican-charityevals",
+        "faults": [
+          {
+            "id": "total_expenses_chf-x10",
+            "row": "total_expenses_chf",
+            "kind": "source",
+            "note": "total_expenses_chf typed 10 times what its source says.",
+            "value": 22110110
+          },
+          {
+            "id": "total_adj-counterfactual_adj-twice",
+            "row": "total_adj",
+            "kind": "double-counting",
+            "note": "total_adj applies counterfactual_adj twice.",
+            "replace": [
+              "evidence_adj * counterfactual_adj * attribution_share * leverage_funging_adj * missing_data_adj",
+              "evidence_adj * counterfactual_adj * attribution_share * leverage_funging_adj * missing_data_adj * counterfactual_adj"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "audit-center-for-global-development-charityevals",
+      "mode": "audit",
+      "set": "test",
+      "charity": "center-for-global-development",
+      "references": [],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      },
+      "audit": {
+        "model": "center-for-global-development-charityevals",
+        "faults": [
+          {
+            "id": "own_usd_2021-x10",
+            "row": "own_usd_2021",
+            "kind": "source",
+            "note": "own_usd_2021 typed 10 times what its source says.",
+            "value": 248456590
+          },
+          {
+            "id": "a_total_adj-a_attribution_share-twice",
+            "row": "a_total_adj",
+            "kind": "double-counting",
+            "note": "a_total_adj applies a_attribution_share twice.",
+            "replace": [
+              "a_evidence_adj * a_counterfactual_adj * a_attribution_share * a_missing_data_adj",
+              "a_evidence_adj * a_counterfactual_adj * a_attribution_share * a_missing_data_adj * a_attribution_share"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "audit-unicef-charityevals-protection",
+      "mode": "audit",
+      "set": "test",
+      "charity": "unicef",
+      "references": [],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      },
+      "audit": {
+        "model": "unicef-charityevals-protection",
+        "faults": [
+          {
+            "id": "vio_gbv_people-x10",
+            "row": "vio_gbv_people",
+            "kind": "source",
+            "note": "vio_gbv_people typed 10 times what its source says.",
+            "value": 109000000
+          },
+          {
+            "id": "par_total_adj-par_evidence_adj-twice",
+            "row": "par_total_adj",
+            "kind": "double-counting",
+            "note": "par_total_adj applies par_evidence_adj twice.",
+            "replace": [
+              "par_evidence_adj * counterfactual_adj * par_attribution_share * implementation_adj * leverage_funging_adj * wait_discount * par_missing_data_adj",
+              "par_evidence_adj * counterfactual_adj * par_attribution_share * implementation_adj * leverage_funging_adj * wait_discount * par_missing_data_adj * par_evidence_adj"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "audit-aclu-charityevals",
+      "mode": "audit",
+      "set": "test",
+      "charity": "aclu",
+      "references": [],
+      "sampled": {
+        "seed": 20261201,
+        "drawn": "2026-12-01"
+      },
+      "audit": {
+        "model": "aclu-charityevals",
+        "faults": [
+          {
+            "id": "bc_total_adj-without-bc_missing_data_adj",
+            "row": "bc_total_adj",
+            "kind": "missing-adjustment",
+            "note": "bc_total_adj leaves out bc_missing_data_adj.",
+            "replace": [
+              " * bc_missing_data_adj",
+              ""
+            ]
+          },
+          {
+            "id": "rep_abortions-x10",
+            "row": "rep_abortions",
+            "kind": "source",
+            "note": "rep_abortions typed 10 times what its source says.",
+            "value": 39940
+          }
+        ]
+      }
+    }
   ]
 }

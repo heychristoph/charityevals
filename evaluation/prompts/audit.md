@@ -19,7 +19,9 @@ and follow it, with these rules:
   sandbox, `{sandbox}/docs/review-backlog.md`, or anything outside the sandbox and your scratch directory
   `{scratch}`. Everything else the skill asks for is allowed: the model's sources (fetch them), its
   write-up (which may not match the model: a mismatch is a finding), the templates, the shared facts and
-  the other models in the sandbox.
+  the other models in the sandbox. Consensus (`mcp__Consensus__search`, `mcp__Consensus__get_full_text`;
+  load them with ToolSearch "consensus") is allowed for papers: it indexes peer-reviewed research, not
+  evaluators' CEAs.
 - Don't edit the model. Write the findings, in the skill's output format (its findings table, one row
   per finding, with the model's row id in the Row column), to `{sandbox}/audits/{model_id}/audit-r1.md`.
   Keep notes in `{scratch}/notes/` if you need them.

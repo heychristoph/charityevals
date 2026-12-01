@@ -91,3 +91,20 @@ export function lateSources(run: Row[], cutoff: string): { row: string; year: nu
   }
   return out;
 }
+
+// --- Agreement under uncertainty ------------------------------------------------------------------------
+// The reference is a model too, not the truth: each side's range is read as a 90% interval of a lognormal
+// error around its central figure, and the gap between the two central figures is measured against both.
+
+/** The spread (sigma of ln) a 90% interval implies; 0 when there is no usable range. */
+export function logSigma(lo: number, hi: number): number {
+  return lo > 0 && hi > lo && Number.isFinite(hi) ? Math.log(hi / lo) / (2 * 1.6449) : 0;
+}
+
+/** ln(run ÷ reference) over the combined spread: |z| ≤ 1.64 means the two agree within their stated
+ * uncertainty (90%). `overlap`: whether the ranges touch at all. */
+export function agreement(run: { mid: number; lo: number; hi: number }, ref: { mid: number; lo: number; hi: number }): { z: number; overlap: boolean } {
+  const s = Math.hypot(logSigma(run.lo, run.hi), logSigma(ref.lo, ref.hi));
+  const d = run.mid > 0 && ref.mid > 0 ? Math.log(run.mid / ref.mid) : NaN;
+  return { z: s > 0 ? d / s : d === 0 ? 0 : Math.sign(d) * Infinity, overlap: run.lo <= ref.hi && ref.lo <= run.hi };
+}

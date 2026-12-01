@@ -19,10 +19,11 @@ const EVAL_SET = [
   "village enterprise", "life you can save", "\\bTLYCS\\b",
   // Held out for the new families (docs/top-charities.md): evaluator models a blind build is checked against.
   "breast cancer now", "versus arthritis", "lifeboat institution", "\\bRNLI\\b", "compassion uk", "rainforest nations",
-  // The import, idea and audit backtests' charities (evaluation/cases.json).
-  "taimaka", "sightsavers", "suvita", "family empowerment media", "fortify health", "kaya guides", "imagine worldwide",
-  "learning alliance", "refugee council",
 ].map((s) => new RegExp(s, "i"));
+// Every backtest case's charity (evaluation/cases.json), sampled ones included, by its name on the site.
+const charityNames = new Map(readdirSync(join(root, "charities")).map((f) => JSON.parse(readFileSync(join(root, "charities", f), "utf8"))).map((c) => [c.id, c.name as string]));
+for (const c of JSON.parse(readFileSync(join(root, "evaluation/cases.json"), "utf8")).cases as { charity: string }[])
+  EVAL_SET.push(new RegExp(`\\b${(charityNames.get(c.charity) ?? c.charity).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"));
 
 /** Words per file; a lesson that doesn't fit replaces or merges an older one. */
 const BUDGET: Record<string, number> = {

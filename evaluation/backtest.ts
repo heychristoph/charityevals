@@ -12,6 +12,8 @@
 //   npx tsx evaluation/backtest.ts prepare <case> <dir>    blind sandbox in <dir>/sandbox, prompt in <dir>/prompt.md
 //   npx tsx evaluation/backtest.ts audit <model-id> <dir>  re-audit a model as it stands: fresh sandbox and prompt
 //   npx tsx evaluation/backtest.ts compare [<case> …]      the tables for docs/eval-skills.md
+//   npx tsx evaluation/backtest.ts collect <case> <dir>    copy a finished run out of its sandbox
+//   npx tsx evaluation/backtest.ts sample --seed N …       draw cases at random (evaluation/sample.ts)
 //
 // A run is evaluation/<dev|blind>-runs/<case>/: one model JSON at the top, plus any facts/ and charities/
 // (an idea's record) the builder added, which count for that run only; an audit run, the auditor's
@@ -22,11 +24,13 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { assumptionValues, buildLibrary, compute, headline, type Library } from "../src/engine/model";
+import { assumptionValues, buildLibrary, headline, type Library, type ResolvedModel } from "../src/engine/model";
 import { modelRange, storedDistribution } from "../src/engine/figures";
 import { checkModel } from "../src/engine/check-model";
 import { lateSources, sharedFacts, typedMatches, type Row } from "./leaks";
 import { applyFaults, parseFindings, scoreAudit, type Fault } from "./audit-faults";
+import { agreement } from "./leaks";
+import { evaluatorModels, onePerOwner, sample, type Repo } from "./sample";
 
 export type Mode = "build" | "import" | "idea" | "audit";
 export type Reference = { model: string; role: "independent" | "fidelity"; note?: string };
@@ -46,6 +50,8 @@ export type Case = {
   idea?: { id: string; title: string; description: string; proposer: string; cutoff: string; cutoff_note?: string };
   /** audit: the model audited and the faults seeded into the auditor's copy (none: a control). */
   audit?: { model: string; faults: Fault[] };
+  /** Drawn at random by `sample` (evaluation/sample.ts): the seed and the day, so the draw can be repeated. */
+  sampled?: { seed: number; drawn: string };
 };
 
 const root = join(import.meta.dirname, "..");
@@ -84,11 +90,13 @@ const year = (m: { source?: { published?: string } }) => m.source?.published?.sl
 
 // --- The repo, loaded once -------------------------------------------------------------------------------
 
-let repo: { models: any[]; facts: any[]; charities: any[]; owners: any[]; assumptions: unknown } | undefined;
-function loadRepo() {
+let repo: Repo | undefined;
+function loadRepo(): Repo {
+  const grants = walk(join(root, "models/grants")).map(read);
   return (repo ??= {
     // Bulk imports too: references can be bulk models, and shared destination sets read some live.
-    models: walk(join(root, "models")).map(read),
+    models: [...walk(join(root, "models")).filter((p) => !p.includes("/models/grants/")).map(read), ...grants],
+    bulk: new Set(grants.map((m) => m.id)),
     facts: walk(join(root, "facts")).map(read),
     charities: walk(join(root, "charities")).map(read),
     owners: read(join(root, "owners.json")),
@@ -225,6 +233,30 @@ function prepareAudit(modelId: string, dir: string, faults: Fault[] = []) {
 
 type Result = { c: Case; line: string };
 
+type Fig = { mid: number; lo: number; hi: number };
+/** A model's figure and range as the site shows them (src/engine/figures.ts), in the charityevals view. */
+function figure(lib: Library, m: ResolvedModel, av: Record<string, number>, inputs: Record<string, number> = {}): Fig {
+  const mid = headline(lib, m, av, inputs);
+  const dist = Object.keys(inputs).length ? undefined : storedDistribution(lib, m);
+  const { low, high } = modelRange(dist ? { ...lib, distributions: { [m.id]: dist } } : lib, m, mid, av);
+  return { mid, lo: low, hi: high };
+}
+const figCell = (f: Fig) => `${fmt(f.mid)} (${fmt(f.lo)}–${fmt(f.hi)})`;
+/** Run against a reference that is itself uncertain: ratio, z in log space, and the verdict. */
+function vs(run: Fig, ref: Fig): string {
+  const { z, overlap } = agreement(run, ref);
+  const verdict = Math.abs(z) <= 1.645 ? "agree" : overlap ? "ranges overlap" : "**disagree**";
+  return `**${(run.mid / ref.mid).toPrecision(2)}** | ${Number.isFinite(z) ? z.toFixed(1) : "–"} ${verdict}`;
+}
+/** How far the evaluators' own models of the charity lie apart (max ÷ min, charityevals view): the
+ * yardstick for a run, since the references disagree too. */
+function evaluatorSpread(lib: Library, charity: string, av: Record<string, number>, exclude: string): string {
+  const ms = onePerOwner((evaluatorModels(lib).get(charity) ?? []).filter((m) => m.id !== exclude), loadRepo().bulk);
+  if (ms.length < 2) return "– (one evaluator)";
+  const v = ms.map((m) => headline(lib, m, av)).filter((x) => x > 0);
+  return `×${(Math.max(...v) / Math.min(...v)).toPrecision(2)} (${ms.map((m) => m.owner).join(", ")})`;
+}
+
 /** How much each seeded fault alone moves the model's result (faulted ÷ clean, site defaults). */
 export function faultEffects(c: Case): Record<string, string> {
   const raw = read(modelPath(c.audit!.model));
@@ -264,11 +296,7 @@ function compare(only: string[]) {
     if (errs.length) { stale.push(`${c.id}: ${errs.join("; ")}`); continue; }
     const av = assumptionValues(lib.assumptions, { estimate_age_discount: 0 });
     const run = lib.models.get(raw.id)!;
-    const o = headline(lib, run, av);
-    // The range as the site would show it (src/engine/figures.ts), the same the audit tool reports.
-    const dist = storedDistribution(lib, run);
-    const { low: lo, high: hi } = modelRange(dist ? { ...lib, distributions: { [run.id]: dist } } : lib, run, o, av);
-    const inside = (e: number) => (e >= lo && e <= hi ? "yes" : "**no**");
+    const rf = figure(lib, run, av);
     const leaks = (ref: string, cutoff?: string) => {
       const { typed, shared } = leakSigns(lib, run.id, ref);
       const late = cutoff ? lateSources(run.rows as unknown as Row[], cutoff) : [];
@@ -277,49 +305,53 @@ function compare(only: string[]) {
     for (const ref of c.references) {
       const ev = lib.models.get(ref.model);
       if (!ev) { stale.push(`${c.id}: reference ${ref.model} not in the repo`); continue; }
-      const e = headline(lib, ev, av);
+      const ef = figure(lib, ev, av);
       const eOwn = headline(lib, ev, av, {}, "evaluator");
       const refCell = `${ev.id} (${ev.owner}, ${ev.estimate_basis ?? "?"}, ${year(ev)})`;
+      const spread = evaluatorSpread(lib, c.charity, av, run.id);
       if (c.mode === "build") {
-        out.build.push({ c, line: `| ${c.set} | ${c.charity} | ${run.template ?? "–"} | ${refCell} | ${fmt(eOwn)} | ${fmt(e)} | ${fmt(o)} | ${fmt(lo)}–${fmt(hi)} | ${inside(e)} | **${(o / e).toPrecision(2)}** | ${leaks(ev.id)} |` });
+        out.build.push({ c, line: `| ${c.set} | ${c.charity} | ${run.template ?? "–"} | ${refCell} | ${fmt(eOwn)} | ${figCell(ef)} | ${figCell(rf)} | ${vs(rf, ef)} | ${spread} | ${leaks(ev.id)} |` });
       } else if (c.mode === "import") {
         if (ref.role === "fidelity") {
           const oOwn = headline(lib, run, av, {}, "evaluator");
           const { errors, matched } = checkModel(lib, run, () => true, av);
           const off = errors.filter((x) => /expected/.test(x)).length;
-          out.import.push({ c, line: `| ${c.set} | ${c.charity} | fidelity | ${refCell} | ${fmt(eOwn)} | ${fmt(oOwn)} | **${(oOwn / eOwn).toPrecision(3)}** | ${matched} reproduced, ${off} off | ${fmt(e)} | ${fmt(o)} | ${(o / e).toPrecision(3)} | – |` });
+          out.import.push({ c, line: `| ${c.set} | ${c.charity} | fidelity | ${refCell} | ${fmt(eOwn)} | ${fmt(oOwn)} | **${(oOwn / eOwn).toPrecision(3)}** | ${matched} reproduced, ${off} off | ${figCell(ef)} | ${figCell(rf)} | ${(rf.mid / ef.mid).toPrecision(3)} | – | – | – |` });
         } else {
-          out.import.push({ c, line: `| ${c.set} | ${c.charity} | independent | ${refCell} | ${fmt(eOwn)} | – | – | – | ${fmt(e)} | ${fmt(o)} (${fmt(lo)}–${fmt(hi)}, ref inside: ${inside(e)}) | **${(o / e).toPrecision(2)}** | ${leaks(ev.id)} |` });
+          out.import.push({ c, line: `| ${c.set} | ${c.charity} | independent | ${refCell} | ${fmt(eOwn)} | – | – | – | ${figCell(ef)} | ${figCell(rf)} | ${vs(rf, ef)} | ${spread} | ${leaks(ev.id)} |` });
         }
       } else {
         // An idea counts a seed dollar of a charity that may fail; the reference, a charity that exists.
         // "If it succeeds" sets the one success step to certain (build-idea-cea I4), the like-for-like figure.
         const rows = new Set(run.rows.map((r) => r.id));
         const sure = Object.fromEntries(["organisation_success", "scale_share_if_running"].filter((k) => rows.has(k)).map((k) => [k, 1]));
-        const oSure = headline(lib, run, av, sure);
-        out.idea.push({ c, line: `| ${c.set} | ${c.idea!.title} (${c.idea!.cutoff}) | ${refCell} | ${fmt(e)} | ${fmt(o)} (${fmt(lo)}–${fmt(hi)}) | ${fmt(oSure)} | ${inside(e)} | ${(o / e).toPrecision(2)} | **${(oSure / e).toPrecision(2)}** | ${leaks(ev.id, c.idea!.cutoff)} |` });
+        // Its range: the site's range moved by the same factor (the success step is one row).
+        const k = headline(lib, run, av, sure) / rf.mid;
+        const sf = { mid: rf.mid * k, lo: rf.lo * k, hi: rf.hi * k };
+        out.idea.push({ c, line: `| ${c.set} | ${c.idea!.title} (${c.idea!.cutoff}) | ${refCell} | ${figCell(ef)} | ${figCell(rf)} | ${figCell(sf)} | ${(rf.mid / ef.mid).toPrecision(2)} | ${vs(sf, ef)} | ${spread} | ${leaks(ev.id, c.idea!.cutoff)} |` });
       }
     }
   }
-  console.log("Years of healthy life per $1,000 (site defaults, estimate-age discount off for both sides).");
+  console.log("Years of healthy life per $1,000 (site defaults, estimate-age discount off for both sides), central (range as the site shows it).");
+  console.log("References are models too, not the truth: z = ln(run ÷ reference) over both ranges' spread (each read as a 90% interval); |z| ≤ 1.64 agree, else ranges overlap or disagree. Evaluators' spread: how far the evaluators' own models of the charity lie apart, the yardstick a run can't be held to more tightly than.");
   console.log("Leak signs: typed numbers equal to the reference's (3+ significant figures) / shared facts both read [/ idea: rows citing a year after the cutoff].\n");
   if (out.build.length) {
     console.log("## Build (build-cea, blind to the reference)\n");
-    console.log("| Set | Charity | Template | Reference (owner, basis, year) | Reference, evaluator view | Reference, charityevals view | Run | Run range | Reference inside | Ratio (run ÷ reference, same view) | Leak signs |");
+    console.log("| Set | Charity | Template | Reference (owner, basis, year) | Reference, evaluator view | Reference, charityevals view | Run | Ratio (run ÷ reference) | z, verdict | Evaluators' spread | Leak signs |");
     console.log("|---|---|---|---|---|---|---|---|---|---|---|");
     console.log(out.build.map((r) => r.line).join("\n") + "\n");
   }
   if (out.import.length) {
     console.log("## Import (import-cea, blind to the repo's import and to other evaluators)\n");
     console.log("Fidelity: the run against the repo's import of the same source, both in the evaluator view (should be 1). Independent: the run against another evaluator's model of the charity, both in the charityevals view.\n");
-    console.log("| Set | Charity | Reference role | Reference (owner, basis, year) | Reference, evaluator view | Run, evaluator view | Fidelity ratio | Source figures (`expected`) | Reference, charityevals view | Run, charityevals view | Ratio (charityevals view) | Leak signs |");
-    console.log("|---|---|---|---|---|---|---|---|---|---|---|---|");
+    console.log("| Set | Charity | Reference role | Reference (owner, basis, year) | Reference, evaluator view | Run, evaluator view | Fidelity ratio | Source figures (`expected`) | Reference, charityevals view | Run, charityevals view | Ratio (charityevals view) | z, verdict | Evaluators' spread | Leak signs |");
+    console.log("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
     console.log(out.import.map((r) => r.line).join("\n") + "\n");
   }
   if (out.idea.length) {
     console.log("## Idea (build-idea-cea as of a cutoff, against the charity that took the idea up)\n");
-    console.log("| Set | Idea (cutoff) | Reference (owner, basis, year) | Reference | Idea, as the site shows it (range) | Idea, if the charity succeeds | Reference inside range | Ratio as shown | Ratio if it succeeds | Leak signs |");
-    console.log("|---|---|---|---|---|---|---|---|---|---|");
+    console.log("| Set | Idea (cutoff) | Reference (owner, basis, year) | Reference | Idea, as the site shows it | Idea, if the charity succeeds | Ratio as shown | Ratio if it succeeds | z, verdict (if it succeeds) | Evaluators' spread | Leak signs |");
+    console.log("|---|---|---|---|---|---|---|---|---|---|---|");
     console.log(out.idea.map((r) => r.line).join("\n") + "\n");
   }
   if (out.audit.length) {
@@ -338,14 +370,75 @@ function compare(only: string[]) {
   if (orphans.length && !only.length) console.log(`\nRuns without a case (not compared): ${orphans.map((p) => p.slice(root.length + 1)).join(", ")}`);
 }
 
+// --- collect ------------------------------------------------------------------------------------------
+
+/** Copies a finished run out of its sandbox into evaluation/<set>-runs/<case>/: the model, write-up,
+ * audits, research log, facts the builder added or changed, and an idea's charity record; for an audit,
+ * the findings. */
+function collect(caseId: string, dirArg: string) {
+  const c = loadCases().find((x) => x.id === caseId);
+  if (!c) throw new Error(`no case ${caseId}`);
+  const dir = resolve(dirArg);
+  const sb = join(dir, "sandbox");
+  const out = runDir(c);
+  mkdirSync(out, { recursive: true });
+  const copy = (from: string, to: string) => { if (existsSync(from)) { mkdirSync(join(to, ".."), { recursive: true }); writeFileSync(to, readFileSync(from)); return true; } return false; };
+  const id = runModelId(c);
+  const audits = [join(sb, "audits", id), join(sb, "audits")].filter((d) => existsSync(d));
+  for (const d of audits) for (const f of readdirSync(d).filter((f) => /^audit-r\d+\.md$/.test(f))) copy(join(d, f), join(out, f));
+  if (c.mode === "audit") {
+    if (!existsSync(join(out, "audit-r1.md"))) throw new Error(`${caseId}: no audit-r1.md in ${sb}/audits/${id}`);
+    console.log(`collected ${caseId}`);
+    return;
+  }
+  const model = walk(join(sb, "models")).find((p) => p.endsWith(`/${id}.json`));
+  if (!model) throw new Error(`${caseId}: no ${id}.json in ${sb}/models`);
+  copy(model, join(out, `${id}.json`));
+  copy(join(sb, "writeups", `${id}.md`), join(out, `${id}.md`));
+  for (const f of ["research.md", "research-notes.md"]) copy(join(dir, "scratch/notes", f), join(out, f));
+  // Facts the builder added or changed (a sandbox's facts are the repo's, scrubbed of the charity's name).
+  const repoFacts = new Map(loadRepo().facts.map((f: any) => [f.id, JSON.stringify(f.rows.map((r: any) => [r.id, r.value]))]));
+  for (const p of walk(join(sb, "facts"))) {
+    const f = read(p);
+    if (repoFacts.get(f.id) !== JSON.stringify(f.rows.map((r: any) => [r.id, r.value]))) copy(p, join(out, "facts", p.slice(join(sb, "facts").length + 1)));
+  }
+  if (c.mode === "idea") copy(join(sb, "charities", `${c.idea!.id}.json`), join(out, "charities", `${c.idea!.id}.json`));
+  console.log(`collected ${caseId} into ${out.slice(root.length + 1)}`);
+}
+
+// --- sample -------------------------------------------------------------------------------------------
+
+/** Draws new cases at random (evaluation/sample.ts) and, with --write, adds them to cases.json. */
+function sampleCmd(args: string[]) {
+  const opt = (k: string, d: number) => (args.includes(`--${k}`) ? Number(args[args.indexOf(`--${k}`) + 1]) : d);
+  const seed = opt("seed", NaN);
+  if (!Number.isInteger(seed)) throw new Error("sample needs --seed <integer> (recorded with each case, so the draw can be repeated)");
+  const textOf = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? textOf(p) : /\.(md|py)$/.test(f) ? [readFileSync(p, "utf8")] : []; });
+  const cases = loadCases();
+  const drawn = sample(loadRepo(), cases, {
+    seed, counts: { build: opt("build", 0), import: opt("import", 0), audit: opt("audit", 0) }, controls: opt("controls", 0),
+    skillsText: textOf(join(root, ".claude/skills")).join("\n"), drawn: new Date().toISOString().slice(0, 10),
+  });
+  for (const c of drawn) console.log(`${c.id.padEnd(48)} ${c.mode.padEnd(6)} ${c.mode === "audit" ? c.audit!.faults.map((f) => `${f.id} (${f.kind})`).join(", ") || "control" : c.references.map((r) => `${r.model} (${r.role})`).join(", ")}`);
+  if (args.includes("--write")) {
+    const file = join(root, "evaluation/cases.json");
+    const doc = read(file);
+    doc.cases.push(...drawn);
+    writeFileSync(file, JSON.stringify(doc, null, 2) + "\n");
+    console.log(`added ${drawn.length} cases to evaluation/cases.json`);
+  }
+}
+
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith("backtest.ts")) {
   const [cmd = "list", ...args] = process.argv.slice(2);
   if (cmd === "list") list();
   else if (cmd === "prepare" && args.length === 2) prepare(args[0], args[1]);
   else if (cmd === "audit" && args.length === 2) prepareAudit(args[0], resolve(args[1]));
   else if (cmd === "compare") compare(args);
+  else if (cmd === "sample") sampleCmd(args);
+  else if (cmd === "collect" && args.length === 2) collect(args[0], args[1]);
   else {
-    console.error("usage: npx tsx evaluation/backtest.ts list | prepare <case> <dir> | audit <model-id> <dir> | compare [<case> …]");
+    console.error("usage: npx tsx evaluation/backtest.ts list | prepare <case> <dir> | audit <model-id> <dir> | compare [<case> …] | collect <case> <dir> | sample --seed N [--build N] [--import N] [--audit N] [--controls N] [--write]");
     process.exit(2);
   }
 }

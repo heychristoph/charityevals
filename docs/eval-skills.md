@@ -30,6 +30,8 @@ npx tsx evaluation/backtest.ts list                    # cases, runs present, ov
 npx tsx evaluation/backtest.ts prepare <case> <dir>    # blind sandbox in <dir>/sandbox, filled prompt in <dir>/prompt.md
 npx tsx evaluation/backtest.ts audit <model-id> <dir>  # re-audit any model as it stands (below)
 npx tsx evaluation/backtest.ts compare [<case> …]      # the tables, one per mode
+npx tsx evaluation/backtest.ts sample --seed <n> …     # draw cases at random (Sampling, below)
+npx tsx evaluation/backtest.ts collect <case> <dir>    # copy a finished run out of its sandbox into evaluation/<set>-runs/<case>/
 ```
 
 A run (a subagent given `prompt.md`, working only in the sandbox) ends by copying its model, write-up,
@@ -49,6 +51,53 @@ page's worked example). `--import` keeps the generic sheet converters; `--idea` 
 charity's record, so nothing in the sandbox shows a charity running the idea; `--audit` keeps every
 model (bulk imports too, for peers), drops only the audited model's earlier audits, and `backtest.ts`
 seeds the faults and rebuilds `generated/` so the simulations are the seeded model's.
+
+**Evidence.** A run is not blind to evidence, only to the reference models: it searches the web (the
+charity's reports and filings, studies, data sources) and may use Consensus, a search engine over
+peer-reviewed papers that does not index evaluators' CEAs. Idea runs pass the cutoff year as Consensus's
+`year_max`. What stays off limits is any evaluator's analysis of the charity (its page, sheet or
+quoted figure) and anything about the case outside the sandbox.
+
+### Sampling
+
+Hand-picked cases can be chosen, knowingly or not, for how well we expect them to go. `npx tsx
+evaluation/backtest.ts sample --seed <n> --build 5 --import 5 --audit 5 --controls 1 --write` draws new
+test cases at random (`evaluation/sample.ts`) and records the seed and day on each, so the draw can be
+repeated:
+
+- **build**: any charity with a published evaluator model (91 today), one reference per evaluator (its
+  newest standalone model, else its newest bulk one);
+- **import**: any charity with published models by two or more evaluators (12 today); one of them, at
+  random, is the source, the others independent references;
+- **audit**: any of our own standalone models of a real charity (215 today), with two faults of different
+  audit-cea categories drawn at random from those that move its result by 5% or more (a typed input
+  ×10, a share typed as a whole percentage, an adjustment left out of a total or applied twice), or
+  none for the controls;
+- **idea**: not sampled: an idea case needs its description and cutoff written by hand, so the pool is
+  the written cases (five today: all of them are run).
+
+Charities a skill names are skipped (the skills must not learn the test set), and every case's charity
+joins the skills' hygiene list automatically. The first draw (seed 20261201, 2026-12-01): build Precision
+Development, Evidence Action, Jhpiego, World Spine Care, Sinergia Animal; import Evidence Action (SoGive),
+Helen Keller Intl (The Life You Can Save), Fortify Health (HLI), Malaria Consortium (The Life You Can
+Save), One Acre Fund (The Life You Can Save); audit ICAN, Center for Global Development, UNICEF
+(protection), ACLU, and Feeding America as the control.
+
+### References are models too
+
+No reference is the truth: evaluators make errors and disagree with each other. `compare` therefore
+judges a run against the reference's uncertainty as well as its own:
+
+- both figures are shown with the range the site shows (the simulation's 5–95%, else the joint ends);
+- **z** = ln(run ÷ reference) divided by the two ranges' combined spread (each read as a 90% interval of
+  a lognormal error): |z| ≤ 1.64 means they **agree** within what both models say they know; otherwise
+  the verdict is "ranges overlap" or **disagree**;
+- **evaluators' spread**: where several evaluators model the charity, how far apart their own models are
+  (largest ÷ smallest, charityevals view). A run can't fairly be held closer to one evaluator than the
+  evaluators are to each other.
+
+A disagreement is a question for both models, not a verdict on the run: the write-up of each case says
+which side's input looks wrong, where that can be told.
 
 ### Leak signs (every comparison)
 

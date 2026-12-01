@@ -17,7 +17,8 @@ evaluation rules:
   (take the edition available then where you can find it; else the nearest later one, logged as such),
   reports of comparable programmes, cost data. Record each source's publication date in the research
   log, and put the year it describes in each row's source title. Shared facts and sliders are the site's
-  and are always used, whatever their date.
+  and are always used, whatever their date. Consensus (`mcp__Consensus__search`, `mcp__Consensus__get_full_text`; load them with ToolSearch "consensus") is allowed for papers: it indexes peer-reviewed research, not evaluators' CEAs; pass `year_max` = the cutoff year
+  on every search and still check each paper's date.
 - **No hindsight.** Don't search for, read or follow anything about organisations that took this idea
   up after {cutoff}, or any evaluator's assessment of one; if a search result shows one, don't follow
   it, note it in the log, and don't let it change what you model. You must NOT read: {forbidden}. Don't
