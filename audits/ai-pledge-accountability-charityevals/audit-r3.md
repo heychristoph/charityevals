@@ -1,6 +1,6 @@
 # Audit: ai-pledge-accountability-charityevals, round 3
 Result: 0.2863 ced/$ = 3.268e-5 years of healthy life per 1,000 dollars (range 0.000–2.785e-4, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 2.199e-4 (×0.15). Verdict: pass.
-Model-sha: ab0258bb61ec292cce08556edeaa70465249a258a9ff4dd7f874f35662f1e240
+Model-sha: 79c68eaf5af3ab322746144e05ea9666e74b1fc87a4cb74018a32cd2107cebee
 Rules: 0.5.11
 Scope: a scoped verification (Rounds). It checks round 2's one medium (finding 1, hens_per_pledge) and the changes in commit 7a745a0c, for any new high or medium. Lows are the builder's and are not re-opened. The idea's scope is unchanged: AI-run follow-up of cage-free pledges in Asia-Pacific and Latin America over the new charity's first five years, about $1.72 million. The AI-first budget and the AI-quality row (automated_follow_up_vs_campaigner) are still the idea's own typed inputs. Because the fix touches a top-10 driver, this round was run on the strongest model.
 Preflight: pass (no blocking line). Two lows on generated files (distributions.json, usage.json), cleared by `npx tsx scripts/summaries.ts`.
@@ -31,3 +31,5 @@ What the changes do, checked:
 5. automated_follow_up_vs_campaigner (the AI-quality judgment, −0.15 to 0.6, ×3.7), then pledges_unfulfilled and share_not_pressed_by_others (each ×3). A pilot comparing letters with no letters would settle the first.
 
 At 0.15 of the cause median, the result needs no row traced.
+
+Re-stamped (1 Dec 2026): Round 3's low fixed: the hens_per_pledge explainer says Arcor is left out of the 3-of-50 count too (wording only). Mechanical: headline unchanged, against 7a745a0c.
