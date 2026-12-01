@@ -38,47 +38,6 @@
   "checked": "2026-12-01"
  },
  "resources": [],
- "story": {
-  "sentence": "$1,000 to this new charity would, if its work with governments succeeds, bring **{1000 * years_of_impact * avg(patients_india, patients_nigeria, patients_lesotho, patients_eswatini, patients_zambia, patients_mozambique, patients_tanzania, patients_malawi, patients_ethiopia, patients_kenya) / total_cost_average} people in palliative care** two weeks of morphine for severe pain.",
-  "questions": {
-   "treatment_days": "How many days of pain relief does each patient get?",
-   "chance_of_success": "How likely is the new charity to get the rules changed and the programme to scale?",
-   "household_spillover_share": "How much does each family member gain when a patient's pain is relieved, compared with the patient?",
-   "disability_weight_palliative": "How bad is the illness of someone in palliative care, as a share of a year in full health?",
-   "chance_change_anyway_per_year": "How likely is it, each year, that opioid access would improve without the charity?",
-   "years_of_impact": "By how many years does the charity bring access forward?"
-  },
-  "steps": [
-   {
-    "total": "1000|$",
-    "text": "given to the new charity"
-   },
-   {
-    "op": "÷ {total_cost_average / dalys_discounted_average|$}",
-    "text": "per year of healthy life from pain relieved, if it succeeds"
-   },
-   {
-    "total": "1000 * dalys_discounted_average / total_cost_average|y",
-    "text": "years of healthy life, if it succeeds"
-   },
-   {
-    "op": "× {chance_of_success * (1 - chance_change_within_years)|%}",
-    "text": "chance it succeeds and access would not have improved anyway"
-   },
-   {
-    "total": "1000 / cost_per_daly|y",
-    "text": "years of healthy life, as Ambitious Impact counts them"
-   },
-   {
-    "op": "× {result / (1000 / cost_per_daly)|%}",
-    "text": "kept after the missing-data discount, with your values"
-   },
-   {
-    "total": "result|y",
-    "text": "years of healthy life per $1,000"
-   }
-  ]
- },
  "sections": [
   {
    "id": "assumptions_and_guidance",
