@@ -3,9 +3,7 @@
  "name": "Animal welfare and trade: UK tariffs on low-welfare animal imports (Ambitious Impact, 2020 considered idea)",
  "kind": "charity",
  "cause": "animal-welfare",
- "beneficiaries": {
-  "GBR": 1
- },
+ "beneficiaries": {"GBR":1},
  "beneficiaries_note": "The model's name: Animal welfare and trade: UK tariffs on low-welfare animal imports (Ambitious Impact, 2020 considered idea).",
  "missing_data": {
   "thin_share": 1,
@@ -16,7 +14,7 @@
  "owner": "ambitious-impact",
  "mobilised": true,
  "bulk": true,
- "summary": "Ambitious Impact's 2020 estimate for a new charity campaigning for the UK to put tariffs on animal products imported from countries with weak animal protection laws (ranked D or E on World Animal Protection's index), so that fewer low-welfare products are bought. An idea it considered and did not recommend; Animal Policy International, founded from its 2022 idea of banning low-welfare imports, now campaigns for import welfare standards instead. Only farmed fish get a price rise in the sheet, so fish carry the whole result. Ambitious Impact's bottom line, −113 welfare points per dollar, is negative because it subtracts what the founders and funding would have done elsewhere; before that it is 26. Our view leaves that subtraction out, corrects a formula that counts the share of imports twice, counts the tariff for the shared years a won reform counts rather than ten, discounted after a wait, and turns welfare points into days of pain for fish, weighed by Rethink Priorities' welfare ranges.",
+ "summary": "Ambitious Impact's 2020 estimate for a new charity campaigning for the UK to put tariffs on animal products imported from countries with weak animal protection laws (ranked D or E on World Animal Protection's index), so that fewer low-welfare products are bought. An idea it considered and did not recommend; Animal Policy International, founded from its 2022 idea of banning low-welfare imports, now campaigns for import welfare standards instead. Only farmed fish get a price rise in the sheet, so fish carry the whole result. Ambitious Impact's bottom line, −113 welfare points per dollar, is negative because it subtracts what the founders and funding would have done elsewhere; before that it is 26. Our view leaves that subtraction out, corrects a formula that counts the share of imports twice, counts each fish for its lifespan (about 1.4 years, from Ambitious Impact's 2022 sheet) rather than one year, counts the tariff for the shared years a won reform counts rather than ten, discounted after a wait, discounts the later years' costs, and turns welfare points into days of pain for fish, weighed by Rethink Priorities' welfare ranges.",
  "source": {
   "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_c06c0cce4deb44a39cfc6544cbbe0e38.pdf",
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
@@ -75,7 +73,7 @@
    "id": "wp_bridge",
    "title": "From welfare points to days of pain (ours)",
    "kind": "ours",
-   "explainer": "charityevals' bridge, not Ambitious Impact's. Ambitious Impact's welfare points (used until 2023) count one point of an animal's welfare score (−100 to +100) for one year. This 2020 sheet applies no sentience discount, so none is taken out. We turn each welfare-point-year into days of disabling pain on the animal's own scale (shared figure, with a range)."
+   "explainer": "charityevals' bridge, not Ambitious Impact's. Ambitious Impact's welfare points (used until 2023) count one point of an animal's welfare score (−100 to +100) for one year. This 2020 sheet applies no sentience discount, so none is taken out; each animal not raised counts for its years of life (Direct effects). We turn each welfare-point-year into days of disabling pain on the animal's own scale (shared figure, with a range)."
   },
   {
    "id": "species",
@@ -84,37 +82,52 @@
    "explainer": "charityevals' species step, the same for every animal model: days of pain for each species, weighed by how much it can suffer relative to a chicken (Rethink Priorities)."
   }
  ],
- "story": {"sentence":"$1,000 pays for **{1000 / total_expected_costs|%} of a new charity's campaign** for UK tariffs on fish and other animal products imported from countries with weak animal welfare laws, so that **{1000 * animals_per_dollar} fewer farmed fish** are raised for the UK market.","questions":{"years_counted":"How many years sooner do the tariffs come because of the campaign?","mobiliser_share":"How much of the good done by the government's tariffs counts as the campaign's own?","probability_of_success":"What is the chance the UK adopts the tariffs?","fish_price_increase":"By how much would the tariff raise the price of low-welfare fish imports?","fish_elasticity":"For each 1% rise in price, by how many percent do UK fish purchases fall?","years_until_effect":"How many years until the tariffs take effect?"},"steps":[{"total":"1000|$","text":"given to the campaign"},{"op":"÷ {total_expected_costs|$}","text":"the expected cost of the whole campaign, allowing for it closing after a year if it fails"},{"total":"1000 / total_expected_costs|%","text":"of the campaign for tariffs on low-welfare animal imports"},{"op":"× {total_expected_costs * animals_per_dollar}","text":"farmed fish the whole campaign keeps from being raised, allowing for the chance the tariffs never come and the new charity's share of the credit"},{"total":"1000 * animals_per_dollar","text":"farmed fish not raised"},{"op":"× {(pain_days_fish + pain_days_pig + pain_days_chicken + pain_days_cattle) / animals_per_dollar}","text":"days of disabling pain each fish would have lived through"},{"total":"1000 * (pain_days_fish + pain_days_pig + pain_days_chicken + pain_days_cattle)","text":"days of disabling pain spared"},{"op":"× {result / (1000 * (pain_days_fish + pain_days_pig + pain_days_chicken + pain_days_cattle))}","text":"years of healthy life for each, weighing how much a fish can suffer and sharing credit with the government, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {"sentence":"$1,000 pays for **{1000 / costs_counted|%} of a new charity's campaign** for UK tariffs on fish and other animal products imported from countries with weak animal welfare laws, so that **{1000 * animals_per_dollar} fewer farmed fish** are raised for the UK market.","questions":{"years_counted":"How many years sooner do the tariffs come because of the campaign?","mobiliser_share":"How much of the good done by the government's tariffs counts as the campaign's own?","probability_of_success":"What is the chance the UK adopts the tariffs?","fish_price_increase":"By how much would the tariff raise the price of low-welfare fish imports?","fish_elasticity":"For each 1% rise in price, by how many percent do UK fish purchases fall?","fish_years_per_animal":"How many years does a farmed fish live before slaughter?","attribution_new_charity":"How much of the success would be the new charity's doing rather than the groups already campaigning?"},"steps":[{"total":"1000|$","text":"given to the campaign"},{"op":"÷ {costs_counted|$}","text":"the expected cost of the whole campaign in today's money, allowing for it closing after a year if it fails"},{"total":"1000 / costs_counted|%","text":"of the campaign for tariffs on low-welfare animal imports"},{"op":"× {costs_counted * animals_per_dollar}","text":"farmed fish the whole campaign keeps from being raised, allowing for the chance the tariffs never come and the new charity's share of the credit"},{"total":"1000 * animals_per_dollar","text":"farmed fish not raised"},{"op":"× {(pain_days_fish + pain_days_pig + pain_days_chicken + pain_days_cattle) / animals_per_dollar}","text":"days of disabling pain in the life each fish would have lived"},{"total":"1000 * (pain_days_fish + pain_days_pig + pain_days_chicken + pain_days_cattle)","text":"days of disabling pain spared"},{"op":"× {result / (1000 * (pain_days_fish + pain_days_pig + pain_days_chicken + pain_days_cattle))}","text":"years of healthy life for each, weighing how much a fish can suffer and sharing credit with the government, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "probability_of_success",
    "domain": "share",
    "label": "Probability of success",
    "section": "summary",
-   "value": 0.05,
+   "value": {
+    "low": 0.005,
+    "best": 0.05,
+    "high": 0.1
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!D2"
+    "cell": "Animal welfare and trade!D2",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), normal, 0% to 10%, read as a 90% interval. The low end is lifted from 0 to 0.5% (ours) so the chance stays positive."
    },
    "format": "percent",
-   "explainer": "Ambitious Impact's chance that the UK adopts tariffs that depend on animal welfare standards (its earlier Guesstimate model: 0% to 10%)."
+   "explainer": "Ambitious Impact's chance that the UK adopts tariffs that depend on animal welfare standards (its earlier Guesstimate model: 0% to 10%).",
+   "interval": 0.9,
+   "shape": "normal",
+   "single_event": true
   },
   {
    "id": "attribution_new_charity",
    "domain": "share",
    "label": "Percentage of successes attributable to new charity",
    "section": "summary",
-   "value": 0.1,
+   "value": {
+    "low": 0.05,
+    "best": 0.1,
+    "high": 0.15
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!E2"
+    "cell": "Animal welfare and trade!E2",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), 1 minus the ‘% of successes achieved without new charity’, lognormal, 85% to 95%, so 5% to 15%, read as a 90% interval."
    },
    "format": "percent",
-   "explainer": "Ambitious Impact's share of a success that would be due to the new charity: the earlier Guesstimate model has it as 1 minus the \"% of successes achieved without new charity\" (85% to 95%), since established groups already campaign on trade and animal welfare in the UK. This is credit among the campaigning groups (docs/normalization.md 2.9: counterfactual responsibility), kept as Ambitious Impact's figure with \"Credit by share of resources\" off."
+   "explainer": "Ambitious Impact's share of a success that would be due to the new charity: the earlier Guesstimate model has it as 1 minus the \"% of successes achieved without new charity\" (85% to 95%), since established groups already campaign on trade and animal welfare in the UK. This is credit among the campaigning groups (docs/normalization.md 2.9: counterfactual responsibility), kept as Ambitious Impact's figure with \"Credit by share of resources\" off.",
+   "interval": 0.9,
+   "shape": "normal"
   },
   {
    "id": "credit_resource_share",
@@ -161,41 +174,62 @@
    "domain": "positive",
    "label": "Salary founder",
    "section": "costs",
-   "value": 32000.0,
+   "value": {
+    "low": 25000,
+    "best": 32000.0,
+    "high": 40000
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!B7"
+    "cell": "Animal welfare and trade!B7",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), lognormal, $25,000 to $40,000, read as a 90% interval."
    },
-   "format": "usd"
+   "format": "usd",
+   "interval": 0.9,
+   "shape": "lognormal"
   },
   {
    "id": "number_of_staff",
    "domain": "positive",
    "label": "Number of staff",
    "section": "costs",
-   "value": 2.2,
+   "value": {
+    "low": 1,
+    "best": 2.2,
+    "high": 4
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!B8"
-   }
+    "cell": "Animal welfare and trade!B8",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), ‘Number of other staff’, lognormal, 1 to 4, read as a 90% interval."
+   },
+   "interval": 0.9,
+   "shape": "lognormal"
   },
   {
    "id": "salary_staff",
    "domain": "positive",
    "label": "Salary staff",
    "section": "costs",
-   "value": 36000.0,
+   "value": {
+    "low": 25000,
+    "best": 36000.0,
+    "high": 50000
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!B9"
+    "cell": "Animal welfare and trade!B9",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), lognormal, $25,000 to $50,000, read as a 90% interval."
    },
-   "format": "usd"
+   "format": "usd",
+   "interval": 0.9,
+   "shape": "lognormal"
   },
   {
    "id": "total_staff_costs",
@@ -210,43 +244,64 @@
    "domain": "positive",
    "label": "Travel costs",
    "section": "costs",
-   "value": 2400.0,
+   "value": {
+    "low": 2168.27,
+    "best": 2400.0,
+    "high": 2546.67
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!B12"
+    "cell": "Animal welfare and trade!B12",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), lognormal, $2,168.27 to $2,546.67, read as a 90% interval."
    },
    "format": "usd",
-   "explainer": "The earlier Guesstimate model: 52 weeks of a London 7-day travel card, zones 1-2 to 1-3."
+   "explainer": "The earlier Guesstimate model: 52 weeks of a London 7-day travel card, zones 1-2 to 1-3.",
+   "interval": 0.9,
+   "shape": "lognormal"
   },
   {
    "id": "office_space",
    "domain": "positive",
    "label": "Office space",
    "section": "costs",
-   "value": 3700.0,
+   "value": {
+    "low": 0,
+    "best": 3700.0,
+    "high": 7486.7
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!B13"
+    "cell": "Animal welfare and trade!B13",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), normal, $0 (staying in the Charity Entrepreneurship office) to $7,486.70 (a 250 sq ft office in London), read as a 90% interval."
    },
-   "format": "usd"
+   "format": "usd",
+   "interval": 0.9,
+   "shape": "normal"
   },
   {
    "id": "subscription_costs",
    "domain": "positive",
    "label": "Subscription costs",
    "section": "costs",
-   "value": 2700.0,
+   "value": {
+    "low": 423,
+    "best": 2700.0,
+    "high": 7623
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!B14"
+    "cell": "Animal welfare and trade!B14",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), lognormal, $423 to $7,623, read as a 90% interval."
    },
-   "format": "usd"
+   "format": "usd",
+   "interval": 0.9,
+   "shape": "lognormal"
   },
   {
    "id": "logistics_and_administration_costs",
@@ -302,28 +357,41 @@
    "domain": "share",
    "label": "Fish: price increase from the tariff",
    "section": "direct",
-   "value": 0.111,
+   "value": {
+    "low": 0.04,
+    "best": 0.111,
+    "high": 0.2
+   },
    "kind": "judgment",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!D24"
+    "cell": "Animal welfare and trade!D24",
+    "note": "Low end: Ambitious Impact's earlier Guesstimate model (https://www.getguesstimate.com/models/15547), 4%; high end ours, read as a 90% interval."
    },
    "format": "percent",
-   "explainer": "The sheet's column is headed \"How much price increase is needed to be cost-effective?\" and types =0.23-0.119 here (11.1%); Ambitious Impact's earlier Guesstimate model used 4%. Only fish get a price increase in this version: every other animal's is 0, so fish carry the whole result."
+   "explainer": "The sheet's column is headed \"How much price increase is needed to be cost-effective?\" and types =0.23-0.119 here (11.1%); Ambitious Impact's earlier Guesstimate model used 4%. Only fish get a price increase in this version: every other animal's is 0, so fish carry the whole result.",
+   "interval": 0.9
   },
   {
    "id": "fish_elasticity",
    "domain": "positive",
    "label": "Fish: price elasticity of demand",
    "section": "direct",
-   "value": 0.47,
+   "value": {
+    "low": 0.3,
+    "best": 0.47,
+    "high": 0.69
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!E24"
-   }
+    "cell": "Animal welfare and trade!E24",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), lognormal, 0.3 to 0.69, read as a 90% interval."
+   },
+   "interval": 0.9,
+   "shape": "lognormal"
   },
   {
    "id": "fish_demand_fall",
@@ -344,7 +412,8 @@
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
     "cell": "Animal welfare and trade!G24"
-   }
+   },
+   "explainer": "Ambitious Impact gives no source for this figure, nor a split between farmed and wild-caught fish; the model treats them all as farmed (raised, scored and with the production response as farmed fish), which overstates the effect by the wild-caught share."
   },
   {
    "id": "fish_score_d",
@@ -407,7 +476,30 @@
    "section": "direct",
    "formula": "fish_demand_fall * fish_animals_for_imports * (fish_share_d + fish_share_e)",
    "expected": 3848318.464,
-   "explainer": "The fall in demand times the animals killed for imports from countries ranked D or E, the ones the tariff would fall on."
+   "explainer": "The fall in demand times the animals killed for imports from countries ranked D or E, the ones the tariff would fall on. Not counted: some UK buyers would switch to fish from countries ranked A to C or to UK fish, a further gain per fish switched (a better welfare score); no source gives the switching share."
+  },
+  {
+   "id": "fish_years_per_animal",
+   "domain": "positive",
+   "label": "Fish: years of life per animal not raised (ours)",
+   "section": "direct",
+   "value": {
+    "low": 0.5,
+    "best": 1.3829979466119096,
+    "high": 2
+   },
+   "kind": "estimate",
+   "unit": "years",
+   "format": "number",
+   "published": 1,
+   "interval": 0.9,
+   "shape": "lognormal",
+   "source": {
+    "title": "Ambitious Impact, Ban low-welfare imports (2022) CEA",
+    "url": "https://docs.google.com/spreadsheets/d/1UIhUm1pAGFp8hsiAs-yLfQvSxGBKNgiiJO-Z9UG5pr0/edit",
+    "cell": "Geographic assessment (Summary)!G2"
+   },
+   "explainer": "Changed for consistency (a correction): a welfare point is one point of an animal's score for one year, so an animal not raised counts for its years of life. The 2020 sheet counts each animal as one year (1, kept in the evaluator view). Ours: 505.14 days (1.38 years), Ambitious Impact's farmed-fish lifespan in its 2022 sheet for the same charity's idea; range ours (pangasius and tilapia grown out in under a year, salmon in two or more)."
   },
   {
    "id": "fish_score_weighting",
@@ -422,10 +514,10 @@
    "id": "fish_wps",
    "label": "Fish: welfare points affected a year (WP change due to reduced demand)",
    "section": "direct",
-   "formula": "abs(fish_spared * (fish_score_d * fish_share_d + fish_score_e * fish_share_e) * fish_score_weighting)",
+   "formula": "abs(fish_spared * (fish_score_d * fish_share_d + fish_score_e * fish_share_e) * fish_score_weighting * fish_years_per_animal)",
    "expected": 73288300.43,
    "format": "number",
-   "explainer": "The animals spared times their welfare score, counted as one year of life at that score for each animal (Ambitious Impact's sheet assigns no lifespan) and with no sentience discount (this 2020 sheet applies none)."
+   "explainer": "The animals spared times their welfare score and, in our view, their years of life (row fish_years_per_animal; the 2020 sheet counts one year each), with no sentience discount (this 2020 sheet applies none). A fish never raised is a life that never starts: Ambitious Impact's score is already net of the good and bad in a farmed fish's life, and no further good is counted for it (docs/normalization.md 2.25)."
   },
   {
    "id": "broiler_price_increase",
@@ -447,13 +539,20 @@
    "domain": "positive",
    "label": "Broiler: price elasticity of demand",
    "section": "direct",
-   "value": 0.68,
+   "value": {
+    "low": 0.44,
+    "best": 0.68,
+    "high": 0.92
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!E25"
-   }
+    "cell": "Animal welfare and trade!E25",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), normal, 0.44 to 0.92, read as a 90% interval."
+   },
+   "interval": 0.9,
+   "shape": "normal"
   },
   {
    "id": "broiler_demand_fall",
@@ -540,6 +639,23 @@
    "explainer": "The fall in demand times the animals killed for imports from countries ranked D or E, the ones the tariff would fall on."
   },
   {
+   "id": "broiler_years_per_animal",
+   "domain": "positive",
+   "label": "Broiler: years of life per animal not raised (ours)",
+   "section": "direct",
+   "value": 0.0971937029431896,
+   "kind": "estimate",
+   "unit": "years",
+   "format": "number",
+   "published": 1,
+   "source": {
+    "title": "Ambitious Impact, Ban low-welfare imports (2022) CEA",
+    "url": "https://docs.google.com/spreadsheets/d/1UIhUm1pAGFp8hsiAs-yLfQvSxGBKNgiiJO-Z9UG5pr0/edit",
+    "cell": "Geographic assessment (Summary)!G4"
+   },
+   "explainer": "Changed for consistency (a correction): a welfare point is one point of an animal's score for one year, so an animal not raised counts for its years of life. The 2020 sheet counts each animal as one year (1, kept in the evaluator view). Ours: 33 to 38 days (0.097 years), Ambitious Impact's 2022 broiler lifespan (poultry meat)."
+  },
+  {
    "id": "broiler_score_weighting",
    "label": "Broiler: correction, average over the animals spared only",
    "section": "direct",
@@ -552,7 +668,7 @@
    "id": "broiler_wps",
    "label": "Broiler: welfare points affected a year (WP change due to reduced demand)",
    "section": "direct",
-   "formula": "abs(broiler_spared * (broiler_score_d * broiler_share_d + broiler_score_e * broiler_share_e) * broiler_score_weighting)",
+   "formula": "abs(broiler_spared * (broiler_score_d * broiler_share_d + broiler_score_e * broiler_share_e) * broiler_score_weighting * broiler_years_per_animal)",
    "expected": 0,
    "format": "number"
   },
@@ -576,13 +692,20 @@
    "domain": "positive",
    "label": "Layer: price elasticity of demand",
    "section": "direct",
-   "value": 0.26,
+   "value": {
+    "low": 0.08,
+    "best": 0.26,
+    "high": 0.45
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!E26"
-   }
+    "cell": "Animal welfare and trade!E26",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), normal, 0.08 to 0.45, read as a 90% interval."
+   },
+   "interval": 0.9,
+   "shape": "normal"
   },
   {
    "id": "layer_demand_fall",
@@ -669,6 +792,23 @@
    "explainer": "The fall in demand times the animals killed for imports from countries ranked D or E, the ones the tariff would fall on."
   },
   {
+   "id": "layer_years_per_animal",
+   "domain": "positive",
+   "label": "Layer: years of life per animal not raised (ours)",
+   "section": "direct",
+   "value": 1,
+   "kind": "estimate",
+   "unit": "years",
+   "format": "number",
+   "published": 1,
+   "source": {
+    "title": "Ambitious Impact, Ban low-welfare imports (2022) CEA",
+    "url": "https://docs.google.com/spreadsheets/d/1UIhUm1pAGFp8hsiAs-yLfQvSxGBKNgiiJO-Z9UG5pr0/edit",
+    "cell": "Geographic assessment (Summary)!G8"
+   },
+   "explainer": "Changed for consistency (a correction): a welfare point is one point of an animal's score for one year, so an animal not raised counts for its years of life. The 2020 sheet counts each animal as one year (1, kept in the evaluator view). Ours: 1: the sheet counts laying hens \"used for imports annually\", a standing flock, so each is already a hen-year (Ambitious Impact's 2022 hen lifespan, 72 weeks, would count the years twice)."
+  },
+  {
    "id": "layer_score_weighting",
    "label": "Layer: correction, average over the animals spared only",
    "section": "direct",
@@ -681,7 +821,7 @@
    "id": "layer_wps",
    "label": "Layer: welfare points affected a year (WP change due to reduced demand)",
    "section": "direct",
-   "formula": "abs(layer_spared * (layer_score_d * layer_share_d + layer_score_e * layer_share_e) * layer_score_weighting)",
+   "formula": "abs(layer_spared * (layer_score_d * layer_share_d + layer_score_e * layer_share_e) * layer_score_weighting * layer_years_per_animal)",
    "expected": 0,
    "format": "number"
   },
@@ -705,13 +845,20 @@
    "domain": "positive",
    "label": "Pig: price elasticity of demand",
    "section": "direct",
-   "value": 0.72,
+   "value": {
+    "low": 0.66,
+    "best": 0.72,
+    "high": 0.78
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!E27"
-   }
+    "cell": "Animal welfare and trade!E27",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), normal, 0.66 to 0.78, read as a 90% interval."
+   },
+   "interval": 0.9,
+   "shape": "normal"
   },
   {
    "id": "pig_demand_fall",
@@ -798,6 +945,23 @@
    "explainer": "The fall in demand times the animals killed for imports from countries ranked D or E, the ones the tariff would fall on."
   },
   {
+   "id": "pig_years_per_animal",
+   "domain": "positive",
+   "label": "Pig: years of life per animal not raised (ours)",
+   "section": "direct",
+   "value": 0.4326923076923077,
+   "kind": "estimate",
+   "unit": "years",
+   "format": "number",
+   "published": 1,
+   "source": {
+    "title": "Ambitious Impact, Ban low-welfare imports (2022) CEA",
+    "url": "https://docs.google.com/spreadsheets/d/1UIhUm1pAGFp8hsiAs-yLfQvSxGBKNgiiJO-Z9UG5pr0/edit",
+    "cell": "Geographic assessment (Summary)!G3"
+   },
+   "explainer": "Changed for consistency (a correction): a welfare point is one point of an animal's score for one year, so an animal not raised counts for its years of life. The 2020 sheet counts each animal as one year (1, kept in the evaluator view). Ours: 22 to 23 weeks (0.43 years), Ambitious Impact's 2022 pig lifespan (swine meat)."
+  },
+  {
    "id": "pig_score_weighting",
    "label": "Pig: correction, average over the animals spared only",
    "section": "direct",
@@ -810,7 +974,7 @@
    "id": "pig_wps",
    "label": "Pig: welfare points affected a year (WP change due to reduced demand)",
    "section": "direct",
-   "formula": "abs(pig_spared * (pig_score_d * pig_share_d + pig_score_e * pig_share_e) * pig_score_weighting)",
+   "formula": "abs(pig_spared * (pig_score_d * pig_share_d + pig_score_e * pig_share_e) * pig_score_weighting * pig_years_per_animal)",
    "expected": 0,
    "format": "number"
   },
@@ -834,13 +998,20 @@
    "domain": "positive",
    "label": "Dairy cow: price elasticity of demand",
    "section": "direct",
-   "value": 0.59,
+   "value": {
+    "low": 0.4,
+    "best": 0.59,
+    "high": 0.79
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!E28"
-   }
+    "cell": "Animal welfare and trade!E28",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), normal, 0.4 to 0.79, read as a 90% interval."
+   },
+   "interval": 0.9,
+   "shape": "normal"
   },
   {
    "id": "dairy_cow_demand_fall",
@@ -927,6 +1098,23 @@
    "explainer": "The fall in demand times the animals killed for imports from countries ranked D or E, the ones the tariff would fall on."
   },
   {
+   "id": "dairy_cow_years_per_animal",
+   "domain": "positive",
+   "label": "Dairy cow: years of life per animal not raised (ours)",
+   "section": "direct",
+   "value": 1,
+   "kind": "estimate",
+   "unit": "years",
+   "format": "number",
+   "published": 1,
+   "source": {
+    "title": "Ambitious Impact, Ban low-welfare imports (2022) CEA",
+    "url": "https://docs.google.com/spreadsheets/d/1UIhUm1pAGFp8hsiAs-yLfQvSxGBKNgiiJO-Z9UG5pr0/edit",
+    "cell": "Geographic assessment (Summary)!G9"
+   },
+   "explainer": "Changed for consistency (a correction): a welfare point is one point of an animal's score for one year, so an animal not raised counts for its years of life. The 2020 sheet counts each animal as one year (1, kept in the evaluator view). Ours: 1: the sheet counts dairy cows \"used for imports annually\", a standing herd, so each is already a cow-year (Ambitious Impact's 2022 dairy lifespan, 5 to 6 years, would count the years again)."
+  },
+  {
    "id": "dairy_cow_score_weighting",
    "label": "Dairy cow: correction, average over the animals spared only",
    "section": "direct",
@@ -939,7 +1127,7 @@
    "id": "dairy_cow_wps",
    "label": "Dairy cow: welfare points affected a year (WP change due to reduced demand)",
    "section": "direct",
-   "formula": "abs(dairy_cow_spared * (dairy_cow_score_d * dairy_cow_share_d + dairy_cow_score_e * dairy_cow_share_e) * dairy_cow_score_weighting)",
+   "formula": "abs(dairy_cow_spared * (dairy_cow_score_d * dairy_cow_share_d + dairy_cow_score_e * dairy_cow_share_e) * dairy_cow_score_weighting * dairy_cow_years_per_animal)",
    "expected": 0,
    "format": "number"
   },
@@ -963,13 +1151,20 @@
    "domain": "positive",
    "label": "Beef cow: price elasticity of demand",
    "section": "direct",
-   "value": 0.75,
+   "value": {
+    "low": 0.67,
+    "best": 0.75,
+    "high": 0.83
+   },
    "kind": "estimate",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!E29"
-   }
+    "cell": "Animal welfare and trade!E29",
+    "note": "Range: Ambitious Impact's Guesstimate model of the same estimate (https://www.getguesstimate.com/models/15547), normal, 0.67 to 0.83, read as a 90% interval."
+   },
+   "interval": 0.9,
+   "shape": "normal"
   },
   {
    "id": "beef_cow_demand_fall",
@@ -1056,6 +1251,23 @@
    "explainer": "The fall in demand times the animals killed for imports from countries ranked D or E, the ones the tariff would fall on."
   },
   {
+   "id": "beef_cow_years_per_animal",
+   "domain": "positive",
+   "label": "Beef cow: years of life per animal not raised (ours)",
+   "section": "direct",
+   "value": 1.9575633127994525,
+   "kind": "estimate",
+   "unit": "years",
+   "format": "number",
+   "published": 1,
+   "source": {
+    "title": "Ambitious Impact, Ban low-welfare imports (2022) CEA",
+    "url": "https://docs.google.com/spreadsheets/d/1UIhUm1pAGFp8hsiAs-yLfQvSxGBKNgiiJO-Z9UG5pr0/edit",
+    "cell": "Geographic assessment (Summary)!G7"
+   },
+   "explainer": "Changed for consistency (a correction): a welfare point is one point of an animal's score for one year, so an animal not raised counts for its years of life. The 2020 sheet counts each animal as one year (1, kept in the evaluator view). Ours: 715 days (1.96 years), Ambitious Impact's 2022 beef-cattle lifespan (bovine meat)."
+  },
+  {
    "id": "beef_cow_score_weighting",
    "label": "Beef cow: correction, average over the animals spared only",
    "section": "direct",
@@ -1068,7 +1280,7 @@
    "id": "beef_cow_wps",
    "label": "Beef cow: welfare points affected a year (WP change due to reduced demand)",
    "section": "direct",
-   "formula": "abs(beef_cow_spared * (beef_cow_score_d * beef_cow_share_d + beef_cow_score_e * beef_cow_share_e) * beef_cow_score_weighting)",
+   "formula": "abs(beef_cow_spared * (beef_cow_score_d * beef_cow_share_d + beef_cow_score_e * beef_cow_share_e) * beef_cow_score_weighting * beef_cow_years_per_animal)",
    "expected": 0,
    "format": "number"
   },
@@ -1128,20 +1340,20 @@
    "label": "Years until the tariff takes effect",
    "section": "years",
    "value": {
-    "low": 1,
-    "best": 2,
-    "high": 5
+    "low": 2,
+    "best": 5,
+    "high": 10
    },
    "kind": "judgment",
    "unit": "years",
    "format": "number",
    "published": 0,
    "source": {
-    "title": "charityevals' judgment, from the sheet's cost structure",
-    "url": "https://docs.google.com/spreadsheets/d/1kN3qYsxZv45PJ96E3trw-205cPiNscZ_u5GgMKD1di8/edit",
-    "cell": "Animal welfare and trade!H2"
+    "title": "Ambitious Impact, Ban low-welfare imports (2022) CEA: benefits start in year 6",
+    "url": "https://docs.google.com/spreadsheets/d/1UIhUm1pAGFp8hsiAs-yLfQvSxGBKNgiiJO-Z9UG5pr0/edit",
+    "cell": "CEA!B21:F21"
    },
-   "explainer": "charityevals' judgment (docs/normalization.md 2.9: the wait until a won reform takes effect is discounted). Ambitious Impact's sheet counts the effect from the first year (0, kept in the evaluator view), yet its costs have the charity's first year decide whether the campaign goes on; a UK tariff schedule then has to be changed. Best guess 2 years, range 1 to 5, ours."
+   "explainer": "charityevals' judgment (docs/normalization.md 2.9: the wait until a won reform takes effect is discounted). Ambitious Impact's 2020 sheet counts the effect from the first year (0, kept in the evaluator view). Its own 2022 sheet for the closest reform, a statutory import standard for the same charity's idea, counts no benefit in years 1 to 5 and starts it in year 6: best guess 5 years. A tariff also needs a campaign, legislation and a change to the UK's trade policy. Range 2 to 10, ours."
   },
   {
    "id": "wait_discount",
@@ -1160,6 +1372,15 @@
    "format": "number",
    "explainer": "The years counted, each discounted, after the wait. In the evaluator view 10 years undiscounted, as Ambitious Impact's sheet.",
    "unit": "years"
+  },
+  {
+   "id": "costs_counted",
+   "label": "Expected costs, discounted",
+   "section": "years",
+   "formula": "first_year_costs + charity_cost_per_year * probability_of_success * (pv_annuity_due(1, discount_rate, years_operating) - 1)",
+   "format": "usd",
+   "explainer": "Changed for consistency: Ambitious Impact's expected cost (the first year, then nine more years at full cost if the campaign succeeds) with each later year discounted at the shared rate, as the benefits are and as Ambitious Impact's 2022 sheet does. The 2020 sheet doesn't discount ($141,200, kept in the evaluator view).",
+   "published": 141200
   },
   {
    "id": "production_response",
@@ -1290,7 +1511,7 @@
    "formula": "(wps_per_year * benefit_years * production_response + indirect_effects) * probability_of_success * credit_share - total_wp_loss",
    "expected": -15963256.33,
    "format": "number",
-   "explainer": "The welfare points affected a year times the years counted, times the chance of success and the new charity's share, minus the counterfactual costs. The sheet reads years operating (E5) for the years counted."
+   "explainer": "The welfare points affected a year times the years counted, times the chance of success and the new charity's share, minus the counterfactual costs. The sheet reads years operating (E5) for the years counted.\n\nThe cost to UK buyers: the tariff is a duty paid to the Treasury, a transfer, which is left out (docs/normalization.md 2.21, 2.23); no regulator's impact analysis gives the cost of the dearer and forgone purchases beyond it, so none is counted (2.21)."
   },
   {
    "id": "total_expected_animals",
@@ -1304,16 +1525,16 @@
    "id": "wp_per_dollar",
    "label": "Total WP affected per $",
    "section": "summary",
-   "formula": "total_expected_wp / total_expected_costs",
+   "formula": "total_expected_wp / costs_counted",
    "expected": -113.0542233,
    "format": "number",
-   "explainer": "Ambitious Impact's bottom line (the sheet's \"cross comparable endline\", Summary!D2): −113.05 welfare points per dollar after its founder and funding counterfactuals. Before them it is 25.95 (3.66 million welfare points over $141,200); a compilation of Charity Entrepreneurship's estimates quotes the report's result as \"-113.1 - 26.0 Welfare Points/$ spent\", these two figures. The Summary tab also lists 2.8 and 0.31 from the earlier Guesstimate model (getguesstimate.com/models/15547, last edited June 2020: a 4% fish price rise, and the counterfactual taken off before the chance of success); the sheet's live figures are the later ones and the ones the report's range matches. Our view leaves out the counterfactuals, so it starts from the 25.95."
+   "explainer": "Ambitious Impact's bottom line (the sheet's \"cross comparable endline\", Summary!D2): −113.05 welfare points per dollar after its founder and funding counterfactuals. Before them it is 25.95 (3.66 million welfare points over $141,200); a compilation of Charity Entrepreneurship's estimates (https://docs.google.com/spreadsheets/d/1siQVSLXfWAwc5WOSg0wpMZXEI2x1DB_N0VDF4otpHX4/edit, row \"Imposing tariffs on imports based on animal welfare standards\") quotes the report's result as \"-113.1 - 26.0 Welfare Points/$ spent\", these two figures. The Summary tab also lists 2.8 and 0.31 from the earlier Guesstimate model (getguesstimate.com/models/15547, last edited June 2020: a 4% fish price rise, and the counterfactual taken off before the chance of success); the sheet's live figures are the later ones and the ones the report's range matches. Our view leaves out the counterfactuals, so it starts from the 25.95."
   },
   {
    "id": "animals_per_dollar",
    "label": "Total number of animals spared per $",
    "section": "summary",
-   "formula": "total_expected_animals / total_expected_costs",
+   "formula": "total_expected_animals / costs_counted",
    "expected": 1.362719003,
    "format": "number",
    "explainer": "Ambitious Impact's charity-specific endline (Summary!F2): animals spared per dollar, almost all farmed fish. Our view counts welfare points instead (above), which carry the animals' welfare scores."
@@ -1490,5 +1711,54 @@
   "runs": "Animal Policy International, founded from Ambitious Impact's 2022 idea of banning low-welfare imports, campaigns for imports to meet domestic welfare standards in New Zealand (Stop Cruel Imports NZ), the UK (Stop Cruel Imports UK) and the EU; it does not campaign for tariffs.",
   "url": "https://www.animalpolicyinternational.org/",
   "checked": "2026-12-01"
+ },
+ "story": {
+  "sentence": "$1,000 pays for **{1000 / total_expected_costs|%} of a new charity's campaign** for UK tariffs on fish and other animal products imported from countries with weak animal welfare laws, so that **{1000 * animals_per_dollar} fewer farmed fish** are raised for the UK market.",
+  "questions": {
+   "years_counted": "How many years sooner do the tariffs come because of the campaign?",
+   "mobiliser_share": "How much of the good done by the government's tariffs counts as the campaign's own?",
+   "probability_of_success": "What is the chance the UK adopts the tariffs?",
+   "fish_price_increase": "By how much would the tariff raise the price of low-welfare fish imports?",
+   "fish_elasticity": "For each 1% rise in price, by how many percent do UK fish purchases fall?",
+   "years_until_effect": "How many years until the tariffs take effect?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to the campaign"
+   },
+   {
+    "op": "÷ {total_expected_costs|$}",
+    "text": "the expected cost of the whole campaign, allowing for it closing after a year if it fails"
+   },
+   {
+    "total": "1000 / total_expected_costs|%",
+    "text": "of the campaign for tariffs on low-welfare animal imports"
+   },
+   {
+    "op": "× {total_expected_costs * animals_per_dollar}",
+    "text": "farmed fish the whole campaign keeps from being raised, allowing for the chance the tariffs never come and the new charity's share of the credit"
+   },
+   {
+    "total": "1000 * animals_per_dollar",
+    "text": "farmed fish not raised"
+   },
+   {
+    "op": "× {(pain_days_fish + pain_days_pig + pain_days_chicken + pain_days_cattle) / animals_per_dollar}",
+    "text": "days of disabling pain each fish would have lived through"
+   },
+   {
+    "total": "1000 * (pain_days_fish + pain_days_pig + pain_days_chicken + pain_days_cattle)",
+    "text": "days of disabling pain spared"
+   },
+   {
+    "op": "× {result / (1000 * (pain_days_fish + pain_days_pig + pain_days_chicken + pain_days_cattle))}",
+    "text": "years of healthy life for each, weighing how much a fish can suffer and sharing credit with the government, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
  }
 }
