@@ -37,7 +37,7 @@
   {
    "id": "summary",
    "title": "Summary (CEA tab)",
-   "explainer": "Ambitious Impact's bottom line for scenario 3 (column F of its CEA tab): the expected dollars spent over the charity's first nine years (a test year, two years growing and six at scale) over the expected unintended births averted, both weighted by its chances that the charity gets that far. Its other figures (cost per DALY of maternal illness averted, income generated, maternal deaths, carbon and animal welfare effects, and its co-founder and funding counterfactuals) are side outcomes it reports separately; they are not imported."
+   "explainer": "Ambitious Impact's bottom line for scenario 3 (column F of its CEA tab): the expected dollars spent over the charity's first nine years (a test year, two years growing and six at scale) over the expected unintended births averted, both weighted by its chances that the charity gets that far (in our view the test year's money counts in full, since it is spent whatever comes after). Its other figures (cost per DALY of maternal illness averted, income generated, maternal deaths, carbon and animal welfare effects, and its co-founder and funding counterfactuals) are side outcomes it reports separately; they are not imported."
   },
   {
    "id": "reimbursement",
@@ -83,7 +83,7 @@
    "id": "contraception_value",
    "title": "From births averted to years of contraception",
    "kind": "ours",
-   "explainer": "charityevals' step, not Ambitious Impact's. Every family planning model on the site values a year of modern contraception at GiveWell's shared figure, so this one counts the extra years of contraceptive use behind Ambitious Impact's births averted (each method's rise in use times the years it protects) and values those, instead of Ambitious Impact's own chain from a year of use to births averted (and to their descendants). Years of protection that run on after the voucher is redeemed (ten for a sterilisation) are discounted at the shared rate."
+   "explainer": "charityevals' step, not Ambitious Impact's. Every family planning model on the site values a year of modern contraception at GiveWell's shared figure, so this one counts the extra years of contraceptive use behind Ambitious Impact's births averted (each method's rise in use times the years it protects) and values those, instead of Ambitious Impact's own chain from a year of use to births averted (and to their descendants). Years of protection that run on after the voucher is redeemed (ten for a sterilisation) are discounted at the shared rate, as is the wait between the test year's spending and the vouchers."
   },
   {
    "id": "outside_resources",
@@ -104,7 +104,48 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 to a new charity, never founded, would give **{1000 * recipients_total * chance_of_scaling_up / expected_total_spent} poor women** vouchers for free contraception at private clinics, adding **{1000 * user_years_per_dollar} years** of modern contraception in all, by Ambitious Impact's 2020 estimate for the Democratic Republic of Congo.","questions":{"effect_gap_reduction":"What share of the gap in women's use of modern contraception do vouchers close, in Ambitious Impact's review of the evaluations?","value_per_user_year":"How much good does a year of modern contraception do, counted as years of doubled income for one person?","duration_permanent_years":"For how many years does a sterilisation protect against pregnancy?","price_sterilisation":"What does a private clinic in the DRC charge for a female sterilisation, in dollars?","recipients_per_mobilizer_per_day":"How many women can one field worker give vouchers to in a day?","p_execution_success":"What is the chance that the scaled-up programme works as planned?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {expected_total_spent / (recipients_total * chance_of_scaling_up)|$}","text":"per woman given a voucher, including staff, travel and the clinics' fees, allowing for the chance the programme fails"},{"total":"1000 * recipients_total * chance_of_scaling_up / expected_total_spent","text":"poor women given a voucher"},{"op":"× {(1000 * user_years_per_dollar) / (1000 * recipients_total * chance_of_scaling_up / expected_total_spent)}","text":"extra years of modern contraception for each, mostly from sterilisations, implants and IUDs"},{"total":"1000 * user_years_per_dollar","text":"extra years of modern contraception"},{"op":"× {result / (1000 * user_years_per_dollar)}","text":"years of healthy life for each, from healthier mothers and babies, women's earnings and more for their children, counting years of protection far ahead for less, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {
+  "sentence": "$1,000 to a new charity, never founded, would give **{1000 * recipients_total * chance_of_scaling_up / expected_total_spent} poor women** vouchers for free contraception at private clinics, adding **{1000 * user_years_per_dollar} years** of modern contraception in all, by Ambitious Impact's 2020 estimate for the Democratic Republic of Congo.",
+  "questions": {
+   "effect_gap_reduction": "What share of the gap in women's use of modern contraception do vouchers close, in Ambitious Impact's review of the evaluations?",
+   "value_per_user_year": "How much good does a year of modern contraception do, counted as years of doubled income for one person?",
+   "duration_permanent_years": "For how many years does a sterilisation protect against pregnancy?",
+   "price_sterilisation": "What does a private clinic in the DRC charge for a female sterilisation, in dollars?",
+   "recipients_per_mobilizer_per_day": "How many women can one field worker give vouchers to in a day?",
+   "p_execution_success": "What is the chance that the scaled-up programme works as planned?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to the new charity"
+   },
+   {
+    "op": "÷ {expected_total_spent / (recipients_total * chance_of_scaling_up)|$}",
+    "text": "per woman given a voucher, including staff, travel and the clinics' fees, allowing for the chance the programme fails"
+   },
+   {
+    "total": "1000 * recipients_total * chance_of_scaling_up / expected_total_spent",
+    "text": "poor women given a voucher"
+   },
+   {
+    "op": "× {(1000 * user_years_per_dollar) / (1000 * recipients_total * chance_of_scaling_up / expected_total_spent)}",
+    "text": "extra years of modern contraception for each, mostly from sterilisations, implants and IUDs"
+   },
+   {
+    "total": "1000 * user_years_per_dollar",
+    "text": "extra years of modern contraception"
+   },
+   {
+    "op": "× {result / (1000 * user_years_per_dollar)}",
+    "text": "years of healthy life for each, from healthier mothers and babies, women's earnings and more for their children, counting years of protection far ahead for less, with your values"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
+ "story": {"sentence":"$1,000 to a new charity, never founded, would hand out **{1000 * recipients_total * chance_of_scaling_up / expected_total_spent} vouchers** for free contraception at private clinics to poor women (the same women each year), adding **{1000 * user_years_per_dollar} years** of modern contraception in all, by Ambitious Impact's 2020 estimate for the Democratic Republic of Congo.","questions":{"effect_gap_reduction":"What share of the gap in women's use of modern contraception do vouchers close, in Ambitious Impact's review of the evaluations?","value_per_user_year":"How much good does a year of modern contraception do, counted as years of doubled income for one person?","duration_permanent_years":"For how many years does a sterilisation protect against pregnancy?","price_sterilisation":"What does a private clinic in the DRC charge for a female sterilisation, in dollars?","recipients_per_mobilizer_per_day":"How many women can one field worker give vouchers to in a day?","p_execution_success":"What is the chance that the scaled-up programme works as planned?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {expected_total_spent / (recipients_total * chance_of_scaling_up)|$}","text":"per voucher handed out, including staff, travel and the clinics' fees, allowing for the chance the programme fails"},{"total":"1000 * recipients_total * chance_of_scaling_up / expected_total_spent","text":"vouchers handed out to poor women (the same women each year)"},{"op":"× {(1000 * user_years_per_dollar) / (1000 * recipients_total * chance_of_scaling_up / expected_total_spent)}","text":"extra years of modern contraception for each voucher, mostly from sterilisations, implants and IUDs"},{"total":"1000 * user_years_per_dollar","text":"extra years of modern contraception"},{"op":"× {result / (1000 * user_years_per_dollar)}","text":"years of healthy life for each, from healthier mothers and babies, women's earnings and more for their children, counting years of protection far ahead for less, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "cost_per_birth_averted",
@@ -117,7 +158,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1jdpOipGDpLA4rD-v6qulNubCdcXly6OdnU5UrE4VXIg/edit",
     "cell": "CEA!F4"
    },
-   "explainer": "Ambitious Impact's bottom line for its scenario 3, a new charity running a voucher programme in the Democratic Republic of Congo without a randomised trial ('cross comparable endline' on its Summary tab, B4): about $207 per unintended birth averted, the figure its report gives with scenario 4's $187 as '$187-207 per unintended birth averted' for its best case. It leaves out its co-founder and funding counterfactuals (Summary C4, -$599 with them, negative because they outweigh the charity's own births averted), so nothing needs removing for our view. The other scenarios (Myanmar without and with a trial, $1,587 and $1,299; DRC with a trial, $187) are not imported.",
+   "explainer": "Ambitious Impact's bottom line for its scenario 3, a new charity running a voucher programme in the Democratic Republic of Congo without a randomised trial ('cross comparable endline' on its Summary tab, B4): about $207 per unintended birth averted, the figure its report gives with scenario 4's $187 as '$187-207 per unintended birth averted' for its best case. It leaves out its co-founder and funding counterfactuals (Summary C4, -$599 with them, negative because they outweigh the charity's own births averted), so nothing needs removing for our view. We take scenario 3 because the trial scenarios turn on a decision rather than estimate the programme: a $500,000 trial, a 20% chance the DRC test succeeds instead of 60%, and an effect 1.25 times larger only if the charity continues after the trial; the report's conclusion (section 6.4) names the DRC without an RCT. The other scenarios (Myanmar without and with a trial, $1,587 and $1,299; DRC with a trial, $187) are not imported. In our view the test year's money counts in full (see the expected total spent), so this row reads about $198 there, with the corrected Cambodian figures adding more long-acting methods.",
    "unit": "$ per birth averted"
   },
   {
@@ -137,15 +178,16 @@
    "id": "expected_total_spent",
    "label": "Expected total spent throughout the nonprofit's life",
    "section": "summary",
-   "formula": "total_spent * p_testing_success * p_fundraising_success * p_rct_success",
+   "formula": "testing_cost + p_testing_success * p_fundraising_success * p_rct_success * scale_up_cost",
    "expected": 813475.5803,
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1jdpOipGDpLA4rD-v6qulNubCdcXly6OdnU5UrE4VXIg/edit",
     "cell": "CEA!F6"
    },
-   "explainer": "The total budget times the chances that the test succeeds, the scale-up is funded and (in the trial scenarios) the trial comes out well. The same chances weigh the births averted, so they cancel in the bottom line; only the chance of executing the scale-up well is left.",
-   "unit": "$"
+   "explainer": "**Changed for consistency.** CEA!F6: Ambitious Impact multiplies the whole budget, the test year included, by the chances that the test succeeds, the scale-up is funded and (in the trial scenarios) the trial comes out well: $813,476, kept in the evaluator view. But the test year is spent whatever comes after it, so our view counts it in full and weighs only the scale-up money by those chances: about $893,000 at Ambitious Impact's method mix, about $921,000 with the corrected Cambodian figures (more vouchers for the dearer long-acting methods). The same chances weigh the births averted, so for the scale-up money they cancel; the chance of executing the scale-up well (F193) weighs only the births, as in Ambitious Impact's sheet (that money is spent even if the programme fails).",
+   "unit": "$",
+   "published": 813475.5803
   },
   {
    "id": "price_iud",
@@ -501,43 +543,51 @@
   },
   {
    "id": "cambodia_figure_short_term",
-   "label": "Cambodia: figure the sheet takes for short-acting methods",
+   "label": "Cambodia: crude difference-in-differences in use of short-acting methods (percentage points)",
    "section": "reimbursement",
-   "value": 0.47,
+   "value": 0,
    "kind": "observed",
-   "domain": "share",
+   "domain": "positive",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1jdpOipGDpLA4rD-v6qulNubCdcXly6OdnU5UrE4VXIg/edit",
-    "cell": "Inputs and calculations!G53"
+    "cell": "Inputs and calculations!F53"
    },
-   "explainer": "From the voucher evaluation in Cambodia (linked in the sheet, I&C A21). The sheet reads column G of that study's table, which is the p-value of the adjusted difference-in-differences, not a change in use (I&C J49:J51 multiply G53, G55 and G56 by the sample size). We keep Ambitious Impact's figures; with Cambodia's weight of 0.5 in 4.25 the slip moves the method mix little."
+   "published": 0.47,
+   "unit": "percentage points",
+   "explainer": "**Corrected.** The sheet reads the p-value column of the Cambodian evaluation's table (I&C G53, G55 and G56: 0.47, 0.002 and 0.05; J49:J51 multiply them by the sample size) as if it were each method's change in use. Our view takes the study's crude difference-in-differences instead (I&C F53, F55 and F56: −1.4, 3.7 and 1.1 percentage points), with the fall in short-acting methods floored at 0, since a voucher redeemed can't be for a method used less. The evaluator view keeps Ambitious Impact's figures. It shifts Cambodia's share of vouchers from short-term methods (90%) to LARCs (77%). With Cambodia's weight of 0.5 in 4.25, the overall mix of permanent methods, LARCs and short-term methods moves from 6%, 53% and 42% to 7%, 62% and 31%, adding about 18% to the years of protection per voucher."
   },
   {
    "id": "cambodia_figure_larc",
-   "label": "Cambodia: figure the sheet takes for LARCs",
+   "label": "Cambodia: crude difference-in-differences in use of LARCs (percentage points)",
    "section": "reimbursement",
-   "value": 0.002,
+   "value": 3.7,
    "kind": "observed",
-   "domain": "share",
+   "domain": "positive",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1jdpOipGDpLA4rD-v6qulNubCdcXly6OdnU5UrE4VXIg/edit",
-    "cell": "Inputs and calculations!G55"
-   }
+    "cell": "Inputs and calculations!F55"
+   },
+   "published": 0.002,
+   "unit": "percentage points",
+   "explainer": "**Corrected**, as the short-acting row says: AIM's figure 0.002 is the p-value."
   },
   {
    "id": "cambodia_figure_permanent",
-   "label": "Cambodia: figure the sheet takes for permanent methods",
+   "label": "Cambodia: crude difference-in-differences in use of permanent methods (percentage points)",
    "section": "reimbursement",
-   "value": 0.05,
+   "value": 1.1,
    "kind": "observed",
-   "domain": "share",
+   "domain": "positive",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1jdpOipGDpLA4rD-v6qulNubCdcXly6OdnU5UrE4VXIg/edit",
-    "cell": "Inputs and calculations!G56"
-   }
+    "cell": "Inputs and calculations!F56"
+   },
+   "published": 0.05,
+   "unit": "percentage points",
+   "explainer": "**Corrected**, as the short-acting row says: AIM's figure 0.05 is the p-value."
   },
   {
    "id": "cambodia_share_short_term",
@@ -1080,7 +1130,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1jdpOipGDpLA4rD-v6qulNubCdcXly6OdnU5UrE4VXIg/edit",
     "cell": "CEA!F68"
    },
-   "explainer": "CEA!F115 repeats it. The testing year's recipients are costed but not counted."
+   "explainer": "CEA!F115 repeats it. The testing year's recipients are costed but not counted. These are the same women each year (the poor women of reproductive age around the same partner clinics), and each yearly round of vouchers is credited the evaluations' full effect again, with no saturation as more of them already use contraception: optimistic, especially for sterilisations and implants, which a woman needs once."
   },
   {
    "id": "cofounders_cost",
@@ -1757,9 +1807,9 @@
    "label": "Effect of the program (decrease in contraceptive use gap) as per in house meta-analysis",
    "section": "effect",
    "value": {
-    "low": 0.0145,
+    "low": 0.002,
     "best": 0.04,
-    "high": 0.0655
+    "high": 0.066
    },
    "kind": "estimate",
    "domain": "share",
@@ -1768,7 +1818,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1jdpOipGDpLA4rD-v6qulNubCdcXly6OdnU5UrE4VXIg/edit",
     "cell": "CEA!F85"
    },
-   "explainer": "Ambitious Impact's inverse-variance meta-analysis of voucher evaluations, weighted by its quality scores: vouchers close 4% of the gap between women's modern contraceptive use and full use. The range is the estimate plus or minus 1.96 times its standard deviation of 1.3 points (the report gives 6.6% as the upper end of its 95% interval), so a 95% interval.",
+   "explainer": "Ambitious Impact's inverse-variance meta-analysis of voucher evaluations, weighted by its quality scores: vouchers close 4% of the gap between women's modern contraceptive use and full use. The range is the report's 95% interval, 0.2% to 6.6% (report p. 33, step 6 of its effect-size method).",
    "format": "percent",
    "interval": 0.95
   },
@@ -1784,23 +1834,27 @@
     "url": "https://docs.google.com/spreadsheets/d/1jdpOipGDpLA4rD-v6qulNubCdcXly6OdnU5UrE4VXIg/edit",
     "cell": "CEA!F86"
    },
-   "explainer": "The 0.013 typed in CEA!F86's formula, from the meta-analysis.",
+   "explainer": "The 0.013 typed in CEA!F86's formula, from the meta-analysis: Ambitious Impact's generalizability discount below is 1 − this / the effect.",
    "format": "percent"
   },
   {
    "id": "generalizability_discount",
    "label": "Generalizability discount (standard deviation)",
    "section": "effect",
-   "formula": "max(0, 1 - effect_sd / effect_gap_reduction)",
-   "expected": 0.675,
+   "value": {
+    "low": 0.5,
+    "best": 0.675,
+    "high": 0.8
+   },
+   "kind": "judgment",
+   "domain": "share",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1jdpOipGDpLA4rD-v6qulNubCdcXly6OdnU5UrE4VXIg/edit",
     "cell": "CEA!F86"
    },
-   "explainer": "Ambitious Impact shrinks the pooled effect by one standard deviation, to allow for a new charity in a new country doing less well. A validity adjustment for this programme, so our view keeps it. The floor at zero is ours, so that a draw of the effect below one standard deviation counts as no effect rather than a harm (it doesn't change the best guess).",
-   "format": "percent",
-   "domain": "share"
+   "explainer": "Ambitious Impact shrinks the pooled effect to allow for a new charity in a new country doing less well: its formula is 1 − SD / effect (0.013 / 0.04, CEA!F86), so the effect less one standard deviation, 67.5% of it. A validity adjustment for this programme, so our view keeps it. Here it is an input at Ambitious Impact's value, with a range that is ours (50% to 80%): the meta-analysis's own uncertainty is already in the effect's range, and taking off one standard deviation from every draw of it would count that uncertainty twice.",
+   "format": "percent"
   },
   {
    "id": "modern_use_with_program",
@@ -2328,7 +2382,7 @@
     "url": "https://docs.google.com/spreadsheets/d/1jdpOipGDpLA4rD-v6qulNubCdcXly6OdnU5UrE4VXIg/edit",
     "cell": "CEA!F192"
    },
-   "explainer": "Cancels in the bottom line: it weighs the money spent as well as the births averted.",
+   "explainer": "For the scale-up money it cancels in the bottom line: it weighs that money as well as the births averted. The test year's money is spent whatever happens (our view; see the expected total spent).",
    "format": "percent"
   },
   {
@@ -2415,7 +2469,7 @@
    "label": "Years of contraception added per 100 women given vouchers, discounted",
    "section": "contraception_value",
    "formula": "pp_increase_permanent * iferror((1 - (1 + discount_rate_per_year) ^ -(duration_permanent_years)) / ln(1 + discount_rate_per_year), duration_permanent_years) + pp_increase_larc * iferror((1 - (1 + discount_rate_per_year) ^ -(duration_larc_years)) / ln(1 + discount_rate_per_year), duration_larc_years) + pp_increase_short_term * iferror((1 - (1 + discount_rate_per_year) ^ -(duration_short_term_years)) / ln(1 + discount_rate_per_year), duration_short_term_years)",
-   "explainer": "Each method's years of protection spread evenly from the time a woman redeems her voucher, at their present value at the shared discount rate: a sterilisation's ten years count less than ten years now. The spending and the vouchers it buys run side by side over the charity's nine years, so nothing else needs discounting.",
+   "explainer": "Each method's years of protection spread evenly from the time a woman redeems her voucher, at their present value at the shared discount rate: a sterilisation's ten years count less than ten years now. The test year's earlier spending is discounted below.",
    "format": "number",
    "unit": "couple-years"
   },
@@ -2430,9 +2484,34 @@
    "id": "discounted_user_years_per_dollar",
    "label": "Extra years of modern contraceptive use per dollar, discounted",
    "section": "contraception_value",
-   "formula": "user_years_per_dollar * duration_discount",
+   "formula": "user_years_per_dollar * duration_discount * wait_discount",
    "format": "number",
    "unit": "years of use / $"
+  },
+  {
+   "id": "testing_share_of_spending",
+   "label": "Test year's share of the expected spending",
+   "section": "contraception_value",
+   "formula": "testing_cost / expected_total_spent",
+   "explainer": "The test year's cost over the expected total spent (our view: the test year counted in full).",
+   "format": "percent"
+  },
+  {
+   "id": "wait_years",
+   "label": "Average wait between the spending and the extra use, in years",
+   "section": "contraception_value",
+   "formula": "testing_share_of_spending * (testing_years + years_growing + years_at_scale) / 2",
+   "explainer": "How much later, on average, the years of use come than the money spent on them. The test year's money comes before all of the vouchers, about (1 + 2 + 6) / 2 years earlier than the money for growth and scale on average, for its share of the expected spending. Otherwise the spending and the vouchers it buys run side by side, and each method's years of protection are discounted above.",
+   "format": "number",
+   "unit": "years"
+  },
+  {
+   "id": "wait_discount",
+   "label": "Discount for the wait after the test year's spending",
+   "section": "contraception_value",
+   "formula": "(1 + $discount_rate) ^ -wait_years",
+   "explainer": "Good done later counts less at the shared discount rate (Your values). Ambitious Impact's sheet doesn't discount, so the evaluator view pins the rate at 0.",
+   "format": "percent"
   },
   {
    "id": "value_per_user_year",
@@ -2448,7 +2527,7 @@
    "label": "Charity's share of all spending on the vouchers' contraception",
    "section": "outside_resources",
    "formula": "1",
-   "explainer": "100% in both settings of credit by share of resources: the charity reimburses the partner clinics the full private-outlet price of each method redeemed (in Ambitious Impact's costs), so no government or other funder pays for the contraception it adds. Women's own travel and time are a beneficiary's own and never shared. Private clinics are paid suppliers of the service, so this is the charity's own delivery, not resources it mobilises.",
+   "explainer": "100% in both settings of credit by share of resources: the charity reimburses the partner clinics the full private-outlet price of each method redeemed (in Ambitious Impact's costs), so no government pays for the contraception it adds. One part may come from other funders: donor-supplied implants and IUDs can sit inside the DRC's private-outlet prices (I&C D4 and D6, $4.95 each, low for the commodity), so donors would share the outcome for those; at most about 5% of the result under credit by share of resources, which we leave out. Women's own travel and time are a beneficiary's own and never shared. Private clinics are paid suppliers of the service, so this is the charity's own delivery, not resources it mobilises.",
    "format": "percent"
   },
   {
@@ -2499,7 +2578,7 @@
    "unit": "$ per unintended birth averted (scenario 3: DRC, no randomised trial, over the charity's first nine years)"
   }
  },
- "summary": "Ambitious Impact's 2020 estimate for a new charity that would hand out vouchers poor women can redeem for free contraception at partner private clinics, paying the clinics for each method. Ambitious Impact decided not to recommend it and no charity took it up. Its bottom line, for its best scenario without a trial in the Democratic Republic of Congo, is about $207 per unintended birth averted, without its co-founder and funding counterfactuals; our view counts the extra years of contraceptive use behind those births (most from sterilisations and implants or IUDs) and values each at GiveWell's shared value of a year of contraception. The Myanmar scenarios and those with a randomised trial are not imported.",
+ "summary": "Ambitious Impact's 2020 estimate for a new charity that would hand out vouchers poor women can redeem for free contraception at partner private clinics, paying the clinics for each method. Ambitious Impact decided not to recommend it and no charity took it up. Its bottom line, for its best scenario without a trial in the Democratic Republic of Congo, is about $207 per unintended birth averted, without its co-founder and funding counterfactuals; our view counts the extra years of contraceptive use behind those births (most from sterilisations and implants or IUDs) and values each at GiveWell's shared value of a year of contraception. The Myanmar scenarios and those with a randomised trial are not imported: the trial scenarios turn on a decision (a $500,000 trial, a lower chance the test succeeds, a larger effect only if the charity continues), and the report's conclusion names the DRC without a trial.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of an idea no charity took up: it researched contraceptive vouchers in its 2020 family planning round and decided not to recommend them.",
   "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_f9e6ea9862b842d6ad11f7b10517b5e3.pdf",
