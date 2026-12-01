@@ -1,0 +1,108 @@
+{
+  "id": "survey_consumption",
+  "label": "Household-survey consumption by country",
+  "rows": [
+    {
+      "id": "bdi_survey_mean_2021ppp_day",
+      "domain": "positive",
+      "label": "Survey mean consumption per person a day, Burundi, 2020 (2021 PPP $)",
+      "unit": "2021 PPP $ / person / day",
+      "format": "number",
+      "value": 2.617,
+      "kind": "observed",
+      "source": {
+        "title": "World Bank, Poverty and Inequality Platform (PIP API): survey mean per day",
+        "url": "https://api.worldbank.org/pip/v1/pip?country=BDI&year=all&format=json",
+        "quote": "BDI reporting_year 2020, welfare_type consumption, reporting_level national, mean 2.617",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "What the average person in Burundi consumes a day by the household survey (2020, the latest in PIP), in 2021 international dollars: the survey-scale base for a programme's recipients there (×365, US prices to 2024, real growth since the survey and the 2024 price level give nominal 2024 dollars)."
+    },
+    {
+      "id": "bdi_consumption_price_level_2024",
+      "domain": "positive",
+      "label": "Price level of household consumption, Burundi, 2024 (US$ per international $, at the official exchange rate)",
+      "unit": "US$ / 2024 PPP $",
+      "format": "number",
+      "value": {
+        "low": 0.2147,
+        "best": 0.3568,
+        "high": 0.3568
+      },
+      "kind": "observed",
+      "source": {
+        "title": "World Bank, WDI: PPP conversion factor, private consumption (PA.NUS.PRVT.PP) ÷ official exchange rate (PA.NUS.FCRF), 2024",
+        "url": "https://api.worldbank.org/v2/country/BDI/indicator/PA.NUS.PRVT.PP?format=json&date=2024",
+        "quote": "PA.NUS.PRVT.PP 2024: 1029.51; PA.NUS.FCRF 2024: 2885.25; 1029.51 / 2885.25 = 0.3568",
+        "retrieved": "2026-12-01",
+        "note": "https://api.worldbank.org/v2/country/BDI/indicator/PA.NUS.FCRF?format=json&date=2024. The site's usual ratio, NE.CON.PRVT.CD ÷ NE.CON.PRVT.PP.CD (1,652,000,264 ÷ 7,695,463,916 = 0.2147), converts at the World Bank's alternative conversion factor (about 4,800 francs per dollar, near the parallel market) rather than the official rate (2,885): it is the low end. For Kenya both methods give 0.3293."
+      },
+      "explainer": "How many US dollars an international dollar of household consumption cost in Burundi in 2024, at the official exchange rate: turns survey amounts in PPP dollars into the nominal dollars a charity's accounts and dollar-denominated results are kept in (they convert francs at the official rate). Burundi's official and market rates differ by two-thirds, so the World Bank's national-accounts ratio, at a near-market rate, is the low end."
+    },
+    {
+      "id": "bdi_real_growth_survey_to_2024",
+      "domain": "positive",
+      "label": "Real growth per person from the survey year (2020) to 2024, Burundi",
+      "unit": "ratio",
+      "format": "multiple",
+      "value": 1.0197,
+      "kind": "observed",
+      "source": {
+        "title": "World Bank, WDI: GDP per capita, constant 2015 US$ (NY.GDP.PCAP.KD)",
+        "url": "https://api.worldbank.org/v2/country/BDI/indicator/NY.GDP.PCAP.KD?format=json&date=2015:2024",
+        "quote": "NY.GDP.PCAP.KD 2020: 263.5; 2024: 268.7",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Growth of real GDP per person from the survey year (2020) to 2024; models pass through 0.7 of it (pip_growth_passthrough_consumption), as for consumption surveys."
+    },
+    {
+      "id": "nga_survey_mean_2021ppp_day",
+      "domain": "positive",
+      "label": "Survey mean consumption per person a day, Nigeria, 2022 (2021 PPP $)",
+      "unit": "2021 PPP $ / person / day",
+      "format": "number",
+      "value": 4.157,
+      "kind": "observed",
+      "source": {
+        "title": "World Bank, Poverty and Inequality Platform (PIP API): survey mean per day",
+        "url": "https://api.worldbank.org/pip/v1/pip?country=NGA&year=all&format=json",
+        "quote": "NGA reporting_year 2022, welfare_type consumption, reporting_level national, mean 4.157",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "What the average person in Nigeria consumes a day by the household survey (2022), in 2021 international dollars: the survey-scale base for a programme's recipients there (×365, US prices to 2024, real growth since the survey and the 2024 price level give nominal 2024 dollars)."
+    },
+    {
+      "id": "nga_consumption_price_level_2024",
+      "domain": "positive",
+      "label": "Price level of household consumption, Nigeria, 2024 (US$ per international $)",
+      "unit": "US$ / 2024 PPP $",
+      "format": "number",
+      "value": 0.1795,
+      "kind": "observed",
+      "source": {
+        "title": "World Bank, WDI: PPP conversion factor, private consumption (PA.NUS.PRVT.PP) ÷ official exchange rate (PA.NUS.FCRF), 2024",
+        "url": "https://api.worldbank.org/v2/country/NGA/indicator/PA.NUS.PRVT.PP?format=json&date=2024",
+        "quote": "PA.NUS.PRVT.PP 2024: 265.54; PA.NUS.FCRF 2024: 1478.97; 265.54 / 1478.97 = 0.1795",
+        "retrieved": "2026-12-01",
+        "note": "https://api.worldbank.org/v2/country/NGA/indicator/PA.NUS.FCRF?format=json&date=2024. WDI has no NE.CON.PRVT.CD or NE.CON.PRVT.PP.CD for Nigeria after 2019, so the site's usual ratio can't be formed; for Kenya both methods give 0.3293."
+      },
+      "explainer": "How many US dollars an international dollar of household consumption cost in Nigeria in 2024: turns survey amounts in PPP dollars into nominal dollars, the units a programme's spending is in. Low after the naira's 2023-24 devaluation."
+    },
+    {
+      "id": "nga_real_growth_survey_to_2024",
+      "domain": "positive",
+      "label": "Real growth per person from the survey year (2022) to 2024, Nigeria",
+      "unit": "ratio",
+      "format": "multiple",
+      "value": 1.0312,
+      "kind": "observed",
+      "source": {
+        "title": "World Bank, WDI: GDP per capita, constant 2015 US$ (NY.GDP.PCAP.KD)",
+        "url": "https://api.worldbank.org/v2/country/NGA/indicator/NY.GDP.PCAP.KD?format=json&date=2015:2024",
+        "quote": "NY.GDP.PCAP.KD 2022: 2254.3; 2024: 2324.6",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Growth of real GDP per person from the survey year (2022) to 2024; models pass through 0.7 of it (pip_growth_passthrough_consumption), as for consumption surveys."
+    }
+  ]
+}

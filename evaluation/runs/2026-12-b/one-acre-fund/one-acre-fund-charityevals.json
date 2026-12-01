@@ -1,0 +1,1674 @@
+{
+  "id": "one-acre-fund-charityevals",
+  "name": "One Acre Fund (charityevals)",
+  "kind": "charity",
+  "cause": "global-health",
+  "beneficiaries": {"RWA":0.3522,"MWI":0.2043,"BDI":0.1407,"NGA":0.1375,"KEN":0.1264,"TZA":0.0156,"ETH":0.0147,"UGA":0.0054,"ZMB":0.0032},
+  "beneficiaries_note": "Our build: shares of the result by country at the defaults (full-service crop and tree gains and partnership gains, each after its own adjustments): Rwanda 35%, Malawi 20%, Burundi 14%, Nigeria 14%, Kenya 13%, the partnership-only countries (Tanzania, Ethiopia, Uganda, Zambia) 4%.",
+  "template": "cash-income",
+  "estimate_basis": "unit_cost",
+  "charity": "one-acre-fund",
+  "owner": "charityevals",
+  "summary": "One Acre Fund gives 2 million smallholder farmers in Rwanda, Burundi, Kenya, Malawi and Nigeria seed, fertiliser and tree seedlings on credit with delivery, training and crop insurance, and reaches 3.9 million more through partnerships (tree nurseries, rural shops, government trainings). Against its 2025 spending net of what farmers repay ({{row:cost_total}}), farmers' measured profit gains, valued on the site's log scale, give about {{result}} years of healthy life per $1,000. The biggest uncertainties are how far its own yearly comparison with neighbouring farmers overstates the crop gain (one randomised trial in Kenya broadly matched it), how poor its farmers are, and how much the trees it helps farmers plant will yield (a randomised trial in Rwanda found them worth more than its own estimate); the partnerships' retail, training and seed work rests on its own estimates and is discounted for missing data.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: One Acre Fund",
+    "url": "https://charityevals.org/one-acre-fund",
+    "published": "2026-12-01",
+    "retrieved": "2026-12-01"
+  },
+  "resources": [
+    {
+      "title": "One Acre Fund and subsidiaries, consolidated financial statements for the year ended 31 December 2025 (audited, BDO USA)",
+      "url": "https://oneacrefund.org/sites/default/files/2026-05/One%20Acre%20Fund%202025%20Audited%20Financials.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "One Acre Fund, 2025 Financial Performance (management accounts, donor-intended basis)",
+      "url": "https://oneacrefund.org/sites/default/files/2026-06/2025%20Financial%20Perfomance.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "One Acre Fund, 2025 Annual Report",
+      "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Deutschmann, Duru, Siegal and Tjernström, Can Smallholder Extension Transform African Agriculture? NBER Working Paper 26054 (2019, revised 2021)",
+      "url": "https://www.nber.org/papers/w26054",
+      "type": "study"
+    },
+    {
+      "title": "One Acre Fund, 2023-2024 Rwanda Tree RCT: interpretation memo (Laterite trial)",
+      "url": "https://oneacrefund.org/sites/default/files/2026-09/2023-2024%20Rwanda%20Tree%20RCT%20Interpretation%20Memo%20.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "One Acre Fund, Comprehensive Impact Report (2016)",
+      "url": "https://oneacrefund.org/sites/default/files/2023-09/Comprehensive_Impact_Report_One_Acre_Fund.pdf",
+      "type": "charity"
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 helps **{1000 * households / cost_total} farm families** grow and earn more from their land, on top of what they repay for their seed and fertiliser.",
+    "questions": {
+      "client_consumption_ratio": "How poor are the farmers compared with the average person in their country?",
+      "core_evidence_adj": "How much of the extra profit measured against neighbouring farmers is real?",
+      "tree_evidence_adj": "How much will the trees farmers plant really yield, compared with One Acre Fund's estimate?",
+      "partner_tree_share": "How much of the partnership farmers' gain is from trees?",
+      "leverage_funging_adj": "Would other funders have paid for this work anyway?",
+      "gov_input_subsidy_usd": "How much do governments pay towards the fertiliser the farmers get?",
+      "partner_others_usd": "How much do governments and partners put into the partnership work?",
+      "counterfactual_adj": "How much of the gain would farmers have got anyway?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to One Acre Fund"
+      },
+      {
+        "op": "÷ {cost_total / households|$}",
+        "text": "per farm family, after farmers repay their loans"
+      },
+      {
+        "total": "1000 * households / cost_total",
+        "text": "farm families reached"
+      },
+      {
+        "op": "× {household_size}",
+        "text": "people live in each"
+      },
+      {
+        "total": "1000 * people_reached / cost_total",
+        "text": "people in those families"
+      },
+      {
+        "op": "× {result / (1000 * people_reached / cost_total)}",
+        "text": "years of healthy life for each, from bigger harvests and trees"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "what": "Research and development and field building",
+      "handling": "left-out",
+      "share": 0.075,
+      "of": "spending",
+      "note": "Research and development ($13.8M in the management accounts: product trials, monitoring and evaluation, carbon payment pilots in Tanzania and Zambia, the Democratic Republic of Congo pilot, new-country scouting) and field building ($5.5M: government relations and communications) are about 7.5% of gross programme spending and 16% of the net cost to donors. Their cost is in the model; what they add later (new products and countries, policy) is not, which lowers the result."
+    },
+    {
+      "what": "Family nutrition work",
+      "handling": "left-out",
+      "share": 0.06,
+      "of": "spending",
+      "note": "One Acre Fund says its nutrition work's delivery and support costs, which add nothing to measured profits, are about 6% of its all-in costs (annual report p.8, note 8: its return per dollar would rise from 5.69 to 6.08 without them). Cost counted, any health benefit not: lowers the result."
+    },
+    {
+      "what": "Partnership gains by country",
+      "handling": "stand-in",
+      "share": 0.49,
+      "of": "result",
+      "note": "The partnerships (about half of the result) take One Acre Fund's one published average, $91 a farm family, in every country, split into trees (partner_tree_share, judged from the annual report's tree value) and the rest; Ethiopia's is $438 and the rest's are lower but unpublished. Weighting by country would move the result a little either way."
+    },
+    {
+      "what": "Crop insurance, stored food, solar lights, soil investment, farmers left in debt",
+      "handling": "catch-all",
+      "share": 0.02,
+      "of": "result",
+      "note": "In unmodelled_benefits_adj, +2% net (−5% to +8%): insurance for 1.5 million clients and food kept into the hunger season smooth consumption beyond the average gain; solar lights and lime add a little; credit losses and joint-liability pressure on farmers after a bad harvest subtract."
+    },
+    {
+      "what": "Climate and environmental effects",
+      "handling": "left-out",
+      "note": "Trees store carbon (and One Acre Fund pilots carbon payments), while more fertiliser adds nitrous oxide; neither is valued in this unit. Direction unclear, probably small against the income gain."
+    },
+    {
+      "what": "Democratic Republic of Congo pilot and Zambia's full-service farmers",
+      "handling": "left-out",
+      "share": 0.01,
+      "of": "spending",
+      "note": "About 1,800 pilot farmers in the Democratic Republic of Congo and Zambia's few full-service farmers (under 1% of full-service farmers) have no country figures; their cost is in the model (research and development), their gains are not: lowers the result slightly."
+    }
+  ],
+  "rows": [
+    {
+      "id": "gross_total_expenses",
+      "section": "cost",
+      "label": "Total expenses, fiscal year 2025 (before what farmers and agro-dealers paid back)",
+      "format": "usd",
+      "domain": "positive",
+      "value": 281156051,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund and subsidiaries, consolidated financial statements for the year ended 31 December 2025 (audited, BDO USA)",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/One%20Acre%20Fund%202025%20Audited%20Financials.pdf",
+        "page": "Statement of functional expenses, p.8",
+        "quote": "Total Expenses $ 257,499,811 $ 10,776,308 $ 12,879,932 $ 281,156,051",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Total expenses of the whole organisation (US entity and the country subsidiaries) in the calendar year 2025, the latest audited year, from the audited consolidated statement of functional expenses. It includes the inputs farmers buy on credit and repay (cost of goods sold, $119.9M)."
+    },
+    {
+      "id": "gross_program_expenses",
+      "section": "cost",
+      "label": "Program-service expenses, fiscal year 2025 (before what farmers and agro-dealers paid back)",
+      "format": "usd",
+      "domain": "positive",
+      "value": 257499811,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund and subsidiaries, consolidated financial statements for the year ended 31 December 2025 (audited, BDO USA)",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/One%20Acre%20Fund%202025%20Audited%20Financials.pdf",
+        "page": "Statement of activities, p.6",
+        "quote": "Program services 257,499,811",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Program-service expenses for the same year, from the same audited statement."
+    },
+    {
+      "id": "revenue_from_farmers",
+      "section": "cost",
+      "label": "Revenue from sales to farmers and agro-dealers, fiscal year 2025",
+      "format": "usd",
+      "domain": "positive",
+      "value": 161489555,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund and subsidiaries, consolidated financial statements for the year ended 31 December 2025 (audited, BDO USA)",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/One%20Acre%20Fund%202025%20Audited%20Financials.pdf",
+        "page": "Statement of activities, p.6",
+        "quote": "Revenue from sales to farmers and third parties 161,489,555",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "What farmers repaid for the inputs, training and insurance they took on credit, and what agro-dealers paid for inputs bought wholesale ($42.3M of it, in the partnerships' rural retail work, management accounts p.2), recognised as revenue in the same audited statement. It is the farmers' own money in using the service, never a co-funder (docs/normalization.md 2.24, \"never a party\"): it is netted out of the cost, and the gain below is the farmers' profit after these repayments, so neither side counts it."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total expenses less what farmers and agro-dealers paid, fiscal year 2025",
+      "format": "usd",
+      "formula": "gross_total_expenses - revenue_from_farmers",
+      "explainer": "The cost donors pay for (Convention 1: a canonical row as a formula, meaning the same thing net of the beneficiaries' repayments): total expenses less sales revenue. Management and fundraising ($23.7M) are spread over this net programme cost in overhead_ratio, so cost_total is exactly this amount, about {{row:total_expenses}}."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Program-service expenses less what farmers and agro-dealers paid, fiscal year 2025",
+      "format": "usd",
+      "formula": "gross_program_expenses - revenue_from_farmers",
+      "explainer": "Program-service expenses less sales revenue: the programmes' cost to donors before management and fundraising. Sales are all programme revenue (inputs are a programme cost), so all of it comes off programme expenses."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead ratio",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads management and fundraising over programs in proportion to their cost, as GiveWell and ACE do; here over the programmes' net cost, so that management and fundraising are counted once in full."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on all programmes in fiscal year 2025, net of farmers' repayments",
+      "format": "usd",
+      "formula": "program_expenses",
+      "explainer": "All programmes, net of sales revenue: the full-service farmer programme (2.04M farmers), the partnerships (3.9M farmers: tree nurseries, rural retail shops, government extension trainings, seed systems, coffee), research and development and field building, which serve both. One model covers them as branches; their split comes from the management accounts below (core_cost_share)."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Total cost to donors, with overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio",
+      "explainer": ""
+    },
+    {
+      "id": "core_deficit",
+      "section": "cost",
+      "label": "Full-service programme: net cost after farmers' repayments, 2025 (management accounts)",
+      "format": "usd",
+      "domain": "positive",
+      "value": 37925913,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Financial Performance (management accounts, donor-intended basis)",
+        "url": "https://oneacrefund.org/sites/default/files/2026-06/2025%20Financial%20Perfomance.pdf",
+        "page": "p.1, Core Program table",
+        "quote": "Core Program Deficit -$41,132,819 -$37,925,913",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The full-service (\"core\") programme's deficit in One Acre Fund's own management accounts: its costs (inputs $94.9M, field operations $23.7M, programme support $17.6M, insurance, transport and storage $10.5M, bad debt, interest and an overhead share) less farmer revenue ($118.7M); $19 a farmer. Not audited by programme; used only to split the cost between the two branches."
+    },
+    {
+      "id": "systems_change_deficit",
+      "section": "cost",
+      "label": "Partnerships (\"systems change\"): net cost, 2025 (management accounts)",
+      "format": "usd",
+      "domain": "positive",
+      "value": 22392477,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Financial Performance (management accounts, donor-intended basis)",
+        "url": "https://oneacrefund.org/sites/default/files/2026-06/2025%20Financial%20Perfomance.pdf",
+        "page": "p.2, Systems Change table and text",
+        "quote": "The Systems Change portfolio recorded a net deficit of $22.4 million in 2025",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The partnerships' deficit in the same accounts: trees, extension and other $17.56M plus the net cost of input sales to agro-dealers $4.83M, $6 a farmer."
+    },
+    {
+      "id": "core_cost_share",
+      "section": "cost",
+      "label": "Full-service programme's share of the cost",
+      "format": "percent",
+      "formula": "core_deficit / (core_deficit + systems_change_deficit)",
+      "explainer": "The full-service programme's share of the two programmes' deficits. Research and development ($13.8M), field building ($5.5M) and shared services ($35.9M), which serve both, are spread in the same proportion. Used for each branch's cost in its credit share."
+    },
+    {
+      "id": "core_farmers_rwa",
+      "section": "reach",
+      "label": "Full-service farmers, Rwanda, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 1096000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Rwanda: 2,301,000 Full-service: 1,096,000 Partnerships: 1,205,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the farmers its full-service programme served in Rwanda in 2025 (one farmer per household). Not independently verified."
+    },
+    {
+      "id": "core_farmers_bdi",
+      "section": "reach",
+      "label": "Full-service farmers, Burundi, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 485000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Burundi: 633,000 Full-service: 485,000 Partnerships: 148,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the farmers its full-service programme served in Burundi in 2025 (one farmer per household). Not independently verified."
+    },
+    {
+      "id": "core_farmers_ken",
+      "section": "reach",
+      "label": "Full-service farmers, Kenya, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 184000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Kenya: 1,255,000 Full-service: 184,000 Partnerships: 1,071,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the farmers its full-service programme served in Kenya in 2025 (one farmer per household). Not independently verified."
+    },
+    {
+      "id": "core_farmers_mwi",
+      "section": "reach",
+      "label": "Full-service farmers, Malawi, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 178000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Malawi: 762,000 Full-service: 178,000 Partnerships: 584,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the farmers its full-service programme served in Malawi in 2025 (one farmer per household). Not independently verified."
+    },
+    {
+      "id": "core_farmers_nga",
+      "section": "reach",
+      "label": "Full-service farmers, Nigeria, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 78000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Nigeria: 624,000 Full-service: 78,000 Partnerships: 546,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the farmers its full-service programme served in Nigeria in 2025 (one farmer per household). Not independently verified."
+    },
+    {
+      "id": "partner_farmers_rwa",
+      "section": "reach",
+      "label": "Farmers reached through partnerships, Rwanda, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 1205000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Rwanda: 2,301,000 Full-service: 1,096,000 Partnerships: 1,205,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the additional unique farm families it reached in Rwanda through partnerships (tree nurseries, rural retail shops, government extension trainings, seed systems) in 2025."
+    },
+    {
+      "id": "partner_farmers_bdi",
+      "section": "reach",
+      "label": "Farmers reached through partnerships, Burundi, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 148000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Burundi: 633,000 Full-service: 485,000 Partnerships: 148,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the additional unique farm families it reached in Burundi through partnerships (tree nurseries, rural retail shops, government extension trainings, seed systems) in 2025."
+    },
+    {
+      "id": "partner_farmers_ken",
+      "section": "reach",
+      "label": "Farmers reached through partnerships, Kenya, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 1071000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Kenya: 1,255,000 Full-service: 184,000 Partnerships: 1,071,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the additional unique farm families it reached in Kenya through partnerships (tree nurseries, rural retail shops, government extension trainings, seed systems) in 2025."
+    },
+    {
+      "id": "partner_farmers_mwi",
+      "section": "reach",
+      "label": "Farmers reached through partnerships, Malawi, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 584000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Malawi: 762,000 Full-service: 178,000 Partnerships: 584,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the additional unique farm families it reached in Malawi through partnerships (tree nurseries, rural retail shops, government extension trainings, seed systems) in 2025."
+    },
+    {
+      "id": "partner_farmers_nga",
+      "section": "reach",
+      "label": "Farmers reached through partnerships, Nigeria, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 546000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Nigeria: 624,000 Full-service: 78,000 Partnerships: 546,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the additional unique farm families it reached in Nigeria through partnerships (tree nurseries, rural retail shops, government extension trainings, seed systems) in 2025."
+    },
+    {
+      "id": "partner_farmers_eth",
+      "section": "reach",
+      "label": "Farmers reached through partnerships, Ethiopia, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 152000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Ethiopia Partnerships: 152,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the additional unique farm families it reached in Ethiopia through partnerships (tree nurseries, rural retail shops, government extension trainings, seed systems) in 2025."
+    },
+    {
+      "id": "partner_farmers_tza",
+      "section": "reach",
+      "label": "Farmers reached through partnerships, Tanzania, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 130000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Tanzania Partnerships: 130,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the additional unique farm families it reached in Tanzania through partnerships (tree nurseries, rural retail shops, government extension trainings, seed systems) in 2025."
+    },
+    {
+      "id": "partner_farmers_uga",
+      "section": "reach",
+      "label": "Farmers reached through partnerships, Uganda, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 53000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Uganda Partnerships: 53,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the additional unique farm families it reached in Uganda through partnerships (tree nurseries, rural retail shops, government extension trainings, seed systems) in 2025."
+    },
+    {
+      "id": "partner_farmers_zmb",
+      "section": "reach",
+      "label": "Farmers reached through partnerships, Zambia, 2025",
+      "format": "integer",
+      "domain": "positive",
+      "value": 20000,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.5, Scale by Country",
+        "quote": "Zambia Partnerships: 20,000",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's own count of the additional unique farm families it reached in Zambia through partnerships (tree nurseries, rural retail shops, government extension trainings, seed systems) in 2025."
+    },
+    {
+      "id": "core_farmers",
+      "section": "reach",
+      "label": "Full-service farmers, 2025",
+      "format": "integer",
+      "formula": "core_farmers_rwa + core_farmers_bdi + core_farmers_ken + core_farmers_mwi + core_farmers_nga",
+      "explainer": "Rwanda, Burundi, Kenya, Malawi and Nigeria: {{row:core_farmers}}. The management accounts count 2,035,679 (p.1); the rest are about 1,800 farmers in the Democratic Republic of Congo pilot and Zambia's few, left out (under 1%)."
+    },
+    {
+      "id": "partner_farmers",
+      "section": "reach",
+      "label": "Farmers reached through partnerships, 2025",
+      "format": "integer",
+      "formula": "partner_farmers_rwa + partner_farmers_ken + partner_farmers_bdi + partner_farmers_mwi + partner_farmers_nga + partner_farmers_eth + partner_farmers_tza + partner_farmers_uga + partner_farmers_zmb",
+      "explainer": "The nine countries' counts, {{row:partner_farmers}} (the management accounts give 3,889,408)."
+    },
+    {
+      "id": "households",
+      "section": "reach",
+      "label": "Farm households reached, 2025",
+      "format": "integer",
+      "formula": "core_farmers + partner_farmers",
+      "explainer": "Full-service and partnership farmers; one farmer per household."
+    },
+    {
+      "id": "hh_rwa",
+      "section": "reach",
+      "label": "Household size, Rwanda (rural)",
+      "format": "number",
+      "unit": "people",
+      "formula": "@household_size.rwanda_rural",
+      "explainer": "The site's household size for rural Rwanda (facts/household_size.json, the latest DHS). One Acre Fund counts 31 million family members for 5.9 million farmers, 5.3 each (annual report p.4), and the Kenyan trial's households had 6.7 members: its farmers' households may be larger than the average, which lowers the gain per person but adds people, nearly cancelling in the result."
+    },
+    {
+      "id": "hh_bdi",
+      "section": "reach",
+      "label": "Household size, Burundi (rural)",
+      "format": "number",
+      "unit": "people",
+      "formula": "@household_size.burundi_rural",
+      "explainer": "The site's household size for rural Burundi (facts/household_size.json, the latest DHS). One Acre Fund counts 31 million family members for 5.9 million farmers, 5.3 each (annual report p.4), and the Kenyan trial's households had 6.7 members: its farmers' households may be larger than the average, which lowers the gain per person but adds people, nearly cancelling in the result."
+    },
+    {
+      "id": "hh_ken",
+      "section": "reach",
+      "label": "Household size, Kenya (rural)",
+      "format": "number",
+      "unit": "people",
+      "formula": "@household_size.kenya_rural",
+      "explainer": "The site's household size for rural Kenya (facts/household_size.json, the latest DHS). One Acre Fund counts 31 million family members for 5.9 million farmers, 5.3 each (annual report p.4), and the Kenyan trial's households had 6.7 members: its farmers' households may be larger than the average, which lowers the gain per person but adds people, nearly cancelling in the result."
+    },
+    {
+      "id": "hh_mwi",
+      "section": "reach",
+      "label": "Household size, Malawi (rural)",
+      "format": "number",
+      "unit": "people",
+      "formula": "@household_size.malawi_rural",
+      "explainer": "The site's household size for rural Malawi (facts/household_size.json, the latest DHS). One Acre Fund counts 31 million family members for 5.9 million farmers, 5.3 each (annual report p.4), and the Kenyan trial's households had 6.7 members: its farmers' households may be larger than the average, which lowers the gain per person but adds people, nearly cancelling in the result."
+    },
+    {
+      "id": "hh_nga",
+      "section": "reach",
+      "label": "Household size, Nigeria (rural)",
+      "format": "number",
+      "unit": "people",
+      "formula": "@household_size.nigeria_rural",
+      "explainer": "The site's household size for rural Nigeria (facts/household_size.json, the latest DHS). One Acre Fund counts 31 million family members for 5.9 million farmers, 5.3 each (annual report p.4), and the Kenyan trial's households had 6.7 members: its farmers' households may be larger than the average, which lowers the gain per person but adds people, nearly cancelling in the result."
+    },
+    {
+      "id": "hh_eth",
+      "section": "reach",
+      "label": "Household size, Ethiopia (rural)",
+      "format": "number",
+      "unit": "people",
+      "formula": "@household_size.ethiopia_rural",
+      "explainer": "The site's household size for rural Ethiopia (facts/household_size.json, the latest DHS). One Acre Fund counts 31 million family members for 5.9 million farmers, 5.3 each (annual report p.4), and the Kenyan trial's households had 6.7 members: its farmers' households may be larger than the average, which lowers the gain per person but adds people, nearly cancelling in the result."
+    },
+    {
+      "id": "hh_tza",
+      "section": "reach",
+      "label": "Household size, Tanzania (rural)",
+      "format": "number",
+      "unit": "people",
+      "formula": "@household_size.tanzania_rural",
+      "explainer": "The site's household size for rural Tanzania (facts/household_size.json, the latest DHS). One Acre Fund counts 31 million family members for 5.9 million farmers, 5.3 each (annual report p.4), and the Kenyan trial's households had 6.7 members: its farmers' households may be larger than the average, which lowers the gain per person but adds people, nearly cancelling in the result."
+    },
+    {
+      "id": "hh_uga",
+      "section": "reach",
+      "label": "Household size, Uganda (rural)",
+      "format": "number",
+      "unit": "people",
+      "formula": "@household_size.uganda_rural",
+      "explainer": "The site's household size for rural Uganda (facts/household_size.json, the latest DHS). One Acre Fund counts 31 million family members for 5.9 million farmers, 5.3 each (annual report p.4), and the Kenyan trial's households had 6.7 members: its farmers' households may be larger than the average, which lowers the gain per person but adds people, nearly cancelling in the result."
+    },
+    {
+      "id": "hh_zmb",
+      "section": "reach",
+      "label": "Household size, Zambia (rural)",
+      "format": "number",
+      "unit": "people",
+      "formula": "@household_size.zambia",
+      "explainer": "The site's household size for rural Zambia (facts/household_size.json, the latest DHS) ; Zambia's national figure, the site having no rural one for Zambia's 20,000 partnership farmers. One Acre Fund counts 31 million family members for 5.9 million farmers, 5.3 each (annual report p.4), and the Kenyan trial's households had 6.7 members: its farmers' households may be larger than the average, which lowers the gain per person but adds people, nearly cancelling in the result."
+    },
+    {
+      "id": "household_size",
+      "section": "reach",
+      "label": "Average household size",
+      "format": "number",
+      "unit": "people",
+      "formula": "((core_farmers_rwa + partner_farmers_rwa) * hh_rwa + (core_farmers_bdi + partner_farmers_bdi) * hh_bdi + (core_farmers_ken + partner_farmers_ken) * hh_ken + (core_farmers_mwi + partner_farmers_mwi) * hh_mwi + (core_farmers_nga + partner_farmers_nga) * hh_nga + partner_farmers_eth * hh_eth + partner_farmers_tza * hh_tza + partner_farmers_uga * hh_uga + partner_farmers_zmb * hh_zmb) / households",
+      "explainer": "The site's rural household sizes (@household_size.*), weighted by where One Acre Fund's farmers are, about {{row:household_size}}."
+    },
+    {
+      "id": "people_reached",
+      "section": "reach",
+      "label": "People in the households reached",
+      "format": "integer",
+      "formula": "households * household_size",
+      "explainer": ""
+    },
+    {
+      "id": "cost_per_household",
+      "section": "reach",
+      "label": "Cost to donors per farm family reached (for reading)",
+      "format": "usd",
+      "formula": "cost_total / households",
+      "explainer": "Net cost over full-service and partnership families together, for reading."
+    },
+    {
+      "id": "c_rwa",
+      "section": "effect",
+      "label": "Survey mean consumption per person, Rwanda, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.rwa_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.rwa_real_growth_survey_to_2024 - 1)) * @survey_consumption.rwa_consumption_price_level_2024",
+      "explainer": "The World Bank household survey's mean consumption per person in Rwanda (@survey_consumption.rwa_survey_mean_2021ppp_day), a year's worth at 2024 prices in nominal dollars by the site's shared steps (US prices to 2024, 0.7 of real growth since the survey, the 2024 price level), as other models of these countries do. National, not rural: client_consumption_ratio takes it to One Acre Fund's farmers."
+    },
+    {
+      "id": "c_bdi",
+      "section": "effect",
+      "label": "Survey mean consumption per person, Burundi, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.bdi_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.bdi_real_growth_survey_to_2024 - 1)) * @survey_consumption.bdi_consumption_price_level_2024",
+      "explainer": "The World Bank household survey's mean consumption per person in Burundi (@survey_consumption.bdi_survey_mean_2021ppp_day), a year's worth at 2024 prices in nominal dollars by the site's shared steps (US prices to 2024, 0.7 of real growth since the survey, the 2024 price level), as other models of these countries do. National, not rural: client_consumption_ratio takes it to One Acre Fund's farmers."
+    },
+    {
+      "id": "c_ken",
+      "section": "effect",
+      "label": "Survey mean consumption per person, Kenya, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.ken_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.ken_real_growth_survey_to_2024 - 1)) * @survey_consumption.ken_consumption_price_level_2024",
+      "explainer": "The World Bank household survey's mean consumption per person in Kenya (@survey_consumption.ken_survey_mean_2021ppp_day), a year's worth at 2024 prices in nominal dollars by the site's shared steps (US prices to 2024, 0.7 of real growth since the survey, the 2024 price level), as other models of these countries do. National, not rural: client_consumption_ratio takes it to One Acre Fund's farmers."
+    },
+    {
+      "id": "c_mwi",
+      "section": "effect",
+      "label": "Survey mean consumption per person, Malawi, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.mwi_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.mwi_real_growth_survey_to_2024 - 1)) * @survey_consumption.mwi_consumption_price_level_2024",
+      "explainer": "The World Bank household survey's mean consumption per person in Malawi (@survey_consumption.mwi_survey_mean_2021ppp_day), a year's worth at 2024 prices in nominal dollars by the site's shared steps (US prices to 2024, 0.7 of real growth since the survey, the 2024 price level), as other models of these countries do. National, not rural: client_consumption_ratio takes it to One Acre Fund's farmers."
+    },
+    {
+      "id": "c_nga",
+      "section": "effect",
+      "label": "Survey mean consumption per person, Nigeria, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.nga_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.nga_real_growth_survey_to_2024 - 1)) * @survey_consumption.nga_consumption_price_level_2024",
+      "explainer": "The World Bank household survey's mean consumption per person in Nigeria (@survey_consumption.nga_survey_mean_2021ppp_day), a year's worth at 2024 prices in nominal dollars by the site's shared steps (US prices to 2024, 0.7 of real growth since the survey, the 2024 price level), as other models of these countries do. National, not rural: client_consumption_ratio takes it to One Acre Fund's farmers."
+    },
+    {
+      "id": "c_eth",
+      "section": "effect",
+      "label": "Survey mean consumption per person, Ethiopia, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.eth_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.eth_real_growth_survey_to_2024 - 1)) * @survey_consumption.eth_consumption_price_level_2024",
+      "explainer": "The World Bank household survey's mean consumption per person in Ethiopia (@survey_consumption.eth_survey_mean_2021ppp_day), a year's worth at 2024 prices in nominal dollars by the site's shared steps (US prices to 2024, 0.7 of real growth since the survey, the 2024 price level), as other models of these countries do. National, not rural: client_consumption_ratio takes it to One Acre Fund's farmers."
+    },
+    {
+      "id": "c_tza",
+      "section": "effect",
+      "label": "Survey mean consumption per person, Tanzania, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.tza_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.tza_real_growth_survey_to_2024 - 1)) * @survey_consumption.tza_consumption_price_level_2024",
+      "explainer": "The World Bank household survey's mean consumption per person in Tanzania (@survey_consumption.tza_survey_mean_2021ppp_day), a year's worth at 2024 prices in nominal dollars by the site's shared steps (US prices to 2024, 0.7 of real growth since the survey, the 2024 price level), as other models of these countries do. National, not rural: client_consumption_ratio takes it to One Acre Fund's farmers."
+    },
+    {
+      "id": "c_uga",
+      "section": "effect",
+      "label": "Survey mean consumption per person, Uganda, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.uga_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.uga_real_growth_survey_to_2024 - 1)) * @survey_consumption.uga_consumption_price_level_2024",
+      "explainer": "The World Bank household survey's mean consumption per person in Uganda (@survey_consumption.uga_survey_mean_2021ppp_day), a year's worth at 2024 prices in nominal dollars by the site's shared steps (US prices to 2024, 0.7 of real growth since the survey, the 2024 price level), as other models of these countries do. National, not rural: client_consumption_ratio takes it to One Acre Fund's farmers."
+    },
+    {
+      "id": "c_zmb",
+      "section": "effect",
+      "label": "Survey mean consumption per person, Zambia, 2024 (US$ a year)",
+      "format": "usd",
+      "formula": "@survey_consumption.zmb_survey_mean_2021ppp_day * 365 * @cpi.usa_2024 / @cpi.usa_2021 * (1 + @survey_consumption.pip_growth_passthrough_consumption * (@survey_consumption.zmb_real_growth_survey_to_2024 - 1)) * @survey_consumption.zmb_consumption_price_level_2024",
+      "explainer": "The World Bank household survey's mean consumption per person in Zambia (@survey_consumption.zmb_survey_mean_2021ppp_day), a year's worth at 2024 prices in nominal dollars by the site's shared steps (US prices to 2024, 0.7 of real growth since the survey, the 2024 price level), as other models of these countries do. National, not rural: client_consumption_ratio takes it to One Acre Fund's farmers."
+    },
+    {
+      "id": "client_consumption_ratio",
+      "section": "effect",
+      "label": "One Acre Fund farmers' consumption against the national survey mean",
+      "format": "percent",
+      "domain": "share",
+      "value": {
+        "low": 0.4,
+        "best": 0.55,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "One Acre Fund's farmers are rural smallholders, poorer than the national average the survey means describe. Anchors, both from its 2016 Comprehensive Impact Report: its Kenyan clients' median pre-programme spending was $0.58 a person a day around 2015 (PDF p.4), about $0.85 in 2024 dollars after Kenyan prices, the shilling and 0.7 of real growth, 0.48 of the Kenyan survey mean (c_ken); its 2015 Rwandan quality-of-life baseline was a mean of $2.80 a household a day (PDF p.15), $0.53 to $0.62 a person at 4.5 to 5.3 members, $0.71 to $0.83 in 2024 dollars (Rwandan CPI ×1.88, franc ×1.83, 0.7 of 44% real growth), 0.50 to 0.59 of c_rwa. Rwanda carries the largest share of the result. 0.55, 0.4 to 0.8."
+    },
+    {
+      "id": "cc_rwa",
+      "section": "effect",
+      "label": "Consumption per person of One Acre Fund's farmers, Rwanda",
+      "format": "usd",
+      "formula": "c_rwa * client_consumption_ratio",
+      "explainer": "The survey mean times client_consumption_ratio."
+    },
+    {
+      "id": "cc_bdi",
+      "section": "effect",
+      "label": "Consumption per person of One Acre Fund's farmers, Burundi",
+      "format": "usd",
+      "formula": "c_bdi * client_consumption_ratio",
+      "explainer": "The survey mean times client_consumption_ratio."
+    },
+    {
+      "id": "cc_ken",
+      "section": "effect",
+      "label": "Consumption per person of One Acre Fund's farmers, Kenya",
+      "format": "usd",
+      "formula": "c_ken * client_consumption_ratio",
+      "explainer": "The survey mean times client_consumption_ratio."
+    },
+    {
+      "id": "cc_mwi",
+      "section": "effect",
+      "label": "Consumption per person of One Acre Fund's farmers, Malawi",
+      "format": "usd",
+      "formula": "c_mwi * client_consumption_ratio",
+      "explainer": "The survey mean times client_consumption_ratio."
+    },
+    {
+      "id": "cc_nga",
+      "section": "effect",
+      "label": "Consumption per person of One Acre Fund's farmers, Nigeria",
+      "format": "usd",
+      "formula": "c_nga * client_consumption_ratio",
+      "explainer": "The survey mean times client_consumption_ratio."
+    },
+    {
+      "id": "cc_eth",
+      "section": "effect",
+      "label": "Consumption per person of One Acre Fund's farmers, Ethiopia",
+      "format": "usd",
+      "formula": "c_eth * client_consumption_ratio",
+      "explainer": "The survey mean times client_consumption_ratio."
+    },
+    {
+      "id": "cc_tza",
+      "section": "effect",
+      "label": "Consumption per person of One Acre Fund's farmers, Tanzania",
+      "format": "usd",
+      "formula": "c_tza * client_consumption_ratio",
+      "explainer": "The survey mean times client_consumption_ratio."
+    },
+    {
+      "id": "cc_uga",
+      "section": "effect",
+      "label": "Consumption per person of One Acre Fund's farmers, Uganda",
+      "format": "usd",
+      "formula": "c_uga * client_consumption_ratio",
+      "explainer": "The survey mean times client_consumption_ratio."
+    },
+    {
+      "id": "cc_zmb",
+      "section": "effect",
+      "label": "Consumption per person of One Acre Fund's farmers, Zambia",
+      "format": "usd",
+      "formula": "c_zmb * client_consumption_ratio",
+      "explainer": "The survey mean times client_consumption_ratio."
+    },
+    {
+      "id": "baseline_consumption",
+      "section": "effect",
+      "label": "Farmers' consumption per person before the programme (average)",
+      "format": "usd",
+      "formula": "((core_farmers_rwa + partner_farmers_rwa) * cc_rwa + (core_farmers_bdi + partner_farmers_bdi) * cc_bdi + (core_farmers_ken + partner_farmers_ken) * cc_ken + (core_farmers_mwi + partner_farmers_mwi) * cc_mwi + (core_farmers_nga + partner_farmers_nga) * cc_nga + partner_farmers_eth * cc_eth + partner_farmers_tza * cc_tza + partner_farmers_uga * cc_uga + partner_farmers_zmb * cc_zmb) / households",
+      "explainer": "Each country's survey mean times client_consumption_ratio, weighted by farmers reached, about {{row:baseline_consumption}} a person a year in 2024 dollars, for reading: each country's own figure is used in its gain."
+    },
+    {
+      "id": "core_impact_rwa",
+      "section": "effect",
+      "label": "Full-service farmers' added profits and assets, Rwanda, 2025 (One Acre Fund's measurement)",
+      "format": "usd",
+      "domain": "positive",
+      "value": {
+        "low": 89,
+        "best": 103,
+        "high": 103
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.7, Impact by Country chart",
+        "quote": "Rwanda Kenya Burundi Malawi Nigeria Weighted avg. ... +$103 +$112 +$95 +$232 +$232 +$119",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's measured gain per full-service farmer in Rwanda in 2025: harvests of clients and neighbouring non-client farmers physically weighed, profit after repaying the programme's fees, plus the value of trees planted (the chart's bars in the order of its country labels; their farmer-weighted mean is the stated $119). 2025 was a strong harvest year for clients and neighbours alike (the average rose from $102 in 2024 to $119 while the relative gain rose only from 36% to 38%, p.6), so the low end is 2024's level, 0.86 of 2025's."
+    },
+    {
+      "id": "core_impact_bdi",
+      "section": "effect",
+      "label": "Full-service farmers' added profits and assets, Burundi, 2025 (One Acre Fund's measurement)",
+      "format": "usd",
+      "domain": "positive",
+      "value": {
+        "low": 82,
+        "best": 95,
+        "high": 95
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.7, Impact by Country chart",
+        "quote": "Rwanda Kenya Burundi Malawi Nigeria Weighted avg. ... +$103 +$112 +$95 +$232 +$232 +$119",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's measured gain per full-service farmer in Burundi in 2025: harvests of clients and neighbouring non-client farmers physically weighed, profit after repaying the programme's fees, plus the value of trees planted (the chart's bars in the order of its country labels; their farmer-weighted mean is the stated $119). 2025 was a strong harvest year for clients and neighbours alike (the average rose from $102 in 2024 to $119 while the relative gain rose only from 36% to 38%, p.6), so the low end is 2024's level, 0.86 of 2025's."
+    },
+    {
+      "id": "core_impact_ken",
+      "section": "effect",
+      "label": "Full-service farmers' added profits and assets, Kenya, 2025 (One Acre Fund's measurement)",
+      "format": "usd",
+      "domain": "positive",
+      "value": {
+        "low": 96,
+        "best": 112,
+        "high": 112
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.7, Impact by Country chart",
+        "quote": "Rwanda Kenya Burundi Malawi Nigeria Weighted avg. ... +$103 +$112 +$95 +$232 +$232 +$119",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's measured gain per full-service farmer in Kenya in 2025: harvests of clients and neighbouring non-client farmers physically weighed, profit after repaying the programme's fees, plus the value of trees planted (the chart's bars in the order of its country labels; their farmer-weighted mean is the stated $119). 2025 was a strong harvest year for clients and neighbours alike (the average rose from $102 in 2024 to $119 while the relative gain rose only from 36% to 38%, p.6), so the low end is 2024's level, 0.86 of 2025's."
+    },
+    {
+      "id": "core_impact_mwi",
+      "section": "effect",
+      "label": "Full-service farmers' added profits and assets, Malawi, 2025 (One Acre Fund's measurement)",
+      "format": "usd",
+      "domain": "positive",
+      "value": {
+        "low": 200,
+        "best": 232,
+        "high": 232
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.7, Impact by Country chart",
+        "quote": "Rwanda Kenya Burundi Malawi Nigeria Weighted avg. ... +$103 +$112 +$95 +$232 +$232 +$119",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's measured gain per full-service farmer in Malawi in 2025: harvests of clients and neighbouring non-client farmers physically weighed, profit after repaying the programme's fees, plus the value of trees planted (the chart's bars in the order of its country labels; their farmer-weighted mean is the stated $119). 2025 was a strong harvest year for clients and neighbours alike (the average rose from $102 in 2024 to $119 while the relative gain rose only from 36% to 38%, p.6), so the low end is 2024's level, 0.86 of 2025's. Malawi's and Nigeria's are high for 2025: a surge in Malawi's maize prices, and Nigerian clients planting more land when an import policy halved maize prices (p.6)."
+    },
+    {
+      "id": "core_impact_nga",
+      "section": "effect",
+      "label": "Full-service farmers' added profits and assets, Nigeria, 2025 (One Acre Fund's measurement)",
+      "format": "usd",
+      "domain": "positive",
+      "value": {
+        "low": 200,
+        "best": 232,
+        "high": 232
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.7, Impact by Country chart",
+        "quote": "Rwanda Kenya Burundi Malawi Nigeria Weighted avg. ... +$103 +$112 +$95 +$232 +$232 +$119",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's measured gain per full-service farmer in Nigeria in 2025: harvests of clients and neighbouring non-client farmers physically weighed, profit after repaying the programme's fees, plus the value of trees planted (the chart's bars in the order of its country labels; their farmer-weighted mean is the stated $119). 2025 was a strong harvest year for clients and neighbours alike (the average rose from $102 in 2024 to $119 while the relative gain rose only from 36% to 38%, p.6), so the low end is 2024's level, 0.86 of 2025's. Malawi's and Nigeria's are high for 2025: a surge in Malawi's maize prices, and Nigerian clients planting more land when an import policy halved maize prices (p.6)."
+    },
+    {
+      "id": "core_impact_avg",
+      "section": "effect",
+      "label": "Full-service farmers' added profits and assets, average, 2025",
+      "format": "usd",
+      "domain": "positive",
+      "value": 119,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.6",
+        "quote": "we enabled our average full-service program client to achieve $119 in new profits and assets, equivalent to a 38% increase in income on supported land",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The average across countries, of which $89 is annual crops' profit and $30 trees' value."
+    },
+    {
+      "id": "core_crop_profit",
+      "section": "effect",
+      "label": "Full-service farmers' added profit from annual crops, average, 2025",
+      "format": "usd",
+      "domain": "positive",
+      "value": 89,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.6",
+        "quote": "This $119 consisted of $89 in new profits from annual crops (primarily maize and beans) and $30 in long-term asset value (primarily trees).",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Profit from the season's crops (mainly maize and beans) after repaying the programme's fees, against neighbouring non-client farmers. Each country's crop gain is its total times this share of the average (no per-country split is published)."
+    },
+    {
+      "id": "crop_share",
+      "section": "effect",
+      "label": "Annual crops' share of the measured gain",
+      "format": "percent",
+      "formula": "core_crop_profit / core_impact_avg",
+      "explainer": ""
+    },
+    {
+      "id": "core_ln_rwa",
+      "section": "effect",
+      "label": "Full-service crop gain in ln(consumption), Rwanda (all its farmers' households, a year)",
+      "format": "number",
+      "formula": "core_farmers_rwa * hh_rwa * ln(1 + core_impact_rwa * crop_share / (hh_rwa * cc_rwa))",
+      "explainer": "Each household's crop profit gain shared over its members, as a share of their consumption, in ln(consumption), times the people: farmers × household size × ln(1 + gain ÷ (household size × consumption per person)). Profit is income: what is sold pays for school fees and other spending, which counts as consumption."
+    },
+    {
+      "id": "core_ln_bdi",
+      "section": "effect",
+      "label": "Full-service crop gain in ln(consumption), Burundi (all its farmers' households, a year)",
+      "format": "number",
+      "formula": "core_farmers_bdi * hh_bdi * ln(1 + core_impact_bdi * crop_share / (hh_bdi * cc_bdi))",
+      "explainer": "Each household's crop profit gain shared over its members, as a share of their consumption, in ln(consumption), times the people: farmers × household size × ln(1 + gain ÷ (household size × consumption per person)). Profit is income: what is sold pays for school fees and other spending, which counts as consumption."
+    },
+    {
+      "id": "core_ln_ken",
+      "section": "effect",
+      "label": "Full-service crop gain in ln(consumption), Kenya (all its farmers' households, a year)",
+      "format": "number",
+      "formula": "core_farmers_ken * hh_ken * ln(1 + core_impact_ken * crop_share / (hh_ken * cc_ken))",
+      "explainer": "Each household's crop profit gain shared over its members, as a share of their consumption, in ln(consumption), times the people: farmers × household size × ln(1 + gain ÷ (household size × consumption per person)). Profit is income: what is sold pays for school fees and other spending, which counts as consumption."
+    },
+    {
+      "id": "core_ln_mwi",
+      "section": "effect",
+      "label": "Full-service crop gain in ln(consumption), Malawi (all its farmers' households, a year)",
+      "format": "number",
+      "formula": "core_farmers_mwi * hh_mwi * ln(1 + core_impact_mwi * crop_share / (hh_mwi * cc_mwi))",
+      "explainer": "Each household's crop profit gain shared over its members, as a share of their consumption, in ln(consumption), times the people: farmers × household size × ln(1 + gain ÷ (household size × consumption per person)). Profit is income: what is sold pays for school fees and other spending, which counts as consumption."
+    },
+    {
+      "id": "core_ln_nga",
+      "section": "effect",
+      "label": "Full-service crop gain in ln(consumption), Nigeria (all its farmers' households, a year)",
+      "format": "number",
+      "formula": "core_farmers_nga * hh_nga * ln(1 + core_impact_nga * crop_share / (hh_nga * cc_nga))",
+      "explainer": "Each household's crop profit gain shared over its members, as a share of their consumption, in ln(consumption), times the people: farmers × household size × ln(1 + gain ÷ (household size × consumption per person)). Profit is income: what is sold pays for school fees and other spending, which counts as consumption."
+    },
+    {
+      "id": "core_ln_raw",
+      "section": "effect",
+      "label": "Full-service crop gain, all countries, in ln(consumption) a year",
+      "format": "number",
+      "formula": "core_ln_rwa + core_ln_bdi + core_ln_ken + core_ln_mwi + core_ln_nga",
+      "explainer": "Before adjustments and persistence."
+    },
+    {
+      "id": "fade_rate",
+      "section": "effect",
+      "label": "Share of the crop gain lost each year after the farmer leaves",
+      "format": "percent",
+      "domain": "share",
+      "value": {
+        "low": 0.85,
+        "best": 0.925,
+        "high": 0.97
+      },
+      "kind": "judgment",
+      "explainer": "The gain is one season's harvest, bought by one year's spending; next year's is bought by next year's (One Acre Fund's comparison is with farmers who never enrolled, so a returning client's lasting know-how is already in its later years' measured gain). Only farmers who leave keep part of it without new spending: about a quarter to a third leave each year (over 75% re-enrolled in 2015, Comprehensive Impact Report p.40; 66% of the trial's control farmers re-enrolled the next year, Deutschmann et al. Table 3), and Rwandan ex-clients \"retain roughly one-fourth of the incremental yield increase\" (Comprehensive Impact Report p.41; 50% more likely to use fertiliser than never-clients, p.40). About 30% leaving × about 25% kept ≈ 7.5% carried into the next year: a fade of 92.5% at once and each year after; 85% to 97%."
+    },
+    {
+      "id": "tail_years",
+      "section": "effect",
+      "label": "Years the leftover gain is counted after the enrolled year",
+      "format": "number",
+      "domain": "positive",
+      "unit": "years",
+      "value": {
+        "low": 0,
+        "best": 3,
+        "high": 6
+      },
+      "kind": "judgment",
+      "explainer": "How long leavers' better practices (fertiliser use, spacing, lime) keep a part of the gain: 3 years, 0 to 6, as the leftover itself fades by fade_rate each year."
+    },
+    {
+      "id": "core_persistence",
+      "section": "effect",
+      "label": "Crop gain counted, in years of the full gain",
+      "format": "number",
+      "formula": "1 + (1 - fade_rate) / (1 + $discount_rate) * pv_annuity_due(1, (1 + $discount_rate) / (1 - fade_rate) - 1, tail_years)",
+      "explainer": "The measured-gain path of the template with the gain in full for the enrolled year (y1_share 1, no further measured years) and a fading tail for leavers, discounted at the shared rate: about {{row:core_persistence}}."
+    },
+    {
+      "id": "core_tree_value",
+      "section": "effect",
+      "label": "Value of the trees each full-service farmer planted, 2025 (One Acre Fund's estimate)",
+      "format": "usd",
+      "domain": "positive",
+      "value": 30,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.6",
+        "quote": "This $119 consisted of $89 in new profits from annual crops (primarily maize and beans) and $30 in long-term asset value (primarily trees).",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The present value of the firewood, poles, mulch and timber the trees planted with a year's package will yield (\"long-term asset value\"), net of survival (One Acre Fund expects about half of all trees planted to reach maturity, p.3), at One Acre Fund's own 7.5% discount rate; tree_rate_rebase restates it at the shared rate."
+    },
+    {
+      "id": "oaf_tree_discount_rate",
+      "section": "effect",
+      "label": "One Acre Fund's discount rate in its tree values",
+      "format": "percent",
+      "domain": "share",
+      "value": 0.075,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2023-2024 Rwanda Tree RCT: One Acre Fund interpretation memo",
+        "url": "https://oneacrefund.org/sites/default/files/2026-09/2023-2024%20Rwanda%20Tree%20RCT%20Interpretation%20Memo%20.pdf",
+        "page": "p.2",
+        "quote": "The financial gains for one tree (One Acre Fund internal estimates) are $7.53 in NPV benefits for grevillea species in Rwanda. This assumes a 7.5% discount rate.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund discounts tree yields at 7.5% a year. Used only to undo that discounting in tree_rate_rebase, so that the trees are valued at the shared rate (a waiver for INV-2c says so)."
+    },
+    {
+      "id": "tree_first_yield_year",
+      "section": "effect",
+      "label": "Year after planting when tree yields start",
+      "format": "number",
+      "domain": "positive",
+      "unit": "years",
+      "value": {
+        "low": 2,
+        "best": 3,
+        "high": 5
+      },
+      "kind": "judgment",
+      "explainer": "Side branches are harvested from about year 3 (interpretation memo p.1: \"Tree side branches are continually harvested starting from Year ~3 or so\"): 3, 2 to 5."
+    },
+    {
+      "id": "tree_yield_years",
+      "section": "effect",
+      "label": "Years trees keep yielding",
+      "format": "number",
+      "domain": "positive",
+      "unit": "years",
+      "value": {
+        "low": 8,
+        "best": 13,
+        "high": 15
+      },
+      "kind": "judgment",
+      "explainer": "Few trees live past 15 years and those years carry about a tenth of the value (interpretation memo p.5): yields over 13 years, from year 3 to 15; 8 to 15."
+    },
+    {
+      "id": "tree_rate_rebase",
+      "section": "effect",
+      "label": "Trees' value at the shared discount rate against One Acre Fund's",
+      "format": "multiple",
+      "formula": "(pv_annuity_due(1, $discount_rate, tree_yield_years) / (1 + $discount_rate) ^ tree_first_yield_year) / (pv_annuity_due(1, oaf_tree_discount_rate, tree_yield_years) / (1 + oaf_tree_discount_rate) ^ tree_first_yield_year)",
+      "explainer": "The ratio of a level yield over tree_yield_years from tree_first_yield_year valued at the shared rate to the same valued at One Acre Fund's 7.5%: restates its present values on the shared rate (about {{row:tree_rate_rebase}} at the default)."
+    },
+    {
+      "id": "tree_ln_raw",
+      "section": "effect",
+      "label": "Full-service farmers' tree gain in ln(consumption), all countries",
+      "format": "number",
+      "formula": "core_tree_value * tree_rate_rebase * (core_farmers_rwa / cc_rwa + core_farmers_bdi / cc_bdi + core_farmers_ken / cc_ken + core_farmers_mwi / cc_mwi + core_farmers_nga / cc_nga)",
+      "explainer": "Each household's tree income over the years, as a share of a year's consumption per person, summed over households: farmers × value at the shared rate ÷ consumption per person, country by country. The yearly yields are small against a household's consumption (a few dollars a year), so ln(1 + x) is x to within 1%."
+    },
+    {
+      "id": "partner_impact",
+      "section": "effect",
+      "label": "Partnership farmers' added profits and assets, 2025 (One Acre Fund's estimate)",
+      "format": "usd",
+      "domain": "positive",
+      "value": 91,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.6",
+        "quote": "we enabled an average impact of $91 in new profits and assets for each unique farm family reached through partnerships",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund's average gain per farm family reached through partnerships, \"largely fueled by our network of over 6,000 community tree nurseries\" and their \"long-term asset value generation\" (management accounts p.2), with rural retail shops, government agricultural trainings, seed systems and coffee. Mostly the present value of free seedlings farmers planted (partner_tree_share; read as a present value, as that row says), the rest yearly profit; a family in several partnerships counts their gains together (footnote 4). Ethiopia's is $438, the rest lower; one average for all countries (the countries' own figures aren't published)."
+    },
+    {
+      "id": "partner_tree_share",
+      "section": "effect",
+      "label": "Trees' share of the partnership gain",
+      "format": "percent",
+      "domain": "share",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "The annual report values the 134 million trees planted in 2025 at more than $379M of long-term assets and income (p.3); less the full-service farmers' trees ($30 × 2.04M ≈ $61M) that is about $318M, 90% of the partnerships' $354.6M impact (management accounts p.2). Read as a present value, like the full-service trees': the reconciliation only works that way ($30 × 2.04M + 0.9 × $354.6M ≈ $379M). Note 6 (p.7) calls the partnership figure an \"annualized impact per farmer\", which may mean one year's planting valued over the trees' life rather than a yearly flow; that doubt is why the share is 0.8, not 0.9 (0.5 to 0.95). Were it a yearly flow, the rebase to the shared rate wouldn't apply and the result would be about a tenth lower. The rest is retail, training, seed and coffee profit."
+    },
+    {
+      "id": "partner_ln_raw",
+      "section": "effect",
+      "label": "Partnership gain in ln(consumption), all countries, a year",
+      "format": "number",
+      "formula": "partner_farmers_rwa * hh_rwa * ln(1 + partner_impact / (hh_rwa * cc_rwa)) + partner_farmers_bdi * hh_bdi * ln(1 + partner_impact / (hh_bdi * cc_bdi)) + partner_farmers_ken * hh_ken * ln(1 + partner_impact / (hh_ken * cc_ken)) + partner_farmers_mwi * hh_mwi * ln(1 + partner_impact / (hh_mwi * cc_mwi)) + partner_farmers_nga * hh_nga * ln(1 + partner_impact / (hh_nga * cc_nga)) + partner_farmers_eth * hh_eth * ln(1 + partner_impact / (hh_eth * cc_eth)) + partner_farmers_tza * hh_tza * ln(1 + partner_impact / (hh_tza * cc_tza)) + partner_farmers_uga * hh_uga * ln(1 + partner_impact / (hh_uga * cc_uga)) + partner_farmers_zmb * hh_zmb * ln(1 + partner_impact / (hh_zmb * cc_zmb))",
+      "explainer": "Farmers × household size × ln(1 + gain ÷ (household size × consumption per person)), country by country."
+    },
+    {
+      "id": "core_evidence_adj",
+      "section": "adjustments",
+      "label": "Trust in the full-service gain as measured",
+      "format": "multiple",
+      "domain": "share",
+      "value": {
+        "low": 0.5,
+        "best": 0.75,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Internal validity of One Acre Fund's yearly comparison with neighbouring non-client farmers (not randomised; the clients chose to enrol). Anchors: the one recent randomised trial of the programme (Deutschmann, Duru, Siegal and Tjernström, NBER w26054: Teso, Kenya, 2017, 682 new clients) found maize profit $58 a season higher (SE 30; control mean $335), about $70 at 2025 prices, against about $84 of crop profit in One Acre Fund's 2025 Kenyan figure: 0.83, though the trial counted maize only. Its 2014 Kenyan trial found $91 against its own monitoring's $87 that year, and the 2009 J-PAL trial \"substantially lower\" profit than its monitoring (Comprehensive Impact Report pp.28-29). The trial also costed the extra unpaid family labour (+$5 a season, about a tenth of the gain), which the yearly measure may not. 0.85 × 0.92 ≈ 0.78, rounded to 0.75 for the trial's one season and one district; 0.5 to 0.95."
+    },
+    {
+      "id": "tree_evidence_adj",
+      "section": "adjustments",
+      "label": "Trust in the trees' value",
+      "format": "multiple",
+      "domain": "positive",
+      "value": {
+        "low": 0.6,
+        "best": 1,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "explainer": "Laterite's cluster-randomised trial of One Acre Fund's tree distribution in Rwanda (2023-24, 60 cells) found trees planted and surviving close to One Acre Fund's own counts (13 of 19 distributed alive at a year; 0.35 in the control group), its random-walk choice of control farmers unbiased, and harvests per tree larger than its estimates: a grevillea's value $15.43 against One Acre Fund's $7.53 (79% of Rwandan planting), a markhamia's $6.05 against $3.29 (interpretation memo pp.2-5). Against that: the trial sampled trees already being harvested (memo p.6), had one year of harvest data and too little power for three of five species, and trees in other countries and of other species may do worse. The trial's ratio of about 2, halved for those: 1.0, 0.6 to 1.5."
+    },
+    {
+      "id": "partner_other_evidence_adj",
+      "section": "adjustments",
+      "label": "Trust in the partnerships' non-tree gain",
+      "format": "multiple",
+      "domain": "share",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "One Acre Fund's own estimate for rural retail, government trainings, seed and coffee, lighter-touch work measured by comparison with non-users who differ, and the partnership figure grew 30% a year for five years and was revised from $63 to $70 for 2024 after publication. 0.5, 0.25 to 0.8."
+    },
+    {
+      "id": "gov_input_subsidy_usd",
+      "section": "adjustments",
+      "label": "Government subsidies on the extra fertiliser behind the clients' gain, 2025",
+      "format": "usd",
+      "domain": "positive",
+      "value": {
+        "low": 3000000,
+        "best": 10000000,
+        "high": 25000000
+      },
+      "kind": "judgment",
+      "explainer": "Rwanda's government subsidises fertiliser (urea 34%, DAP 44%, NPK 40% in 2025, press reports of the Smart Nkunganire programme) and One Acre Fund delivers it to Rwanda's 1.1 million clients; Burundi's national programme subsidises fertiliser too, and One Acre Fund held $9.05M of subsidy voucher receivables at year end (audited statements p.5, note 18). Kenyan and Malawian clients buy unsubsidised inputs (annual report p.4). The neighbours the gain is measured against buy subsidised fertiliser too, so only the subsidy on clients' extra fertiliser co-funds the gain: $10M, 3 to 25."
+    },
+    {
+      "id": "core_cost",
+      "section": "adjustments",
+      "label": "Full-service programme's cost to donors",
+      "format": "usd",
+      "formula": "cost_total * core_cost_share",
+      "explainer": ""
+    },
+    {
+      "id": "core_attribution_share_shared",
+      "section": "adjustments",
+      "label": "One Acre Fund's share of the resources behind the full-service gain",
+      "format": "percent",
+      "formula": "core_cost / (core_cost + gov_input_subsidy_usd)",
+      "explainer": "Its own cost over its cost plus the governments' fertiliser subsidies on the inputs it delivers (Convention 2: co-funders who would pay anyway). Farmers' repayments are theirs and no party. About {{row:core_attribution_share_shared}}."
+    },
+    {
+      "id": "core_attribution_share",
+      "section": "adjustments",
+      "label": "Full-service programme's credit share, used",
+      "format": "percent",
+      "formula": "core_attribution_share_shared",
+      "explainer": "The share used in the branch (own delivery: no mobiliser step).",
+      "credit": "delivery"
+    },
+    {
+      "id": "partner_cost",
+      "section": "adjustments",
+      "label": "Partnerships' cost to donors",
+      "format": "usd",
+      "formula": "cost_total * (1 - core_cost_share)",
+      "explainer": ""
+    },
+    {
+      "id": "partner_others_usd",
+      "section": "adjustments",
+      "label": "Partners' own resources in the partnership work, 2025",
+      "format": "usd",
+      "domain": "positive",
+      "value": {
+        "low": 15000000,
+        "best": 40000000,
+        "high": 100000000
+      },
+      "kind": "judgment",
+      "explainer": "Governments' extension staff deliver the trainings One Acre Fund designs (Rwanda, Kenyan counties, Malawi, Nigeria, Ethiopia), and governments, coffee companies and seed partners spend on the same farmers; shopkeepers are paid by farmers' purchases (beneficiaries' money, no party), and nursery operators raise the seedlings One Acre Fund distributes free, paid by One Acre Fund (their cost is in its own spending, not here). Unpublished: about 3.9 million farmers reached at about $10 each of partners' staff time and programmes, $40M, 15 to 100."
+    },
+    {
+      "id": "partner_attribution_share_shared",
+      "section": "adjustments",
+      "label": "One Acre Fund's share of the resources behind the partnership gain",
+      "format": "percent",
+      "formula": "partner_cost / (partner_cost + partner_others_usd)",
+      "explainer": "Its partnership cost over that plus partners' own resources (Convention 2): about {{row:partner_attribution_share_shared}}. Governments and partners delivering what they would deliver anyway are co-funders; One Acre Fund's claim is its share of the whole."
+    },
+    {
+      "id": "partner_attribution_share",
+      "section": "adjustments",
+      "label": "Partnerships' credit share, used",
+      "format": "percent",
+      "formula": "partner_attribution_share_shared",
+      "explainer": "The share used in the branch (own delivery alongside co-funders: no mobiliser step).",
+      "credit": "delivery"
+    },
+    {
+      "id": "core_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step, full-service crops",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "Measured (templates.md Convention 12): One Acre Fund's own count of the farmers it served meets a randomised trial of this programme delivered by One Acre Fund (Deutschmann et al., Teso, Kenya, 2017) and its yearly controlled harvest comparison in every country, which the trial broadly matched."
+    },
+    {
+      "id": "tree_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step, full-service trees",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "Measured (Convention 12): One Acre Fund's own count of the full-service farmers it served meets Laterite's randomised trial of its tree distribution in Rwanda, which measured trees planted, surviving and harvested against a control group and found One Acre Fund's monitoring conservative."
+    },
+    {
+      "id": "partner_tree_carry",
+      "section": "adjustments",
+      "label": "The tree trial's carry to the partnerships' trees outside Rwanda",
+      "format": "multiple",
+      "domain": "share",
+      "value": {
+        "low": 0.85,
+        "best": 0.95,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "The partnerships distribute free seedlings through the same network of community tree nurseries Laterite's trial tested in Rwanda (interpretation memo p.1: the programme \"distributes free tree seedlings… via a network of tree nursery operators\"; tree, extension and other revenue was only $479,776 in 2025, management accounts p.2), so the trial's counterfactual (0.38 trees planted in the control group against 15) holds for them. tree_evidence_adj already halves the trial's ratio for transfer to other countries and species; the partnerships have more of their trees outside Rwanda (69% of partnership farmers) than the full-service programme, so a small further cut: 0.95, 0.85 to 1."
+    },
+    {
+      "id": "partner_tree_evidence_adj",
+      "section": "adjustments",
+      "label": "Trust in the partnerships' tree gain",
+      "format": "multiple",
+      "formula": "tree_evidence_adj * partner_tree_carry",
+      "explainer": "The trial-anchored tree adjustment carried to the partnerships' trees, more of them outside Rwanda."
+    },
+    {
+      "id": "partner_tree_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step, partnerships' trees",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "Measured: One Acre Fund's count of the families it reached meets Laterite's randomised trial of its tree distribution (Rwanda); the carry to other countries is in partner_tree_carry, not here."
+    },
+    {
+      "id": "partner_other_missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step, partnerships' non-tree gain",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Thin: no controlled evaluation of the retail, training, seed and coffee partnerships' income effects, and the gain is One Acre Fund's own estimate. The shared missing-data discount."
+    },
+    {
+      "id": "measured_ln_gain_per_person",
+      "section": "effect",
+      "label": "Gain in ln(consumption) per person reached, after the branches' own adjustments",
+      "format": "number",
+      "formula": "(core_ln_raw * core_persistence * core_evidence_adj * core_attribution_share * core_missing_data_adj + tree_ln_raw * tree_evidence_adj * core_attribution_share * tree_missing_data_adj + partner_ln_raw * partner_attribution_share * (partner_tree_share * tree_rate_rebase * partner_tree_evidence_adj * partner_tree_missing_data_adj + (1 - partner_tree_share) * partner_other_evidence_adj * partner_other_missing_data_adj)) / people_reached",
+      "explainer": "Each branch's yearly gain in ln(consumption) (full-service crops with its tail, full-service trees, partnerships split into trees and the rest) times its own evidence adjustment, credit share and missing-data step, over everyone reached; tree values restated at the shared rate. The full-service trees carry the full-service programme's credit share (the subsidy co-funds the same package)."
+    },
+    {
+      "id": "ln_gain_per_person",
+      "section": "effect",
+      "label": "Gain in ln(consumption) per person reached",
+      "format": "number",
+      "formula": "measured_ln_gain_per_person",
+      "explainer": "The measured-gain path (template)."
+    },
+    {
+      "id": "spillover_ratio",
+      "section": "effect",
+      "label": "Neighbours' gains, as a share of the farmers'",
+      "format": "percent",
+      "domain": "share",
+      "value": {
+        "low": 0,
+        "best": 0.015,
+        "high": 0.08
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "One Acre Fund, 2025 Annual Report",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/2025_Annual_Report.pdf",
+        "page": "p.6, footnote 2",
+        "quote": "This figure also includes $4.7m in \"spillover impact\" – our estimate of additional profits earned by unenrolled farmers in 2025",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "One Acre Fund estimates $4.7M of profits in 2025 by unenrolled neighbours and former clients copying its practices (annual report p.6, footnote 2), 2% of the full-service gain; former clients are already in the leavers' tail (fade_rate), so about half of it, neighbours only (the split is unpublished). The neighbours it measures against may gain too, which would make its comparison an underestimate; against that, more maize may lower local prices for other sellers. 1.5%, 0 to 8%."
+    },
+    {
+      "id": "mortality_uov_ratio",
+      "section": "effect",
+      "label": "Deaths averted, as a share of the consumption value",
+      "format": "percent",
+      "domain": "share",
+      "value": {
+        "low": 0,
+        "best": 0,
+        "high": 0.05
+      },
+      "kind": "judgment",
+      "explainer": "No study measures deaths. One Acre Fund's veteran clients were 34% less likely to have gone a whole day without food in the past year than new clients (non-randomised, annual report p.6), so a small child-mortality effect is possible: 0, up to 5% at the high end."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment (outcome-weighted average of the branches, for reading only)",
+      "format": "multiple",
+      "formula": "(core_ln_raw * core_persistence * core_evidence_adj + tree_ln_raw * tree_evidence_adj + partner_ln_raw * (partner_tree_share * tree_rate_rebase * partner_tree_evidence_adj + (1 - partner_tree_share) * partner_other_evidence_adj)) / (core_ln_raw * core_persistence + tree_ln_raw + partner_ln_raw * (partner_tree_share * tree_rate_rebase + 1 - partner_tree_share))",
+      "explainer": "The outcome-weighted average of core_evidence_adj, tree_evidence_adj, partner_tree_evidence_adj and partner_other_evidence_adj, for reading only: each branch's own row is applied in measured_ln_gain_per_person (Convention 4)."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share of the gain that wouldn't have happened anyway",
+      "format": "percent",
+      "domain": "share",
+      "value": {
+        "low": 0.85,
+        "best": 0.95,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "The measured gains are already against neighbouring non-clients, who get what farmers get anyway (government subsidies, agro-dealers, other programmes). Below 1 only for the trend: Kenya's expanding fertiliser subsidy and private input markets reaching more of these farmers over the year. 0.95, 0.85 to 1."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "One Acre Fund's share of the resources (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(core_ln_raw * core_persistence * core_evidence_adj * core_attribution_share + tree_ln_raw * tree_evidence_adj * core_attribution_share + partner_ln_raw * (partner_tree_share * tree_rate_rebase * partner_tree_evidence_adj + (1 - partner_tree_share) * partner_other_evidence_adj) * partner_attribution_share) / (core_ln_raw * core_persistence * core_evidence_adj + tree_ln_raw * tree_evidence_adj + partner_ln_raw * (partner_tree_share * tree_rate_rebase * partner_tree_evidence_adj + (1 - partner_tree_share) * partner_other_evidence_adj))",
+      "explainer": "The outcome-weighted average of the branches' credit shares, for reading only (Convention 4)."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "One Acre Fund's share of the resources behind the outcome",
+      "format": "percent",
+      "formula": "attribution_share_shared",
+      "explainer": "The outcome-weighted average of the branches' credit shares (core_attribution_share, partner_attribution_share), for reading only: each branch's own share is applied in measured_ln_gain_per_person."
+    },
+    {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Share of reported farmers who got the programme as measured",
+      "format": "percent",
+      "domain": "share",
+      "value": {
+        "low": 0.88,
+        "best": 0.95,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Reach is One Acre Fund's own count, not independently verified; its auditors' note gives about 5.6 million farmers against the annual report's 5.9 million. The gains are measured on actual clients, so dropout is already in them. 0.95, 0.88 to 1."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "section": "adjustments",
+      "label": "Other funders' money displaced or pulled in",
+      "format": "multiple",
+      "domain": "positive",
+      "value": {
+        "low": 0.85,
+        "best": 0.95,
+        "high": 1.05
+      },
+      "kind": "judgment",
+      "explainer": "One Acre Fund is funded by many foundations and individuals, and a one-off $50M gift in 2025 rebuilt its reserves (Financial Performance p.3), so a gift displaces little; its loans for inputs are repaid by farmers and pulled in by no gift. 0.95, 0.85 to 1.05."
+    },
+    {
+      "id": "cash_year_end",
+      "section": "adjustments",
+      "label": "Cash and cash equivalents at 31 December 2025 (excluding the board-designated $50M)",
+      "format": "usd",
+      "domain": "positive",
+      "value": 110362095,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund and subsidiaries, consolidated financial statements for the year ended 31 December 2025 (audited, BDO USA)",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/One%20Acre%20Fund%202025%20Audited%20Financials.pdf",
+        "page": "Statement of financial position, p.5",
+        "quote": "Cash and cash equivalents $ 110,362,095",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Cash held at year end. The $50M board-designated from a one-off gift (half reserves, half five-year initiatives) is left out: it isn't where a new gift goes."
+    },
+    {
+      "id": "gift_to_grant_years",
+      "section": "adjustments",
+      "label": "Years a gift waits in funds held",
+      "format": "number",
+      "unit": "years",
+      "formula": "cash_year_end / gross_total_expenses",
+      "explainer": "Cash at year end over a year's gross spending (inputs bought ahead of each season are paid from this cash): about {{row:gift_to_grant_years}} years."
+    },
+    {
+      "id": "delay_years",
+      "section": "adjustments",
+      "label": "Wait from spending to the harvest",
+      "format": "number",
+      "domain": "positive",
+      "unit": "years",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Inputs and training are paid for before planting, and the gain arrives at harvest some months later (Rwanda's and Burundi's two seasons, Kenya's long rains, Malawi's April-May harvest): about 0.4 years on average, 0.2 to 0.75."
+    },
+    {
+      "id": "wait_discount",
+      "section": "adjustments",
+      "label": "Discount for the wait",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(gift_to_grant_years + delay_years)",
+      "explainer": "Every wait is discounted at the shared rate, like every future benefit; the gains themselves are counted from the harvest."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step (outcome-weighted average of the branches, for reading only)",
+      "format": "percent",
+      "formula": "(core_ln_raw * core_persistence * core_evidence_adj * core_missing_data_adj + tree_ln_raw * tree_evidence_adj * tree_missing_data_adj + partner_ln_raw * (partner_tree_share * tree_rate_rebase * partner_tree_evidence_adj * partner_tree_missing_data_adj + (1 - partner_tree_share) * partner_other_evidence_adj * partner_other_missing_data_adj)) / (core_ln_raw * core_persistence * core_evidence_adj + tree_ln_raw * tree_evidence_adj + partner_ln_raw * (partner_tree_share * tree_rate_rebase * partner_tree_evidence_adj + (1 - partner_tree_share) * partner_other_evidence_adj))",
+      "explainer": "The outcome-weighted average of the branches' missing-data steps, for reading only: each branch's own step is applied in measured_ln_gain_per_person. The full-service crops and all the trees are measured; only the partnerships' non-tree gain is thin."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "Total adjustment",
+      "format": "multiple",
+      "formula": "counterfactual_adj * implementation_adj * leverage_funging_adj * wait_discount",
+      "explainer": "The product of the common adjustments; the evidence, credit and missing-data steps are applied per branch in measured_ln_gain_per_person."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Effects not modelled (signed share)",
+      "format": "percent",
+      "domain": "signed",
+      "value": {
+        "low": -0.05,
+        "best": 0.02,
+        "high": 0.08
+      },
+      "kind": "judgment",
+      "explainer": "Each with its sign: crop insurance for 1.5 million clients (payouts $2.6M in 2025) and food stored into the hunger season (veteran clients 29% to 109% more likely to have maize or beans left) smooth consumption beyond the average gain, +2%; solar lights and other products (cost of goods $1.9M), +0.5%; soil investment (126% more lime) that raises later yields, +1%; against them, farmers left in debt after a bad harvest (credit losses $3.8M, $2.2M forgiven) and joint-liability pressure, −1.5%. +2%, −5% to +8%. Fertiliser's and trees' climate effects aren't valued in this unit (gaps).",
+      "side_effect": "added"
+    },
+    {
+      "id": "uov_consumption",
+      "section": "outcome",
+      "label": "Value of the consumption gain",
+      "format": "number",
+      "unit": "units of value",
+      "formula": "people_reached * ln_gain_per_person * $uov_per_ln_consumption * total_adj",
+      "explainer": ""
+    },
+    {
+      "id": "uov_spillovers",
+      "section": "outcome",
+      "label": "Value of neighbours' gains",
+      "format": "number",
+      "unit": "units of value",
+      "formula": "uov_consumption * spillover_ratio",
+      "explainer": "",
+      "side_effect": "added"
+    },
+    {
+      "id": "uov_mortality",
+      "section": "outcome",
+      "label": "Value of deaths averted",
+      "format": "number",
+      "unit": "units of value",
+      "formula": "uov_consumption * mortality_uov_ratio * $life_value_multiplier",
+      "explainer": ""
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Total value",
+      "format": "number",
+      "unit": "units of value",
+      "formula": "(uov_consumption + uov_spillovers + uov_mortality) * (1 + unmodelled_benefits_adj)",
+      "explainer": ""
+    },
+    {
+      "id": "uov_per_dollar",
+      "section": "outcome",
+      "label": "Units of value per dollar",
+      "format": "small",
+      "unit": "units of value / $",
+      "formula": "outcome_total / cost_total",
+      "explainer": ""
+    },
+    {
+      "id": "staff_pay",
+      "section": "donor",
+      "label": "Salaries and benefits, all functions, 2025",
+      "format": "usd",
+      "domain": "positive",
+      "value": 75064297,
+      "kind": "observed",
+      "source": {
+        "title": "One Acre Fund and subsidiaries, consolidated financial statements for the year ended 31 December 2025 (audited, BDO USA)",
+        "url": "https://oneacrefund.org/sites/default/files/2026-05/One%20Acre%20Fund%202025%20Audited%20Financials.pdf",
+        "page": "Statement of functional expenses, p.8",
+        "quote": "Salaries and benefits/compensation costs 56,293,969 8,913,622 9,856,706 75,064,297",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "From the audited consolidated statement of functional expenses."
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of the cost",
+      "format": "percent",
+      "formula": "staff_pay / total_expenses",
+      "explainer": "One Acre Fund's own staff pay over its net cost (total_expenses), so that salary_sacrifice is the pay gap on its actual payroll: about {{row:staff_cost_share}}."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs",
+      "format": "percent",
+      "formula": "@staff_pay.gap_local_delivery",
+      "explainer": "The shared pay gap for delivery staff hired locally (@staff_pay.gap_local_delivery): 98.8% of One Acre Fund's 10,197 staff are African nationals and over 75% work in rural districts (annual report p.9)."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Staff's forgone pay",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)",
+      "explainer": ""
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Your dollar's share of the cost",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))",
+      "explainer": ""
+    },
+    {
+      "id": "uov_per_donor_dollar",
+      "section": "donor",
+      "label": "Units of value per dollar you give",
+      "format": "small",
+      "unit": "units of value / $",
+      "formula": "uov_per_dollar * donor_cost_share",
+      "explainer": ""
+    }
+  ],
+  "output": {
+    "row": "uov_per_donor_dollar",
+    "unit": "uov",
+    "label": "Units of value per dollar you give",
+    "native": {
+      "row": "uov_per_dollar",
+      "unit": "uov"
+    }
+  }
+}
