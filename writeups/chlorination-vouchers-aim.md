@@ -22,14 +22,14 @@ The report publishes no spreadsheet, so the model rebuilds its bottom line from 
 - the share of households that keep chlorinating and the cut in children's deaths, behind Ambitious Impact's deaths averted (neither can be changed here, as the report gives no reach or death rates);
 - the cost of each country's programme, Nigeria's costs per DALY being far lower than the others' (the bottom line averages the three countries' costs per DALY, so each counts equally);
 - the value of a young child's life and of income against a year of healthy life (shared);
-- the development effects GiveWell counts, which come to about half the value of the deaths averted, and the discount rate they rest on;
+- the development effects GiveWell counts ({{row:development_dalys_per_under5_death}} healthy years per young child's death averted, at your discount rate), and the discount rate they rest on;
 - the deaths of older people averted alongside.
 
 ### Where we differ from Ambitious Impact
 
 - **Deaths**: Ambitious Impact counts about 36.5 DALYs for each young child's death averted; our view uses the site's shared value of a young child's life ({{row:dalys_per_under5_death}} healthy years at the defaults).
-- **Effects left out**: Ambitious Impact counts only deaths of children under five. Its report names deaths at other ages, illness and malnutrition, schooling and earnings, health-care costs, spread of disease and a cancer risk; we count each, anchored on GiveWell's chlorine vouchers analysis or its shared adjustments, through the site's side-effects weight where GiveWell treats them as supplemental.
-- **Discounting**: the report doesn't say whether its totals are discounted; costs and deaths fall in the same 13 years, so our view adds no discounting to them. The later earnings are discounted at the shared rate.
+- **Effects left out**: Ambitious Impact counts only deaths of children under five. Its report names deaths at other ages, illness and malnutrition, schooling and earnings, health-care costs, spread of disease and a cancer risk; we count each, anchored on GiveWell's chlorine vouchers analysis or its shared adjustments. Illness, development, treatment costs, neighbours and the cancer risk are counted through the site's side-effects weight; older people's deaths count in full. Ambitious Impact's own figure, {{result:evaluator}} years per $1,000, counts none of them.
+- **Discounting**: the report doesn't say whether its totals are discounted; costs and deaths fall in the same 13 years, so our view's discount for the wait is {{row:timing_discount}} (a row of its own, with its reason). The later earnings are discounted at the shared rate.
 - **Staff pay**: with credit by share of resources, staff's forgone pay counts as part of the cost (the site's shared figures for programmes that mostly hand out goods).
 - **Untested idea**: the site's discounts for an estimate made with no data from a running programme, and for its age, apply.
 - **No chance of failure**: the report models the programme as if it runs for 13 years. A charity that failed would close in its first years having spent a small part of those budgets, so no step is added.

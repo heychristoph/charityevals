@@ -66,6 +66,12 @@
    "explainer": "charityevals' step, not Ambitious Impact's: the scale of the risk from the same expected pandemic deaths as every catastrophic-risk model on the site (docs/normalization.md 2.19), in place of Ambitious Impact's staff estimate of the deaths dual-use research will cause."
   },
   {
+   "id": "adjustments",
+   "title": "Adjustments (ours)",
+   "kind": "ours",
+   "explainer": "charityevals' steps, not Ambitious Impact's: a ceiling on the share of the research the adopting universities can cover, and a typical project's chance of backfiring, as every pandemic model on the site counts it."
+  },
+  {
    "id": "death_value",
    "title": "A death averted, in years of healthy life (ours)",
    "kind": "ours",
@@ -85,7 +91,7 @@
   }
  ],
  "story": {
-  "sentence": "$1,000 would help persuade universities to restrict research that could start a pandemic, averting about **{1000 * shared_scale_vs_aim / cost_per_death_averted} deaths** in expectation, most of them in rare pandemics that kill millions.",
+  "sentence": "$1,000 would help persuade universities to restrict research that could start a pandemic, averting about **{1000 * shared_scale_vs_aim / cost_per_death_averted} deaths** in expectation, most of them in a small chance of a pandemic that kills a large share of humanity, or everyone.",
   "questions": {
    "single_university_share": "What share of the world's risky pathogen research does one leading university do?",
    "share_prevented": "How much of a university's risky research do new guidelines stop?",
@@ -1097,9 +1103,9 @@
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1am9dBJhl6QyAH-jlQxSEBAVE8_gZxuSojcY4j9VGhYk/edit",
-    "cell": "Sams BOTEC!B15"
+    "cell": "Sams BOTEC!F15"
    },
-   "explainer": "Typed into the formula of B15 (=AVERAGE(66%,5%)); also F15."
+   "explainer": "Sam's estimate (F15); B15 types it again into its formula (=AVERAGE(66%,5%))."
   },
   {
    "id": "moritz_share_prevented",
@@ -1112,9 +1118,9 @@
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1am9dBJhl6QyAH-jlQxSEBAVE8_gZxuSojcY4j9VGhYk/edit",
-    "cell": "Sams BOTEC!B15"
+    "cell": "Sams BOTEC!H15"
    },
-   "explainer": "Typed into the formula of B15; also H15."
+   "explainer": "Moritz's estimate (H15); B15 types it again into its formula."
   },
   {
    "id": "share_prevented",
@@ -1236,9 +1242,9 @@
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1am9dBJhl6QyAH-jlQxSEBAVE8_gZxuSojcY4j9VGhYk/edit",
-    "cell": "Sams BOTEC!B17"
+    "cell": "Sams BOTEC!F17"
    },
-   "explainer": "Typed into the formula of B17 (=(20%+10%)/2); also F17."
+   "explainer": "Sam's estimate (F17); B17 types it again into its formula (=(20%+10%)/2)."
   },
   {
    "id": "moritz_spread",
@@ -1251,9 +1257,9 @@
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1am9dBJhl6QyAH-jlQxSEBAVE8_gZxuSojcY4j9VGhYk/edit",
-    "cell": "Sams BOTEC!B17"
+    "cell": "Sams BOTEC!H17"
    },
-   "explainer": "Typed into the formula of B17; also H17."
+   "explainer": "Moritz's estimate (H17); B17 types it again into its formula."
   },
   {
    "id": "spread",
@@ -1986,6 +1992,24 @@
    "published": 1
   },
   {
+   "id": "coverage_cap",
+   "label": "Share of the adopting universities' combined share of dual-use research that can count",
+   "section": "adjustments",
+   "formula": "min(1, 1 / (universities_per_year * single_university_share * years_counted))",
+   "format": "percent",
+   "explainer": "Our step. Ambitious Impact's chain counts each adopting university as a separate share of the world's university dual-use research (2.4% each, cell B12), with no ceiling. The universities whose rules count at once are the universities a year × the years counted, and together they can cover at most all of it: at the defaults 5.06 a year (B14) × 2.4% × 5 years is about 60%, so the cap is 1, but at Ambitious Impact's own 9 years it would be about 108%, and at 20 years 239%. Above 100% the chain would prevent more research than exists, so the result is scaled back to 100%. 1 in the evaluator view.",
+   "published": 1
+  },
+  {
+   "id": "backfire_adj",
+   "label": "A typical project's backfire (Rethink Priorities)",
+   "section": "adjustments",
+   "formula": "@catastrophe.typical_backfire_factor",
+   "format": "percent",
+   "explainer": "Our step, in the main chain. Ambitious Impact's chain has no chance that the work backfires: advocacy against dangerous research can politicise the issue, harden opposition, or push the work to less careful labs (report p. 4; leakage in Ambitious Impact's chain covers research that moves, not a reversed effect). Every pandemic model on the site counts Rethink Priorities' backfire step for a typical project (a 70% chance the effect has the intended sign, harm at 30% of its size when it doesn't), inside the shared cut of risk; this model doesn't read that cut, so it reads the same factor here. 1 in the evaluator view.",
+   "published": 1
+  },
+  {
    "id": "value_per_death",
    "label": "Value of a death averted, at the world's age mix (units of value)",
    "section": "death_value",
@@ -2061,7 +2085,7 @@
     "page": "p. 4",
     "quote": "engaging the public poses the risk of information hazards, such as promoting the notion that bioresearch can be exploited by malevolent actors to cause harm"
    },
-   "explainer": "Our row for a harm Ambitious Impact's report names but its sheet leaves out: campaigning against dangerous research, especially in public, can tell would-be attackers what research could be misused, and the report notes the issue has become politicised in the US, which can harden opposition to rules. −3%, from −10% to 0, our judgment, the figure the site uses for the information hazards of pandemic-prevention work (SecureBio). Leakage to other countries and the research forgone are in Ambitious Impact's own chain.",
+   "explainer": "Our row for a harm Ambitious Impact's report names but its sheet leaves out: campaigning against dangerous research, especially in public, can tell would-be attackers what research could be misused, and the report notes the issue has become politicised in the US, which can harden opposition to rules. This is the harm beyond a typical project's backfire, which is its own row (backfire_adj): public campaigning on which research can be misused is a hazard most pandemic projects don't carry. −3%, from −10% to 0, our judgment. Leakage to other countries and the research forgone are in Ambitious Impact's own chain.",
    "side_effect": "added"
   },
   {
@@ -2116,8 +2140,8 @@
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "Years of healthy life per dollar",
-   "formula": "(1 / cost_per_death_averted) * shared_scale_vs_aim * dalys_per_death_averted * mobiliser_share * donor_cost_share",
-   "explainer": "Ambitious Impact's deaths averted per dollar of the charity's costs, rescaled to the shared pandemic forecasts, times our years of healthy life per death averted, times the charity's share of the good the adopting universities carry out (mobiliser_share). With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "(1 / cost_per_death_averted) * shared_scale_vs_aim * coverage_cap * backfire_adj * dalys_per_death_averted * mobiliser_share * donor_cost_share",
+   "explainer": "Ambitious Impact's deaths averted per dollar of the charity's costs, rescaled to the shared pandemic forecasts, capped at all the universities' research (coverage_cap) and after a typical project's backfire (backfire_adj), times our years of healthy life per death averted, times the charity's share of the good the adopting universities carry out (mobiliser_share). With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
  "output": {
