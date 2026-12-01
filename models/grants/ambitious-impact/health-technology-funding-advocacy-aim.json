@@ -93,7 +93,7 @@
    },
    {
     "op": "÷ {cost_per_death_averted / (adopter_cost_out * shared_scale_vs_aim)|$}",
-    "text": "per pandemic death averted, the charity's costs and the deaths over 50 years, discounted"
+    "text": "per pandemic death averted: the charity's costs, and the deaths over the years the won funding counts, discounted"
    },
    {
     "total": "1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted",
@@ -109,7 +109,7 @@
    },
    {
     "op": "× {result / (1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted)|%}",
-    "text": "kept after the funders' share of the credit, their cost to taxpayers and the adjustments for an untested idea"
+    "text": "kept after the funders' share of the credit, their cost to taxpayers, and the discounts for an untested idea and the estimate's age"
    },
    {
     "total": "result|y",
@@ -117,7 +117,7 @@
    }
   ]
  },
- "story": {"sentence":"$1,000 would help persuade governments to fund pandemic technology such as far-UVC lights that kill airborne viruses, averting about **{1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted} deaths** in expectation, most of them in rare pandemics that kill millions.","questions":{"uvc_risk_reduction":"What share of pandemic deaths would far-UVC avert?","p_funding_with":"How likely are governments to fund the technology with the charity's advocacy?","p_funding_without":"How likely are they to fund it anyway?","p_product":"How likely is the funded research to produce a useful product?","at_scale_charity_costs":"What does the charity cost a year at full size?","endemic_use_vs_pandemic":"How much would the same lights cut ordinary flu deaths?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {cost_per_death_averted / (adopter_cost_out * shared_scale_vs_aim)|$}","text":"per pandemic death averted: the charity's costs, and the deaths over the years the won funding counts, discounted"},{"total":"1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted","text":"deaths averted, in expectation"},{"op":"× {dalys_per_death_averted}","text":"years of healthy life for each, at the ages pandemics kill, with the flu deaths averted alongside"},{"total":"1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted","text":"years of healthy life"},{"op":"× {result / (1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted)|%}","text":"kept after the funders' share of the credit, their cost to taxpayers, and the discounts for an untested idea and the estimate's age"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {"sentence":"$1,000 would help persuade governments to fund pandemic technology such as far-UVC lights that kill airborne viruses, averting about **{1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted} deaths** in expectation, most of them in rare pandemics that kill millions.","questions":{"uvc_risk_reduction":"What share of pandemic deaths would far-UVC avert?","p_funding_with":"How likely are governments to fund the technology with the charity's advocacy?","p_funding_without":"How likely are they to fund it anyway?","p_product":"How likely is the funded research to produce a useful product?","at_scale_charity_costs":"What does the charity cost a year at full size?","endemic_use_vs_pandemic":"How much would the same lights cut ordinary flu deaths?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {cost_per_death_averted / (adopter_cost_out * shared_scale_vs_aim)|$}","text":"per pandemic death averted: the charity's costs, and the deaths over the years the won funding counts, discounted"},{"total":"1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted","text":"deaths averted, in expectation"},{"op":"× {dalys_per_death_averted}","text":"years of healthy life for each, at the ages pandemics kill, with the flu deaths averted alongside"},{"total":"1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted","text":"years of healthy life"},{"op":"× {result / (1000 * adopter_cost_out * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted)|%}","text":"kept after a typical project's backfire, the funders' share of the credit, their cost to taxpayers, and the discounts for an untested idea and the estimate's age"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "fixed_charity_costs",
@@ -1502,7 +1502,7 @@
   },
   {
    "id": "harm_share",
-   "label": "Harm: misused technology, backfire and displaced spending, as a share of the good done",
+   "label": "Harm: misused technology and displaced spending, as a share of the good done",
    "section": "death_value",
    "value": {
     "low": -0.1,
@@ -1516,9 +1516,9 @@
     "title": "Ambitious Impact (Charity Entrepreneurship), Health security report: Advocacy for health technology funding (June 2023)",
     "url": "https://370b8129-500b-4a5d-99f2-ce6886702186.usrfiles.com/ugd/370b81_644f2932cee64288bc899b7943282efc.pdf",
     "page": "p. 29",
-    "quote": "There is also a small but concerning risk that if advocacy was poorly managed, or if dynamics in this space are more competitive than assumed and cause the topic to become politicized, that this organization could lead to governments deciding to invest less into these technologies. This could ultimately cause more harm than good."
+    "quote": "There is some risk that technology researched and developed in certain ways, or by certain groups, may pose a dual risk potential (and potentially other harms)."
    },
-   "explainer": "Our row for harms Ambitious Impact's report names but its sheet leaves out (p. 29): technology developed with the money could carry dual-use risks (the report would advocate only for technologies where it judges that risk low); the advocacy could backfire if the topic is politicised, leading governments to invest less; and it could pull government money from other pandemic research or global development, beyond what the taxpayers' cost row counts. −3%, from −10% to 0, our judgment, the figure the site uses for the hazards of pandemic-prevention work (first set for SecureBio).",
+   "explainer": "Our row for harms Ambitious Impact's report names but its sheet leaves out (p. 29), beyond a typical project's backfire, which is its own row (backfire_adj): technology developed with the money could carry dual-use risks (the report would advocate only for technologies where it judges that risk low, but the charity has no control over the research), and the advocacy could pull government money from other pandemic research or global development, beyond what the taxpayers' cost row counts. −3%, from −10% to 0, our judgment.",
    "side_effect": "added"
   },
   {
@@ -1527,7 +1527,7 @@
    "section": "death_value",
    "formula": "(death_value_uov / $uov_per_daly + endemic_dalys_per_death_averted + future_dalys_per_death_averted + future_animal_harm_per_death) * (1 + harm_share)",
    "format": "number",
-   "explainer": "Ambitious Impact stops at deaths averted; our view values each the site's one way (units of value at the healthy-year rate), plus the seasonal influenza deaths averted alongside and the future kept where you count lives that never start, less the harms.",
+   "explainer": "Ambitious Impact stops at deaths averted; our view values each the site's one way (units of value at the healthy-year rate), plus the seasonal influenza deaths averted alongside and the future kept where you count lives that never start, less the harms beyond a typical project's backfire.",
    "unit": "DALYs / death"
   },
   {
@@ -1606,6 +1606,15 @@
    "explainer": "For reference, not on the result's path (the cost is subtracted in the bottom line): the cost of the mobilised public money over the healthy years gained, both discounted, well under 1%, since rich countries' taxpayers lose little per dollar on the log scale. 0 where the charity averts nothing. The evaluator view counts the payments in the cost instead (0 here)."
   },
   {
+   "id": "backfire_adj",
+   "label": "A typical project's backfire (Rethink Priorities)",
+   "section": "bottom_line",
+   "formula": "@catastrophe.typical_backfire_factor",
+   "format": "percent",
+   "published": 1,
+   "explainer": "Our step, in the main chain. Ambitious Impact's chain has no chance that the work backfires, though its report warns that poorly managed advocacy, or a politicised topic, \"could lead to governments deciding to invest less into these technologies. This could ultimately cause more harm than good\" (p. 29). Every pandemic model on the site counts Rethink Priorities' backfire step for a typical project (a 70% chance the effect has the intended sign, harm at 30% of its size when it doesn't), inside the shared cut of risk; this model doesn't read that cut, so it reads the same factor here, on the deaths averted (the funders' cost to taxpayers is paid either way). 1 in the evaluator view."
+  },
+  {
    "id": "mobiliser_share",
    "section": "bottom_line",
    "label": "This charity's share of the good done with money, work or budgets it brings in",
@@ -1617,8 +1626,8 @@
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "Years of healthy life per dollar",
-   "formula": "((1 / cost_per_death_averted) * adopter_cost_out * shared_scale_vs_aim * dalys_per_death_averted + gov_public_cost_uov / $uov_per_daly / charity_discounted_costs) * mobiliser_share * donor_cost_share",
-   "explainer": "Ambitious Impact's deaths averted per dollar of all costs, per dollar of the charity's own costs (adopter_cost_out), rescaled to the shared pandemic forecasts, times our years of healthy life per death averted, less what the funders' payments cost taxpayers per dollar of the charity's costs, times the charity's share of the good that the funders carry out (mobiliser_share). With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "((1 / cost_per_death_averted) * adopter_cost_out * shared_scale_vs_aim * backfire_adj * dalys_per_death_averted + gov_public_cost_uov / $uov_per_daly / charity_discounted_costs) * mobiliser_share * donor_cost_share",
+   "explainer": "Ambitious Impact's deaths averted per dollar of all costs, per dollar of the charity's own costs (adopter_cost_out), rescaled to the shared pandemic forecasts, after a typical project's backfire (backfire_adj), times our years of healthy life per death averted, less what the funders' payments cost taxpayers per dollar of the charity's costs, times the charity's share of the good that the funders carry out (mobiliser_share). With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
  "output": {
