@@ -1,6 +1,6 @@
 # Audit: cage-free-outreach-asia-charityevals, round 3
 Result: -0.4109 ced/$ = -0.0000469 years of healthy life per 1,000 dollars (range -0.000471–0.000124, 69% of draws at or below zero, as audit-model prints them: the page's); cause median 0.000220 (×-0.213). Verdict: pass.
-Model-sha: a2c72770bfddca5e8d440d6b07b1028c712e93b8d7e07050a5641c0825a94103
+Model-sha: 84c6bbfaeb5f6131041470684d364c8b4ccee50a061c4029e748cf8e3524d9e8
 Rules: 0.5.11
 Scope: a scoped verification (Rounds) of round 2's one open medium (#1, `share_reached`) and the changes made for it and for round 2's lows (`git diff 1a19cd0d 2139f21c`: the model, the write-up, the idea list row, and `src/engine/mobiliser-share.test.ts`), plus any new high or medium those changes introduced. An idea model (build-idea-cea), no accounts; the programme is unchanged (the source's Seoul-based "bad-cop" pressure group).
 Preflight: pass (preflight-r3.txt: no blocking line; the lows are the three "net near zero" simulation notes explained in round 1 and the stale generated/ files).
@@ -30,3 +30,5 @@ The result moved from -0.0000938 to -0.0000469 (×0.50), as round 2 predicted fo
 ## Drivers
 - Unchanged: the top five swings are shared values (`$chicken_vs_person`, `$deaths_per_tco2e`, `$daly_per_sad`, `@climate.cage_free_extra_tco2e_per_hen_year`, `@climate.us_animal_farming_air_pollution_weight`), and together they set the sign. The model's own largest swing is `share_reached` (judgment, #10 in the tornado, now on the corrected reference class), then the shared `mobiliser_share` and `$win_years_counted`, then the judgments `counterfactual_adj` and `attribution_share_shared`.
 - What would most improve the model: a young group's new pledges in a concentrated Asian retail market (a Chicken Watch or ACE record), to replace the Turkey and Spain anchors and the 3× uplift for Korea; and, as KARA's corporate work grows, a check that the idea still has no charity running it.
+
+Re-stamped (1 Dec 2026): Round 3's two lows: wording only (the OWA post read through the forum's bot mirror; its 'may be' kept; Pulmuone's 30% progress added). Mechanical: headline unchanged, against 2139f21c.
