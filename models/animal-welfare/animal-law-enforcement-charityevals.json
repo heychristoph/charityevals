@@ -3,7 +3,9 @@
   "name": "Enforcing existing animal welfare laws: legal action against routine tail docking of pigs in France (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"FRA":1},
+  "beneficiaries": {
+    "FRA": 1
+  },
   "beneficiaries_note": "Our idea model: the new charity brings cases in France, where the pigs whose tails are docked are raised.",
   "template": "policy-research-meta",
   "estimate_basis": "marginal",
@@ -14,11 +16,11 @@
     "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_9b03ea17339645228fd811df2b468fb5.pdf",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Ambitious Impact's 2022 idea of a new charity that uses legal action to make farms keep animal welfare laws already in force, in its own example: cases that make the French authorities enforce the EU ban on routine tail docking of pigs, which over 99% of French pigs are still subject to. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per 1,000 dollars: a net harm, because rearing a pig undocked with the rooting material and care the law requires costs French farms and consumers a few euros a pig, which at the site's default weight of an animal against a person outweighs the pig's suffering spared many times over. The biggest uncertainties are whether a court win would move farms at all (French wins so far are damages for single farms) and how much a pig gains once the extra tail biting is counted.",
+  "summary": "An idea, not a charity: Ambitious Impact's 2022 idea of a new charity that uses legal action to make farms keep animal welfare laws already in force, in its own example: cases that make the French authorities enforce the EU ban on routine tail docking of pigs, which over 99% of French pigs are still subject to. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per 1,000 dollars: a net harm, because rearing a pig undocked with the rooting material and care the law requires costs French farms and consumers about {{row:compliance_cost_usd_per_pig}} a pig, which at the site's default weight of an animal against a person outweighs the pig's suffering spared thousands of times over. No charity does this in France. The biggest uncertainties are whether a court win would move farms at all (French wins so far are damages for single farms) and how much a pig gains once the extra tail biting is counted.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Enforcing existing animal welfare laws, an idea for a new charity (2026)",
-    "url": "https://charityevals.org/animal-law-enforcement",
+    "url": "https://charityevals.org/animal-law-enforcement/animal-law-enforcement-charityevals",
     "published": "2026-12-01",
     "retrieved": "2026-12-01"
   },
@@ -51,10 +53,16 @@
       "title": "Niemi et al. (2021), Cost-effectiveness analysis of seven measures to reduce tail biting lesions in fattening pigs",
       "url": "https://doi.org/10.3389/fvets.2021.682330",
       "type": "study",
-      "note": "Costs per slaughtered pig of straw, space and other measures, and of tail biting."
+      "note": "Costs per slaughtered pig of straw, space and other measures, and of tail biting: the low end of the cost per pig."
     },
     {
-      "title": "Lahrmann et al. (2017), Tail-biting in undocked pigs",
+      "title": "Hoste et al. (2023), Towards eliminating tail docking of pigs in the Netherlands, Wageningen Economic Research report 2023-061ENG",
+      "url": "https://edepot.wur.nl/633457",
+      "type": "study",
+      "note": "The extra cost of ending docking: €9 to €26 per delivered pig, €29 while farms learn."
+    },
+    {
+      "title": "Lahrmann et al. (2017), More tail lesions among undocked than tail docked pigs in a conventional herd",
       "url": "https://doi.org/10.1017/s1751731117000490",
       "type": "study",
       "note": "23% of undocked pigs got a tail lesion against none docked."
@@ -184,7 +192,7 @@
       "label": "Budget in each of years 2 to 5 (US dollars)",
       "format": "usd",
       "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
-      "explainer": "The full-size budget (the shared fixed costs plus the advocacy's own costs) times the later years' average size."
+      "explainer": "The full-size budget (the shared fixed costs plus the litigation's own costs) times the later years' average size."
     },
     {
       "id": "total_expenses",
@@ -220,7 +228,7 @@
       "label": "Programme spending over the years counted (US dollars)",
       "format": "usd",
       "formula": "total_expenses * programme_share",
-      "explainer": "The budget's programme share: the policy and donor advocacy and the research behind it."
+      "explainer": "The budget's programme share: the lawyers, investigations and expert reports behind the cases."
     },
     {
       "id": "program_spend",
@@ -228,7 +236,7 @@
       "label": "Spending on the modelled programme (US dollars)",
       "format": "usd",
       "formula": "program_expenses",
-      "explainer": "The whole programme is the modelled one: advocacy against public subsidies, donor programmes and easier permits for insect farms in Kenya."
+      "explainer": "The whole programme is the modelled one: cases to make the French authorities enforce the ban on routine tail docking."
     },
     {
       "id": "overhead_ratio",
@@ -447,8 +455,70 @@
       "section": "effect",
       "label": "Compliance cost per pig moved (US dollars, 2024)",
       "format": "usd",
-      "formula": "@compliance_costs.eu_undocked_pig_rearing_cost_per_pig_eur * @fx.usd_per_eur_2020 * @cpi.usa_2024 / @cpi.usa_2020",
-      "explainer": "The shared extra cost of rearing a pig undocked with the required measures (facts: compliance_costs.eu_undocked_pig_rearing_cost_per_pig_eur; Niemi et al. 2021; no regulator's analysis exists), at 2020's exchange rate, brought to 2024 dollars."
+      "formula": "@compliance_costs.eu_undocked_pig_rearing_cost_per_pig_eur * @fx.usd_per_eur_2024 * @cpi.usa_2024 / @cpi.usa_2023",
+      "explainer": "The shared extra cost of rearing a pig undocked with the required measures (facts: compliance_costs.eu_undocked_pig_rearing_cost_per_pig_eur; Wageningen's 2023 chain study for the Netherlands, placed in its upper part for farms that start from barren pens; no regulator's analysis exists), prices of about 2023, at the site's 2024 exchange rate (the nearest year it has) and brought to 2024 dollars."
+    },
+    {
+      "id": "pig_farms",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Pig farms in France selling over 300 pigs a year",
+      "format": "number",
+      "value": 8100,
+      "kind": "observed",
+      "source": {
+        "title": "FranceAgriMer, Fiche filière porcine 2026",
+        "url": "https://www.franceagrimer.fr/sites/default/files/2026-02/30_FICHE_FILIERE_PORCINE_2026.pdf",
+        "page": "p. 1",
+        "quote": "la France comptait environ 8 100 sites d'élevage d'une taille significative (sortant plus de 300 porcs)",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The farms that rear almost all French pigs, to turn the pigs moved into farms the inspectors must visit."
+    },
+    {
+      "id": "farms_covered",
+      "section": "effect",
+      "label": "Farms a year the State must inspect and follow up because of a won case",
+      "format": "number",
+      "formula": "units_affected_per_year / (pigs_slaughtered_per_year / pig_farms)",
+      "explainer": "The pigs moved a year over the pigs a farm delivers on average (about 2,700): the farms the authorities must inspect and follow up once a case is won."
+    },
+    {
+      "id": "inspection_cost_per_farm_eur",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Extra public cost of inspecting and following up a farm, a year (euros)",
+      "format": "number",
+      "value": {
+        "low": 500,
+        "best": 1500,
+        "high": 4000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "European Commission, DG SANTE, Final report of an audit carried out in France from 17 June 2019 to 21 June 2019 (DG(SANTE) 2019-6603)",
+        "url": "https://l214.com/wp-content/uploads/2025/02/2019-6603Tail-docking-of-pigs-Final-audit-report.pdf",
+        "page": "paragraphs 44-46",
+        "quote": "In 2017, 63% of inspections found non-minor or serious non-compliances. In 2018, this rose to 74%.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: a won case makes the departments' veterinary services (DDPP) inspect the farms it covers rather than about 1% a year, and follow up the many where they find faults (63% to 74% of pig-farm inspections did, the Commission found): about a day of an inspector's time with travel and the report, a follow-up visit and the paperwork of formal notices, about €1,500 a farm a year at a public inspector's full cost; from €500 (one visit, no follow-up) to €4,000 (repeated visits and sanctions)."
+    },
+    {
+      "id": "inspection_public_usd_per_year",
+      "section": "effect",
+      "label": "Extra public inspection spending a year after a win (US dollars)",
+      "format": "usd",
+      "formula": "farms_covered * inspection_cost_per_farm_eur * @fx.usd_per_eur_2024",
+      "explainer": "Farms covered × the extra cost per farm, at the site's 2024 exchange rate."
+    },
+    {
+      "id": "public_payer_uov_per_dollar",
+      "section": "effect",
+      "label": "Value lost per dollar of public money French taxpayers pay (units of value)",
+      "format": "small",
+      "formula": "@public_funds.mcpf * $uov_per_ln_consumption / (@public_funds.eu_tax_payer_multiple * payer_consumption)",
+      "explainer": "Public money counts against what it costs those who pay (docs/normalization.md 2.23): a dollar on the log scale of French consumption, times the shared marginal cost of public funds, at how EU member states' taxes fall (facts: public_funds.eu_tax_payer_multiple)."
     },
     {
       "id": "evidence_adj",
@@ -601,7 +671,23 @@
       "label": "Compliance costs borne by French farms and consumers (units of value, negative)",
       "format": "number",
       "formula": "-units_affected_per_year * compliance_cost_usd_per_pig * payer_uov_per_dollar * p_success * discounted_years * counterfactual_adj * attribution_share * success_adj * missing_data_adj * (1 + unmodelled_benefits_adj)",
-      "explainer": "A won rule's compliance costs count, in the main chain (docs/normalization.md 2.21): the pigs moved a year × the extra cost per pig × its value to those who pay, over the same chance, years, wait, credit, success and missing-data steps as the pigs' gain (not the evidence step, which is about the benefits), less the production that leaves France."
+      "explainer": "A won rule's compliance costs count, in the main chain (docs/normalization.md 2.21): the pigs moved a year × the extra cost per pig × its value to those who pay, over the same chance, years, wait, credit, success and missing-data steps as the pigs' gain (not the evidence step, which is about the benefits), less the production that leaves France: the cost is per pig moved, so the pigs whose production moves abroad carry none of it (models that read a regulator's total cost, such as Animal Policy International's, do not take the leakage off it)."
+    },
+    {
+      "id": "inspection_public_cost_uov",
+      "section": "outcome",
+      "label": "The State's added inspections (units of value, negative)",
+      "format": "number",
+      "formula": "-inspection_public_usd_per_year * public_payer_uov_per_dollar * p_success * discounted_years * counterfactual_adj * attribution_share * success_adj * missing_data_adj",
+      "explainer": "The public money the inspections cost (docs/normalization.md 2.23, 2.24: the government enforcement that carries out the win is a mobilised resource, counted at its cost), over the win's chance, years, wait, credit, success and missing-data steps; not the evidence step (a fixed sum), nor the leakage (the inspections happen whatever moves abroad)."
+    },
+    {
+      "id": "people_uov",
+      "section": "outcome",
+      "label": "Costs to people in France (units of value, negative)",
+      "format": "number",
+      "formula": "compliance_uov + inspection_public_cost_uov",
+      "explainer": "The farms' and consumers' compliance costs plus the State's added inspections."
     },
     {
       "id": "staff_cost_share",
@@ -660,11 +746,11 @@
       "explainer": "The shared species step on 2026 SADs, whose species weight is 1: in our view a pig's days of pain counted as a chicken's with Rethink Priorities' welfare range for pigs (facts: welfare_ranges.pig_vs_chicken)."
     },
     {
-      "id": "compliance_uov_per_donor_dollar",
+      "id": "people_uov_per_donor_dollar",
       "section": "species",
-      "label": "Compliance costs per dollar you give (units of value)",
+      "label": "Costs to people per dollar you give (units of value)",
       "format": "small",
-      "formula": "compliance_uov / cost_total * donor_cost_share",
+      "formula": "people_uov / cost_total * donor_cost_share",
       "explainer": "The people side per dollar you give."
     },
     {
@@ -672,7 +758,7 @@
       "section": "species",
       "label": "Effect on people, in chicken pain days per dollar you give",
       "format": "number",
-      "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "formula": "people_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
       "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the people side reaches healthy years through the shared money conversion, not the animal one."
     },
     {
@@ -681,7 +767,7 @@
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "number",
       "formula": "ced_pig + ced_from_uov",
-      "explainer": "The pigs' suffering spared less the compliance costs, all in chicken pain days."
+      "explainer": "The pigs' suffering spared less the compliance and inspection costs, all in chicken pain days."
     }
   ],
   "gaps": [
@@ -701,9 +787,9 @@
       "note": "Ambitious Impact's report also considers advocacy for better enforcement policy (CCTV, inspection reforms); only the legal route is modelled."
     },
     {
-      "what": "Farmers' and the State's legal costs",
+      "what": "The State's and farms' legal costs",
       "handling": "left-out",
-      "note": "The State's and farms' own costs of defending cases are not counted; they would lower the result slightly."
+      "note": "The costs of defending the cases are not counted; they would make the result slightly more negative. The State's added inspections are counted."
     },
     {
       "what": "Pigs harmed by undocking without the measures",
