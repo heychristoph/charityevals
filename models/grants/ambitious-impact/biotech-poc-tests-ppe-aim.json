@@ -58,6 +58,12 @@
    "explainer": "charityevals' step, not Ambitious Impact's: the scale of the risk from the same expected pandemic deaths as every catastrophic-risk model on the site (docs/normalization.md 2.19), in place of Ambitious Impact's staff estimate."
   },
   {
+   "id": "adjustments",
+   "title": "Adjustments (ours)",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: a typical project's chance of backfiring, as every pandemic model on the site counts it."
+  },
+  {
    "id": "death_value",
    "title": "A death averted, in years of healthy life (ours)",
    "kind": "ours",
@@ -98,7 +104,7 @@
    },
    {
     "op": "÷ {cost_per_death_averted / shared_scale_vs_aim|$}",
-    "text": "per pandemic death averted, costs and deaths over 50 years, discounted"
+    "text": "per pandemic death averted, costs over 16 years and deaths over the years each use counts, discounted"
    },
    {
     "total": "1000 * shared_scale_vs_aim / cost_per_death_averted",
@@ -114,7 +120,7 @@
    },
    {
     "op": "× {result / (1000 * shared_scale_vs_aim / cost_per_death_averted * dalys_per_death_averted)|%}",
-    "text": "with the tests' use outside pandemics, after the makers' and buyers' share of the credit and the adjustments for an untested idea"
+    "text": "with the tests' use outside pandemics, after a typical project's backfire, the makers' and buyers' share of the credit and the adjustments for an untested idea"
    },
    {
     "total": "result|y",
@@ -875,7 +881,7 @@
    "format": "number",
    "unit": "years",
    "published": 44,
-   "explainer": "**Changed for consistency.** Reads the shared \"Years a won reform counts before it would have come anyway\" (5 by default), as every model that credits a change for a number of years before it would have come anyway, a cut in pandemic risk included (docs/normalization.md 2.9). Ambitious Impact adds a tenth of full use each year from year 7 to year 16 and counts all of it until the end of its sheet, year 50, as if no one would ever have made such tests otherwise (its 5% chance that someone else does is the only allowance): the first tenth counts 44 years, the last 35. That is kept in the evaluator view (44, cut by the sheet's 50 years). Our view counts each year's new use for the shared years, discounted."
+   "explainer": "**Changed for consistency.** Reads the shared \"Years a won reform counts before it would have come anyway\" (5 by default), which is also how long every cut in a catastrophic risk counts on the site (docs/normalization.md 2.19: the cut is \"counted `$win_years_counted` years (2.9)\"), the tests' cut in pandemic deaths included. Ambitious Impact adds a tenth of full use each year from year 7 to year 16 and counts all of it until the end of its sheet, year 50, as if, beyond a 5% chance that someone else does it, no one would ever have made such tests: the first tenth counts 44 years, the last 35. That is kept in the evaluator view (44, cut by the sheet's 50 years). Our view counts each tenth from its own first year for the shared years, discounted, so the whole adoption curve is brought forward by the shared years; counting the years from the first year of use alone would credit 0.35 times as much, as if a later arrival jumped straight to full use."
   },
   {
    "id": "discounted_lives_rollout_1",
@@ -1089,6 +1095,15 @@
    "explainer": "**Changed for consistency.** Ambitious Impact's team expects about 3.1 million pandemic deaths a year over the next 50 years (kept in the evaluator view, where this is 1). Our view takes the pandemic deaths a year from the site's shared forecasts, the same as every catastrophic-risk model (the chance of an extinction-level pandemic is a slider in Your values). The tests would help against any pandemic, so all of them count, as in the sheet. Every deaths-averted figure in Ambitious Impact's chain is proportional to this scale, so the result scales by the ratio."
   },
   {
+   "id": "backfire_adj",
+   "label": "A typical project's backfire (Rethink Priorities)",
+   "section": "adjustments",
+   "formula": "@catastrophe.typical_backfire_factor",
+   "format": "percent",
+   "published": 1,
+   "explainer": "Our step, in the main chain. Ambitious Impact's chain has no chance that the work backfires: a new organisation can draw money and people from better biosecurity work, and the hand-off to makers and buyers can go wrong. The false reassurance from tests that miss cases is this work's own harm, beyond the typical project's, in hazard_harm_share. Every pandemic model on the site counts Rethink Priorities' backfire step for a typical project (a 70% chance the effect has the intended sign, harm at 30% of its size when it doesn't), inside the shared cut of risk; this model doesn't read that cut, so it reads the same factor here. 1 in the evaluator view."
+  },
+  {
    "id": "value_per_death",
    "label": "Value of a death averted, at the world's age mix (units of value)",
    "section": "death_value",
@@ -1177,11 +1192,11 @@
   },
   {
    "id": "hazard_harm_share",
-   "label": "Harm: biosafety and information hazards, as a share of the good done",
+   "label": "Harm beyond a typical project's backfire: false reassurance and biosafety, as a share of the good done",
    "section": "other_effects",
    "value": {
-    "low": -0.02,
-    "best": 0,
+    "low": -0.05,
+    "best": -0.01,
     "high": 0
    },
    "kind": "judgment",
@@ -1193,7 +1208,7 @@
     "note": "As for Blueprint Biosecurity's work on defences (blueprint-biosecurity-charityevals, hazard_harm_share).",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Developing tests for priority pathogens means handling samples and sequences of dangerous pathogens, but tests describe how to detect a pathogen, not how to make it worse. 0, down to -2% for the small chance the work helps someone cause harm, our judgment, the figure the site uses for research on defences against pandemics."
+   "explainer": "The harm beyond a typical project's backfire, which is its own row (backfire_adj). Two harms are this work's own: a point-of-care test is usually less sensitive than a laboratory test, so infected people it clears may go on spreading the pathogen (false reassurance; Ambitious Impact's sister report notes experts' doubts that such tests are as useful as once thought); and developing tests for priority pathogens means handling their samples and sequences, though a test describes how to detect a pathogen, not how to make it worse. -1%, from -5% to 0, our judgment (the site takes 0 to -2% for biosafety and information hazards of research on defences against pandemics)."
   },
   {
    "id": "staff_cost_share",
@@ -1238,8 +1253,8 @@
    "id": "dalys_per_dollar",
    "label": "Years of healthy life per dollar",
    "section": "bottom_line",
-   "formula": "(1 / cost_per_death_averted) * shared_scale_vs_aim * dalys_per_death_averted * (1 + nonpandemic_benefit_share + hazard_harm_share) * mobiliser_share * donor_cost_share",
-   "explainer": "Ambitious Impact's deaths averted per dollar of the organisation's costs, rescaled to the shared pandemic forecasts, times our years of healthy life per death averted, with the benefits beyond pandemics and the harms, times the organisation's share of the good that the makers and buyers of its tests carry out (mobiliser_share). With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "(1 / cost_per_death_averted) * shared_scale_vs_aim * backfire_adj * dalys_per_death_averted * (1 + nonpandemic_benefit_share + hazard_harm_share) * mobiliser_share * donor_cost_share",
+   "explainer": "Ambitious Impact's deaths averted per dollar of the organisation's costs, rescaled to the shared pandemic forecasts and after a typical project's backfire (backfire_adj), times our years of healthy life per death averted, with the benefits beyond pandemics and the harms, times the organisation's share of the good that the makers and buyers of its tests carry out (mobiliser_share). With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
  "output": {
@@ -1253,7 +1268,7 @@
  },
  "summary": "Ambitious Impact's 2023 estimate for a new focused research organisation that would develop point-of-care tests for pathogens that could cause pandemics, especially neglected ones, for others to make and deploy, so that outbreaks are caught and contained sooner. No charity took the idea up. A re-implementation of the main design in AIM's spreadsheet (it also models a smaller product-design organisation and two designs for better protective equipment, kept as comparisons): about $1,190 per death averted, on a 10% chance that the organisation produces a useful test, which AIM calls very very speculative. Our view takes the scale of the risk from the site's shared pandemic forecasts, values each death at the ages pandemics kill, counts each year's new use of the tests for the shared years before such tests would have come anyway, and credits those who make and buy them their share.",
  "theoretical": {
-  "reason": "Ambitious Impact's estimate of an idea no charity took up: it researched the idea for its 2023 health-security round, but none of the charities it incubated works on it.",
+  "reason": "Ambitious Impact's estimate of an idea no charity took up: it considered the idea for its 2023 incubation round in health security but did not recommend it, and none of the charities it incubated works on it.",
   "url": "https://370b8129-500b-4a5d-99f2-ce6886702186.usrfiles.com/ugd/370b81_8ab8a37e20544c1f85229f32107d105f.pdf",
   "checked": "2026-12-01"
  }
