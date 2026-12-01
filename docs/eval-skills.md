@@ -203,7 +203,7 @@ everything a real build, import, idea or audit does, the audit loop included: ea
    rsync can't be installed.
 2. The session follows the prompt and writes its report, with a section on what it didn't model or
    improvised.
-3. `evaluation/cloud-finish.sh <case> <batch> backtest-runs` restores the clone, collects the run into
+3. `/tmp/bt/finish.sh <case> <batch> backtest-runs` (cloud-run.sh's copy of `evaluation/cloud-finish.sh`) restores the clone, collects the run into
    `evaluation/runs/<batch>/<case>/` and pushes it to the one results branch, `backtest-runs` (each runner
    commits only its own folder, so simultaneous pushes just retry). The session then messages the
    harness session with its bottom line.

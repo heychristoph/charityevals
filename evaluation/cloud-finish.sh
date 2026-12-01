@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Collects a finished cloud run and pushes it to the shared results branch (docs/eval-skills.md, "Cloud runs"):
-#   git checkout -- . && bash evaluation/cloud-finish.sh <case> <batch> <results-branch>
+#   bash /tmp/bt/finish.sh <case> <batch> <results-branch>   (cloud-run.sh put the copy there)
 # The run lands in evaluation/runs/<batch>/<case>/ (model, write-up, audits, research log, facts, report);
 # each runner commits only its own folder, so runners pushing at once only need a retry.
 set -euo pipefail
-# The checkout below can change this file under bash's feet: run from a copy.
-if [ -z "${BT_FINISH_COPY:-}" ]; then cp "$0" /tmp/bt/finish.sh; BT_FINISH_COPY=1 exec bash /tmp/bt/finish.sh "$@"; fi
+# The checkouts below can change this file under bash's feet: run from a copy.
+if [ -z "${BT_FINISH_COPY:-}" ]; then mkdir -p /tmp/bt; [ "$0" -ef /tmp/bt/finish.sh ] || cp "$0" /tmp/bt/finish.sh; BT_FINISH_COPY=1 exec bash /tmp/bt/finish.sh "$@"; fi
 case_id=${1:?case} batch=${2:?batch} branch=${3:?results branch}
 cd "${BT_REPO:-$(git rev-parse --show-toplevel)}"
+git checkout -q -- . # bring back the tree cloud-run.sh emptied
 dir=/tmp/bt/$case_id
 out=evaluation/runs/$batch/$case_id
 BACKTEST_RUNS_DIR=evaluation/runs/$batch npx tsx evaluation/backtest.ts collect "$case_id" "$dir"
