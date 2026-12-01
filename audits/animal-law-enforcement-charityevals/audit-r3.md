@@ -1,7 +1,7 @@
 # Audit: animal-law-enforcement-charityevals, round 3
 Result: -241.5 ced/$ = -0.02757 years of healthy life per 1,000 dollars (range -0.1029–0.000, 100% of draws at or below zero, as audit-model prints them: the page's); cause median 0.000220 (×-125.4). Verdict: pass.
 Model-sha: dcbf6e776a35df2aff907cfe71e1a48aca4657233f881cadb49b3b324bd2e959
-Rules: 0.5.12
+Rules: 0.5.14
 Scope: unchanged from rounds 1 and 2 (an idea model, Ambitious Impact's own example: cases to make the French State enforce the ban on routine tail docking; no accounts). This round is a scoped verification of commit 79e9dad0 (round 2's high, and what its fix changed: `@compliance_costs.eu_undocked_pig_rearing_cost_per_pig_eur`, `compliance_cost_usd_per_pig`'s formula, the inspection cost's explainer, the summary and write-up figures).
 Preflight: pass (no blocking line; lows only: generated/distributions.json and generated/usage.json stale, known). Re-run on the model as it is now: same output. audit-model: no findings. `npx tsx scripts/rules-version.ts --check`: "rules 0.5.12: current". `npx tsx scripts/check.ts`: the model loads and computes (-241.507 ced/$). `npx vitest run src/engine/mobiliser-share.test.ts`: 11 passed. Only this model reads `@compliance_costs.eu_undocked_pig_rearing_cost_per_pig_eur` (grep of models, facts, src, scripts), so the fact's new values move no other model.
 Previous round:

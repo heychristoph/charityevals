@@ -1,7 +1,7 @@
 # Audit: animal-law-enforcement-charityevals, round 2
 Result: -154.2 ced/$ = -0.01760 years of healthy life per 1,000 dollars (range -0.06715–0.000, 100% of draws at or below zero, as audit-model prints them: the page's); cause median 0.000220 (×-80.05). Verdict: fix needed.
 Model-sha: 2c95cc1a17f507169c407921405e1b535b09020617d940547bf25734f8855eb8
-Rules: 0.5.12
+Rules: 0.5.14
 Scope: unchanged from round 1 (an idea model, Ambitious Impact's own example: cases to make the French State enforce the ban on routine tail docking; no accounts). This round is a scoped verification of commit 303fe632 (round 1's highs and medium, and what the fixes changed: the cost per pig, the new public-inspection rows, the people-side rows, `@public_funds.fra_consumption_vs_uk_2024`, `SAD_FACT_VERSION`).
 Preflight: pass (no blocking line; lows only: generated/distributions.json and generated/usage.json stale, known). audit-model: no findings. `npx tsx scripts/rules-version.ts --check`: "rules 0.5.12: current". `npx tsx scripts/check.ts`: the model loads and computes (-154.183 ced/$). `npx vitest run src/engine/mobiliser-share.test.ts`: 11 passed (the model is now in the net-harm list). Only this model reads `@compliance_costs.eu_undocked_pig_rearing_cost_per_pig_eur` and `@public_funds.fra_consumption_vs_uk_2024`, so the shared-fact changes move no other model.
 Previous round:
