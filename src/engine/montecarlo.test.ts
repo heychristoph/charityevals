@@ -73,6 +73,17 @@ describe("monte carlo", () => {
     const d = simulate(lib, lib.models.get("m")!, 2000);
     expect(d === undefined || (Math.abs(d.q[0] - 1) < 1e-9 && Math.abs(d.q[18] - 1) < 1e-9)).toBe(true);
   });
+  it("draws two shared facts together where one is drawn_with the other, in the model that reads them", () => {
+    const facts = [{ id: "f", label: "F", rows: [input("a", { low: 50, best: 100, high: 200 }), input("b", { low: 50, best: 100, high: 200 }, { drawn_with: "a" })] }];
+    const lib = buildLibrary([model("m", [{ id: "out", label: "out", formula: "@f.b / @f.a" }])], assumptions, facts);
+    const d = simulate(lib, lib.models.get("m")!, 2000);
+    expect(d === undefined || (Math.abs(d.q[0] - 1) < 1e-9 && Math.abs(d.q[18] - 1) < 1e-9)).toBe(true);
+    // Without the link, the same ratio spreads.
+    const free = [{ id: "f", label: "F", rows: [input("a", { low: 50, best: 100, high: 200 }), input("b", { low: 50, best: 100, high: 200 })] }];
+    const lib2 = buildLibrary([model("m", [{ id: "out", label: "out", formula: "@f.b / @f.a" }])], assumptions, free);
+    const d2 = simulate(lib2, lib2.models.get("m")!, 2000)!;
+    expect(d2.q[18] / d2.q[0]).toBeGreaterThan(2);
+  });
   it("draws a negative number as an adjustment added to 1 only where it is a percentage", () => {
     const lib = buildLibrary([model("m", [input("slope", -0.03), input("x", 10), { id: "out", label: "out", formula: "x * exp(slope * 10)" }])], assumptions);
     const d = simulate(lib, lib.models.get("m")!, 2000)!;
