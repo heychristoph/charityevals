@@ -1,7 +1,7 @@
 // The Ideas page lists every purely theoretical model (schema `theoretical`), whoever made it, a row each,
 // with the figure its own page shows; none of them is on the rankings.
 import { describe, expect, it } from "vitest";
-import { lib, modelUrl } from "./data";
+import { lib, modelUrl, charityHref, primaryOf } from "./data";
 import { assumptionValues } from "../engine/model";
 import { modelFigure } from "../engine/figures";
 import { ideaResults, rankingsAt } from "./use-results";
@@ -32,5 +32,16 @@ describe("the Ideas page", () => {
   it("keeps the ideas off the rankings", () => {
     const ranked = new Set(site.results.map((r) => r.charity.id));
     for (const r of ideas) expect(ranked.has(r.charity.id), r.charity.id).toBe(false);
+  });
+
+  it("links the charity that runs an idea: its page here if it has a model of its actual work, else its website", () => {
+    for (const r of ideas) {
+      if (!r.model.theoretical?.runs) continue;
+      const own = primaryOf(lib, r.charity.id);
+      const href = charityHref(lib, r.charity.id);
+      if (own && !own.theoretical) expect(href, r.charity.id).toBe(`/${r.charity.id}`);
+      else expect(href, r.charity.id).toBe(r.charity.website);
+      expect(href, r.charity.id).toBeTruthy();
+    }
   });
 });

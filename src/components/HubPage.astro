@@ -4,6 +4,8 @@
 import Base from "../layouts/Base.astro";
 import Rankings from "./Rankings.tsx";
 import AssumptionsPanel from "./AssumptionsPanel.tsx";
+import { lib, rankedCharities } from "../lib/data";
+import { rankingPlan } from "../engine/ranking";
 
 interface Props {
   title: string;
@@ -12,6 +14,12 @@ interface Props {
   owner?: string;
 }
 const { title, description, cause, owner } = Astro.props;
+// Ideas never rank (docs/normalization.md), so a hub lists the ones in its cause or by its evaluator
+// under its rankings; an evaluator whose models are all ideas (Ambitious Impact's) shows only those.
+const ranked = rankedCharities.some((c) => (!cause || c.cause === cause) && (!owner || rankingPlan(lib, c.id).some((p) => p.owner === owner && p.parts.some((x) => !x.model.theoretical))));
+const ideas = [...lib.models.values()].filter(
+  (m) => m.theoretical && m.kind !== "template" && m.output && (!cause || lib.charities.get(m.charity)?.cause === cause) && (!owner || m.owner === owner),
+).length;
 ---
 
 <Base title={title === "charityevals" ? "Our own models · charityevals" : `${title} · charityevals`} description={description} active="rankings">
@@ -21,7 +29,16 @@ const { title, description, cause, owner } = Astro.props;
         <h1><slot name="logo" /> {title}</h1>
         <slot />
       </header>
-      <Rankings client:load cause={cause} owner={owner} />
+      {ranked && <Rankings client:load cause={cause} owner={owner} />}
+      {ideas > 0 && (
+        <section class:list={["ideas", { "after-rankings": ranked }]} aria-labelledby="hub-ideas">
+          <h2 id="hub-ideas">Ideas</h2>
+          <p class="ideas-dek">
+            Estimates of ideas for new charities, made before any charity ran them. They sit on the same scale but aren't ranked. <a href="/ideas">All ideas</a>
+          </p>
+          <Rankings client:load cause={cause} owner={owner} ideas />
+        </section>
+      )}
     </div>
     <aside class="side" aria-label="Assumptions">
       <AssumptionsPanel client:load />
@@ -47,6 +64,17 @@ const { title, description, cause, owner } = Astro.props;
     color: var(--ink-2);
     max-width: 62ch;
     margin: 0;
+  }
+  .ideas {
+    display: grid;
+    gap: var(--s3);
+  }
+  .after-rankings {
+    margin-top: var(--s7);
+  }
+  .ideas-dek {
+    color: var(--ink-2);
+    max-width: 62ch;
   }
   @media (max-width: 1000px) {
     .layout {
