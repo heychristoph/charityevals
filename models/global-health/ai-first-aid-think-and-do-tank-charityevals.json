@@ -3,20 +3,7 @@
   "name": "AI-first aid think-and-do tank: ready-to-adopt proposals to make UK aid more cost-effective (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "global-health",
-  "beneficiaries": {
-    "NGA": 0.0833,
-    "COD": 0.0833,
-    "ETH": 0.0833,
-    "MOZ": 0.0833,
-    "TZA": 0.0833,
-    "UGA": 0.0833,
-    "KEN": 0.0833,
-    "MWI": 0.0833,
-    "ZMB": 0.0833,
-    "SSD": 0.0833,
-    "SOM": 0.0833,
-    "SDN": 0.0837
-  },
+  "beneficiaries": {"NGA":0.0833,"COD":0.0833,"ETH":0.0833,"MOZ":0.0833,"TZA":0.0833,"UGA":0.0833,"KEN":0.0833,"MWI":0.0833,"ZMB":0.0833,"SSD":0.0833,"SOM":0.0833,"SDN":0.0837},
   "beneficiaries_note": "Our idea model: UK aid redirected to global health funds (Global Fund, Gavi) and cash-benchmarked programmes, spread equally over twelve large recipients of that aid in sub-Saharan Africa, a judgment, as the proposals' uses are not known.",
   "template": "policy-research-meta",
   "estimate_basis": "marginal",
@@ -27,7 +14,7 @@
     "url": "https://coefficientgiving.org/funds/effective-giving-and-careers/request-for-proposals-incubation/#program-team-ideas",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Coefficient Giving wants a 'think and do tank' that writes ready-to-adopt proposals for more cost-effective aid and works them through each step of the decision; this model fills it in as an AI-first group in London working on UK aid, whose AI tools read the aid budget's spending data, business cases and debates and draft costed proposals and their versions for each audience, while a team of four with aid-policy experience owns the relationships and signs off. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, it pushes about {{row:proposals_pushed}} proposals, of which a few are adopted, each moving aid from the budget's average use to global health funds and programmes benchmarked against cash; with the shared chance that a new organisation succeeds, that comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty: how many proposals an outside group gets adopted, how much each moves and what the money was doing before are all judgments, wide enough that some draws are below zero; with no charity's data yet, it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Coefficient Giving wants a 'think and do tank' that writes ready-to-adopt proposals for more cost-effective aid and works them through each step of the decision; this model fills it in as an AI-first group in London working on UK aid, whose AI tools read the aid budget's spending data, business cases and debates and draft costed proposals and their versions for each audience, while a team of four with aid-policy experience owns the relationships and signs off. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, it pushes about {{row:proposals_pushed}} proposals, of which a few are adopted: most move aid from the budget's average use to global health funds, cash transfers and other proven programmes, some are rules that improve a programme in place; with the shared chance that a new organisation succeeds, that comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty: how many proposals an outside group gets adopted, how much each moves and what the money was doing before are all judgments, wide enough that some draws are below zero; with no charity's data yet, it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI-first aid think-and-do tank, an idea for a new charity (2026)",
@@ -71,6 +58,24 @@
       "url": "https://www.povertyactionlab.org/updates/j-pal-joins-leading-institutions-launch-smart-buys-alliance-evidence-based-development",
       "type": "data",
       "note": "Existing work aimed at the same donors."
+    },
+    {
+      "title": "Noy and Zhang (2023), Experimental evidence on the productivity effects of generative artificial intelligence",
+      "url": "https://doi.org/10.1126/science.adh2586",
+      "type": "study",
+      "note": "AI cut professionals' writing time by 40%: the anchor for the AI uplift."
+    },
+    {
+      "title": "Dell'Acqua et al. (2026), Navigating the Jagged Technological Frontier",
+      "url": "https://doi.org/10.1287/orsc.2025.21838",
+      "type": "study",
+      "note": "Consultants with AI 25% faster on tasks within its abilities, worse outside them."
+    },
+    {
+      "title": "Publish What You Fund, accounts for the year to September 2024",
+      "url": "https://opencharities.uk/ew/1158362/files/2024-09-30-accounts.md",
+      "type": "data",
+      "note": "A small London aid-policy charity's staff and running costs."
     }
   ],
   "sections": [
@@ -107,12 +112,12 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new AI-first aid think-and-do tank in London would get about **{1000 * units_affected_per_year * p_success * implementation_adj / cost_total}|$ of UK aid a year** redirected to more cost-effective uses, if the charity keeps going.",
+    "sentence": "$1,000 to a new AI-first aid think-and-do tank in London would get about **{1000 * units_affected_per_year * p_success * implementation_adj / cost_total}|$ of UK aid a year** redirected to more cost-effective uses or run under better rules, if the charity keeps going.",
     "questions": {
-      "proposals_per_full_year": "How many ready-to-adopt proposals can an AI-first team of four carry each year?",
+      "ai_time_saving": "How much time does AI save a policy team on reading, analysis and drafting?",
       "p_success": "What share of an outside group's proposals does the UK government adopt?",
-      "shift_per_adoption_gbp": "How much aid does one adopted proposal move each year?",
-      "counterfactual_adj": "Would CGD or the Smart Buys Alliance have won the same changes anyway?",
+      "shift_per_adoption_gbp": "How much aid does one adopted proposal move or reform each year?",
+      "rule_share_of_adoptions": "How many adopted proposals are rules rather than money moved?",
       "organisation_success": "How likely is a new charity to keep going past its first two years?"
     },
     "steps": [
@@ -122,15 +127,15 @@
       },
       {
         "op": "× {units_affected_per_year * p_success * implementation_adj / cost_total}",
-        "text": "dollars of UK aid a year redirected per dollar, once proposals are adopted and delivered"
+        "text": "dollars of UK aid a year redirected or reformed per dollar, once proposals are adopted and delivered"
       },
       {
         "total": "1000 * units_affected_per_year * p_success * implementation_adj / cost_total|$",
-        "text": "of aid a year redirected, if the charity keeps going"
+        "text": "of aid a year redirected or reformed, if the charity keeps going"
       },
       {
         "op": "× {result / (1000 * units_affected_per_year * p_success * implementation_adj / cost_total)}",
-        "text": "years of healthy life per dollar redirected, over the years a won change counts: the gain of global health funds and cash-benchmarked programmes over the budget's average use, after what others would have won anyway, credit shared with co-advocates and the government, and the chance the charity closes"
+        "text": "years of healthy life per dollar of that aid, over the years a won change counts: the gain of health funds, cash and proven programmes over the budget's average use for money moved, a tenth of cash for a rule, after what others would have won anyway, credit shared with co-advocates and the government, and the chance the charity closes"
       },
       {
         "total": "result|y",
@@ -140,9 +145,9 @@
   },
   "gaps": [
     {
-      "what": "Aid not in global health: cash transfers and education programmes benchmarked against cash",
+      "what": "Education and other development programmes that may beat the shared value of development aid",
       "handling": "stand-in",
-      "note": "The non-health share of redirected aid is valued at cash (@cash.uov_per_dollar), a stand-in for programmes the site has no shared figure for; education 'smart buys' may do better, so this likely understates."
+      "note": "Non-health aid that is not cash is valued at the shared @aid_value.development_vs_cash (half of cash); education 'great buys' may do better, so this may understate."
     },
     {
       "what": "Effects on other donors and the group's open data and tools; easing cuts and credibility costs",
@@ -157,14 +162,24 @@
       "note": "The idea is about how aid is spent, not how much; any budget kept is not counted, which understates if the group also defends health lines from cuts."
     },
     {
-      "what": "Process reforms (unit-cost data, publishing the best buys, benchmarking rules)",
+      "what": "Process reforms whose payoff comes later (unit-cost data, publishing the best buys)",
       "handling": "partial",
-      "note": "Counted only through the aid they redirect in the years counted (shift_per_adoption_gbp's low and high ends); better data that pays off later is not counted, which understates."
+      "note": "Rules are counted at Ambitious Impact's 0.1 times cash on the programme money they touch in the years counted; better data that improves later decisions is not counted, which understates."
+    },
+    {
+      "what": "Reforms of how the Global Fund, Gavi and the development banks spend their own money",
+      "handling": "left-out",
+      "note": "The subject of the separate benchmarking idea (ai-first-health-platform-benchmarking); asks about the platforms' allocation, procurement or the conditions on the UK's pledge are not counted here, so the two models don't overlap."
+    },
+    {
+      "what": "Leverage and funging of extra Global Fund and Gavi money",
+      "handling": "partial",
+      "note": "Taken to net to zero: extra UK money can unlock US matching money, and other donors may give a little less; either way small for a change of this size."
     },
     {
       "what": "Aid spent by other departments and British International Investment",
       "handling": "left-out",
-      "note": "Reach counts proposals to the UK aid budget as a whole; the group would mostly target the Foreign Office. No separate branch."
+      "note": "Reach counts proposals against the UK aid budget as a whole; the group would mostly target the Foreign Office. No separate branch."
     }
   ],
   "rows": [
@@ -190,12 +205,12 @@
       },
       "kind": "estimate",
       "source": {
-        "title": "Center for Global Development, Research Analyst (Smart Buys Alliance), London, advert of 23 July 2026 (opportunitiesforyouth.org copy); Fellow band £80,325-£95,812 from search summaries of CGD's London adverts, to check against the page",
-        "url": "https://opportunitiesforyouth.org/2026/07/29/cgd-research-analyst/",
-        "quote": "£46,725–£51,187 per annum",
+        "title": "Center for Global Development, Policy Fellow, AI Initiative (Washington, DC or London), listed 24 October 2026 (afterschoolafrica.com copy of CGD's advert); its London Research Analyst advert of 23 July 2026 gives £46,725-£51,187",
+        "url": "https://www.afterschoolafrica.com/122788/policy-fellow/",
+        "quote": "£80,325-£95,812 per annum plus excellent benefits",
         "retrieved": "2026-12-01"
       },
-      "explainer": "The idea's own planned budget, not a shared figure: a London policy team is dearer than the shared new-charity costs, which come from incubated charities working mostly in low- and middle-income countries. An average salary of about £65,000 across a team mixing analysts (the Center for Global Development pays a London research analyst £46,725 to £51,187) and senior people with Foreign Office or Treasury experience (its London fellows £80,325 to £95,812), plus about 22% in employer's costs (National Insurance at 15% above £5,000 a year, about 14% of such a salary, and a pension of about 8%): £79,000, from £60,000 (a junior-heavy team) to £100,000 (mostly senior hires)."
+      "explainer": "The idea's own planned budget, not a shared figure: a London policy team is dearer than the shared new-charity costs, which come from incubated charities working mostly in low- and middle-income countries. An average salary of about £65,000 across a team of a director and two policy leads with Foreign Office or Treasury experience (the Center for Global Development pays its London fellows £80,325 to £95,812, the source, and its London research analysts £46,725 to £51,187) and an analyst-engineer, plus about 22% in employer's costs (National Insurance at 15% above £5,000 a year, about 14% of such a salary, and a pension of about 8%): £79,000. From £60,000, a junior-heavy team (Publish What You Fund, a small London aid-transparency charity, paid £470,473 for about nine staff in the year to September 2024, about £52,000 each with employer's costs), to £100,000, mostly senior hires."
     },
     {
       "id": "staff_fte_at_scale",
@@ -209,7 +224,13 @@
         "high": 6
       },
       "kind": "judgment",
-      "explainer": "Our judgment of the AI-first team: a director with senior aid-policy experience, two policy leads who own the relationships with officials and MPs, and an analyst-engineer who builds and checks the AI tools; four, from three to six. A conventional think-and-do tank producing the same number of proposals would need roughly twice the analysts; the AI tools take over the reading, data work and first drafts, not the meetings (the write-up says which tasks stay with people)."
+      "explainer": "Our judgment of the AI-first team: a director with senior aid-policy experience and two policy leads, who own the relationships with officials and MPs and carry the proposals, and an analyst-engineer who builds and checks the AI tools; four, from three to six. Anchor: Publish What You Fund, which ranks 50 donor agencies on aid transparency without AI, ran on about nine staff (2024 accounts); the Center for Effective Aid Policy ran on its two founders and $160,000. The AI tools take over part of the reading, data work and first drafts, not the meetings (proposals_per_full_year; the write-up says which tasks stay with people).",
+      "source": {
+        "title": "Publish What You Fund (charity 1158362), trustees' report and financial statements for the year to 30 September 2024",
+        "url": "https://opencharities.uk/ew/1158362/files/2024-09-30-accounts.md",
+        "quote": "Total expenditure £776,070; staff costs £470,473; average employees 9 (2023 comparative); direct project delivery costs accounted for £178,074",
+        "retrieved": "2026-12-01"
+      }
     },
     {
       "id": "non_staff_costs_at_scale",
@@ -223,7 +244,13 @@
         "high": 110000
       },
       "kind": "judgment",
-      "explainer": "Our judgment: shared desks in central London for four (about £2,000 a month), travel within the UK and to a few donor meetings, roundtables with officials and MPs, accounts, audit, legal and insurance, and fundraising. $60,000, from $35,000 to $110,000."
+      "explainer": "Our judgment: shared desks in central London for four (about £2,000 a month), travel within the UK and to a few donor meetings, roundtables with officials and MPs, accounts, audit, legal and insurance, and fundraising. Anchor: Publish What You Fund spent £305,597 beyond staff in the year to September 2024 (£776,070 less £470,473), of which £178,074 was project delivery by contractors; the other £127,500 or so ran a team of about nine, about £14,000 (about $18,000) a head, so about $70,000 for four. $60,000, from $35,000 to $110,000.",
+      "source": {
+        "title": "Publish What You Fund (charity 1158362), trustees' report and financial statements for the year to 30 September 2024",
+        "url": "https://opencharities.uk/ew/1158362/files/2024-09-30-accounts.md",
+        "quote": "Total expenditure £776,070; staff costs £470,473; average employees 9 (2023 comparative); direct project delivery costs accounted for £178,074",
+        "retrieved": "2026-12-01"
+      }
     },
     {
       "id": "fixed_costs_at_scale",
@@ -241,11 +268,17 @@
       "format": "usd",
       "value": {
         "low": 15000,
-        "best": 45000,
-        "high": 120000
+        "best": 35000,
+        "high": 90000
       },
       "kind": "judgment",
-      "explainer": "Our judgment of what the AI-first work costs beyond the team: model use for agents that read every FCDO business case, annual review and Development Tracker entry, Hansard and committee evidence (the source data, IATI and the Development Tracker, are free), a paid parliamentary-monitoring service, and a few polls of MPs or voters to test messages. $45,000, from $15,000 (mostly free data and modest model use) to $120,000 (heavy agent runs and commissioned polling)."
+      "explainer": "Our estimate of what the AI-first work costs beyond the team, from its volume. Model use: the agents read the documents of the Foreign Office's 525 or so active programmes on the Development Tracker (business cases, annual reviews and logframes, about 3 documents of some 30,000 tokens each, about 50 million tokens) and a similar volume of Hansard, committee evidence, consultations and ICAI reports, each about five times a year as they change and are re-checked: about 500 million input tokens and a few tens of millions of output tokens, about $1,000 to $2,000 a year at Claude Sonnet 5.5's list price ($2 per million input tokens, $10 per million output, the source) and up to about $20,000 with larger models, agent runs and drafting. Then a paid parliamentary-monitoring service (about $15,000, our judgment), two or three polls of MPs or voters to test messages (about $15,000) and data and software subscriptions (about $5,000); the source data, IATI and the Development Tracker, are free. $35,000, from $15,000 (light model use, no polling) to $90,000 (heavy agent use and commissioned polling).",
+      "source": {
+        "title": "Anthropic, Claude API pricing (model pricing table)",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "quote": "Claude Sonnet 5.5 | $2 / MTok | ... | $10 / MTok",
+        "retrieved": "2026-12-01"
+      }
     },
     {
       "id": "later_years_scale_share",
@@ -283,7 +316,13 @@
       "label": "Budget in the first year (US dollars)",
       "format": "usd",
       "formula": "@new_charity.aim_cofounders * staff_cost_gbp * @fx.usd_per_gbp_2025 + year_1_other_costs",
-      "explainer": "The idea's own first-year budget, replacing the shared one (facts: new_charity.budget_year_1), which can't pay two London policy staff: the shared two co-founders (facts: new_charity.aim_cofounders) at London pay plus the first year's other costs. The first year maps the UK aid budget's decisions and builds the tools; the first proposals go out during it."
+      "explainer": "The idea's own first-year budget, replacing the shared one (facts: new_charity.budget_year_1), which can't pay two senior London policy staff: the shared two co-founders (facts: new_charity.aim_cofounders) at London pay plus the first year's other costs. The Center for Effective Aid Policy started with $160,000 for two founders over what became 18 months, and its own lesson was that a team with senior development experience would do better; this plan pays for that experience. The first year maps the UK aid budget's decisions and builds the tools; the first proposals go out during it.",
+      "source": {
+        "title": "Center for Effective Aid Policy has shut down (Effective Altruism Forum, read through its forum-bots mirror)",
+        "url": "https://forum.effectivealtruism.org/posts/emBSDADvCnSwtL2kS/center-for-effective-aid-policy-has-shut-down",
+        "quote": "came out with $160,000 to get started",
+        "retrieved": "2026-12-01"
+      }
     },
     {
       "id": "total_expenses",
@@ -354,27 +393,85 @@
         "quote": "ODA in 2027 would need to be £9.4 billion",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Context for the reach below: UK official development assistance in 2027 at 0.3% of gross national income, about £9.4 billion (from £9.6 to £10 billion on later forecasts of national income), down from £14.1 billion (0.5%) in 2024. The Foreign Office spends between two-thirds and three-quarters of it (ICAI, July 2026)."
+      "explainer": "Context for the reach below: UK official development assistance in calendar 2027 at 0.3% of gross national income, about £9.4 billion (from £9.6 to £10 billion on later forecasts of national income), down from £14.1 billion (0.5%) in 2024. ICAI gives 'a planned £8.8 billion in 2027-28' for the financial year; the Foreign Office spends between two-thirds and three-quarters of it (ICAI, July 2026)."
     },
     {
-      "id": "proposals_per_full_year",
+      "id": "policy_fte",
+      "section": "reach",
+      "label": "Staff who carry proposals (full-time equivalents)",
+      "format": "number",
+      "formula": "staff_fte_at_scale - 1",
+      "explainer": "The team less the analyst-engineer, who builds and checks the tools but carries no proposal of their own."
+    },
+    {
+      "id": "proposals_per_policy_fte_year",
       "domain": "positive",
       "section": "reach",
-      "label": "Proposals fully worked up and pushed in a full-size year",
+      "label": "Proposals one policy person carries a year without AI",
       "format": "number",
       "value": {
-        "low": 3,
-        "best": 6,
-        "high": 12
+        "low": 0.5,
+        "best": 1,
+        "high": 1.5
       },
       "kind": "judgment",
       "source": {
-        "title": "Coefficient Giving, Request for Proposals: Incubation (Effective Giving & Careers Fund), 'Organizations our program teams want to see incubated' (the owner's copy of the page)",
-        "url": "https://coefficientgiving.org/funds/effective-giving-and-careers/request-for-proposals-incubation/#program-team-ideas",
-        "quote": "More sophisticated “think and do tanks” that develop practical, “off-the-shelf” policy proposals that save decision-makers time, identify and engage key actors at each stage of the decision-making process, and tailor messages strategically to different audiences",
+        "title": "Center for Effective Aid Policy has shut down (Effective Altruism Forum, read through its forum-bots mirror)",
+        "url": "https://forum.effectivealtruism.org/posts/emBSDADvCnSwtL2kS/center-for-effective-aid-policy-has-shut-down",
+        "quote": "came out with $160,000 to get started",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of what an AI-first team of four can carry: a proposal is a costed, ready-to-adopt change to one budget line, fund pledge or programme rule, with its business case, the people who decide it at each stage, and versions for officials, ministers, Treasury and MPs of each party. A conventional team of this size carries about three a year (the Center for Effective Aid Policy ran four or so asks across four countries in its first year and a half); AI drafting and data work roughly double that, but the meetings that carry a proposal don't scale. Six, from three (AI saves little) to twelve."
+      "explainer": "Our judgment, anchored on the Center for Effective Aid Policy, the nearest attempt: its two founders (one of whom stepped away after about a year) pushed three named asks in about 18 months (cash benchmarking, more aid for the least developed countries, and a write-in campaign against Sweden's aid cut), about one per founder-year, while lacking the development expertise this plan hires. One a year, from half (each proposal needs months of meetings) to one and a half (senior staff who know the decision-makers)."
+    },
+    {
+      "id": "drafting_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of a policy person's time spent on reading, analysis and drafting",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the rest goes on meetings, calls, events and relationships with officials, ministers' advisers and MPs, which AI does not speed up. Half, from 30% (a team that mostly meets) to 70%."
+    },
+    {
+      "id": "ai_time_saving",
+      "domain": "share",
+      "section": "reach",
+      "label": "Time AI saves on reading, analysis and drafting",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.55
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Noy and Zhang (2023), Experimental evidence on the productivity effects of generative artificial intelligence, Science 381(6654)",
+        "url": "https://doi.org/10.1126/science.adh2586",
+        "quote": "The average time taken decreased by 40% and output quality rose by 18%.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "From the two field experiments on professional knowledge work: ChatGPT cut the time college-educated professionals took on writing tasks by 40% (Noy and Zhang 2023, the source), and GPT-4 let consultants finish tasks within its abilities 25.1% faster (about a fifth less time) and complete 12.2% more of them, while on a task outside its abilities they were 19% less likely to get it right (Dell'Acqua et al. 2023). 40%, from 20% (the consultants' result) to 55% (agents that do the reading, not just the writing)."
+    },
+    {
+      "id": "ai_throughput_uplift",
+      "section": "reach",
+      "label": "Proposals carried with AI, as a multiple of without",
+      "format": "multiple",
+      "formula": "1 / (1 - drafting_share * ai_time_saving)",
+      "explainer": "AI saves time only on the drafting and analysis share; the meeting time each proposal needs is unchanged, so the time per proposal falls by drafting_share × ai_time_saving and throughput rises by its inverse. Decision-makers' time, not drafting, is what limits an outside group (the Center for Effective Aid Policy: 'Meetings with senior decision-makers didn't lead to concrete next steps'), so the uplift is on throughput alone, never on the chance each proposal is adopted."
+    },
+    {
+      "id": "proposals_per_full_year",
+      "section": "reach",
+      "label": "Proposals fully worked up and pushed in a full-size year",
+      "format": "number",
+      "formula": "proposals_per_policy_fte_year * policy_fte * ai_throughput_uplift",
+      "explainer": "The proposals the policy staff carry without AI, times the AI uplift on the drafting and analysis share of their time. A proposal is a costed, ready-to-adopt change to one budget line, fund pledge or programme rule, with its business case, the people who decide it at each stage, and versions for officials, ministers, Treasury and MPs of each party."
     },
     {
       "id": "full_size_budget",
@@ -404,23 +501,23 @@
       "id": "shift_per_adoption_gbp",
       "domain": "positive",
       "section": "reach",
-      "label": "Aid redirected each year by one adopted proposal (pounds)",
+      "label": "Aid redirected or reformed each year by one adopted proposal (pounds)",
       "format": "number",
       "unit": "GBP",
       "value": {
-        "low": 3000000,
-        "best": 15000000,
-        "high": 80000000
+        "low": 2000000,
+        "best": 10000000,
+        "high": 40000000
       },
       "kind": "judgment",
       "source": {
-        "title": "Foreign Secretary's written statement, The Global Fund to Fight AIDS, Tuberculosis and Malaria 2026-28 (11 November 2025; Parallel Parliament copy)",
-        "url": "https://parallelparliament.co.uk/debate/2025-11-11/commons/written-statements/the-global-fund-to-fight-aids-tuberculosis-and-malaria-2026-28",
-        "quote": "we will invest £850 million in the Global Fund for 2026 to 2028",
+        "title": "FCDO Development Tracker, department page (active programmes)",
+        "url": "https://devtracker.fcdo.gov.uk/department/FCDO",
+        "quote": "Results 1 - 20 of 525 ... Anti Corruption Evidence 'ACE' Programme: Total budget £26,904,126 ... Scaling up Family Planning in Tanzania: Total budget £65,264,304 ... Partnership for Learning for All in Nigerian Education - PLANE: Total budget £79,122,294",
         "retrieved": "2026-12-01"
       },
       "shape": "lognormal",
-      "explainer": "Our judgment of how much of the aid budget one adopted proposal moves each year to a more cost-effective use: a share of a fund pledge (the UK pledged £850 million to the Global Fund for 2026 to 2028, about £280 million a year, and £1.25 billion to Gavi), a country programme's allocation (£ tens of millions a year), or a rule applied to new business cases (cash benchmarking) that changes a slice of many. £15 million a year, from £3 million (one small programme) to £80 million (a large pledge or a rule across a department), skewed."
+      "explainer": "Our judgment, anchored on the size of the Foreign Office's programmes, since most asks are about one programme's money or rules: the Development Tracker lists about 525 active programmes (the source), with typical totals of £25 million to £80 million over four to six years (anti-corruption evidence £27 million, family planning in Tanzania £65 million, Nigerian education £79 million), about £5 million to £20 million a year; spread over its roughly £8.7 billion of programme aid (NAO, 2025-26) the average is about £17 million a year, raised by a few very large ones. The upper end is a pledge ask: 5% to 15% of the UK's £280 million a year to the Global Fund (£850 million for 2026 to 2028) is £14 million to £42 million. £10 million a year, from £2 million (one small programme) to £40 million, skewed. Asks about how the Global Fund, Gavi or the development banks spend their own money (their allocation formulas, procurement, the conditions on the UK's pledge) are not counted here: they are the subject of the separate benchmarking idea (ai-first-health-platform-benchmarking); this model counts only UK money moved between uses or reformed in a UK programme."
     },
     {
       "id": "scale_share_if_running",
@@ -433,18 +530,18 @@
     {
       "id": "units_affected_per_year",
       "section": "reach",
-      "label": "Aid a year the proposals pushed would redirect if all were adopted (US dollars)",
+      "label": "Aid a year the proposals pushed would redirect or reform if all were adopted (US dollars)",
       "format": "usd",
       "formula": "proposals_pushed * shift_per_adoption_gbp * @fx.usd_per_gbp_2025 * scale_share_if_running",
-      "explainer": "The proposals pushed, each redirecting its yearly sum, at the 2025 rate, for a running charity's share of the hoped-for reach. The share adopted is p_success below."
+      "explainer": "The proposals pushed, each touching its yearly sum, at the 2025 rate, for a running charity's share of the hoped-for reach. The share adopted is p_success below."
     },
     {
       "id": "share_of_oda_redirected",
       "section": "reach",
-      "label": "Aid redirected each year once adopted, as a share of the 2027 UK aid budget (context)",
+      "label": "Aid redirected or reformed each year once adopted, as a share of the 2027 UK aid budget (context)",
       "format": "percent",
       "formula": "units_affected_per_year * p_success / (uk_oda_2027_gbp * @fx.usd_per_gbp_2025)",
-      "explainer": "Context, a check on scale: the aid the adopted proposals would redirect each year against the whole UK aid budget."
+      "explainer": "Context, a check on scale: the aid the adopted proposals would move or reform each year against the whole UK aid budget."
     },
     {
       "id": "health_share_destination",
@@ -464,7 +561,7 @@
         "quote": "FCDO's best buy documents aren't publicly available",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of where the proposals send money: most of the best-evidenced cost-effective uses of aid are in health (vaccines, malaria, HIV and tuberculosis commodities and services through Gavi and the Global Fund, and the FCDO's own sector 'best buys', which are not public), the rest cash transfers and education programmes benchmarked against cash. 60%, from 30% to 90%."
+      "explainer": "Our judgment of where the redirect proposals send money: most of the best-evidenced cost-effective uses of aid are in health (vaccines, malaria, HIV and tuberculosis commodities and services through Gavi and the Global Fund, and the Foreign Office's own sector 'best buys', which are not public), the rest cash transfers and other development programmes. 60%, from 30% to 90%."
     },
     {
       "id": "global_fund_weight",
@@ -478,7 +575,7 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Our judgment, anchored on how the UK splits its own money between the two: about £280 million a year to the Global Fund (£850 million for 2026 to 2028) and £250 million a year to Gavi (£1.25 billion for 2026 to 2030), so about half each. Health money the proposals redirect is valued at that split of what GiveWell takes a Global Fund dollar and a Gavi dollar to do, the two health uses the site has a shared value for; from a fifth to four fifths Global Fund-like, as a proposal may favour either.",
+      "explainer": "Our judgment, anchored on how the UK splits its own money between the two: about £280 million a year to the Global Fund (£850 million for 2026 to 2028) and £250 million a year to Gavi (£1.25 billion for 2026 to 2030), so about half each; from a fifth to four fifths Global Fund-like, as a proposal may favour either. Leverage and funging are taken to net to zero: extra UK money to the Global Fund can unlock US money (the US gives at most a third of the total), but other donors may give a little less when the UK gives more, and neither effect is measured for a change of this size.",
       "source": {
         "title": "Foreign Secretary's written statement on the Global Fund 2026-28 (11 November 2025; Parallel Parliament copy); the UK's £1.25 billion Gavi pledge for 2026-2030",
         "url": "https://parallelparliament.co.uk/debate/2025-11-11/commons/written-statements/the-global-fund-to-fight-aids-tuberculosis-and-malaria-2026-28",
@@ -487,12 +584,26 @@
       }
     },
     {
+      "id": "cash_share_of_nonhealth",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the non-health redirected aid going to cash transfers",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the non-health asks split between cash transfers (valued at cash) and other development programmes such as education 'smart buys' (valued at the site's shared figure for development aid of a known kind). Half, from a fifth to four fifths. If education smart buys beat the shared figure (the Global Education Evidence Advisory Panel's 'great buys' suggest some do), this understates; the shared figure is kept as the default."
+    },
+    {
       "id": "destination_uov_per_dollar",
       "section": "effect",
       "label": "Value of a dollar of aid where the proposals send it (units of value)",
       "format": "small",
-      "formula": "health_share_destination * (global_fund_weight * @givewell_shared.cf_value_global_fund + (1 - global_fund_weight) * @givewell_shared.cf_value_gavi) + (1 - health_share_destination) * @cash.uov_per_dollar",
-      "explainer": "Aid whose use is known takes that use's figure (docs/normalization.md 2.20): health money at GiveWell's values of a Global Fund and a Gavi dollar (about 4.6 and 2.1 times cash), the rest at the value of cash (@cash.uov_per_dollar), a stand-in for cash transfers and programmes benchmarked against cash."
+      "formula": "health_share_destination * (global_fund_weight * @givewell_shared.cf_value_global_fund + (1 - global_fund_weight) * @givewell_shared.cf_value_gavi) + (1 - health_share_destination) * (cash_share_of_nonhealth + (1 - cash_share_of_nonhealth) * @aid_value.development_vs_cash) * @cash.uov_per_dollar",
+      "explainer": "Aid whose use is known takes that use's figure (docs/normalization.md 2.20): health money at GiveWell's values of a Global Fund and a Gavi dollar (about 4.6 and 2.1 times cash), cash transfers at the value of cash (@cash.uov_per_dollar), other development programmes at the shared value of development aid of a known kind (@aid_value.development_vs_cash, half of cash, a fifth to all of it)."
     },
     {
       "id": "origin_uov_per_dollar",
@@ -503,12 +614,69 @@
       "explainer": "The money comes out of the rest of a fixed aid budget, and which lines give way is the Foreign Office's choice, so it is valued at the site's shared value of a dollar of a donor's aid budget whose use isn't known (@aid_value.oda_vs_cash, about 1 times cash, 0.4 to 2)."
     },
     {
-      "id": "value_per_unit_year",
+      "id": "redirect_gain_per_dollar",
       "section": "effect",
-      "label": "Gain per dollar of aid redirected for a year (units of value)",
+      "label": "Gain per dollar of aid redirected (units of value)",
       "format": "small",
       "formula": "destination_uov_per_dollar - origin_uov_per_dollar",
       "explainer": "What a dollar does where it is sent less what it would have done where it was: money moving between uses counts only the gap (common misses 2). Negative where the destination is worth less than the budget's average use."
+    },
+    {
+      "id": "rule_share_of_adoptions",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of adopted proposals that are rules or process reforms rather than redirects",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Center for Effective Aid Policy has shut down (Effective Altruism Forum, read through its forum-bots mirror)",
+        "url": "https://forum.effectivealtruism.org/posts/emBSDADvCnSwtL2kS/center-for-effective-aid-policy-has-shut-down",
+        "quote": "Meetings with senior decision-makers didn't lead to concrete next steps",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: some asks change how a programme is run rather than where its money goes (judge new business cases against cash, publish and use the best buys, collect unit costs). One of the three example asks in the write-up is a rule, and of the Center for Effective Aid Policy's main asks one was a rule (cash benchmarking) and one a redirect (more aid for the least developed countries). 30%, from 10% to 50%."
+    },
+    {
+      "id": "rule_gain_vs_cash",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Gain from a rule or process reform per dollar it applies to, as a multiple of cash",
+      "format": "multiple",
+      "value": {
+        "low": 0.025,
+        "best": 0.1,
+        "high": 0.1
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Ambitious Impact's 2022 aid-quality idea sheet, as imported in centre-for-effective-aid-policy-aim (cell CEA – Germany effectiveness!B25 less B19)",
+        "url": "https://docs.google.com/spreadsheets/d/1nWBjVRRRfeiHjRslz240lNf-BZ5AfGr-mfi1gGarDqc/edit",
+        "cell": "CEA – Germany effectiveness!B25",
+        "note": "0.4 times cash once benchmarking is in place, against 0.3 now: a gain of 0.1 (pessimistic column 0.325 less 0.3, 0.025).",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Ambitious Impact's estimate for the same kind of change, cash benchmarking at Germany's development agency: its spending goes from 0.3 to 0.4 times as good as cash, a gain of 0.1 times cash per dollar (its pessimistic column 0.025), the site's one figure for a programme improved in place by such a rule."
+    },
+    {
+      "id": "rule_gain_per_dollar",
+      "section": "effect",
+      "label": "Gain from a rule or process reform per dollar it applies to (units of value)",
+      "format": "small",
+      "formula": "rule_gain_vs_cash * @cash.uov_per_dollar",
+      "explainer": "The gain as a multiple of cash, at the value of a dollar of cash."
+    },
+    {
+      "id": "value_per_unit_year",
+      "section": "effect",
+      "label": "Gain per dollar of aid an adopted proposal touches, for a year (units of value)",
+      "format": "small",
+      "formula": "(1 - rule_share_of_adoptions) * redirect_gain_per_dollar + rule_share_of_adoptions * rule_gain_per_dollar",
+      "explainer": "Adopted proposals of two kinds, weighted by their share: redirects, valued at the gap between the money's new and old use, and rules or process reforms, valued at the smaller gain of a programme improved in place."
     },
     {
       "id": "p_success",
@@ -528,7 +696,7 @@
         "quote": "around 40% of recommendations are accepted by government, and a similar proportion go on to be implemented",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment, a share of many separate decisions, not one event. Reference class: (1) Commons select committees, which the government must answer, see about 40% of their recommendations accepted and a similar share implemented, and about a third of calls for significant change succeed (Benton and Russell 2013); (2) the Independent Commission for Aid Impact, a statutory watchdog, found 57% of its 2022-23 recommendations adequately addressed; (3) the Center for Effective Aid Policy, the nearest outside group, got no government to adopt a policy or pilot in 18 months across four donors, two Dutch parties' programmes taking up one ask; (4) Ambitious Impact put a 15% chance on moving one aid grant in two years (its 2026 aid best-buys idea) and (5) 25% on Germany adopting cash benchmarking over four years (its 2022 idea). An outside group has none of the standing of (1) and (2), which is why the share is set much lower than theirs; a senior team and ready-made, costed proposals are why it is set above (3)'s none. Late proposals have less time to be adopted within the five years. 8%, from 2% to 20%."
+      "explainer": "Our judgment, a share of many separate decisions, not one event. Two kinds of anchor. Shares of recommendations made from a position of standing: (1) Commons select committees, which the government must answer, see about 40% of their recommendations accepted and a similar share implemented, and about a third of calls for significant change succeed (Benton and Russell 2013); (2) the Independent Commission for Aid Impact, a statutory watchdog, found 57% of its 2022-23 recommendations adequately addressed. Chances that one outside campaign wins one ask: (3) the Center for Effective Aid Policy, the nearest outside group, got no government to adopt a policy or pilot in 18 months from about three asks across four donors (one draw, with founders who lacked development expertise); (4) Ambitious Impact put a 15% chance on moving one aid grant in two years (its 2026 aid best-buys idea) and (5) 25% on Germany adopting cash benchmarking over four years (its 2022 idea). An outside group has none of the standing of (1) and (2), which is why the share is set much lower than theirs; ready-made, costed proposals from a senior team are why it is set above (3)'s none, and below (4) and (5), which are single, chosen asks. Decision-makers' time is the bottleneck, and more proposals from one group compete for the same officials' attention: that risk, and late proposals having less time to be adopted within the five years, sit in the low end. 8%, from 2% to 20%."
     },
     {
       "id": "years_of_impact",
@@ -606,10 +774,10 @@
       "source": {
         "title": "J-PAL (2 July 2026), J-PAL joins leading institutions to launch Smart Buys Alliance for evidence-based development",
         "url": "https://www.povertyactionlab.org/updates/j-pal-joins-leading-institutions-launch-smart-buys-alliance-evidence-based-development",
-        "quote": "move more bilateral aid and philanthropic funding toward effective programs",
+        "quote": "shifting more bilateral aid and philanthropic funding toward the effective and cost-effective development programs",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of what named work would have won anyway in the same years: the Center for Global Development's London team writes cost-effectiveness proposals for UK aid with close ties to the Foreign Office (its 2025-26 papers on focusing the reduced budget, publishing the 'best buys', cash as a benchmark); the Smart Buys Alliance (J-PAL, CGD, IPA and others, launched July 2026) aims to move bilateral aid to proven programmes; Results UK and ONE press for health pledges; the Commission for Aid Impact and the International Development Committee review value for money. The new group's edge is a full-time UK focus and ready-to-adopt, costed proposals. 65%, from 35% (CGD and the Alliance would have got most of it) to 90%."
+      "explainer": "Our judgment of what other named work would have won without the group in the same years: the Center for Global Development's London team writes cost-effectiveness proposals for UK aid with close ties to the Foreign Office (its 2025-26 papers on focusing the reduced budget, publishing the 'best buys', cash as a benchmark); the Smart Buys Alliance (J-PAL, CGD, IPA and others, launched July 2026) aims at 'shifting more bilateral aid and philanthropic funding toward the effective and cost-effective development programs'; the Commission for Aid Impact and the International Development Committee review value for money. The campaigners who would work with the group on a change are not here but in attribution_share_shared. The group's edge is a full-time UK focus and ready-to-adopt, costed proposals. 65%, from 35% (CGD and the Alliance would have got most of it) to 90%."
     },
     {
       "id": "attribution_share_shared",
@@ -618,12 +786,18 @@
       "label": "The charity's share among those who worked for the same adopted changes",
       "format": "percent",
       "value": {
-        "low": 0.35,
-        "best": 0.6,
-        "high": 0.9
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "Our judgment: of the changes that needed the group, it would usually work with others (co-authored papers with researchers, Results UK and ONE campaigning on the same pledge, MPs who table the questions), by their time and spending on the change. 60%, from 35% to 90%. The ministers and officials who adopt the change are mobilised, under the mobiliser's share below, not here."
+      "explainer": "Our judgment, by resources (docs/normalization.md 2.24: co-advocates split the credit by what each spends on the change). On a change that needed the group, it would work with campaigners and co-authors: Results UK (RESULTS Education spent £1,337,890 in 2024 across nutrition, health and education campaigns, the source), ONE's UK policy team, researchers who co-author, and MPs who table the questions. On a typical joint ask the group puts in a good part of its own year (about $0.2 million to $0.3 million), Results UK and ONE perhaps a fifth of a year's UK campaigning each (about $0.3 million together), co-authors and MPs some more: about 0.4, from 0.2 (a large coalition ask) to 0.7 (an ask it carries mostly alone). The other groups named in counterfactual_adj are not counted again here. The ministers and officials who adopt the change are mobilised, under the mobiliser's share below.",
+      "source": {
+        "title": "RESULTS Education (charity 1015286), trustees' report and accounts for the year to 31 December 2024",
+        "url": "https://opencharities.uk/ew/1015286/files/2024-12-31-accounts.md",
+        "quote": "In 2024, our organisation spent a total of £1,337,890",
+        "retrieved": "2026-12-01"
+      }
     },
     {
       "id": "mobiliser_share",
@@ -657,7 +831,7 @@
       "source": {
         "title": "Independent Commission for Aid Impact (16 July 2026), UK aid spending to 2029: the changing profile of development cooperation",
         "url": "https://icai.independent.gov.uk/html-version/uk-aid-spending-to-2029/",
-        "quote": "Over the coming three years, FCDO will spend between two-thirds and three-quarters of UK ODA",
+        "quote": "volatility and lack of predictability since 2021 have without doubt damaged value for money",
         "retrieved": "2026-12-01"
       },
       "explainer": "Our judgment: an adopted proposal is announced, then partly delivered, delayed, or cut back in the next round of reductions; the Commission for Aid Impact notes that 'volatility and lack of predictability since 2021 have without doubt damaged value for money'. 70%, from 40% to 90%."
@@ -736,7 +910,7 @@
       "source": {
         "title": "J-PAL (2 July 2026), J-PAL joins leading institutions to launch Smart Buys Alliance for evidence-based development",
         "url": "https://www.povertyactionlab.org/updates/j-pal-joins-leading-institutions-launch-smart-buys-alliance-evidence-based-development",
-        "quote": "move more bilateral aid and philanthropic funding toward effective programs",
+        "quote": "shifting more bilateral aid and philanthropic funding toward the effective and cost-effective development programs",
         "retrieved": "2026-12-01"
       },
       "explainer": "Our judgment of two effects the chain leaves out. Good: other donors copy UK proposals that work, and the group's open data and tools (costed options, spending maps) are reused by other advocates, through the Smart Buys Alliance and similar networks (+0.08, 0 to +0.25). Harm: talk of 'more for less' can ease cuts to the aid budget, and a proposal built on an AI tool's wrong figure can cost the group and its allies credibility (-0.03, -0.12 to 0). Net +0.05, from -0.1 to +0.25."
