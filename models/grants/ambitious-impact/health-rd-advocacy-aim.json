@@ -46,7 +46,7 @@
    "explainer": "charityevals' step, not Ambitious Impact's: its bottom line per dollar, in the site's units."
   }
  ],
- "story": {"sentence":"$1,000 pays for **{1000 / discounted_costs|%} of a new charity's campaign** to get the UK government to spend {increase_in_annual_uk_r_and_d_spending_on_amr|$} more a year on research into drug-resistant infections: a long shot that, if won, means **fewer deaths and smaller economic losses from drug resistance** worldwide.","questions":{"mobiliser_share":"How much of the good done with the government's research money counts as the campaign's own?","years_counted":"For how many years would the extra research money not have come anyway?","discount_rate":"How much less does good done next year count than good done today?","probability_of_success":"What is the chance the UK commits the extra research money because of the campaign?","increase_in_annual_uk_r_and_d_spending_on_amr":"How much more a year would the UK spend on research into drug-resistant infections?","ongoing_charity_costs":"How much does the charity cost to run each year?","gdp_impact_2020":"How much does drug resistance cost the world's economy each year today?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {discounted_costs|$}","text":"the cost of its ten years, in today's money"},{"total":"1000 / discounted_costs|%","text":"of the charity's campaign"},{"op":"× {net_dalys}","text":"years of healthy life the whole campaign brings in expectation, with its small chance of winning the money: deaths and economic losses from drug-resistant infections averted, less what the displaced research money would have done, with your values"},{"total":"1000 * net_dalys / discounted_costs|y","text":"years of healthy life"},{"op":"× {result / (1000 * net_dalys / discounted_costs)|%}","text":"kept after sharing credit with the UK government that spends the money, and the discount for an estimate made before any charity's data"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+ "story": {"sentence":"$1,000 pays for **{1000 / discounted_costs|%} of a new charity's campaign** to get the UK government to spend {increase_in_annual_uk_r_and_d_spending_on_amr|$} more a year on research into drug-resistant infections: a long shot that, if won, means **fewer deaths and smaller economic losses from drug resistance** worldwide.","questions":{"mobiliser_share":"How much of the good done with the government's research money counts as the campaign's own?","years_counted":"For how many years would the extra research money not have come anyway?","discount_rate":"How much less does good done next year count than good done today?","probability_of_success":"What is the chance the UK commits the extra research money because of the campaign?","increase_in_annual_uk_r_and_d_spending_on_amr":"How much more a year would the UK spend on research into drug-resistant infections?","ongoing_charity_costs":"How much does the charity cost to run each year?","displaced_value_per_dollar":"How much good would the UK's aid research money have done otherwise, per dollar?"},"steps":[{"total":"1000|$","text":"given to the new charity"},{"op":"÷ {discounted_costs|$}","text":"the cost of its ten years, in today's money"},{"total":"1000 / discounted_costs|%","text":"of the charity's campaign"},{"op":"× {net_dalys}","text":"years of healthy life the whole campaign brings in expectation, with its small chance of winning the money: deaths from drug-resistant infections averted and the part of the economic losses that isn't the dead's own lost work, less what the displaced aid research money would have done, with your values"},{"total":"1000 * net_dalys / discounted_costs|y","text":"years of healthy life"},{"op":"× {result / (1000 * net_dalys / discounted_costs)|%}","text":"kept after sharing credit with the UK government that spends the money, and the discount for an estimate made before any charity's data"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
  "rows": [
   {
    "id": "fixed_charity_costs",
@@ -301,7 +301,7 @@
    "label": "DALYs per death averted",
    "section": "cea_point_estimate",
    "format": "number",
-   "formula": "@moral_weights.uov_per_death_age_15_49 * $life_value_multiplier / $uov_per_daly",
+   "formula": "(@death_ages.amr_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.amr_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.amr_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.amr_share_50plus * ((1 - @death_ages.amr_share_70plus_of_50plus) * avg(@moral_weights.givewell_age_50_54, @moral_weights.givewell_age_55_59, @moral_weights.givewell_age_60_64, @moral_weights.givewell_age_65_69) + @death_ages.amr_share_70plus_of_50plus * avg(@moral_weights.givewell_age_70_74, @moral_weights.givewell_age_75_79, @moral_weights.givewell_age_80_84))) * $life_value_multiplier / $uov_per_daly",
    "published": 30,
    "expected": 30,
    "source": {
@@ -310,7 +310,7 @@
     "cell": "CEA point estimate!B14",
     "quote": "Global life expectancy is 72 years ...; average age of death from MDR TB is 42 years"
    },
-   "explainer": "**Changed for consistency.** Ambitious Impact counts 30 healthy years for each death averted: global life expectancy of 72 less 42, the average age of death from drug-resistant tuberculosis (the cell is =72-42), kept in the evaluator view. Our view values every death the site counts by the age it happens at (docs/normalization.md, decision of 2026-10-31, 4): GiveWell's moral weight for a death at 15 to 49, the band of AIM's age 42, times how much Your values weigh a life, in healthy years at the shared rate ({{row:dalys_per_death}} at your values)."
+   "explainer": "**Changed for consistency.** Ambitious Impact counts 30 healthy years for each death averted: global life expectancy of 72 less 42, the average age of death from drug-resistant tuberculosis (the cell is =72-42), kept in the evaluator view. AIM's age 42 is drug-resistant tuberculosis's, but the deaths counted are all deaths from drug-resistant infections, most of them young children or people over 70. Our view values every death the site counts by the age it happens at (docs/normalization.md, decision of 2026-10-31, 4), here at the world's ages of deaths from antimicrobial resistance (facts: death_ages, GRAM 2021, the shared mix for these deaths), each at GiveWell's moral weight for that age (the 50-and-over band split at 70, each part at the mean of its five-year weights), times how much Your values weigh a life, in healthy years at the shared rate ({{row:dalys_per_death}} at your values)."
   },
   {
    "id": "rd_needed_per_year",
@@ -757,11 +757,19 @@
   },
   {
    "id": "staff_cost_share",
+   "domain": "share",
    "section": "staff_pay",
    "label": "Staff pay as a share of program cost",
    "format": "percent",
-   "explainer": "Default for research, technical assistance and policy work: mostly people. Our judgment; we haven't seen this grant's breakdown.",
-   "formula": "@staff_pay.share_research_policy"
+   "value": 0.8,
+   "kind": "estimate",
+   "source": {
+    "title": "Source spreadsheet",
+    "url": "https://docs.google.com/spreadsheets/d/1D4OYLtKlZsl9QUHQf-oWSOhNebfHxRFjCCTYNro0rrQ/edit",
+    "cell": "CEA point estimate!B3",
+    "quote": "Costs based on rough estimate of 4 staff at 50k each per year plus additional 50k of other costs"
+   },
+   "explainer": "From Ambitious Impact's own breakdown of the running costs: four staff at $50,000 of $250,000 a year."
   },
   {
    "id": "salary_gap",
@@ -799,26 +807,47 @@
    "label": "Years of income worth one healthy year",
    "section": "bottom_line",
    "format": "number",
-   "formula": "$uov_per_daly / $uov_per_ln_consumption",
+   "formula": "$uov_per_daly / (ln(2) * $uov_per_ln_consumption)",
    "published": 2.8,
-   "explainer": "**Changed for consistency.** Ambitious Impact counts one DALY as 2.8 years of income (its moral weight row), kept in the evaluator view. Our view uses the site's shared values: a year's income at the margin is one unit of log-consumption, worth the shared value of income in units of value, converted to healthy years at the shared rate ({{row:income_years_per_daly}} years of income per healthy year at your values), so this model moves with both sliders like every income model."
+   "explainer": "**Changed for consistency.** Ambitious Impact counts one DALY as 2.8 years of income (its moral weight row), kept in the evaluator view. Our view decomposes AIM's income part the site's way (docs/normalization.md, decision of 2026-10-31, 4): a year of the bearers' income is a doubling for a year, ln 2 of log-consumption, worth the shared value of income in units of value, converted to healthy years at the shared rate ({{row:income_years_per_daly}} years of income per healthy year at your values), so this model moves with both sliders like every income model."
   },
   {
-   "id": "gdp_loss_bearers_consumption",
-   "label": "Consumption per person of those who bear the GDP losses ($ a year)",
+   "id": "gdp_loss_bearers_income",
+   "label": "Income per person of those who bear the GDP losses ($ a year)",
    "section": "bottom_line",
    "format": "usd",
-   "formula": "@survey_consumption.world_na_consumption_per_person_2019 * @survey_consumption.survey_to_na_world_median",
+   "formula": "@survey_consumption.world_gdp_per_person_2019",
    "published": 3919,
-   "explainer": "**Changed for consistency.** Ambitious Impact values every dollar of world GDP saved like a dollar of income in sub-Saharan Africa ($3,919 a person), kept in the evaluator view. The losses from drug-resistant infections fall on the whole world's economy, roughly in proportion to income, so a dollar of them is worth one over the world's mean consumption: world household consumption per person (2019, the year before AIM's base year, before the pandemic dip), on the household-survey scale like every consumption baseline on the site (docs/normalization.md 2.14)."
+   "explainer": "**Changed for consistency.** Ambitious Impact values every dollar of world GDP saved like a dollar of income in sub-Saharan Africa ($3,919 a person), kept in the evaluator view. The losses from drug-resistant infections fall on the whole world's economy, roughly in proportion to income, so each person loses the same share of their income and a dollar of world GDP is one over world GDP per person of a year's income (2019, the year before AIM's base year, before the pandemic dip; AIM's own conversion uses GDP per person too). A proportional share is scale-free, so no household-survey ratio applies."
+  },
+  {
+   "id": "gdp_loss_not_from_deaths",
+   "domain": "share",
+   "label": "Share of the GDP loss that is not the lost output of those who die",
+   "section": "bottom_line",
+   "format": "percent",
+   "kind": "judgment",
+   "value": {
+    "low": 0.1,
+    "best": 0.25,
+    "high": 0.5
+   },
+   "interval": 0.9,
+   "published": 1,
+   "source": {
+    "title": "World Bank (2017), Drug-resistant infections: a threat to our economic future (PDF pp. 18, 46-47, 50); KPMG (2014) for the Review on Antimicrobial Resistance (PDF pp. 18-19)",
+    "url": "https://documents.worldbank.org/curated/en/323311493396993758/pdf/final-report.pdf",
+    "quote": "AMR impacts were modeled as shocks to labor supply and livestock productivity"
+   },
+   "explainer": "**Changed for consistency.** Ambitious Impact counts the world GDP losses beside the deaths, all of them (1, kept in the evaluator view). Both GDP studies behind its figures model the loss mostly as a smaller labour force from deaths: the World Bank calls lower effective labour supply \"the standard approach to valuing the aggregate, macroeconomic impacts of morbidity and mortality\" and notes that \"most people value their life more highly than the amount of their foregone wages due to premature death\"; KPMG cuts the labour force by the mortality rate and leaves morbidity out. The lost output of the dead is already in the value of their lives (the health branch), so our view counts only the rest: working days lost to illness, livestock (about 2% of world GDP, a minor influence), and the part not borne by the dead themselves. Our judgment 25%, from 10% to 50%, until a source splits the labour shock into deaths and illness."
   },
   {
    "id": "economic_dalys",
    "label": "Healthy years from economic losses averted (whole campaign, discounted, in expectation)",
    "section": "bottom_line",
    "format": "number",
-   "formula": "discounted_economic_benefit / (income_years_per_daly * gdp_loss_bearers_consumption)",
-   "explainer": "The world GDP saved, in years of income of those who bear the loss, in healthy years. Ambitious Impact counts these losses beside the deaths; part of the World Bank's GDP loss is the lost work of the people who die and fall ill, which the value of their lives may already cover, so this may count some of the same harm twice (AIM's choice, kept)."
+   "formula": "discounted_economic_benefit * gdp_loss_not_from_deaths / (income_years_per_daly * gdp_loss_bearers_income)",
+   "explainer": "The world GDP saved that isn't the dead's own lost output, in years of income of those who bear the loss, in healthy years."
   },
   {
    "id": "displaced_value_per_dollar",
@@ -892,15 +921,57 @@
    "resource_shares": 0,
    "discount_rate": 0.04,
    "uov_per_daly": 2.8,
-   "uov_per_ln_consumption": 1,
+   "uov_per_ln_consumption": 1.4426950408889634,
    "daly_per_child_death": 41.518792857142856,
    "mobiliser_share": 1
   }
  },
- "summary": "Ambitious Impact's 2020 estimate (as Charity Entrepreneurship) for a new charity that would research which publicly funded research does the most good and lobby a rich country's government to pay for it, modelled as getting the UK to add $9 million a year for five years to research on drug-resistant infections. AIM considered the idea and did not recommend it; no charity was founded to run it. A re-implementation of the sheet's point-estimate tab: a 2% chance of winning the money, whose research averts a small share of the deaths and world GDP losses AIM projects from drug resistance to 2050, less the good the money would have done in the UK's aid research, over the charity's ten years of costs. AIM's cost per DALY-equivalent there is $130 (a benefit-cost ratio of 85 to 1); the report's headline, $95 (115 to 1), is the mean of the sheet's 1,000-draw simulation, and its CEA section's 95 to 1 an earlier run of it. Our view values the deaths by age instead of AIM's 30 healthy years each, the GDP saved at the world's consumption and the site's value of income instead of 2.8 years of sub-Saharan income per DALY, and the displaced money as aid, counts the extra funding for the shared years a won policy counts, and gives the charity its share of the good the government's money does.",
+ "summary": "Ambitious Impact's 2020 estimate (as Charity Entrepreneurship) for a new charity that would research which publicly funded research does the most good and lobby a rich country's government to pay for it, modelled as getting the UK to add $9 million a year for five years to research on drug-resistant infections. AIM considered the idea and did not recommend it; no charity was founded to run it. A re-implementation of the sheet's point-estimate tab: a 2% chance of winning the money, whose research averts a small share of the deaths and world GDP losses AIM projects from drug resistance to 2050, less the good the money would have done in the UK's aid research, over the charity's ten years of costs. AIM's cost per DALY-equivalent there is $130 (a benefit-cost ratio of 85 to 1); the report's headline, $95 (115 to 1), is the mean of the sheet's 1,000-draw simulation (median 83 to 1), and the CEA section's '95 to 1' beside the same interval is a slip for 115. Our view values the deaths at the world's ages of deaths from drug resistance instead of AIM's 30 healthy years each, counts only the part of the GDP loss that isn't the dead's own lost output (a quarter, our judgment), values it as a share of world income at the site's value of a doubled income instead of 2.8 years of sub-Saharan income per DALY, values the displaced money as aid, counts the extra funding for the shared years a won policy counts, and gives the charity its share of the good the government's money does. The displaced aid then offsets much of the gain. The estimate is mostly uncertainty: a 2% chance, and AIM's ranges on growth over 30 years.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of an idea it considered in 2020 and did not recommend; no charity was founded to run it.",
   "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_64535fca68374192acb24ab4cb6a31d1.pdf",
   "checked": "2026-12-01"
+ },
+ "story": {
+  "sentence": "$1,000 pays for **{1000 / discounted_costs|%} of a new charity's campaign** to get the UK government to spend {increase_in_annual_uk_r_and_d_spending_on_amr|$} more a year on research into drug-resistant infections: a long shot that, if won, means **fewer deaths and smaller economic losses from drug resistance** worldwide.",
+  "questions": {
+   "mobiliser_share": "How much of the good done with the government's research money counts as the campaign's own?",
+   "years_counted": "For how many years would the extra research money not have come anyway?",
+   "discount_rate": "How much less does good done next year count than good done today?",
+   "probability_of_success": "What is the chance the UK commits the extra research money because of the campaign?",
+   "increase_in_annual_uk_r_and_d_spending_on_amr": "How much more a year would the UK spend on research into drug-resistant infections?",
+   "ongoing_charity_costs": "How much does the charity cost to run each year?",
+   "gdp_impact_2020": "How much does drug resistance cost the world's economy each year today?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to the new charity"
+   },
+   {
+    "op": "÷ {discounted_costs|$}",
+    "text": "the cost of its ten years, in today's money"
+   },
+   {
+    "total": "1000 / discounted_costs|%",
+    "text": "of the charity's campaign"
+   },
+   {
+    "op": "× {net_dalys}",
+    "text": "years of healthy life the whole campaign brings in expectation, with its small chance of winning the money: deaths and economic losses from drug-resistant infections averted, less what the displaced research money would have done, with your values"
+   },
+   {
+    "total": "1000 * net_dalys / discounted_costs|y",
+    "text": "years of healthy life"
+   },
+   {
+    "op": "× {result / (1000 * net_dalys / discounted_costs)|%}",
+    "text": "kept after sharing credit with the UK government that spends the money, and the discount for an estimate made before any charity's data"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
  }
 }
