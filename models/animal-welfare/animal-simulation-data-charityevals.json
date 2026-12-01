@@ -3,10 +3,8 @@
  "name": "Animal simulation data: open data on how animals behave near vehicles, for emergency braking and self-driving software (charityevals idea model, 2026)",
  "kind": "charity",
  "cause": "animal-welfare",
- "beneficiaries": {
-  "USA": 1
- },
- "beneficiaries_note": "Our idea model places the charity in the United States, where the collisions it counts happen; collisions in other markets enter as a share valued at US figures.",
+ "beneficiaries": {"USA":0.67,"DEU":0.08,"FRA":0.07,"GBR":0.05,"POL":0.04,"SWE":0.03,"CAN":0.04,"AUS":0.02},
+ "beneficiaries_note": "Our idea model places the charity in the United States (two thirds of the collisions counted at the defaults); the other third, in the markets the adopters' vehicles drive in, is split as a judgment over Europe's countries with the most deer and wild boar collisions, Canada and Australia.",
  "template": "policy-research-meta",
  "estimate_basis": "marginal",
  "charity": "animal-simulation-data",
@@ -118,7 +116,7 @@
    "p_success": "How likely is a large developer, supplier or crash-test body to build the data into its systems?",
    "covered_share": "How much of the traffic would carry software that uses the data?",
    "collision_reduction": "How many of those vehicles' collisions with animals would the data avert?",
-   "value_per_unit_year": "How much does a deer suffer when a car hits it?",
+   "damage_per_collision": "How much does a collision with a deer cost in repairs?",
    "organisation_success": "How likely is a new charity to keep going past its first two years?"
   },
   "steps": [
@@ -156,9 +154,9 @@
    "note": "The source's repository would serve all simulators; the model counts only road vehicles, the use with collision data and the source's own example (animasim's deer crossing a highway). Other uses would raise the result by an amount no data lets us tell."
   },
   {
-   "what": "Collisions in other markets valued at US figures",
+   "what": "Collisions in other markets valued partly at US figures",
    "handling": "stand-in",
-   "note": "Deaths, injuries and repair costs per collision in Europe and elsewhere are taken as the US figures; repair costs weigh more on the consumption scale where consumption is lower, so this may understate the other markets' part."
+   "note": "Deaths, injuries and repair costs per collision in Europe and elsewhere are taken as the US figures; their repair dollars are valued at the United Kingdom's survey-scale consumption as Europe's stand-in. Ungulate collisions in Europe kill more people per collision, so this may understate the other markets' part."
   },
   {
    "what": "The rest of a wild animal's life that an averted collision adds",
@@ -204,9 +202,9 @@
    "label": "Yearly costs of gathering data and building simulator models, years 2 to 5 (US dollars)",
    "format": "usd",
    "value": {
-    "low": 60000,
-    "best": 150000,
-    "high": 400000
+    "low": 150000,
+    "best": 250000,
+    "high": 500000
    },
    "kind": "judgment",
    "source": {
@@ -215,7 +213,7 @@
     "quote": "Total expenses 2018 $774,132; 2019 $862,975; 2020 $1,069,233; 2021 $1,617,156. Senior Engineer $122,581 (2020); Machine Learning Engineer $133,832 (2021); Sr Comp Vision Res. Engineer $166,022 (2021).",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment of what the programme itself costs each year beyond the team in the shared fixed costs: one engineer to turn field data into simulator-ready animal models and test scenarios (Wild Me, a nonprofit building wildlife computer-vision data, paid its engineers $122,000 to $166,000 a year in 2020-2021), plus gathering data on how deer and other animals behave near roads (roadside camera and thermal recordings, telemetry from wildlife agencies' collared deer, crash-test data from partners), labelling and computing. About $150,000 a year; from $60,000 (compiling others' data only, part-time contractors) to $400,000 (its own roadside recording stations in several states and a second engineer). Wild Me grew to $0.8 to $1.7 million a year in its second to fifth years at full size, above this budget's top."
+   "explainer": "Our judgment of what the programme itself costs each year beyond the team in the shared fixed costs: one engineer to turn field data into simulator-ready animal models and test scenarios (Wild Me, a nonprofit building wildlife computer-vision data, paid its engineers $122,000 to $166,000 a year in 2020-2021), plus gathering data on how deer and other animals behave near roads (roadside camera and thermal recordings, telemetry from wildlife agencies' collared deer, crash-test data from partners), labelling and computing. About $250,000 a year: one engineer with benefits and payroll costs, about $170,000, plus about $80,000 for data licences, roadside recordings, labelling and computing; from $150,000 (a part-time engineer, others' data only) to $500,000 (a second engineer and its own roadside recording stations in several states). Wild Me spent $0.8 to $1.7 million a year in 2018-2022, above this budget's top."
   },
   {
    "id": "later_years_scale_share",
@@ -300,19 +298,19 @@
    "label": "Collisions between vehicles and animals in the United States a year (insurance claims)",
    "format": "integer",
    "value": {
-    "low": 1300000,
-    "best": 1600000,
-    "high": 2100000
+    "low": 1200000,
+    "best": 1500000,
+    "high": 2000000
    },
    "kind": "estimate",
    "source": {
     "title": "State Farm, animal collision data (15 September 2026): industry claims, 1 July 2025 to 30 June 2026",
     "url": "https://www.statefarm.com/newsroom/news-releases/animal-collision-data-driver-safety",
     "quote": "State Farm estimates there were more than 1.6 million animal- vehicle collision claims across the United States.",
-    "note": "Deer remain by far the most frequently struck animal (nearly 1.3 million of 1.8 million claims in 2023-24, State Farm). Range ours: the claims fell from 1.8 million (2023-24) to 1.7 million (2024-25) and 1.6 million; the US Federal Highway Administration's Wildlife-Vehicle Collision Reduction Study (2008) puts collisions with large animals at one to two million a year, above the 300,000 police-reported, as many go unreported or uninsured.",
+    "note": "Deer remain by far the most frequently struck animal (nearly 1.3 million of 1.8 million claims in 2023-24, State Farm). Range ours: the claims fell from 1.8 million (2023-24) to 1.7 million (2024-25) and 1.6 million; the US Federal Highway Administration's Wildlife-Vehicle Collision Reduction Study (2008) puts collisions with large animals at one to two million a year, above the 300,000 police-reported, as many go unreported or uninsured. The claims include rodents chewing vehicle wiring, about 102,000 of 1.8 million in State Farm's 2022 release (Carrier Management, 28 September 2026, quoting State Farm: rodents are 'included in claims data as an animal-related loss ... for damage they cause to vehicles, like chewing wires'), which are not road collisions: best guess 1.5 million road collisions, from 1.2 to 2.0 million.",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Collisions with deer and other animals large enough to damage a vehicle in the United States, the setting the model places the charity in: State Farm's estimate of claims across all insurers, 1.6 million a year. Collisions with small animals that leave no claim are not counted."
+   "explainer": "Collisions with deer and other animals large enough to damage a vehicle in the United States, the setting the model places the charity in: State Farm's estimate of claims across all insurers, 1.6 million a year, less the rodent claims for chewed wiring that it includes: about 1.5 million. Collisions with small animals that leave no claim are not counted."
   },
   {
    "id": "other_markets_vs_us",
@@ -329,7 +327,8 @@
    "source": {
     "title": "Langbein, Putman and Pokorny (2011), Traffic collisions involving deer and other ungulates in Europe and available measures for mitigation, in Ungulate Management in Europe, Cambridge University Press",
     "url": "https://www.cambridge.org/core/books/abs/ungulate-management-in-europe/traffic-collisions-involving-deer-and-other-ungulates-in-europe-and-available-measures-for-mitigation/AA1234ACF7EBA4BF5B2B7D0CF3AB1B22",
-    "note": "From search summaries, to check against the chapter: national tallies from fewer than half of Europe's countries reach about 400,000 ungulate collisions a year, the whole of Europe roughly a million; later papers cite well above 0.5 million in Europe against 1.5 million in the US.",
+    "quote": "the full toll of ungulates killed annually on European roads likely to be closer to 1 million",
+    "note": "National tallies from fewer than half of Europe's countries reach about 400,000 ungulate collisions a year; later papers cite well above 0.5 million in Europe against 1.5 million in the US.",
     "retrieved": "2026-12-01"
    },
    "explainer": "Our judgment. Reference class: (1) Europe alone has roughly a million collisions with deer and wild boar a year (Langbein et al. 2011), about two thirds of the US count, and Canada and Australia add more; (2) the large braking-system suppliers and carmakers sell the same software worldwide, and Euro NCAP rates most new cars sold in Europe; (3) robotaxi operators run in US cities only. Whether an adopter's systems reach other markets depends on who adopts: 50%, from 10% (US-only adopters) to 100% (global adopters in Europe, Canada and Australia). Their deaths, injuries and damage are valued at the US figures below, an approximation."
@@ -422,8 +421,7 @@
    "source": {
     "title": "Hanney et al. (2017), The impact on healthcare, policy and practice from 36 multi-project research programmes: findings from two reviews, Health Research Policy and Systems 15: 26",
     "url": "https://doi.org/10.1186/s12961-017-0191-y",
-    "quote": "the 36 programmes ... 32% of projects had an impact on practice (mean)",
-    "note": "Quote paraphrased from the abstract's figures as the foundational research idea model uses them (35% of projects with an impact on policy, 32% on practice); to check against the paper.",
+    "quote": "the percentage of projects that reported some impact was policy 35% (range 5-100%), practice 32% (10-69%)",
     "retrieved": "2026-12-01"
    },
    "explainer": "Our judgment of the chance that, given the charity runs as hoped, at least one large automated-driving developer, braking-system supplier, carmaker or crash-test body builds the data into the systems it ships or the tests it runs, within the five years. Reference class: (1) about a third of funded research projects change practice somewhere (Hanney et al. 2017), and 14% of animal welfare papers are cited in a policy document (Cornée 2025, Animal Research and One Health); (2) demand is there: a test-equipment maker already sells soft deer, moose and wild boar targets for braking tests, ISO has a work item on surrogate animal targets (ISO/TR 19206-6), HLDI suggests newer braking may prevent animal strikes, and robotaxi strikes on a cat and a dog in San Francisco in 2025 drew calls for oversight; (3) against it: developers rely on their own fleet data and seldom take outside datasets into shipped systems, and an open behaviour dataset from a small nonprofit has no record of adoption. 20%, from 5% to 45%. Drawn as one event: the data is taken up or it isn't."
@@ -451,8 +449,9 @@
    },
    "kind": "judgment",
    "source": {
-    "title": "NHTSA, FMVSS No. 127, Automatic Emergency Braking Systems for Light Vehicles, final rule (2024): compliance from September 2029",
-    "url": "https://www.nhtsa.gov/laws-regulations/fmvss",
+    "title": "NHTSA, Federal Motor Vehicle Safety Standards; Automatic Emergency Braking Systems for Light Vehicles, final rule, 89 FR 39686 (9 May 2024)",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2024-05-09/html/2024-09054.htm",
+    "quote": "Compliance Date: September 1, 2029.",
     "retrieved": "2026-12-01"
    },
    "explainer": "Our judgment. Reference class: (1) carmakers take three to five years to bring a new vehicle program to market and add features with each model year; (2) the US AEB rule was finalised in 2024 for compliance from September 2029, five years on; (3) robotaxi fleets update their driving software over the air within months. The first datasets and simulator models out in year two or three, adoption within the five years counted, and the adopter's new models or software updates on the road one to three years later (a new vehicle program takes three to five years; a robotaxi fleet updates its software over the air). Five years from the donation, from three (a robotaxi operator updating at once) to eight (a carmaker's next model cycle)."
@@ -530,7 +529,7 @@
     "title": "AAA Foundation for Traffic Safety, Crashes involving animals: prevalence and characteristics, project synopsis (2026)",
     "url": "https://aaafoundation.org/wp-content/uploads/2026/04/51237_Project-Synopsis_Crashes-Involving-Animals.pdf",
     "quote": "the AAA Foundation estimated that 350,000 police-reported crashes, 42,000 injuries, and 300 deaths occurred in crashes involving deer and other large animals in 2017.",
-    "note": "Low end: CDC's 26,647 vehicle occupants a year treated in emergency departments for injuries from encounters with animals, mostly deer, in 2001-2002, about 6% of them hospitalised (MMWR 53(30), 2004, https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5330a1.htm; from a search summary, to check against the page). The 42,000 include crashes avoiding animals, which the deaths row leaves out; best guess between the two.",
+    "note": "Low end: CDC's 26,647 vehicle occupants a year treated in emergency departments for injuries from encounters with animals, mostly deer, in 2001-2002, about 6% of them hospitalised (MMWR 53(30), 2004, https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5330a1.htm: 'an estimated 26,647 (9.3 per 100,000 population; 95% CI = 6.7--11.9) persons were treated annually in U.S. EDs', 'of which 22,498 (84.8%) were MV occupants in crashes involving larger animals'). The 42,000 include crashes avoiding animals, which the deaths row leaves out; best guess between the two.",
     "retrieved": "2026-12-01"
    },
    "explainer": "People hurt in US crashes with deer and other large animals: 42,000 in 2017 in NHTSA's data as the AAA Foundation counted them (including crashes swerving to avoid an animal), 26,647 treated in emergency departments a year in CDC's earlier count. Best guess 35,000."
@@ -558,7 +557,7 @@
    "source": {
     "title": "CDC, Nonfatal motor-vehicle animal crash-related injuries, United States, 2001-2002, MMWR 53(30): 675-678",
     "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5330a1.htm",
-    "note": "From a search summary, to check against the page: about 6% of those treated in emergency departments were hospitalised.",
+    "quote": "Approximately 6% of those treated in U.S. EDs required hospitalization for their injuries.",
     "retrieved": "2026-12-01"
    },
    "explainer": "Our judgment. Most people hurt in these crashes are treated and released (about 94% in CDC's count): bruises, sprains and cuts lasting days to weeks, about 0.001 to 0.003 healthy years each at the Global Burden of Disease's weights for minor injuries; about 6% are hospitalised with fractures, head or spinal injuries, some lasting for life, about 0.2 to 0.5 healthy years each. Mixed, about 0.02 healthy years per person injured; from 0.005 to 0.08."
@@ -578,18 +577,35 @@
    "source": {
     "title": "IIHS/HLDI, Dip in deer strikes poses a mystery for insurers (2023): animal-strike claim severity, 2013-2022",
     "url": "https://www.iihs.org/news/detail/dip-in-deer-strikes-poses-a-mystery-for-insurers-ahead-of-peak-season",
-    "quote": "an average of $4,600 per claim over the decade, versus $3,522 in February, the least-severe month",
+    "quote": "The average cost of November animal strike claims over the 10-year period was $4,600 ... compared with $3,522 for February, the month with the least-severe crashes.",
+    "note": "Nominal dollars, averages over 2013-2022. The year-round mean between the two months, about $4,000, is our judgment; the model puts it into 2024 prices with the US consumer price index of 2018, the year nearest the decade's midpoint. AAA East Central reports a 2024 regional average animal-claim cost of $5,620, near the range's top.",
     "retrieved": "2026-12-01"
    },
-   "explainer": "What an animal strike costs in repairs and other claims: $4,600 on average in November, the peak month, and $3,522 in February, the least severe (HLDI, 2013-2022). About $4,000 across the year; from $3,000 to $5,500. Nominal dollars of the decade, close to today's after the rise in repair prices."
+   "explainer": "What an animal strike costs in repairs and other claims: $4,600 on average in November, the peak month, and $3,522 in February, the least severe (HLDI, 2013-2022). Our judgment of the year-round mean: about $4,000; from $3,000 to $5,500. In nominal dollars of 2013-2022, put into 2024 prices in the next row."
+  },
+  {
+   "id": "vehicle_owner_consumption_multiple",
+   "section": "people",
+   "label": "Consumption per person of those who pay for animal-strike repairs, as a multiple of the average on the survey scale",
+   "format": "multiple",
+   "formula": "@public_funds.compliance_cost_payer_multiple",
+   "explainer": "The site's shared multiple for the consumption of those who bear a cost, against the average (facts: public_funds.compliance_cost_payer_multiple, 1.2, from 0.8 to 2; docs/normalization.md 2.14 keeps real income differences as payer multiples). Animal-strike repairs fall on vehicle owners through comprehensive premiums and deductibles, pooled over vehicle-owning households (above the average household) and weighted towards the owners of the newer vehicles an adopter's software would be in: the shared multiple and its range fit that, so no figure of our own is typed."
+  },
+  {
+   "id": "damage_2024_usd",
+   "section": "people",
+   "label": "Repair and other claim costs per collision, in 2024 dollars",
+   "format": "usd",
+   "formula": "damage_per_collision * @cpi.usa_2024 / @cpi.usa_2018",
+   "explainer": "The claim cost of 2013-2022 in 2024 prices: the US consumer price index of 2024 over 2018's, the year nearest the decade's midpoint (facts: cpi.usa_2024, usa_2018; Convention 8), the year of the consumption it is valued against."
   },
   {
    "id": "uov_per_dollar_saved",
    "section": "people",
    "label": "Value of a dollar of damage averted to people in the United States (units of value)",
    "format": "small",
-   "formula": "$uov_per_ln_consumption / @united_states.ce_expenditure_per_person_2024",
-   "explainer": "A dollar not lost to a car repair, valued on the site's one log scale of consumption at US household spending per person from the Consumer Expenditure Survey (facts: united_states.ce_expenditure_per_person_2024; the site values consumption from household surveys, docs/normalization.md 2.14): spread over drivers' insurance premiums and deductibles, each dollar is a small share of a year's consumption."
+   "formula": "$uov_per_ln_consumption / vehicle_owner_consumption_multiple * (1 / (1 + other_markets_vs_us) / @united_states.ce_expenditure_per_person_2024 + other_markets_vs_us / (1 + other_markets_vs_us) / (@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr))",
+   "explainer": "A dollar not lost to a car repair, valued on the site's one log scale of consumption (docs/normalization.md 2.14) at the consumption of those who bear it: the US share of the collisions at US household spending per person from the Consumer Expenditure Survey (facts: united_states.ce_expenditure_per_person_2024), the other markets' share at the United Kingdom's consumption on the survey scale as Europe's stand-in (facts: united_kingdom.consumption_per_person_2024 times survey_consumption.survey_to_na_gbr), both times the vehicle owners' multiple above. Spread over insurance premiums and deductibles, each dollar is a small share of a year's consumption."
   },
   {
    "id": "uov_people_per_collision",
@@ -597,7 +613,7 @@
    "label": "Value to people of a collision averted: deaths and damage (units of value)",
    "format": "small",
    "side_effect": "added",
-   "formula": "deaths_per_collision * value_per_death + damage_per_collision * uov_per_dollar_saved",
+   "formula": "deaths_per_collision * value_per_death + damage_2024_usd * uov_per_dollar_saved",
    "explainer": "The deaths a collision causes on average, valued by age, plus the repair costs it causes, valued on the consumption scale. A side effect of data built for animals' sake, counted at the side-effects weight."
   },
   {
@@ -634,7 +650,7 @@
     "url": "https://github.com/danwahl/animasim",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment of the named work reaching the same vehicles in the years counted. The animasim prototype (one volunteer, CC0 animal models for four simulators) would be the charity's starting point, not a rival; a maker of soft deer, moose and wild boar test targets and ISO's work item on surrogate animal targets (ISO/TR 19206-6) give testers physical targets but no open data on how animals move near vehicles or what a strike does to them; academic datasets (AniDriveQA, 2025: driving scenes with animals for vision-language models) are small and perception-only. Developers' own data is already netted out in the collision reduction. 80%, from 50% (a test body or a large supplier builds the same data itself within five years) to 95%."
+   "explainer": "Our judgment of the named work reaching the same vehicles in the years counted. The animasim prototype (one volunteer, CC0 animal models for four simulators) would be the charity's starting point, not a rival; a maker of soft deer, moose and wild boar test targets and ISO's work item on surrogate animal targets (ISO/TR 19206-6) give testers physical targets but no open data on how animals move near vehicles or what a strike does to them; academic datasets (AniDriveQA, 2025: driving scenes with animals for vision-language models) are small and perception-only; academic deer-behaviour work aimed at vehicles (Font and Brown 2020 on worst-case deer escape scenarios; NHTSA's ESV 25 paper on animal street-crossing behaviour from naturalistic driving data; collared-deer road-encounter data on Dryad, doi:10.5061/dryad.51c59zwr4) is input the charity would compile, not a rival. Developers' own data is already netted out in the collision reduction. 80%, from 50% (a test body or a large supplier builds the same data itself within five years) to 95%."
   },
   {
    "id": "attribution_share_shared",
