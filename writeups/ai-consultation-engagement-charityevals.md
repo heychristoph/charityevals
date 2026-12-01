@@ -33,7 +33,7 @@ What the AI changes, against a consultation charity that drafts by hand: it watc
 ### What drives the result
 
 - how many animals a typical consultation's rule covers, how many of them a won ask reaches and how much it changes each, which scale the gain and the harm alike;
-- the cost of the changes per day of suffering spared (most of it the pigs': in the shared figures a sow's housing costs about forty-five times a hen's per day spared), whether a won step costs more or less than a whole reform, and the share of the changes that cost anything, which set the size of the harm against the gain;
+- the cost of the changes per day of suffering spared (most of it the pigs': in the shared figures a sow's housing costs tens of times a hen's per day spared), whether a won step costs more or less than a whole reform, and the share of the changes that cost anything, which set the size of the harm against the gain;
 - the weight of a chicken's suffering against a person's (shared): the result turns positive at about {{row:sign_turn_weight_multiple}} times the default weight;
 - the share of submissions whose asks reach the final text, and how much of that the submission caused;
 - the mobiliser's share and the years a won change counts (shared).
