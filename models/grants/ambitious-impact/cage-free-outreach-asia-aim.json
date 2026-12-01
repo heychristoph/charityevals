@@ -16,7 +16,7 @@
  "owner": "ambitious-impact",
  "mobilised": true,
  "bulk": true,
- "summary": "Charity Entrepreneurship's 2022 estimate for a new charity running \"bad-cop\" pressure campaigns that ask companies in South Korea to buy only cage-free eggs by 2033, as one of three groups working there; it considered the idea for its 2022 animal welfare round and did not recommend it, and no charity took it up. A re-implementation of its one-tab spreadsheet, traced from its welfare points per dollar of the charity's costs (104), with the years counted rebuilt from the yearly rows. Our view turns the welfare points back into hen-years out of battery cages and counts each with the shared figure for that change; it also counts each laying hen as one hen-year a year (the sheet's hen count is the number kept at one time, which it multiplied by a hen's 72-week life).",
+ "summary": "Charity Entrepreneurship's 2022 estimate for a new charity running \"bad-cop\" pressure campaigns that ask companies in South Korea to buy only cage-free eggs by 2033, as one of three groups working there; it considered the idea for its 2022 animal welfare round and did not recommend it, and no charity took it up. A re-implementation of its one-tab spreadsheet, traced from its welfare points per dollar of the charity's costs (104), with the years counted rebuilt from the yearly rows. Our view turns the welfare points back into years of laying hens' lives out of battery cages, counting the birds kept at one time once a year and only those of laying age (the sheet multiplied the standing flock by a hen's 72-week life), and counts each hen-year with the shared figure for that change. It adds two side effects the sheet leaves out: cage-free hens eat more feed, so their eggs emit more greenhouse gases, and some caged eggs are sold to other buyers. At the site's default weight of a hen's pain against a person's, the climate harm slightly outweighs the hens' gain, so the result is a small net harm; it turns positive with hens weighed somewhat more or with less air pollution counted per tonne.",
  "source": {
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
   "title": "\"Bad-cop\" cage-free corporate outreach in Asia (CE 2022 animal welfare report): Quick CEA",
@@ -67,6 +67,56 @@
    "explainer": "charityevals' species step, the same for every animal model: days of pain for each species, weighed by how much it can suffer relative to a chicken (Rethink Priorities)."
   }
  ],
+ "story": {
+  "sentence": "$1,000 pays for **{1000 / charity_discounted_costs|%} of a new charity's ten-year campaign** pressing South Korean companies to buy only cage-free eggs, moving hens out of battery cages for **{1000 * hen_years_per_donor_dollar} years of a hen's life**.",
+  "questions": {
+   "years_counted": "For how many years do the companies' cage-free pledges count before they would have come anyway, through a law or the market?",
+   "probability_of_success": "What is the chance the campaign wins pledges at all?",
+   "follow_through_rate": "What share of companies that pledge actually switch to cage-free eggs?",
+   "sads_per_hen_year": "How much suffering is a hen spared for each year she lives cage-free instead of in a battery cage?",
+   "mobiliser_share": "How much of the good the companies do by switching counts as the campaign's own?",
+   "attribution_share": "What share of the pledges does this charity win, as one of three groups campaigning in South Korea?",
+   "hen_years_per_layer_counted": "How many years out of a cage does each laying hen in the country count for, each year?"
+  },
+  "steps": [
+   {
+    "total": "1000|$",
+    "text": "given to the campaign"
+   },
+   {
+    "op": "× {(1000 * hen_years_per_donor_dollar) / 1000}",
+    "text": "years of a hen's life out of a battery cage per dollar, after the chance of winning, the pledges kept and the charity's share of the wins"
+   },
+   {
+    "total": "1000 * hen_years_per_donor_dollar",
+    "text": "years of a hen's life out of a battery cage"
+   },
+   {
+    "op": "× {(1000 * ced_chicken) / (1000 * hen_years_per_donor_dollar)}",
+    "text": "days of a hen's disabling pain spared in each"
+   },
+   {
+    "total": "1000 * ced_chicken",
+    "text": "days of a hen's disabling pain spared"
+   },
+   {
+    "op": "× {(1000 * ced_per_donor_dollar) / (1000 * ced_chicken)|%}",
+    "text": "the campaign's share; the rest is the companies' that make the switch"
+   },
+   {
+    "total": "1000 * ced_per_donor_dollar",
+    "text": "days of disabling pain counted as the campaign's"
+   },
+   {
+    "op": "× {result / (1000 * ced_per_donor_dollar)}",
+    "text": "years of healthy life for each, by how a hen's suffering compares with a person's"
+   },
+   {
+    "total": "result|y",
+    "text": "years of healthy life per $1,000"
+   }
+  ]
+ },
  "rows": [
   {
    "id": "fixed_charity_costs",
@@ -199,7 +249,7 @@
     "cell": "Quick CEA!B13"
    },
    "format": "integer",
-   "explainer": "Ambitious Impact's input: \"2020 data from Our World in Data\" (FAO). It counts the hens kept at one time, close to Statistics Korea's count of about 72.6 million laying hens at the end of 2020. A small share of them is already cage-free; the sheet doesn't subtract it.",
+   "explainer": "Ambitious Impact's input: \"2020 data from Our World in Data\" (the country's 2020 egg output, 766.5 million kg, over FAO's yield per hen). It counts the birds kept at one time, close to Statistics Korea's count of about 72.6 million at the end of 2020. A small share of them was already cage-free; no source we could read gives that share, so it isn't subtracted.",
    "section": "quick_cea"
   },
   {
@@ -757,16 +807,22 @@
    "id": "hen_years_per_layer_counted",
    "section": "hen_bridge",
    "domain": "positive",
-   "label": "Hen-years out of cages each year, per laying hen counted",
+   "label": "Years of a laying hen's life in laying housing each year, per bird counted",
    "format": "number",
    "value": {
-    "low": 0.95,
-    "best": 1,
-    "high": 1.384615385
+    "low": 0.7,
+    "best": 0.74,
+    "high": 1
    },
    "kind": "judgment",
    "published": 1.384615385,
-   "explainer": "Ours, not Ambitious Impact's. The sheet multiplies South Korea's laying hens by a hen's 72-week life to get hen-years each year, but its count (76 million, FAO via Our World in Data) is of the hens kept at one time, close to Statistics Korea's 72.6 million at the end of 2020: hens kept at one time each live one year in the barn or cage each year, so a hen counted is one hen-year a year, not 1.38. Our judgment: 1, from 0.95 (if FAO's count includes hens replaced during the year) to 1.38 (Ambitious Impact's reading, kept in the evaluator view)."
+   "explainer": "Ours, not Ambitious Impact's. The sheet multiplies South Korea's laying hens by a hen's 72-week life to get hen-years each year, but its count (76 million, Our World in Data: the country's 2020 egg output over FAO's yield per hen) is of the birds kept at one time, close to Statistics Korea's 72.6 million at the end of 2020; birds kept at one time live one year each year, not 1.38. That count also includes pullets under six months, which are not yet laying hens in laying housing, and the shared figure below is per year of a laying hen. Korea Rural Economic Institute's figures for March to May 2021 (66.11 million in all, 8.7% fewer than a year before; 45.85 million aged six months or older, 14.1% fewer) put March to May 2020 at about 72.4 million birds and 53.4 million of laying age: 0.74. Range 0.7 to 1 (1 if the rearing months in cages count like laying months; our judgment). Ambitious Impact's implied 1.385 is kept in the evaluator view.",
+   "source": {
+    "title": "Korea Rural Economic Institute, Agricultural Outlook (Statistics Korea livestock trend survey), as reported by Asia Economy, 14 March 2021",
+    "url": "https://view.asiae.co.kr/en/article/2021031408440893977",
+    "quote": "the average number of laying hens from March to May is expected to be 66.11 million, which is 8.7% less than last year ... the number of hens aged six months or older, which are important for egg production, is estimated to be 45.85 million ... 14.1% less than last year",
+    "retrieved": "2026-12-01"
+   }
   },
   {
    "id": "hen_years_per_donor_dollar",
@@ -790,7 +846,16 @@
    "label": "Suffering-adjusted days averted per dollar you give: laying hens",
    "format": "number",
    "formula": "hen_years_per_donor_dollar * sads_per_hen_year",
-   "explainer": "Hen-years out of cages times the suffering spared in each. No change in the number of hens is counted: a cage-free pledge changes how hens are kept, not how many eggs are bought, so no production response applies; caged eggs sold to other buyers and the companies' cost of the switch (a corporate pledge, with no regulator's analysis of its cost) aren't counted either."
+   "explainer": "Hen-years out of cages times the suffering spared in each. No change in the number of hens is counted: a cage-free pledge changes how hens are kept, not how many eggs are bought, so no production response applies. Two side effects are counted below: caged eggs sold to other buyers (the next row) and the extra greenhouse gases of cage-free hens (in the species step). The companies' cost of the switch isn't counted: a corporate pledge has no regulator's analysis of its cost."
+  },
+  {
+   "id": "se_leakage_share",
+   "section": "hen_bridge",
+   "label": "Side effect: caged eggs sold elsewhere and dearer eggs, as a share of the hens' gain",
+   "format": "percent",
+   "side_effect": "added",
+   "formula": "@sad_factors.cage_crate_market_leakage_share",
+   "explainer": "The shared figure: when a buyer stops taking caged eggs, some are sold to other buyers for a while (Norwood and Lusk's 0.91 eggs per egg not bought leaves about 9%), and dearer cage-free eggs move a few buyers to chicken meat. A harm, so negative: −10%, from −25% to 0. Fewer hens leave cages, so it scales the climate harm below by the same share."
   },
   {
    "id": "ced_chicken",
@@ -799,6 +864,48 @@
    "format": "number",
    "formula": "sads_chicken / @aim_sads.chicken_2024 * if($rp_species_weights, @welfare_ranges.chicken_vs_chicken, @aim_sads.chicken_2024 / @aim_sads.chicken_2024)",
    "explainer": "The suffering-adjusted days with the hen weight built into the shared 2024 figure (46% of a person's) taken out, which leaves days of a hen's disabling pain. A chicken counts as 1 here by definition; how a chicken's suffering compares with a person's is the chicken slider."
+  },
+  {
+   "id": "tco2e_bridged",
+   "section": "species",
+   "label": "Extra tonnes of CO2e per dollar you give (negative)",
+   "format": "small",
+   "formula": "-hen_years_per_donor_dollar * @climate.cage_free_extra_tco2e_per_hen_year",
+   "unit": "tCO2e / $",
+   "side_effect": "added",
+   "explainer": "A side effect (docs/normalization.md 2.16): cage-free hens eat more feed per egg, so the hens moved out of cages emit more (the shared figure, facts: climate.cage_free_extra_tco2e_per_hen_year). Counted as a harm. The hen-years are already per dollar you give and discounted."
+  },
+  {
+   "id": "methane_share",
+   "section": "species",
+   "label": "Share of the extra tonnes that are methane",
+   "format": "percent",
+   "formula": "@climate.egg_supply_chain_methane_share",
+   "explainer": "The shared figure for egg supply chains (facts/climate.json)."
+  },
+  {
+   "id": "air_pollution_weight",
+   "section": "species",
+   "label": "Air pollution these tonnes carry, relative to an average fossil-fuel tonne",
+   "format": "number",
+   "formula": "@climate.us_animal_farming_air_pollution_weight",
+   "explainer": "The shared figure for US animal farming's ammonia and fine particles, standing in for South Korea, for which no figure exists. Korea's farms sit nearer dense populations than most US farms, so its weight is, if anything, higher; the shared range (0.05 to 0.45) carries the doubt."
+  },
+  {
+   "id": "extra_deaths_per_tco2e",
+   "section": "species",
+   "label": "Air-pollution deaths per tonne, counted directly (none here)",
+   "format": "small",
+   "formula": "0",
+   "explainer": "0: the air pollution is in air_pollution_weight, so nothing is counted twice."
+  },
+  {
+   "id": "ced_from_tco2e",
+   "section": "species",
+   "label": "Extra tonnes, in chicken-equivalent pain days per dollar you give (negative)",
+   "format": "small",
+   "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+   "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one."
   },
   {
    "id": "mobiliser_share",
@@ -813,8 +920,8 @@
    "section": "species",
    "label": "Chicken-equivalent pain days averted per dollar you give",
    "format": "number",
-   "formula": "ced_chicken * mobiliser_share",
-   "explainer": "Times the charity's share of the good that the companies carry out (mobiliser_share).\n\nDays of disabling pain spared, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
+   "formula": "(ced_chicken + ced_from_tco2e) * (1 + se_leakage_share) * mobiliser_share",
+   "explainer": "The hens' gain plus the climate harm (negative), both cut by the caged eggs sold elsewhere, times the charity's share of the good that the companies carry out (mobiliser_share).\n\nDays of disabling pain spared, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
   }
  ],
  "output": {
@@ -830,58 +937,8 @@
   ]
  },
  "theoretical": {
-  "reason": "Charity Entrepreneurship's estimate of an idea it considered for its 2022 animal welfare round and did not recommend; no charity took it up, so nothing here comes from a charity's own results.",
+  "reason": "Charity Entrepreneurship's estimate of an idea it considered for its 2022 animal welfare round and did not recommend; no charity took it up, so nothing here comes from a charity's own results. The report's month is assumed from the same round's milkfish report (October 2022); this report is not reachable to us and the sheet carries no date.",
   "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_99a0019c8ec74ef0bc0b9e99b40a9d0f.pdf",
   "checked": "2026-12-01"
- },
- "story": {
-  "sentence": "$1,000 pays for **{1000 / charity_discounted_costs|%} of a new charity's ten-year campaign** pressing South Korean companies to buy only cage-free eggs, moving hens out of battery cages for **{1000 * hen_years_per_donor_dollar} years of a hen's life**.",
-  "questions": {
-   "years_counted": "For how many years do the companies' cage-free pledges count before they would have come anyway, through a law or the market?",
-   "probability_of_success": "What is the chance the campaign wins pledges at all?",
-   "follow_through_rate": "What share of companies that pledge actually switch to cage-free eggs?",
-   "sads_per_hen_year": "How much suffering is a hen spared for each year she lives cage-free instead of in a battery cage?",
-   "mobiliser_share": "How much of the good the companies do by switching counts as the campaign's own?",
-   "attribution_share": "What share of the pledges does this charity win, as one of three groups campaigning in South Korea?",
-   "hen_years_per_layer_counted": "How many years out of a cage does each laying hen in the country count for, each year?"
-  },
-  "steps": [
-   {
-    "total": "1000|$",
-    "text": "given to the campaign"
-   },
-   {
-    "op": "× {(1000 * hen_years_per_donor_dollar) / 1000}",
-    "text": "years of a hen's life out of a battery cage per dollar, after the chance of winning, the pledges kept and the charity's share of the wins"
-   },
-   {
-    "total": "1000 * hen_years_per_donor_dollar",
-    "text": "years of a hen's life out of a battery cage"
-   },
-   {
-    "op": "× {(1000 * ced_chicken) / (1000 * hen_years_per_donor_dollar)}",
-    "text": "days of a hen's disabling pain spared in each"
-   },
-   {
-    "total": "1000 * ced_chicken",
-    "text": "days of a hen's disabling pain spared"
-   },
-   {
-    "op": "× {(1000 * ced_per_donor_dollar) / (1000 * ced_chicken)|%}",
-    "text": "the campaign's share; the rest is the companies' that make the switch"
-   },
-   {
-    "total": "1000 * ced_per_donor_dollar",
-    "text": "days of disabling pain counted as the campaign's"
-   },
-   {
-    "op": "× {result / (1000 * ced_per_donor_dollar)}",
-    "text": "years of healthy life for each, by how a hen's suffering compares with a person's"
-   },
-   {
-    "total": "result|y",
-    "text": "years of healthy life per $1,000"
-   }
-  ]
  }
 }
