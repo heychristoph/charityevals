@@ -114,10 +114,11 @@ function RunBy({ charity, name }: { charity: string; name: string }) {
  * the Ideas page: every purely theoretical model, a row each, on the same scale but not ranked with the
  * charities (src/lib/use-results.ts ideaResults). */
 export default function Rankings({ cause, owner, ideas = false }: { cause?: string; owner?: string; ideas?: boolean }) {
-  const { results: all, av, pages } = useResults();
+  const site = useResults();
+  const { results: all, av } = site;
   const fig = useFigure(lib, av);
   const ticks = ticksFor(fig);
-  const results: (CharityResult | IdeaResult)[] = (ideas ? ideaResults(pages) : all).filter((r) => (!cause || r.charity.cause === cause) && (!owner || r.evaluators.some((x) => x.owner === owner)));
+  const results: (CharityResult | IdeaResult)[] = (ideas ? ideaResults(site) : all).filter((r) => (!cause || r.charity.cause === cause) && (!owner || r.evaluators.some((x) => x.owner === owner)));
   const keyOf = (r: CharityResult | IdeaResult) => ("model" in r ? r.model.id : r.charity.id);
   const flipRef = useFlip(results.map(keyOf).join());
   // A hub page shows its ideas under its rankings: each list needs its own caption id.
