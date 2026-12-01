@@ -1,13 +1,12 @@
 {
  "id": "vawg-community-activists-aim",
- "name": "Community activists against violence against women and girls: training local activists to change norms on partner violence (Ambitious Impact, 2023 idea report)",
+ "name": "Community activists against violence against women and girls in Angola: training local activists to change norms on partner violence (Ambitious Impact, 2023 idea report)",
  "kind": "charity",
  "cause": "global-health",
  "beneficiaries": {
-  "UGA": 0.5,
-  "RWA": 0.5
+  "AGO": 1
  },
- "beneficiaries_note": "The locations the sheet's bottom line reads (row labels naming Uganda, Rwanda), sharing equally.",
+ "beneficiaries_note": "The model's name: Community activists against violence against women and girls in Angola: training local activists to change norms on partner violence (Ambitious Impact, 2023 idea report).",
  "missing_data": {
   "thin_share": 1,
   "note": "Thin: an Ambitious Impact idea-stage estimate, made before the charity ran the work: reach and effect are projections from research on other programmes."
@@ -19,10 +18,10 @@
  "estimate_basis": "marginal",
  "source": {
   "publisher": "Ambitious Impact (Charity Entrepreneurship)",
-  "title": "Large-Scale Global Health: Violence Against Women and Girls (Community Activist Social Empowerment) (CE 2023 report): CEA. The report gives only the year of publication; dated March 2023, the month of its references' latest access date (3 March 2023)",
+  "title": "Large-Scale Global Health: Violence Against Women and Girls (Community Activist Social Empowerment) (CE 2023 report): CEA",
   "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_66904fd043c14d5399d1fc4174a13462.pdf",
   "sheet": "https://docs.google.com/spreadsheets/d/1KFi1YrBzwXIgcs-Q_epufZKOWV2LgJ5PcrtBT0GyZHQ/edit",
-  "published": "2023-03",
+  "published": "2023-05",
   "retrieved": "2026-12-01",
   "license": "AIM terms of use: non-commercial use and citation with attribution; no open licence found"
  },
@@ -40,7 +39,8 @@
  "sections": [
   {
    "id": "cea",
-   "title": "CEA"
+   "title": "CEA",
+   "explainer": "Ambitious Impact's CEA tab, traced from its bottom line (CEA!B30). The report gives only its year (\"Date of publication: 2023\"); it is dated May 2023 from the server copy of the PDF (last modified 5 May 2023; its references were last accessed on 3 March 2023, and the sheet was last updated on 6 January 2023)."
   },
   {
    "id": "calculations",
@@ -53,6 +53,18 @@
   {
    "id": "health_effects",
    "title": "Health effects"
+  },
+  {
+   "id": "household_income",
+   "title": "Income lost by the household",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: the site values income per person, so a fall in a household's income counts for everyone who lives on it."
+  },
+  {
+   "id": "deaths_by_age",
+   "title": "Health with deaths valued by age, and the benefit in our view",
+   "kind": "ours",
+   "explainer": "charityevals' step, not Ambitious Impact's: the deaths inside the Global Burden of Disease's DALYs are valued like every other death on the site."
   },
   {
    "id": "staff_pay",
@@ -98,16 +110,16 @@
     "text": "years of violence spared"
    },
    {
-    "op": "× {total_benefit_per_participant / total_years_free_from_ipv}",
-    "text": "years of healthy life for each, counting her health and her lost income"
+    "op": "× {total_benefit_per_participant * benefit_revaluation / total_years_free_from_ipv}",
+    "text": "years of healthy life for each, counting her health and her household's lost income"
    },
    {
-    "total": "-1000 * total_benefit_per_participant / incremental_cost_of_one_participant",
+    "total": "-1000 * total_benefit_per_participant * benefit_revaluation / incremental_cost_of_one_participant",
     "text": "years of healthy life, before weighing the evidence"
    },
    {
-    "op": "× {result / (-1000 * total_benefit_per_participant / incremental_cost_of_one_participant)|%}",
-    "text": "kept after weighing results nobody has measured yet, with your values"
+    "op": "× {result / (-1000 * total_benefit_per_participant * benefit_revaluation / incremental_cost_of_one_participant)|%}",
+    "text": "kept after weighing results nobody has measured and the estimate's age, with your values"
    },
    {
     "total": "result|y",
@@ -522,14 +534,14 @@
   },
   {
    "id": "converting_income_effect_to_daly_moral_weight",
-   "label": "Base-10 log units of income per DALY (Open Philanthropy's weight of 2)",
+   "label": "The sheet's divisor of 2 (Open Philanthropy's weight, applied to base-10 logs); in our view the shared rate per base-10 unit",
    "section": "economic_impacts",
    "source": {
     "title": "Source spreadsheet",
     "url": "https://docs.google.com/spreadsheets/d/1KFi1YrBzwXIgcs-Q_epufZKOWV2LgJ5PcrtBT0GyZHQ/edit",
     "cell": "Economic impacts!B37"
    },
-   "explainer": "**Changed for consistency.** Ambitious Impact's sheet turns lost income into DALYs by dividing the fall in log income by 2 ('Open Philanthropy weightage', Economic impacts!B37). Its logs are Google Sheets' LOG, which is base 10, so in effect a DALY is worth 2 / log10(2) = 6.64 years of doubled consumption, pinned in the evaluator view so the sheet reproduces. Our view uses the site's shared values: a base-10 log unit is ln(10) of log-consumption, valued at the shared value of income (Your values) and converted to healthy years at the shared rate (2.3 doublings a healthy year at the default), so the income part moves with both sliders like every income model; the health part is counted in DALYs directly.",
+   "explainer": "**Changed for consistency.** Ambitious Impact's sheet turns lost income into DALYs by dividing the fall in log income by 2 ('Open Philanthropy weightage', Economic impacts!B37). Its logs are Google Sheets' LOG, which is base 10, so in effect a DALY is worth 2 / log10(2) = 6.64 years of doubled consumption, pinned in the evaluator view so the sheet reproduces. Our view uses the site's shared values: a base-10 log unit is ln(10) of log-consumption, valued at the shared value of income (Your values) and converted to healthy years at the shared rate (2.3 doublings a healthy year at the default), so the income part moves with both sliders like every income model; the health part is counted in DALYs directly. In our view this chain is replaced after the bottom line by the household's income for every member (section 'Income lost by the household'), so the income counted there reads the same shared rates.",
    "formula": "$uov_per_daly / (ln(10) * $uov_per_ln_consumption)",
    "expected": 2
   },
@@ -1406,6 +1418,104 @@
    "explainer": "The sheet writes the fall in violence as a negative change, so its cost per DALY (CEA!B30) comes out as -$421.47; the report quotes it as $421.47 per DALY averted. This row turns the sign round and is Ambitious Impact's bottom line."
   },
   {
+   "id": "income_sharers",
+   "section": "household_income",
+   "label": "People who share the household's income (Angola)",
+   "format": "number",
+   "formula": "@household_size.angola",
+   "explainer": "The average household in Angola (DHS 2023), where the report says a new charity should start: everyone in it lives on the income the violence costs."
+  },
+  {
+   "id": "household_income_loss",
+   "section": "household_income",
+   "domain": "share",
+   "label": "Share of the household's income lost in a year of violence",
+   "format": "percent",
+   "formula": "change_in_total_household_income_per_year_free_from_ipv * loss_of_in_household_income_by_not_participating + loss_in_total_household_income_due_to_lack_of_workforce_part + healthcare_and_legal_costs_as_a_of_yearly_income_on_average",
+   "explainer": "Ambitious Impact's own parts, on one footing: the woman's lost work and productivity (Economic impacts!B14) times her share of household income, which the sheet puts at 25% (B19); the household income lost when she leaves work (B20, already a household share); and health and legal costs as a share of income (B23). The sheet adds the first at the woman's own income and counts the total for her alone (11.7%)."
+  },
+  {
+   "id": "household_ln_income_lost",
+   "section": "household_income",
+   "label": "Fall in the household's log income, this year and half of it the next",
+   "format": "number",
+   "formula": "-ln(1 - household_income_loss) - ln(1 - household_income_loss / 2) / (1 + discount_rate_for_benefits)",
+   "explainer": "Natural logs, as the shared value of income counts them; the following year's half loss (the sheet's assumption, Economic impacts!B30) discounted at the benefits' rate."
+  },
+  {
+   "id": "household_income_dalys_per_year_free",
+   "section": "household_income",
+   "label": "Healthy-year equivalents of the household's income kept, per year free from violence",
+   "format": "number",
+   "formula": "household_ln_income_lost * $uov_per_ln_consumption / $uov_per_daly * income_sharers",
+   "explainer": "Each member's fall in log income at the shared value of income (Your values), in healthy years at the shared rate, for everyone in the household."
+  },
+  {
+   "id": "household_income_benefit_per_participant",
+   "section": "household_income",
+   "label": "Household income kept per participant, in healthy-year equivalents",
+   "format": "number",
+   "formula": "-total_estimated_relative_reduction_in_violence_in_year_of_pr * household_income_dalys_per_year_free",
+   "explainer": "**Changed for consistency.** In place of Ambitious Impact's income row (income_benefit_from_program, 0.00085 per participant, kept in the evaluator view): the programme year's fall in violence, as the sheet counts income, times the household's income kept for every member, at the shared rates. Ambitious Impact counts the household's loss for the woman alone, in base-10 logs at Open Philanthropy's weight of 2 (Economic impacts!B5)."
+  },
+  {
+   "id": "death_value_in_dalys",
+   "section": "deaths_by_age",
+   "label": "Value of a death averted of a woman aged 15 to 49, in healthy years",
+   "format": "number",
+   "formula": "@moral_weights.uov_per_death_age_15_49 * $life_value_multiplier / $uov_per_daly",
+   "explainer": "Every death the site counts is valued by the age it happens at (docs/normalization.md, decision 2026-10-31 #4): GiveWell's moral weight for a death at 15 to 49, the ages of the women affected, times how much Your values weigh a life, in healthy years at the shared rate."
+  },
+  {
+   "id": "ipv_deaths_per_daly",
+   "section": "deaths_by_age",
+   "label": "Deaths per DALY of partner violence (GBD 2021, women 15-49, Eastern sub-Saharan Africa)",
+   "format": "number",
+   "formula": "@ipv.death_rate_women_15_49_eastern_ssa / @ipv.daly_rate_women_15_49_eastern_ssa",
+   "explainer": "The Global Burden of Disease's deaths and DALYs attributable to partner violence among women 15-49, the nearest shared figures (facts: ipv): how many deaths each of its DALYs carries."
+  },
+  {
+   "id": "ipv_yll_per_death",
+   "section": "deaths_by_age",
+   "domain": "positive",
+   "label": "Years GBD counts as lost for each death from partner violence",
+   "format": "number",
+   "unit": "years",
+   "value": {
+    "low": 40,
+    "best": 50,
+    "high": 58
+   },
+   "kind": "judgment",
+   "explainer": "To take the deaths out of the DALYs: GBD counts a death's years against its reference life table, about 58 years left at 30 and about 40 at 45; partner-violence deaths among women 15-49 come mostly between 25 and 45. Our judgment 50, 40 to 58."
+  },
+  {
+   "id": "gbd_daly_revaluation",
+   "section": "deaths_by_age",
+   "format": "percent",
+   "label": "Our value of one GBD-based DALY of partner violence (deaths valued by age), per DALY",
+   "formula": "1 - ipv_deaths_per_daly * ipv_yll_per_death + ipv_deaths_per_daly * death_value_in_dalys",
+   "published": 1,
+   "explainer": "**Changed for consistency.** The burdens Ambitious Impact averages count deaths as GBD's years of life lost, untouched by the value-of-life slider. Our view splits each such DALY into the illness part (kept) and the deaths behind the rest, valued by age like every death on the site. The evaluator view keeps the DALYs as they are (1)."
+  },
+  {
+   "id": "deaths_share_of_health",
+   "section": "deaths_by_age",
+   "format": "percent",
+   "label": "Share of the health burden from estimates that count deaths as GBD years of life lost",
+   "formula": "(method_1_ihme_daly_burden_women_affected * method_1_ihme_avg_weights + method_2_ferrari_et_al_2022_daly_burden_women_affected * method_2_ferrari_et_al_2022_avg_weights + (method_3_self_derivation_hiv_burden_attributable_to_vawg + interpersonal_violence_i_e_physical_effects_burden_attributa) * method_3_self_derivation_avg_weights) / (i_have_take_the_average_of_the_three_average * (method_1_ihme_avg_weights + method_2_ferrari_et_al_2022_avg_weights + method_3_self_derivation_avg_weights))",
+   "explainer": "The parts of the weighted health burden that rest on GBD DALYs with deaths inside: IHME's burden of partner violence, Ferrari and colleagues' figure built on it, and the author's HIV and injury rows. Depression, anxiety and the other illnesses carry no deaths; suicide is already valued by age in its own row."
+  },
+  {
+   "id": "benefit_revaluation",
+   "section": "deaths_by_age",
+   "format": "percent",
+   "label": "Our benefit per participant, per DALY-equivalent of Ambitious Impact's bottom line",
+   "formula": "(-total_daly_benefit_including_flow_through_effect * (1 - deaths_share_of_health * (1 - gbd_daly_revaluation)) + household_income_benefit_per_participant) / -total_benefit_per_participant",
+   "explainer": "Health with the deaths inside the GBD-based burdens valued by age, plus the household's income kept, over the benefit the bottom line counts (health plus the woman's income). 1 would mean no change. The evaluator view keeps Ambitious Impact's benefit (1).",
+   "published": 1
+  },
+  {
    "id": "staff_cost_share",
    "section": "staff_pay",
    "label": "Staff pay as a share of program cost",
@@ -1440,8 +1550,8 @@
    "id": "dalys_per_dollar",
    "section": "bottom_line",
    "label": "DALYs averted per dollar",
-   "formula": "(1 / cost_per_daly_averted) * donor_cost_share",
-   "explainer": "With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
+   "formula": "(1 / cost_per_daly_averted) * benefit_revaluation * donor_cost_share",
+   "explainer": "Ambitious Impact's DALY-equivalents per dollar, with our benefit per participant in place of its own (household income for everyone in the household, deaths valued by age). With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
   }
  ],
  "output": {
@@ -1453,7 +1563,7 @@
    "unit": "$ per DALY-equivalent averted (health and women's income, no country)"
   }
  },
- "summary": "Ambitious Impact's 2023 estimate for a new charity that would recruit and train local community activists to change norms on intimate partner violence, using the SASA! community mobilisation approach of Raising Voices. No charity took the idea up: AIM decided not to recommend it. Its bottom line is $421 per DALY-equivalent averted: a participant's cost of about $12 (the average of three costed programmes in Uganda and Rwanda) against a fall in partner violence averaged over six trials, valued in health and, for a small part, in women's lost income. Our view values that income, and the deaths by suicide inside the health burden, with the site's shared rates, and discounts the second year's benefits.",
+ "summary": "Ambitious Impact's 2023 estimate for a new charity that would recruit and train local community activists to change norms on intimate partner violence, using the SASA! community mobilisation approach of Raising Voices. No charity took the idea up: AIM decided not to recommend it. Its bottom line is $421 per DALY-equivalent averted: a participant's cost of about $12 (the average of three costed programmes in Uganda and Rwanda) against a fall in partner violence averaged over six trials, valued in health and, for a small part, in women's lost income. Our view counts the household's lost income for everyone who lives on it (in Angola, where the report says a new charity should start), values that income and the deaths inside the health burden with the site's shared rates, and discounts the second year's benefits.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of an idea for a new charity, which it decided not to recommend; no charity took the idea up.",
   "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_66904fd043c14d5399d1fc4174a13462.pdf",
