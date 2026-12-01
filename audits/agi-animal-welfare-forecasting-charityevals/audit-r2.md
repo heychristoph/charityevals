@@ -1,6 +1,6 @@
 # Audit: agi-animal-welfare-forecasting-charityevals, round 2
-Result: 5.903e-8 uov/$ = 2.566e-5 years of healthy life per 1,000 dollars (range 2.851e-6–1.751e-4, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 2.199e-4 (×0.117). Verdict: passes.
-Model-sha: 67d6257e3ff6fa94d993e85a87eeb516b7a542cadc915d1206b66993347d6e1f
+Result: 5.903e-8 uov/$ = 2.566e-5 years of healthy life per 1,000 dollars (range 2.851e-6–1.751e-4, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 2.199e-4 (×0.117). Verdict: pass.
+Model-sha: 994f3c80492c19339bcb13a35f0c3c4404fb0cc1f7a42743076b56e1ea691508
 Rules: 0.5.11
 Scope: scoped verification (Rounds): round 1's three mediums and the changes made for them (commit c4f52c71), plus anything those changes broke. Lows are the builder's and are not re-opened; two small new lows are noted below for the builder.
 Preflight: pass (one low line: generated/distributions.json stale; run `npx tsx scripts/summaries.ts`).
@@ -37,3 +37,5 @@ Previous round: audit-r1.md (0 high, 3 medium, 9 low). Result moved 3.055e-5 →
 Next: `daly_per_sad`, `share_informed`, `evidence_adj`. The write-up's "What drives the result" still matches this order.
 
 What would most improve the model: unchanged from round 1, a measured share of spending changed by scenario work (a follow-up of the 2025 wargames' players), replacing `share_changed`.
+
+Re-stamped (1 Dec 2026): Round 2's two wording lows fixed (counterfactual_adj explainer and source note, write-up); no value changed. Verdict line set to the receipt format (pass). Mechanical: headline unchanged, against c4f52c71.
