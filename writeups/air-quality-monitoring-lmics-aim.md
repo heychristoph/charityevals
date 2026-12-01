@@ -1,6 +1,6 @@
 ### Summary
 
-This is an idea, not a charity. In its August 2025 report Ambitious Impact (AIM) recommends founding a support organisation for the local teams in low- and middle-income countries that set up air-quality monitors and push their cities and governments to act on what the data show. It would run training "bootcamps" that help promising teams win funding (from funders such as EPIC's Clean Air Fund), and help teams that are already funded succeed, with shared learning, monitoring and evaluation and source studies. AIM puts its cost at about $42 per DALY averted; carried on by the site's standard steps it comes to about **{{result}} years of healthy life per 1,000 dollars**. No charity has been founded from the idea (AIM's list of incubated charities, checked December 2026).
+This is an idea, not a charity. In its August 2025 report Ambitious Impact (AIM) recommends founding a support organisation for the local teams in low- and middle-income countries that set up air-quality monitors and push their cities and governments to act on what the data show. It would run training "bootcamps" that help promising teams win funding (from funders such as EPIC's Clean Air Fund), and help teams that are already funded succeed, with shared learning, monitoring and evaluation and source studies. AIM puts its cost at about $42 per DALY averted; carried on by the site's standard steps it comes to about **{{result}} years of healthy life per 1,000 dollars**. No charity had been founded from the idea as of December 2026 (the latest cohort on AIM's list of incubated charities is 2026 H1).
 
 ### How the model works
 
@@ -13,10 +13,11 @@ This is AIM's spreadsheet re-implemented cell by cell, traced from its final cos
 
 ### Where we differ from Ambitious Impact
 
-- **Discounting** (changed for consistency): AIM discounts health at 1.4% a year and costs at a fixed 4%; our view discounts both at the shared rate (Your values, 4% by default). The health benefits come 16 or more years after the money, so this lowers the result by about a third.
+- **Discounting** (changed for consistency): AIM discounts health at 1.4% a year and costs at a fixed 4%; our view discounts both at the shared rate (Your values, 4% by default). The health benefits come 16 or more years after the money, so this lowers the result by nearly two-fifths.
 - **Credit for the work others do** (our step): the cleaner air comes from the local teams' work, paid for by their funders, and from the measures governments, agencies and polluters take. The charity gets the shared mobiliser's share of that good ({{row:mobiliser_share}} by default); AIM credits it in full.
 - **Years a change counts** (changed for consistency): for the stronger teams AIM counts 7 years by which the city's measures come earlier; our view counts the shared years a won change counts ({{row:number_of_years_that_impact_spread_over_suggest_1_40_min_1}} by default). For the teams newly funded AIM's 2 years stay, capped at the same shared years.
 - **Deaths valued by age** (changed for consistency): AIM's DALYs are GBD's, mostly years of life lost. Our view splits each into illness and the deaths behind it (25.5 DALYs per death, GBD 2021, world) and values those deaths by age like every death on the site, so each of AIM's DALYs is worth {{row:gbd_daly_revaluation}} of a healthy year at the defaults.
+- **Chance the new charity succeeds** (changed for consistency): AIM's sheet takes a 100% chance that the charity succeeds, since it delivers its training and support directly. Our view reads the site's one shared chance that a not-yet-proven organisation succeeds ({{row:probability_of_success_suggest_100_for_direct_25_for_policy}}, AIM's own figure from another of its models); a charity that fails runs until year 4, so each success costs more.
 - **First-year budget** (changed for consistency): the shared figure for a new charity's first year, the same $130,000 with its range.
 - **Thin evidence** (our step): an idea-stage estimate, so the whole result takes the site's missing-data discount.
 - **Staff pay** (our step): with credit by share of resources on, staff's forgone pay counts as part of the cost (off by default).
@@ -27,13 +28,14 @@ This is AIM's spreadsheet re-implemented cell by cell, traced from its final cos
 
 - **The long chain**: from the charity's work to the teams, from the teams to measures that cut pollution, and from cleaner air to health. AIM itself says the true figure could be ten times higher or lower.
 - **How much a successful team cuts pollution**: the 3.9 µg/m³ comes from one study of US embassy monitors; AIM's note says the study's figure is a yearly, cumulative fall, so treating it as one-off may understate it.
-- **How much the charity adds**: the tenth more success, the 65% shares and the two years of speed-up are guesses.
+- **How much the charity adds**: the tenth more success, the 65% shares and the two years of speed-up are guesses. AIM gives no ranges; the ranges on its main guesses are ours, wide enough to reflect its own order-of-magnitude warning.
 - **Timing**: 16 years before health improves, under the shared discount rate, weighs heavily.
 
 ### What isn't modelled
 
 - The climate benefit (above), and other gains from cleaner air such as crops and visibility.
 - Measures that reach beyond the city a team works in (AIM notes EPIC aims for country-wide effects).
+- The costs to those who carry out the measures (cities, agencies, polluters): no analysis gives a cost for the unspecified measures the teams win, so none is counted.
 - Founders' and funders' alternatives are not subtracted, as for every charity on the site.
 
 ### Sources
