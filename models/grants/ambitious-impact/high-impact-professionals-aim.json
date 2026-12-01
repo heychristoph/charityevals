@@ -490,10 +490,19 @@
    "explainer": "The sheet's Sam year-1 formula reads this column (D9), one column to the right, as its Vaidehi and Joey year-1 formulas do. Ambitious Impact's own judgment (filed as a judgment, not an estimate)."
   },
   {
+   "id": "comparators_own_effect",
+   "label": "Share of the comparable organisations' money moved that they caused (their own effect)",
+   "section": "ratio",
+   "formula": "@meta.own_effect_share",
+   "format": "percent",
+   "published": 1,
+   "explainer": "Changed for consistency: the site counts a meta charity's money moved only for the giving it caused (docs/normalization.md 2.8, 'its own effect'; the site's models of The Life You Can Save and One for the World take the same step). The Life You Can Save's, REG's and One for the World's ratios are their recorded money moved per dollar spent ('donations we are highly confident we directly influenced', The Life You Can Save 2016), not the giving they caused, so our view multiplies them by the shared own-effect share, {{row:comparators_own_effect}}. The industry average (a charity's own fundraising return) and Giving What We Can's figure (its impact page's counterfactual-adjusted ratio) don't take it. The evaluator view uses AIM's gross ratios ({{row:comparators_own_effect:evaluator}})."
+  },
+  {
    "id": "ratio_lev_y1_v",
    "label": "Year 1: dollars raised per dollar spent, comparable organisations (Vaidehi)",
    "section": "ratio",
-   "formula": "wavg(ratio_w_each_y1_vj, ratio_industry, ratio_w_each_y1_vj, ratio_tlycs_y1, ratio_w_each_y1_vj, ratio_reg_y1, ratio_w_each_y1_vj, ratio_oftw_y1, ratio_w_each_y1_vj, ratio_gwwc_y1) * (1 - survivorship_j)",
+   "formula": "wavg(ratio_w_each_y1_vj, ratio_industry, ratio_w_each_y1_vj, ratio_tlycs_y1 * comparators_own_effect, ratio_w_each_y1_vj, ratio_reg_y1 * comparators_own_effect, ratio_w_each_y1_vj, ratio_oftw_y1 * comparators_own_effect, ratio_w_each_y1_vj, ratio_gwwc_y1) * (1 - survivorship_j)",
    "expected": 4.36,
    "format": "number",
    "source": {
@@ -506,7 +515,7 @@
    "id": "ratio_lev_y1_j",
    "label": "Year 1: dollars raised per dollar spent, comparable organisations (Joey)",
    "section": "ratio",
-   "formula": "wavg(ratio_w_each_y1_vj, ratio_industry, ratio_w_each_y1_vj, ratio_tlycs_y1, ratio_w_each_y1_vj, ratio_reg_y1, ratio_w_each_y1_vj, ratio_oftw_y1, ratio_w_each_y1_vj, ratio_gwwc_y1) * (1 - survivorship_s)",
+   "formula": "wavg(ratio_w_each_y1_vj, ratio_industry, ratio_w_each_y1_vj, ratio_tlycs_y1 * comparators_own_effect, ratio_w_each_y1_vj, ratio_reg_y1 * comparators_own_effect, ratio_w_each_y1_vj, ratio_oftw_y1 * comparators_own_effect, ratio_w_each_y1_vj, ratio_gwwc_y1) * (1 - survivorship_s)",
    "expected": 3.924,
    "format": "number",
    "source": {
@@ -520,7 +529,7 @@
    "id": "ratio_lev_y1_s",
    "label": "Year 1: dollars raised per dollar spent, comparable organisations (Sam)",
    "section": "ratio",
-   "formula": "wavg(ratio_w_industry_s, ratio_industry, ratio_w_org_s, ratio_tlycs_y1, ratio_w_org_s, ratio_reg_y1, ratio_w_org_s, ratio_oftw_y1, ratio_w_org_s, ratio_gwwc_y1) * (1 - survivorship_yours)",
+   "formula": "wavg(ratio_w_industry_s, ratio_industry, ratio_w_org_s, ratio_tlycs_y1 * comparators_own_effect, ratio_w_org_s, ratio_reg_y1 * comparators_own_effect, ratio_w_org_s, ratio_oftw_y1 * comparators_own_effect, ratio_w_org_s, ratio_gwwc_y1) * (1 - survivorship_yours)",
    "expected": 4.52,
    "format": "number",
    "source": {
@@ -533,7 +542,7 @@
    "id": "ratio_lev_y3_v",
    "label": "Year 3: dollars raised per dollar spent, comparable organisations (Vaidehi)",
    "section": "ratio",
-   "formula": "(ratio_w_industry_y3_vj * ratio_industry + ratio_w_org_y3_vj * ratio_tlycs_y3 + ratio_w_org_y3_vj * ratio_reg_y3 + ratio_w_org_y3_vj * ratio_oftw_y3 + ratio_w_gwwc_y3_vj * ratio_gwwc_y3) / (ratio_w_industry_y3_vj + 3 * ratio_w_org_y3_vj + ratio_w_gwwc_y3_vj) * (1 - survivorship_j)",
+   "formula": "(ratio_w_industry_y3_vj * ratio_industry + ratio_w_org_y3_vj * ratio_tlycs_y3 * comparators_own_effect + ratio_w_org_y3_vj * ratio_reg_y3 * comparators_own_effect + ratio_w_org_y3_vj * ratio_oftw_y3 * comparators_own_effect + ratio_w_gwwc_y3_vj * ratio_gwwc_y3) / (ratio_w_industry_y3_vj + 3 * ratio_w_org_y3_vj + ratio_w_gwwc_y3_vj) * (1 - survivorship_j)",
    "expected": 9.803333333,
    "format": "number",
    "source": {
@@ -547,7 +556,7 @@
    "id": "ratio_lev_y3_j",
    "label": "Year 3: dollars raised per dollar spent, comparable organisations (Joey)",
    "section": "ratio",
-   "formula": "(ratio_w_industry_y3_vj * ratio_industry + ratio_w_org_y3_vj * ratio_tlycs_y3 + ratio_w_org_y3_vj * ratio_reg_y3 + ratio_w_org_y3_vj * ratio_oftw_y3 + ratio_w_gwwc_y3_vj * ratio_gwwc_y3) / (ratio_w_industry_y3_vj + 3 * ratio_w_org_y3_vj + ratio_w_gwwc_y3_vj) * (1 - survivorship_j)",
+   "formula": "(ratio_w_industry_y3_vj * ratio_industry + ratio_w_org_y3_vj * ratio_tlycs_y3 * comparators_own_effect + ratio_w_org_y3_vj * ratio_reg_y3 * comparators_own_effect + ratio_w_org_y3_vj * ratio_oftw_y3 * comparators_own_effect + ratio_w_gwwc_y3_vj * ratio_gwwc_y3) / (ratio_w_industry_y3_vj + 3 * ratio_w_org_y3_vj + ratio_w_gwwc_y3_vj) * (1 - survivorship_j)",
    "expected": 9.803333333,
    "format": "number",
    "source": {
@@ -560,7 +569,7 @@
    "id": "ratio_lev_y3_s",
    "label": "Year 3: dollars raised per dollar spent, comparable organisations (Sam)",
    "section": "ratio",
-   "formula": "wavg(ratio_w_industry_s, ratio_industry, ratio_w_org_s, ratio_tlycs_y3, ratio_w_org_s, ratio_reg_y3, ratio_w_org_s, ratio_oftw_y3, ratio_w_org_s, ratio_gwwc_y3) * (1 - survivorship_s)",
+   "formula": "wavg(ratio_w_industry_s, ratio_industry, ratio_w_org_s, ratio_tlycs_y3 * comparators_own_effect, ratio_w_org_s, ratio_reg_y3 * comparators_own_effect, ratio_w_org_s, ratio_oftw_y3 * comparators_own_effect, ratio_w_org_s, ratio_gwwc_y3) * (1 - survivorship_s)",
    "expected": 6.58035,
    "format": "number",
    "source": {
@@ -2696,7 +2705,7 @@
   {
    "id": "organisation_success",
    "section": "timing",
-   "label": "Share of new organisations like this one that succeed",
+   "label": "Chance this new fundraising organisation gets established",
    "formula": "@meta.success_chance_new_org",
    "format": "percent",
    "single_event": true,
@@ -2769,15 +2778,36 @@
    "format": "percent",
    "side_effect": "added",
    "published": 0,
-   "explainer": "Good and harm beyond the donations the sheet counts: the '+' of earning to give + (professional skills brought to EA organisations, advisory boards, retention of people in the community, coordination; the sheet lists movement building at 10%, coordination 5%, outreach 1% and retention 10% of the impact in Main Calculations!D66:D69 but adds none of it), and the risks the report names (fewer people in direct work, a less diverse community, donors funding risky projects). The shared figure for a fundraising organisation's side effects (facts/meta.json): 5% (−5% to +20%) of the modelled value; the evaluator view has none."
+   "explainer": "Good and harm beyond the donations the sheet counts, other than the '+' work, which has its own row (plus_work_share): gifts and giving norms its community spreads that are never counted (positive), and the risks the report names (fewer people in direct work, a less diverse community, donors funding risky projects). The shared figure for a fundraising organisation's side effects (facts/meta.json): 5% (−5% to +20%) of the modelled value; the evaluator view has none."
+  },
+  {
+   "id": "plus_work_share",
+   "domain": "share",
+   "section": "bridge",
+   "label": "Value of the '+' work (skills, advice and community for EA organisations), as a share of the donations' value",
+   "value": {
+    "low": 0.05,
+    "best": 0.2,
+    "high": 0.37
+   },
+   "kind": "judgment",
+   "format": "percent",
+   "side_effect": "added",
+   "published": 0,
+   "source": {
+    "title": "Source spreadsheet: 'Other impact (20%)' (movement building, coordination, outreach, retention)",
+    "url": "https://docs.google.com/spreadsheets/d/1KLwZ4zoZgxJuSR_IkR3rTy5lPWYieJRFC-o-oO48Jak/edit",
+    "cell": "'Main Calculations'!A64:D69"
+   },
+   "explainer": "Our judgment. A quarter to 30% of the organisation's time goes to the '+' of earning to give + (other_goals_time_v, other_goals_time_s): professional skills brought to EA organisations, advisory boards, coordination and keeping people in the community. AIM's sheet cuts the donations for that time but adds none of its value, though it heads it 'Other impact (20%)' and lists movement building 10%, coordination 5%, outreach 1% and retention 10% (Main Calculations A64:D69). Best guess AIM's own 20% of the donations' value; low 5%; high 37%, the '+' time valued at the fundraising rate (27% of time over the 73% left for fundraising). The evaluator view has none, as the sheet."
   },
   {
    "id": "raised_per_donor_dollar",
    "section": "bridge",
    "label": "Donations raised per dollar you give, after our steps",
-   "formula": "leverage_y3 * carryover_discount * success_adjustment * donor_cost_share * (1 + side_effects_share)",
+   "formula": "leverage_y3 * carryover_discount * success_adjustment * donor_cost_share * (1 + side_effects_share + plus_work_share)",
    "format": "number",
-   "explainer": "Ambitious Impact's year-3 leverage ratio, with the earlier years' giving discounted for its wait, the shared chance of success, staff's forgone pay (with credit by share of resources on) and the side effects."
+   "explainer": "Ambitious Impact's year-3 leverage ratio, with the earlier years' giving discounted for its wait, the shared chance of success, staff's forgone pay (with credit by share of resources on), the side effects and the value of the '+' work."
   },
   {
    "id": "value_global_health",
