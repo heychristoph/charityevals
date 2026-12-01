@@ -49,6 +49,65 @@
       "explainer": "The same as the cage-to-aviary figure, for hens starting in 'enriched' (furnished) cages, as in the EU since 2012. Smaller because enriched cages are less bad.\n\nThe range (half to double) is ours: ACE gives a point value, and the cage-to-aviary figure moved by 2× between ACE's own models."
     },
     {
+      "id": "sads_per_hen_keel_fractured_2026",
+      "domain": "positive",
+      "label": "SADs from keel bone fractures in a cage-free laying hen that fractures her keel, over one laying cycle",
+      "change": "the pain of the keel (breastbone) fractures a laying hen in a cage-free system suffers over a laying cycle (onset of lay at about 20 weeks to depopulation at about 70), counted whole: averting a share of it is that share of this figure",
+      "unit": "SADs / hen with keel fractures",
+      "format": "number",
+      "value": {
+        "low": 10,
+        "best": 34,
+        "high": 50
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Schuck-Paim, Negro-Calduch, Salinas-Salazar and Alonso (2021), Quantifying Pain in Laying Hens, chapter 3: Keel bone fractures (Welfare Footprint Project)",
+        "url": "https://welfarefootprint.org/publications/laying-hens-ch03.pdf",
+        "page": "p. 14",
+        "quote": "fractured layers are expected to experience an average of approximately 159 [143-334] hours of disabling pain, 2,248 [1617-2879] hours in hurtful pain and 1,812 [1312-2312] hours in discomfort (annoying pain) as a result of three keel fractures",
+        "note": "2026 SADs (days in disabling-pain equivalents, no species weight). Welfare Footprint's hours for a hen with three fractures (its assumption: the first at about 30 weeks, then every 10 weeks; awake hours only), weighted by the 2026 SADs' intensity weights (sad_factors.pain_weight_hurtful_2026 0.245 and pain_weight_annoying_2026 0.057, from ACE's 2026 SADs sheet): 159 + 2,248 × 0.245 + 1,812 × 0.057 = 813 hours, 33.9 days of 24 hours, so 34. Welfare Footprint's keel pain-tracks put the moment of fracture at disabling pain and give no excruciating time, so none is added. Three fractures fits a fractured hen at the end of lay: a radiographic study found 97% of hens fractured with 3.09 fractures per keel on average at 61 weeks (Baur et al. 2020, https://doi.org/10.3389/fvets.2020.00129). High end: Welfare Footprint's upper bounds (334 + 2,879 × 0.245 + 2,312 × 0.057 = 1,171 hours, 48.8 days), rounded to 50. Low end: 10, for a hen with fewer and later fractures (Welfare Footprint's lower bounds give 25.6 days for three) and anchored on ACE's own 2026 cage-free hen, 12.6 SADs a year for all harms (same sheet), which counts far less keel pain than Welfare Footprint does. Welfare Footprint notes that no study measures the duration of pain after a fracture directly; its hours rest on pain-tracks from the healing literature (80% of fractures heal within 35 days, many with malunion and chronic pain, EFSA 2023).",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The suffering a laying hen in a barn, aviary or free-range system goes through from keel bone fractures over her laying life, in suffering-adjusted days with no species weight (2026 version): the acute pain of each fracture and the weeks of pain while it heals, often badly. Most cage-free hens fracture their keel at least once by the end of lay, many several times.\n\nFrom Welfare Footprint's estimate for a hen with three fractures (about 160 hours of disabling pain, 2,250 of hurtful and 1,800 of annoying), weighted as the 2026 SADs weight pain intensities: about 34 days of disabling-pain equivalent, from 10 (fewer, later fractures, and the lower keel pain implied by ACE's 2026 figure for a whole cage-free hen) to 50 (Welfare Footprint's upper bounds). A model that averts part of hens' fractures multiplies the share of hens fractured, the share of that pain averted and this figure."
+    },
+    {
+      "id": "pain_weight_hurtful_2026",
+      "domain": "share",
+      "label": "Weight of a day of hurtful pain against a day of disabling pain (2026 SADs)",
+      "unit": "disabling-pain days / hurtful-pain day",
+      "format": "number",
+      "value": 0.245,
+      "kind": "observed",
+      "source": {
+        "title": "ACE, 2026 SADs summary sheet (Ambitious Impact's v2 SADs: days by pain intensity and days in disabling-pain equivalents, per species)",
+        "url": "https://docs.google.com/spreadsheets/d/14D-LlxdO88dVXyY9FlNJd6oJfX9PCCIJCKavTERTQEU/edit",
+        "retrieved": "2026-12-01",
+        "cell": "Battery caged hen, rows 3-7",
+        "quote": "Hurtful pain,62.8,15.4 (days, days in disabling pain-equivalents)",
+        "note": "15.4 / 62.8 = 0.245; the same ratio for every species in the sheet (cage-free hen 27.3 → 6.7, sows 246.6 → 60.4)."
+      },
+      "explainer": "How a day of hurtful pain counts against a day of disabling pain in Ambitious Impact's 2026 SADs (its v2 SADs, as ACE's 2026 summary sheet converts them): 0.245. A figure 'in 2026 SADs' built from hours by pain intensity (Welfare Footprint's pain-tracks) weights them with this and pain_weight_annoying_2026, so it is on the basis @aim_sads.<s>_2026 = 1 assumes."
+    },
+    {
+      "id": "pain_weight_annoying_2026",
+      "domain": "share",
+      "label": "Weight of a day of annoying pain against a day of disabling pain (2026 SADs)",
+      "unit": "disabling-pain days / annoying-pain day",
+      "format": "number",
+      "value": 0.057,
+      "kind": "observed",
+      "source": {
+        "title": "ACE, 2026 SADs summary sheet (Ambitious Impact's v2 SADs: days by pain intensity and days in disabling-pain equivalents, per species)",
+        "url": "https://docs.google.com/spreadsheets/d/14D-LlxdO88dVXyY9FlNJd6oJfX9PCCIJCKavTERTQEU/edit",
+        "retrieved": "2026-12-01",
+        "cell": "Battery caged hen, rows 3-7",
+        "quote": "Annoying pain,131.3,7.5 (days, days in disabling pain-equivalents)",
+        "note": "7.5 / 131.3 = 0.057; the same ratio for every species in the sheet (cage-free hen 59.4 → 3.4)."
+      },
+      "explainer": "How a day of annoying pain (discomfort) counts against a day of disabling pain in Ambitious Impact's 2026 SADs, as ACE's 2026 summary sheet converts them: 0.057. Read with pain_weight_hurtful_2026."
+    },
+    {
       "id": "sads_per_broiler_bcc",
       "domain": "positive",
       "label": "SADs averted per broiler chicken raised under Better Chicken Commitment standards",
