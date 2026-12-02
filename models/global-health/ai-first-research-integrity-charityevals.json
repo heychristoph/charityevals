@@ -165,9 +165,9 @@
    "label": "Forensic analysts at full size (full-time equivalents)",
    "format": "number",
    "value": {
-    "low": 2,
-    "best": 3,
-    "high": 5
+    "low": 1.25,
+    "best": 1.75,
+    "high": 3
    },
    "kind": "judgment",
    "source": {
@@ -178,7 +178,7 @@
     "retrieved": "2026-12-01"
    },
    "unit": "people",
-   "explainer": "The idea's own planned team (our plan; the source gives none): people who check what the AI pipeline flags, ask authors for data, adjudicate, and write to journals and review groups. Anchored on the Medical Evidence Project (part-time analysts and an editor under one director on $450,000 a year) and on the hours the reach below needs; fewer than two can't keep up with the flags, more than five would be a larger organisation than the budget's fixed costs carry."
+   "explainer": "The idea's own planned team (our plan; the source gives none): people who check what the AI pipeline flags, ask authors for data, adjudicate, and write to journals and review groups. Sized to the hours the reach below needs at AI-first speed: hours_needed over four years at the later years' average size of 1,600 working hours, about 1.6 full-time analysts, rounded up to two people, one part-time. Checking every trial by hand would need about a quarter more (hours_needed_without_ai). In line with the Medical Evidence Project's part-time analysts and an editor under one director on $450,000 a year. Three if flagged trials take longer or the field is larger; 1.25 if the field left is smaller."
   },
   {
    "id": "analyst_cost_per_fte",
@@ -401,11 +401,41 @@
    "explainer": "A full assessment by a person (45 minutes median with INSPECT-SR), a data request to the authors and their reply (Weibel et al. had 35 replies to 165 queries), adjudication by a second analyst, and a letter to the journal and the review group. Weibel et al. note that senior reassessment and correspondence 'substantially exceeded' the first assessment's time. AI drafts the letters and assembles the evidence, but the judgment and sign-off stay with people."
   },
   {
+   "id": "share_field_not_yet_screened",
+   "domain": "share",
+   "section": "reach",
+   "label": "Share of the field not yet screened by Cochrane's own trustworthiness checks",
+   "format": "percent",
+   "value": {
+    "low": 0.6,
+    "best": 0.75,
+    "high": 0.9
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Weeks, Cuthbert and Alfirević (2023), Trustworthiness assessment as an inclusion criterion for systematic reviews: what is the impact on results? Cochrane Evidence Synthesis and Methods 1(10):e12037",
+    "url": "https://doi.org/10.1002/cesm.12037",
+    "page": "Abstract, Results",
+    "quote": "Ninety-three out of 374 included studies (25%) were reclassified as \"excluded\" or \"awaiting classification.\" The number of included RCTs was reduced in 14 out of 18 reviews. Six reviews (33%) were judged to require updating because of important differences in the Summary of Findings tables (direction and size of effects and/or GRADE ratings), conclusions, implication for practice, and/or implication for research.",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Cochrane's pregnancy and childbirth group already applies its trustworthiness screening tool (CPC-TST, now TRACT) when it updates a review: re-screening those reviews gains nothing, so they are taken out (Convention I8, named work on the same units). Anchors: (1) the 18 antenatal and postnatal nutrition reviews screened by Weeks et al. (2023), who say applying the tool 'has already had a clinically important effect on several reviews'; (2) the 2024 vitamin D review (21 trials removed) and the 2025 calcium review, both screened at update; (3) about 500 to 700 pregnancy, childbirth and newborn reviews in all, of which only a third were updated within two years in the past (Jaidee et al. 2010). A floor of a few dozen screened reviews puts the share above 90%; a tenth to four-tenths screened by the time the charity starts gives the range. Our judgment."
+  },
+  {
+   "id": "trials_to_screen",
+   "section": "reach",
+   "label": "Trials left to screen",
+   "format": "integer",
+   "formula": "field_trials * share_field_not_yet_screened",
+   "unit": "trials",
+   "explainer": "The field's trials less those in reviews Cochrane has already screened."
+  },
+  {
    "id": "hours_needed",
    "section": "reach",
-   "label": "Staff hours needed to screen and follow through the whole field",
+   "label": "Staff hours needed to screen and follow through the trials left",
    "format": "integer",
-   "formula": "field_trials * ((1 - flagged_share) * human_hours_clear_trial + flagged_share * human_hours_flagged_trial)",
+   "formula": "trials_to_screen * ((1 - flagged_share) * human_hours_clear_trial + flagged_share * human_hours_flagged_trial)",
    "unit": "hours"
   },
   {
@@ -435,7 +465,7 @@
    "section": "reach",
    "label": "Cross-check: staff hours the same work would take checked by hand",
    "format": "integer",
-   "formula": "field_trials * ((1 - flagged_share) * manual_hours_per_trial + flagged_share * human_hours_flagged_trial)",
+   "formula": "trials_to_screen * ((1 - flagged_share) * manual_hours_per_trial + flagged_share * human_hours_flagged_trial)",
    "unit": "hours",
    "explainer": "Not on the result's path: every cleared trial checked by a person at INSPECT-SR's median 45 minutes instead of the AI-first quarter-hour, the flagged ones as above. The AI-first design saves the difference, mostly on trials that turn out clean."
   },
@@ -477,7 +507,7 @@
    "label": "Share of the field's trials screened and followed through, at the planned size",
    "format": "percent",
    "formula": "min(1, hours_available / hours_needed)",
-   "explainer": "The hours the budget buys over the hours the whole field needs, capped at all of it. At the defaults the planned team can screen nearly the whole field in four years: the AI-first pipeline makes the breadth possible; what limits the good done is what review groups and guideline panels do with the flags (p_success below)."
+   "explainer": "The hours the budget buys over the hours the trials left need, capped at all of them. The team is sized so that at AI-first speed it screens them all in four years; checked by hand the same team would screen most but not all of them (about seven-eighths at the defaults). What limits the good done is what review groups and guideline panels do with the flags (p_success below)."
   },
   {
    "id": "scale_share_if_running",
@@ -492,9 +522,9 @@
    "section": "reach",
    "label": "Burden of the guideline questions screened, DALYs a year",
    "format": "integer",
-   "formula": "field_dalys * share_field_screened_if_full * scale_share_if_running",
+   "formula": "field_dalys * share_field_not_yet_screened * share_field_screened_if_full * scale_share_if_running",
    "unit": "DALYs / year",
-   "explainer": "The field's burden times the share screened and the share of the hoped-for reach a running new charity gets."
+   "explainer": "The field's burden times the share not yet screened by Cochrane, the share of that the team screens, and the share of the hoped-for reach a running new charity gets."
   },
   {
    "id": "burden_share_guided",
@@ -543,7 +573,28 @@
     "quote": "Almost half of RCTs informing Cochrane reviews in infertility have trustworthiness concerns. Their exclusion leads to changes in conclusions in 22% of the relevant comparisons.",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Anchors: (1) six of 18 Cochrane antenatal and postnatal nutrition reviews (33%) needed updating after trustworthiness screening, in conclusions, findings or implications for practice (Weeks et al. 2023); (2) conclusions changed in 22% of comparisons in Cochrane infertility reviews (Tang et al. 2025); (3) removing retracted trials changed the statistical significance of 16% of meta-analyses and their direction in 8% (Xu et al. 2025). The two Cochrane samples are fields with many problematic trials and count changes in implications for research too, so the best guess sits below them."
+   "explainer": "Anchors: (1) six of 18 Cochrane antenatal and postnatal nutrition reviews (33%) needed updating after trustworthiness screening, in conclusions, findings or implications for practice (Weeks et al. 2023); (2) conclusions changed in 22% of comparisons in Cochrane infertility reviews (Tang et al. 2025); (3) removing retracted trials changed the statistical significance of 16% of meta-analyses and their direction in 8% (Xu et al. 2025). The two Cochrane samples are fields with many problematic trials and count changes in implications for research too, so the best guess sits below them. No neonatal sample was found: most of the field's burden is preterm birth, whose care rests more on large multicentre trials, so the figure for it is extrapolated from the pregnancy and infertility samples, which is another reason the best guess sits below them."
+  },
+  {
+   "id": "pipeline_sensitivity",
+   "domain": "share",
+   "section": "effect",
+   "label": "Share of problematic trials the AI-first screen catches, against a person checking by hand",
+   "format": "percent",
+   "value": {
+    "low": 0.7,
+    "best": 0.85,
+    "high": 0.98
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Au et al. (2025), Using artificial intelligence to semi-automate trustworthiness assessment of randomized controlled trials: a case study, Journal of Clinical Epidemiology 111672",
+    "url": "https://doi.org/10.1016/j.jclinepi.2025.111672",
+    "page": "Abstract, Results",
+    "quote": "A comparison of results generated by ChatGPT and the human assessor showed an 84% level of agreement of (16/19) TRACT items.",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Every anchor for how often screening changes a review (above) is a person's assessment by hand. In the AI-first design a person spends only a quarter of an hour on a trial the pipeline clears, so problematic trials it misses are mostly lost. Anchors: (1) a large language model agreed with a person on 16 of 19 TRACT items (84%) for one trial, with repeated prompting (Au et al. 2025); (2) the checks that need judgment agree least even between people (kappa 0.5 in interpretive domains, Weibel et al. 2026); (3) the pipeline is set to flag more than a person would (flagged_share), which recovers some misses at the cost of more flagged hours. Our judgment; untested at scale, so the range is wide."
   },
   {
    "id": "correct_change_share",
@@ -575,25 +626,69 @@
    "explainer": "A wrong change does about as much harm as a right one does good (care moves away from the true answer by a similar step), so the good is the right share less the wrong share. Backfire stays in the main chain (normalization.md 2.16)."
   },
   {
-   "id": "health_change_per_decision",
+   "id": "share_unmasking",
    "domain": "share",
    "section": "effect",
-   "label": "Health gain of a corrected recommendation, as a share of the burden of the patients it covers",
+   "label": "Share of corrections that unmask a real difference (an effective option or a harm)",
    "format": "percent",
    "value": {
-    "low": 0.005,
-    "best": 0.03,
-    "high": 0.12
+    "low": 0.03,
+    "best": 0.1,
+    "high": 0.3
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Xu et al. (2025), Investigating the impact of trial retractions on the healthcare evidence ecosystem (VITALITY Study I), BMJ 389:e082068",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12015725/",
+    "page": "Abstract and Discussion",
+    "quote": "led to a change in the direction of the pooled effect in 8.4% (95% CI 6.8% to 10.1%) and in its statistical significance in 16.0% (14.2% to 17.9%) ... Evidence from 68 systematic reviews with conclusions distorted by retracted trials was used in 157 guideline documents. ... Most the systematic reviews that synthesised retracted trials did not make a correction",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Anchors: (1) removing retracted trials reversed the direction of the pooled effect in 8.4% of meta-analyses and changed its significance in 16% (Xu et al. 2025): a reversal is the case where the corrected answer points the other way; (2) in COVID-19 reviews, excluding trials that failed the integrity assessment changed the direction of effect estimates only rarely (Weibel et al. 2026); (3) the known cases of harm unmasked, perioperative beta-blockers after the DECREASE trials and hydroxyethyl starch after Boldt's, are few among many retractions. A tenth in the middle; the rest show that a recommended intervention does less than thought (calcium for pre-eclampsia in the 2025 Cochrane update)."
+  },
+  {
+   "id": "gain_unmasking",
+   "domain": "share",
+   "section": "effect",
+   "label": "Health gain where a correction unmasks a real difference, as a share of the covered patients' burden",
+   "format": "percent",
+   "value": {
+    "low": 0.05,
+    "best": 0.15,
+    "high": 0.4
+   },
+   "kind": "judgment",
+   "explainer": "Anchors: maternal interventions that work cut their outcome by about a fifth (tranexamic acid: deaths from bleeding, risk ratio 0.81 in the WOMAN trial, Lancet 2017) to a half (magnesium sulfate: eclampsia, 0.42 in the Magpie trial, Lancet 2002); the outcome is part of the patients' burden, and a corrected question moves care between options rather than from none to the best, so less than the full effect. Our judgment."
+  },
+  {
+   "id": "gain_redirect",
+   "domain": "share",
+   "section": "effect",
+   "label": "Health gain where a correction only shows an intervention does less than thought, as a share of the covered patients' burden",
+   "format": "percent",
+   "value": {
+    "low": 0.001,
+    "best": 0.005,
+    "high": 0.02
    },
    "kind": "judgment",
    "source": {
     "title": "Cochrane (December 2025), New evidence questions the benefit of calcium supplements in pregnancy for preventing pre-eclampsia (review CD001059.pub6)",
     "url": "https://www.cochrane.org/about-us/news/new-evidence-questions-benefit-calcium-supplements-pregnancy-preventing-pre-eclampsia",
     "page": "News release",
-    "note": "Search summary (to check against the page): the update set aside nine previously included trials as awaiting classification for trustworthiness and found calcium 'may result in little to no difference in pre-eclampsia'; WHO's guideline recommends calcium in low-intake populations.",
+    "quote": "After excluding unreliable studies, we found that the supposed benefit of calcium supplementation on pre-eclampsia disappeared",
+    "note": "The release says studies were excluded 'due to changes in eligibility criteria, lack of trustworthiness, or methodological flaws' and that small-study effects and publication bias influenced earlier conclusions; Torloni et al. (2026) say the change was 'driven primarily by the exclusion ... due to concerns about study trustworthiness'. WHO's guideline recommends calcium in low-intake populations.",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment, from three anchors: (1) many corrections show that an intervention recommended on untrustworthy trials does less than thought (calcium for pre-eclampsia in the 2025 Cochrane update), so the gain is only what the health system does instead with the money and attention, well under a tenth of the burden; (2) maternal interventions that do work cut their outcome by about a fifth (tranexamic acid: deaths from bleeding, risk ratio 0.81 in the WOMAN trial, Lancet 2017) to a half (magnesium sulfate: eclampsia, 0.42 in the Magpie trial, Lancet 2002), the gain where a correction unmasks an effective option or a harm; (3) a corrected question rarely moves its patients from no care to the best care, only between options. Three per cent in the middle, a weighted mix of mostly (1) and some (2); half a per cent if corrections only redirect small budgets, twelve if more unmask real differences."
+   "explainer": "Dropping or demoting an intervention that does little frees the money, supplies and staff time it took, which the health system spends on other care; most such interventions are cheap (supplements, a cheap drug), so the health value freed is small against the burden. Anchor: calcium for pre-eclampsia, whose benefit 'disappeared' after unreliable studies were excluded (Cochrane 2025); the low end is a budget redirected to little effect, the high end a costly intervention dropped. Our judgment."
+  },
+  {
+   "id": "health_change_per_decision",
+   "section": "effect",
+   "label": "Health gain of a corrected recommendation, as a share of the burden of the patients it covers",
+   "format": "percent",
+   "formula": "share_unmasking * gain_unmasking + (1 - share_unmasking) * gain_redirect",
+   "explainer": "The two kinds of correction weighted by how often each happens."
   },
   {
    "id": "uptake_change",
@@ -611,7 +706,7 @@
     "title": "Vogel et al. (2019), Developing and applying a 'living guidelines' approach to WHO recommendations on maternal and perinatal health, BMJ Global Health 4(4):e001683",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6703290",
     "page": "Abstract",
-    "note": "WHO had issued more than 400 maternal and perinatal health recommendations; 25 were created or updated through the living-guidelines process in 2017-2018 (search summary, to check against the page).",
+    "quote": "WHO has issued over 400 maternal and perinatal health (MPH) recommendations ... 25 new or updated WHO MPH recommendations have been published in 2017-2018",
     "retrieved": "2026-12-01"
    },
    "explainer": "Our judgment, from three anchors: (1) reviews' conclusions do reach guidelines (Xu et al. 2025 traced 68 reviews distorted by retracted trials into 157 guideline documents); (2) WHO's recommendations reach practice in low- and middle-income countries only through national protocols, essential-medicines lists, supplies and training, which in sub-Saharan Africa still lagged years after WHO's postpartum haemorrhage recommendations (Ameh et al. 2022, International Journal of Gynecology and Obstetrics supplement on PPH care); (3) WHO's living-guidelines process updates prioritised maternal recommendations within a year or two of new evidence (Vogel et al. 2019). A fifth of eligible patients' care changing within the years counted is the middle: more for a drug already in stock or one simply dropped, less for a change that needs new supplies."
@@ -621,7 +716,7 @@
    "section": "effect",
    "label": "Share of the screened burden a corrected evidence base averts",
    "format": "percent",
-   "formula": "burden_share_guided * decision_coverage * share_questions_changed * net_correct_change_share * health_change_per_decision * uptake_change",
+   "formula": "burden_share_guided * decision_coverage * share_questions_changed * pipeline_sensitivity * net_correct_change_share * health_change_per_decision * uptake_change",
    "explainer": "The burden guided by trial evidence, times the decisions per patient, the share of questions whose answer changes, net of wrong changes, the health a corrected answer gains for the patients it covers and the share whose care follows."
   },
   {
@@ -665,7 +760,7 @@
     "retrieved": "2026-12-01"
    },
    "unit": "years",
-   "explainer": "Without the charity, a problematic trial leaves the evidence when a review is next updated with a trustworthiness check or when the trial is retracted, and then waits for the next guideline update. Anchors: (1) Cochrane pregnancy reviews took a median 3.3 years to a first update, and only a third were updated within two years (Jaidee et al. 2010); (2) retracted trials were retracted a median 21 months after publication, but most problematic trials are never retracted and most reviews that pooled one never corrected (Xu et al. 2025); (3) INSPECT-SR (2025) will make checks routine in new and updated reviews, shortening the wait over time. Our judgment: about four years sooner, one where the review was due anyway, ten where it would not have been revisited. This is also the counterfactual for the trend (Convention 5); named groups doing the same work are counterfactual_adj."
+   "explainer": "Without the charity, a problematic trial leaves the evidence when a review is next updated with a trustworthiness check or when the trial is retracted, and then waits for the next guideline update. Retractions driven by the named groups (Ben Mol's and others) are in counterfactual_adj only; this row's anchors are routine review updates and other retractions. Anchors: (1) Cochrane pregnancy reviews took a median 3.3 years to a first update, and only a third were updated within two years (Jaidee et al. 2010); (2) retracted trials were retracted a median 21 months after publication, but most problematic trials are never retracted and most reviews that pooled one never corrected (Xu et al. 2025); (3) INSPECT-SR (2025) will make checks routine in new and updated reviews, shortening the wait over time. Our judgment: about four years sooner, one where the review was due anyway, ten where it would not have been revisited. This is also the counterfactual for the trend (Convention 5); named groups doing the same work are counterfactual_adj."
   },
   {
    "id": "years_until_effect",
@@ -854,21 +949,21 @@
     "quote": "$450,000 per year for two years",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Named work reaching the same reviews (Convention I8). Anchors: (1) the Medical Evidence Project (Center for Scientific Integrity, $450,000 a year from 2025) targets about ten flawed meta-analyses a year across all of medicine, a few in maternal care; (2) Ben Mol's group at Monash, the Liverpool group behind Cochrane's pregnancy trustworthiness tool, Australia's living pregnancy guidelines and individual sleuths check some of the same trials. The trend (routine checks at review updates) is in years_brought_forward. Our judgment: about a seventh of the corrections would come from them within the years counted."
+   "explainer": "Named work reaching the same reviews (Convention I8). Anchors: (1) the Medical Evidence Project (Center for Scientific Integrity, $450,000 a year from 2025) works across all disciplines of medicine with part-time analysts, so only a few of its targets are in maternal care; (2) Ben Mol's group at Monash, the Liverpool group behind Cochrane's pregnancy trustworthiness tool, Australia's living pregnancy guidelines and individual sleuths check some of the same trials. The trend (routine checks at review updates) is in years_brought_forward. Our judgment: about a seventh of the corrections would come from them within the years counted."
   },
   {
    "id": "attribution_share_shared",
    "domain": "share",
    "section": "adjustments",
-   "label": "This charity's share among those who worked for the corrections",
+   "label": "This charity's share among outside groups working on the same flags",
    "format": "percent",
    "value": {
-    "low": 0.3,
-    "best": 0.5,
-    "high": 0.7
+    "low": 0.6,
+    "best": 0.85,
+    "high": 1
    },
    "kind": "judgment",
-   "explainer": "The others who work for each correction share the credit; the guideline panel and health systems that act on it are the mobiliser's share. Anchors: (1) review authors and editors check the flag, contact the trial's authors and update the review (two attempts per trial in Weeks et al. 2023's process); (2) the checks the pipeline runs come from INSPECT-SR's 50-plus collaborators and other forensic methods; (3) the charity does the screening, the data requests and the evidence file, most of the hours. Our judgment: half, by the work each puts into a correction; less if review groups redo the assessment, more if they act on the file as it is."
+   "explainer": "Only outside groups that work alongside the charity on the same flags share the credit, by their resources on them (normalization.md 2.24): co-investigators from academic integrity groups (Monash, Liverpool, INSPECT-SR's Manchester team) and the Medical Evidence Project where they join a case, and method developers where they take part. The review authors, Cochrane groups and journal editors who act on a flag, and the WHO panels and health systems that follow, are mobilised (the mobiliser's share below), never in this share; groups working on their own are counterfactual_adj. Our judgment: the charity does nearly all the screening, data requests and evidence files, so about 85%; 60% if co-investigators join most cases, all of it if none do."
   },
   {
    "id": "mobiliser_share",
@@ -957,7 +1052,7 @@
     "high": 0.5
    },
    "kind": "judgment",
-   "explainer": "Benefits: research waste avoided (new trials no longer built on fabricated results), deterrence of fabrication in the field, the open pipeline reused by other review groups and fields, and money freed from ineffective care beyond its health value; harms: honest researchers in the countries most trials are flagged in losing reputation or funding over false flags, and review groups' time. Our judgment: a seventh more, from a tenth less to half more.",
+   "explainer": "Benefits: research waste avoided (new trials no longer built on fabricated results), deterrence of fabrication in the field, the open pipeline reused by other review groups and fields (money freed from ineffective care is in gain_redirect, not here); harms: honest researchers in the countries most trials are flagged in losing reputation or funding over false flags, and review groups' time. Our judgment: a seventh more, from a tenth less to half more.",
    "side_effect": "added"
   },
   {
@@ -1074,7 +1169,8 @@
  "story": {
   "sentence": "$1,000 to a new charity screening the trials behind guidelines for mothers' and newborns' care would check about **{1000 * field_trials * share_field_screened_if_full * scale_share_if_running / cost_total} trials** for fabricated or untrustworthy data and take the problems it finds to the reviews and guidelines that rely on them, if the charity keeps going.",
   "questions": {
-   "health_change_per_decision": "How much healthier are the patients a corrected recommendation covers?",
+   "share_unmasking": "How often does a correction reveal a treatment that really works, or one that harms?",
+   "gain_unmasking": "How much healthier are the patients when it does?",
    "uptake_change": "What share of their care follows the corrected guideline?",
    "years_brought_forward": "How many years sooner does the correction come than it would anyway?",
    "p_success": "What share of confirmed problems end in a corrected review and guideline?",
@@ -1121,16 +1217,16 @@
    "note": "The source names replication as well as fraud detection. This programme screens and follows through; it does not fund or run new trials to replicate doubtful findings, which would be another programme with its own costs."
   },
   {
-   "what": "Money freed from ineffective care, research waste avoided, deterrence, open tools reused; harm to honest researchers from false flags",
+   "what": "Research waste avoided, deterrence, open tools reused; harm to honest researchers from false flags",
    "handling": "catch-all",
    "share": 0.15,
    "of": "result",
-   "note": "Carried in unmodelled_benefits_adj (a seventh more at the defaults, from a tenth less to half more). The health value of money freed when an intervention is dropped is partly in health_change_per_decision already."
+   "note": "Carried in unmodelled_benefits_adj (a seventh more at the defaults, from a tenth less to half more). Money freed when an intervention is dropped is in gain_redirect, not here."
   },
   {
    "what": "Time review groups, journals and guideline panels spend acting on the flags",
    "handling": "left-out",
-   "note": "Their time is the work of correcting the evidence, credited through the mobiliser's share; it is not counted as a cost. Counting it would lower the result a little."
+   "note": "Mobilised under normalization.md 2.24, whose good is net of their cost; the cost here is small because a flag brings a review or guideline update forward rather than adding one (the groups update on a schedule anyway), so the net cost is only the time value of doing it sooner. Not counted; it would lower the result by a few per cent at most."
   }
  ]
 }
