@@ -18,7 +18,7 @@ A hatchery that nurses its larvae at a lower density, in water kept within range
 
 - **What a dollar is**: a dollar of the new charity's budget over its first five years (the site's shared span for ideas). Year one costs the shared first-year budget of an incubated charity; later years the shared fixed costs (from the accounts of fish welfare charities a few years after founding) plus about {{row:variable_costs_later_years}} a year of programme costs, growing into full size. That is about {{row:cost_total}} in all.
 - **Reach**: by year five, hatcheries producing {{row:share_reached}} of India's fry. About {{row:spawn_to_fry_survival}} of the larvae stocked survive to fry, so more larvae than fry live in the nursery; on average a larva stocked lives {{row:share_of_nursery_lived}} of the period. {{row:share_not_yet_compliant}} are not already nursed under the better practices.
-- **Effect**: the shared figure for this change, about 17 days in a carp nursery times the suffering the practices spare each day (our judgment, anchored on the shared broiler figure for more space alone), times the shared weight for how far a fish that young can suffer compared with an adult ({{row:juvenile_capacity_adj}}).
+- **Effect**: the shared figure for this change, about 17 days in a carp nursery times the suffering the practices spare each day (our judgment, anchored on what more space alone spares a broiler each day, in Ambitious Impact's 2026 figures), times the shared weight for how far a fish that young can suffer compared with an adult ({{row:juvenile_capacity_adj}}).
 - **Years**: the practices count for the site's standard years a won change counts, from about {{row:years_until_effect}} years after the money is given, discounted.
 - **Adjustments**: no study's effect is used, so there is no validity adjustment; the thin evidence is the site's missing-data discount. Then the charity's share among those doing the work, the mobiliser's share for the hatcheries, and the share of larvae at engaged hatcheries nursed as intended ({{row:implementation_adj}}).
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for scale on average, since some stay small. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
@@ -36,7 +36,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 ### Biggest uncertainties
 
-- **Which practices, and how much they spare.** Trials of nursery practices measure survival and growth, not suffering. The research year exists to answer this; until it does, the figure per larva spans about twenty-five-fold.
+- **Which practices, and how much they spare.** Trials of nursery practices measure survival and growth, not suffering. The research year exists to answer this; until it does, the figure per larva spans about twenty-fold.
 - **Young fish's capacity to suffer.** Larval zebrafish respond to noxious stimuli days after hatching, but evidence of felt pain at that age is thinner than for adults.
 - **Reach.** Whether a small charity can change practice at 20 to 40 of India's two thousand or more hatcheries in five years is a guess.
 
