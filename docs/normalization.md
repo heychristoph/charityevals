@@ -1701,6 +1701,30 @@ person-year in the world's average diet), so saving lives and raising incomes tu
 countries, and keeping humanity's future does too. Not counted: fertility effects of income or schooling,
 changes in what people will eat, wild animals (no sourced figures).
 
+### 2.26 Income gains by their size per person (2 December 2026, owner)
+
+A gain of a share x of a person's consumption for a year is **ln(1 + x) of log-consumption**, worth
+`$uov_per_ln_consumption` units of value each (a doubling, x = 1, is ln 2: one unit of value at GiveWell's weight).
+That is GiveWell's log-consumption rule, the site's own templates' (`ln(1 + gain / consumption)` per person-year)
+and Ambitious Impact's doublings (log2(1 + x)), so most models already follow it. What it rules out is counting
+a sum of money divided by income per person, "years of income", as that many doublings: the same money is worth
+more as a small raise for many people than as a doubling for a few, since each extra dollar to the same person
+matters less. A year of income spread thinly over many people (a GDP gain or loss, a few hundredths of each
+person's income) is ln(1 + x)/x → **one unit of log-consumption**, 1/ln 2 = 1.44 doublings; a year of income to
+the same people is a doubling (ln 2). Between the two, a model counts the gain per person at its size.
+
+Life satisfaction rises with the log of income too (about 0.3 points of 0–10 life satisfaction per doubling
+among individuals, McGuire 2026, "Income is irrelevant or almost all you need for wellbeing, depending on which
+study you believe", https://forum.effectivealtruism.org/posts/6BRM4iW9Ck88ynn2k/income-is-irrelevant-or-almost-all-you-need-for-wellbeing),
+so the rule holds on a wellbeing reading as well. A country-wide gain has the weakest evidence: between
+countries, getting richer raises reported wellbeing less clearly (the Easterlin paradox) and people compare
+their income with others'; the models of growth and GDP gains say so in their write-ups.
+
+Applied by scripts/_income-by-size.py: growth-policy-advocacy-aim (its income gap, already in log units, had
+been valued as doublings), health-rd-advocacy-aim and radius-institute-aim (GDP losses over income per person,
+spread thinly) now count 1/ln 2 times their income; the evaluator views keep Ambitious Impact's figures. Every
+other model already counted income by its size. inventory/rule-changes/income-by-size.md lists what moved. The audit checklist has no line of its own for it (its word budget): auditors check it here.
+
 ## 3. Invariants
 
 Each is a test over the built library (`buildLibrary`, as scripts/summaries.ts loads it). Put them
@@ -1874,7 +1898,9 @@ evaluator view still reproduces every `expected`. Every slider moves every model
    the founders and the money would have done elsewhere, and it double-counts the comparison the ranking makes);
    founders' forgone pay is our staff-pay step.
 4. **AIM's DALY-equivalents are decomposed** (scripts/aim-shared-rates.py): income at
-   `ln(2) * $uov_per_ln_consumption / $uov_per_daly` (AIM's 1/2.3 or 1/2.5 pinned), deaths at
+   `ln(2) * $uov_per_ln_consumption / $uov_per_daly` per doubling (AIM's 1/2.3 or 1/2.5 pinned), each gain counted
+   by its size per person (2.26, since 2026-12-02: a year of income spread thinly is one unit of log-consumption,
+   1/ln 2 doublings), deaths at
    `@moral_weights.<age band> * $life_value_multiplier / $uov_per_daly`, the band matching the age of the death
    (GiveWell's 2020 moral weights by age: under five, 5–14, 15–49, 50–74; AIM's DALYs per death in `published`;
    a stillbirth at the shared `@givewell_shared.uov_per_stillbirth`, since 2026-11-02), every discount rate, AIM's fixed 4% for costs included, at
