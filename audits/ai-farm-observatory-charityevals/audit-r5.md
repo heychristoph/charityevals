@@ -1,6 +1,6 @@
 # Audit: ai-farm-observatory-charityevals, round 5
 Result: 1.228e-7 uov/$ = 5.341e-5 years of healthy life per 1,000 dollars (range 4.682e-6–3.308e-4, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 1.643e-4 (×0.33). Verdict: pass.
-Model-sha: 2d65b5c067d27cddec281db2c05876dc739a40ca98c51e8a67d816d1ab7ff3a5
+Model-sha: 9c5dade3d765547e634d58d7101933440c5d1663e9493cf57dcc81001c9b1c46
 Rules: 0.6.0
 Scope: a scoped verification (round 2 and later rules) of commit 3cb3e56e, which fixed round 4's two highs and four mediums. The programme is unchanged from round 4: an idea model (build-idea-cea, policy-research-meta) of an open, AI-built and human-checked baseline dataset of the world's farms for every farmed species, valued as the movement's spending it redirects. The dollar is a dollar of the first five years' budget ($2.67M). There are no accounts (idea).
 Preflight: pass (preflight-r5.txt: no blocking line). Two lows: generated/distributions.json and generated/usage.json are out of date (`npx tsx scripts/summaries.ts`). audit-model: no lint findings. Its one spread line is low 5 below.
@@ -48,3 +48,5 @@ The charity's own harms (`se_ai_error_share`, `se_misuse_share`) now take 18% of
 What would most improve the model is unchanged: evidence on how often a farm-level dataset changes the largest funders' and groups' allocations, such as the Opportunity Index's own usage data or interviews with Coefficient Giving's farm-animal team. That evidence would set both `share_informed` and `share_changed`.
 
 Re-stamped (2 Dec 2026): Round 5's lows, wording only: working notes dropped from two explainers, the OWID report page corrected (p. 25), the own-harm rows' sizes stated in dollars with comparisons. Mechanical: headline unchanged, against 3cb3e56e.
+
+Re-stamped (2 Dec 2026): A gaps entry and a write-up bullet on the overlap with research that estimates how much each change matters (the two shouldn't be added); no value changed. Mechanical: headline unchanged, against 435f1b18.
