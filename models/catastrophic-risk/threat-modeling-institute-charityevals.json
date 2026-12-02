@@ -1357,12 +1357,32 @@
       "formula": "catastrophe_relevant_share * research_uptake_adj"
     },
     {
+      "id": "bio_relevant_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Policy-facing biological reviews: share that bears on the catastrophes counted",
+      "format": "percent",
+      "value": {
+        "low": 0.85,
+        "best": 0.95,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "GovAI, Righetti (2025), Dual-Use AI Capabilities and the Risk of Bioterrorism: Converting Capability Evaluations to Risk Assessments",
+        "url": "https://www.governance.ai/research-paper/dual-use-ai-capabilities-and-the-risk-of-bioterrorism-converting-capability-evaluations-to-risk-assessments",
+        "quote": "This report creates a framework for how to convert capability evaluations into risk assessments",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The policy-facing biological reviews are about AI-enabled attacks with pandemic-capable agents, which the pandemic branch's catastrophes count; the cyber-crime part that lowers catastrophe_relevant_share doesn't apply. What falls outside is the chemical part of the biological and chemical reviews (a chemical attack can't kill a tenth of humanity) and small-scale biological attacks, valued only in unmodelled_benefits_adj: a small part, since the misuse threat models reviewed are mostly biological (chemical attacks are one of GovAI's five misuse topics and one letter of the Code of Practice's CBRN). 95%, our judgment, 85% to 100%."
+    },
+    {
       "id": "bio_evidence_adj",
       "section": "adjustments",
       "label": "Pandemic field work: how far the typical project's effect applies",
       "format": "multiple",
-      "explainer": "How far a typical pandemic project's cut per dollar applies to the policy-facing biological synthesis: the same catastrophe-relevant share and uptake as the rest of the work (the rows above), {{row:bio_evidence_adj}} at the best guesses.",
-      "formula": "catastrophe_relevant_share * research_uptake_adj"
+      "explainer": "How far a typical pandemic project's cut per dollar applies to the policy-facing biological synthesis: its own catastrophe-relevant share × the same uptake as the rest of the work (the rows above), {{row:bio_evidence_adj}} at the best guesses.",
+      "formula": "bio_relevant_share * research_uptake_adj"
     },
     {
       "id": "nuclear_evidence_adj",
@@ -1552,11 +1572,17 @@
     },
     {
       "id": "bio_counterfactual_adj",
+      "domain": "share",
       "section": "adjustments",
       "label": "Pandemic field work: share of the work no one else would have done now",
       "format": "percent",
-      "explainer": "The policy-facing biological synthesis is part of the clearing house's misuse work, reviewed by the same crowded field (the security institutes, the Frontier Model Forum, GovAI, the companies): its share no one else would do now, cf_clearing_misuse.",
-      "formula": "cf_clearing_misuse"
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.55
+      },
+      "kind": "judgment",
+      "explainer": "The share of the policy-facing biological synthesis no one else would do now. Besides the bodies netted in cf_clearing_misuse (the UK and US AI security institutes, the Frontier Model Forum, GovAI, the companies), policy-facing AI-bio synthesis for officials is the work of biosecurity organisations, numbered: (1) NTI's biosecurity programme (its AIxBio Global Forum and horizon scans); (2) the Johns Hopkins Center for Health Security, which writes AI-bio policy for US officials; (3) the Centre for Long-Term Resilience, for the UK government; (4) RAND, whose AI-bio studies and red-teaming reach US agencies; (5) the US National Academies' report on AI in the life sciences and biosecurity (2025). With them named the policy side is more crowded than the AI-side reviews, so a little below cf_clearing_misuse's 35%: 30%, our judgment, 15% to 55%. What a clearing house still adds is independent peer review of the threat models behind their advice, in one consistent form."
     },
     {
       "id": "nuclear_counterfactual_adj",
@@ -1980,7 +2006,7 @@
     }
   },
   "story": {
-    "sentence": "$1,000 to a new charity writing and reviewing threat models of AI catastrophes would fund **{1000 * ai_work_dollars / cost_total|$}** of that work if the charity keeps going; every **{1000 / (1000 * deaths_averted * total_adj / cost_total)|$}** it spends averts **a death** from catastrophe, on average.",
+    "sentence": "$1,000 to a new charity writing and reviewing threat models of AI catastrophes would fund **{1000 * (ai_work_dollars + bio_work_dollars) / cost_total|$}** of that work if the charity keeps going; every **{1000 / (1000 * deaths_averted * total_adj / cost_total)|$}** it spends averts **a death** from catastrophe, on average.",
     "questions": {
       "research_uptake_adj": "How far are the threat models taken up, against a typical AI safety project?",
       "clearing_misuse_share": "What share of the threat models the clearing house reviews are about attacks with biological, chemical or cyber weapons?",
