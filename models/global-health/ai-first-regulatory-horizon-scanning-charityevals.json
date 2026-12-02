@@ -16,7 +16,7 @@
     "url": "https://coefficientgiving.org/funds/effective-giving-and-careers/request-for-proposals-incubation/#program-team-ideas",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Coefficient Giving wants research that looks ahead at emerging technologies and how US regulation could adapt to them; this model fills it in, as our version, as an AI-first team in Washington that scans for new therapeutic modalities (cell and gene therapies, genome editing, individualised genetic medicines) two to five years before they reach FDA and drafts the guidance, pathways and legislative text that would let them through, with agents doing the scanning and drafting and people the relationships and sign-off. A dollar is a dollar of the new charity's first five years' budget; what it buys is patients treated sooner when FDA adopts a framework the charity pressed, valued by the deaths and illness averted. It comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range, so the result is mostly uncertainty: whether FDA adopts any proposal, the charity's share among the many groups pressing on cell and gene therapy rules, and how much sooner a framework gets products to patients are all judgments, and every part is discounted for missing data.",
+  "summary": "An idea, not a charity: Coefficient Giving wants research that looks ahead at emerging technologies and how US regulation could adapt to them; this model fills it in, as our version, as an AI-first team in Washington that scans for new therapeutic modalities (cell and gene therapies, genome editing, individualised genetic medicines) two to five years before they reach FDA and drafts the guidance, pathways and legislative text that would let them through, with agents doing the scanning and drafting and people the relationships and sign-off. A dollar is a dollar of the new charity's first five years' budget; what it buys is patients treated sooner when FDA adopts a framework the charity pressed, valued by the deaths and illness averted, less what Medicare, Medicaid and insurers spend on their therapies (about $600,000 net a patient). It comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: below zero at the best guess, because on the site's scale the payers' spending outweighs the health these therapies buy at today's prices. Beyond the sign the result is mostly uncertainty: whether FDA adopts any proposal, the charity's share among the many groups pressing on cell and gene therapy rules, and how much sooner a framework gets products to patients are all judgments, and every part is discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI-first regulatory horizon scanning, an idea for a new charity (2026)",
@@ -73,7 +73,7 @@
     {
       "what": "The price payers pay for the therapies brought forward",
       "handling": "partial",
-      "note": "Insurers, Medicare and Medicaid pay for the patients treated sooner (often $0.5-3 million a patient). They are mobilised resources, so the charity is credited the mobiliser's share of the good rather than having their spending subtracted (docs/normalization.md 2.24); it is not a compliance cost (2.21: nobody must buy). At the site's value of a US healthy year against US consumption, subtracting the full price of therapies that cost more than about $60,000 a healthy year would make much of the gain a net loss; part of the price is a transfer to developers that funds the next products."
+      "note": "Netted: Medicare, Medicaid and insurers pay about $600,000 net for each patient counted (payer_net_cost_per_patient), valued per payer dollar and subtracted (payer_cost_uov), as docs/normalization.md 2.24 and 2.23 ask (the mobiliser's share applies to the benefit minus the cost of what it mobilises; money paid to drug makers buys the product and nothing more). At the site's value of a US healthy year against US consumption this outweighs the health gained, so the result is below zero. Partial because the care avoided is a judgment from ICER's reviews of four products rather than each product's own analysis, and the payer mix is one insurer's CAR-T book; what the price funds at the developers (the next products) is not credited, as for every drug on the site (2.23)."
     },
     {
       "what": "Other emerging technologies and agencies (AI medical devices, xenotransplantation, synthetic biology outside medicine)",
@@ -97,14 +97,15 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity that looks ahead at new gene and cell therapies and writes the FDA frameworks they will need would see **{1000 * units_affected_per_year * p_success * years_of_impact / cost_total} patients** treated sooner, if the charity keeps going and FDA adopts its proposals.",
+    "sentence": "$1,000 to a new charity that looks ahead at new gene and cell therapies and writes the FDA frameworks they will need would see **{1000 * units_affected_per_year * p_success * years_of_impact / cost_total} patients** treated sooner, counting the chance FDA adopts its proposals.",
     "questions": {
-      "p_success": "What is the chance FDA adopts one of the charity's proposals within five years?",
+      "p_success": "What is the chance FDA adopts a given proposal within five years?",
       "attribution_share_shared": "What share of the credit for an adopted framework is the charity's, among industry, scientific societies and other policy groups?",
       "years_earlier_per_product": "How much sooner does a framework get a new therapy to patients?",
       "patients_per_product_year": "How many US patients a year does a new cell or gene therapy treat in its first years?",
       "deaths_averted_per_patient": "For each patient treated sooner, what share of deaths does the therapy avert?",
-      "share_covered_per_framework": "What share of a year's new gene and cell therapies does one adopted framework speed?"
+      "share_covered_per_framework": "What share of a year's new gene and cell therapies does one adopted framework speed?",
+      "payer_net_cost_per_patient": "What do payers spend, net of the care avoided, for each patient treated sooner?"
     },
     "steps": [
       {
@@ -121,7 +122,7 @@
       },
       {
         "op": "× {result / (1000 * units_affected_per_year * p_success * years_of_impact / cost_total)}",
-        "text": "years of healthy life for each, after the deaths and illness averted, the charity's share of the credit, the work FDA would do anyway, the wait, the chance the charity closes and the missing-data discount"
+        "text": "years of healthy life for each, after the deaths and illness averted, less what payers spend on the therapies, the charity's share of the credit, the work already under way, the wait, the chance the charity closes and the missing-data discount"
       },
       {
         "total": "result|y",
@@ -278,10 +279,10 @@
         "title": "Institute for Progress (EIN 87-2449729), Form 990 filings 2021-2024, ProPublica Nonprofit Explorer API",
         "url": "https://projects.propublica.org/nonprofits/organizations/872449729",
         "quote": "totfuncexpns 2021: 159,934; 2022: 1,201,769; 2023: 3,079,238; 2024: 3,597,698",
-        "note": "2024 pay: officers' compensation $537,727, other salaries $1,452,719, payroll taxes $146,682: 59% of expenses. A Washington science-policy think tank founded in 2021-22. The filing's PDF sits behind a bot check here; the figures are the API's summary of the e-filed return.",
-        "retrieved": "2026-12-01"
+        "note": "2022 pay: officers' compensation $658,680 and other salaries and payroll taxes $54,049 of $1,201,769, 59% of expenses; 2024: 59%. A Washington science-policy think tank founded in 2021-22. The filing's PDF sits behind a bot check here; the figures are the API's summary of the e-filed return. A second comparable, the Foundation for American Innovation (EIN 47-2239840, formerly Lincoln Network), in its early years: expenses $1.53 million in 2017, $2.43 million in 2018 and $2.37 million in 2019, with pay 32%, 44% and 52% of them (ProPublica API, https://projects.propublica.org/nonprofits/organizations/472239840).",
+        "retrieved": "2026-12-02"
       },
-      "explainer": "Our judgment of the plan: a lead and two regulatory-policy fellows, one AI and data engineer, one government-relations and communications lead. A conventional team covering the same breadth of modalities would need more analysts; the AI-first plan keeps them few and spends on compute instead (variable costs below), and the throughput gain is in reach (ai_throughput_multiplier). Anchor: young Washington science-policy shops of this budget have a handful of staff (the Institute for Progress spent $1.2 million in its first full year, 2022, two-thirds of it on pay). From four to seven."
+      "explainer": "Our judgment of the plan: a lead and two regulatory-policy fellows, one AI and data engineer, one government-relations and communications lead. A conventional team covering the same breadth of modalities would need more analysts; the AI-first plan keeps them few and spends on compute instead (variable costs below), and the throughput gain is in reach (ai_throughput_multiplier). Anchors: young Washington science-policy shops of this budget have a handful of staff: the Institute for Progress spent $1.2 million in its first full year, 2022, 59% of it on pay; the Foundation for American Innovation spent $1.5-2.4 million a year in 2017-19, 32-52% on pay. From four to seven."
     },
     {
       "id": "admin_costs_at_scale",
@@ -359,8 +360,8 @@
         "title": "Institute for Progress (EIN 87-2449729), Form 990 filings 2021-2024, ProPublica Nonprofit Explorer API",
         "url": "https://projects.propublica.org/nonprofits/organizations/872449729",
         "quote": "totfuncexpns 2021: 159,934; 2022: 1,201,769; 2023: 3,079,238; 2024: 3,597,698",
-        "note": "2024 pay: officers' compensation $537,727, other salaries $1,452,719, payroll taxes $146,682: 59% of expenses. A Washington science-policy think tank founded in 2021-22. The filing's PDF sits behind a bot check here; the figures are the API's summary of the e-filed return.",
-        "retrieved": "2026-12-01"
+        "note": "2022 pay: officers' compensation $658,680 and other salaries and payroll taxes $54,049 of $1,201,769, 59% of expenses; 2024: 59%. A Washington science-policy think tank founded in 2021-22. The filing's PDF sits behind a bot check here; the figures are the API's summary of the e-filed return. A second comparable, the Foundation for American Innovation (EIN 47-2239840, formerly Lincoln Network), in its early years: expenses $1.53 million in 2017, $2.43 million in 2018 and $2.37 million in 2019, with pay 32%, 44% and 52% of them (ProPublica API, https://projects.propublica.org/nonprofits/organizations/472239840).",
+        "retrieved": "2026-12-02"
       },
       "explainer": "Our judgment: research, drafting, meetings with regulators and the compute that does the scanning count as programme; management, finance and fundraising do not. A policy shop with little fundraising (the Institute for Progress reported $600 of professional fundraising fees in 2024) sits near the top of the 75%-92% usual for small US policy nonprofits. It does not move the result: the overhead ratio puts the whole budget back into the cost."
     },
@@ -446,18 +447,18 @@
       "format": "multiple",
       "value": {
         "low": 1.0,
-        "best": 1.5,
-        "high": 2.5
+        "best": 1.25,
+        "high": 1.6
       },
       "kind": "judgment",
       "source": {
         "title": "Schmidt, Sharma, Marshall and Garcia Gonzalez Moral (2025), Horizon Scans can be accelerated using novel information retrieval and artificial intelligence tools, NIHR Innovation Observatory (arXiv preprint 2504.01627)",
         "url": "https://doi.org/10.48550/arxiv.2504.01627",
-        "quote": "AIDOC displayed work-saving potential, achieving around 65% theoretic reduction in manual review efforts at 95% recall",
+        "quote": "AIDOC displayed work-saving potential, achieving around 65% theoretic reduction in manual review efforts at 95% recall, or 20% reduction when adding CMH",
         "note": "A preprint. Whitehall et al. (2026), Futures & Foresight Science, https://doi.org/10.1002/ffo2.70058: LLM-assisted filtration in a live horizon scan 'achieved high sensitivity across data sources and reduced the volume of records requiring manual review', within a human-in-the-loop framework. Laignelot et al. (2026), J Clin Epidemiol, https://doi.org/10.1016/j.jclinepi.2026.112221: LLM screening agrees with human reviewers (median PPA 0.92) but tools 'are not ready to replace human judgment'.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of where AI-first raises reach. Agents do the scanning (registries, dockets, preprints, patents, company pipelines), first-pass landscape memos, draft proposal and comment text and docket monitoring; people keep the relationships with FDA reviewers and Hill staff, the choice of what to push, and sign-off on everything published. Screening and extraction are where automation is tested: about 65% less manual review at 95% recall in the NIHR Innovation Observatory's horizon scans (the source, a preprint), with human review kept. Those tasks are perhaps a third to a half of a proposal's work; meetings, persuasion and expert judgment are not faster. So 1.5 times the proposals, from no gain (FDA's bandwidth and the team's relationships are the limit) to 2.5 times (cheap drafting lets a small team follow many more modalities). Untested: no organisation runs this way yet."
+      "explainer": "Our judgment of where AI-first raises reach. Agents do the scanning (registries, dockets, preprints, patents, company pipelines), first-pass landscape memos, draft proposal and comment text and docket monitoring; people keep the relationships with FDA reviewers and Hill staff, the choice of what to push, and sign-off on everything published. Screening and extraction are where automation is tested: in the NIHR Innovation Observatory's horizon scans (the source, a preprint), about 65% less manual review at 95% recall in theory, 20% with the stopping rule (CMH) needed in practice, with human review kept. Those tasks are perhaps a third to a half of a proposal's work; meetings, persuasion and expert judgment are not faster. The arithmetic: saving 20% of a third to a half of the work gives 1/(1 - 0.2 x 1/3) = 1.07 to 1/(1 - 0.2 x 1/2) = 1.11 times the proposals; saving 65% gives 1.28 to 1.48. 1.25 times, from no gain (FDA's bandwidth and the team's relationships are the limit) to 1.6 (the theoretic saving plus drafting and monitoring gains, which no study has yet measured). Untested: no organisation runs this way yet."
     },
     {
       "id": "scale_share_if_running",
@@ -492,10 +493,10 @@
     {
       "id": "share_of_approvals_covered",
       "section": "reach",
-      "label": "Share of a year's new approvals the pressed frameworks would speed",
+      "label": "Share of a year's new approvals the pressed frameworks would speed, per unit of adoption chance",
       "format": "percent",
-      "formula": "1 - (1 - share_covered_per_framework) ^ frameworks_pressed",
-      "explainer": "The frameworks overlap: each covers its share of the products not already covered, so the total stays below all of them.",
+      "formula": "(1 - (1 - share_covered_per_framework * p_success) ^ frameworks_pressed) / p_success",
+      "explainer": "The expected share covered by the adopted proposals, divided by the chance per proposal (p_success multiplies back in downstream). Each pressed proposal is adopted with that chance, and the adopted ones overlap: each covers its share of the products not already covered, so the total stays below the sum.",
       "domain": "share"
     },
     {
@@ -505,19 +506,19 @@
       "label": "US patients treated a year with one such product in its first years",
       "format": "number",
       "value": {
-        "low": 40,
-        "best": 200,
-        "high": 1000
+        "low": 5,
+        "best": 170,
+        "high": 460
       },
-      "kind": "judgment",
+      "kind": "estimate",
       "source": {
-        "title": "BioSpace (2026), Sickle Cell Gene Therapies Casgevy and Lyfgenia Still Lacking Traction 2 Years In",
-        "url": "https://www.biospace.com/drug-development/sickle-cell-gene-therapies-casgevy-and-lyfgenia-still-lacking-traction-2-years-in",
-        "quote": "64 patients received infusions",
-        "note": "Casgevy in 2025 (Vertex's full-year report), worldwide, its second year. Gilead's full-year 2024 results (https://investors.gilead.com/news/news-details/2025/Gilead-Sciences-Announces-Fourth-Quarter-and-Full-Year-2024-Financial-Results/default.aspx): Yescarta about $1.6 billion, cell therapy $2.0 billion. Zolgensma about $1.23 billion in 2025 (GEN's best-selling gene therapies, search summary, to check against the page).",
-        "retrieved": "2026-12-01"
+        "title": "Bristol Myers Squibb, Fourth quarter and full year 2022 results (press release, 2 February 2023), product revenue table",
+        "url": "https://www.sec.gov/Archives/edgar/data/0000014272/000001427223000018/q42022ex991.htm",
+        "quote": "Abecma U.S. 297 (2022), 158 (2021); Breyanzi U.S. 151 (2022), 84 (2021), $ millions",
+        "note": "CBER's cell and gene therapy approvals 2017-2024 (26; cord blood and tissue products left out), US patients a year in their first two years, US sales over US list price, from company reports where they give a US figure: Kymriah ~200, Yescarta ~840, Luxturna ~35, Zolgensma ~180 (US $306m in 2019, $459m in 2020, Novartis 20-F 2020; $2.125m), Tecartus ~380, Breyanzi ~290 (US $84m 2021, $151m 2022, BMS Q4 2022 release; $410k), Abecma ~540 (US $158m, $297m; $419.5k), Carvykti ~620 ($133m 2022, $500m 2023, Legend FY2023; $465k), Zynteglo ~10, Skysona ~4, Hemgenix ~10, Adstiladrin ~300, Vyjuvek ~300 (patient-years; $50.7m 2023, $290.5m 2024), Elevidys ~160 ($200m 2023, $821m 2024; $3.2m), Roctavian ~3, Casgevy ~20 (64 worldwide in 2025), Lyfgenia ~15, Lantidra ~2, Omisirge ~30, Amtagvi ~315 (US ~$104m 2024, ~$220m 2025, Iovance FY2025; $515k), Lenmeldy ~5, Beqvez ~1 (withdrawn 2025), Tecelra ~25, Aucatzyl ~130, Kebilidi ~5, Ryoncil ~40. Where a company gives only worldwide sales (Kymriah, Tecartus, Carvykti 2022) the US share is our judgment; the smallest launches are rounded from company patient counts. Mean 172, median 38, 10th percentile 4, 90th 460; cancer products (CAR-T, TIL, TCR, Adstiladrin) 82% of the patients. Novartis Form 20-F 2020 (https://www.sec.gov/Archives/edgar/data/1114448/000137036821000006/a21012620f.htm): 'Zolgensma ... US 459'. Legend Biotech FY2023 (https://investors.legendbiotech.com/news-releases/news-release-details/legend-biotech-reports-fourth-quarter-and-full-year-2023-results): CARVYKTI 'net trade sales of approximately $159 million and $500 million for the fourth quarter and full year 2023'. BioSpace (2026, https://www.biospace.com/drug-development/sickle-cell-gene-therapies-casgevy-and-lyfgenia-still-lacking-traction-2-years-in): Casgevy '64 patients received infusions' in 2025.",
+        "retrieved": "2026-12-02"
       },
-      "explainer": "Our judgment: uptake of new cell and gene therapies is slow and very uneven. Casgevy, a genome-edited therapy for sickle cell disease, infused 64 patients worldwide in its second year (2025, the source); Zolgensma's sales (about $1.2 billion in 2025 at about $2 million a dose) mean some 600 infants a year worldwide; Yescarta, the largest CAR-T, sells about $1.6 billion a year, a few thousand patients worldwide at its list price, about half in the US. A typical product in its first years: 200 US patients a year, from 40 (an ultra-rare disease) to 1,000 (a CAR-T in a common lymphoma)."
+      "explainer": "Built from one list: every cell and gene therapy CBER approved from 2017 to 2024 (26 products), each one's US patients a year in its first two years on the market, as US sales over the US list price (the source and its note). The frameworks cover the whole field (CAR-T, AAV gene therapy, genome editing, individualised therapies), so the best guess is the list's mean, 170 patients a year; the range is its 10th and 90th percentiles, 5 (an ultra-rare launch) to 460 (a CAR-T in a common blood cancer). The distribution is very skewed: half the products treat fewer than 40 patients a year, and a few CAR-T products carry the mean."
     },
     {
       "id": "years_earlier_per_product",
@@ -528,7 +529,7 @@
       "value": {
         "low": 0.1,
         "best": 0.4,
-        "high": 1.5
+        "high": 0.9
       },
       "kind": "judgment",
       "source": {
@@ -538,7 +539,7 @@
         "note": "Also Miller, Stern et al. (2024), Health Affairs, https://doi.org/10.1377/hlthaff.2023.00837: 'the BTD program lowers late-stage clinical development time by 30 percent'; Michaeli and Michaeli (2024), JNCCN, https://doi.org/10.6004/jnccn.2023.7110: median clinical development 5.6 vs 8.8 years for breakthrough vs other cancer indications; Pregelj et al. (2021), Clin Pharmacol Ther, https://doi.org/10.1002/cpt.2318: pivotal trials begun after the designation 'over 8 months shorter'.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of how much sooner a product reaches patients when the framework its developer needs (clear data expectations, reuse of platform data, a pathway for a few patients) is in place. The nearest measured change, FDA's breakthrough therapy designation with its intensive FDA meetings, shortened clinical development by 23% (the source, quasi-experimental) or 30% of late-stage development, about a year and a half on a development time of about seven years; observational comparisons of cancer drugs give two to three years, but confound the drugs' promise with the designation. A guidance or framework is a weaker push than a designation: 0.4 years, from about a month to a year and a half.",
+      "explainer": "Our judgment of how much sooner a product reaches patients when the framework its developer needs (clear data expectations, reuse of platform data, a pathway for a few patients) is in place. The nearest measured change, FDA's breakthrough therapy designation with its intensive FDA meetings, shortened clinical development by 23% (the source, quasi-experimental): 23% of the time between the start of late-stage trials and the application, about three to four years, so about 0.7 to 0.9 years; Miller, Stern et al. find 30% of late-stage time. Observational comparisons of cancer drugs give two to three years, but confound the drugs' promise with the designation. A guidance or framework is a weaker push than a designation: 0.4 years, from about a month to 0.9 years, the designation's own effect.",
       "unit": "years"
     },
     {
@@ -572,9 +573,9 @@
       "label": "Deaths averted per patient treated sooner",
       "format": "number",
       "value": {
-        "low": 0.04,
-        "best": 0.15,
-        "high": 0.4
+        "low": 0.05,
+        "best": 0.14,
+        "high": 0.3
       },
       "kind": "judgment",
       "source": {
@@ -584,7 +585,7 @@
         "note": "As quoted by the ASCO Post (July 2023) and the trial's NEJM abstract; HR for death 0.73. Mendell et al. (2017), NEJM 377:1713-1722, https://doi.org/10.1056/NEJMoa1706198: all 15 infants with SMA type 1 given onasemnogene were alive and event-free at 20 months, against 8% survival in a historical cohort.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of the share of patients treated sooner whose death the earlier therapy prevents or postpones for good, numbered by indication: (1) second-line large B-cell lymphoma, a randomised trial: 54.6% alive at four years with CAR-T against 46.0% with standard care (the source), 0.09; (2) third-line lymphoma, single-arm CAR-T against historical controls: about 0.2; (3) spinal muscular atrophy type 1 infants, all 15 alive at 20 months on gene therapy against 8% historically, about 0.9 (lower now that other treatments exist); (4) haemophilia, retinal and most chronic indications: near 0, their gain is illness below. Weighted by where patients are (mostly CAR-T and chronic rare disease): 0.15, from 0.04 to 0.4."
+      "explainer": "Our judgment of the share of patients treated sooner whose death the earlier therapy prevents or postpones for good, product by product on the same list of 26 CBER approvals as patients a year, numbered by indication: (1) second-line large B-cell lymphoma, a randomised trial: 54.6% alive at four years with CAR-T against 46.0% with standard care (the source), about 0.09-0.12; (2) third-line lymphoma, leukaemia and myeloma, single-arm CAR-T against historical controls: about 0.15-0.2; (3) spinal muscular atrophy type 1 infants, all 15 alive at 20 months on gene therapy against 8% historically, about 0.6 now that other treatments exist; (4) haemophilia, retinal, skin and most chronic indications: near 0, their gain is illness below. Weighted by each product's patients: 0.14, from 0.05 (the trials' gains shrink in practice) to 0.3 (more gene therapies for fatal childhood diseases)."
     },
     {
       "id": "onc_share",
@@ -593,19 +594,19 @@
       "label": "Share of the deaths averted that are from cancer",
       "format": "percent",
       "value": {
-        "low": 0.4,
-        "best": 0.6,
-        "high": 0.8
+        "low": 0.6,
+        "best": 0.77,
+        "high": 0.9
       },
-      "kind": "judgment",
+      "kind": "estimate",
       "source": {
-        "title": "BioSpace (2026), Sickle Cell Gene Therapies Casgevy and Lyfgenia Still Lacking Traction 2 Years In",
-        "url": "https://www.biospace.com/drug-development/sickle-cell-gene-therapies-casgevy-and-lyfgenia-still-lacking-traction-2-years-in",
-        "quote": "64 patients received infusions",
-        "note": "Casgevy in 2025 (Vertex's full-year report), worldwide, its second year. Gilead's full-year 2024 results (https://investors.gilead.com/news/news-details/2025/Gilead-Sciences-Announces-Fourth-Quarter-and-Full-Year-2024-Financial-Results/default.aspx): Yescarta about $1.6 billion, cell therapy $2.0 billion. Zolgensma about $1.23 billion in 2025 (GEN's best-selling gene therapies, search summary, to check against the page).",
-        "retrieved": "2026-12-01"
+        "title": "Bristol Myers Squibb, Fourth quarter and full year 2022 results (press release, 2 February 2023), product revenue table",
+        "url": "https://www.sec.gov/Archives/edgar/data/0000014272/000001427223000018/q42022ex991.htm",
+        "quote": "Abecma U.S. 297 (2022), 158 (2021); Breyanzi U.S. 151 (2022), 84 (2021), $ millions",
+        "note": "CBER's cell and gene therapy approvals 2017-2024 (26; cord blood and tissue products left out), US patients a year in their first two years, US sales over US list price, from company reports where they give a US figure: Kymriah ~200, Yescarta ~840, Luxturna ~35, Zolgensma ~180 (US $306m in 2019, $459m in 2020, Novartis 20-F 2020; $2.125m), Tecartus ~380, Breyanzi ~290 (US $84m 2021, $151m 2022, BMS Q4 2022 release; $410k), Abecma ~540 (US $158m, $297m; $419.5k), Carvykti ~620 ($133m 2022, $500m 2023, Legend FY2023; $465k), Zynteglo ~10, Skysona ~4, Hemgenix ~10, Adstiladrin ~300, Vyjuvek ~300 (patient-years; $50.7m 2023, $290.5m 2024), Elevidys ~160 ($200m 2023, $821m 2024; $3.2m), Roctavian ~3, Casgevy ~20 (64 worldwide in 2025), Lyfgenia ~15, Lantidra ~2, Omisirge ~30, Amtagvi ~315 (US ~$104m 2024, ~$220m 2025, Iovance FY2025; $515k), Lenmeldy ~5, Beqvez ~1 (withdrawn 2025), Tecelra ~25, Aucatzyl ~130, Kebilidi ~5, Ryoncil ~40. Where a company gives only worldwide sales (Kymriah, Tecartus, Carvykti 2022) the US share is our judgment; the smallest launches are rounded from company patient counts. Mean 172, median 38, 10th percentile 4, 90th 460; cancer products (CAR-T, TIL, TCR, Adstiladrin) 82% of the patients. Novartis Form 20-F 2020 (https://www.sec.gov/Archives/edgar/data/1114448/000137036821000006/a21012620f.htm): 'Zolgensma ... US 459'. Legend Biotech FY2023 (https://investors.legendbiotech.com/news-releases/news-release-details/legend-biotech-reports-fourth-quarter-and-full-year-2023-results): CARVYKTI 'net trade sales of approximately $159 million and $500 million for the fourth quarter and full year 2023'. BioSpace (2026, https://www.biospace.com/drug-development/sickle-cell-gene-therapies-casgevy-and-lyfgenia-still-lacking-traction-2-years-in): Casgevy '64 patients received infusions' in 2025.",
+        "retrieved": "2026-12-02"
       },
-      "explainer": "Our judgment: CAR-T cell therapies for blood cancers treat most of the patients (Gilead's cell therapy alone sells $2.0 billion a year, against about $1.2 billion for the leading gene therapy and $0.1 billion for Casgevy), and their trials show deaths averted; rare genetic diseases make up most approvals but fewer patients. 60%, from 40% to 80%."
+      "explainer": "From the same list of 26 CBER approvals as patients a year: cancer products (CAR-T, TIL and TCR cell therapies, one bladder-cancer gene therapy) treat 82% of the patients, and with each product's deaths averted per patient (below) 77% of the deaths averted. From 60% (more rare-disease gene therapies among the products the frameworks speed, as in 2023-24's approvals) to 90% (CAR-T keeps its share)."
     },
     {
       "id": "onc_value_70plus",
@@ -739,10 +740,10 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "Philipson, Berndt, Gottschalk and Sun (2005), Assessing the Safety and Efficacy of the FDA: The Case of the Prescription Drug User Fee Acts, NBER Working Paper 11724",
+        "title": "Philipson, Berndt, Gottschalk and Strobeck (2005), Assessing the Safety and Efficacy of the FDA: The Case of the Prescription Drug User Fee Acts, NBER Working Paper 11724",
         "url": "https://www.nber.org/papers/w11724",
         "quote": "faster access to drugs saved the equivalent of 180 to 310 thousand life-years",
-        "note": "Published as Cost-benefit analysis of the FDA (Journal of Public Economics 92(5-6), 2008), with an extreme upper bound of about 56,000 life-years lost to drugs withdrawn for safety (search summaries of the NBER Digest and RePEc, to check against the paper).",
+        "note": "Published as Philipson, Berndt, Gottschalk and Sun, Cost-benefit analysis of the FDA: The case of the prescription drug user fee acts (Journal of Public Economics 92(5-6), 2008, https://doi.org/10.1016/j.jpubeco.2007.11.005), with an extreme upper bound of about 56,000 life-years lost to drugs withdrawn for safety.",
         "retrieved": "2026-12-01"
       },
       "explainer": "Our judgment of the main chain's backfire (normalization.md 2.16: failure and backfire stay in the main chain): faster frameworks let some products reach patients before a harm or a lack of benefit is known. Anchors: the breakthrough designation sped development 'and did not affect the ex post safety profile' (Chandra et al. 2026); the fastest review era's withdrawn drugs cost at most 56,000 life-years against 180,000-310,000 gained from faster access (Philipson et al., NBER w11724, an extreme upper bound, about a fifth); expedited approvals carry more post-market safety revisions (Michaeli et al. 2023, European Journal of Health Economics). −5%, from −25% to 0."
@@ -766,7 +767,7 @@
         "note": "Reference class 2 of the adoption chance. Class 1: UK Regulatory Horizons Council, report on medical devices (2021) and the government's response (January 2023, https://gov.uk/government/publications/government-response-to-the-rhc-report-on-medical-devices/regulatory-horizons-council-report-on-medical-devices-government-response): 7 of 11 recommendations accepted and 4 accepted in principle.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of the chance that FDA (or Congress) adopts the core of one of the charity's proposals, in guidance, a pathway or law, within the five years counted. Reference class, numbered: (1) the UK Regulatory Horizons Council, the government's own horizon-scanning council, had all 11 medical-device recommendations accepted or accepted in principle (2021 report, January 2023 response): a ceiling for an outside group; (2) GAO, with statutory standing, sees about 75% of its recommendations implemented within four years (the source): another ceiling; (3) an outside think-and-do tank for aid policy (2022-24) had no government adopt a proposal in 18 months; (4) FDA's cell and gene therapy office has been issuing guidance in this area at several a year (2025-26), so the door is open, but FDA's policy staff is thin (NSCEB 2026) and industry groups press their own asks. 15%, from 4% to 35%. AI-first doesn't raise it: adoption rests on trust and relationships, and an AI-drafted error in a published proposal would lower it (inside the low end)."
+      "explainer": "Our judgment of the chance that FDA (or Congress) adopts the core of a given proposal of the charity's, in guidance, a pathway or law, within the five years counted. Reference class, numbered: (1) the UK Regulatory Horizons Council, the government's own horizon-scanning council, had all 11 medical-device recommendations accepted or accepted in principle (2021 report, January 2023 response): a ceiling for an outside group; (2) GAO, with statutory standing, sees about 75% of its recommendations implemented within four years (the source): another ceiling; (3) FDA's cell and gene therapy office has been issuing guidance in this area at several a year (2025-26), so the door is open, but FDA's policy staff is thin (NSCEB 2026) and industry groups press their own asks. 15%, from 4% to 35%. AI-first doesn't raise it: adoption rests on trust and relationships, and an AI-drafted error in a published proposal would lower it (inside the low end)."
     },
     {
       "id": "years_of_impact",
@@ -817,6 +818,64 @@
       "explainer": "Patients treated sooner a year, times the value of the deaths averted per patient, times the chance of adoption, over the discounted years a won change counts, less the backfire."
     },
     {
+      "id": "payer_net_cost_per_patient",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Payers' net spending per patient treated sooner (US dollars)",
+      "format": "usd",
+      "value": {
+        "low": 300000,
+        "best": 600000,
+        "high": 1200000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Optum (2025), Improved outcomes and lower costs for blood cancers with CAR-T therapy",
+        "url": "https://business.optum.com/en/insights/improved-outcomes-lower-costs-blood-cancers-car-t-therapy.html",
+        "quote": "$545,528 for the commercial population and $480,676 for the Medicare population",
+        "note": "Average total cost per CAR-T case, Optum's cell and gene therapy programme 2022-24. ICER anchors, numbered: (1) CAR-T in large B-cell lymphoma (ICER 2018, https://icer.org/news-insights/press-releases/car-t-final-report/): axicabtagene about $136,000 per QALY against salvage chemotherapy at a $373,000 price; Sarkar et al. (JNCI 2018): tisagenlecleucel in children's ALL costs $528,200 more over a lifetime than standard therapy; (2) onasemnogene against nusinersen (ICER 2019): a one-time $2.1 million against years of nusinersen, near cost-neutral against it, about $2 million more than supportive care; (3) haemophilia B gene therapy against factor IX prophylaxis (ICER 2022, https://icer.org/news-insights/press-releases/icer-publishes-final-evidence-report-on-gene-therapies-for-hemophilia-a-and-b/): health-benefit price benchmark $2.93-2.96 million against a $3.5 million price, near cost-neutral or saving; (4) exa-cel and lovo-cel for sickle cell disease (ICER 2023, https://icer.org/news-insights/press-releases/icer-publishes-final-evidence-report-on-gene-therapies-for-sickle-cell-disease/): health-benefit price benchmark $1.35-2.05 million against $2.2 and $3.1 million prices.",
+        "retrieved": "2026-12-02"
+      },
+      "explainer": "What payers spend for each patient counted, net of the standard care the therapy replaces: the price, plus administration and hospital stay, less the care avoided. The patients counted are the extra cohort the speed-up brings (years sooner times patients a year), so the cost per counted patient is the full net cost, even where treatment is only shifted earlier. Weighted by the same list of 26 CBER approvals as patients a year: CAR-T and other cancer cell therapies, 82% of the patients, about $400,000-450,000 net each (Optum's $481,000-546,000 a case, less salvage chemotherapy and transplant avoided; ICER's and Sarkar's analyses, numbered 1 in the note); the gene therapies, 18%, about $1.4 million net on average (Elevidys and Zolgensma at $2-3 million with little or some care avoided, numbered 2; haemophilia near zero, numbered 3; sickle cell about $1 million above care avoided, numbered 4). $600,000, from $300,000 (Medicare-rate payments, more care avoided) to $1.2 million (more gene therapies among the products sped)."
+    },
+    {
+      "id": "public_payer_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the spending paid by Medicare and Medicaid",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.5,
+        "high": 0.65
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Optum (2025), Improved outcomes and lower costs for blood cancers with CAR-T therapy",
+        "url": "https://business.optum.com/en/insights/improved-outcomes-lower-costs-blood-cancers-car-t-therapy.html",
+        "quote": "949 cases from the CGT program met the full inclusion criteria — 401 commercial and 548 Medicare",
+        "note": "Medicare 58% of CAR-T cases in one insurer's book, which holds Medicare Advantage and commercial plans but not traditional Medicare or Medicaid. ISPOR 2026 poster (Optum Market Clarity, 2010-2025, https://www.ispor.org/heor-resources/presentations-database/presentation-cti/ispor-2026/poster-session-3-3/adoption-of-us-fda-approved-gene-and-cellular-therapies-2010-2025-real-world-trends-using-optum-market-clarity-data): 'commercial ~40-50%; Medicare Advantage ~21-43% by therapy', 'with Medicaid smaller'.",
+        "retrieved": "2026-12-02"
+      },
+      "explainer": "Our judgment: CAR-T patients are older, so Medicare pays for about half of them (58% of one insurer's CAR-T cases; Medicare Advantage 21-43% of uses by therapy in a commercial and Medicare Advantage database that leaves out traditional Medicare); Medicaid pays for many of the children and young adults with sickle cell disease and spinal muscular atrophy; commercial insurers for most of the rest. 50%, from 35% to 65%."
+    },
+    {
+      "id": "payer_uov_per_dollar",
+      "section": "effect",
+      "label": "Value lost per dollar payers spend (units of value)",
+      "format": "small",
+      "formula": "public_payer_share * @public_funds.mcpf * $uov_per_ln_consumption / (@public_funds.us_federal_payer_multiple * @united_states.ce_expenditure_per_person_2024) + (1 - public_payer_share) * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "Money paid to drug makers buys the therapy and nothing more (docs/normalization.md 2.23), so it counts against what it costs those who pay. A dollar taken from someone consuming c costs 1/c in ln(consumption) at the shared rate: public money at the shared marginal cost of public funds, paid by federal taxpayers (@public_funds.us_federal_payer_multiple); premiums passed on through wages and prices like a compliance cost (@public_funds.compliance_cost_payer_multiple); both against US consumption per person (@united_states.ce_expenditure_per_person_2024)."
+    },
+    {
+      "id": "payer_cost_uov",
+      "section": "effect",
+      "label": "Payers' net spending on the patients treated sooner (units of value, negative)",
+      "format": "number",
+      "formula": "0 - units_affected_per_year * payer_net_cost_per_patient * payer_uov_per_dollar * p_success * discounted_years * counterfactual_adj * attribution_share * success_adj * missing_data_adj",
+      "explainer": "The mobilised resources' cost (docs/normalization.md 2.24: the mobiliser's share applies to the benefit minus the cost of the resources it mobilises): patients treated sooner a year times the net spending on each, valued per payer dollar, over the same chance of adoption, years, counterfactual, credit (with the mobiliser's share), success and missing-data steps as the gain, not the evidence, backfire or side-effect steps (a fixed sum paid per patient treated)."
+    },
+    {
       "id": "moved_value",
       "section": "effect",
       "label": "Value of the money moved (units of value)",
@@ -840,9 +899,9 @@
       "label": "Share of the speed-up no one else would have brought in the years counted",
       "format": "percent",
       "value": {
-        "low": 0.5,
-        "best": 0.75,
-        "high": 0.95
+        "low": 0.75,
+        "best": 0.9,
+        "high": 1.0
       },
       "kind": "judgment",
       "source": {
@@ -852,7 +911,7 @@
         "note": "Its policy option 10: 'Establish horizon scanning for emerging technologies and products.' Its medical paper (https://www.biotech.senate.gov/wp-content/uploads/2026/02/NSCEB-Future-of-Regs-Medical-FINAL.pdf), option 13: 'Reductions in policy staff have slowed guidance updates'.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of named work reaching the same products in the years counted (build-idea-cea I8): FDA's own cell and gene therapy office, which issued three draft guidances in September 2025 and two on genome editing in 2026 and runs its own emerging-technology teams, and the NSCEB's push in Congress for platform designation and horizon scanning, would write some of the same frameworks anyway in these years. The later adoption by FDA on its own is the years-counted slider, not this. 75%, from 50% to 95%."
+      "explainer": "Our judgment of named work already reaching the same products in the years counted (build-idea-cea I8), not FDA writing frameworks later on its own, which is the years-counted slider (Convention 5). What sits here: topics where FDA's cell and gene therapy office already has a draft out (three draft guidances in September 2025, two on genome editing in 2026), which the charity's scanning is meant to avoid but may overlap at the edges; and a federal horizon-scanning function, if Congress enacts the NSCEB's option 10 (the source). 90%, from 75% (both overlap more) to 100%."
     },
     {
       "id": "attribution_share_shared",
@@ -861,12 +920,19 @@
       "label": "The charity's share among those pressing for the same frameworks",
       "format": "percent",
       "value": {
-        "low": 0.05,
-        "best": 0.15,
+        "low": 0.06,
+        "best": 0.19,
         "high": 0.4
       },
-      "kind": "judgment",
-      "explainer": "Our judgment of the charity's share of the effort behind an adopted framework, among the others who press for it: industry's Alliance for Regenerative Medicine and BIO, the American Society of Gene and Cell Therapy (which asked FDA to widen platform designation in September 2024), Duke-Margolis' convenings on individualised therapies, the Foundation for American Innovation's and the Institute for Progress' policy work, and patient groups. A proposal the charity sees first and drafts in full earns more; a cell and gene therapy ask already on industry's list, little. 15%, from 5% to 40%."
+      "kind": "estimate",
+      "explainer": "The charity's share of the money spent pressing the same framework (Convention 2), among co-advocates: industry's Alliance for Regenerative Medicine and BIO, the American Society of Gene and Cell Therapy, patient groups, and the Foundation for American Innovation's and the Institute for Progress' policy work. FDA, which adopts, and payers sit under the mobiliser's share, not here; Duke-Margolis's FDA work under its FDA cooperative agreement is the adopter's money and is left out. The charity: about $4.3 million x 85% programme over about 5 pressed proposals, $0.7 million per framework over five years. The co-advocates' US cell and gene therapy policy spending, our reading of their accounts: ARM about $4 million a year of its $17.1 million (the source; $1.2 million of it disclosed lobbying), ASGCT about $1.5 million of $14.6 million, BIO's cell and gene therapy share about $1.5 million, patient groups about $1.5 million, the think tanks' work on it about $0.3 million: about $9 million a year, spread over the 15 or so asks they press at once, about $0.6 million a year, $3 million over five years for any one ask. 0.7 / (0.7 + 3.0) = 19%. From 6% ($17 million a year over 8 asks: a framework already high on industry's list) to 40% ($5 million over 25 asks: a framework few others press yet).",
+      "source": {
+        "title": "Alliance for Regenerative Medicine (EIN 27-0486705), Form 990 summary, ProPublica Nonprofit Explorer API; and its lobbying disclosures for 2024, Senate LDA API",
+        "url": "https://projects.propublica.org/nonprofits/organizations/270486705",
+        "quote": "totfuncexpns 2024: 17,062,511",
+        "note": "LDA filings for 2024 (https://lda.gov/api/v1/filings/?client_name=Alliance%20for%20Regenerative%20Medicine&filing_year=2024): in-house $660,000 plus outside firms $566,391, $1.23 million. American Society of Gene and Cell Therapy (EIN 91-1766321): expenses $14.6 million in 2024 (ProPublica API), outside lobbying $120,000 (LDA, BGR Government Affairs). BIO: in-house lobbying about $1.8 million a quarter in 2024 (LDA), across all its issues.",
+        "retrieved": "2026-12-02"
+      }
     },
     {
       "id": "attribution_share",
@@ -1097,8 +1163,8 @@
       "section": "outcome",
       "label": "Total good done (units of value)",
       "format": "number",
-      "formula": "(downstream_value * total_adj + uov_from_daly) * (1 + other_effects_side_effect) + moved_value + careers_value",
-      "explainer": "Deaths averted after the adjustments, plus the illness averted through the bridge, with the side effects; no money moved or careers changed.",
+      "formula": "(downstream_value * total_adj + uov_from_daly) * (1 + other_effects_side_effect) + payer_cost_uov + moved_value + careers_value",
+      "explainer": "Deaths averted after the adjustments, plus the illness averted through the bridge, with the side effects; less what payers spend on the patients treated sooner; no money moved or careers changed.",
       "unit": "units of value"
     },
     {
@@ -1115,7 +1181,7 @@
       "label": "Share of the budget that is staff pay",
       "format": "percent",
       "formula": "(@new_charity.aim_cofounders * pay_per_staff * (1 + on_cost_share) + (years_counted - 1) * staff_at_scale * pay_per_staff * (1 + on_cost_share) * later_years_scale_share) / total_expenses",
-      "explainer": "From the plan's own budget (Convention 1): pay with benefits over the total. The Institute for Progress, a young Washington policy shop, spent 59% of its 2024 budget on pay."
+      "explainer": "From the plan's own budget (Convention 1): pay with benefits over the total. Young Washington policy shops spend about half to three-fifths of their budgets on pay (the Institute for Progress 59% in 2022 and 2024; the Foundation for American Innovation 44-52% in 2018-19)."
     },
     {
       "id": "salary_gap",
