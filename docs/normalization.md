@@ -57,12 +57,38 @@ builds this from the unit's `to_common` and cancels `uov_per_daly`; the recipes 
 
 ### 2.1 Income and other GiveWell value: units of value (`uov`)
 
-`healthy years = UoV / $uov_per_daly` (default 2.3, GiveWell's).
+`healthy years = UoV / $uov_per_daly` (default 51.0609 since 2026-12-02, calibrated on life satisfaction (below); GiveWell's 2.3
+in its evaluator views and until then).
 
 GiveWell's own moral weights (116.25 UoV per under-5 death, 1/ln 2 per doubling of consumption,
 2.3 UoV per DALY, its Moral Weights page, 2025) stay in layer E, linked to `$life_value_multiplier`,
 `$uov_per_ln_consumption`, `$uov_per_daly` and pinned in the evaluator view. Say plainly on /method
 that a "healthy year" from a GiveWell model is GiveWell's value divided by 2.3, not a counted DALY.
+
+**Calibrated on life satisfaction (owner, 2026-12-02).** People whose income doubles report about 0.3 points more
+life satisfaction (0–10) while it lasts: 0.2 to 0.4 in studies of individuals (McGuire, Happier Lives Institute,
+2026, "Income is irrelevant or almost all you need for wellbeing, depending on which study you believe",
+https://forum.effectivealtruism.org/posts/6BRM4iW9Ck88ynn2k/income-is-irrelevant-or-almost-all-you-need-for-wellbeing;
+`@wellby_factors.ls_points_per_doubling`, 0.3, 0.2–0.4). A point of life satisfaction for a year is 0.0652815
+healthy years (2.3, calibrated on depression), so a doubled-income year is 0.3 × 0.0652815 = 0.0196 healthy years:
+
+```
+$uov_per_daly = 1 / (@wellby_factors.ls_points_per_doubling × $daly_per_wellby) = 1 / (0.3 × 0.0652815) = 51.0609
+range 38.2957–76.5914 (0.4 and 0.2 points per doubling); slider 1–100, GiveWell's 2.3 within it
+```
+
+Income, health and life satisfaction then agree three ways: depression counts the same in WELLBYs and through the
+GBD weights, a doubling counts the same as income and as life satisfaction, and so health and income are on the
+scale the life-satisfaction evidence implies. GiveWell's 2.3 values income 22 times higher than that; the two
+can't both hold with the depression anchor. Moving the WELLBY rate instead (a point-year worth 1.45 healthy years)
+was tried and set aside: WELLBY-measured mental health would have counted 22 times the same therapy measured in
+DALYs. What moves: everything counted as income, in units of value, falls to 2.3 / 51.0609 = 1/22.2 (cash, deworming's
+and nutrition's later earnings, AIM's income rows, money moved in proportion to its destinations' income share);
+DALYs, WELLBYs and deaths don't move (deaths are in healthy years through `$daly_per_child_death`, whose
+`$life_value_multiplier` cancels `$uov_per_daly`; INV-10), nor the deaths and health inside a multiple of cash,
+split first by what it buys (2.27). The "Big bets" value set keeps its lean on health
+(2.885 / 2.3 of the default). GiveWell's evaluator views keep 2.3.
+src/engine/wellby-calibration.test.ts keeps the default in step with the facts.
 
 ### 2.2 Health: DALYs (`daly`)
 
@@ -431,7 +457,7 @@ The shared versions every model's view reads (section 1, "One consistent way"):
 
 | Concept | Shared version | Value (range) | Source |
 |---|---|---|---|
-| Healthy year vs doubled-income year | `$uov_per_daly` (in rows only with the evaluator's implied rate pinned, or inside `$life_value_multiplier`) | 2.3 (1–4), GiveWell's (Moral Weights, 2025; 2 until November 2026) | judgment, assumptions |
+| Healthy year vs doubled-income year | `$uov_per_daly` (in rows only with the evaluator's implied rate pinned, or inside `$life_value_multiplier`) | 51.0609 (38.2957–76.5914; slider 1–100), calibrated on life satisfaction since 2026-12-02 (2.1); GiveWell's 2.3 (Moral Weights, 2025) until then and in its evaluator views; 2 until November 2026 | judgment, assumptions |
 | Income | `$uov_per_ln_consumption` | 1/ln 2 | GiveWell |
 | Life satisfaction | `$daly_per_wellby` (healthy years per WELLBY; unit conversion only, slider; deaths in WELLBY models enter through `wellbys_from_uov`, INV-17) | 0.0652815 (0.05–0.275; slider 0.025–1.5) | calibrated on depression: a PHQ-9 SD-year worth the same via WELLBYs and via GBD weights at any `$uov_per_daly` (2.3); evaluator view of HLI models 0.575 (GiveDirectly, Kenya) |
 | A young child's death in healthy years | `$daly_per_child_death` (slider, "Saving a young child's life is worth … years of healthy life"); `$life_value_multiplier` = `$daly_per_child_death * $uov_per_daly / @moral_weights.uov_per_death_under5`, worked out, no slider | 50.54 (30.3–70.8), GiveWell's 116.25 at 2.3 | GiveWell moral weights; judgment |

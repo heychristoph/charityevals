@@ -129,17 +129,21 @@
       "unit": "units of value / DALY",
       "format": "number",
       "value": {
+        "low": 38.2957,
+        "best": 51.0609,
+        "high": 76.5914
+      },
+      "slider": {
         "low": 1,
-        "best": 2.3,
-        "high": 4
+        "high": 100
       },
       "kind": "judgment",
       "source": {
-        "title": "GiveWell, Moral Weights (March 2025, updated July 2025)",
-        "url": "https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/moral-weights",
-        "note": "\"We have assigned a moral weight of 2.3 to averting one year of healthy life lost to disability\"; a doubling of consumption for a year is 1."
+        "title": "Calibrated on life satisfaction: about 0.3 points per doubling of income (McGuire, Happier Lives Institute, 2026; facts: wellby_factors.ls_points_per_doubling) at the site's rate for a point of life satisfaction (0.0652815 healthy years, calibrated on depression)",
+        "url": "https://forum.effectivealtruism.org/posts/6BRM4iW9Ck88ynn2k/income-is-irrelevant-or-almost-all-you-need-for-wellbeing",
+        "note": "Default = 1 / (0.3 points per doubling × 0.0652815 healthy years per point-year) = 51.0609 doubled-income years per healthy year; range from 0.4 and 0.2 points per doubling (src/engine/wellby-calibration.test.ts keeps it in step). Owner, 2 December 2026; until then GiveWell's 2.3 (Moral Weights, 2025: \"We have assigned a moral weight of 2.3 to averting one year of healthy life lost to disability\"; https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/moral-weights), which GiveWell's own figures keep and the slider still reaches."
       },
-      "explainer": "How health compares with income. The default, 2.3, is the charity evaluator GiveWell's, whose values draw on surveys of how people in Ghana and Kenya trade income against health and survival."
+      "explainer": "How health compares with income. The default, about 51, puts income, health and life satisfaction on one scale: people whose income doubles report about 0.3 points more life satisfaction (McGuire, Happier Lives Institute, 2026), and a point of life satisfaction for a year is worth 24 days of healthy life (set so that treating depression counts the same as better health or as more life satisfaction). So a doubled income for a year is worth about a week of healthy life.\n\nThe charity evaluator GiveWell uses 2.3, from surveys of how people in Ghana and Kenya trade income against health and survival: set it there to value income as GiveWell does."
     },
     {
       "id": "daly_per_child_death",
@@ -839,9 +843,9 @@
     {
       "id": "hits-based",
       "label": "Big bets",
-      "about": "Each charity counts at its average result, long shots included, side effects count a quarter, and each funder gets credit only for its share. A healthy year is worth 2.9 years of double income, and AI and pandemics are twice as likely to end humanity as by default.",
+      "about": "Each charity counts at its average result, long shots included, side effects count a quarter, and each funder gets credit only for its share. A healthy year is worth 64 years of double income (a quarter more than by default), and AI and pandemics are twice as likely to end humanity as by default.",
       "values": {
-        "uov_per_daly": 2.885,
+        "uov_per_daly": 64.05,
         "resource_shares": 1,
         "long_shot_value": 10,
         "ai_catastrophe_chance": 0.1,
