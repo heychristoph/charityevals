@@ -104,7 +104,7 @@
   {
    "id": "effect",
    "title": "Effect per unit",
-   "explainer": "The value of the spending changed, with the uses beyond the movement and the side effects; the policy branch is empty."
+   "explainer": "The value of the spending changed, with the uses beyond the movement, the visibility bias and the charity's own harms counted in full; the policy branch is empty."
   },
   {
    "id": "moved_money",
@@ -121,7 +121,7 @@
   {
    "id": "adjustments",
    "title": "Adjustments",
-   "explainer": "What existing data would have done anyway, the charity's share of the work behind its records, the AI quality row, the validity of data-led choices, the shared success step for a new organisation and the missing-data step."
+   "explainer": "What work coming in the years counted would have done anyway, the charity's share of the work behind its records, the AI quality row, the shared success step for a new organisation and the missing-data step."
   },
   {
    "id": "outcome",
@@ -140,7 +140,7 @@
   "questions": {
    "share_informed": "What share of the movement's spending is decided with the dataset in front of it?",
    "share_changed": "How much of that spending does the data move to a better use?",
-   "counterfactual_adj": "How much of that would existing data (FAOSTAT, the Farm Transparency Map, pledge trackers, benchmarks) have done anyway?",
+   "counterfactual_adj": "How much of that would work coming anyway (the Farm Transparency Map, Climate TRACE and Earth Genome's cattle mapping, an AI-built atlas) have done?",
    "implementation_adj": "Does an AI-built, human-checked dataset get used as much as a staff-built one?",
    "other_users_share": "How much do officials, journalists, researchers and investors add?"
   },
@@ -151,7 +151,7 @@
    },
    {
     "op": "× {informed_money / cost_total}",
-    "text": "dollars of the movement's spending changed per dollar, over the years the dataset is used (in today's dollars, after existing data, partners' share of the records and the AI's quality)"
+    "text": "dollars of the movement's spending changed per dollar, over the years the dataset is used (in today's dollars, after work coming anyway, partners' share of the records and the AI's quality)"
    },
    {
     "total": "1000 * informed_money / cost_total",
@@ -159,7 +159,7 @@
    },
    {
     "op": "× {result / (1000 * informed_money / cost_total)}",
-    "text": "years of healthy life per dollar changed: the gain over an ordinary animal charity, the evidence and missing-data steps, the uses beyond the movement, the side effects, the charity's share of the credit and the chance it fails"
+    "text": "years of healthy life per dollar changed: the gain over an ordinary animal charity, the missing-data step, the uses beyond the movement and the visibility bias, the charity's share of the credit, its own harms in full and the chance it fails"
    },
    {
     "total": "result|y",
@@ -171,7 +171,7 @@
   {
    "what": "Uses beyond the movement's spending: officials drafting rules and permits, inspectors, journalists, academics, investors and certifiers, teachers",
    "handling": "catch-all",
-   "share": 0.14,
+   "share": 0.17,
    "of": "result",
    "note": "Carried by other_users_share, 15% (0% to 60%) of the spending's value: no study measures what these uses change for animals, and part of their effect reaches animals through the same campaigns. Our World in Data's and Epoch AI's records suggest they can be large; counted more fully they would raise the result."
   },
@@ -391,7 +391,14 @@
     "high": 70000
    },
    "kind": "judgment",
-   "explainer": "Our judgment: guides and an open download and API, training sessions for partner organisations' researchers, briefings for funders and journalists, and a few movement conferences a year. $30,000, from $10,000 to $70,000."
+   "explainer": "Our judgment: guides and an open download and API, training sessions for partner organisations' researchers, briefings for funders and journalists, and a few movement conferences a year. Anchor: Our World in Data spent £81,055 on business meetings and travel and £3,881 on training in 2025 (its support costs, note 5), for a team of 14 serving a far larger audience; the observatory's users are fewer but need more training to use farm-level records. $30,000, from $10,000 to $70,000.",
+   "source": {
+    "title": "Global Change Data Lab (Our World in Data), trustees' report and financial statements for the year ended 31 December 2025",
+    "url": "https://assets.ourworldindata.org/uploads/2026/06/2025%20Annual%20report.pdf",
+    "quote": "Business meetings and travel 81,055",
+    "page": "note 5, p. 24",
+    "retrieved": "2026-12-02"
+   }
   },
   {
    "id": "legal_per_year",
@@ -406,12 +413,12 @@
    },
    "kind": "judgment",
    "source": {
-    "title": "Parliament of Australia, Bills Digest No. 25, 2019-20: Criminal Code Amendment (Agricultural Protection) Bill 2019",
-    "url": "https://aph.gov.au/Parliamentary_Business/Bills_Legislation/bd/bd1920a/20bd025",
-    "note": "The digest describes the Aussie Farms map of farms and slaughterhouses (January 2019) and the bill's offences for using a carriage service to incite trespass on agricultural land (search summary; to check against the page).",
+    "title": "Criminal Code Amendment (Agricultural Protection) Act 2019 (Cth), No. 67, 2019",
+    "url": "https://www.legislation.gov.au/C2019A00067",
+    "note": "Offences for using a carriage service to incite trespass or property offences on agricultural land; assented to 19 September 2019. Farm Transparency Project release: https://www.farmtransparency.org/media/90-farm-transparency-map-expands-globally",
     "retrieved": "2026-12-02"
    },
-   "explainer": "Our judgment. Publishing records about named farms and companies across many jurisdictions needs a defamation and data-protection review of what is published and media liability insurance: in Australia the Farm Transparency Project's farm map (then Aussie Farms) was prescribed under the Privacy Act, exposing it to fines, and a federal law against inciting trespass online followed (the source). $30,000 a year, from $10,000 to $80,000."
+   "explainer": "Our judgment. Publishing records about named farms and companies across many jurisdictions needs a defamation and data-protection review of what is published and media liability insurance: in Australia, after the farm map that is now the Farm Transparency Map launched in 2019, a federal law made it an offence to use the internet to incite trespass on agricultural land (the source), and the map's publisher still faces 'attack map' campaigns (Farm Transparency Project, 30 September 2025). $30,000 a year, from $10,000 to $80,000."
   },
   {
    "id": "variable_costs_later_years",
@@ -426,7 +433,7 @@
    "section": "cost",
    "label": "Average size of years 2 to 5 against the full-size budget",
    "format": "percent",
-   "explainer": "The shared growth of a new charity into its full budget (facts: new_charity.later_years_scale_share): from about half of it in year one to all of it by year three or four, so years two to five average a little below the full size, the grant rounds included.",
+   "explainer": "The shared growth of a new charity into its full budget (facts: new_charity.later_years_scale_share): from about half of it in year one to all of it by year three or four, so years two to five average a little below the full size.",
    "formula": "@new_charity.later_years_scale_share"
   },
   {
@@ -435,7 +442,7 @@
    "label": "Budget in each of years 2 to 5 (US dollars)",
    "format": "usd",
    "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
-   "explainer": "The full-size budget (the shared fixed costs plus the grants) times the later years' average size."
+   "explainer": "The full-size budget (the shared fixed costs plus the AI-first programme's own costs) times the later years' average size."
   },
   {
    "id": "total_expenses",
@@ -472,7 +479,7 @@
    "label": "Programme expenses over the years counted (US dollars)",
    "format": "usd",
    "formula": "total_expenses * programme_share",
-   "explainer": "The budget's programme share: the grants and the staff who scope, review and take the results to their users."
+   "explainer": "The budget's programme share: the dataset itself, its human check, the country partners and the work with its users."
   },
   {
    "id": "program_spend",
@@ -480,7 +487,7 @@
    "label": "Spending on the modelled programme (US dollars)",
    "format": "usd",
    "formula": "program_expenses",
-   "explainer": "The whole programme is the modelled one: milestone-gated grants to academics for farmed fish and shrimp welfare studies, and getting their results used."
+   "explainer": "The whole programme is the modelled one: the dataset, its checks, partners and users."
   },
   {
    "id": "overhead_ratio",
@@ -502,7 +509,7 @@
    "id": "movement_spending",
    "domain": "positive",
    "section": "reach",
-   "label": "Yearly spending of the farmed animal movement worldwide (US dollars)",
+   "label": "Yearly spending of the farmed animal movement worldwide (US dollars of 2026)",
    "format": "usd",
    "value": {
     "low": 230000000,
@@ -517,18 +524,18 @@
     "note": "211 organisations' in-scope spending in 50 countries in 2024; organisations based in North America and Europe account for 94% of it. The same page: 'Just 8% of organizations – those with annual expenses over USD 5 million accounted for 63% of all reported expenses.'",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment of the money a year spent on farmed animal advocacy worldwide in the years the dataset is used (about 2028 to 2031), whoever decides how: the funders that grant it and the groups that spend it are one pool, so a grant and the grantee's budget are not counted twice. Anchor: Stray Dog Institute's survey tracked $259.6 million in 2024 (211 organisations in 50 countries), up 30% from 2021; it misses groups that didn't respond, and spending has grown, though not every year. $280 million, from $230 million (a fall in funding) to $380 million (the 2021-24 growth continuing). Users outside the movement (governments, journalists, researchers, investors, educators) are not in it: other_users_share."
+   "explainer": "Our judgment of the money a year spent on farmed animal advocacy worldwide in the years the dataset is used (about 2028 to 2031), whoever decides how: the funders that grant it and the groups that spend it are one pool, so a grant and the grantee's budget are not counted twice. In 2026 dollars, as every amount in the model. Anchor: Stray Dog Institute's survey tracked $259.6 million in 2024 (211 organisations in 50 countries), about $270 million in 2026 prices; it was up 30% from 2021 in nominal terms, about half that in real terms, and it misses groups that didn't respond. $280 million, a little real growth from the 2024 level, from $230 million (a fall in funding) to $380 million (the 2021-24 real growth continuing and the non-respondents). Users outside the movement (governments, journalists, researchers, investors, educators) are not in it: other_users_share."
   },
   {
    "id": "share_informed",
    "domain": "share",
    "section": "reach",
-   "label": "Share of that spending whose decisions draw on the dataset, at the charity's full size",
+   "label": "Share of that spending whose decisions draw on the dataset, on average over the years used (2028 to 2031)",
    "format": "percent",
    "value": {
-    "low": 0.1,
-    "best": 0.3,
-    "high": 0.55
+    "low": 0.05,
+    "best": 0.2,
+    "high": 0.45
    },
    "kind": "judgment",
    "source": {
@@ -538,7 +545,7 @@
     "note": "Counted broadly, including alternative protein and vegan advocacy. Farmed Animal Opportunity Index: https://data.mercyforanimals.org/ ; Faunalytics 2026 community survey: https://faunalytics.org/faunalytics-2026-community-survey-results/ (593 responses, not a random sample).",
     "retrieved": "2026-12-02"
    },
-   "explainer": "Our judgment of the share of the movement's spending whose choices (which countries, species, companies and farms to work on, which campaigns are winnable, where conditions are worst for most animals, which legal cases and objections to bring) are made with the dataset in front of them, once a successful charity reaches full size (reach_ramp applies the growth into it). The steelman: an open baseline the whole movement uses, as Our World in Data is for global development (60 million page views and about 8,000 media articles in 2025) and Epoch AI for AI (cited by the IMF, the IEA, the Federal Reserve and the US Congressional Research Service in 2025, and 'a frequent source' for Coefficient Giving's analysis). The movement is concentrated: 8% of organisations spend 63% of its money (Stray Dog Institute), and one funder, Coefficient Giving (formerly Open Philanthropy), is 'about a quarter of global farmed animal welfare advocacy spend' (the source), so a resource the large funders and groups use reaches much of the money. Uses already seen: Mercy For Animals' Farmed Animal Opportunity Index (60 countries, 19 indicators) screens countries for its own expansion and was the basis of Animal Charity Evaluators' country model; 34% of Faunalytics' 2026 community survey respondents used its research library to choose, improve or change a strategy or intervention. Against: groups whose plans are set by mission, not data ('tactic flexible and cause inflexible', Faunalytics 2024), and the 6% of spending outside North America and Europe whose groups use English-language tools less. 30%, from 10% (a niche tool for a few researchers) to 55% (the movement's reference dataset)."
+   "explainer": "Our judgment of the share of the movement's spending whose choices (which countries, species, companies and farms to work on, which campaigns are winnable, where conditions are worst for most animals, which legal cases and objections to bring) are made with the dataset in front of them, on average over the four years it is used (reach_ramp applies the budget's growth on top). Early uptake of new resources: Epoch AI, founded in 2022, was 'a frequent source' for Coefficient Giving's AI analysis by 2025 (its impact report), three years in; Mercy For Animals' Farmed Animal Opportunity Index, published in 2023 (60 countries, 19 indicators; its method files are dated July 2023), screens countries for Mercy For Animals' own expansion and, an Animal Charity Evaluators researcher says, was used in its evaluations and still loosely underlies its country model (EA Forum comment, search summary: to check against the page). So the largest funder and a few large groups can take a new dataset up within its first years, but not from its first release, and the rest of the movement more slowly. The movement is concentrated: 8% of organisations spend 63% of its money (Stray Dog Institute), and Coefficient Giving (formerly Open Philanthropy) is 'about a quarter of global farmed animal welfare advocacy spend' (the source), so its use and that of a few large groups carry much of the share. Mature resources reach more: 34% of Faunalytics' 2026 community survey respondents used Faunalytics' resources to choose, improve or change a strategy or intervention, and Our World in Data had about 60 million page views and 8,000 media articles in 2025, but at 11 and 25 years old. Coverage by year five: some 120,000 records checked by a person (about 30,000 a year, human_review_per_year), on the order of 50,000 to 100,000 farms and the few hundred largest producers and buyers, plus the sites found on imagery, against hundreds of thousands of industrial sites (Earth Genome alone counts hundreds of thousands of cattle facilities): enough for the companies, countries and farm types most campaigns target, not for every farm. Against: groups whose plans are set by mission, not data ('tactic flexible and cause inflexible', Faunalytics 2024), and the 6% of spending outside North America and Europe. 20%, from 5% (a niche tool for a few researchers) to 45% (the large funders and groups use it from its second year)."
   },
   {
    "id": "share_changed",
@@ -558,7 +565,7 @@
     "note": "Of 57 projects: 2 with positive impact, 2 that averted a suboptimal decision, 17 with no impact, 14 ongoing, 22 not measured (its outcomes table), as read by this site's ai-animals-field-coordination model; the Forum refuses automated requests (to check against the page).",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment of the part of a decision the dataset changes against what the organisation's own staff, existing data and the field's debate would have chosen: a country or species added or dropped, a company targeted because its supply chain shows the worst conditions or a broken pledge, a lawsuit or an objection to a planned farm brought because the record shows it is winnable, an investigation sent where conditions are worst, or a campaign made more effective by the evidence, each counted as the equivalent share of the spending moved to a better use. Most decisions use data to confirm what was planned. Anchors: in Animal Ask's five-year review, partners adopted its recommendations in at least 18 of 57 research projects (32%, an upper bound), with a good outcome or a poor choice averted in 4 of the 35 with a measured outcome (11%), for research aimed at one decision (the source); a baseline dataset bears on many decisions more lightly. Faunalytics' interviews find organisations use research to shift tactics, not missions. 4%, from 1% (the data confirms plans) to 12% (it redirects the large funders' country and species allocations)."
+   "explainer": "Our judgment of the part of a decision the dataset changes against what the organisation's own staff, the data that exists today (FAOSTAT's counts and FAO's Gridded Livestock of the World, Mercy For Animals' Farmed Animal Opportunity Index, Food & Water Watch's US map, the pledge trackers and company benchmarks, Faunalytics' library, Our World in Data's animal welfare pages) and the field's debate would have chosen, which is what its anchor measures: a country or species added or dropped, a company targeted because its supply chain shows the worst conditions or a broken pledge, a lawsuit or an objection to a planned farm brought because the record shows it is winnable, an investigation sent where conditions are worst, or a campaign made more effective by the evidence, each counted as the equivalent share of the spending moved to a better use. Most decisions use data to confirm what was planned. Anchors: in Animal Ask's five-year review, partners adopted its recommendations in at least 18 of 57 research projects (32%, an upper bound), with a good outcome or a poor choice averted in 4 of the 35 with a measured outcome (11%), for research aimed at one decision (the source); a baseline dataset bears on many decisions more lightly. Faunalytics' interviews find organisations use research to shift tactics, not missions. 4%, from 1% (the data confirms plans) to 12% (it redirects the large funders' country and species allocations)."
   },
   {
    "id": "years_until_first_use",
@@ -578,7 +585,7 @@
   {
    "id": "years_used",
    "section": "reach",
-   "label": "Years its alerts inform decisions within the years counted",
+   "label": "Years the dataset informs decisions within the years counted",
    "format": "number",
    "formula": "years_counted - years_until_first_use",
    "explainer": "The years counted after the dataset first informs decisions. Spending changed after its fifth year isn't counted (the dollar is a share of the first five years' budget; gaps)."
@@ -594,7 +601,7 @@
   {
    "id": "reach_ramp",
    "section": "reach",
-   "label": "Average size of the charity over the years its alerts are used, against full size",
+   "label": "Average size of the charity over the years the dataset is used, against full size",
    "format": "percent",
    "formula": "(budget_year_1 / (fixed_costs_at_scale + variable_costs_later_years) * max(0, years_used - (years_counted - 1)) + (years_used - max(0, years_used - (years_counted - 1))) * later_years_scale_share) / years_used",
    "explainer": "Reach grows with the budget (build-idea-cea I1): any part of the first year in which the data is used counts at the first year's budget against the full-size budget, the later years at the shared later years' average size (later_years_scale_share), averaged over the years used."
@@ -605,7 +612,7 @@
    "label": "Spending the dataset changes over the years counted (US dollars, discounted)",
    "format": "usd",
    "formula": "movement_spending * share_informed * reach_ramp * share_changed * counterfactual_adj * attribution_share_shared * implementation_adj * years_used_discounted",
-   "explainer": "The movement's yearly spending × the share whose decisions draw on the dataset × the charity's size against full size × the share it changes × the share existing data would not have changed (counterfactual_adj) × the charity's share of the work behind the records (attribution_share_shared) × the AI-built dataset's quality against a staff-built one (implementation_adj) × the years it is used, discounted. Campaign wins are not counted on top: they are what the spending changed buys, valued at the animal-welfare charities' live results."
+   "explainer": "The movement's yearly spending × the share whose decisions draw on the dataset × the charity's size against full size × the share it changes over today's data × the share that work coming anyway would not have changed (counterfactual_adj) × the charity's share of the work behind the records (attribution_share_shared) × the AI-built dataset's quality against a staff-built one (implementation_adj) × the years it is used, discounted. Campaign wins are not counted on top: they are what the spending changed buys, valued at the animal-welfare charities' live results."
   },
   {
    "id": "moved_per_dollar",
@@ -710,7 +717,7 @@
    "id": "other_users_share",
    "domain": "signed",
    "section": "effect",
-   "label": "Uses beyond the movement's spending (governments, journalists, researchers, investors, educators), as a share of the value counted",
+   "label": "Uses beyond the movement's spending (governments, journalists, researchers, investors, educators), as a share of the value credited",
    "format": "percent",
    "value": {
     "low": 0,
@@ -730,48 +737,78 @@
    "id": "se_ai_error_share",
    "domain": "signed",
    "section": "effect",
-   "label": "Side effect: wrong records about named farms or companies, and the disputes they bring, as a share of the value counted",
+   "label": "Side effect: wrong records about named farms or companies, and the disputes they bring, as a share of the value of the changed spending, counted in full",
    "format": "percent",
    "value": {
-    "low": -0.15,
-    "best": -0.04,
+    "low": -0.1,
+    "best": -0.03,
     "high": 0
    },
    "kind": "judgment",
-   "explainer": "Our judgment of a harm beyond the dataset's own quality (implementation_adj): an AI-extracted record that wrongly ties a farm or company to cages, breaches or a lawsuit, if it gets past the check, can bring a defamation claim, a retraction that campaigns citing it must make, and an argument for industry that the movement's evidence is machine-made and careless (the astroturf risk of AI-built work, for a dataset). Every record naming a farm or company is checked against its source before publication (human_review_per_year), which keeps this small: 4% of the value, from 15% (a public error in a contested case) to none.",
+   "explainer": "Our judgment of a harm the charity itself causes, beyond the dataset's own quality (implementation_adj): an AI-extracted record that wrongly ties a farm or company to cages, breaches or a lawsuit, if it gets past the check, can bring a defamation claim, a retraction that campaigns citing it must make, and an argument for industry that the movement's evidence is machine-made and careless (the astroturf risk of AI-built work, for a dataset). It is the charity's own act, so it counts in full (own_harms_value), as a share of the value of the changed spending at its destinations, before the mobiliser's share. Every record naming a farm or company is checked against its source before publication (human_review_per_year), which keeps it small: 3% of that value, from 10% (a public error in a contested case that discredits campaigns relying on the data) to none.",
    "side_effect": "added"
   },
   {
    "id": "se_misuse_share",
    "domain": "signed",
    "section": "effect",
-   "label": "Side effect: the data used against animals or farmers, and the backlash it brings, as a share of the value counted",
+   "label": "Side effect: the data used against animals or farmers, and the backlash it brings, as a share of the value of the changed spending, counted in full",
    "format": "percent",
    "value": {
-    "low": -0.12,
-    "best": -0.03,
-    "high": 0.02
+    "low": -0.08,
+    "best": -0.02,
+    "high": 0.01
    },
    "kind": "judgment",
-   "explainer": "Our judgment. An open map of farms can be used by others: trespass on farms (a biosecurity risk), harassment of farmers, producers and investors locating sites or rivals, and laws that restrict what can be published: Australia's government prescribed the farm map that is now the Farm Transparency Map under its Privacy Act and passed a federal offence of inciting trespass online in 2019, after the map's launch (source in legal_per_year). Publishing sites at company and permit level, not farmers' homes or contacts, and no calls to act, keeps it small; better public data can also help officials and buyers who want to enforce rules (+). 3% of the value lost, from 12% lost to 2% gained.",
+   "explainer": "Our judgment of a harm that follows from the charity's own publication, counted in full (own_harms_value) as a share of the value of the changed spending (as se_ai_error_share). An open map of farms can be used by others: trespass on farms (a biosecurity risk), harassment of farmers, producers and investors locating sites or rivals, and laws that restrict what can be published: Australia passed a federal offence of using the internet to incite trespass on agricultural land in 2019, after the launch of the farm map that is now the Farm Transparency Map (source in legal_per_year). Publishing sites at company and permit level, not farmers' homes or contacts, and no calls to act, keeps it small; better public data can also help officials and buyers who want to enforce rules (+). 2% of that value lost, from 8% lost to 1% gained.",
    "side_effect": "added"
+  },
+  {
+   "id": "se_visibility_bias_share",
+   "domain": "signed",
+   "section": "effect",
+   "label": "Side effect: the data steering money to the best-documented countries and farms over those with the most animals, as a share of the value counted",
+   "format": "percent",
+   "value": {
+    "low": -0.3,
+    "best": -0.1,
+    "high": 0
+   },
+   "kind": "judgment",
+   "side_effect": "added",
+   "source": {
+    "title": "Stray Dog Institute, State of the Movement 2024",
+    "url": "https://straydoginstitute.org/state-of-the-movement-2024",
+    "note": "Organisations based in North America and Europe account for 94% of the movement's spending, though 73% of respondents.",
+    "retrieved": "2026-12-01"
+   },
+   "explainer": "Our judgment of a harm through the decisions the data changes: records are richest where governments publish them (Europe, North America, Australia), so a data-led allocation can draw money and attention to the countries and farms that are easiest to see over those with the most animals and the least advocacy. The movement already spends 94% of its money through groups in North America and Europe (the source), and Faunalytics' interviews with advocacy staff find 'research gaps especially for Asia and sub-Saharan Africa' (source in country_partners_per_year). The country partners and imagery aim at the gap, which keeps it partial. It is part of how the changed spending turns out, so it takes the mobiliser's share with it: 10% of the value lost, from 30% to none."
   },
   {
    "id": "unmodelled_benefits_adj",
    "section": "effect",
-   "label": "Effects not modelled, as a signed share of the value counted",
+   "label": "Effects through others' decisions not modelled, as a signed share of the value credited",
    "format": "percent",
-   "formula": "other_users_share + se_ai_error_share + se_misuse_share",
-   "explainer": "Uses beyond the movement's spending (other_users_share, a catch-all listed in gaps) plus the two side effects, each a signed share of the spending's value."
+   "formula": "other_users_share + se_visibility_bias_share",
+   "explainer": "Uses beyond the movement's spending (other_users_share, a catch-all listed in gaps) and the visibility bias: both happen through others' decisions, so they take the mobiliser's share with the spending. The charity's own harms (wrong records, misuse and backlash) are counted in full in own_harms_value."
+  },
+  {
+   "id": "own_harms_value",
+   "section": "effect",
+   "label": "The charity's own harms: wrong records, misuse and backlash, counted in full (units of value)",
+   "format": "number",
+   "unit": "units of value",
+   "formula": "informed_money * moved_dollar_value * missing_data_adj * (se_ai_error_share + se_misuse_share)",
+   "explainer": "Harms the charity's own publication causes are its own acts, not resources others commit because of it, so they count in full, outside the mobiliser's share (docs/normalization.md 2.24): the two side-effect shares times the value of the changed spending at its destinations (the animal-welfare portfolio, before the gain over where it would have gone), with the same missing-data step as the gain, since neither is measured. With a small mobiliser's share they weigh more against what is credited."
   },
   {
    "id": "moved_value",
    "section": "effect",
    "label": "Value of the spending the dataset changes, with the other uses, side effects and the success step (units of value)",
    "format": "number",
-   "formula": "informed_money_value * (1 + unmodelled_benefits_adj) * success_adj",
+   "formula": "(informed_money_value * (1 + unmodelled_benefits_adj) + own_harms_value) * success_adj",
    "unit": "units of value",
-   "explainer": "The spending its data changed, all shifted, at the gain of the cause's charities over an ordinary animal charity (the shared rule for money all shifted), after the evidence and missing-data steps, with the uses beyond the movement and the side effects, times the success step: a new charity that fails informs less but still spends its first years' budget."
+   "explainer": "The spending the dataset changed, all shifted, at the gain of the cause's charities over an ordinary animal charity (the shared rule for money all shifted) at the mobiliser's share, after the missing-data step, with the uses beyond the movement and the visibility bias, plus the charity's own harms counted in full (own_harms_value), times the success step: a new charity that fails informs less but still spends its first years' budget."
   },
   {
    "id": "value_global_health",
@@ -795,7 +832,7 @@
    "label": "Value of a dollar moved, units of value",
    "format": "small",
    "formula": "value_destinations",
-   "explainer": "Valued by where this organisation's money went: its own published split, each recipient at its live result on this site (value_destinations)."
+   "explainer": "The changed spending stays in farmed animal advocacy, so a dollar of it is valued at the animal-welfare portfolio (value_destinations)."
   },
   {
    "id": "prior_dollar_value",
@@ -824,17 +861,17 @@
   {
    "id": "informed_money_value",
    "section": "moved_money",
-   "label": "Value of the spending its alerts changed (all shifted money), units of value",
+   "label": "Value of the spending the dataset changed (all shifted money), units of value",
    "format": "small",
    "formula": "informed_money * shifted_dollar_value * evidence_adj * missing_data_adj",
-   "explainer": "Spending its alerts changed, at a judged share of the money they informed: all of it would have been spent anyway, so it counts for the gain over where it would have gone, discounted for weak evidence and for an outcome not measured for this charity (docs/normalization.md 2.8, 2.12)."
+   "explainer": "Spending the dataset changed, at a judged share of the money it informed: all of it would have been spent anyway, so it counts for the gain over where it would have gone, at the mobiliser's share, discounted for an outcome not measured for this charity (docs/normalization.md 2.8, 2.12)."
   },
   {
    "id": "careers_changed",
    "section": "careers",
    "label": "Careers changed to high-impact work in the year modelled",
    "format": "integer",
-   "explainer": "0: the charity changes no careers it counts; partner staff who move into technology or policy roles after working with it are in the side effects' leftovers, not counted.",
+   "explainer": "0: this data charity changes no careers it counts.",
    "formula": "0"
   },
   {
@@ -843,7 +880,7 @@
    "label": "Pay a career changer gives up per year (US$)",
    "format": "usd",
    "formula": "@meta.career_forgone_pay_default",
-   "explainer": "The site's shared default (facts/meta.json) while careers_changed is 0: this alert-and-coordination charity changes no careers it counts, so this multiplies nothing."
+   "explainer": "The site's shared default (facts/meta.json) while careers_changed is 0: this data charity changes no careers it counts, so this multiplies nothing."
   },
   {
    "id": "career_years_stayed",
@@ -852,7 +889,7 @@
    "format": "number",
    "formula": "@meta.career_years_stayed_default",
    "unit": "years",
-   "explainer": "The site's shared default (facts/meta.json) while careers_changed is 0: this alert-and-coordination charity changes no careers it counts, so this multiplies nothing."
+   "explainer": "The site's shared default (facts/meta.json) while careers_changed is 0: this data charity changes no careers it counts, so this multiplies nothing."
   },
   {
    "id": "career_counterfactual_share",
@@ -860,7 +897,7 @@
    "label": "Share of the career changes the charity caused",
    "format": "percent",
    "formula": "@meta.career_counterfactual_share_default",
-   "explainer": "The site's shared default (facts/meta.json) while careers_changed is 0: this alert-and-coordination charity changes no careers it counts, so this multiplies nothing."
+   "explainer": "The site's shared default (facts/meta.json) while careers_changed is 0: this data charity changes no careers it counts, so this multiplies nothing."
   },
   {
    "id": "career_years",
@@ -907,17 +944,11 @@
   },
   {
    "id": "evidence_adj",
-   "domain": "share",
    "section": "adjustments",
    "label": "Evidence adjustment (internal and external validity), a multiplier",
    "format": "multiple",
-   "value": {
-    "low": 0.4,
-    "best": 0.7,
-    "high": 0.9
-   },
-   "kind": "judgment",
-   "explainer": "Our judgment: the share of the gain counted that is real. A dataset can point the wrong way: coverage is best where records are public (Europe, North America, Australia), so a data-led allocation can overweight the places that are easiest to see over those with the most animals; counts and conditions inferred from permits and imagery can be stale or biased; and users weigh it against their own judgment. 0.7, from 0.4 to 0.9, the size the site gives this question for research and advice that change animal-welfare spending. The AI's own errors are implementation_adj's question, and the thin evidence on how much spending data changes is the missing-data step's."
+   "explainer": "1: no study's effect is used (build-idea-cea I6). The thin evidence on how much spending a dataset changes is the missing-data step's question (missing_data_adj); the dataset's own accuracy (stale or misread records) is implementation_adj's; how far users weigh it against their own judgment is in share_changed, the share actually moved; and the data steering money to the places easiest to see is a side effect of its own (se_visibility_bias_share).",
+   "formula": "1"
   },
   {
    "id": "counterfactual_adj",
@@ -926,9 +957,9 @@
    "label": "Share of the outcome that wouldn't have happened anyway",
    "format": "percent",
    "value": {
-    "low": 0.3,
-    "best": 0.55,
-    "high": 0.8
+    "low": 0.5,
+    "best": 0.75,
+    "high": 0.9
    },
    "kind": "judgment",
    "source": {
@@ -937,7 +968,7 @@
     "note": "'over 76,000 facilities' marked worldwide, from public directories, databases and reports and from users' submissions; no fields for size or conditions are described.",
     "retrieved": "2026-12-02"
    },
-   "explainer": "Our judgment of one question (I8): the share of the spending changed that named existing work would not have changed in the same way in the years counted. What exists: FAOSTAT's national counts by species and FAO's Gridded Livestock of the World (densities, not farms); Mercy For Animals' Farmed Animal Opportunity Index (60 countries, 19 indicators); the Farm Transparency Map, crowdsourced, which went global in September 2025 with over 76,000 facilities (the source); Food & Water Watch's county map of US factory farms from the 2022 census; the Bureau of Investigative Journalism's and the Guardian's mega-farm mapping (UK, US and elsewhere); Climate TRACE's AI-built emissions inventory, which maps US cattle feedlots and dairies from satellites and permits; ChickenWatch and the Open Wing Alliance's pledge tracking; the Business Benchmark on Farm Animal Welfare and FAIRR's Coller index of the largest companies; Faunalytics' research library; Our World in Data's animal welfare pages; Open Paws' AI tools and planned advocacy database; Mason's 2025 pilot towards a global atlas of industrial farms. Sentient Futures' two related ideas (modelled on this site as open-farm-monitoring-data and ai-readable-animal-data) open slaughterhouse camera data in France and certification data to AI shopping agents in the US: other data, little overlap. The Spanish charity Animal Welfare Observatory runs cage-free campaigns and is unrelated. What none does: farm-level records for every species and country with their systems and conditions, permits and planned farms, lawsuits and enforcement, and owners and buyers, joined and kept current in many languages. For country and species choices existing data already covers much; for company, farm and legal targeting little. 55%, from 30% (others, the Farm Transparency Map or an AI-built atlas, fill most of it) to 80%. Read in informed_money; the empty policy branch takes it in total_adj."
+   "explainer": "Our judgment of one question (I8): the share of the change over today's data (share_changed's baseline) that work coming or growing within the years used, 2028 to 2031, would not have brought to the same users anyway. That work: the Farm Transparency Map, crowdsourced, which went global in September 2025 with over 76,000 facilities marked (the source) and keeps growing; Climate TRACE's emissions inventory, for which Earth Genome and Saint Louis University map large cattle feedlots and dairies from satellites worldwide, covering half of the top 30 cattle-methane countries (Brazil, India, Pakistan, Argentina, Britain, Japan, the US among them) and 'hundreds of thousands of facilities' by February 2026, with continental models planned for 2026 (Earth Genome, https://www.earthgenome.org/blog/cows-going-global---reflections-on-a-year-mapping-manure-around-the-world); Mason's 2025 pilot towards a global atlas of industrial pig and poultry farms, if it is built; Open Paws' planned advocacy database; and US CAFO datasets from imagery. They give sites, for cattle in the main producing countries and for pigs and poultry where an atlas works, but not conditions, inspection findings, permits and planned farms, lawsuits, owners and buyers, joined and checked, which most of the decisions counted turn on; and cattle are about 2% of the movement's animal-specific spending (Stray Dog Institute). Sentient Futures' two related ideas (opening slaughterhouse camera data in France, making certification data readable by AI shopping agents in the US) are other data with little overlap, and the Spanish charity Animal Welfare Observatory, which runs cage-free campaigns, is unrelated. 75%, from 50% (an AI-built global atlas and the Farm Transparency Map grow to cover most sites and users take their site data instead) to 90%. Read in informed_money; the empty policy branch takes it in total_adj."
   },
   {
    "id": "attribution_share_shared",
@@ -980,7 +1011,7 @@
     "quote": "the AI-assisted approach had an accuracy of 91.0% (CI, 90.4% to 91.6%) and the human-only approach an accuracy of 89.0% (CI, 88.3% to 89.6%)",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Our judgment of how much of the use a staff-built dataset of the same scope would get the AI-built one gets, the idea's AI quality row. For: AI-assisted extraction checked by a person was as accurate as two people extracting by hand in six systematic reviews (91.0% against 89.0%, the source of human_review_per_year), most AI errors omissions rather than inventions; a satellite model found about 89% of large pig and poultry farms with about 91% precision where it was trained (Mason 2025, source of imagery_per_year), and in North Carolina such a model found more poultry operations than a manual count (Handan-Nader and Ho 2019, https://doi.org/10.1038/s41893-019-0246-x); the AI reads records in every language and keeps them current, which no staff team of this size could. Against: detection did less well in new countries and on smaller sites, records misread in unfamiliar legal systems, and users who distrust machine-made data: a third of animal advocates (32.5% of 194 at 142 organisations) very rarely or never use AI (Open Paws' 2024 survey, https://faunalytics.org/ai-and-animal-advocacy/). 0.85, from 0.55 (often wrong or ignored as automated) to 1.05 (fresher and wider than a staff-built one). Read in informed_money."
+   "explainer": "Our judgment of how much of the use a staff-built dataset of the same scope would get the AI-built one gets, the idea's AI quality row. For: AI-assisted extraction checked by a person was as accurate as two people extracting by hand in six systematic reviews (91.0% against 89.0%, the source of human_review_per_year), most AI errors omissions rather than inventions; a satellite model found about 89% of large pig and poultry farms with about 91% precision where it was trained (Mason 2025, source of imagery_per_year), and in North Carolina such a model found more poultry operations than a manual count (Handan-Nader and Ho 2019, https://doi.org/10.1038/s41893-019-0246-x); the AI reads records in every language and keeps them current, which no staff team of this size could. Against: detection did less well in new countries and on smaller sites, counts and conditions inferred from permits and imagery can be stale, records misread in unfamiliar legal systems, and users who distrust machine-made data: a third of animal advocates (32.5% of 194 at 142 organisations) very rarely or never use AI (Open Paws' 2024 survey, https://faunalytics.org/ai-and-animal-advocacy/). 0.85, from 0.55 (often wrong or ignored as automated) to 1.05 (fresher and wider than a staff-built one). Read in informed_money."
   },
   {
    "id": "organisation_success",
@@ -1029,7 +1060,7 @@
    "label": "All adjustments combined",
    "format": "multiple",
    "formula": "evidence_adj * counterfactual_adj * attribution_share * implementation_adj * success_adj * missing_data_adj",
-   "explainer": "The product of the adjustments above, for the empty policy branch. The spending changed takes the same steps in its own rows: the counterfactual, the share of the work and the AI quality in informed_money, evidence and missing data in informed_money_value, success in moved_value."
+   "explainer": "The product of the adjustments above, for the empty policy branch. The spending changed takes the same steps in its own rows: the counterfactual, the share of the work and the AI quality in informed_money, the evidence step (1) and missing data in informed_money_value, success in moved_value."
   },
   {
    "id": "outcome_total",
