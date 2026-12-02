@@ -107,9 +107,9 @@ An independent audit (audit-cea, idea models) found in round 1:
 
 - one high: the share of the work aimed at misuse was set to zero with no range, although monitors that read the chain of thought also guard against cyber misuse. It is now a ranged judgment, 1% (0 to 5%), anchored on OpenAI's GPT-6 Astra overview.
 - one medium: the nearest existing work was understated. The UK AI Security Institute's four outside monitorability evaluations of GPT-6 Astra, and METR's periodic report, are now described from the sources, and the share of the work no one else would do is lower, 30% (15% to 55%).
-- seven lows: an out-of-date simulation, a source for the harm share, a page title, why academic groups share the credit, AVERI not named, this section, and an unverified first-year spending figure. All are fixed.
+- seven lows: an out-of-date simulation, a source for the harm share, a page title, why academic groups share the credit, AVERI not named, this section, and an unverified first-year spending figure. Six are fixed; the seventh, the generated simulation summary, is regenerated with the site's summaries.
 
-Together the fixes raised the result by about half, almost all through the misuse share. Round 2 is pending.
+Together the fixes raised the result by about half, almost all through the misuse share. Round 2, a scoped verification, found both fixed and no new high or medium finding: the model passes.
 
 ### Sources
 
