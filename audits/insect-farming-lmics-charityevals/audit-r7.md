@@ -1,7 +1,7 @@
 # Audit: insect-farming-lmics-charityevals, round 7
 Result: 19.26 ced/$ = 0.002198 years of healthy life per 1,000 dollars (range -0.02449–0.08925, 69% of draws at or below zero, as audit-model prints them: the page's); cause median 0.0001643 (×13.38). Verdict: pass.
 Model-sha: 153c2855f18523665e1bf2996f61d076de7fcb5cb403e6f9a78c7440718ff719
-Rules: 0.6.1
+Rules: 0.6.2
 Scope: unchanged (an idea model: a new advocacy group in Kenya against public subsidies, donor funding and eased licensing for black soldier fly farming); a scoped verification of `git diff 9f927c0e dea46227` for this model: round 6's findings, the new gaps entries, the ratios against the engine, nothing else changed.
 Preflight: pass (no blocking line). Low only: generated/distributions.json out of date (`npx tsx scripts/summaries.ts`); the five simulation lines of round 5 no longer print as blocking.
 Previous round:
