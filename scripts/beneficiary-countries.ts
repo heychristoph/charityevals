@@ -294,7 +294,11 @@ const OURS: Record<string, { b: Beneficiaries; note: string }> = {
   "threat-modeling-institute-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "ai-incident-investigations-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "misleadingness-evaluations-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
+<<<<<<< HEAD
   "ai-risk-forecasting-service-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
+=======
+  "robot-ai-safety-evaluations-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
+>>>>>>> worktree-agent-a03d90c6ef670af12
   "metr-charityevals": { b: "world", note: "Our build: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "ai-character-evaluator-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population, as in every catastrophic-risk model; the charity itself is placed in the US (San Francisco Bay Area)." },
   "oversight-of-cot-monitorability-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population, as in every catastrophic-risk model; the charity itself is a remote team with staff in Europe and the US." },
