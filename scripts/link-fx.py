@@ -34,6 +34,7 @@ WDI = {
     ("mwk", "Malawian kwacha", "kwacha", "MWI", "Malawi"): {2017: 730.2725},
     ("mzn", "Mozambican metical", "meticais", "MOZ", "Mozambique"): {2017: 63.584322913399},
     ("sle", "Sierra Leonean leone (new, SLE)", "new leones", "SLE", "Sierra Leone"): {2023: 21.3048751103817},
+    ("php", "Philippine peso", "pesos", "PHL", "Philippines"): {2025: 57.5050971489714},
 }
 # The IRS table: rupees per dollar (archived copy of 11 January 2021, columns 2015 to 2020).
 IRS = {("inr", "Indian rupee", "rupees", "India (Rupee)"): {2015: 66.768}}
