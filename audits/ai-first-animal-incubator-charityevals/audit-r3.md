@@ -2,7 +2,7 @@
 
 Result: 7.854e-7 uov/$ = 3.415e-4 years of healthy life per 1,000 dollars (range 7.575e-5–0.001419, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 2.199e-4 (×1.553). r2: 3.415e-4 (range 6.640e-5–0.001636); best estimate unchanged, range narrowed by the engine fix. Verdict: **pass** (0 high, 0 medium).
 Model-sha: 011d53428f43af6cb4f643cb9b5b79553f8f71c54c8154c1a202f976873eb9a8
-Rules: 0.5.12
+Rules: 0.5.15
 Scope: unchanged from r1 and r2 (an idea with no accounts: a London incubator's first five years, its whole programme; seed grants outside the budget, as in the Ambitious Impact (AIM) model). This round checks only what changed since r2: commit 9e92aae5 (the Humlum and Vestergaard quote, r2 low #2) and commit 58fbf1ed (the engine fix for r2 medium #1: `plan()` in src/engine/montecarlo.ts honours a fact's `drawn_with`; a test in montecarlo.test.ts; landed with scripts/rule-change.ts as rules 0.5.12, log inventory/rule-changes/fact-drawn-with.md; the write-up's "How this model was checked" notes round 2).
 Preflight: pass (preflight-r3.txt; re-run on HEAD: the same two lows, generated/distributions.json and usage.json stale, run `npx tsx scripts/summaries.ts`). `rules-version.ts --check`: "rules 0.5.12: current". Outside this audit's scope, as in r2: `preflight.ts ambitious-impact-charityevals` still prints its one blocking line, "no gaps list" (the 0.5.10 rule wave, not this change).
 Previous round (r2): #1 medium (fact-level `drawn_with` ignored by the engine): **resolved**. r1 #1–#4 mediums: resolved in r2, untouched since. Lows: #2 (quote not verbatim) fixed; #3 (stale generated/) still open, the builder's.
