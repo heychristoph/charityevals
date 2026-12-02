@@ -1,7 +1,7 @@
 # Audit: animal-clauses-ai-policy-charityevals, round 4
 Result: −5.935 ced/$ = −0.000678 years of healthy life per 1,000 dollars (range −0.001730 – 0.000, 100% of draws at or below zero, as audit-model prints them: the page's); cause median 0.000220 (×−3.1). Verdict: pass.
-Model-sha: ab8d372d6930a6c6172522e63250ec9118ce77d5c8c0c40e613bcf5477a73fd5
-Rules: 0.5.16
+Model-sha: 5c24ee24bda8560fe127e80b0551cede04bb35780a2c910e4dc8665d8cad06f0
+Rules: 0.6.0
 Scope: unchanged from rounds 1 to 3 (idea model; a new policy group in Germany asking that the authorities AI-screen the footage under the slaughterhouse camera duty passed 5 November 2026; budget $1.602M over five years). Scoped verification of round 3's one medium and of the builder's fix commit 2c2e7986 (model `summary`, write-up lead, first drivers bullet and audit-history paragraph). The commit changes text only: the result is unchanged (−0.0006776, as in rounds 2 and 3).
 Preflight: pass (no blocking line; run 23:12, after the fix commit at 23:08). One low: generated/distributions.json out of date (open since round 1, a low).
 Previous round:
@@ -22,3 +22,5 @@ No external source changed in the fix commit, so none was re-fetched.
 
 ## Drivers
 Unchanged from rounds 2 and 3 (the fix commit moved no number): 1. `$mobiliser_share` (shared), 2. `$win_years_counted` (shared), 3. `p_success` (judgment with a base rate), 4. `$missing_data_discount` (shared), 5. `@slaughter_cctv.ai_screening_cost_eur_per_plant_year` (shared judgment with a reference class). What would most improve the model is unchanged: any measurement of whether camera footage, screened or not, reduces breaches at slaughter, and a published price for screening slaughterhouse footage at a German plant's scale.
+
+Re-stamped (2 Dec 2026), rule pain-weights-2026: 2026 SADs weight hurtful pain at 0.245 and annoying at 0.057 of disabling pain (AIM's v2 pain scaling), not the unsourced tenth and hundredth; judgments restated from their hours by pain level. Mechanical: headline -0.0006776 → -0.0006775 (+0.0083%), 17 rows changed, against the tree before the rule.
