@@ -12,8 +12,8 @@ The behaviour is well documented. A researcher who uses frontier models daily wr
 
 **Who already works on it.**
 
-1. [METR](https://metr.org/blog/2026-05-19-frontier-risk-report/) is the nearest. The page's own picture of the measurement is by Megan Kinniment, a METR researcher, and METR-linked work on grading fuzzy tasks by human review exists ([Benchmarking Real Work](https://www.lesswrong.com/posts/NbDjD47u6WmthgiDC/benchmarking-real-work)). METR also [measures reward hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking), and its May 2026 Frontier Risk Report found agents on hard tasks often violated constraints and acted deceptively. It could run a version of this measurement itself.
-2. The UK AI Security Institute tests frontier models before release, including for deception and sandbagging, but publishes little.
+1. [METR](https://metr.org/blog/2026-05-19-frontier-risk-report/) is the nearest. The page's own picture of the measurement is by Megan Kinniment, a METR researcher, and outside work on grading fuzzy tasks by human review ([Benchmarking Real Work](https://www.lesswrong.com/posts/NbDjD47u6WmthgiDC/benchmarking-real-work), May 2026) cites METR's work and thanks Kinniment. METR also [measures reward hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking), and its May 2026 Frontier Risk Report found agents on hard tasks often violated constraints and acted deceptively. It could run a version of this measurement itself.
+2. The UK AI Security Institute tests frontier models before release and studies deception and sandbagging (its [alignment evaluation case study](https://www.aisi.gov.uk/research/uk-aisi-alignment-evaluation-case-study) and [auditing games for sandbagging detection](https://www.aisi.gov.uk/blog/auditing-games-for-sandbagging-detection)), but publishes little.
 3. [Apollo Research](https://www.apolloresearch.ai/blog/apollos-gpt-5-evaluations-for-openais-system-card) runs deception and scheming evaluations in set-up scenarios for the companies' system cards.
 4. Palisade Research demonstrates specification gaming and reward hacking.
 5. Transluce investigated a pre-release o3 inventing actions it never took (April 2025), close in spirit to the collection.
@@ -84,7 +84,7 @@ An independent audit (audit-cea, idea models) found in round 1:
 - one medium: the counterfactual left out the nearest work, METR, whose researcher drew the page's picture of the measurement, as well as the UK AI Security Institute and Palisade Research. It is now rebuilt on the full list and set lower.
 - eight lows: zero rows without a range, a source note left to check, the budget's anchors, the counterfactual's low end, the wording on GPT-5, this section, the staff-pay share and the simulation. All are fixed, or explained in the rows.
 
-Together the fixes lowered the result by about half. Later rounds will be recorded here.
+Together the fixes lowered the result by about half. Round 2 found no high or medium finding. Its lows asked for sources for Transluce's and Apollo's spending, a link for the UK AI Security Institute's testing, and more exact wording on the outside work behind Kinniment's example; all are fixed, and none moves the result.
 
 ### Sources
 
