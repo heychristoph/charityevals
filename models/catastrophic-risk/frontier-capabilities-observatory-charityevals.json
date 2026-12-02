@@ -125,7 +125,7 @@
     "questions": {
       "ai_misuse_spend_share": "How much of the observatory's work shows what AI could do for attackers, such as cyber offence?",
       "research_uptake_adj": "How much do decision-makers act on its demonstrations, compared with a typical AI safety project?",
-      "ai_misuse_counterfactual_adj": "How much of its cyber demonstrations would government evaluators and others show decision-makers anyway?",
+      "ai_misuse_counterfactual_adj": "How much of its cyber demonstrations would no one else show decision-makers now?",
       "catastrophe_relevant_share": "How much of its work is about catastrophic risks rather than everyday harms?",
       "organisation_success": "How likely is a new charity to keep going past its first two years?"
     },
@@ -1446,12 +1446,21 @@
       "explainer": "Unused: no training (the branch's cost share is 0), so its weight is 0 and this counts nothing. 1, the template's value for an unused branch, 0.5 to 1."
     },
     {
+      "id": "ai_misuse_future_dalys",
+      "section": "effect",
+      "label": "AI: future healthy years kept by the misuse (cyber) part of the work",
+      "format": "number",
+      "never_started": true,
+      "formula": "ai_work_dollars / 1e6 * ai_misuse_future_per_million * ai_discounted_years",
+      "explainer": "The misuse part of ai_future_dalys, the good of lives that never start, so it counts by your weight on them as ai_future_dalys does (0% by default). Used only to weight the counterfactual of each part by its value."
+    },
+    {
       "id": "ai_misuse_value_share",
       "section": "adjustments",
       "label": "AI work: the misuse (cyber) part's share of the AI work's value",
       "format": "percent",
-      "formula": "(ai_misuse_deaths_per_million * value_per_death * dalys_per_death_value + ai_misuse_future_per_million) / (ai_deaths_per_million * value_per_death * dalys_per_death_value + ai_future_per_million)",
-      "explainer": "The cyber work's share of the AI branch's healthy years, weighted as w_ai weights the branch (deaths in healthy years plus the future kept): about {{row:ai_misuse_value_share}}, almost all of it, although it is {{row:ai_misuse_spend_share}} of the spending, because Rethink's typical project against misuse cuts far more of the deaths in catastrophes the world survives per dollar. It weights the two parts' counterfactuals below."
+      "formula": "(ai_work_dollars / 1e6 * ai_misuse_deaths_per_million * ai_discounted_years * value_per_death * dalys_per_death_value + ai_misuse_future_dalys) / w_ai",
+      "explainer": "The cyber work's share of the AI branch's healthy years, weighted as w_ai weights the branch (deaths in healthy years plus the future kept times your weight on lives that never start, 0% by default): about {{row:ai_misuse_value_share}}, almost all of it, although it is {{row:ai_misuse_spend_share}} of the spending, because Rethink's typical project against misuse cuts far more of the deaths in catastrophes the world survives per dollar. It weights the two parts' counterfactuals below."
     },
     {
       "id": "ai_misuse_counterfactual_adj",
@@ -1465,11 +1474,11 @@
         "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "The share of the observatory's cyber-offence demonstrations, the work the result rests on, that no one else would show decision-makers now. This is the most crowded part: (1) the US Center for AI Standards and Innovation (CAISI, at NIST in Washington) publishes a cyber-capability assessment of notable new models with a 'now vs. then' measure of the gap to the US frontier (GLM-5.3 'about four months behind', September 2026; DeepSeek V4 Pro about eight months, April 2026), has published a joint assessment with the UK AI Security Institute (Kimi K3, July 2026) and has pre-deployment testing agreements with Google DeepMind, Microsoft and xAI, briefing the observatory's own audience; (2) the UK AI Security Institute runs high-compute cyber elicitation itself (its March 2026 inference-scaling result); (3) Palisade Research has a full-time presence in Washington and says its 'cybersecurity evaluations give us direct experience with frontier model capabilities that policymakers frequently ask about'; (4) Irregular and the labs' own red teams run cyber evaluations, for the labs. What the observatory adds beyond them: speed (briefings within weeks of each release, including the US frontier models CAISI tests privately), publishing for Congress and the public rather than for one agency, and inference budgets larger than government evaluators use. 35%, our judgment, 20% (CAISI and AISI publish fast and widely) to 60% (they stay narrow and slow).",
+      "explainer": "The share of the observatory's cyber-offence demonstrations, the work the result rests on, that no one else would show decision-makers now. This is the most crowded part: (1) the US Center for AI Standards and Innovation (CAISI, at NIST in Washington) publishes cyber-capability assessments of notable new models with a 'now vs. then' measure of the gap to the US frontier (GLM-5.3 'lags the capability level of the U.S. frontier by about four months', September 2026; Kimi K3, a joint cyber assessment with the UK AI Security Institute, July 2026), evaluates others' general capabilities the same way (DeepSeek V4 Pro about eight months behind, May 2026) and has pre-deployment testing agreements with Google DeepMind, Microsoft and xAI, briefing the observatory's own audience; (2) the UK AI Security Institute runs high-compute cyber elicitation itself (its March 2026 inference-scaling result); (3) Palisade Research has a full-time presence in Washington and says its 'cybersecurity evaluations give us direct experience with frontier model capabilities that policymakers frequently ask about'; (4) Irregular and the labs' own red teams run cyber evaluations, for the labs. What the observatory adds beyond them: speed (briefings within weeks of each release, including the US frontier models CAISI tests privately), publishing for Congress and the public rather than for one agency, and inference budgets larger than government evaluators use. 35%, our judgment, 20% (CAISI and AISI publish fast and widely) to 60% (they stay narrow and slow).",
       "source": {
         "title": "NIST, CAISI's assessment of Z.ai's GLM-5.3 cyber capabilities (17 September 2026)",
         "url": "https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities",
-        "quote": "with a lag of approximately four months",
+        "quote": "lags the capability level of the U.S. frontier by about four months",
         "retrieved": "2026-12-01"
       }
     },
@@ -1485,12 +1494,12 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "The share of the rest of the counted work (autonomous agents, AI research and development, 'now vs. then' progress) that no one else would show decision-makers now: (1) METR measures autonomous capabilities over time (time horizons, its Frontier Risk Report), a 'now vs. then' series for loss of control; (2) Epoch AI's Benchmarking Hub and Capabilities Index track progress across models; (3) Palisade Research demonstrates control-relevant behaviour (shutdown resistance) to Congress; (4) AI Digest builds interactive explainers; (5) CAISI and the UK AI Security Institute test autonomy too, publishing less of it. Together they cover perhaps half of what the observatory would show. 55%, our judgment, 30% to 80%.",
+      "explainer": "The share of the rest of the counted work (autonomous agents, AI research and development, 'now vs. then' progress) that no one else would show decision-makers now: (1) METR published model-by-model measurements of autonomous capability (task-completion time horizons; the page is no longer updated since September 2026) and its Frontier Risk Report, a 'now vs. then' series for loss of control; (2) Epoch AI's Benchmarking Hub and Capabilities Index track progress across models; (3) Palisade Research demonstrates control-relevant behaviour (shutdown resistance) to Congress; (4) AI Digest builds interactive explainers; (5) CAISI and the UK AI Security Institute test autonomy too, publishing less of it. Together they cover perhaps half of what the observatory would show. 55%, our judgment, 30% to 80%.",
       "source": {
-        "title": "Palisade Research, Help keep AI under human control: Palisade Research 2026 fundraiser (LessWrong, 18 December 2025)",
-        "url": "https://www.lesswrong.com/posts/7Jr7matwXHj2Chugw/help-keep-ai-under-human-control-palisade-research-2026",
-        "quote": "briefed dozens of policymakers",
-        "retrieved": "2026-12-01"
+        "title": "METR, Task-Completion Time Horizons of Frontier AI Models (last updated 8 September 2026)",
+        "url": "https://metr.org/time-horizons/",
+        "quote": "These are our measurements of the task-completion time horizons for public frontier language models.",
+        "retrieved": "2026-12-02"
       }
     },
     {
@@ -1498,7 +1507,7 @@
       "section": "adjustments",
       "label": "AI field work: share of the work no one else would have done now",
       "format": "percent",
-      "explainer": "The share of the observatory's work no one else would do now, by the units it reaches (demonstrations of new frontier models for decision-makers in the years counted): each part's share (the two rows above) weighted by its share of the value (ai_misuse_value_share), so about the cyber figure, {{row:ai_counterfactual_adj}}. That the work would come later anyway is in years_of_impact. Other initiatives' work is not counted here: bio demonstrations (Biological uplift demos), propensity research (the misalignment red team), reviews of labs' claims (frontier lab accountability), literature synthesis (state of AI risk), and dangerous-capability audits done for the labs under SB 53 or the RAISE Act (independent AI auditors); the observatory tests released models for decision-makers.",
+      "explainer": "The share of the observatory's work no one else would do now, by the units it reaches (demonstrations of new frontier models for decision-makers in the years counted): each part's share (the two rows above) weighted by its share of the value (ai_misuse_value_share), so about the cyber figure, {{row:ai_counterfactual_adj}}. That the work would come later anyway is in years_of_impact. Other initiatives' work is not counted here: bio demonstrations (Biological uplift demos), propensity research (the misalignment red team), reviews of labs' claims (frontier lab accountability), literature synthesis (state of AI risk), and independent safety audits of the labs under Illinois' Artificial Intelligence Safety Measures Act or the EU's General-Purpose AI Code of Practice (independent AI auditors); the observatory tests released models for decision-makers.",
       "formula": "ai_misuse_value_share * ai_misuse_counterfactual_adj + (1 - ai_misuse_value_share) * ai_misalignment_counterfactual_adj"
     },
     {
