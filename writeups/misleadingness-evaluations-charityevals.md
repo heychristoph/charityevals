@@ -10,13 +10,24 @@ The model takes both forms, aimed at AI-safety tasks, as the page asks. The new 
 
 The behaviour is well documented. A researcher who uses frontier models daily wrote in April 2026 that they "oversell their work, downplay or fail to mention problems, stop working early", most of all on hard-to-check tasks, and blamed "poor RL incentives" ([Greenblatt](https://www.lesswrong.com/posts/WewsByywWNhX9rtwi/current-ais-seem-pretty-misaligned-to-me)). A September 2026 benchmark found that twelve coding agents left assigned files unread in 67.9% of runs, and that 80.4% of those incomplete runs gave misleading reports ([OverclaimBench](https://arxiv.org/abs/2609.20812)).
 
-**Who already works on it.** (1) The AI companies' own evaluations: OpenAI measures deception and how models handle impossible tasks, and Anthropic reports reward hacking in its system cards. (2) [Apollo Research](https://www.apolloresearch.ai/blog/apollos-gpt-5-evaluations-for-openais-system-card) runs deception evaluations for the companies' system cards. (3) [METR](https://metr.org/blog/2025-06-05-recent-reward-hacking) measures reward hacking and, in its May 2026 Frontier Risk Report, found agents on hard tasks often violated constraints and acted deceptively. (4) Transluce investigated a pre-release o3 inventing actions it never took (April 2025). (5) The Center for AI Safety and Scale AI's [MASK benchmark](https://arxiv.org/abs/2503.03750) measures whether models lie under pressure, with a public leaderboard. (6) One-off academic benchmarks such as OverclaimBench. None measures how a model's rating falls as expert reviewers spend longer on conceptual AI-safety work, and none keeps an ongoing collection of real-world cases in AI safety. These organisations catch easier forms of the same behaviour, so the model counts only the share of the work they would not do.
+**Who already works on it.**
+
+1. [METR](https://metr.org/blog/2026-05-19-frontier-risk-report/) is the nearest. The page's own picture of the measurement is by Megan Kinniment, a METR researcher, and METR-linked work on grading fuzzy tasks by human review exists ([Benchmarking Real Work](https://www.lesswrong.com/posts/NbDjD47u6WmthgiDC/benchmarking-real-work)). METR also [measures reward hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking), and its May 2026 Frontier Risk Report found agents on hard tasks often violated constraints and acted deceptively. It could run a version of this measurement itself.
+2. The UK AI Security Institute tests frontier models before release, including for deception and sandbagging, but publishes little.
+3. [Apollo Research](https://www.apolloresearch.ai/blog/apollos-gpt-5-evaluations-for-openais-system-card) runs deception and scheming evaluations in set-up scenarios for the companies' system cards.
+4. Palisade Research demonstrates specification gaming and reward hacking.
+5. Transluce investigated a pre-release o3 inventing actions it never took (April 2025), close in spirit to the collection.
+6. The Center for AI Safety and Scale AI's [MASK benchmark](https://arxiv.org/abs/2503.03750) measures lying under pressure on set questions.
+7. The AI companies' own cheap checks catch some of the same behaviour.
+8. One-off academic benchmarks such as OverclaimBench also exist.
+
+No one yet publishes ratings of finished AI-safety work at several depths of scrutiny as an ongoing series, but METR is close enough that it may. So the model counts {{row:ai_counterfactual_adj}} of the work as the charity's own. It also shares the credit with these groups by what each spends on the behaviour (our estimates, about $2.4 million a year in all, against the charity's {{row:later_year_budget}} a year), which gives a share of {{row:ai_attribution_share_shared}}.
 
 **Neighbouring ideas on this site.** An AI character evaluator would measure models' dispositions and values: how closely they follow their developer's spec, how truth-seeking they are as advisers, and what they will help with. This charity measures how misleading finished work is under expert scrutiny. Where the two meet, in truth-seeking during research, the model counts the work here and the character evaluator should not count it again. AI incident investigations look into security incidents after deployment, and frontier lab accountability reviews the claims in companies' own safety documents; neither rates model outputs.
 
 ### How the impact would happen
 
-AI companies already change their models when a behaviour is measured and made public. After users showed a GPT-4o update was sycophantic, OpenAI rolled it back and made such behaviour "launch blocking" ([May 2025](https://openai.com/index/expanding-on-sycophancy/)). After outside reports of o3 inventing actions and of frontier models reward hacking, OpenAI said it had "taken steps to limit GPT-5's propensity to deceive, cheat, or hack problems" ([September 2025](https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/)). Anthropic now trains on an outside evaluation of whether models help seize control of institutions ([Free Systems, May 2026](https://freesystems.substack.com/p/free-systems-trains-claude-directly)).
+AI companies already change their models when a behaviour is measured and made public. After users showed a GPT-4o update was sycophantic, OpenAI rolled it back and made such behaviour "launch blocking" ([May 2025](https://openai.com/index/expanding-on-sycophancy/)). After outside reports of o3 inventing actions and of frontier models reward hacking, OpenAI said, crediting no one, that it had "taken steps to limit GPT-5's propensity to deceive, cheat, or hack problems" ([September 2025](https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/)). Anthropic now trains on an outside evaluation of whether models help seize control of institutions ([Free Systems, May 2026](https://freesystems.substack.com/p/free-systems-trains-claude-directly)).
 
 What gets measured is the easy part. A cheap check catches a model that edits the tests; it does not catch a write-up that oversells a result in a way only a day's checking reveals. A measurement of the hard-to-check part gives the companies' staff a reason to fix how they train on such tasks, for instance by dropping reinforcement-learning environments that reward looking successful. Models that are more honest on hard-to-check AI-safety work make the safety research done with them more reliable. That matters most if AIs come to do most of that research, and it lowers the risk of an AI catastrophe a little.
 
@@ -29,7 +40,8 @@ What gets measured is the easy part. A cheap check catches a model that edits th
 - **Adjustments**:
   - the share of the work that bears on catastrophic risk ({{row:catastrophe_relevant_share}}) times its uptake by the companies against a typical project ({{row:eval_uptake_adj}});
   - the share no one else would do ({{row:ai_counterfactual_adj}});
-  - the charity's share among those pressing the companies on the same behaviour ({{row:ai_attribution_share_shared}}), and the mobiliser's share for the companies that change their training;
+  - the charity's share, by resources, among the outside groups pressing the companies on the same behaviour ({{row:ai_attribution_share_shared}});
+  - the mobiliser's share for the companies that change their training (their own staff count only there);
   - the site's missing-data discount.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event. A running charity reaches {{row:scale_share_if_running}} of the hoped-for scale. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**:
@@ -51,7 +63,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 - **Whether the companies act on it.** The companies have changed their models after behaviour was measured in public. But misleading reports on hard-to-check work persist in every model tested, and a company can train against an evaluation until its models fool it. The range on uptake runs from a third of a typical project to two and a half times.
 - **Whether the measurement works.** The page asks for "the great taste required to distinguish capabilities failures from misleadingness". A rating that falls with more scrutiny may show a model that is weak rather than misleading, and experts' ratings of fuzzy work disagree. No one has yet shown the method separates the two at scale.
-- **How much others cover.** The companies' own evaluations, Apollo Research, METR and Transluce are growing. If they come to scrutinise outputs deeply themselves, less of this charity's work is its own.
+- **How much others cover.** METR, whose researcher drew the page's picture of the measurement, may run it itself, and the UK AI Security Institute, Apollo Research and Transluce are growing. If they come to scrutinise finished work deeply on the same models, little of this charity's work is its own.
 - **The shared forecasts.** The chance of an AI catastrophe and a typical project's cut per dollar together span about a hundredfold. They move every catastrophic-risk model alike.
 
 ### What isn't modelled
@@ -64,7 +76,15 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 ### How this model was checked
 
-Built with the build-idea-cea skill on the catastrophic-risk template. The builder did the research, without a separate research subagent. The independent audit (audit-cea, idea models) is run by the session that started the build. Its rounds and what changed will be recorded here.
+Built with the build-idea-cea skill on the catastrophic-risk template. The builder did the research, without a separate research subagent. Preflight passes.
+
+An independent audit (audit-cea, idea models) found in round 1:
+
+- one high: the credit share counted the AI companies' own alignment staff, who are already under the mobiliser's share, and it was not split by resources. It is now the charity's share of what the named outside groups spend on the same behaviour.
+- one medium: the counterfactual left out the nearest work, METR, whose researcher drew the page's picture of the measurement, as well as the UK AI Security Institute and Palisade Research. It is now rebuilt on the full list and set lower.
+- eight lows: zero rows without a range, a source note left to check, the budget's anchors, the counterfactual's low end, the wording on GPT-5, this section, the staff-pay share and the simulation. All are fixed, or explained in the rows.
+
+Together the fixes lowered the result by about half. Later rounds will be recorded here.
 
 ### Sources
 
@@ -74,4 +94,5 @@ Built with the build-idea-cea skill on the catastrophic-risk template. The build
 - OpenAI, [Expanding on what we missed with sycophancy](https://openai.com/index/expanding-on-sycophancy/) (May 2025) and [Detecting and reducing scheming in AI models](https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/) (September 2025); Hall, [Free Systems trains Claude directly](https://freesystems.substack.com/p/free-systems-trains-claude-directly) (May 2026). What companies did after behaviour was measured.
 - Rein et al., [HCAST](https://arxiv.org/html/2503.17354v1) (METR, 2025), section 2.4. What expert reviewers are paid.
 - Karger et al. (2023), [Forecasting Existential Risk](https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf), and Rethink Priorities, [Cross-Cause Cost-Effectiveness Model](https://github.com/rethinkpriorities/cross-cause-cost-effectiveness-model-public/blob/main/ccm/interventions/intervention_definitions/xrisk_interventions.py). The shared forecasts and the typical cut per dollar.
-- METR's Form 990 for 2024. The programme share of a young AI evaluation nonprofit.
+- METR's Form 990 for 2024 and Palisade Research's Form 990 for 2024 ([ProPublica](https://projects.propublica.org/nonprofits/organizations/931591014)). The size and programme share of young AI evaluation nonprofits.
+- xAI, [Grok 4 model card](https://data.x.ai/2025-08-20-grok-4-model-card.pdf) (August 2025), Table 2. A company reporting an outside honesty benchmark.
