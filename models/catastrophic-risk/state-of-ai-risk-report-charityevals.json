@@ -14,7 +14,7 @@
     "url": "https://coefficientgiving.org/tailwind/initiatives/#state-of-ai-risk",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Coefficient Giving's Tailwind list asks for an organisation that owns the 'state of AI risk' for given threat models, publishing living literature reviews of what is known and briefing decision-makers. This model fills it in, as our version, as a new nonprofit working mainly with Washington DC that keeps two public reviews up to date every quarter, of the evidence on AI-enabled cyberattacks and on AI-enabled biological and chemical weapons, and briefs officials on request; loss of control (METR's Frontier Risk Report) and the newer threat models (power concentration, gradual disempowerment) are left to others. Counting a dollar as part of its first five years' budget, about {{row:cost_total}}, each dollar of the work that bears on catastrophic risk is valued at {{row:research_uptake_adj}} of a typical AI-misuse project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament's experts), with the shared chance that a new organisation succeeds: about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's own ranges, so the result is mostly uncertainty. The biggest uncertainties are how far officials act on a review compared with a direct defence against misuse, the shared cut per dollar and the AI catastrophe slider; with no charity's data yet, the result carries the site's missing-data discount, and deaths are valued like every death, the future lost counted only where you count lives that never start (0% by default).",
+  "summary": "An idea, not a charity: Coefficient Giving's Tailwind list asks for an organisation that owns the 'state of AI risk' for given threat models, publishing living literature reviews of what is known and briefing decision-makers. This model fills it in, as our version, as a new nonprofit working mainly with Washington DC that keeps two public reviews up to date every quarter, of the evidence on AI-enabled cyberattacks and on AI-enabled biological and chemical weapons, and briefs officials on request; loss of control (METR's Frontier Risk Report) and the newer threat models (power concentration, gradual disempowerment) are left to others. Counting a dollar as part of its first five years' budget, about {{row:cost_total}}, the cyber review and the technical half of the biological one are valued as AI work, at {{row:ai_evidence_adj}} of a typical AI project's cut in the forecast risk of an AI catastrophe per dollar (a blend of Rethink Priorities' misuse and misalignment presets, mostly misuse; the share bearing on catastrophes times uptake as a typical project's), and the policy-facing half of the biological review as pandemic work, with the Existential Risk Persuasion Tournament's forecasts and the shared chance that a new organisation succeeds: about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's own ranges, so the result is mostly uncertainty. The biggest uncertainties are the shared cut per dollar of misuse work and the AI catastrophe slider, how far officials act on the reviews, and how much of them others already provide; with no charity's data yet, the result carries the site's missing-data discount, and deaths are valued like every death, the future lost counted only where you count lives that never start (0% by default).",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: State of AI risk, an idea for a new charity (2026)",
@@ -112,12 +112,13 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity that keeps officials up to date on the evidence about AI-enabled cyber and biological attacks would prevent one death in an AI catastrophe for every **{cost_total / (deaths_averted * total_adj * donor_cost_share)|$}** given, in expectation, counting the chance that the charity succeeds.",
+    "sentence": "$1,000 to a new charity that keeps officials up to date on the evidence about AI-enabled cyber and biological attacks would prevent one death in a catastrophe from AI or a pandemic for every **{cost_total / (deaths_averted * total_adj * donor_cost_share)|$}** given, in expectation, counting the chance that the charity succeeds.",
     "questions": {
       "research_uptake_adj": "How much do officials act on a review, compared with a typical project against AI misuse?",
       "ai_catastrophe_chance": "How likely is it that AI ends humanity's future by 2100?",
-      "ai_counterfactual_adj": "How much of what the reviews tell officials would they not learn elsewhere?",
-      "catastrophe_relevant_share": "How much of the reviews' work is about catastrophes rather than everyday cybercrime?",
+      "cyber_counterfactual_adj": "How much of what the cyber review tells officials would they not learn elsewhere?",
+      "bio_review_counterfactual_adj": "How much of what the biological review tells officials would they not learn elsewhere?",
+      "cyber_relevant_share": "How much of the cyber review is about catastrophes rather than everyday cybercrime?",
       "organisation_success": "How likely is a new charity to keep going past its first two years?"
     },
     "steps": [
@@ -172,6 +173,11 @@
       "note": "Carried in unmodelled_benefits_adj at 10% (2% to 30%); up."
     },
     {
+      "what": "Overlap with the sibling idea 'threat modeling institute' (Coefficient Giving's same list), whose clearing house would also synthesise bio and cyber misuse threat models for governments and AI companies",
+      "handling": "partial",
+      "note": "Ideas are never summed or netted (I8 nets only running charities). If both were founded, their syntheses and briefings on bio and cyber misuse would overlap and each would share credit through its counterfactual and attribution; that sibling's model lists the same overlap. Down for each if both run."
+    },
+    {
       "what": "Smaller AI disasters that kill fewer than a tenth of people",
       "handling": "left-out",
       "note": "No shared forecast exists (ai_smaller_per_year 0, as in every catastrophic-risk model); up if counted."
@@ -215,13 +221,13 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "Institute for AI Policy and Strategy, job posting Researcher / Senior Researcher, Frontier Security (remote, Washington DC preferred)",
+        "title": "Institute for AI Policy and Strategy, job posting Researcher / Senior Researcher, Frontier Security ('Remote (we are able to hire in most countries)')",
         "url": "https://www.iaps.ai/frontier-security-researcher",
         "quote": "Researcher: $71,000 – $100,000 USD; Senior Researcher: $101,000 – $200,000 USD",
         "note": "Benefits 'include healthcare, retirement, and >$10k/year support budgets'. Epoch AI's posting (https://jobs.lever.co/epoch-ai/de7b4c71-ece2-454a-be70-e7b75c5f3b23, retrieved 2026-12-01) pays a Researcher $115,000 to $185,000 and a Senior Researcher $168,000 to $300,000: the high end.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "The team the idea's page asks for ('writers, researchers, editors, and technical leads', able to brief decision-makers 'at relatively short notice'), beyond the two founders in the fixed costs: two domain researchers (one for cyber, one for biological and chemical threats), a writer-editor and a briefings lead, four people at about $140,000 a year (the middle of the senior-researcher pay of AI policy organisations hiring for Washington DC: IAPS $101,000 to $200,000, Epoch AI's researchers $115,000 to $185,000) plus about 25% for benefits, payroll taxes and support budgets, $700,000; plus outside expert review of each quarterly update (about five reviewers a review a quarter at $1,500, $60,000), travel for briefings in Washington, London and Brussels ($25,000) and the website and design ($15,000): about $800,000. Range: 2.5 people at researcher pay ($450,000) to six at Epoch AI's senior pay ($1.3M)."
+      "explainer": "The team the idea's page asks for ('writers, researchers, editors, and technical leads', able to brief decision-makers 'at relatively short notice'), beyond the two founders in the fixed costs: two domain researchers (one for cyber, one for biological and chemical threats), a writer-editor and a briefings lead, four people at about $140,000 a year (the middle of the senior-researcher pay of AI policy organisations hiring for Washington DC: IAPS $101,000 to $200,000, Epoch AI's researchers $115,000 to $185,000) plus about 25% for benefits, payroll taxes and support budgets, $700,000; plus outside expert review of each quarterly update (about five reviewers a review a quarter at $1,500, $60,000), travel for briefings in Washington, London and Brussels ($25,000) and the website and design ($15,000): about $800,000. Range: 2.5 people at researcher pay ($450,000) to six at Epoch AI's senior pay ($1.3M). Anchors from comparable organisations' early accounts (I2): the Centre for Long-Term Resilience's accounts give 8, then 15, then 19 staff on average (note 3, https://find-and-update.company-information.service.gov.uk/company/12308171/filing-history) at about £75,000 average pay, about $1.2M a year at eight staff; Epoch AI's impact report gives about $2.9M of spending in its third year (2024: $5M in 2025 was '+70% from 2024', https://epoch.ai/blog/epoch-impact-report-2025); Coefficient Giving's living-literature-review grants fund one writer (a $45,000 grant). The full-size budget here, about $1.2M a year for six staff, sits within that span."
     },
     {
       "id": "later_years_scale_share",
@@ -439,18 +445,27 @@
       "explainer": "Everyone alive × the shared share such a catastrophe kills (over the tournament's 10% threshold; @catastrophe.<area>_catastrophe_death_share). Fixed."
     },
     {
-      "id": "ai_misuse_cost_share",
+      "id": "cyber_rogue_share",
       "domain": "share",
+      "section": "effect",
+      "label": "Share of the cyber review's counted work on agents acting against their developers",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "The cyber review also has to cover AI agents that attack systems against their developers' intent (agent swarms breaking out of evaluation sandboxes in 2026, which the same list's incident ideas cite), which bears on loss of control and takes the misalignment preset (the family's rule for work aimed at both). About 30% of the catastrophe-relevant cyber work, our judgment, 10% to 50%."
+    },
+    {
+      "id": "ai_misuse_cost_share",
       "section": "effect",
       "label": "AI: share of the AI spending on work against misuse (dangerous-capability evaluations, defences against misuse)",
       "format": "percent",
-      "value": {
-        "low": 0.65,
-        "best": 0.85,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Of the AI work counted (see catastrophe_relevant_share), the share aimed at people using AI to do harm, which takes Rethink Priorities' misuse preset; the rest its misalignment preset. Both reviews are about misuse: AI's uplift to attackers (novices and states) in cyber offence, and in designing, making and spreading biological and chemical weapons. The part that is not: the cyber review also has to cover agents that attack systems against their developers' intent (the idea's page cites agent swarms breaking out of evaluation sandboxes in 2026), which bears on loss of control. Our judgment: about 15% of the counted work, so 85%, from 65% (a third of the cyber review on rogue agents) to 100%."
+      "explainer": "Of the AI work counted, the share aimed at people using AI to do harm, which takes Rethink Priorities' misuse preset; the rest its misalignment preset. All of the AI work is misuse work except the cyber review's part on rogue agents (cyber_rogue_share), weighted by each part's catastrophe-relevant spending: about {{row:ai_misuse_cost_share}}. This share sets the result's order of magnitude: the misuse preset cuts far more deaths per dollar in catastrophes the world survives.",
+      "formula": "1 - cyber_review_share * cyber_relevant_share * cyber_rogue_share / (cyber_review_share * cyber_relevant_share + (1 - cyber_review_share) * (1 - bio_policy_share) * bio_relevant_share)",
+      "domain": "share"
     },
     {
       "id": "ai_deaths_per_year",
@@ -493,7 +508,7 @@
       "section": "effect",
       "label": "AI: share of the cost spent on work against ai risk (research, evaluations, convening, advocacy)",
       "format": "percent",
-      "explainer": "Every dollar is AI work: both reviews are about risks from AI (AI-enabled cyberattacks; AI-enabled biological and chemical weapons, which the site counts as AI work against misuse, not pandemic work), with no pandemic, nuclear, climate, specific policy win or training spending (the rows below), so the remainder of those, 1. How much of it bears on catastrophic risk is in ai_evidence_adj (catastrophe_relevant_share).",
+      "explainer": "The cyber review and the technical half of the biological and chemical review (what AI developers and evaluators should test and safeguard): every dollar not in the pandemic branch, with no nuclear, climate, specific policy win or training spending (the rows below), so the remainder, {{row:ai_cost_share}}.",
       "formula": "1 - bio_cost_share - nuclear_cost_share - climate_cost_share - pol_cost_share - fb_cost_share"
     },
     {
@@ -649,35 +664,49 @@
       "explainer": "The COVID-scale size's part of the deaths a typical $1 million of pandemic work averts: valued at COVID-19's age mix (covid_value_per_death), the rest at the world's. Fixed; don't edit."
     },
     {
-      "id": "bio_cost_share",
+      "id": "cyber_review_share",
       "domain": "share",
+      "section": "effect",
+      "label": "Share of the budget on the cyber review",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.5,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "The charity's plan as modelled: two reviews of about the same size, one domain researcher each, the shared editors and briefings split between them. Half, our judgment, 40% to 60% as one review turns out to need more of the team."
+    },
+    {
+      "id": "bio_policy_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the biological and chemical review that informs biosecurity policy",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "The site's one line for AI-bio work: biosecurity policy that bears on AI (gene synthesis screening, guardrails argued for in policy) is pandemic work, technical work on AI models is AI work against misuse. The review serves both: what AI developers and evaluators should test and safeguard (AI misuse) and what biosecurity officials should do about synthesis screening, oversight of biological design tools and preparedness (pandemics). About half each, our judgment, 30% to 70%."
+    },
+    {
+      "id": "bio_cost_share",
       "section": "effect",
       "label": "Pandemics: share of the cost spent on work against pandemics risk (research, evaluations, convening, advocacy)",
       "format": "percent",
-      "value": 0,
-      "kind": "observed",
-      "source": {
-        "title": "Coefficient Giving, Tailwind initiatives: State of AI risk (the page's text as pasted by the site's owner; coefficientgiving.org blocks automated fetches)",
-        "url": "https://coefficientgiving.org/tailwind/initiatives/#state-of-ai-risk",
-        "retrieved": "2026-12-01",
-        "quote": "threat models like intentional or accidental misuse (e.g. cyberattacks, biological threats)"
-      },
-      "explainer": "0: the review of AI-enabled biological and chemical weapons is AI work against misuse (ai_misuse_cost_share), as the site counts AI uplift work; the charity does no pandemic work of its own."
+      "explainer": "The policy-facing half of the biological and chemical review (bio_policy_share of its budget share), valued as pandemic work by the site's line for AI-bio work: about {{row:bio_cost_share}}.",
+      "formula": "(1 - cyber_review_share) * bio_policy_share"
     },
     {
       "id": "bio_years_until_effect",
-      "domain": "positive",
       "section": "effect",
       "label": "Pandemics: years from the spending until the work cuts the risk",
       "format": "number",
-      "value": {
-        "low": 0,
-        "best": 1,
-        "high": 3
-      },
-      "kind": "judgment",
       "unit": "years",
-      "explainer": "Not used: the new charity's two reviews are AI work only (ai_cost_share); bio_cost_share is 0. The family's default, about a year, 0 to 3; discounted at the shared rate."
+      "explainer": "The same wait as the AI work's: both halves of the review are written and published together.",
+      "formula": "ai_years_until_effect"
     },
     {
       "id": "bio_discounted_years",
@@ -692,17 +721,19 @@
       "section": "effect",
       "label": "Pandemics: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * bio_cost_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
-      "unit": "deaths"
+      "formula": "cost_total * bio_cost_share * scale_share_if_running / 1e6 * bio_deaths_per_million * bio_discounted_years",
+      "unit": "deaths",
+      "explainer": "The pandemic work's dollars, at the share of the hoped-for reach a running new charity gets (scale_share_if_running: one success step for every branch), × the deaths a typical $1 million of pandemic work averts each year × the discounted years it counts."
     },
     {
       "id": "bio_future_dalys",
       "section": "effect",
       "label": "Pandemics: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years",
+      "formula": "cost_total * bio_cost_share * scale_share_if_running / 1e6 * bio_future_per_million * bio_discounted_years",
       "unit": "DALYs",
-      "never_started": true
+      "never_started": true,
+      "explainer": "As bio_deaths_averted, for the future healthy years kept."
     },
     {
       "id": "nuclear_extinction_per_year",
@@ -1177,7 +1208,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((cost_total * ai_cost_share * scale_share_if_running / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((cost_total * ai_cost_share * scale_share_if_running / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share * scale_share_if_running / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1261,18 +1292,40 @@
       "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): governments' budgets and enforcement, companies' compliance, the use others make of research. The charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work. Fixed."
     },
     {
-      "id": "catastrophe_relevant_share",
+      "id": "cyber_relevant_share",
       "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the cyber review that bears on catastrophic risk",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "The cyber review also covers AI in fraud, phishing and ordinary ransomware, which the vendors' digests (Google's AI Threat Tracker, Check Point's AI Threat Landscape Digest) are mostly about; the part on attacks on critical infrastructure and on AI's uplift to state and novice attackers bears on catastrophes. About 60%, our judgment, 40% to 80%. The rest is in unmodelled_benefits_adj."
+    },
+    {
+      "id": "bio_relevant_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the biological and chemical review that bears on catastrophic risk",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.85,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "The review is mostly about biological weapons that could cause a pandemic. Its chemical part, about a tenth of it, is outside the chain: a chemical attack can't kill a tenth of humanity, so it is valued only in unmodelled_benefits_adj; so are small-scale biological attacks. 85%, our judgment, 70% to 95%."
+    },
+    {
+      "id": "catastrophe_relevant_share",
       "section": "adjustments",
       "label": "Share of the reviews' work that bears on catastrophic risk",
       "format": "percent",
-      "value": {
-        "low": 0.5,
-        "best": 0.75,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "explainer": "Not everything a review of AI misuse covers bears on catastrophes that kill a tenth of humanity: the cyber review also covers AI in fraud, phishing and ordinary ransomware, which the vendors' digests (Google's AI Threat Tracker, Check Point's AI Threat Landscape Digest) are mostly about; the biological and chemical review is mostly about mass-casualty weapons. Half the budget each: about 60% of the cyber review and 90% of the biological one bear on catastrophes, so 75%, our judgment, 50% to 90%. The rest is valued in unmodelled_benefits_adj."
+      "explainer": "The AI branch's share that bears on catastrophic risk: the cyber review's and the biological review's technical half's relevant shares (the two rows above), weighted by their budget: about {{row:catastrophe_relevant_share}}.",
+      "formula": "(cyber_review_share * cyber_relevant_share + (1 - cyber_review_share) * (1 - bio_policy_share) * bio_relevant_share) / ai_cost_share"
     },
     {
       "id": "research_uptake_adj",
@@ -1281,12 +1334,12 @@
       "label": "How far the reviews are acted on, against a typical AI project",
       "format": "multiple",
       "value": {
-        "low": 0.15,
-        "best": 0.5,
+        "low": 0.3,
+        "best": 1,
         "high": 1.2
       },
       "kind": "judgment",
-      "explainer": "The shared cut per dollar is Rethink Priorities' typical small project against AI misuse (tests of dangerous knowledge, defences against misuse), which acts on the risk directly. A review creates no test or defence: it works only through decisions others take with a clearer picture (which evaluations to require, which safeguards and rules to adopt, how fast). Reference class, on how much syntheses are used: (1) 89% of 139 rapid reviews commissioned by Australian health agencies were used, about three times each (Moore et al. 2018, https://doi.org/10.1186/s12961-018-0293-1): reviews asked for by the decision-maker, like the briefings here; (2) 23% to 63% of health policymakers surveyed said they had used systematic reviews in decisions (Perrier et al. 2011, https://doi.org/10.1186/1748-5908-6-43); (3) about 12% of Campbell systematic reviews were used to support a policy recommendation or decision (Yu et al. 2023, https://doi.org/10.1016/j.jclinepi.2023.111230), against 3.9% of all publications cited in any policy document (Fang et al. 2024, https://doi.org/10.48550/arxiv.2407.09854): syntheses are used several times as often as typical research; (4) timely, relevant evidence and working relationships with officials are what most decides use (Oliver et al. 2014, https://doi.org/10.1186/1472-6963-14-2), which a living review with briefings is built for. So above typical research in use (2, 3), below a direct defence in effect: half a typical misuse project, our judgment, from 0.15 (read by few, like most research in 3) to 1.2 (the routine reference officials commission against, as in 1). This is for a charity that reaches the scale hoped for; staying small is scale_share_if_running."
+      "explainer": "The reviews' uptake against Rethink Priorities' typical small project, for a charity that reaches the scale hoped for (staying small is scale_share_if_running). The family takes a typical project (0.75 to 1) for research and policy work whose effect on the risk runs through decisions others take, and thin evidence is the shared missing-data step and the range, not a lower best guess (build-idea-cea I6). Anchors on how much syntheses are used: (1) about 12% of Campbell systematic reviews were used to support a policy recommendation or decision (Yu et al. 2023, https://doi.org/10.1016/j.jclinepi.2023.111230), against 3.9% of all publications cited in any policy document (Fang et al. 2024, https://doi.org/10.48550/arxiv.2407.09854): syntheses are used about three times as often as typical research; (2) 89% of 139 rapid reviews commissioned by Australian health agencies were used, about three times each (Moore et al. 2018, https://doi.org/10.1186/s12961-018-0293-1): reviews asked for by the decision-maker, like the briefings here; (3) in one Ontario study cited by Perrier et al. 2011 (https://doi.org/10.1186/1748-5908-6-43), 23% (at three months) to 63% (at two years) of public-health decision-makers sent five systematic reviews said they had used at least one; (4) timely, relevant evidence and working relationships with officials are what most decides use (Oliver et al. 2014, https://doi.org/10.1186/1472-6963-14-2), which a living review with briefings is built for. So 1, a typical project, our judgment; from 0.3 (a review read by few, like most research in anchor 1) to 1.2 (the routine reference officials commission against, as in anchor 2)."
     },
     {
       "id": "ai_evidence_adj",
@@ -1298,17 +1351,11 @@
     },
     {
       "id": "bio_evidence_adj",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Pandemic field work: how far the typical project's effect applies",
       "format": "multiple",
-      "value": {
-        "low": 0.5,
-        "best": 1,
-        "high": 1.2
-      },
-      "kind": "judgment",
-      "explainer": "Not used: the charity does no pandemic work (the branch's cost share is 0), so its weight is 0 and this counts nothing. 1, a typical project's, 0.5 to 1.2."
+      "explainer": "How far a typical pandemic project's cut per dollar applies to the review's policy-facing half: its catastrophe-relevant share × the reviews' uptake (the rows above): {{row:bio_evidence_adj}} at the best guesses.",
+      "formula": "bio_relevant_share * research_uptake_adj"
     },
     {
       "id": "nuclear_evidence_adj",
@@ -1367,10 +1414,10 @@
       "explainer": "Not used: the charity does no training work (the branch's cost share is 0), so its weight is 0 and this counts nothing. 1, a typical project's, 0.5 to 1.2."
     },
     {
-      "id": "ai_counterfactual_adj",
+      "id": "cyber_counterfactual_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "AI field work: share of the work no one else would have done now",
+      "label": "Cyber review: share of its effect no one else would provide",
       "format": "percent",
       "value": {
         "low": 0.35,
@@ -1378,21 +1425,37 @@
         "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "The share of the reviews' effect no one else would provide in the years counted. Decision-makers already get much of the picture elsewhere: (1) the International AI Safety Report (yearly full report, 3 February 2026, over 100 experts backed by over 30 countries, with Key Updates between editions) covers cyber and biological misuse; (2) the UK AI Security Institute's Frontier AI Trends Report (first edition December 2025) tracks cyber, chemical and biological capabilities from its own tests, and the security institutes brief their governments privately; (3) NTI's AIxBio Horizon Scan comes out every six months on AI-enabled biological tools, and (4) RAND Europe is building a continuously updated index of them; (5) vendors publish AI threat digests on cybercrime (Google, Check Point) and AI companies their own threat reports; (6) MIT's AI Risk Repository is a living taxonomy of risks, not of evidence. None of them is an even-handed review of each threat model updated more than yearly with briefings on request, the gap the idea's page names. 60%, our judgment, 35% (the annual report's updates and the institutes cover most of what officials use) to 85%. That others would produce such a review later is the years counted (normalization.md 2.9), not this row."
+      "explainer": "Officials already get much of the AI cyber picture elsewhere: (1) the International AI Safety Report (3 February 2026, over 100 experts, nominees from over 30 countries, Key Updates on 15 October and 25 November 2025); (2) the UK AI Security Institute's Frontier AI Trends Report (18 December 2025) and the US Center for AI Standards and Innovation (CAISI), which evaluates new models' cyber capabilities and briefs the US government; (3) the labs' system cards, which report each release's cyber evaluations, and their threat-intelligence reports; (4) vendors' AI threat digests (Google's AI Threat Tracker, Check Point); (5) CSET's and RAND's AI security research. None is an even-handed review of the cyber evidence updated more than yearly with briefings on request; the National Academies' 2026 rapid consultation found capability development 'beginning to outstrip existing evaluation frameworks'. 60%, our judgment, 35% to 85%."
+    },
+    {
+      "id": "bio_review_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Biological and chemical review: share of its effect no one else would provide",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.4,
+        "high": 0.65
+      },
+      "kind": "judgment",
+      "explainer": "The biological side is more crowded than the cyber one: besides the International AI Safety Report, the security institutes (UK AISI, CAISI) and the labs' system cards with their biology evaluations, (1) NTI publishes an AIxBio Horizon Scan every six months (Winter 2025-26, Spring 2026), (2) RAND Europe is building a continuously updated Risk Index Observatory of AI biological tools, (3) the Frontier Model Forum publishes issue briefs on AI and biological risk, and (4) the Centre for Long-Term Resilience and RAND advise governments on it. 40%, our judgment, 20% to 65%."
+    },
+    {
+      "id": "ai_counterfactual_adj",
+      "section": "adjustments",
+      "label": "AI field work: share of the work no one else would have done now",
+      "format": "percent",
+      "explainer": "The AI branch's share no one else would provide: each review's own share (the two rows above), weighted by its catastrophe-relevant spending in the branch: about {{row:ai_counterfactual_adj}}. That others would produce such a review later is the years counted (normalization.md 2.9), not this row.",
+      "formula": "(cyber_review_share * cyber_relevant_share * cyber_counterfactual_adj + (1 - cyber_review_share) * (1 - bio_policy_share) * bio_relevant_share * bio_review_counterfactual_adj) / (cyber_review_share * cyber_relevant_share + (1 - cyber_review_share) * (1 - bio_policy_share) * bio_relevant_share)"
     },
     {
       "id": "bio_counterfactual_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Pandemic field work: share of the work no one else would have done now",
       "format": "percent",
-      "value": {
-        "low": 0.5,
-        "best": 1,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Not used: no pandemic work (the branch's weight is 0). 1, down to 0.5."
+      "explainer": "The pandemic branch is the biological review's policy half, so its own share (bio_review_counterfactual_adj).",
+      "formula": "bio_review_counterfactual_adj"
     },
     {
       "id": "nuclear_counterfactual_adj",
@@ -1451,18 +1514,40 @@
       "explainer": "Not used: no training work (the branch's weight is 0). 1, down to 0.5."
     },
     {
+      "id": "reviewer_unpaid_hours_per_year",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Outside reviewers' unpaid hours a year",
+      "format": "number",
+      "value": {
+        "low": 150,
+        "best": 400,
+        "high": 800
+      },
+      "kind": "judgment",
+      "explainer": "About five outside experts review each of the two reviews every quarter, each giving about ten hours beyond what the honoraria pay for: 5 × 2 × 4 × 10 = 400 hours a year, our judgment, 150 (fewer reviewers, honoraria covering most of the time) to 800."
+    },
+    {
+      "id": "reviewer_hourly_value",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Value of an outside expert's hour (US dollars)",
+      "format": "usd",
+      "value": {
+        "low": 100,
+        "best": 150,
+        "high": 250
+      },
+      "kind": "judgment",
+      "explainer": "An hour of a senior researcher's or security expert's time at the pay in variable_costs_later_years ($101,000 to $300,000 a year over about 2,000 hours, with benefits): about $150, our judgment, $100 to $250."
+    },
+    {
       "id": "ai_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "AI field work: this charity's share among those who worked for it",
       "format": "percent",
-      "value": {
-        "low": 0.5,
-        "best": 0.75,
-        "high": 0.95
-      },
-      "kind": "judgment",
-      "explainer": "The charity's share among those whose work stands behind what decision-makers take from the reviews: its own staff write and update them, but outside experts review each update (partly unpaid time beyond the honoraria budgeted) and the evidence itself comes from the uplift studies, evaluations and incident reports of others, whose authors did the work anyway and share the credit for its reaching decisions. 75%, our judgment, 50% to 95%. Whoever acts on the reviews (governments, security institutes, AI companies) is in the mobiliser's share, not here."
+      "explainer": "The charity's share of the resources behind the reviews (normalization.md 2.24): its yearly programme spending against the outside reviewers' unpaid time (the two rows above), about {{row:ai_attribution_share_shared}}. The authors of the studies and evaluations reviewed are not in it: their work is an input any synthesis uses, and that officials could learn it elsewhere is in the counterfactual. Whoever acts on the reviews (governments, security institutes, AI companies) is in the mobiliser's share.",
+      "formula": "later_year_budget * programme_share / (later_year_budget * programme_share + reviewer_unpaid_hours_per_year * reviewer_hourly_value)"
     },
     {
       "id": "ai_attribution_share",
@@ -1475,17 +1560,11 @@
     },
     {
       "id": "bio_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "Pandemic field work: this charity's share among those who worked for it",
       "format": "percent",
-      "value": {
-        "low": 0.5,
-        "best": 1,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Not used: no pandemic work (the branch's weight is 0). 1, down to 0.5."
+      "explainer": "The same reviewers and staff stand behind both halves of the review: the AI branch's share.",
+      "formula": "ai_attribution_share_shared"
     },
     {
       "id": "bio_attribution_share",
@@ -1704,7 +1783,7 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted: the part of the reviews left out by catastrophe_relevant_share (AI in fraud, phishing and ransomware) helps defenders and officials against everyday cybercrime and smaller attacks; journalists and the public get an even-handed account of what AI misuse evidence shows, which can calm overstated fears as well as raise understated ones. 10% of the modelled value, our judgment, 2% to 30%.",
+      "explainer": "Good beyond the catastrophes counted: the parts of the reviews left out by the catastrophe-relevant shares (AI in fraud, phishing and ransomware; chemical and small-scale biological attacks) help defenders and officials against everyday cybercrime and smaller attacks; journalists and the public get an even-handed account of what AI misuse evidence shows, which can calm overstated fears as well as raise understated ones. 10% of the modelled value, our judgment, 2% to 30%.",
       "side_effect": "added"
     },
     {
