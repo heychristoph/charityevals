@@ -13,7 +13,7 @@
 //      (daly_per_sad) and the chicken weight move.
 import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { assumptionValues, buildLibrary, hasRange, headline, modelResult, pickValue, ranks, usedFacts, type ResolvedModel } from "../src/engine/model";
+import { assumptionValues, buildLibrary, hasRange, headline, modelResult, pickValue, ranks, referencedModels, usedFacts, type ResolvedModel } from "../src/engine/model";
 import { sensitivity } from "../src/engine/sensitivity";
 
 const root = join(import.meta.dirname, "..");
@@ -69,12 +69,22 @@ const classes: [string, (k: string) => boolean][] = [
   ["how long a won reform counts", (k) => k === "win_years_counted"],
   ["all of the above", (k) => k.startsWith("@welfare_ranges.") || k.startsWith("@sad_factors.") || k === "win_years_counted"],
 ];
-const choice = (label: string, models: ResolvedModel[]) => {
-  const inputs = new Map<string, number[]>();
-  for (const m of models) for (const k of usedFacts(m, lib, "charityevals")) {
+// Drawn facts are set on the library itself for each draw (and restored after), so models that read
+// others live (`#id`, `#cause:x`: the research and meta models) move with the draws too; a fresh
+// assumption-values object per draw keeps modelResult's cache from serving last draw's figures.
+const animalFacts = new Map<string, number[]>();
+for (const m of [...animal, ...animal.flatMap((x) => referencedModels(lib, x).filter((t) => t.cause === "animal-welfare"))])
+  for (const k of usedFacts(m, lib, "charityevals")) {
     const f = lib.facts.get(k);
-    if (f && hasRange(f.value)) inputs.set(`@${k}`, [pickValue(f.value, "low"), pickValue(f.value, "best"), pickValue(f.value, "high")]);
+    if (f && hasRange(f.value)) animalFacts.set(`@${k}`, [pickValue(f.value, "low"), pickValue(f.value, "best"), pickValue(f.value, "high")]);
   }
+const withFacts = <T>(drawn: Record<string, number>, run: () => T): T => {
+  const saved = Object.keys(drawn).map((k) => [lib.facts.get(k.slice(1))!, lib.facts.get(k.slice(1))!.value] as const);
+  for (const k of Object.keys(drawn)) (lib.facts.get(k.slice(1)) as { value: unknown }).value = drawn[k];
+  try { return run(); } finally { for (const [f, v] of saved) (f as { value: unknown }).value = v; }
+};
+const choice = (label: string, models: ResolvedModel[]) => {
+  const inputs = new Map(animalFacts);
   const w = lib.assumptions.rows.find((a) => a.id === "win_years_counted")!;
   inputs.set("win_years_counted", [pickValue(w.value, "low"), av.win_years_counted, pickValue(w.value, "high")]);
   console.log(`\n2. Choice value, ${label} (${models.length} options): value gained by the best n picks if the class were known, share of picks changed`);
@@ -86,7 +96,7 @@ const choice = (label: string, models: ResolvedModel[]) => {
       const ins: Record<string, number> = {};
       const a = { ...av };
       for (const k of keys) (k.startsWith("@") ? ins : a)[k] = draw(inputs.get(k)!);
-      return models.map((m) => headline(lib, m, a, ins));
+      return withFacts(ins, () => models.map((m) => headline(lib, m, a)));
     });
     const mean = models.map((_, j) => vals.reduce((s, r) => s + r[j], 0) / draws);
     const top = (x: number[], n: number) => x.map((v, i) => [v, i]).sort((p, q) => q[0] - p[0]).slice(0, n).map((p) => p[1]);

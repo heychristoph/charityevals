@@ -16,13 +16,14 @@ figures move as models and facts land). Checked 2026-12-02.
 Two measures, because a number can swing every result without changing any choice:
 
 - **Swing**: how far one input, alone, moves a model's result from its low to its high end, in e-folds
-  (ln of high over low: 2.3 is tenfold), summed over the 67 animal models (30 ranked, 37 ideas) it moves.
+  (ln of high over low: 2.3 is tenfold), summed over the 68 animal models (30 ranked, 38 ideas) it moves.
 - **Choice value** (expected value of perfect information): a funder picks the best 1, 3 or 5 options by
   their expected result. If a class of inputs were known exactly, how much better would the picks be, and
   what share of them would change? The inputs are drawn jointly, each from a two-piece lognormal with its
   low and high as the 5th and 95th percentiles. Three option sets: the 30 ranked animal models, our own
   17 ranked builds, and our 55 builds and idea models (this idea's own model among them) (what an incubator or a funder of new work chooses
-  among).
+  among). Models that read other models live (Rethink Priorities, Animal Charity Evaluators and the
+  research and meta ideas) are worked out again in each draw, so they move with the figures they read.
 
 An input that moves every animal charity by the same factor (how bad a day of pain is, how long a won
 reform counts) has a large swing and almost no choice value within animals; it matters for how animals
@@ -59,22 +60,23 @@ compare with other causes, and for how much good the movement does, which is wha
 
 ### 2. Within animals, the species weights and the suffering per welfare change decide the choices
 
-Knowing every shared animal-science input exactly would change a third to a half of a funder's picks:
+Knowing every shared animal-science input exactly would change about a third to two fifths of a funder's picks:
 
 | What is known exactly | Ranked charities, top 5 | Our builds, top 3 | Builds and ideas, top 5 |
 |---|---|---|---|
-| Species welfare ranges (fish 0.0015 to 1.6 of a chicken, shrimp 0.0015 to 3.5, insects) | +3.6%, 22% of picks change | +9.9%, 21% | +9.5%, 31% |
-| Suffering per welfare change (cage to aviary, broiler standards, stunning, 30 more) | +1.5%, 15% | +3.7%, 16% | +8.1%, 20% |
-| Diet change: meals replaced, production response | +0.7%, 10% | +1.0%, 5% | +3.1%, 9% |
-| Pledge fulfilment (cage-free 38% to 96%, broiler 15% to 50%) | +0.2%, 11% | +0.1%, 2% | +1.3%, 9% |
+| Species welfare ranges (fish 0.0015 to 1.6 of a chicken, shrimp 0.0015 to 3.5, insects) | +3.8%, 23% of picks change | +11.0%, 21% | +11.6%, 30% |
+| Suffering per welfare change (cage to aviary, broiler standards, stunning, 30 more) | +1.8%, 17% | +3.1%, 14% | +8.3%, 20% |
+| Diet change: meals replaced, production response | +0.7%, 9% | +1.1%, 5% | +3.0%, 10% |
+| Pledge fulfilment (cage-free 38% to 96%, broiler 15% to 50%) | +0.2%, 10% | +0.5%, 5% | +0.3%, 4% |
 | How long a won reform counts (1 to 20 years) | +0.6%, 14% | 0, 0% | 0, 1% |
-| All of the above | +2.5%, 33% | +18.4%, 31% | +8.1%, 35% |
+| All of the above | +4.3%, 39% | +14.2%, 32% | +16.8%, 41% |
 
 (600 joint draws. Each class is varied with the other inputs at their best guesses, so the rows don't add up,
 and a class alone can score above all of them together. A funder spreading money over many grantees gains
-less than these top-five figures: the top pick alone would gain 46% to 56%.)
+less than these top-five figures: a funder's best ten ranked charities would gain 1.5%, its best fifteen 0.4%, and
+the top pick alone 15% to 72%.)
 
-So perfect knowledge of the shared animal science would make a funder's animal portfolio about 2% to 18%
+So perfect knowledge of the shared animal science would make a funder's animal portfolio about 1.5% to 17%
 better, depending on how concentrated the picks are and how wide the menu is. Real research gets part of
 the way. The species weights matter most: the fish and shrimp ranges span a thousandfold and more, and
 decide between chicken campaigns, fish and shrimp work and insects. Next is the suffering each welfare
@@ -85,7 +87,7 @@ change spares, the figures Welfare Footprint's Cumulative Pain Framework produce
 Summed over the animal models, the biggest swings after the chicken weight are the site's own
 accounting choices: the share of credit a campaigner gets (`mobiliser_share`, 5% to 100%), the discount
 for results nobody measured, the discount rate. They aren't research questions. Then how long a won reform
-counts (1 to 20 years, twelvefold, in 64 models), the pain-to-health conversion above, the fish weight
+counts (1 to 20 years, twelvefold, in 65 models), the pain-to-health conversion above, the fish weight
 (31 models), meals replaced by diet change (14 models, from 0.1 to 1.7 suffering-days a meal) and the
 production response to demand (29 models). How long a reform counts and how many meals a diet campaign
 replaces move whole classes of charity together: they matter for how much good the movement does, and so
@@ -115,7 +117,7 @@ comparisons of countries and companies campaigned on or not, and campaigners' ow
 ## Do better numbers move money?
 
 Mostly they move money that is already going to animals, and only by a little. Our choice-value runs say
-an animal funder who knew every shared animal-science number exactly would do about 2% to 18% more good
+an animal funder who knew every shared animal-science number exactly would do about 1.5% to 17% more good
 with the same money; research that narrows the ranges gets a fraction of that. The money that reads these
 numbers is small: the farmed animal movement spends about $260 million a year (Stray Dog Institute, 2024),
 and the funders who weigh cost-effectiveness figures are a part of it.
