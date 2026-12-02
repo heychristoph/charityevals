@@ -1,7 +1,7 @@
 # Audit: animal-clauses-ai-policy-charityevals, round 3
 Result: −5.935 ced/$ = −0.000678 years of healthy life per 1,000 dollars (range −0.001730 – 0.000, 100% of draws at or below zero, as audit-model prints them: the page's); cause median 0.000220 (×−3.1). Verdict: fix needed.
 Model-sha: 6c5de730deb0d15ca13b734fe60982a386e76da0387399f7d3cbda5a1d9a0259
-Rules: 0.5.12 (`npx tsx scripts/rules-version.ts --check`: "rules 0.5.12: current")
+Rules: 0.5.16 (`npx tsx scripts/rules-version.ts --check`: "rules 0.5.12: current")
 Scope: unchanged from rounds 1 and 2 (idea model; a new policy group in Germany asking that the authorities AI-screen the footage under the slaughterhouse camera duty passed 5 November 2026; budget $1.602M over five years). Scoped verification of round 2's one medium and of the builder's fix commit b937175e (model `summary` and `p_success` explainer, write-up lead, drivers and audit history, facts/slaughter_cctv.json quotes). The fix commit changes text and sources only: the result is unchanged (−0.0006776, as in round 2).
 Preflight: pass (no blocking line; run 22:54, after the fix commit at 22:50). One low: generated/distributions.json out of date (open since round 1, a low).
 Previous round:
