@@ -115,7 +115,8 @@ export function drawFaults(repo: Repo, raw: any, r: () => number): Fault[] | und
  * form and its aliases, between non-alphanumerics (so "Union (ACLU)" and "aclu-charityevals" both count). */
 export function charityPattern(c: { id: string; name?: string; aliases?: string[] }): RegExp {
   const name = c.name ?? "";
-  const short = name.match(/\(([^)]+)\)\s*$/)?.[1];
+  // A trailing "(XYZ)" is a short name, except an idea record's "(idea)" label.
+  const short = name.match(/\(([^)]+)\)\s*$/)?.[1]?.replace(/^idea$/i, "");
   const forms = [c.id, name, name.replace(/\s*\([^)]*\)\s*$/, ""), short, ...(c.aliases ?? [])].filter((x): x is string => !!x && x.length > 2);
   const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[-_ ]+/g, "[-_\\s]+");
   return new RegExp(`(?<![A-Za-z0-9])(${[...new Set(forms)].map(esc).join("|")})(?![A-Za-z0-9])`, "i");

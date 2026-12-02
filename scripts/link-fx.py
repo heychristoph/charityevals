@@ -28,11 +28,13 @@ IRS_ARCHIVE = "https://web.archive.org/web/20210111132442/https://www.irs.gov/in
 WDI = {
     ("ngn", "Nigerian naira", "naira", "NGA", "Nigeria"): {2018: 306.083688245234, 2019: 306.920951495222, 2024: 1478.96519740023},
     ("kes", "Kenyan shilling", "Kenyan shillings", "KEN", "Kenya"): {2017: 103.410004519013, 2020: 106.450780158517, 2024: 134.822483279332},
-    ("ugx", "Ugandan shilling", "Ugandan shillings", "UGA", "Uganda"): {2017: 3611.2244580446, 2021: 3587.05170733908},
+    ("ugx", "Ugandan shilling", "Ugandan shillings", "UGA", "Uganda"): {2017: 3611.2244580446, 2021: 3587.05170733908, 2024: 3757.2625354215},
+    ("tzs", "Tanzanian shilling", "Tanzanian shillings", "TZA", "Tanzania"): {2024: 2597.90041666666},
     ("rwf", "Rwandan franc", "Rwandan francs", "RWA", "Rwanda"): {2017: 831.55433975},
     ("mwk", "Malawian kwacha", "kwacha", "MWI", "Malawi"): {2017: 730.2725},
     ("mzn", "Mozambican metical", "meticais", "MOZ", "Mozambique"): {2017: 63.584322913399},
     ("sle", "Sierra Leonean leone (new, SLE)", "new leones", "SLE", "Sierra Leone"): {2023: 21.3048751103817},
+    ("php", "Philippine peso", "pesos", "PHL", "Philippines"): {2025: 57.5050971489714},
 }
 # The IRS table: rupees per dollar (archived copy of 11 January 2021, columns 2015 to 2020).
 IRS = {("inr", "Indian rupee", "rupees", "India (Rupee)"): {2015: 66.768}}

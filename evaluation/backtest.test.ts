@@ -206,6 +206,9 @@ describe("leak signs", () => {
       expect(re.test(t), t).toBe(true);
     expect(re.test("maclura trees")).toBe(false);
     expect(charityPattern({ id: "malaria-consortium", name: "Malaria Consortium" }).test("models/global-health/malaria-consortium-smc.json")).toBe(true);
+    const idea = charityPattern({ id: "salt-fluoridation", name: "Salt fluoridation to prevent tooth decay (idea)" });
+    expect(idea.test("an idea for a new charity")).toBe(false);
+    expect(idea.test("salt fluoridation in Togo")).toBe(true);
   });
   it("flag a source naming a year after an idea's cutoff", () => {
     const run = [

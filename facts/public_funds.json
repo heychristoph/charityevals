@@ -126,6 +126,47 @@
       "explainer": "Read with @united_kingdom.consumption_per_person_2024 for the people who pay EU member states' taxes: 18,494 ÷ 29,478 = 0.627, at market exchange rates, the rate at which a euro of public money becomes dollars. The range runs from 0.6 to 0.75 for lower price levels in much of the EU."
     },
     {
+      "id": "deu_consumption_vs_uk_2024",
+      "domain": "positive",
+      "label": "Household consumption per person, Germany over the United Kingdom (2024, constant US dollars)",
+      "unit": "multiple",
+      "format": "multiple",
+      "value": {
+        "low": 0.75,
+        "best": 0.805,
+        "high": 0.85
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "World Bank, World Development Indicators: households and NPISHs final consumption expenditure per capita (constant 2015 US$), NE.CON.PRVT.PC.KD",
+        "url": "https://api.worldbank.org/v2/country/DEU;GBR;EUU/indicator/NE.CON.PRVT.PC.KD?format=json&date=2024",
+        "quote": "Germany 2024: 23731.0000723189; United Kingdom 2024: 29478.4435259486",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Read with @united_kingdom.consumption_per_person_2024 for the people who pay German taxes (federal or Länder): 23,731 ÷ 29,478 = 0.805, at market exchange rates, the rate at which a euro of public money becomes dollars. The range runs from 0.75 to 0.85 for price levels, as for the EU figure (@public_funds.eu_consumption_vs_uk_2024), which a model whose payers are all EU member states reads instead."
+    },
+    {
+      "id": "fra_consumption_vs_uk_2024",
+      "domain": "positive",
+      "label": "Household consumption per person, France over the United Kingdom (2024, current US dollars)",
+      "unit": "multiple",
+      "format": "multiple",
+      "value": {
+        "low": 0.72,
+        "best": 0.777,
+        "high": 0.8
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "World Bank, World Development Indicators: households and NPISHs final consumption expenditure (NE.CON.PRVT.CD) ÷ population (SP.POP.TOTL), 2024",
+        "url": "https://api.worldbank.org/v2/country/FRA/indicator/NE.CON.PRVT.CD?format=json&date=2024",
+        "quote": "NE.CON.PRVT.CD France 2024: 1726712686277.03; SP.POP.TOTL France 2024: 68551653",
+        "note": "France 1,726,712,686,277 ÷ 68,551,653 = $25,189; the UK's $32,412 (@united_kingdom.consumption_per_person_2024, the same indicators): 0.777. At constant 2015 dollars (NE.CON.PRVT.PC.KD, https://api.worldbank.org/v2/country/FRA;GBR/indicator/NE.CON.PRVT.PC.KD?format=json&date=2024) it is 21,249 ÷ 29,478 = 0.721, the low end.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Read with @united_kingdom.consumption_per_person_2024 (current US dollars) and the UK's survey-to-national-accounts ratio for people in France who bear a cost: $25,189 ÷ $32,412 = 0.777, on the same current-dollar basis as the UK figure. The range runs from 0.72 (constant 2015 dollars) to 0.8."
+    },
+    {
       "id": "eu_tax_payer_multiple",
       "domain": "positive",
       "label": "How EU member states' taxes fall, relative to a tax proportional to consumption",
@@ -138,6 +179,25 @@
       },
       "kind": "judgment",
       "explainer": "On the log scale a dollar taken from someone consuming c costs 1/c, so a tax proportional to consumption has a multiple of 1 and a progressive one more (docs/normalization.md 2.14). EU member states raise more through VAT and social contributions than the US federal government, which relies on income tax (@public_funds.us_federal_payer_multiple, 1.4), and less through regressive sales taxes than US states and cities (@public_funds.us_state_local_payer_multiple, 1.05). Our judgment: 1.2, from 0.9 to 1.6. Read by every model that nets EU member states' money against what it costs those who pay."
+    },
+    {
+      "id": "uk_tax_payer_multiple",
+      "domain": "positive",
+      "label": "How UK taxes fall, relative to a tax proportional to consumption",
+      "unit": "multiple",
+      "format": "multiple",
+      "value": {
+        "low": 0.85,
+        "best": 1.1,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Office for National Statistics, The effects of taxes and benefits on household income, UK: financial year ending 2024 (all taxes as a share of gross income by income fifth)",
+        "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/theeffectsoftaxesandbenefitsonhouseholdincome/2024",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "On the log scale a pound taken from someone costs 1 over their consumption, so a tax proportional to consumption costs 1 over the survey mean the payers are measured on (a multiple of 1, docs/normalization.md 2.14); a progressive tax costs less (above 1). UK taxes as a whole take a similar share of gross income across income fifths (ONS, the source above: direct taxes progressive, indirect taxes regressive), so against consumption, which is more equal than income, they are mildly progressive: weighting 1 over each fifth's spending by its taxes gives about 1.1. 1.1, range 0.85 (money taken from other spending on poorer people) to 1.5. Read by every model that nets UK public money against what it costs those who pay (the Macmillan model's benefits, the British Heart Foundation's NHS hospital costs and savings, the UK alternative-protein scale-up idea). Before 1 December 2026 Macmillan's model typed the same figure."
     }
   ]
 }

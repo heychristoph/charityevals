@@ -30,7 +30,7 @@ The model has three branches, one for each kind of win in the period.
   - traffic deaths;
   - the centres' other services;
   - families spared an arrest.
-  Measure 110's possible overdose deaths are the outcome it meant to improve, so they stay in its branch.
+  Measure 110's possible overdose deaths are the outcome it meant to improve, so they stay in its branch. So does the setback its troubles and repeal dealt decriminalisation in other states, a backfire of the win itself: a loss of {{row:ue_m110_backlash}} of the measure's own arrest value (a judgment, from none to as much again), anchored on Stateline's forecast (2023) that the repeal was "a prospect likely to slow movements in other states". Most such efforts were inspired by Measure 110 itself, so only the setback beyond a world without it counts.
 - **Adjustments.** Each branch is discounted for missing data and for DPA's share. The doubt about the harm per arrest applies to the arrest terms only: the harms, users' gain and records have their own.
 - **The next dollar.** DPA has about a year of spending in available assets, so the next dollar is taken to do 49% as much as the average one.
 
@@ -48,7 +48,6 @@ Most of the gain is users' gains from legal supply, then the overdose deaths the
 ### What isn't modelled
 
 - **Measure 110's treatment money.** It moved cannabis tax from other public uses, and no study yet shows better outcomes from it.
-- **Campaigns stalled after the repeal.** Decriminalisation campaigns elsewhere that stalled after Measure 110's repeal are a lost future gain, not a harm.
 - **Federal work without a change.** Federal work that changed nothing in the period, such as the proposal to reschedule marijuana, counts nothing.
 
 ### How this model was checked
@@ -73,6 +72,8 @@ Round 2's fixes:
 
 Round 3 added a five-year study of traffic deaths, gave Measure 110's share of DPA's work in the period a range, and counted the later harm-reduction laws' campaigns as mostly inside the period.
 
+Method fix (1 December 2026): the setback to decriminalisation elsewhere after Measure 110's repeal had been left out as "a lost future gain, not a harm". A gain the work makes less likely is a harm against a world without the work, and the site counts backlash where the record shows it, so it is now a backfire row in the Measure 110 branch (moved out of the side effects in audit round 8). The result moved from −0.001291 to −0.001296.
+
 ### Sources
 
 - Drug Policy Alliance, audited financial statements for the years to May 2025 and May 2023; Form 990 for the year to May 2021 (ProPublica).
@@ -83,5 +84,6 @@ Round 3 added a five-year study of traffic deaths, gave Measure 110's share of D
 - Agan et al. (2024), NBER: automatic record clearance and work. RAND (2019): what users spend on cannabis. US Bureau of Economic Analysis: consumption per person.
 - Milloy et al. (2008), PLoS ONE: overdose deaths averted by a supervised injection site.
 - Spencer (2023), Journal of Health Economics, and Zoorob et al. (2024), JAMA Network Open: Measure 110 and overdose deaths.
+- Stateline (2023), [Drug decriminalization stumbled in Oregon. Other states are taking note](https://corvallisadvocate.com/analysis-oregon-drug-decriminalization-stumbled-other-states-taking-note/): the effect on other states.
 - CDC NCHS Data Brief 522: US overdose deaths by age, 2023.
 - NORML's state arrest reports and its report of New York's record counts; the New Jersey Judiciary; FBI arrest estimates; KATU's report of Oregon Criminal Justice Commission records; STAT on OnPoint NYC.

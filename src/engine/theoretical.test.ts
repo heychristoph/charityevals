@@ -77,10 +77,13 @@ describe("charityevals' idea models (build-idea-cea)", () => {
     }
   });
 
-  it("each has a charity record of its own that no other owner models", () => {
+  it("each has a charity record of its own that no other owner models, but for the incubator's own estimate of the idea", () => {
     for (const m of ideas) {
       expect(lib.charities.has(m.charity), m.id).toBe(true);
-      expect(modelsOf(lib, m.charity).map((x) => x.id), m.id).toEqual([m.id]);
+      // Ambitious Impact's idea report (theoretical, no `runs`) shares the idea's record: the Ideas page shows both.
+      const others = modelsOf(lib, m.charity).filter((x) => x.id !== m.id);
+      expect(others.filter((x) => !(x.owner === "ambitious-impact" && x.theoretical && !x.theoretical.runs)).map((x) => x.id), m.id).toEqual([]);
+      expect(modelsOf(lib, m.charity).filter((x) => x.owner === "charityevals").map((x) => x.id), m.id).toEqual([m.id]);
       expect(isIdeaCharity(lib, m.charity), m.id).toBe(true);
     }
     // A charity that runs an idea (an Ambitious Impact estimate with `runs`) is no idea: it stays in the lists.

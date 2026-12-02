@@ -88,7 +88,48 @@
       "explainer": "charityevals' standard step for every animal model. The shared SAD figures are Ambitious Impact's, which count each species' pain as a share of a person's with its own species weights. Here those weights come out and Rethink Priorities' go in, so every species is counted in days of a chicken's disabling pain. How a chicken compares with a person is the one animal slider."
     }
   ],
-  "story": {"sentence":"$1,000 given to the Good Food Institute helps replace **{1000 * credited_meals / cost_total} meat and seafood meals** with plant-based or cultivated ones.","questions":{"alt_share_gain":"How much of the world's meat market do plant-based and cultivated meat win?","leverage_funging_adj":"How much extra does a dollar to the institute add to the field's work?","health_dalys_per_kg_meat":"How many healthy years do eaters gain per kilogram of meat they replace?"},"steps":[{"total":"1000|$","text":"given to the Good Food Institute"},{"op":"× {credited_meals / cost_total}","text":"meals replaced per dollar it spends, credited to its work"},{"total":"1000 * credited_meals / cost_total","text":"meat and seafood meals replaced"},{"op":"× {(ced_fish + ced_chicken + ced_pig) / ced_per_donor_dollar * result / (1000 * credited_meals / cost_total)}","text":"years of healthy life per meal, from animals spared suffering, with your values"},{"total":"(ced_fish + ced_chicken + ced_pig) / ced_per_donor_dollar * result|y","text":"years of healthy life from animals spared"},{"op":"+ {ced_from_tco2e / ced_per_donor_dollar * result|y}","text":"from greenhouse gases avoided"},{"op":"+ {ced_from_daly / ced_per_donor_dollar * result|y}","text":"from eaters' better health"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {
+    "sentence": "$1,000 given to the Good Food Institute helps replace **{1000 * credited_meals / cost_total} meat and seafood meals** with plant-based or cultivated ones.",
+    "questions": {
+      "alt_share_gain": "How much of the world's meat market do plant-based and cultivated meat win?",
+      "leverage_funging_adj": "How much extra does a dollar to the institute add to the field's work?",
+      "health_dalys_per_kg_meat": "How many healthy years do eaters gain per kilogram of meat they replace?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to the Good Food Institute"
+      },
+      {
+        "op": "× {credited_meals / cost_total}",
+        "text": "meals replaced per dollar it spends, credited to its work"
+      },
+      {
+        "total": "1000 * credited_meals / cost_total",
+        "text": "meat and seafood meals replaced"
+      },
+      {
+        "op": "× {(ced_fish + ced_chicken + ced_pig) / ced_per_donor_dollar * result / (1000 * credited_meals / cost_total)}",
+        "text": "years of healthy life per meal, from animals spared suffering, with your values"
+      },
+      {
+        "total": "(ced_fish + ced_chicken + ced_pig) / ced_per_donor_dollar * result|y",
+        "text": "years of healthy life from animals spared"
+      },
+      {
+        "op": "+ {ced_from_tco2e / ced_per_donor_dollar * result|y}",
+        "text": "from greenhouse gases avoided"
+      },
+      {
+        "op": "+ {ced_from_daly / ced_per_donor_dollar * result|y}",
+        "text": "from eaters' better health"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
   "rows": [
     {
       "id": "program_spend",
@@ -147,26 +188,11 @@
     },
     {
       "id": "world_meat_tonnes",
-      "domain": "positive",
       "section": "reach",
       "label": "World meat production, 2024 (tonnes, carcass weight)",
       "format": "number",
-      "unit": "tonnes",
-      "value": {
-        "low": 372200000,
-        "best": 378100000,
-        "high": 383500000
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "FAO, Food Outlook, November 2025: table 1.7, world meat market at a glance",
-        "url": "https://openknowledge.fao.org/server/api/core/bitstreams/95d48d92-dafc-41c8-87e3-5878b3c869e4/content",
-        "page": "p. 7, table 1.7",
-        "quote": "Production 372.2 378.1 380.5 383.5",
-        "note": "Million tonnes, carcass weight: 2023, 2024 (estimate), 2025 (June forecast), 2025 (November forecast). Best guess 2024's estimate; range 2023 to the November 2025 forecast.",
-        "retrieved": "2026-11-15"
-      },
-      "explainer": "All land meat, every species, in carcass weight."
+      "formula": "@alt_protein.world_meat_tonnes_2024",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.world_meat_tonnes_2024), read by every model of it."
     },
     {
       "id": "meat_per_meal_kg",
@@ -211,45 +237,27 @@
     },
     {
       "id": "alt_share_gain",
-      "domain": "share",
       "section": "reach",
       "label": "Share of the world's meat market alternative proteins gain once the field's work pays off",
       "format": "percent",
-      "value": {
-        "low": 0.005,
-        "best": 0.03,
-        "high": 0.15
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment, the main uncertainty: how much more of the world's meat demand plant-based, cultivated and fermentation-made products take, beyond today's share, once the research, public funding and company work now under way have borne fruit (about 15 years, below). Today: global retail sales of plant-based meat and seafood were $6.1 billion in 2024 (Euromonitor, via GFI, reported by Food Business Middle East & Africa, foodbusinessmea.com, 2025), against a meat market of over a trillion dollars, about half of one percent; US plant-based food sales fell 4% in dollars and 5% in units from 2023 (SPINS, via GFI's 2024 State of Alternative Proteins, p. 7), so growth has stalled, and the average product does not yet match meat on taste and price (GFI's own 2024 report). Industry forecasts of a tenth of the protein market by 2035 (Boston Consulting Group and Blue Horizon, 2021) were made before the stall. Best guess 3 points of the meat market, range half a point (the field stays a niche) to 15 points (taste and price parity reached for the main products)."
+      "formula": "@alt_protein.market_share_gain",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.market_share_gain), read by every model of it."
     },
     {
       "id": "dairy_meals_vs_meat",
-      "domain": "share",
       "section": "reach",
       "label": "Dairy meals replaced, per meat or seafood meal replaced",
       "format": "multiple",
-      "value": {
-        "low": 0.15,
-        "best": 0.4,
-        "high": 0.8
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: plant-based and fermentation-made milk, cheese and yoghurt are a large part of the field (plant-based milk is the biggest plant-based category; fermentation companies, which raised the most in 2024, make mostly dairy and egg proteins), and their resources are in GFI's credit below, so their gain counts too. Plant-based milk already has a far larger share of its market than plant-based meat has of meat (US household penetration about 40% against 13%, GFI). Best guess 0.4 dairy servings per meat or seafood meal replaced, range 0.15 to 0.8."
+      "formula": "@alt_protein.dairy_meals_vs_meat",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.dairy_meals_vs_meat), read by every model of it."
     },
     {
       "id": "egg_meals_vs_meat",
-      "domain": "share",
       "section": "reach",
       "label": "Egg meals replaced, per meat or seafood meal replaced",
       "format": "multiple",
-      "value": {
-        "low": 0.03,
-        "best": 0.1,
-        "high": 0.3
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: plant-based and fermentation-made eggs are a small but growing category (US plant-based egg sales up 11% from 2021 to 2023 and 2% in 2024, GFI's 2024 State of Alternative Proteins p. 9). 0.1 egg meals per meat or seafood meal replaced, range 0.03 to 0.3."
+      "formula": "@alt_protein.egg_meals_vs_meat",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.egg_meals_vs_meat), read by every model of it."
     },
     {
       "id": "meat_meals_replaced_per_year",
@@ -369,31 +377,19 @@
     },
     {
       "id": "net_kg_co2e_per_kg_meat",
-      "domain": "positive",
       "section": "effect",
       "label": "Greenhouse gases avoided per kg of meat displaced, net of the alternative (kg CO2e per kg carcass)",
       "format": "number",
-      "value": {
-        "low": 7,
-        "best": 15,
-        "high": 30
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment from Poore and Nemecek (2018), global means per kg of retail product (Our World in Data's copy): beef herd 99.5 kg CO2e, dairy herd beef 33.3, lamb 39.7, pig meat 12.3, poultry 9.9, tofu 3.2. Weighted by FAO's 2024 production (pig 125 Mt, poultry 150 Mt, bovine 78 Mt half each herd, sheep and goat 19 Mt) that is 24 per kg of retail meat, about 17 per kg of carcass (retail about 0.7 of carcass), less about 2 for the alternative (tofu as a stand-in): about 15. Range 7 (alternatives displace mostly chicken and pork) to 30 (mostly beef)."
+      "formula": "@alt_protein.net_kg_co2e_per_kg_meat",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.net_kg_co2e_per_kg_meat), read by every model of it."
     },
     {
       "id": "seafood_net_kg_co2e_per_kg",
-      "domain": "positive",
       "section": "effect",
       "label": "Greenhouse gases avoided per kg of fish displaced, net of the alternative (kg CO2e per kg live weight)",
       "format": "number",
-      "value": {
-        "low": 2,
-        "best": 4,
-        "high": 8
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: Poore and Nemecek's farmed fish is 13.6 kg CO2e per kg of product (Our World in Data's copy), about 6-7 per kg live weight; wild capture, about half of aquatic animal production (FAO: aquaculture 51%), emits mainly fishing boats' fuel, about 2 per kg landed (Parker et al. 2018, Nature Climate Change). Average about 4.3, less a little for the alternative: 4. Range 2 (wild fish) to 8 (farmed shrimp and salmon)."
+      "formula": "@diet_effects.seafood_net_kg_co2e_per_kg",
+      "explainer": "The shared figure (facts: diet_effects.seafood_net_kg_co2e_per_kg): farmed fish about 6-7 kg CO2e per kg live weight, wild capture about 2, less a little for the alternative: 4, from 2 (wild fish) to 8 (farmed shrimp and salmon)."
     },
     {
       "id": "dairy_kg_co2e_per_meal",
@@ -405,17 +401,11 @@
     },
     {
       "id": "egg_kg_co2e_per_meal",
-      "domain": "positive",
       "section": "effect",
       "label": "Greenhouse gases avoided per egg meal replaced, net (kg CO2e)",
       "format": "number",
-      "value": {
-        "low": 0.2,
-        "best": 0.45,
-        "high": 0.8
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment from Poore and Nemecek (2018, Our World in Data's copy): eggs 4.67 kg CO2e per kg, so two eggs (0.12 kg) emit about 0.56, less about 0.1 for a plant-based alternative. Range 0.2 to 0.8."
+      "formula": "@diet_effects.egg_kg_co2e_per_meal",
+      "explainer": "The shared figure (facts/diet_effects.json), read by every charityevals diet model that counts the meals' climate and health effects."
     },
     {
       "id": "tco2e_per_meal",
@@ -485,87 +475,43 @@
     },
     {
       "id": "pb_private_raised",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Raised by private plant-based companies since 2006 (US$)",
       "format": "usd",
-      "value": 8400000000,
-      "kind": "observed",
-      "source": {
-        "title": "GFI, 2024 State of the Industry: plant-based meat, seafood, eggs, dairy, and ingredients (summary)",
-        "url": "https://gfi.org/2024-plant-based-state-of-the-industry-summary-pdf",
-        "page": "p. 4",
-        "quote": "Privately held companies primarily involved in plant-based meat, seafood, eggs, or dairy have raised $8.4 billion since 2006, while publicly traded companies have secured $2.5 billion.",
-        "retrieved": "2026-11-15"
-      }
+      "formula": "@alt_protein.plant_based_private_raised",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.plant_based_private_raised), read by every model of it."
     },
     {
       "id": "pb_public_raised",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Raised by listed plant-based companies (US$)",
       "format": "usd",
-      "value": 2500000000,
-      "kind": "observed",
-      "source": {
-        "title": "GFI, 2024 State of the Industry: plant-based (summary)",
-        "url": "https://gfi.org/2024-plant-based-state-of-the-industry-summary-pdf",
-        "page": "p. 4",
-        "quote": "publicly traded companies have secured $2.5 billion",
-        "retrieved": "2026-11-15"
-      }
+      "formula": "@alt_protein.plant_based_listed_raised",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.plant_based_listed_raised), read by every model of it."
     },
     {
       "id": "cultivated_raised",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Raised by cultivated meat companies since 2013 (US$)",
       "format": "usd",
-      "value": {
-        "low": 3000000000,
-        "best": 3240000000,
-        "high": 3400000000
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "GFI, 2024 State of the Industry: cultivated meat and seafood (summary)",
-        "url": "https://gfi.org/2024-cultivated-state-of-the-industry-summary-pdf",
-        "page": "p. 4",
-        "quote": "Since 2013, privately held companies involved primarily in the cultivated meat sector have raised more than $3 billion.",
-        "note": "Best guess: the 2023 report's $3.1 billion plus 2024's $139 million (p. 3).",
-        "retrieved": "2026-11-15"
-      }
+      "formula": "@alt_protein.cultivated_raised",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.cultivated_raised), read by every model of it."
     },
     {
       "id": "fermentation_raised",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Raised by fermentation companies since 2013 (US$)",
       "format": "usd",
-      "value": 4839000000,
-      "kind": "observed",
-      "source": {
-        "title": "GFI, 2024 State of the Industry: fermentation (summary)",
-        "url": "https://gfi.org/2024-fermentation-state-of-the-industry-summary-pdf",
-        "page": "p. 4",
-        "quote": "Since the first disclosed investment in a fermentation company in 2013, privately held companies in the fermentation sector have raised $4.8 billion, while publicly traded companies have secured $39 million.",
-        "note": "$4.8 billion plus $39 million.",
-        "retrieved": "2026-11-15"
-      }
+      "formula": "@alt_protein.fermentation_raised",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.fermentation_raised), read by every model of it."
     },
     {
       "id": "past_other_resources",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Public funding, philanthropy and company R&D to date (US$)",
       "format": "usd",
-      "value": {
-        "low": 1500000000,
-        "best": 3000000000,
-        "high": 6000000000
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: public funding for alternative proteins has run at over $0.5 billion a year lately (below) and was smaller before; philanthropy (the Bezos Earth Fund's $90 million centres, among others) and large food companies' own R&D are not counted anywhere. About $3 billion so far, range $1.5-6 billion."
+      "formula": "@alt_protein.past_other_resources",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.past_other_resources), read by every model of it."
     },
     {
       "id": "past_price_uplift",
@@ -584,86 +530,43 @@
     },
     {
       "id": "fermentation_2024",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Fermentation companies, 2024 (US$)",
       "format": "usd",
-      "value": 651000000,
-      "kind": "observed",
-      "source": {
-        "title": "GFI, 2024 State of Alternative Proteins",
-        "url": "https://gfi.org/2024-state-of-alternative-proteins-report-pdf",
-        "page": "p. 7",
-        "quote": "$651 million / fermentation",
-        "retrieved": "2026-11-15"
-      }
+      "formula": "@alt_protein.fermentation_2024",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.fermentation_2024), read by every model of it."
     },
     {
       "id": "cultivated_2024",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Cultivated meat and seafood companies, 2024 (US$)",
       "format": "usd",
-      "value": 139000000,
-      "kind": "observed",
-      "source": {
-        "title": "GFI, 2024 State of Alternative Proteins",
-        "url": "https://gfi.org/2024-state-of-alternative-proteins-report-pdf",
-        "page": "p. 7",
-        "quote": "$139 million / cultivated meat and seafood",
-        "retrieved": "2026-11-15"
-      }
+      "formula": "@alt_protein.cultivated_2024",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.cultivated_2024), read by every model of it."
     },
     {
       "id": "plant_based_2024",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Plant-based companies, 2024 (US$)",
       "format": "usd",
-      "value": 309000000,
-      "kind": "observed",
-      "source": {
-        "title": "GFI, 2024 State of Alternative Proteins",
-        "url": "https://gfi.org/2024-state-of-alternative-proteins-report-pdf",
-        "page": "p. 7",
-        "quote": "$309 million / plant-based",
-        "retrieved": "2026-11-15"
-      }
+      "formula": "@alt_protein.plant_based_2024",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.plant_based_2024), read by every model of it."
     },
     {
       "id": "public_funding_2024",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Public funding for alternative proteins, 2024 (US$)",
       "format": "usd",
-      "value": {
-        "low": 510000000,
-        "best": 750000000,
-        "high": 1200000000
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "GFI, 2024 State of the Industry: fermentation (summary)",
-        "url": "https://gfi.org/2024-fermentation-state-of-the-industry-summary-pdf",
-        "page": "p. 3",
-        "quote": "the fermentation industry demonstrated resilience and raised $651 million in total private funding in 2024, all of which was raised by privately held companies, and according to GFI's estimates, another $510 million in public investments from governments.",
-        "note": "Low end: GFI's $510 million of public money for fermentation alone. Best guess and high end ours: plant-based and cultivated research also get public money (the UK's £15 million hub, the EU's €50 million, the US $51 million fermentation hub, India's and Singapore's programmes, GFI's 2024 State of Alternative Proteins pp. 16-22), and GFI's tracker misses some.",
-        "retrieved": "2026-11-15"
-      }
+      "formula": "@alt_protein.public_funding_2024",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.public_funding_2024), read by every model of it."
     },
     {
       "id": "other_yearly_resources",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Philanthropy and company R&D a year (US$)",
       "format": "usd",
-      "value": {
-        "low": 200000000,
-        "best": 500000000,
-        "high": 1500000000
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: foundations' grants (GFI's own budget is part of this, and the Bezos Earth Fund pledged $90 million to three research centres in 2024) and food and meat companies' in-house R&D on alternatives, which no tracker counts. $0.5 billion a year, range $0.2-1.5 billion."
+      "formula": "@alt_protein.other_yearly_resources",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.other_yearly_resources), read by every model of it."
     },
     {
       "id": "field_resources_until_change",
@@ -699,17 +602,11 @@
     },
     {
       "id": "implementation_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Meat not eaten per meal of alternative protein eaten",
       "format": "percent",
-      "value": {
-        "low": 0.2,
-        "best": 0.5,
-        "high": 0.8
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: not every alternative-protein meal displaces a meat meal; some replace beans, other vegetarian food or nothing (added variety). Studies of US retail data find plant-based meat purchases substitute only partly for beef and other meat. Best guess half, range 0.2-0.8."
+      "formula": "@alt_protein.meat_not_eaten_per_meal",
+      "explainer": "The shared figure for the alternative-protein field (facts: alt_protein.meat_not_eaten_per_meal), read by every model of it."
     },
     {
       "id": "leverage_funging_adj",

@@ -1,0 +1,48 @@
+# Audit: ai-first-lmic-regulatory-readiness-charityevals, round 3
+Result: 0.001023 uov/$ = 0.4446 years of healthy life per 1,000 dollars (range 0.000–3.625, 19% of draws at or below zero, as audit-model prints them: the page's); cause median 1.128 (×0.39). Verdict: pass.
+Model-sha: af148c45429325bb179c450c418fa423e2d0021f7ae18abb8b7e18bf18ad0751
+Rules: 0.5.11
+Scope: unchanged apart from reach. This is an idea with no accounts: our AI-first version of Coefficient Giving's incubation RFP line, now serving five countries (Kenya, Uganda, Ghana, Nigeria, Zambia; Tanzania dropped) over five years' budget. It is `theoretical` without `runs`, family policy-research-meta. The model's `beneficiaries` (0.2 each), `beneficiaries_note`, summary, story sentence and `gaps`, the charity record, the write-up and `scripts/beneficiary-countries.ts` all say five countries. No "six" or "Tanzania" is left except the write-up's audit history, which is correct there. `cost_total` is $2.45M.
+Preflight: pass. One low: generated/distributions.json is out of date for this model (#3 below).
+Previous round:
+- #1 (medium, `priority_small` and `share_engaged` told opposite stories): **resolved**. `priority_small` is 0.85 (0.6 to 1). Its explainer now says the national bodies decide which pairs are supported (`share_engaged`), the team is sized to carry every pair they accept (`reviewer_cost`), and the ranking works only at the margin. `share_engaged` anchor (3) says the same and points to `priority_small`. The write-up's "value of a year of use" bullet matches. The arithmetic holds: `units_affected_per_year` doesn't read `priority_small`, so the ranking reweights the mix of pairs without changing how many there are. At full size, 8 × 5 × 0.4 × 0.6 = 9.6 pairs, about two per liaison, as anchor (3) says. The class weights, under-five share and net share all read `class_weight_small`, so they follow.
+- #2 (medium, `countries_served` above its own derivation): **resolved**. 5 (4 to 7). The explainer's arithmetic now ends at its centre: 4 × 1.18 to 1.32 = 4.7 to 5.3. The country list, the beneficiaries, the script, the record, the summary and the write-up ("about five, four to seven") match. Derived rows follow the change: pairs 8 × 5 = 40, about 10 supported in depth, 16 shared and 30 country documents (46), 30 notes, and about 75 documents and notes for compute. Travel is $55,000, which the explainer now gives as $11,000 a country (see #2).
+- Together the two fixes and the TB anchor take the result from 0.665 to 0.445 (−33%), in line with round 2's scratch estimate of −30% for #1 and #2 plus the smaller `deaths_hivtb`.
+
+Round-2 lows, checked because the fix commit touched them:
+- #3 (Ismail note): done. The source note and the write-up's Sources line cite the abstract with the DOI and the date published online (19 September 2026). "To check" is gone everywhere.
+- #4 (reviewer-days): done, re-derived for five countries rather than set to the 125–225 we asked for. The new figure is right: 46 × 2 = 92 and 46 × 4 = 184, plus 30 × 0.5 = 15, gives 107 to 199, so "about 105 to 200" is correct. The 125–225 figure fit the old six-country counts (50 documents, 50 notes) and would now be wrong. One sentence that follows the figure no longer fits; see #1 below.
+- #5 (path-level example): done. Heat-stable carbetocin, bought from the government's budget once listed, is the example of uptake that follows the national decision. The malaria vaccine shows only the size of the gap between early and mature use, "held there by Gavi's allocation in its first years". Mao 2025's 59 products are named.
+- #6 (`deaths_hivtb`): done and verified against WHO's notifications CSV (below). The patients started on drug-resistant TB treatment in 2024, summed over `conf_rr_nfqr_tx`, `unconf_rr_nfqr_tx` and `conf_rr_fqr_tx`, are: Kenya 458, Uganda 815, Ghana 186, Nigeria 3,112, Zambia 392, Tanzania 316. Every figure matches the note exactly. The five-country mean is 993 (≈1,000). 1,000 × about 0.2 more cured × 0.4 ≈ 80. Lenacapavir's figure is 150. Their midpoint, 115, gives 110 (50 to 350). The mean is the right statistic for an expected value per pair, even though Nigeria pulls it up.
+- #7 (generated data): still open; see #3 below.
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | low | presentation | `reviewer_cost` explainer | **"Covers the upper end" no longer holds after the re-derivation.** With five countries, the upper end of the review work (about 200 reviewer-days) fits within the two senior reviewers' 220 days, so the third reviewer isn't needed for the best-guess workload. What it really buys is headroom. `products_per_year` runs to 15, which roughly doubles the documents (about 30 shared, about 18 in-depth pairs), and `share_engaged` runs to 0.85. That headroom is what keeps the claim in `share_engaged` and `priority_small` ("the team is sized to carry every pair they accept") true across the ranges, not only at the best guesses. | Explainer: "about 105 to 200 reviewer-days, against about 220 days … A third reviewer … covers the upper end". Scratch run without the third reviewer: 0.445 → 0.485 (+9%). | Reword: "The two senior reviewers' 220 days cover 105 to 200 at the best guesses, but not the high ends of products a year (15) or take-up (85%), at which the workload roughly doubles. A third reviewer … keeps human sign-off of every document within capacity across those ranges, so that the bodies, not the team, decide which pairs are supported (share_engaged)." Keep $65,000. | none (wording). Dropping the reviewer would be +9%, but the wording above justifies keeping it. |
+| 2 | low | plausibility | `travel_and_meetings` explainer | **Travel per country rose when a country was dropped.** The total stayed at $55,000 and the explainer's per-country figure went from about $9,000 (six countries) to about $11,000 (five). Nothing says why a country's trips now cost more. | Diff of 58805155: "About $9,000 a country" → "About $11,000 a country"; value unchanged. Scratch run at $45,000: 0.445 → 0.450 (+1%). | Either set the best guess to $45,000 ($9,000 × 5 countries; range $30,000 to $90,000), or keep $55,000 and say that about $10,000 a year is regional and African Medicines Agency meetings that don't scale with countries, and $9,000 is per country. | +1% if lowered |
+| 3 | low | presentation | generated data | **The page's simulation is stale.** generated/distributions.json has an entry for this model, but it matches the round-2 model: its 95th percentile is 6.10 and its middle 0.86, against audit-model's 3.625 and 0.445 now. Preflight flags it as out of date. | Preflight: "simulation is out of date: run npx tsx scripts/summaries.ts". | Run `npx tsx scripts/summaries.ts` at merge (it was not run here because memory is tight). | none |
+
+Checked and fine this round:
+- **No new high or medium from the fixes.** The fixes moved the result by −33%, all in the direction the round-2 findings asked for. None reverses a sign, and the cost chain (`variable_costs_later_years` = 5 × $35,000 + $65,000 + $30,000 + $55,000) reads the rows it should.
+- **Story.** Summary, story sentence and write-up use live `{{result}}`, `{{range}}` and `{{row:…}}` tokens and never compare with peers. The audit-history paragraph accurately describes rounds 1 and 2.
+- **Success (I4) and the shared rows.** Unchanged: `scale_share_if_running` and `p_success` 0.65 (direct-idea split) with no second cut, `missing_data_discount` and `mobiliser_share` shared, 19% of draws at zero.
+- **Peers.** ×0.39 of the cause median, well within 10×. The gap is explained by the shared idea and meta cuts (`mobiliser_share`, the missing-data discount and `attribution_share_shared` 0.5) applied to per-pair values of tens to hundreds of deaths.
+
+## Sources checked
+| Row | URL | Status | Note |
+|---|---|---|---|
+| deaths_hivtb | extranet.who.int/tme/generateCSV.asp?ds=notifications | verified | 2024: KEN 451+0+7=458; UGA 805+2+8=815; GHA 184+0+2=186; NGA 3,090+0+22=3,112; ZMB 380+7+5=392; TZA 293+22+1=316. All match the note; mean of the five 993. |
+| share_engaged | doi 10.1002/bcp.70835 (Ismail 2026) | verified (round 2) | Note now cites the abstract and date; wording unchanged. |
+| countries_served | pmc.ncbi.nlm.nih.gov/articles/PMC5749126; economics.mit.edu (Noy and Zhang) | verified (round 2) | Anchors unchanged; only the arithmetic's conclusion moved. |
+| path_level_vs_early | doi 10.1016/S2214-109X(25)00062-2 (Mao 2025) | verified (round 2) | "59 products" added; consistent with the paper. |
+
+## Drivers
+1. `mobiliser_share` and `missing_data_discount` (0.074–1.48 and 0.089–0.89): shared, the owner's settings.
+2. `years_brought_forward` (0.13–1.10): a judgment anchored on Danks 2023 and the listing and guideline lags.
+3. `products_per_year` (0.22–0.83) and `share_binding` (0.22–0.67): judgments, with WHO's EML figure verified.
+4. `path_level_vs_early` (0.30–0.89): a judgment anchored on Mao 2025 and the malaria vaccine's early cohorts.
+5. `share_engaged` (0.22–0.63): a judgment anchored on Ismail 2026 (verified).
+
+What would most improve the model: a measured acceleration from any country-support programme (time to registration, listing or guideline with and without prepared dossiers), which would replace the main judgment in `years_brought_forward`.
+
+Re-stamped (2 Dec 2026): Round-3 lows 1 and 2 fixed: reviewer_cost explainer rewords the third reviewer as headroom across the ranges; travel_and_meetings explainer splits regional meetings (about $10,000) from per-country trips ($9,000 each). Values unchanged. Mechanical: headline unchanged, against 58805155.

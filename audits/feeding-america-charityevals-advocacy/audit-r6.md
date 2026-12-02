@@ -1,0 +1,33 @@
+# Audit: feeding-america-charityevals-advocacy, round 6 (verification)
+Result: 4.339e-5 uov/$ = 0.0189 years of healthy life per 1,000 dollars (range -0.0173 to 0.135, 13% of draws at or below zero, as audit-model prints them: the page's); cause median 0.590 (×0.032). Verdict: pass.
+Model-sha: 9c5c39efb40074b931d7dda407372b671831dac02f7c5a749b4e4ba8aaa8ea11
+Rules: 0.5.8
+Scope: only commit 62ab6afe (round 5's medium: the source and text of `@meta.awareness_return_to_members`, and the value-preserving lows). Programmes unchanged since round 1: policy and advocacy, research and analysis, public awareness and education, FY2025 cash $48,875,000, at the FY2021-FY2025 average ($45.4M in 2025 prices).
+Preflight: pass, no blocking lines. One low, carried from round 5: generated/distributions.json reported out of date for this model even after `scripts/summaries.ts` (a preflight/summaries mismatch, not this model's).
+Previous round: 1 (medium, source, `@meta.awareness_return_to_members`): resolved. Lows 2-5 and 7 fixed or explained by the builder; low 6 left (it moves the result) and stays a low.
+
+## The change, checked
+- **Values unchanged.** The commit's diff of facts/meta.json touches only `source` and `explainer`; value 0.2, range 0.03-1, kind judgment as before. audit-model prints 0.01887 per $1,000, range -0.0173 to 0.135, 13% at or below zero: the same as round 5. The tornado entry is the same (0.03 → 0.0222, 1 → 0.0031).
+- **The new source.** Fetched https://open-exam-prep.com/study-guides/cfre/leadership-operations-budgeting/fundraising-metrics (1 Dec 2026, HTTP 200). The quote "direct mail donor acquisition commonly costs $1.00 to $1.25 or more per dollar raised" is verbatim, attributed to "James Greenfield's widely cited guidelines"; the page's channel table repeats it ("Direct Mail Acquisition $1.00 – $1.25+ ... Immediate loss"), beside renewals at about $0.20 and special events at about $0.50. A return of about $0.80 to $1 per dollar follows (1/1.25 to 1/1.00). The fact says the citation is second-hand and the book was not read. Verified for what it is used for: the high end of 1.
+- **BBB.** Kept only as the bound for a charity's appeals for its own gifts ("at least about $2.86 per dollar"), with the sentence that it "says nothing about what a campaign raises for third parties". "Typically" and the "20 to 35 cents" claim are gone from the fact and from both models. Correct (low 2 is a wording nuance).
+- **Reference class for 0.2.** Now stated: donor acquisition (asks to people not yet giving), with 0.2 as about a fifth of an acquisition ask because the campaigns' Donate button mostly goes to the national office and they ask for volunteering and advocacy as much as for gifts; the low (3 cents) is a campaign about the issue that rarely leads to a member gift. A judgment with a named anchor and a stated scaling: no longer a medium. Low 1 asks for the fifth's parts to be written out.
+- **Text.** The fact's explainer, `campaign_food_bank_return` and Meals on Wheels' `campaign_provider_return` say the same thing and match the source. The summary renders "a judged 20 cents per campaign dollar" and "takes about a sixth off the result" (−1,380 of 7,968 units = −17%: right). The story now shows the donations step (`moved_value`, below zero) apart from the unmodelled share; `story.ts --check` holds. `money_moved` says volunteer time is left out; the Hunger Action Month page is in `resources` and the explainer.
+- **Meals on Wheels advocacy.** Its explainer change is text only; `audit-receipt.ts meals-on-wheels-charityevals-advocacy` prints bfce5a01..., the Model-sha in its audit-r3.md: valid.
+- **Other readers.** habitat-for-humanity-charityevals-awareness also reads the fact; it has another agent's uncommitted changes and is not reviewed here.
+- **Far below the cause's median** (×0.032): unchanged cause, traced in round 5 (US transfers between households a few times apart in income, a small share caused). No finding.
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | low | source | `@meta.awareness_return_to_members` explainer | "About a fifth of an acquisition ask" is given in words only; the reader can't see how the reasons (share of asks that are for gifts, share of gifts reaching members, cash buying donated-media PSAs) combine to 0.2. | Fact explainer. | Add one line of arithmetic, e.g. "gifts are about a third of the asks, members get about half of those gifts, and cash spent on PSAs with donated media reaches more people than a mailing (×~1.2): 1 × 1/3 × 1/2 × 1.2 ≈ 0.2". | none |
+| 2 | low | presentation | fact note and explainer; MoW `campaign_provider_return` | BBB standard 9 caps a charity's fundraising for its own gifts as a whole (acquisition included), not only "appeals to a charity's own donors". | give.org standard 9 ("related contributions"). | Write "a charity's fundraising for its own gifts, taken as a whole". | none |
+| 3 | low | source | fact `source.title` | The title names *Fund-Raising Cost Effectiveness* (Wiley 1996); the study guide names only "James Greenfield's widely cited guidelines", not a book. | Fetched page. | Title: "James Greenfield's fundraising cost guidelines, as cited in a CFRE study guide (Fundraising metrics)"; name the book in the note as the likely original. | none |
+| 4 | low | presentation | summary | "20 cents" is typed, so the summary goes stale if the shared fact changes. | Summary text. | Use `{{row:campaign_food_bank_return}}` with a cents format, or a `usd` format on the row. | none |
+
+## Sources checked
+| Row | URL | Status | Note |
+|---|---|---|---|
+| `@meta.awareness_return_to_members` (high end) | https://open-exam-prep.com/study-guides/cfre/leadership-operations-budgeting/fundraising-metrics | verified (secondary) | Quote verbatim; Greenfield's direct-mail acquisition $1.00-$1.25+ per $1 raised; book not named (low 3) |
+| `@meta.awareness_return_to_members` (bound) | https://give.org/donor-landing-page/bbb-standards-for-charity-accountability | verified (round 5) | Standard 9 quote; now used only as a bound |
+
+## Drivers
+Unchanged from round 5: `win_years_counted`, `mobiliser_share`, `missing_data_discount`, `attribution_share_shared` and `@meta.awareness_return_to_members`, all judgments; the last now has a stated reference class (donor acquisition). What would most improve the model: a count of gifts to food banks from Hunger Action Month and other campaigns (makes the branch measured), then a primary acquisition-cost benchmark (M+R Benchmarks' prospect-mail return, or Greenfield's book itself) in place of the study guide.

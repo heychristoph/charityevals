@@ -214,19 +214,11 @@
   },
   {
    "id": "charities_raised_nominal",
-   "domain": "positive",
    "section": "reach",
    "label": "Money raised since 2019 by the charities it launched, in the prices of each year (US$)",
    "format": "usd",
-   "value": 107000000,
-   "kind": "observed",
-   "source": {
-    "title": "Ambitious Impact, Our charities",
-    "url": "https://www.ambitiousimpact.com/our-charities",
-    "quote": "$107M+ raised since 2019 by charities launched through Ambitious Impact",
-    "retrieved": "2026-11-14"
-   },
-   "explainer": "Everything its charities have raised from all funders (GiveWell, Open Philanthropy, the Animal Welfare Fund, funding circles, individual donors, its own seed grants), its own count, unaudited. Raised is close to spent for small charities without endowments. Its own seed grants (about $1.3M in the year modelled) are a small part of it."
+   "explainer": "Everything its charities have raised from all funders (GiveWell, Open Philanthropy, the Animal Welfare Fund, funding circles, individual donors, its own seed grants), its own count, unaudited (facts: meta.aim_charities_raised_since_2019, \"over $107 million\" since 2019 on its Our charities page). Raised is close to spent for small charities without endowments. Its own seed grants (about $1.3M in the year modelled) are a small part of it.",
+   "formula": "@meta.aim_charities_raised_since_2019"
   },
   {
    "id": "charities_raised_to_date",
@@ -238,19 +230,11 @@
   },
   {
    "id": "charities_launched_to_date",
-   "domain": "positive",
    "section": "reach",
    "label": "Charities it has launched since 2018",
    "format": "integer",
-   "value": 60,
-   "kind": "observed",
-   "source": {
-    "title": "Ambitious Impact, Our charities",
-    "url": "https://www.ambitiousimpact.com/our-charities",
-    "quote": "60+ charities incubated",
-    "retrieved": "2026-11-14"
-   },
-   "explainer": "Its own count, \"60+\": 60 as stated (more would lower the average a little). Includes those that have closed, so the average below counts failures."
+   "explainer": "Its own count, \"60+\" (facts: meta.aim_charities_launched): 60 as stated (more would lower the average a little). Includes those that have closed, so the average below counts failures.",
+   "formula": "@meta.aim_charities_launched"
   },
   {
    "id": "raised_per_charity_to_date",
@@ -262,32 +246,20 @@
   },
   {
    "id": "lifetime_vs_to_date",
-   "domain": "ratio",
    "section": "reach",
    "label": "A launched charity's lifetime fundraising as a multiple of the average raised so far",
    "format": "multiple",
-   "value": {
-    "low": 1.5,
-    "best": 2.5,
-    "high": 5
-   },
-   "kind": "judgment",
-   "explainer": "Our judgment. The average so far stops at today: the charities are on average about three years old (cohorts of 6 to 10 a year since 2018, most of them since 2021), and the ones that survive grow (Fortify Health, Suvita, Family Empowerment Media, Shrimp Welfare Project and Ansh now spend $1M to $5M a year; GiveWell has funded 13). A charity's whole life raises more than its first three years: 2.5 times (1.5 if most of the money comes from a few charities whose growth has peaked, 5 if the survivors keep growing for a decade, as Fortify Health has since 2018). Closures are in the multiple: the failed ones add nothing further. The part beyond what has been raised so far is a projection and takes the missing-data step (founded_projected_missing_data_adj)."
+   "explainer": "The shared judgment for Ambitious Impact's charities (facts: meta.aim_lifetime_vs_to_date): the average so far stops at today, at an average age of about three years, and the survivors grow, so a charity's whole life raises {{row:lifetime_vs_to_date}} times its first three years (closures included). The part beyond what has been raised so far is a projection and takes the missing-data step (founded_projected_missing_data_adj).",
+   "formula": "@meta.aim_lifetime_vs_to_date"
   },
   {
    "id": "measured_midpoint_years",
-   "domain": "positive",
    "section": "reach",
    "label": "Years from launch to the middle of the money a charity raises in its first years",
    "format": "number",
    "unit": "years",
-   "value": {
-    "low": 1,
-    "best": 1.5,
-    "high": 3
-   },
-   "kind": "judgment",
-   "explainer": "Our judgment. The part measured by its past charities is what the average one has raised so far, at an average age of about three years, most of it in the first years after a seed grant of $150,000 to $190,000: its middle comes about 1.5 years after launch (1 to 3)."
+   "explainer": "The shared judgment (facts: meta.aim_raised_measured_midpoint_years): most of what the average charity has raised so far came in its first years after a seed grant, its middle about {{row:measured_midpoint_years}} years after launch.",
+   "formula": "@meta.aim_raised_measured_midpoint_years"
   },
   {
    "id": "measured_wait_discount",
@@ -299,19 +271,12 @@
   },
   {
    "id": "projected_midpoint_years",
-   "domain": "positive",
    "section": "reach",
    "label": "Years from launch to the middle of the money a charity raises after its first years",
    "format": "number",
    "unit": "years",
-   "value": {
-    "low": 4,
-    "best": 6,
-    "high": 9
-   },
-   "kind": "judgment",
-   "drawn_with": "lifetime_vs_to_date",
-   "explainer": "No published study tracks how a new charity's fundraising is spread over its life, so there is no reference class; our judgment from the model's own timeline. The projected part comes after the first three years, as the survivors scale: its middle about six years after launch (four if growth stops early, nine if it lasts a decade). Drawn together with the lifetime multiple: a charity that keeps growing raises more and later."
+   "explainer": "The shared judgment (facts: meta.aim_raised_projected_midpoint_years): the projected part comes after the first three years, as the survivors scale, its middle about {{row:projected_midpoint_years}} years after launch; drawn with the lifetime multiple, since a charity that keeps growing raises more and later.",
+   "formula": "@meta.aim_raised_projected_midpoint_years"
   },
   {
    "id": "projected_wait_discount",
