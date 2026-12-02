@@ -12,7 +12,7 @@
     "url": "https://coefficientgiving.org/tailwind/initiatives/#independent-ai-auditors",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Coefficient Giving asks for a professional, consistent service of technically informed assessors to carry out the external audits and evaluations that new AI laws lean on. This model takes the source's own version, a US nonprofit audit service that from 2027 audits large frontier developers' compliance with their safety frameworks (required yearly in Illinois from 2028) and runs the independent model evaluations the EU's Code of Practice asks for, growing to about eight assessors. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} in 90% of the simulation's draws, so the result is mostly uncertainty: each dollar is valued as a typical AI safety project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament), times how far audits beat or trail that typical project. The chance of an AI catastrophe (the slider), the typical cut per dollar, the share of the work aimed at misuse and how much of the audit work others would have done are the biggest uncertainties; with no charity's data yet, the result carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Coefficient Giving asks for a professional, consistent service of technically informed assessors to carry out the external audits and evaluations that new AI laws lean on. This model takes the source's service, which we place as a US nonprofit that from 2027 audits large frontier developers' compliance with their safety frameworks (required yearly in Illinois from 2028) and runs the independent model evaluations the EU's Code of Practice asks for, growing to about eight assessors (the country, laws and size are ours; the source names none). Almost all the modelled value comes from the dangerous-capability and safeguard evaluations. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} in 90% of the simulation's draws, so the result is mostly uncertainty: each dollar is valued as a typical AI safety project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament), times how far audits beat or trail that typical project. The chance of an AI catastrophe (the slider), the typical cut per dollar, the share of the work aimed at misuse and how much of the audit work others would have done are the biggest uncertainties; with no charity's data yet, the result carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Independent AI auditors, an idea for a new charity (2026)",
@@ -124,7 +124,7 @@
       "ai_misuse_cost_share": "How much of the audit work guards against people misusing AI, rather than AI escaping control?",
       "ai_evidence_adj": "How much does an independent audit do, against a typical AI safety project?",
       "ai_counterfactual_adj": "How much of the audit work would other auditors have done anyway?",
-      "ai_attribution_share_shared": "How much of the audit is the charity's, given what the developers put in?",
+      "ai_attribution_share_shared": "How much of the work on each release is the charity's, given the other outside evaluators?",
       "organisation_success": "How likely is a new charity to keep going past its first two years?"
     },
     "steps": [
@@ -172,9 +172,9 @@
       "note": "In unmodelled_benefits_adj (10%, 0 to 30%): no branch fits a methodology adopted by other auditors or regulators, and the field-building branch is left at 0 to avoid counting the assessors' work twice. Raises the result."
     },
     {
-      "what": "False assurance and auditee-paid softness",
+      "what": "False assurance",
       "handling": "catch-all",
-      "note": "In speedup_harm_share (−5%, down to −20%): a passing audit can lend a risky release legitimacy, and fees from a few developers can soften an auditor. Lowers the result."
+      "note": "In speedup_harm_share (−4%, down to −15%): a passing audit can lend a risky release legitimacy. Softness when the developer picks the evaluator is in ai_evidence_adj. Lowers the result."
     },
     {
       "what": "Fees from developers",
@@ -211,15 +211,15 @@
         "high": 4
       },
       "kind": "judgment",
-      "explainer": "The shared first-year budget (new_charity.budget_year_1) is a new charity's founding pair at stipend pay plus setup and a pilot. An audit service has to be credible with developers' safety teams from the start: the source asks for founders who have run 'a professional assurance, audit, or red teaming operation' and have 'the technical background to be credible with frontier AI developers'. So the first year adds the founders' pay at the field's rate and one or two assessors hired during the year, building the methodology and running pilot assessments (the EU Code's external evaluations apply now; Illinois' audits from 2028): about 2.5 work-years (1.5 to 4) at the shared cost of a work-year on catastrophic risks, our judgment. The founders' stipends in the shared figure are then counted twice, about $64,000, which errs towards a higher cost."
+      "explainer": "The shared first-year budget (new_charity.budget_year_1) is a new charity's founding pair at stipend pay plus setup and a pilot. An audit service has to be credible with developers' safety teams from the start: the source asks for founders who have run 'a professional assurance, audit, or red teaming operation' and have 'the technical background to be credible with frontier AI developers'. So the first year adds the founders' pay at the field's rate and one or two assessors hired during the year, building the methodology and running pilot assessments (the EU Code's external evaluations apply now; Illinois' audits from 2028): about 2.5 work-years (1.5 to 4) at the shared cost of a work-year on catastrophic risks, our judgment. The founders' stipends in the shared figure are taken out in budget_year_1, so they aren't counted twice."
     },
     {
       "id": "budget_year_1",
       "section": "cost",
       "label": "Budget in the first year (US dollars)",
       "format": "usd",
-      "formula": "@new_charity.budget_year_1 + year_1_staff_work_years * @catastrophe.cost_per_work_year",
-      "explainer": "The shared first-year budget of a new charity (facts: new_charity.budget_year_1: setup, travel, a pilot) plus the technical work-years above at the shared cost of a year of full-time work on catastrophic risks (facts: catastrophe.cost_per_work_year, about $250,000 a year, what such work costs its employer in the San Francisco Bay Area and Washington, D.C., where frontier developers and their evaluators work)."
+      "formula": "@new_charity.budget_year_1 - @new_charity.aim_cofounders * @new_charity.aim_cofounder_salary + year_1_staff_work_years * @catastrophe.cost_per_work_year",
+      "explainer": "The shared first-year budget of a new charity (facts: new_charity.budget_year_1: setup, travel, a pilot) less the founding pair's stipends it includes (facts: new_charity.aim_cofounders × new_charity.aim_cofounder_salary), plus the technical work-years above, the founders' among them, at the shared cost of a year of full-time work on catastrophic risks (facts: catastrophe.cost_per_work_year, about $250,000 a year, what such work costs its employer in the San Francisco Bay Area and Washington, D.C., where frontier developers and their evaluators work)."
     },
     {
       "id": "fixed_costs_at_scale",
@@ -227,7 +227,7 @@
       "label": "Yearly fixed costs once running (US dollars)",
       "format": "usd",
       "formula": "@new_charity.fixed_costs_at_scale",
-      "explainer": "The shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale): management, operations, office, travel and administration. The assessors' pay is a variable cost below, since it grows with the audits taken on."
+      "explainer": "The shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale): management, operations, office, travel and administration. The assessors' pay is a variable cost below, since it grows with the audits taken on. The shared cost of a work-year includes some of an employer's overheads, which overlap these fixed costs a little; that errs towards a higher cost."
     },
     {
       "id": "assessors_at_scale",
@@ -242,7 +242,7 @@
         "high": 14
       },
       "kind": "judgment",
-      "explainer": "How many technical assessors the charity employs at full size, from the work there is and how long an engagement takes. (1) Demand: Illinois' AI Safety Measures Act (signed July 2026) requires each large frontier developer (models over 10^26 operations, over $500 million in revenue) to retain an independent auditor every year from 2028, about five to ten companies (OpenAI, Anthropic, Google DeepMind, Meta, xAI, Microsoft, Amazon and a few more), our count; the EU's Code of Practice asks signatories to have 'adequately qualified independent external evaluators' evaluate each new frontier model and the most capable ones at least every six months. (2) Effort: Brundage et al. (2026) put the baseline assurance level at 'typically a few weeks' and the next at 'at a minimum, spans months'; a team of three or four for two to three months is about 0.5 to 1 work-year per engagement. (3) Share: with METR, AVERI's pilots, the UK and US government institutes and accounting firms also doing such work, a new provider taking four to eight engagements a year needs four to eight assessors plus two for methodology, quality review and security, about 8, our judgment, 5 (a few compliance audits) to 14 (a main provider of the EU evaluations). (4) Size: METR had 38 employees in 2024, its first year as a charity of its own (Form 990), so 8 is a fifth of that."
+      "explainer": "How many technical assessors the charity employs at full size, from the work there is and how long an engagement takes. (1) Demand: Illinois' AI Safety Measures Act (signed July 2026) requires each large frontier developer (models over 10^26 operations, over $500 million in revenue) to retain an independent auditor every year from 2028, about five to ten companies (OpenAI, Anthropic, Google DeepMind, Meta, xAI, Microsoft, Amazon and a few more), our count; the EU's Code of Practice asks signatories to have 'adequately qualified independent external evaluators' evaluate each new frontier model and the most capable ones at least every six months. (2) Effort: Brundage et al. (2026) put the baseline assurance level at 'typically a few weeks' and the next at 'at a minimum, spans months'; a team of three or four for two to three months is about 0.5 to 1 work-year per engagement. (3) Share: with METR, AVERI's pilots, the UK and US government institutes and accounting firms also doing such work, a new provider taking four to eight engagements a year needs four to eight assessors plus two for methodology, quality review and security, about 8, our judgment, 5 (a few compliance audits) to 14 (a main provider of the EU evaluations). (4) Size and cost, two AI safety organisations' early accounts: METR's first return covers only eight months (1 May to 31 December 2024, after it was spun out of ARC Evals with a team already in place): $8.2M with 38 employees, about $12.4M a year annualised, about $325,000 per employee all-in; FAR.AI's first full years as an organisation of its own cost $2.80M (2023) and $8.60M (2024, with its fiscally sponsored projects) (Form 990s, ProPublica Nonprofit Explorer, EIN 92-0692207). So early AI safety organisations of this kind spent $2.8M to $12.4M a year at about $325,000 per employee; eight assessors at about $350,000 each with the fixed costs, about {{row:later_year_budget}} a year in years two to five, fit that range at its lower end."
     },
     {
       "id": "other_programme_costs",
@@ -256,7 +256,7 @@
         "high": 900000
       },
       "kind": "judgment",
-      "explainer": "The source asks for 'potential subcontracts with existing third-party evaluators' and 'excellent internal security'. Anchor: METR spent $1.09M on cloud computing and $1.10M on data and research contractors in 2024, about 27% of its $8.2M (its Form 990 for 2024, Part IX); at about a fifth of its staff, that share is roughly $0.5M a year. Secure rooms and devices for access to unreleased models, liability insurance and legal review add some, while developers usually supply model access and some compute. $400,000 (150,000 to 900,000), our judgment."
+      "explainer": "The source asks for 'potential subcontracts with existing third-party evaluators' and 'excellent internal security'. Anchor: METR's first return (1 May to 31 December 2024, eight months; Form 990 Part IX) shows $1.13M of information technology and $1.10M of data and research contractors, about 27% of its $8.2M; at about a fifth of its staff, that share is roughly $0.5M a year. Secure rooms and devices for access to unreleased models, liability insurance and legal review add some, while developers usually supply model access and some compute. $400,000 (150,000 to 900,000), our judgment."
     },
     {
       "id": "variable_costs_later_years",
@@ -302,7 +302,7 @@
         "high": 0.92
       },
       "kind": "judgment",
-      "explainer": "Anchored on AI-safety organisations' accounts a few years after founding: METR's programme expenses were 84% of its total in its first return (2024, $6.9M of $8.2M); the overhead ratios of the 26 catastrophic-risk charities this site models run from 1.00 to 1.34 (programme shares 75% to 100%). 85% (75% to 92%), our judgment. It only splits the budget for display: the cost counted is the whole budget."
+      "explainer": "Anchored on AI-safety organisations' accounts a few years after founding: METR's programme expenses were 84% of its total in its first return (eight months of 2024, $6.9M of $8.2M); the overhead ratios of the 26 catastrophic-risk charities this site models run from 1.00 to 1.34 (programme shares 75% to 100%). 85% (75% to 92%), our judgment. It only splits the budget for display: the cost counted is the whole budget."
     },
     {
       "id": "program_expenses",
@@ -478,7 +478,7 @@
         "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "The share of the audit work aimed at misuse (people using AI to cause harm), which takes Rethink Priorities' misuse cuts; work aimed at both kinds of risk takes the misalignment ones (the family's rule). Reference class, what the audits check: (1) Illinois' Act defines the catastrophic risks a framework must cover as expert help with chemical, biological, radiological or nuclear weapons, cyberattacks, crimes committed without meaningful human oversight, and a model evading its developer's or user's control: three of four are misuse-type; (2) the EU Code's systemic risks are chemical, biological, radiological and nuclear, cyber offence, harmful manipulation and loss of control, again three of four; (3) the developers' own frameworks track biological and chemical, cyber and AI self-improvement risks (OpenAI's Preparedness Framework), two of three misuse. About half the work is compliance audits of whole frameworks, which serve both kinds (misalignment cut); the other half model evaluations and red-teaming of safeguards, about two thirds of it on the misuse categories. So about 30%, our judgment; 10% (mostly the procedural audits Illinois requires) to 50% (mostly the EU's capability and safeguard evaluations)."
+      "explainer": "The share of the audit work aimed at misuse (people using AI to cause harm), which takes Rethink Priorities' misuse cuts; work aimed at both kinds of risk takes the misalignment ones (the family's rule). Reference class, what the audits check: (1) the EU Code's systemic risks are chemical, biological, radiological and nuclear, cyber offence, harmful manipulation and loss of control, three of four misuse-type; (2) the developers' own frameworks track biological and chemical, cyber and AI self-improvement risks (OpenAI's Preparedness Framework), two of three misuse; (3) Illinois' Act lists three catastrophic risks: expert help with chemical, biological, radiological or nuclear weapons (misuse), a model engaging without meaningful human oversight in a cyberattack or in conduct that would be murder, assault, extortion or theft (autonomous conduct, mixed), and a model evading its developer's or user's control (loss of control), so its compliance audits are mixed work, filed under misalignment by the family's rule. About half the work is compliance audits of whole frameworks, which serve both kinds (misalignment cut); the other half model evaluations and red-teaming of safeguards, about two thirds of it on the misuse categories. So about 30%, our judgment; 10% (mostly the procedural audits Illinois requires) to 50% (mostly the EU's capability and safeguard evaluations)."
     },
     {
       "id": "ai_deaths_per_year",
@@ -1194,11 +1194,11 @@
       "format": "multiple",
       "value": {
         "low": 0.3,
-        "best": 0.8,
-        "high": 1.5
+        "best": 0.9,
+        "high": 1.6
       },
       "kind": "judgment",
-      "explainer": "How far a dollar of independent audits beats or trails Rethink Priorities' typical small AI safety project. Reference class: (1) Duflo, Greenstone, Pande and Ryan (2013), a field experiment on environmental audits in Gujarat: audits chosen and paid by the plants were 'largely corrupted', while independent, centrally paid auditors reported truthfully and the audited plants cut their pollution, so audits change behaviour when the auditor is independent and little when it is not; (2) Short, Toffel and Hugill (2015), about 17,000 supplier audits: who audits, and how, decides whether problems are found; (3) METR's three weeks inside Anthropic's systems 'quickly found several vulnerabilities in their control systems, some of which have now been patched' (the source), a finding acted on; (4) Brundage et al. (2026): the baseline assurance level is weeks long and 'less likely to be able to detect fraud', with a risk of 'compliance theater'; (5) Illinois' audits check compliance with the developer's own framework, not whether its models are safe (METR's reference note on the laws). Audits with access to unreleased models and internal practices are closer to the risk than most research (above typical), but much of the required work is procedural (below). 0.8, our judgment; 0.3 (audits become box-ticking) to 1.5 (findings routinely change releases and safeguards)."
+      "explainer": "How far a dollar of the charity's dangerous-capability and safeguard evaluations, which carry almost all the modelled value (ai_misuse_cost_share), beats or trails Rethink Priorities' typical small AI safety project. Reference class: (1) Duflo, Greenstone, Pande and Ryan (2013), a field experiment on environmental audits in Gujarat: when the plants chose and paid their auditors, reports were 'largely corrupted'; when auditors were randomly assigned, paid from a central pool and back-checked, they reported truthfully and the plants cut their pollution. Under both Illinois' Act and the EU Code the developer chooses whom to engage, the status quo of that experiment, so developers can pick lenient evaluators: the low end. (2) METR's three weeks inside Anthropic's systems 'quickly found several vulnerabilities in their control systems, some of which have now been patched' (Coefficient Giving's same page, under its control red team initiative), and the EU Code's rules on evaluators' access, time and resources (Appendix 3.5): findings with real access are acted on, the upside. (3) Brundage et al. (2026): short engagements are 'less likely to be able to detect fraud (i.e., intentional deception)', with an 'expectations gap' between what audits are believed to show and what they do. (4) Short, Toffel and Hugill (2015), about 17,000 supplier audits: who audits, and how, decides whether problems are found. Pre-release evaluations with access to unreleased models are closer to the risk than most research, but softness when the developer picks the evaluator pulls the other way. 0.9, our judgment; 0.3 (developers shop for lenient evaluators) to 1.6 (findings routinely change releases and safeguards)."
     },
     {
       "id": "bio_evidence_adj",
@@ -1277,12 +1277,12 @@
       "label": "AI field work: share of the work no one else would have done now",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.55,
-        "high": 0.8
+        "low": 0.2,
+        "best": 0.45,
+        "high": 0.75
       },
       "kind": "judgment",
-      "explainer": "The share of the charity's audits that would not otherwise have been done as well in the years counted. Others in the same market: METR (evaluations with developer access, its pilot Frontier Risk Report with four developers in 2026), AVERI (standards and pilot audits), Apollo Research, the UK AI Security Institute and the US Center for AI Standards and Innovation (voluntary pre-deployment testing), and accounting firms building AI assurance (KPMG; California deems licensed accountants to meet some of its auditor requirements). Illinois' required audits would mostly be done by someone, often an accounting firm with less technical depth, so the charity adds mainly quality there; the EU Code's external evaluations are where capacity is short (the Code lets a developer proceed if it 'fail[s] to appoint adequately qualified independent external evaluators, despite using early search efforts', and the source says capacity may not meet even established evaluations), so there it adds evaluations that would not happen. About 55%, our judgment, 30% to 80%; never a trend or later adoption, which the years counted answer."
+      "explainer": "The share of the charity's work that would not otherwise have been done as well in the years counted, judged where the value is: the dangerous-capability and safeguard evaluations (ai_misuse_cost_share). Others already sell or give exactly these: Irregular (cyber; it ran a third-party cyber evaluation of Gemini), SecureBio (virology), red-teaming firms such as Gray Swan and Haize Labs, METR and Apollo Research, the UK AI Security Institute and the US Center for AI Standards and Innovation and their contractors. The EU Code lets a developer proceed without external evaluators if it 'fail[s] to appoint adequately qualified independent external evaluators, despite using early search efforts', or for a 'similarly safe or safer' model, so its demand falls on the frontier releases these groups already serve; the source says capacity may not meet even established evaluations. Illinois' required compliance audits would be done by someone anyway (often an accounting firm, which California deems to meet some of its auditor requirements), but they carry little of the value. About 45%, our judgment; 20% (those firms and METR cover the EU evaluations) to 75% (capacity stays short, as the source fears); never a trend or later adoption, which the years counted answer."
     },
     {
       "id": "bio_counterfactual_adj",
@@ -1361,12 +1361,12 @@
       "label": "AI field work: this charity's share among those who worked for it",
       "format": "percent",
       "value": {
-        "low": 0.5,
-        "best": 0.75,
-        "high": 0.9
+        "low": 0.6,
+        "best": 0.85,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "The charity's share of the resources behind its audits: developers give access to unreleased models, internal documents and staff time, and often computing, in kind and outside its budget; subcontracted evaluators are paid from its budget and so are its own. About 75%, our judgment, 50% to 90%. The developers' fixes and regulators' use of the reports are mobilised (the mobiliser's share)."
+      "explainer": "The charity's share among those who did the same work on the same releases: the other external evaluators whose findings reach the same developer decisions (the UK AI Security Institute, the US Center for AI Standards and Innovation, METR, Apollo Research, Irregular, SecureBio), at their cost. A frontier system card typically credits a few external testers for a release, but each tests different risks, so the charity's audit or evaluation is mostly its own work; subcontracted evaluators are paid from its budget and so are counted as its own. About 85%, our judgment, 60% (an evaluation that is one of several on the same risks) to 100% (the only one). The developers who give access and act on the findings carry out the result, so they are in no denominator here: the mobiliser's share covers them (docs/normalization.md 2.24)."
     },
     {
       "id": "ai_attribution_share",
@@ -1618,12 +1618,12 @@
       "label": "Harm: speeding up dangerous capabilities, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.2,
-        "best": -0.05,
+        "low": -0.15,
+        "best": -0.04,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire (in the shared cut): an audit that passes a developer can lend a risky release legitimacy or deflect stricter rules (Brundage et al. 2026 on 'compliance theater' and an 'expectations gap' between what audits are believed to show and what they do), and an auditor that depends on fees from a few developers may go soft on them (the Gujarat experiment's auditee-paid auditors). Its dangerous-capability evaluations are, like other evaluators', a small target for developers to improve on. −5%, down to −20%, our judgment.",
+      "explainer": "Beyond a typical project's backfire (in the shared cut): an audit or evaluation that passes a developer can lend a risky release legitimacy or deflect stricter rules (Brundage et al. 2026 on an 'expectations gap' between what audits are believed to show and what they do, and on a 'procedural focus that risks missing systemic issues'). Its dangerous-capability evaluations are, like other evaluators', a small target for developers to improve on. Softness when the developer picks and pays the evaluator is in ai_evidence_adj, not here. −4%, down to −15%, our judgment.",
       "side_effect": "added"
     },
     {
