@@ -3,7 +3,10 @@
   "name": "March of Dimes: maternal and infant health research, advocacy and education (charityevals, 2025)",
   "kind": "charity",
   "cause": "global-health",
-  "beneficiaries": {"world":0.33,"USA":0.67},
+  "beneficiaries": {
+    "world": 0.33,
+    "USA": 0.67
+  },
   "beneficiaries_note": "Our build: research valued as a share of the world's preterm-birth and maternal burden (33% of the result at the defaults, spread by world population), US policy wins and US aspirin education (67%).",
   "template": "medical-research",
   "estimate_basis": "past_average",
@@ -229,39 +232,21 @@
     },
     {
       "id": "preterm_dalys_world",
-      "domain": "positive",
       "section": "reach",
       "label": "Preterm birth complications: DALYs a year, world (2023)",
       "format": "integer",
-      "value": 95806998,
-      "kind": "observed",
-      "source": {
-        "title": "WHO Global Health Estimates 2023, preterm birth complications (cause 500), deaths, YLL, YLD and DALYs by country and age, via WHO's public data API",
-        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20500%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
-        "page": "API rows for 2023, all ages (DIM_AGEGROUP_CODE TOTAL), both sexes, field VAL_DALY_COUNT_NUMERIC",
-        "note": "Sum over the 183 countries of VAL_DALY_COUNT_NUMERIC for all ages, both sexes, 2023: 95,806,998 (YLL 81,596,219, YLD 14,210,779), deaths 881,125.",
-        "retrieved": "2026-11-27"
-      },
       "explainer": "The burden March of Dimes' research is about: its Prematurity Research Centers study the causes, prediction and prevention of preterm birth, and its results (a test, a drug, a risk finding) would be used worldwide, at very different uptake (which share_burden_averted_per_research_year allows for).",
-      "unit": "DALYs / year"
+      "unit": "DALYs / year",
+      "formula": "@death_ages.preterm_dalys_world_2023"
     },
     {
       "id": "maternal_dalys_world",
-      "domain": "positive",
       "section": "reach",
       "label": "Maternal conditions: DALYs a year, world (2023)",
       "format": "integer",
-      "value": 14090403,
-      "kind": "observed",
-      "source": {
-        "title": "WHO Global Health Estimates 2023, maternal conditions (cause 420), deaths, YLL, YLD and DALYs by country and age, via WHO's public data API",
-        "url": "https://xmart-api-public.who.int/DEX_CMS/GHE_FULL?$filter=DIM_GHECAUSE_CODE%20eq%20420%20and%20DIM_SEX_CODE%20eq%20'TOTAL'%20and%20DIM_YEAR_CODE%20eq%202023",
-        "page": "API rows for 2023, all ages (DIM_AGEGROUP_CODE TOTAL), both sexes, field VAL_DALY_COUNT_NUMERIC",
-        "note": "Sum over the 183 countries of VAL_DALY_COUNT_NUMERIC for all ages, both sexes, 2023: 14,090,403 (YLL 13,078,030, YLD 1,012,372), deaths 208,687.",
-        "retrieved": "2026-11-27"
-      },
       "explainer": "Part of the research is on mothers' health (preeclampsia genes, maternal mortality): all maternal conditions, since the work isn't limited to one.",
-      "unit": "DALYs / year"
+      "unit": "DALYs / year",
+      "formula": "@death_ages.maternal_dalys_world_2023"
     },
     {
       "id": "disease_dalys_per_year",
