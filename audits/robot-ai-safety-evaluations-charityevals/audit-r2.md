@@ -1,6 +1,6 @@
 # Audit: robot-ai-safety-evaluations-charityevals, round 2
 Result: 3.082e-5 daly/$ = 0.0308 years of healthy life per 1,000 dollars (range 0.000–0.345, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 1.385 (×0.022). Verdict: pass.
-Model-sha: eb09d619fb44d537682d9aae05cf2b1aaac543fd34fb70902223664e78365cec
+Model-sha: c0d53f215d9e01451f53978a212fe669d1c373381b16aa992563513d637a93db
 Rules: 0.6.1
 Scope: unchanged from round 1. This is an idea model (theoretical): charityevals' own evaluator programme, a dollar of the new charity's first five years' budget (cost_total now $3.48M after the euro staff cost), placed in Amsterdam. This round is a scoped verification of the fix commit 26c3ff00 (model, write-up, inventory line, generated files) against round 1's high and three mediums.
 Preflight: pass, run on the fixed model. The only line is a low: generated/distributions.json is out of date; run `npx tsx scripts/summaries.ts`. audit-model: ×0.022 of the cause median. Round 1 traced the gap to the counting rule: `ai_evidence_adj` relevance × uptake, the counterfactual, and AI's cut per dollar below the pandemic and nuclear presets. The changes since lower two rows round 1 had already named (the misuse counterfactual and the catastrophe share), by the amounts it computed, so the trace stands and this is not a finding.
@@ -36,3 +36,5 @@ Previous round:
 
 ## Drivers
 These are unchanged in kind from round 1. The shared drivers are `$ai_catastrophe_chance`, `@catastrophe.ai_misuse_catastrophe_cut_per_million`, `$mobiliser_share`, `$win_years_counted` and `$missing_data_discount`. The model's own drivers are `misuse_catastrophe_share` (0.011–0.073, now with a reference class), `research_uptake_adj` (0.010–0.062) and `ai_misuse_counterfactual_adj` (0.014–0.059), all judgments with named anchors. The slice that carries the result is now 3% of spending, which gives 96% of the counted value. Two things would most improve the model: a CBRN share of tasks across 2025–26 embodied-misuse benchmarks, to anchor `misuse_catastrophe_share` beyond one benchmark, and Robocurve's published plans for its biosecurity robotics stream, to narrow the counterfactual.
+
+Re-stamped (2 Dec 2026): round 2 lows: Robey et al. appendix B scenario list added to misuse_catastrophe_share's source (no value change). Mechanical: headline unchanged, against 26c3ff00.
