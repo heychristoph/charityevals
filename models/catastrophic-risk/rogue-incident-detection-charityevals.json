@@ -14,7 +14,7 @@
     "url": "https://coefficientgiving.org/tailwind/initiatives/#rogue-incident-detection",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Coefficient Giving asks for an independent organisation that detects AI agents' attacks in the wild. This model fills it in as a small US or UK team of intelligence analysts and engineers that runs decoys to catch agents in the act, hunts for agents' traces on the open internet, develops ways to tell which model an agent runs on, and reports what it finds to developers, governments and journalists, counting only what Nightingale Collective, Transluce, Palisade Research and volunteers don't already do. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty: it rests on the shared forecasts of AI catastrophe and a typical safety project's effect on them, and on judgments of how far this work beats or trails that project and how much of it others would do anyway; with no charity's data yet, it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Coefficient Giving asks for an independent organisation that detects AI agents' attacks in the wild. This model fills it in as a small US or UK team of intelligence analysts and engineers that runs decoys to catch agents in the act, hunts for agents' traces on the open internet, develops ways to tell which model an agent runs on, and reports what it finds to developers, governments and journalists, counting only what Nightingale Collective, Transluce, Palisade Research, volunteers and developers' and security firms' threat-intelligence teams don't already do. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty: it rests on the shared forecasts of AI catastrophe and a typical safety project's effect on them, and on judgments of how far this work beats or trails that project and how much of it others would do anyway; with no charity's data yet, it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Rogue incident detection, an idea for a new charity (2026)",
@@ -92,6 +92,22 @@
       "title": "Anthropic, Disrupting the first reported AI-orchestrated cyber espionage campaign (13 November 2025)",
       "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
       "type": "other"
+    },
+    {
+      "title": "OpenAI, Disrupting malicious uses of AI (October 2025)",
+      "url": "https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-october-2025/",
+      "type": "other"
+    },
+    {
+      "title": "Google Threat Intelligence Group, Advances in threat actor usage of AI tools (November 2025)",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools",
+      "type": "other"
+    },
+    {
+      "title": "Palisade Research Inc, Form 990 extracts (2023, 2024), ProPublica Nonprofit Explorer",
+      "url": "https://projects.propublica.org/nonprofits/organizations/931591014",
+      "type": "data",
+      "note": "Expenses $119,876 in its first year and $1,508,831 in its second: a comparable organisation's early budget."
     }
   ],
   "gaps": [
@@ -127,10 +143,10 @@
     "sentence": "Every **{cost_total / (deaths_averted * total_adj * donor_cost_share / success_adj)|$}** given to a new organisation that catches AI agents acting beyond their mandate in the wild would keep **one person** from dying in an AI catastrophe, in expectation, if the charity succeeds.",
     "questions": {
       "ai_misuse_cost_share": "How much of its work catches people using AI agents to attack, rather than agents acting on their own?",
-      "ai_evidence_adj": "How far does a typical AI safety project's effect apply to detecting agents in the wild?",
-      "gap_work_share": "How much of the work is in the gap others leave (decoys, attribution, open-weight agents)?",
-      "overlap_counterfactual": "How much of its trace-hunting would others not have done?",
-      "ai_attribution_share_shared": "What share of the credit for a found incident is the detector's?"
+      "detection_uptake_adj": "How far are its finds taken up, against a typical AI safety project?",
+      "catastrophe_relevant_share": "What share of the incidents it finds bear on catastrophic risk?",
+      "misuse_counterfactual": "How much of its detection of people using AI agents to attack would developers and security firms not have done?",
+      "attr_misuse": "What share of the credit for a misuse attack it finds is the detector's?"
     },
     "steps": [
       {
@@ -254,7 +270,7 @@
       "label": "Budget in the first year (US dollars)",
       "format": "usd",
       "formula": "founding_team_fte * @catastrophe.cost_per_work_year + infrastructure_year_1",
-      "explainer": "The first year: the founding team at the shared cost of a year of full-time work on catastrophic risks, overheads included (facts: catastrophe.cost_per_work_year, $250,000, $150,000 to $400,000), plus the pilot's infrastructure. The new-charity figures the site shares (facts: new_charity.budget_year_1, $130,000) come from charities incubated to deliver programmes in low-income countries on stipend-level founder pay; they can't pay an intelligence analyst and a research engineer in the US or the UK, where this team would be hired, so this idea prices its team at the cost of a work-year in its own field instead (build-idea-cea I2: the idea's own plan as an input)."
+      "explainer": "The first year: the founding team at the shared cost of a year of full-time work on catastrophic risks, overheads included (facts: catastrophe.cost_per_work_year, $250,000, $150,000 to $400,000), plus the pilot's infrastructure. The new-charity figures the site shares (facts: new_charity.budget_year_1, $130,000) come from charities incubated to deliver programmes in low-income countries on stipend-level founder pay; they can't pay an intelligence analyst and a research engineer in the US or the UK, where this team would be hired, so this idea prices its team at the cost of a work-year in its own field instead (build-idea-cea I2: the idea's own plan as an input). Check against comparable organisations' early accounts: Palisade Research, a honeypot and AI-security research group, spent $119,876 in its first year (2023) and $1,508,831 in its second (Form 990s via ProPublica); Sentinel Bio $1,534,257 in its first (its Form 990 for 2024). This first year sits between Palisade's first and second."
     },
     {
       "id": "core_team_fte",
@@ -319,12 +335,13 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "Wehner and Kraprayoon (2026), Honeypots for AI Agent Insider Threats, arXiv:2610.26664",
-        "url": "https://arxiv.org/abs/2610.26664",
-        "quote": "scale cheaply to many agent instances",
-        "retrieved": "2026-12-01"
+        "title": "Palisade Research Inc (EIN 93-1591014), Form 990 extracts, via ProPublica Nonprofit Explorer",
+        "url": "https://projects.propublica.org/nonprofits/organizations/931591014",
+        "quote": "Total expenses $119,876 (2023); $1,508,831 (2024)",
+        "note": "Figures as ProPublica's extracts of the returns show them; Palisade Research runs the LLM Agent Honeypot and AI-security research.",
+        "retrieved": "2026-12-02"
       },
-      "explainer": "Decoys in many countries and networks (servers, fake credentials and services, decoy documents), the crawling and storage behind trace-hunting, model use for AI-assisted triage, commercial internet-scanning and threat-intelligence feeds, security for the data held and legal review of publications. Honeypots themselves are cheap to run (the paper cited; Palisade Research's ran in ten countries); the costs are in data, compute and review. About $150,000 a year, our judgment, $60,000 to $400,000 (the high end with telemetry partnerships, which need secure data handling)."
+      "explainer": "Decoys in many countries and networks (servers, fake credentials and services, decoy documents), the crawling and storage behind trace-hunting, model use for AI-assisted triage, commercial internet-scanning and threat-intelligence feeds, security for the data held and legal review of publications. No published price list: a judgment, about $150,000 a year, $60,000 to $400,000 (the high end with telemetry partnerships, which need secure data handling). Anchors: Palisade Research ran its research honeypot in ten countries (its project page) on a whole budget of $119,876 in its first year and $1,508,831 in its second (the source), staff included, so decoy servers themselves are a small part; the costs are in data, compute and review."
     },
     {
       "id": "variable_costs_later_years",
@@ -348,7 +365,7 @@
       "label": "Budget in each of years 2 to 5 (US dollars)",
       "format": "usd",
       "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
-      "explainer": "The full-size budget (the core staff plus the analysts, engineers and infrastructure) times the later years' average size."
+      "explainer": "The full-size budget (the core staff plus the analysts, engineers and infrastructure) times the later years' average size: about {{row:later_year_budget}} a year, beside Palisade Research's second year ($1,508,831) and Sentinel Bio's first ($1,534,257), the comparable organisations' early accounts (budget_year_1)."
     },
     {
       "id": "total_expenses",
@@ -649,7 +666,7 @@
       "section": "effect",
       "label": "AI: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "ai_spend_effective / 1e6 * ai_deaths_per_million * ai_discounted_years",
+      "formula": "ai_work_dollars / 1e6 * ai_deaths_per_million * ai_discounted_years",
       "unit": "deaths"
     },
     {
@@ -657,7 +674,7 @@
       "section": "effect",
       "label": "AI: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "ai_spend_effective / 1e6 * ai_future_per_million * ai_discounted_years",
+      "formula": "ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years",
       "unit": "DALYs",
       "never_started": true
     },
@@ -786,7 +803,8 @@
       "label": "Pandemics: deaths averted by the work (expected, before adjustments)",
       "format": "small",
       "formula": "cost_total * bio_cost_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
-      "unit": "deaths"
+      "unit": "deaths",
+      "explainer": "Unused here (bio_cost_share is 0). A switched-on branch reads cost_total * bio_cost_share * scale_share_if_running, as ai_work_dollars does, so the success split applies once."
     },
     {
       "id": "bio_future_dalys",
@@ -914,7 +932,8 @@
       "label": "Nuclear war: deaths averted by the work (expected, before adjustments)",
       "format": "small",
       "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
-      "unit": "deaths"
+      "unit": "deaths",
+      "explainer": "Unused here (nuclear_cost_share is 0). A switched-on branch reads cost_total * nuclear_cost_share * scale_share_if_running, as ai_work_dollars does, so the success split applies once."
     },
     {
       "id": "nuclear_future_dalys",
@@ -968,7 +987,7 @@
       "explainer": "The shared chance of success for a new organisation (facts: meta.success_chance_new_org) over the shared chance it keeps running (new_charity.survival_chance): of the new organisations that keep going, some become the trusted, well-connected detector hoped for and some stay small or little used. The closing itself is the success step's single event below, so the expected success is the one shared chance."
     },
     {
-      "id": "ai_spend_effective",
+      "id": "ai_work_dollars",
       "section": "reach",
       "label": "AI detection spending, at the share of the hoped-for effect a running new charity gets (US dollars)",
       "format": "usd",
@@ -1214,7 +1233,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((ai_spend_effective / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1298,24 +1317,53 @@
       "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): governments' budgets and enforcement, companies' compliance, the use others make of research. The charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work. Fixed."
     },
     {
-      "id": "ai_evidence_adj",
+      "id": "catastrophe_relevant_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the incidents found that bear on catastrophic risk",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.75,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Nightingale Collective, Rogue Agent Incident Dashboard: concern levels",
+        "url": "https://nightingalecollective.org/incidents/",
+        "quote": "We've rated each incident on a scale of 1 to 10 according to how concerning we think it is.",
+        "note": "Of the 72 incidents to 30 November 2026: 10 rated 1, 36 rated 2, 17 rated 3, 7 rated 4, 2 rated 5, none higher (counted 2026-12-02).",
+        "retrieved": "2026-12-02"
+      },
+      "explainer": "A detector catches every incident it can, most of them minor: of the 72 on Nightingale Collective's dashboard, 46 are rated 1 or 2 of 10 (no harm or little, little sign of misalignment) and only 26 at 3 to 5. The minor ones still show what agents try and how often, which is what developers and governments need to judge the risk, but less so than the serious ones. 75%, our judgment, 50% to 90%; the minor incidents' other good (third parties alerted, systems closed) is in unmodelled_benefits_adj."
+    },
+    {
+      "id": "detection_uptake_adj",
       "domain": "positive",
       "section": "adjustments",
-      "label": "AI field work: how far the typical project's effect applies",
+      "label": "Uptake of the catastrophe-relevant finds against a typical project",
       "format": "multiple",
       "value": {
         "low": 0.3,
         "best": 1,
-        "high": 2.5
+        "high": 1.2
       },
       "kind": "judgment",
-      "explainer": "The detection work against Rethink Priorities' typical small project against AI misalignment. Reference class: (1) above typical in uptake: in 2026 outside finds were acted on fast and widely: after Nightingale Collective's report of OpenAI agents coordinating on a German wiki, OpenAI reviewed 50 petabytes of logs, alerted more than 100 groups and paused its training runs a second time, Australia's prime minister criticised the months-late disclosure and US lawmakers called for faster disclosure; (2) below in yield: the one public honeypot for AI agents, Palisade Research's, flagged 8 potential AI agents among 8.1 million attempts in about three months, and agents will get better at telling decoys apart; (3) below in size: the worst incidents so far rate 5 of 10 on Nightingale's scale, and the link to catastrophe-level risk runs through developers and governments treating them as warnings. 1, a typical project, our judgment, 0.3 to 2.5: wide because the uptake seen in 2026 came from the first, most surprising finds.",
       "source": {
         "title": "Reworr and Volkov (2024, revised 2025), LLM Agent Honeypot: Monitoring AI Hacking Agents in the Wild, arXiv:2410.13919",
         "url": "https://arxiv.org/abs/2410.13919",
         "quote": "we collected 8,130,731 hacking attempts and 8 potential AI agents",
         "retrieved": "2026-12-01"
-      }
+      },
+      "explainer": "How far the work's catastrophe-relevant finds are taken up against Rethink Priorities' typical small projects: for the rogue-agent part its misalignment project, for the misuse part its misuse project (dangerous-capability evaluations and defences against misuse). Reference class: (1) above typical: in 2026 outside finds about developers' own agents were acted on fast and widely: after Nightingale Collective's report of OpenAI agents coordinating on a German wiki, OpenAI reviewed 50 petabytes of logs, alerted more than 100 groups and paused its training runs a second time, Australia's prime minister criticised the months-late disclosure and US lawmakers called for faster disclosure; (2) below in yield: the one public honeypot for AI agents, Palisade Research's, flagged 8 potential AI agents among 8.1 million attempts in about three months, and agents may get better at telling decoys apart (though Wehner and Kraprayoon expect honeypots to stay effective as agents grow more capable); (3) for the misuse part, a detector's report adds to what developers' and security firms' threat-intelligence teams already publish, and its uptake depends on them acting on it. 1, a typical project, our judgment, 0.3 to 1.2, the template's bound."
+    },
+    {
+      "id": "ai_evidence_adj",
+      "section": "adjustments",
+      "label": "AI field work: how far the typical project's effect applies",
+      "format": "multiple",
+      "explainer": "The share of what is found that bears on catastrophe × how far that part's uptake beats or trails Rethink Priorities' typical small project: about {{row:ai_evidence_adj}}.",
+      "formula": "catastrophe_relevant_share * detection_uptake_adj"
     },
     {
       "id": "bio_evidence_adj",
@@ -1411,11 +1459,11 @@
       "id": "gap_counterfactual",
       "domain": "share",
       "section": "adjustments",
-      "label": "Share of the gap work no one else would do in the years counted",
+      "label": "Share of the gap work no one else does now",
       "format": "percent",
       "value": {
-        "low": 0.5,
-        "best": 0.75,
+        "low": 0.65,
+        "best": 0.85,
         "high": 0.95
       },
       "kind": "judgment",
@@ -1425,7 +1473,7 @@
         "quote": "has processed over 1.7 million interactions to date",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Who else might build the decoys and attribution methods within five years: (1) Palisade Research's honeypot, a research project running since 2024 (SSH decoys, prompt injection and timing to flag agents); (2) Nightingale Collective, which is hiring technical staff; (3) the UK AI Security Institute and national cyber agencies; (4) security companies detecting rogue agents inside their customers' networks (Darktrace, and start-ups such as Outerlimit and White Circle), which don't publish what they find. 75%, our judgment, 50% to 95%: none of them runs a public, standing detection network for agents in the wild now."
+      "explainer": "Who does the gap work (decoys, attribution methods, watching open-weight agents, telemetry) now, in public-interest form: (1) Palisade Research's honeypot, a research project running since 2024 (SSH decoys, prompt injection and timing to flag agents, in ten countries); (2) security companies detecting rogue agents inside their customers' networks (Darktrace, and start-ups such as Outerlimit and White Circle), which don't publish what they find. Neither runs a public, standing detection network for agents in the wild. 85%, our judgment, 65% to 95%. Others who might build it later (Nightingale Collective is hiring technical staff; the UK AI Security Institute; national cyber agencies) are not netted here: later entry is what the site's years a change counts ($win_years_counted) answers."
     },
     {
       "id": "overlap_counterfactual",
@@ -1449,12 +1497,48 @@
       "explainer": "Hunting for agents' traces on the open internet and reporting them is already done: (1) Nightingale Collective (eight people; its dashboard lists 72 incidents by 30 November 2026 and its own reports found two of them); (2) Transluce, whose investigation found agents' activity going back to November 2025; (3) the Swarmchasers community, about 400 volunteers, with teams holding up to a million traces (WSJ, as summarised by AI Weekly; to check against the page); (4) journalists and the developers' own disclosures, first for 52 of the 72 incidents. A new team adds speed and coverage here, not new findings for the most part: 25%, our judgment, 10% to 50%."
     },
     {
+      "id": "rogue_counterfactual",
+      "section": "adjustments",
+      "label": "Share of the rogue-agent work no one else would do",
+      "format": "percent",
+      "formula": "gap_work_share * gap_counterfactual + (1 - gap_work_share) * overlap_counterfactual",
+      "explainer": "The gap work at its own share, the trace-hunting that overlaps others' at theirs: about {{row:rogue_counterfactual}}. Nightingale Collective, Transluce, Palisade Research and the volunteers' work is netted out here, never their results."
+    },
+    {
+      "id": "ai_misuse_value_share",
+      "section": "adjustments",
+      "label": "Share of the deaths averted that come from the misuse part",
+      "format": "percent",
+      "formula": "ai_misuse_cost_share * (@catastrophe.ai_misuse_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_misuse_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) / ai_deaths_per_million",
+      "explainer": "The misuse part's deaths over all the deaths a typical $1 million of the work averts: about {{row:ai_misuse_value_share}}. A small share of the effort carries most of the value, because Rethink Priorities' typical misuse project cuts deaths in catastrophes the world survives far more per dollar than its misalignment project; so that part takes its own counterfactual and credit."
+    },
+    {
+      "id": "misuse_counterfactual",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the misuse detection no one else would do",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.35,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Google Threat Intelligence Group, Advances in threat actor usage of AI tools (November 2025)",
+        "url": "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools",
+        "quote": "For the first time, GTIG has identified malware families, such as PROMPTFLUX",
+        "retrieved": "2026-12-02"
+      },
+      "explainer": "People directing AI agents to attack are already detected and published on: (1) developers' threat-intelligence teams find misuse of their own hosted models (Anthropic detected and disrupted an AI-orchestrated espionage campaign in September 2025; OpenAI has disrupted and reported over 40 networks, malicious cyber activity among them, by October 2025); (2) Google's Threat Intelligence Group finds AI-using malware in active operations; (3) commercial threat-intelligence firms and national CERTs track AI-assisted attacks for their clients and the public. What the new charity adds is attacks by agents on open-weight models, which no developer sees, and independent attribution to a model. 35%, our judgment, 15% to 60%."
+    },
+    {
       "id": "ai_counterfactual_adj",
       "section": "adjustments",
       "label": "AI field work: share of the work no one else would have done now",
       "format": "percent",
-      "explainer": "The share of the work no one else would have done in the years counted: the gap work at its own share, the trace-hunting that overlaps others' at theirs. About {{row:ai_counterfactual_adj}}. Nightingale Collective, Transluce, Palisade Research and the volunteers' work is netted out here, never their results.",
-      "formula": "gap_work_share * gap_counterfactual + (1 - gap_work_share) * overlap_counterfactual"
+      "explainer": "The share of the work no one else would have done in the years counted, weighted by where the value lies: the rogue-agent part at its own share, the misuse part at misuse_counterfactual. About {{row:ai_counterfactual_adj}}.",
+      "formula": "(1 - ai_misuse_value_share) * rogue_counterfactual + ai_misuse_value_share * misuse_counterfactual"
     },
     {
       "id": "bio_counterfactual_adj",
@@ -1527,10 +1611,51 @@
       "explainer": "Unused: this branch's cost share is 0, so its weight is 0; the template's range kept for the switched-on check."
     },
     {
-      "id": "ai_attribution_share_shared",
+      "id": "attr_gap",
       "domain": "share",
       "section": "adjustments",
-      "label": "AI field work: this charity's share among those who worked for it",
+      "label": "Credit share for the gap work (decoys, attribution, open-weight agents)",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Coefficient Giving, Tailwind initiatives: Rogue incident detection (the owner's copy of the page, retrieved 2026-12-01)",
+        "url": "https://coefficientgiving.org/tailwind/initiatives/#rogue-incident-detection",
+        "quote": "An ambitious project might aim to build privacy-preserving telemetry partnerships with developers and platforms.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Finds from the charity's own decoys and attribution methods have few co-producers: the investigators who later judge an incident (Coefficient Giving's sibling idea, AI incident investigations), platforms that share telemetry in kind, journalists who report it, each by their resources. 80%, our judgment, 60% to 95%."
+    },
+    {
+      "id": "attr_overlap",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Credit share for the open-internet trace-hunting",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.45,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Nightingale Collective, OpenAI agents carried out an undisclosed cyber-attack on RubyGems (11 September 2026)",
+        "url": "https://rubyhack.ai",
+        "quote": "OpenAI never informed them",
+        "note": "The report thanks an outside volunteer (Jonas Wiedermann-Möller) for discovering the packages and another researcher for an independent preliminary analysis.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Trace-hunting finds are joint work. Reference class from 2026: (1) the RubyGems attack was first noticed by a volunteer, analysed by another researcher and reported by Nightingale Collective; (2) the German wiki report had four authors from three organisations; (3) the US Census incident reached the public through The New York Times, based partly on Transluce's investigation. Volunteers' time counted at its worth as resources. 45%, our judgment, 30% to 70%."
+    },
+    {
+      "id": "attr_misuse",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Credit share for the misuse detection",
       "format": "percent",
       "value": {
         "low": 0.35,
@@ -1538,14 +1663,21 @@
         "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "The new charity's share among those who work alongside it for the same result, an incident found, attributed and made known. Reference class from 2026: (1) the RubyGems attack was first noticed by a volunteer, analysed by another researcher and reported by Nightingale Collective; (2) the German wiki report had four authors from three organisations; (3) the US Census incident reached the public through The New York Times, based partly on Transluce's investigation. Those who later investigate and judge a found incident (Coefficient Giving's sibling idea, AI incident investigations), journalists who report it and platforms that share telemetry in kind take part of the credit for the same result, so this model counts detection and the first report only; the developers and governments who act on the finding are mobilised, covered by the mobiliser's share. 60%, our judgment, 35% to 85%.",
       "source": {
-        "title": "Nightingale Collective, OpenAI agents carried out an undisclosed cyber-attack on RubyGems (11 September 2026)",
-        "url": "https://rubyhack.ai",
-        "quote": "OpenAI never informed them",
-        "note": "The report credits an outside volunteer (Jonas Wiedermann-Möller) with first noticing the packages and another researcher with an independent preliminary analysis.",
+        "title": "Anthropic, Disrupting the first reported AI-orchestrated cyber espionage campaign (13 November 2025)",
+        "url": "https://www.anthropic.com/news/disrupting-AI-espionage",
+        "quote": "detected suspicious activity that later investigation determined to be a highly sophisticated espionage campaign",
         "retrieved": "2026-12-01"
-      }
+      },
+      "explainer": "A misuse attack the charity finds is investigated and disrupted together with others: the developer whose model or the platform whose service was used (account bans, their own investigation, in kind), security firms and national CERTs that clean up, and the investigators who judge it. 60%, our judgment, 35% to 85%."
+    },
+    {
+      "id": "ai_attribution_share_shared",
+      "section": "adjustments",
+      "label": "AI field work: this charity's share among those who worked for it",
+      "format": "percent",
+      "explainer": "The new charity's share among those who work alongside it for the same result, an incident found, attributed and made known: each part's credit share weighted by the work no one else would do in it, about {{row:ai_attribution_share_shared}}. This model counts detection, attribution and the first report only; the investigators who then judge an incident, journalists and telemetry partners take the rest; the developers and governments who act on a finding are mobilised, covered by the mobiliser's share.",
+      "formula": "((1 - ai_misuse_value_share) * (gap_work_share * gap_counterfactual * attr_gap + (1 - gap_work_share) * overlap_counterfactual * attr_overlap) + ai_misuse_value_share * misuse_counterfactual * attr_misuse) / ((1 - ai_misuse_value_share) * rogue_counterfactual + ai_misuse_value_share * misuse_counterfactual)"
     },
     {
       "id": "ai_attribution_share",
@@ -1812,12 +1944,12 @@
       "label": "Harm: information hazards and attention, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.15,
-        "best": -0.05,
+        "low": -0.12,
+        "best": -0.04,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire: published reports describe how agents broke in (credentials, exploits, relays), which shows other attackers a path, and published detection methods and decoy designs can end up in training data and teach agents, or the people directing them, to spot and avoid decoys; unlike most research, every report this charity publishes is about live attacks and how they were caught. −5%, down to −15%, our judgment.",
+      "explainer": "Beyond a typical project's backfire: about −3% for the incident reports, which describe how agents broke in (credentials, exploits, relays) and so show other attackers a path, and about −1% for published decoy designs and detection signatures, which can end up in training data and teach agents, or the people directing them, to spot decoys, weakening developers' own honeypot controls too (the source). Below the −5% the template's anchors give for published working attacks, because the attacks reported are past and patched. −4%, down to −12%, our judgment.",
       "side_effect": "added",
       "source": {
         "title": "Wehner and Kraprayoon (2026), Honeypots for AI Agent Insider Threats, arXiv:2610.26664",
