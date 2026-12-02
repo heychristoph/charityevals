@@ -1,6 +1,6 @@
 # Audit: secret-loyalties-investigations-charityevals, round 2
 Result: 2.306e-5 daly/$ = 0.02306 years of healthy life per 1,000 dollars (range 3.1e-8 – 0.961, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 1.897 (×0.012). Verdict: pass
-Model-sha: 8e949c2486546cfe19072acb1fc7c29820687ed78e7e0e622cab8ea2ce8f3cf3
+Model-sha: 1b7e93eda45982f5249f36fac9bad87bd78eb536a55f299b963dc46775ab10df
 Rules: 0.5.11
 Scope: unchanged from round 1. This is an idea (theoretical, no accounts) in the source's own version: a US nonprofit of about 5 FTE at full size that red-teams the five US frontier companies' data-poisoning defences and reviews who can change specs, data and pipeline code without oversight. The budget is $4.86M over the first five years, all of it AI field work.
 Preflight: pass. Two lows, neither blocking: ai_misuse_cost_share alone moves the result ×1.00 / ×29.6 (see check 1 below), and generated/distributions.json is out of date (summaries.ts not run, per the brief).
@@ -30,3 +30,5 @@ This is a scoped verification (fix commit 2ee235bc). The low result is expected:
 | hazard_harm_share (false assurance) | https://arxiv.org/abs/2605.06846 | verified | Abstract quoted above |
 | resources, catastrophe_relevant_share, hazard_harm_share, ai_attribution_share_shared, outside_costs_at_scale | https://www.formationresearch.org/secret-loyalties-position-paper.pdf | verified (reachable) | New URL, status 200; quotes verified in round 1 |
 | team_size_at_scale (Palisade, FAR.AI) | ProPublica 990 API, round 1 | verified (round 1) | Figures unchanged |
+
+Re-stamped (2 Dec 2026): Codex review on PR #66: the AI term of future_animal_harm now reads ai_work_dollars (with scale_share_if_running), as ai_future_dalys does. Mechanical: headline 0.02306 → 0.02306 (+0.0019%), 5 rows changed, against 2ee235bc.
