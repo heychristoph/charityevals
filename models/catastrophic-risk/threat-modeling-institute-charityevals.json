@@ -14,7 +14,7 @@
     "url": "https://coefficientgiving.org/tailwind/initiatives/#threat-modeling-institute",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Coefficient Giving lists a threat modeling institute among its Tailwind initiatives. This model follows the source's version, placed by us in London: a new research charity of two founders and about {{row:research_staff}} researchers and editors that writes threat models of seven underdeveloped AI threats (long-horizon agents, AI improving itself, AI agents colluding, manipulation, secret loyalties, power concentration, gradual disempowerment) and peer-reviews, synthesises and communicates the field's threat models to AI companies and governments. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its ranges, so the result is mostly uncertainty: it rests on shared forecasts of AI catastrophe and a typical project's cut in that risk, since no one has measured what a threat model does to it. Under the shared figures almost all of the value, all but {{row:inhouse_value_share}}, comes from the clearing house's review of the field's misuse threat models (biological and cyber attacks), because a typical project against misuse cuts far more deaths per dollar than one against misalignment; the seven in-house threat models add little at the defaults. The biggest swings are the chance of an AI catastrophe, that misuse cut per dollar, the share of the work on misuse threat models, and how much of the clearing house's work others (the International AI Safety Report, the companies themselves) would do anyway and how much credit its syntheses earn; with no charity's data yet, the result carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Coefficient Giving lists a threat modeling institute among its Tailwind initiatives. This model follows the source's version, placed by us in London: a new research charity of two founders and about {{row:research_staff}} researchers and editors that writes threat models of seven underdeveloped AI threats (long-horizon agents, AI improving itself, AI agents colluding, manipulation, secret loyalties, power concentration, gradual disempowerment) and peer-reviews, synthesises and communicates the field's threat models to AI companies and governments. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its ranges, so the result is mostly uncertainty: it rests on shared forecasts of AI catastrophe and a typical project's cut in that risk, since no one has measured what a threat model does to it. Under the shared figures almost all of the value comes from the clearing house's review of the field's biological and cyber misuse threat models (its policy-facing biological reviews counted as pandemic work), because a typical project against misuse or pandemics cuts far more deaths per dollar than one against misalignment; the seven in-house threat models carry only {{row:inhouse_value_share}} of the AI work's value at the defaults. The biggest swings are the chance of an AI catastrophe, that misuse cut per dollar, the share of the work on misuse threat models, and how much of the clearing house's misuse work others (the UK and US AI security institutes, the Frontier Model Forum, GovAI, the companies themselves) would do anyway and how much credit its syntheses earn; with no charity's data yet, the result carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Threat modeling institute, an idea for a new charity (2026)",
@@ -122,7 +122,7 @@
       "label": "Yearly fixed costs once running (US dollars)",
       "format": "usd",
       "formula": "@new_charity.fixed_costs_at_scale",
-      "explainer": "The shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale, from incubated charities' accounts in years 2 to 5), {{row:fixed_costs_at_scale}}: here the two founders (a director who convenes and briefs, and a research lead who edits the threat models), operations, a small London office and travel. At London research pay (about $150,000 a year each with employer costs) the founders take most of it; the range (to $700,000) covers founders paid like senior staff at the larger AI research charities."
+      "explainer": "The shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale, from incubated charities' accounts in years 2 to 5), {{row:fixed_costs_at_scale}}: here the two founders (a director who convenes and briefs, and a research lead who edits the threat models), operations, a small London office and travel. At London research pay the founders take most of it: about $150,000 each with employer costs at a mid-level research salary, up to the $218,000 a research FTE costs Forethought in Oxford (£1.62 million for 9.73 research FTE in its 2026 budget), which puts two founders, operations and an office near the shared figure's high end; the range (to $700,000) covers that."
     },
     {
       "id": "research_staff",
@@ -143,7 +143,7 @@
         "quote": "Budget table showing Forethought's 2026 baseline ($4.1m) and expansion ($5.1m) scenarios ... headcount projections of 12.93 and 16.02 FTE respectively",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Beyond the two founders: researchers who write the in-house threat models (the source names seven: long-horizon agentic operation, recursive self-improvement, collusion between AI agents, manipulation, secret loyalties, paths to power concentration, gradual disempowerment), each taking one or two over the years counted, plus an editor who runs the clearing house's peer review and synthesis. Four, our judgment, 3 to 6: Forethought, a comparable research charity in Oxford, has about 13 for a broader agenda, and the source's aim of several mature threat models within a year or two needs at least three full-time researchers."
+      "explainer": "Beyond the two founders: researchers who write the in-house threat models (the source names seven: long-horizon agentic operation, recursive self-improvement, collusion between AI agents, manipulation, secret loyalties, paths to power concentration, gradual disempowerment), each taking one or two over the years counted, plus an editor who runs the clearing house's peer review and synthesis. Four, our judgment, 3 to 6: Two comparable research charities: Forethought in Oxford budgets $4.1 million for about 13 full-time staff in 2026 on a broader agenda, and Palisade Research, a small AI-risk research and demonstration charity in its second year, spent $1.51 million in 2024 (Form 990), about the full-size budget here ({{row:later_year_budget}} a year with the ramp-up); the source's aim of several mature threat models within a year or two needs at least three full-time researchers."
     },
     {
       "id": "cost_per_researcher_year",
@@ -269,13 +269,21 @@
       "explainer": "The budget over the five years counted times the share a running new charity achieves of what it hoped: the dollars of work valued at the typical project's cut below."
     },
     {
+      "id": "bio_work_dollars",
+      "section": "reach",
+      "label": "Dollars of policy-facing biological synthesis, if the charity keeps going (US dollars)",
+      "format": "usd",
+      "formula": "cost_total * bio_cost_share * scale_share_if_running",
+      "explainer": "As ai_work_dollars, for the pandemic branch: the budget's policy-facing biological share times the share a running new charity achieves of what it hoped."
+    },
+    {
       "id": "pol_wins",
       "domain": "positive",
       "section": "reach",
       "label": "Policy win: wins of this kind in the year",
       "format": "integer",
       "value": 0,
-      "kind": "estimate",
+      "kind": "observed",
       "explainer": "0: no policy win is a planned outcome of the charity's first five years (see pol_cost_share); uptake by companies and governments is in research_uptake_adj.",
       "source": {
         "title": "Coefficient Giving, Tailwind initiatives: Threat modeling institute (owner's copy of the page; the site blocks automated fetches)",
@@ -292,7 +300,7 @@
       "label": "Field-building: people trained or placed in the year",
       "format": "integer",
       "value": 0,
-      "kind": "estimate",
+      "kind": "observed",
       "explainer": "0, as fb_cost_share: no training or placement programme, so no people trained or placed are counted.",
       "source": {
         "title": "Coefficient Giving, Tailwind initiatives: Threat modeling institute (owner's copy of the page; the site blocks automated fetches)",
@@ -481,12 +489,60 @@
       "explainer": "What the clearing house would review and synthesise is the field's threat models, and today those are mostly about people using AI to attack. Reference class, the producers of threat models named in the source and its links: (1) GovAI's Threat Modelling Team: bioterrorism, the power grid, cybercrime, worms, chemical attacks, all misuse; (2) the Frontier Model Forum's 2025-26 reports: biological thresholds, advanced cyber risks, agents and biological tools (misuse) and a risk taxonomy (both); (3) METR's Frontier Risk Report: loss of control, no misuse; (4) Forethought: AI-enabled coups, power concentration, no misuse in Rethink's sense; (5) the EU Code of Practice's specified risks: two of four (CBRN, cyber offence) misuse; (6) the source itself names bio and cyber misuse as the most developed threat models. Weighting the larger producers' output, about half: 50%, our judgment, 30% (a clearing house that turns mostly to the underdeveloped threats it also models in-house) to 70% (one drawn into the companies' biological and cyber safety frameworks). The in-house list has none of these attacks, so all its work takes the misalignment cut (power concentration and secret loyalties included: see gaps)."
     },
     {
+      "id": "clearing_bio_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Clearing house: share of its misuse threat models that are biological (and chemical)",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "GovAI, Righetti (2025), Dual-Use AI Capabilities and the Risk of Bioterrorism: Converting Capability Evaluations to Risk Assessments",
+        "url": "https://www.governance.ai/research-paper/dual-use-ai-capabilities-and-the-risk-of-bioterrorism-converting-capability-evaluations-to-risk-assessments",
+        "quote": "This report creates a framework for how to convert capability evaluations into risk assessments",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Of the misuse threat models the clearing house reviews, the biological and chemical ones against the cyber ones. Reference class, the misuse producers named in clearing_misuse_share: GovAI's Threat Modelling Team (bioterrorism and chemical attacks; the power grid, cybercrime and worms: about half each), the Frontier Model Forum's 2025-26 reports (two biological, one cyber), the EU Code of Practice's specified risks (CBRN and cyber offence: one each). About half: 50%, our judgment, 30% to 70%."
+    },
+    {
+      "id": "bio_policy_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Clearing house's biological reviews: share that is policy-facing biosecurity synthesis",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Coefficient Giving, Tailwind initiatives: Threat modeling institute (owner's copy of the page; the site blocks automated fetches)",
+        "url": "https://coefficientgiving.org/tailwind/initiatives/#threat-modeling-institute",
+        "quote": "Second, this organization would act as a clearing house for the rest of the field's threat modeling: peer-reviewing, synthesizing, and communicating threat models to governments and AI companies.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The site's one line for AI-bio work (the owner's rule for every catastrophic-risk model): technical work on AI models (what developers and evaluators should test and safeguard, uplift evaluations) is AI work against misuse; policy-facing biosecurity synthesis (what governments should do about synthesis screening, oversight of biological design tools, preparedness) is pandemic work. The clearing house's biological threat-model reviews go to both audiences the source names, 'governments and AI companies', so about half each: 50%, our judgment, 30% (reviews written mostly for the companies' safety frameworks and the security institutes' evaluations) to 70% (mostly for biosecurity officials). The cyber reviews are all AI misuse work."
+    },
+    {
+      "id": "clearing_ai_misuse_spend_share",
+      "section": "effect",
+      "label": "Clearing house's misuse work valued as AI work, as a share of all spending",
+      "format": "percent",
+      "formula": "(1 - inhouse_share) * clearing_misuse_share * (1 - clearing_bio_share * bio_policy_share)",
+      "explainer": "The clearing house's share × its misuse share × the part that isn't policy-facing biological synthesis (the cyber reviews and the technical half of the biological ones): {{row:clearing_ai_misuse_spend_share}} of all spending."
+    },
+    {
       "id": "ai_misuse_cost_share",
       "section": "effect",
       "label": "AI: share of the AI spending on work against misuse (dangerous-capability evaluations, defences against misuse)",
       "format": "percent",
-      "explainer": "The share of the work aimed at misuse: the clearing house's share of the work times the share of its threat models that are about attacks, {{row:ai_misuse_cost_share}} at the best guesses. It weights Rethink Priorities' misuse preset against its misalignment one in the cut per dollar.",
-      "formula": "(1 - inhouse_share) * clearing_misuse_share"
+      "explainer": "Of the AI work, the share aimed at misuse: the clearing house's cyber reviews and the technical half of its biological reviews (clearing_ai_misuse_spend_share) over the AI branch's share of spending, {{row:ai_misuse_cost_share}} at the best guesses. It weights Rethink Priorities' misuse preset against its misalignment one in the cut per dollar.",
+      "formula": "clearing_ai_misuse_spend_share / ai_cost_share"
     },
     {
       "id": "ai_deaths_per_year",
@@ -529,7 +585,7 @@
       "section": "effect",
       "label": "AI: share of the cost spent on work against ai risk (research, evaluations, convening, advocacy)",
       "format": "percent",
-      "explainer": "Every dollar is AI work: the threat models are about catastrophes from AI (biological threat models are AI-enabled attacks, so the AI misuse cut, not the pandemic branch). The shares sum to 1.",
+      "explainer": "Everything but the policy-facing biological synthesis (bio_cost_share) is AI work: the in-house threat models, the cyber reviews, the technical half of the biological reviews and the clearing house's other reviews. The shares sum to 1.",
       "formula": "1 - bio_cost_share - nuclear_cost_share - climate_cost_share - pol_cost_share - fb_cost_share"
     },
     {
@@ -689,35 +745,20 @@
     },
     {
       "id": "bio_cost_share",
-      "domain": "share",
       "section": "effect",
       "label": "Pandemics: share of the cost spent on work against pandemics risk (research, evaluations, convening, advocacy)",
       "format": "percent",
-      "value": 0,
-      "kind": "estimate",
-      "explainer": "0: the source's two activities, threat models and a clearing house, are all about AI; the charity does no pandemic work outside AI (AI-enabled biological attacks are in the AI misuse cut).",
-      "source": {
-        "title": "Coefficient Giving, Tailwind initiatives: Threat modeling institute (owner's copy of the page; the site blocks automated fetches)",
-        "url": "https://coefficientgiving.org/tailwind/initiatives/#threat-modeling-institute",
-        "quote": "We'd like to see an organization that does two things.",
-        "retrieved": "2026-12-01",
-        "page": "The objective"
-      }
+      "explainer": "The policy-facing half of the clearing house's biological threat-model reviews, valued as pandemic work by the site's line for AI-bio work: the clearing house's share × its misuse share × the biological share of that × the policy-facing share, {{row:bio_cost_share}} at the best guesses.",
+      "formula": "(1 - inhouse_share) * clearing_misuse_share * clearing_bio_share * bio_policy_share"
     },
     {
       "id": "bio_years_until_effect",
-      "domain": "positive",
       "section": "effect",
       "label": "Pandemics: years from the spending until the work cuts the risk",
       "format": "number",
-      "value": {
-        "low": 0,
-        "best": 1,
-        "high": 3
-      },
-      "kind": "judgment",
       "unit": "years",
-      "explainer": "Not used: the branch's cost share is 0, so it counts nothing. The family's default kept: about a year from spending to effect, our judgment, 0 to 3."
+      "explainer": "The same wait as the AI work's: the clearing house writes and briefs both halves of its biological reviews together.",
+      "formula": "ai_years_until_effect"
     },
     {
       "id": "bio_discounted_years",
@@ -732,17 +773,19 @@
       "section": "effect",
       "label": "Pandemics: deaths averted by the work (expected, before adjustments)",
       "format": "small",
-      "formula": "cost_total * bio_cost_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
-      "unit": "deaths"
+      "formula": "bio_work_dollars / 1e6 * bio_deaths_per_million * bio_discounted_years",
+      "unit": "deaths",
+      "explainer": "Dollars of policy-facing biological synthesis, in millions, × the deaths a typical $1 million of pandemic work averts a year while its cut counts × the discounted years it counts."
     },
     {
       "id": "bio_future_dalys",
       "section": "effect",
       "label": "Pandemics: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years",
+      "formula": "bio_work_dollars / 1e6 * bio_future_per_million * bio_discounted_years",
       "unit": "DALYs",
-      "never_started": true
+      "never_started": true,
+      "explainer": "As bio_deaths_averted, for the future healthy years an extinction-level pandemic would take."
     },
     {
       "id": "nuclear_extinction_per_year",
@@ -847,7 +890,7 @@
       "label": "Nuclear war: share of the cost spent on work against nuclear war risk (research, evaluations, convening, advocacy)",
       "format": "percent",
       "value": 0,
-      "kind": "estimate",
+      "kind": "observed",
       "explainer": "0: the source's two activities, threat models and a clearing house, are all about AI; the charity does no nuclear work.",
       "source": {
         "title": "Coefficient Giving, Tailwind initiatives: Threat modeling institute (owner's copy of the page; the site blocks automated fetches)",
@@ -904,7 +947,7 @@
       "label": "Climate: share of the cost spent on climate work (an option: 0 where there is none)",
       "format": "percent",
       "value": 0,
-      "kind": "estimate",
+      "kind": "observed",
       "explainer": "0: the source's two activities, threat models and a clearing house, are all about AI; the charity does no climate work.",
       "source": {
         "title": "Coefficient Giving, Tailwind initiatives: Threat modeling institute (owner's copy of the page; the site blocks automated fetches)",
@@ -939,7 +982,7 @@
       "label": "Policy win: share of the cost spent on the campaign that won it",
       "format": "percent",
       "value": 0,
-      "kind": "estimate",
+      "kind": "observed",
       "explainer": "0: the source asks for threat models and a clearing house, not a campaign for a treaty, law, standard or institution; their effect on the Code of Practice's risk modelling and on safety frameworks runs through the field work's typical cut.",
       "source": {
         "title": "Coefficient Giving, Tailwind initiatives: Threat modeling institute (owner's copy of the page; the site blocks automated fetches)",
@@ -1043,7 +1086,7 @@
       "label": "Field-building: share of the cost spent training or placing people",
       "format": "percent",
       "value": 0,
-      "kind": "estimate",
+      "kind": "observed",
       "explainer": "0: the source asks for no training or placement programme; the researchers the charity hires are its own staff, in the AI work.",
       "source": {
         "title": "Coefficient Giving, Tailwind initiatives: Threat modeling institute (owner's copy of the page; the site blocks automated fetches)",
@@ -1181,7 +1224,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years) + (bio_work_dollars / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1282,7 +1325,7 @@
         "quote": "First, it would conduct in-house research to improve new or underdeveloped threat models, including: long-horizon agentic operation, recursive self-improvement, collusion with other AI agents, manipulation, secret loyalties, various paths toward power concentration, and gradual disempowerment.",
         "retrieved": "2026-12-01"
       },
-      "explainer": "The source asks for models of how catastrophic risks from AI could occur, so nearly all of it bears on them; part of the manipulation and power-concentration work is about harms short of a catastrophe (elections, institutions), and some synthesis serves ordinary product-safety decisions. 90%, our judgment, 75% to 98%; the rest is in unmodelled_benefits_adj."
+      "explainer": "The source asks for models of how catastrophic risks from AI could occur, so nearly all of it bears on them. Most of the value is the clearing house's misuse work: its biological threat models are about mass-casualty attacks, but about half of what it reviews is cyber (clearing_misuse_share), and perhaps a fifth of the cyber threat models concern ransomware and fraud short of a catastrophe, about a tenth of the misuse work. In the in-house work, part of the manipulation and power-concentration threat models is about harms short of a catastrophe (elections, institutions). 90%, our judgment, 75% to 98%; the rest is in unmodelled_benefits_adj."
     },
     {
       "id": "research_uptake_adj",
@@ -1303,7 +1346,7 @@
         "quote": "Signatories will conduct systemic risk modelling for the systemic risk. To this end, Signatories will: (1) use at least state-of-the-art risk modelling methods; (2) build on the systemic risk scenarios developed pursuant to Measure 2.2",
         "retrieved": "2026-12-01"
       },
-      "explainer": "The new charity's threat models against Rethink Priorities' typical small AI project. Above typical in demand: the EU Code of Practice obliges the signatory companies to do 'systemic risk modelling' ('often used interchangeably with the term threat modelling') for loss of control, harmful manipulation, CBRN and cyber offence, building on literature reviews and expert panels (Measures 3.1 and 3.3), so a peer-reviewed threat model has a ready user. Below typical in directness: a threat model cuts the risk only through what companies, evaluators and governments then do, several of the seven (gradual disempowerment, power concentration) have no evaluation or rule to enter yet, and a new charity has no track record with the companies. Net 1, a typical project, our judgment, 0.4 to 1.2 (the family's ceiling); no study measures any threat model's effect on risk."
+      "explainer": "The new charity's threat models against Rethink Priorities' typical small AI project, first for the clearing house's biological and cyber misuse work, which carries most of the value. Its users already exist: every company safety framework and the EU Code of Practice's specified risks include CBRN and cyber offence, and the UK AI Security Institute and US CAISI test models for them, so a reviewed synthesis of those threat models can change thresholds and tests directly. Against that, these are the field's most developed threat models, so a synthesis changes less of them than original work would. For the whole: above typical in demand, the EU Code of Practice obliges the signatory companies to do 'systemic risk modelling' ('often used interchangeably with the term threat modelling') for loss of control, harmful manipulation, CBRN and cyber offence, building on literature reviews and expert panels (Measures 3.1 and 3.3), so a peer-reviewed threat model has a ready user. Below typical in directness: a threat model cuts the risk only through what companies, evaluators and governments then do, several of the in-house seven (gradual disempowerment, power concentration) have no evaluation or rule to enter yet, and a new charity has no track record with the companies. Net 1, a typical project, our judgment, 0.4 to 1.2 (the family's ceiling); no study measures any threat model's effect on risk."
     },
     {
       "id": "ai_evidence_adj",
@@ -1315,17 +1358,11 @@
     },
     {
       "id": "bio_evidence_adj",
-      "domain": "positive",
       "section": "adjustments",
       "label": "Pandemic field work: how far the typical project's effect applies",
       "format": "multiple",
-      "value": {
-        "low": 0.3,
-        "best": 0.7,
-        "high": 1.2
-      },
-      "kind": "judgment",
-      "explainer": "Not used: the branch's cost share is 0, so its weight is 0 and this counts nothing. The family's default range kept."
+      "explainer": "How far a typical pandemic project's cut per dollar applies to the policy-facing biological synthesis: the same catastrophe-relevant share and uptake as the rest of the work (the rows above), {{row:bio_evidence_adj}} at the best guesses.",
+      "formula": "catastrophe_relevant_share * research_uptake_adj"
     },
     {
       "id": "nuclear_evidence_adj",
@@ -1406,8 +1443,16 @@
       "section": "adjustments",
       "label": "In-house threat models' share of the AI branch's value (before the adjustments)",
       "format": "percent",
-      "formula": "inhouse_share * misalign_value_per_million / (inhouse_share * misalign_value_per_million + (1 - inhouse_share) * ((1 - clearing_misuse_share) * misalign_value_per_million + clearing_misuse_share * misuse_value_per_million))",
+      "formula": "inhouse_share * misalign_value_per_million / (inhouse_share * misalign_value_per_million + (1 - inhouse_share) * (1 - clearing_misuse_share) * misalign_value_per_million + clearing_ai_misuse_spend_share * misuse_value_per_million)",
       "explainer": "The in-house work's dollars at the misalignment cut over all the AI work's value; the clearing house's misuse work carries far more value per dollar in Rethink Priorities' presets, so the clearing house weighs more than its share of spending: {{row:inhouse_value_share}} at the best guesses."
+    },
+    {
+      "id": "ai_misuse_value_share",
+      "section": "adjustments",
+      "label": "Clearing house's misuse threat models: share of the AI branch's value (before the adjustments)",
+      "format": "percent",
+      "formula": "clearing_ai_misuse_spend_share * misuse_value_per_million / (inhouse_share * misalign_value_per_million + (1 - inhouse_share) * (1 - clearing_misuse_share) * misalign_value_per_million + clearing_ai_misuse_spend_share * misuse_value_per_million)",
+      "explainer": "The clearing house's misuse work's dollars at the misuse cut over all the AI work's value: {{row:ai_misuse_value_share}} at the best guesses. The clearing house's other work is the rest, after the in-house share."
     },
     {
       "id": "cf_inhouse",
@@ -1430,10 +1475,30 @@
       "explainer": "Each of the seven has someone working on it: METR's Frontier Risk Report (May 2026) assesses rogue deployments by internal agents (long-horizon agentic operation, loss of control), though it leaves out 'all forms of indirect undermining of human control'; Forethought models AI-enabled coups and power concentration, including secret loyalties; the gradual disempowerment authors (Kulveit et al. 2025) carry their own; the Cooperative AI Foundation's multi-agent risks work covers collusion; companies' own risk modelling under the EU Code of Practice covers loss of control and manipulation. What would not be done now is threat models of all seven brought to the depth of the bio and cyber ones, in one consistent form, with plausibility and severity assessed and peer-reviewed. 45%, our judgment, 25% to 70%; that others would do it a few years later is in years_of_impact."
     },
     {
-      "id": "cf_clearing",
+      "id": "cf_clearing_misuse",
       "domain": "share",
       "section": "adjustments",
-      "label": "Clearing house: share no one else would do now",
+      "label": "Clearing house, misuse threat models: share no one else would do now",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.35,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "UK AI Security Institute, Frontier AI Trends Report (December 2025)",
+        "url": "https://www.aisi.gov.uk/frontier-ai-trends-report",
+        "quote": "Our first public, evidence-based assessment of how the world's most advanced AI systems are evolving",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Biological and cyber misuse are the field's most developed threat models (the source names them as the benchmark), and several bodies already review and synthesise them for governments and companies, numbered: (1) the UK AI Security Institute, whose Frontier AI Trends Report (December 2025) synthesises its chemical, biological and cyber testing for government, and the US Center for AI Standards and Innovation (CAISI), which evaluates frontier models for the same national-security risks; (2) the Frontier Model Forum, whose biological and cyber issue briefs and technical reports are public (biosafety thresholds, May 2025; managing advanced cyber risks, February 2026; agents and biological tools, July 2026); (3) GovAI's Threat Modelling Team, which writes misuse threat models (bioterrorism, the power grid, cybercrime) and turns evaluations into risk estimates; (4) the companies' own systemic risk modelling for CBRN and cyber offence under the EU Code of Practice (Measure 3.3), informed by literature reviews (Measure 3.1). What is left for a new body is independent peer review across them and a consistent synthesis for decision-makers. 35%, our judgment, 15% to 60%."
+    },
+    {
+      "id": "cf_clearing_other",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Clearing house, other threat models: share no one else would do now",
       "format": "percent",
       "value": {
         "low": 0.35,
@@ -1441,7 +1506,13 @@
         "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "No organisation peer-reviews and synthesises the field's threat models for governments and companies as its job. The nearest work, numbered: (1) the International AI Safety Report surveys the whole risk landscape once a year, broad rather than deep; (2) the Frontier Model Forum's reports are the companies' own, shared among its members; (3) GovAI's Threat Modelling Team writes misuse threat models rather than reviewing others'; (4) SaferAI and the Center for AI Risk Management & Alignment work on risk-modelling methods; (5) the companies' own systemic risk modelling under the EU Code of Practice, which reviews the literature for their own models (Measure 3.1) but is mostly not public. Of the five, (1) and (5) would cover part of the same synthesis for the same readers in the years counted. A sibling Tailwind idea, a 'state of AI risk' organisation, would keep regularly updated syntheses of the evidence on each threat model; it is not running, so nothing is taken out for it, and this model counts the review and synthesis of the threat models themselves (their pathways, plausibility and severity), not the running evidence on where each stands. 60%, our judgment, 35% to 85%."
+      "source": {
+        "title": "METR, Frontier Risk Report (February-March 2026), published 19 May 2026",
+        "url": "https://metr.org/blog/2026-05-19-frontier-risk-report/",
+        "quote": "We exclude all forms of indirect undermining of human control from the scope of this pilot report",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "For the threat models other than biological and cyber attacks (loss of control, manipulation, power concentration, multi-agent risks), no organisation peer-reviews and synthesises them for governments and companies as its job. The nearest work, numbered: (1) the International AI Safety Report surveys the whole risk landscape once a year, broad rather than deep; (2) METR's Frontier Risk Report covers loss of control by internal agents only; (3) SaferAI and the Center for AI Risk Management & Alignment work on risk-modelling methods; (4) the companies' own systemic risk modelling for loss of control and harmful manipulation under the EU Code of Practice, mostly not public. Of the four, (1) and (4) would cover part of the same synthesis for the same readers in the years counted. 60%, our judgment, 35% to 85%."
     },
     {
       "id": "attr_inhouse",
@@ -1476,22 +1547,16 @@
       "section": "adjustments",
       "label": "AI field work: share of the work no one else would have done now",
       "format": "percent",
-      "explainer": "The in-house work's and the clearing house's shares no one else would do now, weighted by their value in the AI branch: {{row:ai_counterfactual_adj}} at the best guesses.",
-      "formula": "inhouse_value_share * cf_inhouse + (1 - inhouse_value_share) * cf_clearing"
+      "explainer": "The shares no one else would do now of the in-house work, the clearing house's misuse work and its other work, weighted by their value in the AI branch: {{row:ai_counterfactual_adj}} at the best guesses.",
+      "formula": "inhouse_value_share * cf_inhouse + ai_misuse_value_share * cf_clearing_misuse + (1 - inhouse_value_share - ai_misuse_value_share) * cf_clearing_other"
     },
     {
       "id": "bio_counterfactual_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Pandemic field work: share of the work no one else would have done now",
       "format": "percent",
-      "value": {
-        "low": 0.4,
-        "best": 0.7,
-        "high": 0.95
-      },
-      "kind": "judgment",
-      "explainer": "Not used: the branch's cost share is 0, so its weight is 0 and this counts nothing. The family's default range kept."
+      "explainer": "The policy-facing biological synthesis is part of the clearing house's misuse work, reviewed by the same crowded field (the security institutes, the Frontier Model Forum, GovAI, the companies): its share no one else would do now, cf_clearing_misuse.",
+      "formula": "cf_clearing_misuse"
     },
     {
       "id": "nuclear_counterfactual_adj",
@@ -1555,7 +1620,7 @@
       "label": "AI field work: this charity's share among those who worked for it",
       "format": "percent",
       "explainer": "The charity's share among those who worked on the same threat models, the in-house work's and the clearing house's weighted by their value after the counterfactual: {{row:ai_attribution_share_shared}} at the best guesses.",
-      "formula": "(inhouse_value_share * cf_inhouse * attr_inhouse + (1 - inhouse_value_share) * cf_clearing * attr_clearing) / ai_counterfactual_adj"
+      "formula": "(inhouse_value_share * cf_inhouse * attr_inhouse + (ai_misuse_value_share * cf_clearing_misuse + (1 - inhouse_value_share - ai_misuse_value_share) * cf_clearing_other) * attr_clearing) / ai_counterfactual_adj"
     },
     {
       "id": "ai_attribution_share",
@@ -1568,17 +1633,11 @@
     },
     {
       "id": "bio_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "Pandemic field work: this charity's share among those who worked for it",
       "format": "percent",
-      "value": {
-        "low": 0.5,
-        "best": 0.8,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Not used: the branch's cost share is 0, so its weight is 0 and this counts nothing. The family's default range kept."
+      "explainer": "A synthesis of other people's biological threat models: the clearing house's share of credit, attr_clearing.",
+      "formula": "attr_clearing"
     },
     {
       "id": "bio_attribution_share",
@@ -1827,7 +1886,7 @@
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire: published threat models of secret loyalties, power concentration or manipulation set out causal pathways a bad actor could follow, as published misuse threat models can draw attackers' attention; the source allows sharing them privately with decision-makers, so part of the work never reaches the public. −2.5%, our judgment, down to −8%: the in-house threat models are published pathways, but the ones about power, loyalties and disempowerment need a state's or a company's resources to follow, and the clearing house's syntheses can stay private.",
+      "explainer": "Beyond a typical project's backfire (the family's pitfall names published threat analyses): most of the value is the clearing house's misuse work, and a canonical, well-organised synthesis of biological and cyber attack pathways is the clearer information hazard, since it gathers in one place what an attacker would otherwise have to find. Against that, it synthesises threat models already published, adds estimates rather than instructions, and the source allows sharing it privately with decision-makers. The in-house threat models (secret loyalties, power concentration) set out pathways that need a state's or a company's resources to follow. −2.5%, our judgment, down to −8%; publishing misuse threat-modelling teams are put at −2% to −3%.",
       "side_effect": "added"
     },
     {
@@ -1926,7 +1985,7 @@
       "research_uptake_adj": "How far are the threat models taken up, against a typical AI safety project?",
       "clearing_misuse_share": "What share of the threat models the clearing house reviews are about attacks with biological, chemical or cyber weapons?",
       "inhouse_share": "What share of the work goes to the charity's own threat models rather than the clearing house?",
-      "cf_clearing": "How much of the clearing house's review and synthesis would no one else do now?",
+      "cf_clearing_misuse": "How much of the clearing house's review of biological and cyber threat models would no one else do now?",
       "attr_clearing": "How much of the credit for a synthesis is the clearing house's, rather than the original authors'?",
       "organisation_success": "How likely is a new charity to keep going past its first two years?"
     },
@@ -1980,7 +2039,7 @@
     {
       "what": "Overlap with the sibling 'state of AI risk' idea",
       "handling": "left-out",
-      "note": "If both were founded, their briefings to decision-makers would overlap and share credit; neither runs, so nothing is taken out. Would lower the result if both existed."
+      "note": "That sibling, as modelled, runs living reviews of the evidence on AI-enabled cyberattacks and on AI-enabled biological and chemical weapons, briefed to officials: the same subject as this clearing house's misuse work, which carries almost all of this model's value. Ideas are not netted against each other (neither runs), so nothing is taken out; if both were founded, cf_clearing_misuse would fall for each, lowering this result by up to about half."
     }
   ]
 }
