@@ -1,0 +1,113 @@
+### Summary
+
+This is an idea, not a charity: no one runs it yet. Coefficient Giving lists "Oversight of CoT monitorability" among its Tailwind initiatives. A reasoning model writes out a chain of thought before it answers, and AI companies read it with automated monitors to catch a model that is cheating, sabotaging or hiding what it is doing. That only works while the written reasoning shows what the model is really doing, a property called monitorability. The page asks for an independent third party that measures monitorability, tracks whether it degrades and stress-tests the claims companies make about it. This model takes the measurement-and-audit core of that ask as one programme. A small remote team, led from Amsterdam, keeps a public suite of monitorability evaluations and runs it on each new frontier reasoning model. It checks the monitorability claims in each system card and reports on whether the companies monitor chains of thought well in practice. Counting a dollar as part of the new charity's first five years' budget, with the shared chance that a new organisation succeeds, it comes to about **{{result}} years of healthy life per $1,000**, from {{low}} to {{high}} on the model's ranges. The result is mostly uncertainty. It rests on shared forecasts of an AI catastrophe and on a typical AI safety project's effect on that risk, and on how far the companies would keep their models monitorable because an outsider is measuring. No one has measured that.
+
+### What the idea is
+
+Coefficient Giving's page says AI labs "increasingly rely on chain-of-thought (CoT) monitoring to measure and guardrail the safety of their AI deployments", but that the property "is not guaranteed". It names what could wear it down:
+
+- training pressure on the chain of thought itself;
+- more reinforcement learning;
+- models that can do more in a single step without writing it out;
+- models that are more aware of being watched.
+
+"Nobody is in charge of noticing if it starts happening", and "the status quo is that AI developers self-report on their model's monitorability, and ship deployments whose safety cases rest on that self-reporting". It asks for "an independent third party that measures monitorability and stress-tests the claims that labs make about it", building on three papers: OpenAI's monitorability suite ([Guan et al., 2025](https://arxiv.org/abs/2512.18311)), Google DeepMind's legibility and coverage measure ([Emmons et al., 2025](https://arxiv.org/abs/2510.23966)) and a test of whether models can control their chains of thought ([Chen et al., 2026](https://arxiv.org/abs/2603.05706)). With strong metrics, the organisation could:
+
+- report on whether labs monitor chains of thought effectively in practice;
+- study how training changes affect monitorability;
+- build model organisms of "neuralese" (reasoning in hidden vectors rather than words);
+- keep a suite of best practices;
+- audit each new frontier model's chain of thought for reliability or degradation.
+
+The page was read from a copy, as the site refuses automated fetches. Catalyze Impact's list of founding opportunities, where this idea was picked for the owner, takes its ideas from the same page.
+
+**The programme modelled.** The page wants a founder who has published on monitorability, and training experience only for the training studies and model organisms. So this model takes the measurement-and-audit core, the parts the page puts first, and leaves the training research out of the programme and the budget (see What isn't modelled). The new charity is a remote team led from Amsterdam, with staff in Europe and the US. It has two founders and, at full size, about {{row:research_staff}} research staff. It works on the frontier models of OpenAI, Anthropic, Google DeepMind, xAI and Meta, and on the leading open-weight reasoning models, some 15 a year. It:
+
+1. keeps one public suite of monitorability evaluations, starting from OpenAI's open-sourced evaluations and Google DeepMind's autorater, and adds tests of whether a model can hide its reasoning when it has a reason to;
+2. runs the suite on each new model. It does this fully on open-weight models, whose whole chain of thought anyone can read, and on closed models through the access the companies grant, since their raw reasoning is not public;
+3. publishes a review of the monitorability claims in each system card;
+4. reports on whether the companies monitor chains of thought well in practice: what they monitor, whether they train against it, and what they do when monitorability falls;
+5. keeps the best-practice suite.
+
+**Who already works on it.**
+
+1. **The companies themselves.** OpenAI has committed to report its monitorability suite in every reasoning-model system card and has open-sourced most of it ([April 2026](https://openai.com/safety-alignment/monitorability-evals/)). Its GPT-6 Astra overview reported that "monitorability has decreased relative to GPT‑5.6 Sol" ([September 2026](https://openai.com/index/safety-overview-gpt-6-astra)). Google DeepMind's Gemini 4 Argon safety report rests its case on Argon's reasoning being "sufficiently legible and faithful", as quoted by [Kaufman and Westover](https://www.lesswrong.com/posts/DjfeRMnLdNumtcKbK/gemini-4-safety-reports-don-t-demonstrate-low-loss-of) (November 2026); we did not read the report itself. Anthropic disclosed that it had accidentally trained against the chains of thought of several models ([Mallen and Greenblatt](https://www.lesswrong.com/posts/K8FxfK9GmJfiAhgcT/anthropic-repeatedly-accidentally-trained-against-the-cot), April 2026), and OpenAI disclosed the same for some GPT-5 models ([May 2026](https://openai.com/safety-alignment/accidental-cot-grading/)). This is the self-reporting the page wants checked.
+2. **METR** is the nearest outside group. It published early monitorability evaluations ([January 2026](https://metr.org/blog/2026-01-19-early-work-on-monitorability-evaluations/)), read the raw chains of thought of four companies' internal models for its [Frontier Risk Report](https://metr.org/blog/2026-05-19-frontier-risk-report/) (May 2026), and reviewed OpenAI's grading investigation before it was published.
+3. **The UK AI Security Institute** studies chain-of-thought monitoring with Google DeepMind and, by a summary of the card we could not check against it, measured GPT-6 Astra's reasoning without a chain of thought for OpenAI's system card.
+4. **Redwood Research** reviewed OpenAI's grading investigation: it mostly agreed, but found it "absolutely not convincing under the 'assuming the worst' bar" ([Shlegeris, May 2026](https://blog.redwoodresearch.org/p/openai-cot)). **Apollo Research** also saw the draft.
+5. **IAPS**, which also researches policy on monitorability, audited three companies' disclosures and found that "no developer reports the full set of indicators". It recommends repeating that audit with deeper access, by embedded evaluators or "an Independent Verification Organization" ([Bearman and Davies, November 2026](https://www.iaps.ai/research/transparency-disclosures-for-chain-of-thought-monitorability)). That is close to this idea, but it is a proposal; no such organisation was found.
+6. **Academic groups** publish a stream of one-off benchmarks and papers.
+
+No one yet measures every new model on a public suite and reviews every company's claims as a standing series, and Coefficient Giving still lists the initiative as featured. But the companies, METR and the UK AI Security Institute cover much of the ground. So the model counts {{row:ai_counterfactual_adj}} of the work as the charity's own. It also shares the credit with the outside groups by what each spends on the question (our estimates, about $4 million a year in all, against the charity's {{row:later_year_budget}} a year), which gives a share of {{row:ai_attribution_share_shared}}.
+
+**Neighbouring ideas on this site.**
+
+- A frontier lab accountability charity would review all the safety claims in the companies' documents. This charity measures monitorability itself and reviews only the claims about it. Neither runs yet, so nothing is taken out for the other; where they meet, the monitorability claims count here.
+- Ideas that would rate models' finished work under expert scrutiny, or test their dispositions and values, do not read the reasoning, so nothing overlaps.
+- Independent AI auditors would be engaged by the companies under the new AI laws; this charity works from outside.
+
+### How the impact would happen
+
+A company that loses monitorability loses one of its few ways to catch a model working against it: sabotaging, scheming, sandbagging its safety evaluations or getting round its controls. The risk is that this happens quietly. A training change, a new architecture or a model more aware of being watched degrades it, and the company's own measurement misses it, plays it down or is never published. Each of these has happened in part. Two companies trained against chains of thought by accident. OpenAI's own monitorability measure first fell in 2026. Critics find the companies' evidence weaker than the companies' conclusions.
+
+An outside team that measures each model on the same public suite and reviews each claim makes a fall visible early and comparable across companies. That gives the companies a reason to keep monitorability, by not training against the chain of thought and by weighing it in architecture and training choices. It also gives them a reason not to rest deployments on monitoring that no longer works. And it gives regulators and the UK AI Security Institute numbers they can use. Models that stay monitorable, and companies that know when they are not, lower the risk of an AI catastrophe a little. The companies make the changes, so they share the credit.
+
+### How the model works
+
+- **What a dollar is**: a dollar of the new charity's budget over its first five years, the site's shared span for ideas. Year one is {{row:budget_year_1}}: the shared first-year budget of a new charity plus about one research work-year at the shared cost of such work, since the founders are machine-learning researchers. A full-size later year adds two costs to the shared fixed costs: the research staff at the shared yearly cost of such work, and about {{row:compute_per_year}} for model access, compute and human labels. The suite samples each model many times and every trace is read again by monitors. Years two to five grow into that size at the shared rate. That is about {{row:cost_total}} in all.
+- **Reach**: the family's reach for field work is the money spent on it. A running new charity reaches {{row:scale_share_if_running}} of the hoped-for scale on average, so the work counts at that share: {{row:ai_work_dollars}}.
+- **Effect**: each dollar of the work is valued as a typical small AI safety project's cut in the risk of an AI catastrophe. That cut comes from Rethink Priorities' cross-cause model, its chance of backfiring included, on the shared forecasts of the risk (the Existential Risk Persuasion Tournament, the AI slider). All of the work is against AI that doesn't do what its makers intend, not against misuse. Deaths are valued like every death on the site. The future lost in an extinction counts only where you count lives that never start.
+- **Years**: each cut counts for the site's standard years a change counts, starting about {{row:ai_years_until_effect}} years after the gift. That is the average wait until a dollar is spent, about {{row:spend_mean_wait}} years, plus about {{row:eval_effect_lag}} years from a measurement to a change in the next models. Both waits are discounted.
+- **Adjustments**:
+  - the share of the work that bears on catastrophes, {{row:catastrophe_relevant_share}}, times its uptake by the companies against a typical project, {{row:eval_uptake_adj}};
+  - the share no one else would do, {{row:ai_counterfactual_adj}};
+  - the charity's share, by resources, among the outside groups doing the same work, {{row:ai_attribution_share_shared}};
+  - the mobiliser's share for the companies that change their training and deployment (their own staff count only there);
+  - the site's missing-data discount.
+- **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event. A running charity reaches {{row:scale_share_if_running}} of the hoped-for scale. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
+- **Side effects**:
+  - a net {{row:unmodelled_benefits_adj}} for good outside catastrophes (reward hacking caught in everyday use, better-informed regulators), less false reassurance from a "monitorable" verdict;
+  - {{row:speedup_harm_share}} for findings that make monitorable deployments a little cheaper;
+  - {{row:hazard_harm_share}} for what published stress tests teach about evading monitors.
+
+### What drives the result
+
+- the chance of an AI catastrophe, the typical cut in the risk per dollar and the years a cut counts (shared);
+- the mobiliser's share: how much of the good done when the companies change their own training is credited to the charity that prompted it (shared);
+- how far the companies keep their models monitorable because of the outside measurement ({{row:eval_uptake_adj}}, from {{low:eval_uptake_adj}} to {{high:eval_uptake_adj}} times a typical project);
+- the share of the work no one else would do, and the charity's share of the credit;
+- the share of the work that bears on catastrophes rather than everyday reward hacking.
+
+About one draw in five of the simulation is zero: the new charity closes.
+
+### Biggest uncertainties
+
+- **Access.** The raw chains of thought of closed models are not public. An outside team can measure open-weight models fully, but for OpenAI's, Anthropic's and Google DeepMind's models it depends on access the companies grant, as METR's does, or on re-checking the companies' own numbers. If the companies refuse, the work shrinks to reviews of what they publish.
+- **Whether the companies act on it.** The companies say they value monitorability and already measure it. But OpenAI shipped GPT-6 Astra after its own measure fell, and reasoning in fewer words or in hidden vectors may bring capability gains a company will not give up. The range on uptake runs from a third of a typical project to two and a half times.
+- **How much others cover.** METR and the UK AI Security Institute already read raw chains of thought with the companies' cooperation. If either makes monitorability a standing series across companies, little of this charity's work is its own.
+- **Whether the measures hold.** Monitorability metrics are new, and the companies' and academics' measures disagree in what they test. A suite that misses a subtle loss could give false reassurance.
+- **The shared forecasts.** The chance of an AI catastrophe and a typical project's cut per dollar together span about a hundredfold. They move every catastrophic-risk model alike.
+
+### What isn't modelled
+
+- **The page's training-research arm**: studies of how changes to training affect monitorability, and model organisms of neuralese. These need a team that trains large models and far more compute. They are left out of the programme and the budget, and would need their own model.
+- **Monitoring against misuse**: reasoning monitors on tool-using deployments also catch some people misusing a model for cyber attacks. All the work is counted against misalignment. Counting a share at the misuse figure would raise the result, steeply even for a small share.
+- **Everyday benefits and false reassurance**: reward hacking caught in ordinary use, better-informed regulators, and a "monitorable" verdict used to justify a deployment it should not. These are in the side-effect share.
+- **Harms**: what published stress tests and writing about monitoring teach models and others. This is in the harm shares.
+- **Overlap with frontier lab accountability**: counted here only, as above.
+- **Founders' and funders' alternatives**: what the founders and the money would otherwise have done is not subtracted, as for every charity on the site. The founders' forgone pay counts as part of the cost when credit by share of resources is on.
+
+### How this model was checked
+
+Built with the build-idea-cea skill on the catastrophic-risk template plus the idea rows, as the site's other ideas from this page are. The builder did the research, without a separate research subagent. Preflight passes. The independent audit (audit-cea, idea models) has not yet been run.
+
+### Sources
+
+- Coefficient Giving, [Tailwind initiatives: Oversight of CoT monitorability](https://coefficientgiving.org/tailwind/initiatives/#oversight-of-cot-monitorability) (2026). The idea; read from a copy, because the site refuses automated fetches.
+- Korbak et al., [Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety](https://arxiv.org/abs/2507.11473) (July 2025). The case for monitoring, and for tracking monitorability.
+- Guan et al., [Monitoring Monitorability](https://arxiv.org/abs/2512.18311) (2025); Emmons et al., [A Pragmatic Way to Measure Chain-of-Thought Monitorability](https://arxiv.org/abs/2510.23966) (2025); Chen et al., [Reasoning Models Struggle to Control their Chains of Thought](https://arxiv.org/abs/2603.05706) (2026). The methods the page asks the charity to build on.
+- OpenAI, [Monitorability evaluations in system cards](https://openai.com/safety-alignment/monitorability-evals/) (April 2026), [Investigating the consequences of accidentally grading CoT during RL](https://openai.com/safety-alignment/accidental-cot-grading/) (May 2026), [its post on pacing model development with cyber capabilities](https://openai.com/index/pacing-model-development-cyber-capabilities/) (August 2026, section 'Expanding chain-of-thought monitoring') and [Safety overview: GPT-6 Astra](https://openai.com/index/safety-overview-gpt-6-astra) (September 2026). Self-reporting, incidents and a reported drop.
+- Mallen and Greenblatt, [Anthropic repeatedly accidentally trained against the CoT](https://www.lesswrong.com/posts/K8FxfK9GmJfiAhgcT/anthropic-repeatedly-accidentally-trained-against-the-cot) (April 2026); Shlegeris, [A review of "Investigating the consequences of accidentally grading CoT during RL"](https://blog.redwoodresearch.org/p/openai-cot) (May 2026); Kaufman and Westover, [a critique of the Gemini 4 safety reports](https://www.lesswrong.com/posts/DjfeRMnLdNumtcKbK/gemini-4-safety-reports-don-t-demonstrate-low-loss-of) (November 2026). Outside scrutiny so far.
+- METR, [Early work on monitorability evaluations](https://metr.org/blog/2026-01-19-early-work-on-monitorability-evaluations/) (January 2026) and [Frontier Risk Report](https://metr.org/blog/2026-05-19-frontier-risk-report/) (May 2026); Bearman and Davies, [Transparency Disclosures for Chain-of-Thought Monitorability](https://www.iaps.ai/research/transparency-disclosures-for-chain-of-thought-monitorability) (IAPS, November 2026). Existing outside work.
+- Karger et al. (2023), [Forecasting Existential Risk](https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf), and Rethink Priorities, [Cross-Cause Cost-Effectiveness Model](https://github.com/rethinkpriorities/cross-cause-cost-effectiveness-model-public/blob/main/ccm/interventions/intervention_definitions/xrisk_interventions.py). The shared forecasts and the typical cut per dollar.
+- Form 990s of Palisade Research (2023, 2024; [ProPublica](https://projects.propublica.org/nonprofits/organizations/931591014)), Redwood Research (2024) and METR (2024). The size of young AI safety nonprofits.
