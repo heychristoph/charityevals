@@ -1,7 +1,7 @@
 # Audit: juvenile-fish-welfare-charityevals, round 5
 Result: 2.239 ced/$ = 0.0002556 years of healthy life per 1,000 dollars (range 0.000–0.004152, 18% of draws at or below zero, as audit-model prints them: the page's); unchanged from round 4. Verdict: pass.
 Model-sha: 3cc66b5c84364d314117fa00ca420deef9aaca44c0f1625e62c50969d1ef73ec
-Rules: 0.6.2
+Rules: 0.6.3
 Scope: a scoped verification of `git diff 9f927c0e dea46227` for this model: round 4's findings resolved, the `gaps` entries true to the model and write-up, nothing else changed, preflight.
 Preflight: pass (no blocking problem). Lows: fish welfare range swing note; generated/distributions.json out of date (`npx tsx scripts/summaries.ts`). audit-model: 0 findings.
 
