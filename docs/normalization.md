@@ -1723,7 +1723,7 @@ their income with others'; the models of growth and GDP gains say so in their wr
 Applied by scripts/_income-by-size.py: growth-policy-advocacy-aim (its income gap, already in log units, had
 been valued as doublings), health-rd-advocacy-aim and radius-institute-aim (GDP losses over income per person,
 spread thinly) now count 1/ln 2 times their income; the evaluator views keep Ambitious Impact's figures. Every
-other model already counted income by its size. inventory/rule-changes/income-by-size.md lists what moved.
+other model already counted income by its size. inventory/rule-changes/income-by-size.md lists what moved. The audit checklist has no line of its own for it (its word budget): auditors check it here.
 
 ## 3. Invariants
 

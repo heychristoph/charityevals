@@ -53,9 +53,6 @@ Each item is a way a model can count something twice, miss a step or mix units; 
 - [ ] Per person vs. per household; per year vs. per lifetime vs. per program round.
 - [ ] Nominal USD vs. PPP; local currency converted at the right year's `@fx` rate, never a typed one.
 - [ ] Household size from `@household_size.<place>`, not a typed or study-sample figure without reason.
-- [ ] Income by its size per person: a gain of a share x of a person's income for a year is ln(1 + x) of
-      log-consumption (a doubling ln 2); money over income per person ("years of income") spread thinly over
-      many people is one unit each, not a doubling (normalization.md 2.26).
 - [ ] Animal SADs: the `ced_<s>` row's SAD version is the shared figure's (2024 hens out of battery
       cages and meals; 2025 enriched cages, broilers, shrimp).
 - [ ] Signs: downsides as negative shares of value lost, validity as multipliers.
