@@ -14,15 +14,16 @@ Coefficient Giving's page describes the problem as "a gap between what technical
 
 **Who already does parts of it.** No organisation runs this programme as a whole, but several do parts:
 
-1. the UK AI Security Institute runs high-compute elicitation itself, as a government body that briefs its own government;
-2. METR measures how long a task AI agents can do on their own, model by model, a "now vs. then" series for loss of control, and publishes a Frontier Risk Report;
-3. Epoch AI's Benchmarking Hub and Capabilities Index track progress across models;
-4. Palisade Research, a Berkeley nonprofit with a Washington presence, builds demonstrations of control-relevant and cyber capabilities (models hacking a chess game, resisting shutdown, competing in hacking contests) and says it has "briefed dozens of policymakers" ([December 2025](https://www.lesswrong.com/posts/7Jr7matwXHj2Chugw/help-keep-ai-under-human-control-palisade-research-2026));
-5. CivAI gives live demonstrations to officials and civil society, "100+ briefings", mostly on fraud, deepfakes and elections ([about](https://civai.org/about));
-6. AI Digest (Sage) builds interactive explainers of current capabilities;
-7. Irregular and the AI companies' own teams run cyber evaluations, for the companies.
+1. the US Center for AI Standards and Innovation (CAISI, at NIST in Washington) publishes a cyber-capability assessment of notable new models, with how far each is behind the US frontier ("about four months" for GLM-5.3, [September 2026](https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities)), has published a joint assessment with the UK AI Security Institute, and tests models before release under agreements with several AI companies: it briefs the same officials the observatory would;
+2. the UK AI Security Institute runs high-compute elicitation itself, as a government body that briefs its own government;
+3. METR measures how long a task AI agents can do on their own, model by model, a "now vs. then" series for loss of control, and publishes a Frontier Risk Report;
+4. Epoch AI's Benchmarking Hub and Capabilities Index track progress across models;
+5. Palisade Research, a Berkeley nonprofit with a full-time presence in Washington, builds demonstrations of control-relevant and cyber capabilities (models hacking a chess game, resisting shutdown, competing in hacking contests); about half of its 2025 results were cyber, which it says "policymakers frequently ask about", and it has "briefed dozens of policymakers" ([December 2025](https://www.lesswrong.com/posts/7Jr7matwXHj2Chugw/help-keep-ai-under-human-control-palisade-research-2026));
+6. CivAI gives live demonstrations to officials and civil society, "100+ briefings", mostly on fraud, deepfakes and elections ([about](https://civai.org/about));
+7. AI Digest (Sage) builds interactive explainers of current capabilities;
+8. Irregular and the AI companies' own teams run cyber evaluations, for the companies.
 
-The model counts only what the observatory would add to them (below). It also keeps a boundary with the neighbouring ideas on the same page: reviewing the companies' own safety claims is "frontier lab accountability", synthesising published evidence on the risks is "state of AI risk", investigating incidents is "AI incident investigations", and research into models' dangerous propensities is the misalignment red team's and misleadingness evaluations'. The observatory's work is its own new demonstrations of capability, so none of those is counted here.
+The model counts only what the observatory would add to them (below): for the cyber work, which is the most crowded part, that is speed (briefings within weeks of each release), publishing for Congress and the public rather than for one agency, and inference budgets larger than government evaluators use. It also keeps a boundary with the neighbouring ideas on the same page: reviewing the companies' own safety claims is "frontier lab accountability", synthesising published evidence on the risks is "state of AI risk", investigating incidents is "AI incident investigations", research into models' dangerous propensities is the misalignment red team's and misleadingness evaluations', and dangerous-capability audits done for the AI companies under California's SB 53 or New York's RAISE Act are the "independent AI auditors" idea's; the observatory tests released models for decision-makers. The observatory's work is its own new demonstrations of capability, so none of those is counted here.
 
 ### How the impact would happen
 
@@ -32,24 +33,24 @@ Officials who see what a model can do with a large budget today, and how much be
 
 - **What a dollar is**: a dollar of the new charity's budget over its first five years (the site's shared span for ideas). Year one costs the shared first-year budget of a new charity; later years the shared fixed costs (the director, operations, office and travel) plus the research and briefing staff at the shared cost of a year of such work ({{row:research_staff}} people) and about {{row:compute_per_year}} a year of compute, growing into full size at the shared rate. That is about {{row:cost_total}} in all.
 - **Effect**: every dollar of AI work is valued at a typical small AI-safety project's cut in the forecast risk of an AI catastrophe per dollar (Rethink Priorities' cross-cause model; the chances from the Existential Risk Persuasion Tournament's experts, the AI one your slider). The work on cyber offence, {{row:ai_misuse_spend_share}} of the spending and {{row:ai_misuse_cost_share}} of the work counted, takes Rethink's preset for work against misuse, and the rest its preset for work against misalignment. A catastrophe the world survives counts as deaths, valued like every death; the future lost in one humanity doesn't survive counts only with the setting for lives that never start (0% by default).
-- **How far a typical project's effect applies**: {{row:catastrophe_relevant_share}} of the work bears on catastrophic risk (the rest is everyday work and harms below catastrophic scale), at {{row:research_uptake_adj}} of a typical project's uptake, our judgment from young demonstration organisations' briefings and citations.
+- **How far a typical project's effect applies**: {{row:catastrophe_relevant_share}} of the work bears on catastrophic risk (the rest is everyday work and harms below catastrophic scale), at {{row:research_uptake_adj}} times a typical project's uptake for each unit of work, our judgment from young demonstration organisations' briefings and citations.
 - **Years**: a cut in the risk counts for the site's standard years, from about {{row:ai_years_until_effect}} years after the gift (the wait until the money is spent, about {{row:spending_mid_year}} years, plus about a year from a demonstration to its effect), discounted.
-- **Adjustments**: the share of the work no one else would do now ({{row:ai_counterfactual_adj}}); the observatory's share of the resources behind it ({{row:ai_attribution_share_shared}}; it builds on others' task suites), times the mobiliser's share for the officials and companies who act; the site's missing-data discount, since nothing is measured yet.
+- **Adjustments**: the share of the work no one else would do now, judged for each part and weighted by its share of the value: {{row:ai_misuse_counterfactual_adj}} for the cyber work, the part the result rests on and the most crowded, and {{row:ai_misalignment_counterfactual_adj}} for the autonomy and progress work, so {{row:ai_counterfactual_adj}} in all; the observatory's share of the resources behind its own demonstrations ({{row:ai_attribution_share_shared}}; it builds on others' task suites), times the mobiliser's share for the officials and companies who act; the site's missing-data discount, since nothing is measured yet.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event, because an observatory that closes stops its demonstrations and briefings; a running one reaches {{row:scale_share_if_running}} of the hoped-for reach on average, since some stay small. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}. About one draw in five of the simulation is zero: the new charity closes.
 - **Harms and other good**: the race and the information the demonstrations give attackers take {{row:speedup_harm_share}} and {{row:hazard_harm_share}} of the value; good below catastrophic scale adds {{row:unmodelled_benefits_adj}}.
 
 ### What drives the result
 
 - the chance of an AI catastrophe, the typical cut per dollar against misuse, the mobiliser's share and the years a cut counts (shared);
-- the share of the work on cyber misuse: for catastrophes the world survives, Rethink's typical project against misuse cuts deaths far more per dollar than its typical project against misalignment, so the cyber work gives most of the result;
+- the share of the work on cyber misuse: for catastrophes the world survives, Rethink's typical project against misuse cuts deaths far more per dollar than its typical project against misalignment, so the cyber work, a quarter of the spending, gives almost all of the result;
 - how much decision-makers act on what they are shown;
-- how much of it others would show anyway.
+- how much of the cyber work the US and UK government evaluators and Palisade Research would show decision-makers anyway.
 
 ### Biggest uncertainties
 
-- **Whether a demonstration changes anything.** No study measures what a capability demonstration does to decisions or to the risk. Survey experiments find that information about AI shifts people's attitudes for days at least ([Margalit and Raviv, 2026](https://doi.org/10.1017/s0007123425101282)) and that a brief risk frame may not ([Gugushvili and Lennert, 2026](https://doi.org/10.1007/s00146-026-03136-0)), but both are about the public, not officials. The source names a gap rather than a tested way to close it, so the uptake judgment spans about six times.
-- **The mix of the work.** Whether the observatory spends more of its effort on cyber offence or on autonomy and general progress moves the result by about four times across the range, because the shared cuts per dollar for misuse and misalignment differ so much.
-- **What others would do.** The UK AI Security Institute, Palisade Research and METR could grow into much of this work in the next five years; or a new observatory could become the reference the source hopes for.
+- **Whether a demonstration changes anything.** No study measures what a capability demonstration does to decisions or to the risk. Survey experiments find that information about AI shifts people's attitudes for days at least ([Margalit and Raviv, 2026](https://doi.org/10.1017/s0007123425101282)) and that a brief risk frame may not ([Gugushvili and Lennert, 2026](https://doi.org/10.1007/s00146-026-03136-0)), but both are about the public, not officials. The source names a gap rather than a tested way to close it, so the uptake judgment's range is wide (0.4 to 1.2 times a typical project's) and the result carries the site's missing-data discount.
+- **The mix of the work.** Whether the observatory spends more of its effort on cyber offence or on autonomy and general progress moves the result more than three times across the range, because the shared cuts per dollar for misuse and misalignment differ so much.
+- **What others would do.** CAISI and the UK AI Security Institute already publish cyber assessments of new models, and with Palisade Research and METR they could grow into much of this work in the next five years; or a new observatory could become the reference the source hopes for.
 - **Its own harms.** Demonstrations that impress can speed the race as well as caution.
 
 ### What isn't modelled
@@ -61,7 +62,9 @@ Officials who see what a model can do with a large budget today, and how much be
 
 ### How this model was checked
 
-Built with the site's idea recipe on the catastrophic-risk template and checked by the mechanical preflight. The independent audit rounds are recorded here once they are done.
+Built with the site's idea recipe on the catastrophic-risk template and checked by the mechanical preflight, then audited independently.
+
+- **Round 1** (1 high, 2 medium, 6 low). High: the counterfactual missed the US government's own evaluator, CAISI, which publishes cyber assessments of new models, and applied one share to all the work although the cyber work carries the result; it is now judged for each part and weighted by value, the cyber part lower. Medium: the uptake judgment's best guess had been lowered for thin evidence and its ends restated the chance of staying small, both counted elsewhere, so it is now a typical project's; the observatory's share of the credit had counted Palisade Research and CivAI again after the counterfactual, so they are now only there. Lows: Palisade's cyber share corrected to about half, CivAI's pay total corrected, the harm anchors named, the boundary with the independent AI auditors idea stated, and the unused branches filed as the template says.
 
 ### Sources
 
