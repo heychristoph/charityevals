@@ -62,6 +62,11 @@ export const SAD_FACT_VERSION: Record<string, string> = {
   "sad_factors.sads_per_pig_tail_docking_2026": "2026",
   "sad_factors.sads_per_finishing_pig_enrichment_2026": "2026",
   "sad_factors.sads_per_undocked_pig_tail_biting_2026": "2026",
+  "sad_factors.sads_slaughter_violations_pig": "2026",
+  "sad_factors.sads_slaughter_violations_cattle": "2026",
+  "sad_factors.sads_slaughter_violations_poultry": "2026",
+  "sad_factors.sads_per_livestock_slaughter_gap_closed": "2026",
+  "sad_factors.sads_per_poultry_slaughter_gap_closed": "2026",
 };
 
 /** Shared by every family. */
