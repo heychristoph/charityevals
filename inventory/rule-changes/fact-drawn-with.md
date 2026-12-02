@@ -1,8 +1,8 @@
 # Rule change fact-drawn-with (1 Dec 2026)
 
-A shared fact's drawn_with (a fact in its own file) now joins the two facts' draws in the simulation, as a row's drawn_with does; ranges only, best estimates unchanged. Applied by `/tmp/claude-0/-home-user/664ad040-1600-5616-9c8a-e72d9f0dfd99/scratchpad/ai-first/ai-first-animal-incubator/fact_drawn_with.py`; files changed: 2. 0 models moved; 0 receipts re-stamped (headline within 1%), 0 to verify, 0 other models moved more than 2×.
+A shared fact's drawn_with (a fact in its own file) now joins the two facts' draws in the simulation, as a row's drawn_with does; ranges only, best estimates unchanged. Applied in commit 58fbf1ed (src/engine/montecarlo.ts and its test); files changed: 2. 0 models moved; 0 receipts re-stamped (headline within 1%), 0 to verify, 0 other models moved more than 2×.
 
-Rules 0.5.11 → 0.5.12 (patch); 0 receipts moved to 0.5.12, the 0 to verify stay on theirs until verified.
+Rules 0.5.11 → 0.5.12 (patch, the same release as that day's new SAD fact version; montecarlo.ts is not among the files the rules fingerprint tracks); 0 receipts moved to 0.5.12, the 0 to verify stay on theirs until verified.
 
 ## Verification list
 

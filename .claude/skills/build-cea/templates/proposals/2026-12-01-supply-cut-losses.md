@@ -16,7 +16,7 @@ retirements, ...)"), but one model types such a loss anyway, so the site does no
 - **insect-farming-lmics-charityevals** (idea) types a producers' loss (`net_surplus_share`, `producers_loss_uov`)
   added after its round-1 audit. It takes the loss on the net fall in production (units not produced × the net share).
 - **The coal retirements** (Sierra Club Foundation, Earthjustice) count none: "settlements and orders plant by plant,
-  for which no regulator's impact analysis gives a cost, so none is counted". THL's court case on fast-growing breeds,
+  for which no regulator's impact analysis gives a cost, so none is counted". a court case on fast-growing breeds,
   its local rules, and welfare technology's voluntary switch count none either.
 
 So one model counts a supply cut's loss and the others do not, and the one that counts it uses a base the farm

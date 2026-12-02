@@ -1,6 +1,6 @@
 # Audit: ai-diet-coach-charityevals, round 3
 Result: 6.182 ced/$ = 0.0007057 years of healthy life per 1,000 dollars (range 0.000–0.006630, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 0.0002199 (×3.21). Verdict: pass.
-Model-sha: f0760057824bade02484d251b651d7597dfe7fb6d2229088ac1647766c9d3d6f
+Model-sha: ee51b286dcd84ae6b023d0c3a745de703a253d819dcc9ae53eb45c9f427924d0
 Rules: 0.5.11
 Scope: a scoped verification of commit 020039c5, "ai-diet-coach: fix audit round 2". It covers round 2's two mediums, the changes made for them, and any new high or medium those changes introduced. It also covers the new shared fact `@diet_effects.seafood_net_kg_co2e_per_kg` (source, range, INV-4) and whether good-food-institute-charityevals, which now reads it, is unchanged. The programme is unchanged: the US AI-coached 30-day plant-based challenge, years 2–5 cohorts, `theoretical`.
 Preflight: pass (the given preflight-r3 output). Two low lines say generated/distributions.json and generated/usage.json are out of date; run `npx tsx scripts/summaries.ts`. audit-model exits 0. Its lint has one low (the spread), and the summary already says so. No invariant is violated.
@@ -42,3 +42,5 @@ Peers: 3.2× the median of the ranked animal-welfare models, within 10×. As in 
 What would most improve the model: a current, verifiable US cost per sign-up for a free diet challenge (`cost_per_registration`); then a 6–12-month follow-up of a challenge's effect (`tail_years`).
 
 Re-stamped (1 Dec 2026): Round 3's lows fixed: stale wording and labels (wording only). Mechanical: headline unchanged, against 020039c5.
+
+Re-stamped (2 Dec 2026): tail_discount's formula written as a division (same value) so the derivation display reads it back exactly. Mechanical: headline unchanged, against 8df1c77b.
