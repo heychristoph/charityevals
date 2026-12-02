@@ -1777,7 +1777,12 @@ only as a multiple (a grant, a value-of-information sheet) would count as income
   read the government figure without its split).
 - GiveWell sheets that state a health programme's value only as a multiple of cash (grants, value of
   information, incubation) carry a row `value_mix` that the result reads; two that start from a typed multiple
-  for deaths under five alone (AMF Chad 2026, IRC's vaccines sheet) multiply it by `$life_value_multiplier`.
+  for deaths under five alone (AMF Chad 2026, IRC's vaccines sheet) multiply it by `$life_value_multiplier`. So
+  do the two early New Incentives sheets (2018 with baseline rates, its June 2019 endline update), in a row
+  `life_equivalents`: they already count income as deaths' equivalents (income over `$life_value_multiplier`),
+  so their multiple is in deaths throughout, and splitting it again would count four fifths of a death as
+  income. Their one column with typed weights (0.03 and 0.14) reads its death's weight times
+  `$life_value_multiplier`, as the other columns do.
 - Not split: multiples that are income already (cash, deworming, agriculture, migration, education, lead and
   iron's IQ gains), and full models, which value their deaths and health live.
 
