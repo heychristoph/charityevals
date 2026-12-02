@@ -504,7 +504,7 @@
   {
    "id": "share_field_screened_if_full",
    "section": "reach",
-   "label": "Share of the field's trials screened and followed through, at the planned size",
+   "label": "Share of the trials left screened and followed through, at the planned size",
    "format": "percent",
    "formula": "min(1, hours_available / hours_needed)",
    "explainer": "The hours the budget buys over the hours the trials left need, capped at all of them. The team is sized so that at AI-first speed it screens them all in four years; checked by hand the same team would screen most but not all of them (about seven-eighths at the defaults). What limits the good done is what review groups and guideline panels do with the flags (p_success below)."
@@ -644,7 +644,7 @@
     "quote": "led to a change in the direction of the pooled effect in 8.4% (95% CI 6.8% to 10.1%) and in its statistical significance in 16.0% (14.2% to 17.9%) ... Evidence from 68 systematic reviews with conclusions distorted by retracted trials was used in 157 guideline documents. ... Most the systematic reviews that synthesised retracted trials did not make a correction",
     "retrieved": "2026-12-01"
    },
-   "explainer": "Anchors: (1) removing retracted trials reversed the direction of the pooled effect in 8.4% of meta-analyses and changed its significance in 16% (Xu et al. 2025): a reversal is the case where the corrected answer points the other way; (2) in COVID-19 reviews, excluding trials that failed the integrity assessment changed the direction of effect estimates only rarely (Weibel et al. 2026); (3) the known cases of harm unmasked, perioperative beta-blockers after the DECREASE trials and hydroxyethyl starch after Boldt's, are few among many retractions. A tenth in the middle; the rest show that a recommended intervention does less than thought (calcium for pre-eclampsia in the 2025 Cochrane update)."
+   "explainer": "Anchors: (1) of the meta-analyses whose result changed when retracted trials were removed (20.6% of those with one), about a fifth reached a completely different conclusion (3.9%, direction and significance both changed: Xu et al. 2025), and most of those lost a benefit the retracted trials had created, which is a redirect, not an unmasking; unmasking a real benefit or harm is a smaller share than that fifth; (2) in COVID-19 reviews, excluding trials that failed the integrity assessment changed the direction of effect estimates only rarely (Weibel et al. 2026); (3) the known cases of harm unmasked, perioperative beta-blockers after the DECREASE trials and hydroxyethyl starch after Boldt's, are few among many retractions. A tenth in the middle; the rest show that a recommended intervention does less than thought (calcium for pre-eclampsia in the 2025 Cochrane update)."
   },
   {
    "id": "gain_unmasking",
@@ -658,6 +658,13 @@
     "high": 0.4
    },
    "kind": "judgment",
+   "source": {
+    "title": "WOMAN Trial Collaborators (2017), Effect of early tranexamic acid administration on mortality, hysterectomy, and other morbidities in women with post-partum haemorrhage (WOMAN), Lancet 389:2105-2116",
+    "url": "https://doi.org/10.1016/S0140-6736(17)30638-4",
+    "page": "Abstract, Findings",
+    "quote": "Death due to bleeding was significantly reduced in women given tranexamic acid (155 [1.5%] of 10 036 patients vs 191 [1.9%] of 9985 in the placebo group, risk ratio [RR] 0.81, 95% CI 0.65-1.00; p=0.045)",
+    "retrieved": "2026-12-01"
+   },
    "explainer": "Anchors: maternal interventions that work cut their outcome by about a fifth (tranexamic acid: deaths from bleeding, risk ratio 0.81 in the WOMAN trial, Lancet 2017) to a half (magnesium sulfate: eclampsia, 0.42 in the Magpie trial, Lancet 2002); the outcome is part of the patients' burden, and a corrected question moves care between options rather than from none to the best, so less than the full effect. Our judgment."
   },
   {
@@ -1167,7 +1174,7 @@
  "beneficiaries": "world",
  "beneficiaries_note": "Our idea model: the world's maternal and preterm-birth burden whose care WHO's guidelines and Cochrane's reviews decide, almost all of it in low- and middle-income countries; spread by world population, as for research results that reach everywhere.",
  "story": {
-  "sentence": "$1,000 to a new charity screening the trials behind guidelines for mothers' and newborns' care would check about **{1000 * field_trials * share_field_screened_if_full * scale_share_if_running / cost_total} trials** for fabricated or untrustworthy data and take the problems it finds to the reviews and guidelines that rely on them, if the charity keeps going.",
+  "sentence": "$1,000 to a new charity screening the trials behind guidelines for mothers' and newborns' care would check about **{1000 * trials_to_screen * share_field_screened_if_full * scale_share_if_running / cost_total} trials** for fabricated or untrustworthy data and take the problems it finds to the reviews and guidelines that rely on them, if the charity keeps going.",
   "questions": {
    "share_unmasking": "How often does a correction reveal a treatment that really works, or one that harms?",
    "gain_unmasking": "How much healthier are the patients when it does?",
@@ -1183,15 +1190,15 @@
     "text": "given to the new charity in its first five years"
    },
    {
-    "op": "× {field_trials * share_field_screened_if_full * scale_share_if_running / cost_total}",
+    "op": "× {trials_to_screen * share_field_screened_if_full * scale_share_if_running / cost_total}",
     "text": "trials screened and followed through per dollar"
    },
    {
-    "total": "1000 * field_trials * share_field_screened_if_full * scale_share_if_running / cost_total",
+    "total": "1000 * trials_to_screen * share_field_screened_if_full * scale_share_if_running / cost_total",
     "text": "trials screened, if the charity keeps going"
    },
    {
-    "op": "× {result / (1000 * field_trials * share_field_screened_if_full * scale_share_if_running / cost_total)}",
+    "op": "× {result / (1000 * trials_to_screen * share_field_screened_if_full * scale_share_if_running / cost_total)}",
     "text": "years of healthy life for each, through the reviews and guidelines corrected and the care that follows, after shared credit and the chance the charity closes"
    },
    {
