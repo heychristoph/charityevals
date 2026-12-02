@@ -36,7 +36,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 ### Biggest uncertainties
 
-- **Which practices, and how much they spare.** Trials of nursery practices measure survival and growth, not suffering. The research year exists to answer this; until it does, the figure per larva spans about twenty-five-fold.
+- **Which practices, and how much they spare.** Trials of nursery practices measure survival and growth, not suffering. The research year exists to answer this; until it does, the figure per larva spans about twenty-fold.
 - **Young fish's capacity to suffer.** Larval zebrafish respond to noxious stimuli days after hatching, but evidence of felt pain at that age is thinner than for adults.
 - **Reach.** Whether a small charity can change practice at 20 to 40 of India's two thousand or more hatcheries in five years is a guess.
 
