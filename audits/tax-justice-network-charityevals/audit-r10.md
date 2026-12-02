@@ -1,7 +1,7 @@
 # Audit: tax-justice-network-charityevals, round 10 (verification of round 9 finding 1 and 2)
 Result: 0.005594 uov/$ = 2.797 years of healthy life per 1,000 dollars. Verdict: pass.
 Verdict: pass
-Model-sha: 9f0af621abe2582dd5d0dea15ba5f3ce30480bfe8b1facfe00d748dad847d40d
+Model-sha: 295b31f7fc4be7558caf931fb4778533c52706cba4f41f9710b4c13b64eff6bd
 Rules: 0.3.13
 
 Previous round: finding 1 (medium) resolved: a_movement_credit 0.35 (0.2-0.6) and b_movement_credit 0.5 (0.3-0.8), governments that pushed on their own account (G20 2009, FATCA, EU directives; African Group) named as co-campaigners, only secretariats and applying/enforcing governments as adopters, as proposed. Finding 2 (low) resolved: the adjustments section explainer now reads "civil society's share among those who campaigned for it".
@@ -24,3 +24,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline 0.7296 → 0.7296 (−1.1e-14%), against 6b6868f4.

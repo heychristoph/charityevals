@@ -3,7 +3,8 @@
 // WELLBYs as through the GBD disability weights on the PHQ-9 that SoGive's model goes
 // through. The default is a number (a slider), so this keeps it in step with the facts. The
 // rate is in healthy years per WELLBY, so the two routes agree at any "Healthy year vs doubled-income
-// year": neither moves with that slider.
+// year": neither moves with that slider. Since 2026-12-02 that slider is set from it in turn: a doubled-income
+// year is worth 0.3 points of life satisfaction (McGuire 2026), so income, health and wellbeing share one scale.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -27,6 +28,14 @@ describe("WELLBY calibration", () => {
     expect(best(u.value)).toBeCloseTo(calibrated, 7);
     // Healthy years per SD-year, both routes, at the default.
     expect(wellbysPerSd * best(u.value)).toBeCloseTo(sd * perPoint, 7);
+  });
+
+  it("the healthy-year rate's default makes a doubled-income year worth 0.3 points of life satisfaction (owner, 2026-12-02)", () => {
+    const perDoubling = (read("facts/wellby_factors.json").rows as (Row & { value: { low: number; best: number; high: number } })[]).find((r) => r.id === "ls_points_per_doubling")!.value;
+    const rate = assumption("uov_per_daly").value as { low: number; best: number; high: number };
+    expect(rate.best).toBeCloseTo(1 / (perDoubling.best * best(assumption("daly_per_wellby").value)), 3);
+    expect(rate.low).toBeCloseTo(1 / (perDoubling.high * best(assumption("daly_per_wellby").value)), 3);
+    expect(rate.high).toBeCloseTo(1 / (perDoubling.low * best(assumption("daly_per_wellby").value)), 3);
   });
 
   it("holds at any healthy-year rate: the WELLBY unit converts in healthy years (its units of value cancel)", () => {

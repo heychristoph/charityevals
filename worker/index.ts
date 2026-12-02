@@ -1,11 +1,13 @@
-// The site is static: Cloudflare serves dist/ directly. This Worker only runs for /api/* and /mcp (see
-// run_worker_first in wrangler.jsonc) and handles three things: the MCP server for AI assistants
+// The site is static: Cloudflare serves dist/ directly. This Worker only runs for /api/*, /mcp and
+// /data/library.json (see run_worker_first in wrangler.jsonc; that file is served from its gzipped copy,
+// worker/library-file.ts) and otherwise handles three things: the MCP server for AI assistants
 // (worker/mcp/, answering from the build's /data/mcp-*.json files); the "suggest a charity" form, sent
 // through Email Routing, which only delivers to the account's verified destination addresses (the
 // secret SUGGEST_TO, the inbox hello@charityevals.org forwards to); and visitor analytics events,
 // written to Workers Analytics Engine (worker/events.ts, docs/analytics.md).
 
 import { toDataPoint } from "./events";
+import { LIBRARY_PATH, libraryFile } from "./library-file";
 import { DAILY_CUSTOM } from "./mcp/budget";
 import { cached, cachedLoader, LoadError, type LibraryInput } from "./mcp/library";
 import { handleMcp, type RateLimiter } from "./mcp/server";
@@ -156,6 +158,7 @@ export default {
     if (pathname === "/mcp" || pathname === "/mcp/") return handleMcp(request, mcpContext(env, new URL(request.url).origin), (env as McpEnv).MCP_LIMITER);
     if (pathname === "/api/suggest") return suggest(request, env);
     if (pathname === "/api/event") return event(request, env);
+    if (pathname === LIBRARY_PATH) return libraryFile(request, env.ASSETS);
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;

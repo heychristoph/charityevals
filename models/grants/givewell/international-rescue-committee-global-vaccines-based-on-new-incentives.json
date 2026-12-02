@@ -9666,7 +9666,7 @@
         "cell": "Inputs!H337"
       },
       "explainer": "Reads the figure every GiveWell model shares: Counterfactual value of a dollar of domestic government spending (GiveWell) (`@givewell_shared.cf_value_government`), the same number as this sheet's.\n\nGW analysis GW's analysis of the counterfactual value of other actors' spending",
-      "formula": "@givewell_shared.cf_value_government",
+      "formula": "(@givewell_shared.cf_value_government * $government_value_multiplier)",
       "expected": 0.005057
     },
     {
@@ -9777,7 +9777,7 @@
         "cell": "Inputs!H338"
       },
       "explainer": "Reads the figure every GiveWell model shares: Counterfactual value of a dollar of Gavi spending (GiveWell) (`@givewell_shared.cf_value_gavi`), the same number as this sheet's.\n\nGW analysis GW's analysis of the counterfactual value of other actors' spending",
-      "formula": "@givewell_shared.cf_value_gavi",
+      "formula": "(@givewell_shared.cf_value_gavi * $gavi_value_multiplier)",
       "expected": 0.007
     },
     {
@@ -10075,7 +10075,7 @@
       "label": "Final cost-effectiveness in terms of multiples of GiveDirectly's unconditional cash transfer program (Bauchi)",
       "section": "simple_cea",
       "unit": "xcash",
-      "formula": "(initial_cost_effectiveness_in_terms_of_multiples_of_givedire / mortalities_averted_before_age_five_bauchi * (1 + adjustment_for_additional_program_benefits_and_downsides_bau) * (1 + adjustment_for_grantee_level_factors_bauchi) * (1 + sum(adjustment_for_leverage_bauchi, adjustment_for_funging_bauchi))) * if($resource_shares, total_spending_contributed_by_grantee_bauchi_2 / (total_spending_contributed_by_grantee_bauchi_2 + spending_by_others), 1)",
+      "formula": "(initial_cost_effectiveness_in_terms_of_multiples_of_givedire * $life_value_multiplier / mortalities_averted_before_age_five_bauchi * (1 + adjustment_for_additional_program_benefits_and_downsides_bau) * (1 + adjustment_for_grantee_level_factors_bauchi) * (1 + sum(adjustment_for_leverage_bauchi, adjustment_for_funging_bauchi))) * if($resource_shares, total_spending_contributed_by_grantee_bauchi_2 / (total_spending_contributed_by_grantee_bauchi_2 + spending_by_others), 1)",
       "expected": 28.94472609,
       "explainer": "With credit by share of resources, times the grantee's share of everyone's spending (its own plus what the government and Gavi spend on the extra vaccinations)."
     },

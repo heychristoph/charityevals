@@ -1,7 +1,7 @@
 # Audit: animal-clauses-ai-policy-charityevals, round 4
 Result: −5.935 ced/$ = −0.000678 years of healthy life per 1,000 dollars (range −0.001730 – 0.000, 100% of draws at or below zero, as audit-model prints them: the page's); cause median 0.000220 (×−3.1). Verdict: pass.
 Model-sha: 5c24ee24bda8560fe127e80b0551cede04bb35780a2c910e4dc8665d8cad06f0
-Rules: 0.6.1
+Rules: 0.6.3
 Scope: unchanged from rounds 1 to 3 (idea model; a new policy group in Germany asking that the authorities AI-screen the footage under the slaughterhouse camera duty passed 5 November 2026; budget $1.602M over five years). Scoped verification of round 3's one medium and of the builder's fix commit 2c2e7986 (model `summary`, write-up lead, first drivers bullet and audit-history paragraph). The commit changes text only: the result is unchanged (−0.0006776, as in rounds 2 and 3).
 Preflight: pass (no blocking line; run 23:12, after the fix commit at 23:08). One low: generated/distributions.json out of date (open since round 1, a low).
 Previous round:

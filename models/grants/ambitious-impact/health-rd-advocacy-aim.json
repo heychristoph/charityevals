@@ -804,12 +804,12 @@
   },
   {
    "id": "income_years_per_daly",
-   "label": "Years of income worth one healthy year",
+   "label": "Years of income spread over everyone, worth one healthy year",
    "section": "bottom_line",
    "format": "number",
-   "formula": "$uov_per_daly / (ln(2) * $uov_per_ln_consumption)",
+   "formula": "$uov_per_daly / $uov_per_ln_consumption",
    "published": 2.8,
-   "explainer": "**Changed for consistency.** Ambitious Impact counts one DALY as 2.8 years of income (its moral weight row), kept in the evaluator view. Our view decomposes AIM's income part the site's way (docs/normalization.md, decision of 2026-10-31, 4): a year of the bearers' income is a doubling for a year, ln 2 of log-consumption, worth the shared value of income in units of value, converted to healthy years at the shared rate ({{row:income_years_per_daly}} years of income per healthy year at your values), so this model moves with both sliders like every income model."
+   "explainer": "**Changed for consistency.** Ambitious Impact counts one DALY as 2.8 years of income, kept in the evaluator view. A gain of a share x of a person's consumption for a year is ln(1 + x) of log-consumption (docs/normalization.md 2.26, by its size per person); the income here is a GDP gain over income per person, spread over the world's people roughly in proportion to income, so each person gains a tiny share x (drug resistance's GDP loss is about 0.3% of world GDP a year in 2020 and the share averted a small part of it), and a year of income spread so thinly is ln(1 + x)/x = one unit of log-consumption (1.44 doublings), not a doubling. That unit is worth the shared value of income in units of value, converted to healthy years at the shared rate ({{row:income_years_per_daly}} years of income per healthy year at your values), so this model moves with both sliders like every income model (docs/normalization.md, decision of 2026-10-31, 4)."
   },
   {
    "id": "gdp_loss_bearers_income",
@@ -854,7 +854,7 @@
    "label": "Healthy years a dollar of the displaced aid research would have brought",
    "section": "bottom_line",
    "format": "number",
-   "formula": "@aid_value.oda_vs_cash * @cash.uov_per_dollar / $uov_per_daly",
+   "formula": "(@aid_value.oda_vs_cash * $oda_value_multiplier) * @cash.uov_per_dollar / $uov_per_daly",
    "published": 0.0006379158,
    "explainer": "**Changed for consistency.** Ambitious Impact assumes the UK money would otherwise fund the Department for International Development's average research, at DFID's own benefit-cost ratio of 7, its dollars valued like the GDP losses: 7 / (2.8 x $3,919) = 0.00064 DALYs a dollar, kept in the evaluator view. The site values aid money a campaign displaces one way (docs/normalization.md 2.20): what a dollar of a rich country's aid budget does, as a multiple of cash to the very poor (@aid_value.oda_vs_cash), there being no site figure for development research."
   },
@@ -926,7 +926,7 @@
    "mobiliser_share": 1
   }
  },
- "summary": "Ambitious Impact's 2020 estimate (as Charity Entrepreneurship) for a new charity that would research which publicly funded research does the most good and lobby a rich country's government to pay for it, modelled as getting the UK to add $9 million a year for five years to research on drug-resistant infections. AIM considered the idea and did not recommend it; no charity was founded to run it. A re-implementation of the sheet's point-estimate tab: a 2% chance of winning the money, whose research averts a small share of the deaths and world GDP losses AIM projects from drug resistance to 2050, less the good the money would have done in the UK's aid research, over the charity's ten years of costs. AIM's cost per DALY-equivalent there is $130 (a benefit-cost ratio of 85 to 1); the report's headline, $95 (115 to 1), is the mean of the sheet's 1,000-draw simulation (median 83 to 1), and the CEA section's '95 to 1' beside the same interval is a slip for 115. Our view values the deaths at the world's ages of deaths from drug resistance instead of AIM's 30 healthy years each, counts only the part of the GDP loss that isn't the dead's own lost output (a quarter, our judgment), values it as a share of world income at the site's value of a doubled income instead of 2.8 years of sub-Saharan income per DALY, values the displaced money as aid, counts the extra funding for the shared years a won policy counts, and gives the charity its share of the good the government's money does. The displaced aid then offsets much of the gain. The estimate is mostly uncertainty: a 2% chance, and AIM's ranges on growth over 30 years.",
+ "summary": "Ambitious Impact's 2020 estimate (as Charity Entrepreneurship) for a new charity that would research which publicly funded research does the most good and lobby a rich country's government to pay for it, modelled as getting the UK to add $9 million a year for five years to research on drug-resistant infections. AIM considered the idea and did not recommend it; no charity was founded to run it. A re-implementation of the sheet's point-estimate tab: a 2% chance of winning the money, whose research averts a small share of the deaths and world GDP losses AIM projects from drug resistance to 2050, less the good the money would have done in the UK's aid research, over the charity's ten years of costs. AIM's cost per DALY-equivalent there is $130 (a benefit-cost ratio of 85 to 1); the report's headline, $95 (115 to 1), is the mean of the sheet's 1,000-draw simulation (median 83 to 1), and the CEA section's '95 to 1' beside the same interval is a slip for 115. Our view values the deaths at the world's ages of deaths from drug resistance instead of AIM's 30 healthy years each, counts only the part of the GDP loss that isn't the dead's own lost output (a quarter, our judgment), values it as a share of world income at the site's value of income (one unit of log-consumption per year of income spread over everyone) instead of 2.8 years of sub-Saharan income per DALY, values the displaced money as aid, counts the extra funding for the shared years a won policy counts, and gives the charity its share of the good the government's money does. The displaced aid then offsets much of the gain. The estimate is mostly uncertainty: a 2% chance, and AIM's ranges on growth over 30 years.",
  "theoretical": {
   "reason": "Ambitious Impact's estimate of an idea it considered in 2020 and did not recommend; no charity was founded to run it.",
   "url": "https://3394c0c6-1f1a-4f86-a2db-df07ca1e24b2.filesusr.com/ugd/9475db_64535fca68374192acb24ab4cb6a31d1.pdf",

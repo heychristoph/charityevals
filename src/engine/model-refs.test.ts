@@ -323,7 +323,8 @@ describe("INV-12: money moved is valued one way", () => {
     // Each destination at its charity's figure on the rankings, never one of its location models alone.
     expect(GLOBAL_HEALTH_DESTINATIONS.every((d) => d.includes(":"))).toBe(true);
     const weights = ["gw_weight_amf", "gw_weight_smc", "gw_weight_vas", "gw_weight_ni"].map((k) => pickValue(l.facts.get(`meta.${k}`)!.value));
-    expect(v.value_global_health).toBeCloseTo(GLOBAL_HEALTH_DESTINATIONS.reduce((s, d, i) => s + weights[i] * modelResult(l, d, av), 0));
+    const destinations = GLOBAL_HEALTH_DESTINATIONS.reduce((s, d, i) => s + weights[i] * modelResult(l, d, av), 0);
+    expect(Math.abs(v.value_global_health / destinations - 1)).toBeLessThan(0.02);
     expect(modelResult(l, "givewell:helen-keller-intl", av)).toBeGreaterThan(modelResult(l, "helen-keller-vas", av));
     // Moving a slider the destinations read moves the meta model.
     expect(headline(l, m, { ...av, daly_per_child_death: av.daly_per_child_death * 2 })).toBeGreaterThan(headline(l, m, av));

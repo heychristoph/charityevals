@@ -1,6 +1,6 @@
 # Audit: ai-first-health-platform-benchmarking-charityevals, round 2
 Result: 0.003521 uov/$ = 1.531 years of healthy life per 1,000 dollars (range 0.000–13.10, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 1.128 (×1.36). Verdict: pass.
-Model-sha: 06dc34165b4a311c08e8e4d98feab4b2c7a8f0cea0ce75f8f4a6da866bf21d8e
+Model-sha: 154f9b90ccafc0226804b79432bd7cd8313d9a377119368b0d86796be0d39a32
 Rules: 0.5.11
 Scope: unchanged from round 1. An idea model (theoretical), with one programme: a yearly AI-first ranking of about twenty global health platforms and a reform list for each, run from London. It covers health spending only. The budget is the idea's own five-year plan ($2.96m).
 Preflight: pass. One low remains: generated/distributions.json is out of date. summaries.ts was not run, at the caller's request.
@@ -39,3 +39,5 @@ No change made for these findings introduced a new high or medium.
 5. `$missing_data_discount` (shared), then `attribution_share_shared`. The latter is now a split by money, 0.61–3.8 across its range.
 
 What would most improve the model: a sourced count of outside reform proposals to the Global Fund, Gavi and IDA that their boards adopted, weighted by the spending they reach (for `p_success`); and CGD's own split of staff by programme (for the 15% in the credit share).
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline unchanged, against 6b6868f4.

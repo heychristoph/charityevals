@@ -1,5 +1,6 @@
 // The MCP server's files (/data/mcp-*.json, /data/mcp/<id>.json): every value set precomputed at the
 // pages' figures, a get_model answer per id, and a library half the size that still rebuilds them.
+import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { lib } from "./data";
 import { figureOf } from "./open-data";
@@ -7,11 +8,14 @@ import { libraryFrom } from "../../worker/mcp/library";
 import { LiveFigures } from "../../worker/mcp/catalogue";
 import { GET as resultsGet } from "../pages/data/mcp-results.json";
 import { GET as libraryGet } from "../pages/data/mcp-library.json";
-import { GET as fullLibraryGet } from "../pages/data/library.json";
+import { GET as fullLibraryGet } from "../pages/data/library.json.gz";
 import { GET as answerGet, getStaticPaths } from "../pages/data/mcp/[id].json";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const call = (get: any, params: Record<string, string> = {}) => (get({ params }) as Response).text();
+// /data/library.json is built gzipped (src/pages/data/library.json.gz.ts).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const gunzipped = async (get: any) => gunzipSync(Buffer.from(await (get({ params: {} }) as Response).arrayBuffer())).toString("utf8");
 
 describe("MCP files", () => {
   it("hold every figure at the defaults and under every value set, at the pages' figures", async () => {
@@ -40,7 +44,7 @@ describe("MCP files", () => {
 
   it("give a library half the size of library.json that computes the same figures", async () => {
     const slim = await call(libraryGet);
-    expect(slim.length).toBeLessThan((await call(fullLibraryGet)).length / 1.8);
+    expect(slim.length).toBeLessThan((await gunzipped(fullLibraryGet)).length / 1.8);
     const loaded = libraryFrom(JSON.parse(slim));
     expect(loaded.lib.errors).toEqual([]);
     const results = JSON.parse(await call(resultsGet));
