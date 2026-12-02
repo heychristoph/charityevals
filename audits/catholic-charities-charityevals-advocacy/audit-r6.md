@@ -1,6 +1,6 @@
 # Audit: catholic-charities-charityevals-advocacy, round 6
 Result: 2.484e-5 uov/$ = 0.0108 years of healthy life per 1,000 dollars (range 0.00025–0.0618, 4% of draws at or below zero, as audit-model prints them: the page's); cause median 0.936 (×0.0115). Verdict: pass.
-Model-sha: 8d2fa1e3bd7390e3f33db3207e77075f3dcba2164f4943088adaa5b67d531410
+Model-sha: 9e305f582aaa30dec25c86213a833332753dcf9e178beaa01ed7c5cd00eeb9b1
 Rules: 0.5.1
 Scope: unchanged. Social policy, a past average over fiscal 2021–2025 in 2025 prices. The model has two branches: the July 2025 housing credit expansion, and the 2025 law's charitable deduction for non-itemisers. This round is a scoped verification of round 5's two mediums, the changes made for them and for lows 3–6 (`git diff 7e195d82 e6a2a815`), and any new high or medium those changes introduced.
 Preflight: pass (lows only: generated/distributions.json has no simulation for this model and generated/usage.json is out of date; run `npx tsx scripts/summaries.ts`). The preflight was run on e6a2a815, and the model, facts and scripts are as committed.
@@ -56,3 +56,5 @@ The result is still about a hundredth of the cause's median. The rows that expla
 What would most improve the model:
 1. A source for the share of small, non-itemising donors' giving that goes abroad (the Philanthropy Panel Study by subsector and income).
 2. A sourced switcher fall from TPC's microsimulation.
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline unchanged, against 6b6868f4.

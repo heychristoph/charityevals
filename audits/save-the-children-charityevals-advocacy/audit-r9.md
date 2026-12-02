@@ -10,7 +10,7 @@ Checked: value 0.15 (0.05-0.35) unchanged; the four classes unchanged (tcl, gavi
 No findings.
 
 Verdict: pass
-Model-sha: 01ba7174475bcc63fedbc88e44aba0ed783121fffbe1caa0de155e53cc2f7a84
+Model-sha: eae6926e5ac4b0c40f9e07bd929492a5bb2bed1d09eff147baa63b604badd495
 Rules: 0.3.13
 
 Re-stamped (17 Nov 2026), rule credit-switch-co-funders: Credit rule 2.24, step 6: the co-funder switch counts co-funders only; the donors whose money a mover moves are mobilised (under mobiliser_share), so their new money leaves donor_cost_share. Only results with the switch on move. Mechanical: headline unchanged, against the tree before the rule.
@@ -20,3 +20,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline unchanged, against 6b6868f4.

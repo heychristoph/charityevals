@@ -602,7 +602,7 @@
       "section": "effect",
       "label": "Value of a dollar of aid where the proposals send it (units of value)",
       "format": "small",
-      "formula": "health_share_destination * (global_fund_weight * @givewell_shared.cf_value_global_fund + (1 - global_fund_weight) * @givewell_shared.cf_value_gavi) + (1 - health_share_destination) * (cash_share_of_nonhealth + (1 - cash_share_of_nonhealth) * @aid_value.development_vs_cash) * @cash.uov_per_dollar",
+      "formula": "health_share_destination * (global_fund_weight * (@givewell_shared.cf_value_global_fund * $global_fund_value_multiplier) + (1 - global_fund_weight) * (@givewell_shared.cf_value_gavi * $gavi_value_multiplier)) + (1 - health_share_destination) * (cash_share_of_nonhealth + (1 - cash_share_of_nonhealth) * @aid_value.development_vs_cash) * @cash.uov_per_dollar",
       "explainer": "Aid whose use is known takes that use's figure (docs/normalization.md 2.20): health money at GiveWell's values of a Global Fund and a Gavi dollar (about 4.6 and 2.1 times cash), cash transfers at the value of cash (@cash.uov_per_dollar), other development programmes at the shared value of development aid of a known kind (@aid_value.development_vs_cash, half of cash, a fifth to all of it)."
     },
     {
@@ -610,7 +610,7 @@
       "section": "effect",
       "label": "Value of a dollar of the aid it is taken from (units of value)",
       "format": "small",
-      "formula": "@aid_value.oda_vs_cash * @cash.uov_per_dollar",
+      "formula": "(@aid_value.oda_vs_cash * $oda_value_multiplier) * @cash.uov_per_dollar",
       "explainer": "The money comes out of the rest of a fixed aid budget, and which lines give way is the Foreign Office's choice, so it is valued at the site's shared value of a dollar of a donor's aid budget whose use isn't known (@aid_value.oda_vs_cash, about 1 times cash, 0.4 to 2)."
     },
     {

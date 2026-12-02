@@ -147,7 +147,8 @@ describe("invariant checks", () => {
     const m = l.models.get("good")!;
     const deathsPart = (a: Record<string, number>) => headline(l, m, a) - headline(l, m, a, { uov_valued_outside_wellbys: 0 });
     expect(deathsPart({ ...av, daly_per_wellby: av.daly_per_wellby * 3 })).toBeCloseTo(deathsPart(av), 9);
-    expect(deathsPart(av)).toBeCloseTo((0.0001 * 116.25262 / av.uov_per_daly) * 1000, 6);
+    // A young child's death in healthy years ($daly_per_child_death), whatever a healthy year is worth.
+    expect(deathsPart(av)).toBeCloseTo((0.0001 * 116.25262 * (av.daly_per_child_death / 116.25262)) * 1000, 6);
   });
 
   it("INV-18 wants every past average, and nothing else, to read its next-dollar figure", () => {

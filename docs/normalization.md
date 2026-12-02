@@ -57,12 +57,38 @@ builds this from the unit's `to_common` and cancels `uov_per_daly`; the recipes 
 
 ### 2.1 Income and other GiveWell value: units of value (`uov`)
 
-`healthy years = UoV / $uov_per_daly` (default 2.3, GiveWell's).
+`healthy years = UoV / $uov_per_daly` (default 51.0609 since 2026-12-02, calibrated on life satisfaction (below); GiveWell's 2.3
+in its evaluator views and until then).
 
 GiveWell's own moral weights (116.25 UoV per under-5 death, 1/ln 2 per doubling of consumption,
 2.3 UoV per DALY, its Moral Weights page, 2025) stay in layer E, linked to `$life_value_multiplier`,
 `$uov_per_ln_consumption`, `$uov_per_daly` and pinned in the evaluator view. Say plainly on /method
 that a "healthy year" from a GiveWell model is GiveWell's value divided by 2.3, not a counted DALY.
+
+**Calibrated on life satisfaction (owner, 2026-12-02).** People whose income doubles report about 0.3 points more
+life satisfaction (0–10) while it lasts: 0.2 to 0.4 in studies of individuals (McGuire, Happier Lives Institute,
+2026, "Income is irrelevant or almost all you need for wellbeing, depending on which study you believe",
+https://forum.effectivealtruism.org/posts/6BRM4iW9Ck88ynn2k/income-is-irrelevant-or-almost-all-you-need-for-wellbeing;
+`@wellby_factors.ls_points_per_doubling`, 0.3, 0.2–0.4). A point of life satisfaction for a year is 0.0652815
+healthy years (2.3, calibrated on depression), so a doubled-income year is 0.3 × 0.0652815 = 0.0196 healthy years:
+
+```
+$uov_per_daly = 1 / (@wellby_factors.ls_points_per_doubling × $daly_per_wellby) = 1 / (0.3 × 0.0652815) = 51.0609
+range 38.2957–76.5914 (0.4 and 0.2 points per doubling); slider 1–100, GiveWell's 2.3 within it
+```
+
+Income, health and life satisfaction then agree three ways: depression counts the same in WELLBYs and through the
+GBD weights, a doubling counts the same as income and as life satisfaction, and so health and income are on the
+scale the life-satisfaction evidence implies. GiveWell's 2.3 values income 22 times higher than that; the two
+can't both hold with the depression anchor. Moving the WELLBY rate instead (a point-year worth 1.45 healthy years)
+was tried and set aside: WELLBY-measured mental health would have counted 22 times the same therapy measured in
+DALYs. What moves: everything counted as income, in units of value, falls to 2.3 / 51.0609 = 1/22.2 (cash, deworming's
+and nutrition's later earnings, AIM's income rows, money moved in proportion to its destinations' income share);
+DALYs, WELLBYs and deaths don't move (deaths are in healthy years through `$daly_per_child_death`, whose
+`$life_value_multiplier` cancels `$uov_per_daly`; INV-10), nor the deaths and health inside a multiple of cash,
+split first by what it buys (2.27). The "Big bets" value set keeps its lean on health
+(2.885 / 2.3 of the default). GiveWell's evaluator views keep 2.3.
+src/engine/wellby-calibration.test.ts keeps the default in step with the facts.
 
 ### 2.2 Health: DALYs (`daly`)
 
@@ -431,7 +457,7 @@ The shared versions every model's view reads (section 1, "One consistent way"):
 
 | Concept | Shared version | Value (range) | Source |
 |---|---|---|---|
-| Healthy year vs doubled-income year | `$uov_per_daly` (in rows only with the evaluator's implied rate pinned, or inside `$life_value_multiplier`) | 2.3 (1–4), GiveWell's (Moral Weights, 2025; 2 until November 2026) | judgment, assumptions |
+| Healthy year vs doubled-income year | `$uov_per_daly` (in rows only with the evaluator's implied rate pinned, or inside `$life_value_multiplier`) | 51.0609 (38.2957–76.5914; slider 1–100), calibrated on life satisfaction since 2026-12-02 (2.1); GiveWell's 2.3 (Moral Weights, 2025) until then and in its evaluator views; 2 until November 2026 | judgment, assumptions |
 | Income | `$uov_per_ln_consumption` | 1/ln 2 | GiveWell |
 | Life satisfaction | `$daly_per_wellby` (healthy years per WELLBY; unit conversion only, slider; deaths in WELLBY models enter through `wellbys_from_uov`, INV-17) | 0.0652815 (0.05–0.275; slider 0.025–1.5) | calibrated on depression: a PHQ-9 SD-year worth the same via WELLBYs and via GBD weights at any `$uov_per_daly` (2.3); evaluator view of HLI models 0.575 (GiveDirectly, Kenya) |
 | A young child's death in healthy years | `$daly_per_child_death` (slider, "Saving a young child's life is worth … years of healthy life"); `$life_value_multiplier` = `$daly_per_child_death * $uov_per_daly / @moral_weights.uov_per_death_under5`, worked out, no slider | 50.54 (30.3–70.8), GiveWell's 116.25 at 2.3 | GiveWell moral weights; judgment |
@@ -1724,6 +1750,44 @@ Applied by scripts/_income-by-size.py: growth-policy-advocacy-aim (its income ga
 been valued as doublings), health-rd-advocacy-aim and radius-institute-aim (GDP losses over income per person,
 spread thinly) now count 1/ln 2 times their income; the evaluator views keep Ambitious Impact's figures. Every
 other model already counted income by its size. inventory/rule-changes/income-by-size.md lists what moved. The audit checklist has no line of its own for it (its word budget): auditors check it here.
+
+### 2.27 Multiples of cash split by what they buy (2 December 2026, owner)
+
+A figure stated as a multiple of cash (units of value per dollar) mixes deaths averted, healthy years and
+income at the weights it was worked out with, GiveWell's. Wherever one stands for a health programme, the site
+splits it by what that programme buys, so each part moves with its own slider: deaths with
+`$life_value_multiplier`, healthy years lived without illness with `$health_value_multiplier`
+(`$uov_per_daly` over GiveWell's 2.3, `@value_mix.givewell_uov_per_daly`), income not at all. The shares are
+facts (`@value_mix.*`), from the site's full models of GiveWell's analyses of the same programme (New
+Incentives 79% deaths, malaria nets and SMC 73%, vitamin A 80%, water 66%, GiveWell's Top Charities by its
+funding 75%) or judged (Global Fund 70%, Gavi 79%, government health spending 50%, a government's budget outside
+health 15%, a rich country's aid budget 50%, humanitarian aid 15%, clubfoot treatment 85% healthy years). Each multiplier is 1 at the defaults and in
+GiveWell's own view (its evaluator views pin its weights), so nothing moves when a split is added; it matters
+when the value of a healthy year moves away from GiveWell's, and without it a lives-saving programme stated
+only as a multiple (a grant, a value-of-information sheet) would count as income.
+
+- Shared figures: GiveWell's values of a dollar of Global Fund or PMI, Gavi and domestic government spending
+  (`@givewell_shared.cf_value_*`) and the site's values of a dollar of aid and of humanitarian aid
+  (`@aid_value.oda_vs_cash`, `@aid_value.humanitarian_vs_cash`) are read times
+  `$global_fund_value_multiplier`, `$gavi_value_multiplier`, `$government_value_multiplier`,
+  `$oda_value_multiplier` and `$humanitarian_value_multiplier` (derived assumptions:
+  `@value_mix.<kind>_deaths × $life_value_multiplier + 1 − @value_mix.<kind>_deaths`). Government money outside
+  health programmes (a tax's running costs, enforcement, revenue raised, safety nets) reads
+  `$government_general_value_multiplier`; education budgets are income (Teaching at the Right Level's governments
+  read the government figure without its split).
+- GiveWell sheets that state a health programme's value only as a multiple of cash (grants, value of
+  information, incubation) carry a row `value_mix` that the result reads; two that start from a typed multiple
+  for deaths under five alone (AMF Chad 2026, IRC's vaccines sheet) multiply it by `$life_value_multiplier`. So
+  do the two early New Incentives sheets (2018 with baseline rates, its June 2019 endline update), in a row
+  `life_equivalents`: they already count income as deaths' equivalents (income over `$life_value_multiplier`),
+  so their multiple is in deaths throughout, and splitting it again would count four fifths of a death as
+  income. Their one column with typed weights (0.03 and 0.14) reads its death's weight times
+  `$life_value_multiplier`, as the other columns do.
+- Not split: multiples that are income already (cash, deworming, agriculture, migration, education, lead and
+  iron's IQ gains), and full models, which value their deaths and health live.
+
+A new import or model that reads a multiple of cash for a health programme splits it the same way.
+Applied by scripts/_value-mix-split.py.
 
 ## 3. Invariants
 

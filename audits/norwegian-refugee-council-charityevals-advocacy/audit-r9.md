@@ -1,7 +1,7 @@
 # Audit: norwegian-refugee-council-charityevals-advocacy, round 9
 Re-stamped: `destination_reads` added for the shared moved-money rows (GiveWell's four top charities and the GiveDirectly prior, read as destinations at their figures on the rankings, docs/normalization.md 2.12); no formula or value changed and the result is unchanged (the money-moved branch is 0 here), so round 8's pass stands.
 Verdict: pass
-Model-sha: 2641411a3b4a849a4a2690dc6a8e3e885020b8360e508e3f74295cf22d5b428b
+Model-sha: f8e47cff9566d6f7fda7560b8b533c8593dfc1717ebe83bda1162b6243131f85
 Rules: 0.3.13
 
 Re-stamped (15 Nov 2026): peer comparison removed from the summary; no value changed.
@@ -28,3 +28,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline unchanged, against 6b6868f4.

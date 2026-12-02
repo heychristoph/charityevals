@@ -65,7 +65,8 @@ describe("the lives a result adds", () => {
   });
 
   it("barely move a result at the defaults: animals count for little next to people", () => {
-    for (const m of models) expect(Math.abs(h(m.id) / h(m.id, off) - 1), m.id).toBeLessThan(0.005);
+    // Under 1%: a year of contraception, valued mostly like income, is the smallest figure here (0.7%).
+    for (const m of models) expect(Math.abs(h(m.id) / h(m.id, off) - 1), m.id).toBeLessThan(0.01);
   });
 
   it("are a young child's descendants less the births parents forgo, in healthy years, where lives that never start count", () => {
@@ -112,9 +113,11 @@ describe("the lives a result adds", () => {
 
   it("make a stillbirth averted a newborn's life at 100%, and a birth averted a loss", () => {
     const quiet = { ...av, chicken_vs_person: 0, side_effect_weight: 0 };
-    const newborn = (0.001 * fact("moral_weights.givewell_neonatal") * 1000) / av.uov_per_daly;
+    // Deaths read $life_value_multiplier: a young child's death in healthy years over GiveWell's value for it.
+    const lvm = (av.daly_per_child_death * av.uov_per_daly) / fact("moral_weights.uov_per_death_under5");
+    const newborn = (0.001 * fact("moral_weights.givewell_neonatal") * lvm * 1000) / av.uov_per_daly;
     expect(h("stillbirth", { ...quiet, never_started_weight: 1 })).toBeCloseTo(newborn, 6);
-    expect(h("stillbirth", quiet)).toBeCloseTo((0.001 * fact("givewell_shared.uov_per_stillbirth") * 1000) / av.uov_per_daly, 6);
+    expect(h("stillbirth", quiet)).toBeCloseTo((0.001 * fact("givewell_shared.uov_per_stillbirth") * lvm * 1000) / av.uov_per_daly, 6);
     expect(h("contraception", { ...quiet, never_started_weight: 1 })).toBeLessThan(0);
     expect(h("contraception", quiet)).toBeCloseTo((0.01 * fact("givewell_shared.uov_per_cyp_sierra_leone") * 1000) / av.uov_per_daly, 6);
   });

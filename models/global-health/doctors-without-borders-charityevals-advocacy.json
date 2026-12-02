@@ -380,7 +380,7 @@
       "section": "effect",
       "label": "MSF Access: value of a dollar saved by the buyers (units of value)",
       "format": "small",
-      "formula": "acc_share_global_fund * @givewell_shared.cf_value_global_fund + (1 - acc_share_global_fund) * @givewell_shared.cf_value_government",
+      "formula": "acc_share_global_fund * (@givewell_shared.cf_value_global_fund * $global_fund_value_multiplier) + (1 - acc_share_global_fund) * (@givewell_shared.cf_value_government * $government_value_multiplier)",
       "explainer": "A dollar a buyer saves is spent on its next-best use: the site's shared value of a dollar of Global Fund spending (GiveWell, about 4.6× cash) and of government spending (about 1.5× cash), mixed by who pays.",
       "unit": "units of value / $"
     },
@@ -701,7 +701,7 @@
       "section": "effect",
       "label": "Awareness: value of a humanitarian dollar as a multiple of cash to the very poor",
       "format": "multiple",
-      "formula": "@aid_value.humanitarian_vs_cash",
+      "formula": "(@aid_value.humanitarian_vs_cash * $humanitarian_value_multiplier)",
       "explainer": "The site's shared value of a dollar of humanitarian aid whose use isn't known more exactly (facts/aid_value.json): about a fifth of cash (0.05-0.8), what the site's relief models say relief does per dollar before their missing-data step, which this branch applies itself. The same figure in every model that values aid won or kept."
     },
     {

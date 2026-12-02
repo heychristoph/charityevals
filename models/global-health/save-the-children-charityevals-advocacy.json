@@ -441,7 +441,7 @@
       "section": "effect",
       "label": "Gavi: value of a dollar Gavi spends (units of value)",
       "format": "small",
-      "formula": "@givewell_shared.cf_value_gavi",
+      "formula": "(@givewell_shared.cf_value_gavi * $gavi_value_multiplier)",
       "unit": "units of value / $",
       "explainer": "The site's shared figure: what GiveWell takes a Gavi dollar to achieve (about twice cash)."
     },
@@ -464,7 +464,7 @@
       "section": "effect",
       "label": "Value of a dollar of donors' other aid, as a multiple of cash to the very poor",
       "format": "multiple",
-      "formula": "@aid_value.oda_vs_cash",
+      "formula": "(@aid_value.oda_vs_cash * $oda_value_multiplier)",
       "explainer": "The aid a bigger pledge displaces is donors' other aid, of no known use: the site's shared value of a dollar of a rich country's aid budget (facts/aid_value.json, about {{row:adv_aid_vs_cash}} cash, 0.4-2×: health aid at GiveWell's Global Fund and Gavi figures, humanitarian aid at a fifth of cash, other development aid at about half), the same in every model that values aid won, kept or displaced."
     },
     {
@@ -572,7 +572,7 @@
       "section": "effect",
       "label": "Nutrition for Growth: value of a committed dollar (units of value)",
       "format": "small",
-      "formula": "@givewell_shared.cf_value_government * n4g_value_vs_government",
+      "formula": "(@givewell_shared.cf_value_government * $government_value_multiplier) * n4g_value_vs_government",
       "unit": "units of value / $",
       "explainer": "The shared value of a dollar of government spending (GiveWell) times the multiple."
     },
@@ -717,7 +717,7 @@
       "section": "effect",
       "label": "Elrha: value of a humanitarian dollar, as a multiple of cash to the very poor",
       "format": "multiple",
-      "formula": "@aid_value.humanitarian_vs_cash",
+      "formula": "(@aid_value.humanitarian_vs_cash * $humanitarian_value_multiplier)",
       "explainer": "The site's shared value of a dollar of humanitarian aid whose use isn't known more exactly (facts/aid_value.json): about a fifth of cash (0.05-0.8), what the site's relief models say relief does per dollar before their missing-data step, which this branch applies itself. The spending a study improves is spread over responses' health, water and protection work, so it takes the shared figure."
     },
     {

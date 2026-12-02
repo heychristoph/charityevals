@@ -86,14 +86,15 @@ describe("views", () => {
 // Net harm is shared like credit: these headlines are below zero at every share and shrink towards zero
 // with it (a climate, welfare or payers' cost outweighs the good in our view).
 const NET_HARM = [
-  "ai-consultation-engagement-charityevals", "alt-protein-scale-up-funding-charityevals", "animal-law-enforcement-charityevals", "animal-policy-international-charityevals", "aspca-charityevals-farm-animals", "cage-free-outreach-asia-aim", "cage-free-outreach-asia-charityevals", "carbon180-charityevals", "coalition-for-rainforest-nations-charityevals", "headache-services-advocacy-aim",
-  "drug-policy-alliance-charityevals", "evergreen-collaborative-charityevals", "humane-society-of-the-united-states-charityevals-farm-animals",
-  "industrious-labs-charityevals", "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy", "the-humane-league-charityevals-other-programmes",
-  "union-of-concerned-scientists-charityevals-climate", "animal-clauses-ai-policy-charityevals", "ai-first-regulatory-horizon-scanning-charityevals",
+  "ai-consultation-engagement-charityevals", "animal-law-enforcement-charityevals", "animal-policy-international-charityevals", "aspca-charityevals-farm-animals", "cage-free-outreach-asia-aim", "cage-free-outreach-asia-charityevals", "coalition-for-rainforest-nations-charityevals", "headache-services-advocacy-aim",
+  "drug-policy-alliance-charityevals", "humane-society-of-the-united-states-charityevals-farm-animals",
+  "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy", "animal-clauses-ai-policy-charityevals",
 ];
 // Mixed: money this one shifts earns only the gain over where it would have gone (V − V_before, 2.8), and
 // the recipients' own value V falls with the share too (chains compound), so the gain can change sign.
-const MIXED = ["project-drawdown-charityevals"];
+// None since income was calibrated on life satisfaction (2026-12-02): project-drawdown-charityevals's shifted money
+// no longer changes sign.
+const MIXED: string[] = [];
 const GRID = [1, 0.75, 0.5, 0.3, 0.15, 0.05];
 
 const lib = buildLibrary(walk(join(root, "models")).map(read), assumptions,

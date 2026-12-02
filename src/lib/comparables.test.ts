@@ -19,9 +19,10 @@ describe("assumption comparables", () => {
     expect(doubling(defaults)).toBeCloseTo(1, 9);
   });
 
-  it("doubling an income reads as months of healthy life", () => {
-    expect(at("uov_per_ln_consumption")).toBe("A doubled-income year counts as 5.2 healthy months.");
-    expect(nums(at("uov_per_ln_consumption", 1.803368801))[0]).toBeCloseTo((12 * Math.LN2 * 1.803368801) / defaults.uov_per_daly, 1);
+  it("doubling an income reads as days of healthy life, or months where it is worth more", () => {
+    expect(at("uov_per_ln_consumption")).toBe("A doubled-income year counts as 7.1 healthy days.");
+    expect(nums(at("uov_per_ln_consumption", 1.803368801))[0]).toBeCloseTo((365 * Math.LN2 * 1.803368801) / defaults.uov_per_daly, 1);
+    expect(at("uov_per_ln_consumption", defaults.uov_per_ln_consumption, { uov_per_daly: 2.3 })).toBe("A doubled-income year counts as 5.2 healthy months.");
   });
 
   it("never brings a second unit into a slider whose value already reads plainly", () => {

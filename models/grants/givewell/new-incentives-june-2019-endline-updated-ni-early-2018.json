@@ -47868,7 +47868,8 @@
       "id": "total_consumption_benefit_for_the_cohort_in_units_of_equival_9",
       "label": "Total consumption benefit for the cohort, in units of equivalent infant deaths averted",
       "section": "new_incentives",
-      "formula": "total_consumption_benefit_for_the_cohort_9 * value_assigned_to_increasing_ln_consumption_by_one_unit_for_9 / value_assigned_to_averting_the_death_of_an_under_5_immunizat_9",
+      "formula": "total_consumption_benefit_for_the_cohort_9 * value_assigned_to_increasing_ln_consumption_by_one_unit_for_9 / (value_assigned_to_averting_the_death_of_an_under_5_immunizat_9 * $life_value_multiplier)",
+      "explainer": "**Changed for consistency.** This column's weights are typed (0.03 for a unit of ln(consumption), 0.14 for a death), at GiveWell's value of a life. Its death's weight moves with $life_value_multiplier, as in the other columns, so the column's income stays income when the result is read at your value of a life. 1 in GiveWell's view.",
       "expected": 9.047950457
     },
     {
@@ -47931,6 +47932,13 @@
       "expected": 3.651253914
     },
     {
+      "id": "life_equivalents",
+      "label": "Its multiple of cash is in under-five deaths' equivalents: read at your value of a life",
+      "format": "multiple",
+      "formula": "$life_value_multiplier",
+      "explainer": "**Changed for consistency.** This sheet already counts income as under-five deaths' equivalents, at your values of income and of a life (it divides income by $life_value_multiplier), so its multiple of cash is in deaths averted throughout. It reads times $life_value_multiplier, which moves its deaths with your value of a life and leaves its income as income (docs/normalization.md 2.27). 1 in GiveWell's view."
+    },
+    {
       "id": "cash_benchmark",
       "label": "Units of value per dollar given to GiveDirectly",
       "section": "bottom_line",
@@ -47981,7 +47989,7 @@
       "id": "uov_per_dollar",
       "label": "Units of value per dollar",
       "section": "bottom_line",
-      "formula": "(new_incentives_developmental_benefits_vs_givedirectly_result * cash_benchmark) * donor_cost_share",
+      "formula": "(new_incentives_developmental_benefits_vs_givedirectly_result * cash_benchmark * life_equivalents) * donor_cost_share",
       "explainer": "With credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
     }
   ],

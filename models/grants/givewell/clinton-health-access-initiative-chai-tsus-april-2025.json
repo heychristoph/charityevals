@@ -25,7 +25,9 @@
     "name": "GiveWell",
     "assumptions": {
       "resource_shares": 0,
-      "mobiliser_share": 1
+      "mobiliser_share": 1,
+      "uov_per_daly": 2.3,
+      "daly_per_child_death": 50.54461739130435
     }
   },
   "resources": [
@@ -152,7 +154,7 @@
       "id": "counterfactual_units_of_value_per_dollar_spent_on_health_by",
       "label": "Counterfactual units of value per dollar spent on health by government and other actors (Malawi)",
       "section": "botec",
-      "formula": "avg(@givewell_shared.cf_value_government, @givewell_shared.cf_value_global_fund, @givewell_shared.cf_value_gavi)",
+      "formula": "avg((@givewell_shared.cf_value_government * $government_value_multiplier), (@givewell_shared.cf_value_global_fund * $global_fund_value_multiplier), (@givewell_shared.cf_value_gavi * $gavi_value_multiplier))",
       "published": 0.009333333333,
       "explainer": "Changed for consistency. The sheet averages GiveWell's values of a dollar of government (0.0056), Global Fund (0.0154) and Gavi (0.007) money, typed in; it reads the shared three (`@givewell_shared.cf_value_government`, `cf_value_global_fund`, `cf_value_gavi`). The evaluator view keeps the sheet's 0.00933."
     },
@@ -475,7 +477,7 @@
       "id": "counterfactual_units_of_value_per_dollar_spent_on_health_by_2",
       "label": "Counterfactual units of value per dollar spent on health by government and other actors (Burkina Faso)",
       "section": "botec",
-      "formula": "avg(@givewell_shared.cf_value_government, @givewell_shared.cf_value_global_fund, @givewell_shared.cf_value_gavi)",
+      "formula": "avg((@givewell_shared.cf_value_government * $government_value_multiplier), (@givewell_shared.cf_value_global_fund * $global_fund_value_multiplier), (@givewell_shared.cf_value_gavi * $gavi_value_multiplier))",
       "published": 0.009333333333,
       "explainer": "Changed for consistency. The sheet averages GiveWell's values of a dollar of government (0.0056), Global Fund (0.0154) and Gavi (0.007) money, typed in; it reads the shared three (`@givewell_shared.cf_value_government`, `cf_value_global_fund`, `cf_value_gavi`). The evaluator view keeps the sheet's 0.00933."
     },

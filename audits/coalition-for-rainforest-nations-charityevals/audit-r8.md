@@ -4,7 +4,7 @@ Result: -0.02525 years per $1,000 at the defaults (mobiliser share 100%), the sa
 
 Verdict: pass
 
-Model-sha: 497a531e4d1bea192625145f810bc9b35ca7cb4f7a67f37392c2959ed5caf3b5
+Model-sha: 923d51868b25c27dfc6609a3c096c6769f6fb0044e8098bb58648c8f85bd969a
 Rules: 0.3.13
 
 ## Scope
@@ -25,7 +25,7 @@ The mechanical rewiring after round 7 (credit rule 2.24, step 5): rows no longer
 None.
 
 Verdict: pass
-Model-sha: 497a531e4d1bea192625145f810bc9b35ca7cb4f7a67f37392c2959ed5caf3b5
+Model-sha: 923d51868b25c27dfc6609a3c096c6769f6fb0044e8098bb58648c8f85bd969a
 
 Re-stamped (18 Nov 2026), rule never-started-weight: Lives that never start count times a slider, 0% by default (the suffering in them always counts); future generations are the first rows it weighs, so the discount rate is time preference only. Mechanical: headline unchanged, against the tree before the rule.
 
@@ -36,3 +36,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline unchanged, against 6b6868f4.
