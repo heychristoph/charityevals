@@ -15,7 +15,7 @@ Checked:
 | 1 | low | text | pol_attribution_share_shared | The list of campaigning groups omits Cats Protection and the Conservative Animal Welfare Foundation, both named in the bill's debates. | Hansard, Commons, 14 May and 4 July 2025. | Add them (or say "and others") and put the equal split at 1/8 to 1/9; the 20% still stands as "above an equal share". | none |
 
 Verdict: pass (0 high, 0 medium, 1 low)
-Model-sha: f699e62e232ab3912e3afb1145a989b8cddddef90ac455e76d6a1b408db5034d
+Model-sha: c47360366a1c0699f537d9312b6536b2c162f6cf320c7dd0ec2a7b414d93bcc3
 Rules: 0.3.13
 
 Re-stamped (17 Nov 2026): the round's low findings fixed in wording (and, for the rainforest model, rows no longer read removed and the branch weights kept free of the mobiliser's share); no value changed at a 100% mobiliser share.
@@ -30,3 +30,5 @@ Re-stamped (28 Nov 2026): A judgment moved unchanged into a shared fact (Dogs Tr
 Re-stamped (29 Nov 2026): Identical judgments moved unchanged into shared facts (facts/companion_animals.json: neutering biology, owners' wellbeing gap and duration, placement and treatment pain days; facts/diet_effects.json: meat per meal, health per kg, dairy emissions, methane and air-pollution weights), read by charityevals' PETA models too. Mechanical: headline unchanged, against 1be90087.
 
 Re-stamped (2 Dec 2026), rule pain-weights-2026: 2026 SADs weight hurtful pain at 0.245 and annoying at 0.057 of disabling pain (AIM's v2 pain scaling), not the unsourced tenth and hundredth; judgments restated from their hours by pain level. Mechanical: headline 0.00005345 → 0.00005367 (+0.43%), 40 rows changed, against the tree before the rule.
+
+Re-stamped (2 Dec 2026): Rule pain-weights-2026, follow-up: the shared treatment figure's high end set at 25, not 30 (surgery's weeks of severe pain are partly at disabling level); explainer echo updated. Mechanical: headline unchanged, against 1438109e.
