@@ -186,7 +186,7 @@ ced_s = sads_s / @aim_sads.s_v * if($rp_species_weights, @welfare_ranges.s_vs_ch
 `v` is the SAD version (2024, 2025 or 2026) whose weights are built into the figure the row divides in
 our view: AIM's weights changed between versions (a hen 46.4% of a person in 2024 SADs, 34.7% in
 2025), and dividing a 2025 figure by a 2024 weight would leave part of AIM's weight in. ACE's 2024
-sheets and its 2024 meal sheet use 2024 SADs; its 2025 sheets use 2025 SADs; its 2026 sheets use AIM's v2 SADs, intensity-weighted days with no species weight (`@aim_sads.<s>_2026` = 1). Each `@sad_factors` fact
+sheets and its 2024 meal sheet use 2024 SADs; its 2025 sheets use 2025 SADs; its 2026 sheets use AIM's v2 SADs, intensity-weighted days with no species weight (`@aim_sads.<s>_2026` = 1). **Pain intensities in 2026 SADs** (decided 2026-12-02): every figure of ours in 2026 SADs, a shared fact or a model's own judgment, weights a day of pain by AIM's v2 pain scaling, as its Pain Scaling sheet gives it and ACE's 2026 sheet applies it to every species: annoying 0.057, hurtful 0.245 (`@sad_factors.pain_weight_annoying_2026`, `pain_weight_hurtful_2026`), disabling 1, excruciating about 11.2. Not a tenth and a hundredth, which no source gives. A judgment built from hours by pain level shows the arithmetic with these weights; one stated directly in days of disabling pain says which levels it counts. Each `@sad_factors` fact
 states its basis, and a range end from the other version is restated on it (×
 weight of its version / weight of the other). A model with figures of both versions for one species
 gets a second pair `sads_s_v` / `ced_s_v` (The Humane League: battery-cage hens on the shared 2024

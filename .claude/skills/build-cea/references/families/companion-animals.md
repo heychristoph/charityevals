@@ -15,9 +15,10 @@ species     pain_days_dog = … × share_dog → ced_dog = pain_days_dog × @wel
             (cats the same) → ced_per_donor_dollar
 ```
 
-Days are counted on Ambitious Impact's pain scale (disabling 1, hurtful about a tenth, annoying about
-a hundredth of a day of disabling pain), in the animal's own terms: no species weight goes in before
-the `ced_` rows.
+Days are counted on Ambitious Impact's 2026 pain scale (disabling 1, hurtful 0.245, annoying 0.057,
+excruciating about 11 days of disabling pain a day: `@sad_factors.pain_weight_hurtful_2026` and
+`pain_weight_annoying_2026`, normalization.md 2.4), in the animal's own terms: no species weight goes in
+before the `ced_` rows. Show the arithmetic (two hours of hurtful distress a day: 0.245 × 2/24 = 0.02).
 
 ## Shared figures it reads
 
