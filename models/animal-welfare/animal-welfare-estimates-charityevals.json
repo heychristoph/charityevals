@@ -399,16 +399,16 @@
    "section": "reach",
    "label": "Gain the shared rule credits a fully shifted dollar, relative to a dollar's value to the animal charities",
    "format": "multiple",
-   "formula": "shifted_dollar_value / (mobiliser_share * moved_dollar_value)",
-   "explainer": "The site's shared rule values a dollar of money all shifted at the gain from an ordinary animal charity to the animal charities on the rankings (shifted_dollar_value, below, at the mobiliser's share). This is that gain as a ratio to a dollar's value to the animal charities: below 1 at the defaults, above 1 where an ordinary animal charity is worth less than nothing (as under the animal-focused values), and below 0 where it is worth more than the portfolio. The gain on the grants (gain_on_grants) is a gain over the funders' current picks, not over an ordinary charity, so it is turned into the equivalent amount of money fully shifted by dividing by this share, and the shared row multiplies it back: the result is the gain at the value of the animal charities, whatever the ordinary charity is worth. It moves with the cause portfolio and is undefined where an ordinary animal charity is worth as much as the portfolio; the dollars to read are gain_on_grants."
+   "formula": "if(mobiliser_share > 0, shifted_dollar_value / (mobiliser_share * moved_dollar_value), 0)",
+   "explainer": "The site's shared rule values a dollar of money all shifted at the gain from an ordinary animal charity to the animal charities on the rankings (shifted_dollar_value, below, at the mobiliser's share). This is that gain as a ratio to a dollar's value to the animal charities: below 1 at the defaults, above 1 where an ordinary animal charity is worth less than nothing (as under the animal-focused values), and below 0 where it is worth more than the portfolio. The gain on the grants (gain_on_grants) is a gain over the funders' current picks, not over an ordinary charity, so it is turned into the equivalent amount of money fully shifted by dividing by this share, and the shared row multiplies it back: the result is the gain at the value of the animal charities, whatever the ordinary charity is worth. It moves with the cause portfolio and is undefined where an ordinary animal charity is worth as much as the portfolio; the dollars to read are gain_on_grants. Where a reader credits the charity none of the good done with others' money (mobiliser_share 0) it reads 0, and this branch counts nothing, as the shared rule would."
   },
   {
    "id": "share_changed",
    "section": "reach",
    "label": "Spending counted as fully shifted, as a share of the grants the figures bear on",
    "format": "percent",
-   "formula": "choice_gain_if_known * share_of_gain_realised / shifted_gain_share",
-   "explainer": "The gain on the grants informed, as the share of them counted as money fully shifted under the shared rule: the gain if the figures were known exactly × the share of it the charity realises (gain_on_grants over grants_informed), divided by shifted_gain_share. A bookkeeping step: it changes with the shared figures in shifted_gain_share, not with anything the charity does."
+   "formula": "if(shifted_gain_share <> 0, choice_gain_if_known * share_of_gain_realised / shifted_gain_share, 0)",
+   "explainer": "The gain on the grants informed, as the share of them counted as money fully shifted under the shared rule: the gain if the figures were known exactly × the share of it the charity realises (gain_on_grants over grants_informed), divided by shifted_gain_share. A bookkeeping step: it changes with the shared figures in shifted_gain_share, not with anything the charity does. Where shifted_gain_share is 0 (no credit for others' money, or an ordinary animal charity worth exactly as much as the portfolio) it is 0, and this branch counts nothing."
   },
   {
    "id": "informed_money",

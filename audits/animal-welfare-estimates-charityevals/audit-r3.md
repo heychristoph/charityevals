@@ -1,6 +1,6 @@
 # Audit: animal-welfare-estimates-charityevals, round 3
 Result: 5.656e-8 uov/$ = 2.459e-5 years of healthy life per 1,000 dollars (range 3.115e-6–1.312e-4, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 1.676e-4 (×0.147). Verdict: pass.
-Model-sha: 2e184f75ee4668e8aa36130d20fde7b5d379f3f6fd0696758e5c6a2639aca13e
+Model-sha: 0d62b6e12e8fb6ddf54c7a35c7abc66dcc4e4f8b026e242a9e51851f6022c607
 Rules: 0.6.1
 Scope: an idea model (no accounts), unchanged from round 2: our own version of the owner's idea (a register of the shared animal figures, a yearly elicitation and 2–4 commissioned studies a year), five years' budget of about $2.53M; two branches, better choices behind funders' grants and extra giving persuaded.
 Preflight: pass (one low line, generated/distributions.json out of date, regenerated at merge).
@@ -39,3 +39,5 @@ Re-stamped (2 Dec 2026): Round 3's two lows fixed in wording only: shifted_gain_
 Re-stamped (2 Dec 2026): share_changed computed without dividing by grants_informed (the same value; no 0/0 when a reader sets a share to zero), from the Codex review on PR 71. Mechanical: headline unchanged, against 79ea1b17.
 
 Re-stamped (2 Dec 2026): choice_gain_if_known's quote and explainer, and the write-up, restated from the value-of-information runs redone with live model references propagated (Codex review); the value, 2%, is unchanged. Mechanical: headline unchanged, against 9261a1bf.
+
+Re-stamped (2 Dec 2026): shifted_gain_share and share_changed read 0 where a divisor would be 0 (a reader setting mobiliser_share to 0; Codex review), so the branch counts nothing instead of NaN. Mechanical: headline unchanged, against a342c690.
