@@ -7,7 +7,7 @@
 **The recipe.**
 - A fact in facts/climate.json: `bcc_extra_tco2e_per_broiler`, {low 0.00025, best 0.0006, high 0.0017} tCO2e per bird, domain positive, kind estimate, with the sources above.
 - In each model that credits broilers with `sads_per_broiler_bcc`: a row of credited slower-growing birds (the broiler SADs over SADs per bird, times the BCC share), and `tco2e_total` (side_effect added) subtracting birds × the fact, through the existing tonnes bridge (`ced_from_tco2e`, copied from the ASPCA farm-animal model) in models that lack one.
-- Lands as a rule change (scripts/rule-change.ts, a normalization.md 2.16 note, a log in inventory/rule-changes/). Models affected (grep `sads_per_broiler_bcc`): breeding-for-welfare-charityevals, the-humane-league (ACE), the Humane League's charityevals models, animal-welfare-observatory, ASPCA farm animals and others. Some broiler branches would change sign.
+- Lands as a rule change (scripts/rule-change.ts, a normalization.md 2.16 note, a log in inventory/rule-changes/). Models affected (grep `sads_per_broiler_bcc`): breeding-for-welfare-charityevals, two corporate-campaign charities' models (an ACE import and our builds), ASPCA farm animals and others. Some broiler branches would change sign.
 
 **The diff.** references/families/corporate-campaign.md, under side effects, after the cage-free hens' emissions line:
 
