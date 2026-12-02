@@ -43,6 +43,7 @@ type Decision = { b: Beneficiaries; method: string; note: string } | { inherit: 
 // --- Our own builds and the charities that move money --------------------------------------------------
 // Shares of the result by branch, at the default values, where a build's branches are in different places.
 const OURS: Record<string, { b: Beneficiaries; note: string }> = {
+  "government-ai-watchdog-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population, as in every catastrophic-risk model; the new charity itself watches the US federal government." },
   "secret-loyalties-investigations-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population, as in every catastrophic-risk model; the new charity itself is placed in the US." },
   "oxygen-access-project-charityevals": { b: { NGA: 1 }, note: "Our build: the 23 secondary facilities in Gombe State, Nigeria, where the charity worked in 2025 (trustees' report)." },
   "respira-health-charityevals": { b: { IND: 1 }, note: "Our build: the pilot's participants, adults in India recruited through social media adverts." },
