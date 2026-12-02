@@ -57,9 +57,11 @@ export function literals(n: Node | undefined, out: number[] = []): number[] {
   return out;
 }
 
-/** SAD facts for chicken changes that are no pledge (a hatchery's switch, not a company's promise): no shared
+/** SAD facts for changes that are no pledge (a hatchery's switch, a slaughter plant fixing the handling
+ * failures its records show; not a company's promise): no shared
  * record of pledges kept applies, so implementation_adj may be a ranged judgment. Each is named here on purpose. */
-const NO_PLEDGE_RATE = ["sad_factors.sads_per_male_chick_cull_averted", "sad_factors.sads_per_layer_cockerel_reared"];
+const NO_PLEDGE_RATE = ["sad_factors.sads_per_male_chick_cull_averted", "sad_factors.sads_per_layer_cockerel_reared",
+  "sad_factors.sads_per_livestock_slaughter_gap_closed", "sad_factors.sads_per_poultry_slaughter_gap_closed"];
 /** SAD facts whose changes the shared fulfilment rates track (cage-free and broiler pledges). */
 const PLEDGE_TRACKED = ["sad_factors.sads_per_hen_year_", "sad_factors.sads_per_broiler_"];
 
