@@ -55,6 +55,9 @@ export const SAD_FACT_VERSION: Record<string, string> = {
   "sad_factors.sads_per_juvenile_fish_nursery_reform": "2026",
   "sad_factors.sads_per_farmed_bsf_larva": "2026",
   "sad_factors.sads_per_wild_fish_caught": "2026",
+  "sad_factors.sads_slaughter_violations_pig": "2026",
+  "sad_factors.sads_slaughter_violations_cattle": "2026",
+  "sad_factors.sads_slaughter_violations_poultry": "2026",
 };
 
 /** Shared by every family. */
