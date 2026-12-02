@@ -1,6 +1,6 @@
 # Audit: ai-first-aid-think-and-do-tank-charityevals, round 2
 Result: 0.001781 uov/$ = 0.7742 years of healthy life per 1,000 dollars (range 0.000–7.728, 23% of draws at or below zero, as audit-model prints them: the page's); cause median 1.128 (×0.69). Verdict: pass
-Model-sha: d1f22376003d2a5e528fd5261670b1390f57ae252103ce9068be038eb74d48f0
+Model-sha: a5900197cb504357fe26681c7e86190135594d38397e4b8b379daffafa5ad0d1
 Rules: 0.5.11
 Scope: a scoped verification of round 1's two highs and four mediums against fix commit 58a1ac5a, plus any new high or medium those fixes caused. Idea model (theoretical), policy-research-meta skeleton plus the idea rows. The version and idea source are unchanged: the owner's copy of Coefficient Giving's incubation RFP, "think and do tanks" for more cost-effective aid, with the UK and AI-first choices ours. Budget about $1.89M over five years: year 1 $253k, a full-size year $511k (4 FTE at £79k with employer's costs, $60k non-staff, $35k AI/data/polling). Reach: 3 policy staff × 1 proposal a year × 1.25 AI uplift = 3.75 a year, 13.9 pushed. Each adoption moves or reforms £10M a year. 8% are adopted. 30% of adoptions are rules at 0.1× cash; redirects gain 1.31× cash. The result fell from 4.07 to 0.774, close to round 1's central fixes combined (about 0.8).
 Preflight: pass (two lows: generated/distributions.json and usage.json stale; run summaries.ts at merge)
@@ -44,3 +44,5 @@ No new high or medium. The fixes move the result 5.3× down, within round 1's es
 5. health_share_destination (0.33–1.22), attribution_share_shared (0.39–1.36) and proposals_per_policy_fte_year (0.39–1.16), all judgments with anchors.
 
 What would most improve the model: a sourced reference class for the share of an outside group's UK aid asks that are adopted (for example, CGD Europe's UK proposals and which were taken up), and the NAO citation with its 2028-29 figure.
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline unchanged, against 6b6868f4.

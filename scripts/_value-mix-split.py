@@ -63,7 +63,10 @@ def pin_givewell(raw):
     if not ev:
         return raw
     a = ev.setdefault("assumptions", {})
-    missing = {k: v for k, v in GW_PINS.items() if k not in a}
+    # A split that reads only the value of health pins only GiveWell's healthy-year rate (an unread pin is an error).
+    deaths = re.search(r"\$(life|global_fund|gavi|government|government_general|oda|humanitarian)_value_multiplier", raw)
+    pins = GW_PINS if deaths else {"uov_per_daly": GW_PINS["uov_per_daly"]}
+    missing = {k: v for k, v in pins.items() if k not in a}
     if not missing:
         return raw
     a.update(missing)
