@@ -1,6 +1,6 @@
 # Audit: peta-charityevals-policy, round 5
 Result: -19.92 ced/$ = -2.274e-3 years of healthy life per 1,000 dollars (range -0.05392 – 0.04063, 32% of draws at or below zero, as audit-model prints them: the page's); cause median 1.100e-4 (×-20.67). Verdict: pass.
-Model-sha: 14f360fb9d965a544642c86a5778343b5cd8687a448261fe38337a9d059c5fac
+Model-sha: d15f3184e195a3e23aa2ddd07fa72e35ebcc1ff986964964d7948ccb6f967948
 Rules: 0.5.1
 Scope: This is a scoped verification (round 5). It covers r4's two highs and the changes in `git diff 19287ea8 5a8b223d -- models/ facts/ writeups/`. The scope is unchanged: PETA, Inc., the year to 31 July 2025, federal NIH and FDA testing policy plus the rescues of captive wild animals, program_spend $12,928,310 in cash. The base is 111.5m rodents × 0.5 funded + 775,297 covered animals = 56,525,297 uses. Per base use at the best guess, the two arms of the health term are now as follows. FDA arm: 0.15 × 0.10 × $250.04 × 0.676 = +2.54. NIH arm: 0.85 × −0.05 × $460.74 × 0.513 = −10.05. Net −7.51 (r4: −3.17), before ÷ about $12,700 per healthy year. The result is −2.37 times r4's, as the engine prints.
 Preflight: pass. The output was read from the r6 preflight file (08:23:13, after the model's last change at 08:23:05). The two simulation lows (`gov_gap_nih`, `gov_gap_fda`) are the checked false positive from r2–r4: a signed side effect whose net is near zero by design. The other lows are that generated/ is out of date.
@@ -28,3 +28,5 @@ Previous round (r4):
 - `gov_use_cut` (judgment): #5.
 
 Sanity check: the page shows a small negative best guess (−2.3e-3) with a range from −0.054 to +0.041. 32% of draws are at or below zero, and both the mean and the median of the holding draws are harms. Both fixes made the result more negative, as r4 predicted. Every per-use figure in prose is now rendered from the model. What would most improve the model is still evidence on whether replacing NIH-funded animal studies costs research quality (`gov_gap_nih`), and a dated figure for US spending on required nonclinical safety testing.
+
+Re-stamped (2 Dec 2026), rule pain-weights-2026: 2026 SADs weight hurtful pain at 0.245 and annoying at 0.057 of disabling pain (AIM's v2 pain scaling), not the unsourced tenth and hundredth; judgments restated from their hours by pain level. Mechanical: headline -0.002274 → -0.002273 (+0.067%), 28 rows changed, against the tree before the rule.
