@@ -1,7 +1,7 @@
 # Audit: open-farm-monitoring-data-charityevals, round 4
 Result: 0.1573 ced/$ = 1.796e-5 years of healthy life per 1,000 dollars (range 0.000–3.373e-4, 72% of draws at or below zero, as audit-model prints them: the page's). Verdict: pass.
 Model-sha: 74d5855f116499626a6c491d816857de03bf77ba0e0aebdd9871f9b70f23b593
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: a scoped verification after rule pain-weights-2026 (commit 1438109e; docs/normalization.md 2.4). It covers four things: the one moved fact is the rule's and applied as it says; nothing else in the model changed; the hard-coded numbers in the write-up and explainers that depend on it still read true; preflight. The idea, programme, budget and reach are unchanged from round 3.
 Preflight: pass (no blocking line). One low: generated/distributions.json is out of date for this model (the caller's step: `npx tsx scripts/summaries.ts`).
 

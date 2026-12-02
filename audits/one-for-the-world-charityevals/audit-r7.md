@@ -1,7 +1,7 @@
 # Audit: one-for-the-world-charityevals, round 7
 Result: 1.299 years of healthy life per 1,000 dollars (range 0.003063 – 81.23, as the page shows it). Verdict: pass.
 Model-sha: 467f7681497becde1d3bd3d6b86f99ebac36202acad0ad50bf1647e41c9f8bca
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 7) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 1.696 → 1.299. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r6): pass.
 

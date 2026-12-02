@@ -1,7 +1,7 @@
 # Audit: aspca-charityevals-farm-animals, round 6
 Result: -1.87e-05 years of healthy life per 1,000 dollars (range -4.519 – 3.51e-09, as the page shows it). Verdict: pass.
 Model-sha: f2dd659d285fea299b48362ef493b4bcd16299998f999451dd1bf59925995a23
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 6) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline -0.0003666 → -1.87e-05. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r5): pass.
 

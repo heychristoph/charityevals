@@ -1,7 +1,7 @@
 # Audit: american-cancer-society-charityevals-support, round 3
 Result: 0.001314 years of healthy life per 1,000 dollars (range 2.115e-06 – 0.1713, as the page shows it). Verdict: pass.
 Model-sha: 835ab703aae44e267365f3839bf0ebdfc1f685fd4528e98a6f8245b4ac0d5806
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 3) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.003183 → 0.001314. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r2): pass.
 

@@ -1,7 +1,7 @@
 # Audit: the-humane-league-charityevals-owa-grants, round 7
 Result: 0.0001221 years of healthy life per 1,000 dollars (range -2.134e-09 – 2.295, as the page shows it). Verdict: pass.
 Model-sha: 6a565df9342e4e9adf50b8cdd3fb3380c213b67169ef661b64659212250b7198
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 7) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 7.503e-05 → 0.0001221. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r6): pass.
 

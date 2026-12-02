@@ -1,7 +1,7 @@
 # Audit: hias-charityevals-international, round 5
 Result: 0.00624 years of healthy life per 1,000 dollars (range 1.819e-05 – 1.115, as the page shows it). Verdict: pass.
 Model-sha: cd0b335ee434ffd57e482f03e2d36df2bd8cd05919e4263cdd494823ba1e879d
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 5) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.0389 → 0.00624. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r4): pass.
 

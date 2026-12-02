@@ -1,7 +1,7 @@
 # Audit: salvation-army-charityevals, round 6
 Result: 0.0009361 years of healthy life per 1,000 dollars (range 1.856e-06 – 0.08366, as the page shows it). Verdict: pass.
 Model-sha: ae098446d0496d99a4aab8856bf8e8376f8c4341c9477add376829cb8a1dbabb
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 6) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.004596 → 0.0009361. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r5): pass.
 

@@ -1,7 +1,7 @@
 # Audit: shelterbox-charityevals, round 6
 Result: 0.01308 years of healthy life per 1,000 dollars (range 0.0001014 – 0.9897, as the page shows it). Verdict: pass.
 Model-sha: 246bc7d7c123f06faba5baeea1199eaac6f23fef5424fe2c3ea72617b7fc2a4c
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 6) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.177 → 0.01308. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r5): pass.
 

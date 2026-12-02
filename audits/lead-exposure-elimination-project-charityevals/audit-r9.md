@@ -1,7 +1,7 @@
 # Audit: lead-exposure-elimination-project-charityevals, round 9
 Result: 0.6147 years of healthy life per 1,000 dollars (range 3.992e-08 – 2.065e+04, as the page shows it). Verdict: pass.
 Model-sha: 45f553da5133bbe86609b0a7b8299d71dc7c30cad02dd32990d3c25eff353516
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 9) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 4.712 → 0.6147. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r8): pass.
 

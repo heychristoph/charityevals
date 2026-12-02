@@ -1,7 +1,7 @@
 # Audit: doctors-without-borders-charityevals-advocacy, round 9
 Result: 0.01216 years of healthy life per 1,000 dollars (range 9.221e-07 – 10.4, as the page shows it). Verdict: pass.
 Model-sha: f35b18a2d315132e075ef8651d0df904de8a29ed92e6b8016202498f3d59270f
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 9) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.01749 → 0.01216. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r8): pass.
 

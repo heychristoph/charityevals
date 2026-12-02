@@ -1,7 +1,7 @@
 # Audit: habitat-for-humanity-charityevals-international, round 5
 Result: 0.007851 years of healthy life per 1,000 dollars (range 4.465e-05 – 0.3338, as the page shows it). Verdict: pass.
 Model-sha: 977ccd8174e3d485377bcb7248349c73501c4e78475d7db08e32b063f366020d
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 5) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.1169 → 0.007851. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r4): pass.
 

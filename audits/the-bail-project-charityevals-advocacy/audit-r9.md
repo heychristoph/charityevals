@@ -1,7 +1,7 @@
 # Audit: the-bail-project-charityevals-advocacy, round 9
 Result: 0.000631 years of healthy life per 1,000 dollars (range 1.995e-09 – 9.144, as the page shows it). Verdict: pass.
 Model-sha: fc1a7f5ae6ab410f2bf0ca6fb776d01f58429c5d2f221533cfee8a546c637193
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 9) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.0007999 → 0.000631. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r8): pass.
 

@@ -1,7 +1,7 @@
 # Audit: st-jude-charityevals, round 4
 Result: 0.003051 years of healthy life per 1,000 dollars (range 1.926e-06 – 0.4066, as the page shows it). Verdict: pass.
 Model-sha: 8e1a177fb16dd25e5d67dd37036d16e796f42c8f03aeb878da8bc1b212b14638
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 4) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.003133 → 0.003051. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r3): pass.
 

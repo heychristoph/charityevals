@@ -1,7 +1,7 @@
 # Audit: footpad-burn-turkeys-charityevals, round 6
 Result: 1.468 ced/$ = 1.676e-4 years of healthy life per 1,000 dollars (unchanged from round 5; engine headline 1.6759e-4). Verdict: pass (no high or medium).
 Model-sha: 24d5c7ec14b5c392bf93ec4443c75ef7b88b2aba615c29668b7a0e290955957f
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: round 6 is a scoped verification of round 5's findings and of commit 50c5be93 (`git show 50c5be93 -- writeups/footpad-burn-turkeys-charityevals.md`), plus any new high or medium it introduced. The model file is unchanged since round 5 except its explainer ("a twelfth of a day" now read in the write-up too).
 Preflight: pass (no blocking line). Lows (not re-opened): the per-turkey fact swings the result ×0.094 to ×3.24 (a judgment range, waived as before); generated/distributions.json is stale (`npx tsx scripts/summaries.ts`, the builder's).
 Previous round: round 5 found one medium and two lows.

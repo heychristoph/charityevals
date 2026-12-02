@@ -1,7 +1,7 @@
 # Audit: labri-charityevals, round 3
 Result: 0.5431 years of healthy life per 1,000 dollars (range 2.005e-10 – 2.307e+04, as the page shows it). Verdict: pass.
 Model-sha: 484840bd456ef8c48b794faeeed02c6931bd088f9c4cba94491f16d59b464464
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 3) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 1.372 → 0.5431. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r2): pass.
 

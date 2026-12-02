@@ -1,7 +1,7 @@
 # Audit: animal-policy-international-charityevals, round 3
 Result: -0.0001888 years of healthy life per 1,000 dollars (range -6 – 5.554e-09, as the page shows it). Verdict: pass.
 Model-sha: 568b907f7f7039207dd9de43b2a08e7c7ee0c78df09c71156f73af6513b00c17
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 3) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline -0.004867 → -0.0001888. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r2): pass.
 

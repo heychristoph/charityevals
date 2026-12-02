@@ -1,7 +1,7 @@
 # Audit: fair-tax-foundation-charityevals, round 9
 Result: 0.001131 years of healthy life per 1,000 dollars (range -1.007e-09 – 25.49, as the page shows it). Verdict: pass.
 Model-sha: 7df56d4039a794f26f0d3e7e0de8aceb0df7b55e17d6c997e24c9c5ff77a555f
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 9) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.02523 → 0.001131. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r8): pass.
 

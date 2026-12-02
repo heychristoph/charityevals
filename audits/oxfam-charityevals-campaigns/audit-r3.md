@@ -1,7 +1,7 @@
 # Audit: oxfam-charityevals-campaigns, round 3
 Result: 0.001073 years of healthy life per 1,000 dollars (range 1.817e-08 – 6.106, as the page shows it). Verdict: pass.
 Model-sha: a1abaa4471b63a7f45a10fb41e263f4ebdcad7f6107b9c16b8a4fde58f0228ba
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 3) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.00672 → 0.001073. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r2): pass.
 

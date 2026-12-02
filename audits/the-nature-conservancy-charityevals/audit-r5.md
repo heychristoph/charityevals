@@ -1,7 +1,7 @@
 # Audit: the-nature-conservancy-charityevals, round 5
 Result: 0.0001811 years of healthy life per 1,000 dollars (range 1.525e-08 – 5.305, as the page shows it). Verdict: pass.
 Model-sha: bb1d0e491cda5ed6609d20bfacb08dbf5a9b3a228298c4e9ba3152efb2e25fe0
-Rules: 0.7.0
+Rules: 0.7.1
 Scope: A scoped verification (round 5) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.0001992 → 0.0001811. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r4): pass.
 
