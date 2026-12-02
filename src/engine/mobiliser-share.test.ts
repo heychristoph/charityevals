@@ -89,6 +89,7 @@ const NET_HARM = [
   "alt-protein-scale-up-funding-charityevals", "animal-policy-international-charityevals", "aspca-charityevals-farm-animals", "carbon180-charityevals", "cage-free-outreach-asia-aim", "headache-services-advocacy-aim", "coalition-for-rainforest-nations-charityevals",
   "animal-policy-international-charityevals", "aspca-charityevals-farm-animals", "carbon180-charityevals", "cage-free-outreach-asia-aim", "cage-free-outreach-asia-charityevals", "headache-services-advocacy-aim", "coalition-for-rainforest-nations-charityevals",
   "animal-law-enforcement-charityevals", "animal-policy-international-charityevals", "aspca-charityevals-farm-animals", "carbon180-charityevals", "cage-free-outreach-asia-aim", "headache-services-advocacy-aim", "coalition-for-rainforest-nations-charityevals",
+  "ai-consultation-engagement-charityevals", "animal-policy-international-charityevals", "aspca-charityevals-farm-animals", "carbon180-charityevals", "cage-free-outreach-asia-aim", "headache-services-advocacy-aim", "coalition-for-rainforest-nations-charityevals",
   "drug-policy-alliance-charityevals", "evergreen-collaborative-charityevals", "humane-society-of-the-united-states-charityevals-farm-animals",
   "industrious-labs-charityevals", "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy", "the-humane-league-charityevals-other-programmes",
   "union-of-concerned-scientists-charityevals-climate",

@@ -150,6 +150,15 @@ function plan(lib: Library, m: ResolvedModel, avIn?: Record<string, number>, edi
   const linked = new Set<string>();
   for (const [a, b] of series) if (!isPublished(a) && !isPublished(b)) (join(a, b), linked.add(a), linked.add(b));
   for (const r of m.rows) if (r.drawn_with) (join(r.id, r.drawn_with), linked.add(r.id), linked.add(r.drawn_with));
+  // A shared fact `drawn_with` another fact of its own file joins that fact's draw, in every model that
+  // reads it: the pairing is stated once, in facts/, and holds wherever the facts are read.
+  for (const d of kept) {
+    if (d.scope !== "fact") continue;
+    const f = lib.facts.get(d.id);
+    if (!f?.drawn_with) continue;
+    const x = `@${d.id}`, y = `@${d.id.slice(0, d.id.length - f.id.length)}${f.drawn_with}`;
+    join(x, y); linked.add(x); linked.add(y);
+  }
   // Each input drawn by its kind; one that doesn't state it (INV-27 fails the build) as a positive number.
   const specs: Spec[] = [];
   for (const d of kept) {
@@ -162,7 +171,8 @@ function plan(lib: Library, m: ResolvedModel, avIn?: Record<string, number>, edi
     } else if (d.scope === "fact") {
       const f = lib.facts.get(d.id);
       const s = f && spec(d, pickValue(f.value), f.interval, f.shape, f.domain ?? "positive", f.format === "percent");
-      if (s) specs.push({ ...s, key: `@${d.id}` });
+      const group = linked.has(`@${d.id}`) ? `draw:${seriesRoot(`@${d.id}`)}` : undefined;
+      if (s) specs.push({ ...s, key: `@${d.id}`, ...(group ? { group } : {}) });
     }
   }
   // Single-event chances: drawn as happens or doesn't, at their (drawn) value; an edited one too.

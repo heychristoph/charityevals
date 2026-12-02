@@ -53,6 +53,7 @@ export const SAD_FACT_VERSION: Record<string, string> = {
   "sad_factors.sads_per_egg_meal_replaced": "2024",
   "sad_factors.sads_per_dairy_meal_replaced": "2024",
   "sad_factors.sads_per_juvenile_fish_nursery_reform": "2026",
+  "sad_factors.sads_per_carp_year_water_quality_management": "2026",
   "sad_factors.sads_per_farmed_bsf_larva": "2026",
   "sad_factors.sads_per_wild_fish_caught": "2026",
   "sad_factors.sads_per_silkworm_disease_death": "2026",

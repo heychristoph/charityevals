@@ -1,6 +1,6 @@
 # Audit: ambitious-impact-charityevals, round 18 (scoped verification)
 Result: 6.489 years of healthy life per 1,000 dollars at defaults (r17: 8.213; 6.203 after the five new spending records, 6.489 after rule spending-no-fallback); combined range and cause median not re-checked in this scoped round. Verdict: pass.
-Model-sha: e1f5ceb2d596ea9729fdd231895f4e1f0d94c512a00b982cf93166ea0142daeb
+Model-sha: e445be0b73ea4362f1e4977f0ee84925973f666ebe7348c26224f7ebc3f7f089
 Rules: 0.3.13
 Scope: spending recorded from evaluators' costs; no guessed weights (rule spending-no-fallback)
 Preflight: pass. `npx tsx scripts/preflight.ts ambitious-impact-charityevals` prints "passes".
@@ -39,3 +39,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (1 Dec 2026): AIM track record moved to shared facts (values unchanged). Mechanical: headline unchanged, against 1be90087.
