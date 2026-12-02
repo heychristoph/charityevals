@@ -52,6 +52,12 @@
       "type": "other"
     },
     {
+      "title": "National Academies of Sciences, Engineering, and Medicine, Implications of AI for Cybersecurity: A Rapid Expert Consultation (June 2026)",
+      "url": "https://www.nationalacademies.org/read/29493",
+      "type": "study",
+      "note": "AI cyber capabilities advancing faster than the means to evaluate them (chapter Measuring Risk and Capability)."
+    },
+    {
       "title": "Moore et al. (2018), Do policy-makers find commissioned rapid reviews useful?",
       "url": "https://doi.org/10.1186/s12961-018-0293-1",
       "type": "study"
@@ -159,7 +165,7 @@
       "note": "Our version of the idea covers two misuse reviews; a version that also reviewed these would add work valued at Rethink Priorities' misalignment preset, which cuts far fewer deaths per dollar than its misuse one, so leaving them out moves this model's result per dollar up rather than down."
     },
     {
-      "what": "The reviews' effect valued as a share of a typical AI-misuse project's cut in the risk per dollar (research_uptake_adj), not modelled from decisions changed",
+      "what": "The reviews' effect valued as a share (research_uptake_adj) of a typical project's cut in the risk per dollar (the AI misuse and misalignment presets, and the pandemic cut for the policy half of the biological review), not modelled from decisions changed",
       "handling": "stand-in",
       "share": 1,
       "of": "result",
@@ -1425,7 +1431,7 @@
         "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "Officials already get much of the AI cyber picture elsewhere: (1) the International AI Safety Report (3 February 2026, over 100 experts, nominees from over 30 countries, Key Updates on 15 October and 25 November 2025); (2) the UK AI Security Institute's Frontier AI Trends Report (18 December 2025) and the US Center for AI Standards and Innovation (CAISI), which evaluates new models' cyber capabilities and briefs the US government; (3) the labs' system cards, which report each release's cyber evaluations, and their threat-intelligence reports; (4) vendors' AI threat digests (Google's AI Threat Tracker, Check Point); (5) CSET's and RAND's AI security research. None is an even-handed review of the cyber evidence updated more than yearly with briefings on request; the National Academies' 2026 rapid consultation found capability development 'beginning to outstrip existing evaluation frameworks'. 60%, our judgment, 35% to 85%."
+      "explainer": "Officials already get much of the AI cyber picture elsewhere: (1) the International AI Safety Report (3 February 2026, over 100 experts, nominees from over 30 countries, Key Updates on 15 October and 25 November 2025); (2) the UK AI Security Institute's Frontier AI Trends Report (18 December 2025) and the US Center for AI Standards and Innovation (CAISI), which evaluates new models' cyber capabilities and briefs the US government; (3) the labs' system cards, which report each release's cyber evaluations, and their threat-intelligence reports; (4) vendors' AI threat digests (Google's AI Threat Tracker, Check Point); (5) CSET's and RAND's AI security research. None is an even-handed review of the cyber evidence updated more than yearly with briefings on request; the National Academies' rapid expert consultation (Implications of AI for Cybersecurity, June 2026, https://www.nationalacademies.org/read/29493) found AI cyber capabilities advancing faster than the means to evaluate them. 60%, our judgment, 35% to 85%."
     },
     {
       "id": "bio_review_counterfactual_adj",
@@ -1446,8 +1452,8 @@
       "section": "adjustments",
       "label": "AI field work: share of the work no one else would have done now",
       "format": "percent",
-      "explainer": "The AI branch's share no one else would provide: each review's own share (the two rows above), weighted by its catastrophe-relevant spending in the branch: about {{row:ai_counterfactual_adj}}. That others would produce such a review later is the years counted (normalization.md 2.9), not this row.",
-      "formula": "(cyber_review_share * cyber_relevant_share * cyber_counterfactual_adj + (1 - cyber_review_share) * (1 - bio_policy_share) * bio_relevant_share * bio_review_counterfactual_adj) / (cyber_review_share * cyber_relevant_share + (1 - cyber_review_share) * (1 - bio_policy_share) * bio_relevant_share)"
+      "explainer": "The AI branch's share no one else would provide: each review's own share (the two rows above), weighted by its value in the branch: its catastrophe-relevant spending, the cyber review's counting only its misuse part (1 - cyber_rogue_share), since the rogue-agent part takes the misalignment preset, which is worth far less per dollar: about {{row:ai_counterfactual_adj}}. That others would produce such a review later is the years counted (normalization.md 2.9), not this row.",
+      "formula": "(cyber_review_share * cyber_relevant_share * (1 - cyber_rogue_share) * cyber_counterfactual_adj + (1 - cyber_review_share) * (1 - bio_policy_share) * bio_relevant_share * bio_review_counterfactual_adj) / (cyber_review_share * cyber_relevant_share * (1 - cyber_rogue_share) + (1 - cyber_review_share) * (1 - bio_policy_share) * bio_relevant_share)"
     },
     {
       "id": "bio_counterfactual_adj",
