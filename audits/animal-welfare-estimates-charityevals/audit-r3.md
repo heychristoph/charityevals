@@ -1,6 +1,6 @@
 # Audit: animal-welfare-estimates-charityevals, round 3
 Result: 5.656e-8 uov/$ = 2.459e-5 years of healthy life per 1,000 dollars (range 3.115e-6–1.312e-4, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 1.676e-4 (×0.147). Verdict: pass.
-Model-sha: a94a2b926cd89c69ac9b5c59739a927c73f9c03543c5924da37dc1bbdfd48b33
+Model-sha: 2e7e414c49a5c3b8eea241d4ca6d6306b9959feebcf8fd3fe035e5ea8a733bec
 Rules: 0.6.1
 Scope: an idea model (no accounts), unchanged from round 2: our own version of the owner's idea (a register of the shared animal figures, a yearly elicitation and 2–4 commissioned studies a year), five years' budget of about $2.53M; two branches, better choices behind funders' grants and extra giving persuaded.
 Preflight: pass (one low line, generated/distributions.json out of date, regenerated at merge).
@@ -35,3 +35,5 @@ Unchanged from round 2: mobiliser_share, win_years_counted, missing_data_discoun
 What would most improve the model: an anchor for the two judged steps of extra_giving_share (ACE's donor surveys on how many donors' reasons rest on the shared figures, and how far a register would firm them up), since that branch carries most of the value. Then the two lows above.
 
 Re-stamped (2 Dec 2026): Round 3's two lows fixed in wording only: shifted_gain_share's explainer calls it a ratio and says when it is above 1 or below 0; the story's last step says both branches are in it, the persuaded giving most of the result. Mechanical: headline unchanged, against 15e1b9a3.
+
+Re-stamped (2 Dec 2026): share_changed computed without dividing by grants_informed (the same value; no 0/0 when a reader sets a share to zero), from the Codex review on PR 71. Mechanical: headline unchanged, against 79ea1b17.
