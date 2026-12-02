@@ -1,7 +1,7 @@
 # Audit: middle-east-cage-free-broiler-aim, round 2
 Result: 4.292 ced/$ = 2.199e-4 years of healthy life per 1,000 dollars (range 0.000–7.718e-4, 20% of draws at or below zero, as audit-model prints them: the page's). Verdict: pass.
 Model-sha: fb895ef5e299039414206c52759f15290127d16dbce46caeed02706699aeb698
-Rules: 0.6.1
+Rules: 0.7.0
 Scope: a scoped verification of round 1's two highs and two mediums and the changes made for them (commit b5f0331e), plus the lows' fixes, any new high or medium they introduced, the hard-coded numbers in the summary and write-up, and the 6a57dbb2 wording. The idea, sheet and reach are unchanged from round 1.
 Preflight: pass (no blocking line). One low: generated/distributions.json is out of date for this model (the caller's step: `npx tsx scripts/summaries.ts`).
 
