@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "drug-policy-alliance",
   "owner": "charityevals",
-  "summary": "Drug Policy Alliance campaigns to end the war on drugs in the United States (12.2 million dollars spent by the 501(c)(3) in the year to May 2025; its 501(c)(4), Drug Policy Action, isn't tax-deductible and isn't counted). Its spending over fiscal years 2021-2025 is counted as a past average against the part of the period's wins its work in those years bought: marijuana legalisation in New York, New Jersey and New Mexico (about 40,000 possession arrests a year ended, about 380,000 people's records cleared and users' gains from legal supply, less the rise in cannabis use disorder and traffic deaths that legal sales may bring), New York City's overdose prevention centres and other harm-reduction laws (deaths averted), and Oregon's Measure 110 while it was in force (arrests ended, less the overdose deaths one study attributes to it); every branch is discounted for missing data. The result is a net harm, about {{result}} years of healthy life per 1,000 dollars: the harms counted outweigh the gains, but the result is mostly uncertainty, from {{low}} to {{high}} on its plausible range. The biggest unknowns are what legal supply is worth to users, how much legal sales raise cannabis use disorder and traffic deaths, and whether Measure 110 caused any overdose deaths.",
+  "summary": "Drug Policy Alliance campaigns to end the war on drugs in the United States (12.2 million dollars spent by the 501(c)(3) in the year to May 2025; its 501(c)(4), Drug Policy Action, isn't tax-deductible and isn't counted). Its spending over fiscal years 2021-2025 is counted as a past average against the part of the period's wins its work in those years bought: marijuana legalisation in New York, New Jersey and New Mexico (about 40,000 possession arrests a year ended, about 380,000 people's records cleared and users' gains from legal supply, less the rise in cannabis use disorder and traffic deaths that legal sales may bring), New York City's overdose prevention centres and other harm-reduction laws (deaths averted), and Oregon's Measure 110 while it was in force (arrests ended, less the overdose deaths one study attributes to it and the setback its repeal dealt decriminalisation elsewhere); every branch is discounted for missing data. The result is a net harm, about {{result}} years of healthy life per 1,000 dollars: the harms counted outweigh the gains, but the result is mostly uncertainty, from {{low}} to {{high}} on its plausible range. The biggest unknowns are what legal supply is worth to users, how much legal sales raise cannabis use disorder and traffic deaths, and whether Measure 110 caused any overdose deaths.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Drug Policy Alliance",
@@ -18,6 +18,11 @@
     "retrieved": "2026-11-15"
   },
   "resources": [
+    {
+      "type": "data",
+      "title": "Stateline (Pew), Drug decriminalization stumbled in Oregon. Other states are taking note (12 September 2023), as republished by the Corvallis Advocate",
+      "url": "https://corvallisadvocate.com/analysis-oregon-drug-decriminalization-stumbled-other-states-taking-note/"
+    },
     {
       "type": "data",
       "title": "Drug Policy Alliance, Financial Statements, May 31, 2025 (with comparative totals for 2024; audited, PKF O'Connor Davies, report dated November 12, 2025)",
@@ -1794,6 +1799,26 @@
       "explainer": "The New York centres also hand out sterile supplies, test for HIV and hepatitis C and offer other care to the nearly 7,000 people they served in four years (OnPoint, STAT 2025); studies near OnPoint found no rise in crime (Chalfin et al. 2023). Our judgment: 5% of the deaths averted's value (0 to 20%)."
     },
     {
+      "id": "ue_m110_backlash",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Backfire: decriminalisation set back in other states by Measure 110's troubles and repeal, as a share of its arrest value",
+      "format": "percent",
+      "value": {
+        "low": -1,
+        "best": -0.25,
+        "high": 0
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Stateline (Pew), Drug decriminalization stumbled in Oregon. Other states are taking note (12 September 2023), as republished by the Corvallis Advocate",
+        "url": "https://corvallisadvocate.com/analysis-oregon-drug-decriminalization-stumbled-other-states-taking-note/",
+        "quote": "Now, the Oregon law faces significant overhaul or repeal, a prospect likely to slow movements in other states",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "A setback the win itself provoked is a backfire and stays in the main chain (docs/normalization.md 2.16); a gain the work makes less likely elsewhere is a harm like any other, measured against a world without the work, whatever its sign. The anchor is Stateline's forecast (2023) that Oregon's overhaul or repeal was 'a prospect likely to slow movements in other states', and an Oregon legislator's warning that if Oregon didn't get it right, 'efforts to try this approach in other states probably don't launch'. Against a world without Measure 110 most of those efforts, which it inspired, would not have started, so only the setback beyond that counts: a cautionary tale that leaves decriminalisation further off than before it. Our judgment: a loss of a quarter of Measure 110's own arrest value (its arrests and custody deaths, before the family share), from none to as much again as its years in force; it takes the branch's adjustments and DPA's share of the measure."
+    },
+    {
       "id": "ue_can_health",
       "section": "adjustments",
       "label": "Side effect: healthy years lost to more cannabis use disorder after legalisation (DPA's share)",
@@ -1883,7 +1908,7 @@
       "section": "adjustments",
       "label": "Benefits and harms not modelled, as a share of modelled value",
       "format": "percent",
-      "explainer": "0: every side effect is a row applied in its branch (families, the centres' other services, cannabis use disorder, traffic deaths after legal sales; Measure 110's possible overdose deaths are in its branch). Not counted: Measure 110's treatment money (cannabis tax moved from other public uses, with no measured gain in outcomes yet) and the stalled decriminalisation campaigns elsewhere after its repeal (a lost future gain, not a harm).",
+      "explainer": "0: every side effect is a row applied in its branch (families, the centres' other services, cannabis use disorder, traffic deaths after legal sales, Measure 110's possible overdose deaths and the setback to decriminalisation elsewhere after its repeal are backfire, in its branch). Not counted: Measure 110's treatment money (cannabis tax moved from other public uses, with no measured gain in outcomes yet).",
       "formula": "0",
       "side_effect": "added"
     },
@@ -1910,9 +1935,9 @@
       "section": "bridges",
       "label": "Measure 110: custody deaths averted, less the overdose deaths it may have caused, with adjustments",
       "format": "number",
-      "formula": "m110_death_value_per_year * m110_total_adj * (1 + ue_arrest_family) + m110_od_harm_uov * m110_credit_adj",
+      "formula": "m110_death_value_per_year * m110_total_adj * (1 + ue_arrest_family + ue_m110_backlash) + m110_od_harm_uov * m110_credit_adj",
       "unit": "UoV",
-      "explainer": "Custody deaths averted times the branch's adjustments and the family side effect, less its possible overdose deaths times the adjustments but its evidence row (they have their own)."
+      "explainer": "Custody deaths averted times the branch's adjustments, the family side effect and the backfire in other states, less its possible overdose deaths times the adjustments but its evidence row (they have their own)."
     },
     {
       "id": "uov_bridged",
@@ -1937,9 +1962,9 @@
       "section": "bridges",
       "label": "Wellbeing gained, in wellbeing-adjusted life years (after branch adjustments)",
       "format": "number",
-      "formula": "(can_wellbys_per_year * can_total_adj + m110_wellbys_per_year * m110_total_adj) * (1 + ue_arrest_family) + can_probation_wellbys_per_year * can_credit_adj + released_people * released_value",
+      "formula": "can_wellbys_per_year * can_total_adj * (1 + ue_arrest_family) + m110_wellbys_per_year * m110_total_adj * (1 + ue_arrest_family + ue_m110_backlash) + can_probation_wellbys_per_year * can_credit_adj + released_people * released_value",
       "unit": "WELLBYs",
-      "explainer": "Arrests ended in both branches, each with its adjustments and the family side effect, and New Jersey's probation ended (with the branch's adjustments but its evidence row)."
+      "explainer": "Arrests ended in both branches, each with its adjustments and the family side effect (Measure 110's less the backfire in other states, ue_m110_backlash), and New Jersey's probation ended (with the branch's adjustments but its evidence row)."
     },
     {
       "id": "dalys_from_wellby",
