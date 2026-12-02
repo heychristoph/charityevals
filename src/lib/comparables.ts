@@ -19,8 +19,13 @@ export function assumptionComparable(id: string, v: number, av: Record<string, n
   // never brings in a second unit. Sliders whose value already reads plainly get none.
   switch (id) {
     case "uov_per_ln_consumption": {
-      const months = round((12 * d) / (av.uov_per_daly ?? 2));
-      return `A doubled-income year counts as ${months} healthy ${plural(months, "month", "months")}.`;
+      const months = (12 * d) / (av.uov_per_daly ?? 2);
+      // Under a month (the default since the healthy-year rate was calibrated on life satisfaction): in days.
+      if (months < 1) {
+        const days = round((365 * d) / (av.uov_per_daly ?? 2));
+        return `A doubled-income year counts as ${days} healthy ${plural(days, "day", "days")}.`;
+      }
+      return `A doubled-income year counts as ${round(months)} healthy ${plural(round(months), "month", "months")}.`;
     }
     case "discount_rate":
       return v <= 0 ? "Good done in 10 years counts in full." : `Good done in 10 years counts ${Math.round(100 / (1 + v) ** 10)}%.`;
