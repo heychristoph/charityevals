@@ -1,26 +1,28 @@
-# Idea rows: where scale_share_if_running goes in a catastrophic-risk idea
+# Catastrophic-risk template: reach rows for field work, so ideas have a reach total
 
-**What.** `.claude/skills/build-idea-cea/references/idea-rows.json` names, per family, the reach total
-that `scale_share_if_running` multiplies (`reach_factor_into`), but has no entry for `catastrophic-risk`,
-whose field work has no reach row: its "reach" is the money spent on each area
-(`cost_total * <a>_cost_share`, inlined in `<a>_deaths_averted`, `<a>_future_dalys` and
-`future_animal_harm`).
+**What.** `.claude/skills/build-idea-cea/references/idea-rows.json` names, per family, the existing
+skeleton row that `scale_share_if_running` multiplies (`reach_factor_into`), but has no entry for
+`catastrophic-risk`. That skeleton has no reach row for field work: its "reach" is the money spent on
+each area (`cost_total * <a>_cost_share`), inlined in `<a>_deaths_averted`, `<a>_future_dalys` and
+`future_animal_harm`.
 
-**Why.** The Tailwind ideas (frontier-lab-accountability and its nine siblings) are the first
-catastrophic-risk ideas. Each has to place the factor itself; without a recipe they may differ (on
-the evidence multiplier, on cost_total, or in one formula but not the inlined copy in
-`future_animal_harm`).
+**Why.** The Tailwind ideas (frontier-lab-accountability and its siblings) are the first
+catastrophic-risk ideas. Each has to place the factor itself, and may differ (on the evidence
+multiplier, on cost_total, or in one formula but not the inlined copy in `future_animal_harm`). A map
+entry naming a row the skeleton lacks would break the tools that splice reach rows before the named row
+(src/engine/lint.test.ts `asIdea` uses `findIndex`), and the map holds one row per family while this
+family has one per area.
 
-**Diff.** In idea-rows.json:
+**The fix: in the catastrophic-risk template itself** (the shared template left untouched in this wave):
 
-```json
-"reach_factor_into": {
-  ...,
-  "catastrophic-risk": "ai_work_dollars"
-}
-```
+1. Add reach rows `ai_work_dollars = cost_total * ai_cost_share`, `bio_work_dollars = cost_total *
+   bio_cost_share`, `nuclear_work_dollars = cost_total * nuclear_cost_share`.
+2. Replace `cost_total * <a>_cost_share` by `<a>_work_dollars` in `<a>_deaths_averted`,
+   `<a>_future_dalys` and the three inlined terms of `future_animal_harm` (values unchanged for every
+   existing model).
+3. Then add `"catastrophic-risk": "ai_work_dollars"` to `reach_factor_into` and one sentence to
+   idea-rows.md's recipe: "catastrophic-risk: multiply each area's `<a>_work_dollars` the idea works in
+   by `scale_share_if_running`", so every map entry names an existing skeleton row.
 
-and in idea-rows.md's recipe step 1, one sentence: "catastrophic-risk: add the reach row
-`<a>_work_dollars = cost_total * <a>_cost_share * scale_share_if_running` for each area the idea works
-in, and replace `cost_total * <a>_cost_share` by it in `<a>_deaths_averted`, `<a>_future_dalys` and
-`future_animal_harm`." frontier-lab-accountability-charityevals does exactly this for its one area (AI).
+frontier-lab-accountability-charityevals already does this for its one area (AI), with
+`ai_work_dollars = cost_total * ai_cost_share * scale_share_if_running`.
