@@ -1,6 +1,6 @@
 # Audit: reliability-tracker-charityevals, round 2
 Result: 3.976e-5 daly/$ = 0.0398 years of healthy life per 1,000 dollars (range 0.000–0.349, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 1.385 (×0.029). Verdict: pass.
-Model-sha: d63ce6d535ec9fba4c526ab409f5360b439f302f2dc6c1dc27d43d694a1383c5
+Model-sha: 42769ce451b673a00005aafa7c24a883da4ee54959b84b7de65858c63b42555b
 Rules: 0.6.1
 Scope: a scoped verification of round 1's high and three mediums and of the builder's changes since (b9fca3e4..def33db5: the model, the write-up, the idea row in inventory/ideas-2026-11.md, generated files). The idea and its version are unchanged from round 1: Forethought's "Reliability tracking", narrowed to people who shape decisions about AI, an Amsterdam-based new charity on the shared five-year budget rows.
 Preflight: pass. The only line is a low one: generated/distributions.json is out of date.
@@ -42,3 +42,5 @@ The page shows 0.040 years per $1,000, a range of 0–0.35, and 21% of draws at 
 3. `$win_years_counted` (shared judgment): 0.0086–0.12.
 4. `@catastrophe.ai_misuse_catastrophe_cut_per_million` (shared, Rethink Priorities' preset): 0.019–0.245.
 5. `tracker_uptake_adj` (judgment, 0.2–1.2): 0.011–0.064. This is now the model's largest own input, anchored on the political fact-checking literature. Of the model's own rows, it is where better evidence would help most: the uptake of an existing tracker's scores by journalists or officials (citations of the AI Prediction Index or SiPoly in news or hearings) would give it a direct reference class. misuse_claim_share (0.026–0.074) and ai_cf_misuse (0.027–0.056) are now counted or anchored.
+
+Re-stamped (2 Dec 2026): Round 2's value-preserving lows: summary's uncertainty clause, a borderline forecast named in the misuse count, write-up's checking section; no value changed. Mechanical: headline unchanged, against def33db5.
