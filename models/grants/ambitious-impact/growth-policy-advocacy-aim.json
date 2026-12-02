@@ -439,7 +439,7 @@
    "format": "number",
    "formula": "ln(2) * $uov_per_ln_consumption / $uov_per_daly",
    "expected": 0.35714285714285715,
-   "explainer": "**Changed for consistency.** Ambitious Impact turns a year of a person's income into 1/2.8 DALYs (\"GiveWell/CE moral weight\", from GiveWell's Fortify Health model: 2.8 years of income are worth one DALY), its own exchange rate, kept in the evaluator view. Our view uses the site's shared values: a doubling for a year is ln 2 of log-consumption, valued at the shared value of income (Your values), and converted to healthy years at the shared rate, so this model moves with both sliders like every income model. For a gain spread thinly over a whole population (a small share of everyone's income), a year of income is worth about one unit of log consumption rather than ln 2, so on the site's log-consumption rule our view may understate this benefit by about 1.44 times; that is a question for the site's rule (decision 2026-10-31, item 4), kept as the rule states it here."
+   "explainer": "**Changed for consistency.** Ambitious Impact turns a year of a person's income into 1/2.8 DALYs (\"GiveWell/CE moral weight\", from GiveWell's Fortify Health model: 2.8 years of income are worth one DALY), its own exchange rate, kept in the evaluator view. Our view uses the site's shared values: a doubling for a year is ln 2 of log-consumption, valued at the shared value of income (Your values), and converted to healthy years at the shared rate, so this model moves with both sliders like every income model. The income gap is in units of log consumption, not doublings: the income gap section's row \"Doublings of consumption per unit of log consumption\" converts it (docs/normalization.md 2.26)."
   },
   {
    "id": "moral_weight",
@@ -1922,13 +1922,22 @@
    "explainer": "The yearly gaps discounted to today at the shared rate, as the sheet discounts its benefit."
   },
   {
+   "id": "doublings_per_log_unit",
+   "label": "Doublings of consumption per unit of log consumption",
+   "section": "income_gap",
+   "format": "number",
+   "formula": "1 / ln(2)",
+   "published": 1,
+   "explainer": "**Changed for consistency.** The income gap above is in units of log consumption (people × ln of the income ratio); a doubling is ln 2 of it, so a unit is 1/ln 2 = 1.44 doublings, each valued at the shared rate (row \"One year of doubled consumption to DALYs\"). A small raise for everyone counts by its size, the site's rule for every income gain (docs/normalization.md 2.26). The evaluator view keeps Ambitious Impact's 1."
+  },
+  {
    "id": "our_vs_aim_dalys",
    "label": "Our healthy years per Ambitious Impact DALY-equivalent",
    "section": "income_gap",
    "format": "percent",
-   "formula": "discounted_log_income_gap * one_year_of_doubled_consumption_to_dalys / (discounted_income_benefit / country_income_per_capita / moral_weight)",
+   "formula": "discounted_log_income_gap * doublings_per_log_unit * one_year_of_doubled_consumption_to_dalys / (discounted_income_benefit / country_income_per_capita / moral_weight)",
    "published": 1,
-   "explainer": "**Changed for consistency, and a correction of Ambitious Impact's arithmetic against its own scenario.** Ambitious Impact states the benefit as growth two points faster sustained for eight years, but its sheet counts only each year's increment (two points of that year's GDP), never the gap the faster years build and leave behind; its own source on growth episodes (Pritchett, Sen, Kar and Raihan 2016) values them by that gap. Our view counts the gap: a unit of log income for one person for a year is about a year of that person's income (ln(1 + s) ≈ s for a small share s), valued as Ambitious Impact values a year of income, at the shared doubling rate (row \"One year of doubled consumption to DALYs\"). This is ours over Ambitious Impact's DALY-equivalents (as our view computes them); the evaluator view keeps Ambitious Impact's (1)."
+   "explainer": "**Changed for consistency, and a correction of Ambitious Impact's arithmetic against its own scenario.** Ambitious Impact states the benefit as growth two points faster sustained for eight years, but its sheet counts only each year's increment (two points of that year's GDP), never the gap the faster years build and leave behind; its own source on growth episodes (Pritchett, Sen, Kar and Raihan 2016) values them by that gap. Our view counts the gap in units of log income, people × years (a unit for one person for a year is about a year of that person's income, ln(1 + s) ≈ s for a small share s), each 1/ln 2 doublings at the shared doubling rate (rows \"Doublings of consumption per unit of log consumption\" and \"One year of doubled consumption to DALYs\"; docs/normalization.md 2.26). This is ours over Ambitious Impact's DALY-equivalents (as our view computes them); the evaluator view keeps Ambitious Impact's (1)."
   },
   {
    "id": "staff_cost_share",
