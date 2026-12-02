@@ -1725,6 +1725,39 @@ been valued as doublings), health-rd-advocacy-aim and radius-institute-aim (GDP 
 spread thinly) now count 1/ln 2 times their income; the evaluator views keep Ambitious Impact's figures. Every
 other model already counted income by its size. inventory/rule-changes/income-by-size.md lists what moved. The audit checklist has no line of its own for it (its word budget): auditors check it here.
 
+### 2.27 Multiples of cash split by what they buy (2 December 2026, owner)
+
+A figure stated as a multiple of cash (units of value per dollar) mixes deaths averted, healthy years and
+income at the weights it was worked out with, GiveWell's. Wherever one stands for a health programme, the site
+splits it by what that programme buys, so each part moves with its own slider: deaths with
+`$life_value_multiplier`, healthy years lived without illness with `$health_value_multiplier`
+(`$uov_per_daly` over GiveWell's 2.3, `@value_mix.givewell_uov_per_daly`), income not at all. The shares are
+facts (`@value_mix.*`), from the site's full models of GiveWell's analyses of the same programme (New
+Incentives 79% deaths, malaria nets and SMC 73%, vitamin A 80%, water 66%, GiveWell's Top Charities by its
+funding 75%) or judged (Global Fund 70%, Gavi 79%, government health spending 50%, a government's budget outside
+health 15%, a rich country's aid budget 50%, humanitarian aid 15%, clubfoot treatment 85% healthy years). Each multiplier is 1 at the defaults and in
+GiveWell's own view (its evaluator views pin its weights), so nothing moves when a split is added; it matters
+when the value of a healthy year moves away from GiveWell's, and without it a lives-saving programme stated
+only as a multiple (a grant, a value-of-information sheet) would count as income.
+
+- Shared figures: GiveWell's values of a dollar of Global Fund or PMI, Gavi and domestic government spending
+  (`@givewell_shared.cf_value_*`) and the site's values of a dollar of aid and of humanitarian aid
+  (`@aid_value.oda_vs_cash`, `@aid_value.humanitarian_vs_cash`) are read times
+  `$global_fund_value_multiplier`, `$gavi_value_multiplier`, `$government_value_multiplier`,
+  `$oda_value_multiplier` and `$humanitarian_value_multiplier` (derived assumptions:
+  `@value_mix.<kind>_deaths × $life_value_multiplier + 1 − @value_mix.<kind>_deaths`). Government money outside
+  health programmes (a tax's running costs, enforcement, revenue raised, safety nets) reads
+  `$government_general_value_multiplier`; education budgets are income (Teaching at the Right Level's governments
+  read the government figure without its split).
+- GiveWell sheets that state a health programme's value only as a multiple of cash (grants, value of
+  information, incubation) carry a row `value_mix` that the result reads; two that start from a typed multiple
+  for deaths under five alone (AMF Chad 2026, IRC's vaccines sheet) multiply it by `$life_value_multiplier`.
+- Not split: multiples that are income already (cash, deworming, agriculture, migration, education, lead and
+  iron's IQ gains), and full models, which value their deaths and health live.
+
+A new import or model that reads a multiple of cash for a health programme splits it the same way.
+Applied by scripts/_value-mix-split.py.
+
 ## 3. Invariants
 
 Each is a test over the built library (`buildLibrary`, as scripts/summaries.ts loads it). Put them

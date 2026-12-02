@@ -615,7 +615,7 @@
       "section": "effect",
       "label": "Sudan: value of a dollar of the response, as a multiple of cash",
       "format": "multiple",
-      "formula": "@aid_value.humanitarian_vs_cash * sdn_response_vs_average",
+      "formula": "(@aid_value.humanitarian_vs_cash * $humanitarian_value_multiplier) * sdn_response_vs_average",
       "explainer": "The site's shared value of a dollar of humanitarian aid (@aid_value.humanitarian_vs_cash, 0.2× cash: the site's relief models before their missing-data step; docs/normalization.md 2.20) times Sudan's famine premium above."
     },
     {
@@ -646,7 +646,7 @@
       "section": "effect",
       "label": "Sudan: value of the other aid displaced, per dollar (units of value)",
       "format": "small",
-      "formula": "0 - sdn_displaced_share * @aid_value.humanitarian_vs_cash * @cash.uov_per_dollar",
+      "formula": "0 - sdn_displaced_share * (@aid_value.humanitarian_vs_cash * $humanitarian_value_multiplier) * @cash.uov_per_dollar",
       "unit": "units of value / $",
       "side_effect": "added",
       "explainer": "A side effect: the displaced aid's value, lost, at the shared value of a dollar of humanitarian aid (@aid_value.humanitarian_vs_cash: the other crises it is taken from)."

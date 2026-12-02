@@ -1973,7 +1973,7 @@
    "section": "bottom_line",
    "label": "Value of a dollar of the replaced aid, as a multiple of cash",
    "format": "multiple",
-   "formula": "@aid_value.oda_vs_cash",
+   "formula": "(@aid_value.oda_vs_cash * $oda_value_multiplier)",
    "published": 0.3478050477097793,
    "explainer": "**Changed for consistency.** What New Zealand's grant would otherwise have done: Ambitious Impact's counterfactual is \"an average grant of a similar size\" of the agency's, illustrated by one water grant at GiveWell's most favourable $1,974 per DALY (about 0.35 times cash at 2.3 units of value per healthy year). Its use isn't known, so our view reads the site's one figure for a donor's aid whose use isn't known (@aid_value.oda_vs_cash, 1 times cash, 0.4-2; docs/normalization.md 2.20), on the whole amount moved ($2.23 million, not the water grant's $2.12 million)."
   },
@@ -1982,7 +1982,7 @@
    "section": "bottom_line",
    "label": "Our value of the healthy years the shifted grant gains, per DALY of Ambitious Impact's",
    "format": "number",
-   "formula": "(new_grant_dalys * sms_daly_value_ratio - nz_avg_health_grant * cf_value_vs_cash * @cash.uov_per_dollar / $uov_per_daly - nz_avg_health_grant * sms_other_cost_share * @givewell_shared.cf_value_gavi / $uov_per_daly) / (new_grant_dalys - cf_grant_dalys)",
+   "formula": "(new_grant_dalys * sms_daly_value_ratio - nz_avg_health_grant * cf_value_vs_cash * @cash.uov_per_dollar / $uov_per_daly - nz_avg_health_grant * sms_other_cost_share * (@givewell_shared.cf_value_gavi * $gavi_value_multiplier) / $uov_per_daly) / (new_grant_dalys - cf_grant_dalys)",
    "published": 1,
    "explainer": "**Changed for consistency.** Our gain over Ambitious Impact's: the best-buy grant's DALYs revalued with the deaths by age and the income behind them, at your discount rate (sections above; decision of 2026-10-31, 4); less what the moved money would otherwise have done, at the shared value of a donor's aid (row above); less what the vaccines and delivery the reminders bring in would otherwise have done, at GiveWell's value of a dollar of Gavi's spending (@givewell_shared.cf_value_gavi, about 2 times cash; 2.20: the money is displaced). The evaluator view keeps Ambitious Impact's gain (1)."
   },
