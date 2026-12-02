@@ -1,6 +1,6 @@
 # Audit: independent-ai-auditors-charityevals, round 2
 Result: 8.949e-4 daly/$ = 0.895 years of healthy life per 1,000 dollars (range 0.000–9.581, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 1.897 (×0.47). Verdict: pass.
-Model-sha: ccb0f9dd28134acaf0bc5b7fa9b208f4910f98bdd5b390d293aa0ccb433f8994
+Model-sha: dfbb92e646e8fb93f0b055f8ab799472e98137cc3eef49c6ff97d22e528f1b7a
 Rules: 0.5.11
 Scope: scoped verification (round 2) of fix commit 83ac994b. Idea model (theoretical, no accounts): the source's audit service, which the model places as a US nonprofit doing Illinois compliance audits (from 2028) and EU Code of Practice Appendix 3.5 external evaluations, about 8 assessors at full size. Five-year budget about $9.65M: year 1 about $691k ($130k shared first-year budget − 2 × $32k founders' stipends + 2.5 work-years × $250k); years 2–5 $2.24M each = 0.8 × ($400k + 8 × $250k + $400k).
 Preflight: pass (one low: generated/distributions.json out of date; not re-run, per instruction not to run scripts/summaries.ts).
@@ -45,3 +45,5 @@ No new high or medium. The fixes together move the result from 0.849 to 0.895 (+
 The model's own top judgments are ai_evidence_adj (#7, 0.30–1.59), ai_misuse_cost_share (#8, 0.32–1.47), ai_counterfactual_adj (#9, 0.40–1.49) and ai_attribution_share_shared (#11, 0.63–1.05). Each now has a reference class and is judged where the value is. What would most improve the model is still a sourced split of an audit provider's work (compliance audits vs. misuse evaluations vs. control and alignment evaluations), since ai_misuse_cost_share decides nearly the whole result.
 
 Re-stamped (2 Dec 2026): Round-2 lows 1, 2 and 4: boundary with the frontier capabilities observatory and the two roles of co-evaluators stated in explainers; write-up text only; no value changed. Mechanical: headline unchanged, against 83ac994b.
+
+Re-stamped (2 Dec 2026): Owner rule (misuse = weapons, cyber, bio; harmful manipulation on the loss-of-control side): ai_misuse_cost_share re-derived 0.30 -> 0.29 (EU Code two of four misuse); headline 0.895 -> 0.866 (-3.2%); explainer and write-up say so. Mechanical: headline 0.8949 → 0.8661 (−3.2%), 17 rows changed, against b725a7d1.
