@@ -36,7 +36,7 @@ Journalists deciding whom to quote, staff deciding whom to call as a witness, of
 - the share of the claims scored that are about AI-enabled weapons, cyber or bio attacks, which sets the result's order of magnitude: Rethink Priorities' typical misuse project cuts deaths in survivable catastrophes far more per dollar than its misalignment one, so these few claims carry most of the value;
 - the share of the effect the existing trackers would provide anyway.
 
-About one draw in five of the simulation is zero: the new charity closes. The result is far below the median of the site's catastrophic-risk models, which are mostly biosecurity and misuse work: most of this tracker's work is valued at the misalignment preset, and its uptake and counterfactual are both below a typical project's.
+About one draw in five of the simulation is zero: the new charity closes. The result is low for work against catastrophic risk because most of the tracker's work is valued at the misalignment preset, which cuts few deaths per dollar in survivable catastrophes, and its uptake and the share no one else would provide are both below a typical project's.
 
 ### Biggest uncertainties
 
