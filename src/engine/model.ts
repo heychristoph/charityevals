@@ -58,7 +58,17 @@ export const RESERVED_IDS = new Set(["assumptions", "method", "facts", "history"
  * evaluator: the source evaluator's model as published (where we have one). */
 export type View = "charityevals" | "evaluator";
 
-export function buildLibrary(
+export function buildLibrary(...args: Parameters<typeof buildLibrarySteps>): Library {
+  const steps = buildLibrarySteps(...args);
+  for (;;) {
+    const next = steps.next();
+    if (next.done) return next.value;
+  }
+}
+
+/** buildLibrary one model at a time: a step per model file, so a browser can build the library between
+ * frames instead of in one long task (src/lib/data.ts). */
+export function* buildLibrarySteps(
   rawModels: unknown[],
   rawAssumptions: unknown,
   rawFacts: unknown[] = [],
@@ -67,7 +77,7 @@ export function buildLibrary(
   /** Models outside this build that formulas may reference by `#id` (a page rebuilding one bulk model
    * in the browser passes the site's library). */
   options: { models?: Map<string, ResolvedModel>; trusted?: boolean; distributions?: Record<string, Distribution> } = {},
-): Library {
+): Generator<void, Library> {
   const errors: string[] = [];
   // `trusted`: data the build has already validated (npm run check), as the browser loads it: the
   // schema checks are skipped and only the defaults they would fill are filled.
@@ -319,7 +329,10 @@ export function buildLibrary(
     return model;
   }
 
-  for (const id of files.keys()) resolve(id);
+  for (const id of files.keys()) {
+    resolve(id);
+    yield;
+  }
   formulas.clear();
   // Evaluators who asked us not to publish their models yet (owners.json `published: false`): their models,
   // variants included, leave the library.

@@ -10,5 +10,7 @@ declare namespace Astro {
   interface ClientDirectives {
     /** Hydrate once /models/<id>.json has loaded: client:model={id}. */
     "client:model"?: string;
+    /** Hydrate once the rankings at the default values are worked out (lib/results-directive.ts). */
+    "client:results"?: boolean;
   }
 }

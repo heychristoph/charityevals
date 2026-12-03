@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { buildLibrary, assumptionValues, compute, comparable } from "../src/engine/model";
 import { checkModel } from "../src/engine/check-model";
 import { checkCharityStory, checkStory, storyValueSets } from "../src/engine/story";
-import { rankingPlan } from "../src/engine/ranking";
+import { primaryModel, rankingPlan } from "../src/engine/ranking";
 import { sensitivity } from "../src/engine/sensitivity";
 import { judgmentShare, modelFlags, modelRange } from "../src/engine/figures";
 import { comparisonFindings, namesFor } from "../src/engine/lint";
@@ -107,6 +107,11 @@ if (!only) {
   for (const f of readdirSync(join(root, "writeups")).filter((f) => f.endsWith(".md"))) say(`writeups/${f}`, readFileSync(join(root, "writeups", f), "utf8"));
   for (const f of [...jsonFiles(join(root, "models")), ...jsonFiles(join(root, "charities")), join(root, "owners.json")])
     say(f.slice(root.length + 1), readFileSync(f, "utf8"));
+  // Every model page has words of its own (or its parent's): without them it repeats the charity's heading
+  // over an empty write-up (docs/seo-audit-2026-12.md).
+  const missing = [...lib.models.values()].filter((m) => m.kind !== "template" && m.output && primaryModel(lib, m.charity)?.id !== m.id
+    && !m.chain.some((id) => existsSync(join(root, "writeups", `${id}.md`))));
+  if (missing.length) errors.push(`${missing.length} model page(s) without a write-up (${missing.slice(0, 3).map((m) => m.id).join(", ")}${missing.length > 3 ? ", …" : ""}): npx tsx scripts/subpage-writeups.ts`);
 }
 
 // Numbers in prose come from the model (docs/prose-numbers.md): a placeholder must name something, and a

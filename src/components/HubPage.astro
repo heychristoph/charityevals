@@ -31,19 +31,19 @@ const ideas = [...lib.models.values()].filter(
         <h1><slot name="logo" /> {title}</h1>
         <slot />
       </header>
-      {ranked && <Rankings client:load cause={cause} owner={owner} />}
+      {ranked && <Rankings client:results cause={cause} owner={owner} />}
       {ideas > 0 && (
         <section class:list={["ideas", { "after-rankings": ranked }]} aria-labelledby="hub-ideas">
           <h2 id="hub-ideas">Ideas</h2>
           <p class="ideas-dek">
             Estimates of ideas for new charities, made before any charity ran them. They sit on the same scale but aren't ranked. <a href="/ideas">All ideas</a>
           </p>
-          <Rankings client:load cause={cause} owner={owner} ideas />
+          <Rankings client:results cause={cause} owner={owner} ideas />
         </section>
       )}
     </div>
     <aside class="side" aria-label="Assumptions">
-      <AssumptionsPanel client:load />
+      <AssumptionsPanel client:results />
     </aside>
   </div>
 </Base>

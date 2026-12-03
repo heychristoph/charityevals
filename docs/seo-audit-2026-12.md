@@ -45,14 +45,13 @@ the property isn't verified yet.
 | Cause and evaluator hubs were titled "Global health · charityevals", "GiveWell · charityevals", with 41 to 69 character descriptions ("Climate charities, ranked on your values.") | Titled for what people search ("Animal welfare charities ranked by cost-effectiveness", "GiveWell charities: every model, ranked"); descriptions say how many charities, whose models and the unit. The headings are unchanged. |
 | `/evaluators/leep` was in the sitemap while noindex, a meta-refresh page with no `<h1>` | Removed; `public/_redirects` answers it with a 301 to /evaluators. |
 
-## Skills: proposed, not changed here
+## Also fixed in this branch
 
-The writing skills are under the rules release (src/engine/audit-receipts.test.ts) and word limits, so
-changes to them need their own release. The broken links are caught by `npm run check` either way.
-Proposed: import-cea section 7 (read by build-cea and build-idea-cea) gives the link forms (a charity's
-main model is `/<charity>`, any other `/<charity>/<model id>`); build-cea says what a charity `summary`
-is for (one plain sentence under 150 characters, under the name people search for, since it opens the
-search description and the schema.org record); a short write-up for every sub-model page (finding 4).
+| Finding | Fix |
+|---|---|
+| Lighthouse on mobile: 6.8 to 11.4 s of blocking time on every page. Profiling showed it was not the download but one task of about 6 s (at 4× CPU slowdown): building the model library at load, then the rankings at the default values, both at once | The browser builds the library one model at a time between frames (`buildLibrarySteps`, a top-level await in src/lib/data.ts), and the rankings at the defaults the same way before the islands that show them hydrate (`client:results`). Same total work, no long freeze: blocking time on the home, AMF and global-health pages went from 6,000 to 7,500 ms to 1,000 to 1,300 ms (longest task 6.4 s to 0.4 s; local build, 4× CPU slowdown, Playwright). The JavaScript is still 9.6 MB (1.6 MB compressed): shrinking it means shipping less model data to the browser, a larger change. |
+| 178 of 324 model sub-pages had no write-up text | `scripts/subpage-writeups.ts` writes a short one from the data for every model page other than a charity's main one without its own: whose model and when, the result as a placeholder, why the rankings use it or not, how much of the source it reproduces. It marks its files, never overwrites a hand-written one, and removes its own when the page goes. |
+| The writing skills didn't say how to link to a page, what a charity's summary is for, or that sub-pages need words | `.claude/skills/import-cea/references/pages.md`, pointed to from import-cea section 7 (read by build-cea and build-idea-cea) and build-cea's charity record. Rules 0.7.2 (patch). |
 
 ## Not fixed here, by impact
 
@@ -60,13 +59,11 @@ search description and the schema.org record); a short write-up for every sub-mo
    else tells us what Google has indexed. (Needs the domain owner; a DNS TXT record on Cloudflare.)
 2. **Links from real sites.** 11 referring domains is too few to rank for anything competitive. The
    evaluators, the EA Forum and newsletters that cover giving are the natural sources.
-3. **A 10 MB JavaScript chunk on every page** (`use-results`, 1.6 MB compressed; 2.6 MB in October).
-   Lighthouse on mobile: 6.8 to 11.4 s of blocking time. Every island imports the whole library. Load the
-   engine only when someone changes a value, or ship precomputed default results.
-4. **178 of 324 model sub-pages have no write-up text**, and 436 pages share their `<h1>` with another
-   page (a sub-page's heading is the charity's name). They are near-duplicates of the charity page. Either
-   a short write-up per sub-page (what differs: country, year, grant, and its result) or noindex for
-   superseded versions.
+3. **A 9.6 MB JavaScript chunk on every page** (`use-results`, 1.6 MB compressed; 2.6 MB in October): the
+   blocking time is fixed above, the download isn't. Ship less model data to the browser (precomputed
+   default results, model text left out) or load it only on pages that recompute.
+4. **436 pages share their `<h1>` with another page**: a sub-page's heading is the charity's name. The
+   write-ups above give each its own text; a heading that names the model too is a design change.
 5. **www and http aren't redirected** (`http://charityevals.org/`, `https://www.charityevals.org/` answer
    200, still, from October). Cloudflare: a Redirect Rule www → apex (301) and "Always Use HTTPS". Not code.
 6. **The "is X a good charity" / "X charity rating" searches** (table above). The pages exist and the

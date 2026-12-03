@@ -303,3 +303,27 @@ function ideaName(m: ResolvedModel, charity: string): string {
 export function pageEvaluator(pages: Map<string, EvaluatorResult[]>, charity: string, owner: string) {
   return pages.get(charity)?.find((e) => e.owner === owner);
 }
+
+// The rankings at the default values, which every island hydrates with (the server rendered them), take
+// seconds to work out on a phone: done at once on hydration they were one long task that froze the page
+// (Lighthouse, December 2026: 7 to 11 s of blocking time). In the browser they start as soon as this module
+// loads, in slices between frames, and the islands that show results wait for them before hydrating
+// (client:results, src/lib/results-directive.ts; client:model). The page is readable and scrolls meanwhile.
+if (typeof window !== "undefined") {
+  const g = globalThis as { __charityevalsDefaults?: Promise<void> };
+  g.__charityevalsDefaults ??= new Promise<void>((resolve) => {
+    const steps = computeSteps(valuesOf(EMPTY), rankedOf);
+    const slice = () => {
+      if (initial) return resolve();
+      const start = performance.now();
+      for (let next = steps.next(); ; next = steps.next()) {
+        if (next.done) {
+          initial ??= next.value;
+          return resolve();
+        }
+        if (performance.now() - start > SLICE) return nextTask(slice);
+      }
+    };
+    nextTask(slice);
+  });
+}
