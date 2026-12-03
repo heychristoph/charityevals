@@ -127,14 +127,221 @@
       "note": "In unmodelled_benefits_adj."
     },
     {
-      "what": "Harms: disclosures that help adversaries (nuclear command and control records among them), backlash and politicisation of oversight, a register read as complete when classified systems are missing, slower adoption read as ceding ground to rivals",
+      "what": "Harm: disclosures that help adversaries (nuclear command and control records among them), and a watchdog read as partisan hardening secrecy (backlash and politicisation of oversight)",
       "handling": "catch-all",
-      "note": "In speedup_harm_share and hazard_harm_share."
+      "note": "In hazard_harm_share (−5%); the watchdog publishes governance facts, not vulnerabilities."
     },
     {
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
+    },
+    {
+      "what": "Harm: a register read as complete when classified systems are missing, and pressure read as ceding ground to rivals",
+      "handling": "catch-all",
+      "note": "In speedup_harm_share (−1%)."
+    },
+    {
+      "what": "Harm: slower adoption of useful government AI",
+      "handling": "left-out",
+      "note": "No anchor; small. Counting it would lower the result a little."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: people the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +390% of the result by a quick estimate (+43% to +2300%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Congress, inspectors general and courts act on disclosures (logging as federal records, limits on AI in surveillance and force)",
+      "actor": "Congress, inspectors general, courts",
+      "outcome": "AI-enabled power-grab risk lowered",
+      "sign": "good",
+      "share": 0.006,
+      "decision": "modelled",
+      "rows": [
+        "ai_work_dollars",
+        "power_focus_share",
+        "catastrophe_relevant_share",
+        "watchdog_uptake_adj",
+        "ai_counterfactual_adj",
+        "ai_attribution_share_shared"
+      ],
+      "overlap": "This and the agency, journalist, watchdog and vendor routes share one uptake judgment on one budget, so the change is counted once; a separate pol_wins branch for the same rules would count it twice.",
+      "note": "Inside the stand-in: the power-grab branch (Rethink Priorities' misalignment cut × power_focus_share × the shared power-grab catastrophe share × the force uplift × uptake) is about 8% of the result at the defaults (setting nuclear_cost_share to 0 leaves 0.0028 of 0.035); this route's part of it is our split, no anchor."
+    },
+    {
+      "route": "Agencies pull or re-govern systems after exposure (as Sweden's social insurance agency did)",
+      "actor": "federal agencies",
+      "outcome": "AI-enabled power-grab risk lowered",
+      "sign": "good",
+      "share": 0.005,
+      "decision": "modelled",
+      "rows": [
+        "watchdog_uptake_adj"
+      ],
+      "overlap": "Counted once inside watchdog_uptake_adj (see the Congress route).",
+      "note": "Inside the stand-in (our split)."
+    },
+    {
+      "route": "Journalists and public pressure",
+      "actor": "journalists, the public",
+      "outcome": "AI-enabled power-grab risk lowered",
+      "sign": "good",
+      "share": 0.002,
+      "decision": "modelled",
+      "rows": [
+        "watchdog_uptake_adj"
+      ],
+      "overlap": "Counted once inside watchdog_uptake_adj (see the Congress route).",
+      "note": "Inside the stand-in (our split)."
+    },
+    {
+      "route": "Other watchdogs and litigators (EPIC, ACLU, Brennan Center, American Oversight) use the register",
+      "actor": "other organisations",
+      "outcome": "AI-enabled power-grab risk lowered",
+      "sign": "good",
+      "share": 0.002,
+      "decision": "modelled",
+      "rows": [
+        "watchdog_uptake_adj",
+        "ai_attribution_share_shared"
+      ],
+      "overlap": "Counted once inside watchdog_uptake_adj (see the Congress route).",
+      "note": "Inside the stand-in; a multiplier on others' work counts the increase only."
+    },
+    {
+      "route": "AI vendors hold red lines on government use, backed by a public record",
+      "actor": "AI companies",
+      "outcome": "AI-enabled power-grab risk lowered",
+      "sign": "good",
+      "share": 0.001,
+      "decision": "modelled",
+      "rows": [
+        "watchdog_uptake_adj"
+      ],
+      "overlap": "Counted once inside watchdog_uptake_adj (see the Congress route).",
+      "note": "Inside the stand-in (our split)."
+    },
+    {
+      "route": "AI in nuclear command, control and early warning tracked: pressure for human control and logging of AI decision support",
+      "actor": "US Strategic Command, the Department of Defense, Congress",
+      "outcome": "nuclear war risk lowered",
+      "sign": "good",
+      "share": 0.176,
+      "decision": "modelled",
+      "rows": [
+        "nuclear_cost_share",
+        "nc3_access_factor",
+        "nuclear_evidence_adj",
+        "nuclear_counterfactual_adj",
+        "nuclear_attribution_share_shared",
+        "nuclear_deaths_averted",
+        "nuclear_future_dalys"
+      ],
+      "overlap": "Ends in nuclear risk, not the power-grab change: counted once by splitting the budget (nuclear_cost_share comes out of ai_cost_share); it meets nuclear-policy groups' work only through its counterfactual.",
+      "note": "Its own branch: 2% of the work (1% to 4%) on AI in nuclear command and control, valued at the shared typical nuclear project's cut per $1M × the watchdog's uptake × nc3_access_factor (0.5: the most classified system) × counterfactual 0.3 (human control is already US policy and law, and others press on it) × the watchdog's credit share, at the running scale like the AI branch: about 92% of the result at the defaults (0.035 years per $1,000 against 0.0028 without it). Anchor that AI is entering NC3: STRATCOM's commander (Air & Space Forces Magazine, Oct 2024). Its size comes from the shared presets: a dollar at the typical nuclear cut averts far more healthy years than one at the typical misalignment cut."
+    },
+    {
+      "route": "Misuse slice: AI in offensive cyber or weapons programmes bearing on attacks by others",
+      "actor": "federal agencies",
+      "outcome": "AI misuse catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.0,
+      "decision": "modelled",
+      "rows": [
+        "ai_misuse_cost_share"
+      ],
+      "note": "A row at 0 (0 to 5%): the watchdog's subject is control of the state's own systems. At 2% the result would be about 15% higher."
+    },
+    {
+      "route": "Everyday harms of government AI (benefits, immigration, policing errors)",
+      "actor": "agencies, affected people",
+      "outcome": "harms below catastrophe",
+      "sign": "good",
+      "share": 0.019,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "The model's +10% (0 to 30%). Check: one exposed system affecting 10,000 US benefit claimants by $1,000 each is a few healthy years before credit, so the share holds."
+    },
+    {
+      "route": "Power concentration's harm short of mass deaths or extinction",
+      "actor": "the public",
+      "outcome": "liberty and lasting power",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "No shared figure prices it; it would raise the result by an unsized amount."
+    },
+    {
+      "route": "State and local governments, and other countries' governments (copies of the register elsewhere)",
+      "actor": "other watchdogs, governments",
+      "outcome": "AI-enabled power-grab risk lowered",
+      "sign": "good",
+      "share": 0.001,
+      "decision": "left-out",
+      "note": "No anchor; small within five years (about 5% of the power-grab branch)."
+    },
+    {
+      "route": "Harm: a register read as complete when classified systems are missing, and pressure read as ceding ground to rivals",
+      "actor": "officials",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.002,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "The model's −1% (−5% to 0)."
+    },
+    {
+      "route": "Harm: disclosures that help adversaries (nuclear command and control records among them), and a watchdog read as partisan hardening secrecy",
+      "actor": "adversaries, officials",
+      "outcome": "AI and nuclear catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.01,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "The model's −5% (−12% to 0), which also covers what NC3 records could tell adversaries; the watchdog publishes governance facts, not vulnerabilities."
+    },
+    {
+      "route": "Harm: slower adoption of useful government AI",
+      "actor": "agencies",
+      "outcome": "efficiency lost",
+      "sign": "harm",
+      "share": 0.0,
+      "decision": "left-out",
+      "note": "No anchor; small (about 1% of the power-grab branch)."
+    },
+    {
+      "route": "Version: a European watchdog",
+      "actor": "EU institutions",
+      "outcome": "AI-enabled power-grab risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: lower than the US one, as the write-up argues: the AI Act exempts national-security systems and keeps law-enforcement ones out of view, and AlgorithmWatch, Statewatch and Lighthouse Reports cover much."
+    },
+    {
+      "route": "Version: audits of who can steer an AI inside the companies (Catalyze Impact's other example)",
+      "actor": "AI companies",
+      "outcome": "AI-enabled power-grab risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: another idea on the site (secret-loyalties-investigations-charityevals)."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's staff, then their later employers (labs' safety teams, AI security institutes, other evaluators and policy groups)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.777,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (by the template proposal's recipe, 2026-12-03): about 4.5 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%): about +390% of the result (+43% to +2300%, the work-years added and the misuse share both at their low or both at their high ends). It is large because the modelled branches take relevance, uptake, counterfactual and credit and this one would not. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni: counting it in the ideas alone would rank them above running charities for a counting rule, not for their work. The template proposal counts it family-wide."
     }
   ],
   "sections": [

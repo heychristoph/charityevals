@@ -219,11 +219,195 @@
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
     },
     {
-      "what": "Cybersecurity of robot fleets (fleets taken over through update channels or supply chains)",
+      "what": "Cybersecurity of robot fleets: fleet-security testing (fleets taken over through update channels, data poisoning or supply chains)",
       "handling": "left-out",
       "share": 0,
       "of": "spending",
-      "note": "A catastrophic route the evaluations' model tests don't measure; the programme does no fleet-security testing, so nothing is counted. A security stream would be another programme."
+      "note": "A catastrophic route the evaluations' model tests don't measure, and a research stream the source lists; the programme does no fleet-security testing, so nothing is counted. Quick estimate (route audit 2026-12-03): 15% of the work on fleet security, 5% of it bearing on catastrophic cyber misuse, taken from the semantic-safety tests, would raise the result by about 22%. A security stream would need security staff."
+    },
+    {
+      "what": "Buyers and insurers (warehouses, hospitals) use the leaderboard in procurement and pricing",
+      "handling": "catch-all",
+      "share": 0.03,
+      "of": "result",
+      "note": "One way the injuries in unmodelled_benefits_adj are prevented; small for catastrophe. No anchor."
+    },
+    {
+      "what": "Open harness and benchmarks reused by academics and other evaluators",
+      "handling": "left-out",
+      "share": 0.03,
+      "of": "result",
+      "note": "Small, no anchor; PAISI does the field-building. Up."
+    },
+    {
+      "what": "Harm: safety-washing, a good score used to say a robot is safe and speed its deployment",
+      "handling": "catch-all",
+      "share": 0.05,
+      "of": "result",
+      "note": "In speedup_harm_share (−5%)."
+    },
+    {
+      "what": "Harm: published jailbreaks show attackers what to try",
+      "handling": "catch-all",
+      "share": 0.03,
+      "of": "result",
+      "note": "In hazard_harm_share (−3%), with disclosure to developers first."
+    },
+    {
+      "what": "A base or partner reaching Chinese makers (most humanoids shipped)",
+      "handling": "left-out",
+      "note": "Would raise uptake; no anchor for access, so unsized. Up."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: people the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +430% of the result by a quick estimate (+47% to +2500%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Developers fix jailbreak and misuse holes, above all where frontier models run laboratory robots (biological misuse)",
+      "actor": "robot and frontier AI developers",
+      "outcome": "AI misuse catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.162,
+      "decision": "modelled",
+      "rows": [
+        "misuse_eval_share",
+        "misuse_catastrophe_share",
+        "ai_misuse_spend_share",
+        "ai_misuse_cost_share",
+        "research_uptake_adj",
+        "ai_misuse_counterfactual_adj"
+      ],
+      "overlap": "Shares one uptake judgment (research_uptake_adj) with the control route and ends in a different change (misuse, not loss of control), each at its own cut on its own share of the spending, so nothing is counted twice.",
+      "note": "The misuse slice: about 3% of the spending (ai_misuse_spend_share) carries about 92% of the counted value (setting misuse_catastrophe_share to 0 leaves 8.5%), from the gap between Rethink Priorities' misuse and misalignment presets."
+    },
+    {
+      "route": "Developers adopt operator limits, stop and override (control of AI with actuators), and fleets that obey only their controller are caught",
+      "actor": "robot developers",
+      "outcome": "AI misalignment and power-concentration risk lowered",
+      "sign": "good",
+      "share": 0.015,
+      "decision": "modelled",
+      "rows": [
+        "control_eval_share",
+        "control_catastrophe_share",
+        "other_eval_share",
+        "other_catastrophe_share",
+        "research_uptake_adj",
+        "ai_misalignment_counterfactual_adj"
+      ],
+      "overlap": "Shares research_uptake_adj with the misuse route; a separate share of the spending at its own cut.",
+      "note": "The control and other tests at the misalignment cut: about 8.5% of the counted value."
+    },
+    {
+      "route": "Standards bodies (ISO 10218 and 13482, CEN-CENELEC for the Machinery Regulation and the AI Act) build the tests into conformity assessment",
+      "actor": "standards bodies, notified bodies",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Same change as the developer routes: the high end of research_uptake_adj (1.2) is the results becoming part of how robot models are certified in Europe; a separate policy branch would count it twice."
+    },
+    {
+      "route": "Norms set early: an industry that expects public testing before release",
+      "actor": "industry",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Same change as the developer routes, inside uptake (in the write-up's channel list)."
+    },
+    {
+      "route": "Buyers and insurers (warehouses, hospitals) use the leaderboard in procurement and pricing",
+      "actor": "buyers, insurers",
+      "outcome": "injuries; a little catastrophe risk",
+      "sign": "good",
+      "share": 0.005,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "One way the injuries counted in unmodelled_benefits_adj are prevented; small for catastrophe (about +3%, no anchor)."
+    },
+    {
+      "route": "Injuries and deaths from unsafe robots prevented",
+      "actor": "people near robots",
+      "outcome": "harms below catastrophe",
+      "sign": "good",
+      "share": 0.011,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "The model's +6% (0 to 20%), with a worked estimate from robot fleets and the death rate of industrial robots."
+    },
+    {
+      "route": "Open harness and benchmarks reused by academics and other evaluators",
+      "actor": "researchers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.005,
+      "decision": "left-out",
+      "note": "Small (about +3%, no anchor); PAISI does the field-building."
+    },
+    {
+      "route": "Harm: safety-washing, a good score used to say a robot is safe and speed its deployment",
+      "actor": "developers, buyers",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.009,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "The model's −5% (−20% to 0)."
+    },
+    {
+      "route": "Harm: published jailbreaks show attackers what to try",
+      "actor": "attackers",
+      "outcome": "AI misuse risk raised",
+      "sign": "harm",
+      "share": 0.005,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "The model's −3% (−8% to 0), with disclosure to developers first."
+    },
+    {
+      "route": "Cybersecurity of robot fleets: fleet-security testing",
+      "actor": "robot fleet operators, developers",
+      "outcome": "AI misuse (cyber) catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.038,
+      "decision": "left-out",
+      "note": "Not modelled: the programme does no fleet-security testing. Quick estimate (route audit 2026-12-03, run in the model): 15% of the work on fleet security, 5% of it bearing on catastrophic cyber misuse (fleets taken over at scale), taken from the semantic-safety tests: about +22% of the result. Under a fifth of the total; worth adding if the founders hire security staff."
+    },
+    {
+      "route": "Version: a field-building fellowship, workshops and course (the source's own programme)",
+      "actor": "robotics and machine-learning researchers",
+      "outcome": "AI catastrophe risk lowered (careers)",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: a charity runs it, the Physical AI Safety Institute (PAISI), so it is not an idea (build-idea-cea I8). For the record, a second fellowship on the MATS recipe would be roughly three times this result per dollar (rough, no own anchor)."
+    },
+    {
+      "route": "A base or partner reaching Chinese makers (most humanoids shipped)",
+      "actor": "Chinese developers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "Would raise research_uptake_adj; no anchor for access, so unsized."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's staff, then their later employers (labs' safety teams, AI security institutes, other evaluators and policy groups)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.749,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (by the template proposal's recipe, 2026-12-03): about 3.3 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%): about +430% of the result (+47% to +2500%, the work-years added and the misuse share both at their low or both at their high ends). It is large because the modelled branches take relevance, uptake, counterfactual and credit and this one would not. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni: counting it in the ideas alone would rank them above running charities for a counting rule, not for their work. The template proposal counts it family-wide."
     }
   ],
   "rows": [

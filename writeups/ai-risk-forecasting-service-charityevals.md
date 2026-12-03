@@ -29,6 +29,30 @@ What the service adds to them: questions on the specific measures and company de
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Policymakers' staff choose measures with conditional forecasts | modelled | 14% | the source's own reason; our split of the one uptake judgment |
+| AI companies' policy teams decide releases and safeguards with the forecasts | modelled | 8% | inside the same uptake judgment |
+| AI security institutes choose what to test | modelled | 5% | inside the uptake judgment |
+| Journalists and other organisations cite the numbers | modelled | 2% | inside the uptake judgment |
+| Biosecurity policy questions (synthesis screening, preparedness) | modelled | 10% | its own branch: the source's 'important questions' include biology |
+| Philanthropic funders allocate AI safety grants using conditional forecasts (informed money) | modelled | 15% | a different actor and change; about a quarter of the value |
+| Nuclear and AI-in-nuclear questions, the source's 'important questions' beyond AI | modelled | 9% | the source's general version; about a seventh of the value, at the nuclear cut |
+| Forecasts on harms below catastrophe and on AI's benefits; checkable public numbers that discipline others' claims | in a catch-all | 5% | about +8%, in the benefits share |
+| The public queries the platform (ambient forecasts for anyone) | in a catch-all | 1% | about +2%, inside the benefits share |
+| Forecasts that improve the AI forecasters themselves | left out | under 1% | about +1%, no anchor |
+| Value of information inside the AI companies (forecasts on unreleased models, private evaluations) | left out | — | unsized, either way |
+| Harm: misleading, precise-looking numbers | in a catch-all | 2% | −4%, its own harm share |
+| Harm: capability forecasts that feed investment and the race | in a catch-all | under 1% | −1%, in the speed-up share |
+| Harm: conditional forecasts that point attackers to a gap | in a catch-all | under 1% | −1%, in the hazard share |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 28% | +43% by a quick estimate, at the field's typical mix of work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+
+**The version modelled.** A forecasting service on the questions that bear most on catastrophic risk, the source's 'important questions': mostly AI, with biosecurity and nuclear questions taking their own shares of the budget, and funders as well as decision-makers among its readers. An AI-only service would leave out the source's general version; work for AI companies under confidentiality is left out, either way.
+
+**Counting each change once, and the ceiling.** Officials, companies, security institutes and journalists end in the same change, AI decisions made with better numbers, and sit inside one uptake judgment, so it is counted once. The biosecurity and nuclear questions take their own shares of the budget, and the funders' route counts only the better choice of grants, never the funded work, valued at the funders' own mix. The sum values the service's spending at a typical small project's cut, scaled down by relevance, uptake, counterfactual and credit, plus a small gain on the funders' grants: a vanishing share of the risk and of the money at stake.
+
 Officials deciding whether to back a measure, security institutes deciding what to test, and AI companies' policy teams deciding what to ship and with which safeguards make better decisions when they know, in numbers that have a track record, how much each choice is expected to change the risk. Conditional forecasts make the trade-offs explicit; the side-by-side briefing shows where forecasters agree and where they don't. Funders of AI safety work, who choose among grants partly on which risks and measures matter most, choose a little better with the same forecasts. Those who act carry the change out, so they share the credit. It can also do harm: a precise-looking number from an AI forecaster can mislead, and a low conditional forecast can be used to argue that a measure is not needed.
 
 ### How the model works
@@ -71,6 +95,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 - **Overlap with neighbouring ideas.** If the state of AI risk reviews, the frontier capabilities observatory, the threat modeling institute or the reliability tracker were founded too, their briefings to the same staff would overlap with this one's.
 - **Forecasts that improve the AI forecasters themselves.** Resolved questions as training and calibration data for others' models are small and unanchored, left out.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
+- **Staff who go on to other AI-safety jobs.** About +43% by a quick estimate, at the field's typical mix of misuse and misalignment work; left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
 
 ### How this model was checked
 

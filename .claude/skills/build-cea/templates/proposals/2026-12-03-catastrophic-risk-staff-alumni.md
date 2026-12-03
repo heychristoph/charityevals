@@ -98,3 +98,9 @@ threat-modeling-institute +59% (+6% to +350%; +89%), frontier-capabilities-obser
 +91%; +42%), state-of-ai-risk-report +7% (+1% to +42%; +54%). The first round's sizes (+25% to +103%)
 took the staff-pay share (×0.6) and the charity's own mix. The running charities were not sized; at the
 field's mix the share is largest where the charity's own work is all misalignment.
+
+**Six more idea models wait on it** (PR 76, sized 2026-12-03 the same way, with each model's `routes` entry
+`pending` this file): oversight-of-cot-monitorability +1,400% (+150% to +8,300%), robot-ai-safety-evaluations
++430% (+47% to +2,500%), government-ai-watchdog +390% (+43% to +2,300%), reliability-tracker +280% (+31% to
++1,650%), ai-company-ratings-agency +110% (+12% to +650%), ai-risk-forecasting-service +43% (+5% to +250%;
+its field-building rows already hold a funders' informed-money branch, so the staff stream goes beside it).

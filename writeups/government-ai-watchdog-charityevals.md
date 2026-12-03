@@ -18,6 +18,31 @@ The fullest description of such a watchdog is Forethought's. Stefan Torges propo
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Congress, inspectors general and courts act on disclosures (logging as federal records, limits on AI in surveillance and force) | modelled | under 1% | the source's main reason; our split of the one uptake judgment on the power-grab branch |
+| Agencies pull or re-govern systems after exposure (as Sweden's social insurance agency did) | modelled | under 1% | inside the same uptake judgment |
+| Journalists and public pressure | modelled | under 1% | inside the uptake judgment |
+| Other watchdogs and litigators (EPIC, ACLU, Brennan Center, American Oversight) use the register | modelled | under 1% | inside the uptake judgment; the increase only |
+| AI vendors hold red lines on government use, backed by a public record | modelled | under 1% | inside the uptake judgment |
+| AI in nuclear command, control and early warning tracked: pressure for human control and logging of AI decision support | modelled | 18% | the most consequential military deployment the watchdog already covers; most of the value, at the nuclear cut |
+| Misuse slice: AI in offensive cyber or weapons programmes bearing on attacks by others | modelled | 0 | a row at 0 (up to 5%): the subject is the state's own systems |
+| Everyday harms of government AI (benefits, immigration, policing errors) | in a catch-all | 2% | +10%, in the benefits share |
+| Power concentration's harm short of mass deaths or extinction | left out | — | unsized: no shared figure prices it; up |
+| State and local governments, and other countries' governments (copies of the register elsewhere) | left out | under 1% | small within five years |
+| Harm: a register read as complete when classified systems are missing, and pressure read as ceding ground to rivals | in a catch-all | under 1% | −1%, in the speed-up share |
+| Harm: disclosures that help adversaries (nuclear command and control records among them), and a watchdog read as partisan hardening secrecy | in a catch-all | 1% | −5%, in the hazard share |
+| Harm: slower adoption of useful government AI | left out | under 1% | small, no anchor |
+| Version: a European watchdog | ruled out | — | lower: the AI Act exempts national-security systems |
+| Version: audits of who can steer an AI inside the companies (Catalyze Impact's other example) | ruled out | — | another idea on the site |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 78% | +390% by a quick estimate, at the field's typical mix of work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+
+**The version modelled.** A US watchdog of frontier AI in national security and the executive, the source's own example. A European version sees least where power could concentrate, since the AI Act exempts national-security systems; audits of the companies' side are their own idea on the site. The nuclear slice is part of the modelled programme, not another version: the watchdog already covers the military, and AI in nuclear command and control is its highest-stakes deployment.
+
+**Counting each change once, and the ceiling.** Congress, agencies, journalists, other watchdogs and vendors all end in the same change, how a system is governed, and sit inside one uptake judgment, so it is counted once. The nuclear slice ends in a different change, nuclear risk, and takes its own share of the budget, so nothing is counted twice. Each branch values the watchdog's own spending at a typical small project's cut, scaled down by relevance, uptake, counterfactual and credit: a vanishing share of the risk at stake.
+
 Davidson, Finnveden and Hadshar argue that advanced AI could let a very small group seize power, even in an established democracy, and name heads of state and military officials among the likeliest to try, the risk rising as fully autonomous AI enters the military ([Forethought, 2025](https://www.forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power)). Until now a leader has needed many people to carry out orders, some of whom refuse; AI systems that do the work and answer to one office remove that check. Torges adds that takeovers "typically require secrecy because they violate the preferences of too many people to survive transparency", and that "oversight into these government domains is already very limited".
 
 A watchdog acts on that secrecy. A public record of which systems run where, and who can instruct them, makes it harder to deploy personally loyal or unlogged systems unnoticed, gives Congress, courts and inspectors general something to act on, and builds the case for rules that keep a check in place. The closest evidence is from investigations of government algorithms in everyday use: after Lighthouse Reports and Svenska Dagbladet showed that Sweden's social insurance agency's fraud-risk model discriminated, the agency stopped using it within about a year ([Computer Weekly](https://www.computerweekly.com/news/366634703/Swedish-welfare-authorities-suspend-discriminatory-AI-model)). But the systems that matter most here are classified, national-security systems are outside the federal AI inventories, records come slowly (American Oversight has sought DOGE's since February 2025), and Congress has written few binding rules for military AI. Torges himself writes: "My main worry is more about how much of a difference it will ultimately make." Where a disclosure does change how a system is governed, the chance that it can be turned to a power grab falls, and with it a little of the risk of an AI catastrophe. Congress, agencies and companies carry out the changes, so they share the credit.
@@ -65,6 +90,8 @@ About one draw in five of the simulation is zero: the new charity closes.
 - The companies' controls on training (secret loyalties): another idea's work, left out here so that nothing counts twice.
 - Everyday harms of government AI (benefits, immigration, policing errors) are in the benefits share; adversaries helped, politicisation and false completeness are in the harm shares.
 - The founders' and funders' alternatives are not subtracted, as for every charity on the site.
+- Staff who go on to other AI-safety jobs (about +390% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- Slower adoption of useful government AI: a small harm, no anchor, left out.
 
 ### How this model was checked
 

@@ -1,6 +1,6 @@
 # Audit: reliability-tracker-charityevals, round 4
 Result: 5.103e-5 daly/$ = 0.0510 years of healthy life per 1,000 dollars (range 0.000–0.485, 19% of draws at or below zero, as audit-model prints them: the page's); cause median 0.802 (×0.064). Verdict: pass.
-Model-sha: 53f06839fa04d06eb5f5394cb826d5a77a7876d464ff7d7eeaf6ebc29e8a549f
+Model-sha: 9c8df96be73a3cba49d071bed5a5cddee5295d65493b56410d6b6d607cbf823c
 Rules: 0.7.1
 Scope: a scoped verification of the change since round 3 (f65e2361 to 8e22f830): the model, the write-up, the idea row in inventory/ideas-2026-11.md and the regenerated files. The change fixes round 3's findings:
 - `promise_misuse_share` is now defined over catastrophe-relevant promises and anchored on counts, at 0.12 (0.04–0.30).
@@ -77,3 +77,5 @@ The page shows 0.051 years per $1,000, a range of 0–0.48, and 19% of draws at 
 What would most improve the model: itemise the misuse thresholds in the companies' current safety frameworks (OpenAI, Anthropic, Google DeepMind, Meta) as promises, to replace the 24% high anchor with a direct count.
 
 Re-stamped (3 Dec 2026): Round 4's three lows fixed: SiPoly count basis in the write-up and prediction_misuse_share explainer, overlap wording carried to the write-up and idea row, summaries regenerated; no value changed. Mechanical: headline unchanged, against 8e22f830.
+
+Re-stamped (3 Dec 2026): Routes list added (impact-routes.md section 5) with matching gaps entries, and the routes table, chosen version and ceiling check opening the write-up's How the impact would happen; no value or formula changed (any rows counted as changed are the site-wide value-unit rows, value_per_death and kin, rescaled since the audited commit). Mechanical: headline unchanged, against e0a9954a.

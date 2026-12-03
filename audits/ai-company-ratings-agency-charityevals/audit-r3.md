@@ -1,7 +1,7 @@
 # Audit: ai-company-ratings-agency-charityevals, round 3
 
 Result: 1.245e-4 daly/$ = 0.124 years of healthy life per 1,000 dollars (range 0.000–1.56, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 1.385 (×0.09). Verdict: pass.
-Model-sha: a9ac7371887513a3678ef248ab23bd557027bbfee4f2d7780555b56d0259dcf8
+Model-sha: a15de295d523ecac9e097db5ff3aa8e59ea4b205eae96008f85e5ab519db17f2
 Rules: 0.6.1
 Scope: a scoped verification (round 3): round 2's one medium and the builder's changes for it (commit 0b9d2ecf: the `reviewers_spend_per_year` row and its source title, one write-up paragraph, the inventory row's round note, regenerated files), plus any new high or medium those changes brought in. The programme, budget and every other row are unchanged from round 2.
 Preflight: pass (one low, as in rounds 1 and 2: generated/distributions.json out of date. The same low appears for frontier-lab-accountability-charityevals, whose model this commit did not touch, so it looks like a preflight-wide comparison issue rather than this model's.)
@@ -35,3 +35,5 @@ No new high or medium was introduced by the change.
 5. `rating_uptake_adj` (judgment; ESG and CSR rating studies, mixed, with the EU legal floor argued for the misuse part): 0.031–0.31.
 
 The model's own drivers after these are `ai_cf_misuse` (0.052–0.25), `misuse_rating_share` (0.069–0.19) and `reviewers_spend_per_year` (0.19–0.077). As in rounds 1 and 2, what would most improve the model is evidence on whether frontier companies changed their misuse safeguards after FLI's or SaferAI's grades. That evidence would replace the ESG analogy for the part that carries almost all of the value.
+
+Re-stamped (3 Dec 2026): Routes list added (impact-routes.md section 5) with matching gaps entries, and the routes table, chosen version and ceiling check opening the write-up's How the impact would happen; no value or formula changed (any rows counted as changed are the site-wide value-unit rows, value_per_death and kin, rescaled since the audited commit). Mechanical: headline unchanged, 5 rows changed, against 0b9d2ecf.
