@@ -1,6 +1,6 @@
 # Audit: reliability-tracker-charityevals, round 4
 Result: 5.103e-5 daly/$ = 0.0510 years of healthy life per 1,000 dollars (range 0.000–0.485, 19% of draws at or below zero, as audit-model prints them: the page's); cause median 0.802 (×0.064). Verdict: pass.
-Model-sha: 21c0f42be3b549e3b33bb8cfe127302c59991dd5511a7d982b5458cce4bf5607
+Model-sha: 53f06839fa04d06eb5f5394cb826d5a77a7876d464ff7d7eeaf6ebc29e8a549f
 Rules: 0.7.1
 Scope: a scoped verification of the change since round 3 (f65e2361 to 8e22f830): the model, the write-up, the idea row in inventory/ideas-2026-11.md and the regenerated files. The change fixes round 3's findings:
 - `promise_misuse_share` is now defined over catastrophe-relevant promises and anchored on counts, at 0.12 (0.04–0.30).
@@ -75,3 +75,5 @@ The page shows 0.051 years per $1,000, a range of 0–0.48, and 19% of draws at 
 5. `tracker_uptake_adj` (judgment, the model's largest own driver): 0.014–0.082. `promise_misuse_share` (judgment, counted anchors) gives 0.038–0.080.
 
 What would most improve the model: itemise the misuse thresholds in the companies' current safety frameworks (OpenAI, Anthropic, Google DeepMind, Meta) as promises, to replace the 24% high anchor with a direct count.
+
+Re-stamped (3 Dec 2026): Round 4's three lows fixed: SiPoly count basis in the write-up and prediction_misuse_share explainer, overlap wording carried to the write-up and idea row, summaries regenerated; no value changed. Mechanical: headline unchanged, against 8e22f830.
