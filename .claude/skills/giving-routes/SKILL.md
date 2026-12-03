@@ -26,8 +26,7 @@ Three kinds of file, so one fact lives in one place:
    US" / "international donors" page: each registered entity, the countries it gives a deduction in, its
    page to give on, and a source that says so (its own page with the registration number, or the
    registry: ProPublica Nonprofit Explorer for a US 501(c)(3), the Charity Commission register for an
-   English or Welsh charity, ACNC, the CRA list). Federations (MSF, Save the Children, UNICEF, Oxfam,
-   WWF): each national section is its own route with a `label`, at least in US, GB, DE, CA, AU, NL, FR,
+   English or Welsh charity, ACNC, the CRA list). Federations of national sections: each national section is its own route with a `label`, at least in US, GB, DE, CA, AU, NL, FR,
    CH, SE, NO.
 2. **The intermediaries.** Search each list's source page in `giving/lists/` (and the intermediaries in
    `giving/intermediaries.json` without a list yet) for the charity; add it to each list that names it.

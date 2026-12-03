@@ -202,7 +202,7 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
 - Outcomes not on the scale (papers, people reached, policy wins) need a bridge: our judgments, with
   ranges and reasons, in an `ours` section; a model without one isn't finished.
 
-## 6. Ranking and the charity record
+## 6. Ranking, the charity record, giving routes (giving-routes skill)
 
 - Rules in src/engine/ranking.ts: per evaluator and program, the newest model by `source.published`
   (the sheet's own date, not the first grant page that links it) counts, hand-built or bulk alike
@@ -220,9 +220,6 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
   currencies at facts/fx.json's rate. Each evaluator's figure stands alone, never blended with another's;
   under 90% coverage, a caveat. A model with location variants gets `locations` (every
   location, unfunded ones at 0, each with `weight_source`). Never guess a figure.
-- A new charity also gets its giving routes: `giving/charities/<id>.json` (its own registered entities)
-  and its line in each intermediary's list in `giving/lists/` that names it (giving-routes skill).
-  `npm run check` fails without the file.
 
 ## 7. Write-up
 

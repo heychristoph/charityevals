@@ -5,8 +5,9 @@
 //   npx tsx scripts/giving-links.ts --stale       only files not checked within RECHECK_DAYS
 //   npx tsx scripts/giving-links.ts --charity amf only one charity's file (and the lists naming it)
 //   npx tsx scripts/giving-links.ts --report out.md   also write a Markdown report
-// Exits 1 when a link is broken (404, 410, 5xx, no such host, timeout). A site that turns automated
-// requests away (401, 403, 429) is listed as blocked, not broken: check those by hand.
+// Exits 1 when a link is broken (404, 410, a server error, no such host, refused, timeout). A site that
+// turns automated requests away (401, 403, 406, 429, a 503 bot challenge, a cookie redirect loop, oversized
+// headers) is listed as blocked, not broken: open those by hand.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ageInDays, RECHECK_DAYS } from "../src/lib/giving";
@@ -65,12 +66,16 @@ async function check(url: string, tries = 2): Promise<Result> {
     await res.body?.cancel();
     const s = res.status;
     if (s < 400) return { url, status: s, kind: "ok" };
-    if (s === 401 || s === 403 || s === 429 || s === 999) return { url, status: s, kind: "blocked" };
     if (s >= 500 && tries > 1) return check(url, tries - 1);
+    if ([401, 403, 406, 429, 503, 999].includes(s)) return { url, status: s, kind: "blocked" };
     return { url, status: s, kind: "broken" };
   } catch (e) {
     if (tries > 1) return check(url, tries - 1);
-    return { url, status: (e as Error).cause ? String((e as { cause: { code?: string } }).cause.code ?? (e as Error).message) : (e as Error).message, kind: "broken" };
+    const cause = (e as { cause?: { code?: string; message?: string } }).cause;
+    const why = cause?.code ?? cause?.message ?? (e as Error).message;
+    // Sites that need cookies (a redirect loop without them) or send headers too large for Node's client.
+    if (/redirect count|HEADERS_OVERFLOW/i.test(why)) return { url, status: why, kind: "blocked" };
+    return { url, status: why, kind: "broken" };
   }
 }
 
