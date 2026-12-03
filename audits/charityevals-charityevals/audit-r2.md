@@ -1,7 +1,7 @@
 # Audit: charityevals-charityevals, round 2
 
 Result: 0.08949 uov/$ = 1.753 years of healthy life per 1,000 dollars (range 0.3249–8.325, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3337 (×5.3). Verdict: **pass** (no open high or medium; 4 new low).
-Model-sha: 15ad44004337f07293d2fa8c966724bc0993e6f6330f573656f16f87b0e9e4f9
+Model-sha: 58710da4a11aa2dc9d5f458b1492455e58560d2b95b2963131d3ae2d66f46242
 Rules: 0.7.1
 Scope: unchanged from round 1. charityevals as a new meta organisation over its first five years, with three routes. Route shares are now donors 45%, founders 42% and charities helped 12%. Cost and family are unchanged (`policy-research-meta`, money-moved form, meta success step). This round is a scoped verification of round 1's high and four mediums and of the changes made for them (commit 73f4e35b).
 Preflight: pass (one known low: generated/distributions.json stale). audit-model: lint 0 findings.
@@ -57,3 +57,5 @@ Previous round: 1 (high, `org_credit_share` double count) **resolved**; 2 (mediu
 5. `daly_per_child_death` (shared, through the destinations, 1.06–2.45).
 
 Then `idea_gap_closed` (1.26–2.74, anchored above) and `@new_charity.fixed_costs_at_scale`, followed by `founders_switch_share` (1.31–2.50). `founders_switch_share` is the weakest of the model's own rows: it has no reference class, and no incubator publishes one. A survey of one incubation cohort, asking whether the site's models changed any founder's choice, would most improve the model. Peers: ×5.3 the global-health median, under 10×. The comparison stays out of site text.
+
+Re-stamped (3 Dec 2026): Round 2 lows fixed: wording only (labels, explainers, gaps, write-up), no value changed. Mechanical: headline unchanged, against 73f4e35b.
