@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "pauseai-global",
   "owner": "charityevals",
-  "summary": "PauseAI Global (Stichting PauseAI, a Dutch foundation) coordinates volunteer groups in more than 15 countries that campaign for an international pause on training frontier AI models: protests and marches, letters and briefings for lawmakers, and training and seed money for national chapters. This model covers 2025, when PauseAI UK was still one of its departments, so the UK's work that year (an open letter signed by 63 UK parliamentarians, a Westminster Hall debate, the protest at Google DeepMind) is counted here, while PauseAI UK's work from July 2026, as a separate company, is valued on its own, so no year is counted twice; no accounts are published, so the year's spending (about €230,000) is our estimate from the donations it reports and its team. At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: each dollar is valued as a typical small AI project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament's experts), times how far evidence on protests and lobbying transfers to its work, and most of the result comes from the later work of the organisers its chapter-building brings into paid or full-time advocacy, less a share for backlash. The biggest swings are the chance AI ends humanity's future (a slider), that typical cut per dollar, whose range runs ten times either way, and how many organisers go on to the work; the plausible range is wide because almost every step is a judgment, and every branch is discounted for missing data, since no effect of its work on the risk is measured.",
+  "summary": "PauseAI Global (Stichting PauseAI, a Dutch foundation) coordinates volunteer groups, in 13 countries in 2025, that campaign for an international pause on training frontier AI models: protests and marches, letters and briefings for lawmakers, and training and seed money for national chapters. This model covers 2025, when PauseAI UK was still one of its departments, so the UK's work that year (an open letter signed by 63 UK parliamentarians, a Westminster Hall debate, the protest at Google DeepMind) is counted here, while PauseAI UK's work from July 2026, as a separate company, is valued on its own, so no year is counted twice; no accounts are published, so the year's spending (about €190,000) is our estimate from the donations it reports and its team. At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: each dollar is valued as a typical small AI project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament's experts), times how far evidence on protests and lobbying transfers to its work, and about two fifths of the result comes from the later work of the organisers its chapter-building brings into new paid or full-time advocacy, with the credit for them shared with the volunteers who trained them and with PauseAI UK and PauseAI France, less a share for backlash. The biggest swings are the chance AI ends humanity's future (a slider), that typical cut per dollar, whose range runs ten times either way, whether any of its work counts as work against misuse, and how many organisers go on to the work; the plausible range is wide because almost every step is a judgment, and every branch is discounted for missing data, since no effect of its work on the risk is measured.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: PauseAI Global",
@@ -109,7 +109,7 @@
       "actor": "the public, journalists and, through them, governments",
       "outcome": "lower risk of an AI catastrophe",
       "sign": "good",
-      "share": 0.06,
+      "share": 0.25,
       "decision": "modelled",
       "rows": [
         "protest_share",
@@ -125,7 +125,7 @@
       "actor": "parliamentarians and governments",
       "outcome": "lower risk of an AI catastrophe",
       "sign": "good",
-      "share": 0.05,
+      "share": 0.21,
       "decision": "modelled",
       "rows": [
         "lobbying_evidence_adj",
@@ -140,7 +140,7 @@
       "actor": "volunteer organisers and the chapters that later employ them",
       "outcome": "lower risk of an AI catastrophe",
       "sign": "good",
-      "share": 0.75,
+      "share": 0.4,
       "decision": "modelled",
       "rows": [
         "fb_people",
@@ -149,8 +149,25 @@
         "fb_deaths_averted",
         "fb_future_dalys"
       ],
-      "overlap": "Counts only the organisers' added work-years after the year, at their own cost; their work within the year is the field work's spending. The chapters that pay them are mobilised (mobiliser's share).",
-      "note": "People trained or supported as organisers in 2025 × the share who go on to paid or full-time AI-risk work because of it × the shared years such work lasts, at an organiser's cost, valued at the advocacy multiplier; anchored on the paid staff of the chapters that became organisations (PauseAI UK, PauseAI France)."
+      "overlap": "Counts only the organisers' added work-years, which start about a year after the training (fb_years_until_work) and are discounted for that wait; roles filled within the year are the field work's spending. Credit for organisers both PauseAI layers trained is split between the two models (fb_credit_share). The chapters that pay them are mobilised (mobiliser's share).",
+      "note": "People trained or supported as organisers in 2025 × the share who go on to paid or full-time AI-risk work because of it × the shared years such work lasts, at an organiser's cost, valued at the advocacy multiplier; anchored on a course's published alumni outcomes; only new roles count, not posts moved between PauseAI payrolls."
+    },
+    {
+      "route": "Trained organisers go on organising unpaid and train others (recursive organising)",
+      "actor": "volunteer organisers",
+      "outcome": "lower risk of an AI catastrophe",
+      "sign": "good",
+      "share": 0.03,
+      "decision": "left-out",
+      "note": "Only paid or full-time work is counted in chapter-building; the unpaid part is in gaps, about +3% of the result if modelled."
+    },
+    {
+      "route": "Seeded chapters become organisations that raise their own money",
+      "actor": "national chapters and their donors",
+      "outcome": "lower risk of an AI catastrophe",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "The same change as chapter-building: most of its value is the paid organisers those chapters employ, counted there; the money they raise is mobilised, under the mobiliser's share."
     },
     {
       "route": "Media appearances and interviews",
@@ -226,14 +243,19 @@
     {
       "what": "Total spending in 2025",
       "handling": "stand-in",
-      "note": "No accounts: a ranged estimate from the donations it reports, its team and its events (spend_eur_2025). It moves the result little: the field work scales with spending, and only the chapter-building's people are fixed, so a lower spend raises the result slightly."
+      "note": "No accounts: a ranged estimate from the donations it reports, its team and its events (spend_eur_2025). Spending moves the result only a little: the organisers trained are counted whatever the spending was, but so are the volunteers' hours that share the credit for training them, so a lower estimate gives chapter-building more organisers per dollar and a smaller share of the credit. At €130,000 the result is about 6% higher, at €280,000 about 7% lower."
     },
     {
       "what": "Work in the first half of 2026",
       "handling": "left-out",
-      "share": 0,
+      "note": "PauseCon Brussels and the conference in the European Parliament (February 2026, eight MEPs), the London march of February 2026 and the move to a paid core team fall between this model's year (2025) and PauseAI UK's first year as a separate company (from July 2026), so neither year counts them; they inform the multipliers only."
+    },
+    {
+      "what": "Trained organisers go on organising unpaid and train others (recursive organising)",
+      "handling": "left-out",
+      "share": 0.03,
       "of": "result",
-      "note": "The conference in the European Parliament (23 February 2026, eight MEPs), the London march of February 2026 and the move to a paid core team fall between this model's year (2025) and PauseAI UK's first year as a separate company (from July 2026), so neither year counts them; they inform the multipliers only."
+      "note": "Its stated theory of change is 'recursive organising': people trained go on training others, part-time and unpaid. Only paid or full-time work is counted (fb_share_working). Sized roughly: about 15 of the 50 at four hours a week for two years, a fifth of it because of the training, at the UK volunteer wage, about $30,000 of work against about $420,000 for the organisers counted in chapter-building (fb_work_dollars): about +3% of the result; raises it."
     },
     {
       "what": "Autonomous national chapters' own work",
@@ -274,18 +296,19 @@
       "format": "number",
       "unit": "EUR",
       "value": {
-        "low": 160000,
-        "best": 230000,
-        "high": 340000
+        "low": 130000,
+        "best": 190000,
+        "high": 280000
       },
       "kind": "estimate",
       "source": {
         "title": "PauseAI Global, Funding & Donors (last update 2 December 2025)",
         "url": "https://pauseai.info/funding",
-        "quote": "Since its launch in 2023, PauseAI has received €715k in donations.",
+        "quote": "422,961 (Future of Life Institute, 2025)",
+        "note": "The donor list, which the page loads in the browser. Total: 'Since its launch in 2023, PauseAI has received €715k in donations' (last update 2 December 2025).",
         "retrieved": "2026-12-03"
       },
-      "explainer": "No accounts exist yet: its first bookkeeping year runs from 13 February 2024 to 31 December 2025 and the annual report it promised within six months was not on its site in December 2026, nor is spending by year. Our estimate from team size and events: paid staff of about 2.5 full-time posts on average over 2025 (a small core before the Future of Life Institute's €422,961 gift, and four paid roles hired from September: a Policy Director, UK and France leads, a Community Manager) at about €63,000 a post (the rate PauseAI UK's prospectus uses for Global's staff), about €160,000; events (PauseCon London, about €18,800, PauseCon Brussels, the February protests in more than 15 cities), about €45,000; microgrants, software, advertising and legal costs, about €25,000; together about €230,000, from €160,000 to €340,000. The cross-checks: €715,000 received from 2023 to 2 December 2025, most of it in 2025, and its chief executive's 'under $600k over 3 years' (June 2026) less about €190,000 for a six-person team in early 2026 leave about €330,000 for 2023 to 2025, so the rest of the gift was still in hand at the end of 2025, as its runway to October 2026 implies. The UK department's 2025 costs (about €29,900, PauseAI UK's prospectus) are in it."
+      "explainer": "No accounts exist yet: its first bookkeeping year runs from 13 February 2024 to 31 December 2025 and the annual report it promised within six months was not on its site in December 2026, nor is spending by year. Our estimate from team and events: paid staff of about 1.5 full-time posts on average over 2025 (an Organizing Director, the 'two contractors' its leaders say the year's funding paid for, who 'helped deliver our first organising conference', and a communications contractor; the four roles announced in September 2025 were filled only after the leadership change of December 2025, and PauseAI UK's staff were unpaid in 2025, prospectus p. 21) at about €63,000 a post (the rate PauseAI UK's prospectus uses for Global's staff), about €95,000; events (PauseCon London, about €18,800, the February protests, Amsterdam, the book events; PauseCon Brussels ran in February 2026), about €30,000; microgrants, software, advertising and legal costs, about €25,000; with slack for costs not listed, about €190,000, from €130,000 to €280,000. The cross-checks: €715,000 received from 2023 to 2 December 2025, €422,961 of it from the Future of Life Institute in 2025 (its donor list), and its chief executive's 'under $600k over 3 years' (June 2026) less about €190,000 for a six-person team in early 2026 leave room for about €150,000 to €310,000 in 2025, with the rest of the gift still in hand at the end of 2025, as its runway to October 2026 implies. The UK department's 2025 costs (about €29,900, PauseAI UK's prospectus) are in it."
     },
     {
       "id": "overhead_ratio",
@@ -449,10 +472,10 @@
       "value": {
         "low": 0,
         "best": 0,
-        "high": 0.1
+        "high": 0.05
       },
       "kind": "judgment",
-      "explainer": "None of PauseAI Global's work is aimed at misuse in particular: it campaigns for an international pause on training frontier AI models until they can be shown safe, which acts on the risk of AI no one can control (and on misuse too, but work aimed at both counts as misalignment, as the family's rule says). 0, our reading of its demands; up to 10% if its calls for compute governance were read as also guarding against misuse."
+      "explainer": "None of PauseAI Global's 2025 work is aimed at misuse in particular: it campaigns for an international pause on training frontier AI models until they can be shown safe, which acts on the risk of AI no one can control (and on misuse too, but work aimed at both counts as misalignment, as the family's rule says). The one strand that leans towards misuse, an amendment to the Cyber Security and Resilience Bill on AI-enabled cyberattacks, was drafted after its December 2025 debate and pursued in 2026, outside this year. 0, our reading of its demands; up to 5% if part of the debate's preparation is read as aimed at that amendment, which the rule does not bar because that amendment is aimed at misuse alone."
     },
     {
       "id": "ai_deaths_per_year",
@@ -555,12 +578,12 @@
       "label": "Volunteers' unpaid hours on protests, outreach and organising in 2025",
       "format": "integer",
       "value": {
-        "low": 8000,
-        "best": 20000,
-        "high": 40000
+        "low": 5000,
+        "best": 12000,
+        "high": 25000
       },
       "kind": "judgment",
-      "explainer": "No count is published. About 20,000 hours, our estimate: unpaid leaders working near full time (its future chief executive says he gave two years full-time and unpaid, mostly building PauseAI France, and the UK director was unpaid in 2025), about five people at 1,800 hours, 9,000 hours; other active volunteers (it had 'over 600 members' in September 2025; the UK alone counted about 20 giving more than three hours a month) about 150 at three hours a month, 5,400; turnout at the year's protests and events, about 800 people at four hours, 3,200; two PauseCons of about 50 to 60 volunteers each over a weekend, 2,200. 8,000 to 40,000. Its size does not move the result (resources_per_dollar and volunteer_credit_share cancel); it shows how much of the work is volunteered."
+      "explainer": "No count is published. About 12,000 hours on the field work, our estimate: unpaid leaders working near full time (its future chief executive says he gave two years full-time and unpaid, mostly building PauseAI France, and the UK director was unpaid in 2025), about five people at 1,800 hours, 9,000 hours, of which about half went on training and supporting organisers (fb_volunteer_hours), 4,500 here; other active volunteers (it had 'over 600 members' in September 2025; the UK alone counted about 20 giving more than three hours a month) about 150 at three hours a month, 5,400, less a sixth spent on training others, 4,500; turnout at the year's protests and events, about 800 people at four hours, 3,200. Trainees' own time at PauseCon is not a resource (it is the beneficiaries'), so it is left out. 5,000 to 25,000. Its size does not move the result (resources_per_dollar and volunteer_credit_share cancel); it shows how much of the work is volunteered."
     },
     {
       "id": "volunteer_hour_value",
@@ -630,7 +653,7 @@
       },
       "kind": "judgment",
       "unit": "years",
-      "explainer": "From the year's spending to its effect on the risk: protests and media move the risk only once public opinion and then officials act on them, and letters and briefings only once parliaments or governments legislate or negotiate. About two years, our judgment with no reference class, half a year to five; discounted at the shared rate."
+      "explainer": "From the year's spending to its effect on the risk: protests and media move the risk only once public opinion and then officials act on them, and letters and briefings only once parliaments or governments legislate or negotiate. Anchor: in the natural experiments the shared protest multiplier rests on, protests moved votes at the next national election, about a year and a half later (the Tea Party rallies of April 2009 and the midterms of November 2010, Madestam et al. 2013; the Women's March of January 2017 and the midterms of November 2018, Larreboure and González 2021); a campaign for an international treaty needs governments to act after the votes. About two years, our judgment, half a year (a minister acts on a briefing) to five (a treaty); discounted at the shared rate."
     },
     {
       "id": "ai_discounted_years",
@@ -967,7 +990,7 @@
         "quote": "We proposed and helped to organise a Westminster Hall debate in Parliament on AI Safety.",
         "retrieved": "2026-12-03"
       },
-      "explainer": "No law, treaty, rule or institution was won in 2025: the open letter to Google DeepMind (63 UK parliamentarians), the Westminster Hall debate it proposed (December 2025) and an amendment an MP tabled for it (to the Cyber Security and Resilience Bill, not adopted) are outputs of lawmaker outreach, valued with its spending in the AI field work. 0, so nothing counts twice."
+      "explainer": "No law, treaty, rule or institution was won in 2025: the open letter to Google DeepMind (63 UK parliamentarians), the Westminster Hall debate it proposed (December 2025) and the amendment an MP tabled after it in 2026 (to the Cyber Security and Resilience Bill) are outputs of lawmaker outreach, valued with its spending in the AI field work. 0, so nothing counts twice."
     },
     {
       "id": "pol_wins",
@@ -1084,7 +1107,7 @@
         "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "Chapter-building: the Organizing Director's work with chapters, the Community Manager hired late in the year, PauseCon London (June 2025, about €18,800 by PauseAI UK's prospectus) and PauseCon Brussels (December 2025), onboarding and training volunteers, and seed money and microgrants to local groups (typically under €2,000 each; totals not published). Chapters' own protests and lobbying are field work. No accounts split it: about a third, our judgment from roles and events, 20% to 50%."
+      "explainer": "Chapter-building: the Organizing Director's work with chapters, PauseCon London (June 2025, about €18,800 by PauseAI UK's prospectus), onboarding and training volunteers, and seed money and microgrants to local groups (typically under €2,000 each; totals not published). PauseCon Brussels ran in February 2026 and is outside this year. Chapters' own protests and lobbying are field work. No accounts split it: about a third, our judgment from roles and events, 20% to 50%."
     },
     {
       "id": "fb_people",
@@ -1095,10 +1118,10 @@
       "value": {
         "low": 30,
         "best": 50,
-        "high": 90
+        "high": 80
       },
       "kind": "estimate",
-      "explainer": "People trained or supported as organisers in 2025: the leads of chapters in 13 countries (September 2025) and their core teams, about 20 to 30, and the volunteers trained at PauseCon London ('over 50') and PauseCon Brussels, many the same people. About 50, our estimate, 30 to 90.",
+      "explainer": "People trained or supported as organisers in 2025: the leads of chapters in 13 countries (September 2025) and their core teams, about 20 to 30, and the volunteers trained at PauseCon London in June ('over 50'), many the same people. About 50, our estimate, 30 to 80.",
       "source": {
         "title": "Tom Bibby, A new phase for PauseAI (PauseAI Substack, 12 September 2025)",
         "url": "https://pauseai.substack.com/p/a-new-phase-for-pauseai",
@@ -1113,12 +1136,12 @@
       "label": "Field-building: share who go on to work on these risks because of it",
       "format": "percent",
       "value": {
-        "low": 0.02,
-        "best": 0.05,
-        "high": 0.12
+        "low": 0.005,
+        "best": 0.02,
+        "high": 0.06
       },
       "kind": "judgment",
-      "explainer": "Share of those organisers who go on to paid or full-time work on AI risk because of the chapter-building. Anchor: by late 2026 two of its chapters had become organisations paying their own staff, PauseAI UK (a director and a deputy director, a product engineer and a community organiser, hiring more) and PauseAI France (its own payroll and more than a hundred paying members), about 6 to 8 people; some came from outside the 2025 organisers, some were recruited before 2025, and some would have worked on AI risk anyway (the UK director was an AI safety researcher, so his move to advocacy adds little work on the risk). About 2 or 3 of 50, 5%, our judgment, 2% to 12%; no follow-up of organisers is published."
+      "explainer": "Share of 2025's organisers who go on to new paid or full-time work on AI risk because of the chapter-building: only roles they did not already hold and would not otherwise have taken. No follow-up of organisers is published, so the anchor is a course built to move people into AI-safety careers: of 342 people on BlueDot Impact's 2022 AI alignment course, 20 who had 'expressed no interest in pursuing a career in AI safety' were working on it about full-time by January 2024, and its authors 'believe most of the 20 would not be working in AI safety today had they not participated', about 4% to 6%. Volunteer organisers are a less career-directed pool and paid advocacy roles are few, so about half that: 2%, our judgment, 0.5% to 6%. Cross-check on this year: the chapters' paid organisers of 2026 were mostly PauseAI Global's own country-organiser posts, hired after its December 2025 leadership change and moved to the chapters' payrolls ('The France role has now transitioned to PauseAI France's own payroll, and the UK roles transition to PauseAI UK at the end of June 2026', roadmap); those posts, and people already doing the work in 2025 (the UK director ran the chapter unpaid from mid-2025; PauseAI UK paid no staff in 2025, prospectus p. 21), are not new roles and are not counted. About one of the 50 taking a new paid or full-time AI-risk role they would not otherwise have taken fits the anchor."
     },
     {
       "id": "fb_work_years",
@@ -1144,12 +1167,35 @@
       "label": "Field-building: the training's share among those who trained or placed the same people",
       "format": "percent",
       "value": {
-        "low": 0.5,
-        "best": 0.8,
-        "high": 1
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "The chapter-building's share among the programmes that trained the same organisers: some also took AI safety courses or worked with other campaigns (ControlAI, PauseAI US). 80%, our judgment, 50% to 100%. Their later employers (the chapters' own donors) are mobilised, under the mobiliser's share."
+      "explainer": "The chapter-building's share among the programmes that trained the same organisers. Some also took AI safety courses or worked with other campaigns (ControlAI), about a fifth; the rest, 0.8, is PauseAI's. Where both PauseAI layers trained the same person (PauseAI Global in 2025, PauseAI UK from July 2026), the two models split that 0.8 half and half, 0.4 each, so their shares of a shared person sum to 0.8, never more than 1; both models say so. About half of 2025's organisers were later supported again by PauseAI UK or PauseAI France as those became organisations (PauseAI UK's local-group leads, PauseCon London 2026), so this model takes 0.4 for them and 0.8 for the rest: about 60%, our judgment, 40% to 80%. Their later employers (the chapters' own donors) are mobilised, under the mobiliser's share."
+    },
+    {
+      "id": "fb_years_until_work",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Field-building: years from the training to the organisers' new work",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "Organisers trained in 2025 took up new paid or full-time roles from 2026 onwards, when the chapters that became organisations began paying staff (PauseAI France in spring 2026, PauseAI UK from July 2026, roadmap). Reference class: the course alumni that anchor fb_share_working had moved into the work within about a year and a half (a 2022 course, surveyed in January 2024; BlueDot Impact). About a year, our judgment, half a year to two."
+    },
+    {
+      "id": "fb_wait_discount",
+      "section": "effect",
+      "label": "Field-building: discount for the wait before the organisers' work acts",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -(fb_years_until_work + ai_years_until_effect)",
+      "explainer": "The organisers' work starts after the training (fb_years_until_work) and then, like the field work, takes ai_years_until_effect to act on the risk; both waits are discounted at the shared rate (docs/normalization.md section 2), as the field work's own wait is in ai_discounted_years."
     },
     {
       "id": "fb_deaths_per_million",
@@ -1174,17 +1220,19 @@
       "section": "effect",
       "label": "Field-building: deaths averted (expected, before adjustments)",
       "format": "small",
-      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
-      "unit": "deaths"
+      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact) * fb_wait_discount",
+      "unit": "deaths",
+      "explainer": "The organisers' added work in millions of dollars × the chapter-building's share of their training × the AI area's deaths averted per $1 million × the years the effect lasts, discounted for the wait before their work starts and then acts (fb_wait_discount), as the field work's own effect is."
     },
     {
       "id": "fb_future_dalys",
       "section": "effect",
       "label": "Field-building: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact) * fb_wait_discount",
       "unit": "DALYs",
-      "never_started": true
+      "never_started": true,
+      "explainer": "As fb_deaths_averted, for the future healthy years kept."
     },
     {
       "id": "cost_shares_total",
@@ -1234,7 +1282,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact) * fb_wait_discount)) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1437,6 +1485,34 @@
       "explainer": "Only whether another group would have trained these organisers now (who would have got there anyway is out of fb_share_working): other movements recruit too (ControlAI, PauseAI US), but none ran national chapters in these countries. 90%, our judgment, 70% to 100%."
     },
     {
+      "id": "fb_volunteer_hours",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Volunteers' unpaid hours training and supporting organisers in 2025",
+      "format": "integer",
+      "value": {
+        "low": 2500,
+        "best": 5500,
+        "high": 10000
+      },
+      "kind": "judgment",
+      "explainer": "No count is published. Its method is volunteers training volunteers: its leaders say they 'ran their first campaigns and trained the second and third generations of volunteers', and the UK director 'largely ran the UK chapter by myself' in 2025. About half of the five near-full-time unpaid leaders' 9,000 hours (4,500) and a sixth of the other active volunteers' 5,400 (about 900) went on onboarding, training and supporting organisers: about 5,500 hours, our estimate, 2,500 to 10,000. These volunteers are co-funders of the chapter-building (build-cea Convention 2: unpaid hours at the local wage), so they lower its share of the credit (fb_attribution_share_shared); the same hours are out of volunteer_hours."
+    },
+    {
+      "id": "fb_trainer_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Field-building: the charity's share among other trainers and hosts, besides its volunteers",
+      "format": "percent",
+      "value": {
+        "low": 0.85,
+        "best": 0.95,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Besides its volunteers: speakers and hosts at PauseCon London gave their time, and some venues were lent. 95%, our judgment, 85% to 100%."
+    },
+    {
       "id": "ai_attribution_share_shared",
       "section": "adjustments",
       "label": "AI field work: this charity's share among those who worked for it",
@@ -1524,17 +1600,11 @@
     },
     {
       "id": "fb_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "Field-building: this charity's share among those who worked for it",
       "format": "percent",
-      "value": {
-        "low": 0.7,
-        "best": 0.9,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "PauseAI Global's share of the training's own resources: PauseCon speakers and hosts gave their time, and chapter leads trained each other. 90%, our judgment, 70% to 100%. The chapters that later pay the organisers are mobilised, under the mobiliser's share."
+      "formula": "cost_total * fb_cost_share / (cost_total * fb_cost_share + fb_volunteer_hours * volunteer_hour_value) * fb_trainer_share",
+      "explainer": "PauseAI Global's share of the training's own resources: its spending on chapter-building over that spending plus its volunteers' unpaid hours training and supporting organisers (fb_volunteer_hours at the local wage; they are co-funders, build-cea Convention 2), times its share among other trainers and hosts (fb_trainer_share). The chapters that later pay the organisers are mobilised, under the mobiliser's share."
     },
     {
       "id": "fb_attribution_share",
@@ -1589,7 +1659,7 @@
         "high": 1.05
       },
       "kind": "judgment",
-      "explainer": "Whether larger funders would give less if small donors gave more is the room factor of the next-dollar figure (@next_dollar.pauseai_global, docs/normalization.md 2.10), so it isn't asked again here (one question per adjustment): 1, our judgment, as for every catastrophic-risk model; 0.85 to 1.05."
+      "explainer": "Whether larger funders would give less if small donors gave more is the room factor of the next-dollar figure (@next_dollar.pauseai_global, docs/normalization.md 2.10), so it isn't asked again at the defaults (one question per adjustment): 1. The range, 0.85 to 1.05, is the family template's, kept so the plausible ranges stay comparable across the family; a point 1 for the whole family is put to the template's owner (proposal of 3 December 2026)."
     },
     {
       "id": "missing_data_adj",
@@ -1743,7 +1813,7 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 pays for protests, lawmaker outreach and the training of volunteer organisers in more than 15 countries, campaigning for a pause on the most powerful AI. Every **{cost_total / (deaths_averted * total_adj)|$}** saves **a life**, on average.",
+    "sentence": "$1,000 pays for protests, lawmaker outreach and the training of volunteer organisers in 13 countries, campaigning for a pause on the most powerful AI. Every **{cost_total / (deaths_averted * total_adj)|$}** saves **a life**, on average.",
     "questions": {
       "protest_evidence_adj": "How far does evidence that large protests work carry over to small protests about AI?",
       "lobbying_evidence_adj": "How much does its outreach to lawmakers do, compared with a typical AI safety project?",
