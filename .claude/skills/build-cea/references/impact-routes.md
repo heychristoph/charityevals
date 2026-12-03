@@ -98,7 +98,7 @@ routes that end in the same final change:
   already counted (the second route's baseline includes the first's effect).
 - **A ceiling from the top.** The sum of the routes for one outcome can't exceed the outcome's size ×
   a plausible share for one small organisation (the movement's yearly wins, the money a field spends,
-  the deaths at stake). Say the ceiling and the sum in the write-up.
+  the deaths at stake). Say the ceiling and the sum in the write-up, as a share of the outcome ("a vanishing share of the meals eaten"), never against other organisations ("more than a small organisation could" reads as a comparison, and the lint rejects it).
 - **One success step.** Every route of one charity shares its one success step (idea-rows.md I4);
   no route adds its own "may not get going" cut.
 
