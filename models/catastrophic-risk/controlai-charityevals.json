@@ -344,14 +344,14 @@
     {
       "what": "The spending itself",
       "handling": "stand-in",
-      "note": "No income statement is published for the UK company; spending is our estimate from staff and their cost (total_expenses). The result per dollar barely depends on it."
+      "note": "No income statement is published for the UK company; spending is our estimate from staff and their cost (total_expenses). A higher figure would mean fewer outputs per dollar, but the judged multipliers already span more than that uncertainty."
     }
   ],
   "story": {
     "sentence": "$1,000 pays for briefings of lawmakers and a public campaign against building superintelligent AI. Every **{cost_total / (deaths_averted * total_adj)|$}** saves **a life**, on average.",
     "questions": {
       "briefing_evidence_adj": "How far does the typical effect of AI-risk work apply to its briefings of lawmakers?",
-      "campaign_evidence_adj": "How far does the typical effect of AI-risk work apply to its public campaign?",
+      "@catastrophe.grassroots_protest_evidence_adj": "How far does the typical effect of AI-risk work apply to public campaigns against it?",
       "ai_counterfactual_adj": "How much of its work would no one else have done by now?",
       "ai_years_until_effect": "How many years until its work cuts the risk?",
       "ai_misuse_cost_share": "What share of its work guards against people misusing AI, rather than AI no one controls?"
@@ -1510,7 +1510,7 @@
         "page": "p. 3",
         "quote": "Messages sent to US and UK lawmakers from constituents about superintelligence extinction risk"
       },
-      "explainer": "No count of hours is published. 160,000+ messages from 30,000+ people (impact report p. 3) at about 3 minutes a message through ControlAI's tools (a prefilled message, the sender's details, often a short note of their own) is about 8,000 hours, our judgment; 4,000 (a minute or two per message, and a few counted twice) to 20,000 (time reading the campaign's emails and videos before acting). Its size barely moves the result: the volunteers add resources to the campaign (campaign_resources_per_dollar) and keep their share of the credit (ai_attribution_share_shared), which nearly cancel."
+      "explainer": "No count of hours is published. 160,000+ messages from 30,000+ people (impact report p. 3) at about 3 minutes a message through ControlAI's tools (a prefilled message, the sender's details, often a short note of their own) is about 8,000 hours, our judgment; 4,000 (a minute or two per message, and a few counted twice) to 20,000 (time reading the campaign's emails and videos before acting). Its size doesn't move the result: the volunteers add resources to the campaign (campaign_resources_per_dollar) and keep their share of the credit (ai_attribution_share_shared), which cancel exactly."
     },
     {
       "id": "campaign_us_share",
@@ -1519,12 +1519,18 @@
       "label": "Share of the messages sent from the US",
       "format": "percent",
       "value": {
-        "low": 0.4,
-        "best": 0.6,
-        "high": 0.8
+        "low": 0.75,
+        "best": 0.9,
+        "high": 0.97
       },
       "kind": "judgment",
-      "explainer": "The messages went to US and UK lawmakers; no split is published for 2025. Its home page (December 2026) describes its community of 300,000 people as mostly in the US, and about 37,000 US messages were sent after November 2025 alone (impact report p. 3); the Torchbearer review puts about a quarter of its mailing list in the UK. 0.6, our judgment, 0.4 to 0.8; it only sets the wage the hours are valued at."
+      "source": {
+        "title": "LukeMcNally and lgonza (Torchbearer Community), How effective is ControlAI's parliamentary outreach? (4 June 2026)",
+        "url": "https://torchbearercommunity.substack.com/p/how-effective-is-controlais-parliamentary",
+        "retrieved": "2026-12-03",
+        "quote": "The UK subscribers have sent over 10 thousand emails"
+      },
+      "explainer": "The messages went to US and UK lawmakers; no split is published for 2025. The Torchbearer review says UK subscribers have sent over 10,000 emails, against 160,000+ messages in all (impact report p. 3), so about a tenth came from the UK; ControlAI's home page (December 2026) says its supporters sent over 230,000 messages to their lawmakers, 'most of them in the US', and about 37,000 US messages were sent after November 2025 alone. 0.9, our judgment, 0.75 to 0.97; it only sets the wage the hours are valued at, and the volunteers' value cancels exactly in the result."
     },
     {
       "id": "campaign_volunteer_hour_value",
@@ -2056,7 +2062,7 @@
       "label": "Staff pay as a share of all spending",
       "format": "percent",
       "formula": "briefing_share * @staff_pay.share_advocacy + (1 - briefing_share) * @staff_pay.share_media",
-      "explainer": "No breakdown is filed for the UK company, so the shared figures (facts/staff_pay.json), weighted by the work: the briefings at the share for advocacy groups (@staff_pay.share_advocacy), the public campaign at the share for media work, where staff make the content and the airtime and messages are bought (@staff_pay.share_media): about {{row:staff_cost_share}}. Cross-checks: the US arm's own return, 62% salaries and benefits plus 19% contractors, covers only $93,682 (Form 990-EZ lines 12-17); and its ads had reached about 200M impressions by April 2026 (its $50M plan: 'an order of magnitude increase over our current ~200M'), much of it in 2026, so non-staff spending was large. It sets total_expenses (staff pay over this share); the result per dollar barely depends on the cost's size, so it matters mainly through staff's forgone pay (salary_sacrifice, with credit by share of resources on)."
+      "explainer": "No breakdown is filed for the UK company, so the shared figures (facts/staff_pay.json), weighted by the work: the briefings at the share for advocacy groups (@staff_pay.share_advocacy), the public campaign at the share for media work, where staff make the content and the airtime and messages are bought (@staff_pay.share_media): about {{row:staff_cost_share}}. Cross-checks: the US arm's own return, 62% salaries and benefits plus 19% contractors, covers only $93,682 (Form 990-EZ lines 12-17); and its ads had reached about 200M impressions by April 2026 (its $50M plan: 'an order of magnitude increase over our current ~200M'), much of it in 2026, so non-staff spending was large. It sets total_expenses (staff pay over this share); A higher figure would mean fewer outputs per dollar, but the judged multipliers already span more than that uncertainty. Otherwise it matters through staff's forgone pay (salary_sacrifice, with credit by share of resources on)."
     },
     {
       "id": "salary_gap",

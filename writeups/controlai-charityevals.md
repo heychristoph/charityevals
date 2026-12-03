@@ -57,7 +57,7 @@ ControlAI held £7.6 million of grants for later years at the end of 2025, sever
 
 ### What drives the result
 
-The result is a typical AI project's cut in the risk, times the briefings' and the campaign's multipliers, times the adjustments. The briefings bring most of it, because they take more of the money and the higher multiplier; the public campaign reads the shared figure for such campaigns. The shared figures move it most: the chance of an AI catastrophe (the slider) and Rethink's cut per dollar, whose range runs ten times either way.
+The result is a typical AI project's cut in the risk, times the briefings' and the campaign's multipliers, times the adjustments. The briefings bring about two-thirds of it, through their higher multiplier, though the public campaign takes a little more of the money; the campaign reads the shared figure for such campaigns. The shared figures move it most: the chance of an AI catastrophe (the slider) and Rethink's cut per dollar, whose range runs ten times either way.
 
 ### Biggest uncertainties
 

@@ -1,6 +1,6 @@
 # Audit: controlai-charityevals, round 2
 Result: 1.746e-5 daly/$ = 0.01746 years of healthy life per 1,000 dollars (range 0.00113–0.131, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.737 (×0.024). Verdict: pass.
-Model-sha: efdb8db295b523b37f3ba2d6b6fdb824d1fba77f659fa1a96d6d31f74239d6d5
+Model-sha: 5a51b31d8279c3d5b527f3d9233747ffa346870b32b5f07b6bfc8acd3758b99a
 Rules: 0.8.0
 Scope: unchanged from round 1. Every programme of ControlAI (UK company 15088415 and Control AI US, Inc.) in calendar 2025: lawmaker briefings (UK, US, Canada, Germany), drafting of legislation and the public campaign, one AI field-work branch split 45/55 by `briefing_share`. Spending is still our estimate, now 11 FTE × £72,000 × the 2025 rate ÷ `staff_cost_share` 0.5125 = $2,036,020 total, $1,730,617 programme (`program_spend`). charities/controlai.json `spending.programme` and its one line are both 1,730,617, and the source text says "÷ a 51% staff share ... ≈ $2.0M in all, 85% on programmes": they match.
 Preflight: pass (the given output and a re-run agree). The only line is a low: generated/distributions.json is out of date, which is expected before the merge.
@@ -46,3 +46,5 @@ Common misses on the changed rows: (4) text left behind by numbers: two stale ph
 - What would most improve the model is the same as in round 1: an outcome the briefings caused, to test their multiplier, and a published income and expenditure account in place of the staff-based spending estimate.
 
 Scratch runs (copies, never the model): /tmp/claude-0/-home-user/bcb59ff6-8b3a-590f-884e-a0a6f693fd25/scratchpad/ctrl-r2/ (R1_us_share_hours.json; vals.ts prints row values).
+
+Re-stamped (3 Dec 2026): Round-2 lows fixed: L1 write-up drivers sentence; L2 spending text (next-dollar note $2.0M, gaps and staff_cost_share explainer wording); L3 campaign_us_share 0.9 (0.75-0.97) from the Torchbearer review's UK email count, home-page quote and 'cancel exactly'; L4 story question re-keyed to @catastrophe.grassroots_protest_evidence_adj. L5 left for the merge. Headline unchanged. Mechanical: headline unchanged, 11 rows changed, against 8efea11e.
