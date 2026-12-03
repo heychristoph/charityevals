@@ -14,7 +14,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery asks for a serious forecast of what AGI means for the animal movement's priorities. This model follows the source's own plan, as a small charity that writes a yearly scenario report with outside forecasters and runs wargames with the movement's funders and leaders, so that some of their money moves to strategies that hold up across AI scenarios; the good is counted as the gain from the spending it changes, about {{row:informed_money}} over its first five years, against a budget of about {{row:cost_total}}, with smaller side effects for wild-animal funders and readers outside the movement. Two flows between causes, valued by the site's shared rule for money moved, now decide the sign: money AI-safety funders give to animal work is half taken from their own cause, where an ordinary dollar is worth far more than an animal dollar, so it is a large harm; a little of the movement's money moved to general AI-safety work is a large gain. Both are anchored only loosely (the Survival and Flourishing Fund's animal round; the EA Survey's cause changes), they nearly cancel, and the sign turns within about a tenth of either default: the result is a small difference between two large, uncertain flows. With the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are how much of the movement's money it changes and whether forecasts about AGI point that money the right way, so the result is mostly uncertainty; with no charity's data yet, it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery asks for a serious forecast of what AGI means for the animal movement's priorities. This model follows the source's own plan, as a small charity that writes a yearly scenario report with outside forecasters and runs wargames with the movement's funders and leaders, so that some of their money moves to strategies that hold up across AI scenarios; the good is counted as the gain from the spending it changes, about {{row:informed_money}} over its first five years, against a budget of about {{row:cost_total}}, with smaller side effects for wild-animal funders and readers outside the movement. Two flows between causes, valued by the site's shared rule for money moved, now decide the sign: money AI-safety funders move to animal work is taken from their own cause, where an ordinary dollar is worth far more than an animal dollar, so it is a large harm; a little of the movement's money moved to general AI-safety work is a large gain. The harm is about twice the gains, so at the best guesses the result is negative; the sign rests on judgments (the share of the Survival and Flourishing Fund's animal round the scenarios add, the share of the movement's money held by donors who fund both causes, and how often they change cause), and turns only at about half the outside share or twice the reverse flow. With the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are how much of the movement's money it changes and whether forecasts about AGI point that money the right way, so the result is mostly uncertainty; with no charity's data yet, it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Forecast animal welfare outcomes under AGI, an idea for a new charity (2026)",
@@ -81,7 +81,7 @@
       "what": "Spending on wild and other non-farmed animals informed by the same work",
       "handling": "catch-all",
       "note": "Carried by wild_animal_funders_side_effect (4% of the spending changed, from none to 15%): wild-animal welfare work and other animal work, a pool about a tenth of the farmed movement's, may use the same scenarios. Raises the result.",
-      "share": 0.004,
+      "share": 0.003,
       "of": "result"
     },
     {
@@ -97,7 +97,7 @@
     {
       "what": "Scenarios read by AI labs, AI policy people and forecasters; groups prepare responses before a pivotal decision",
       "handling": "catch-all",
-      "share": 0.01,
+      "share": 0.007,
       "of": "result",
       "note": "Carried by research_side_effects (10% of the spending changed, from none to 40%), net of the harms below: no measure of what readers outside the movement do with the scenarios. Raises the result."
     },
@@ -115,7 +115,7 @@
       "actor": "farmed-animal funders and the leaders of large groups",
       "outcome": "money shifted to better uses",
       "sign": "good",
-      "share": 0.1,
+      "share": 0.07,
       "decision": "modelled",
       "rows": [
         "movement_spending",
@@ -135,7 +135,7 @@
       "actor": "AI labs, policymakers, forecasters, groups",
       "outcome": "decisions taken earlier or better",
       "sign": "good",
-      "share": 0.01,
+      "share": 0.007,
       "decision": "catch-all",
       "rows": [
         "research_side_effects"
@@ -143,28 +143,29 @@
       "note": "+10% (0 to 40%), net of leaders' time and attention drawn from proven work. Where preparing responses changes groups' spending it is the route above, counted once there."
     },
     {
-      "route": "Harm: AI-safety and longtermist funders give to animal work, half of it taken from their own cause",
+      "route": "Harm: AI-safety and longtermist funders move money to animal work from their own cause",
       "actor": "AI-safety and longtermist funders",
       "outcome": "new money moved to animal-welfare work",
       "sign": "harm",
-      "share": 0.47,
+      "share": 0.65,
       "decision": "modelled",
       "rows": [
         "outside_money_amount",
-        "outside_new_money_share",
         "outside_prior_value",
         "outside_dollar_value",
         "outside_money_value",
-        "moved_value"
+        "moved_value",
+        "sff_animal_round_per_year",
+        "outside_share_from_scenarios"
       ],
-      "note": "Signed size: about -13 units of value before the success step. Valued by docs/normalization.md 2.8 as written: the Survival and Flourishing Fund's Animal Welfare round ($3 million a year; $1 million to $4 million) over the years counted × the 1% of it the scenarios add from SFF's AI-safety rounds (0.1% to 5%; the round's size is set by its founder across causes, the same budget test as the reverse flow): about $100,000; at the shared new-money share (half), the new half at the animal portfolio's value, the shifted half for the gain over an ordinary catastrophic-risk charity, about 70 times an animal-welfare dollar. Only donors outside the movement's pool count, so it is not the shifted money counted again."
+      "note": "Signed size: about -27 units of value before the success step. Valued by docs/normalization.md 2.8 as written for a grantmaker's money all shifted: the Survival and Flourishing Fund's Animal Welfare round ($3 million a year; $1 million to $4 million) over the years counted × the 1% of it the scenarios add from SFF's other rounds (0.1% to 5%, a judgment; the round's size is set by its founder across causes, the same budget test as the reverse flow): about $100,000, all of it shifted, at the gain of the animal portfolio over an ordinary catastrophic-risk charity, which at the defaults is worth about 70 times an animal-welfare dollar. Only donors outside the movement's pool count, so it is not the shifted money counted again. About twice the gains: the sign turns only at about half the outside share (0.54%)."
     },
     {
       "route": "Animal funders move part of the spending changed to general AI-safety and AI-governance work",
       "actor": "animal funders and donors who also fund AI safety",
       "outcome": "money shifted to catastrophic-risk work",
       "sign": "good",
-      "share": 0.4,
+      "share": 0.27,
       "decision": "modelled",
       "rows": [
         "ai_safety_shift_share",
@@ -172,14 +173,14 @@
         "ai_safety_shift_value",
         "moved_value"
       ],
-      "note": "Signed size: about +11 units of value before the success step. 0.16% of the spending changed (about 0.01% to 1.6%): the 3% of it held by donors who fund both causes and set both budgets themselves (1% to 10%; the same budget test) × the tenth of their changed decisions that change cause (2% to 30%; the EA Survey's 42% of respondents who changed cause over a few years) × the 54% of cause changes that go toward catastrophic risk (EA Survey 2019). Valued at the gain of the catastrophic-risk charities on the rankings over an ordinary animal charity, with the evidence, missing-data and success steps. Taken out of the animal spending changed, so not counted twice."
+      "note": "Signed size: about +11 units of value before the success step. 0.16% of the spending changed (about 0.01% to 1.6%): the 3% of it held by donors who fund both causes and set both budgets themselves (1% to 10%, a judgment; the same budget test) × the tenth of their changed decisions that change cause (2% to 30%, a judgment) × the 54% of cause changes that go toward catastrophic risk (EA Survey 2019). Valued at the gain of the catastrophic-risk charities on the rankings over an ordinary animal charity, with the evidence, missing-data and success steps. Taken out of the animal spending changed, so not counted twice."
     },
     {
       "route": "Spending on wild and other non-farmed animals informed by the same work",
       "actor": "wild-animal welfare funders",
       "outcome": "money shifted",
       "sign": "good",
-      "share": 0.004,
+      "share": 0.003,
       "decision": "catch-all",
       "rows": [
         "wild_animal_funders_side_effect"
@@ -191,7 +192,7 @@
       "actor": "people who change careers",
       "outcome": "careers changed into animal work",
       "sign": "good",
-      "share": 0.009,
+      "share": 0.006,
       "decision": "left-out",
       "note": "Three careers (one to eight) at the shared career-change value and the missing-data discount: about +0.24 units of value, +10%. No anchor for how many careers such work changes, so the careers rows stay at zero."
     },
@@ -758,7 +759,7 @@
         "high": 0.05
       },
       "kind": "judgment",
-      "explainer": "Our judgment, on the same budget test as the reverse flow: SFF's founder sets each round's size across causes, apart from any grantee's report, so the scenarios can add to the animal round's size only at the margin of that split; grants moved among animal grantees inside the round are shifts within the cause, already in the spending changed. 1% of the round, from 0.1% to 5%: about $100,000 over the years counted at the defaults."
+      "explainer": "Our judgment, with no reference class: SFF's founder sets each round's size across causes, apart from any grantee's report, so the scenarios can add to the animal round's size only at the margin of that split; grants moved among animal grantees inside the round are shifts within the cause, already in the spending changed. SFF ran an Animal Welfare theme round in 2025 as well as 2026 (its 2025 application page lists three new theme rounds), but its 2025 round size and any reason for a change could not be read here (the Forum post on SFF's 2025 funding by cause refused automated requests), so nothing shows how far grantees' work moves a round's size. 1% of the round, from 0.1% to 5%: about $100,000 over the years counted at the defaults."
     },
     {
       "id": "outside_money_amount",
@@ -768,14 +769,6 @@
       "format": "usd",
       "explainer": "The Survival and Flourishing Fund's Animal Welfare round a year × the years the charity's work is used, discounted (the same years as the spending changed) × the share of the round's money that the scenarios add from SFF's other, AI-safety rounds. No other outside funder giving to animal work was found; the donors of the AI x Animals fund (The Navigation Fund, Coefficient Giving, Stray Dog Institute) are animal funders already, so their grants are in the movement's spending.",
       "formula": "sff_animal_round_per_year * years_used_discounted * outside_share_from_scenarios"
-    },
-    {
-      "id": "outside_new_money_share",
-      "section": "moved_money",
-      "label": "Share of that money that is new money, not taken from the funders' own cause",
-      "format": "percent",
-      "formula": "@meta.new_money_share",
-      "explainer": "The site's one figure for the share of money moved that would not otherwise have been given (facts: meta.new_money_share, docs/normalization.md 2.8), with no source for these funders that would justify another: the rest would have gone to their own cause, AI safety and other catastrophic-risk work."
     },
     {
       "id": "outside_prior_value",
@@ -789,10 +782,10 @@
       "id": "outside_dollar_value",
       "domain": "signed",
       "section": "moved_money",
-      "label": "Value of a dollar AI-safety funders give to animal work, at the mobiliser's share, units of value (negative when the shifted part loses more than the new part gains)",
+      "label": "Value of a dollar AI-safety funders move to animal work, at the mobiliser's share, units of value (negative: it was going to catastrophic-risk work)",
       "format": "small",
-      "formula": "mobiliser_share * (outside_new_money_share * moved_dollar_value + (1 - outside_new_money_share) * (moved_dollar_value - outside_prior_value))",
-      "explainer": "The shared net formula of docs/normalization.md 2.8, written for this flow: new money counts at the full value of where it goes (the animal-welfare portfolio, moved_dollar_value), shifted money for the gain over where it would have gone, here an ordinary catastrophic-risk charity. At the defaults an ordinary catastrophic-risk dollar is worth far more than an animal-welfare dollar, so the shifted half is a large loss and the flow is a harm."
+      "formula": "mobiliser_share * (moved_dollar_value - outside_prior_value)",
+      "explainer": "The shared rule of docs/normalization.md 2.8 for a grantmaker's money all shifted: the gain of where it goes (the animal-welfare portfolio, moved_dollar_value) over where it would have gone, here an ordinary catastrophic-risk charity (outside_prior_value), at the mobiliser's share. SFF's founder sets each round's size across causes, so money the scenarios add to the animal round is taken from SFF's other rounds: all shifted, none new. At the default weights an ordinary catastrophic-risk dollar is worth far more than an animal-welfare dollar, so this is a harm."
     },
     {
       "id": "outside_money_value",
@@ -815,7 +808,7 @@
         "high": 0.1
       },
       "kind": "judgment",
-      "explainer": "Our judgment, on the same budget test as the outside money: the large funders that fund both causes (Coefficient Giving) set each cause's budget apart from their grantees' reports, so only individual donors and small foundations (such as the Navigation Fund) who give to both can move money between them; the movement's money is concentrated in large funders and groups' own budgets. 3%, from 1% to 10%."
+      "explainer": "Our judgment, on the same budget test as the outside money: the large funders that fund both causes (Coefficient Giving) set each cause's budget apart from their grantees' reports, so only individual donors and small foundations (such as the Navigation Fund) who give to both can move money between them, and the movement's money is concentrated in large funders and groups' own budgets. Stray Dog Institute's State of the Movement 2024, the source of movement_spending, gives no breakdown of the movement's funding by source (checked 2026-12-03), so this has no published anchor. 3%, from 1% to 10%."
     },
     {
       "id": "cause_change_share",
@@ -829,7 +822,7 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Our judgment, anchored loosely on how often engaged donors change their top cause: 42% of the EA Survey's 2019 respondents had changed cause area since they got involved, about 3.6 years on average for those who changed (the survey cited), about a tenth a year. A scenario report argues for animal strategies, so most of the decisions it changes stay within animal work; a tenth of them change cause, from 2% to 30%."
+      "explainer": "Our judgment, with no reference class: a scenario report argues for animal strategies, so most of the funding decisions it changes stay within animal work; a tenth of them change cause, from 2% to 30%. Context only: 42% of the EA Survey's 2019 respondents had changed their top cause since they got involved, a background rate of people changing priorities, not the share of a report's effects that cross causes."
     },
     {
       "id": "toward_risk_share",

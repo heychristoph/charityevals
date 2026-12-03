@@ -14,7 +14,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes keeping factory farming and wild-animal suffering from spreading into space; this model takes the gallery's own first option, a small group that maps space-food programmes and makes the case to agencies, research teams and companies for plant, microbial and cultivated foods instead of rearing insects or fish. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per 1,000 dollars: within the years the site counts it reaches the mealworms reared for space-food research and closed-habitat tests, about {{row:larvae_hatched_per_year}} a year, a sliver of the larvae farmed on Earth, through the private investment that space programmes' insect research pulls into insect farming (their share of public insect-food research × a published crowd-in elasticity as a ceiling × a judged shade for research done for crews), which is almost all of the result, and, in a second branch, research animals whose protection under NASA's own rules it helps keep at their renewal. The idea's own case, that early choices shape what far larger settlements eat for much longer, lies beyond the years any won change counts here, and is not modelled. Almost every input is a judgment, and the range runs over several orders of magnitude, from zero (where the charity closes) to {{high}}.",
+  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes keeping factory farming and wild-animal suffering from spreading into space; this model takes the gallery's own first option, a small group that maps space-food programmes and makes the case to agencies, research teams and companies for plant, microbial and cultivated foods instead of rearing insects or fish. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per 1,000 dollars: within the years the site counts it reaches the mealworms reared for space-food research and closed-habitat tests, about {{row:larvae_hatched_per_year}} a year, a sliver of the larvae farmed on Earth, through the private R&D that space programmes' insect research pulls into mealworm farming and the little output that R&D adds (published elasticities for both links, with the space spending and a shade for research done for crews as judgments): small and uncertain, but still almost all of the result, and, in a second branch, research animals whose protection under NASA's own rules it helps keep at their renewal. The idea's own case, that early choices shape what far larger settlements eat for much longer, lies beyond the years any won change counts here, and is not modelled. Almost every input is a judgment, and the range runs over several orders of magnitude, from zero (where the charity closes) to {{high}}.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Avoid spreading suffering into space, an idea for a new charity (2026)",
@@ -176,6 +176,16 @@
       "what": "NASA's rules extended to more species (fruit flies and other invertebrates in NASA biology), the source's own further ask",
       "handling": "left-out",
       "note": "The source's own further ask (fruit flies and other invertebrates in NASA biology): unsized, small at the shared insect weight. Would raise the result a little."
+    },
+    {
+      "what": "Harm: researchers who lose space-insect work bid for Earth-oriented insect grants, which carry the full crowd-in",
+      "handling": "left-out",
+      "note": "About 0 at the best guess, since grant pools are fixed; could cancel the Earth branch only if pools were elastic. Would lower the result."
+    },
+    {
+      "what": "Harm: a campaign against insects in space food publicises insect food",
+      "handling": "left-out",
+      "note": "About 1% by quick estimate; the asks go to programmes, not the public. Would lower the result a little."
     }
   ],
   "routes": [
@@ -184,7 +194,7 @@
       "actor": "NASA, ESA, CSA, Beihang, habitat-food companies",
       "outcome": "mealworm larvae not reared for space food",
       "sign": "good",
-      "share": 4e-05,
+      "share": 0.003,
       "decision": "modelled",
       "rows": [
         "larvae_hatched_per_year",
@@ -201,11 +211,11 @@
       "note": "About 22,600 larvae a year affected × 0.99 SADs × the asks won (20%) × 3.96 discounted years × the adjustments (0.11) = about 2,000 insect SADs, about 77 chicken-equivalent days over the budget."
     },
     {
-      "route": "Spillover to Earth: space programmes choosing other foods remove their insect research, which pulls in a little private investment in insect farming, so Earth's farms grow a very little less",
+      "route": "Spillover to Earth: space programmes choosing other foods remove their insect research, which pulls in a little private R&D in mealworm farming, which moves output a little, so Earth's farms grow a very little less",
       "actor": "insect-food firms, their investors and buyers",
       "outcome": "larvae not farmed on Earth",
       "sign": "good",
-      "share": 0.97,
+      "share": 0.93,
       "decision": "modelled",
       "rows": [
         "earth_crew_research_shade",
@@ -215,22 +225,24 @@
         "earth_insects_harvested_per_year",
         "earth_investment_moved_per_year",
         "earth_outcome",
+        "earth_output_elasticity_to_rd",
         "earth_public_insect_food_research_per_year",
         "earth_sector_investment_per_year",
         "earth_share_moved_if_won",
         "earth_space_insect_research_per_year",
         "earth_space_share_of_public_research",
-        "earth_units_affected_per_year"
+        "earth_units_affected_per_year",
+        "share_rearing_removed_if_won"
       ],
-      "overlap": "Earth's farmed larvae are a different population from the larvae reared for space food, and both follow the same won asks under one success step; nothing is counted twice.",
-      "note": "The share moved is the space programmes' share of public research on insects as food × the crowd-in elasticity of private money to public research (Moretti, Steinwender and Van Reenen 2025, a ceiling) × a judged shade for research done for crews × Rethink Priorities' food-insect share of the sector, on its projected 3.9 trillion larvae in 2030, in a steady state. Almost all of the result."
+      "overlap": "Both branches remove the same share (share_rearing_removed_if_won) of the same programmes' insect work: the space-food branch counts the larvae reared in that work, this branch the larvae on Earth's farms that the work's spillover would have added. No animal is counted twice.",
+      "note": "The share moved: mealworms' share of the sector (Rethink Priorities) × the crowd-in elasticity of private R&D to public research (Moretti, Steinwender and Van Reenen 2025, a ceiling) × the output elasticity of R&D (Hall, Mairesse and Mohnen 2010) × the space programmes' share of public insect research × the share of it the asks can remove × a judged shade for research done for crews, on Rethink Priorities' projected 3.9 trillion larvae in 2030, in a steady state. Small and uncertain, but still almost all of the result, since the other branches are smaller still."
     },
     {
       "route": "NASA's rules for vertebrates and cephalopods (NPR 8910.1D, expiring 9 February 2027) renewed, not relaxed",
       "actor": "NASA's Office of the Chief Health and Medical Officer; NASA-funded labs and commercial partners",
       "outcome": "suffering of rodents, fish and cephalopods in NASA's work",
       "sign": "good",
-      "share": 1e-05,
+      "share": 2e-05,
       "decision": "modelled",
       "rows": [
         "nasa_animals_per_year",
@@ -308,6 +320,24 @@
       "share": 0.01,
       "decision": "left-out",
       "note": "The larvae the branch moves are food insects (mealworms, crickets), which replace other foods, mostly plant ones in today's markets, rather than the fishmeal black soldier flies replace; about 1% by quick estimate, no anchor. Would lower the result a little."
+    },
+    {
+      "route": "Harm: researchers who lose space-insect work bid for Earth-oriented insect grants, which carry the full crowd-in",
+      "actor": "insect-food researchers (such as the team ESA convened, led from the Swedish University of Agricultural Sciences)",
+      "outcome": "more farm-oriented insect research",
+      "sign": "harm",
+      "share": 0.02,
+      "decision": "left-out",
+      "note": "About 0 at the best guess: EU and national calls have fixed budgets, so a redirected researcher mostly displaces another insect researcher rather than adding farm-oriented research. If grant pools were elastic, a tenth of the space work coming back as farm-oriented research would cancel the Earth branch. A quick estimate of a few percent of the branch, against it."
+    },
+    {
+      "route": "Harm: a campaign against insects in space food publicises insect food",
+      "actor": "media, consumers",
+      "outcome": "more interest in insect food",
+      "sign": "harm",
+      "share": 0.01,
+      "decision": "left-out",
+      "note": "Unsized beyond a quick estimate of about 1%: the asks go to programmes, not the public, and coverage of insect food is already wide."
     },
     {
       "route": "NASA's rules extended to more species (fruit flies and other invertebrates in NASA biology), the source's own further ask",
@@ -628,7 +658,7 @@
         "high": 1500000
       },
       "kind": "judgment",
-      "explainer": "Our judgment, as no programme publishes its spending on insects: the programmes the asks reach (NASA's food research and its Deep Space Food Challenge teams, the European team ESA convened on insects as astronaut food, Interstellar Lab, the Canadian Space Agency's cricket work, Japanese researchers and Beihang University's Lunar Palace) each spend on insects a part of a researcher's time and a rearing module, a few tens of thousands of dollars a year each. About $300,000 a year in all, from $50,000 to $1.5 million (a larger programme of crewed tests)."
+      "explainer": "Our judgment, as no programme publishes its spending on insects: the programmes the asks reach (NASA's food research and its Deep Space Food Challenge teams, the European team ESA convened on insects as astronaut food, Interstellar Lab, the Canadian Space Agency's cricket work, Japanese researchers and Beihang University's Lunar Palace) each spend on insects a part of a researcher's time and a rearing module. For scale, the challenge's 2024 grand prize to Interstellar Lab was $750,000 for a whole food system in which insects are one part, and its other finalists got $50,000 to $250,000 (Space.com); ESA's study contract and Beihang's grants are not published. About $300,000 a year in all, from $50,000 to $1.5 million (a larger programme of crewed tests)."
     },
     {
       "id": "earth_sector_investment_per_year",
@@ -654,15 +684,21 @@
       "id": "earth_public_insect_food_research_per_year",
       "domain": "positive",
       "section": "reach",
-      "label": "Earth's insect farms: public research spending a year on insects as food, worldwide (US dollars)",
+      "label": "Earth's insect farms: public research spending a year on farming mealworms and other insects for food and feed, worldwide (US dollars)",
       "format": "usd",
       "value": {
-        "low": 5000000,
+        "low": 8000000,
         "best": 15000000,
         "high": 40000000
       },
-      "kind": "judgment",
-      "explainer": "Our judgment, as no source totals it (a search of 2026-12-03 found none): EU Horizon projects on insects as food and feed (SUSINCHAIN, a four-year project of 35 organisations, among them), national programmes in the Netherlands, Belgium, South Korea, Thailand and China, and university research, the part on insects for human food. $15 million a year, from $5 million to $40 million. The space programmes' spending is part of it."
+      "kind": "estimate",
+      "explainer": "Built from the EU's two largest projects plus our judgment of the rest. FARMYNG, industrial mealworm farming for animal feed, received an EU contribution of €19.6 million over June 2019 to June 2025, and SUSINCHAIN, on scaling up the insect value chain, €7.95 million over October 2019 to September 2023 (CORDIS): together about $5.6 million a year from two EU projects alone. Smaller Horizon and Interreg projects and national programmes in the Netherlands, Belgium, South Korea, Thailand and China add more. No source totals it. Scoped to research on farming insects for food and feed, to match the mealworm firms' investment below, which is mostly feed and pet food. $15 million a year, from $8 million (the two EU projects and little else) to $40 million.",
+      "source": {
+        "title": "CORDIS, FARMYNG (project 837750) and SUSINCHAIN (project 861976)",
+        "url": "https://cordis.europa.eu/project/id/837750",
+        "quote": "€ 19 630 411,18",
+        "retrieved": "2026-12-03"
+      }
     },
     {
       "id": "earth_space_share_of_public_research",
@@ -690,7 +726,7 @@
         "quote": "On average, a 10% increase in government-financed R&D generates a 5% to 6% additional increase in privately funded R&D.",
         "retrieved": "2026-12-03"
       },
-      "explainer": "How far public research pulls in private money, for research done for an industry itself: across OECD industries, 10% more government-funded R&D brings 5% to 6% more private R&D (the paper cited). Taken as a ceiling for the private investment that public insect-food research pulls in, applied as if the sector's investment were all R&D: 0.5, from 0.3 to 0.6. The shade below takes it down for research done for crews rather than farms."
+      "explainer": "How far public research pulls in private R&D, for research done for an industry itself: across OECD industries, 10% more government-funded R&D brings 5% to 6% more private R&D (the paper cited; its public R&D is money paid to the industry's own firms, mostly defence contracts). Taken as a ceiling for the private R&D that public insect-food research pulls in: 0.5, from 0.3 to 0.6. Its effect is on private R&D, not on output; the output step and the shade for research done for crews come below."
     },
     {
       "id": "earth_crew_research_shade",
@@ -704,35 +740,55 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Our judgment, with no anchor: space programmes' insect research is done for crews (closed-loop rearing on habitat waste, microgravity, a crew's diet), not for farm-scale production, processing or markets, so little of it transfers to the firms that farm insects on Earth. Any prestige firms or investors take from space programmes is folded in here: no insect firm or investor naming a space programme was found, so that channel is our judgment with no example. A tenth, from 2% to 30%."
+      "explainer": "Our judgment, with no published estimate: space programmes' insect research is academic and agency research done for crews (closed-loop rearing on habitat waste, microgravity, a crew's diet), not research paid to insect-farming firms for farm-scale production, so little of it transfers to the firms that farm insects on Earth. Academic research does pull in industrial R&D (Jaffe 1989, American Economic Review, strongest in drugs and electronics), but no estimate for research done for another purpose was found. Any prestige firms or investors take from space programmes is folded in here: no insect firm or investor naming a space programme was found. A tenth, from 2% to 30%."
     },
     {
       "id": "earth_food_insect_share",
       "domain": "share",
       "section": "reach",
-      "label": "Earth's insect farms: share of the sector's investment and larvae in insects other than black soldier flies (mealworms and others, the food insects)",
+      "label": "Earth's insect farms: mealworms' share of the investment in black soldier fly and mealworm farming (the larvae Rethink Priorities counts)",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.16,
-        "high": 0.36
+        "low": 0.08,
+        "best": 0.1,
+        "high": 0.38
       },
       "kind": "estimate",
       "source": {
         "title": "Rethink Priorities (2024), Investments into insect farming: recent trends and projected production capacity in 2030",
         "url": "https://rethinkpriorities.org/research-area/investments-into-insect-farming/",
         "retrieved": "2026-12-03",
-        "quote": "the share of investment into BSFL farming increases to 84%"
+        "quote": "the share of investment into BSFL farming increases to 84% while the share of mealworm farming falls to 7%. The latter figure is most likely a lower bound"
       },
-      "explainer": "The space programmes' research is on mealworms and crickets, the insects grown as human food; black soldier flies are grown for feed. Rethink Priorities finds 59% of historical investment in black soldier fly firms and 36% in mealworm firms, and 84% in black soldier flies once firms that stopped or restructured are left out (the source cited): 16%, from 10% to 36%. Larvae are taken as proportional to investment across species."
+      "explainer": "The space programmes' research is on mealworms and crickets; Rethink Priorities' projected larvae are black soldier flies and mealworms only. Mealworms' share of the investment in those two: 7 / (84 + 7), about 8%, once firms that stopped or restructured are left out ('most likely a lower bound', the source cited), and 36 / (59 + 36), about 38%, counting all firms ('black soldier fly larvae (59%) or mealworms (36%)'), much of it Ynsect. 10%, from 8% to 38%. Mealworm firms sell mainly feed and pet food. Larvae are taken as proportional to investment across the two species."
+    },
+    {
+      "id": "earth_output_elasticity_to_rd",
+      "domain": "share",
+      "section": "reach",
+      "label": "Earth's insect farms: rise in output per rise in private R&D (an elasticity)",
+      "format": "number",
+      "value": {
+        "low": 0.01,
+        "best": 0.08,
+        "high": 0.25
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Hall, Mairesse and Mohnen (2010), Measuring the Returns to R&D, NBER Working Paper 15622, section 4.1",
+        "url": "https://nber.org/system/files/working_papers/w15622/w15622.pdf",
+        "quote": "research elasticity ranging from 0.01 to 0.25 but centered on 0.08 or so",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "The crowd-in elasticity moves private R&D, not output: a 1% fall in the sector's private R&D lowers its output by the output elasticity of R&D, which firm studies put between 0.01 and 0.25, centred on about 0.08 (the survey cited). 0.08, from 0.01 to 0.25."
     },
     {
       "id": "earth_investment_moved_per_year",
       "section": "reach",
-      "label": "Earth's insect farms: private investment a year in food insects no longer pulled in if every ask were won (US dollars)",
+      "label": "Earth's insect farms: output-equivalent investment a year in mealworm farming no longer made if every reachable ask were won (US dollars)",
       "format": "usd",
-      "formula": "earth_sector_investment_per_year * earth_food_insect_share * earth_crowd_in_ceiling * earth_space_share_of_public_research * earth_crew_research_shade",
-      "explainer": "The food-insect part of the sector's investment × the crowd-in elasticity × the share of public food-insect research the asks remove × the share of the crowd-in research for crews carries."
+      "formula": "earth_sector_investment_per_year * earth_food_insect_share * earth_crowd_in_ceiling * earth_output_elasticity_to_rd * earth_space_share_of_public_research * share_rearing_removed_if_won * earth_crew_research_shade",
+      "explainer": "The mealworm part of the sector's investment × the crowd-in elasticity of private R&D to public research × the output elasticity of R&D × the share of public research the space programmes' insect work is × the share of that work the asks can remove (the same share as the space-food branch: the asks reach Western programmes more easily than Beihang's) × the share of the crowd-in research done for crews carries: in a steady state, the investment whose output no longer happens."
     },
     {
       "id": "earth_share_moved_if_won",
@@ -740,7 +796,7 @@
       "section": "reach",
       "label": "Earth's insect farms: share of those larvae no longer farmed if every ask were won",
       "format": "small",
-      "explainer": "The investment no longer pulled in over the sector's yearly investment: in a steady state, where the sector's output is proportional to its yearly investment, the share of the larvae no longer farmed. Built on a published crowd-in elasticity as a ceiling, shaded by a judgment (research for crews rather than farms) and Rethink Priorities' species shares; the shade is the main judgment. About {{row:earth_share_moved_if_won}} of the larvae.",
+      "explainer": "The output-equivalent investment no longer made over the sector's yearly investment: in a steady state, where the sector's output is proportional to its yearly investment, the share of the larvae no longer farmed. The crowd-in and output elasticities and the mealworm share are published; the space programmes' spending and the shade for research done for crews are judgments, and the public research total is partly built from EU project figures. About {{row:earth_share_moved_if_won}} of the larvae.",
       "formula": "earth_investment_moved_per_year / earth_sector_investment_per_year"
     },
     {

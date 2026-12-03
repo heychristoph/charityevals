@@ -1,6 +1,6 @@
 # Audit: animal-clauses-ai-policy-charityevals, round 8
 Result: 0.2653 ced/$ = 3.028e-5 years of healthy life per 1,000 dollars (range 1.063e-11–1.814e-4, 91% of draws at or below zero, as audit-model prints them: the page's); cause median 1.676e-4 (×0.18). Verdict: pass.
-Model-sha: 03b498ca7c2379310426cca0ebaa18754c9cb6f4b5f7d04cab272786e6b4cb3e
+Model-sha: 9afaff9fa710354db8b853e6262456a78b80022c04b4e0c1ef3a84628caa89ce
 Rules: 0.7.1
 Scope: a scoped verification (audit-cea "Rounds") of round 7's high and the changes made for it. It runs on the strongest model because the fix touches the harm that sets the sign at the top of `ai_catastrophe_chance`. Changed: the model field `destination_reads` (`cause:catastrophic-risk`, `givedirectly`, `cause:global-health`); the explainers of `displaced_safety_value`, `displaced_safety_share` and `beneficiaries_note`; the `clause_effect_vs_training` explainer (v4's 48 points); route notes and shares; write-up. The headline moved from 2.771e-5 to 3.028e-5 (+9.3%), as round 7's scratch run predicted.
 Preflight: pass (run for this round, no blocking line). Lows: two simulation notes (`clause_effect_vs_training`, `@ai_food_answers.answer_vs_intervention`: judged shares with a real spread, false positives, as in round 7), generated files out of date. The routes without a `share` (round 6 finding 11, round 7 finding 5) are gone.
@@ -57,3 +57,5 @@ low generated generated/distributions.json: animal-clauses-ai-policy-charityeval
 low generated generated/usage.json: out of date for @ai_food_answers.chatgpt_messages_per_day, @ai_food_answers.cooking_share, @ai_food_answers.health_share, …: run npx tsx scripts/summaries.ts
 passes (no blocking problem)
 ```
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (route title and note wording); headline as the round printed it (3.028e-5). Mechanical: headline unchanged, against HEAD.
