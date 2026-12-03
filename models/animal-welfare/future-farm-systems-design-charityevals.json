@@ -1151,7 +1151,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: chickens, alarms (2025 SADs)",
       "format": "small",
-      "formula": "sads_per_donor_dollar * alarm_outcome / (alarm_outcome + barn_outcome)",
+      "formula": "if(abs(alarm_outcome + barn_outcome) > 0, sads_per_donor_dollar * alarm_outcome / (alarm_outcome + barn_outcome), 0)",
       "explainer": "The alarm branch's share of the suffering averted, in 2025 SADs."
     },
     {
@@ -1167,7 +1167,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: chickens, barn design (2026 SADs)",
       "format": "small",
-      "formula": "sads_per_donor_dollar * barn_outcome / (alarm_outcome + barn_outcome)",
+      "formula": "if(abs(alarm_outcome + barn_outcome) > 0, sads_per_donor_dollar * barn_outcome / (alarm_outcome + barn_outcome), 0)",
       "explainer": "The barn branch's share of the suffering averted, in 2026 SADs."
     },
     {

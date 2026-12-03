@@ -1086,7 +1086,7 @@
       "section": "adjustments",
       "label": "The charity's share among those who did the same work (average of the branches)",
       "format": "percent",
-      "formula": "((downstream_value + earth_downstream_value) * food_attribution_share_shared + nasa_downstream_value * nasa_attribution_share_shared) / (downstream_value + earth_downstream_value + nasa_downstream_value)",
+      "formula": "if(abs(downstream_value + earth_downstream_value + nasa_downstream_value) > 0, ((downstream_value + earth_downstream_value) * food_attribution_share_shared + nasa_downstream_value * nasa_attribution_share_shared) / (downstream_value + earth_downstream_value + nasa_downstream_value), food_attribution_share_shared)",
       "explainer": "Outcome-weighted average of the branches' shares, for reading only: each branch applies its own."
     },
     {
@@ -1275,7 +1275,7 @@
       "section": "species",
       "label": "Insects' share of the suffering averted",
       "format": "percent",
-      "formula": "(food_outcome + earth_outcome) / outcome_total",
+      "formula": "if(abs(outcome_total) > 0, (food_outcome + earth_outcome) / outcome_total, 1)",
       "explainer": "The mealworms for space food and Earth's farmed larvae, against the research animals of NASA's rules."
     },
     {
