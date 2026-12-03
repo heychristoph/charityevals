@@ -1,6 +1,6 @@
 # Audit: future-farm-systems-design-charityevals, round 3
 Result: 0.06519 ced/$ = 7.442e-6 years of healthy life per 1,000 dollars (range 0.000 – 1.652e-4, 74% of draws at or below zero, as audit-model prints them: the page's); cause median 1.676e-4 (×0.044). Verdict: pass.
-Model-sha: 00e3793f6cb6074ce7c24a5cf566b8eee4fd0bf59500dbcdc4932b950de1dbe6
+Model-sha: 874ea5afd8d4c3ef0b604c31e34afe88c8a7d65a01e2355cfda8a00f3fe4cd47
 Rules: 0.7.1
 Scope: a full audit of what the steelman route audit changed (working tree against HEAD cbffbb50). New: a barn-design branch, in which the same makers make a drier house design the default for the new houses they build (barn_* rows, in 2026 SADs at the shared footpad figure, with its own ced_chicken_2026 species row). Also new: an overlap cut on the alarm branch (alarm_wet_litter_share, barn_camera_share, alarm_overlap_cut), a catch-all `unmodelled_benefits_adj` (+15%), the intensification side effect now on both branches, `routes`, `gaps`, summary, story and write-up. The alarm branch, budget, success step and shared alarm figure are unchanged since round 2 and not re-audited. The programme is still ours. The barn design comes from the source's own first sentence ("Barns and software designed in the next few years may set conditions for animals for decades").
 Preflight: pass (no blocking line). Output:
@@ -57,3 +57,5 @@ The gap to the cause's median (×0.044) traces to a small effect per bird (0.03 
 What would most improve the model: a measured effect of floor heating or litter-drying design on severe footpad lesions, and the makers' sales of new broiler houses a year.
 
 Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (citations, route names, dated figures); headline as the round printed it. Mechanical: headline unchanged, against HEAD.
+
+Re-stamped (3 Dec 2026): Zero-total guard on the species and credit shares (a reader's 0% evidence adjustment gave 0/0); no value changes at any non-zero setting. Mechanical: headline unchanged, against HEAD~1.

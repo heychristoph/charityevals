@@ -1,6 +1,6 @@
 # Audit: space-animal-suffering-prevention-charityevals, round 8
 Result: 0.02903 ced/$ = 3.314e-6 years of healthy life per 1,000 dollars (range 0.000–4.755e-5, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 1.937e-4 (×0.017). Verdict: pass.
-Model-sha: 75680677d73b26039a02e652a1d77b0a845e4ea588e1c59233867a36042661f1
+Model-sha: 3d63c51aa1017b4513cd21140aee8ef8ad0044112d236255ff1ba3f4afeae26f
 Rules: 0.7.1
 Scope: a scoped verification (audit-cea "Rounds") of round 7's two mediums and the changes made for them, plus a check that the summary, write-up, routes and story match the model.
 
@@ -64,3 +64,5 @@ passes (no blocking problem)
 ```
 
 Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (write-up and route-note wording); headline as the round printed it. Mechanical: headline unchanged, against HEAD.
+
+Re-stamped (3 Dec 2026): Zero-total guard on the species and credit shares (a reader's 0% evidence adjustment gave 0/0); no value changes at any non-zero setting. Mechanical: headline unchanged, against HEAD~1.
