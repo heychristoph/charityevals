@@ -112,7 +112,7 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
             : summarised(model) ? <StoryLine client:model={model.id} id={model.id} bulk /> : <StoryLine client:load id={model.id} />}
         </p>
         {donatable && (
-          <DonateBox client:load charity={charity.id} name={charity.name} donate={charity.donate} donateVia={charity.donate_via} giving={giving} file={giving ? `${repo}/blob/main/giving/charities/${charity.id}.json` : undefined} />
+          <DonateBox client:load charity={charity.id} name={charity.name} donate={charity.donate} donateVia={charity.donate_via} giving={giving} />
         )}
       </header>
       {model.theoretical && (
