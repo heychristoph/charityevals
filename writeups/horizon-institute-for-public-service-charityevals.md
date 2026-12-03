@@ -86,7 +86,7 @@ Founders Pledge (2024) and Coefficient Giving's AI policy team (2026), which fun
 
 ### How this model was checked
 
-Placeholder: the orchestrator fills this in after the independent audit rounds.
+The model was built from the catastrophic-risk template from Horizon's Form 990 for 2024, its fellows roster and its own outcome counts. Round 1 of the independent audit found two high issues. The counterfactual step had been used for a second question, whether someone else would have filled the fellows' roles, which no other model of the family asks and which the placement value already nets out; it was set back to the template's meaning, and displacement is now listed as left out, pending a proposal to add it to every field-building model at once. The fellows' later careers had been counted from the year of the spending; they are now discounted for the placement they follow. The round also narrowed how far the fellows' work may beat or trail a typical project to 1 (0.6 to 1.6), since it had no reference class, and corrected the story sentence, which had shown deaths before any adjustment. Together these raised the result by about a sixth. Round 2 found that the proposal the displacement route pointed to didn't cover this family; a new one now does, and some stale text was corrected. Round 3 passed, with three low findings fixed without changing the result. Independent audits are in audits/horizon-institute-for-public-service-charityevals/.
 
 ### Sources
 
