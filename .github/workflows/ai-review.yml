@@ -1,7 +1,13 @@
 # "AI review" status for pull requests into main. Adapted from donethatai/.github, where an
 # organization ruleset runs it; this personal repo can't use that ruleset, so it keeps its own
-# copy. Without GitHub Pro the status can't be made required on a private repo, so until then
-# it reports but doesn't block the merge.
+# copy. Until a ruleset makes the status required, it reports but doesn't block the merge.
+#
+# The repository is public, and since 2 December 2026 GitHub blocks pull_request_target in public
+# repositories unless an Actions policy allows it (Settings > Actions > Policies). Without that
+# policy every run of this file and of secrets.yml fails at startup ("No jobs were run"). The
+# policy targets only these two files and allows only pull_request_target, so it doesn't widen
+# what any other workflow can be triggered by. See
+# https://gh.io/securely-using-pull_request_target#default-policy-for-pull_request_target
 #
 # Rule: this check never passes a commit nobody reviewed. When in doubt it waits; waiting is
 # fixed by re-running the check. Suggestions that would pass more often at the cost of that
