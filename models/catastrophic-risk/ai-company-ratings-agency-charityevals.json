@@ -138,7 +138,7 @@
     {
       "what": "Companies beyond the ten rated (smaller US, European and Chinese developers)",
       "handling": "left-out",
-      "note": "Their safety documents are few and thin; rating them would add a little. Counting them would raise the result slightly."
+      "note": "Their safety documents are few and thin; rating them would add a little, about +2% (our judgment). Counting them would raise the result slightly."
     },
     {
       "what": "Technical review and replication of the companies' safety claims (the source's other example, an audit firm, and Coefficient Giving's technical-scrutiny direction)",
@@ -169,6 +169,220 @@
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
+    },
+    {
+      "what": "AI researchers choose employers by grade (talent moving between companies)",
+      "handling": "left-out",
+      "note": "No anchor and either sign: it concentrates safety-minded staff at better-graded companies but drains them from those whose practice most needs them. About ±5% (our judgment)."
+    },
+    {
+      "what": "Funders use the ratings to target advocacy and grants at the weakest companies",
+      "handling": "left-out",
+      "note": "A shift between typical AI projects, which the stand-in values alike, so only the choice gain: about +3% (our judgment). Counting it would raise the result a little."
+    },
+    {
+      "what": "Information hazard from what the rating publishes",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share, at 0 (−1% to 0): the rating publishes grades, not methods."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: people the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +110% of the result by a quick estimate (+12% to +650%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "AI companies change evaluations, safeguards and control practices to raise their grade",
+      "actor": "frontier AI companies (their own safety staff citing a falling grade internally among them)",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.197,
+      "decision": "modelled",
+      "rows": [
+        "ai_work_dollars",
+        "misuse_rating_share",
+        "catastrophe_relevant_share",
+        "rating_uptake_adj",
+        "ai_counterfactual_adj",
+        "ai_attribution_share_shared"
+      ],
+      "overlap": "Same change as the regulator, buyer, journalist and advocacy routes: all five sit inside one uptake judgment (rating_uptake_adj) on one budget, so the change is counted once; none may get its own branch without lowering rating_uptake_adj.",
+      "note": "Inside the typical-project stand-in: the whole AI branch (spending × the running scale × Rethink Priorities' typical cut per $1M × catastrophe_relevant_share × rating_uptake_adj) is the result before side effects; about 97% of it comes from the misuse part of the rating (setting misuse_rating_share to 0 leaves 3%). This route's part of it is our split (no anchor), the largest because companies carry out every change."
+    },
+    {
+      "route": "The EU AI Office and other regulators use the grades to choose where to request information, evaluate and fine",
+      "actor": "EU AI Office, national regulators",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.088,
+      "decision": "modelled",
+      "rows": [
+        "rating_uptake_adj"
+      ],
+      "overlap": "Counted once inside rating_uptake_adj (see the company route).",
+      "note": "Inside the stand-in (our split of the one uptake judgment). A separate policy branch (pol_wins) would count the same change twice."
+    },
+    {
+      "route": "Enterprise and government buyers and insurers ask for a grade before they sign",
+      "actor": "buyers, insurers, investors",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.044,
+      "decision": "modelled",
+      "rows": [
+        "rating_uptake_adj"
+      ],
+      "overlap": "Counted once inside rating_uptake_adj (see the company route).",
+      "note": "Inside the stand-in (our split). No investor or insurer is yet known to use such a grade; the low share reflects that."
+    },
+    {
+      "route": "Journalists cite the grade on release day, and public pressure follows",
+      "actor": "journalists, the public",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.066,
+      "decision": "modelled",
+      "rows": [
+        "rating_uptake_adj"
+      ],
+      "overlap": "Counted once inside rating_uptake_adj (see the company route).",
+      "note": "Inside the stand-in (our split)."
+    },
+    {
+      "route": "Advocacy groups (the Midas Project, campaigners) use the ratings in their own campaigns",
+      "actor": "other organisations",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.044,
+      "decision": "modelled",
+      "rows": [
+        "rating_uptake_adj",
+        "ai_attribution_share_shared"
+      ],
+      "overlap": "Counted once inside rating_uptake_adj (see the company route).",
+      "note": "Inside the stand-in (our split); a multiplier on others' campaigns counts the extra wins only, and the credit is shared with the reviewers the grades rest on."
+    },
+    {
+      "route": "Everyday harms in the rating (privacy, child safety, current-harms benchmarks) and smaller misuse",
+      "actor": "companies",
+      "outcome": "harms below catastrophe",
+      "sign": "good",
+      "share": 0.022,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "The model's +5% (0 to 20%) side-effect share."
+    },
+    {
+      "route": "AI researchers choose employers by grade",
+      "actor": "AI researchers and job-seekers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.022,
+      "decision": "left-out",
+      "note": "No anchor, sign ambiguous: it concentrates safety-minded staff at better-graded labs but drains them from the labs whose practice most needs them. Rough size ±5% (our judgment)."
+    },
+    {
+      "route": "Funders use the ratings to target advocacy and grants at the weakest companies",
+      "actor": "AI safety funders",
+      "outcome": "money informed",
+      "sign": "good",
+      "share": 0.013,
+      "decision": "left-out",
+      "note": "It shifts money between typical AI projects, which the stand-in values alike, so the gain is the choice gain only: about +3% (our judgment, no anchor)."
+    },
+    {
+      "route": "Methodology becomes the template for statutory third-party assessment (AI Act systemic-risk evaluations, the Code of Practice)",
+      "actor": "standard setters, regulators",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Same change as the regulator route: the high end of rating_uptake_adj (2.5) already carries the ratings becoming a reference."
+    },
+    {
+      "route": "AI systems: the grades reach training data or model behaviour",
+      "actor": "AI systems",
+      "outcome": "none",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "No mechanism we could name: the rating does not reach training data or model behaviour."
+    },
+    {
+      "route": "Harms: safety-washing (a good grade used as a marketing badge), disclosing less, investors rewarding the leading companies",
+      "actor": "companies, investors",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.013,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "The model's −3% (−15% to 0); companies improving the indicators rather than their practice is the low end of uptake."
+    },
+    {
+      "route": "Information hazard from what the rating publishes",
+      "actor": "attackers",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.0,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "The model's 0 (−1% to 0): the rating publishes grades, not methods."
+    },
+    {
+      "route": "Crowding out FLI's index, SaferAI and Guidelight",
+      "actor": "other raters",
+      "outcome": "less work elsewhere",
+      "sign": "harm",
+      "decision": "ruled-out",
+      "note": "Same change as the counterfactual (ai_cf_misuse 0.25, ai_cf_misalignment 0.2), not a second harm."
+    },
+    {
+      "route": "Version: an audit firm for AI models (Catalyze Impact's other example)",
+      "actor": "frontier AI companies",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: another idea on the site (independent-ai-auditors-charityevals), modelled there, not here."
+    },
+    {
+      "route": "Version: a rating weighted to misuse defences (the frameworks' bio, chemical, nuclear and cyber thresholds)",
+      "actor": "frontier AI companies",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: misuse_rating_share at its own high end (0.37) gives about +52%. Not the default: it is the row's existing high end, the rating's users (the EU AI Office's systemic risks include loss of control) need the whole framework graded, and the gain comes from the gap between Rethink Priorities' misuse and misalignment presets, not from anything the agency does better."
+    },
+    {
+      "route": "Version: paid ratings for investors and insurers",
+      "actor": "investors, insurers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: per donor dollar nothing changes (fee payers co-fund the same work), with a risk to independence."
+    },
+    {
+      "route": "Companies beyond the ten rated",
+      "actor": "smaller US, European and Chinese developers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.009,
+      "decision": "left-out",
+      "note": "Their safety documents are few and thin; rating them would add about +2% (our judgment)."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's staff, then their later employers (labs' safety teams, AI security institutes, other evaluators and policy groups)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.482,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (by the template proposal's recipe, 2026-12-03): about 2.6 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%): about +110% of the result (+12% to +650%, the work-years added and the misuse share both at their low or both at their high ends). It is large because the modelled branches take relevance, uptake, counterfactual and credit and this one would not. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni: counting it in the ideas alone would rank them above running charities for a counting rule, not for their work. The template proposal counts it family-wide."
     }
   ],
   "sections": [

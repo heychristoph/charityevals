@@ -186,6 +186,183 @@
       "what": "AI assistants weighting their sources by public track records",
       "handling": "left-out",
       "note": "A route the scores could open as AI assistants come to answer questions about AI; no anchor for how far they would use such scores. Up if counted."
+    },
+    {
+      "what": "Harm: scores lend fast-progress forecasters credibility on safety, and unresolved warnings are marked wrong",
+      "handling": "catch-all",
+      "note": "In speedup_harm_share (−4%)."
+    },
+    {
+      "what": "Funders weigh researchers' and commentators' records in grants",
+      "handling": "left-out",
+      "note": "A shift between typical AI projects, which the stand-in values alike: about +2% (our judgment). Up."
+    },
+    {
+      "what": "Chilling: fewer public predictions, and defamation threats",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj's net share, with the vaguer statements and wider scepticism (about −2%)."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: people the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +280% of the result by a quick estimate (+31% to +1650%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Journalists weigh whom to quote by their record",
+      "actor": "journalists",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.057,
+      "decision": "modelled",
+      "rows": [
+        "catastrophe_relevant_share",
+        "tracker_uptake_adj",
+        "prediction_misuse_share",
+        "prediction_cf_misuse",
+        "prediction_cf_misalignment",
+        "ai_attribution_share_shared"
+      ],
+      "overlap": "This, the officials, deterrence and readers routes and the promises route share one uptake judgment (tracker_uptake_adj) on one budget, so the change is counted once.",
+      "note": "Inside the stand-in: the scored predictions and factual claims carry about 78% of the result (setting promise_item_share to 0 leaves 0.040 of 0.051), much of it from the few claims on weapons, cyber and biological misuse at the misuse cut; this route's part of it is our split, no anchor."
+    },
+    {
+      "route": "Policymakers' staff and officials weigh witnesses and forecasts by record",
+      "actor": "officials, committee staff",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.057,
+      "decision": "modelled",
+      "rows": [
+        "tracker_uptake_adj"
+      ],
+      "overlap": "Counted once inside tracker_uptake_adj (see the journalist route).",
+      "note": "Inside the stand-in (our split)."
+    },
+    {
+      "route": "Deterrence: public actors claim less that is misleading because they will be scored",
+      "actor": "AI leaders, commentators",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.057,
+      "decision": "modelled",
+      "rows": [
+        "tracker_uptake_adj"
+      ],
+      "overlap": "Counted once inside tracker_uptake_adj (see the journalist route).",
+      "note": "Inside the stand-in (Nyhan and Reifler 2015 in the uptake explainer)."
+    },
+    {
+      "route": "Readers and voters",
+      "actor": "the public",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.019,
+      "decision": "modelled",
+      "rows": [
+        "tracker_uptake_adj"
+      ],
+      "overlap": "Counted once inside tracker_uptake_adj (see the journalist route).",
+      "note": "Inside the stand-in (our split)."
+    },
+    {
+      "route": "AI companies keep their scored promises (safety frameworks, Seoul commitments, release safeguards), the source's third class of statement",
+      "actor": "frontier AI companies",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.054,
+      "decision": "modelled",
+      "rows": [
+        "promise_item_share",
+        "promise_misuse_share",
+        "promise_cf",
+        "misuse_claim_share",
+        "ai_cf_misuse",
+        "ai_cf_misalignment"
+      ],
+      "overlap": "Counted once with the prediction routes: promises are reweighted items on the same budget and uptake, not added. The same change as the ratings agency's and frontier lab accountability's company routes, counted once through promise_cf; neither idea runs.",
+      "note": "Modelled as a share of the scored items: promises are 25% of the items (10% to 45%), 12% of them on weapons, cyber and biological safeguards (4% to 30%), at counterfactual 0.2 (the Midas Project's trackers, SiPoly and FLI's index already track promises). With the budget fixed, promises displace some predictions; setting promise_item_share to 0 lowers the result by about 22%."
+    },
+    {
+      "route": "Uses of the scores outside catastrophic risk (jobs, products, investment)",
+      "actor": "the public, investors",
+      "outcome": "harms below catastrophe",
+      "sign": "good",
+      "share": 0.019,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "The model's net +8% (−5% to +25%)."
+    },
+    {
+      "route": "Harm: scores lend fast-progress forecasters credibility on safety, and unresolved warnings are marked wrong",
+      "actor": "the public",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.01,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "The model's −4% (−15% to 0)."
+    },
+    {
+      "route": "AI assistants weighting their sources by public track records",
+      "actor": "AI assistants and their users",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "left-out",
+      "note": "No anchor; could grow as AI assistants mediate news. About +4% (our judgment); up."
+    },
+    {
+      "route": "Funders weigh researchers' and commentators' records in grants",
+      "actor": "AI safety funders",
+      "outcome": "money informed",
+      "sign": "good",
+      "share": 0.004,
+      "decision": "left-out",
+      "note": "Small: a shift between typical AI projects, about +2% (our judgment)."
+    },
+    {
+      "route": "Chilling: fewer public predictions, and defamation threats",
+      "actor": "commentators",
+      "outcome": "less information",
+      "sign": "harm",
+      "share": 0.004,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About −2%, netted in the +8% with the vaguer statements and wider scepticism; the source's 'celebrating attempts to make predictions' is the mitigation."
+    },
+    {
+      "route": "Version: all topics, the source's 'well-known pundits' (pandemic and nuclear-escalation claims among them)",
+      "actor": "pundits",
+      "outcome": "catastrophe risk lowered (AI, bio, nuclear)",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: half the budget off AI, 3% on pandemic and 2% on nuclear-escalation claims: about twice the result by the route audit's quick estimate before promises were scored, almost all of it the 2% nuclear slice at the nuclear cut, resting on no evidence that scoring nuclear pundits changes nuclear decisions."
+    },
+    {
+      "route": "Version: sell reliability assessments of corporate statements to finance firms",
+      "actor": "traders, investors",
+      "outcome": "money (fees)",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: per donor dollar unchanged (fee payers co-fund the same work); its AI-risk effect is the promises route's."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's staff, then their later employers (labs' safety teams, AI security institutes, other evaluators and policy groups)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.709,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (by the template proposal's recipe, 2026-12-03): about 2.9 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%): about +280% of the result (+31% to +1650%, the work-years added and the misuse share both at their low or both at their high ends). It is large because the modelled branches take relevance, uptake, counterfactual and credit and this one would not. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni: counting it in the ideas alone would rank them above running charities for a counting rule, not for their work. The template proposal counts it family-wide."
     }
   ],
   "rows": [

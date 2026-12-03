@@ -1,6 +1,6 @@
 # Audit: ai-risk-forecasting-service-charityevals, round 4
 Result: 3.337e-4 daly/$ = 0.3337 years of healthy life per 1,000 dollars (range 0.000–2.880, 22% of draws at or below zero, as audit-model prints them: the page's); cause median 0.802 (×0.416). Verdict: pass.
-Model-sha: e6c378f3f6761e336e6f45cd0497ff96e38ba4a0e6426dc005392d8568964d8b
+Model-sha: ad90c71840ae5f555e2135841a6d11ec8cff25c616fe43a24cda784aff7d9706
 Rules: 0.7.1
 Scope: a scoped verification of the changes since round 3 (`git diff 71b0ea1c e3aa36f2`). The changes are the round 3 fixes: M1 (`funder_grants_per_year`), L1 to L5, the write-up's funders paragraph, its round 3 entry and its sources list, and the inventory status line. The programme is unchanged from round 3: five shared years, Brussels, AI questions 85% of the budget, nuclear questions 5%, policy-facing biological questions 10% as pandemic work, plus the funders' informed-money branch.
 Preflight: pass. One low line, carried over: generated/distributions.json is out of date (run `npx tsx scripts/summaries.ts`).
@@ -73,3 +73,5 @@ Peers: ×0.416 the cause median (0.802). That is within a tenth to 10×, so ther
 What would most improve the model, unchanged from round 3: an estimate of how much forecasts change AI safety grant choices, which would replace the borrowed animal-welfare choice gain. For example, a funder's record of grants rerouted by a forecast.
 
 Re-stamped (3 Dec 2026): Round 4 lows fixed in wording only (nuclear counterfactual reason, the $1B described as 2026 catastrophic-risk spending, the grant-to-work lag named as an omission); headline unchanged. Mechanical: headline unchanged, against e3aa36f2.
+
+Re-stamped (3 Dec 2026): Routes list added (impact-routes.md section 5) with matching gaps entries, and the routes table, chosen version and ceiling check opening the write-up's How the impact would happen; no value or formula changed (any rows counted as changed are the site-wide value-unit rows, value_per_death and kin, rescaled since the audited commit). Mechanical: headline unchanged, against 1bc8992a.

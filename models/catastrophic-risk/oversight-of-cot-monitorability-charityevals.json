@@ -119,7 +119,7 @@
     {
       "what": "Everyday benefits: reward hacking and sloppy work caught in ordinary coding and agent use, and better-informed regulators",
       "handling": "catch-all",
-      "note": "In unmodelled_benefits_adj (about +8%); raises the result a little."
+      "note": "In unmodelled_benefits_adj (about +8%, netted with the false reassurance below to +5%); raises the result a little."
     },
     {
       "what": "False reassurance: a 'monitorable' verdict that a developer uses to justify a deployment it should not make",
@@ -129,7 +129,7 @@
     {
       "what": "What published stress tests and monitorability research teach models and others about evading monitors",
       "handling": "catch-all",
-      "note": "In hazard_harm_share and speedup_harm_share; lowers the result."
+      "note": "In hazard_harm_share (−1.5%); lowers the result."
     },
     {
       "what": "The public suite becoming a training target: chains of thought legible to its monitors but unfaithful to what the model does",
@@ -145,6 +145,173 @@
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
+    },
+    {
+      "what": "Speed-up: findings that make monitorable deployments cheaper and so sooner",
+      "handling": "catch-all",
+      "note": "In speedup_harm_share (−1%); lowers the result."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: people the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +1400% of the result by a quick estimate (+150% to +8300%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Companies keep monitorability (no training pressure on the chain of thought; weighed in architecture and training choices)",
+      "actor": "frontier AI companies",
+      "outcome": "AI misalignment risk lowered",
+      "sign": "good",
+      "share": 0.017,
+      "decision": "modelled",
+      "rows": [
+        "ai_work_dollars",
+        "catastrophe_relevant_share",
+        "eval_uptake_adj",
+        "ai_counterfactual_adj",
+        "ai_attribution_share_shared"
+      ],
+      "overlap": "This and the next three routes share one uptake judgment (eval_uptake_adj) on one budget, so the change is counted once.",
+      "note": "Inside the stand-in: the misalignment part of the AI branch is about half the result (setting ai_misuse_cost_share to 0 gives 0.0047 of 0.0093); this route's part of it is our split, no anchor."
+    },
+    {
+      "route": "Companies stop resting deployments on monitoring that no longer works",
+      "actor": "frontier AI companies",
+      "outcome": "AI misalignment risk lowered",
+      "sign": "good",
+      "share": 0.008,
+      "decision": "modelled",
+      "rows": [
+        "eval_uptake_adj"
+      ],
+      "overlap": "Counted once inside eval_uptake_adj (see the first company route).",
+      "note": "Inside the stand-in (our split)."
+    },
+    {
+      "route": "AI security institutes and the EU AI Office use the measurements (model reports, pre-deployment tests)",
+      "actor": "AI security institutes, regulators",
+      "outcome": "AI misalignment risk lowered",
+      "sign": "good",
+      "share": 0.006,
+      "decision": "modelled",
+      "rows": [
+        "eval_uptake_adj"
+      ],
+      "overlap": "Counted once inside eval_uptake_adj (see the first company route).",
+      "note": "Inside the stand-in (our split); a policy branch would count it twice."
+    },
+    {
+      "route": "Other researchers reuse the open suite (METR, academics)",
+      "actor": "other organisations",
+      "outcome": "AI misalignment risk lowered",
+      "sign": "good",
+      "share": 0.003,
+      "decision": "modelled",
+      "rows": [
+        "eval_uptake_adj",
+        "ai_attribution_share_shared"
+      ],
+      "overlap": "Counted once inside eval_uptake_adj (see the first company route).",
+      "note": "Inside the stand-in (our split); the increase only."
+    },
+    {
+      "route": "Monitors that guard tool-using deployments against cyber misuse are kept working",
+      "actor": "frontier AI companies",
+      "outcome": "AI misuse risk lowered",
+      "sign": "good",
+      "share": 0.033,
+      "decision": "modelled",
+      "rows": [
+        "ai_misuse_cost_share"
+      ],
+      "note": "1% of the work (0 to 5%) at the misuse cut carries about 49% of the result (0.0093 against 0.0047 without it), from the gap between Rethink Priorities' misuse and misalignment presets."
+    },
+    {
+      "route": "Everyday benefits: reward hacking and sloppy work caught in ordinary coding and agent use, and better-informed regulators",
+      "actor": "companies, regulators",
+      "outcome": "harms below catastrophe",
+      "sign": "good",
+      "share": 0.005,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About +8% inside the net +5% of unmodelled_benefits_adj (−5% to +25%)."
+    },
+    {
+      "route": "False reassurance: a 'monitorable' verdict that a developer uses to justify a deployment it should not make",
+      "actor": "companies",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.002,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About −3% inside the net +5% of unmodelled_benefits_adj."
+    },
+    {
+      "route": "The public suite becoming a training target: chains of thought legible to its monitors but unfaithful to what the model does",
+      "actor": "frontier AI companies, AI systems",
+      "outcome": "AI misalignment risk raised",
+      "sign": "harm",
+      "share": 0.003,
+      "decision": "catch-all",
+      "rows": [
+        "goodhart_harm_share"
+      ],
+      "note": "goodhart_harm_share, −5% (−15% to 0). Mechanism anchored: training against a chain-of-thought monitor produced obfuscated reward hacking (Baker et al. 2025); the size is our judgment. Separate from hazard_harm_share (what stress tests teach)."
+    },
+    {
+      "route": "Speed-up: findings that make monitorable deployments cheaper and so sooner",
+      "actor": "companies",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.001,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "The model's −1% (−5% to 0)."
+    },
+    {
+      "route": "What published stress tests and monitorability research teach models and others about evading monitors",
+      "actor": "AI systems, attackers",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.001,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "The model's −1.5% (−6% to 0)."
+    },
+    {
+      "route": "Early warning that monitorability is lost triggers coordination (a warning shot)",
+      "actor": "companies, governments",
+      "outcome": "AI misalignment risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Same change as the company and regulator routes, inside eval_uptake_adj's high end."
+    },
+    {
+      "route": "Version: the source's training-research arm (training studies, neuralese model organisms)",
+      "actor": "frontier AI companies",
+      "outcome": "AI misalignment risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: the stand-in values a dollar of it alike (typical cut × uptake), at a larger budget for compute and a team that trains models, so no gain per dollar by the quick estimate; the write-up's reason stands."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's staff, then their later employers (labs' safety teams, AI security institutes, other evaluators and policy groups)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.92,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (by the template proposal's recipe, 2026-12-03): about 5.5 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%): about +1400% of the result (+150% to +8300%, the work-years added and the misuse share both at their low or both at their high ends). It is large because the modelled branches take relevance, uptake, counterfactual and credit and this one would not. It replaces the route audit's smaller 'staff trained in monitorability evaluation move to labs' line (+3%), which took the charity's own mix and a share of the staff only. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni: counting it in the ideas alone would rank them above running charities for a counting rule, not for their work. The template proposal counts it family-wide."
     }
   ],
   "sections": [

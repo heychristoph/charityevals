@@ -49,6 +49,28 @@ No one yet runs a public suite the same way on every company's releases, open-we
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Companies keep monitorability (no training pressure on the chain of thought; weighed in architecture and training choices) | modelled | 2% | the source's own reason; our split of the one uptake judgment |
+| Companies stop resting deployments on monitoring that no longer works | modelled | under 1% | inside the same uptake judgment |
+| AI security institutes and the EU AI Office use the measurements (model reports, pre-deployment tests) | modelled | under 1% | inside the uptake judgment |
+| Other researchers reuse the open suite (METR, academics) | modelled | under 1% | inside the uptake judgment |
+| Monitors that guard tool-using deployments against cyber misuse are kept working | modelled | 3% | 1% of the work at the misuse cut carries about half the value |
+| Everyday benefits: reward hacking and sloppy work caught in ordinary coding and agent use, and better-informed regulators | in a catch-all | under 1% | about +8%, in the benefits share |
+| False reassurance: a 'monitorable' verdict that a developer uses to justify a deployment it should not make | in a catch-all | under 1% | about −3%, netted in the benefits share |
+| The public suite becoming a training target: chains of thought legible to its monitors but unfaithful to what the model does | in a catch-all | under 1% | −5%, its own harm share |
+| Speed-up: findings that make monitorable deployments cheaper and so sooner | in a catch-all | under 1% | −1%, in the speed-up share |
+| What published stress tests and monitorability research teach models and others about evading monitors | in a catch-all | under 1% | −1.5%, in the hazard share |
+| Early warning that monitorability is lost triggers coordination (a warning shot) | ruled out | — | the same change as the company and regulator routes |
+| Version: the source's training-research arm (training studies, neuralese model organisms) | ruled out | — | no gain per dollar, at a larger budget |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 92% | +1400% by a quick estimate, at the field's typical mix of work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+
+**The version modelled.** A measurement and review team, the source's first strand: a public suite run on each new model and reviews of the companies' claims. The source's training-research arm (training studies, model organisms of reasoning in hidden vectors) would be valued alike per dollar at a larger budget for compute and a team that trains models, so it is left to another organisation.
+
+**Counting each change once, and the ceiling.** Companies, security institutes and other researchers all end in the same change, models that stay monitorable and companies that know when they are not, and sit inside one uptake judgment, so it is counted once. The misuse slice is a separate share of the same spending at its own cut. The sum values the charity's own spending at a typical small AI-safety project's cut, scaled down by relevance, uptake, counterfactual and credit, net of three harms: a vanishing share of the risk at stake.
+
 A company that loses monitorability loses one of its few ways to catch a model working against it: sabotaging, scheming, sandbagging its safety evaluations or getting round its controls. The risk is that this happens quietly. A training change, a new architecture or a model more aware of being watched degrades it, and the company's own measurement misses it, plays it down or is never published. Each of these has happened in part. Two companies trained against chains of thought by accident. OpenAI's own monitorability measure first fell in 2026. Critics find the companies' evidence weaker than the companies' conclusions.
 
 An outside team that measures each model on the same public suite and reviews each claim makes a fall visible early and comparable across companies. That gives the companies a reason to keep monitorability, by not training against the chain of thought and by weighing it in architecture and training choices. It also gives them a reason not to rest deployments on monitoring that no longer works. And it gives regulators and the UK AI Security Institute numbers they can use. Models that stay monitorable, and companies that know when they are not, lower the risk of an AI catastrophe a little. The companies make the changes, so they share the credit.
@@ -99,6 +121,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 - **Harms**: what published stress tests and writing about monitoring teach models and others, and the suite becoming a training target that rewards legible but unfaithful reasoning. These are in the harm shares.
 - **Overlap with frontier lab accountability**: counted here only, as above.
 - **Founders' and funders' alternatives**: what the founders and the money would otherwise have done is not subtracted, as for every charity on the site. The founders' forgone pay counts as part of the cost when credit by share of resources is on.
+- **Staff who go on to other AI-safety jobs** (about +1,400% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once. It is large because the modelled work is nearly all loss of control and passes through relevance, uptake, counterfactual and credit.
 
 ### How this model was checked
 

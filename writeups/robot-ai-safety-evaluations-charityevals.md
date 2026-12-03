@@ -28,6 +28,28 @@ Azeem, Hundt and colleagues found that every popular model they tested approved 
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Developers fix jailbreak and misuse holes, above all where frontier models run laboratory robots (biological misuse) | modelled | 16% | the source's own tests; most of the value, at the misuse cut |
+| Developers adopt operator limits, stop and override (control of AI with actuators), and fleets that obey only their controller are caught | modelled | 2% | the source's own tests; a small part of the value, at the misalignment cut |
+| Standards bodies (ISO 10218 and 13482, CEN-CENELEC for the Machinery Regulation and the AI Act) build the tests into conformity assessment | ruled out | — | the same change, at uptake's high end |
+| Norms set early: an industry that expects public testing before release | ruled out | — | the same change, inside uptake |
+| Buyers and insurers (warehouses, hospitals) use the leaderboard in procurement and pricing | in a catch-all | under 1% | about +3%, part of how injuries are prevented |
+| Injuries and deaths from unsafe robots prevented | in a catch-all | 1% | +6%, a worked estimate in the benefits share |
+| Open harness and benchmarks reused by academics and other evaluators | left out | under 1% | about +3%, no anchor |
+| Harm: safety-washing, a good score used to say a robot is safe and speed its deployment | in a catch-all | under 1% | −5%, in the speed-up share |
+| Harm: published jailbreaks show attackers what to try | in a catch-all | under 1% | −3%, in the hazard share |
+| Cybersecurity of robot fleets: fleet-security testing (update channels, data poisoning, supply chain), a research stream the source lists | left out | 4% | about +22% by a quick estimate; the programme has no security stream |
+| Version: a field-building fellowship, workshops and course (the source's own programme) | ruled out | — | PAISI already runs it |
+| A base or partner reaching Chinese makers (most humanoids shipped) | left out | — | unsized: no anchor for access; up |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 75% | +430% by a quick estimate, at the field's typical mix of work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+
+**The version modelled.** A public evaluator of released robot foundation models, the source's research agenda run as tests. The source's own programme, a field-building fellowship, is already run by the Physical AI Safety Institute; fleet-security testing, another stream the source lists, would add about a fifth and needs security staff, so it is left out with its size.
+
+**Counting each change once, and the ceiling.** Developers, standards bodies and early norms end in the same changes to the models and sit inside one uptake judgment, so they are counted once; the misuse and control tests are separate shares of the spending, each at its own cut. The sum values the evaluator's own spending at a typical small AI-safety project's cut, scaled down by the share that bears on catastrophe, uptake, counterfactual and credit: a vanishing share of the risk at stake.
+
 Most of the work is aimed at near-term harms: robots that hand a knife blade-first, ignore a stop command or can be talked into hurting someone get fixed sooner, and the tests become part of how robot models are certified. But at the site's values most of the result comes from the small part of the work that bears on catastrophic misuse; the near-term good adds about {{row:unmodelled_benefits_adj}}. The catastrophic-risk channels the model counts in full:
 
 - **Misuse**: the frontier models that refuse dangerous requests in chat mostly comply when they control a robot, so embodiment is a way around the safeguards that guard against catastrophic misuse, above all where such models run laboratory robots, a route to biological misuse. This slice, about {{row:ai_misuse_spend_share}} of the spending, gives about {{row:ai_misuse_value_share}} of the counted value. Misuse here means weapons, cyber and biological harm only (the site's rule). Fleets taken over at scale are a matter of the fleets' cybersecurity, which tests of a model don't measure, so they are not counted.
@@ -65,10 +87,12 @@ The evaluator does none of this itself; developers and standards bodies act, so 
 
 - Injuries and deaths from unsafe robots prevented, with privacy, discrimination and single attacks: the catastrophic-risk family has no branch for harms below catastrophic scale, so they are a {{row:unmodelled_benefits_adj}} share of benefits not modelled, sized by a worked estimate from robot fleets and the death rate of industrial robots.
 - The work that doesn't bear on catastrophic risk, about 85% of the spending: valued only through that share.
-- Cybersecurity of robot fleets (fleets taken over through update channels or supply chains): a catastrophic route that tests of a model don't measure; the programme does no fleet-security testing.
+- Cybersecurity of robot fleets (fleets taken over through update channels or supply chains): a catastrophic route that tests of a model don't measure; the programme does no fleet-security testing. A security stream, which the source lists, would add about a fifth to the result by a quick estimate.
 - How an evaluation changes models, standards and the risk: a stand-in, the typical project's cut per dollar times a judged uptake, for the whole result.
 - Certification for a fee: the programme publishes and advises, it doesn't certify products.
 - Founders' and funders' alternatives: not subtracted, as for every charity on the site.
+- Staff who go on to other AI-safety jobs (about +430% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- Smaller routes: buyers and insurers using the leaderboard, the open harness reused by others (about +3% each), and a partner reaching Chinese makers (unsized); and the harms of safety-washing and published jailbreaks, in the harm shares.
 
 ### How this model was checked
 

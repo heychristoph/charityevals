@@ -16,6 +16,28 @@ This model picks one version and says why. It follows the source's own starting 
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Journalists weigh whom to quote by their record | modelled | 6% | the source's own reason; our split of the one uptake judgment |
+| Policymakers' staff and officials weigh witnesses and forecasts by record | modelled | 6% | inside the same uptake judgment |
+| Deterrence: public actors claim less that is misleading because they will be scored | modelled | 6% | the source's main reason; inside the uptake judgment |
+| Readers and voters | modelled | 2% | inside the uptake judgment |
+| AI companies keep their scored promises (safety frameworks, Seoul commitments, release safeguards), the source's third class of statement | modelled | 5% | the source names promises; about a fifth of the value |
+| Uses of the scores outside catastrophic risk (jobs, products, investment), and more careful claims | in a catch-all | 2% | +8% net, in the benefits share |
+| Harm: scores lend fast-progress forecasters credibility on safety, and unresolved warnings are marked wrong | in a catch-all | 1% | −4%, in the harm share |
+| AI assistants weighting their sources by public track records | left out | 1% | about +4%, no anchor |
+| Funders weigh researchers' and commentators' records in grants | left out | under 1% | about +2% |
+| Chilling: fewer public predictions, and defamation threats | in a catch-all | under 1% | about −2%, netted in the benefits share |
+| Version: all topics, the source's 'well-known pundits' (pandemic and nuclear-escalation claims among them) | ruled out | — | about twice, but almost all from a nuclear slice with no evidence behind it |
+| Version: sell reliability assessments of corporate statements to finance firms | ruled out | — | no change per donor dollar |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 71% | +280% by a quick estimate, at the field's typical mix of work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+
+**The version modelled.** A tracker of public statements about AI only, scoring predictions, factual claims and promises, Forethought's three classes. A tracker on all topics would add pandemic and nuclear claims, but almost all of its gain would rest on a small nuclear slice with no evidence that scoring nuclear pundits changes nuclear decisions; selling assessments to finance firms would be a different organisation.
+
+**Counting each change once, and the ceiling.** Journalists, officials, deterrence and readers end in the same change, better-calibrated trust in AI decisions, and sit inside one uptake judgment; promises are scored items on the same budget, not an addition, so the change is counted once. The sum values the tracker's own spending at a typical small AI-safety project's cut, scaled down by relevance, uptake, counterfactual and credit: a vanishing share of the risk at stake.
+
 Journalists deciding whom to quote, staff deciding whom to call as a witness, officials weighing forecasts of what AI will be able to do and when, and readers deciding whose warnings or reassurances to believe would put more weight on people whose earlier calls about AI held up and less on those whose did not. Decisions about frontier AI (how fast to regulate, which safety claims to accept, which warnings to heed) would then rest on better-calibrated trust. And people who know their record will be scored have a reason to say less that is misleading. Those who act on the scores (journalists, officials, AI companies) carry the change out, so they share the credit.
 
 ### How the model works
@@ -52,6 +74,8 @@ About one draw in five of the simulation is zero: the new charity closes. Much o
 - **How decisions change.** No chain from a score to a decision changed is modelled; the tracker is valued as a share of a typical project's effect per dollar.
 - **Smaller disasters.** AI disasters that kill fewer than a tenth of people have no shared forecast and are not counted, beyond the share for other benefits.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
+- **Staff who go on to other AI-safety jobs.** About +280% by a quick estimate, at the field's typical mix of misuse and misalignment work; left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **Funders weighing records in grants.** Small, about +2%.
 
 ### How this model was checked
 
