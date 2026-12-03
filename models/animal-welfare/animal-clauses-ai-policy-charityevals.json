@@ -3,8 +3,13 @@
   "name": "Add animal clauses to AI policy, and vice versa: risks to non-human welfare as an assessed risk in the EU's general-purpose AI Code of Practice (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"world":0.93,"USA":0.07},
-  "beneficiaries_note": "Our idea model, by share of the result at the defaults: the greenhouse gases (about half) and the displaced catastrophic-risk work (about an eighth) worldwide; the eaters' health and the animals among the assistants' users, about a fifth of them in the US (a judgment), the rest spread by world population.",
+  "beneficiaries": {"world":0.92,"USA":0.08},
+  "beneficiaries_note": "Our idea model, by share of the result at the defaults: the greenhouse gases (about two thirds of the net) and the displaced catastrophic-risk work worldwide; the eaters' health and the animals among the assistants' users, about a fifth of them in the US (a judgment), the rest spread by world population. The displaced safety work's value is read as a destination (destination_reads), as moved money is.",
+  "destination_reads": [
+    "cause:catastrophic-risk",
+    "givedirectly",
+    "cause:global-health"
+  ],
   "template": "policy-research-meta",
   "estimate_basis": "marginal",
   "charity": "animal-clauses-ai-policy",
@@ -314,11 +319,11 @@
         "high": 0.45
       },
       "kind": "judgment",
-      "explainer": "Our judgment, anchored on the one test of how a developer's own emphasis on animals shows in models' everyday choices (TAC, arXiv 2606.18142, the source of the shared plant_option_share; per-model figures from its HTML version, v4): Claude Opus 4.8, whose developer's constitution names animal welfare, chose the welfare-respecting option 64.7% of the time against about 28% for the other models (GPT-5.5 and GLM-5.2 19%, DeepSeek-V4 Flash 21%, the other six between 23% and 40%), 37 points, about 0.70 of the 53-point mean effect of an explicit ethical persona. Claude Sonnet 4.6, from the same developer under the same constitution, sits among the others, so at most about half of that, 0.35 of a persona's effect, is the developer's emphasis; the paper does not attribute it. That is about what the shared figure assumes of a model trained for care (20 of 53 points, 0.38), so spec-level emphasis is close to such training. A Code duty to assess and mitigate risks to non-human welfare is lighter: signatories run an animal-harm evaluation and train away what it flags (help with cruelty, dismissing animals' suffering), which carries some general care into everyday answers, and labs train against unprompted moralising. About a sixth of a trained model's change in food answers, 15%; from 1% (labs run the evaluation and train only on cruelty prompts) to 45% (a quarter of Opus 4.8's whole lead).",
+      "explainer": "Our judgment, anchored on the one test of how a developer's own emphasis on animals shows in models' everyday choices (TAC, arXiv 2606.18142, the source of the shared plant_option_share; per-model figures from the body of its HTML version v4, ten models): Claude Opus 4.8, whose developer's constitution names animal welfare, chose the welfare-respecting option 64.7% of the time against about 28% for the other models (GPT-5.5 and GLM-5.2 19%, DeepSeek-V4 Flash 21%, the other six between 23% and 40%), 37 points, about 0.77 of the 48-point mean effect of an explicit ethical persona in v4's body (the abstract still shows the earlier version's 53 points across nine models). Claude Sonnet 4.6, from the same developer under the same constitution, sits among the others, so at most about half of that, 0.39 of a persona's effect, is the developer's emphasis; the paper does not attribute it. That is about what the shared figure assumes of a model trained for care (20 of 48 points, 0.42), so spec-level emphasis is close to such training. A Code duty to assess and mitigate risks to non-human welfare is lighter: signatories run an animal-harm evaluation and train away what it flags (help with cruelty, dismissing animals' suffering), which carries some general care into everyday answers, and labs train against unprompted moralising. About a sixth of a trained model's change in food answers, 15%; from 1% (labs run the evaluation and train only on cruelty prompts) to 45% (about a quarter of Opus 4.8's whole lead).",
       "source": {
         "title": "Your AI Travel Agent Would Book You a Bullfight: An Agentic Benchmark for Implicit Animal Welfare in Frontier AI Models (TAC), arXiv 2606.18142, HTML version v4",
         "url": "https://arxiv.org/html/2606.18142v4",
-        "quote": "Claude 4.8 achieving the highest performance at 64.7%",
+        "quote": "Claude Opus 4.8 at 64.7 percent is the best performer",
         "retrieved": "2026-12-03"
       }
     },
@@ -629,7 +634,7 @@
       },
       "kind": "judgment",
       "side_effect": "added",
-      "explainer": "Our judgment, with no measure: the Code's systemic-risk assessments (Measure 2.1) are run by the signatories' frontier-safety teams under their published frameworks (OpenAI's Preparedness Framework, Google DeepMind's Frontier Safety Framework, Anthropic's Responsible Scaling Policy), the same people and process that assess chemical, biological, cyber and loss-of-control risks, and reviewed by the AI Office's fixed staff. A new assessed risk is mostly done by model-behaviour and policy staff and new hires, as labs' safety teams grow with their duties, but some of it takes time from catastrophic-risk work in the short run. 10%, from none (labs hire for it) to 40% (fixed teams absorb it). The AI Office's own time is in this share too."
+      "explainer": "Our judgment, with no measure: the Code's systemic-risk assessments (Measure 2.1) are run by the signatories' frontier-safety teams under their published frameworks (OpenAI's Preparedness Framework, Google DeepMind's Frontier Safety Framework, Anthropic's Responsible Scaling Policy), the same people and process that assess chemical, biological, cyber and loss-of-control risks, and reviewed by the AI Office's fixed staff. A new assessed risk is mostly done by model-behaviour and policy staff and new hires, as labs' safety teams grow with their duties, but some of it takes time from catastrophic-risk work in the short run. 10%, from none (labs hire for it) to 40% (fixed teams absorb it). The AI Office's own time is left out: the share multiplies only the signatories' cost, and the Office's is a few staff-weeks a year."
     },
     {
       "id": "displaced_safety_value",
@@ -637,7 +642,7 @@
       "label": "Value of a dollar of catastrophic-risk safety work displaced (an ordinary charity of that cause), units of value",
       "format": "small",
       "formula": "@meta.prior_vs_cash * #givedirectly / #cause:global-health * #cause:catastrophic-risk",
-      "explainer": "The shared rule for where a dollar would otherwise have gone in another cause (docs/normalization.md 2.8): an ordinary catastrophic-risk charity, valued as GiveDirectly stands to global health's charities, times the catastrophic-risk charities on the rankings, all live under your values. Far above an animal-welfare dollar at the default weights."
+      "explainer": "The shared rule for where a dollar would otherwise have gone in another cause (docs/normalization.md 2.8): an ordinary catastrophic-risk charity, valued as GiveDirectly stands to global health's charities, times the catastrophic-risk charities on the rankings, all live under your values and read as destinations (the model's destination_reads), with their own missing-data and age steps, as moved-money rows are. Far above an animal-welfare dollar at the default weights."
     },
     {
       "id": "evidence_adj",
@@ -1113,7 +1118,7 @@
       "actor": "the Code's signatories (OpenAI, Google, Microsoft, Anthropic, Mistral, Amazon); their assistants' users",
       "outcome": "animal-product meals replaced: animals spared",
       "sign": "good",
-      "share": 0.045,
+      "share": 0.05,
       "decision": "modelled",
       "rows": [
         "signatory_food_messages_per_year",
@@ -1136,7 +1141,7 @@
       "actor": "the same users; producers who raise fewer animals",
       "outcome": "tonnes of CO2e avoided: heat and air-pollution deaths",
       "sign": "good",
-      "share": 0.47,
+      "share": 0.52,
       "decision": "modelled",
       "rows": [
         "kg_co2e_per_kg_meat",
@@ -1148,14 +1153,14 @@
         "ced_from_tco2e"
       ],
       "overlap": "Same credited meals as the animals' route, a different final change (tonnes): each meal counted once in credited_meals.",
-      "note": "About 24,000 meals × 1.1 kg CO2e = about 27 t through the site's climate bridge: about two thirds of the result."
+      "note": "About 32,000 credited meals × 1.1 kg CO2e = about 34 t through the site's climate bridge: about two thirds of the net result."
     },
     {
       "route": "The same replaced meals improve eaters' health (less red and processed meat)",
       "actor": "the users who change meals",
       "outcome": "healthy years gained by eaters",
       "sign": "good",
-      "share": 0.23,
+      "share": 0.25,
       "decision": "modelled",
       "rows": [
         "health_dalys_per_kg_meat",
@@ -1172,7 +1177,7 @@
       "actor": "signatory labs' owners, staff and customers",
       "outcome": "consumption lost",
       "sign": "harm",
-      "share": 0.007,
+      "share": 0.008,
       "decision": "modelled",
       "rows": [
         "compliance_providers",
@@ -1181,21 +1186,21 @@
         "compliance_uov",
         "ced_from_uov"
       ],
-      "note": "8 providers × $40,000 a year (no anchor) at the shared value of compliance costs: about -3% of the result. Only the part of the effort that adds work; the part that displaces safety work is the route below."
+      "note": "7 providers × $40,000 a year (no anchor), nine tenths of it added work at the shared value of compliance costs: about -1% of the result. The part of the effort that displaces safety work is the route below."
     },
     {
       "route": "Harm: the evaluation displaces signatories' and the AI Office's catastrophic-risk safety work",
       "actor": "signatories' frontier-safety teams, the AI Office",
       "outcome": "less catastrophic-risk safety work",
       "sign": "harm",
-      "share": 0.12,
+      "share": 0.06,
       "decision": "modelled",
       "rows": [
         "displaced_safety_share",
         "displaced_safety_value",
         "compliance_uov"
       ],
-      "note": "A tenth of the compliance effort (none to 40%; no measure) taken from catastrophic-risk work, at an ordinary catastrophic-risk charity's value per dollar, far above an animal dollar: about -15% of the result at the defaults; at 40% the harm is about two thirds of the result. Modelled as a term of compliance_uov, over the same chance, years and credit steps."
+      "note": "A tenth of the compliance effort (none to 40%; no measure) taken from catastrophic-risk work, at an ordinary catastrophic-risk charity's value per dollar read as a destination (2.8), far above an animal dollar: about -7% of the net result at the defaults; at 40% about -30%; with the clause's effect at its low end (1%) the harm outweighs the meals and the result turns slightly negative. Modelled as a term of compliance_uov, over the same chance, years, credit, scale and success steps. The AI Office's own time is left out (a few staff-weeks a year)."
     },
     {
       "route": "Food choices changed outside recipe, cooking and diet messages",
@@ -1260,7 +1265,8 @@
       "outcome": "animal suffering in the long run",
       "sign": "good",
       "decision": "left-out",
-      "note": "Unsized, because how far a clause today carries into later systems has no anchor, and the part beyond the years counted is the site's shared years question ($win_years_counted, common to every won rule); the part within the years counted is the other-behaviour route below. The source's deeper reason for the idea; it would raise the result."
+      "note": "Share 0 within this model's counting, and otherwise unsized: the part within the years counted is the other-behaviour route below, and the part after them is the site's shared years question ($win_years_counted, common to every won rule); how far a clause today carries into later systems has no anchor. The source's deeper reason for the idea; it would raise the result.",
+      "share": 0
     },
     {
       "route": "Other animal-relevant behaviour of the signatories' models (advice to farmers, wildlife and research questions, help with cruelty refused)",
@@ -1268,7 +1274,8 @@
       "outcome": "animals' suffering on farms and elsewhere",
       "sign": "good",
       "decision": "left-out",
-      "note": "Unsized, because no count of these uses or their effect exists; farm advice that costs farmers money has an unclear sign at the default weights, and refused help with cruelty is rare (under 1% by quick estimate). Agents' food purchasing is in the food-choices catch-all only."
+      "note": "About 1% by quick estimate, sign unclear: refused help with cruelty is rare (under 1%), and farm advice that costs farmers money has an unclear sign at the default weights; no count of these uses or their effect exists. Agents' food purchasing is in the food-choices catch-all only.",
+      "share": 0.01
     },
     {
       "route": "version: AI screening of Germany's mandatory slaughterhouse camera footage (the 'vice versa' half: AI guidance in animal welfare law)",

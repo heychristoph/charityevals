@@ -1,6 +1,6 @@
 # Audit: open-farm-monitoring-data-charityevals, round 6
 Result: 0.4987 ced/$ = 5.694e-5 years of healthy life per 1,000 dollars (range 0.000 – 0.001149, 68% of draws at or below zero, as audit-model prints them: the page's); cause median 1.937e-4 (×0.29). Verdict: pass.
-Model-sha: 6b8c7d1f2274c1a4482fbcce8124cf771deb85736906136559fe2f108b54812d
+Model-sha: 8bfec7782b21c2c963b341555a746fc557dbb36525451f679be4b5460cee3e27
 Rules: 0.7.1
 Scope: a scoped verification round on the strongest model (the fix adds a branch to the result): round 5's high and medium, the changes made for them, and any new high or medium those changes introduced. Changed since round 5: a third branch for an EU rule (eu_chickens_per_year, eu_poland_chickens, eu_other_scored_chickens, eu_units, eu_animals_affected, eu_years_until_effect, eu_discounted_years, eu_p_success, eu_attribution_share_shared, eu_attribution_share, eu_implementation_adj, eu_total_adj, eu_outcome); outcome_total now (buyer + rule + EU) × (1 + catch-all); unmodelled_benefits_adj 0.28 → 0.12 (−0.02 to 0.40), its EU part moved out; rule_p_success's explainer now builds 8% from a base rate and a lift; rule_implementation_adj's explainer carries the Danish-paw-payment point (round 5 low 3); routes, gaps, summary and write-up. The buyer branch, the French rule branch's other rows, budget and success step are unchanged and not re-audited.
 Preflight: pass (no blocking line). Output:
@@ -55,3 +55,5 @@ Counted twice: no (above). Ceiling: the three branches reach 54M, 168M and about
 1. $chicken_vs_person (shared). 2. $mobiliser_share (shared). 3. $win_years_counted (shared). 4. @sad_factors.sads_per_severe_footpad_lesion_averted (shared fact). 5. $daly_per_sad and $missing_data_discount (shared). Then rule_p_success (judgment, anchored), baseline_severe_share, evidence_adj, rule_attribution_share_shared, denmark_relative_fall.
 audit-model's medium "spread 15,880×" is real uncertainty from three stacked single events and wide judgments, and the summary says most draws are zero and the rest span more than a hundredfold. Not a finding.
 What would most improve the model: a French base rate for footpad scoring outside the large groups (rule_share_not_yet_compliant), and Eurostat's counts cited for the states already scoring.
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (Eurostat figure cited, ×0.998; wording). Mechanical: headline 0.00005694 → 0.0000568 (−0.25%), 10 rows changed, against HEAD~1.

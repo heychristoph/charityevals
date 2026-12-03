@@ -1,6 +1,6 @@
 # Audit: wild-animal-welfare-technology-charityevals, round 5
 Result: 1.856e-7 uov/$ = 3.635e-6 years of healthy life per 1,000 dollars (range 4.383e-7 – 2.267e-5, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 1.937e-4 (×0.019). Verdict: pass.
-Model-sha: 7bc62c25901798c20837f2355c1c9ee80955fb4a969a618c2da0c2a9ce98ca71
+Model-sha: 77f8c64c528a8e62a003c3dc0150aea0e1bf28052fa362c7d425e46c99620f37
 Rules: 0.7.1
 Scope: a scoped verification round on the strongest model (the fixes touch a branch worth a fifth of the result and the main catch-all): round 4's high and medium, the changes made for them, and any new high or medium those changes introduced. Changed since round 4: careers_changed is now the formula 0, with its explainer pointing to a pending template proposal (.claude/skills/build-cea/templates/proposals/2026-12-03-research-org-careers-moved.md); the careers route is `left-out` with share 0.21 and `pending`; research_side_effects went from +20% (−10% to +60%) to +5% (−20% to +40%), its explainer rebuilt; there are new routes for conservation monitoring (left out), new money (catch-all) and a direct-pilot version (ruled out); gaps, summary and write-up. The spending-changed branch, budget and success step are unchanged and not re-audited.
 Preflight: pass (no blocking line). Output:
@@ -46,3 +46,5 @@ Counted twice: no. The new money in the catch-all is new dollars, kept apart fro
 1. $mobiliser_share, 2. $missing_data_discount, 3. $chicken_vs_person, 4. $win_years_counted, 5. $daly_per_sad (all shared). Then share_changed and share_informed (judgments), waw_spending, evidence_adj, counterfactual_adj, the shared fixed costs.
 audit-model's far-below medium (×0.019 of the cause's median) traces, as in round 4, to the spending changed: about $155,000 of an $8M field's money, valued at the improvement only. It is a money-moved idea in a small field, not a wrong row.
 What would most improve the model: a count of funders' decisions changed by a comparable roadmap (for example Wild Animal Initiative's research agenda) to anchor share_informed and share_changed.
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (Eurostat figure cited, ×0.998; wording). Mechanical: headline unchanged, against HEAD~1.
