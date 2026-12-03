@@ -14,6 +14,24 @@ The neighbouring idea of frontier lab accountability, also on Coefficient Giving
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Developers fix gaps the charity's own audits and pre-release evaluations find | modelled | 70% | the source's service; most of the value, through the misuse share |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 11% | +15% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni); the 3% the benefits share held for it was taken out |
+| Other auditors and regulators reuse the methodology and reporting format | in a catch-all | 15% | +21% (+5% to +50%) of the modelled value, under a fifth of the total; no anchor for others' audit spending or the improvement |
+| Capacity removes the EU Code's escape clause, so more external evaluations happen at all | ruled out | 0 | the same change as the main route, already in the counterfactual |
+| Fees from developers fund part of the budget | ruled out | 0 | fee payers are co-funders: cost and credit scale together |
+| Harms smaller than a catastrophe the audits also guard against | in a catch-all | 2% | +3%, in the benefits share |
+| False assurance | in a catch-all | 3% | -4%, in the harm share |
+| Harm: a breach of unreleased models and weapons-uplift results | in a catch-all | under 1% | -1%, in the hazard share |
+| Version: an accounting-firm-partnered compliance auditor focused on Illinois | ruled out | — | about 30% lower per dollar |
+
+**The version modelled.** Audits of large frontier developers' compliance with their safety frameworks plus independent pre-release evaluations, the source's service as the new laws need it; a compliance-only auditor tied to an accounting firm does less per dollar.
+
+**Counting each change once, and the ceiling.** The charity's own audits are the main route; others' reuse of its methodology counts only audits it never does, and the EU escape clause it closes is the same change as its own audits, so it isn't counted again. Every route values the charity's own spending at a typical small AI-safety project's cut of the same mix, scaled down by evidence, counterfactual and credit, plus {{row:unmodelled_benefits_adj}} for the catch-alls, so the sum stays below what the same money would buy at a typical project; the methodology route improves a few percent of about $15M a year of others' audits.
+
 An audit or evaluation with access to unreleased models and internal practices finds gaps in a developer's safeguards or departures from its framework. The developer fixes some of them, regulators and the public learn whether the developer does what it says, and the prospect of the next audit keeps practices up. Each fix lowers, a little, the chance that a frontier model helps someone build a weapon or carry out a cyberattack, or escapes its developer's control. Audits in other industries show the catch: in a field experiment on environmental audits in Gujarat, auditors chosen and paid by the plants were largely corrupted, while auditors randomly assigned, paid from a central pool and checked reported truthfully, and the plants cut their pollution (Duflo et al. 2013). Under both Illinois' Act and the EU Code the developer chooses whom to engage, so an audit service works only if it stays rigorous when its clients could go elsewhere, is technically able and is given real access.
 
 ### How the model works
@@ -23,7 +41,7 @@ An audit or evaluation with access to unreleased models and internal practices f
 - **Years**: the work's effect counts for the site's standard years, from about {{row:ai_years_until_effect}} years after the money is given (the budget is spent over five years), discounted.
 - **Adjustments**: how far audits beat or trail a typical AI safety project ({{row:ai_evidence_adj}}, judged for the evaluations, anchored on audits in other industries, including the risk that developers pick lenient evaluators, and on METR's findings at Anthropic being patched); the share of the work others would not have done ({{row:ai_counterfactual_adj}}); the charity's share among the outside evaluators working on the same releases ({{row:ai_attribution_share_shared}}), times the mobiliser's share for the developers, who give access and make the fixes; and the site's missing-data discount.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for scale on average. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
-- **Side effects**: an audit that passes a developer can lend a risky release legitimacy ({{row:speedup_harm_share}} of the value); the auditor's own security could fail ({{row:hazard_harm_share}}); standards others reuse, assessors trained and smaller harms prevented add {{row:unmodelled_benefits_adj}}.
+- **Side effects**: an audit that passes a developer can lend a risky release legitimacy ({{row:speedup_harm_share}} of the value); the auditor's own security could fail ({{row:hazard_harm_share}}); standards others reuse and smaller harms prevented add {{row:unmodelled_benefits_adj}}.
 
 ### What drives the result
 
@@ -43,13 +61,14 @@ About one draw in five of the simulation is zero: the new charity closes.
 ### What isn't modelled
 
 - **Measured effect.** Nothing measures how audits change the chance of a catastrophe; the typical project's cut per dollar stands in, scaled by a judgment.
-- **Standards, people and smaller harms.** A methodology other auditors and regulators reuse, assessors who move on to other auditors or government institutes, and harms smaller than a catastrophe are a 10% share, not branches of their own.
+- **Standards and smaller harms.** A methodology other auditors and regulators reuse (about +21%, no anchor for others' audit spending or how much better their audits get) and harms smaller than a catastrophe (about +3%) are a share of {{row:unmodelled_benefits_adj}}, not branches of their own.
+- **Staff who go on to other AI-safety jobs**, assessors who move to other auditors or government institutes (about +15% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
 - **Fees.** Developers must pay for Illinois' audits. The model counts the whole budget whoever pays; whether seed money grows fee income or fees replace donations later is a range around no effect.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the staff's forgone pay is counted as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Preflight passes. An independent audit (audit-cea, idea models) found in its first round the developers counted in the credit share as well as in the mobiliser's share (now only outside evaluators on the same releases), the evidence and counterfactual judgments weighted by spending rather than by where the value is (both now judged for the evaluations, the commercial evaluators named, and Duflo et al. read for who chose and paid the auditors), a misread of the Illinois Act's risk list, and a budget checked against one short-year account (a second organisation's early accounts added); and, as lows, the version not called ours, the auditing-standards and California registration rules missing, and the founders' stipends counted twice. Its second round found no high or medium problem; the boundary with the frontier capabilities observatory and why the same evaluators appear in both the counterfactual and the credit share were then stated. Afterwards, to match the site's rule that misuse means weapons, cyber and bio, harmful manipulation was moved to the loss-of-control side, and the share of the work aimed at misuse went from 30% to 29%.
+Preflight passes. An independent audit (audit-cea, idea models) found in its first round the developers counted in the credit share as well as in the mobiliser's share (now only outside evaluators on the same releases), the evidence and counterfactual judgments weighted by spending rather than by where the value is (both now judged for the evaluations, the commercial evaluators named, and Duflo et al. read for who chose and paid the auditors), a misread of the Illinois Act's risk list, and a budget checked against one short-year account (a second organisation's early accounts added); and, as lows, the version not called ours, the auditing-standards and California registration rules missing, and the founders' stipends counted twice. Its second round found no high or medium problem; the boundary with the frontier capabilities observatory and why the same evaluators appear in both the counterfactual and the credit share were then stated. Afterwards, to match the site's rule that misuse means weapons, cyber and bio, harmful manipulation was moved to the loss-of-control side, and the share of the work aimed at misuse went from 30% to 29%. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it raised the share for other auditors' and regulators' reuse of the methodology to about a fifth, took out the share for assessors who move on (staff who go on to other jobs, left out pending a family rule), and listed the rest in the routes table above.
 
 ### Sources
 

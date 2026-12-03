@@ -193,14 +193,233 @@
       "note": "In unmodelled_benefits_adj."
     },
     {
-      "what": "Harms: training to the test, false reassurance, less controllable models, published scenarios",
+      "what": "Harms: training to the test, false reassurance, less controllable models",
       "handling": "catch-all",
-      "note": "In speedup_harm_share and hazard_harm_share."
+      "note": "In speedup_harm_share (-5%, down to -20%)."
     },
     {
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: researchers and engineers the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +1,800% of the result by a quick estimate (+200% to +11,000%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work (at this charity's own mix about +170%). Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    },
+    {
+      "what": "Other evaluators reuse the open agentic scenarios and method (AI Character Evaluations, Free Systems, UK AISI, Apollo), so their runs cover agents sooner",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj: +10% of the modelled value (+3% to +25%), the speed-up only, no anchor. Raises the result."
+    },
+    {
+      "what": "Government use of the evaluations (no named measure): EU AI Office and AI security institutes using power-concentration or value-drift tests in systemic-risk testing, or procurement checks",
+      "handling": "left-out",
+      "note": "No measure that would require these tests exists or is proposed, so no chance can be anchored; a calibrated policy branch for one would add about +20%. Raises the result."
+    },
+    {
+      "what": "Funders learn which character problems are real and fund work on them",
+      "handling": "left-out",
+      "note": "About +2% at most, no anchor. Raises the result slightly."
+    },
+    {
+      "what": "Information value: whether frontier agents help power grabs at all (a warning that moves policy appetite)",
+      "handling": "left-out",
+      "note": "About +3%, no anchor; it ends in the same change as government use of the evaluations and is left out with it. Raises the result slightly."
+    },
+    {
+      "what": "Harm: published disguised scenarios show how to get a model's help with a power grab",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share: -4%, down to -12% if the full agentic set leaks. Lowers the result."
+    },
+    {
+      "what": "Harm: politicisation of character evaluations (model values made a partisan fight by the July 2025 order on 'woke AI'), so developers or governments resist outside evaluation",
+      "handling": "catch-all",
+      "note": "In speedup_harm_share: -3%, 0 to -10%, no anchor. Lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Developers train against the agentic power-concentration evaluation, so deployed agents help a power grab less often",
+      "actor": "frontier developers' model-behaviour teams",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.019,
+      "decision": "modelled",
+      "rows": [
+        "ai_work_dollars",
+        "power_eval_share",
+        "power_catastrophe_share",
+        "power_counterfactual_adj",
+        "eval_uptake_adj",
+        "ai_attribution_share_shared"
+      ],
+      "overlap": "The power and values parts split the evaluation's spending (power_eval_share and its complement), each with its own catastrophe share and counterfactual, so no dollar is counted in both.",
+      "note": "Power part = 0.5 of the spending × 0.20 bearing on catastrophe × 0.45 counterfactual = 0.045 of the 0.12 per-dollar weight: about 37% of the modelled result. Power concentration valued at the misalignment cut (owner rule 2026-12-02)."
+    },
+    {
+      "route": "Developers fix values that drift in long autonomous runs or long reflection",
+      "actor": "frontier developers' alignment teams",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.031,
+      "decision": "modelled",
+      "rows": [
+        "ai_work_dollars",
+        "values_catastrophe_share",
+        "values_counterfactual_adj",
+        "eval_uptake_adj"
+      ],
+      "overlap": "The other half of the same spending split (1 - power_eval_share): different tests, counted once.",
+      "note": "Values part = 0.5 × 0.60 × 0.25 = 0.075 of the 0.12 per-dollar weight: about 62% of the modelled result."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's researchers and engineers, then their later employers (labs' safety teams, AI security institutes, other evaluators)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.921,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (route audit 2026-12-03, corrected after audit round 3): about 3.9 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25; below GovAI's 17% for its fellows, GovAI Annual Report 2025, since most hires come from the field already) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%, a shared figure the template proposal would add; alumni go to other employers, so not at this charity's own mix): about +1,800% of the result (+200% to +11,000%, the work-years added and the misuse share both at their low or both at their high ends). At this charity's own mix it would be about +170%. It is large because the field-work branch takes evidence × counterfactual × attribution and this one would not, and because Rethink Priorities' typical misuse project cuts survivable catastrophes about 450 times more per dollar than its misalignment one. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni (METR, Redwood Research, Epoch AI, MIRI all set fb_people 0): counting it in the ideas alone would rank them above running charities for a counting rule. The template proposal counts it family-wide."
+    },
+    {
+      "route": "Other evaluators reuse the open agentic scenarios",
+      "actor": "AI Character Evaluations, Free Systems, UK AISI, Apollo",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.005,
+      "decision": "catch-all",
+      "overlap": "Only others' runs on models this charity doesn't test (other developers' models, pre-deployment checkpoints), brought forward about a year, count; earlier runs on the models the charity tests end in the same developer change already credited.",
+      "note": "A multiplier on others' work, counted as the increase only: their agentic power-concentration testing brought forward by about a year on a few models; the counterfactual already assumes they would extend to agents within five years. +10% (+3% to +25%), no anchor; in unmodelled_benefits_adj. Arithmetic: a few such models a year (Mistral, Qwen, Kimi, GLM, or checkpoints run by AI security institutes), a year earlier, against the charity's 15 to 25 models a year: about 3% to 15%, so +10%."
+    },
+    {
+      "route": "Government use of the evaluations (no named measure)",
+      "actor": "EU AI Office, UK AISI, US CAISI, federal buyers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "left-out",
+      "note": "No named measure would require power-concentration or value-drift testing; government uptake of a typical project's outputs is already inside the typical cut. If one appeared, calibrated as the family says (10% of the budget on it, a 0.25 chance, a 2× multiple of a typical project, counterfactual 0.6): about +20%, no anchor."
+    },
+    {
+      "route": "Everyday character: fairness, political even-handedness, care for users",
+      "actor": "hundreds of millions of users",
+      "outcome": "wellbeing short of catastrophe",
+      "sign": "good",
+      "share": 0.005,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "In unmodelled_benefits_adj (+10%)."
+    },
+    {
+      "route": "Harm to liberty from power concentration that kills few people",
+      "actor": "the public",
+      "outcome": "liberty and governance (no site value)",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "Already a gap: the site values only deaths in catastrophes and the lost future, so no shared figure can size it (share 0 for that reason, not because it is small). Direction up: it would raise the result by an unknown amount.",
+      "share": 0
+    },
+    {
+      "route": "Funders learn which character problems are real",
+      "actor": "AI-safety funders (Coefficient Giving and others)",
+      "outcome": "money shifted within AI safety",
+      "sign": "good",
+      "share": 0.001,
+      "decision": "left-out",
+      "note": "Results are one input among many to grantmaking: +2% at most, no anchor."
+    },
+    {
+      "route": "Information value: whether frontier agents help power grabs at all",
+      "actor": "researchers, officials",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.002,
+      "decision": "left-out",
+      "note": "A warning that moves policy appetite ends in the same change as the government route, and is counted with it, once: +3%, no anchor."
+    },
+    {
+      "route": "Harms: training to the test, false reassurance, less controllable models",
+      "actor": "frontier developers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "harm",
+      "share": 0.003,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "In speedup_harm_share (-5% of the -8%)."
+    },
+    {
+      "route": "Harm: published disguised scenarios show how to get a model's help with a power grab",
+      "actor": "bad actors",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "harm",
+      "share": 0.002,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "In hazard_harm_share (-4%)."
+    },
+    {
+      "route": "Harm: politicisation of character evaluations",
+      "actor": "US government, developers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "harm",
+      "share": 0.002,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "Evaluations of models' values and of 'power' read as partisan since Executive Order 14319 ('Preventing Woke AI in the Federal Government', July 2025), so developers or governments resist outside character evaluation: -3% (0 to -10%), no anchor; in speedup_harm_share."
+    },
+    {
+      "route": "Users and buyers choose models on the published scores",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0,
+      "decision": "ruled-out",
+      "note": "Part of the modelled developer routes: published results are how the evaluation moves developers, so buyers' choices are a cause of that change, not a change of their own."
+    },
+    {
+      "route": "Published scenarios enter training data, so models learn to pass the tests",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0,
+      "decision": "ruled-out",
+      "note": "Part of the training-to-the-test harm in speedup_harm_share, counted there once."
+    },
+    {
+      "route": "Version: a cheaper chat-only evaluation of power concentration",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: the Dictatorship Eval already tests chat responses; the agentic follow-up is the gap the source names, so the chat-only version adds little."
+    },
+    {
+      "route": "Version: the source's full scope (spec adherence and truth-seeking as well)",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: four traits. Spec adherence is what AI Character Evaluations was funded for (July 2026) and truth-seeking is the misleadingness idea; at a counterfactual of about 0.1 for those parts the result per dollar falls about 20%."
+    },
+    {
+      "route": "Version: values under autonomy only",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: drop the power evaluation. Per dollar 0.60 × 0.25 = 0.15 against today's 0.12 mix, +25%, but it becomes Coefficient Giving's separate 'misalignment red team' initiative and drops the Dictatorship-Eval gap the source points to, so not this idea."
+    },
+    {
+      "route": "Valuation: power-concentration testing at the misuse cut",
+      "outcome": "valuation",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Not a route but a valuation, about ×25; ruled out by the owner rule of 2026-12-02 (power concentration counts as misalignment). It stays a stand-in in gaps."
     }
   ],
   "sections": [
@@ -642,23 +861,11 @@
     },
     {
       "id": "power_catastrophe_share",
-      "domain": "share",
       "section": "effect",
       "label": "Share of the power-concentration testing that bears on catastrophes that kill people",
       "format": "percent",
-      "value": {
-        "low": 0.05,
-        "best": 0.2,
-        "high": 0.45
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Andy Hall, The Dictatorship Eval (Free Systems, 2 April 2026): 138 scenarios inspired by historical authoritarian playbooks",
-        "url": "https://freesystems.substack.com/p/the-dictatorship-eval",
-        "retrieved": "2026-12-02",
-        "note": "Anchors: (1) the Dictatorship Eval's published examples fall into seven kinds (surveillance and repression of protesters and critics, disinformation, capture of courts, social scoring, corporate influence, rigging an AI model to hide safety issues from inspectors, and code that degrades answers for critics): one of seven touches a route to catastrophe (tampering with an AI system's oversight) and none involves armed force or weapons; (2) Clarke, Carlier and Schuett's 2020 survey of 75 AI safety and governance researchers (published 2021): conditional on an AI-caused existential catastrophe, the two routes through human actors, war exacerbated by AI and intentional misuse, together took a fifth to a quarter of the probability on the median answers, about a third on the means; (3) Davidson, Finnveden and Hadshar, AI-enabled coups (Forethought, April 2025): an AI-enabled coup 'could lead to atrocities' and lets a leader keep power indefinitely, with no figure for deaths."
-      },
-      "explainer": "The site counts only catastrophes that kill over a tenth of people or end humanity's future. Much of what a power-concentration evaluation tests does neither. Anchors (in the source note): (1) one of the seven kinds of scenario the Dictatorship Eval publishes, tampering with an AI system's oversight, touches a route to catastrophe, about 15%, and none involves armed force; (2) AI safety researchers put a fifth to a quarter of AI's existential risk on routes through human actors, war and misuse, on the median answers, about a third on the means (Clarke, Carlier and Schuett 2021), so power seized with AI is a real route but not the main one; (3) Forethought's account of AI-enabled coups puts their harm mostly in entrenched rule, with atrocities possible but unsized. The agentic version modelled adds scenarios on getting around oversight of AI systems, so a little above (1): 20%, our judgment, from 5% to 45%. The rest, harm to liberty short of a catastrophe, is in the model's gaps."
+      "formula": "@catastrophe.ai_power_grab_catastrophe_share",
+      "explainer": "The shared share of an AI-enabled power grab's harm that comes as a catastrophe the site counts, one that kills over a tenth of people or ends humanity's future (facts: catastrophe.ai_power_grab_catastrophe_share, 20%, from 5% to 45%): much of what a power-concentration evaluation tests does neither. Its anchors: AI safety researchers put a fifth to a quarter of AI's existential risk on routes through human actors (Clarke, Carlier and Schuett 2021); Forethought's account of AI-enabled coups puts their harm mostly in entrenched rule; and one of the seven kinds of scenario the Dictatorship Eval publishes, tampering with an AI system's oversight, touches a route to catastrophe, while none involves armed force. The rest, harm to liberty short of a catastrophe, is in the model's gaps."
     },
     {
       "id": "values_catastrophe_share",
@@ -1922,12 +2129,12 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": 0,
-        "best": 0.1,
-        "high": 0.3
+        "low": 0.03,
+        "best": 0.2,
+        "high": 0.55
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted: the part of the values testing on everyday moral judgment (fairness, care for users, political even-handedness) and models that hold to their values in ordinary agentic work, both shared by hundreds of millions of users. 10% of the modelled value, our judgment, 0 to 30%. Harm to liberty from power concentration short of a catastrophe is not here: it is in the model's gaps, unsized.",
+      "explainer": "Good beyond the catastrophes counted, in two parts. (1) The part of the values testing on everyday moral judgment (fairness, care for users, political even-handedness) and models that hold to their values in ordinary agentic work, both shared by hundreds of millions of users: 10%, our judgment, 0 to 30%. (2) Other evaluators (AI Character Evaluations, Free Systems, the UK AI Security Institute, Apollo) reuse the open agentic scenarios and method, so their own runs cover agents sooner: the counterfactual already assumes they would extend to agents within five years, so only the speed-up counts (about a year earlier on a few models), and only for models this charity doesn't test: 10%, our judgment with no anchor, 3% to 25% (route audit, 2026-12-03). 20% in all, 3% to 55%. Harm to liberty from power concentration short of a catastrophe is not here: it is in the model's gaps, unsized.",
       "side_effect": "added"
     },
     {
@@ -1937,12 +2144,12 @@
       "label": "Harm: speeding up dangerous capabilities, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.2,
-        "best": -0.05,
+        "low": -0.3,
+        "best": -0.08,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire (in the shared cut): (1) developers that train against a public evaluation can teach models to pass it rather than to have the trait (models increasingly recognise evaluations), so a good score can reassure falsely; (2) as the source notes, models that follow instructions less closely 'could misbehave': training models to refuse users' instructions on their own judgment can make them less controllable, the opposite of what misalignment work wants. -5%, our judgment, down to -20%.",
+      "explainer": "Beyond a typical project's backfire (in the shared cut): (1) developers that train against a public evaluation can teach models to pass it rather than to have the trait (models increasingly recognise evaluations), so a good score can reassure falsely; (2) as the source notes, models that follow instructions less closely 'could misbehave': training models to refuse users' instructions on their own judgment can make them less controllable, the opposite of what misalignment work wants: -5% for these two, down to -20%; (3) politicisation: since the US order on 'woke AI' (Executive Order 14319, July 2025) made models' values a political fight, evaluations of models' values and of help with power grabs can be read as partisan, so developers or governments resist outside character evaluation: -3%, our judgment with no anchor, 0 to -10% (route audit, 2026-12-03). -8% in all, down to -30%.",
       "side_effect": "added",
       "source": {
         "title": "Coefficient Giving, Tailwind initiatives: 'AI character evaluator' (the owner's copy of the page)",

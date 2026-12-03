@@ -149,24 +149,186 @@
    "note": "The reach counts collisions large enough to damage a vehicle. Data on small animals would add some animal suffering averted (tens of millions of small mammals and birds are killed on roads a year) but little of the people's safety; leaving them out lowers the result slightly, as the animals' part is a small share of it."
   },
   {
-   "what": "Other physical AI the source names: farm and delivery robots, drones, robotic mowers, livestock digital twins",
+   "what": "Robotic lawn mowers and garden robots avoid hedgehogs and other small animals",
    "handling": "left-out",
-   "note": "The source's repository would serve all simulators; the model counts only road vehicles, the use with collision data and the source's own example (animasim's deer crossing a highway). Other uses would raise the result by an amount no data lets us tell."
+   "note": "The source's repository would serve all simulators; the model counts road vehicles only. Mowers sparing hedgehogs are animal-only and reach few animals: well under 1% of the result, no anchor. Counting it would raise the result slightly."
+  },
+  {
+   "what": "Farm machinery and agricultural robots avoid fawns and ground-nesting animals",
+   "handling": "left-out",
+   "note": "Animal-only, no anchor; well under 1% of the result. Counting it would raise the result slightly. Livestock digital twins and farm robots are a version of the programme not chosen (routes)."
+  },
+  {
+   "what": "General-purpose robots learn to avoid animals",
+   "handling": "left-out",
+   "note": "Delivery robots, drones and general-purpose robots that learn from the repository come after the years counted; unsized. It would raise the result."
   },
   {
    "what": "Collisions in other markets valued partly at US figures",
    "handling": "stand-in",
-   "note": "Deaths, injuries and repair costs per collision in Europe and elsewhere are taken as the US figures; their repair dollars are valued at the United Kingdom's survey-scale consumption as Europe's stand-in. Ungulate collisions in Europe kill more people per collision, so this may understate the other markets' part."
+   "note": "Repair costs per collision in Europe and elsewhere are taken as the US figure, their repair dollars valued at the United Kingdom's survey-scale consumption as Europe's stand-in. Deaths and injuries per collision there have their own multiple of the US rate (other_markets_harm_vs_us), anchored on Germany's lower rate; repair costs may differ either way."
   },
   {
-   "what": "The rest of a wild animal's life that an averted collision adds",
+   "what": "The rest of a deer's life after a collision averted",
    "handling": "left-out",
-   "note": "No sourced figure says whether a deer's life is good or bad on balance (docs/normalization.md 2.25); only the pain of the strike is counted."
+   "note": "No sourced figure says whether a deer's life is good or bad on balance (docs/normalization.md 2.25); only the pain of the strike is counted. Its sign is unknown, so it could move the result either way."
   },
   {
    "what": "Crashes caused by braking or swerving for animals",
    "handling": "partial",
-   "note": "Netted in the collision reduction judgment rather than modelled as their own row; better animal data should lower false braking as well as raise true detections."
+   "note": "Braking crashes are netted in the collision reduction judgment; swerve crashes the data would avert are in the catch-all share (unmodelled_benefits_adj). Better animal data should lower false braking as well as raise true detections."
+  },
+  {
+   "what": "Swerve crashes: drivers who swerve to miss an animal and leave the road",
+   "handling": "catch-all",
+   "share": 0.13,
+   "of": "result",
+   "note": "The AAA Foundation's 2026 study counts 277 deaths a year in 2020-2024 in crashes in which a driver struck or tried to avoid an animal, against IIHS's 210 in collisions with animals in 2024, about a third more; in unmodelled_benefits_adj at +15% of the people's value (0 to 30%). It raises the result."
+  },
+  {
+   "what": "Harm: better animal models make culling, hunting or pest-control robots more effective",
+   "handling": "catch-all",
+   "share": 0.01,
+   "of": "result",
+   "note": "Dual use, about -1%, netted in unmodelled_benefits_adj. It lowers the result slightly."
+  }
+ ],
+ "routes": [
+  {
+   "route": "Braking and self-driving developers use the data; fewer animal-vehicle collisions spare struck animals' pain",
+   "actor": "braking and self-driving developers, carmakers, crash-test bodies",
+   "outcome": "collisions averted",
+   "sign": "good",
+   "share": 0.005,
+   "decision": "modelled",
+   "rows": [
+    "units_affected_per_year",
+    "value_per_unit_year",
+    "downstream_value",
+    "outcome_total",
+    "ced_other"
+   ],
+   "overlap": "One change, a collision averted (collisions_averted), valued once for the animal and once for the people in the car, in their own units: no collision is counted twice.",
+   "note": "About 0.6% of the result: the animals' strike pain (ced_other) next to the people's value."
+  },
+  {
+   "route": "The same collisions averted spare people deaths, injuries and repair costs",
+   "actor": "vehicle occupants and owners",
+   "outcome": "collisions averted",
+   "sign": "good",
+   "share": 0.86,
+   "decision": "modelled",
+   "rows": [
+    "uov_people_per_collision",
+    "dalys_people_per_collision",
+    "uov_people_total",
+    "dalys_people_total",
+    "ced_from_uov",
+    "ced_from_daly"
+   ],
+   "overlap": "The same collisions as the animals' route, valued for people; both read collisions_averted once.",
+   "note": "About 99% of the modelled result: repairs, deaths and injuries per collision, counted at the side-effects weight; other markets' deaths and injuries at their own multiple of the US rate (about half, anchored on Germany)."
+  },
+  {
+   "route": "Swerve crashes: drivers who swerve to miss an animal and leave the road",
+   "actor": "drivers and driving software",
+   "outcome": "people's deaths and injuries",
+   "sign": "good",
+   "share": 0.13,
+   "decision": "catch-all",
+   "rows": [
+    "unmodelled_benefits_adj"
+   ],
+   "note": "AAA's 2026 study counts 277 deaths a year (2020-2024) in crashes in which a driver struck or tried to avoid an animal, against IIHS's 210 in collisions, about a third more; about +15% of the people's value (0 to 30%), in unmodelled_benefits_adj."
+  },
+  {
+   "route": "Robotic lawn mowers and garden robots avoid hedgehogs and other small animals",
+   "actor": "mower makers",
+   "outcome": "small mammals' injuries",
+   "sign": "good",
+   "share": 0.004,
+   "decision": "left-out",
+   "note": "Animal-only; no anchor; well under 1% of the result."
+  },
+  {
+   "route": "Farm machinery and agricultural robots avoid fawns and ground-nesting animals",
+   "actor": "farm machinery makers",
+   "outcome": "wild animals killed in mowing",
+   "sign": "good",
+   "share": 0.004,
+   "decision": "left-out",
+   "note": "Animal-only; no anchor; well under 1% of the result."
+  },
+  {
+   "route": "General-purpose robots learn to avoid animals",
+   "actor": "AI labs and robot makers",
+   "outcome": "future harms avoided",
+   "sign": "good",
+   "decision": "left-out",
+   "note": "After the years counted; unsized.",
+   "share": 0.01
+  },
+  {
+   "route": "Version: livestock digital twins and farm robots designed for welfare",
+   "actor": "farm robot makers, researchers",
+   "outcome": "farmed animals' suffering",
+   "sign": "good",
+   "share": 0.004,
+   "decision": "ruled-out",
+   "note": "Version not chosen: animal-only and few animals within five years. Quick estimate: livestock digital twins are mostly at the conceptual stage (Abdelrahman et al. 2026), and farm robots built with better animal models in the five years might reach a few million animals with a small change each (about 0.01 suffering-adjusted days), a few tens of thousands of days before the same adjustments: well under 1% of the result, against the road version's people's value."
+  },
+  {
+   "route": "Digital twins replace some animal experiments",
+   "actor": "researchers, regulators",
+   "outcome": "lab animals not used",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "Not this idea's repository (behaviour near machines and roads)."
+  },
+  {
+   "route": "Crash-test programmes (Euro NCAP, IIHS) and braking rules add animal scenarios",
+   "actor": "test bodies, NHTSA",
+   "outcome": "collisions averted",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "Same change as the modelled route: a test body adopting the data is one of the adopters in p_success, and its reach is covered_share's high end."
+  },
+  {
+   "route": "Companies pay for or contribute data",
+   "actor": "carmakers, labs",
+   "outcome": "funding",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "Not a route: co-funding, which lowers attribution_share_shared."
+  },
+  {
+   "route": "Harm: crashes from braking for animals",
+   "actor": "drivers",
+   "outcome": "rear-end crashes",
+   "sign": "harm",
+   "decision": "ruled-out",
+   "note": "Same change as the modelled route, netted inside collision_reduction (the share of collisions averted, net of crashes caused by braking)."
+  },
+  {
+   "route": "Harm: better animal models make culling, hunting or pest-control robots more effective",
+   "actor": "robot makers",
+   "outcome": "animals killed",
+   "sign": "harm",
+   "share": 0.01,
+   "decision": "catch-all",
+   "rows": [
+    "unmodelled_benefits_adj"
+   ],
+   "note": "Dual use; about -1%, netted in unmodelled_benefits_adj."
+  },
+  {
+   "route": "The rest of a deer's life after a collision averted",
+   "actor": "-",
+   "outcome": "wild animal welfare",
+   "sign": "good",
+   "decision": "left-out",
+   "note": "Sign unknown (normalization.md 2.25): no sourced figure says whether a wild deer's life is good or bad on balance. Share 0 at the site's rule; its size is unknown.",
+   "share": 0.0
   }
  ],
  "rows": [
@@ -498,12 +660,33 @@
    "explainer": "Deaths in US crashes in which a vehicle hit an animal (FARS, which doesn't record the species; 77% of the struck animals were deer in a review of 147 fatal crashes in 2000-2002). Crashes in which a driver swerved and missed the animal are not in this count."
   },
   {
+   "id": "other_markets_harm_vs_us",
+   "domain": "positive",
+   "section": "people",
+   "label": "People killed or injured per collision in the other markets, as a multiple of the US rate",
+   "format": "multiple",
+   "value": {
+    "low": 0.25,
+    "best": 0.5,
+    "high": 1.5
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Destatis, General causes of accidents involving personal injury",
+    "url": "https://www.destatis.de/EN/Themes/Society-Environment/Traffic-Accidents/Tables/general-causes-of-accidents-involving-personal-injury.html",
+    "quote": "Wild animals on the carriageway 2,549 2,412 2,351 2,268",
+    "note": "2025, 2024, 2023, 2022. Insured collisions in 2023: GDV, as reported by autohaus.de on 7 October 2024 (https://www.autohaus.de/nachrichten/schadenbusiness/warnung-vor-crashs-mit-wildtieren-mehr-als-750-unfaelle-taeglich-3561936): 'Die deutschen Autoversicherer haben 2023 über 280.000 Wildunfälle mit kaskoversicherten Autos registriert'. Deaths: GDV, as reported by web.de in December 2017 (https://web.de/magazine/auto/rekordhoch-deutschland-tag-passieren-720-wildunfaelle-32675770): 'durchschnittlich ist es sogar ein Dutzend Unfalltote durch Wildunfälle', with 264,000 insured collisions in 2016.",
+    "retrieved": "2026-12-03"
+   },
+   "explainer": "Our judgment. Germany, the largest of the other markets, in one year, 2023: over 280,000 insured collisions with game (GDV) and 2,351 crashes with injuries caused by game on the road (Destatis), under half the US rate of people injured per collision. Deaths are about a dozen a year on average (GDV, as reported in 2017, when it counted 264,000 insured collisions in 2016), roughly 4 to 5 per 100,000 collisions against {{row:deaths_per_collision}} per collision in the US (about 14 per 100,000). Roe deer are smaller than white-tailed deer and most collisions are at lower speeds. Moose collisions in Sweden, Norway and Finland are deadlier, and an older Europe-wide estimate (about 300 deaths a year, Bruinderink and Hazebroek 1996) is higher. 0.5, from 0.25 to 1.5: the US rate applied unchanged, as this model first did, more likely overstates the other markets' deaths and injuries than understates them."
+  },
+  {
    "id": "deaths_per_collision",
    "section": "people",
    "label": "People killed per animal-vehicle collision",
    "format": "small",
-   "formula": "us_animal_collision_deaths / us_collisions_per_year",
-   "explainer": "US deaths over US collisions, the same rate applied to the other markets counted."
+   "formula": "us_animal_collision_deaths / us_collisions_per_year * (1 + other_markets_vs_us * other_markets_harm_vs_us) / (1 + other_markets_vs_us)",
+   "explainer": "US deaths over US collisions, with the other markets' collisions at their own rate (the multiple above), averaged over all the collisions counted."
   },
   {
    "id": "value_per_death",
@@ -539,8 +722,8 @@
    "section": "people",
    "label": "People injured per animal-vehicle collision",
    "format": "small",
-   "formula": "us_animal_collision_injuries / us_collisions_per_year",
-   "explainer": "US injuries over US collisions."
+   "formula": "us_animal_collision_injuries / us_collisions_per_year * (1 + other_markets_vs_us * other_markets_harm_vs_us) / (1 + other_markets_vs_us)",
+   "explainer": "US injuries over US collisions, with the other markets' collisions at their own rate (the multiple above), averaged over all the collisions counted."
   },
   {
    "id": "dalys_per_injury",
@@ -748,6 +931,21 @@
    "explainer": "The product of the adjustments above, applied alike to the animals' suffering and to the people's safety."
   },
   {
+   "id": "unmodelled_benefits_adj",
+   "domain": "share",
+   "section": "adjustments",
+   "label": "Effects not modelled, as a share of the people's value",
+   "format": "percent",
+   "value": {
+    "low": 0,
+    "best": 0.15,
+    "high": 0.3
+   },
+   "kind": "judgment",
+   "explainer": "Mostly crashes in which a driver swerves to miss an animal and leaves the road, which the deaths row leaves out: the AAA Foundation's 2026 study (Crashes Involving Animals: Prevalence and Characteristics) counts 277 deaths a year in 2020-2024 in crashes in which a driver struck or tried to avoid an animal (353,800 police-reported crashes, 49,725 injuries), against IIHS's 210 in collisions with animals in 2024, so about a third more deaths; deaths are a bit under half the people's value, and better detection should avert many of those swerves as well as the collisions. Net of a small harm, better animal models making culling or pest-control robots more effective (about -1%). Our judgment: 15%, from 0 to 30%. It applies to the people's value only; like that value, it is a side effect, counted at the side-effects weight.",
+   "side_effect": "added"
+  },
+  {
    "id": "outcome_total",
    "section": "outcome",
    "label": "Suffering averted (SADs)",
@@ -778,8 +976,8 @@
    "label": "Value to people of the deaths and damage averted (units of value)",
    "format": "number",
    "unit": "units of value",
-   "formula": "collisions_averted * uov_people_per_collision",
-   "explainer": "Collisions averted × the deaths and damage each causes, valued."
+   "formula": "collisions_averted * uov_people_per_collision * (1 + unmodelled_benefits_adj)",
+   "explainer": "Collisions averted × the deaths and damage each causes, valued, plus the swerve crashes not modelled (the share above)."
   },
   {
    "id": "dalys_people_total",
@@ -787,8 +985,8 @@
    "label": "Injuries averted, in healthy years (DALYs)",
    "format": "number",
    "unit": "DALYs",
-   "formula": "collisions_averted * dalys_people_per_collision",
-   "explainer": "Collisions averted × the healthy years their injuries cost."
+   "formula": "collisions_averted * dalys_people_per_collision * (1 + unmodelled_benefits_adj)",
+   "explainer": "Collisions averted × the healthy years their injuries cost, plus the swerve crashes not modelled (the share above)."
   },
   {
    "id": "staff_cost_share",

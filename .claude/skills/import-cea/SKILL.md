@@ -202,7 +202,7 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
 - Outcomes not on the scale (papers, people reached, policy wins) need a bridge: our judgments, with
   ranges and reasons, in an `ours` section; a model without one isn't finished.
 
-## 6. Ranking and the charity record
+## 6. Ranking, the charity record, giving routes (giving-routes skill)
 
 - Rules in src/engine/ranking.ts: per evaluator and program, the newest model by `source.published`
   (the sheet's own date, not the first grant page that links it) counts, hand-built or bulk alike
@@ -237,7 +237,7 @@ writeups/sinergia-animal.md and writeups/givedirectly.md:
 - "Where we differ": one bullet per changed-for-consistency row and per step of ours (species
   weights, discounting, value of life, staff pay, credit by share of resources), with the
   evaluator's number.
-- Links, summaries, sub-pages: references/pages.md.
+- Links: references/pages.md.
 - Plain language. Glossary terms (SADs, WELLBYs, DALYs, units of value, funging, leverage,
   counterfactual, moral weight, welfare range) get info tips from src/lib/glossary.ts: don't define
   them inline.

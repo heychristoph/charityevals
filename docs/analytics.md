@@ -52,7 +52,7 @@ fields at the end, never reorder.
 | --- | --- | --- | --- |
 | `page_view` | | | |
 | `session_start` | | | (sent once on "Accept", with the page it happened on; not a view) |
-| `donate_click` | `charity_page` or `rankings` | | |
+| `donate_click` | `charity_page` or `rankings` | the route: `charity` (its own entity), an intermediary id from `giving/intermediaries.json`, or `direct` (its donate link, no route checked for the country) | |
 | `assumption_change` | assumption id | `higher`, `lower`, `default`, `on`, `off` | new value (sent 1.5 s after the slider settles) |
 | `assumption_reset` | | | how many were changed |
 | `link_copy` | | | how many were changed |

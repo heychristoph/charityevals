@@ -29,6 +29,29 @@ references/idea-rows.md (Conventions I1–I10) and these checks:
 - **Life stage** (I10): the animals counted at the stage the change touches, the figure pricing that
   stage, the shared stage weight.
 
+## Routes (steelman audit; build-cea references/impact-routes.md)
+
+Before reading the model's `routes`, its write-up's route table or its `gaps`, write your own list from
+the source page and the lenses of impact-routes.md section 1 (the source's own reasons first, then the
+lenses, harms included, then two or three versions of the programme the source allows), each with a
+quick estimate in the model's units. Then compare:
+
+- **A route missed** (not in `routes`), or ruled out without a reason that holds: a finding sized by
+  its quick estimate against the result (over 25%: high; 10–25%: medium), with the branch to add (the
+  recipe, its rows, their anchors).
+- **A route left out or in a catch-all at a fifth or more of the total**: high (common-misses 8).
+- **The easy version**: a version the source allows that the quick estimates put well above the one
+  modelled, not considered or dismissed without a reason: sized the same way.
+- **Counted twice**: two modelled routes ending in the same change without one count (impact-routes.md
+  section 4: the shared change once, a multiplier as the increase only, money at the value before the
+  improvement, nested counterfactuals); the sum of routes above the ceiling from the top. Sized as any
+  double counting.
+- **A steelman that inflated**: a parameter raised past its anchor's best guess to "steelman" the idea
+  (principle 2), or harms searched less than gains.
+
+Your own list goes in the audit file under "## Routes", with each route's status (modelled, gap,
+ruled out with a reason that holds, missed).
+
 ## Checklist
 
 - [ ] Success counted twice: `success_adj` *and* an evidence, implementation or `p_success` cut for "the
@@ -40,3 +63,6 @@ references/idea-rows.md (Conventions I1–I10) and these checks:
 - [ ] Others' work claimed: units an existing charity already serves (or will) counted as the idea's.
 - [ ] Founders' or funders' alternatives subtracted.
 - [ ] An incubator's own cost-effectiveness, or another charity's result, used as an input.
+- [ ] A route the source names, or a lens finds, missing from `routes`; a route of a fifth or more left
+      out; a stronger version of the programme not considered.
+- [ ] Two routes counting the same change; a steelman that raised parameters instead of adding routes.

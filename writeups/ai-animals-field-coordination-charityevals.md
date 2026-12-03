@@ -12,6 +12,21 @@ Nobody runs this as their main work. The nearest: Eurogroup for Animals and the 
 
 ### How the impact would happen
 
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Partner groups' policy and corporate teams file comments early or time campaigns after an alert | modelled | about three quarters | the idea's main work |
+| Partners onboarded to shared tools save staff time | catch-all | about a tenth | no anchor for the hours saved; in the side effects only in part |
+| Content gaps spotted: partners' outreach teams create or share content in time | catch-all | about a tenth | no anchor for alerts' pull on content work; in the side effects only in part |
+| AI x Animals groups outside the farmed-animal movement as partners | catch-all | a few percent | a pool of a few million dollars a year |
+| Harm: partners' time on alerts that change nothing, and alert fatigue | catch-all | a few percent, against | netted inside the side effects |
+| Partner staff learn to watch technology and policy and carry it to other groups | left out | unsized | no anchor; small within five years |
+| Rules and company decisions changed by partners' comments | ruled out | none | the same change as the main route, valued by the shared rule for shifted spending |
+| Partners keep watching and acting after year five | ruled out | none | the site's rule for ideas: nothing after the budget's years counts |
+| Harm: an alert pulls a group off better work | ruled out | none | inside the evidence adjustment, as the main route's net change |
+| Version: a shared-tools service as the main work | ruled out | none | no anchor for uptake; about a tenth the size of the alerts version |
+
+The version modelled is the alerts service (the source's first and fourth examples as one programme), since it is the one whose effect can be anchored, on Animal Ask's record of decisions changed, and by a quick estimate it is several times larger than a shared-tools service. Ceiling: at the defaults its alerts change about {{row:informed_money}} of partners' spending over the five years, out of about {{row:gov_business_advocacy_spending}} a year the movement spends on work aimed at governments and companies, well under one percent of it.
+
 A group's policy team learns from an alert that a rule on, say, automated monitoring of farmed animals is open for comment, or that a development bank is about to fund an intensive farm with a technology the group has campaigned against elsewhere, and files an expert comment early or moves a campaign to the weeks before the decision, instead of missing it or doing something else. The money would have been spent on farmed animals anyway; the good the charity does is the difference between what that money now does and what it would have done. The groups do the work, so they keep most of the credit.
 
 ### How the model works
@@ -21,7 +36,7 @@ A group's policy team learns from an alert that a rule on, say, automated monito
 - **The spending changed**: {{row:share_changed}} of the spending informed goes to a different use or a different time because of an alert, against what the groups' own staff, agency notices and coalition e-mails already tell them, and {{row:counterfactual_adj}} of that the named coordinators' own work would not have changed anyway. Alerts are acted on from about {{row:years_until_first_use}} years after the gift to the end of the fifth year, each year discounted.
 - **Its value**: the shared rule for money all shifted. Each dollar changed counts for the gain of the animal-welfare charities on this site, read live, over an ordinary animal charity, times the mobiliser's share (the groups do the work). Then {{row:evidence_adj}} of that gain is counted as real, for whether the action an alert prompts beats the work it displaces, and the site's missing-data discount applies.
 - **Success**: the shared chance that a new organisation succeeds, {{row:organisation_success}}, drawn as one event, with the shared failure branch for a meta organisation (one that doesn't succeed changes a fifth as much while it runs, and spends three years of budget): a success step of {{row:success_adj}}.
-- **Side effects**: partners onboarded to shared tools and content gaps spotted, against partners' time on alerts that change nothing and alert fatigue: {{row:research_side_effects}} added.
+- **Side effects**: partners onboarded to shared tools and content gaps spotted, against partners' time on alerts that change nothing and alert fatigue: {{row:research_side_effects}} added. Sized on their own, shared tools and content would each add about a tenth (+11%); the side effect holds them only in part.
 
 ### What drives the result
 
@@ -41,14 +56,14 @@ No draw of the simulation is zero: a new organisation that doesn't succeed still
 
 ### What isn't modelled
 
-- **The other two examples.** Onboarding groups to shared tools and spotting content gaps are counted only as a small side effect; a charity built around them would need its own model.
+- **The other two examples.** Onboarding groups to shared tools and spotting content gaps are counted only in part, in a small side effect, though each would add about a tenth (+11%) if sized on its own: freed staff time is new capacity, and content work is outreach spending the main route does not touch. Neither has an anchor; a charity built around them would need its own model. AI x Animals groups outside the farmed-animal movement as partners (a few percent) and partner staff who learn the skill and carry it elsewhere (unsized) are also left to this catch-all.
 - **Rules won.** The model does not count animals under rules the partners' comments change; it values the changed work at the animal-welfare charities' average gain over an ordinary animal charity, the site's rule for spending all shifted, since which rules would change is unknown.
 - **Use after the fifth year.** Partners trained to watch technology and policy go on doing it; only spending changed within the five years counted is counted.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Preflight passes with no blocking problem. The first independent audit (audit-cea, idea models) found no high finding and two mediums, both fixed: the share of the groups' spending the alerts reach was cut from 5% to 3% (1% to 10%), since its only sourced comparable, Animal Ask, informs about $0.94 million a year, a seventh of the old reach, on about a third of the budget; and that reach is now taken at full size and ramped with the budget over the years used (reach_ramp), instead of counted at full size from the first alert. Its lows were also taken up: the share an alert changes is now anchored on Animal Ask's observed rate of decisions changed, the evidence adjustment is relabelled for the question it asks (whether a prompted action beats the work it displaces) and keeps the shared recipe for spending research or advice changes, the survey's figures are put in 2026 prices, and the countries' weights now match the survey's regions. Together these lower the result by about half.
+Preflight passes with no blocking problem. The first independent audit (audit-cea, idea models) found no high finding and two mediums, both fixed: the share of the groups' spending the alerts reach was cut from 5% to 3% (1% to 10%), since its only sourced comparable, Animal Ask, informs about $0.94 million a year, a seventh of the old reach, on about a third of the budget; and that reach is now taken at full size and ramped with the budget over the years used (reach_ramp), instead of counted at full size from the first alert. Its lows were also taken up: the share an alert changes is now anchored on Animal Ask's observed rate of decisions changed, the evidence adjustment is relabelled for the question it asks (whether a prompted action beats the work it displaces) and keeps the shared recipe for spending research or advice changes, the survey's figures are put in 2026 prices, and the countries' weights now match the survey's regions. Together these lower the result by about half. A route audit (2026-12-03) listed the ways the alerts could do good or harm, sized each, and set out the two catch-all examples (about +11% each), the smaller routes and the routes ruled out as double counts; the result did not change.
 
 ### Sources
 

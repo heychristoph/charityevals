@@ -3,7 +3,7 @@
 //   npm run check            all models
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { buildLibrary, assumptionValues, compute, comparable } from "../src/engine/model";
+import { buildLibrary, assumptionValues, compute, comparable, isIdeaCharity } from "../src/engine/model";
 import { checkModel } from "../src/engine/check-model";
 import { checkCharityStory, checkStory, storyValueSets } from "../src/engine/story";
 import { primaryModel, rankingPlan } from "../src/engine/ranking";
@@ -12,6 +12,7 @@ import { judgmentShare, modelFlags, modelRange } from "../src/engine/figures";
 import { comparisonFindings, namesFor } from "../src/engine/lint";
 import { checkProseNumbers } from "../src/engine/prose-numbers";
 import { brokenSiteLinks, sitePaths } from "../src/engine/site-links";
+import { ageInDays, loadGiving, RECHECK_DAYS } from "../src/lib/giving";
 
 const root = join(import.meta.dirname, "..");
 
@@ -119,6 +120,36 @@ if (!only) {
 for (const m of lib.models.values()) {
   if (only && m.id !== only) continue;
   for (const f of checkProseNumbers(m.id)) if (f.severity === "high") errors.push(`${m.id} ${f.field}: ${f.message}`);
+}
+
+// Where gifts are tax-deductible (giving/, docs/giving.md): every route names a known charity and
+// intermediary, real country codes and a source; every charity that isn't an idea has its own file (its
+// registered entities checked), and files not re-checked within a year are listed (scripts/giving-links.ts).
+{
+  const dir = (d: string) => (existsSync(join(root, d)) ? jsonFiles(join(root, d)).map(read) : []);
+  const giving = loadGiving(
+    read(join(root, "giving/intermediaries.json")),
+    dir("giving/charities"),
+    new Set(lib.charities.keys()),
+    new Map([...lib.charities.values()].map((c) => [c.id, c.name])),
+    dir("giving/lists"),
+  );
+  errors.push(...giving.errors);
+  for (const c of lib.charities.values()) {
+    if (isIdeaCharity(lib, c.id)) continue;
+    if (!giving.files.has(c.id))
+      errors.push(`${c.id}: no giving/charities/${c.id}.json: check where a gift to it is tax-deductible (docs/giving.md, .claude/skills/giving-routes)`);
+    else {
+      const g = giving.byCharity.get(c.id)!;
+      if (!g.ways.length && !g.none) errors.push(`giving/charities/${c.id}.json: no route and no \`none\` saying why`);
+    }
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const stale = [
+    ...dir("giving/charities").map((f) => ({ file: `giving/charities/${f.charity}.json`, checked: f.checked as string })),
+    ...dir("giving/lists").map((f) => ({ file: `giving/lists/${f.intermediary}.json`, checked: f.checked as string })),
+  ].filter((f) => ageInDays(f.checked, today) > RECHECK_DAYS);
+  if (stale.length) console.warn(`\n${stale.length} giving file(s) not checked for over ${RECHECK_DAYS} days (npx tsx scripts/giving-links.ts --stale):\n` + stale.map((f) => `  ! ${f.file} (${f.checked})`).join("\n"));
 }
 
 if (errors.length) {

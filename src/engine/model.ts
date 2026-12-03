@@ -302,6 +302,7 @@ export function* buildLibrarySteps(
       destination_reads: file.destination_reads ?? parent?.destination_reads,
       missing_data: file.missing_data ?? parent?.missing_data,
       gaps: file.gaps ?? parent?.gaps,
+      routes: file.routes ?? parent?.routes,
       mobilised: file.mobilised ?? parent?.mobilised,
       charity: file.charity ?? parent?.charity ?? "",
       owner: file.owner ?? parent?.owner ?? "",
