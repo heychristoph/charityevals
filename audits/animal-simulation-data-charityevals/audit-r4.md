@@ -1,6 +1,6 @@
 # Audit: animal-simulation-data-charityevals, round 4
 Result: 3.114 ced/$ = 3.555e-4 years of healthy life per 1,000 dollars (range 0.000 – 0.009869, 83% of draws at or below zero, as audit-model prints them: the page's); cause median 1.676e-4 (×2.1). Verdict: pass.
-Model-sha: e74a7ad6fbd268e03eda1e5dacb7e5ce8387422482cb00134f92ca692e99760a
+Model-sha: 293831fea0bcedd7511ff0989a46d5d1691d09cb719968f8b80f9cc5e06d3b84
 Rules: 0.7.1
 Scope: a full audit of what the steelman route audit changed (working tree against HEAD cbffbb50). New: other_markets_harm_vs_us (other markets' deaths and injuries per collision as a multiple of the US rate, 0.5, 0.25–1.5), folded into deaths_per_collision and injuries_per_collision. Also new: a catch-all `unmodelled_benefits_adj` (+15%, 0–30%) on the people's value only, mostly swerve crashes, net of a dual-use harm. Plus `routes`, `gaps` and the write-up. The collision chain, repair costs, budget and success step are unchanged since round 3 and not re-audited. The version is the source's own example (animasim's deer on a highway).
 Preflight: pass (no blocking line). Output:
@@ -53,3 +53,5 @@ Counted twice: no. One collision is valued once for the animal and once for the 
 1. $side_effect_weight (shared), 2. covered_share (judgment), 3. collision_reduction (judgment), 4. $mobiliser_share, 5. $win_years_counted (shared). Then $missing_data_discount, p_success, attribution_share_shared, counterfactual_adj.
 The result is ×2.1 the cause's median, within 10×. The spread low is said in the summary.
 What would most improve the model: a measured effect of animal scenarios in AEB testing on deer-strike rates (covered_share and collision_reduction).
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (citations, route names, dated figures); headline as the round printed it. Mechanical: headline unchanged, against HEAD.

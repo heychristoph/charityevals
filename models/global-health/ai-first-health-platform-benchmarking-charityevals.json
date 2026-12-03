@@ -243,7 +243,8 @@
       "share_reformed_if_adopted": "How much of the platforms' spending would the recommended reforms change?",
       "attribution_share_shared": "How much of the push for those reforms is this group's?",
       "fte_at_scale": "How many people does an AI-first team need to cover twenty platforms?",
-      "organisation_success": "How likely is a new charity to keep going past its first two years?"
+      "organisation_success": "How likely is a new charity to keep going past its first two years?",
+      "ds_share_shifted": "How much of donors' contributions would move toward better-ranked platforms?"
     },
     "steps": [
       {
@@ -259,8 +260,16 @@
         "text": "dollars a year of the platforms' health spending put to better use, if the charity keeps going"
       },
       {
-        "op": "× {result / (1000 * units_affected_per_year * p_success * implementation_adj / cost_total)}",
+        "op": "× {result * (downstream_value * total_adj / (downstream_value * total_adj + ds_downstream_value * ds_total_adj)) / (1000 * units_affected_per_year * p_success * implementation_adj / cost_total)}",
         "text": "years of healthy life per dollar reformed, for the gain in what that dollar does over the years a reform counts, at the charity's share of the credit and after the chance it closes"
+      },
+      {
+        "total": "result * (downstream_value * total_adj / (downstream_value * total_adj + ds_downstream_value * ds_total_adj))|y",
+        "text": "years of healthy life per $1,000 from reforms the platforms adopt"
+      },
+      {
+        "op": "+ {result * (1 - (downstream_value * total_adj / (downstream_value * total_adj + ds_downstream_value * ds_total_adj)))|y}",
+        "text": "from donors moving pledges toward better-ranked platforms"
       },
       {
         "total": "result|y",
@@ -712,7 +721,8 @@
         "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "Our judgment: donors cite a ranking in replenishment decisions only once it is known and trusted at their capitals, as Publish What You Fund's Aid Transparency Index became for transparency after several rounds (Honig and Weaver 2019). Within five years, 30%, from 10% to 50%."
+      "explainer": "Our judgment: donors cite a ranking in replenishment decisions only once it is known and trusted at their capitals, as Publish What You Fund's Aid Transparency Index became for transparency after several rounds (Honig and Weaver 2019). Within five years, 30%, from 10% to 50%. One event: donors either come to rely on the ranking within the years counted or they don't.",
+      "single_event": true
     },
     {
       "id": "ds_units_affected_per_year",
@@ -874,7 +884,7 @@
       "label": "Gain per dollar of contributions redirected between platforms, for a year (units of value)",
       "format": "small",
       "formula": "(ds_better_value_per_dollar - ds_worse_value_per_dollar) * ds_rank_tracks_value",
-      "explainer": "Contributions moved count only for the gain over where they were going (normalization.md 2.8: money all shifted), at the destination's value before any reform; a donor that cuts instead is the harm in ranking_misuse_side_effect, never this."
+      "explainer": "Contributions moved count only for the gain over where they were going (normalization.md 2.20 and 2.24: redirected public money earns only the gain at its known use's figure, the donors under the mobiliser's share), at the destination's value before any reform; a donor that cuts instead is the harm in ranking_misuse_side_effect, never this."
     },
     {
       "id": "ds_downstream_value",
