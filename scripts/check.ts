@@ -11,6 +11,7 @@ import { sensitivity } from "../src/engine/sensitivity";
 import { judgmentShare, modelFlags, modelRange } from "../src/engine/figures";
 import { comparisonFindings, namesFor } from "../src/engine/lint";
 import { checkProseNumbers } from "../src/engine/prose-numbers";
+import { loadGiving } from "../src/lib/giving";
 
 const root = join(import.meta.dirname, "..");
 
@@ -95,6 +96,18 @@ for (const m of lib.models.values()) {
   if (only && m.id !== only) continue;
   for (const f of checkProseNumbers(m.id)) if (f.severity === "high") errors.push(`${m.id} ${f.field}: ${f.message}`);
 }
+
+// Where gifts are tax-deductible (giving/, docs/giving.md): every route names a known charity and
+// intermediary, real country codes and a source.
+const givingDir = join(root, "giving/charities");
+errors.push(
+  ...loadGiving(
+    read(join(root, "giving/intermediaries.json")),
+    existsSync(givingDir) ? jsonFiles(givingDir).map(read) : [],
+    new Set(lib.charities.keys()),
+    new Map([...lib.charities.values()].map((c) => [c.id, c.name])),
+  ).errors,
+);
 
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):\n` + errors.map((e) => `  ✗ ${e}`).join("\n"));
