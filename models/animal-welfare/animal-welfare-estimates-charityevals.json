@@ -14,7 +14,7 @@
   "url": "https://charityevals.org/ideas",
   "checked": "2026-12-02"
  },
- "summary": "An idea, not a charity: the charityevals owner's idea of research that pins down the guessed numbers animal cost-effectiveness analyses rest on. This model fills it in (the version is ours) as a small research charity that keeps an open register of those figures with their ranges, built with AI-assisted literature synthesis, runs a yearly structured expert elicitation, and commissions two to four studies a year on the figures whose value of information is highest (the species welfare ranges and the suffering each welfare change spares above all), for evaluators and funders to read. The good is counted as the better choices behind about {{row:grants_informed}} of funders' farmed animal grants, worth about {{row:gain_on_grants}} of extra animal-charity spending, plus the extra giving the estimates persuade, about {{row:money_moved}}, the branch resting on the least evidence. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty in these judgments. The biggest is the persuaded giving, which carries most of the result and rests on the least evidence; then how much better funders' choices get when the figures are known (the site's own value-of-information runs say a few per cent) and how far research can narrow figures that are partly value judgments.",
+ "summary": "An idea, not a charity: the charityevals owner's idea of research that pins down the guessed numbers animal cost-effectiveness analyses rest on. This model fills it in (the version is ours) as a small research charity that keeps an open register of those figures with their ranges, built with AI-assisted literature synthesis, runs a yearly structured expert elicitation, and commissions two to four studies a year on the figures whose value of information is highest (the species welfare ranges and the suffering each welfare change spares above all), for evaluators and funders to read. The good is counted as the better choices behind about {{row:grants_informed}} of funders' farmed animal grants, worth about {{row:gain_on_grants}} of extra animal-charity spending, plus the extra giving the estimates persuade, about {{row:money_moved}}, the branch resting on the least evidence. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty in these judgments. The biggest are how much animals count against people and the persuaded giving, which carries most of the result and rests on the least evidence; then how much better funders' choices get when the figures are known (the site's own value-of-information runs say a few per cent) and how far research can narrow figures that are partly value judgments.",
  "source": {
   "publisher": "charityevals",
   "title": "charityevals' estimate: Better animal welfare estimates, an idea for a new charity (2026)",
@@ -147,7 +147,7 @@
    },
    {
     "op": "× {result / (1000 * grants_informed / cost_total)}",
-    "text": "years of healthy life per dollar of grants informed, both branches together: the few per cent of extra good the better choices do, and the giving persuaded (most of the result), after the share of the gain that is real, the missing-data discount, the charity's share of the credit and the chance it fails"
+    "text": "years of healthy life per dollar of grants informed, both branches together: the few per cent of extra good the better choices do, with their side effects, and the giving persuaded (most of the result), after the share of the gain that is real, the missing-data discount, the charity's share of the credit and the chance it fails"
    },
    {
     "total": "result|y",
@@ -723,12 +723,12 @@
    "id": "research_side_effects",
    "domain": "signed",
    "section": "effect",
-   "label": "Side effects of the estimates beyond the money counted, as a share of its value",
+   "label": "Side effects of the estimates beyond the money counted, as a share of the value of funders' better choices",
    "format": "percent",
    "value": {
-    "low": -0.1,
-    "best": 0.15,
-    "high": 0.6
+    "low": -0.2,
+    "best": 1.0,
+    "high": 3.0
    },
    "kind": "judgment",
    "source": {
@@ -737,7 +737,7 @@
     "quote": "I'm pleased to see the government implementing a central recommendation of my team's report.",
     "retrieved": "2026-12-02"
    },
-   "explainer": "Good and harm the two branches leave out. Positive: laws and standards that draw on the estimates, as the UK government's commissioned review of decapod and cephalopod sentience (Birch et al., 2021) brought crabs, lobsters and octopuses into the Animal Welfare (Sentience) Act 2022; campaigners' choice of asks; and evaluators' recommendations followed by donors outside the funders counted in grants_reading_estimates. Negative: firm-looking numbers lend false precision to guesses, and low estimates for fish, shrimp or insects can be used to deprioritise animals whose figures are only unknown. Estimates that point the wrong way are in evidence_adj, not here. +15%, from −10% to +60%, our judgment.",
+   "explainer": "Good and harm the two branches leave out, sized against the funders' better choices (informed_money_value), because they come from the same thing, better figures in use, and not from the persuaded giving: a share of the whole would also scale the persuaded giving, which these routes don't depend on. Positive: laws and standards that draw on the estimates, as the UK government's commissioned review of decapod and cephalopod sentience (Birch et al., 2021) brought crabs, lobsters and octopuses into the Animal Welfare (Sentience) Act 2022; campaign groups' choice of asks and programmes with their own money; an incubator (Ambitious Impact) choosing which animal charities to found (one to two a year: one in the year to March 2025, @meta.aim_founded_2025_animal; at about $0.5M a year each over five years, 60% of the choice turning on these figures, the builds-and-ideas gain of 17% if they were known and the same 20% realised and 45% not done otherwise, a quarter to a half of the funders' gain); and evaluators' recommendations followed by donors outside the funders counted. Negative: firm-looking numbers lend false precision to guesses, and low estimates for fish, shrimp or insects can be used to deprioritise animals whose figures are only unknown. Estimates that point the wrong way are in evidence_adj, not here. Before this was restated, the side effects were 15% of the whole result, about half the funders' gain; with the incubator route added, 100% of the funders' gain (the route audit's own estimates come to about 150% before the harms), from −20% (false precision outweighs the rest) to +300% (the estimates reach law, as the decapod review did), our judgment.",
    "side_effect": "added"
   },
   {
@@ -745,8 +745,8 @@
    "section": "effect",
    "label": "Value of the grants its estimates change and the giving they persuade, after side effects and the success step (units of value)",
    "format": "small",
-   "formula": "(informed_money_value + money_moved * moved_dollar_net_value * evidence_adj * missing_data_adj) * (1 + research_side_effects) * success_adj",
-   "explainer": "The grants its estimates change, all shifted, at the gain of the cause's charities over an ordinary animal charity, plus the giving they persuade at the shared value of a dollar moved, both after the evidence and missing-data steps, with the side effects, times the success step."
+   "formula": "(informed_money_value * (1 + research_side_effects) + money_moved * moved_dollar_net_value * evidence_adj * missing_data_adj) * success_adj",
+   "explainer": "The grants its estimates change, valued at the gain they bring at the cause's charities, with the side effects that come from the same better figures, plus the giving they persuade at the shared value of a dollar moved, both after the evidence and missing-data steps, times the success step."
   },
   {
    "id": "careers_changed",
@@ -894,9 +894,9 @@
  },
  "gaps": [
   {
-   "what": "Laws, standards and campaign asks that draw on the estimates",
+   "what": "Laws, standards, campaign groups' asks and an incubator's choice of charities that draw on the estimates",
    "handling": "catch-all",
-   "note": "The policy route, as the UK government's 2021 review of decapod and cephalopod sentience brought them into the Animal Welfare (Sentience) Act 2022, is carried in the side effects (research_side_effects), not a branch of its own: no source says how often estimates reach law. Modelling it would move the result up."
+   "note": "Carried in the side effects (research_side_effects, as a share of the funders' better choices), not branches of their own: the policy route, as the UK government's 2021 review of decapod and cephalopod sentience brought crabs, lobsters and octopuses into the Animal Welfare (Sentience) Act 2022; campaign groups choosing asks and programmes with their own money; and Ambitious Impact choosing which animal charities to found. No source says how often estimates reach law or an incubator's choice. Modelling them would move the result up."
   },
   {
    "what": "Charity-specific judgments: which pledges a campaign caused, how many years earlier, its share of credit",
@@ -904,14 +904,19 @@
    "note": "These differ more between two models of one charity (ACE's 2025 and 2026 sheets for Sinergia Animal are 43 times apart) than any shared figure moves it, but the value-of-information runs behind choice_gain_if_known vary only shared figures. A register that also pinned these down would gain more, so leaving them out moves the result down."
   },
   {
-   "what": "Funders moving money between global health and animals because of the estimates",
-   "handling": "stand-in",
-   "note": "Cross-cause moves turn mostly on value judgments (a chicken's weight against a person's, how much healthy life a day of disabling pain costs) that research narrows but doesn't settle. Any money they move is carried in the persuaded giving (money_moved) and valued by the shared rule for money moved, not at the gap between the causes. It could move the result either way: at the site's default pain conversion, money moved from global health to animals is worth less."
+   "what": "Persuaded giving drawn out of global health, and estimates that move money from animals to global health",
+   "handling": "left-out",
+   "note": "By the site's rule (docs/normalization.md 2.8, November 2026) the shifted half of the persuaded giving is valued against an ordinary animal charity, as for every animal mover. Firmer figures for animals may also draw some giving out of global health, where at the site's default values a dollar does more: at the defaults, if more than about one in two thousand of the shifted giving came from global health, the result would be negative; at Rethink Priorities' weights a tenth would cost about 4% of it. The reverse, figures that weaken the case for animals and move money to global health, would move it up at the defaults. Neither is counted; the first moves the result down."
   },
   {
    "what": "Estimates used after the years counted, and studies reporting after year five",
    "handling": "left-out",
    "note": "Not credited, by the site's rule for ideas; later use is the years-counted slider's question. Moves the result down."
+  },
+  {
+   "what": "AI assistants citing the register when donors ask where to give",
+   "handling": "left-out",
+   "note": "No anchor, and small next to the funders' grants. Moves the result up."
   }
  ]
 }
