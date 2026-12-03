@@ -1,6 +1,6 @@
 # Audit: align-ai-models-animal-welfare-charityevals, round 4
 Result: 0.3411 ced/$ = 3.894e-5 years of healthy life per 1,000 dollars (range 0.000–8.552e-4, 77% of draws at or below zero, as audit-model prints them: the page's); cause median 1.676e-4 (×0.232). Verdict: pass.
-Model-sha: 087c431012c7062388514d3aa366f27149a8a99a542f3e7dffc89cc4c273e94d
+Model-sha: 95f983dcd21e7bd8f5c339133fdb2eabdbfd040203b0855c7b5c6289999a7cab
 Rules: 0.7.1
 Scope: an audit of the parts changed after the steelman route audit, plus the route audit itself. Changed parts: the climate and eaters'-health rows on the meals replaced (`kg_per_tonne` to `ced_from_daly`, with the new shared fact `diet_effects.cn_kg_co2e_per_kg_meat`); the per-message figures moved into the new shared file facts/ai_food_answers.json (rows now read `@ai_food_answers.*`); the new catch-all `open_weight_apps_side_effect`; `credited_meals`; `routes` (new); `gaps`; the summary, story and write-up. The programme is unchanged: a new charity getting Chinese and other non-US or open-weight developers to train and test for care toward animals. Unchanged parts passed rounds 1–3 and are not re-audited. Composition at the defaults: climate 60% of the result, eaters' health 34%, animals 6%. The headline moved from 1.911e-6 (round 3, older rules) to 3.894e-5, almost all of it the two new outcomes: the animals alone are about 2.3e-6.
 Preflight: pass (run for this round, no blocking line). Lows: `share_reached` ×0.1/×5 (a judged share's real spread: false positive, as in rounds 2–3); two routes without a `share` (finding 3); generated files out of date (run `npx tsx scripts/summaries.ts`).
@@ -67,3 +67,5 @@ low generated generated/distributions.json: align-ai-models-animal-welfare-chari
 low generated generated/usage.json: out of date for @ai_food_answers.chatgpt_messages_per_day, @ai_food_answers.cooking_share, @ai_food_answers.health_share, …: run npx tsx scripts/summaries.ts
 passes (no blocking problem)
 ```
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (beneficiaries by share of the result, drivers, route notes); headline as the round printed it. Mechanical: headline unchanged, against HEAD.
