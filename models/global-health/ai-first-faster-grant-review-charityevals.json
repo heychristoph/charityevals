@@ -104,9 +104,11 @@
   ],
   "gaps": [
     {
-      "what": "Federal research funders other than NIH (NSF, DOE, USDA, DoD)",
-      "handling": "left-out",
-      "note": "The source speaks of federal grant review generally; the version modelled works on NIH, the health funder. Reforms other agencies copy are carried by other_uses_side_effect; their own research's value (mostly not health) is out. Would raise the result if counted."
+      "what": "Other federal funders of health research adopt the same changes",
+      "handling": "catch-all",
+      "note": "Carried by other_uses_side_effect: DoD's medical research programmes, the VA, CDC and AHRQ (perhaps a tenth of NIH's base) follow the same Uniform Guidance and cross-agency forms, +6%; no anchor for the share adopted. Raises the result.",
+      "share": 0.06,
+      "of": "result"
     },
     {
       "what": "The value of a dollar of NIH research, valued as a dollar of cardiovascular research",
@@ -114,21 +116,21 @@
       "note": "The site has a shared yield per dollar for cardiovascular research only (facts: cardiovascular_research), so it stands in for NIH's whole portfolio, corrected by yield_vs_cardiovascular (0.5, 0.15 to 1.2: NIH's institute mix weighted by the yields of the site's British Heart Foundation, American Cancer Society, Cancer Research UK and March of Dimes research models), with that field's ages of death. Either way."
     },
     {
-      "what": "Faster awards",
+      "what": "Faster awards: fresher ideas, fewer funding gaps, early-career scientists kept",
       "handling": "left-out",
-      "note": "NIH spends its whole appropriation every year whatever the review speed, so faster review adds no research a year; what it does give, fresher ideas started sooner, fewer gaps in a lab's funding and young researchers kept in science by faster, surer funding, is not sized. Would raise the result a little."
+      "note": "NIH spends its whole appropriation every year whatever the review speed, so faster review adds no research a year; what it does give, fresher ideas started sooner, fewer gaps in a lab's funding and young researchers kept in science by faster, surer funding, is not sized: about +5%, no anchor. Would raise the result a little."
     },
     {
-      "what": "Applicants' and reviewers' time outside the investigators surveyed",
+      "what": "Postdocs', students' and reviewers' requirement time",
       "handling": "left-out",
-      "note": "The FDP survey asks principal investigators; postdocs', students' and peer reviewers' requirement time is not counted beyond institutions' compliance staff. Would raise the result."
+      "note": "The FDP survey asks principal investigators; postdocs', students' and peer reviewers' requirement time is not counted beyond institutions' compliance staff. Applications cost about 13% of the value of grants at two UK funders, most of it borne by applicants (Pollitt et al. 2026), but no source gives the share of non-investigators' time a US reform would free: +5% to +15%, no anchor. Would raise the result."
     },
     {
-      "what": "Other agencies copying the reforms and other uses of the open burden data",
+      "what": "Non-health research and other uses of the open burden inventory",
       "handling": "catch-all",
-      "share": 0.09,
+      "share": 0.04,
       "of": "result",
-      "note": "Carried by other_uses_side_effect (10% on top of the result, about a tenth of the total); no anchor sizes it. Raises the result."
+      "note": "Carried by other_uses_side_effect: researchers funded by NSF, DOE and USDA gain time, counted only for its spillovers into health (+2%), and universities and private funders use the open inventory (+2%); no anchor. Raises the result."
     },
     {
       "what": "Weaker oversight from requirements removed",
@@ -136,6 +138,86 @@
       "share": 0.03,
       "of": "result",
       "note": "Carried by oversight_loss_side_effect (minus 3% of the result). Lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "NIH and OMB cut requirements, freeing investigators' time and universities' compliance costs for research",
+      "actor": "NIH, OMB, universities",
+      "outcome": "more health research",
+      "sign": "good",
+      "share": 0.77,
+      "decision": "modelled",
+      "rows": [
+        "time_gain_if_adopted",
+        "cost_gain_if_adopted",
+        "p_success",
+        "downstream_value",
+        "uov_from_daly"
+      ],
+      "note": "$35bn of NIH extramural research × about 3% more research if adopted × p 0.2, at the yield of a research dollar: the whole modelled value."
+    },
+    {
+      "route": "Other federal funders of health research adopt the same changes",
+      "actor": "OMB, DoD, VA, CDC, AHRQ",
+      "outcome": "more health research",
+      "sign": "good",
+      "share": 0.046,
+      "decision": "catch-all",
+      "rows": [
+        "other_uses_side_effect"
+      ],
+      "note": "Already inside the model's +10% other-uses share, now named: about a tenth of NIH's base under the same Uniform Guidance, +6%. Different grants from NIH's, so not counted twice."
+    },
+    {
+      "route": "Non-health research and other uses of the open burden inventory",
+      "actor": "NSF, DOE, USDA, universities, private funders",
+      "outcome": "research outside health, research gained",
+      "sign": "good",
+      "share": 0.031,
+      "decision": "catch-all",
+      "rows": [
+        "other_uses_side_effect"
+      ],
+      "note": "Already inside the other-uses share: non-health research counted only for its health spillovers (+2%), the inventory's other users (+2%)."
+    },
+    {
+      "route": "Postdocs', students' and reviewers' requirement time",
+      "actor": "research staff, peer reviewers",
+      "outcome": "more research",
+      "sign": "good",
+      "share": 0.077,
+      "decision": "left-out",
+      "note": "The FDP survey asks investigators only; no anchor for others' time freed: +5% to +15%."
+    },
+    {
+      "route": "Faster awards: fresher ideas, fewer funding gaps, early-career scientists kept",
+      "actor": "early-career researchers",
+      "outcome": "research quality, talent kept",
+      "sign": "good",
+      "share": 0.038,
+      "decision": "left-out",
+      "note": "NIH spends its appropriation every year, so no research a year is added; freshness and retention unsized, about +5%."
+    },
+    {
+      "route": "Weaker oversight from requirements removed",
+      "actor": "NIH, the public",
+      "outcome": "misconduct, unsafe research",
+      "sign": "harm",
+      "share": 0.023,
+      "decision": "modelled",
+      "rows": [
+        "oversight_loss_side_effect"
+      ],
+      "note": "-3% (-15% to 0)."
+    },
+    {
+      "route": "Version: all federal research funders through OMB and the FDP from the start",
+      "actor": "OMB, OSTP, all agencies",
+      "outcome": "more research",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "A version not chosen: adds about a tenth of health-research base at a lower chance of adoption; non-health research has little value on the site's scale; quick estimate +5% to +10%, no stronger than NIH first with other agencies following (the catch-all above)."
     }
   ],
   "story": {
@@ -982,7 +1064,7 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Our judgment: NSF, DOE and USDA often adopt NIH's form and reporting changes (the common biosketch and other-support forms are cross-agency), universities and other funders use the open burden inventory, and researchers outside health gain time; none of this is health research, so it counts only for its spillovers into health. 10% on top of the result, from 0 to 30%.",
+      "explainer": "Our judgment of three routes the chain leaves out, sized separately. (1) Other federal funders of health research (DoD's medical research programmes, the VA, CDC, AHRQ, perhaps $3 to 4 billion a year, a tenth of NIH's base) follow the same Uniform Guidance (2 CFR 200) and the cross-agency biosketch and other-support forms, so they adopt many of the changes: +6%. (2) Researchers funded by NSF, DOE and USDA gain time too, counted only for its spillovers into health: +2%. (3) Universities and private funders use the open burden inventory: +2%. 10% on top of the result, from 0 to 30%; no anchor sizes the shares adopted.",
       "side_effect": "added"
     },
     {

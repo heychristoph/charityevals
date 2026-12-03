@@ -165,11 +165,9 @@
       "note": "No study measures how audits of AI developers change the chance of a catastrophe, so the audit work is valued as a typical AI safety project's cut per dollar (Rethink Priorities' cross-cause model) times ai_evidence_adj, a judgment anchored on audits in other industries. It could move the result either way, by several times."
     },
     {
-      "what": "Standards and methods others reuse; assessors trained who move elsewhere; harms smaller than a catastrophe",
+      "what": "Other auditors and regulators reuse the methodology and reporting format, improving audits the charity never does",
       "handling": "catch-all",
-      "share": 0.1,
-      "of": "result",
-      "note": "In unmodelled_benefits_adj (10%, 0 to 30%): no branch fits a methodology adopted by other auditors or regulators, and the field-building branch is left at 0 to avoid counting the assessors' work twice. Raises the result."
+      "note": "In unmodelled_benefits_adj: about +21% of the modelled value (+5% to +50%), with no anchor for others' audit spending or how much better their audits get; a branch if it grew past a fifth of the total. Raises the result."
     },
     {
       "what": "False assurance",
@@ -185,6 +183,120 @@
       "what": "Audits of AI work on pandemics and nuclear risk as such",
       "handling": "partial",
       "note": "Biological and chemical uplift testing is counted as AI misuse work (ai_misuse_cost_share, Rethink Priorities' AI misuse preset), not through the pandemic branch, so it isn't counted twice. Either way, slightly."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: researchers and engineers the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +15% of the result by a quick estimate (+2% to +91%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work (at this charity's own mix about +42%). Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    },
+    {
+      "what": "Harms smaller than a catastrophe the audits also guard against (a misused model's cyberattack, an agent misbehaving inside a lab)",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj: about 3%. Raises the result slightly."
+    },
+    {
+      "what": "Harm: a breach of unreleased models and weapons-uplift results",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share: −1%, down to −5%. Lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Developers fix gaps the charity's own audits and pre-release evaluations find",
+      "actor": "frontier developers (Illinois audits from 2028, EU external evaluations)",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.695,
+      "decision": "modelled",
+      "rows": [
+        "ai_misuse_cost_share",
+        "ai_deaths_averted",
+        "ai_evidence_adj",
+        "ai_counterfactual_adj"
+      ],
+      "note": "The AI branch; the misuse share carries about 97% of its value."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's researchers and engineers, then their later employers (labs' safety teams, AI security institutes, other evaluators)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.109,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (route audit 2026-12-03, corrected after audit round 3): about 9.1 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25; below GovAI's 17% for its fellows, GovAI Annual Report 2025, since most hires come from the field already) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%, a shared figure the template proposal would add; alumni go to other employers, so not at this charity's own mix): about +15% of the result (+2% to +91%, the work-years added and the misuse share both at their low or both at their high ends). At this charity's own mix it would be about +42%. It is large because the field-work branch takes evidence × counterfactual × attribution and this one would not, and because Rethink Priorities' typical misuse project cuts survivable catastrophes about 450 times more per dollar than its misalignment one. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni (METR, Redwood Research, Epoch AI, MIRI all set fb_people 0): counting it in the ideas alone would rank them above running charities for a counting rule. The template proposal counts it family-wide. The 3% the benefits share held for assessors who move to other auditors or institutes was the same route counted in this model alone, so it was taken out."
+    },
+    {
+      "route": "Other auditors and regulators reuse the methodology and reporting format",
+      "actor": "other auditors, California's registry, the EU AI Office",
+      "outcome": "AI catastrophe risk lowered (others' audits)",
+      "sign": "good",
+      "share": 0.15,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "overlap": "Counts only audits by others, never the charity's own (the main route).",
+      "note": "Others' engagements about $15M a year (no anchor) × 3 years × 10% better audits (no anchor) × counterfactual 0.4 × share 0.3 × the mobiliser's share × evidence 0.9 ≈ $0.15M of typical work against the branch's $0.69M: +21% (+5% to +50%), +17% beyond the 4% held before. Under a fifth of the total, so a catch-all."
+    },
+    {
+      "route": "Capacity removes the EU Code's escape clause, so more external evaluations happen at all",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.0,
+      "decision": "ruled-out",
+      "note": "A developer may skip external evaluators if none qualified can be found; the same change as the main route, already in ai_counterfactual_adj (capacity short)."
+    },
+    {
+      "route": "Fees from developers fund part of the budget",
+      "outcome": "money",
+      "sign": "good",
+      "share": 0.0,
+      "decision": "ruled-out",
+      "note": "Fee payers who would buy an audit anyway are co-funders: cost and credit both scale and the ratio is unchanged; growth from seed money is in leverage_funging_adj (to 1.15). Kept as a gap."
+    },
+    {
+      "route": "Harms smaller than a catastrophe the audits also guard against",
+      "actor": "users, labs",
+      "outcome": "harms short of catastrophe",
+      "sign": "good",
+      "share": 0.021,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "In unmodelled_benefits_adj (3%)."
+    },
+    {
+      "route": "False assurance",
+      "actor": "developers, regulators",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.029,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "A passing audit lends a risky release legitimacy or deflects stricter rules: in speedup_harm_share (−4%)."
+    },
+    {
+      "route": "Harm: a breach of unreleased models and weapons-uplift results",
+      "actor": "attackers",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.007,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "In hazard_harm_share (−1%)."
+    },
+    {
+      "route": "Version: an accounting-firm-partnered compliance auditor focused on Illinois",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: about 30% lower per dollar; the compliance audits are ones someone would do anyway."
     }
   ],
   "beneficiaries": "world",
@@ -1603,12 +1715,12 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": 0,
-        "best": 0.1,
-        "high": 0.3
+        "low": 0.05,
+        "best": 0.24,
+        "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted: (1) a published methodology and reporting format other auditors and regulators can reuse (California's auditor registry and Independent Verification Organizations from 2027, the EU AI Office), about 4%; (2) assessors it trains who move to other auditors or government institutes, about 3%; (3) harms smaller than a catastrophe the audits also guard against (a misused model's cyberattack, an agent misbehaving inside a lab), about 3%. 10% (0 to 30%) of the modelled value, our judgment.",
+      "explainer": "Good beyond the catastrophes counted: (1) other auditors and regulators reusing the charity's published methodology and reporting format (Illinois' audits under generally accepted auditing standards, California's auditor registry and Independent Verification Organizations from 2027, the EU AI Office), counting only audits the charity never does: others' engagements about $15M a year (no anchor: five to ten Illinois developers plus EU evaluations) × 3 years in the window × 10% better audits (no anchor) × counterfactual 0.4 (AVERI also sets standards) × the charity's share 0.3 × the mobiliser's share × evidence 0.9, against the audit branch: about 21%, 5% to 50% (route audit, 2026-12-03; it was 4% before); (2) harms smaller than a catastrophe the audits also guard against (a misused model's cyberattack, an agent misbehaving inside a lab), about 3%. Assessors it trains who later work at other auditors or government institutes are not here: that is staff who go on to other jobs, which no model of the family counts yet (it was 3% here before the route audit). 24% (5% to 60%) of the modelled value, our judgment.",
       "side_effect": "added"
     },
     {
@@ -1623,7 +1735,7 @@
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire (in the shared cut): an audit or evaluation that passes a developer can lend a risky release legitimacy or deflect stricter rules (Brundage et al. 2026 on an 'expectations gap' between what audits are believed to show and what they do, and on a 'procedural focus that risks missing systemic issues'). Its dangerous-capability evaluations are, like other evaluators', a small target for developers to improve on. Softness when the developer picks and pays the evaluator is in ai_evidence_adj, not here. −4%, down to −15%, our judgment.",
+      "explainer": "Beyond a typical project's backfire (in the shared cut): an audit or evaluation that passes a developer can lend a risky release legitimacy or deflect stricter rules (Brundage et al. 2026 on an 'expectations gap' between what audits are believed to show and what they do, and on a 'procedural focus that risks missing systemic issues'). Its dangerous-capability evaluations are, like other evaluators', a small target for developers to improve on. Softness when the developer picks and pays the evaluator is in ai_evidence_adj, not here. −4%, down to −15%, our judgment. This covers the charity's own audits only: false assurance spread through other auditors' audits that reuse its method (about −1%, the −4% scaled by the reuse route's size) is not netted.",
       "side_effect": "added"
     },
     {

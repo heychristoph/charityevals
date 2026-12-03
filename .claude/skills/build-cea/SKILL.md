@@ -7,7 +7,7 @@ description: Build charityevals' own cost-effectiveness analysis (CEA) for a cha
 
 This skill produces charityevals' own model of one charity, `models/<cause>/<charity>-charityevals.json`:
 from what the charity spent in a year and what that did to **years of healthy life per 1,000 dollars
-donated**, the site's one scale. The loop: research, build from a template, preflight, an independent
+donated**, the site's one scale. The loop: research, list every route ([references/impact-routes.md](references/impact-routes.md)), build from a template, preflight, an independent
 audit (audit-cea, fresh subagent), fix, verify until no high or medium finding remains. Terms (uov, SAD,
 canonical row, INV-n, Convention n): [glossary](references/templates.md#glossary).
 
@@ -20,7 +20,7 @@ canonical row, INV-n, Convention n): [glossary](references/templates.md#glossary
 3. **Every number accounted for**: a sourced fact (URL, retrieval date, quote or page), a shared
    figure, or a labelled judgment (`kind: "judgment"`) with a reason, an anchor and a range.
 4. **Faithful to the evidence**: thin evidence gets a wide range and a plain sentence.
-5. **Fix, don't flag.** An inconsistency you find (model, template, shared fact) is fixed; a
+5. **Fix, don't flag.** An inconsistency you find is fixed; a
    template or family-doc gap gets a proposal (step 3).
 
 The templates read every shared figure their family needs and pass every check as they stand. `npx tsx scripts/preflight.ts <id>` enforces the mechanical rules: run it as you go. Check [references/common-misses.md](references/common-misses.md) before the first audit.
@@ -139,10 +139,10 @@ Copy `templates/<family>.json` to the output path and fill it in.
   "How this model was checked" (audit rounds and what changed). Model numbers in the summary, write-up
   and explainers are placeholders (`{{result}}`, `{{row:<id>}}`; docs/prose-numbers.md), never typed.
 - **Story** in the model file (docs/story.md).
-- **Charity record** `charities/<id>.json` if missing, with `spending` and `lines`.
+- **Charity record** `charities/<id>.json` if missing (`spending`, `lines`), giving routes (giving-routes skill).
 - **A template or family-doc gap** (a missing path, row or recipe): model this charity right, and write
   `.claude/skills/build-cea/templates/proposals/<date>-<slug>.md` (what, why, the diff) instead of a
-  note in the report; the orchestrator applies proposals between waves (README.md there).
+  report note; the orchestrator applies proposals between waves (README.md there).
 
 ## 4. Preflight, then the audit loop (independent)
 

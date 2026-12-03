@@ -14,6 +14,26 @@ This model takes the second direction, the one the page's founder profile points
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Companies strengthen misuse evaluations and safeguards after public technical reviews of their system-card claims | modelled | 75% | the source's own example; most of the value, at the misuse cut |
+| Companies change safety frameworks, risk reports and alignment claims after review | modelled | 2% | about 2% of the value, at the misalignment cut |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 14% | +18% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Regulators enforce against unsupported claims (California SB 53 through the Attorney General; the EU AI Office) | left out | under 1% | about +1% beyond the evidence step |
+| Journalists, advocates and company safety staff cite and use the reviews | ruled out | 0 | causes of the company route |
+| Investors, insurers and employees act on the reviews | left out | 2% | +2%, no anchor |
+| Everyday harms in the reviewed documents (child safety, privacy, hallucination) and smaller misuse | in a catch-all | 4% | +5%, already in the benefits share |
+| Harms: credibility lent to weak safety cases, companies disclosing less or improving documents rather than practice | in a catch-all | 2% | -3%, in the harm share |
+| Harm: elicitation methods published in replications | in a catch-all | under 1% | -1%, in the hazard share |
+| Version: scorecards of commitments, plans and actions | ruled out | — | about 40% lower per dollar: others already grade |
+| Version: a synthesis with opinionated commentary | ruled out | — | about 40% lower per dollar |
+
+**The version modelled.** Technical reviews of the claims in system cards, the source's first example and the one no one else does at depth; scorecards and a synthesis already exist elsewhere.
+
+**Counting each change once, and the ceiling.** Journalists, advocates and staff who use the reviews are how the companies come to change, not a second change. The misuse claims and the framework and alignment claims split the spending. Every route values the charity's own spending at a typical small AI-safety project's cut of the same mix, scaled down by evidence, counterfactual and credit, plus the catch-alls, so the sum stays below what the same money would buy at a typical project.
+
 Frontier AI companies decide whether and how to release models on the strength of their own safety claims. A public, technically competent check of those claims raises the cost of a weak one: the company's own safety staff can point to it internally, journalists and advocates can cite it, regulators who now rely on the companies' published frameworks (California's SB 53, the EU AI Act's Code of Practice) can see where a claim is unsupported, and companies may compete on how their safety case reads. Where the review changes what a company evaluates, how it mitigates, or what it releases, the risk of an AI catastrophe falls a little.
 
 The evidence that rating companies changes them is mixed. Firms first rated poorly on environmental performance then cut pollution more than other firms ([Chatterji and Toffel, 2010](https://doi.org/10.1002/smj.819)), and Korean firms rated below their industry's average on social responsibility improved ([Hyun, 2017](https://doi.org/10.3390/su9112137)). But firms dropped from social-responsibility rankings did little ([Scalet and Kelly, 2010](https://doi.org/10.1007/s10551-009-0250-6)), poorly rated, unprofitable firms became less likely to adopt governance practices ([Rowley, Shipilov and Greve, 2017](https://doi.org/10.1002/smj.2545)), and firms rated on climate disclosure improved their disclosure rather than their emissions ([Bui, Chelli and Houqe, 2021](https://doi.org/10.1108/medar-09-2020-1021); [Callery, 2026](https://doi.org/10.1002/bse.70700)). In AI, METR expects Anthropic's public risk report to be updated to match its review, while four editions of FLI's index have seen companies weaken their pledges to pause. The companies that change and the regulators who enforce carry the change out, so they share the credit.
@@ -47,6 +67,8 @@ About one draw in five of the simulation is zero: the new charity closes.
 ### What isn't modelled
 
 - **The page's other two directions**: scorecards of commitments and actions, and a synthesis with commentary; Guidelight, FLI and SaferAI already grade practices, and each would need its own counterfactual.
+- **Staff who go on to other AI-safety jobs** (about +18% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **Regulators' enforcement** beyond what the evidence step holds (about +1%) and **investors, insurers and employees** acting on the reviews (about +2%): left out.
 - **Companies outside the five**: Chinese developers, Mistral, Amazon and Microsoft publish fewer and thinner documents; reviewing them would add a little.
 - **Everyday harms and smaller misuse** covered by the same reviews: in the side-effect share for benefits.
 - **Harms**: credibility lent to weak safety cases, companies disclosing less, methods published in replications: in the harm shares.
@@ -54,7 +76,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 ### How this model was checked
 
-Built with the build-idea-cea skill on the catastrophic-risk template; the research was done by the builder, without a separate research subagent. An independent audit (audit-cea, idea models) found in its first round that the counterfactual left out the groups already checking the companies' misuse claims, where almost all the value sits (now named, with the counterfactual split by kind of claim), and that the credit share mixed substitutes, the companies' own staff and journalists with co-advocates (now each group sits in one row: substitutes in the counterfactual, the companies, regulators and journalists under the mobiliser's share, and the credit shared by resources among the independent graders only). It also had the misuse share built from the mix of documents and claims instead of a midpoint of two anchors, the budget set against METR's and the Midas Project's early accounts, the compute priced at published API prices, the spending wait computed from the budget, and the boundary with the frontier capabilities observatory stated. Its second round moved claims about harmful manipulation from the misuse side to the loss-of-control side, set the share of system cards among the documents from a count of the companies' 2025 releases, and marked the misuse part of the future kept as lives that never start.
+Built with the build-idea-cea skill on the catastrophic-risk template; the research was done by the builder, without a separate research subagent. An independent audit (audit-cea, idea models) found in its first round that the counterfactual left out the groups already checking the companies' misuse claims, where almost all the value sits (now named, with the counterfactual split by kind of claim), and that the credit share mixed substitutes, the companies' own staff and journalists with co-advocates (now each group sits in one row: substitutes in the counterfactual, the companies, regulators and journalists under the mobiliser's share, and the credit shared by resources among the independent graders only). It also had the misuse share built from the mix of documents and claims instead of a midpoint of two anchors, the budget set against METR's and the Midas Project's early accounts, the compute priced at published API prices, the spending wait computed from the budget, and the boundary with the frontier capabilities observatory stated. Its second round moved claims about harmful manipulation from the misuse side to the loss-of-control side, set the share of system cards among the documents from a count of the companies' 2025 releases, and marked the misuse part of the future kept as lives that never start. A steelman route audit (2026-12-03) listed every route again from the source and the lenses and found nothing else to add; the routes table above records each, with staff who go on to other jobs left out pending a family rule.
 
 ### Sources
 

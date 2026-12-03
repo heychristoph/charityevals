@@ -82,16 +82,23 @@
  ],
  "gaps": [
   {
-   "what": "Other underenforced lead limits: spices and food (FSSAI's state food safety departments), lead-acid battery recycling, and other countries the source names (Bangladesh, Pakistan, Nigeria)",
+   "what": "Version: other underenforced lead limits and countries (spices and food, battery recycling as its own programme, Bangladesh, Pakistan, Nigeria)",
    "handling": "left-out",
    "note": "The source's idea covers any underenforced lead limit; the version modelled is India's lead paint rule, the limit with the clearest gap and no one yet supporting the boards' enforcement (LEEP's India programme, in Karnataka, Madhya Pradesh and Rajasthan, is at the market-assessment stage). Turmeric in Bihar has Pure Earth's 2024-2026 project, and LEEP aims at a 50% reduction in lead in turmeric on the market in two provinces or states in India and Pakistan; Pakistan's and Nigeria's paint have LEEP; Bangladesh's paint has ESDO's project with Instiglio and LEEP to strengthen its standards body's enforcement. Another version would be its own model; leaving them out lowers nothing here."
   },
   {
-   "what": "The boards' use of the tools on other lead rules (battery recycling)",
+   "what": "The boards' tools reused on other lead rules (battery recycling)",
    "handling": "catch-all",
    "share": 0.075,
    "of": "result",
    "note": "Carried by other_lead_rules_side_effect (8% on top of the result, about 7.5% of the total): no study links such tools to less exposure. Raises the result."
+  },
+  {
+   "what": "Other states' boards or the national board take up the tools",
+   "handling": "catch-all",
+   "share": 0.17,
+   "of": "result",
+   "note": "Carried by ue_other_states (+22%, from +5% to +45%): the other 78% of births at a 7% chance of spread because of the charity (no anchor; Punjab moved on its own in July 2026) and 30% of the lead paint removed. Raises the result; a branch if an anchor for the chance of spread is found."
   },
   {
    "what": "Lead paint already on walls",
@@ -99,9 +106,14 @@
    "note": "The rule and its enforcement cover new paint only; old paint keeps exposing children whatever the boards do, so it is neither credited nor a cost here."
   },
   {
-   "what": "Paint factory workers' own exposure, children's behaviour problems, kidney disease and illness short of death",
+   "what": "Paint factory workers' exposure, children's behaviour problems, kidney disease and illness short of death",
    "handling": "left-out",
-   "note": "Lead's burden is mostly children's IQ and adults' heart-disease deaths, which are counted; the rest would raise the result a little."
+   "note": "Lead's burden is mostly children's IQ and adults' heart-disease deaths, which are counted; the rest would raise the result a little. About +5%."
+  },
+  {
+   "what": "Inspectors' harassment or rent-seeking of small makers",
+   "handling": "left-out",
+   "note": "Notices and closure threats give inspectors leverage over small makers; no anchor, about -2%. Lowers the result a little."
   },
   {
    "what": "Where the lead paint is sold",
@@ -112,6 +124,124 @@
    "what": "Small makers' switching costs and penalties",
    "handling": "partial",
    "note": "Sized as maker_costs_side_effect (minus 2% of the result); closures' wider effects on jobs are not modelled. Lowers the result a little."
+  },
+  {
+   "what": "Tools reused abroad by groups already working there",
+   "handling": "left-out",
+   "share": 0.03,
+   "of": "result",
+   "note": "The open register, sampling plans and case-file templates reused by LEEP or others in Bangladesh, Pakistan or Nigeria, a precedent abroad rather than another Indian state; small within five years since LEEP already runs its own programmes there. About +3%. Raises the result."
+  }
+ ],
+ "routes": [
+  {
+   "route": "State pollution control boards enforce the 90 ppm lead paint rule in the partner states, and small makers switch",
+   "actor": "state pollution control boards, small paint makers",
+   "outcome": "children's IQ and earnings, adults' heart-disease deaths",
+   "sign": "good",
+   "share": 0.65,
+   "decision": "modelled",
+   "rows": [
+    "partner_population_share",
+    "lead_paint_removed_share",
+    "p_success",
+    "value_per_unit_year",
+    "downstream_value"
+   ],
+   "note": "3.56 million births a year in the partner states × the value of lead paint removed per birth × p 0.5 × the years a won change counts; adults' heart-disease deaths inside the value per birth: the whole modelled value."
+  },
+  {
+   "route": "Other states' boards or the national board take up the tools",
+   "actor": "other state boards, the Central Pollution Control Board",
+   "outcome": "children's IQ and earnings, adults' heart-disease deaths",
+   "sign": "good",
+   "share": 0.143,
+   "decision": "catch-all",
+   "rows": [
+    "ue_other_states"
+   ],
+   "overlap": "A state is either a source of lead paint leaking into the partner states (leakage_share) or a copier (ue_other_states), never both: the leakage is taken from the states that don't copy.",
+   "note": "78% of births × 7% chance of spread because of the charity (no anchor) × 30% removed × 0.75 not brought by LEEP, against 22% × 0.5 × 0.5: +22% (+5% to +45%). Different births from the partner states'."
+  },
+  {
+   "route": "Lead paint from other states and leaded enamels leak into the partner states",
+   "actor": "makers elsewhere",
+   "outcome": "lead paint sold",
+   "sign": "harm",
+   "share": 0.097,
+   "decision": "modelled",
+   "rows": [
+    "leakage_share"
+   ],
+   "overlap": "A state is either a source of lead paint leaking into the partner states (leakage_share) or a copier (ue_other_states), never both: the leakage is taken from the states that don't copy.",
+   "note": "15% of the removed lead paint replaced (0 to 35%), inside implementation_adj."
+  },
+  {
+   "route": "The boards' tools reused on other lead rules (battery recycling)",
+   "actor": "state pollution control boards",
+   "outcome": "less lead exposure",
+   "sign": "good",
+   "share": 0.052,
+   "decision": "catch-all",
+   "rows": [
+    "other_lead_rules_side_effect"
+   ],
+   "note": "+8% (0 to +30%), the model's own share."
+  },
+  {
+   "route": "Paint factory workers' exposure, children's behaviour problems, kidney disease and illness short of death",
+   "actor": "workers, children, adults",
+   "outcome": "health",
+   "sign": "good",
+   "share": 0.032,
+   "decision": "left-out",
+   "note": "Lead's burden is mostly the IQ and deaths counted; about +5%."
+  },
+  {
+   "route": "Small makers' switching costs, closures and buyers' prices",
+   "actor": "small makers, buyers",
+   "outcome": "income lost",
+   "sign": "harm",
+   "share": 0.013,
+   "decision": "modelled",
+   "rows": [
+    "maker_costs_side_effect"
+   ],
+   "note": "-2% (-8% to 0)."
+  },
+  {
+   "route": "Inspectors' harassment or rent-seeking of small makers",
+   "actor": "board inspectors",
+   "outcome": "costs to makers, backlash",
+   "sign": "harm",
+   "share": 0.013,
+   "decision": "left-out",
+   "note": "No anchor; about -2%."
+  },
+  {
+   "route": "Tools reused abroad by groups already working there",
+   "actor": "LEEP, ESDO, other countries' regulators",
+   "outcome": "less lead exposure abroad",
+   "sign": "good",
+   "share": 0.02,
+   "decision": "left-out",
+   "note": "Bangladesh, Pakistan and Nigeria already have LEEP's or ESDO's programmes; about +3%."
+  },
+  {
+   "route": "Version: enforce lead limits in spices such as turmeric (state food safety departments)",
+   "actor": "state food safety commissioners, spice traders",
+   "outcome": "children's IQ, adults' deaths",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "A version not chosen, with a quick estimate of 0.5 to 3 times the paint version per dollar: Bangladesh's enforcement took detectable lead in market turmeric from 47% of samples to none (Forsyth et al. 2023), and a preliminary, unreviewed analysis put it under $1 per DALY-equivalent; but no India-wide figure gives spices' share of children's blood lead, and Pure Earth (Bihar) and LEEP already work on turmeric. Not searched further here: an Indian source-apportionment study would settle whether spices beat paint, and the choice is the owner's."
+  },
+  {
+   "route": "Version: Bangladesh, Pakistan or Nigeria",
+   "actor": "their regulators",
+   "outcome": "children's IQ",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "A version not chosen: Pakistan's and Nigeria's paint already have LEEP and Bangladesh's ESDO's project, so the counterfactual share is lower; India's market is the largest."
   }
  ],
  "story": {
@@ -938,6 +1068,28 @@
    "explainer": "The same boards enforce India's Battery Waste Management Rules 2022, which govern lead-acid battery recycling, a larger lead source than paint in parts of India; a register of sites, risk targeting and casework built for paint can carry over (as satellite-based machine learning mapped Bangladesh's informal brick kilns for its regulator, Lee et al. 2021, PNAS). Unsized: no study links such tools to less exposure. Our judgment, 8% on top of the result, from 0 to 30%."
   },
   {
+   "id": "ue_other_states",
+   "domain": "share",
+   "section": "adjustments",
+   "label": "Other states' boards or the national board taking up the tools, as a share of modelled value",
+   "format": "percent",
+   "value": {
+    "low": 0.05,
+    "best": 0.22,
+    "high": 0.45
+   },
+   "kind": "judgment",
+   "side_effect": "added",
+   "explainer": "Our judgment, with no anchor for the chance of spread: boards outside the partner states, or the Central Pollution Control Board nationally, take up the register, sampling plans and case files once they work in the partner states (Punjab made the 90 ppm limit a consent condition on its own in July 2026, so boards do move). The other 78% of India's births × a 7% chance that enforcement spreads because of the charity within the years counted × 30% of the lead paint removed (below the partner states' 50%, with no field support) × the share LEEP would not bring (75%), against the partner states' 22% × 50% chance × 50% removed: +22%, from +5% to +45%. A state is counted either as a source of leakage into the partner states (leakage_share) or as a copier here; the leakage share is taken from the states that don't copy.",
+   "source": {
+    "title": "Corpseed, PPCB directs strict compliance with lead content rules for household and decorative paints (law update, 2026)",
+    "url": "https://www.corpseed.com/law-update/ppcb-directs-strict-compliance-with-lead-content-rules-for-household-and-decorative-paints",
+    "quote": "On 28 July 2026, the Punjab Pollution Control Board (PPCB) issued Office Order No. 325",
+    "note": "The order makes the 90 ppm limit a condition of every paint maker's consent, with a certificate from a recognised laboratory shared with every retailer.",
+    "retrieved": "2026-12-01"
+   }
+  },
+  {
    "id": "maker_costs_side_effect",
    "domain": "signed",
    "section": "adjustments",
@@ -957,7 +1109,8 @@
    "section": "adjustments",
    "label": "Side effects, as a share of the result",
    "format": "percent",
-   "formula": "other_lead_rules_side_effect + maker_costs_side_effect"
+   "formula": "other_lead_rules_side_effect + ue_other_states + maker_costs_side_effect",
+   "explainer": "Battery recycling and other states' boards taking up the tools, less the makers' costs: a signed share of the modelled value (listed in gaps)."
   },
   {
    "id": "outcome_total",

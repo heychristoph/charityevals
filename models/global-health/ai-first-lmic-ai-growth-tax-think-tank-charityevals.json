@@ -985,7 +985,23 @@
         "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "Our judgment of the good not modelled from the think tank's growth work: which sectors and jobs are structurally most exposed (business process outsourcing, clerical work) and what the governments do about it (the energy and data rules AI investment needs, advice on corporate tax settings and against AI-specific taxes), and the public index of structural exposure for about 130 low- and middle-income countries other governments and advisers use. No reference class sizes what such advice changes, so the range is wide. The index measures structural exposure, not labour-market trends: tracking how fast AI changes jobs and redesigning Kenya's skills and social-protection spending in response is the outcome of a separate idea, an AI early-warning monitor (ai-first-lmic-ai-early-warning); if both ran they would share it, so this share leaves it out. 15% of the modelled value (0 to 50%)."
+      "explainer": "Our judgment of the good not modelled from the think tank's growth work: which sectors and jobs are structurally most exposed (business process outsourcing, clerical work) and what the governments do about it (the energy and data rules AI investment needs, advice on corporate tax settings and against AI-specific taxes), and the public index of structural exposure for about 130 low- and middle-income countries other governments and advisers use. No reference class sizes what such advice changes, so the range is wide. The index measures structural exposure, not labour-market trends: tracking how fast AI changes jobs and redesigning Kenya's skills and social-protection spending in response is the outcome of a separate idea, an AI early-warning monitor (ai-first-lmic-ai-early-warning); if both ran they would share it, so this share leaves it out. 15% of the modelled value (0 to 50%). Other governments copying the tax measures themselves are a share of their own (ue_copying), not here.",
+      "side_effect": "added"
+    },
+    {
+      "id": "ue_copying",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Other governments copying a measure the think tank designed, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.12,
+        "high": 0.35
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, with no anchor for the chance of copying: other African finance ministries (the East African Community's other members, members of the African Tax Administration Forum) copy a measure once a neighbour has passed it, as Kenya's digital service tax and significant economic presence tax were followed by others. The partners: $40.6 billion of collections at the package's chance of adoption and credit. Two or three mid-sized copiers with about $60 billion of collections between them, at the same chance the measure passes at home, a fifth chance they copy within the years counted and half the credit: about 15% of the partners' value, less a later start: +12%, from 0 to +35%. Counted here only, not in the growth-advice share, which covers the index's use for growth policy.",
+      "side_effect": "added"
     },
     {
       "id": "ue_downsides",
@@ -1000,15 +1016,15 @@
       },
       "kind": "judgment",
       "side_effect": "added",
-      "explainer": "Our judgment of harms not in the payers' cost: an incentive declined that would have brought investment that otherwise goes elsewhere, dearer AI services slowing their use by small firms beyond the shared cost of public funds, and an error in AI-drafted analysis that reaches a budget before a person catches it. 5% (0 to 15%)."
+      "explainer": "Our judgment of harms not in the payers' cost: an incentive declined that would have brought investment that otherwise goes elsewhere, dearer AI services slowing their use by small firms beyond the shared cost of public funds, an error in AI-drafted analysis that reaches a budget before a person catches it, and a US trade response to new taxes on US digital and AI services (Section 301 investigations of digital services taxes; Kenya's trade preferences), which would also lower the chance a measure stands. 5% (0 to 15%), which covers it at the measures' sizes."
     },
     {
       "id": "unmodelled_benefits_adj",
       "section": "adjustments",
       "label": "Benefits and harms not modelled, as a share of the modelled value",
       "format": "percent",
-      "formula": "ue_growth_advice + ue_downsides",
-      "explainer": "The growth advice and exposure index, less the downsides: a signed share of the modelled value (listed in gaps)."
+      "formula": "ue_growth_advice + ue_copying + ue_downsides",
+      "explainer": "The growth advice and exposure index, other governments copying a measure, less the downsides: a signed share of the modelled value (listed in gaps)."
     },
     {
       "id": "outcome_total",
@@ -1079,12 +1095,26 @@
     {
       "what": "Growth advice and the public exposure index",
       "handling": "catch-all",
-      "note": "Advice on which sectors and jobs are most exposed and how to respond (skills, social protection, energy and data rules), and the public index other governments use, carried as a judged share (ue_growth_advice) because no study or record sizes it; raises the result."
+      "note": "Advice on which sectors and jobs are most exposed and how to respond (skills, social protection, energy and data rules), and the public index other governments use, carried as a judged share (ue_growth_advice) because no study or record sizes it; raises the result.",
+      "share": 0.15,
+      "of": "result"
     },
     {
-      "what": "Harms of the measures and of AI-drafted analysis",
+      "what": "Investment lost when an incentive is declined, dearer AI services and AI-drafted errors",
       "handling": "catch-all",
-      "note": "Investment lost when an incentive is declined, slower use of dearer AI services, and errors in AI-drafted analysis, carried as a judged negative share (ue_downsides); lowers the result."
+      "note": "Investment lost when an incentive is declined, slower use of dearer AI services, and errors in AI-drafted analysis, carried as a judged negative share (ue_downsides); lowers the result.",
+      "share": 0.05,
+      "of": "result"
+    },
+    {
+      "what": "Revenue authorities use AI in their own administration",
+      "handling": "left-out",
+      "note": "Advice on risk-based audit targeting and compliance analytics for the Kenya, Uganda and Tanzania revenue authorities: $40.6 billion of collections × perhaps 0.05% more collected × a 20% chance × a quarter of the credit, about $1 million a year against the package's $9.8 million expected: +8% (0 to +30%), no anchor for the gain. The evidence is mixed: in Senegal, audits picked by a risk-scoring algorithm detected less evasion than inspectors' picks (Bachas et al., CEPR DP20608). Would raise the result."
+    },
+    {
+      "what": "Africa's positions in the UN tax convention negotiations on digital and AI services",
+      "handling": "left-out",
+      "note": "Briefs for African negotiators on taxing digital and AI services under the UN framework convention: low chance of a change within the years counted and revenue that falls after them; 0 to +10%, no anchor. Would raise the result."
     },
     {
       "what": "What the governments spend the revenue on",
@@ -1097,14 +1127,107 @@
       "note": "A won measure counts the shared years ($win_years_counted) at 2024/25 collections and today's AI and cloud spending in real terms, less the shared repeal hazard; fast growth of AI use would raise it."
     },
     {
-      "what": "Countries beyond the three partners",
-      "handling": "left-out",
-      "note": "Other governments that copy a measure the think tank designed are not counted (only through the growth-advice share); raises the result if they do."
+      "what": "Other African governments copy a measure the think tank designed",
+      "handling": "catch-all",
+      "note": "Carried as a judged share (ue_copying): two or three mid-sized copiers at a fifth chance of copying within the years counted and half the credit, +12% (0 to +35%), no anchor for the chance; raises the result.",
+      "share": 0.12,
+      "of": "result"
     },
     {
       "what": "The package's size",
       "handling": "stand-in",
       "note": "Built from the three countries' tax-expenditure reports (zone and strategic-investor incentives) and an estimate of foreign AI and cloud spending, since no source sizes AI-era incentives or the AI services the existing digital taxes miss; either way."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Kenya, Uganda and Tanzania close tax gaps on foreign AI and cloud services and decline or redesign AI data-centre incentives",
+      "actor": "finance ministries, revenue authorities, parliaments",
+      "outcome": "revenue raised",
+      "sign": "good",
+      "share": 0.66,
+      "decision": "modelled",
+      "rows": [
+        "package_revenue_usd",
+        "p_success",
+        "value_per_unit_year",
+        "downstream_value"
+      ],
+      "note": "$32.5m a year package × p 0.3 at the value of government spending less the payers' cost, over the years a won measure counts: the whole modelled value."
+    },
+    {
+      "route": "Growth advice and the public exposure index",
+      "actor": "ministries, other governments and advisers",
+      "outcome": "growth, better policy",
+      "sign": "good",
+      "share": 0.1,
+      "decision": "catch-all",
+      "rows": [
+        "ue_growth_advice"
+      ],
+      "note": "+15% (0 to +50%), the model's own share; the index's use by other governments for growth policy only."
+    },
+    {
+      "route": "Other African governments copy a measure the think tank designed",
+      "actor": "other ministries of finance (EAC, ATAF members)",
+      "outcome": "revenue raised",
+      "sign": "good",
+      "share": 0.08,
+      "decision": "catch-all",
+      "rows": [
+        "ue_copying"
+      ],
+      "note": "Two or three mid-sized copiers (about $60bn of collections) × the chance it passes at home × a fifth chance of copying (no anchor) × half the credit: +12% (0 to +35%). Different countries' revenue from the partners', so not counted twice; moved out of the growth-advice share."
+    },
+    {
+      "route": "Revenue authorities use AI in their own administration",
+      "actor": "Kenya, Uganda and Tanzania revenue authorities",
+      "outcome": "revenue raised",
+      "sign": "good",
+      "share": 0.055,
+      "decision": "left-out",
+      "note": "$40.6bn × 0.05% × p 0.2 × a quarter of the credit ≈ $1m a year against $9.8m: +8% (0 to +30%); mixed evidence (Bachas et al., CEPR DP20608)."
+    },
+    {
+      "route": "Africa's positions in the UN tax convention negotiations on digital and AI services",
+      "actor": "African negotiators, ATAF",
+      "outcome": "rules for future revenue",
+      "sign": "good",
+      "share": 0.034,
+      "decision": "left-out",
+      "note": "No anchor; low chance within the years counted, revenue after them: 0 to +10%."
+    },
+    {
+      "route": "Payers of the new revenue lose income",
+      "actor": "foreign AI and cloud providers, local buyers, investors",
+      "outcome": "money taken",
+      "sign": "harm",
+      "share": 0.05,
+      "decision": "modelled",
+      "rows": [
+        "payer_cost_per_dollar"
+      ],
+      "note": "Netted inside value_per_unit_year: about 7% of the gross value, as most payers are foreign firms and better-off households."
+    },
+    {
+      "route": "Investment lost when an incentive is declined, dearer AI services and AI-drafted errors",
+      "actor": "investors, small firms",
+      "outcome": "growth lost",
+      "sign": "harm",
+      "share": 0.034,
+      "decision": "modelled",
+      "rows": [
+        "ue_downsides"
+      ],
+      "note": "-5% (-15% to 0), including a US trade response (Section 301 investigations of digital services taxes) to new taxes on US digital and AI services."
+    },
+    {
+      "route": "Version: the source's whole LMIC remit with an index and no country work",
+      "actor": "all LMIC finance ministries",
+      "outcome": "revenue raised",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "A version not chosen: no working relationships with tax policy units, so a lower chance of adoption; the index already serves others in the growth-advice share."
     }
   ],
   "story": {

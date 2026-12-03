@@ -12,6 +12,8 @@ To suggest a charity, report an error or add a model, see [CONTRIBUTING.md](CONT
 
 ```
 charities/<id>.json          a charity: name, website, donate link; its page is /<id>
+giving/charities/<id>.json   where a gift to a charity is tax-deductible, and the link from each country
+giving/intermediaries.json   organisations that pass gifts on (effective-giving orgs, evaluators, platforms); docs/giving.md
 owners.json                  who makes models: GiveWell, ACE, HLI, charityevals
 models/<cause>/<id>.json     a model of one charity by one owner (several per charity allowed),
                              or a country/program variant of one
