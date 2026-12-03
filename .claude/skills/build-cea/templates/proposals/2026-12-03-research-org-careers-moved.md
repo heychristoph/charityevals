@@ -5,8 +5,8 @@ is counted only where a charity runs a programme meant to move people into high-
 Hours, Ambitious Impact's research fellowship, animal-senior-talent, animal-talent-placements,
 animal-movement-growth). Every research or policy organisation sets `careers_changed` 0, even where people
 it pays, trains or convenes later move into its field's work: Rethink Priorities (all three models; "30+
-early-career researchers" trained or advised), the Center for Global Development ("its alumni's later
-careers ... not counted"), LEEP, LaBRI, Lead Research for Action, CEARCH, CSF, IGN, ARMoR,
+early-career researchers" trained or advised), a development think tank ("its alumni's later
+careers ... not counted"), LEEP, two other lead-policy research groups, CEARCH, CSF, IGN, ARMoR,
 animal-welfare-academic-research and foundational-animal-welfare-research (early-career welfare
 scientists in the side effects), global-south-intervention-research, ai-animals-field-coordination,
 agi-animal-welfare-forecasting and the AI-first think tanks. The animal-welfare idea

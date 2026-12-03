@@ -7,7 +7,7 @@ description: Build charityevals' own cost-effectiveness analysis (CEA) for a cha
 
 This skill produces charityevals' own model of one charity, `models/<cause>/<charity>-charityevals.json`:
 from what the charity spent in a year and what that did to **years of healthy life per 1,000 dollars
-donated**, the site's one scale. The loop: research, build from a template, preflight, an independent
+donated**, the site's one scale. The loop: research, list every route ([references/impact-routes.md](references/impact-routes.md)), build from a template, preflight, an independent
 audit (audit-cea, fresh subagent), fix, verify until no high or medium finding remains. Terms (uov, SAD,
 canonical row, INV-n, Convention n): [glossary](references/templates.md#glossary).
 
@@ -20,7 +20,7 @@ canonical row, INV-n, Convention n): [glossary](references/templates.md#glossary
 3. **Every number accounted for**: a sourced fact (URL, retrieval date, quote or page), a shared
    figure, or a labelled judgment (`kind: "judgment"`) with a reason, an anchor and a range.
 4. **Faithful to the evidence**: thin evidence gets a wide range and a plain sentence.
-5. **Fix, don't flag.** An inconsistency you find (model, template, shared fact) is fixed; a
+5. **Fix, don't flag.** An inconsistency you find is fixed; a
    template or family-doc gap gets a proposal (step 3).
 
 The templates read every shared figure their family needs and pass every check as they stand. `npx tsx scripts/preflight.ts <id>` enforces the mechanical rules: run it as you go. Check [references/common-misses.md](references/common-misses.md) before the first audit.
@@ -121,9 +121,6 @@ Copy `templates/<family>.json` to the output path and fill it in.
   - every branch's `missing_data_adj` (Convention 12); other units only through the bridge rows (2.6);
   - animal families: the species step (templates.md), the species split a sourced fact or ranged judgment;
   - climate: the climate skeleton's `years_until_avoided` and `conversion` rows (normalization.md 2.5).
-- **Every route first.** Before fixing the chain, list how the work could do good or harm and decide
-  each route ([references/impact-routes.md](references/impact-routes.md); required for ideas, and for
-  advocacy, research, data or meta work whose good runs through others): the model's `routes`.
 - **Every way the work does good or harm is a row**: side effects are estimated rows tagged
   `side_effect` (normalization.md 2.16), never a list. The good of lives that never start (future
   people, births averted, animals never bred) is a row of its own tagged `never_started` (2.25), their
