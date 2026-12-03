@@ -1,6 +1,6 @@
 # Audit: ai-incident-investigations-charityevals, round 3
 Result: 2.493e-4 daly/$ = 0.2493 years of healthy life per 1,000 dollars (range 0.000–2.664, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 1.468 (×0.1698). Verdict: pass.
-Model-sha: e9aec5fc3bc7ad29552cbd8bfa20cba19d4dd8a5a2dd1707ca9979a04fd8e98a
+Model-sha: 6d353ce2a3155a59003c4570822a44341e385dcfd417ee1713197bc487fc4685
 Rules: 0.7.1
 Scope: unchanged programme (a small US team investigating AI incidents once public; $4.29M over five years). This round audits the route audit's changes (diff against HEAD): `unmodelled_benefits_adj` {0, 0.1, 0.3} → {0.05, 0.27, 0.75} (an official AI incident investigator, +20%, replacing the 3% for investigators trained for such a body; smaller incidents and the non-catastrophe quarter 7%), `speedup_harm_share` −2% → −5% (labs disclosing less to a public referee, −3%), `routes`, `gaps` and the write-up. The source page (coefficientgiving.org/tailwind/initiatives/) returns 403 to scripts (checked today); read from the write-up's quotes and inventory/ideas-2026-11.md line 148.
 Preflight: pass (no blocking line). Output:
@@ -56,3 +56,5 @@ Counted twice: the official investigator and the reporting rules count once; the
 
 ## Drivers
 ai_catastrophe_chance (slider), @catastrophe.ai_misuse_catastrophe_cut_per_million (shared), mobiliser_share, win_years_counted, missing_data_discount (sliders); own judgments ai_misuse_cost_share (10%, checked in rounds 1–2 against the source's misuse examples), research_uptake_adj, ai_misuse_counterfactual_adj. Unchanged from round 2 apart from the benefits share.
+
+Re-stamped (3 Dec 2026): Value-preserving lows and route-note updates (staff-alumni sizes redone); headline unchanged. Mechanical: headline unchanged, against HEAD.

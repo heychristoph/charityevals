@@ -1,6 +1,6 @@
 # Audit: ai-character-evaluator-charityevals, round 3
 Result: 7.926e-6 daly/$ = 0.007926 years of healthy life per 1,000 dollars (range 0.000–0.321, 21% of draws at or below zero, as audit-model prints them: the page's; generated/distributions.json is out of date, so the range is audit-model's own run); cause median 1.468 (×0.0054). Verdict: pass.
-Model-sha: 28440daf464ec08b46b32cef680fdaa8e88d89ca80baa3b2860890a4af37e372
+Model-sha: 693eebef940b83212fe0710cc37b6e9ffe79cfc47e66214936934d2e32c85167
 Rules: 0.7.1
 Scope: a scoped verification of the steelman route audit's changes (working tree against HEAD cbffbb50): a new `routes` list (15 entries), seven new or reworded `gaps` entries, `unmodelled_benefits_adj` {0, 0.1, 0.3} → {0.03, 0.2, 0.55} (other evaluators' reuse added at +10%, 3% to 25%), `speedup_harm_share` {−0.2, −0.05, 0} → {−0.3, −0.08, 0} (politicisation added at −3%, 0 to −10%), and the write-up's route table, version and ceiling paragraphs. Nothing else in the model changed (diff of the model without `routes`: only those two rows and `gaps`). The idea, budget (five years, ~$4.08M) and chain are as passed in round 2.
 Preflight: pass (no blocking line). Two medium lines and four lows, none from this round's changes: `shared-fact` (team_size_at_scale 4 = ai-first-aid-think-and-do-tank's staff_fte_at_scale 4, a coincidence of two organisations' staff counts) and `peer-mention` (the write-up's unchanged "Neighbouring ideas" sentence naming the misleadingness idea, flagged by a check added after round 2); lows: the routes entry "Harm to liberty ..." has no share, the simulation is out of date, `ai_misuse_cost_share` ×29.6 at its high end (the owner rule's range, as round 2), and the write-up types "40%" for catastrophe_relevant_share. See L1–L3.
@@ -63,3 +63,5 @@ No route missed at 10% or more; no route of a fifth or more in a catch-all; no c
 5. `eval_uptake_adj`, `values_counterfactual_adj`, `power_catastrophe_share` (anchored judgments). The new shares (`unmodelled_benefits_adj`, `speedup_harm_share`) are not top-10 drivers.
 
 What would most improve the model is unchanged from round 2: a shared value for cutting AI-enabled power-concentration risk.
+
+Re-stamped (3 Dec 2026): Value-preserving lows and route-note updates (staff-alumni sizes redone); headline unchanged. Mechanical: headline unchanged, against HEAD.

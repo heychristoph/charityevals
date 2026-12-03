@@ -16,7 +16,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures proposes automating the reporting of documented violations, starting with public records where enforcement is missing. This model takes two of the records its first step names as a new US charity's work: EPA's discharge and enforcement records for large livestock farms, with satellite detection of manure spread illegally, flagged to the agencies and the groups that sue under the Clean Water Act so operations stop over-applying manure; and the humane handling records federal inspectors post for slaughter plants, flagged to each plant's buyers. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, almost all of it people's health from less nitrate in drinking water and EPA's valuation of cleaner water, less the farms' costs of the fixes and the air pollution that spreading manure in warmer months may add; the slaughter flags add little. Gains and harms nearly cancel, and over half of the draws are zero or below. The biggest uncertainties are whether the fixes add or cut ammonia's harm to the air, which at a fraction of a percent of a farm's ammonia matters as much as the whole nitrate gain, whether nitrate at today's levels causes the cancers attributed to it, and how many operations a flag gets fixed; with no charity's data yet it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Sentient Futures proposes automating the reporting of documented violations, starting with public records where enforcement is missing. This model takes two of the records its first step names as a new US charity's work: EPA's discharge and enforcement records for large livestock farms, with satellite detection of manure spread illegally, flagged to the agencies and the groups that sue under the Clean Water Act so operations stop over-applying manure; and the humane handling records federal inspectors post for slaughter plants, flagged to each plant's buyers. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, almost all of it people's health from the farm fixes: less ammonia harm in the air (manure spread outside winter does less harm per ton), less nitrate in drinking water and EPA's valuation of cleaner water, less the farms' costs and the methane from storing manure longer; the slaughter flags add little. Gains and harms are of similar size, and nearly half of the draws are zero or below. The biggest uncertainties are whether moving spreading out of winter cuts or adds ammonia's harm, which at a fraction of a percent of a farm's ammonia outweighs the whole nitrate gain, how much methane the longer storage adds, and whether nitrate at today's levels causes cancer at all, which the evidence leaves open; with no charity's data yet it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Automate reporting of policy violations, an idea for a new charity (2026)",
@@ -151,7 +151,8 @@
       "env_leaching_cut": "How much less nitrate does a fixed farm leak?",
       "env_fix_cost_per_year": "What does a fix cost the farm each year?",
       "organisation_success": "How likely is a new charity to keep going past its first two years?",
-      "env_nh3_emission_ratio": "How much more ammonia does manure spread in spring or summer give off than manure spread in winter?"
+      "env_nh3_emission_ratio": "How much more ammonia does manure spread in spring or summer give off than manure spread in winter?",
+      "env_nh3_damage_ratio": "How much less harm does a ton of ammonia do outside winter?"
     },
     "steps": [
       {
@@ -168,7 +169,7 @@
       },
       {
         "op": "× {result / (1000 * env_cafos_fixed * scale_share_if_running / cost_total)}",
-        "text": "years of healthy life for each: cancers and other harms averted years later, and cleaner water, less the farm's costs and the air pollution its changed spreading may add, after the chance nitrate doesn't cause them, others' work, the credit shared and the chance the charity closes; the slaughter flags add little"
+        "text": "years of healthy life for each: less ammonia harm in the air, cancers and other harms averted years later and cleaner water, less the farm's costs and the methane from longer storage, after others' work, the credit shared and the chance the charity closes; the slaughter flags add little"
       },
       {
         "total": "result|y",
@@ -660,7 +661,7 @@
         "note": "330 CAFOs in Wisconsin, daily to weekly 3 m imagery, 2018-20. Enforcement counts: EPA, Former National Compliance Initiative: Preventing Animal Waste from Contaminating Surface and Ground Water (https://19january2021snapshot.epa.gov/enforcement/former-national-compliance-initiative-preventing-animal-waste-contaminating-surface-and_.html): 'concluding 2,213 federal/federally-led inspections and 466 federal enforcement actions between FY2007 and FY2018'; Circle of Blue (2016), https://www.circleofblue.org/2016/water-policy-politics/epa-turns-away-cafo-water-pollution/ (17 actions in 2016, as given in search summaries).",
         "retrieved": "2026-12-03"
       },
-      "explainer": "Our judgment, anchored on how many CAFO cases are brought now: EPA concluded 466 federal enforcement actions against CAFOs in FY2007-FY2018, about 39 a year while CAFOs were a national enforcement priority (EPA's former National Compliance Initiative page), 17 in 2016 (Circle of Blue), and ended the initiative in 2018; authorised states bring most CAFO cases (several times the federal count) and Waterkeeper and other groups file a few Clean Water Act citizen suits a year. So perhaps 150 to 300 CAFOs a year change practice after an inspection, a consent order or a suit. The charity reads EPA's and states' discharge and enforcement records and, with satellite detection of manure spread on frozen or saturated fields (Stanford RegLab found it far more common than facilities report among 330 Wisconsin CAFOs, with several outlier facilities applying regularly and excessively: the source cited), flags the worst operations to EPA, state agencies and the groups that bring suits. An operation counts once it changes its practice (storage, timing, rates) after a case. Over years two to five, 40 is a little under a tenth of the national cases in those years at the low end of the range above, or 4% at the high end: 40 by the fifth year, from 10 (a few cases a year, about one state's worth) to 150 (a fifth of national cases). It is a fifth of a percent of the country's CAFOs."
+      "explainer": "Our judgment, anchored on how many CAFO cases are brought now: EPA concluded 466 federal enforcement actions against CAFOs in FY2007-FY2018, about 39 a year while CAFOs were a national enforcement priority (EPA's former National Compliance Initiative page), 17 in 2016 (Circle of Blue), and ended the initiative in 2018; authorised states bring most CAFO cases (several times the federal count) and Waterkeeper and other groups file a few Clean Water Act citizen suits a year. So perhaps 150 to 300 CAFOs a year change practice after an inspection, a consent order or a suit. The charity reads EPA's and states' discharge and enforcement records and, with satellite detection of manure spread on frozen or saturated fields (Stanford RegLab found it far more common than facilities report among 330 Wisconsin CAFOs, with several outlier facilities applying regularly and excessively: the source cited), flags the worst operations to EPA, state agencies and the groups that bring suits. An operation counts once it changes its practice (storage, timing, rates) after a case. Over years two to five, 40 is about 7% of the national cases in those years at the low end of the range above, 3% at the high end: 40 by the fifth year, from 10 (a few cases a year, about one state's worth) to 150 (an eighth to a quarter of national cases). It is a fifth of a percent of the country's CAFOs."
     },
     {
       "id": "env_manure_share_nitrate",
@@ -733,19 +734,19 @@
       "label": "Share of those cancers that nitrate in drinking water actually causes",
       "format": "percent",
       "value": {
-        "low": 0.05,
-        "best": 0.3,
-        "high": 0.8
+        "low": 0.03,
+        "best": 0.2,
+        "high": 0.6
       },
       "kind": "judgment",
       "source": {
-        "title": "Ward et al. (2018), Drinking Water Nitrate and Human Health: An Updated Review, International Journal of Environmental Research and Public Health 15(7): 1557",
-        "url": "https://doi.org/10.3390/ijerph15071557",
-        "quote": "the strongest evidence for a relationship between drinking water nitrate ingestion and adverse health outcomes (besides methemoglobinemia) is for colorectal cancer, thyroid disease, and neural tube defects. Many studies observed increased risk with ingestion of water nitrate levels that were below regulatory limits.",
-        "note": "Abstract, read through Europe PMC. It also says nitrate in water resources has increased 'largely due to applications of inorganic fertilizer and animal manure in agricultural areas' and that risk 'may be increased when nitrate is ingested under conditions that increase formation of N-nitroso compounds'.",
+        "title": "Schullehner et al. (2018), Nitrate in drinking water and colorectal cancer risk: A nationwide population-based cohort study, International Journal of Cancer 143(1)",
+        "url": "https://doi.org/10.1002/ijc.31306",
+        "quote": "Persons exposed to the highest level of drinking water nitrate had an HR of 1.16 (95% CI: 1.08-1.25) for CRC compared with persons exposed to the lowest level. We found statistically significant increased risks at drinking water levels above 3.87 mg/L, well below the current drinking water standard of 50 mg/L.",
+        "note": "Abstract, Europe PMC. IARC Monograph 94, section 6 (https://publications.iarc.who.int/112): 'There is inadequate evidence in humans for the carcinogenicity of nitrate in drinking-water' (as quoted by the round-4 audit). Picetti et al. (2022), Environmental Research, https://doi.org/10.1016/j.envres.2022.112988: 'We found no association of nitrate exposure with colorectal cancer (10 studies; OR = 1.02 [95%CI = 0.96-1.08]) or cancers at any other site' besides gastric. Hosseini et al. (2021), Clinical Nutrition, https://doi.org/10.1016/j.clnu.2020.11.010: 'Nitrate in water did not show an association with risk of colorectal cancer (pooled HR: 1.04; 95% CI: 0.92-1.19'. Erichsen et al. (2025), Environment International, https://doi.org/10.1016/j.envint.2025.109658.",
         "retrieved": "2026-12-03"
       },
-      "explainer": "Our judgment of one named validity question about the study whose effect is used, anchored on IARC's classification: IARC Monograph 94 (2010) classes ingested nitrate or nitrite under conditions that result in endogenous nitrosation as probably carcinogenic to humans (Group 2A): limited evidence in humans, sufficient in animals, with a mechanism (N-nitroso compounds formed in the body). We take that 'probably' as about even odds (0.5) that the association is causal at the levels found in US water, most of it below the legal limit, where the review cited finds positive associations for colorectal cancer, thyroid disease and neural tube defects but inconsistent results across cancers, poor exposure measures and confounding by farm work, diet and water source. If causal, Temkin's pooled dose-responses are more likely too high than too low (publication bias, the strongest studies weighted in), so about 0.6 of the cases estimated are real: 0.5 × 0.6 = 30%. The ends are named views: 80% (Temkin et al. taken as they are, the risks applying at low doses) and 5% (reviews finding no consistent association below the limit). It moves the result in proportion."
+      "explainer": "Our judgment of one named validity question about the study whose effect is used. IARC's Monograph 94 (evaluation 2006, published 2010) found inadequate evidence in humans for the carcinogenicity of nitrate in drinking water, and inadequate evidence in animals for nitrate; its overall Group 2A (probably carcinogenic) for ingested nitrate under conditions that result in endogenous nitrosation rests on the mechanism, nitrite with amines or amides forming N-nitroso compounds. On that base alone, causation at US drinking-water levels is well under even odds: about 0.2. Since then the evidence has split. For: Denmark's national cohort of 2.7 million adults found colorectal cancer risk raised at levels above 3.87 mg/L (HR 1.16 at the highest exposure; Schullehner et al. 2018), the Danish Diet, Cancer and Health cohort found colon cancer raised at 9.25 mg/L or more (Erichsen et al. 2025), and Temkin et al.'s own meta-analysis of eight colorectal studies found a positive association, which their cancer counts rest on. Against: two larger meta-analyses found no association of drinking-water nitrate with colorectal cancer (Picetti et al. 2022, ten studies, OR 1.02 per 10 mg/L; Hosseini et al. 2021, HR 1.04), and Picetti et al. found one only for gastric cancer. We take this as lifting the chance of causation to about 0.35, and, if causal, about 0.6 of Temkin et al.'s cases as real (their dose-response is applied down to low levels and draws on the positive studies): 0.35 × 0.6 ≈ 0.2. The ends are named views: 60% (the Danish cohort taken as it is, little overstatement) and 3% (the null meta-analyses taken as settling it). It moves the result in proportion."
     },
     {
       "id": "env_cases_averted_per_year",
@@ -987,7 +988,7 @@
     },
     {
       "id": "env_manure_share_nh3",
-      "domain": "positive",
+      "domain": "share",
       "section": "health",
       "label": "Share of those deaths from the manure of the CAFOs counted",
       "format": "number",
@@ -1008,17 +1009,25 @@
     },
     {
       "id": "env_nh3_shifted_share",
-      "domain": "positive",
+      "domain": "share",
       "section": "health",
       "label": "Share of a fixed operation's ammonia emitted from the manure whose handling the fix changes",
       "format": "number",
       "value": {
-        "low": 0.02,
-        "best": 0.06,
-        "high": 0.12
+        "low": 0.015,
+        "best": 0.04,
+        "high": 0.09
       },
       "kind": "judgment",
-      "explainer": "Our judgment: the fixes change when and how part of an operation's manure is spread (manure that went on frozen or saturated ground now stored and spread in spring or later, rates cut where they ran above agronomic need), not how the animals are housed. Perhaps 15% of a violating operation's manure (5% to 30%: farms short of storage spread a fifth to a third in winter) changes timing, and field application is about 40% of a manure's lifetime ammonia (housing and storage the rest, as in the process models behind EPA's inventory): 0.15 × 0.4 = 6%, from 2% to 12%."
+      "explainer": "Our judgment from a stage split: the fixes change when and how part of an operation's manure is spread (manure that went on frozen or saturated ground now stored and spread in spring or autumn, rates cut where they ran above agronomic need), not how the animals are housed. Perhaps 15% of a violating operation's manure (5% to 30%: farms short of storage spread a fifth to a third in winter) changes timing, and land application is about 27% of livestock ammonia in EPA's process-based inventory (the source cited: nitrogen lost as ammonia at land application against the total, dairy 13% of 38%, beef 3% of 12%, poultry 15% of 51%, swine 10% of 63%, weighted by each group's tons): 0.15 × 0.27 ≈ 4%, from 1.5% to 9%.",
+      "source": {
+        "title": "US EPA (2004), National Emission Inventory: Ammonia Emissions from Animal Husbandry Operations, draft report",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/nh3inventorydraft_jan2004.pdf",
+        "page": "Table E-2, Summary of Nitrogen Lost as Ammonia from Animal Husbandry Operations",
+        "quote": "Dairy1 11% 14% 13% 38%",
+        "note": "Columns: housing area, production area, land application area, total. Beef 10%, 0%, 3%, 12%; poultry 31%, 5%, 15%, 51%; swine 29%, 24%, 10%, 63%. Tons by group from the same inventory's fact sheet (env_manure_share_nh3).",
+        "retrieved": "2026-12-03"
+      }
     },
     {
       "id": "env_nh3_emission_ratio",
@@ -1027,12 +1036,20 @@
       "label": "Ammonia emitted from that manure after the fix, as a multiple of before",
       "format": "number",
       "value": {
-        "low": 1,
-        "best": 1.5,
-        "high": 2.5
+        "low": 0.9,
+        "best": 1.25,
+        "high": 1.8
       },
       "kind": "judgment",
-      "explainer": "Our judgment: manure spread in spring or summer volatilises more ammonia than manure spread on cold ground ('high temperature increases ammonia volatilization', EPA's inventory sheet cited in env_manure_share_nh3; field emission factors roughly double between about 5°C and 20°C in the EMEP/EEA guidebook's manure chapter), and the months of extra storage add some; where the spring spreading is injected or worked into the soil within hours, losses fall by half or more. 1.5, from 1 (much of it incorporated) to 2.5 (all surface-spread in warm weather)."
+      "explainer": "Our judgment, anchored on the ALFAM2 model of ammonia from field-applied slurry (parameter set 3, fitted to 722 field plots; the source cited): air temperature raises the fast emission rate by 10^0.033 a degree, which at the model's reference conditions takes the cumulative loss of broadcast cattle slurry from 0.53 of its ammoniacal nitrogen at 2°C to 0.62 at 15°C (×1.18), and of trailing-hose slurry ×1.24 (our run of the published parameters). Manure on frozen ground can't soak in, which raises its loss, but some runs off with the melt, which lowers it; the extra months in storage add some ammonia; incorporation at spring planting, which ALFAM2 finds moves most of the fast pool out of reach, lowers it where it is done. 1.25, from 0.9 (much of it incorporated) to 1.8 (all broadcast in warm weather, with storage losses).",
+      "source": {
+        "title": "Hafner et al. (2025), ALFAM2 parameter set 3: an updated model for ammonia emission from field-applied manure, Atmospheric Environment 340: 120910 (the model of Hafner et al. 2019, Atmospheric Environment 198)",
+        "url": "https://pure.au.dk/ws/files/419924137/1-s2.0-S1352231024005855-main.pdf",
+        "page": "Table 1",
+        "quote": "Air temperature (◦ C) 0.033 0.014 0.025 0.058",
+        "note": "The r1 (fast pool emission rate constant, transformation 10^y) parameter for air temperature, with its standard error and 90% interval. 'Cumulative emission is predicted to monotonically increase with increasing air temperature, wind speed, and slurry pH.'",
+        "retrieved": "2026-12-03"
+      }
     },
     {
       "id": "env_nh3_damage_ratio",
@@ -1042,8 +1059,8 @@
       "format": "number",
       "value": {
         "low": 0.4,
-        "best": 0.7,
-        "high": 1
+        "best": 0.65,
+        "high": 0.95
       },
       "kind": "judgment",
       "source": {
@@ -1051,9 +1068,9 @@
         "url": "https://doi.org/10.1073/pnas.2013637118",
         "retrieved": "2026-12-03",
         "quote": "social costs per tonne of NH 3 are highest (roughly 2.5× greater) when seasonal emissions are relatively low",
-        "note": "Materials and Methods, Sensitivity Analysis, full text through Europe PMC (PMC8158015); the seasonal damages were 'comparable to those using the annual average option' overall."
+        "note": "Materials and Methods, Sensitivity Analysis, full text through Europe PMC (PMC8158015). Heo, Adams and Gao (2016), Public Health Costs of Primary PM2.5 and Inorganic PM2.5 Precursor Emissions in the United States, Environmental Science & Technology, https://doi.org/10.1021/acs.est.5b06125: 'Emission-weighted seasonal averages were estimated at ... $23,000-66,000/t NH3'."
       },
-      "explainer": "Our judgment, anchored on the source's seasonal test: the damage per ton of ammonia is about 2.5 times greater in the seasons when ammonia emissions are low (winter, when particles form readily from the nitric acid in the air) than when they peak (spring), so a ton moved out of winter does less harm (the source cited). Spring and early-summer spreading is mostly not at the peak: 0.7, from 0.4 (1/2.5, all moved to the peak) to 1 (no seasonal difference)."
+      "explainer": "Our judgment, anchored on the seasonal costs of ammonia: Heo et al. (2016) estimate emission-weighted seasonal averages of $23,000 to $66,000 per tonne of NH3 in the US, and Domingo et al. (2021), using the same model, find the cost per tonne about 2.5 times greater in the season when ammonia emissions are low (winter) than at the peak (spring) (the source cited). Spreading moved out of winter goes about 60% to spring, the season of peak emissions and the lowest cost per tonne (about 0.4 to 0.5 of winter's), and 40% to autumn after harvest (about 0.7 to 0.8): about 0.55. Part of the ammonia from winter-spread manure comes off at the thaw rather than in midwinter, which narrows the gap: 0.65, from 0.4 (the full seasonal difference) to 0.95 (almost none)."
     },
     {
       "id": "env_ammonia_damage_change",
@@ -1062,7 +1079,7 @@
       "format": "percent",
       "formula": "env_nh3_shifted_share * (env_nh3_emission_ratio * env_nh3_damage_ratio - 1)",
       "domain": "signed",
-      "explainer": "The share of its ammonia from the manure whose handling changes × (more ammonia per ton of manure × less harm per ton of ammonia, less one). At the best guesses a small harm; across the ranges it runs from about -4% (incorporated, moved to the peak) to +9% (surface-spread in warm weather with no seasonal offset)."
+      "explainer": "The share of its ammonia from the manure whose handling changes × (more ammonia per ton of manure × less harm per ton of ammonia, less one). At the best guesses a small cut in the harm, because the seasonal fall in harm per ton outweighs the extra ammonia from warmer spreading; across the ranges it runs from about -5% (all of the seasonal difference, little extra ammonia) to +6% (broadcast in warm weather with no seasonal offset)."
     },
     {
       "id": "env_air_deaths_per_cafo",
@@ -1095,6 +1112,67 @@
       "format": "number",
       "formula": "@death_ages.cvd_yld_share_usa / @death_ages.cvd_deaths_per_daly_usa",
       "explainer": "The years lived with disability that come with each US cardiovascular death (the shared US figures), the stand-in for the illness fine particles cause."
+    },
+    {
+      "id": "env_manure_ch4_t",
+      "domain": "positive",
+      "section": "health",
+      "label": "US methane from manure management in a year (tonnes of methane)",
+      "format": "number",
+      "value": 2312000,
+      "kind": "observed",
+      "source": {
+        "title": "US EPA (2024), Inventory of U.S. Greenhouse Gas Emissions and Sinks: 1990-2022, chapter 5, Agriculture",
+        "url": "https://www.epa.gov/system/files/documents/2024-04/us-ghg-inventory-2024-chapter-5-agriculture.pdf",
+        "retrieved": "2026-12-03",
+        "page": "5-11, section 5.2",
+        "quote": "Estimates of CH4 emissions from manure management in 2022 were 64.7 MMT CO2 Eq. (2,312 kt)"
+      },
+      "explainer": "EPA's inventory: 2,312 thousand tonnes of methane from manure management in 2022 (64.7 million tonnes CO2e at its older warming potential of 28; the source cited)."
+    },
+    {
+      "id": "env_ch4_cafo_share",
+      "domain": "positive",
+      "section": "health",
+      "label": "Share of that methane from the CAFOs counted",
+      "format": "number",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "US EPA (2024), Inventory of U.S. Greenhouse Gas Emissions and Sinks: 1990-2022, chapter 5, Agriculture",
+        "url": "https://www.epa.gov/system/files/documents/2024-04/us-ghg-inventory-2024-chapter-5-agriculture.pdf",
+        "retrieved": "2026-12-03",
+        "page": "5-11, section 5.2",
+        "quote": "In many cases, manure management systems with the most substantial methane emissions are those associated with confined animal management operations where manure is handled in liquid-based systems.",
+        "note": "Also: 'Ambient temperature, moisture, and manure storage or residency time affect the amount of CH4 produced'; liquid-system methane conversion factors follow 'the van't Hoff-Arrhenius equation' for temperature."
+      },
+      "explainer": "Our judgment: methane comes from manure stored as a liquid (lagoons, tanks, pits), and 'manure management systems with the most substantial methane emissions are those associated with confined animal management operations where manure is handled in liquid-based systems' (the source cited); smaller dairies and pasture make the rest. 80%, from 60% to 90%."
+    },
+    {
+      "id": "env_ch4_tco2e_per_cafo",
+      "section": "health",
+      "label": "Manure methane a year from one CAFO (tonnes CO2e)",
+      "format": "number",
+      "formula": "env_manure_ch4_t * env_ch4_cafo_share * @climate.gwp100_methane_non_fossil / env_cafos",
+      "explainer": "The CAFOs' share of US manure methane, at the site's warming potential for biogenic methane (GWP100 27.0), over the CAFOs: the average operation's yearly manure methane in CO2e, solid-manure operations (poultry litter, feedlots) making little and liquid-manure dairies and swine farms much more."
+    },
+    {
+      "id": "env_ch4_change_share",
+      "domain": "share",
+      "section": "health",
+      "label": "Extra methane from storing the moved manure longer, as a share of a fixed operation's manure methane",
+      "format": "percent",
+      "value": {
+        "low": 0.002,
+        "best": 0.01,
+        "high": 0.03
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment of what holding a winter's manure in storage until spring adds: about 15% of a violating operation's manure (as in env_nh3_shifted_share) stays in liquid storage three to four months longer, through the cold months when methane forms at a fraction of the summer rate (EPA's liquid-system conversion factors fall with temperature by the van't Hoff-Arrhenius relation; the source cited in env_ch4_cafo_share), with the volatile solids it carries then held into the warming spring: 0.15 × 3.5/12 × about 0.25 of the yearly average rate ≈ 1%, from 0.2% (mostly solid manure, or storage emptied early in spring) to 3% (held into summer). Fields the manure would have gone on make little methane. Nitrous oxide from storage changes little for liquid manure and isn't counted."
     },
     {
       "id": "env_uov_per_dollar_public",
@@ -1346,6 +1424,15 @@
       "explainer": "Fixed operations × deaths a year from one operation's manure ammonia × the change in its harm × the years counted (discounted, from the fix, with no lag: particles act within the year) × the branch's adjustments."
     },
     {
+      "id": "env_tco2e_total",
+      "section": "outcome",
+      "label": "Greenhouse gas from the fixes, credited (tonnes CO2e avoided; negative: added)",
+      "format": "number",
+      "formula": "-env_cafos_fixed * scale_share_if_running * env_ch4_tco2e_per_cafo * env_ch4_change_share * env_cost_discounted_years * env_total_adj",
+      "unit": "tCO2e",
+      "explainer": "Fixed operations × one operation's manure methane × the share the longer storage adds, over the years counted (discounted, from the fix) with the branch's adjustments; negative because the methane is added."
+    },
+    {
       "id": "env_uov_total",
       "section": "outcome",
       "label": "People's health, air and water: value of the fixes, net of their costs (units of value)",
@@ -1484,11 +1571,51 @@
       "explainer": "The bridge from healthy years into the output unit (docs/normalization.md 2.6), the formula fixed: the headline turns it back into the same healthy years."
     },
     {
+      "id": "methane_share",
+      "section": "species",
+      "label": "Climate: CH4 fraction of the stored-manure gas counted",
+      "format": "number",
+      "formula": "1",
+      "explainer": "1: the tonnes are all methane from stored manure, valued by methane's own timing and its ozone."
+    },
+    {
+      "id": "air_pollution_weight",
+      "section": "species",
+      "label": "Climate: air pollution these tonnes cut, relative to an average fossil-fuel tonne",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: methane from manure storage comes with no fossil-fuel smoke; the ammonia's air pollution is its own branch (env_air_deaths_added)."
+    },
+    {
+      "id": "extra_deaths_per_tco2e",
+      "section": "species",
+      "label": "Climate: other deaths per tonne",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: no other deaths are counted per tonne; the ammonia's deaths are their own branch."
+    },
+    {
+      "id": "tco2e_bridged",
+      "section": "species",
+      "label": "Climate: tonnes avoided per dollar you give",
+      "format": "number",
+      "formula": "env_tco2e_total / cost_total * donor_cost_share",
+      "explainer": "The tonnes per dollar, at the donor's share of the cost (negative: added)."
+    },
+    {
+      "id": "ced_from_tco2e",
+      "section": "species",
+      "label": "Climate: the tonnes, in this model's unit",
+      "format": "number",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_chicken + ced_cattle + ced_pig + ced_from_uov + ced_from_daly",
+      "formula": "ced_chicken + ced_cattle + ced_pig + ced_from_uov + ced_from_daly + ced_from_tco2e",
       "explainer": "Every species, already in chicken pain days, and the people's health through the fixed bridges."
     }
   ],
@@ -1601,7 +1728,7 @@
       "actor": "EPA, state agencies, Clean Water Act litigants; CAFO operators",
       "outcome": "people's health (nitrate cancers and birth outcomes)",
       "sign": "good",
-      "share": 0.28,
+      "share": 0.12,
       "decision": "modelled",
       "rows": [
         "env_cases_averted_per_year",
@@ -1619,21 +1746,21 @@
       "actor": "the public: anglers, swimmers, shellfish growers, well owners",
       "outcome": "cleaner water (recreation, fisheries, water treatment)",
       "sign": "good",
-      "share": 0.25,
+      "share": 0.17,
       "decision": "modelled",
       "rows": [
         "env_water_benefit_cost_ratio",
         "env_uov_total"
       ],
       "overlap": "Valued per dollar of the same operations' costs; its drinking-water part is taken out, so the cancers count once.",
-      "note": "EPA valued the 2003 CAFO rule's benefits at $204 million to $355 million a year against $326 million of costs: 0.86 per dollar of cost, less a quarter for private wells (counted in health)."
+      "note": "EPA valued the 2003 CAFO rule's benefits at $204 million to $355 million a year against $326 million of costs: 0.86 per dollar of cost, less the 14% that is private wells (counted in health)."
     },
     {
       "route": "Harm: the fixed operations' compliance costs",
       "actor": "CAFO owners and, through prices, consumers",
       "outcome": "money spent on manure storage and hauling",
       "sign": "harm",
-      "share": 0.29,
+      "share": 0.19,
       "decision": "modelled",
       "rows": [
         "env_fix_cost_per_year",
@@ -1723,11 +1850,11 @@
       "note": "Animals spared by the cost passed through; small next to the people's value, no anchor."
     },
     {
-      "route": "Harm: changed manure handling adds ammonia air pollution (or cuts it)",
+      "route": "Changed manure spreading changes ammonia air pollution (less harm per ton outside winter, more ammonia from warmer spreading)",
       "actor": "CAFO operators",
       "outcome": "people's health (air)",
-      "sign": "harm",
-      "share": 0.18,
+      "sign": "good",
+      "share": 0.31,
       "decision": "modelled",
       "rows": [
         "env_nh3_shifted_share",
@@ -1737,7 +1864,25 @@
         "env_air_deaths_added"
       ],
       "overlap": "A different outcome from the nitrate cancers (deaths from fine particles, not from drinking water) and from EPA's water benefits, which leave out air.",
-      "note": "Domingo et al. (2021): 12,400 US deaths a year from agricultural ammonia, about a quarter of a death a year per CAFO from its manure. Spreading moved from frozen ground to spring emits more ammonia per ton (×1.5) but each ton does less harm outside winter (×0.7): +0.3% of a fixed operation's ammonia harm at the best guesses, from -4% to +9%. At the best guesses about as large as the nitrate gain, so the sign of the result rests on it."
+      "note": "Domingo et al. (2021): 12,400 US deaths a year from agricultural ammonia, about a quarter of a death a year per CAFO from its manure. The fix moves spreading that makes about 4% of an operation's ammonia (land application is about 27% of livestock ammonia in EPA's inventory) out of winter: ALFAM2 gives about 1.2 times the ammonia in warmer weather (1.25 with storage, less incorporation), and the cost per tonne outside winter is about 0.65 of winter's (Heo et al. 2016; Domingo et al.'s 2.5×). At the best guesses a cut of the harm, the largest single term; either sign across the ranges."
+    },
+    {
+      "route": "Harm: methane from storing the moved manure longer",
+      "actor": "CAFO operators",
+      "outcome": "climate (heat and ozone deaths)",
+      "sign": "harm",
+      "share": 0.21,
+      "decision": "modelled",
+      "rows": [
+        "env_manure_ch4_t",
+        "env_ch4_cafo_share",
+        "env_ch4_tco2e_per_cafo",
+        "env_ch4_change_share",
+        "env_tco2e_total",
+        "ced_from_tco2e"
+      ],
+      "overlap": "A different outcome from the air branch (ammonia's fine particles) and from the nitrate and water branches; valued through the site's climate conversion with methane's own timing and ozone.",
+      "note": "EPA's inventory: 2,312 thousand tonnes of manure methane (2022), about 2,300 t CO2e a year per CAFO at 80% from CAFOs. Holding a winter's manure (15%) three to four more months in liquid storage at cold-weather rates adds about 1% (0.2% to 3%)."
     },
     {
       "route": "The detection tool and records pipeline reused abroad or by other agencies",

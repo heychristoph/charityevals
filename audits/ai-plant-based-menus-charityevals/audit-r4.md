@@ -1,6 +1,6 @@
 # Audit: ai-plant-based-menus-charityevals, round 4
 Result: 3.287 ced/$ = 3.752e-4 years of healthy life per 1,000 dollars (range 0.000–0.003925, 18% of draws at or below zero, as audit-model prints them: the page's); cause median 1.617e-4 (×2.320). Verdict: pass.
-Model-sha: 7c0b2983c595f53f27c573dd382c173d0dc3141f3db967c418265f44aa72f142
+Model-sha: 648e023881aab7d7319a956e6ae02702643de2782650d2f62b72e2bc49b946d9
 Rules: 0.7.1
 Scope: the owner's idea (inventory/ideas-2026-11.md line 88: "AI redesigns institutions' menus to plant-based defaults, costs recipes and checks nutrition rules, reaching the long tail of schools and hospitals"; owner, no public write-up), placed in Brazil's municipal school networks; unchanged programme and budget ($1.61M over five years). This round audits the route audit's changes (diff against HEAD): two new catch-all shares on `credited_meals` (`other_institutions_share` 10%: state networks, hospitals, universities, kitchens; `tools_for_others_share` 8%: other programmes using the open tools), the municipal-savings route left out at 0 for want of a cost comparison, `routes`, `gaps` and the write-up.
 Preflight: pass (no blocking line). Output:
@@ -49,3 +49,5 @@ Counted twice: other programmes' networks are outside the charity's own (their w
 
 ## Drivers
 share_adopting (judgment), mobiliser_share, win_years_counted, missing_data_discount (sliders), adopter_size_vs_average (judgment). The new shares don't reach the top 12.
+
+Re-stamped (3 Dec 2026): Value-preserving lows and route-note updates (staff-alumni sizes redone); headline unchanged. Mechanical: headline unchanged, against HEAD.

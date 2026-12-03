@@ -1,6 +1,6 @@
 # Audit: rogue-incident-detection-charityevals, round 4
 Result: 2.150e-4 daly/$ = 0.215 years of healthy life per 1,000 dollars (range 0.000–2.28, 19% of draws at or below zero, as audit-model prints them: the page's; generated/distributions.json is out of date, so the range is audit-model's own run); cause median 1.468 (×0.15). Verdict: pass.
-Model-sha: a2edce1df1c5520165b8663d5c6242630503b4ac1d5b8bde025010375afca5e7
+Model-sha: ccbd8c82984c01a87e54d923a43ae03a616376c7921a4bf0f817b89b9e4b4a97
 Rules: 0.7.1
 Scope: a scoped verification of the steelman route audit's changes (working tree against HEAD cbffbb50): a new `routes` list (11 entries), six new `gaps` entries, `unmodelled_benefits_adj` {0.02, 0.1, 0.3} → {0.04, 0.18, 0.55} (developers' and platforms' detection improved by the charity's methods, +8%, 2% to 25%), `hazard_harm_share` {−0.12, −0.04, 0} → {−0.18, −0.06, 0} (false attribution, false alarms and decoys' legal exposure, −2%, 0 to −6%), and the write-up's route table, version and ceiling paragraphs. Nothing else in the model changed (diff without `routes`: those two rows and `gaps`).
 Preflight: pass (one low: generated/distributions.json out of date, as summaries.ts was not run).
@@ -58,3 +58,5 @@ No route missed at 10% or more; none of a fifth or more in a catch-all; no chang
 5. `detection_uptake_adj`, `misuse_counterfactual`, `catastrophe_relevant_share` (judgments with reference classes). The changed shares are not top-10 drivers.
 
 What would most improve the model is unchanged from round 3: a count of how serious detected AI-enabled attacks are.
+
+Re-stamped (3 Dec 2026): Value-preserving lows and route-note updates (staff-alumni sizes redone); headline unchanged. Mechanical: headline unchanged, against HEAD.

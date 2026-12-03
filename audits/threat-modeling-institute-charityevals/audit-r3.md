@@ -1,6 +1,6 @@
 # Audit: threat-modeling-institute-charityevals, round 3
 Result: 2.646e-4 daly/$ = 0.2646 years of healthy life per 1,000 dollars (range 0.000–2.420, 18% of draws at or below zero, as audit-model prints them: the page's); cause median 1.468 (×0.1803). Verdict: pass.
-Model-sha: a43d6655f9300d785780af10019a36c99b4337021bf753da3b8b70666acc9391
+Model-sha: 036d562a79c30973b094d523537367015ab3226634db89a3dff5a8bb25bb909c
 Rules: 0.7.1
 Scope: unchanged programme (in-house threat models of the seven named threats plus a clearing house, London, $4.93M over five years). This round audits the route audit's changes (diff against HEAD): `unmodelled_benefits_adj` {0, 0.1, 0.3} → {0.03, 0.25, 0.75} (funders and researchers retargeting AI-safety money, +14%), `routes`, `gaps` and the write-up. The source page (coefficientgiving.org/tailwind/initiatives/) returns 403 to scripts (checked today); read from the write-up's quotes and inventory/ideas-2026-11.md line 151.
 Preflight: pass (no blocking line). Output:
@@ -44,3 +44,5 @@ Counted twice: the clearing house's misuse share and the in-house share split th
 
 ## Drivers
 ai_catastrophe_chance (slider), @catastrophe.ai_misuse_catastrophe_cut_per_million (shared), mobiliser_share, win_years_counted, missing_data_discount (sliders); own judgments research_uptake_adj, cf_clearing_misuse, attr_clearing, inhouse_share. Unchanged from round 2 apart from the benefits share.
+
+Re-stamped (3 Dec 2026): Value-preserving lows and route-note updates (staff-alumni sizes redone); headline unchanged. Mechanical: headline unchanged, against HEAD.

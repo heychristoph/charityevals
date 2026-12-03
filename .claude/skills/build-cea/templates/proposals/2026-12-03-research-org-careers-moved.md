@@ -14,7 +14,7 @@ wild-animal-welfare-technology would count engineers, data scientists and ecolog
 meets at its workshops who move into wild animal welfare work.
 
 **Why.** The steelman route audit (2026-12-03) of wild-animal-welfare-technology sized this route at
-about 23% of that idea's result (1.5 careers over five years, 0.3 to 5, at the site's career step, with
+about 21% of that idea's result (1.5 careers over five years, 0.3 to 5, at the site's career step, with
 the one shared success step), and the idea model briefly counted it. Its audit (audit-r4, finding 1)
 found that this ranks the idea above the family's running research organisations for a counting rule,
 not for its work (impact-routes.md section 3, "One consistent way still wins"). So the idea keeps
@@ -53,5 +53,5 @@ a fellowship's.
    "Technologists and scientists move into wild animal welfare work ..." becomes `modelled` again with the
    rows, and its 1.5 (0.3 to 5) is restated as people reached × the shared share.
 
-**Sizes found (quick estimates, 2026-12-03).** wild-animal-welfare-technology about +23% of its result.
+**Sizes found (quick estimates, 2026-12-03).** wild-animal-welfare-technology about 21% of its result.
 The running charities were not sized; the share there depends on how much each one's main branch is cut.

@@ -1,7 +1,7 @@
 # Audit: frontier-lab-accountability-charityevals, round 3
 
 Result: 7.202e-4 daly/$ = 0.720 years of healthy life per 1,000 dollars (range 0.000–7.68, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 1.897 (×0.38). Verdict: pass
-Model-sha: 4a8a07c916eb20430af56f1e24a6798d0826963adbc137757e78ea78cf45e6cc
+Model-sha: e77228b1b1ef9f996a93547d489f4f8e8e94f04f2dba960d986a00bfa1f42d27
 Rules: 0.5.11
 Scope: unchanged from rounds 1 and 2. This is an idea model, so it is theoretical. It models the source's "technical scrutiny" direction: a new US charity that reviews the system cards, risk reports and framework updates of the five US frontier companies, with a five-year budget of $4.51M. This round is a scoped verification of fix commit 234501f2 only.
 Preflight: pass. Its one low says generated/distributions.json is out of date. The preflight ran at 03:35, after the fix commit at 03:31, and the working tree is clean. audit-model runs the simulation itself.
@@ -48,3 +48,5 @@ Summary: 0 high, 0 medium, 2 low. No high or medium is open.
 Re-stamped (2 Dec 2026): Round 3's two lows fixed as the audit specified: system_card_share 0.82 (0.68-0.9) from the verified counts (OpenAI ~16, Google DeepMind ~9, xAI 4, Anthropic 6, Meta 1 against ~8 frameworks; Anthropic's 2026 count thirteen; a 2025 document in place of the 2026 risk report; Google DeepMind and xAI pages cited) and misuse_claim_share_cards 0.41 with one Google DeepMind count; result 0.720 to about 0.738. Mechanical: headline 0.7202 → 0.7384 (+2.5%), 28 rows changed, against 234501f2.
 
 Re-stamped (3 Dec 2026): Steelman route audit (2026-12-03): routes list added from an independent route audit; missed routes sized in gaps; values unchanged. Mechanical: headline unchanged, 5 rows changed, against 78277146.
+
+Re-stamped (3 Dec 2026): Value-preserving lows and route-note updates (staff-alumni sizes redone); headline unchanged. Mechanical: headline unchanged, against origin/main.

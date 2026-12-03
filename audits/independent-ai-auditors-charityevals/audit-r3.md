@@ -1,6 +1,6 @@
 # Audit: independent-ai-auditors-charityevals, round 3
 Result: 9.816e-4 daly/$ = 0.9816 years of healthy life per 1,000 dollars (range 0.000–10.16, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 1.468 (×0.6688). Verdict: pass.
-Model-sha: ffc99b2f244ef47e3024254a12c1bc41db338ea45ebe354be87ce1163dce82c8
+Model-sha: 1816ac34428fb0b5614e61d4e0e7dbc7fa86854605205b488c7094418f2e03f0
 Rules: 0.7.1
 Scope: unchanged programme (Illinois compliance audits from 2028 and EU Code external evaluations; about 8 assessors at full size; $9.65M over five years). This round audits the route audit's changes (diff against HEAD): `unmodelled_benefits_adj` {0, 0.1, 0.3} → {0.05, 0.24, 0.6} (methodology reuse 4% → 21%; the 3% for assessors who move on taken out as staff alumni, left out pending the family proposal), `routes`, `gaps`, and the write-up. The source page (coefficientgiving.org/tailwind/initiatives/) returns 403 to scripts (checked today); read from the write-up's quotes and inventory/ideas-2026-11.md line 145.
 Preflight: pass (no blocking line). Output:
@@ -41,3 +41,5 @@ Counted twice: the reuse route counts only audits the charity never does; the es
 
 ## Drivers
 ai_catastrophe_chance (slider), @catastrophe.ai_misuse_catastrophe_cut_per_million (shared), mobiliser_share (slider), win_years_counted (slider), missing_data_discount (slider); the first own judgments are ai_evidence_adj and ai_misuse_cost_share (29%, with the reference class round 2 checked). Unchanged from round 2 apart from the benefits share, now the #12 swing.
+
+Re-stamped (3 Dec 2026): Value-preserving lows and route-note updates (staff-alumni sizes redone); headline unchanged. Mechanical: headline unchanged, against HEAD.
