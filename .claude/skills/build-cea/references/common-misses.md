@@ -34,6 +34,14 @@ round; auditors check them in round 1 and wherever a later fix touched them.
    crime, homicides, the offender's own life, custody; an asset: its yearly return over its life). A
    channel worth a fifth or more of the value gets its own branch, never a catch-all share; one that
    can't be sized is a `gaps` entry with the size the research gives.
+9. **A route never listed.** The model credits one route (money redirected, one policy) while the
+   source names others (evidence for regulators and courts, other groups' campaigns, precedent abroad).
+   List every route first and decide each (impact-routes.md); the auditor lists them independently.
+   The opposite miss too: two routes ending in the same change counted twice, or a steelman that raised
+   parameters instead of adding routes (impact-routes.md section 4).
+10. **The easy version.** The programme modelled is the narrowest the source allows (one country, one
+   species, one actor) because its chain was easiest, while a version the source names reaches far more.
+   Size two or three versions before choosing (impact-routes.md section 1.3).
 
 Severity: high when it sets the sign, moves the result over 25% or breaks a rule; medium for 10–25%,
 or text that no longer matches; low for wording and arithmetic stated loosely.

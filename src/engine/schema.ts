@@ -327,6 +327,34 @@ export const Model = z
           .strict(),
       )
       .optional(),
+    /** Every route by which the work could do good or harm, listed before the chain was chosen, each with
+     * its decision (.claude/skills/build-cea/references/impact-routes.md; required for idea models,
+     * preflight's `routes` check). `route` names who acts differently and what follows; `outcome` the final
+     * change (two modelled routes ending in the same one each say in `overlap` how it is counted once);
+     * `share` the route's share of the total by the builder's quick estimate; `decision` whether it is a
+     * branch (`modelled`, its `rows`), in a catch-all or left out (both with a `gaps` entry whose `what`
+     * starts with the route's name) or ruled out (`note` says why). A version of the programme not chosen
+     * is a route ruled out. `pending` names the template proposal (.claude/skills/build-cea/templates/proposals/)
+   * for a route the site must count the same way in every model of the family before this one can (one
+   * consistent way): such a route may stay left out whatever its share. Shown on the model's page. */
+    routes: z
+      .array(
+        z
+          .object({
+            route: z.string().min(1),
+            actor: z.string().min(1).optional(),
+            outcome: z.string().min(1),
+            sign: z.enum(["good", "harm"]),
+            share: z.number().min(0).max(1).optional(),
+            decision: z.enum(["modelled", "catch-all", "left-out", "ruled-out"]),
+            rows: z.array(z.string().min(1)).optional(),
+            overlap: z.string().min(1).optional(),
+            pending: z.string().min(1).optional(),
+            note: z.string().min(1),
+          })
+          .strict(),
+      )
+      .optional(),
     /** For an imported (evaluator's) model: whether its good is done with resources another party commits
      * only because of the organisation (money it moves, a government's or company's delivery of what it
      * advised or won, adoption of its research), so that our view credits it at `$mobiliser_share`

@@ -159,6 +159,144 @@
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: researchers and engineers the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +18% of the result by a quick estimate (+2% to +110%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work (at this charity's own mix about +58%). Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    },
+    {
+      "what": "Regulators enforce against unsupported claims (California SB 53 through the Attorney General; the EU AI Office)",
+      "handling": "left-out",
+      "note": "About +1% beyond what the evidence step already holds. Raises the result slightly."
+    },
+    {
+      "what": "Investors, insurers and employees act on the reviews (SB 53 whistleblower protections)",
+      "handling": "left-out",
+      "note": "About +2%, no anchor. Raises the result slightly."
+    },
+    {
+      "what": "Harm: elicitation methods published in replications",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share: −1%, down to −5%. Lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Companies strengthen misuse evaluations and safeguards after public technical reviews of their system-card claims",
+      "actor": "the five US frontier developers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.752,
+      "decision": "modelled",
+      "rows": [
+        "system_card_share",
+        "misuse_claim_share_cards",
+        "ai_misuse_cost_share",
+        "ai_misuse_deaths_averted",
+        "ai_work_dollars"
+      ],
+      "overlap": "The misuse claims and the frameworks and alignment claims are separate shares of the reviews (ai_misuse_cost_share), each at its own cut.",
+      "note": "About 98% of the value."
+    },
+    {
+      "route": "Companies change safety frameworks, risk reports and alignment claims after review",
+      "actor": "the five US frontier developers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.016,
+      "decision": "modelled",
+      "rows": [
+        "ai_work_dollars"
+      ],
+      "overlap": "The other share of the same split (1 - ai_misuse_cost_share).",
+      "note": "About 2% of the value, at the misalignment cut."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's researchers and engineers, then their later employers (labs' safety teams, AI security institutes, other evaluators)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.141,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (route audit 2026-12-03, corrected after audit round 3): about 4.3 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25; below GovAI's 17% for its fellows, GovAI Annual Report 2025, since most hires come from the field already) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%, a shared figure the template proposal would add; alumni go to other employers, so not at this charity's own mix): about +18% of the result (+2% to +110%, the work-years added and the misuse share both at their low or both at their high ends). At this charity's own mix it would be about +58%. It is large because the field-work branch takes evidence × counterfactual × attribution and this one would not, and because Rethink Priorities' typical misuse project cuts survivable catastrophes about 450 times more per dollar than its misalignment one. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni (METR, Redwood Research, Epoch AI, MIRI all set fb_people 0): counting it in the ideas alone would rank them above running charities for a counting rule. The template proposal counts it family-wide."
+    },
+    {
+      "route": "Regulators enforce against unsupported claims (California SB 53 through the Attorney General; the EU AI Office)",
+      "actor": "California Attorney General, EU AI Office",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.008,
+      "decision": "left-out",
+      "note": "Partly in the evidence step already; calibrated as a policy win against the field branch's 0.27: about +1%."
+    },
+    {
+      "route": "Journalists, advocates and company safety staff cite and use the reviews",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.0,
+      "decision": "ruled-out",
+      "note": "Causes of the company route (the same change), in its uptake."
+    },
+    {
+      "route": "Investors, insurers and employees act on the reviews",
+      "actor": "investors, insurers, employees (SB 53 whistleblower protections)",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.016,
+      "decision": "left-out",
+      "note": "About +2%, no anchor."
+    },
+    {
+      "route": "Everyday harms in the reviewed documents (child safety, privacy, hallucination) and smaller misuse",
+      "actor": "users",
+      "outcome": "harms short of catastrophe",
+      "sign": "good",
+      "share": 0.038,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "In unmodelled_benefits_adj (+5%)."
+    },
+    {
+      "route": "Harms: credibility lent to weak safety cases, companies disclosing less or improving documents rather than practice",
+      "actor": "frontier developers",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.023,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "In speedup_harm_share (−3%)."
+    },
+    {
+      "route": "Harm: elicitation methods published in replications",
+      "actor": "attackers",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.008,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "In hazard_harm_share (−1%)."
+    },
+    {
+      "route": "Version: scorecards of commitments, plans and actions",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: about 40% lower per dollar; scorecards already exist (FLI's AI Safety Index and others)."
+    },
+    {
+      "route": "Version: a synthesis with opinionated commentary",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: about 40% lower per dollar; it overlaps the state-of-AI-risk idea."
     }
   ],
   "sections": [

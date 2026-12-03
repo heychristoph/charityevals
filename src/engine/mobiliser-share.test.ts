@@ -91,7 +91,7 @@ describe("views", () => {
 const NET_HARM = [
   "animal-law-enforcement-charityevals", "coalition-for-rainforest-nations-charityevals", "headache-services-advocacy-aim",
   "drug-policy-alliance-charityevals",
-  "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy", "animal-clauses-ai-policy-charityevals",
+  "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy", "agi-animal-welfare-forecasting-charityevals",
 ];
 // Mixed: money this one shifts earns only the gain over where it would have gone (V − V_before, 2.8), and
 // the recipients' own value V falls with the share too (chains compound), so the gain can change sign.

@@ -690,3 +690,58 @@ export function gapProblems(lib: Library, m: ResolvedModel): Problem[] {
     if (g.share !== undefined && !g.of) out.push({ severity: "low", check: "gaps", where: "gaps", message: `"${g.what}": say whether its share is of spending or of the result (of)` });
   return out;
 }
+
+// --- Routes ------------------------------------------------------------------------------------------
+
+/** Every route by which the work could do good or harm is listed and decided before the chain is chosen
+ * (`routes`, src/engine/schema.ts; .claude/skills/build-cea/references/impact-routes.md). Required for our
+ * idea models (`theoretical` without `runs`); checked wherever present. A modelled route names rows that
+ * exist and reach the output; a route in a catch-all or left out has a `gaps` entry starting with its
+ * name; a route with a fifth or more of the total is modelled or ruled out; two modelled routes ending in
+ * the same outcome each say how it is counted once; at least one harm is considered. */
+export function routeProblems(lib: Library, m: ResolvedModel, proposalExists: (file: string) => boolean = () => true): Problem[] {
+  if (m.owner !== "charityevals" || m.kind === "template" || m.extends) return [];
+  const how = ".claude/skills/build-cea/references/impact-routes.md";
+  const idea = !!m.theoretical && m.theoretical.runs === undefined;
+  if (!m.routes) {
+    return idea
+      ? [{ severity: "high", check: "routes", where: "routes", message: `no routes list: list every route by which the idea could do good or harm (the source's reasons, the lenses, harms, the versions of the programme), size each roughly and decide it: modelled, catch-all, left-out or ruled-out (${how})` }]
+      : [];
+  }
+  const out: Problem[] = [];
+  // Rows that feed the output: walk the dependencies back from the output row.
+  const feeds = new Set<string>();
+  const stack = [m.output?.row, m.output?.native?.row].filter((x): x is string => !!x);
+  while (stack.length) {
+    const id = stack.pop()!;
+    if (feeds.has(id)) continue;
+    feeds.add(id);
+    for (const d of m.byId.get(id)?.deps ?? []) stack.push(d);
+  }
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  for (const r of m.routes) {
+    const where = `routes "${r.route}"`;
+    if (r.decision === "modelled") {
+      if (!r.rows?.length) out.push({ severity: "high", check: "routes", where, message: `a modelled route names no rows: list the branch's rows in rows (${how} section 5)` });
+      for (const id of r.rows ?? []) {
+        if (!m.byId.has(id)) out.push({ severity: "high", check: "routes", where, message: `row ${id} doesn't exist: name the branch's rows` });
+        else if (m.output && !feeds.has(id)) out.push({ severity: "high", check: "routes", where, message: `row ${id} doesn't reach the output: a modelled route's branch feeds outcome_total (templates.md Convention 4)` });
+      }
+    }
+    if ((r.decision === "catch-all" || r.decision === "left-out") && !(m.gaps ?? []).some((g) => norm(g.what).startsWith(norm(r.route))))
+      out.push({ severity: "medium", check: "routes", where, message: `a route ${r.decision === "catch-all" ? "in a catch-all" : "left out"} has no gaps entry: add one whose what starts with "${r.route}", with its size and which way it moves the result (${how} section 5)` });
+    if (r.pending && !proposalExists(r.pending.replace(/^.*proposals\//, "")))
+      out.push({ severity: "high", check: "routes", where, message: `pending names no proposal in .claude/skills/build-cea/templates/proposals/: write it, or model the route` });
+    if ((r.decision === "catch-all" || r.decision === "left-out") && (r.share ?? 0) >= 0.2 && !r.pending)
+      out.push({ severity: "high", check: "routes", where, message: `a route with ${Math.round((r.share ?? 0) * 100)}% of the total is ${r.decision}: model it as its own branch (common-misses 8; ${how} section 3)` });
+    if (r.decision !== "ruled-out" && r.share === undefined)
+      out.push({ severity: "low", check: "routes", where, message: `no share: give the route's share of the total from its quick estimate (${how} section 2)` });
+  }
+  const modelled = m.routes.filter((r) => r.decision === "modelled");
+  for (const r of modelled)
+    if (!r.overlap && modelled.some((o) => o !== r && norm(o.outcome) === norm(r.outcome)))
+      out.push({ severity: "high", check: "routes", where: `routes "${r.route}"`, message: `another modelled route ends in the same outcome ("${r.outcome}"): say in overlap how the change is counted once (${how} section 4)` });
+  if (!m.routes.some((r) => r.sign === "harm"))
+    out.push({ severity: "medium", check: "routes", where: "routes", message: `no harm listed: search harms as hard as gains (backlash, crowding out, payers' and partners' costs, leakage, speeding up a risk) and list each, ruled out where it doesn't hold (${how} section 1)` });
+  return out;
+}

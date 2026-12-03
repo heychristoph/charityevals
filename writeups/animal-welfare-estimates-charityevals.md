@@ -12,6 +12,22 @@ Much of the work exists in pieces. The [Welfare Footprint Institute](https://wel
 
 ### How the impact would happen
 
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Funders reallocate grants with the estimates | modelled | 19% | the funders' better choices |
+| Donors give more to farmed animals | modelled | 49% | persuaded giving, the largest part |
+| Persuaded giving drawn out of global health | ruled out | | the site's moved-money rule (2.8); its break-even is in the gaps |
+| Estimates that move money from animals to global health | left out | 1% | no anchor; would raise the result |
+| An incubator's choice of charities to found | in the side effects | 10% | no source for how often |
+| Campaign groups' asks and programmes | in the side effects | 7% | no source for how often |
+| Laws and standards that draw on the estimates | in the side effects | 10% | one precedent, no rate |
+| AI assistants citing the register | left out | 1% | no anchor |
+| False precision (harm) | in the side effects | 3% | the side effects' range goes below zero |
+| Crowding out other welfare-range research | ruled out | | others' work is already taken out |
+| Versions: charity-specific judgments; primary welfare-range research | ruled out | | different ideas from the source's register |
+
+The two modelled routes end in different money (grants already going to animals, and new giving), so nothing is counted twice; the side-effect routes are a share of the funders' gain, not added at full value.
+
 There are two routes. Funders who weigh cost-effectiveness estimates make better choices among species, welfare changes and kinds of programme when the figures are firmer: the money would have gone to animals anyway, and part of it goes further. And some donors and funders give more to farmed animal causes because the case rests on researched figures rather than guesses. Laws and standards that draw on the estimates, as the UK's 2021 review of decapod and cephalopod sentience brought crabs, lobsters and octopuses into the Animal Welfare (Sentience) Act 2022, are a third route, counted only as a side effect.
 
 ### How the model works

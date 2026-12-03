@@ -23,7 +23,24 @@ The programme here is ours, chosen because its path to people's lives can be siz
 
 ### How the impact would happen
 
-A finance ministry deciding its next finance bill reads a costed option the think tank drafted with its tax policy unit, adopts it, and the revenue authority collects it. The government spends the money on its budget. Those who pay are mostly companies, many of them foreign providers of AI and cloud services and foreign data-centre investors, and better-off households, so a dollar raised costs them much less than it does the government's average beneficiary. The good is what the government's spending does, less that cost, for the years a won measure counts. The ministry and parliament decide, so they keep most of the credit, and the think tank shares the rest with the other advisers working on the same measures.
+Every route by which the think tank could do good or harm, with what the model does with it (rough shares of all routes' sizes at the defaults; harms count by their size):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Kenya, Uganda and Tanzania close tax gaps on foreign AI and cloud services and decline or redesign AI data-centre incentives | modelled (branch) | about 66% | The source's growth-and-tax aim, measure by measure |
+| Growth advice and the public exposure index | catch-all | about 10% | No reference class sizes what such advice changes |
+| Other African governments copy a measure the think tank designed | catch-all | about 8% | Kenya's digital taxes were followed by neighbours; no anchor for the chance |
+| Revenue authorities use AI in their own administration | left out | about 6% | Evidence mixed (Senegal's algorithm picked worse audits than inspectors) |
+| Payers of the new revenue lose income (harm) | modelled, netted | about 5% | Mostly foreign firms and better-off households |
+| Africa's positions in the UN tax convention negotiations | left out | about 3% | Low chance, revenue after the years counted |
+| Investment lost, dearer AI services, AI-drafted errors and a US trade response (harm) | modelled | about 3% | Section 301 investigations have followed digital services taxes before |
+| Version: the whole LMIC remit with an index and no country work | ruled out | | No relationships, lower chance of adoption |
+
+**The version chosen.** Three East African countries with working relationships in their tax policy units; an index for all low- and middle-income countries without country work would have no one to adopt its options, and its use by others is already in the growth-advice share.
+
+**How it works.** A finance ministry deciding its next finance bill reads a costed option the think tank drafted with its tax policy unit, adopts it, and the revenue authority collects it. The government spends the money on its budget. Those who pay are mostly companies, many of them foreign providers of AI and cloud services and foreign data-centre investors, and better-off households, so a dollar raised costs them much less than it does the government's average beneficiary. The good is what the government's spending does, less that cost, for the years a won measure counts. The ministry and parliament decide, so they keep most of the credit, and the think tank shares the rest with the other advisers working on the same measures.
+
+**Counted once.** Copying counts other countries' revenue only, never the partners'; other governments' use of the index for growth policy stays in the growth-advice share and their copying of the tax measures in its own share. The ceiling: the package is under 0.1% of the three countries' tax collections, a plausible share for one small think tank.
 
 ### How the model works
 
@@ -32,7 +49,7 @@ A finance ministry deciding its next finance bill reads a costed option the thin
 - **Adopted, credited, collected**: {{row:p_success}} of the package adopted within the five years: the shared chance a lobbied issue changes, times {{row:package_record_adj}} for this package's record (for: the three countries have adopted a digital-economy tax measure in most recent years and want revenue under IMF programmes; against: payers lobby, flagship incentives are agreed at the top, and governments adopt less research than experts expect). The think tank's {{row:attribution_share_shared}} share of the credit among the co-advisers on the same measures, by the resources each puts in (the IMF and World Bank, the African Tax Administration Forum and the International Centre for Tax and Development, the International Growth Centre, the Tony Blair Institute; the ministries that adopt are not counted here), times the mobiliser's share (the governments legislate and collect), and {{row:implementation_adj}} of the expected revenue collected. Measures count from about {{row:years_until_effect}} years after the gift, for the years a won reform counts, discounted, less the shared yearly chance a won reform is repealed (Kenya replaced its digital services tax in 2025).
 - **Its value**: each dollar raised at GiveWell's figure for a dollar of domestic government spending in its African programme countries, {{row:value_per_unit_year}} units of value net of the cost to those who pay (the shared marginal cost of public funds: households that buy AI services on each country's survey consumption at the shared multiple for consumption-tax payers; local companies at the shared corporate multiple; the {{row:foreign_owned_share}} of companies' share that is foreign, on the rich-country scale: the shared corporate multiple of UK consumption, per the site's rule for rich payers).
 - **Success**: the shared chance that a new charity keeps going past two years, {{row:organisation_success}}, drawn as one event (one that closes leaves no measure enacted), and the rest of the shared chance of success as a smaller reach for one that runs: a success step of {{row:success_adj}}.
-- **Not modelled in the chain**: the growth advice, the advice on taxing automation and the public index, a judged {{row:ue_growth_advice}} more (no reference class sizes it, so the range is wide; it leaves out the skills and social-protection redesign that is the early-warning monitor's outcome), and downsides (investment lost when an incentive is declined, dearer AI services, AI-drafted errors), {{row:ue_downsides}}. The site's missing-data discount applies.
+- **Not modelled in the chain**: the growth advice, the advice on taxing automation and the public index, a judged {{row:ue_growth_advice}} more (no reference class sizes it, so the range is wide; it leaves out the skills and social-protection redesign that is the early-warning monitor's outcome), and downsides (investment lost when an incentive is declined, dearer AI services, AI-drafted errors, a US trade response to taxes on US digital services), {{row:ue_downsides}}. The site's missing-data discount applies.
 
 ### What drives the result
 
@@ -55,7 +72,9 @@ About one draw in five is zero: the think tank closed before any measure it work
 - **The growth advice and the index** are a judged share, not a chain of their own: no study sizes what such advice changes.
 - **Growth in AI use.** Measures count at today's spending and incentive lines in real terms for the shared years a won reform counts, less the shared repeal hazard; fast growth in AI use would raise them.
 - **Skills and social-protection redesign.** Left to the early-warning monitor idea, whose outcome it is.
-- **Countries beyond the three.** Governments that copy a measure the think tank designed are counted only through the growth-advice share.
+- **Other African governments copy a measure the think tank designed**: a judged share of its own ({{row:ue_copying}}), not a chain.
+- **Revenue authorities use AI in their own administration**: left out, about +8% (0 to +30%); the evidence is mixed ([Bachas et al.](https://cepr.org/publications/dp20608) found an algorithm in Senegal picked audits that detected less evasion than inspectors').
+- **Africa's positions in the UN tax convention negotiations** on digital and AI services: left out, 0 to +10%.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the staff's forgone pay counts when credit by share of resources is on.
 
 ### How this model was checked
@@ -69,7 +88,7 @@ Preflight passes with no blocking problem. An independent audit (audit-cea, idea
 - **The budget** is itemised to the shared fixed costs, with sourced pay, compute and travel, checked against two young organisations' early accounts, with the programme share anchored on a young organisation; an unsourced claim about a conventional team's size was dropped.
 - Low findings: the shared repeal hazard is in the discounting; the boundary with the early-warning monitor idea is stated; Tanzania's collections are the one verified figure; the growth-advice share says it has no reference class; the story says "if it keeps running".
 
-The result fell from about 1.7 to about {{result}} years of healthy life per 1,000 dollars.
+The result fell from about 1.7 to 0.171 years of healthy life per 1,000 dollars. A steelman route audit on 3 December 2026 listed every route independently; it added other governments copying a measure as a share of its own (moved out of the growth-advice share's reach), left the revenue authorities' own use of AI and the UN tax convention out with their sizes, and added the routes table above, taking the result to {{result}}. The source page still returned HTTP 403 to automated reading on 3 December 2026.
 
 ### Sources
 

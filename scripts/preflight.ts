@@ -14,6 +14,8 @@
 //   shared-fact a typed number a shared fact holds (from the first copy; not the programme's own measured
 //               people), a typed next-dollar figure, a figure typed into another of our models too (a
 //               "shared-fact-pair" waiver marks two such rows different quantities)
+//   routes      the impact routes listed and decided (impact-routes.md): required for idea models, a fifth or
+//               more never left out, modelled rows that reach the output, one count per shared outcome
 //   peer-mention another charity's model or results named in the model's text or write-up ("as in the
 //               FairVote model", "our AMF model", "below GovAI's 0.9"); a source of a figure is fine
 // Waivers: src/engine/normalization-waivers.json (src/engine/preflight.ts PREFLIGHT_WAIVERS for the formats).
@@ -27,7 +29,7 @@ import { lintModel } from "../src/engine/lint";
 import { applyWaivers, checkAll, type Waivers } from "../src/engine/invariants";
 import { simulationCheck } from "../src/engine/simulation-check";
 import { simulate } from "../src/engine/montecarlo";
-import { copiedFigureProblems, creditProblems, kindProblems, peerMentionProblems, gapProblems, PREFLIGHT_WAIVERS, sameJson, sharedFactProblems, simulationProblems, unitProblems, type Problem } from "../src/engine/preflight";
+import { copiedFigureProblems, creditProblems, kindProblems, peerMentionProblems, gapProblems, routeProblems, PREFLIGHT_WAIVERS, sameJson, sharedFactProblems, simulationProblems, unitProblems, type Problem } from "../src/engine/preflight";
 import { templateRowIds, TEMPLATE_DIR } from "../src/engine/template-files";
 import { Model } from "../src/engine/schema";
 
@@ -178,6 +180,7 @@ for (const id of ids) {
     const writeup = join(root, "writeups", `${id}.md`);
     out.push(...peerMentionProblems(lib, m, existsSync(writeup) ? readFileSync(writeup, "utf8") : undefined));
     out.push(...gapProblems(lib, m));
+    out.push(...routeProblems(lib, m, (f) => existsSync(join(root, ".claude/skills/build-cea/templates/proposals", f))));
     for (const k of Object.keys(waivers[PREFLIGHT_WAIVERS.pair] ?? {}))
       if (k.split(" = ").some((side) => side.split(" ")[0] === id) && !usedPairs.has(k))
         out.push({ severity: "low", check: "waiver", where: PREFLIGHT_WAIVERS.pair, message: `"${k}" matches no figure typed twice any more: remove it from src/engine/normalization-waivers.json` });

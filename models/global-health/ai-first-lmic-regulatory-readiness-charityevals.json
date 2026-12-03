@@ -1127,19 +1127,34 @@
       "explainer": "The shared missing-data step (docs/normalization.md 2.12): no charity has measured anything yet, and the outcome (decisions brought forward by support) has no controlled evaluation, so the branch is thin."
     },
     {
+      "id": "ue_bloc_reuse",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Other members of the same regional blocs reusing the digests, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.22,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "explainer": "Our judgment, with no anchor for the reuse rate: the other members of the five countries' regional blocs (29 regulators by the blocs' membership lists: the East African Community's other 6 members, ECOWAS's 10 after Mali, Burkina Faso and Niger left in January 2025, and SADC's 13 not already counted; about 30) reuse the charity's public digests and templates in joint or reliance reviews and their own listing decisions. About 8 products × 30 members × 40% where a national step binds × 5% reused without a liaison (1% to 15%) × half the effect of the charity's own support, about 2.4 product-country pairs, against the charity's 6.7, at the same scale: +25%, less a little for WHO's collaborative registration, which would have reached some of them: +22%, from +5% to +60%. Never the five countries served."
+    },
+    {
       "id": "unmodelled_benefits_adj",
-      "domain": "positive",
+      "domain": "signed",
       "section": "adjustments",
       "label": "Other good and harm, as a share of the value modelled",
       "format": "percent",
       "value": {
-        "low": 0.0,
-        "best": 0.1,
-        "high": 0.35
+        "low": -0.05,
+        "best": 0.05,
+        "high": 0.25
       },
       "kind": "judgment",
       "side_effect": "added",
-      "explainer": "Our judgment of what the chain leaves out, as a signed share of its value. Good: HTA work that keeps a poor-value product off the list or wins a lower price (better choices, not only earlier ones); its public templates and briefs reused by regulators outside the five countries; skills and systems left in the national bodies. Harm: a drafting error that slips past review and delays a decision, or a product pushed before a country can deliver it well; officials' time in meetings. The later, fuller use the shift brings forward is modelled (path_level_vs_early), not here. 10% (0% to 35%)."
+      "explainer": "Our judgment of what the chain leaves out, as a signed share of its value. Good: HTA work that keeps a poor-value product off the list or wins a lower price (better choices, not only earlier ones), about +5%; skills and systems left in the national bodies, about +3%. Harm: a drafting error that slips past review and delays a decision, or a product pushed before a country can deliver it well, and officials' time in meetings, about -3%. The digests' reuse by other bloc members, which this share used to carry in part, is its own share now (ue_bloc_reuse); the later, fuller use the shift brings forward is modelled (path_level_vs_early), not here. 5% (-5% to 25%)."
     },
     {
       "id": "total_adj",
@@ -1154,9 +1169,9 @@
       "section": "outcome",
       "label": "Total value (units of value)",
       "format": "number",
-      "formula": "downstream_value * total_adj * (1 + unmodelled_benefits_adj) + moved_value + careers_value",
+      "formula": "downstream_value * total_adj * (1 + unmodelled_benefits_adj + ue_bloc_reuse) + moved_value + careers_value",
       "unit": "units of value",
-      "explainer": "The earlier use of new products, adjusted, with the other good and harm; no money moved or careers changed."
+      "explainer": "The earlier use of new products, adjusted, with the other bloc members' reuse of the digests and the other good and harm; no money moved or careers changed."
     },
     {
       "id": "uov_per_dollar",
@@ -1216,19 +1231,130 @@
   },
   "gaps": [
     {
-      "what": "Better choices among new products (HTA that keeps a poor-value product off the list or lowers its price)",
+      "what": "Other members of the same regional blocs reuse the digests",
       "handling": "catch-all",
-      "note": "Part of unmodelled_benefits_adj. Prepared HTA bodies also say no and negotiate, which saves money for other care; with few products rejected in these countries' public programmes so far, we put it at a small share of the earlier-use value. Moves the result up."
+      "share": 0.17,
+      "of": "result",
+      "note": "Carried by ue_bloc_reuse (+22%, from +5% to +60%): 29 other bloc members, a 5% reuse rate without a liaison (no anchor) and half the effect. Moves the result up."
     },
     {
-      "what": "Products outside the five countries and after the fifth year",
-      "handling": "left-out",
-      "note": "Briefs and templates reused by other countries, and decisions the charity prepared that fall after its fifth year, are not counted. Moves the result up."
+      "what": "HTA keeps a poor-value product off the list or wins a lower price",
+      "handling": "catch-all",
+      "share": 0.05,
+      "of": "result",
+      "note": "Part of unmodelled_benefits_adj (+5%). Prepared HTA bodies also say no and negotiate, which saves money for other care; with few products rejected in these countries' public programmes so far, a small share of the earlier-use value. Moves the result up."
+    },
+    {
+      "what": "Regulators' staff learn from the packages",
+      "handling": "catch-all",
+      "share": 0.03,
+      "of": "result",
+      "note": "Part of unmodelled_benefits_adj (+3%): skills and systems left in the national bodies, mostly for decisions after the years counted. Moves the result up."
     },
     {
       "what": "Errors in AI-drafted documents and products adopted before a country can deliver them",
       "handling": "catch-all",
-      "note": "Part of unmodelled_benefits_adj as a negative share; human sign-off of every package is assumed. Moves the result down."
+      "share": 0.03,
+      "of": "result",
+      "note": "Part of unmodelled_benefits_adj as a negative share (-3%); human sign-off of every package is assumed. Moves the result down."
+    },
+    {
+      "what": "Decisions prepared that fall after the fifth year",
+      "handling": "left-out",
+      "note": "Only decisions within the five years the budget buys are counted (build-idea-cea I1)."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Regulators, HTA units, essential-medicines committees and buyers in five countries decide sooner, so new products are used earlier",
+      "actor": "national medicines bodies",
+      "outcome": "deaths and illness averted",
+      "sign": "good",
+      "share": 0.52,
+      "decision": "modelled",
+      "rows": [
+        "units_affected_per_year",
+        "years_brought_forward",
+        "value_per_unit_year",
+        "downstream_value"
+      ],
+      "note": "6.7 product-country pairs a year × the years brought forward × the deaths and illness averted per pair, at the net share: the whole modelled value."
+    },
+    {
+      "route": "Budget crowd-out: money spent sooner on the new products would have bought other care",
+      "actor": "governments, Gavi, the Global Fund",
+      "outcome": "other care forgone",
+      "sign": "harm",
+      "share": 0.31,
+      "decision": "modelled",
+      "rows": [
+        "net_value_share"
+      ],
+      "note": "Netted in the value: 38% of the gross."
+    },
+    {
+      "route": "Other members of the same regional blocs reuse the digests",
+      "actor": "29 other bloc regulators (EAC, ECOWAS, SADC)",
+      "outcome": "deaths and illness averted",
+      "sign": "good",
+      "share": 0.114,
+      "decision": "catch-all",
+      "rows": [
+        "ue_bloc_reuse"
+      ],
+      "note": "2.4 pairs against 6.7 at half the effect, less WHO's collaborative registration: +22% (+5% to +60%); other countries only, never the five served. Used to sit in part in the other-benefits share, now its own."
+    },
+    {
+      "route": "HTA keeps a poor-value product off the list or wins a lower price",
+      "actor": "HTA units, buyers",
+      "outcome": "money for other care",
+      "sign": "good",
+      "share": 0.026,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "+5% of the other-benefits share: few rejections so far."
+    },
+    {
+      "route": "Regulators' staff learn from the packages",
+      "actor": "regulator staff",
+      "outcome": "better later decisions",
+      "sign": "good",
+      "share": 0.016,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "+3%, mostly after the years counted."
+    },
+    {
+      "route": "Errors in AI-drafted documents and products adopted before a country can deliver them",
+      "actor": "national bodies",
+      "outcome": "delays, poor delivery",
+      "sign": "harm",
+      "share": 0.016,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "-3%, including members reusing a digest without their own review and registering a product they can't yet monitor."
+    },
+    {
+      "route": "Manufacturers file sooner in the prepared countries",
+      "actor": "manufacturers",
+      "outcome": "deaths and illness averted",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "The same change as the main branch (earlier use), already inside years_brought_forward; counting it again would count it twice."
+    },
+    {
+      "route": "Version: work at bloc level (African Medicines Agency, AVAREF, ZAZIBONA joint assessments) instead of five countries",
+      "actor": "regional bodies",
+      "outcome": "deaths and illness averted",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "A version not chosen: national HTA, essential-medicines and procurement steps stay national, which a bloc version wouldn't reach; quick estimate 0.8 to 1.5 times, no anchor; the reuse route above captures the bloc part without that loss."
     }
   ],
   "story": {

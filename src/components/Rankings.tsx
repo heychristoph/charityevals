@@ -7,6 +7,10 @@ import { useFigure, type Figure } from "../lib/metric";
 import { DOMAIN, ZONE, START, xFor, tickLabel, clipSpan, pctStr } from "./scale";
 import CharityLogo from "./CharityLogo";
 import InfoTip from "./InfoTip";
+import { useGivingCountry, useDeductibleFilter, nameOf } from "./GivingCountry";
+import { givingOf, givingCharities } from "../lib/giving-data";
+import { waysIn } from "../lib/giving";
+import { inSentence } from "../engine/countries";
 import "./rankings.css";
 
 export const CAUSE_LABEL: Record<string, string> = {
@@ -118,13 +122,26 @@ export default function Rankings({ cause, owner, ideas = false }: { cause?: stri
   const { results: all, av } = site;
   const fig = useFigure(lib, av);
   const ticks = ticksFor(fig);
-  const results: (CharityResult | IdeaResult)[] = (ideas ? ideaResults(site) : all).filter((r) => (!cause || r.charity.cause === cause) && (!owner || r.evaluators.some((x) => x.owner === owner)));
+  const shown: (CharityResult | IdeaResult)[] = (ideas ? ideaResults(site) : all).filter((r) => (!cause || r.charity.cause === cause) && (!owner || r.evaluators.some((x) => x.owner === owner)));
+  // Only charities a gift to is tax-deductible in the visitor's country (giving/, GivingCountry.tsx). Ideas
+  // have no charity to give to, so their list has no filter.
+  const giver = useGivingCountry();
+  const [deductibleOnly] = useDeductibleFilter();
+  const filtering = !ideas && deductibleOnly && !!giver.country;
+  const results = filtering ? shown.filter((r) => waysIn(givingOf(r.charity.id), giver.country).length > 0) : shown;
+  const where = giver.country ? inSentence(nameOf(giver.country)) : undefined;
   const keyOf = (r: CharityResult | IdeaResult) => ("model" in r ? r.model.id : r.charity.id);
   const flipRef = useFlip(results.map(keyOf).join());
   // A hub page shows its ideas under its rankings: each list needs its own caption id.
   const captionId = ideas ? "ideas-caption" : "rankings-caption";
 
   return (
+    <>
+    {filtering && (
+      <p className="r-filter small muted" role="status">
+        Only charities tax-deductible in {where}: {results.length} of the {givingCharities.length} we've checked. Change it in Your values.
+      </p>
+    )}
     <figure className="rankings" aria-labelledby={captionId} data-awaits-values>
       <div className="r-axis">
         <div className="r-unit tip-host">
@@ -223,5 +240,6 @@ export default function Rankings({ cause, owner, ideas = false }: { cause?: stri
       </ol>
 
     </figure>
+    </>
   );
 }

@@ -26,6 +26,26 @@ The model counts only what the new charity adds. That means threat models of all
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Labs and government evaluators use the clearing house's reviewed cyber and bio misuse threat models to set tests and safeguards | modelled | 40% | most of the value: reviewed misuse threat models at the misuse cut |
+| Policy-facing biological synthesis informs pandemic policy | modelled | 7% | the bio branch, about 15% of the value |
+| In-house threat models shape lab frameworks and evaluator priorities | modelled | 2% | the source's in-house list, at the misalignment cut |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 30% | +59% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Funders and researchers retarget AI-safety money and agendas toward the threats that matter most | in a catch-all | 8% | +14% (+3% to +60%), the money changed counted once; no anchor for the share changed |
+| EU AI Office guidance on systemic-risk modelling adopts the canonical threat models | left out | 5% | +10% by the family's calibration, no anchored chance |
+| Better threat-modelling practice across the field; harms short of a catastrophe | in a catch-all | 5% | +10%, already in the benefits share |
+| Harm: a threat model as a to-do list; modest threat models used to argue racing is safe | in a catch-all | under 1% | -1%, in the harm share |
+| Harm: a canonical synthesis of bio and cyber attack pathways | in a catch-all | 1% | -2.5%, in the hazard share |
+| Overlap with the sibling 'state of AI risk' idea | left out | 0 | only if both ideas were founded; ideas are not netted |
+| Version: in-house threat models only, without the clearing house | ruled out | — | about a tenth as much per dollar |
+
+**The version modelled.** The source's own: a clearing house that reviews and synthesises others' threat models, most of whose value is its misuse work, plus in-house threat models of the risks no one covers.
+
+**Counting each change once, and the ceiling.** The clearing house's misuse work and the in-house models are separate shares of the spending, each at its own cut. Funders' and researchers' retargeting counts the money changed once, valued against money already in AI safety, not against the site's ordinary-charity dollar. Every route values the charity's own spending at a typical small project's cut of the same mix, scaled down by evidence, counterfactual and credit, plus {{row:unmodelled_benefits_adj}} for the catch-alls, so the sum stays below what the same money would buy at a typical project; the funders' route moves about $9M of a field that spends over $400M a year.
+
 A threat model says how a catastrophe could unfold, step by step, and how likely and severe each path is. The companies use threat models to set the thresholds and tests in their safety frameworks and the risk modelling the EU Code of Practice asks of them. Government evaluators use them to decide what to test, and policymakers to decide what to ask of the companies. Better and better-reviewed threat models should mean tests aimed at the paths that matter and safeguards in place before a threat arrives. The work cuts the risk only through what those users then do.
 
 ### How the model works
@@ -36,7 +56,7 @@ A threat model says how a catastrophe could unfold, step by step, and how likely
 - **Years**: each cut counts the site's standard years a change counts. It starts after the wait for the money to be spent ({{row:spending_mid_year}} years on average) and about {{row:ai_effect_lag}} more for the work to reach the companies' frameworks and evaluators, discounted.
 - **Adjustments**: the share no one else would do now, set separately for the in-house threat models, the clearing house's misuse work ({{row:cf_clearing_misuse}}) and its other work, and the charity's share of credit, set separately for the in-house work and the clearing house. They are weighted by value, and the clearing house's misuse work weighs most: the in-house threat models are only {{row:inhouse_value_share}} of the AI work's value. The pandemic branch takes the clearing house's credit and its own share no one else would do now ({{row:bio_counterfactual_adj}}): NTI, the Johns Hopkins Center for Health Security, the Centre for Long-Term Resilience, RAND and the US National Academies already write AI-bio policy for officials. That gives {{row:ai_counterfactual_adj}} and {{row:ai_attribution_share_shared}}. Then the mobiliser's share for the companies and governments that act on the threat models, and the site's missing-data discount.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event. A running charity reaches {{row:scale_share_if_running}} of the hoped-for size on average. A charity that closes spends its first two years' budget, so the success step is {{row:success_adj}}.
-- **Side effects**: other benefits (+10%: harms short of a catastrophe, better practice in the field), threat models read as a list of what to build (−1%) and published pathways a bad actor could follow (−2.5%).
+- **Side effects**: other benefits ({{row:unmodelled_benefits_adj}}: harms short of a catastrophe, better practice in the field, funders and researchers retargeting AI-safety money), threat models read as a list of what to build (−1%) and published pathways a bad actor could follow (−2.5%).
 
 ### What drives the result
 
@@ -57,13 +77,15 @@ About one draw in five of the simulation is zero: the new charity closes.
 ### What isn't modelled
 
 - **Power concentration and secret loyalties** are humans using AI to seize power. The site has no figure for that harm, so they take the misalignment cut as a stand-in, which values them at the risk of an AI catastrophe rather than of a seizure of power.
-- **Harms short of a catastrophe** (manipulation of elections, smaller attacks and incidents) and better threat-modelling practice in the field from the clearing house's reviews are a +10% catch-all.
+- **Harms short of a catastrophe** (manipulation of elections, smaller attacks and incidents) and better threat-modelling practice in the field from the clearing house's reviews (about +10%), and **funders and researchers retargeting AI-safety money** toward the threats the canonical models show matter most (about +14%, no anchor for the share changed), are in the benefits share ({{row:unmodelled_benefits_adj}}).
+- **Staff who go on to other AI-safety jobs** (about +59% by a quick estimate, at the field's typical mix of misuse and misalignment work) are left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **EU AI Office guidance** adopting the canonical threat models (about +10%, no anchored chance) is left out.
 - **Private briefings.** The source allows threat models to be shared privately with decision-makers. The model counts their value the same whether published or not, with the hazard of publishing as a side effect.
 - **Founders' and funders' alternatives** are not subtracted, as for every charity on the site. The founders' forgone pay counts as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Preflight passes. Round 1 of the independent audit (audit-cea, idea models) found one high and one medium finding. The high one: the clearing house's biological and cyber misuse work carries almost all the value, but its counterfactual did not net the UK and US AI security institutes, the Frontier Model Forum's public briefs, GovAI and the companies' own risk modelling, which already review those threat models. That share is now set separately ({{row:cf_clearing_misuse}}), weighted by value, and the result fell by about two-fifths. In the same round, an owner rule for all catastrophic-risk models moved the policy-facing half of the clearing house's biological reviews to the pandemic branch, lowering the result by about a tenth more. The medium one: the overlap with the state-of-AI-risk sibling is now stated with its size. The lows were also fixed: the hazard, relevance and uptake reasons now address the misuse work, a second budget comparable (Palisade Research) was added, and the switched-off branches cite the programme as defined.
+Preflight passes. Round 1 of the independent audit (audit-cea, idea models) found one high and one medium finding. The high one: the clearing house's biological and cyber misuse work carries almost all the value, but its counterfactual did not net the UK and US AI security institutes, the Frontier Model Forum's public briefs, GovAI and the companies' own risk modelling, which already review those threat models. That share is now set separately ({{row:cf_clearing_misuse}}), weighted by value, and the result fell by about two-fifths. In the same round, an owner rule for all catastrophic-risk models moved the policy-facing half of the clearing house's biological reviews to the pandemic branch, lowering the result by about a tenth more. The medium one: the overlap with the state-of-AI-risk sibling is now stated with its size. The lows were also fixed: the hazard, relevance and uptake reasons now address the misuse work, a second budget comparable (Palisade Research) was added, and the switched-off branches cite the programme as defined. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it added funders' and researchers' retargeting to the benefits share and listed the rest in the routes table above, with staff who go on to other jobs left out pending a family rule.
 
 ### Sources
 
