@@ -20,15 +20,18 @@ Every route by which the charity could do good or harm, listed before the chain 
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Developers and governments act on detected and attributed attacks that people direct AI agents to carry out (cyber misuse) | modelled | 45% | most of the value: a small share of the work at the misuse cut |
+| Developers and governments act on detected and attributed attacks that people direct AI agents to carry out (cyber misuse) | modelled | 43% | most of the value: a small share of the work at the misuse cut |
 | Developers pause and harden training, governments press for disclosure, after rogue agents are found (misalignment warning shots) | modelled | 4% | the source's rogue-agent finds, at the misalignment cut |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 34% | +66% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 33% | +66% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
 | The harms of the incidents themselves (hacked systems, leaked data, notified third parties) and a public record of agents' behaviour | in a catch-all | 5% | +10%, already in the benefits share |
 | Developers' and platforms' own detection improves with the charity's decoy designs, signatures and attribution methods | in a catch-all | 4% | +8%, attacks found by others only, no anchor |
 | Governments write disclosure and incident-reporting rules after the finds | left out | 2% | +4% by the family's calibration, no named measure |
 | Attribution to specific models informs open-weight release policy | left out | 2% | +4%, the same change as disclosure rules |
 | Harm: incident reports and published decoy designs teach attackers and agents | in a catch-all | 2% | -4%, in the hazard share |
 | Harm: false attribution or false alarms misdirect developers and policy; legal exposure of decoys | in a catch-all | 1% | -2%, no anchor |
+| Journalists and the public: reports raise concern and policy appetite | left out | 2% | about +4%, the same change as the disclosure-rules route, counted with it once |
+| Harm: competing with existing detection groups for their few technical hires and funders | left out | under 1% | under 2%, no anchor |
+| Harm: developers disclose less once outsiders publish first | left out | under 1% | under 2%, no anchor |
 | Version: the source's ambitious version with privacy-preserving telemetry partnerships | ruled out | — | partly in the model already; about +10%, no anchor |
 | Version: detection plus investigation in one team | ruled out | — | the sibling idea's work: a second branch, no gain per dollar |
 

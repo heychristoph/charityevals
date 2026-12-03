@@ -1,6 +1,6 @@
 # Audit: ai-first-lmic-ai-growth-tax-think-tank-charityevals, round 4
 Result: 0.009702 uov/$ = 0.1900 years of healthy life per 1,000 dollars (range 0.000–1.226, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3340 (×0.57). Verdict: pass.
-Model-sha: baf037538303036bb79e73798ff2258dfd2a179d927e8937a3abfcad6fb1fae4
+Model-sha: b730d88450be7ff85f87f3fd69dd6196d9990d9898ea479cd6813a3417cf3d31
 Rules: 0.7.1
 Scope: an idea with no accounts: our AI-first, Nairobi-based version (advising Kenya, Uganda and Tanzania) of the Coefficient Giving incubation RFP line for a think tank on how advanced AI could change growth and tax revenue in low- and middle-income countries, which are most exposed and how they should respond. The RFP page returns HTTP 403 to scripts; the idea's text was taken from inventory/ideas-2026-11.md lines 113-131 and the write-up's quote. This round fully audits what changed after the steelman route audit (diffed against the round-3 model, sha 4810c108…, kept in /home/user/wt-pr76): one new row, `ue_copying` (+12%, other African governments copying a measure), added to `unmodelled_benefits_adj`; `ue_growth_advice`'s explainer says copying is no longer in it (its value is unchanged); a `routes` list (8); gaps and write-up updated. Every other row is as round 3 passed it.
 Preflight: pass (no blocking line). Output:
@@ -53,3 +53,5 @@ Peers: ×0.57 of the cause median.
 4. `attribution_share_shared` (0.15–0.7), judgment (rounds 1-2).
 5. `@value_mix.government_general_deaths` (shared fact).
 `ue_copying` is not among the twelve largest swings. A count of digital-tax measures copied within a few years in Africa (ATAF's digital tax tracker) would anchor the chance of copying.
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (wording, citations, route notes); headline as the round printed it. Mechanical: headline unchanged, against HEAD.

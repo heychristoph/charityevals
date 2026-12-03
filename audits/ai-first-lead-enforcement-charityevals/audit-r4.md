@@ -1,6 +1,6 @@
 # Audit: ai-first-lead-enforcement-charityevals, round 4
 Result: 0.01346 uov/$ = 0.2635 years of healthy life per 1,000 dollars (range 0.000–2.026, 19% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3340 (×0.79). Verdict: pass.
-Model-sha: e8e905a1f0370470db7c395538ebc1b77e6573c3ef4a591eadf67b022f711433
+Model-sha: 7cd39cd7a6e44d47c2320f1813aa84b564f264cc8910171ee0dc45be9ffcb9cd
 Rules: 0.7.1
 Scope: an idea with no accounts: our AI-first version of the Coefficient Giving incubation RFP line on rapidly raising regulators' capacity to enforce lead limits already on the books (India, Bangladesh, Pakistan, Nigeria named), filled in as support for India's state pollution control boards enforcing the 90 ppm lead paint rule. The RFP page returns HTTP 403 to scripts; the idea's text was taken from inventory/ideas-2026-11.md lines 113-131 and the write-up's quote. This round fully audits what changed after the steelman route audit (diffed against the round-3 model, sha 9b2be4ae…, kept in /home/user/wt-pr76): one new row, `ue_other_states` (+22%, other states' boards or the national board taking up the tools), added to `unmodelled_benefits_adj` (which gained an explainer); a `routes` list (9); gaps and write-up updated. Every other row is as round 3 passed it.
 Preflight: pass (no blocking line). Output:
@@ -56,3 +56,5 @@ Peers: ×0.79 of the cause median.
 4. `missing_data_discount` (shared slider).
 5. `side_effect_weight` (shared slider; the adults' heart-disease deaths and the catch-alls are side effects).
 Of the model's own rows, `partner_population_share` (0.084–0.54) leads. An Indian source-apportionment study of children's blood lead would most improve both this model and the choice between paint and spices.
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (wording, citations, route notes); headline as the round printed it. Mechanical: headline unchanged, against HEAD.

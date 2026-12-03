@@ -1,6 +1,6 @@
 # Audit: ai-first-aid-think-and-do-tank-charityevals, round 4
 Result: 0.03003 uov/$ = 0.5881 years of healthy life per 1,000 dollars (range 0.000–5.793, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3333 (×1.76). Verdict: pass.
-Model-sha: d9b51719d5356bfbb4227f8888ac3e572b25666b6fe7dc030182f5dec5cfea68
+Model-sha: 9801f4fbbd2aa6d24be5574eaabcaf1c3e0ae50f26174f378987b3476102b9c5
 Rules: 0.7.1
 Scope: an idea with no accounts: our AI-first, London version (UK aid) of the first sub-bullet of the Coefficient Giving incubation RFP's first bullet, "think and do tanks" that push for more cost-effective aid with practical, off-the-shelf proposals worked through each stage of the decision. The RFP page returns HTTP 403 to scripts; the idea's text was taken from inventory/ideas-2026-11.md lines 113-131 (which also record that the bullet's other sub-bullets are not modelled) and the write-up's quote. This round fully audits what changed after the steelman route audit (diffed against the round-3 model, sha a5900197…, kept in /home/user/wt-pr76): one new row, `ue_budget_wide_rules` (+5%, rules adopted for every new business case), added in `outcome_total`; explainers of `rule_gain_vs_cash`, `rule_gain_per_dollar` and `value_per_unit_year` now say the rules counted are development-programme rules valued as income; a `routes` list (11); summary and write-up updated. No value changed except the new row.
 Preflight: pass (no blocking line). Output:
@@ -57,3 +57,5 @@ Peers: ×1.76 of the cause median.
 4. `p_success` 8% (2–20%), judgment (rounds 1-2).
 5. `missing_data_discount` (shared slider).
 `ue_budget_wide_rules` is not among the twelve largest swings. A record of how often a UK department applied a cross-cutting appraisal rule to all new business cases (the 2023 best-buys guidance, ICAI's reviews) would anchor the share of rules that are budget-wide.
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (wording, citations, route notes); headline as the round printed it. Mechanical: headline unchanged, against HEAD.

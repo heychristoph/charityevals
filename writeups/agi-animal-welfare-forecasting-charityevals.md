@@ -1,6 +1,6 @@
 ### Summary
 
-This is an idea, not a charity. Sentient Futures lists "Forecast animal welfare outcomes under AGI" among the project ideas of its 2027 residency: no one has published a serious forecast of what AGI (artificial general intelligence) means for the animal movement's priorities, or tested how well today's main interventions would hold up. This model follows the source's own plan, carried on after the residency by a small new charity that writes a yearly scenario report with outside forecasters and runs wargames with the movement's funders and leaders, so that some of their money moves to strategies that hold up across AI scenarios. Counting a dollar as part of the new charity's first five years, about {{row:cost_total}} in all, it would change how about {{row:informed_money}} of the movement's spending is used. Valued only for the gain over where that money would have gone, and with the shared chance that a new organisation succeeds, it comes to about **{{result}} years of healthy life per 1,000 dollars**. Almost every number is a judgment, and the result is mostly uncertainty: no one runs this yet, no one has measured how much a scenario report changes where animal money goes, and no one knows whether forecasts about AGI will point that money the right way.
+This is an idea, not a charity. Sentient Futures lists "Forecast animal welfare outcomes under AGI" among the project ideas of its 2027 residency: no one has published a serious forecast of what AGI (artificial general intelligence) means for the animal movement's priorities, or tested how well today's main interventions would hold up. This model follows the source's own plan, carried on after the residency by a small new charity that writes a yearly scenario report with outside forecasters and runs wargames with the movement's funders and leaders, so that some of their money moves to strategies that hold up across AI scenarios. Counting a dollar as part of the new charity's first five years, about {{row:cost_total}} in all, it would change how about {{row:informed_money}} of the movement's spending is used. Valued only for the gain over where that money would have gone, and with the shared chance that a new organisation succeeds, it comes to about **{{result}} years of healthy life per 1,000 dollars**. The sign is set by two flows between causes, not by the movement's own money: money that AI-safety funders give to animal work is half taken from their own cause, where the site's shared rule values an ordinary dollar far above an animal dollar, so it is a large harm; a small part of the movement's money moved to general AI-safety work is a large gain. Neither has an anchor. Almost every number is a judgment, and the result is mostly uncertainty: no one runs this yet, no one has measured how much a scenario report changes where animal money goes, and no one knows whether forecasts about AGI will point that money the right way.
 
 ### What the idea is
 
@@ -22,12 +22,13 @@ Every route by which the idea could do good or harm, with its decision. The shar
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Funders and leaders move spending to strategies that hold up across AGI scenarios | modelled | 69% | the source's own plan |
-| New money for animal work from AI-safety and longtermist funders | catch-all | 14% | under a fifth; no anchor for the amount |
-| Scenarios read by AI labs, policymakers and forecasters; responses prepared early | catch-all | 7% | no measure of what outside readers do |
-| Wild-animal and other non-farmed animal funders informed | catch-all | 3% | a pool about a tenth the size |
-| People drawn into AI x animals careers | left out | 7% | no anchor for how many careers such work changes |
-| Alarming scenarios demoralise advocates or draw attention from proven work (a harm) | catch-all | 1% | netted in the side effects |
+| Funders and leaders move spending to strategies that hold up across AGI scenarios | modelled | 8% | the source's own plan |
+| AI-safety and longtermist funders give to animal work, half of it taken from their own cause (a harm) | modelled | 53% | a fifth or more; valued by the shared rule for money moved between causes |
+| Animal funders move part of the spending changed to general AI-safety work | modelled | 37% | a fifth or more; the same rule, the other way |
+| Scenarios read by AI labs, policymakers and forecasters; responses prepared early | catch-all | 1% | no measure of what outside readers do |
+| Wild-animal and other non-farmed animal funders informed | catch-all | under 1% | a pool about a tenth the size |
+| People drawn into AI x animals careers | left out | 1% | no anchor for how many careers such work changes |
+| Alarming scenarios demoralise advocates or draw attention from proven work (a harm) | catch-all | under 1% | netted in the side effects |
 | A shift made on wrong forecasts moves money to worse work (a harm) | ruled out | — | inside the evidence step, which is net of wrong-way shifts |
 | Path-dependent long-run decisions (space governance, AI systems' values) | left out | unsized | too speculative to size |
 | Use after the fifth year | ruled out | — | the site's rule for ideas: nothing after the budget's years |
@@ -35,9 +36,9 @@ Every route by which the idea could do good or harm, with its decision. The shar
 
 **The version chosen.** The source's own plan, scenario reports with outside forecasters and wargames with the movement's funders and leaders; no stronger version was found.
 
-**Counting each change once.** New money counts only from donors outside the movement's pool, so it is not the shifted money counted again, and it counts at the full value of where it goes rather than the gain of a shifted dollar. Where preparing responses changes groups' spending, it is the shifted money, counted once there; the rest sits in the side effects.
+**Counting each change once.** Money from AI-safety funders counts only from donors outside the movement's pool, so it is not the shifted money counted again. The part of the movement's money moved to AI-safety work is taken out of the money valued as animal spending. Where preparing responses changes groups' spending, it is the shifted money, counted once there; the rest sits in the side effects.
 
-**The ceiling.** About {{row:informed_money}} of the movement's spending changed over the years counted, a small fraction of a pool of about {{row:movement_spending}} a year, plus new money of the order of $150,000: within what one small organisation could move.
+**The ceiling.** About {{row:informed_money}} of the movement's spending changed over the years counted, a small fraction of a pool of about {{row:movement_spending}} a year, plus about {{row:outside_money_amount}} from AI-safety funders and a few thousand dollars moved to AI-safety work: within what one small organisation could move.
 
 A large funder deciding how much of next year's budget goes to corporate campaigns that take five years to pay off, or a group deciding whether to start work on how AI systems treat animals, reads scenarios of how AGI could unfold, sees which of its options hold up in most of them, plays out its strategy in a wargame against people playing AI labs, governments and the meat industry, and moves part of its money. The money would have been spent on animals anyway; the good the charity does is the difference between what that money now does and what it would have done. The funders and groups spend it, so they keep most of the credit.
 
@@ -49,17 +50,19 @@ A large funder deciding how much of next year's budget goes to corporate campaig
 - **Its value**: the shared rule for money all shifted. Each dollar changed counts for the gain of the animal-welfare charities on this site, read live, over an ordinary animal charity, times the mobiliser's share (the funders and groups spend it). Then {{row:evidence_adj}} of that gain is counted as real, since a shift made on forecasts of something as uncertain as AGI can point the wrong way (more often than research on today's interventions does, because the accuracy of expert forecasts falls with the horizon: [Tetlock, Karvetski, Satopää and Chen](https://ssrn.com/abstract=4377599)), and the site's missing-data discount applies.
 - **Success**: the shared chance that a new organisation succeeds, {{row:organisation_success}}, drawn as one event, with the shared failure branch for a meta organisation (one that doesn't succeed changes a fifth as much while it runs, and spends three years of budget): a success step of {{row:success_adj}}.
 - **Founders' and funders' alternatives**: what the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay counts as part of the cost when credit by share of resources is on.
-- **Side effects**: scenarios read by AI labs and policymakers, decisions on space governance the source names, and forecasters drawn to animal questions, against leaders' time in wargames and attention drawn from proven work: {{row:research_side_effects}} added; new money from AI-safety and longtermist funders outside the movement, about $150,000 over five years with no anchor, valued at the full value of where it goes: {{row:new_money_side_effect}}; wild-animal and other non-farmed animal funders using the same work: {{row:wild_animal_funders_side_effect}}.
+- **Side effects**: scenarios read by AI labs and policymakers, decisions on space governance the source names, and forecasters drawn to animal questions, against leaders' time in wargames and attention drawn from proven work: {{row:research_side_effects}} added; wild-animal and other non-farmed animal funders using the same work: {{row:wild_animal_funders_side_effect}}.
+- **Money between causes** (docs/normalization.md 2.8, as written): AI-safety and longtermist funders outside the movement give about {{row:outside_money_amount}} to animal work over the five years, with no anchor. The shared share of it that is new money, {{row:outside_new_money_share}}, counts at the animal portfolio's value; the rest would have gone to their own cause and counts for the gain over an ordinary catastrophic-risk charity, which the site values far above an animal-welfare dollar, so this flow is worth {{row:outside_money_value}} units of value, a harm. The other way, {{row:ai_safety_shift_share}} of the movement's spending changed goes to general AI-safety and AI-governance work, at the gain of the catastrophic-risk charities on the rankings over an ordinary animal charity: {{row:ai_safety_shift_value}} units of value.
 
 ### What drives the result
 
+- the share of the spending changed moved to general AI-safety work, and the money AI-safety funders give to animal work (both judgments with no anchor): together they set the sign;
+- where shifted money would otherwise have gone (the shared multiple of GiveDirectly for an ordinary charity) and the catastrophic-risk charities' value against the animal ones (shared, read live);
+- the share of the money informed that changes, and the share of the movement's spending the work reaches;
 - the mobiliser's share and the missing-data discount (shared);
-- the weight of an animal's suffering against a person's (shared, through the animal charities read live);
-- the share of the money informed that changes;
 - the years a won change counts, through the animal charities read live (shared);
-- whether a shift made on the forecasts is an improvement, and the share of the movement's spending the work reaches.
+- whether a shift made on the forecasts is an improvement.
 
-No draw of the simulation is zero: a new organisation that doesn't succeed still changes some money first.
+The result is a small difference between two large flows of opposite sign, so draws fall on both sides of zero.
 
 ### Biggest uncertainties
 
@@ -82,7 +85,7 @@ The first independent audit (audit-cea, idea models) found no high finding and t
 
 The second round, a scoped verification, found all three mediums resolved and no new high or medium; its two wording lows (the course's stated aim, and this paragraph) were fixed without changing any value.
 
-A route audit on 2026-12-03 listed every route from the source and the lenses before reading the model; it added new money from AI-safety and longtermist funders and the wild-animal funders as side effects, sized the careers left out, and had the evidence step's explainer say it is net of wrong-way shifts; the routes table above records every decision.
+A route audit on 2026-12-03 listed every route from the source and the lenses before reading the model; it added new money from AI-safety and longtermist funders and the wild-animal funders as side effects, sized the careers left out, and had the evidence step's explainer say it is net of wrong-way shifts; the routes table above records every decision. The fourth independent audit round (2026-12-03) found one high: that new money had been counted at the full value of where it goes, though AI-safety funders have budgets and most of such a gift is shifted from their own cause. It is now valued by the site's shared rule for money moved (normalization.md 2.8, the shared new-money share, the rest at the gain over an ordinary catastrophic-risk charity), which turns it into a harm several times the main route; the audit's medium, the reverse flow (animal funders moving money to general AI-safety work), is now modelled by the same rule. Together they moved the result from about +3.5e-5 to below zero.
 
 ### Sources
 

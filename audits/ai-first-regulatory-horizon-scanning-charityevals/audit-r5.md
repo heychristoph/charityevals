@@ -1,6 +1,6 @@
 # Audit: ai-first-regulatory-horizon-scanning-charityevals, round 5
 Result: 1.953e-4 uov/$ = 0.003825 years of healthy life per 1,000 dollars (range 0.000–0.03333, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3340 (×0.0115). Verdict: pass.
-Model-sha: 131121c510d512d035e89024f740388f9802ac891e5924683becb7512da313f4
+Model-sha: 7f81f149f920a1cd94dcb0427799ae2be88c7ee359ac1ca01b5d8a435153b357
 Rules: 0.7.1
 Scope: an idea with no accounts: our AI-first version of the Coefficient Giving incubation RFP line "Research that looks ahead at emerging technologies and how US regulation could adapt to them" (under "Science, health R&D, and regulation"). The RFP page returns HTTP 403 to scripts; the idea's text was taken from inventory/ideas-2026-11.md lines 113-131 and the write-up's quote of the owner's copy. This round fully audits what changed after the steelman route audit (diffed against the round-4 model, sha 4038680b…, kept in /home/user/wt-pr76): a driverless-vehicle branch (`av_framework_share`, `av_frameworks_pressed`, `av_road_deaths_per_year`, `av_share_growth_per_year`, `av_years_forward`, `av_deaths_averted_per_year`, `av_harm_reduction`, `av_value_per_death`, `av_p_success`, `av_driver_loss_share`, `av_illness_dalys_per_death`, `av_downstream_value`, `av_counterfactual_adj`, `av_attribution_share_shared`, `av_attribution_share`, `av_total_adj`); `share_of_approvals_covered` now reads the therapy share of the proposals; `dalys_bridged` and `outcome_total` add the new branch; the new shared fact `death_ages.road_injury_yld_per_death_usa`; a `routes` list (11); summary, story, sections and write-up updated. The budget, `frameworks_pressed` (4.35) and every therapy row are as round 4 passed them.
 Preflight: pass (no blocking line). Output:
@@ -67,3 +67,5 @@ Peers: ×0.0115 of the cause median, traced as in earlier rounds to the small cr
 4. `patients_per_product_year` 170 (5–460), estimate from company reports (verified in round 1).
 5. `share_covered_per_framework` 10% (3–30%), judgment with its reference class (round 1).
 The new branch's largest swing is `av_share_growth_per_year` (0.0028–0.0092), a judgment with no anchor for the 2030s; an industry or state-permit projection of driverless miles for 2030-2035 would improve the model most.
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (wording, citations, route notes); headline as the round printed it. Mechanical: headline unchanged, against HEAD.

@@ -1,6 +1,6 @@
 # Audit: ai-first-transport-cost-reduction-charityevals, round 4
 Result: 2.029e-4 uov/$ = 0.003973 years of healthy life per 1,000 dollars (range 0.000–0.03269, 19% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3340 (×0.0119). Verdict: pass.
-Model-sha: 766b9b5b4bd93e0183a88f4a85979a63136cd56c542221cbade2023b5dd6e492
+Model-sha: e4bcdd3d0e71da9741d6a226373a6dd0eab79bf285805bb3954951205e1dd0ba
 Rules: 0.7.1
 Scope: an idea with no accounts: our AI-first version of the Coefficient Giving incubation RFP bullet "An organization that drives down the cost of building major U.S. transportation infrastructure toward international benchmarks" (under "Abundance and growth (US / Europe)"). The RFP page returns HTTP 403 to scripts, so the idea's text was taken from inventory/ideas-2026-11.md lines 113-131 (the owner's pasted copy) and the write-up's quote of it; it is the same bullet the model's `theoretical` cites. This round is a full audit of what changed after the steelman route audit (diffed against the round-3 model, sha 9c4bbc3f…, kept in /home/user/wt-pr76): a new state-highway branch (`hwy_package_share`, `hwy_capital_2022_usd`, `hwy_capital_usd`, `hwy_spend_share_per_package`, `hwy_covered_share`, `hwy_units_affected_per_year`, `hwy_federal_share`, `hwy_toll_share`, `hwy_payer_uov_per_dollar`, `hwy_quality_loss_share`, `hwy_value_per_unit_year`, `hwy_downstream_value`, `hwy_counterfactual_adj`, `hwy_total_adj`); `covered_share` now reads the transit share of packages; `unmodelled_benefits_adj` 0.10 → 0.18 (a federal-rule route added); `outcome_total` sums both branches; a new `routes` list (12); summary, story, sections, gaps and write-up updated. Total packages (14.4), the budget ($4.23M) and every other row are unchanged from round 3, which passed.
 Preflight: pass (no blocking line). Output:
@@ -69,3 +69,5 @@ Peers: ×0.0119 of the cause median, traced as in round 2 to `payer_uov_per_doll
 4. `cost_cut_share` 5% (2–15%), judgment on FHWA value engineering, Green Line, Liscow et al., Currier: verified in round 1.
 5. `hwy_spend_share_per_package` 1.8% (0.5–5%), judgment, now anchorable on SF-4 (#1).
 Most would improve the model: a state agency's capital programme split by practice (how much one practice touches), and any record of state agencies adopting an outside group's cost recommendations, which would anchor `p_success` for the highway branch directly.
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (wording, citations, route notes); headline as the round printed it. Mechanical: headline unchanged, against HEAD.

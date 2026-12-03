@@ -1,6 +1,6 @@
 # Audit: ai-first-lmic-regulatory-readiness-charityevals, round 4
 Result: 0.02621 uov/$ = 0.5133 years of healthy life per 1,000 dollars (range 0.000–4.428, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3333 (×1.54). Verdict: pass.
-Model-sha: c651b15e6d11931bfe317abd823167c2f81399223718ccb46dc1c186647c61c9
+Model-sha: 382eec966aab7bcd987d6722f6a3daef14775abdf4773ee96aa69c6356d9ef8b
 Rules: 0.7.1
 Scope: an idea with no accounts: our AI-first, five-country version (Kenya, Uganda, Ghana, Nigeria, Zambia) of the Coefficient Giving incubation RFP line asking for organisations that help regulators, HTA bodies and procurement systems in low- and middle-income countries prepare for a much faster flow of new treatments. The RFP page returns HTTP 403 to scripts; the idea's text was taken from inventory/ideas-2026-11.md lines 113-131 and the write-up's quote. This round fully audits what changed after the steelman route audit (diffed against the round-3 model, sha af148c45…, kept in /home/user/wt-pr76): one new row, `ue_bloc_reuse` (+22%, the other members of the five countries' regional blocs reusing the digests), added in `outcome_total`; `unmodelled_benefits_adj` 0.10 (0 to 0.35) → 0.05 (−0.05 to 0.25), now signed, with the reuse taken out of it; a `routes` list (8); gaps and write-up updated. Every other row is as round 3 passed it.
 Preflight: pass (no blocking line). Output:
@@ -56,3 +56,5 @@ Peers: ×1.54 of the cause median.
 4. `products_per_year` (4–15), judgment (round 1-3).
 5. `path_level_vs_early` (1–3), judgment (round 1-3).
 `ue_bloc_reuse` is not among the twelve largest swings. A record of how often a SADC or EAC member registers a product on a public assessment report it didn't request (ZAZIBONA's reliance statistics) would anchor the reuse rate.
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (wording, citations, route notes); headline as the round printed it. Mechanical: headline unchanged, against HEAD.

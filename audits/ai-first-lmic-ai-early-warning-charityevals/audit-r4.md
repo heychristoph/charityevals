@@ -1,6 +1,6 @@
 # Audit: ai-first-lmic-ai-early-warning-charityevals, round 4
 Result: 1.490e-4 uov/$ = 0.002917 years of healthy life per 1,000 dollars (range 0.000–0.02182, 23% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3340 (×0.0087). Verdict: pass.
-Model-sha: 4cba81a63aecbb18b4bf6a4123bdc595dccb6ec5ff358b77f2022a8376c20a53
+Model-sha: 80db0325a9c585bca716e803712c3c6c7f4c333e9237df70407b1ddabad3e39b
 Rules: 0.7.1
 Scope: an idea with no accounts: our AI-first, four-country version of the Coefficient Giving incubation RFP line "forecasting and early-warning efforts that track how fast advanced AI is changing jobs, growth, and public finances in LMICs". The RFP page returns HTTP 403 to scripts; the idea's text was taken from inventory/ideas-2026-11.md lines 113-131 and the write-up's quote of the owner's copy. This round fully audits what changed after the steelman route audit (diffed against the round-3 model, sha 31c2a102…, kept in /home/user/wt-pr76): a branch for spending outside the four countries informed by the public series (`other_ai_sensitive_spending`, `other_share_informed`, `other_units_affected_per_year`, `other_p_success`, `other_downstream_value`); a social-protection share `ue_social_protection` (+10%, formerly a gap); `outcome_total` and `spending_changed_per_dollar` add them; a `routes` list (10); summary, story, sections and write-up updated. The budget ($1.65M) and every four-country row are as round 3 passed them.
 Preflight: pass (no blocking line). Output:
@@ -59,3 +59,5 @@ Peers: ×0.0087 of the cause median, traced as in round 2 to `value_development_
 4. `missing_data_discount` (shared slider).
 5. `p_success` 10% (3–30%) and `share_informed` 10% (4–30%), judgments (round 2).
 The new branch's largest swing, `other_share_informed` (0.0025–0.0040), is twelfth. A count of other countries' AI-exposed skills projects (the World Bank's project list filtered for digital-jobs components) would anchor `other_ai_sensitive_spending`.
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (wording, citations, route notes); headline as the round printed it. Mechanical: headline unchanged, against HEAD.
