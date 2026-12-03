@@ -3,7 +3,10 @@
   "name": "Add animal clauses to AI policy, and vice versa: risks to non-human welfare as an assessed risk in the EU's general-purpose AI Code of Practice (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"world":0.92,"USA":0.08},
+  "beneficiaries": {
+    "world": 0.92,
+    "USA": 0.08
+  },
   "beneficiaries_note": "Our idea model, by share of the result at the defaults: the greenhouse gases (about two thirds of the net) and the displaced catastrophic-risk work worldwide; the eaters' health and the animals among the assistants' users, about a fifth of them in the US (a judgment), the rest spread by world population. The displaced safety work's value is read as a destination (destination_reads), as moved money is.",
   "destination_reads": [
     "cause:catastrophic-risk",
@@ -262,10 +265,10 @@
     {
       "id": "reference_food_messages_per_year",
       "section": "reach",
-      "label": "Food messages a year at ChatGPT's mid-2025 traffic, in cooking-message equivalents",
+      "label": "Open food requests a year at ChatGPT's mid-2025 traffic, in cooking-request equivalents",
       "format": "integer",
-      "formula": "chatgpt_messages_per_day * 365 * (@ai_food_answers.cooking_share + @ai_food_answers.health_share * @ai_food_answers.food_share_of_health * @ai_food_answers.diet_vs_cooking_effect * @ai_food_answers.diet_open_request_share / @ai_food_answers.open_request_share)",
-      "explainer": "Messages a day × 365 days × (the cooking share + the diet-advice share of health messages, weighted by its open share against cooking's and by a changed open diet answer's strength against a cooking one), all shared figures (facts: ai_food_answers), so that the cooking chain below applies to both.",
+      "formula": "chatgpt_messages_per_day * 365 * (@ai_food_answers.cooking_share * @ai_food_answers.open_request_share + @ai_food_answers.health_share * @ai_food_answers.food_share_of_health * @ai_food_answers.diet_vs_cooking_effect * @ai_food_answers.diet_open_request_share)",
+      "explainer": "Messages a day × 365 days × (the cooking share × its open share + the diet-advice share of health messages × its open share, weighted by a changed open diet answer's strength against a cooking one), all shared figures (facts: ai_food_answers), so that the cooking chain below applies to both. Each kind's open share multiplies its own count, so a 0% open share for one kind leaves the other's requests counted.",
       "unit": "messages / year"
     },
     {
@@ -302,10 +305,10 @@
     {
       "id": "share_answers_changed_if_trained",
       "section": "reach",
-      "label": "Share of food answers a model trained for care toward animals changes",
+      "label": "Share of open food requests a model trained for care toward animals answers differently",
       "format": "percent",
-      "formula": "@ai_food_answers.open_request_share * @ai_food_answers.plant_option_share",
-      "explainer": "Open requests × the share of them a model trained for care toward animals answers with a plant-based option it would otherwise not give (both shared figures, facts: ai_food_answers)."
+      "formula": "@ai_food_answers.plant_option_share",
+      "explainer": "The share of open requests that a model trained for care toward animals answers with a plant-based option it would otherwise not give (shared figure, facts: ai_food_answers); the open share is applied to the requests above."
     },
     {
       "id": "clause_effect_vs_training",
