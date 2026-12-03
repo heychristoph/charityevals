@@ -1,6 +1,6 @@
 # Audit: animal-welfare-estimates-charityevals, round 5
 Result: 6.313e-8 uov/$ = 2.745e-5 years of healthy life per 1,000 dollars (range 2.537e-6–1.438e-4, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 1.676e-4 (×0.164). At Rethink Priorities' chicken weight (chicken_vs_person 0.332, rp_species_weights 1): +0.09182. Verdict: pass.
-Model-sha: 0dac8d0f764a10a4a2d33a9be9301af9ae25f13695625a9e4bb9ee93af7ab009
+Model-sha: bd22c6bdd8243328ff9a888557eeae92b8f9925fbb94dbedf4f288ff6a5567d1
 Rules: 0.6.2
 Scope: an idea model (no accounts), unchanged: our own version of the owner's idea (a register of the shared animal figures, a yearly elicitation and 2–4 commissioned studies a year), five years' budget of about $2.53M; two branches, better choices behind funders' grants and extra giving persuaded.
 Preflight: pass (preflight-r5.txt: one low, generated/distributions.json out of date). audit-model: one low (spread; the summary says so); no invariant violation, and no waiver for this model remains in src/engine/normalization-waivers.json.
@@ -43,3 +43,5 @@ No observed or estimate input changed.
 mobiliser_share, win_years_counted and missing_data_discount (shared settings), chicken_vs_person and daly_per_sad (shared value judgments), then extra_giving_share (judgment; the first step sourced, two judged), choice_gain_if_known (anchored on the site's value-of-information runs), share_not_done_otherwise, share_of_gain_realised and evidence_adj (judgments). At Rethink Priorities' weights the persuaded giving is 56% of the result, the funders' gain about 22% and the side effects about 22%.
 
 What would most improve the model: the owner's answer on 2.8 for giving that can come out of another cause. Then an anchor for extra_giving_share's two judged steps, and for where animal donors' other giving goes.
+
+Re-stamped (3 Dec 2026): round 5's lows 1 and 2 in wording: the summary names the global-health break-even, and the side effects' explainer states the overlap with the funders' grants. Mechanical: headline unchanged, against 89cf0457.
