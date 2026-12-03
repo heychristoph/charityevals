@@ -1,0 +1,52 @@
+# Audit: ai-farm-observatory-charityevals, round 5
+Result: 1.228e-7 uov/$ = 5.341e-5 years of healthy life per 1,000 dollars (range 4.682e-6–3.308e-4, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 1.643e-4 (×0.33). Verdict: pass.
+Model-sha: 9c5dade3d765547e634d58d7101933440c5d1663e9493cf57dcc81001c9b1c46
+Rules: 0.6.0
+Scope: a scoped verification (round 2 and later rules) of commit 3cb3e56e, which fixed round 4's two highs and four mediums. The programme is unchanged from round 4: an idea model (build-idea-cea, policy-research-meta) of an open, AI-built and human-checked baseline dataset of the world's farms for every farmed species, valued as the movement's spending it redirects. The dollar is a dollar of the first five years' budget ($2.67M). There are no accounts (idea).
+Preflight: pass (preflight-r5.txt: no blocking line). Two lows: generated/distributions.json and generated/usage.json are out of date (`npx tsx scripts/summaries.ts`). audit-model: no lint findings. Its one spread line is low 5 below.
+Previous round (audit-r4.md):
+- 1 (high, existing data netted twice): **resolved.** `share_changed` is now defined against the data that exists today and names it (FAOSTAT, FAO's livestock maps, the Opportunity Index, Food & Water Watch, pledge trackers, benchmarks, Faunalytics, OWID). `counterfactual_adj` asks only what work coming or growing in 2028–31 would do anyway, 0.75 (0.5–0.9), and no longer lists today's data. The INV-4 waiver (`@climate.scaqmd_rule_1146_2_counterfactual`, also 0.75) is a true coincidence: an air-quality rule's tonnes, another quantity.
+- 2 (high, `evidence_adj` a generic haircut): **resolved.** `evidence_adj` is 1 with the I6 reason. `se_visibility_bias_share` −10% (−30% to 0) is tagged `side_effect: "added"`, domain signed, and anchored on Stray Dog Institute's 94% (verified) and Faunalytics' "research gaps". It sits in `unmodelled_benefits_adj` under the mobiliser's share, which is right: it acts through others' spending decisions. Stale records are now one of `implementation_adj`'s reasons.
+- 3 (medium, existing cattle mapping understated): **resolved.** Earth Genome and Climate TRACE are named in `counterfactual_adj`, the write-up's existing-work bullet, "Work coming anyway" and its sources. The sizing argument "cattle are about 2% of the movement's animal-specific spending" is verified (Stray Dog Institute). Keeping 0.75 is a reasoned best guess: the layers give sites, mostly of cattle, not the conditions, permits, lawsuits and owners most decisions turn on.
+- 4 (medium, `share_informed` without an early-uptake anchor): **resolved.** It is now the 2028–31 average, 0.2 (0.05–0.45). It is anchored on Epoch AI's uptake three years in and the Opportunity Index (published 2023; method files dated July 2023, verified). Coverage by year five is stated (about 120,000 checked records, against hundreds of thousands of industrial sites), consistent with `human_review_per_year`'s 30,000 a year over four years of use.
+- 5 (medium, own harms under the mobiliser's share): **resolved.** `own_harms_value = informed_money × moved_dollar_value × missing_data_adj × (se_ai_error_share + se_misuse_share)` is added to `moved_value` outside `mobiliser_share`, and `success_adj` applies to both. The base is the gross value of the changed spending at its destinations, not the gain over its prior use, as the builder reports round 4's suggested `(moved − prior)` form broke INV-12 and INV-22. That base is defensible: a changed dollar that a wrong record sends nowhere loses its whole destination value, and the explainers state the base. Preflight's INV-12 and INV-22 pass. The re-basing makes the harms −18% of the result (6.537e-5 without them), up from about −5% in round 4. At the slider's 5% low end the headline is −1.77e-7, net harm, which the write-up says. Both follow from the rule as round 4 asked. The size on the new base is low 3.
+- 6 (medium, copied texts): **resolved.** `program_spend`, `program_expenses`, the labels of `years_used`, `reach_ramp`, `informed_money_value` and `moved_value`, the four career rows and `moved_dollar_value`/`value_destinations` now describe the observatory and the animal-welfare portfolio.
+
+None of the changes introduces a new high or medium.
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | low | presentation | `share_informed` (explainer), `share_changed` (`source.note`) | The page shows working notes: "(EA Forum comment, search summary: to check against the page)" and "the Forum refuses automated requests (to check against the page)". | The two texts. Round 4 read the Animal Ask figures through the Forum's bot mirror and animalask.org. This round fetched the Opportunity Index page (60 countries, 19 factors; FAOI-Methodology.pdf under /2023/07/). | Drop both parentheticals. Cite the Animal Ask figures as read, and the ACE use as "an Animal Charity Evaluators researcher says (EA Forum comment)". | none |
+| 2 | low | source | `users_per_year` | The OWID figures are on page 25 (note 5 continued, "Analysis of support costs"), not p. 24. | OWID 2025 report: "Business meetings and travel 81,055 … Training 3,881" under "Page 25". | Set `source.page` to "note 5, p. 25". | none |
+| 3 | low | sensitivity | `se_ai_error_share`, `se_misuse_share` | After re-basing, the two harms are −18% of the result, but their 3% and 2% sizes are still given as "keeps it small" with no figure to check them against. On the new base they come to about $93k and $62k of the movement's spending value, out of about $3.1M changed over the years used. | Scratch run with both at 0: 6.537e-5 against 5.341e-5. The rough `informed_money`: 280M × 0.2 × 0.8 × 0.04 × 0.75 × 0.75 × 0.85 × 3.63 ≈ $3.1M. | State the dollar equivalents in the explainers. Set them against an anchor: the cost of defending one defamation claim with a retraction, or the Farm Transparency Project's legal record since 2019. Keep 3% and 2% unless the anchor points elsewhere. | none at the defaults |
+| 4 | low | presentation | generated files | Preflight: generated/distributions.json and generated/usage.json are out of date. | preflight-r5.txt. | Run `npx tsx scripts/summaries.ts` before merging. | none |
+| 5 | low | sensitivity | (model) | audit-model's spread line: the model's own ranges span 766,209× joint low to high (17,841× in round 4). The joint low (3.2e-9) is the corner where the harm rows at their worst nearly cancel the gain, so the ratio grows without the spread growing. The page's 5–95% range is 71×. | audit-model. | None needed; the write-up already says the result is mostly uncertainty. | none |
+| 6 | low | presentation | inventory/ideas-2026-11.md row `ai-farm-observatory` | Round 4's low 10 is still open: the row describes the England-and-Wales version. It is the orchestrator's. | Round 4. | As round 4: the worldwide dataset, and the audit status of this round. | none |
+
+## Sources checked
+| Row | URL | Status | Note |
+|---|---|---|---|
+| counterfactual_adj, write-up | https://straydoginstitute.org/state-of-the-movement-2024 | verified | "chickens receive 26% of animal-specific advocacy spending – more than five times the allocation for pigs (5%) and thirteen times that for cattle (2%)". Also: "North America and Europe account for 94% of global farmed animal advocacy spending" (se_visibility_bias_share). |
+| counterfactual_adj, write-up | https://www.earthgenome.org/blog/cows-going-global---reflections-on-a-year-mapping-manure-around-the-world | verified | "covered half of the top 30 countries in cattle methane emissions … hundreds of thousands of facilities". The US (Kansas, Nebraska), Britain, India, Pakistan, Japan, Argentina and Brazil are named. |
+| legal_per_year, write-up | https://www.legislation.gov.au/C2019A00067 | verified | "Criminal Code Amendment (Agricultural Protection) Act 2019 No. 67, 2019 … 19 September 2019". |
+| users_per_year | https://assets.ourworldindata.org/uploads/2026/06/2025%20Annual%20report.pdf | verified, page (low 2) | Note 5, support costs: business meetings and travel £81,055, training £3,881 (2025), p. 25. |
+| share_informed | https://data.mercyforanimals.org/ | verified | Redirects to the FAOI page: "ranks 60 countries … using 19 key socioeconomic factors". Its use guide and methodology PDFs are under /2023/07/. |
+| share_informed, other_users_share | https://epoch.ai/blog/epoch-impact-report-2025 | verified in round 4 | Coefficient Giving's "frequent source" quote; unchanged. |
+| share_changed | Animal Ask retrospective (EA Forum) | verified in round 4 | Unchanged figures. |
+
+## Drivers
+The shared settings lead the tornado (`mobiliser_share`, `$missing_data_discount`, `chicken_vs_person`, `$win_years_counted`, `daly_per_sad`); they are read, not judged here. The model's own top 5 are all judgments, each now with a reference class:
+
+1. `share_changed` (4%, 1–12%): Animal Ask's retrospective (verified), measured against today's data.
+2. `share_informed` (20%, 5–45%): the early uptake of Epoch AI and the Opportunity Index, and the movement's concentration.
+3. `implementation_adj` (0.85, 0.55–1.05): Gartlehner 2025 and Mason's imagery pilot.
+4. `other_users_share` (15%, 0–60%): OWID's and Epoch's uses outside funding, a catch-all listed in gaps (17% of the result).
+5. `counterfactual_adj` (0.75, 0.5–0.9): what coming farm-mapping work covers (sites) and does not (conditions, permits, lawsuits, owners).
+
+The charity's own harms (`se_ai_error_share`, `se_misuse_share`) now take 18% off the result at the defaults (low 3).
+
+What would most improve the model is unchanged: evidence on how often a farm-level dataset changes the largest funders' and groups' allocations, such as the Opportunity Index's own usage data or interviews with Coefficient Giving's farm-animal team. That evidence would set both `share_informed` and `share_changed`.
+
+Re-stamped (2 Dec 2026): Round 5's lows, wording only: working notes dropped from two explainers, the OWID report page corrected (p. 25), the own-harm rows' sizes stated in dollars with comparisons. Mechanical: headline unchanged, against 3cb3e56e.
+
+Re-stamped (2 Dec 2026): A gaps entry and a write-up bullet on the overlap with research that estimates how much each change matters (the two shouldn't be added); no value changed. Mechanical: headline unchanged, against 435f1b18.

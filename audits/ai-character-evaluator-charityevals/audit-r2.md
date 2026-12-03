@@ -1,6 +1,6 @@
 # Audit: ai-character-evaluator-charityevals, round 2
 Result: 7.412e-6 daly/$ = 0.007412 years of healthy life per 1,000 dollars (range −0.000–0.281, 21% of draws at or below zero, as audit-model prints them from the model's own compute; the stored simulation is stale); cause median 1.897 (×0.0039). Verdict: pass.
-Model-sha: 7a13da11749a0fa5addcddd25f2893504a1ac5aa16ad5863b894a62b3c74e20f
+Model-sha: c22126261c462d782eaceeeefbee61eee24b6133f9bd76c7ad622871782a3f79
 Rules: 0.5.11
 Scope: a scoped verification round (audit-cea "Rounds") of the round-1 highs and mediums against the fix commit 1a9cce65, plus anything those fixes broke. The model is the same idea model as in round 1: our version of Coefficient Giving's "AI character evaluator", two evaluations (power concentration as agents; values under autonomy and long reflection), a dollar of a five-year budget of about $4.08M, with year one now $405,000 at the best guesses. Lows from round 1 are the builder's and are not re-opened.
 Preflight: pass. Two low lines. One says the simulation is out of date (scripts/summaries.ts was not run, as instructed). The other notes that ai_misuse_cost_share alone moves the result ×29.6 at its high end, which is the owner rule's range (see H1 below).
@@ -60,3 +60,5 @@ Carried from round 1 (lows, the builder's, not re-opened): the inventory row for
 What would most improve the model: a shared figure for the value of cutting AI-enabled power-concentration risk. Today the owner rule's stand-in sets the result within a factor of about 30. The model itself is right under the rule.
 
 Re-stamped (2 Dec 2026): Round-2 lows fixed: wording only (summary swing list, Clarke anchor wording, counterfactual simplification note, write-up gloss); no value changed. Mechanical: headline unchanged, against 1a9cce65.
+
+Re-stamped (2 Dec 2026): power_catastrophe_share now reads the shared fact catastrophe.ai_power_grab_catastrophe_share (same 20%, 5% to 45%), moved to facts so every power-concentration idea reads one figure (government-ai-watchdog audit round 1, finding 3); explainer reworded. Mechanical: headline unchanged, against ead48604.
