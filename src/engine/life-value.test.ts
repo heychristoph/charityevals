@@ -31,17 +31,20 @@ describe("the value of a life", () => {
   // Without the lives a result adds (src/engine/population.ts): they are not what this slider is about.
   const av: Record<string, number> = { ...assumptionValues(lib.assumptions), lives_added: 0 };
 
-  it("is GiveWell's at the defaults: every model's headline, in both views, is what it was with the multiplier at 1", () => {
+  it("is GiveWell's at GiveWell's healthy-year rate: every model's headline, in both views, is what it was with the multiplier at 1", () => {
     expect(lib.errors).toEqual([]);
     expect(old.errors).toEqual([]);
-    expect(av.daly_per_child_death * av.uov_per_daly).toBe(U5);
     expect("life_value_multiplier" in av).toBe(false);
-    const oav = { ...assumptionValues(old.assumptions), lives_added: 0 };
+    // The default rate is calibrated on life satisfaction (51, docs/normalization.md 2.1); at GiveWell's 2.3 the
+    // multiplier is 1 at the default value of a life.
+    const gw = { ...av, uov_per_daly: U5 / av.daly_per_child_death };
+    expect(gw.uov_per_daly).toBeCloseTo(2.3, 9);
+    const oav = { ...assumptionValues(old.assumptions), lives_added: 0, uov_per_daly: gw.uov_per_daly };
     let n = 0;
     for (const m of lib.models.values()) {
       if (!m.output) continue;
       for (const view of ["charityevals", "evaluator"] as const) {
-        const a = headline(lib, m, av, {}, view), b = headline(old, old.models.get(m.id)!, oav, {}, view);
+        const a = headline(lib, m, gw, {}, view), b = headline(old, old.models.get(m.id)!, oav, {}, view);
         if (Number.isNaN(b)) expect(a, `${m.id} ${view}`).toBeNaN();
         else expect(Math.abs(a - b) / Math.max(Math.abs(b), 1e-300), `${m.id} ${view}`).toBeLessThan(1e-12);
         n++;

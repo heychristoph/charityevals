@@ -1,6 +1,6 @@
 # Audit: ai-first-lmic-ai-growth-tax-think-tank-charityevals, round 2
 Result: 0.001625 uov/$ = 0.7064 years of healthy life per 1,000 dollars (range 0.000–4.454, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 1.128 (×0.63). Verdict: pass.
-Model-sha: ba2bae0b466a69c17771ebb1738b22a06e269b598b304b06806cb3d6553f0199
+Model-sha: 4810c108bee4892dc2d8ba260869c49bd9953ce32bf8c1912b774132714384ad
 Rules: 0.5.11
 Scope: a scoped verification of round 1's highs and mediums, the fix commit b97ef43f, and anything new those fixes introduced. The fixes touched a top-5 driver and the payers' money rows, so this round re-ran the chain. The model is unchanged in kind: an idea model (`theoretical`, no `runs`, policy-research-meta, `marginal`) of Coefficient Giving's idea (owner's copy, line 19), filled in as our version: an AI-first Nairobi think tank advising Kenya, Uganda and Tanzania. Budget: five years at $2.21M.
 Preflight: pass. The preflight run postdates the model file, and its only output is two low "generated files stale" lines from scripts/summaries.ts, which was not run, by instruction.
@@ -49,3 +49,5 @@ Chain at the defaults, recomputed from the rows:
 5. `package_record_adj` (judgment on the shared lobbied-issue rate): 0.38–1.18. Next come `implementation_adj`, `uncollected_rate`, `ai_incentive_share` and `foreign_ai_cloud_spend_usd`, all judgments, each with numbered anchors.
 
 The result sits at 0.63× the cause median, with no gap to explain. The fall from 1.73 is traced to the rebuilt package (−73% in size), partly offset by the credit share (+33%) and the lower payer cost. Zero draws (20%) are the direct-idea success split, which is correct for a think tank that closes before a finance act. What would most improve the model is the same as in round 1: a measured size of the AI-services gap, for example KRA or URA data on reverse-charge VAT from exempt buyers, and a second source for Kenya's and Tanzania's redundancy ratios.
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline 0.7064 → 0.7064 (−3.3e-14%), against 6b6868f4.

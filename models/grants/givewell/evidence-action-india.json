@@ -25,7 +25,9 @@
     "name": "GiveWell",
     "assumptions": {
       "resource_shares": 0,
-      "mobiliser_share": 1
+      "mobiliser_share": 1,
+      "uov_per_daly": 2.3,
+      "daly_per_child_death": 50.54461739130435
     }
   },
   "resources": [
@@ -63,7 +65,7 @@
       "id": "cost_per_under_5_life_equivalent_saved_givedirectly",
       "label": "Cost per under-5 life equivalent saved, GiveDirectly",
       "section": "sheet1",
-      "formula": "@moral_weights.uov_per_death_under5 * $life_value_multiplier / @cash.uov_per_dollar",
+      "formula": "@moral_weights.uov_per_death_under5 / @cash.uov_per_dollar",
       "published": 11663.0,
       "source": {
         "title": "Source spreadsheet",
@@ -71,7 +73,7 @@
         "cell": "Sheet1!B19"
       },
       "format": "usd",
-      "explainer": "Changed for consistency. GiveWell's 2017 sheets count every outcome in under-five life-equivalents and price one at $11,663 given to GiveDirectly, at that year's moral weights between deaths and income. The site values a life-equivalent as an under-five death averted, the same in every model: GiveWell's current moral weight, 116.25 units of value, times the weight on a life under Your values. A dollar given to GiveDirectly is worth the shared cash benchmark (0.00335 units of value), so GiveDirectly's cost per life-equivalent here is 116.25 / 0.00335, about $34,700. Steps the sheet states as a multiple of cash keep their multiple (this figure cancels out of them); steps stated as a cost per life-equivalent are valued as under-five deaths. The evaluator view keeps $11,663.\n\nGiveWell's note: Median from https://docs.google.com/spreadsheets/d/13b_qt-G_TQtoYNznNak3_5dzvzgCSUPJnk3l5dMisJo/edit#gid=1034883018"
+      "explainer": "Changed for consistency. GiveWell's 2017 sheets count every outcome in under-five life-equivalents and price one at $11,663 given to GiveDirectly, at that year's moral weights between deaths and income. The site values a life-equivalent as an under-five death averted, the same in every model: GiveWell's current moral weight, 116.25 units of value, a unit the whole sheet counts in (its alternative use of government money is typed in it too); the result is split by what it buys instead (row \"Multiple of cash split by what it buys\", docs/normalization.md 2.27). A dollar given to GiveDirectly is worth the shared cash benchmark (0.00335 units of value), so GiveDirectly's cost per life-equivalent here is 116.25 / 0.00335, about $34,700. Steps the sheet states as a multiple of cash keep their multiple (this figure cancels out of them); steps stated as a cost per life-equivalent are valued as under-five deaths. The evaluator view keeps $11,663.\n\nGiveWell's note: Median from https://docs.google.com/spreadsheets/d/13b_qt-G_TQtoYNznNak3_5dzvzgCSUPJnk3l5dMisJo/edit#gid=1034883018"
     },
     {
       "id": "cost_of_scoping",
@@ -378,6 +380,13 @@
       "expected": 12.50058511
     },
     {
+      "id": "value_mix",
+      "label": "Multiple of cash split by what it buys: its deaths at your value of a life (the health programmes GiveWell funds)",
+      "format": "multiple",
+      "formula": "@value_mix.top_charities_deaths * $life_value_multiplier + 1 - @value_mix.top_charities_deaths",
+      "explainer": "**Changed for consistency.** GiveWell states this programme's value only as a multiple of cash, worked out at its own values of a life and of income. The site splits it as GiveWell's full analyses of the health programmes GiveWell funds do (@value_mix.top_charities_deaths in deaths averted, the rest income), so its deaths move with your value of a life and its income stays income (docs/normalization.md 2.27). 1 at the defaults and in GiveWell's view."
+    },
+    {
       "id": "cash_benchmark",
       "label": "Units of value per dollar given to GiveDirectly",
       "section": "bottom_line",
@@ -431,7 +440,7 @@
       "id": "uov_per_dollar",
       "label": "Units of value per dollar",
       "section": "bottom_line",
-      "formula": "((cost_effectiveness_relative_to_cash_of_evac_ta_increasing_co * cash_benchmark) * donor_cost_share) * mobiliser_share",
+      "formula": "((cost_effectiveness_relative_to_cash_of_evac_ta_increasing_co * cash_benchmark * value_mix) * donor_cost_share) * mobiliser_share",
       "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nWith credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
     }
   ],

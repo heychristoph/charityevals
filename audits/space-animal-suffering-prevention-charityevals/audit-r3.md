@@ -1,7 +1,7 @@
 # Audit: space-animal-suffering-prevention-charityevals, round 3
 Result: 4.829e-5 ced/$ = 5.513e-9 years of healthy life per 1,000 dollars (range 0.000–8.469e-8, 20% of draws at or below zero, as audit-model prints them: the page's). Verdict: pass.
 Model-sha: b47012e22997dccad9e980daa5df14386337d708a1d0b3bcd18c4f1f356be3a4
-Rules: 0.6.2
+Rules: 0.7.1
 Scope: a scoped verification after rule pain-weights-2026-anchors (commit 2a770b12; docs/normalization.md 2.4). It covers four things: the one moved shared fact is the rule's and applied as its note says; nothing else in the model changed; the hard-coded numbers in the summary, explainers and write-up that depended on it still read true; preflight. The idea, programme, budget and reach are unchanged from round 2.
 Preflight: pass (no blocking line). Two lows, both as in round 2: `crewed_test_person_days_per_year` moves the result ×0.25 / ×12.5 (a checked false positive: a skewed judgment of a count); `generated/distributions.json` is out of date (the caller's step: `npx tsx scripts/summaries.ts`).
 

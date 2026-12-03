@@ -25,7 +25,9 @@
     "name": "GiveWell",
     "assumptions": {
       "resource_shares": 0,
-      "mobiliser_share": 1
+      "mobiliser_share": 1,
+      "uov_per_daly": 2.3,
+      "daly_per_child_death": 50.54461739130435
     }
   },
   "resources": [
@@ -144,6 +146,13 @@
       "expected": 9.793850192
     },
     {
+      "id": "value_mix",
+      "label": "Multiple of cash split by what it buys: its deaths at your value of a life (the health programmes GiveWell funds)",
+      "format": "multiple",
+      "formula": "@value_mix.top_charities_deaths * $life_value_multiplier + 1 - @value_mix.top_charities_deaths",
+      "explainer": "**Changed for consistency.** GiveWell states this programme's value only as a multiple of cash, worked out at its own values of a life and of income. The site splits it as GiveWell's full analyses of the health programmes GiveWell funds do (@value_mix.top_charities_deaths in deaths averted, the rest income), so its deaths move with your value of a life and its income stays income (docs/normalization.md 2.27). 1 at the defaults and in GiveWell's view."
+    },
+    {
       "id": "cash_benchmark",
       "label": "Units of value per dollar given to GiveDirectly",
       "section": "bottom_line",
@@ -197,7 +206,7 @@
       "id": "uov_per_dollar",
       "label": "Units of value per dollar",
       "section": "bottom_line",
-      "formula": "((expected_cost_effectiveness_of_this_grant_x_cash_conservativ * cash_benchmark) * donor_cost_share) * mobiliser_share",
+      "formula": "((expected_cost_effectiveness_of_this_grant_x_cash_conservativ * cash_benchmark * value_mix) * donor_cost_share) * mobiliser_share",
       "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nWith credit by share of resources, times the share of the full cost paid in cash (staff's forgone pay is the rest)."
     }
   ],

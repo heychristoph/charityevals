@@ -1,6 +1,6 @@
 # Audit: heifer-international-charityevals-education, round 3
 Result: 2.110e-6 uov/$ = 0.000917 years of healthy life per 1,000 dollars (range 0–0.0153, 64% of draws at or below zero, as audit-model prints them: the page's); cause median 0.936 (×0.00098). Verdict: pass.
-Model-sha: f19be542c361442814c43ff52851028efb92769a61df898df1763c671e8e3d6c
+Model-sha: 94d2b7d8c2c6a6b8ad2c54bba50f6d53f16b84d8192fcd5503ce7e1aa4bf6179
 Rules: 0.5.1
 Scope: unchanged from rounds 1 and 2. The model covers Form 990 line 4b, education and awareness, at $31,780,795 for fiscal year 2025. This round is a scoped verification of round 2's highs and medium and of the changes made for them (`git diff 91b44a0b 9a823ff8`), plus any new high or medium those changes introduced. No full re-audit.
 Preflight: pass. Lows: `money_moved` and `careers_changed` have no range (structural zeros, waiver right), and generated/ is stale (run `npx tsx scripts/summaries.ts`).
@@ -38,3 +38,5 @@ The changes add no high or medium finding.
 Peers: the result is under a tenth of the cause's median (×0.00098). The gap traces to the chain rather than to scope or counting. The model counts thin, mail-only reach and a half-point shift per person. That shift then goes through a loose budget response, a 40% chance that the link works at all, the shared mobiliser share and the missing-data discount. The evidence supports this, so the gap is noted, not a finding. Heifer's own data would improve the model most: a count of the people its mail and materials reach, and how often.
 
 Livelihoods model (`heifer-international-charityevals`), not re-audited: `audit-receipt.ts` prints Model-sha 7f4b25068c3c88329f812be174fd407768b1e4aa386a3692b177151a6e49d7b6. That is the sha in audits/heifer-international-charityevals/audit-r2.md. audit-model still prints its 0.0958 (range 0.0131–0.484, 0% at or below zero), so the round-2 receipt still matches.
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline unchanged, against 6b6868f4.

@@ -1,6 +1,6 @@
 # Audit: oxfam-charityevals-campaigns, round 2
 Result: 1.546e-5 uov/$ = 0.00672 years of healthy life per 1,000 dollars (range 0.00090–0.0456, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.911 (×0.0074). Verdict: pass.
-Model-sha: 968680f7c0bb6cc7d8c6172be89d2decc8c9135d7fd8ac682acdee0745137d50
+Model-sha: a1abaa4471b63a7f45a10fb41e263f4ebdcad7f6107b9c16b8a4fde58f0228ba
 Rules: 0.5.1
 Scope: unchanged. This is Oxfam GB's campaigning and advocacy line, £4.4m (campaigns `dollars` 5,618,800), for the year to 31 March 2025. It has two modelled wins (the NGOs' joint humanitarian funding advocacy and the private-jet Air Passenger Duty rise) and a ratio for the other campaigns.
 Preflight: pass (one low: generated/distributions.json out of date). audit-model: one lint line, the MEDIUM far-below line (×0.0074). Its cause is traced below, so it is noted, not a finding.
@@ -62,3 +62,5 @@ Every step but Oxfam's share is a shared figure. The sibling funding-advocacy mo
 The model would improve most with a record of what the joint funding advocacy kept in 2024 (the UK's UNRWA decision) and with Oxfam GB's split of the £4.4m by campaign.
 
 Sanity check: the page shows 0.0067 (0.0009–0.046), with no draws at or below zero. The story holds (`scripts/story.ts --check`).
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline 0.00672 → 0.00672 (−1.1e-14%), against 6b6868f4.

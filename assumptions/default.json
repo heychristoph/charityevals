@@ -129,17 +129,21 @@
       "unit": "units of value / DALY",
       "format": "number",
       "value": {
+        "low": 38.2957,
+        "best": 51.0609,
+        "high": 76.5914
+      },
+      "slider": {
         "low": 1,
-        "best": 2.3,
-        "high": 4
+        "high": 100
       },
       "kind": "judgment",
       "source": {
-        "title": "GiveWell, Moral Weights (March 2025, updated July 2025)",
-        "url": "https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/moral-weights",
-        "note": "\"We have assigned a moral weight of 2.3 to averting one year of healthy life lost to disability\"; a doubling of consumption for a year is 1."
+        "title": "Calibrated on life satisfaction: about 0.3 points per doubling of income (McGuire, Happier Lives Institute, 2026; facts: wellby_factors.ls_points_per_doubling) at the site's rate for a point of life satisfaction (0.0652815 healthy years, calibrated on depression)",
+        "url": "https://forum.effectivealtruism.org/posts/6BRM4iW9Ck88ynn2k/income-is-irrelevant-or-almost-all-you-need-for-wellbeing",
+        "note": "Default = 1 / (0.3 points per doubling × 0.0652815 healthy years per point-year) = 51.0609 doubled-income years per healthy year; range from 0.4 and 0.2 points per doubling (src/engine/wellby-calibration.test.ts keeps it in step). Owner, 2 December 2026; until then GiveWell's 2.3 (Moral Weights, 2025: \"We have assigned a moral weight of 2.3 to averting one year of healthy life lost to disability\"; https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/moral-weights), which GiveWell's own figures keep and the slider still reaches."
       },
-      "explainer": "How health compares with income. The default, 2.3, is the charity evaluator GiveWell's, whose values draw on surveys of how people in Ghana and Kenya trade income against health and survival."
+      "explainer": "How health compares with income. The default, about 51, puts income, health and life satisfaction on one scale: people whose income doubles report about 0.3 points more life satisfaction (McGuire, Happier Lives Institute, 2026), and a point of life satisfaction for a year is worth 24 days of healthy life (set so that treating depression counts the same as better health or as more life satisfaction). So a doubled income for a year is worth about a week of healthy life.\n\nThe charity evaluator GiveWell uses 2.3, from surveys of how people in Ghana and Kenya trade income against health and survival: set it there to value income as GiveWell does."
     },
     {
       "id": "daly_per_child_death",
@@ -405,6 +409,69 @@
       "format": "multiple",
       "formula": "$daly_per_child_death * $uov_per_daly / @moral_weights.uov_per_death_under5",
       "explainer": "Not a slider. Models value a death as GiveWell's moral weight for its age (@moral_weights) times this, in units of value. It is the healthy years a young child's death counts as, times what a healthy year is worth, over GiveWell's value for that death: so a death counts as the same healthy years whatever a healthy year is worth, older people's lives count less in GiveWell's proportion, and it is 1 at the defaults. An evaluator view pins $daly_per_child_death (and, where the evaluator has its own, $uov_per_daly), never this."
+    },
+    {
+      "id": "health_value_multiplier",
+      "label": "Multiplier on GiveWell's value of a healthy year",
+      "technical": "$uov_per_daly over GiveWell's 2.3 (@value_mix.givewell_uov_per_daly)",
+      "unit": "×",
+      "format": "multiple",
+      "formula": "$uov_per_daly / @value_mix.givewell_uov_per_daly",
+      "explainer": "Not a slider. A multiple of cash whose value is partly healthy years lived without illness (not deaths) is worked out at GiveWell's value of a healthy year; models multiply that part by this, so it counts the same healthy years whatever you set a healthy year to be worth. It is 1 at the defaults (docs/normalization.md 2.27)."
+    },
+    {
+      "id": "global_fund_value_multiplier",
+      "label": "Multiplier on GiveWell's value of a dollar of Global Fund or PMI spending",
+      "technical": "Worked out from the sliders: deaths' share of the value (@value_mix.global_fund_deaths) × $life_value_multiplier, plus the rest, income, at 1",
+      "unit": "×",
+      "format": "multiple",
+      "formula": "@value_mix.global_fund_deaths * $life_value_multiplier + 1 - @value_mix.global_fund_deaths",
+      "explainer": "Not a slider. GiveWell values a dollar of Global Fund or PMI spending as one figure in units of value, which is mostly deaths averted and partly income (@value_mix.global_fund_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults and in GiveWell's own view (docs/normalization.md 2.27)."
+    },
+    {
+      "id": "gavi_value_multiplier",
+      "label": "Multiplier on GiveWell's value of a dollar of Gavi spending",
+      "technical": "Worked out from the sliders: deaths' share of the value (@value_mix.gavi_deaths) × $life_value_multiplier, plus the rest, income, at 1",
+      "unit": "×",
+      "format": "multiple",
+      "formula": "@value_mix.gavi_deaths * $life_value_multiplier + 1 - @value_mix.gavi_deaths",
+      "explainer": "Not a slider. GiveWell values a dollar of Gavi spending as one figure in units of value, which is mostly deaths averted and partly income (@value_mix.gavi_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults and in GiveWell's own view (docs/normalization.md 2.27)."
+    },
+    {
+      "id": "government_value_multiplier",
+      "label": "Multiplier on GiveWell's value of a dollar of domestic government spending",
+      "technical": "Worked out from the sliders: deaths' share of the value (@value_mix.government_deaths) × $life_value_multiplier, plus the rest, income, at 1",
+      "unit": "×",
+      "format": "multiple",
+      "formula": "@value_mix.government_deaths * $life_value_multiplier + 1 - @value_mix.government_deaths",
+      "explainer": "Not a slider. GiveWell values a dollar of domestic government spending as one figure in units of value, which is mostly deaths averted and partly income (@value_mix.government_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults and in GiveWell's own view (docs/normalization.md 2.27)."
+    },
+    {
+      "id": "government_general_value_multiplier",
+      "label": "Multiplier on the value of a dollar of a government's budget outside health",
+      "technical": "Worked out from the sliders: deaths' share of the value (@value_mix.government_general_deaths) × $life_value_multiplier, plus the rest, income, at 1",
+      "unit": "×",
+      "format": "multiple",
+      "formula": "@value_mix.government_general_deaths * $life_value_multiplier + 1 - @value_mix.government_general_deaths",
+      "explainer": "Not a slider. A dollar a government raises or spends outside its health programmes (a tax's running costs, enforcement, revenue raised) counts at GiveWell's figure for government spending, which is partly deaths averted and mostly income here (@value_mix.government_general_deaths). Models multiply that figure by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults (docs/normalization.md 2.27)."
+    },
+    {
+      "id": "oda_value_multiplier",
+      "label": "Multiplier on the value of a dollar of a rich country's aid budget",
+      "technical": "Worked out from the sliders: deaths' share of the value (@value_mix.oda_deaths) × $life_value_multiplier, plus the rest, income, at 1",
+      "unit": "×",
+      "format": "multiple",
+      "formula": "@value_mix.oda_deaths * $life_value_multiplier + 1 - @value_mix.oda_deaths",
+      "explainer": "Not a slider. The site values a dollar of a rich country's aid budget as one multiple of cash, which is partly deaths averted and partly income (@value_mix.oda_deaths). Models multiply that multiple by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults (docs/normalization.md 2.27)."
+    },
+    {
+      "id": "humanitarian_value_multiplier",
+      "label": "Multiplier on the value of a dollar of humanitarian aid",
+      "technical": "Worked out from the sliders: deaths' share of the value (@value_mix.humanitarian_deaths) × $life_value_multiplier, plus the rest, income, at 1",
+      "unit": "×",
+      "format": "multiple",
+      "formula": "@value_mix.humanitarian_deaths * $life_value_multiplier + 1 - @value_mix.humanitarian_deaths",
+      "explainer": "Not a slider. The site values a dollar of humanitarian aid as one multiple of cash, which is partly deaths averted and partly income (@value_mix.humanitarian_deaths). Models multiply that multiple by this, so its deaths move with your value of a life and its income stays income. It is 1 at the defaults (docs/normalization.md 2.27)."
     },
     {
       "id": "missing_data_discount",
@@ -776,9 +843,9 @@
     {
       "id": "hits-based",
       "label": "Big bets",
-      "about": "Each charity counts at its average result, long shots included, side effects count a quarter, and each funder gets credit only for its share. A healthy year is worth 2.9 years of double income, and AI and pandemics are twice as likely to end humanity as by default.",
+      "about": "Each charity counts at its average result, long shots included, side effects count a quarter, and each funder gets credit only for its share. A healthy year is worth 64 years of double income (a quarter more than by default), and AI and pandemics are twice as likely to end humanity as by default.",
       "values": {
-        "uov_per_daly": 2.885,
+        "uov_per_daly": 64.05,
         "resource_shares": 1,
         "long_shot_value": 10,
         "ai_catastrophe_chance": 0.1,
