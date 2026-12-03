@@ -147,3 +147,25 @@ campaign caused). Combined, an "Our World in Data for farmed animals" with a dat
 arm would share staff, an AI pipeline and credibility; the observatory's counts feed the reach and
 fulfilment parameters here. Their values don't simply add: both claim the same reallocation of the same
 funders' money, so a combined model should count that pool once.
+
+## Pain-free time: whether farmed lives are worth living
+
+Added 3 December 2026 for the idea of research on farmed animals' whole days (`farmed-animal-life-quality-charityevals`).
+The site counts every farmed animal's suffering and none of its good time; an animal's pain-free time counts, by the
+setting "An animal's pain-free time counts as … % good" (`$pain_free_time_good`, 0% by default), only for animals
+that would never live, and only as far as lives that never start count (`$never_started_weight`, 0% by default;
+normalization 2.25). `scripts/pain-free-voi.ts` draws the pain-free setting from 0% to 40% good (best 10%) and asks
+how much better a funder's best ranked animal charities get if it were known (40 draws, 30 ranked models):
+
+| Chicken weight | Lives that never start | Best 5 | Best 10 |
+|---|---|---|---|
+| 1:1,000 | 0% | 0% | 0% |
+| 1:1,000 | 100% | +0.01% | +0.5% |
+| Rethink Priorities' 0.332 | 0% | 0% | 0% |
+| Rethink Priorities' 0.332 | 100% | +0.01% | +0.3% |
+
+At the default nothing changes: a finding that lives are worse than neutral confirms what the site already
+assumes. Where lives that never start count in full, the setting decides the sign of diet change (a plant-based
+programme at Rethink Priorities' chicken weight falls from +0.28 to −0.21 years per $1,000 as pain-free time goes
+from 0% to 20% good, turning at about 11%), but corporate campaigns lead the rankings and don't depend on it, so a
+funder's top picks barely move.

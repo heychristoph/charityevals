@@ -1,6 +1,6 @@
 # Audit: animal-welfare-estimates-charityevals, round 5
 Result: 6.313e-8 uov/$ = 2.745e-5 years of healthy life per 1,000 dollars (range 2.537e-6–1.438e-4, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 1.676e-4 (×0.164). At Rethink Priorities' chicken weight (chicken_vs_person 0.332, rp_species_weights 1): +0.09182. Verdict: pass.
-Model-sha: f92c85a35a4b04f59134e7772f67b8b7aeafd63641362874491271a3f5030552
+Model-sha: 25d66bfcd6d9f8b137fd37d739fd3d08e620d96b1c20ae7504aff0675a4f507a
 Rules: 0.6.2
 Scope: an idea model (no accounts), unchanged: our own version of the owner's idea (a register of the shared animal figures, a yearly elicitation and 2–4 commissioned studies a year), five years' budget of about $2.53M; two branches, better choices behind funders' grants and extra giving persuaded.
 Preflight: pass (preflight-r5.txt: one low, generated/distributions.json out of date). audit-model: one low (spread; the summary says so); no invariant violation, and no waiver for this model remains in src/engine/normalization-waivers.json.
@@ -47,3 +47,5 @@ What would most improve the model: the owner's answer on 2.8 for giving that can
 Re-stamped (3 Dec 2026): round 5's lows 1 and 2 in wording: the summary names the global-health break-even, and the side effects' explainer states the overlap with the funders' grants. Mechanical: headline unchanged, against 89cf0457.
 
 Re-stamped (3 Dec 2026), rule income-wellbeing-anchor: after merging main: the break-even share of giving drawn from global health restated (about one in three hundred at the defaults, under 1% at Rethink Priorities' weights), and choice_gain_if_known's quote and the side effects' incubator share restated from the value-of-information runs redone with each input's domain kept (Codex review); no value changed. Mechanical: headline 0.00002745 → 0.00002829 (+3.1%), 16 rows changed, against fe64ef64.
+
+Re-stamped (3 Dec 2026): Two typed inputs (funders' grants that read estimates, the movement's spending) moved to shared facts in facts/meta.json, values unchanged, so the farmed-animal-life-quality idea reads the same figures. Mechanical: headline unchanged, against 48664878.
