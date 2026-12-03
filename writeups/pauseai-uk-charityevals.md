@@ -22,18 +22,18 @@ PauseAI UK's work could change that risk in several ways. We listed each one bef
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Marches and the media they earn make AI extinction risk more prominent | modelled | about a quarter | the shared multiplier for grassroots protest |
-| Outreach to parliamentarians moves them toward binding limits | modelled | under a third | its own multiplier, anchored on field experiments in constituent lobbying |
-| Local groups train organisers who go on to new paid or full-time advocacy | modelled | about a third | their later work-years, at an organiser's cost |
+| Marches and the media they earn make AI extinction risk more prominent | modelled | under a third | the shared multiplier for grassroots protest |
+| Outreach to parliamentarians moves them toward binding limits | modelled | about a third | its own multiplier, anchored on field experiments in constituent lobbying |
+| Local groups train organisers who go on to new paid or full-time advocacy | modelled | about a fifth | their later work-years, at an organiser's cost |
 | Backlash, polarisation and harm to the cause's reputation | modelled (harm) | under a tenth | a shared share of the value |
-| Trained organisers go on organising unpaid and train others | left out | a few percent | only paid or full-time work is counted |
+| Trained organisers go on organising unpaid and train others | left out | under 2% | only paid or full-time work is counted |
 | Media appearances; local groups that raise their own money | counted in the routes above | | the same changes |
 | A law or treaty won in the year | none | | nothing is in sight |
 | Drawing money into building AI; radical-flank effects | catch-alls | small | side-effect shares |
 
 Each dollar of its campaigning is valued as a typical small AI project's cut in that risk. That cut comes from Rethink Priorities' cross-cause model, including its chance that a project backfires. It is then multiplied by how far the evidence on protests and lobbying carries over to PauseAI UK's work. About {{row:ai_misuse_cost_share}} of its campaigning, the amendments on AI-enabled cyberattacks, is aimed at misuse of AI alone, and is valued at the typical project's cut in that risk. The effect starts after a wait of about {{row:ai_years_until_effect}} years, about the time protests in the natural experiments took to show in votes. It counts for the years such progress would otherwise have taken to come ({{row:years_of_impact}} by default), and each year is discounted.
 
-The organisers it trains are valued by the work-years they add later, at what an organiser costs, and the same multiplier is applied. Their work starts about a year after the training and then waits as the field work does, and both waits are discounted. Deaths averted are valued like every death on the site. The future lost in an extinction counts only where you count lives that never start (0% by default).
+The organisers it trains are valued by the work-years they add later, at what an organiser costs, and the same multiplier is applied. Their work starts about a year after the training and then waits as the field work does, and both waits are discounted. Their later work is counted as work against AI no one can control: the cyberattack amendments end with the Bill, whose last stage is in December 2026, and PauseAI Global's 2025 counts the same organisers' work the same way. Deaths averted are valued like every death on the site. The future lost in an extinction counts only where you count lives that never start (0% by default).
 
 ### How the model works
 
@@ -58,7 +58,7 @@ It has about nine months of runway and is raising £1 million to hire the roles 
 
 ### What drives the result
 
-About a third of the result comes from the organisers its local groups bring into new paid or full-time advocacy, valued by their later work. The rest comes from its marches and parliamentary outreach. Its small share of work against AI-enabled cyberattacks counts for much of the field work's value, because a typical dollar cuts the risk of misuse far more than the risk of AI no one can control.
+About a quarter of the result comes from the organisers its local groups bring into new paid or full-time advocacy, valued by their later work. The rest comes from its marches and parliamentary outreach. About 1% of its campaigning, the amendments on AI-enabled cyberattacks, carries about a third of the result, because a typical dollar cuts the risk of misuse far more than the risk of AI no one can control.
 
 The shared forecasts dominate. These are the chance AI ends humanity's future and the typical project's cut per dollar, whose range runs ten times either way. The other large swings are the share of credit for results that others carry out (a slider), and how much of its lobbying counts as work against misuse.
 
@@ -69,12 +69,12 @@ The shared forecasts dominate. These are the chance AI ends humanity's future an
 - **Whether marches of a thousand people move anything.** The evidence that protests work comes from movements a hundred times larger.
 - **How many organisers take up new work because of it.** No follow-up is published.
 - **Backlash.** There is no measurement for AI; the range runs from none to a third of the value.
-- **The rest of the year.** Its spending and outputs from December 2026 to June 2027 are plans, and depend on how much of the £1 million it raises. Spending itself moves the result only a little: about 9% up at £45,000 a month, about 5% down at £72,000.
+- **The rest of the year.** Its spending and outputs from December 2026 to June 2027 are plans, and depend on how much of the £1 million it raises. Spending itself moves the result only a little: about 7% up at £45,000 a month, about 4% down at £72,000.
 
 ### What isn't modelled
 
 - **Work before July 2026.** Its 2025 work, including the 63 parliamentarians' letter and the Westminster Hall debate, is valued with PauseAI Global's 2025. The first half of 2026, including the February march and the conference in the European Parliament, falls between the two years valued.
-- **Organisers who go on organising unpaid.** People it trains go on to train others. Only paid or full-time work is counted; the rest would add about 2%.
+- **Organisers who go on organising unpaid.** People it trains go on to train others. Only paid or full-time work is counted; the rest would add under 2%.
 - **Losses beyond deaths** in a catastrophe the world survives. This is a shared figure, set to 0.
 
 ### How this model was checked

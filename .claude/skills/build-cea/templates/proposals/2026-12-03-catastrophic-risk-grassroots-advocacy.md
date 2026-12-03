@@ -45,6 +45,11 @@ the fixes of their first audit round.
    `fb_years_until_work` (judgment; the PauseAI builds use 1, 0.5-2) and
    `fb_wait_discount = (1 + $discount_rate) ^ -(fb_years_until_work + ai_years_until_effect)` (the area's
    wait for an AI branch), and multiply all three fb terms by `fb_wait_discount`.
+7. **The alumni's own misuse share.** `fb_deaths_per_million` and `fb_future_per_million` read the year's
+   `ai_misuse_cost_share` through `ai_*_per_million`, so a misuse strand of the year's own work (PauseAI
+   UK's Bill amendments, 1%) would carry into years of later work it does not reach. Add to Pitfalls:
+   "When the year's misuse share is not the alumni's, add `fb_misuse_share` and write the fb per-million
+   rows as the `ai_` formulas with it in place of `ai_misuse_cost_share`." PauseAI UK uses 0 (0–3%).
 
 ## Why
 
@@ -55,7 +60,7 @@ field-building branch the unpaid trainers' share goes to the charity. Without (3
 type its own protest multiplier. Without (4), staff moved between payrolls count as people the training
 produced, and their work-years count again in the employer's own model. Without (5), two models each give
 their own layer 80% and credit 1.6 of one career. Without (6), the alumni's identical work escapes the
-discount every other wait takes (docs/normalization.md section 2); in the PauseAI builds it is about −10%.
+discount every other wait takes (docs/normalization.md section 2); in the PauseAI Global build it is about −5% (−10% before the other round-1 fixes).
 
 ## Questions for the owner
 
