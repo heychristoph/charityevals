@@ -27,13 +27,19 @@
    "title": "GiveWell, Self-evaluation: GiveWell as a project (February 2012)",
    "url": "https://blog.givewell.org/2012/02/16/self-evaluation-givewell-as-a-project-3/",
    "type": "evaluation",
-   "note": "Reference class: about $1.5M moved in 2010 on expenses under $315,000, GiveWell's fourth year."
+   "note": "Reference class: about $1.5M moved in 2010 on expenses under $315,000, GiveWell's fourth year (the live page sits behind a bot check; read in a web.archive.org copy)."
+  },
+  {
+   "title": "GiveWell, Annual review: details on GiveWell's money moved and web traffic (February 2012)",
+   "url": "https://blog.givewell.org/2012/02/09/givewell-annual-review-details-on-givewells-money-moved-and-web-traffic/",
+   "type": "evaluation",
+   "note": "Reference class: $5.3M moved in 2011, $1.75M of it from Good Ventures and GiveWell Labs (read in a web.archive.org copy)."
   },
   {
    "title": "GiveWell, Metrics Report 2014",
    "url": "https://files.givewell.org/files/metrics/GiveWell_Metrics_Report_2014.pdf",
    "type": "evaluation",
-   "note": "Reference class: money moved 2011-2014 ($5.3M, over $9M, $17.4M, $27.8M), expenses, donor surveys of where money would otherwise have gone."
+   "note": "Reference class: money moved 2012-2014 (over $9M, $17.4M, $27.8M), expenses, donor surveys of where money would otherwise have gone."
   },
   {
    "title": "Animal Charity Evaluators, 2016 Giving Metrics Report",
@@ -57,7 +63,19 @@
    "title": "Giving Green, 2025 annual impact report",
    "url": "https://www.givinggreen.earth/post/2025-annual-impact-report-defending-hard-won-progress-unlocking-new-opportunities",
    "type": "evaluation",
-   "note": "Reference class: a later evaluator in a new niche, $11.2M influenced in 2023, $27.8M in 2025 (from search summaries, to check against the page)."
+   "note": "Reference class: a later evaluator in a niche no one served, $27.8M influenced in 2025, its seventh year."
+  },
+  {
+   "title": "ImpactMatters (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/ImpactMatters",
+   "type": "evaluation",
+   "note": "Existing work, the closest to this idea: cost-effectiveness ratings of about 1,000 US charities from public data (2019-2020), acquired by Charity Navigator in October 2020; now its Impact & Results ratings."
+  },
+  {
+   "title": "SoGive",
+   "url": "https://sogive.org",
+   "type": "evaluation",
+   "note": "Existing work for the charities-helped route: analysis of charities and work with them on it."
   },
   {
    "title": "Ambitious Impact, Our charities",
@@ -70,12 +88,6 @@
    "url": "https://opencharities.uk/ew/1195850/files/2025-03-31-accounts.md",
    "type": "charity",
    "note": "Direct costs as a share of spending, for the programme share; nine charities launched in the year."
-  },
-  {
-   "title": "Charity Entrepreneurship, We are thrilled to announce our 2021 Incubation Program participants",
-   "url": "https://www.charityentrepreneurship.com/blog/we-are-thrilled-to-announce-our-2021-incubation-program-participants",
-   "type": "evaluation",
-   "note": "Over 2,000 applications for one round (from search summaries, to check against the page)."
   },
   {
    "title": "Giving What We Can, 2023–2024 Impact Evaluation",
@@ -145,7 +157,7 @@
   }
  },
  "story": {
-  "sentence": "$1,000 to charityevals as a new organisation would move about **{1000 * (money_moved + informed_money) / cost_total|$}** of donations and charities' spending to better use because of it, counted after the wait, if it succeeds.",
+  "sentence": "$1,000 to charityevals as a new organisation would move about **{1000 * (money_moved + informed_money) / cost_total|$}** of donations, founded charities' money and helped charities' budgets to better use because of it, counted after the wait and the discount for an outcome no one has measured yet, if it succeeds.",
   "questions": {
    "charities_informed_per_year": "How many new charities a year would choose their idea with its models?",
    "idea_changed_share": "How much better are the ideas those founders pick because of it?",
@@ -179,9 +191,14 @@
  },
  "gaps": [
   {
-   "what": "Good after the five years counted: the site, its models and the charities' new habits outlast the budget",
+   "what": "Donations and helped charities' changes after the five years counted: the site and its models outlast the budget",
    "handling": "left-out",
-   "note": "The shared rule for ideas counts only what the first five years' budget buys (build-idea-cea I1); a site whose open models keep being read, and founders and charities who keep using them, would do more. Leaving it out moves the result down."
+   "note": "The shared rule for ideas counts only what the first five years' budget buys (build-idea-cea I1): donations and changed budgets within the five years. The founders route counts a founded charity's whole life, as every incubator model does, because the founding falls within them. A site whose open models keep being read would do more. Leaving it out moves the result down."
+  },
+  {
+   "what": "Donations to charities whose models here are GiveWell's or another evaluator's imports: credit shared with that evaluator",
+   "handling": "left-out",
+   "note": "A donor who gives to a GiveWell Top Charity after reading its model here is likely in GiveWell's money moved too: an overlap of two mobilisers (normalization.md 2.24, known over-counts), which no source sizes. Leaving it out moves the result up."
   },
   {
    "what": "Founders who found a charity only because of its idea models (new founding, not a changed idea)",
@@ -256,7 +273,7 @@
     "high": 100000
    },
    "kind": "judgment",
-   "explainer": "Our judgment of the AI compute it would buy to build, audit and update models (the minimum viable site was built this way: a model and its independent audit are long agent sessions reading sources, writing rows and checking them). Anchor: Anthropic's published API prices, $4 and $20 per million input and output tokens for its largest model and half that for the next (https://platform.claude.com/docs/en/about-claude/pricing), and its measured cost of an agent session, about $13 per user per active day, under $30 for 90% of users (https://code.claude.com/docs/en/costs): two to four agents working through a year cost about $7,000 to $30,000, more if models are rebuilt often or audited by several agents. {{row:compute_per_year}}, from {{low:compute_per_year}} to {{high:compute_per_year}}."
+   "explainer": "Our judgment of the AI compute it would buy to build, audit and update models (the minimum viable site was built this way: a model and its independent audit are long agent sessions reading sources, writing rows and checking them). Anchors: Anthropic's published API prices, $8 and $40 per million input and output tokens for its largest model (Claude Fable 5.2) and $4 and $20 for the next (Claude Opus 5.5), cached input a tenth of that (https://platform.claude.com/docs/en/about-claude/pricing); and what this site's own loop uses, measured on this model: a research session of about 120,000 tokens on the mid-sized model and an audit round of about 230,000 on the strongest, besides the build itself, a few dollars to a few tens of dollars per model built, audited and fixed. A few hundred models built or updated a year, each with one to three audit rounds, and the re-checks of every affected model when a shared rule changes, come to some $10,000 to $60,000 a year; Anthropic's measured $13 per developer per active day for interactive use (https://code.claude.com/docs/en/costs) is a floor for the staff's own sessions. {{row:compute_per_year}}, from {{low:compute_per_year}} to {{high:compute_per_year}}."
   },
   {
    "id": "outreach_per_year",
@@ -401,10 +418,10 @@
     "title": "Animal Charity Evaluators, 2017 Giving Metrics Report",
     "url": "https://animalcharityevaluators.org/wp-content/uploads/2018/10/2017-giving-metrics-report-updated-v1-4.pdf",
     "quote": "Last year, we spent $625,969 on ACE's programs and operations and influenced $6,097,746",
-    "note": "Reference class of new evaluators and giving guides in their first years, money moved or influenced as each reports it (gross, before any counterfactual): GiveWell, its fourth and fifth years, about $1.5M in 2010 with expenses under $315,000 (its self-evaluation, February 2012: 'In 2010, we had expenses of less than $315,000 and money moved of approximately $1.5 million') and $5.3M in 2011, of which $1.75M from Good Ventures and GiveWell Labs, against $356,000 of expenses; Animal Charity Evaluators (founded 2012) $0.15M in 2014, $1.34M in 2015, $3.57M in 2016 (2016 Giving Metrics Report) and $6.10M in 2017 on $626,000 of spending; The Life You Can Save $0.81M in its first full year (2014, expenses $215,000) rising to $5.25M in 2018 (expenses $460,000) (Annual Report 2018, table 2014-2018); Giving Green, a later entrant in a new niche, $11.2M in its fifth year (2023). Our judgment for charityevals at full size: below these, since each was first in its niche and charityevals enters one GiveWell, Giving What We Can and Animal Charity Evaluators already serve.",
+    "note": "Reference class of new evaluators and giving guides in their first years, money moved or influenced as each reports it (gross, before any counterfactual): GiveWell, its fourth and fifth years, about $1.5M in 2010 with expenses under $315,000 (its self-evaluation, February 2012, read in an archived copy: 'In 2010, we had expenses of less than $315,000 and money moved of approximately $1.5 million') and $5.3M in 2011, of which $1.75M from Good Ventures and GiveWell Labs (its 2011 annual review, https://blog.givewell.org/2012/02/09/givewell-annual-review-details-on-givewells-money-moved-and-web-traffic/, read in an archived copy); Animal Charity Evaluators (founded 2012) $0.15M in 2014, $1.34M in 2015, $3.57M in 2016 (2016 Giving Metrics Report) and $6.10M in 2017 on $626,000 of spending; The Life You Can Save $0.81M in its first full year (2014, expenses $215,000) rising to $5.25M in 2018 (expenses $460,000) (Annual Report 2018, table 2014-2018); Giving Green, a later entrant in a niche no one served, $27.8M in 2025, its seventh year (its 2025 annual impact report). ImpactMatters, the closest to this idea (cost-effectiveness ratings of about 1,000 US charities from public data, 2019-2020), published no money moved and was acquired by Charity Navigator in October 2020, its ratings now Charity Navigator's Impact & Results scores: evidence for the low end and for how hard such a rater finds standing alone. Our judgment for charityevals at full size: below these, since each was first in its niche and charityevals enters one GiveWell, Giving What We Can and Animal Charity Evaluators already serve.",
     "retrieved": "2026-12-03"
    },
-   "explainer": "Our judgment of the donations a year that donors give where its models point, as evaluators count money moved or influenced (gross, before asking what they'd have given anyway), once charityevals runs at full size. Anchors, the first years of the organisations most like it, each spending a few hundred thousand dollars a year: GiveWell moved about $1.5M in its fourth year and $5.3M in its fifth (a third of it from one foundation); Animal Charity Evaluators $1.3M to $6.1M in its fourth to sixth; The Life You Can Save $0.8M to $5.3M in its first five full years. Each was the first in its niche; charityevals is a late entrant whose donors mostly already use those guides, and whose difference is a comparison across causes and the reader's own values. {{row:donor_giving_full_size}} a year, from {{low:donor_giving_full_size}} (it stays a reference for analysts) to {{high:donor_giving_full_size}} (a large donor or a giving platform adopts its models)."
+   "explainer": "Our judgment of the donations a year that donors give where its models point, as evaluators count money moved or influenced (gross, before asking what they'd have given anyway), once charityevals runs at full size. Anchors, the first years of the organisations most like it, each spending a few hundred thousand dollars a year: GiveWell moved about $1.5M in its fourth year and $5.3M in its fifth (a third of it from one foundation); Animal Charity Evaluators $1.3M to $6.1M in its fourth to sixth; The Life You Can Save $0.8M to $5.3M in its first five full years. Each was the first in its niche, and ImpactMatters, the one most like charityevals (cost-effectiveness ratings of about 1,000 charities from public data), published no money moved and was taken into Charity Navigator after two years of ratings; charityevals is a late entrant whose donors mostly already use those guides, and whose difference is a comparison across causes and the reader's own values. {{row:donor_giving_full_size}} a year, from {{low:donor_giving_full_size}} (it stays a reference for analysts) to {{high:donor_giving_full_size}} (a large donor or a giving platform adopts its models)."
   },
   {
    "id": "donor_giving_years",
@@ -473,7 +490,7 @@
     "high": 3
    },
    "kind": "judgment",
-   "explainer": "Our judgment of the setting: new charities a year whose founders use its idea models in choosing what to found (its Ideas page models incubators' and funders' idea lists on one scale with the charities they would compete with), at full size. Anchors: Ambitious Impact launched nine charities in its year to March 2025 (facts: meta.aim_founded_2025_human, aim_founded_2025_animal) from over 2,000 applications a round (its 2021 round, by its own announcement), and founders pick among a shortlist its own research team writes; other funders' requests for proposals and residencies (Coefficient Giving's incubation calls, Sentient Futures) found a few more. {{row:charities_informed_per_year}} a year, from {{low:charities_informed_per_year}} (founders keep to incubators' own research) to {{high:charities_informed_per_year}} (an incubator uses its models in its shortlisting)."
+   "explainer": "Our judgment of the setting: new charities a year whose founders use its idea models in choosing what to found (its Ideas page models incubators' and funders' idea lists on one scale with the charities they would compete with), at full size. Anchors: Ambitious Impact launched nine charities in its year to March 2025 (facts: meta.aim_founded_2025_human, aim_founded_2025_animal; its audited accounts: '9 new charitable organisations'), its founders picking among a shortlist its own research team writes; other funders' requests for proposals and residencies (Coefficient Giving's incubation calls, Sentient Futures) found a few more. {{row:charities_informed_per_year}} a year, from {{low:charities_informed_per_year}} (founders keep to incubators' own research) to {{high:charities_informed_per_year}} (an incubator uses its models in its shortlisting)."
   },
   {
    "id": "charities_informed",
@@ -484,18 +501,40 @@
    "explainer": "Years two to five, growing into full size like the budget; none in the first year."
   },
   {
-   "id": "idea_changed_share",
+   "id": "idea_gap_closed",
    "domain": "share",
+   "section": "reach",
+   "label": "Share of the gap to a top charity's value closed when a founder switches idea",
+   "format": "percent",
+   "value": {
+    "low": 0.1,
+    "best": 0.3,
+    "high": 0.7
+   },
+   "kind": "judgment",
+   "explainer": "Our judgment, anchored on the spread of one incubation round's ideas as this site values them: Ambitious Impact's 2025 global health ideas and charities, its own cost-effectiveness sheets imported here, run at the site's defaults from about 0.07 to about 10 years of healthy life per 1,000 dollars, the median near 0.8 and the top quarter from about 2 to 10. A founder who would have picked a median idea and picks a top-quarter one instead closes about a third of the gap between where shifted money would have gone and a top charity's value (the two ends shifted_dollar_value counts between); one who moves to the round's best closes most of it, one who moves to a slightly better idea a tenth. The spread is the anchor's only use: no idea's result is read. {{row:idea_gap_closed}}, from {{low:idea_gap_closed}} to {{high:idea_gap_closed}}."
+  },
+  {
+   "id": "founders_switch_share",
+   "domain": "share",
+   "section": "reach",
+   "label": "Share of informed founders who choose a different idea because of its models",
+   "format": "percent",
+   "value": {
+    "low": 0.1,
+    "best": 0.25,
+    "high": 0.5
+   },
+   "kind": "judgment",
+   "explainer": "Our judgment of the share of founders who use its models and choose a different idea than they would have without them. Founders in an incubation programme pick from a shortlist the incubator's research team wrote, with its own cost-effectiveness estimates, and the choice turns as much on the co-founder pair's fit and the country as on the estimate; the site adds comparable models of every shortlisted idea under the founder's own values, and models of other incubators' and funders' ideas. No incubator publishes how often founders' final idea differs from their first preference. {{row:founders_switch_share}}, from {{low:founders_switch_share}} to {{high:founders_switch_share}} (an incubator uses its models in shortlisting)."
+  },
+  {
+   "id": "idea_changed_share",
    "section": "reach",
    "label": "Share of those charities' money moved to a better idea because of it",
    "format": "percent",
-   "value": {
-    "low": 0.02,
-    "best": 0.1,
-    "high": 0.4
-   },
-   "kind": "judgment",
-   "explainer": "Our judgment of one question: of an informed charity's money, how much goes to a better idea than the founders would have picked without these models, counting the incubator's own research and the founders' judgment, which carry most of the choice (Convention I8)? Most founders would have founded a similar charity anyway, often on another idea from the same shortlist; the model counts the equivalent share of the charity's money moved from an ordinary charity's value to a top one's (shifted_dollar_value): a third of founders switching to an idea that closes a third of that gap counts about 10%. Anchor: our model of Ambitious Impact credits it with 60% of its charities' existence (30% to 85%), with the ideas its own; a site the founders consult is a smaller part of the choice. {{row:idea_changed_share}}, from {{low:idea_changed_share}} to {{high:idea_changed_share}}."
+   "formula": "idea_gap_closed * founders_switch_share",
+   "explainer": "The share of founders who switch idea because of its models times the share of the gap to a top charity's value their switch closes: {{row:idea_changed_share}} of an informed charity's money counts as moved from where it would have gone to a top charity's value (shifted_dollar_value). The incubator's own research and the founders' judgment carry the rest of the choice (Convention I8)."
   },
   {
    "id": "aim_charities_raised_nominal",
@@ -511,7 +550,7 @@
    "label": "Money raised by Ambitious Impact's charities so far, in 2025 prices (US dollars)",
    "format": "usd",
    "formula": "aim_charities_raised_nominal * @cpi.usa_2025 / @cpi.usa_2023",
-   "explainer": "The nominal sum brought to 2025 prices (the incubator's costs are in today's dollars) from 2023, about the money-weighted middle of the years 2019 to 2025, when most of it was raised (Convention 8)."
+   "explainer": "The nominal sum brought to 2025 prices (charityevals' costs are in today's dollars) from 2023, about the money-weighted middle of the years 2019 to 2025, when most of it was raised (Convention 8)."
   },
   {
    "id": "aim_charities_launched",
@@ -544,13 +583,13 @@
    "label": "Years from the gift until an informed charity is founded",
    "format": "number",
    "value": {
-    "low": 1,
-    "best": 2,
-    "high": 4
+    "low": 3,
+    "best": 4.5,
+    "high": 6
    },
    "kind": "judgment",
    "unit": "years",
-   "explainer": "Our judgment: founders who use its idea models in years two to five found their charity a year or two later (an incubation programme, then a seed grant): on average about {{row:founding_wait_years}} years after the gift, from {{low:founding_wait_years}} to {{high:founding_wait_years}}."
+   "explainer": "Our judgment: founders use its idea models in years two to five, on average about three years after the gift (as the donations, donor_wait_years), and found their charity a year or two later (an incubation programme, then a seed grant): on average about {{row:founding_wait_years}} years after the gift, from {{low:founding_wait_years}} to {{high:founding_wait_years}}."
   },
   {
    "id": "measured_midpoint_years",
@@ -630,20 +669,35 @@
    "format": "number",
    "value": {
     "low": 1,
-    "best": 2,
-    "high": 3
+    "best": 1.5,
+    "high": 2
    },
    "kind": "judgment",
    "unit": "years",
-   "explainer": "Our judgment: a charity helped in years two to five changes its next budgets; the change is counted for {{row:org_years_changed}} years (from {{low:org_years_changed}} to {{high:org_years_changed}}), the years of the five counted that follow the help (build-idea-cea I1: never flows after the budget ends), without the years after, when the charity would likely have learnt the same from its own data or another adviser."
+   "explainer": "Our judgment: a charity helped in years two to five changes its next budgets; the change is counted for the years of the five counted that are left after the help (about 3, 2, 1 and 0 for help in years two to five, 1.5 on average): {{row:org_years_changed}} years (from {{low:org_years_changed}} to {{high:org_years_changed}}) (build-idea-cea I1: never flows after the budget ends), without the years after, when the charity would likely have learnt the same from its own data or another adviser."
+  },
+  {
+   "id": "org_wait_years",
+   "domain": "positive",
+   "section": "reach",
+   "label": "Years from the gift until a helped charity's spending changes",
+   "format": "number",
+   "value": {
+    "low": 3,
+    "best": 4,
+    "high": 5
+   },
+   "kind": "judgment",
+   "unit": "years",
+   "explainer": "Our judgment, anchored on two things: help in years two to five falls on average about three years after the gift (as the donations, donor_wait_years), and a charity changes its spending at its next yearly budget, as the charities in the reference class (Ambitious Impact's, with budgets and grants set a year at a time) do, so about a year later: about {{row:org_wait_years}} years after the gift, from {{low:org_wait_years}} to {{high:org_wait_years}}."
   },
   {
    "id": "org_wait_discount",
    "section": "reach",
    "label": "Discount for the wait until a helped charity's spending changes",
    "format": "percent",
-   "formula": "(1 + $discount_rate) ^ -donor_wait_years",
-   "explainer": "Charities helped in years two to five change their spending the year after: on average about three years after the gift (donor_wait_years), discounted at the shared rate."
+   "formula": "(1 + $discount_rate) ^ -org_wait_years",
+   "explainer": "The wait until a helped charity's spending changes (org_wait_years), discounted at the shared rate."
   },
   {
    "id": "org_credit_share",
@@ -652,12 +706,12 @@
    "label": "charityevals' share of the credit for the change, beside the charity's own staff",
    "format": "percent",
    "value": {
-    "low": 0.2,
-    "best": 0.5,
-    "high": 0.8
+    "low": 0.5,
+    "best": 0.8,
+    "high": 1
    },
    "kind": "judgment",
-   "explainer": "Our judgment of charityevals' share of the credit for a change, beside the charity's own staff, who gather the data and decide, and other advisers and funders pushing the same way (Convention 2): {{row:org_credit_share}}, from {{low:org_credit_share}} to {{high:org_credit_share}}."
+   "explainer": "Our judgment of charityevals' share of the credit for a change among those who advise the charity on the same question (Convention 2): other advisers and funders pushing the same way, such as SoGive's analysis of charities, Rethink Priorities' consulting or a funder's own evaluation of the grantee. The helped charity itself is the party whose spending changes, so its part is the share the mobiliser's share leaves with it (normalization.md 2.24), not here. Most small charities have no second adviser on their cost-effectiveness model: {{row:org_credit_share}}, from {{low:org_credit_share}} (another adviser or funder works on the same question) to {{high:org_credit_share}}."
   },
   {
    "id": "orgs_informed_money",
@@ -788,7 +842,7 @@
    },
    "kind": "judgment",
    "side_effect": "added",
-   "explainer": "Our judgment of a side effect: its models are built largely by AI from public sources and checked by an AI audit, and an error that survives (a wrong figure, a misread source, a unit slip) can send donors' money or a founder's idea the wrong way, and charities can be misjudged in public. Every model shows its sources and ranges and anyone can check it, which catches some errors; others last. {{row:model_error_harms}}, from {{low:model_error_harms}} (an error steers a large gift or a founder) to none."
+   "explainer": "Our judgment of a side effect: its models are built largely by AI from public sources and checked by an AI audit, and an error that survives (a wrong figure, a misread source, a unit slip) can send donors' money or a founder's idea the wrong way, and charities can be misjudged in public. Anchor: on this site, 224 of 327 models' first independent audits (69%) found at least one high-severity problem, each fixed before publishing (audits/*/audit-r1.md); what a later round or a reader misses stays, and GiveWell, with far more staff time per model, keeps a public page of the mistakes found in its own. Every model shows its sources and ranges and anyone can check it, which catches some errors; others last. {{row:model_error_harms}}, from {{low:model_error_harms}} (an error steers a large gift or a founder) to none."
   },
   {
    "id": "new_money_share",
@@ -930,7 +984,7 @@
    "label": "Share of the outcome that wouldn't have happened anyway",
    "format": "percent",
    "formula": "1",
-   "explainer": "1: what would have happened anyway (GiveWell, Giving What We Can, Ambitious Impact and the other evaluators and advisers already serving the same donors, founders and charities) is in the share of donations caused (donor_own_effect), the share of the founded charities' money moved to a better idea (idea_changed_share) and charityevals' share of the credit for helped charities' changes (org_credit_share), and in the shared new-money share."
+   "explainer": "1: what would have happened anyway (GiveWell, Giving What We Can, Animal Charity Evaluators, Charity Navigator's Impact & Results ratings, which took over ImpactMatters' cost-effectiveness ratings of about 1,000 charities in 2020, Ambitious Impact's idea research, and SoGive's and Rethink Priorities' analysis for charities) is in the share of donations caused (donor_own_effect), the share of the founded charities' money moved to a better idea (idea_changed_share) and charityevals' share of the credit for helped charities' changes (org_credit_share), and in the shared new-money share."
   },
   {
    "id": "attribution_share_shared",
@@ -939,7 +993,7 @@
    "label": "This charity's share among those who worked for the result",
    "format": "percent",
    "formula": "1",
-   "explainer": "1: the donors' and charities' part is in the mobiliser's share; the helped charities' staff's part in org_credit_share."
+   "explainer": "1: the donors' and the helped charities' part is in the mobiliser's share; other advisers' part in org_credit_share."
   },
   {
    "id": "attribution_share",
@@ -953,7 +1007,7 @@
   {
    "id": "organisation_success",
    "section": "adjustments",
-   "label": "Chance the new incubator succeeds",
+   "label": "Chance charityevals succeeds as an organisation",
    "format": "percent",
    "single_event": true,
    "formula": "@meta.success_chance_new_org",
@@ -965,7 +1019,7 @@
    "label": "What a new organisation that fails still achieves, as a share of success",
    "format": "percent",
    "formula": "@meta.failure_money_share",
-   "explainer": "The shared failure branch of the meta success step (facts: meta.failure_money_share, Ambitious Impact's 20%): an incubator that doesn't succeed still founds a few charities while it runs."
+   "explainer": "The shared failure branch of the meta success step (facts: meta.failure_money_share, Ambitious Impact's 20%): a charityevals that doesn't succeed as an organisation still moves some donations and informs some choices while it runs, a fifth of what it would if it succeeded."
   },
   {
    "id": "failure_cost_share",
@@ -1006,7 +1060,7 @@
    "format": "number",
    "unit": "units of value",
    "formula": "downstream_value * total_adj + moved_value",
-   "explainer": "The money its charities raise and spend because of it (moved_value); the incubator wins no policy itself."
+   "explainer": "The donations it moves and the spending it changes (moved_value); it wins no policy itself."
   },
   {
    "id": "uov_per_dollar",
@@ -1014,7 +1068,7 @@
    "label": "Value per dollar",
    "format": "small",
    "formula": "outcome_total / cost_total",
-   "explainer": "Units of value per dollar of the new incubator's first five years' budget."
+   "explainer": "Units of value per dollar of charityevals' first five years' budget."
   },
   {
    "id": "staff_cost_share",
@@ -1038,7 +1092,7 @@
    "label": "Staff's forgone pay (US dollars)",
    "format": "usd",
    "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)",
-   "explainer": "What the incubator's own staff give up by working for less than market pay, credited as part of the cost when credit by share of resources is on. The founders of the charities it founds give up pay in their charities, not here."
+   "explainer": "What charityevals' own staff give up by working for less than market pay, credited as part of the cost when credit by share of resources is on. The founders and charities it informs give up nothing for it: their resources are mobilised, under the mobiliser's share."
   },
   {
    "id": "donor_cost_share",
@@ -1063,7 +1117,7 @@
    "label": "Value of a dollar its donors, founders and helped charities move (live), units of value",
    "format": "small",
    "formula": "(@meta.gwwc_high_impact_2023_24_ghw * value_global_health + @meta.gwwc_high_impact_2023_24_animals * #cause:animal-welfare + @meta.gwwc_high_impact_2023_24_gcr * #cause:catastrophic-risk) / (@meta.gwwc_high_impact_2023_24_ghw + @meta.gwwc_high_impact_2023_24_animals + @meta.gwwc_high_impact_2023_24_gcr)",
-   "explainer": "charityevals has moved no money yet, so it has no split of its own; it models charities of every cause, and the donors most like its readers are those of Giving What We Can, which also recommends across causes. A dollar is valued at Giving What We Can's donors' high-impact giving in 2023–2024 by cause (facts: meta.gwwc_high_impact_2023_24_*, about two thirds global health and wellbeing, a sixth animal welfare, a sixth catastrophic risks): global health at GiveWell's Top Charities, animal welfare and catastrophic risks at the site's portfolios for those causes (#cause:animal-welfare, #cause:catastrophic-risk), each live under your values. The same mix values the better ideas founders choose and the budgets helped charities move: no charity it would inform exists yet, so never another model's result."
+   "explainer": "charityevals has moved no money yet, so it has no split of its own; it models charities of every cause, and the donors most like its readers are those of Giving What We Can, which also recommends across causes. A dollar is valued at Giving What We Can's donors' high-impact giving in 2023–2024 by cause (facts: meta.gwwc_high_impact_2023_24_*, about two thirds global health and wellbeing, a sixth animal welfare, a sixth catastrophic risks): global health at GiveWell's Top Charities, animal welfare and catastrophic risks at the site's portfolios for those causes (#cause:animal-welfare, #cause:catastrophic-risk), each live under your values. The same mix values the better ideas founders choose and the budgets helped charities move: no charity it would inform exists yet, so never another model's result. For founders it sits between two other stand-ins: Ambitious Impact's 2025 charities (eight in human well-being, one in animal welfare: facts meta.aim_founded_2025_*), whose mix would raise the founders' and charities' routes by about a fifth, and the ideas the site itself models (58 ideas: 11 global health, 37 animal welfare, 10 catastrophic risk), whose mix would lower them; the founders it informs choose from both."
   }
  ]
 }
