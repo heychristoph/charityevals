@@ -6,6 +6,7 @@
 // secret SUGGEST_TO, the inbox hello@charityevals.org forwards to); and visitor analytics events,
 // written to Workers Analytics Engine (worker/events.ts, docs/analytics.md).
 
+import { country } from "./country";
 import { toDataPoint } from "./events";
 import { LIBRARY_PATH, libraryFile } from "./library-file";
 import { DAILY_CUSTOM } from "./mcp/budget";
@@ -158,6 +159,7 @@ export default {
     if (pathname === "/mcp" || pathname === "/mcp/") return handleMcp(request, mcpContext(env, new URL(request.url).origin), (env as McpEnv).MCP_LIMITER);
     if (pathname === "/api/suggest") return suggest(request, env);
     if (pathname === "/api/event") return event(request, env);
+    if (pathname === "/api/country") return country(request);
     if (pathname === LIBRARY_PATH) return libraryFile(request, env.ASSETS);
     return env.ASSETS.fetch(request);
   },

@@ -222,7 +222,7 @@ export function initAnalytics() {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a) return;
       if (a.dataset.track === "donate") {
-        track("donate_click", { charity: a.dataset.charity, key: document.querySelector("[data-track-charity]") ? "charity_page" : "rankings" });
+        track("donate_click", { charity: a.dataset.charity, key: document.querySelector("[data-track-charity]") ? "charity_page" : "rankings", detail: a.dataset.trackDetail });
         return;
       }
       const url = new URL(a.href, location.href);
