@@ -16,6 +16,33 @@ Catalyze Impact's page names five areas, each with two example organisations, an
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| AI companies change evaluations, safeguards and control practices to raise their grade | modelled | 20% | the source's own reason; companies carry out every change (our split of the one uptake judgment) |
+| The EU AI Office and other regulators use the grades to choose where to request information, evaluate and fine | modelled | 9% | inside the same uptake judgment; a policy branch would count it twice |
+| Enterprise and government buyers and insurers ask for a grade before they sign | modelled | 4% | inside the uptake judgment; no such user is known yet |
+| Journalists cite the grade on release day, and public pressure follows | modelled | 7% | inside the uptake judgment |
+| Advocacy groups (the Midas Project, campaigners) use the ratings in their own campaigns | modelled | 4% | inside the uptake judgment; the extra wins only |
+| Everyday harms in the rating (privacy, child safety, current-harms benchmarks) and smaller misuse | in a catch-all | 2% | +5%, in the benefits share |
+| AI researchers choose employers by grade | left out | 2% | ±5%, no anchor and either sign |
+| Funders use the ratings to target advocacy and grants at the weakest companies | left out | 1% | about +3%: a shift between typical AI projects |
+| Methodology becomes the template for statutory third-party assessment (AI Act systemic-risk evaluations, the Code of Practice) | ruled out | — | the same change as the regulator route |
+| AI systems: the grades reach training data or model behaviour | ruled out | — | no mechanism |
+| Harms: safety-washing (a good grade used as a marketing badge), disclosing less, investors rewarding the leading companies | in a catch-all | 1% | −3%, in the harm share |
+| Information hazard from what the rating publishes | in a catch-all | 0 | 0: grades, not methods |
+| Crowding out FLI's index, SaferAI and Guidelight | ruled out | — | the counterfactual already takes it |
+| Version: an audit firm for AI models (Catalyze Impact's other example) | ruled out | — | another idea on the site |
+| Version: a rating weighted to misuse defences (the frameworks' bio, chemical, nuclear and cyber thresholds) | ruled out | — | about +52%, but it is the row's own high end and users need the whole framework graded |
+| Version: paid ratings for investors and insurers | ruled out | — | no change per donor dollar |
+| Companies beyond the ten rated | left out | under 1% | about +2% |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 48% | +110% by a quick estimate, at the field's typical mix of work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+
+**The version modelled.** A donor-funded agency that grades the ten leading companies across the whole safety framework, as Catalyze Impact describes it. The audit firm, the source's other example, is its own idea on the site; a rating weighted to misuse defences would score about half again higher, but only because of the gap between the misuse and misalignment presets, and a rating's users need the whole framework graded.
+
+**Counting each change once, and the ceiling.** Companies, regulators, buyers, journalists and advocates all end in the same change, a company's practice, and all sit inside one uptake judgment on one budget, so the change is counted once; a separate policy branch would count it twice. The sum values the agency's own spending at a typical small AI-safety project's cut, scaled down by relevance, uptake, counterfactual and credit with the reviewers its grades rest on, plus small side effects: a vanishing share of the risk at stake.
+
 Frontier AI companies decide how carefully to evaluate, secure and release their models, and publish less than they decide. A rating that is current, comparable across companies and read by people with leverage raises the cost of weak practice: a company's own safety staff can point to a falling grade internally; buyers and insurers can ask for a grade before they sign; journalists can cite it on the day of a release; and a regulator with a small enforcement team, such as the EU AI Office, can see where to ask first. Where the pressure changes what a company evaluates, how it guards against misuse, or how it controls its own models, the risk of an AI catastrophe falls a little.
 
 The evidence that rating companies changes them is mixed. Firms first rated poorly on environmental performance then cut pollution more than other firms ([Chatterji and Toffel, 2010](https://doi.org/10.1002/smj.819)), and Korean firms rated below their industry's average on social responsibility improved ([Hyun, 2017](https://doi.org/10.3390/su9112137)). But firms dropped from social-responsibility rankings did little ([Scalet and Kelly, 2010](https://doi.org/10.1007/s10551-009-0250-6)), poorly rated, unprofitable firms became less likely to adopt governance practices ([Rowley, Shipilov and Greve, 2017](https://doi.org/10.1002/smj.2545)), and firms rated on climate disclosure improved their disclosure rather than their emissions ([Bui, Chelli and Houqe, 2021](https://doi.org/10.1108/medar-09-2020-1021); [Callery, 2026](https://doi.org/10.1002/bse.70700)). In AI, four editions of FLI's index have seen several leading companies weaken their pledges to pause, while others moved up or down between editions. The users of a credit rating are what give it force; for AI companies those users are still few, the largest companies are private or so large that a safety grade barely touches their cost of capital, and no investor or insurer is yet known to use such a grade. The companies that change and the users who act carry the change out, so they share the credit.
@@ -55,6 +82,8 @@ About one draw in five of the simulation is zero: the new charity closes.
 - **More work per dollar at European pay.** The family values a dollar of work at a typical project's cut per dollar, so Amsterdam's lower pay buys more staff time without raising the result; if what a rating does scales with staff time, the result would be up to about two thirds higher.
 - **Everyday harms and smaller misuse** covered by the same rating: in the side-effect share for benefits.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
+- **Staff who go on to other AI-safety jobs** (about +110% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **Researchers choosing employers by grade, and funders targeting grants with the ratings**: small (about ±5% and +3%), no anchor.
 
 ### How this model was checked
 

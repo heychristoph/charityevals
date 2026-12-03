@@ -210,6 +210,231 @@
       "what": "Forecasts that improve the AI forecasters themselves (resolved questions as training and calibration data for others' models)",
       "handling": "left-out",
       "note": "Small and unanchored; up."
+    },
+    {
+      "what": "The public queries the platform (ambient forecasts for anyone)",
+      "handling": "catch-all",
+      "note": "Inside the 10% of unmodelled_benefits_adj; small."
+    },
+    {
+      "what": "Harm: misleading, precise-looking numbers",
+      "handling": "catch-all",
+      "note": "In misleading_forecast_harm_share (−4%)."
+    },
+    {
+      "what": "Harm: capability forecasts that feed investment and the race",
+      "handling": "catch-all",
+      "note": "In speedup_harm_share (−1%)."
+    },
+    {
+      "what": "Harm: conditional forecasts that point attackers to a gap",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share (−1%)."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: people the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +43% of the result by a quick estimate (+5% to +250%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Policymakers' staff choose measures with conditional forecasts",
+      "actor": "officials, legislators' staff",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.138,
+      "decision": "modelled",
+      "rows": [
+        "catastrophe_relevant_share",
+        "research_uptake_adj",
+        "tracker_counterfactual_adj",
+        "misuse_counterfactual_adj",
+        "ai_counterfactual_adj",
+        "ai_attribution_share_shared"
+      ],
+      "overlap": "This and the companies', security institutes' and journalists' routes share one uptake judgment (research_uptake_adj) on one budget, so the change is counted once.",
+      "note": "Inside the stand-in: the AI branch is about 45% of the result at the defaults (the bio branch about 16%, nuclear about 15%, funders about 24%, by each branch's weighted share); this route's part of it is our split, no anchor."
+    },
+    {
+      "route": "AI companies' policy teams decide releases and safeguards with the forecasts",
+      "actor": "AI companies",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.077,
+      "decision": "modelled",
+      "rows": [
+        "research_uptake_adj"
+      ],
+      "overlap": "Counted once inside research_uptake_adj (see the policymakers' route).",
+      "note": "Inside the stand-in (our split)."
+    },
+    {
+      "route": "AI security institutes choose what to test",
+      "actor": "AI security institutes",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.046,
+      "decision": "modelled",
+      "rows": [
+        "research_uptake_adj"
+      ],
+      "overlap": "Counted once inside research_uptake_adj (see the policymakers' route).",
+      "note": "Inside the stand-in (our split)."
+    },
+    {
+      "route": "Journalists and other organisations cite the numbers",
+      "actor": "journalists, other organisations",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.015,
+      "decision": "modelled",
+      "rows": [
+        "research_uptake_adj"
+      ],
+      "overlap": "Counted once inside research_uptake_adj (see the policymakers' route).",
+      "note": "Inside the stand-in (our split)."
+    },
+    {
+      "route": "Biosecurity policy questions (synthesis screening, preparedness)",
+      "actor": "biosecurity policymakers",
+      "outcome": "pandemic risk lowered",
+      "sign": "good",
+      "share": 0.101,
+      "decision": "modelled",
+      "rows": [
+        "bio_question_share",
+        "bio_policy_share",
+        "bio_cost_share",
+        "bio_evidence_adj",
+        "bio_counterfactual_adj"
+      ],
+      "note": "Its own branch at the pandemic cut: about 16% of the result."
+    },
+    {
+      "route": "Philanthropic funders allocate AI safety grants using conditional forecasts (informed money)",
+      "actor": "Coefficient Giving, Longview and other AI safety funders",
+      "outcome": "AI safety grants chosen better",
+      "sign": "good",
+      "share": 0.151,
+      "decision": "modelled",
+      "rows": [
+        "funder_grants_per_year",
+        "funder_share_bearing",
+        "funder_choice_gain",
+        "funder_gain_realised",
+        "funder_counterfactual_adj",
+        "funder_misuse_share",
+        "fb_work_dollars"
+      ],
+      "overlap": "A different actor and change from the decision-maker routes (an allocation of money, not a policy decision): counted once by valuing only the increase in funders' allocation, never the funded work, and by keeping funders out of research_uptake_adj's audience. It meets AIRO and LEAP only through funder_counterfactual_adj.",
+      "note": "Its own branch on the template's field-building rows: funders' AI safety grants × the share whose choice turns on such forecasts × the gain if known (borrowed from the site's animal value-of-information runs; no AI-specific anchor) × the share realised × the counterfactual, valued at the funders' portfolio mix (funder_misuse_share), never at the gap between presets: about 24% of the result (setting fb_work_dollars to 0 lowers it by that)."
+    },
+    {
+      "route": "Nuclear and AI-in-nuclear questions, the source's 'important questions' beyond AI",
+      "actor": "national-security staff, arms-control officials",
+      "outcome": "nuclear war risk lowered",
+      "sign": "good",
+      "share": 0.09,
+      "decision": "modelled",
+      "rows": [
+        "nuclear_cost_share",
+        "nuclear_reach_factor",
+        "nuclear_evidence_adj",
+        "nuclear_counterfactual_adj",
+        "nuclear_attribution_share_shared",
+        "nuclear_deaths_averted",
+        "nuclear_future_dalys"
+      ],
+      "overlap": "Ends in nuclear risk: counted once by splitting the budget (nuclear_cost_share out of ai_cost_share); AI-in-NC3 questions go here, not in the AI branch.",
+      "note": "Its own branch: 5% of the budget (2% to 10%) at the shared typical nuclear cut × half the service's reach (nuclear decision-makers are harder to reach) × counterfactual 0.15 (Metaculus, Good Judgment, the Swift Centre and RAND already forecast nuclear risk), at the running scale: about 15% of the result. Its size comes from the shared nuclear preset."
+    },
+    {
+      "route": "Forecasts on harms below catastrophe and on AI's benefits",
+      "actor": "the public, decision-makers",
+      "outcome": "harms below catastrophe",
+      "sign": "good",
+      "share": 0.049,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "The model's +10% (2% to 30%), less the public queries below."
+    },
+    {
+      "route": "The public queries the platform (ambient forecasts for anyone)",
+      "actor": "the public",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.012,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "Small, about +2%, inside the +10% of unmodelled_benefits_adj."
+    },
+    {
+      "route": "Forecasts that improve the AI forecasters themselves",
+      "actor": "AI systems, their developers",
+      "outcome": "better AI forecasting",
+      "sign": "good",
+      "share": 0.008,
+      "decision": "left-out",
+      "note": "No anchor (ForecastBench exists); about +1%."
+    },
+    {
+      "route": "Value of information inside the AI companies (forecasts on unreleased models, private evaluations)",
+      "actor": "AI companies",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "The service forecasts from public information; confidential work for a company would add value and conflicts the model doesn't weigh. Unsized, either way."
+    },
+    {
+      "route": "Harm: misleading, precise-looking numbers",
+      "actor": "decision-makers",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.025,
+      "decision": "catch-all",
+      "rows": [
+        "misleading_forecast_harm_share"
+      ],
+      "note": "The model's −4% (−15% to 0), a low conditional forecast used to argue a measure is not needed among them."
+    },
+    {
+      "route": "Harm: capability forecasts that feed investment and the race",
+      "actor": "investors, companies",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.006,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "The model's −1% (−3% to 0): the service publishes timelines too, though Epoch and AIRO already do."
+    },
+    {
+      "route": "Harm: conditional forecasts that point attackers to a gap",
+      "actor": "attackers",
+      "outcome": "AI misuse risk raised",
+      "sign": "harm",
+      "share": 0.006,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "The model's −1% (−5% to 0)."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's staff, then their later employers (labs' safety teams, AI security institutes, other evaluators and policy groups)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.276,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (by the template proposal's recipe, 2026-12-03): about 3.2 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%): about +43% of the result (+5% to +250%, the work-years added and the misuse share both at their low or both at their high ends). It is large because the modelled branches take relevance, uptake, counterfactual and credit and this one would not. Here the template's field-building rows already hold the funders' branch, so the staff would be a stream beside it. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni: counting it in the ideas alone would rank them above running charities for a counting rule, not for their work. The template proposal counts it family-wide."
     }
   ],
   "rows": [
