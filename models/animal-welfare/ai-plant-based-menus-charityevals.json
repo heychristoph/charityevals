@@ -3,7 +3,9 @@
   "name": "AI-first plant-based institutional menus: AI-designed plant-based days for Brazil's municipal school meals (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"BRA":1},
+  "beneficiaries": {
+    "BRA": 1
+  },
   "beneficiaries_note": "Our idea model: the new charity redesigns Brazil's municipal school menus, so the meals and the animals spared are Brazil's.",
   "template": "diet-change",
   "estimate_basis": "marginal",
@@ -282,19 +284,8 @@
       "section": "cost",
       "label": "Cost of a contracted nutritionist's hour (US dollars)",
       "format": "usd",
-      "value": {
-        "low": 7,
-        "best": 12,
-        "high": 25
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Salario.com.br, Nutricionista (CBO 2237-10): salaries from CAGED records",
-        "url": "https://www.salario.com.br/profissao/nutricionista-cbo-223710/",
-        "quote": "Um Nutricionista ganha em média R$ 3.972,78 por mês ... 40 horas semanais ... Custo para a empresa R$ 6.754",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment, anchored on Brazilian nutritionists' pay in the formal job records (CAGED, the page cited): R$ 3,972.78 a month on average for 40 hours a week, and R$ 6,754 a month to the employer with charges, about R$ 39 an hour over about 173 hours, or about $7 at about R$ 5.4 to the dollar. That employer's cost is the low end (a nutritionist on the payroll); a contractor charges more: $12, up to $25 (senior consultants)."
+      "explainer": "The shared figure (facts: brazil.nutritionist_cost_per_hour): Brazilian nutritionists' pay in the formal job records, about $7 an hour to the employer and more for a contractor, the best guess, up to $25.",
+      "formula": "@brazil.nutritionist_cost_per_hour"
     },
     {
       "id": "review_cost",
@@ -888,13 +879,49 @@
       "explainer": "The product of the adjustments above, with the success step."
     },
     {
+      "id": "other_institutions_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Catch-all: state school networks, hospitals, universities and community kitchens served by the same tools, as a share of the modelled meals",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "explainer": "Our judgment (route audit, 2026-12-03). The model counts only municipal networks; the same costed menus and outreach could serve Brazil's 27 state networks (about 15 million pupils, mostly secondary, about 580,000 each), hospitals, universities and community kitchens. Quick estimate: a 5% to 10% chance (no anchor) of one state network adopting, at half the meals per pupil (secondary pupils eat the school meal less), against the modelled municipal pupils, about +13%; hospitals and kitchens a few percent. 10%, from 0 to 25%."
+    },
+    {
+      "id": "tools_for_others_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Catch-all: other programmes using the charity's open tools to serve more networks, as a share of the modelled meals",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.08,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "source": {
+        "title": "Humane World for Animals (formerly Humane Society International), A new initiative in Sobral adds plant-based ingredients to more than 2.3 million meals a year (22 September 2022)",
+        "url": "https://www.humaneworld.org/en/news/new-initiative-sobral-adds-plant-based-ingredients-more-23-million-meals-year",
+        "quote": "The initiative seeks to replace 20% of ingredients from animals with vegetables, legumes, grains and fruits in more than 2.3 million meals every year.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment (route audit, 2026-12-03): a multiplier on others' work, counting the increase only. The Brazilian Vegetarian Society, Humane World for Animals and Mercy For Animals already bring networks to plant-based days (Salvador's 10 million plant-based school meals a year, Sobral's 2.3 million, the source cited), about 200,000 pupils; if the charity's open menus and outreach tools let them serve about 15% more networks (no anchor) and the charity takes half the credit for those, that is about 15,000 pupils against the modelled municipal pupils, about +9%. Only other programmes' networks count: counterfactual_adj already nets their work in the charity's own. 8%, from 0 to 20%."
+    },
+    {
       "id": "credited_meals",
       "section": "outcome",
       "label": "Animal-product meals not produced, credited to the budget (discounted)",
       "format": "number",
-      "formula": "meals_replaced_per_year * discounted_years * production_response * total_adj",
+      "formula": "meals_replaced_per_year * discounted_years * production_response * total_adj * (1 + other_institutions_share + tools_for_others_share)",
       "unit": "meals",
-      "explainer": "The meals a year under the changes adopted, times the discounted years counted, the production response and every adjustment."
+      "explainer": "The meals a year under the changes adopted, times the discounted years counted, the production response and every adjustment, with the two shares for networks outside the modelled municipal ones (state networks and other institutions; other programmes using the tools), read through the side-effects slider."
     },
     {
       "id": "meat_sads",
@@ -1150,14 +1177,14 @@
       "note": "A nutritionally wrong menu reaching children, or a wave of AI-written proposals, could bring a backlash like the Brazilian Society of Pediatrics' criticism of Bahia's meat-free school menus in 2018, harming this and other groups' work. The two nutritionists' checks make the first unlikely; would lower the result, size unknown."
     },
     {
-      "what": "Municipalities' savings and children's nutrition",
+      "what": "Municipal food budgets save money on plant-based days",
       "handling": "left-out",
-      "note": "Plant-based days usually cost the school-meal budget less (no added cost in SVB's experience), which the network can spend on fruit and vegetables; not counted, would raise the result a little."
+      "note": "A rule that saves its payers money adds value (normalization.md 2.21), but no cost comparison anchors a saving: the programmes report 'no added cost', and the one costed comparison found, a USP master's dissertation on a meat-free day in Barueri's school menus (Silva 2023), found the swap changed the environmental impact without changing public spending. At about zero the route adds nothing; a hypothetical $0.05 a meal would add about +11% and $0.30 about +66% (route audit, 2026-12-03), so it stays out until a per-meal cost comparison exists. Children's nutrition from what a saving would buy is out with it. Would raise the result, by an amount the evidence puts near zero."
     },
     {
-      "what": "State school networks, hospitals, universities and other institutions",
-      "handling": "left-out",
-      "note": "The model counts only municipal school networks; the same tools could serve state networks (mostly secondary schools), hospitals and community kitchens, which would raise reach."
+      "what": "State school networks, hospitals, universities and community kitchens",
+      "handling": "catch-all",
+      "note": "In other_institutions_share (10%, 0 to 25%), with no anchor for the chance a state network adopts. Raises the result."
     },
     {
       "what": "Egg dishes' own emissions and dairy served instead",
@@ -1188,6 +1215,133 @@
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "What the founders and the money would otherwise have done is not subtracted, as for every charity on the site (normalization.md decision 2026-10-31 #3)."
+    },
+    {
+      "what": "Other programmes use the charity's tools to serve more networks (Brazilian Vegetarian Society, Humane World for Animals, Mercy For Animals)",
+      "handling": "catch-all",
+      "note": "In tools_for_others_share (8%, 0 to 20%), counting only others' networks and the increase in their reach, with no anchor for that increase. Raises the result."
+    },
+    {
+      "what": "A federal or state procurement rule built on the costed menus (PNAE guidance, a state law)",
+      "handling": "left-out",
+      "note": "The tail of the result: best guess a 0.1% chance of contributing to such a rule, about +7%; a 1% chance, the high end, about +70%; no anchor for either. Would raise the result."
+    },
+    {
+      "what": "Children's habits and home spillover (lasting taste formation; meals at home)",
+      "handling": "left-out",
+      "note": "Sign unclear and no anchor; compensation at home is already in the main chain. Either way."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Municipal networks serve a plant-based day: fewer animals farmed",
+      "actor": "Brazilian municipal school networks",
+      "outcome": "animal suffering averted",
+      "sign": "good",
+      "share": 0.026,
+      "decision": "modelled",
+      "rows": [
+        "meals_replaced_per_year",
+        "meat_sads",
+        "egg_sads_added",
+        "ced_fish",
+        "ced_chicken",
+        "ced_pig"
+      ],
+      "note": "About 3% of the result, net of the egg dishes served instead."
+    },
+    {
+      "route": "The meat not bought: farm and land-use emissions and farm air pollution avoided",
+      "actor": "the same networks",
+      "outcome": "emissions avoided",
+      "sign": "good",
+      "share": 0.69,
+      "decision": "modelled",
+      "rows": [
+        "tco2e_total",
+        "ced_from_tco2e"
+      ],
+      "overlap": "One count of meals (credited_meals) feeds three outcomes, each in its own unit, so no meal counts twice in any one outcome.",
+      "note": "About 88% of the result, mostly the land-use carbon of Brazilian beef."
+    },
+    {
+      "route": "Pupils eat less red and processed meat: later health",
+      "actor": "pupils",
+      "outcome": "pupils' health",
+      "sign": "good",
+      "share": 0.069,
+      "decision": "modelled",
+      "rows": [
+        "dalys_total",
+        "ced_from_daly"
+      ],
+      "note": "About 9% of the result, discounted for the child-eater lag."
+    },
+    {
+      "route": "Municipal food budgets save money on plant-based days",
+      "actor": "municipal education departments",
+      "outcome": "public money saved",
+      "sign": "good",
+      "share": 0,
+      "decision": "left-out",
+      "note": "The site counts a payer's saving as value (normalization.md 2.21), but nothing anchors a saving: programmes report 'no added cost', and a costed comparison of meat-free days in Barueri's menus found no change in public spending (Silva 2023, USP). Quick estimate per $0.05 a meal: +11%; at zero, nothing. Not modelled until a cost comparison anchors it (owner's instruction, 2026-12-03)."
+    },
+    {
+      "route": "State school networks, hospitals, universities and community kitchens",
+      "actor": "state education departments, hospitals, kitchens",
+      "outcome": "meals replaced (animals, climate, health)",
+      "sign": "good",
+      "share": 0.078,
+      "decision": "catch-all",
+      "rows": [
+        "other_institutions_share"
+      ],
+      "note": "A 5% to 10% chance (no anchor) of one state network (about 580,000 pupils) adopting, at half the meals per pupil: about +13%; hospitals and kitchens a few percent. 10% in a catch-all share."
+    },
+    {
+      "route": "Other programmes use the charity's tools to serve more networks",
+      "actor": "Brazilian Vegetarian Society, Humane World for Animals, Mercy For Animals",
+      "outcome": "meals replaced (animals, climate, health)",
+      "sign": "good",
+      "share": 0.063,
+      "decision": "catch-all",
+      "rows": [
+        "tools_for_others_share"
+      ],
+      "overlap": "The same final change as the main route but other networks (others' municipalities); counterfactual_adj already nets others' work in the charity's own networks.",
+      "note": "Salvador's 10M and Sobral's 2.3M plant-based meals a year, about 200,000 pupils × 15% more throughput (no anchor) × the charity's share 0.5 ≈ +9%. 8% in a catch-all share."
+    },
+    {
+      "route": "A federal or state procurement rule built on the costed menus",
+      "actor": "FNDE (the federal school-meal programme, PNAE), state legislatures",
+      "outcome": "meals replaced (animals, climate, health)",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "The tail of the result: PNAE serves about 40M pupils, some 800M meals a year against the model's 2.26M. Best guess a 0.1% chance × 0.2 credit: about +7% (share about 0.05); a 1% chance, the high end, would add about +70%. Nothing anchors either chance, so it stays left out with its size.",
+      "share": 0.055
+    },
+    {
+      "route": "Children's habits and home spillover",
+      "actor": "pupils and their families",
+      "outcome": "meals replaced at home",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "Sign unclear: compensation at home is in the main chain (not_compensated_share); lasting taste formation is not, and no study anchors it."
+    },
+    {
+      "route": "Reputational harm from an AI error or from outreach seen as automated or astroturfed",
+      "actor": "parents, paediatric societies, officials",
+      "outcome": "meals replaced",
+      "sign": "harm",
+      "decision": "left-out",
+      "note": "Already a gap: a backlash like the Brazilian Society of Pediatrics' criticism of Bahia's meat-free menus in 2018; unsized."
+    },
+    {
+      "route": "Version: plant-based defaults in US or UK hospitals and universities",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: fewer, larger institutions already served by staffed programmes, and no land-use carbon in the meat avoided, so the climate value per meal (88% of this result) is lower; the long tail of Brazilian municipalities is the stronger version."
     }
   ]
 }

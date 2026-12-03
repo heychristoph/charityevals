@@ -12,6 +12,27 @@ Others already do part of this. METR, with Redwood Research, published an indepe
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Credible accounts of misuse incidents (AI-run cyber campaigns, weapons attempts) lead developers and governments to close the holes | modelled | 44% | most of the value: a small share of the work at the misuse cut |
+| Credible accounts of rogue-agent incidents lead labs to secure sandboxes and change evaluation practice | modelled | 4% | the source's rogue-agent incidents, at the misalignment cut |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 31% | +61% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| A government sets up an official AI incident investigator (the source's NTSB analogy) | in a catch-all | 10% | the source's own analogy; +20% (+5% to +60%) with no anchor for the chance or the body's size, under a fifth |
+| Governments write incident-reporting rules using the team's judgments | left out | 2% | +3%, the same measure as the official investigator |
+| Stopping a minor incident being read as a disaster avoids overreaction | ruled out | 0 | the same change as the main routes |
+| Insurers and courts use the findings on liability | left out | 1% | +2%, no anchor |
+| Smaller AI incidents (intrusions, malicious packages, data taken) and the harm the findings help prevent | in a catch-all | 4% | +7%, in the benefits share |
+| Harm: dramatic reports advertise capabilities; a minor verdict read as all-clear | in a catch-all | 1% | -2%, in the harm share |
+| Harm: exploit chains in reports teach attackers | in a catch-all | 2% | -3%, in the hazard share |
+| Harm: labs share less with a public referee (chilling disclosure) | in a catch-all | 2% | -3%, no anchor |
+| Version: detection and investigation in one team (the page allows it) | ruled out | — | the sibling idea's work: a second branch, no gain per dollar |
+
+**The version modelled.** Investigation of incidents once public or disclosed, as the source describes; detection is the sibling initiative, and a team doing both would be two branches with split budgets.
+
+**Counting each change once, and the ceiling.** The misuse and rogue-agent routes split the same investigations by {{row:ai_misuse_cost_share}}; an official investigator and incident-reporting rules count once, as one measure, and the investigators the charity trains for such a body are inside that route, not counted again. Every route values the charity's own spending at a typical small AI-safety project's cut of the same mix, scaled down by evidence, counterfactual and credit, plus {{row:unmodelled_benefits_adj}} for the catch-alls, so the sum stays below what the same money would buy at a typical project.
+
 An incident is the clearest evidence decision-makers get about what AI systems will do when they are not watched. A credible account of what happened decides whether it is read as a warning and acted on, with sandboxes secured, evaluation practice changed, rules on incident reporting written and the risk taken more seriously, or dismissed. It also stops a minor incident from being read as a disaster. The team cuts the risk only through what labs, governments and the public then do, so its credit is shared with those who act.
 
 ### How the model works
@@ -21,7 +42,7 @@ An incident is the clearest evidence decision-makers get about what AI systems w
 - **This team against a typical project**: about {{row:catastrophe_relevant_share}} of its work bears on catastrophic risk, since a referee also has to look at incidents that turn out minor, and that part's uptake is judged a typical project's ({{row:research_uptake_adj}}), so the work counts {{row:ai_evidence_adj}} of a typical AI safety dollar.
 - **Adjustments**: the share no one else would do now ({{row:ai_counterfactual_adj}}: misuse and misalignment incidents judged separately, against their own substitutes, and weighted by the value each carries), the team's share among the journalists, researchers, attacked platforms and detection teams working on the same incidents ({{row:ai_attribution_share_shared}}), the site's mobiliser's share for those who act on the findings, and the site's missing-data discount, since nothing is measured yet.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event. A running charity reaches {{row:scale_share_if_running}} of the hoped-for scale and standing on average. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
-- **Side effects**: reports of dramatic agent feats can feed the race, and full accounts of how agents escaped can show attackers a path, each a small negative share. Smaller incidents and the other good the work does are a small positive share.
+- **Side effects**: reports of dramatic agent feats can feed the race and labs may disclose less to a public referee ({{row:speedup_harm_share}}), and full accounts of how agents escaped can show attackers a path ({{row:hazard_harm_share}}). Smaller incidents, the other good the work does and the chance of an official AI incident investigator built on the team's work are a positive share ({{row:unmodelled_benefits_adj}}).
 
 ### What drives the result
 
@@ -39,14 +60,17 @@ An incident is the clearest evidence decision-makers get about what AI systems w
 ### What isn't modelled
 
 - Detecting incidents no one has reported, the separate initiative on rogue incident detection, is left out, with its cost and its good.
-- AI incidents smaller than a catastrophe have no shared forecast. These include intrusions, malicious packages and data taken, along with the harm the findings help prevent. With the incidents that don't bear on catastrophe and the investigators trained for any future official body, they are a tenth more in the unmodelled-benefits share.
+- AI incidents smaller than a catastrophe have no shared forecast. These include intrusions, malicious packages and data taken, along with the harm the findings help prevent. With the incidents that don't bear on catastrophe, they are in the unmodelled-benefits share ({{row:unmodelled_benefits_adj}} in all), which also carries the chance that a government sets up an official AI incident investigator on the team's methods and people (about +20%, no anchor for the chance or the body's size).
+- Staff who go on to other AI-safety jobs (about +61% by a quick estimate, at the field's typical mix of misuse and misalignment work) are left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- Incident-reporting rules informed by the team's judgments (about +3%, the same measure as an official investigator) and insurers' and courts' use of the findings (about +2%) are left out.
+- Labs sharing less with a public referee is in the harm share ({{row:speedup_harm_share}}).
 - No recipe values a published judgment directly. The work is valued as a typical AI safety project's dollar, weighted for the part bearing on catastrophe and its uptake, as the site's models of research and evaluation groups are.
 - The cost of defending a defamation suit, or of holding back what is published for fear of one, is not counted. Pre-publication legal review is.
 - Losses beyond deaths are a shared figure set to 0, and the forecasts are spread evenly over the century.
 
 ### How this model was checked
 
-Built from the catastrophic-risk template with the shared rows for ideas. Preflight passes. Round 1 of the independent audit (audit-cea, idea models) found two high, one medium and five low findings. The share of credit had counted the developers whose disclosures the team uses (they act on the findings, under the mobiliser's share) and METR (already in the counterfactual), and is now judged among journalists, researchers, attacked platforms and detection teams alone (0.6 to 0.8). The counterfactual is now judged separately for misuse and misalignment incidents and weighted by value (0.5 to about 0.4). A shared check's waiver was completed for the other models with the same information-hazard share. The write-up now says the location and team size are ours, that misuse carries about nine tenths of the result, and that METR's Hugging Face investigation is published. Audits are in audits/ai-incident-investigations-charityevals/.
+Built from the catastrophic-risk template with the shared rows for ideas. Preflight passes. Round 1 of the independent audit (audit-cea, idea models) found two high, one medium and five low findings. The share of credit had counted the developers whose disclosures the team uses (they act on the findings, under the mobiliser's share) and METR (already in the counterfactual), and is now judged among journalists, researchers, attacked platforms and detection teams alone (0.6 to 0.8). The counterfactual is now judged separately for misuse and misalignment incidents and weighted by value (0.5 to about 0.4). A shared check's waiver was completed for the other models with the same information-hazard share. The write-up now says the location and team size are ours, that misuse carries about nine tenths of the result, and that METR's Hugging Face investigation is published. Audits are in audits/ai-incident-investigations-charityevals/. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it added an official AI incident investigator to the benefits share (replacing the share for investigators trained for one) and labs disclosing less to the harm share, and listed the rest in the routes table above, with staff who go on to other jobs left out pending a family rule.
 
 ### Sources
 

@@ -174,9 +174,7 @@
     {
       "what": "Smaller AI incidents (intrusions, malicious packages, data taken) and the harm the findings help prevent",
       "handling": "catch-all",
-      "share": 0.1,
-      "of": "result",
-      "note": "No shared forecast prices AI disasters smaller than one that kills a tenth of people, so they are in unmodelled_benefits_adj with the incidents not bearing on catastrophe and the training of future official investigators (a tenth more at the defaults, 0 to 30%). Leaving them out of the chain lowers the result a little."
+      "note": "No shared forecast prices AI disasters smaller than one that kills a tenth of people, so they are in unmodelled_benefits_adj with the incidents not bearing on catastrophe (about 7% of the modelled value, 0 to 25%). Leaving them out of the chain lowers the result a little."
     },
     {
       "what": "Detecting incidents no one has reported (honeypots, open-source intelligence, telemetry)",
@@ -192,6 +190,177 @@
       "what": "Legal risk from naming companies",
       "handling": "left-out",
       "note": "Pre-publication legal review is in the costs (non_staff_costs); the cost of defending a defamation suit, or of a chilling effect on what is published, is not. Leaving it out raises the result a little."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: researchers and engineers the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +61% of the result by a quick estimate (+7% to +360%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work (at this charity's own mix about +61%). Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    },
+    {
+      "what": "A government sets up an official AI incident investigator (the source's NTSB analogy), built on the team's methods and staffed partly by its investigators",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj: about +20% (+5% to +60%), with no anchor for the chance or the body's size. Raises the result."
+    },
+    {
+      "what": "Governments write incident-reporting rules using the team's judgments (EU AI Act serious incidents, SB 53, RAISE)",
+      "handling": "left-out",
+      "note": "About +3% by the family's calibration, and the same measure as the official investigator. Raises the result slightly."
+    },
+    {
+      "what": "Insurers and courts use the findings on liability",
+      "handling": "left-out",
+      "note": "About +2%, no anchor. Raises the result slightly."
+    },
+    {
+      "what": "Harm: dramatic reports advertise capabilities; a minor verdict read as all-clear",
+      "handling": "catch-all",
+      "note": "In speedup_harm_share: −2%, down to −10%. Lowers the result."
+    },
+    {
+      "what": "Harm: exploit chains in reports teach attackers",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share: −3%, down to −10%. Lowers the result."
+    },
+    {
+      "what": "Harm: labs share less with a public referee (chilling disclosure)",
+      "handling": "catch-all",
+      "note": "In speedup_harm_share: −3%, 0 to −10%, no anchor. Lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Credible accounts of misuse incidents (AI-run cyber campaigns, weapons attempts) lead developers and governments to close the holes",
+      "actor": "developers, governments",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.444,
+      "decision": "modelled",
+      "rows": [
+        "ai_misuse_cost_share",
+        "ai_misuse_deaths_per_million",
+        "ai_misuse_counterfactual_adj",
+        "ai_spend_counted"
+      ],
+      "overlap": "The misuse and rogue-agent routes split the investigations by ai_misuse_cost_share, each part with its own cut, so no investigation counts twice.",
+      "note": "ai_misuse_cost_share carries about 91% of the branch's value."
+    },
+    {
+      "route": "Credible accounts of rogue-agent incidents lead labs to secure sandboxes and change evaluation practice",
+      "actor": "frontier labs",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.041,
+      "decision": "modelled",
+      "rows": [
+        "ai_spend_counted",
+        "ai_evidence_adj"
+      ],
+      "overlap": "The other part of the same split (1 - ai_misuse_cost_share).",
+      "note": "The misalignment 90% of the work, about 9% of the value."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's researchers and engineers, then their later employers (labs' safety teams, AI security institutes, other evaluators)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.311,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (route audit 2026-12-03, corrected after audit round 3): about 4.1 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25; below GovAI's 17% for its fellows, GovAI Annual Report 2025, since most hires come from the field already) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%, a shared figure the template proposal would add; alumni go to other employers, so not at this charity's own mix): about +61% of the result (+7% to +360%, the work-years added and the misuse share both at their low or both at their high ends). At this charity's own mix it would be about +61%. It is large because the field-work branch takes evidence × counterfactual × attribution and this one would not, and because Rethink Priorities' typical misuse project cuts survivable catastrophes about 450 times more per dollar than its misalignment one. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni (METR, Redwood Research, Epoch AI, MIRI all set fb_people 0): counting it in the ideas alone would rank them above running charities for a counting rule. The template proposal counts it family-wide. The 3% the benefits share held for investigators trained for an official body is now in the official-investigator route, the same change."
+    },
+    {
+      "route": "A government sets up an official AI incident investigator (the source's NTSB analogy)",
+      "actor": "US, UK or EU governments",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.102,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "overlap": "The same final change as the incident-reporting rules route: the body and the rules count once, as one measure.",
+      "note": "An institution launched, built on the team's methods and staffed partly by its investigators: a 0.05 chance within five years (no anchor) × a $10M-a-year body (no anchor) × 4 years × evidence 0.75 × counterfactual 0.5 × share 0.2 × the mobiliser's share: +20% (+5% to +60%). Under a fifth of the total, so a catch-all; a policy-branch win if a body is proposed in law."
+    },
+    {
+      "route": "Governments write incident-reporting rules using the team's judgments",
+      "actor": "EU AI Office, California, New York",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.015,
+      "decision": "left-out",
+      "note": "EU AI Act serious incidents, SB 53, RAISE. Calibrated as the family says (10% of the budget, a 0.25 chance, a 2× multiple, counterfactual 0.6) against the field branch's 0.24: +3%; counted with the official-investigator route, once."
+    },
+    {
+      "route": "Stopping a minor incident being read as a disaster avoids overreaction",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.0,
+      "decision": "ruled-out",
+      "note": "Part of the same change (better-calibrated responses) as the main routes."
+    },
+    {
+      "route": "Insurers and courts use the findings on liability",
+      "actor": "insurers, courts",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.011,
+      "decision": "left-out",
+      "note": "+2%, no anchor."
+    },
+    {
+      "route": "Smaller AI incidents (intrusions, malicious packages, data taken) and the harm the findings help prevent",
+      "actor": "platforms, users",
+      "outcome": "harm from incidents short of catastrophe",
+      "sign": "good",
+      "share": 0.036,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "In unmodelled_benefits_adj (7%)."
+    },
+    {
+      "route": "Harm: dramatic reports advertise capabilities; a minor verdict read as all-clear",
+      "actor": "investors, developers",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.011,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "In speedup_harm_share (−2% of the −5%)."
+    },
+    {
+      "route": "Harm: exploit chains in reports teach attackers",
+      "actor": "attackers, agents",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.015,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "In hazard_harm_share (−3%)."
+    },
+    {
+      "route": "Harm: labs share less with a public referee (chilling disclosure)",
+      "actor": "frontier labs",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.015,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "−3% (0 to −10%), no anchor; in speedup_harm_share. The legal risk from naming companies stays a gap of its own."
+    },
+    {
+      "route": "Version: detection and investigation in one team (the page allows it)",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: the sibling rogue-incident-detection model; a combined charity is two branches with split budgets, no gain per dollar."
     }
   ],
   "sections": [
@@ -1822,27 +1991,27 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": 0,
-        "best": 0.1,
-        "high": 0.3
+        "low": 0.05,
+        "best": 0.27,
+        "high": 0.75
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted: (1) incidents far smaller than a catastrophe, which no shared forecast prices (intrusions like Hugging Face's, malicious packages run on real systems): findings that show how agents escaped help others close the same holes; (2) the quarter of the work on incidents not bearing on catastrophe (catastrophe_relevant_share), which informs regulators and users about everyday harms; (3) investigators trained for an official investigator if governments create one. 10% of the modelled value, our judgment, 0 to 30%, as in the family's models of evaluation and research groups (0.1 with 0 to 0.3).",
+      "explainer": "Good beyond the catastrophes counted: (1) incidents far smaller than a catastrophe, which no shared forecast prices (intrusions like Hugging Face's, malicious packages run on real systems): findings that show how agents escaped help others close the same holes; and the quarter of the work on incidents not bearing on catastrophe (catastrophe_relevant_share), which informs regulators and users about everyday harms: 7%, 0 to 25%. (2) A government setting up an official AI incident investigator (the source's analogy with the NTSB) on the team's methods and partly staffed by its investigators, counted as an institution the charity helps launch: a 0.05 chance within five years (no anchor) × a $10M-a-year body (no anchor; the NTSB spends about $140M a year on transport, context only) × 4 years × evidence 0.75 × counterfactual 0.5 × the charity's share 0.2 × the mobiliser's share, against the field branch: about +20%, +5% to +60% (route audit, 2026-12-03); this replaces the earlier 3% for investigators trained for such a body, the same change. 27% of the modelled value in all, our judgment, 5% to 75%.",
       "side_effect": "added"
     },
     {
       "id": "speedup_harm_share",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Harm: speeding up dangerous capabilities, as a share of modelled value",
+      "label": "Harm: speeding up dangerous capabilities, and harms that weaken the main route, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.1,
-        "best": -0.02,
+        "low": -0.2,
+        "best": -0.05,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire (in the shared cut): investigations build no capabilities, but reports of dramatic agent feats (escaping a sandbox, breaking into a platform) also advertise what models can do and can feed investment and the race, and a judgment that an incident was minor can be read as all-clear. -2%, our judgment, down to -10%, small next to the template's band for dangerous-capability evaluations (-0.1 to -0.3), because the incidents are already public when the team takes them up.",
+      "explainer": "Beyond a typical project's backfire (in the shared cut): (1) investigations build no capabilities, but reports of dramatic agent feats (escaping a sandbox, breaking into a platform) also advertise what models can do and can feed investment and the race, and a judgment that an incident was minor can be read as all-clear: −2%, down to −10%, small next to the template's band for dangerous-capability evaluations (−0.1 to −0.3), because the incidents are already public when the team takes them up. (2) A harm that weakens the main route rather than speeding capabilities, kept here: labs sharing less with a public referee: a team that publishes judgments of named companies' incidents may make them disclose less: −3%, 0 to −10%, no anchor (route audit, 2026-12-03). −5% in all, our judgment, down to −20%.",
       "side_effect": "added"
     },
     {

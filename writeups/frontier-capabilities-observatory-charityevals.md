@@ -27,6 +27,26 @@ The model counts only what the observatory would add to them (below): for the cy
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Officials who see high-budget cyber-offence results fund and require defences before the capability spreads | modelled | 66% | the source's own aim; most of the value, at the misuse cut |
+| Now-vs-then and agent and AI R&D results inform loss-of-control decisions | modelled | 1% | about 2% of the value, at the misalignment cut |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 15% | +22% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Developers pressed to test and secure before release | ruled out | 0 | the same change as the officials' route |
+| Funders put money into defences (philanthropic and public cyber-defence programmes) | ruled out | 0 | the same change as the officials' route |
+| Rules on access to the most capable models, export controls (a named measure) | left out | 2% | +3% by the family's calibration, no anchored chance |
+| Good of the work below catastrophic scale (everyday harms, ordinary cyberattacks, jobs) | in a catch-all | 7% | +10%, already in the benefits share |
+| Harm: showing how fast capabilities move feeds the race | in a catch-all | 7% | -10%, in the harm share |
+| Harm: published cyber success rates show attackers what to try | in a catch-all | 3% | -4%, in the hazard share |
+| Version: add biological uplift demonstrations | ruled out | — | a separate initiative |
+| Version: misbehaviour demonstrations as a programme of their own | ruled out | — | about a thirtieth as much per dollar |
+
+**The version modelled.** High-budget cyber-offence and agent results for officials, the source's core; biological demonstrations are a separate initiative and misbehaviour demonstrations, as a programme of their own, do far less per dollar.
+
+**Counting each change once, and the ceiling.** Developers pressed to test and funders paying for defences end in the same change as officials funding and requiring defences, so they are not counted again. The cyber and loss-of-control parts split the spending. Every route values the charity's own spending at a typical small AI-safety project's cut of the same mix, scaled down by evidence, counterfactual and credit, plus the catch-alls, so the sum stays below what the same money would buy at a typical project.
+
 Officials who see what a model can do with a large budget today, and how much better it is than last year's, can act before the capability spreads: fund and require defences against AI-enabled cyberattacks, set rules on access to the most capable models, and press developers to test and secure them before release. That shortens the time in which a capability is available to attackers before defences are in place, and makes decisions about loss of control rest on what models can actually do. The observatory does none of this itself; officials and companies act, so they share the credit. It can also do harm: showing how fast and how far capabilities go can feed the race and the investment behind it as well as caution, and published results show attackers what to try.
 
 ### How the model works
@@ -56,13 +76,15 @@ Officials who see what a model can do with a large budget today, and how much be
 ### What isn't modelled
 
 - Biological uplift demonstrations: left to their own initiative (no spending here).
+- Staff who go on to other AI-safety jobs (about +22% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- Rules on access to the most capable models and export controls informed by the results (about +3%, no anchored chance): left out.
 - The good of the work below catastrophic scale (ordinary cyberattacks, fraud, jobs) and of the work that doesn't bear on catastrophic risk: carried only by a 10% share for benefits not modelled.
 - How a demonstration changes decisions: a stand-in, the typical project's cut per dollar times a judged uptake, for the whole result.
 - Demonstrations of misbehaviour: counted only where they surface in the observatory's own runs; dedicated research into propensities is other initiatives' work.
 
 ### How this model was checked
 
-Built with the site's idea recipe on the catastrophic-risk template and checked by the mechanical preflight, then audited independently.
+Built with the site's idea recipe on the catastrophic-risk template and checked by the mechanical preflight, then audited independently. A steelman route audit (2026-12-03) listed every route again from the source and the lenses and found nothing else to add; the routes table above records each, with staff who go on to other jobs left out pending a family rule.
 
 - **Round 1** (1 high, 2 medium, 6 low). High: the counterfactual missed the US government's own evaluator, CAISI, which publishes cyber assessments of new models, and applied one share to all the work although the cyber work carries the result; it is now judged for each part and weighted by value, the cyber part lower. Medium: the uptake judgment's best guess had been lowered for thin evidence and its ends restated the chance of staying small, both counted elsewhere, so it is now a typical project's; the observatory's share of the credit had counted Palisade Research and CivAI again after the counterfactual, so they are now only there. Lows: Palisade's cyber share corrected to about half, CivAI's pay total corrected, the harm anchors named, the boundary with the independent AI auditors idea stated, and the unused branches filed as the template says.
 

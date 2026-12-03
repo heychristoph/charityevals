@@ -892,11 +892,140 @@
    "unit": "uov"
   }
  },
+ "routes": [
+  {
+   "route": "Funders reallocate grants with the estimates",
+   "actor": "animal-welfare grantmakers who weigh cost-effectiveness estimates",
+   "outcome": "money informed",
+   "sign": "good",
+   "share": 0.19,
+   "decision": "modelled",
+   "rows": [
+    "informed_money",
+    "informed_money_value"
+   ],
+   "overlap": "The incubator and campaign-group routes act on the same field's money; they sit inside research_side_effects as a share of this route's gain, never added at full value.",
+   "note": "About 28% of the result before side effects: funders' grants reading the estimates × the gain if the figures were known × the share realised and not done otherwise."
+  },
+  {
+   "route": "Donors give more to farmed animals because the case rests on researched figures",
+   "actor": "donors and funders",
+   "outcome": "money moved",
+   "sign": "good",
+   "share": 0.49,
+   "decision": "modelled",
+   "rows": [
+    "money_moved",
+    "moved_dollar_net_value"
+   ],
+   "note": "About 72% of the result before side effects. The shifted half is valued against an ordinary animal charity (rule 2.8); extra_giving_share has no anchor, as the write-up says."
+  },
+  {
+   "route": "Persuaded giving drawn out of global health",
+   "actor": "donors who give to global health",
+   "outcome": "money moved",
+   "sign": "harm",
+   "decision": "ruled-out",
+   "note": "Ruled out by the site's moved-money rule (docs/normalization.md 2.8, kept by the owner): the shifted half of persuaded giving is valued against an ordinary charity of the receiving cause, as for every animal mover. At the defaults it would make the result negative if more than about one in three hundred of the shifted giving came from global health; at Rethink Priorities' weights a tenth changes it by under 1%. Kept as a left-out gap so the reader sees it."
+  },
+  {
+   "route": "Estimates that move money from animals to global health",
+   "actor": "donors",
+   "outcome": "money moved",
+   "sign": "good",
+   "share": 0.01,
+   "decision": "left-out",
+   "note": "The reverse move, up at the defaults; no anchor says research would push that way."
+  },
+  {
+   "route": "An incubator's choice of charities to found",
+   "actor": "Ambitious Impact and other incubators",
+   "outcome": "money informed",
+   "sign": "good",
+   "share": 0.1,
+   "decision": "catch-all",
+   "note": "Inside research_side_effects (100%, −20% to +300%, which multiplies informed_money_value); its explainer gives the incubator a third to three fifths of the funders' gain. Quick estimate about +15% of the result."
+  },
+  {
+   "route": "Campaign groups' asks and programmes chosen with the estimates",
+   "actor": "animal advocacy organisations",
+   "outcome": "money informed",
+   "sign": "good",
+   "share": 0.07,
+   "decision": "catch-all",
+   "note": "Inside research_side_effects. Quick estimate about +11% of the result."
+  },
+  {
+   "route": "Laws and standards that draw on the estimates",
+   "actor": "governments",
+   "outcome": "laws and standards",
+   "sign": "good",
+   "share": 0.1,
+   "decision": "catch-all",
+   "note": "Inside research_side_effects; the precedent is the UK's 2021 decapod and cephalopod review and the Animal Welfare (Sentience) Act 2022. Quick estimate about +15% of the result, no anchor for how often."
+  },
+  {
+   "route": "AI assistants citing the register when donors ask where to give",
+   "actor": "AI assistants",
+   "outcome": "money moved",
+   "sign": "good",
+   "share": 0.014,
+   "decision": "left-out",
+   "note": "No anchor; about 2% of the result by a quick estimate."
+  },
+  {
+   "route": "False precision",
+   "actor": "funders and advocates",
+   "outcome": "money informed",
+   "sign": "harm",
+   "share": 0.034,
+   "decision": "catch-all",
+   "note": "Low figures for little-studied animals read as settled; inside research_side_effects, whose range goes below zero. About −5% of the result."
+  },
+  {
+   "route": "Crowding out other welfare-range research",
+   "actor": "Welfare Footprint Institute, Rethink Priorities",
+   "outcome": "research done",
+   "sign": "harm",
+   "decision": "ruled-out",
+   "note": "The register compiles and pins down existing estimates rather than competing for the same research funding; share_not_done_otherwise already takes out what others would have done."
+  },
+  {
+   "route": "version: research on charity-specific judgments",
+   "outcome": "money informed",
+   "sign": "good",
+   "share": 0.19,
+   "decision": "ruled-out",
+   "note": "Which pledges a campaign caused and how many years earlier: a different idea from the source's register of shared figures; kept as a left-out gap, which says it would gain more."
+  },
+  {
+   "route": "version: fund primary welfare-range research",
+   "outcome": "money informed",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "The largest choice value, but a research programme rather than the source's register; the register reads such research when it exists."
+  }
+ ],
  "gaps": [
   {
-   "what": "Laws, standards, campaign groups' asks and an incubator's choice of charities that draw on the estimates",
+   "what": "An incubator's choice of charities to found that draws on the estimates",
    "handling": "catch-all",
-   "note": "Carried in the side effects (research_side_effects, as a share of the funders' better choices), not branches of their own: the policy route, as the UK government's 2021 review of decapod and cephalopod sentience brought crabs, lobsters and octopuses into the Animal Welfare (Sentience) Act 2022; campaign groups choosing asks and programmes with their own money; and Ambitious Impact choosing which animal charities to found. No source says how often estimates reach law or an incubator's choice. Modelling them would move the result up."
+   "note": "Carried in the side effects (research_side_effects, as a share of the funders' better choices), not a branch of its own: Ambitious Impact choosing which animal charities to found, about a tenth of the result by a quick estimate (two animal charities a year at about $0.5M each, a share of the idea choice turning on the figures). Its explainer gives the incubator a third to three fifths of the funders' gain. No source says how often estimates decide an incubator's choice. Modelling it would move the result up."
+  },
+  {
+   "what": "Campaign groups' asks and programmes chosen with the estimates",
+   "handling": "catch-all",
+   "note": "Carried in the side effects (research_side_effects): campaign groups choosing asks and programmes with their own money (broilers or cages, fish stunning or shrimp), under a tenth of the result by a quick estimate. Modelling it would move the result up."
+  },
+  {
+   "what": "Laws and standards that draw on the estimates",
+   "handling": "catch-all",
+   "note": "Carried in the side effects (research_side_effects): the policy route, as the UK government's 2021 review of decapod and cephalopod sentience brought crabs, lobsters and octopuses into the Animal Welfare (Sentience) Act 2022, about a tenth of the result by a quick estimate. No source says how often estimates reach law. Modelling it would move the result up."
+  },
+  {
+   "what": "False precision: low figures for little-studied animals used to set them aside",
+   "handling": "catch-all",
+   "note": "Carried in the side effects (research_side_effects, whose range goes below zero): low figures for fish, shrimp or insects read as settled could set aside animals whose figures are only unknown, a few per cent of the result by a quick estimate. Moves the result down."
   },
   {
    "what": "Charity-specific judgments: which pledges a campaign caused, how many years earlier, its share of credit",
@@ -904,9 +1033,14 @@
    "note": "These differ more between two models of one charity (ACE's 2025 and 2026 sheets for Sinergia Animal are 43 times apart) than any shared figure moves it, but the value-of-information runs behind choice_gain_if_known vary only shared figures. A register that also pinned these down would gain more, so leaving them out moves the result down."
   },
   {
-   "what": "Persuaded giving drawn out of global health, and estimates that move money from animals to global health",
+   "what": "Persuaded giving drawn out of global health",
    "handling": "left-out",
    "note": "By the site's rule (docs/normalization.md 2.8, November 2026) the shifted half of the persuaded giving is valued against an ordinary animal charity, as for every animal mover. Firmer figures for animals may also draw some giving out of global health, where at the site's default values a dollar does more: at the defaults, if more than about one in three hundred of the shifted giving came from global health, the result would be negative; at Rethink Priorities' weights a tenth would change it by under 1%. The reverse, figures that weaken the case for animals and move money to global health, would move it up at the defaults. Neither is counted; the first moves the result down."
+  },
+  {
+   "what": "Estimates that move money from animals to global health",
+   "handling": "left-out",
+   "note": "Figures that weaken the case for some animals and move giving to global health, where at the site's default values a dollar does more, would move the result up at the defaults. No anchor says research would push that way; not counted."
   },
   {
    "what": "Estimates used after the years counted, and studies reporting after year five",

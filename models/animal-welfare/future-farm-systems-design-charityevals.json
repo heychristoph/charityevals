@@ -27,7 +27,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes finding who designs AI-run farm systems and learning what persuades them to design for higher welfare; this model fills it in, as our version, as a charity in Europe that gets the makers of broiler house climate, weighing and camera systems, and the farm assurance schemes, to build welfare outcomes (activity and gait, litter and foot condition, heat stress) into the systems' default targets and alarms. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds and our chance that a maker commits, it comes to about {{result}} years of healthy life per $1,000. Most draws of the simulation are zero (no maker commits, or the charity closes), and the result is mostly uncertainty. The biggest uncertainties are whether a maker would commit, how much suffering an alarm acted on spares a bird, and how fast bird-level monitoring spreads; with no charity's data yet, the result carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes finding who designs AI-run farm systems and learning what persuades them to design for higher welfare; this model fills it in, as our version, as a charity in Europe that gets the makers of broiler house climate, weighing and camera systems, and the farm assurance schemes, to build welfare outcomes (activity and gait, litter and foot condition, heat stress) into the systems' default targets and alarms, and to make a drier house design the default for the new houses they build. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds and our chance that a maker commits, it comes to about {{result}} years of healthy life per $1,000. Most draws of the simulation are zero (no maker commits, or the charity closes), and the result is mostly uncertainty. The biggest uncertainties are whether a maker would commit, how much suffering an alarm acted on or a drier house spares a bird, and how fast bird-level monitoring spreads; with no charity's data yet, the result carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Influence designers of future farm systems, an idea for a new charity (2026)",
@@ -125,13 +125,14 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity working with the makers of AI-run broiler house systems would put **{1000 * animals_affected_per_year / cost_total} broiler chickens a year** under a maker's commitment to welfare defaults, if the charity keeps going and a maker commits.",
+    "sentence": "$1,000 to a new charity working with the makers of AI-run broiler house systems would put **{1000 * (animals_affected_per_year + barn_animals_affected_per_year) / cost_total} broiler chickens a year** under a maker's commitment to welfare alarms or a drier house design, if the charity keeps going and a maker commits.",
     "questions": {
       "commitment_chance": "How likely is a system maker to commit to welfare defaults because of the charity?",
       "sads_per_animal_year": "How much suffering does a welfare alarm acted on spare a broiler?",
       "ai_system_share": "How many European broilers will live in houses run with bird-level monitoring?",
       "farmer_response_share": "How often do farmers act on a welfare alarm in time?",
-      "organisation_success": "How likely is a new charity to keep going past its first two years?"
+      "organisation_success": "How likely is a new charity to keep going past its first two years?",
+      "barn_commitment_chance": "How likely is a maker to make a drier house design its default?"
     },
     "steps": [
       {
@@ -139,15 +140,15 @@
         "text": "given to the new charity in its first five years"
       },
       {
-        "op": "× {animals_affected_per_year / cost_total}",
-        "text": "broilers a year under a maker's commitment to welfare defaults per dollar, if a maker commits"
+        "op": "× {(animals_affected_per_year + barn_animals_affected_per_year) / cost_total}",
+        "text": "broilers a year under a maker's commitment to welfare alarms or a drier house design per dollar, if a maker commits"
       },
       {
-        "total": "1000 * animals_affected_per_year / cost_total",
-        "text": "broilers a year under a maker's commitment to welfare defaults, if the charity keeps going and a maker commits"
+        "total": "1000 * (animals_affected_per_year + barn_animals_affected_per_year) / cost_total",
+        "text": "broilers a year under a maker's commitment to welfare alarms or a drier house design, if the charity keeps going and a maker commits"
       },
       {
-        "op": "× {result / (1000 * animals_affected_per_year / cost_total)}",
+        "op": "× {result / (1000 * (animals_affected_per_year + barn_animals_affected_per_year) / cost_total)}",
         "text": "years of healthy life for each, over the years the change counts, after the chances that no maker commits, that the defaults aren't shipped or kept, that alarms go unheeded and that the charity closes"
       },
       {
@@ -158,9 +159,11 @@
   },
   "gaps": [
     {
-      "what": "Other species and asks: pig, laying hen, dairy and fish systems, and barn design itself (space, enrichment, light)",
-      "handling": "left-out",
-      "note": "The programme modelled is broiler house systems' welfare defaults; a charity doing this would likely also engage pig and layer system makers, which would raise the result. Each needs its own figures."
+      "what": "Same makers' pig and layer systems",
+      "handling": "catch-all",
+      "note": "The makers that commit for broilers also sell pig and laying hen systems (Big Dutchman, Fancom and SKOV all sell pig equipment): pigs about 5 million a year in their monitored houses at about 0.15 SADs each, layers similar, no anchor; about +6% of the modelled result, in unmodelled_benefits_adj. Dairy and fish systems come from other makers (a version not chosen). It raises the result.",
+      "share": 0.05,
+      "of": "result"
     },
     {
       "what": "Lock-in beyond the standard years a won change counts",
@@ -168,14 +171,198 @@
       "note": "The idea's case is that designs set now last decades; the model counts $win_years_counted (5 years by default, 20 at the slider's high end), so the idea's own case sits at the high end and would raise the result."
     },
     {
-      "what": "Catastrophic system failures (ventilation or power) caught by alarms",
-      "handling": "left-out",
-      "note": "Alarms that also catch ventilation or power failures, which can kill whole flocks, are left out of the shared per-bird figure and of the side effect. Would raise the result a little."
+      "what": "Ventilation and power failures caught by alarms",
+      "handling": "catch-all",
+      "note": "Climate controllers already alarm on ventilation and power failures, so a welfare default adds little: about +1%, in unmodelled_benefits_adj. It raises the result slightly.",
+      "share": 0.01,
+      "of": "result"
     },
     {
-      "what": "Farmers' costs of acting on alarms, and any effect on the price of chicken and the number of birds raised",
+      "what": "Harm: cheaper production, more birds",
+      "handling": "catch-all",
+      "note": "Farmers' costs of acting on alarms and of a drier house are partly repaid in feed conversion and carcasses not condemned; any fall in the cost of chicken would raise production slightly, about -1%, in unmodelled_benefits_adj. It lowers the result slightly.",
+      "share": 0.01,
+      "of": "result"
+    },
+    {
+      "what": "EU or national validation of precision-farming systems adds welfare outcomes",
+      "handling": "catch-all",
+      "share": 0.05,
+      "of": "result",
+      "note": "A validation scheme for precision-farming systems (the EU's or a country's) that writes welfare outcomes into what systems must show, using the charity's asks: about four times the units at a 3% chance and a tenth of the credit, no anchor; about +6%, in unmodelled_benefits_adj. It raises the result."
+    },
+    {
+      "what": "Others use the designer map and scorecard",
+      "handling": "catch-all",
+      "share": 0.02,
+      "of": "result",
+      "note": "Campaign groups and assurance schemes using the charity's map of who designs farm systems and its scorecard: a multiplier on their work, the increase only, no anchor; about +2%, in unmodelled_benefits_adj. It raises the result."
+    },
+    {
+      "what": "Information value",
+      "handling": "catch-all",
+      "share": 0.015,
+      "of": "result",
+      "note": "What the field learns about which asks move system makers, including that they don't: about +1.5%, no anchor, in unmodelled_benefits_adj. It raises the result."
+    },
+    {
+      "what": "Averting other precision-farming harms",
       "handling": "left-out",
-      "note": "Litter, vet and labour costs are small against a flock's revenue; any price effect would be tiny and would lower production slightly. Either way small."
+      "note": "Tuyttens' list of precision farming's harms (less stockmanship, animals bred and housed to suit the machines) that welfare-minded design could avert: unsized, no anchor. It would raise the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Makers build welfare alarms into broiler house systems",
+      "actor": "makers of broiler house climate, weighing and camera systems; farmers",
+      "outcome": "broilers' welfare (fewer days of heat stress, wet litter, disease, lameness)",
+      "sign": "good",
+      "share": 0.23,
+      "decision": "modelled",
+      "rows": [
+        "animals_affected_per_year",
+        "sads_per_animal_year",
+        "alarm_overlap_cut",
+        "alarm_outcome",
+        "outcome_total",
+        "ced_chicken"
+      ],
+      "overlap": "Both routes cut wet-litter lesions in new houses that also have cameras: the barn branch counts that lesion gain in full, and the alarm branch drops its wet-litter part for those birds, scaled by the share of lesions the drier house already removed (alarm_overlap_cut).",
+      "note": "The model's first route: about a fifth of the total, in the 6% of houses with bird-level monitoring."
+    },
+    {
+      "route": "Makers' default barn designs for new houses keep litter drier",
+      "actor": "the same makers, which sell whole houses; farmers building new houses",
+      "outcome": "broilers' welfare (fewer days of heat stress, wet litter, disease, lameness)",
+      "sign": "good",
+      "share": 0.58,
+      "decision": "modelled",
+      "rows": [
+        "barn_animals_affected_per_year",
+        "barn_sads_per_animal",
+        "barn_total_adj",
+        "barn_outcome",
+        "ced_chicken_2026"
+      ],
+      "overlap": "Counts the lesion gain in houses that get both changes; the alarm branch takes it out of its own (alarm_overlap_cut). Assurance schemes requiring the design are a second cause of the same change, inside barn_commitment_chance.",
+      "note": "The source's first word ('barns and software'): every new house the committing makers build, not only those with cameras; severe footpad lesions cut by about 5 points at the shared lesion figure. About three fifths of the total, two and a half times the alarms."
+    },
+    {
+      "route": "Assurance schemes require the alarms or the design",
+      "actor": "farm assurance schemes",
+      "outcome": "broilers' welfare",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Same change as the two modelled routes, by a second cause: inside commitment_chance and barn_commitment_chance."
+    },
+    {
+      "route": "Same makers' pig and layer systems",
+      "actor": "pig and laying hen system makers (the same firms)",
+      "outcome": "pigs' and hens' welfare",
+      "sign": "good",
+      "share": 0.05,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "Pigs about 5 million a year in monitored houses at about 0.15 SADs each, layers similar, no anchor: about +6% of the modelled result, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "EU or national validation of precision-farming systems adds welfare outcomes",
+      "actor": "EU and national regulators",
+      "outcome": "broilers' welfare",
+      "sign": "good",
+      "share": 0.05,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About four times the units at a 3% chance and a tenth of the credit: about +6%, no anchor, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Others use the designer map and scorecard",
+      "actor": "campaign groups, assurance schemes",
+      "outcome": "others' asks work better",
+      "sign": "good",
+      "share": 0.016,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "A multiplier, the increase only: about +2%, no anchor, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Information value",
+      "actor": "the animal movement",
+      "outcome": "what the field learns",
+      "sign": "good",
+      "share": 0.012,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About +1.5%, no anchor, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Ventilation and power failures caught by alarms",
+      "actor": "farmers",
+      "outcome": "whole flocks not lost",
+      "sign": "good",
+      "share": 0.009,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "Climate controllers already alarm on these: about +1%, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Averting other precision-farming harms",
+      "actor": "system makers, farmers",
+      "outcome": "animals' welfare",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "Tuyttens' list of precision farming's harms that welfare-minded design could avert: unsized. Share a guess (1%), no anchor.",
+      "share": 0.01
+    },
+    {
+      "route": "Lock-in beyond the standard years a won change counts",
+      "actor": "-",
+      "outcome": "years counted",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "The site's one rule ($win_years_counted, the slider's question), not a route; a gap says the idea's case sits at the slider's high end."
+    },
+    {
+      "route": "Version: fish farm systems",
+      "actor": "fish farm system makers",
+      "outcome": "farmed fish's welfare",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Version not chosen: a different programme with different makers; no anchor that it would be stronger."
+    },
+    {
+      "route": "Harm: welfare-labelled systems ease larger, less-staffed or more densely stocked houses, and welfare-washing",
+      "actor": "makers, retailers, regulators",
+      "outcome": "broilers' welfare",
+      "sign": "harm",
+      "share": 0.04,
+      "decision": "modelled",
+      "rows": [
+        "intensification_side_effect"
+      ],
+      "note": "The model's intensification side effect, -5% (-30% to 0) on both branches: about -4% for intensification and welfare-washing, and about -1% for drier houses meeting the Broiler Directive's climate limits for 39 or 42 kg/m² (a tenth of the barn branch's houses × a fifth of the gain per bird)."
+    },
+    {
+      "route": "Harm: cheaper production, more birds",
+      "actor": "the chicken market",
+      "outcome": "more birds raised",
+      "sign": "harm",
+      "share": 0.009,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About -1%, in unmodelled_benefits_adj."
     }
   ],
   "rows": [
@@ -425,6 +612,58 @@
       "explainer": "Broilers in houses run by the committing makers' systems, less those whose system already has the welfare defaults, times the share of the hoped-for influence a running new charity gets."
     },
     {
+      "id": "barn_new_house_share_per_year",
+      "domain": "share",
+      "section": "reach",
+      "label": "Barn design: share of broiler houses newly built or fully refitted each year",
+      "format": "percent",
+      "value": {
+        "low": 0.025,
+        "best": 0.04,
+        "high": 0.06
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, anchored on a broiler house's working life: a house is used for about 20 to 40 years before it is rebuilt or fully refitted, so about 2.5% to 5% of the houses are new or refitted in a year, more while the EU's and retailers' broiler standards push refits. 4%, from 2.5% to 6%."
+    },
+    {
+      "id": "barn_new_house_share",
+      "section": "reach",
+      "label": "Barn design: average share of houses built to the makers' new default design over the years counted",
+      "format": "percent",
+      "formula": "barn_new_house_share_per_year * (years_of_impact + 1) * 0.5",
+      "explainer": "Houses built under the new default design add up year by year: over the years a won change counts, the average share is the yearly share times (years + 1) / 2. Houses built later still are left out, as for any won change."
+    },
+    {
+      "id": "barn_animals_per_year",
+      "section": "reach",
+      "label": "Barn design: broilers a year in new houses whose design comes from the committing makers",
+      "format": "number",
+      "formula": "europe_chickens_per_year * barn_new_house_share * engaged_vendor_share * (1 + outside_europe_ratio)",
+      "explainer": "European chickens × the average share in houses built to the new default × the committing makers' share of houses (the same makers as the alarms; they sell whole houses, ventilation, heating and drinkers as well as control systems), with the houses they build outside Europe."
+    },
+    {
+      "id": "barn_share_not_yet_compliant",
+      "domain": "share",
+      "section": "reach",
+      "label": "Barn design: share of those houses whose default design is not already as dry as the welfare design",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, with no anchor: the makers already sell insulated houses with heating, nipple drinkers with drip cups and litter-drying ventilation, some marketed as welfare houses, and many farmers already order them; the ask is to make the drier specification the default (floor or radiant heating, ventilation sized for litter moisture, drinker lines that don't wet the litter, insulation). Half the new houses would not have had it, from 30% to 80%."
+    },
+    {
+      "id": "barn_animals_affected_per_year",
+      "section": "reach",
+      "label": "Barn design: broilers a year in new houses built drier because of the new default",
+      "format": "number",
+      "formula": "barn_animals_per_year * barn_share_not_yet_compliant * scale_share_if_running",
+      "explainer": "Broilers in the committing makers' new houses, less those that would have had the drier design anyway, times the share of the hoped-for influence a running new charity gets."
+    },
+    {
       "id": "sads_per_animal_year",
       "section": "effect",
       "label": "SADs averted per broiler whose house system flags its welfare problems and is acted on",
@@ -475,6 +714,87 @@
       "format": "number",
       "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * wait_discount",
       "explainer": "The years the changed defaults count, as a present value at the shared rate, times the wait."
+    },
+    {
+      "id": "barn_baseline_severe_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Barn design: share of conventional broilers with severe footpad lesions at slaughter in houses of the usual design",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "de Jong et al. (2012), Footpad dermatitis in Dutch broiler flocks: prevalence and factors of influence, Poultry Science 91(7)",
+        "url": "https://doi.org/10.3382/ps.2012-02156",
+        "quote": "On average, 35.5% of the broilers had no lesions, whereas 26.1% and 38.4% had mild or severe lesions, respectively.",
+        "note": "386 fast-growing flocks at 8 slaughterhouses over one year, after the EU Broiler Directive and before Dutch thresholds.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: 38.4% of birds had severe lesions in a whole-year sample of 386 fast-growing Dutch flocks before the Netherlands set thresholds (the source cited); Denmark and Sweden, with thresholds, have far fewer, and litter, drinkers and ventilation have improved since. 30%, from 15% to 40%."
+    },
+    {
+      "id": "barn_relative_fall",
+      "domain": "share",
+      "section": "effect",
+      "label": "Barn design: share of severe footpad lesions a drier default design removes",
+      "format": "percent",
+      "value": {
+        "low": 0.07,
+        "best": 0.17,
+        "high": 0.35
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Kyvsgaard et al. (2013), Temporal changes and risk factors for foot-pad dermatitis in Danish broilers, Poultry Science 92(1)",
+        "url": "https://doi.org/10.3382/ps.2012-02433",
+        "quote": "flock lesion scores increased when the litter quality was evaluated as poor during the on-site antemortem evaluation. Other significant risk factors were winter season as opposed to summer, low daily weight gain, straw as bedding material in contrast to wood shavings and sphagnum peat",
+        "note": "Abstract, read through Europe PMC.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment: wet litter is the main cause of footpad lesions, and in Denmark's national data poor litter, winter and straw bedding raised flock scores (the source cited); a house designed to keep litter dry (floor or radiant heating, ventilation sized for moisture, drinkers that don't spill) acts on that cause in every flock, but management (stocking, feed, drinker height) still decides much of it. Denmark's whole scheme, thresholds with sanctions and paw payments, removed about 60% of severe lesions (Lassen and Nielsen 2012, Fødevareøkonomisk Institut rapport 214, the figure the site's footpad models use); a drier design alone, about a sixth, from 7% to 35%."
+    },
+    {
+      "id": "barn_severe_fpd_reduction",
+      "section": "effect",
+      "label": "Barn design: drop in the share of birds with severe footpad lesions at slaughter (percentage points)",
+      "format": "percent",
+      "formula": "barn_baseline_severe_share * barn_relative_fall",
+      "explainer": "The starting share of birds with severe lesions × the share a drier design removes."
+    },
+    {
+      "id": "barn_sads_per_animal",
+      "section": "effect",
+      "label": "Barn design: SADs averted per broiler raised in a house built drier",
+      "format": "small",
+      "formula": "barn_severe_fpd_reduction * @sad_factors.sads_per_severe_footpad_lesion_averted",
+      "explainer": "The drop in the share of birds with severe lesions × the shared figure for a severe footpad lesion averted (facts: sad_factors.sads_per_severe_footpad_lesion_averted, 2026 SADs, with the hock burn from the same wet litter). Other gains of drier litter (breast blisters, ammonia, heat stress) are left out."
+    },
+    {
+      "id": "barn_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Barn design: years from the gift until birds are raised in houses built to the new default",
+      "format": "number",
+      "value": {
+        "low": 4,
+        "best": 5.5,
+        "high": 8
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: a year more than the alarms (years_until_effect), because a maker's commitment changes the houses it builds after it, and a house takes a year or so from order to first flock. 5.5 years, from 4 to 8."
+    },
+    {
+      "id": "barn_discounted_years",
+      "section": "effect",
+      "label": "Barn design: years counted, discounted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -barn_years_until_effect",
+      "explainer": "The years a won change counts, as a present value at the shared rate, after the wait."
     },
     {
       "id": "evidence_adj",
@@ -581,6 +901,87 @@
       "single_event": true
     },
     {
+      "id": "barn_farmer_takeup",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Barn design: share of farmers building a new house who keep the maker's default design",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, with no anchor: a default is kept by most buyers unless it costs more; the drier design costs more capital (heating, insulation) but repays some of it in feed conversion, fewer condemned carcasses and paws sold. 60%, from 30% to 90%."
+    },
+    {
+      "id": "barn_implementation_adj",
+      "section": "adjustments",
+      "label": "Barn design: share of the change delivered to the birds",
+      "format": "percent",
+      "formula": "@sad_factors.commitment_fulfilment_broiler * barn_farmer_takeup",
+      "explainer": "The shared rate at which broiler welfare pledges are kept (facts: sad_factors.commitment_fulfilment_broiler), here the share of a maker's commitment made its default design, times the share of farmers who keep the default."
+    },
+    {
+      "id": "barn_commitment_chance",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Barn design: chance a maker commits to a drier default house design, given the charity's campaign at the influence hoped for, within the years counted",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.12,
+        "high": 0.35
+      },
+      "kind": "judgment",
+      "single_event": true,
+      "explainer": "Our judgment of one event, anchored on the alarms' chance (commitment_chance): the same makers and the same campaign, but this ask costs farmers capital, so a little less likely; against that, it also pays in feed conversion and fewer condemned carcasses, and assurance schemes could require it. 12%, from 3% to 35%."
+    },
+    {
+      "id": "barn_total_adj",
+      "section": "adjustments",
+      "label": "Barn design: all adjustments combined",
+      "format": "percent",
+      "formula": "evidence_adj * counterfactual_adj * attribution_share * barn_implementation_adj * barn_commitment_chance * success_adj * missing_data_adj",
+      "explainer": "The shared adjustments of the campaign (no study's effect, no other organisation pressing the makers, the charity's share among those who press them, the one shared success step and the missing-data step), with the barn branch's own delivery and chance of a commitment."
+    },
+    {
+      "id": "alarm_wet_litter_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Alarms: share of an alarm's gain per bird that comes from wet litter and its foot and hock burns",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.33,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment of the shared alarm figure's parts (sad_factors.sads_per_broiler_welfare_alarms_acted_on), with the reference class it is built on: Welfare Footprint's breed change, whose pain spans lameness, heart and lung disorders, thermal stress and behaviour, and Dawkins et al. (2025) on flocks whose camera data flagged wet litter and footpad lesions early. An alarm acts mostly on heat stress, wet litter and its foot and hock burns, disease, and severely lame birds; about a third of its gain comes from wet litter, from a fifth to a half. Used only to take out what the barn design already does in houses that get both."
+    },
+    {
+      "id": "barn_camera_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the new houses built to the drier design that also run bird-level camera or sound monitoring",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.15,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: new houses are likelier than old ones to be fitted with bird-level monitoring, against about 6% of all houses (ai_system_share). 15%, from 5% to 40%."
+    },
+    {
+      "id": "alarm_overlap_cut",
+      "section": "adjustments",
+      "label": "Alarms: share of the alarm branch's gain already counted in the barn branch",
+      "format": "percent",
+      "formula": "if(animals_affected_per_year > 0, min(1, barn_animals_affected_per_year * barn_camera_share / animals_affected_per_year), 0) * alarm_wet_litter_share * barn_relative_fall * barn_commitment_chance * barn_implementation_adj",
+      "explainer": "Birds in houses that get both changes, as a share of the alarm branch's birds, × the wet-litter part of an alarm's gain × the share of severe lesions the drier design has already removed (an alarm then has fewer wet-litter lesions to catch) × whether the barn design was committed and delivered. The barn branch counts its lesion gain in full; the alarm branch drops what the drier house took away. Small, because the two commitments must both happen."
+    },
+    {
       "id": "organisation_success",
       "section": "adjustments",
       "label": "Chance the new charity keeps going past its first two years",
@@ -642,7 +1043,7 @@
       "id": "intensification_side_effect",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Side effect: welfare-labelled AI systems easing larger, less-staffed houses, as a share of the result",
+      "label": "Side effect: welfare-labelled AI systems easing larger, less-staffed or more densely stocked houses, as a share of the result",
       "format": "percent",
       "value": {
         "low": -0.3,
@@ -655,16 +1056,47 @@
         "url": "https://doi.org/10.3389/fvets.2022.889623",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of a side effect: systems sold as watching welfare may make large, automated houses with fewer stockpeople easier to sell to farmers, retailers and regulators, which the review cited lists among the threats of precision farming (intensification, less time with the animals, housing adapted to the technology). The charity's asks are about what the systems watch, not about selling more of them, so the best guess is a small loss of 5%, from a 30% loss to none. Alarms that also catch ventilation or power failures are a gain left out (the model's gaps).",
+      "explainer": "Our judgment of a side effect, in two parts. First, systems sold as watching welfare may make large, automated houses with fewer stockpeople easier to sell to farmers, retailers and regulators, which the review cited lists among the threats of precision farming (intensification, less time with the animals, housing adapted to the technology); the charity's asks are about what the systems watch, not about selling more of them, about -4%. Second, stocking density: the EU Broiler Directive (2007/43/EC, Article 3 and Annex II) lets a farm stock up to 39 or 42 kg/m² instead of 33 if it meets indoor-climate limits (ammonia, CO2, humidity, temperature), and a drier, better-ventilated default house makes those limits easier to meet, so some new houses would stock more birds. Kyvsgaard et al. (2013) find density only weakly tied to footpad scores, so the harm runs through density's other welfare costs (gait, heat stress, mortality); quick estimate: a tenth of the barn branch's houses moving up a density band, each losing about a fifth of the barn gain per bird, about -2% of the barn branch, about -1% of the result. Together -5%, from a 30% loss to none. Alarms that also catch ventilation or power failures are a gain left out (the model's gaps). It applies to both branches.",
       "side_effect": "added"
+    },
+    {
+      "id": "alarm_outcome",
+      "section": "outcome",
+      "label": "Alarms: suffering averted (SADs, 2025 version)",
+      "format": "number",
+      "formula": "animals_affected_per_year * discounted_years * sads_per_animal_year * total_adj * (1 - alarm_overlap_cut) * (1 + intensification_side_effect)",
+      "explainer": "Broilers a year whose house system gains welfare defaults × years counted (discounted) × SADs averted per broiler × the adjustments, less what the barn branch already counts, with the side effect added. 2025 SADs, like the shared alarm figure."
+    },
+    {
+      "id": "barn_outcome",
+      "section": "outcome",
+      "label": "Barn design: suffering averted (SADs, 2026 version)",
+      "format": "number",
+      "formula": "barn_animals_affected_per_year * barn_discounted_years * barn_sads_per_animal * barn_total_adj * (1 + intensification_side_effect)",
+      "explainer": "Broilers a year in new houses built drier because of the default × years counted (discounted) × SADs averted per broiler × the branch's adjustments, with the side effect added. 2026 SADs, like the shared footpad figure. No compliance cost is counted: the drier design costs farmers capital, but it pays back in part through feed conversion, fewer condemned carcasses and paws sold, and a farmer who doesn't want it can order another design (barn_farmer_takeup)."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "outcome",
+      "label": "Effects not modelled, as a share of the result",
+      "format": "percent",
+      "value": {
+        "low": -0.05,
+        "best": 0.15,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "explainer": "Our judgment, each part with no anchor: the same makers' pig and laying hen systems (about +6%), an EU or national validation of precision-farming systems that adds welfare outcomes (about +6%), others using the charity's map of designers and its scorecard (about +2%), what the field learns (about +1.5%), ventilation and power failures caught (about +1%), less a few more birds raised if production gets cheaper (about -1%). +15%, from -5% to +45%."
     },
     {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Suffering averted (SADs)",
       "format": "number",
-      "formula": "animals_affected_per_year * discounted_years * sads_per_animal_year * total_adj * (1 + intensification_side_effect)",
-      "explainer": "Broilers a year whose house system gains welfare defaults × years counted (discounted) × SADs averted per broiler × the adjustments, with the side effect added."
+      "formula": "(alarm_outcome + barn_outcome) * (1 + unmodelled_benefits_adj)",
+      "explainer": "The two branches' suffering averted, plus the effects not modelled. The alarms are in 2025 SADs and the barn design in 2026 SADs; the species step below takes each through its own version."
     },
     {
       "id": "sads_per_dollar",
@@ -717,10 +1149,10 @@
     {
       "id": "sads_chicken",
       "section": "species",
-      "label": "SADs averted per dollar you give: chickens",
+      "label": "SADs averted per dollar you give: chickens, alarms (2025 SADs)",
       "format": "small",
-      "formula": "sads_per_donor_dollar",
-      "explainer": "All the suffering averted is broiler chickens'."
+      "formula": "if(abs(alarm_outcome + barn_outcome) > 0, sads_per_donor_dollar * alarm_outcome / (alarm_outcome + barn_outcome), 0)",
+      "explainer": "The alarm branch's share of the suffering averted, in 2025 SADs."
     },
     {
       "id": "ced_chicken",
@@ -731,11 +1163,27 @@
       "explainer": "The shared species step on 2025 SADs, as for the broiler figures it is a share of: Ambitious Impact's 2025 hen weight taken out and Rethink Priorities' put in."
     },
     {
+      "id": "sads_chicken_2026",
+      "section": "species",
+      "label": "SADs averted per dollar you give: chickens, barn design (2026 SADs)",
+      "format": "small",
+      "formula": "if(abs(alarm_outcome + barn_outcome) > 0, sads_per_donor_dollar * barn_outcome / (alarm_outcome + barn_outcome), 0)",
+      "explainer": "The barn branch's share of the suffering averted, in 2026 SADs."
+    },
+    {
+      "id": "ced_chicken_2026",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: chickens, barn design",
+      "format": "number",
+      "formula": "sads_chicken_2026 / @aim_sads.chicken_2026 * if($rp_species_weights, @welfare_ranges.chicken_vs_chicken, @aim_sads.chicken_2026 / @aim_sads.chicken_2024)",
+      "explainer": "The shared species step on 2026 SADs, whose species weight is 1: a broiler's day of pain is a chicken's day of pain."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "number",
-      "formula": "ced_chicken",
+      "formula": "ced_chicken + ced_chicken_2026",
       "explainer": "Every species, already in chicken pain days."
     }
   ],
