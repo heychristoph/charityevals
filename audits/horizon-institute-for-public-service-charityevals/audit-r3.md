@@ -1,6 +1,6 @@
 # Audit: horizon-institute-for-public-service-charityevals, round 3
 Result: 1.128e-3 daly/$ = 1.128 years of healthy life per 1,000 dollars (range 0.102–7.87, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.737 (×1.53). Verdict: pass.
-Model-sha: f404944b01d643fbb0df487b0a820b859121ee85116f370c7f218c8a1aa0e350
+Model-sha: f30dc11d1730917cb14305a19cdcb6b52f16a04209c677da959cfaab32e2a0c4
 Rules: 0.8.0
 Scope: unchanged from rounds 1 and 2. All of Horizon's 2024 programme spending, $4,827,290 (the Tech Policy Fellowship $4,466,368 and written content $360,922), from the 2024 Form 990, in one field-building branch. The career guides are in `unmodelled_benefits_adj`.
 Preflight: pass. The one low line, generated/distributions.json being stale, is expected before merge.
@@ -49,3 +49,5 @@ Round 2's drivers are unchanged, because no value moved:
 5. `@catastrophe.bio_catastrophe_cut_per_million` (shared estimate): 0.75–4.95.
 
 The model's own judgments come next: `fb_evidence_adj` 0.68–1.81 and `fb_share_working` 0.66–1.65. Two things would most improve the model. One is Horizon's own survey of what fellows would have done without the fellowship, to anchor `fb_share_working`. The other is a topic breakdown of the biosecurity fellows' work, for `fb_bio_relevant_share`. Applying the displacement proposal family-wide would lower this model by about a fifth, along with the other field-building models.
+
+Re-stamped (3 Dec 2026): Round-3 lows: displacement gap share 0.2 to 0.21 (matches its note); proposal wording only. Mechanical: headline unchanged, against 32937efb.
