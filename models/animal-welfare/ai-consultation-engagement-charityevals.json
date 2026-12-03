@@ -1195,9 +1195,9 @@
       "note": "Tracking which asks reach final text would tell the movement which engagement works, a learning value not counted; it would add to the result's benefits."
     },
     {
-      "what": "Partner groups' capacity and precedent across jurisdictions",
+      "what": "Partner groups' own submissions strengthened by the charity's drafts and alerts (coalition multiplier)",
       "handling": "left-out",
-      "note": "Drafts that partner groups adapt build their capacity, and a rule won in one member state can be copied in another; neither is counted. Both would add benefits and their costs alike."
+      "note": "Drafts that partner groups adapt build their capacity and win more changes; neither is counted. About +10% more changes won (no anchor) would scale gains and compliance costs alike, making the net harm about 10% larger at the defaults (route audit, 2026-12-03)."
     },
     {
       "what": "Cattle, sheep, goats and rabbits",
@@ -1218,6 +1218,128 @@
       "what": "Jurisdictions outside the EU and the UK",
       "handling": "left-out",
       "note": "The idea could cover Norway, Switzerland, the candidate countries or other regions; the setting is limited to where the evidence on consultations is and where the charity is placed."
+    },
+    {
+      "what": "Diet, procurement and alternative-protein consultations (public food procurement criteria, dietary guidelines, novel foods, plant-based naming rules)",
+      "handling": "left-out",
+      "note": "About +11% toward zero (0 to +60%) by a quick estimate with no anchor for the share of submissions or the meals a won ask moves; diet changes carry no compliance cost. Would move the result toward zero without changing its sign."
+    },
+    {
+      "what": "Precedent: a rule won in one member state copied in others",
+      "handling": "left-out",
+      "note": "A rule copied elsewhere scales gains and compliance costs alike: about 5% more net harm at the defaults, no anchor (route audit, 2026-12-03)."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Evidence-based submissions get welfare asks into rules: animals' suffering averted",
+      "actor": "EU and UK officials writing farmed-animal rules",
+      "outcome": "animal suffering averted",
+      "sign": "good",
+      "share": 0.032,
+      "decision": "modelled",
+      "rows": [
+        "submissions_total",
+        "p_success",
+        "downstream_value",
+        "outcome_total",
+        "ced_chicken",
+        "ced_pig",
+        "ced_fish"
+      ],
+      "note": "The owner's idea: the welfare changes won, a few percent of the gross sizes."
+    },
+    {
+      "route": "The won rules' compliance costs to farms and shoppers",
+      "actor": "farms, shoppers",
+      "outcome": "payers' consumption",
+      "sign": "harm",
+      "share": 0.76,
+      "decision": "modelled",
+      "rows": [
+        "compliance_cost_per_sad",
+        "compliance_uov",
+        "people_uov",
+        "ced_from_uov"
+      ],
+      "overlap": "The same won changes as the animal route; the costs take the same chain, counted once each (normalization.md 2.21).",
+      "note": "Valued by the site's rule on payers' costs (2.21); at the default weights it outweighs the animals' gain, so the result is a net harm; the sign turns only with chickens weighed about 24 times more."
+    },
+    {
+      "route": "Diet, procurement and alternative-protein consultations (public food procurement criteria, dietary guidelines, novel foods, plant-based naming rules)",
+      "actor": "officials on food policy",
+      "outcome": "meals replaced (no compliance cost)",
+      "sign": "good",
+      "share": 0.078,
+      "decision": "left-out",
+      "note": "Outside the triage's scope (farmed-animal consultations). Quick estimate: 10% of the submissions (no anchor) × the chance a submission wins × 3M meals a year per won ask (1% of public catering in a 10M-person state, no anchor) × the years counted × the adjustments × the production response, at the site's per-meal value: about +11% toward zero (0 to +60%), not changing the sign. Left out: no anchor for the share of work or the meals a win moves; a branch on the diet-change chain if the owner widens the scope."
+    },
+    {
+      "route": "Defensive work: blocking rollbacks, derogations and bad rules",
+      "outcome": "animal suffering averted",
+      "sign": "good",
+      "share": 0,
+      "decision": "ruled-out",
+      "note": "The same chain as the main routes: keeping a rule keeps its costs (2.21), so it carries the same net sign, and it is already inside the consultations counted."
+    },
+    {
+      "route": "Partner groups' own submissions strengthened by the charity's drafts and alerts",
+      "actor": "partner animal groups",
+      "outcome": "animal suffering averted; payers' consumption",
+      "sign": "harm",
+      "share": 0.072,
+      "decision": "left-out",
+      "note": "A multiplier on others' wins: about +10% more changes won (no anchor) scales both the gains and the costs, so at the defaults the net harm grows about 10%. A missed net harm under a quarter of the result."
+    },
+    {
+      "route": "Precedent: a rule won in one member state copied in others",
+      "actor": "other EU member states",
+      "outcome": "animal suffering averted; payers' consumption",
+      "sign": "harm",
+      "share": 0.036,
+      "decision": "left-out",
+      "note": "The same scaling: about +5% more net harm at the defaults, no anchor."
+    },
+    {
+      "route": "Reputational and astroturf risk",
+      "actor": "officials",
+      "outcome": "animal suffering averted; payers' consumption",
+      "sign": "harm",
+      "share": 0.022,
+      "decision": "catch-all",
+      "rows": [
+        "se_ai_reputation_share"
+      ],
+      "note": "Officials discount AI-written submissions and trust animal groups less: −3% (−15% to 0) on gains and costs alike, moving the result toward zero; in se_ai_reputation_share."
+    },
+    {
+      "route": "Planning and permit objections to new farms",
+      "outcome": "animals never bred",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "The ai-farm-observatory idea's route (planning evidence packs in England and Wales); counting it here would count the same change in two ideas. Kept as a gap."
+    },
+    {
+      "route": "What the outcome tracking teaches",
+      "actor": "the movement",
+      "outcome": "animal suffering averted",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "Already a gap; unsized, no anchor."
+    },
+    {
+      "route": "Version: asks screened for low cost per SAD (stunning parameters, catching, transitions under way)",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: a triage that chose asks by cost per suffering spared would put step_vs_reform_cost_ratio toward its low end (0.3), giving about −0.003 (about 70% toward zero), still a net harm (the sign turns only below about 0.04). Nothing anchors the ratio such a screen would reach, so the parameter is not shaded; said in the write-up."
+    },
+    {
+      "route": "Version: Global South governments (Brazil, India) with fewer groups answering",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: more consultations go unanswered there, but payers' consumption is lower, so each dollar of cost weighs more on the log scale; the net sign is the same and the size unclear."
     }
   ]
 }

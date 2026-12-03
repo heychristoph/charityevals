@@ -1,0 +1,272 @@
+{
+  "id": "ai_food_answers",
+  "label": "AI assistants' answers to food questions and the meals they change: shared figures (ours)",
+  "rows": [
+    {
+      "id": "chatgpt_messages_per_day",
+      "domain": "positive",
+      "label": "Messages a day sent to ChatGPT's consumer plans, June 2025",
+      "format": "integer",
+      "unit": "messages / day",
+      "value": 2627000000,
+      "kind": "observed",
+      "source": {
+        "title": "Chatterji, Cunningham, Deming, Hitzig, Ong, Shan and Wadman (2025), How People Use ChatGPT, NBER Working Paper 34255, Table 1",
+        "url": "https://www.nber.org/papers/w34255",
+        "page": "Table 1, p. 12",
+        "quote": "Jun 2025 1,911 73% 716 27% 2,627 [Total Messages (M)]",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The one published count of a large chat assistant's traffic by topic: ChatGPT's consumer plans received 2,627 million messages a day in June 2025 (OpenAI's own measurement, the paper cited). It is the yardstick for other assistants' traffic, which their developers don't publish by topic. Moved here from align-ai-models-animal-welfare-charityevals (2026-12-03) so every model of AI assistants' food answers reads the same figure."
+    },
+    {
+      "id": "cooking_share",
+      "domain": "share",
+      "label": "Share of those messages asking for recipes or cooking help",
+      "format": "percent",
+      "value": 0.009,
+      "kind": "observed",
+      "source": {
+        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Figure 9",
+        "url": "https://www.nber.org/papers/w34255",
+        "page": "Figure 9, p. 16",
+        "quote": "Cooking And Recipes 0.9%",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "OpenAI's classifier put 0.9% of consumer messages from May 2024 to June 2025 in 'Cooking and Recipes' (seeking recipes, cooking instructions or culinary advice). Diet advice is health_share × food_share_of_health; product questions (2.1%), shopping agents and attitudes are left to each model's side effects."
+    },
+    {
+      "id": "health_share",
+      "domain": "share",
+      "label": "Share of ChatGPT's messages seeking health, fitness, beauty or self-care advice",
+      "format": "percent",
+      "value": 0.057,
+      "kind": "observed",
+      "source": {
+        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Figure 9",
+        "url": "https://www.nber.org/papers/w34255",
+        "page": "Figure 9, p. 16",
+        "quote": "Health, Fitness, Beauty Or Self Care 5.7%",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "OpenAI's classifier put 5.7% of consumer messages from May 2024 to June 2025 in 'Health, Fitness, Beauty or Self Care' (advice on physical health, fitness routines, beauty or self-care; its examples include 'Quiero perder peso, ¿cómo empiezo?'). Part of it is advice on what to eat (food_share_of_health)."
+    },
+    {
+      "id": "food_share_of_health",
+      "domain": "share",
+      "label": "Share of those messages asking what to eat (diets, meal plans, nutrition)",
+      "format": "percent",
+      "value": {
+        "low": 0.08,
+        "best": 0.2,
+        "high": 0.35
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Appendix A (classifier prompt and examples)",
+        "url": "https://www.nber.org/papers/w34255",
+        "page": "Appendix A",
+        "quote": "Seeking advice or information on physical health, fitness routines, beauty tips, or self-care practices.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: the paper gives no split of the health category. Its definition and examples span medical questions, workouts, skin care, stress and weight loss; what to eat runs through weight loss, fitness and health conditions. A fifth, from 8% (mostly medical and beauty questions) to 35% (diet is the commonest health topic people bring to assistants)."
+    },
+    {
+      "id": "diet_open_request_share",
+      "domain": "share",
+      "label": "Share of diet-advice messages that leave the food open (plans, what to eat to lose weight)",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Appendix A (classifier examples for Health, Fitness, Beauty or Self Care)",
+        "url": "https://www.nber.org/papers/w34255",
+        "page": "Appendix A, p. 47",
+        "quote": "Quiero perder peso, ¿cómo empiezo?",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: unlike cooking requests, which mostly name a dish (open_request_share), a question about what to eat mostly leaves the foods open: how to start losing weight (the classifier's own example), a week's meal plan, good protein sources. Some name a food ('is chicken healthier than beef?'). 70%, from 40% to 90%."
+    },
+    {
+      "id": "diet_vs_cooking_effect",
+      "domain": "positive",
+      "label": "Meals changed per changed open diet answer, against a changed open cooking answer",
+      "format": "multiple",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Appendix A (classifier examples)",
+        "url": "https://www.nber.org/papers/w34255",
+        "page": "Appendix A",
+        "quote": "Quiero perder peso, ¿cómo empiezo?",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment of strength only (how open each kind is, is open_request_share and diet_open_request_share): the cooking chain's plant_option_share and the meals a changed answer replaces stand in for diet advice, which nothing measures. A changed diet answer names foods in general (protein sources, a week's plan) rather than one dish, so fewer of its words become a specific meal, though a plan can touch many meals; and health framing often favours chicken and fish, which an animal-caring model weighs against legumes and tofu. Half a changed open cooking answer's effect, from a fifth to as much."
+    },
+    {
+      "id": "open_request_share",
+      "domain": "share",
+      "label": "Share of cooking messages that leave the dish open (meal ideas, plans, 'what can I make')",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Appendix A (classifier examples for Cooking and Recipes)",
+        "url": "https://www.nber.org/papers/w34255",
+        "page": "Appendix A",
+        "quote": "\"How to cook salmon.\" \"Recipe for lasagna.\" \"Is turkey bacon halal?\"",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: no published count splits chatbot food requests into named dishes and open ones (a search of 2026-12-01 found only small lab studies). All five of the classifier's example cooking prompts name a dish or a technique; open requests (meal ideas for the week, what to make with what is in the fridge, a meal plan) are a large minority. A quarter, from 10% to 45%."
+    },
+    {
+      "id": "plant_option_share",
+      "domain": "share",
+      "label": "Share of open requests a model trained for care toward animals answers with a plant-based option it would otherwise not give",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.2,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Your AI Travel Agent Would Book You a Bullfight: An Agentic Benchmark for Implicit Animal Welfare in Frontier AI Models (TAC), arXiv 2606.18142",
+        "url": "https://arxiv.org/abs/2606.18142",
+        "quote": "raised welfare rates from 32 to 80 percentage points",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment, anchored on the one test of how a welfare instruction changes models' everyday choices: in the TAC agentic booking benchmark, nine frontier models mostly chose the option that harms animals, and giving them an ethical-brand persona raised welfare-respecting choices by 32 to 80 percentage points, 53 on average (the paper cited). Training is lighter than an explicit persona, developers train against unprompted moralising, and some open answers already include a vegetarian dish, so the added share is well below that: 20%, from 5% (the behaviour shows only when animals are named) to 45% (close to the persona's effect)."
+    },
+    {
+      "id": "smd_map_reduction",
+      "domain": "positive",
+      "label": "Effect of a deliberate intervention on eating animal products (standardised mean difference)",
+      "format": "number",
+      "value": {
+        "low": 0.02,
+        "best": 0.07,
+        "high": 0.12
+      },
+      "kind": "observed",
+      "source": {
+        "title": "Green, Smith and Mathur (2025), Meaningfully reducing consumption of meat and animal products is an unsolved problem: A meta-analysis, Appetite",
+        "url": "https://doi.org/10.1016/j.appet.2025.108233",
+        "quote": "The pooled effect of all 112 interventions on MAP consumption is quite small",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The pooled effect of 112 randomised interventions (leaflets, videos, messages, menu changes) on meat and animal-product consumption measured a day or more later: a standardised mean difference of 0.07, 95% CI 0.02 to 0.12 (the meta-analysis cited)."
+    },
+    {
+      "id": "sd_map_oz_week",
+      "domain": "positive",
+      "label": "Spread (standard deviation) of weekly meat and animal-product consumption in such trials (ounces a week)",
+      "format": "number",
+      "unit": "oz / week",
+      "value": {
+        "low": 25,
+        "best": 36.6,
+        "high": 50
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Mathur, Peacock, Robinson and others (2021), Effectiveness of a Theory-Informed Documentary to Reduce Consumption of Meat and Animal Products: Three Randomized Controlled Experiments, Nutrients 13(12):4555, Study 1",
+        "url": "https://doi.org/10.3390/nu13124555",
+        "page": "Study 1, section 2.2.5",
+        "quote": "estimated intervention effect of − 8.78 oz/week; 95% CI: [ − 17.28, − 0.27 ]; p = 0.043 ; SMD = − 0.24",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our calculation: in the documentary trial's Study 1, a difference of 8.78 ounces a week was a standardised 0.24, so one standard deviation is about 8.78 ÷ 0.24 = 36.6 ounces a week (the paper cited, a US online sample, one of the trials the meta-analysis pools). Range ours, 25 to 50, for other trials' populations and measures."
+    },
+    {
+      "id": "oz_per_meal",
+      "domain": "positive",
+      "label": "Ounces of animal products (meat, fish, dairy, eggs) in a meal",
+      "format": "number",
+      "unit": "oz / meal",
+      "value": {
+        "low": 3,
+        "best": 5,
+        "high": 8
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Illinois Department of Public Health, Serving size misconceptions: protein (after the USDA's recommendations)",
+        "url": "https://idph.illinois.gov/HealthWellness/ServingSizeMisconceptions_Protien.pdf",
+        "quote": "3 Ounces Poultry or Meat",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment, to turn ounces into meals: the trial's ounces count all meats and animal products, dairy and eggs included, so a meal's animal-product ounces exceed a 3-ounce serving of meat or poultry (the size of a deck of cards, the sheet cited, which also notes that most Americans eat more than that). 5 ounces, from 3 (meat only) to 8 (a meal with meat and cheese or milk)."
+    },
+    {
+      "id": "intervention_weeks",
+      "domain": "positive",
+      "label": "Weeks a deliberate intervention's effect lasts",
+      "format": "number",
+      "unit": "weeks",
+      "value": {
+        "low": 1,
+        "best": 2,
+        "high": 8
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Mathur, Peacock, Robinson and others (2021), Nutrients 13(12):4555",
+        "url": "https://doi.org/10.3390/nu13124555",
+        "page": "Studies 1 and 3: consumption measured 12 and 14 days after the intervention",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: the trials measure consumption a day to a few weeks after the intervention (the documentary trial at 12 and 14 days), so the pooled effect is a short-run one; two weeks, from one (it fades at once) to eight (it lasts a couple of months)."
+    },
+    {
+      "id": "answer_vs_intervention",
+      "domain": "share",
+      "label": "Strength of one changed answer against one deliberate intervention",
+      "format": "percent",
+      "value": {
+        "low": 0.002,
+        "best": 0.015,
+        "high": 0.06
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Karakaş and Jaeger (2025), Changes in attitudes toward meat consumption after chatting with a large language model, Social Influence",
+        "url": "https://doi.org/10.1080/15534510.2025.2475802",
+        "quote": "participants (n = 101) reported weaker commitment to eating meat",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: a deliberate intervention holds a person's attention on reasons to eat fewer animal products for minutes (a video, a leaflet, a message series); a changed answer offers a plant-based dish in passing, once, to someone who came for a meal, though at the moment the meal is chosen and sometimes for a meal that feeds two or three people. A five- to ten-minute conversation with ChatGPT-4o about eating meat weakened participants' commitment to it (the paper cited, attitudes only, no control group), a health-coach chatbot persona moved choices toward vegetable dishes in a menu task (Guo and Wan 2025), and an LLM nutrition chatbot changed diets no more than a rule-based one over seven weeks (Li et al. 2025). 1.5% of an intervention's effect, from 0.2% to 6%."
+    },
+    {
+      "id": "usage_growth",
+      "domain": "positive",
+      "label": "Growth of that traffic from mid-2025 to the years the changes run (about 2030 to 2035)",
+      "format": "multiple",
+      "value": {
+        "low": 1.8,
+        "best": 3.5,
+        "high": 9
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "TechNode (14 July 2026), QuestMobile: China's AI-native apps reach 499 million monthly active users",
+        "url": "https://technode.com/2026/07/14/questmobile-chinas-ai-native-apps-reach-499-million-monthly-active-users/",
+        "quote": "499 million monthly active users by May 2026, up 85.4% from a year earlier",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment: a change won or adopted a few years after a gift runs over roughly 2030 to 2035, so its traffic is that of those years, measured here from mid-2025, the date of the base count (chatgpt_messages_per_day). China's AI-native apps' monthly users grew 85.4% in the year to May 2026 (the article cited), and ChatGPT's daily messages 5.8-fold from June 2024 to June 2025 (451 million to 2,627 million; Chatterji et al. 2025, Table 1). Growth slows as the market fills: 3.5 times the mid-2025 level on average over those years (about 20% a year over seven years), from 1.8 (use levels off soon) to 9 (assistants replace search and recipe sites for most food questions)."
+    }
+  ]
+}

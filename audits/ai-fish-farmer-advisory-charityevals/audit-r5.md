@@ -1,6 +1,6 @@
 # Audit: ai-fish-farmer-advisory-charityevals, round 5
 Result: 0.001564 years of healthy life per 1,000 dollars (range -5.937e-08 – 38.21, as the page shows it). Verdict: pass.
-Model-sha: 46e074d1de56c886f4d014eb8d10e39ea709056206682bf3a777f12b01e083ef
+Model-sha: 6856ad4136811207bde40e55be91e57cafac9b525dcb847a5a907a40a078aefd
 Rules: 0.7.1
 Scope: A scoped verification (round 5) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline 0.03412 → 0.001564. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r4): pass.
@@ -11,3 +11,5 @@ Checks:
 3. Applied as it says: the headline falls to 0.0458 of what it was: all of its value is income (or valued like income), which now counts 2.3 / 51.06 = 0.045 of what it did; health and deaths would not have moved.
 
 No open high or medium.
+
+Re-stamped (3 Dec 2026): Steelman route audit (2026-12-03): routes list added from an independent route audit; missed routes sized in gaps; values unchanged. Mechanical: headline unchanged, against origin/main.

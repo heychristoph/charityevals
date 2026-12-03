@@ -12,7 +12,7 @@
   "url": "https://coefficientgiving.org/funds/effective-giving-and-careers/request-for-proposals-incubation/#program-team-ideas",
   "checked": "2026-12-01"
  },
- "summary": "An idea, not a charity: Coefficient Giving's 2026 request for proposals for incubation asks for groups strengthening research integrity through replication and fraud detection, including AI-enabled tools; this model is our version of it, an AI-first team that screens the randomised trials behind WHO's maternal and newborn guidelines and the Cochrane reviews they draw on, with AI reading every trial and people checking what it flags and taking each problem to the review group and guideline panel. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per 1,000 dollars, through mothers' and babies' care that follows corrected guidelines sooner than it otherwise would. The result is mostly uncertainty: no one has measured the health gained when a guideline is corrected for untrustworthy trials, so the gain per corrected recommendation, the share of care that follows it and how much sooner the correction comes are judgments, and the range runs from zero (where the charity closes) to {{high}}.",
+ "summary": "An idea, not a charity: Coefficient Giving's 2026 request for proposals for incubation asks for groups strengthening research integrity through replication and fraud detection, including AI-enabled tools; this model is our version of it, an AI-first team that screens the randomised trials behind WHO's maternal and newborn guidelines and the Cochrane reviews they draw on, with AI reading every trial and people checking what it flags and taking each problem to the review group and guideline panel. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per 1,000 dollars, through mothers' and babies' care that follows corrected guidelines sooner than it otherwise would: care in pregnancy and childbirth, for babies born early, and, for a quarter of the result, for babies with birth asphyxia or infections. The result is mostly uncertainty: no one has measured the health gained when a guideline is corrected for untrustworthy trials, so the gain per corrected recommendation, the share of care that follows it and how much sooner the correction comes are judgments, and the range runs from zero (where the charity closes) to {{high}}.",
  "source": {
   "publisher": "charityevals",
   "title": "charityevals' estimate: AI-first research integrity, an idea for a new charity (2026)",
@@ -527,6 +527,22 @@
    "explainer": "The field's burden times the share not yet screened by Cochrane, the share of that the team screens, and the share of the hoped-for reach a running new charity gets."
   },
   {
+   "id": "nb_dalys_world",
+   "section": "reach",
+   "label": "DALYs a year from birth asphyxia and trauma and from neonatal sepsis (world)",
+   "format": "integer",
+   "formula": "@death_ages.newborn_asphyxia_sepsis_dalys_world_2023",
+   "explainer": "The two largest newborn conditions after preterm birth (WHO GHE 2023: 51.4 million DALYs from birth asphyxia and birth trauma, 24.6 million from neonatal sepsis and infections). Their care (resuscitation, cooling, antibiotics, cord care, chlorhexidine) is set by the same WHO newborn guidelines and Cochrane neonatal reviews whose trials the team screens; those trials are already in field_trials. GBD's estimate of the asphyxia part is higher (Du et al. 2025: 932 DALYs per 100,000 in 2021, about 75 million), so WHO's errs low."
+  },
+  {
+   "id": "nb_dalys_per_year",
+   "section": "reach",
+   "label": "Burden of those newborn conditions in the part of the field the team screens (DALYs a year)",
+   "format": "integer",
+   "formula": "nb_dalys_world * share_field_not_yet_screened * share_field_screened_if_full * scale_share_if_running",
+   "explainer": "As disease_dalys_per_year: the burden times the share not yet screened by Cochrane, the share of that the team screens and the share of the hoped-for reach a running new charity gets. No extra screening time: the newborn reviews' trials are already in the field's count."
+  },
+  {
    "id": "burden_share_guided",
    "domain": "share",
    "section": "effect",
@@ -727,6 +743,27 @@
    "explainer": "The burden guided by trial evidence, times the decisions per patient, the share of questions whose answer changes, net of wrong changes, the health a corrected answer gains for the patients it covers and the share whose care follows."
   },
   {
+   "id": "nb_burden_share_guided",
+   "domain": "share",
+   "section": "effect",
+   "label": "Share of the newborn conditions' burden whose care trial-based recommendations decide",
+   "format": "percent",
+   "value": {
+    "low": 0.15,
+    "best": 0.3,
+    "high": 0.6
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Du et al. (2025), Neonatal encephalopathy due to birth asphyxia and trauma: global trends and disparities (GBD 2021), PMC12460252",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12460252/",
+    "quote": "DALYs decreased from 1270.67 to 932.14 per 100,000 (EAPC: −1.12).",
+    "note": "An age-standardised rate, about 75 million DALYs at 2021's world population: GBD puts the burden above WHO's 51 million, so WHO's figure used here errs low.",
+    "retrieved": "2026-12-03"
+   },
+   "explainer": "Our judgment: half of the maternal and preterm figure (burden_share_guided, 60%). Some of the care for birth asphyxia and newborn sepsis is set by trial-based recommendations (resuscitation with air rather than oxygen, therapeutic cooling, which antibiotics and for how long, chlorhexidine cord care), but more of the burden turns on things trials don't settle: whether a skilled attendant is at the birth, whether a sick baby reaches a hospital, whether there are staff and drugs. 30%, from 15% to 60%."
+  },
+  {
    "id": "p_success",
    "domain": "share",
    "section": "effect",
@@ -816,6 +853,14 @@
    "unit": "DALYs"
   },
   {
+   "id": "nb_research_dalys",
+   "section": "effect",
+   "label": "DALYs averted from birth asphyxia and newborn sepsis, before adjustments",
+   "format": "number",
+   "formula": "nb_dalys_per_year * share_burden_addressable / burden_share_guided * nb_burden_share_guided * p_success * discounted_years",
+   "explainer": "As research_dalys, with the newborn conditions' own guided share in place of the field's: the burden screened, times the share a corrected recommendation reaches (the same decisions per patient, share of questions changed, pipeline sensitivity, net correct changes, health change and uptake), the share of confirmed problems corrected and the discounted years the correction is brought forward. A guideline question that covers several conditions counts each condition's burden once, through decision_coverage."
+  },
+  {
    "id": "research_preterm_share",
    "section": "effect",
    "label": "share of the burden that is preterm birth",
@@ -870,6 +915,22 @@
    "format": "percent",
    "formula": "research_preterm_share * @death_ages.preterm_yld_share_world * preterm_yld_pv_world + (1 - research_preterm_share) * @death_ages.maternal_yld_share_world",
    "explainer": "Kept as DALYs; the rest of each DALY is deaths. The preterm part is discounted by its age profile (preterm_yld_pv_world)."
+  },
+  {
+   "id": "nb_value_per_death",
+   "section": "effect",
+   "label": "Value of averting a death from birth asphyxia or newborn sepsis (units of value)",
+   "format": "number",
+   "formula": "(@death_ages.newborn_asphyxia_sepsis_share_neonatal_world * @moral_weights.givewell_neonatal + @death_ages.newborn_asphyxia_sepsis_share_postneonatal_world * @moral_weights.givewell_age_post_neonatal + (1 - @death_ages.newborn_asphyxia_sepsis_share_neonatal_world - @death_ages.newborn_asphyxia_sepsis_share_postneonatal_world) * @moral_weights.givewell_age_1_4) * $life_value_multiplier",
+   "explainer": "GiveWell's weights for a death in the first 28 days (97% of these deaths), at 1 to 11 months and at 1 to 4 years, times the value-of-a-life slider."
+  },
+  {
+   "id": "nb_yld_share",
+   "section": "effect",
+   "label": "Share of the newborn conditions' DALYs kept as illness, discounted",
+   "format": "percent",
+   "formula": "@death_ages.newborn_asphyxia_sepsis_yld_share_world * preterm_yld_pv_world",
+   "explainer": "Years lived with disability over all DALYs from the two conditions (WHO GHE 2023), discounted by preterm birth's age profile of illness as a stand-in: both are lifelong disabilities from birth (cerebral palsy, developmental delay), lived over decades."
   },
   {
    "id": "adv_people_affected_per_year",
@@ -1054,12 +1115,12 @@
    "label": "Benefits and harms not modelled, as a share of modelled value",
    "format": "percent",
    "value": {
-    "low": -0.1,
-    "best": 0.15,
-    "high": 0.5
+    "low": -0.07,
+    "best": 0.27,
+    "high": 0.75
    },
    "kind": "judgment",
-   "explainer": "Benefits: research waste avoided (new trials no longer built on fabricated results), deterrence of fabrication in the field, the open pipeline reused by other review groups and fields (money freed from ineffective care is in gain_redirect, not here); harms: honest researchers in the countries most trials are flagged in losing reputation or funding over false flags, and review groups' time. Our judgment: a seventh more, from a tenth less to half more.",
+   "explainer": "Benefits: research waste avoided (new trials no longer built on fabricated results), deterrence of fabrication in the field, the open pipeline reused by other review groups and fields (money freed from ineffective care is in gain_redirect, not here); harms: honest researchers in the countries most trials are flagged in losing reputation or funding over false flags, and review groups' time. Our judgment: a seventh more, from a tenth less to half more. Plus stillbirths: the same reviews decide care that prevents stillbirths (antenatal care, induction after term, monitoring in labour). About 1.9 million babies were stillborn in 2023 (UN IGME), each valued at GiveWell's 21 units (@givewell_shared.uov_per_stillbirth) against 84 for a newborn death; at the newborn conditions' half guided share, about 20 million units of value at stake against about 130 million in the deaths modelled: +12%, from +3% to +25%. Together +27%, from -7% to +75%.",
    "side_effect": "added"
   },
   {
@@ -1067,9 +1128,9 @@
    "section": "bridges",
    "label": "Deaths averted by corrected guidelines, valued by age (units of value, before adjustments)",
    "format": "number",
-   "formula": "research_dalys * research_deaths_per_daly * research_value_per_death",
+   "formula": "research_dalys * research_deaths_per_daly * research_value_per_death + nb_research_dalys * @death_ages.newborn_asphyxia_sepsis_deaths_per_daly_world * nb_value_per_death",
    "unit": "UoV",
-   "explainer": "The part of the DALYs that is deaths (facts: death_ages, WHO GHE 2023) valued by age, mothers at the 15-49 weight and babies at GiveWell's neonatal and infant weights (docs/normalization.md, decision 2026-10-31 #4)."
+   "explainer": "The part of the DALYs that is deaths (facts: death_ages, WHO GHE 2023) valued by age, mothers at the 15-49 weight and babies at GiveWell's neonatal and infant weights (docs/normalization.md, decision 2026-10-31 #4), for maternal conditions and preterm birth and for birth asphyxia and newborn sepsis."
   },
   {
    "id": "dalys_from_uov",
@@ -1102,9 +1163,9 @@
    "section": "outcome",
    "label": "Illness averted, counted directly (before adjustments)",
    "format": "number",
-   "formula": "research_dalys * research_yld_share + advocacy_dalys",
+   "formula": "research_dalys * research_yld_share + nb_research_dalys * nb_yld_share + advocacy_dalys",
    "unit": "DALYs",
-   "explainer": "The illness part of the DALYs averted stays in DALYs; the deaths go through the bridge above."
+   "explainer": "The illness part of the DALYs averted stays in DALYs, for both groups of conditions; the deaths go through the bridge above."
   },
   {
    "id": "outcome_total",
@@ -1209,14 +1270,30 @@
  },
  "gaps": [
   {
-   "what": "Other fields of medicine",
-   "handling": "left-out",
-   "note": "The same pipeline and team could screen trials in other fields once maternal and newborn care is done, and its tools could be used by other review groups; only the maternal and preterm-birth burden is counted. Leaving it out lowers the result."
+   "what": "Other fields of medicine with the team's spare time",
+   "handling": "catch-all",
+   "note": "The team has about 8,960 analyst hours against the 8,250 the field needs, so a little time is left for trials in other fields, and its tools could be used by other review groups (the latter in the open-tools part of unmodelled_benefits_adj); only maternal and newborn care is counted: a few percent, raising the result.",
+   "share": 0.03,
+   "of": "result"
   },
   {
-   "what": "Newborn conditions other than preterm birth, and stillbirths",
+   "what": "Stillbirths prevented by corrected care",
+   "handling": "catch-all",
+   "share": 0.12,
+   "of": "result",
+   "note": "In unmodelled_benefits_adj: about 1.9 million stillbirths in 2023 (UN IGME), at GiveWell's 21 units each, at the newborn conditions' half guided share: +12% (+3% to +25%). Raises the result."
+  },
+  {
+   "what": "False flags harm honest researchers",
+   "handling": "catch-all",
+   "share": 0.03,
+   "of": "result",
+   "note": "In unmodelled_benefits_adj as a negative part: researchers in the countries most trials are flagged in lose reputation or funding over flags that turn out wrong, about -3%. Wrong corrections to guidance are modelled (net_correct_change_share). Lowers the result."
+  },
+  {
+   "what": "Newborn conditions other than birth asphyxia and sepsis (congenital anomalies, jaundice, other neonatal conditions)",
    "handling": "left-out",
-   "note": "The screened reviews also decide care for birth asphyxia, newborn infections and stillbirth prevention; the field's burden counts maternal conditions and preterm birth only, the two with shared figures for their deaths' ages. Leaving the rest out lowers the result, perhaps by a third."
+   "note": "The model counts maternal conditions, preterm birth, birth asphyxia and trauma, and neonatal sepsis and infections; the rest of the neonatal burden, whose care is decided less by trials, is left out, which understates a little."
   },
   {
    "what": "Replication",
@@ -1224,16 +1301,126 @@
    "note": "The source names replication as well as fraud detection. This programme screens and follows through; it does not fund or run new trials to replicate doubtful findings, which would be another programme with its own costs."
   },
   {
-   "what": "Research waste avoided, deterrence, open tools reused; harm to honest researchers from false flags",
+   "what": "Research waste avoided, deterrence and open tools reused",
    "handling": "catch-all",
-   "share": 0.15,
+   "share": 0.12,
    "of": "result",
-   "note": "Carried in unmodelled_benefits_adj (a seventh more at the defaults, from a tenth less to half more). Money freed when an intervention is dropped is in gain_redirect, not here."
+   "note": "Carried in unmodelled_benefits_adj with the false flags' harm: research waste avoided, deterrence of fabrication and the open pipeline reused by other review groups, about +18%, less false flags' harm to honest researchers, about -3%: net +15% (from -10% to +50%). Money freed when an intervention is dropped is in gain_redirect, not here. Raises the result."
   },
   {
    "what": "Time review groups, journals and guideline panels spend acting on the flags",
    "handling": "left-out",
    "note": "Mobilised under normalization.md 2.24, whose good is net of their cost; the cost here is small because a flag brings a review or guideline update forward rather than adding one (the groups update on a schedule anyway), so the net cost is only the time value of doing it sooner. Not counted; it would lower the result by a few per cent at most."
+  }
+ ],
+ "routes": [
+  {
+   "route": "Maternal and preterm care follows guidance corrected for untrustworthy trials",
+   "actor": "Cochrane review groups, WHO guideline panels, national programmes",
+   "outcome": "maternal and newborn deaths and illness averted",
+   "sign": "good",
+   "share": 0.48,
+   "decision": "modelled",
+   "rows": [
+    "field_dalys",
+    "disease_dalys_per_year",
+    "share_burden_addressable",
+    "research_dalys"
+   ],
+   "overlap": "The maternal and preterm branch and the asphyxia and sepsis branch count different conditions' burden (WHO's separate causes), from the same screened trials and the same share of the field screened; a guideline question that covers several conditions counts each condition's burden once (decision_coverage), never the same condition twice.",
+   "note": "110 million DALYs × 75% not yet screened × the running charity's reach × 0.05% addressable per year × p 0.3 × the discounted years brought forward: three quarters of the modelled value."
+  },
+  {
+   "route": "Newborn conditions other than preterm birth (birth asphyxia and trauma, neonatal sepsis) cared for by corrected guidance",
+   "actor": "Cochrane neonatal review groups, WHO newborn guideline panels",
+   "outcome": "maternal and newborn deaths and illness averted",
+   "sign": "good",
+   "share": 0.15,
+   "decision": "modelled",
+   "rows": [
+    "nb_dalys_world",
+    "nb_dalys_per_year",
+    "nb_burden_share_guided",
+    "nb_research_dalys",
+    "nb_value_per_death",
+    "nb_yld_share"
+   ],
+   "overlap": "The maternal and preterm branch and the asphyxia and sepsis branch count different conditions' burden (WHO's separate causes), from the same screened trials and the same share of the field screened; a guideline question that covers several conditions counts each condition's burden once (decision_coverage), never the same condition twice.",
+   "note": "76 million DALYs (WHO GHE 2023: asphyxia and trauma 51.4 million, sepsis 24.6 million; GBD's asphyxia figure is higher, Du et al. 2025) at half the field's guided share; no extra cost, as the newborn reviews' trials are already in the field's count. +31% on the maternal and preterm branch, a quarter of the modelled value."
+  },
+  {
+   "route": "Stillbirths prevented by corrected care",
+   "actor": "guideline panels, antenatal and labour care",
+   "outcome": "stillbirths averted",
+   "sign": "good",
+   "share": 0.075,
+   "decision": "catch-all",
+   "note": "1.9 million stillbirths in 2023 (UN IGME) at 21 units each (GiveWell) and the newborn conditions' half guided share: +12% (+3% to +25%)."
+  },
+  {
+   "route": "Research waste avoided, deterrence and open tools reused",
+   "actor": "trialists, journals, other review groups",
+   "outcome": "research spending better used, less fabrication",
+   "sign": "good",
+   "share": 0.11,
+   "decision": "catch-all",
+   "note": "About +18% in unmodelled_benefits_adj (net +15% with the false flags' harm)."
+  },
+  {
+   "route": "Other fields of medicine with the team's spare time",
+   "actor": "other review groups and guideline panels",
+   "outcome": "deaths and illness averted in other fields",
+   "sign": "good",
+   "share": 0.02,
+   "decision": "catch-all",
+   "note": "8,960 analyst hours available against 8,250 needed: little time left over; the reuse of the tools is in the open-tools part of the catch-all."
+  },
+  {
+   "route": "Wrong corrections from false flags change good guidance",
+   "actor": "review groups, guideline panels",
+   "outcome": "maternal and newborn deaths and illness caused",
+   "sign": "harm",
+   "share": 0.13,
+   "decision": "modelled",
+   "rows": [
+    "correct_change_share",
+    "net_correct_change_share"
+   ],
+   "note": "Netted inside the chain: 85% of changes right and 15% wrong, so the net is 70% of the changes; the wrong ones are about 30% of the net good, counted against it."
+  },
+  {
+   "route": "False flags harm honest researchers",
+   "actor": "researchers in the countries most trials are flagged in",
+   "outcome": "reputation and funding lost",
+   "sign": "harm",
+   "share": 0.02,
+   "decision": "catch-all",
+   "note": "About -3% in unmodelled_benefits_adj."
+  },
+  {
+   "route": "Time review groups, journals and guideline panels spend acting on the flags",
+   "actor": "review groups, journals, guideline panels",
+   "outcome": "officials' and editors' time",
+   "sign": "harm",
+   "share": 0.015,
+   "decision": "left-out",
+   "note": "A flag brings a scheduled update forward rather than adding one, so the net cost is the time value of doing it sooner: a few percent at most."
+  },
+  {
+   "route": "Replication of doubtful findings",
+   "actor": "trialists, funders",
+   "outcome": "better evidence",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "The source names replication as well as fraud detection; funding or running new trials is another programme with its own costs, not this team's screening and follow-through."
+  },
+  {
+   "route": "Version: another field of LMIC guidelines (infectious disease, nutrition beyond pregnancy)",
+   "actor": "WHO guideline panels",
+   "outcome": "deaths and illness averted",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "A version not chosen: fabrication is concentrated in maternal and newborn trials (a third of reviews needed updating in Weeks et al. 2023), and the team has no time left for a second field within the five years."
   }
  ]
 }

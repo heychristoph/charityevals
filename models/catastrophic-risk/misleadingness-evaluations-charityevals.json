@@ -112,9 +112,9 @@
       "note": "In unmodelled_benefits_adj as a negative share (about −3%); lowers the result."
     },
     {
-      "what": "Capabilities sped up by more reliable models on hard-to-check work, and what published examples teach",
+      "what": "Harm: more reliable models on hard-to-check work speed capabilities",
       "handling": "catch-all",
-      "note": "In speedup_harm_share and hazard_harm_share; lowers the result."
+      "note": "In speedup_harm_share (−5% of the −7%); lowers the result."
     },
     {
       "what": "Other forms of the idea: an evaluation of misleadingness on everyday tasks only, or a collection alone without the expert reviews",
@@ -122,14 +122,186 @@
       "note": "This model takes the source's two examples together, aimed at AI-safety tasks; another version would need its own model."
     },
     {
-      "what": "Overlap with the AI character evaluator idea (truth-seeking as a trait, conformance to the model spec)",
+      "what": "Truth-seeking as a general disposition of models, incidents after deployment and companies' own safety claims",
       "handling": "left-out",
-      "note": "Coefficient Giving lists it separately; it would measure dispositions and values, this charity the misleadingness of finished work under expert scrutiny. If both were founded, the share of truth-seeking work in research would be counted here only."
+      "note": "This model counts truth-seeking on finished research work only; models' general dispositions, incidents after deployment and companies' own safety claims are not counted here."
     },
     {
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: researchers and engineers the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +1,300% of the result by a quick estimate (+140% to +7,400%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work (at this charity's own mix about +120%). Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    },
+    {
+      "what": "Safety researchers outside the companies calibrate how far to trust AI-produced safety work, checking the kinds of output the ratings show are misleading",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj: about +33% of the modelled value (+10% to +90%), on the field's about 600 technical researchers, with no anchor for the share of work AI-assisted, misled or saved. Raises the result."
+    },
+    {
+      "what": "Governments use the method and ratings (AI security institutes' tests, federal 'truth-seeking' procurement)",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj: about +5% (0 to +15%), no anchor. Raises the result."
+    },
+    {
+      "what": "Funders move money between safety agendas by how trustworthy AI-assisted research proves",
+      "handling": "left-out",
+      "note": "About +2%, no anchor. Raises the result slightly."
+    },
+    {
+      "what": "Harm: a good score is used to justify handing safety research to AIs sooner",
+      "handling": "catch-all",
+      "note": "In speedup_harm_share: −2%, 0 to −8%, no anchor. Lowers the result."
+    },
+    {
+      "what": "Harm: published tasks and cases teach models or bad actors",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share: −0.5%, down to −3%. Lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "AI companies change training (drop gameable RL environments) so models mislead less on hard-to-check AI-safety work",
+      "actor": "frontier developers' post-training teams",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.053,
+      "decision": "modelled",
+      "rows": [
+        "ai_work_dollars",
+        "catastrophe_relevant_share",
+        "eval_uptake_adj",
+        "ai_counterfactual_adj",
+        "ai_attribution_share_shared"
+      ],
+      "note": "The whole AI branch: safety research done with AIs becomes more reliable."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's researchers and engineers, then their later employers (labs' safety teams, AI security institutes, other evaluators)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.915,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (route audit 2026-12-03, corrected after audit round 3): about 4.9 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25; below GovAI's 17% for its fellows, GovAI Annual Report 2025, since most hires come from the field already) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%, a shared figure the template proposal would add; alumni go to other employers, so not at this charity's own mix): about +1,300% of the result (+140% to +7,400%, the work-years added and the misuse share both at their low or both at their high ends). At this charity's own mix it would be about +120%. It is large because the field-work branch takes evidence × counterfactual × attribution and this one would not, and because Rethink Priorities' typical misuse project cuts survivable catastrophes about 450 times more per dollar than its misalignment one. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni (METR, Redwood Research, Epoch AI, MIRI all set fb_people 0): counting it in the ideas alone would rank them above running charities for a counting rule. The template proposal counts it family-wide."
+    },
+    {
+      "route": "Safety researchers outside the companies calibrate how far to trust AI-produced safety work",
+      "actor": "independent safety researchers, AI security institutes",
+      "outcome": "more reliable safety research (researchers' own checking)",
+      "sign": "good",
+      "share": 0.017,
+      "decision": "catch-all",
+      "overlap": "Ends in the same change (more reliable safety research) as the company route: only researchers' own checking counts, never the models' improvement, which is the company route's.",
+      "note": "A multiplier on others' work: $150M a year of technical field work (about 600 technical FTE, McAleese 2025, × $250k) × 30% AI-assisted × 5% misled × 10% of that avoided × 4 years, × counterfactual 0.5 × share 0.35 × mobiliser share, against the company branch after the same mobiliser's share: +33% (+10% to +90%). The 30%, 5% and 10% have no anchor. In unmodelled_benefits_adj.",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ]
+    },
+    {
+      "route": "Governments use the method and ratings (AI security institutes' tests, federal 'truth-seeking' procurement)",
+      "actor": "AI security institutes, US federal buyers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.003,
+      "decision": "catch-all",
+      "note": "Procurement truth-seeking (Executive Order 14319) is mostly about everyday and political honesty, with low catastrophe relevance; AI security institutes' uptake is mostly inside the typical cut. +5%, no anchor; in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Journalists and the public use the case collection, pressing companies",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0,
+      "decision": "ruled-out",
+      "note": "A cause of the company route (the same change), not a route of its own: its pressure is in eval_uptake_adj."
+    },
+    {
+      "route": "Funders move money between safety agendas by how trustworthy AI-assisted research proves",
+      "actor": "AI-safety funders",
+      "outcome": "money shifted within AI safety",
+      "sign": "good",
+      "share": 0.001,
+      "decision": "left-out",
+      "note": "+2%, no anchor.",
+      "overlap": "Both this and the researchers' route end in safety work redirected: the funders' route counts the money moved once; researchers' own checking of AI-produced work is the other route's."
+    },
+    {
+      "route": "Model misleadingness in everyday use (medicine, law, coding help)",
+      "actor": "hundreds of millions of users",
+      "outcome": "wellbeing short of catastrophe",
+      "sign": "good",
+      "share": 0.005,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "In unmodelled_benefits_adj (+10%)."
+    },
+    {
+      "route": "A company training against the evaluation until its models mislead in subtler ways",
+      "actor": "frontier developers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "harm",
+      "share": 0.002,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "In unmodelled_benefits_adj as a negative share (−3%)."
+    },
+    {
+      "route": "Harm: a good score is used to justify handing safety research to AIs sooner",
+      "actor": "frontier developers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "harm",
+      "share": 0.001,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "Beyond the training-to-the-test harm already counted: −2% (0 to −8%), no anchor; in speedup_harm_share."
+    },
+    {
+      "route": "Harm: more reliable models on hard-to-check work speed capabilities",
+      "actor": "frontier developers",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.003,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "In speedup_harm_share (−5%)."
+    },
+    {
+      "route": "Harm: published tasks and cases teach models or bad actors",
+      "actor": "bad actors, model trainers",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.0,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "In hazard_harm_share (−0.5%)."
+    },
+    {
+      "route": "Version: everyday tasks only",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: the share bearing on catastrophic risk falls from 0.75 to about 0.5: −33%."
+    },
+    {
+      "route": "Version: the collection of real-world cases alone",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: cheaper, but no measurement at depth and lower uptake: about −40%, no anchor."
     }
   ],
   "sections": [
@@ -1799,12 +1971,12 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.05,
-        "best": 0.07,
-        "high": 0.3
+        "low": 0,
+        "best": 0.45,
+        "high": 1.0
       },
       "kind": "judgment",
-      "explainer": "Good and harm beyond the catastrophes counted, as a share of the modelled value: (+) the work left out by catastrophe_relevant_share and the general effect of more honest models on hundreds of millions of everyday users (in medicine, law, coding and research, who rely on what a model says it did), about +10%, 0 to +25%; (−) a company training against the evaluation until its models fool reviewers in subtler ways, making the remaining misleadingness harder to see, about −3%, down to −10%. Net +7%, our judgment, −5% to +30%.",
+      "explainer": "Good and harm beyond the catastrophes counted, as a share of the modelled value: (+) the work left out by catastrophe_relevant_share and the general effect of more honest models on hundreds of millions of everyday users (in medicine, law, coding and research, who rely on what a model says it did), about +10%, 0 to +25%; (−) a company training against the evaluation until its models fool reviewers in subtler ways, making the remaining misleadingness harder to see, about −3%, down to −10%; (+) safety researchers outside the companies and the AI security institutes calibrating how far to trust AI-produced safety work, checking the kinds of output the ratings show are misleading: the field's about 600 full-time technical researchers (McAleese 2025; the other 500 are non-technical) × $250k = $150M a year × 30% of output AI-assisted × 5% of that wrong because it misled × 10% of the waste avoided × 4 years ≈ $0.9M of typical work, × counterfactual 0.5 × the charity's share 0.35 × the mobiliser's share ≈ $0.047M, against the company branch after the same mobiliser's share (about $0.14M): about +33%, +10% to +90%, the 30%, 5% and 10% with no anchor (only researchers' own checking, never the models' improvement, which the company branch counts; resized in audit round 3, 2026-12-03); (+) AI security institutes adopting the depth-of-scrutiny method in pre-deployment tests and US federal procurement's 'truth-seeking' principle (Executive Order 14319) using the ratings, mostly everyday honesty: about +5%, 0 to +15%, no anchor (route audit, 2026-12-03). Net +45%, our judgment, 0 to +100%.",
       "side_effect": "added"
     },
     {
@@ -1814,12 +1986,12 @@
       "label": "Harm: speeding up dangerous capabilities, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.2,
-        "best": -0.05,
+        "low": -0.25,
+        "best": -0.07,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire (in the shared cut): models that are reliably honest on hard-to-check work are more useful on hard-to-check work in general, including AI research and development, so the evaluations can speed capabilities a little (the source: 'Elicitation could be a key bottleneck'); this is also how they help safety work, so only the extra speed counts. These are not dangerous-capability evaluations, the template's example of clearly riskier work (−10% to −30%). −5%, our judgment, down to −20%.",
+      "explainer": "Beyond a typical project's backfire (in the shared cut): (1) models that are reliably honest on hard-to-check work are more useful on hard-to-check work in general, including AI research and development, so the evaluations can speed capabilities a little (the source: 'Elicitation could be a key bottleneck'); this is also how they help safety work, so only the extra speed counts. These are not dangerous-capability evaluations, the template's example of clearly riskier work (−10% to −30%): −5%, down to −20%. (2) A good score used to justify handing safety research to AIs sooner, beyond the training-to-the-test harm in unmodelled_benefits_adj: −2%, 0 to −8%, no anchor (route audit, 2026-12-03). −7% in all, our judgment, down to −25%.",
       "side_effect": "added"
     },
     {

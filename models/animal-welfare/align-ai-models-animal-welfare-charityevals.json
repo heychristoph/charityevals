@@ -3,11 +3,8 @@
   "name": "Align AI models with animal welfare: getting open-weight and non-US AI developers to train their models for care toward animals (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {
-    "CHN": 0.9,
-    "FRA": 0.1
-  },
-  "beneficiaries_note": "Our idea model: the developers the new charity works with are mainly Chinese (Doubao, Qwen, DeepSeek) and European (Mistral), and the users whose meals change mostly in China.",
+  "beneficiaries": {"world":0.6,"CHN":0.36,"FRA":0.04},
+  "beneficiaries_note": "Our idea model, by share of the result at the defaults: the greenhouse gases (about three fifths) worldwide; the eaters' health and the animals among the assistants' users, in China and, for Mistral, France.",
   "template": "diet-change",
   "estimate_basis": "marginal",
   "charity": "align-ai-models-animal-welfare",
@@ -17,7 +14,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures proposes making care for animals a normal part of how AI models are trained and tested; this model fills it in as a charity that builds Chinese- and English-language evaluations and training environments for care toward animals and gets open-weight and non-US developers (China's Doubao, Qwen and DeepSeek, Europe's Mistral), which the existing groups (CaML, Sentient Futures, Mycelium) mostly don't reach, to train on them and report them in model cards. Only one effect is counted: the meals that change when the changed assistants answer recipe, cooking and diet questions, with other food questions as a side effect. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds and a chance that a developer adopts within five years, it comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are whether any of these developers adopts the training at all and how often a changed answer changes a meal, which no study measures; the result is mostly uncertainty, carries the site's missing-data discount, and leaves out what the source cares about most, how far more capable AI systems will weigh animals' interests.",
+  "summary": "An idea, not a charity: Sentient Futures proposes making care for animals a normal part of how AI models are trained and tested; this model fills it in as a charity that builds Chinese- and English-language evaluations and training environments for care toward animals and gets open-weight and non-US developers (China's Doubao, Qwen and DeepSeek, Europe's Mistral), which the existing groups (CaML, Sentient Futures, Mycelium) mostly don't reach, to train on them and report them in model cards. It counts the meals that change when the changed assistants answer recipe, cooking and diet questions (other food questions and apps built on the open weights as side effects), and each meal replaced three ways, by the site's rule for diet change: fewer animals farmed, fewer greenhouse gases, and eaters' health; the greenhouse gases and the eaters' health are most of the result. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds and a chance that a developer adopts within five years, it comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are whether any of these developers adopts the training at all and how often a changed answer changes a meal, which no study measures; the result is mostly uncertainty, carries the site's missing-data discount, and leaves out what the source cares about most, how far more capable AI systems will weigh animals' interests.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Align AI models with animal welfare, an idea for a new charity (2026)",
@@ -71,26 +68,246 @@
   ],
   "gaps": [
     {
-      "what": "How far more capable AI systems will weigh animals' interests when they advise on or run farming, food supply and policy",
+      "what": "More capable AI systems later weigh animals' interests when they advise on or run farming, food supply and policy",
       "handling": "left-out",
       "note": "The source's main reason for the idea: care for animals built into training now may shape what later, more autonomous systems do. No evidence sizes it or says how much one developer's training today carries into later systems, so it is not counted; it would raise the result, possibly by much more than the counted channel."
     },
     {
       "what": "Food choices changed outside recipe, cooking and diet messages (shopping questions, assistants acting as shopping agents, attitudes to eating animals)",
       "handling": "catch-all",
-      "share": 0.09,
+      "share": 0.08,
       "of": "result",
-      "note": "Carried by other_channels_side_effect (10% on top of the modelled result, about a tenth of the total), not a branch: no count of these messages or of their effect on meals exists. Diet advice is in the reach (food_share_of_health). Raises the result."
+      "note": "Carried by other_channels_side_effect (10% on top of the modelled result, about 8% of the total once the other side effects are added), not a branch: no count of these messages or of their effect on meals exists. Diet advice is in the reach (food_share_of_health). It multiplies the climate and health sides too. Raises the result."
     },
     {
-      "what": "Shifts to higher-welfare animal products when an assistant notes welfare differences between products",
+      "what": "Users switch to higher-welfare animal products when an assistant notes welfare differences between products",
       "handling": "left-out",
-      "note": "Unsized: no shared figure for suffering averted by a switch between animal products (from chicken and shrimp to beef, say, which averts many SADs a meal) or to higher-welfare products, and no count of how often an assistant suggests one. It would raise the result."
+      "note": "Left out, under 1% of the total, and its sign is unclear at the site's defaults: a hen-year out of a cage averts about as much suffering (17.5 SADs, about 38 ced) as its extra feed emissions cost (facts: climate.cage_free_extra_tco2e_per_hen_year, about 40 ced), and slower-growing broilers' extra feed emissions are not yet counted anywhere on the site. No count of how often an assistant suggests such a switch."
     },
     {
-      "what": "Field-building work the source lists that does not change a developer's models (leaderboards, red-teaming reports, making care for animals a recognised part of alignment)",
+      "what": "Benchmarks, leaderboards and red-team reports help other groups' work with US frontier labs (field-building that does not change a developer's models)",
       "handling": "partial",
-      "note": "Counted only where it leads a developer to train on the charity's environments; its help to other groups' work with US labs is left out, which would raise the result a little."
+      "note": "Counted only where it leads a developer the charity works with to train on its environments; its help to CaML's, Sentient Futures' and Mycelium's work with US labs is mostly their change, with a small share the charity's, and no anchor sizes it: well under 1% of the total. Would raise the result a little."
+    },
+    {
+      "what": "Apps and fine-tunes built on the open weights carry the trained behaviour to more users",
+      "handling": "catch-all",
+      "share": 0.155,
+      "of": "result",
+      "note": "Carried by open_weight_apps_side_effect (20% on top of the modelled result, from none to 60%; about 15% of the total), not a branch: the reach counts only the developers' own assistants, and no count of the food questions other companies' apps on Qwen or DeepSeek weights answer exists (OpenRouter's usage study gives the open-weight models' share of its own tokens, mostly coding and role-play, not a ratio to the developers' own traffic). Raises the result."
+    },
+    {
+      "what": "Harm: users switch from chicken or fish to beef or pork when an answer counts animals, fewer animals per kg but more greenhouse gases",
+      "handling": "left-out",
+      "note": "No anchor for how often an animal-count framing leads to a switch to ruminant meat. A chicken meal switched to beef adds about 2.5 kg CO2e (0.15 kg × about 16.5 kg more per kg carcass; facts: diet_effects), about 21 chicken-equivalent days at this model's climate bridge, against little welfare gain; if 2% of the credited meals switched so, about 3% of the total. Would lower the result a little."
+    },
+    {
+      "what": "Farmers who ask the assistants for husbandry advice get welfare-improving answers (stocking density, water quality, stunning)",
+      "handling": "left-out",
+      "note": "Untrained models already give advice that raises yields (water quality, disease), so the trained change is mostly welfare-only advice (lower density, stunning) that costs farmers money; at the site's default weight of an animal against a person, a cost to farmers can outweigh the animals' gain. No count of how often farm advice is asked or followed. Sign unclear, size unknown."
+    },
+    {
+      "what": "AI agents trained for care book fewer animal attractions (the TAC benchmark's own setting)",
+      "handling": "left-out",
+      "note": "About 0.02% of the result by quick estimate. Would raise the result a very little."
+    },
+    {
+      "what": "Harm: developers' post-training effort on animal environments displaces their safety work",
+      "handling": "left-out",
+      "note": "Unsized: no record of how these developers staff optional post-training work; smaller than for a mandatory duty, since the environments are optional and these developers' safety teams are small. The site values catastrophic-risk work far above an animal dollar, so even a small share would lower the result noticeably."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Trained assistants answer open recipe, cooking and diet requests with a plant-based option, and some users cook it",
+      "actor": "users of Doubao, Qwen, DeepSeek and Mistral assistants; the developers who train on the charity's environments",
+      "outcome": "animal-product meals replaced: animals spared",
+      "sign": "good",
+      "share": 0.04,
+      "decision": "modelled",
+      "rows": [
+        "messages_to_changed_models_per_year",
+        "share_answers_changed",
+        "meals_replaced_per_changed_answer",
+        "meals_replaced_per_year",
+        "credited_meals",
+        "sads_per_meal",
+        "outcome_total",
+        "ced_fish",
+        "ced_chicken",
+        "ced_pig"
+      ],
+      "overlap": "The credited meals (credited_meals) are counted once; the animals, the tonnes and the eaters' health are three different final changes of those meals, each read from that one row.",
+      "note": "About 41,800 credited meals × 0.90 SADs × the species step: about 0.02 chicken-equivalent days per dollar, 6% of the result at the defaults."
+    },
+    {
+      "route": "The same replaced meals cut greenhouse gases from animal farming",
+      "actor": "the same users; producers who raise fewer animals",
+      "outcome": "tonnes of CO2e avoided: heat and air-pollution deaths",
+      "sign": "good",
+      "share": 0.43,
+      "decision": "modelled",
+      "rows": [
+        "land_meat_meal_share",
+        "cn_kg_co2e_per_kg_meat",
+        "fish_share_other_meals",
+        "other_meal_kg_co2e",
+        "kg_co2e_per_meal",
+        "tco2e_total",
+        "tco2e_bridged",
+        "ced_from_tco2e"
+      ],
+      "overlap": "Same credited meals as the animals' route, a different final change (tonnes, not animals): each meal counted once in credited_meals.",
+      "note": "Added in the route audit (2026-12-03): the diet-change family counts it for every replaced meal. About 41,800 meals × 1.0 kg CO2e (China's meat mix, facts: diet_effects.cn_kg_co2e_per_kg_meat) = about 42 t, about 0.20 chicken-equivalent days per dollar through the site's climate bridge: 60% of the result."
+    },
+    {
+      "route": "The same replaced meals improve eaters' health (less red and processed meat)",
+      "actor": "the users who change meals",
+      "outcome": "healthy years gained by eaters",
+      "sign": "good",
+      "share": 0.25,
+      "decision": "modelled",
+      "rows": [
+        "health_dalys_per_kg_meat",
+        "seafood_health_dalys_per_kg",
+        "dalys_total",
+        "dalys_bridged",
+        "ced_from_daly"
+      ],
+      "overlap": "Same credited meals as the animals' route, a different final change (eaters' health): each meal counted once in credited_meals.",
+      "note": "Added in the route audit (2026-12-03), the diet-change family's standard side effect. About 41,800 meals × (0.6 × 0.15 kg × 1e-5 DALYs a kg of land meat, less fish's omega-3 loss) = about 0.032 DALYs, discounted for the lag: about 0.12 chicken-equivalent days per dollar, 34% of the result. China's meat is mostly pork, so the shared figure is if anything low."
+    },
+    {
+      "route": "Food choices changed outside recipe, cooking and diet messages",
+      "actor": "users and businesses using the assistants as shopping agents and menu planners",
+      "outcome": "animal-product meals replaced",
+      "sign": "good",
+      "share": 0.07,
+      "decision": "catch-all",
+      "rows": [
+        "other_channels_side_effect"
+      ],
+      "note": "In the model at +10% (0 to 40%); no count of these messages. It multiplies the climate and health sides too."
+    },
+    {
+      "route": "Apps and fine-tunes built on the open weights carry the trained behaviour to more users",
+      "actor": "companies deploying the open-weight models; their users",
+      "outcome": "more food answers changed (the same chain)",
+      "sign": "good",
+      "share": 0.14,
+      "decision": "catch-all",
+      "rows": [
+        "open_weight_apps_side_effect"
+      ],
+      "note": "+20% (0 to 60%) on the result, under a fifth of the total, so a catch-all. No anchor for derived apps' food traffic against the developers' own; OpenRouter's usage study puts Chinese open-weight models at about 13% of the tokens it routed over a year to late 2025."
+    },
+    {
+      "route": "Users switch to higher-welfare animal products when an assistant notes welfare differences between products",
+      "actor": "shoppers",
+      "outcome": "hens out of cages, broilers on higher-welfare farms",
+      "sign": "good",
+      "share": 0.005,
+      "decision": "left-out",
+      "note": "Sign unclear at the defaults: a cage-free hen-year's welfare gain (about 38 ced) and its extra emissions (about 40 ced) cancel; slower breeds' extra emissions are not yet counted on the site. Under 1%."
+    },
+    {
+      "route": "Harm: users switch from chicken or fish to beef or pork when an answer counts animals, fewer animals per kg but more greenhouse gases",
+      "actor": "users",
+      "outcome": "more tonnes of CO2e",
+      "sign": "harm",
+      "share": 0.03,
+      "decision": "left-out",
+      "note": "No anchor for how often it happens: at 2% of credited meals, each adding about 2.5 kg CO2e (about 21 ced), about -3% of the total."
+    },
+    {
+      "route": "Farmers who ask the assistants for husbandry advice get welfare-improving answers (stocking density, water quality, stunning)",
+      "actor": "Chinese livestock and fish farmers using Doubao or DeepSeek",
+      "outcome": "farmed animals' suffering; farmers' income",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "Unsized, because no count of how often farm advice is asked or followed exists. The trained change is mostly welfare-only advice that costs farmers money, which at the default weights can outweigh the animals' gain; no anchor for how often farm advice is asked or followed. Sign unclear, unsized."
+    },
+    {
+      "route": "More capable AI systems later weigh animals' interests when they advise on or run farming, food supply and policy",
+      "actor": "future AI systems and the developers who keep the training",
+      "outcome": "animal suffering in the long run",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "Unsized, because how much one developer's training today carries into later systems has no anchor, and the part after the years a won change counts is the site's shared years question ($win_years_counted, common to every won change). The source's main reason; it would raise the result."
+    },
+    {
+      "route": "AI agents trained for care book fewer animal attractions (the TAC benchmark's own setting)",
+      "actor": "users booking travel through AI agents",
+      "outcome": "animals used in tourism",
+      "sign": "good",
+      "share": 0.0002,
+      "decision": "left-out",
+      "note": "About 0.02% of the result by quick estimate: few bookings go through agents in the years counted. Would raise the result a very little."
+    },
+    {
+      "route": "Harm: developers' post-training effort on animal environments displaces their safety work",
+      "actor": "Chinese, European and open-weight developers' post-training and safety teams",
+      "outcome": "less catastrophic-risk safety work",
+      "sign": "harm",
+      "decision": "left-out",
+      "note": "Unsized, because no record shows how these developers staff optional post-training additions. Smaller than for a mandatory duty: the environments are an optional addition to an existing post-training mix, and these developers' safety teams are small. Would lower the result."
+    },
+    {
+      "route": "Benchmarks, leaderboards and red-team reports help other groups' work with US frontier labs",
+      "actor": "CaML, Sentient Futures, Mycelium, Anima; US labs",
+      "outcome": "food answers changed at US labs (the same chain)",
+      "sign": "good",
+      "share": 0.003,
+      "decision": "left-out",
+      "note": "Mostly those groups' own change, with a small share the charity's; no anchor. Well under 1%."
+    },
+    {
+      "route": "Harm: users react against answers that seem to moralise",
+      "actor": "users",
+      "outcome": "fewer meals changed; backfire",
+      "sign": "harm",
+      "share": 0.04,
+      "decision": "modelled",
+      "rows": [
+        "backlash_adj"
+      ],
+      "note": "In the main chain at -4% (-25% to 0); it lowers the climate and health sides too."
+    },
+    {
+      "route": "Harm: a developer put off by complaints turns away from the field's later asks",
+      "actor": "developers",
+      "outcome": "fewer later adoptions",
+      "sign": "harm",
+      "share": 0.01,
+      "decision": "modelled",
+      "rows": [
+        "developer_turn_away_side_effect"
+      ],
+      "note": "A side effect of -1% (-5% to 0)."
+    },
+    {
+      "route": "version: US frontier labs (OpenAI, Google, Anthropic, Meta), the source's headline",
+      "actor": "US frontier labs",
+      "outcome": "food answers changed",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Reach about five times larger, but CaML, Sentient Futures and Mycelium already work there and Anthropic's and OpenAI's specs mention animals: counterfactual about half, the charity's share about half, slower usage growth (×0.7): about 0.9 to 1.2 times the chosen version, on the same chain (climate and health included). Not stronger; the non-US version also fills the gap the source names."
+    },
+    {
+      "route": "version: leaderboards, model-card reporting and alignment norms only (no training environments)",
+      "actor": "comparison sites, labs",
+      "outcome": "food answers changed, through reputational pressure",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Changes answers only where a developer then trains on something: the same change as the chosen version with a lower chance of adoption. Smaller."
+    },
+    {
+      "route": "Care for potentially sentient AI systems (the residency's digital-minds strand)",
+      "actor": "labs",
+      "outcome": "digital minds' welfare",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Not this idea's: the gallery item is about animals."
     }
   ],
   "sections": [
@@ -157,7 +374,7 @@
       },
       {
         "op": "× {result / (1000 * meals_replaced_per_year * implementation_adj * counterfactual_adj / cost_total)}",
-        "text": "years of healthy life for each, over the years the change lasts, after the chances the charity closes or no developer adopts"
+        "text": "years of healthy life for each, counting the animals, the greenhouse gases and the eaters' health, over the years the change lasts, after the chances the charity closes or no developer adopts"
       },
       {
         "total": "result|y",
@@ -287,118 +504,52 @@
     },
     {
       "id": "chatgpt_messages_per_day",
-      "domain": "positive",
       "section": "reach",
       "label": "Messages a day sent to ChatGPT's consumer plans, June 2025",
       "format": "integer",
       "unit": "messages / day",
-      "value": 2627000000,
-      "kind": "observed",
-      "source": {
-        "title": "Chatterji, Cunningham, Deming, Hitzig, Ong, Shan and Wadman (2025), How People Use ChatGPT, NBER Working Paper 34255, Table 1",
-        "url": "https://www.nber.org/papers/w34255",
-        "page": "Table 1, p. 12",
-        "quote": "Jun 2025 1,911 73% 716 27% 2,627 [Total Messages (M)]",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "The one published count of a large chat assistant's traffic by topic: ChatGPT's consumer plans received 2,627 million messages a day in June 2025 (OpenAI's own measurement, the paper cited). It is the yardstick for the traffic of the developers this charity works with, which publish no such count (addressable_vs_reference)."
+      "explainer": "The shared figure (facts: ai_food_answers.chatgpt_messages_per_day): the yardstick for the traffic of the developers this charity works with, which publish no such count (addressable_vs_reference).",
+      "formula": "@ai_food_answers.chatgpt_messages_per_day"
     },
     {
       "id": "cooking_share",
-      "domain": "share",
       "section": "reach",
       "label": "Share of those messages asking for recipes or cooking help",
       "format": "percent",
-      "value": 0.009,
-      "kind": "observed",
-      "source": {
-        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Figure 9",
-        "url": "https://www.nber.org/papers/w34255",
-        "page": "Figure 9, p. 16",
-        "quote": "Cooking And Recipes 0.9%",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "OpenAI's classifier put 0.9% of consumer messages from May 2024 to June 2025 in 'Cooking and Recipes' (seeking recipes, cooking instructions or culinary advice). Diet advice is the rows below; product questions (2.1%), shopping agents and attitudes are the side-effect row other_channels_side_effect."
+      "explainer": "The shared figure (facts: ai_food_answers.cooking_share).",
+      "formula": "@ai_food_answers.cooking_share"
     },
     {
       "id": "health_share",
-      "domain": "share",
       "section": "reach",
       "label": "Share of ChatGPT's messages seeking health, fitness, beauty or self-care advice",
       "format": "percent",
-      "value": 0.057,
-      "kind": "observed",
-      "source": {
-        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Figure 9",
-        "url": "https://www.nber.org/papers/w34255",
-        "page": "Figure 9, p. 16",
-        "quote": "Health, Fitness, Beauty Or Self Care 5.7%",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "OpenAI's classifier put 5.7% of consumer messages from May 2024 to June 2025 in 'Health, Fitness, Beauty or Self Care' (advice on physical health, fitness routines, beauty or self-care; its examples include 'Quiero perder peso, ¿cómo empiezo?'). Part of it is advice on what to eat (food_share_of_health)."
+      "explainer": "The shared figure (facts: ai_food_answers.health_share).",
+      "formula": "@ai_food_answers.health_share"
     },
     {
       "id": "food_share_of_health",
-      "domain": "share",
       "section": "reach",
       "label": "Share of those messages asking what to eat (diets, meal plans, nutrition)",
       "format": "percent",
-      "value": {
-        "low": 0.08,
-        "best": 0.2,
-        "high": 0.35
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Appendix A (classifier prompt and examples)",
-        "url": "https://www.nber.org/papers/w34255",
-        "page": "Appendix A",
-        "quote": "Seeking advice or information on physical health, fitness routines, beauty tips, or self-care practices.",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment: the paper gives no split of the health category. Its definition and examples span medical questions, workouts, skin care, stress and weight loss; what to eat runs through weight loss, fitness and health conditions. A fifth, from 8% (mostly medical and beauty questions) to 35% (diet is the commonest health topic people bring to assistants)."
+      "explainer": "The shared figure (facts: ai_food_answers.food_share_of_health).",
+      "formula": "@ai_food_answers.food_share_of_health"
     },
     {
       "id": "diet_open_request_share",
-      "domain": "share",
       "section": "reach",
       "label": "Share of diet-advice messages that leave the food open (plans, what to eat to lose weight)",
       "format": "percent",
-      "value": {
-        "low": 0.4,
-        "best": 0.7,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Appendix A (classifier examples for Health, Fitness, Beauty or Self Care)",
-        "url": "https://www.nber.org/papers/w34255",
-        "page": "Appendix A, p. 47",
-        "quote": "Quiero perder peso, ¿cómo empiezo?",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment: unlike cooking requests, which mostly name a dish (open_request_share), a question about what to eat mostly leaves the foods open: how to start losing weight (the classifier's own example), a week's meal plan, good protein sources. Some name a food ('is chicken healthier than beef?'). 70%, from 40% to 90%."
+      "explainer": "The shared figure (facts: ai_food_answers.diet_open_request_share).",
+      "formula": "@ai_food_answers.diet_open_request_share"
     },
     {
       "id": "diet_vs_cooking_effect",
-      "domain": "positive",
       "section": "reach",
       "label": "Meals changed per changed open diet answer, against a changed open cooking answer",
       "format": "multiple",
-      "value": {
-        "low": 0.2,
-        "best": 0.5,
-        "high": 1
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Appendix A (classifier examples)",
-        "url": "https://www.nber.org/papers/w34255",
-        "page": "Appendix A",
-        "quote": "Quiero perder peso, ¿cómo empiezo?",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment of strength only (how open each kind is, is open_request_share and diet_open_request_share): the cooking chain's plant_option_share and meals_replaced_per_changed_answer stand in for diet advice, which nothing measures. A changed diet answer names foods in general (protein sources, a week's plan) rather than one dish, so fewer of its words become a specific meal, though a plan can touch many meals; and health framing often favours chicken and fish, which an animal-caring model weighs against legumes and tofu. Half a changed open cooking answer's effect, from a fifth to as much."
+      "explainer": "The shared figure (facts: ai_food_answers.diet_vs_cooking_effect).",
+      "formula": "@ai_food_answers.diet_vs_cooking_effect"
     },
     {
       "id": "reference_food_messages_per_year",
@@ -431,23 +582,11 @@
     },
     {
       "id": "usage_growth",
-      "domain": "positive",
       "section": "reach",
       "label": "Growth of that traffic from mid-2025 to the years the changes run (about 2030 to 2035)",
       "format": "multiple",
-      "value": {
-        "low": 1.8,
-        "best": 3.5,
-        "high": 9
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "TechNode (14 July 2026), QuestMobile: China's AI-native apps reach 499 million monthly active users",
-        "url": "https://technode.com/2026/07/14/questmobile-chinas-ai-native-apps-reach-499-million-monthly-active-users/",
-        "quote": "499 million monthly active users by May 2026, up 85.4% from a year earlier",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment: the changes counted start about three years after the gift and run the years-counted slider's span after that, so their traffic is that of roughly 2030 to 2035, measured here from mid-2025, the date of the base count and of addressable_vs_reference. China's AI-native apps' monthly users grew 85.4% in the year to May 2026 (the article cited), and ChatGPT's daily messages 5.8-fold from June 2024 to June 2025 (451 million to 2,627 million; Chatterji et al. 2025, Table 1). Growth slows as the market fills: 3.5 times the mid-2025 level on average over those years (about 20% a year over seven years), from 1.8 (use levels off soon) to 9 (assistants replace search and recipe sites for most food questions)."
+      "explainer": "The shared figure (facts: ai_food_answers.usage_growth).",
+      "formula": "@ai_food_answers.usage_growth"
     },
     {
       "id": "addressable_food_messages_per_year",
@@ -497,44 +636,19 @@
     },
     {
       "id": "open_request_share",
-      "domain": "share",
       "section": "reach",
       "label": "Share of cooking messages that leave the dish open (meal ideas, plans, 'what can I make')",
       "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.25,
-        "high": 0.45
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Chatterji et al. (2025), How People Use ChatGPT, NBER Working Paper 34255, Appendix A (classifier examples for Cooking and Recipes)",
-        "url": "https://www.nber.org/papers/w34255",
-        "page": "Appendix A",
-        "quote": "\"How to cook salmon.\" \"Recipe for lasagna.\" \"Is turkey bacon halal?\"",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment: no published count splits chatbot food requests into named dishes and open ones (a search of 2026-12-01 found only small lab studies). All five of the classifier's example cooking prompts name a dish or a technique; open requests (meal ideas for the week, what to make with what is in the fridge, a meal plan) are a large minority. A quarter, from 10% to 45%."
+      "explainer": "The shared figure (facts: ai_food_answers.open_request_share).",
+      "formula": "@ai_food_answers.open_request_share"
     },
     {
       "id": "plant_option_share",
-      "domain": "share",
       "section": "reach",
       "label": "Share of open requests a model trained for care toward animals answers with a plant-based option it would otherwise not give",
       "format": "percent",
-      "value": {
-        "low": 0.05,
-        "best": 0.2,
-        "high": 0.45
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Your AI Travel Agent Would Book You a Bullfight: An Agentic Benchmark for Implicit Animal Welfare in Frontier AI Models (TAC), arXiv 2606.18142",
-        "url": "https://arxiv.org/abs/2606.18142",
-        "quote": "raised welfare rates from 32 to 80 percentage points",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment, anchored on the one test of how a welfare instruction changes models' everyday choices: in the TAC agentic booking benchmark, nine frontier models mostly chose the option that harms animals, and giving them an ethical-brand persona raised welfare-respecting choices by 32 to 80 percentage points, 53 on average (the paper cited). Training is lighter than an explicit persona, developers train against unprompted moralising, and some open answers already include a vegetarian dish, so the added share is well below that: 20%, from 5% (the behaviour shows only when animals are named) to 45% (close to the persona's effect)."
+      "explainer": "The shared figure (facts: ai_food_answers.plant_option_share).",
+      "formula": "@ai_food_answers.plant_option_share"
     },
     {
       "id": "share_answers_changed",
@@ -546,87 +660,38 @@
     },
     {
       "id": "smd_map_reduction",
-      "domain": "positive",
       "section": "reach",
       "label": "Effect of a deliberate intervention on eating animal products (standardised mean difference)",
       "format": "number",
-      "value": {
-        "low": 0.02,
-        "best": 0.07,
-        "high": 0.12
-      },
-      "kind": "observed",
-      "source": {
-        "title": "Green, Smith and Mathur (2025), Meaningfully reducing consumption of meat and animal products is an unsolved problem: A meta-analysis, Appetite",
-        "url": "https://doi.org/10.1016/j.appet.2025.108233",
-        "quote": "The pooled effect of all 112 interventions on MAP consumption is quite small",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "The pooled effect of 112 randomised interventions (leaflets, videos, messages, menu changes) on meat and animal-product consumption measured a day or more later: a standardised mean difference of 0.07, 95% CI 0.02 to 0.12 (the meta-analysis cited)."
+      "explainer": "The shared figure (facts: ai_food_answers.smd_map_reduction).",
+      "formula": "@ai_food_answers.smd_map_reduction"
     },
     {
       "id": "sd_map_oz_week",
-      "domain": "positive",
       "section": "reach",
       "label": "Spread (standard deviation) of weekly meat and animal-product consumption in such trials (ounces a week)",
       "format": "number",
       "unit": "oz / week",
-      "value": {
-        "low": 25,
-        "best": 36.6,
-        "high": 50
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "Mathur, Peacock, Robinson and others (2021), Effectiveness of a Theory-Informed Documentary to Reduce Consumption of Meat and Animal Products: Three Randomized Controlled Experiments, Nutrients 13(12):4555, Study 1",
-        "url": "https://doi.org/10.3390/nu13124555",
-        "page": "Study 1, section 2.2.5",
-        "quote": "estimated intervention effect of − 8.78 oz/week; 95% CI: [ − 17.28, − 0.27 ]; p = 0.043 ; SMD = − 0.24",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our calculation: in the documentary trial's Study 1, a difference of 8.78 ounces a week was a standardised 0.24, so one standard deviation is about 8.78 ÷ 0.24 = 36.6 ounces a week (the paper cited, a US online sample, one of the trials the meta-analysis pools). Range ours, 25 to 50, for other trials' populations and measures."
+      "explainer": "The shared figure (facts: ai_food_answers.sd_map_oz_week).",
+      "formula": "@ai_food_answers.sd_map_oz_week"
     },
     {
       "id": "oz_per_meal",
-      "domain": "positive",
       "section": "reach",
       "label": "Ounces of animal products (meat, fish, dairy, eggs) in a meal",
       "format": "number",
       "unit": "oz / meal",
-      "value": {
-        "low": 3,
-        "best": 5,
-        "high": 8
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Illinois Department of Public Health, Serving size misconceptions: protein (after the USDA's recommendations)",
-        "url": "https://idph.illinois.gov/HealthWellness/ServingSizeMisconceptions_Protien.pdf",
-        "quote": "3 Ounces Poultry or Meat",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment, to turn ounces into meals: the trial's ounces count all meats and animal products, dairy and eggs included, so a meal's animal-product ounces exceed a 3-ounce serving of meat or poultry (the size of a deck of cards, the sheet cited, which also notes that most Americans eat more than that). 5 ounces, from 3 (meat only) to 8 (a meal with meat and cheese or milk)."
+      "explainer": "The shared figure (facts: ai_food_answers.oz_per_meal).",
+      "formula": "@ai_food_answers.oz_per_meal"
     },
     {
       "id": "intervention_weeks",
-      "domain": "positive",
       "section": "reach",
       "label": "Weeks a deliberate intervention's effect lasts",
       "format": "number",
       "unit": "weeks",
-      "value": {
-        "low": 1,
-        "best": 2,
-        "high": 8
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Mathur, Peacock, Robinson and others (2021), Nutrients 13(12):4555",
-        "url": "https://doi.org/10.3390/nu13124555",
-        "page": "Studies 1 and 3: consumption measured 12 and 14 days after the intervention",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment: the trials measure consumption a day to a few weeks after the intervention (the documentary trial at 12 and 14 days), so the pooled effect is a short-run one; two weeks, from one (it fades at once) to eight (it lasts a couple of months)."
+      "explainer": "The shared figure (facts: ai_food_answers.intervention_weeks).",
+      "formula": "@ai_food_answers.intervention_weeks"
     },
     {
       "id": "meals_per_intervention",
@@ -639,23 +704,11 @@
     },
     {
       "id": "answer_vs_intervention",
-      "domain": "share",
       "section": "reach",
       "label": "Strength of one changed answer against one deliberate intervention",
       "format": "percent",
-      "value": {
-        "low": 0.002,
-        "best": 0.015,
-        "high": 0.06
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Karakaş and Jaeger (2025), Changes in attitudes toward meat consumption after chatting with a large language model, Social Influence",
-        "url": "https://doi.org/10.1080/15534510.2025.2475802",
-        "quote": "participants (n = 101) reported weaker commitment to eating meat",
-        "retrieved": "2026-12-01"
-      },
-      "explainer": "Our judgment: a deliberate intervention holds a person's attention on reasons to eat fewer animal products for minutes (a video, a leaflet, a message series); a changed answer offers a plant-based dish in passing, once, to someone who came for a meal, though at the moment the meal is chosen and sometimes for a meal that feeds two or three people. A five- to ten-minute conversation with ChatGPT-4o about eating meat weakened participants' commitment to it (the paper cited, attitudes only, no control group), a health-coach chatbot persona moved choices toward vegetable dishes in a menu task (Guo and Wan 2025), and an LLM nutrition chatbot changed diets no more than a rule-based one over seven weeks (Li et al. 2025). 1.5% of an intervention's effect, from 0.2% to 6%."
+      "explainer": "The shared figure (facts: ai_food_answers.answer_vs_intervention).",
+      "formula": "@ai_food_answers.answer_vs_intervention"
     },
     {
       "id": "meals_replaced_per_changed_answer",
@@ -710,6 +763,130 @@
       "format": "percent",
       "formula": "@sad_factors.production_response",
       "explainer": "Fewer meals bought lowers production by less than one for one, because prices fall and others buy more (Norwood and Lusk 2011)."
+    },
+    {
+      "id": "kg_per_tonne",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Kilograms per tonne",
+      "format": "number",
+      "value": 1000,
+      "kind": "observed",
+      "source": {
+        "title": "NIST, SI units: mass",
+        "url": "https://www.nist.gov/pml/owm/si-units-mass",
+        "quote": "1 tonne (metric ton) = 1000 kilograms",
+        "retrieved": "2026-11-15"
+      }
+    },
+    {
+      "id": "land_meat_meal_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Climate and health: share of the meals replaced that would have had meat or poultry",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: in China land meat is the largest part of the animal foods eaten (70.7 kg of meat a person in 2024 against 42.2 kg of fish and seafood live weight; Our World in Data's copy of FAOSTAT, the source of facts: diet_effects.cn_kg_co2e_per_kg_meat), and most home-cooked and takeaway dishes with animal products have some pork or chicken; the rest have only eggs, dairy or fish. 60%, from 40% to 80%."
+    },
+    {
+      "id": "meat_per_meal_kg",
+      "section": "effect",
+      "label": "Health and climate: meat per meal, carcass weight",
+      "format": "number",
+      "formula": "@diet_effects.meat_per_meal_kg",
+      "unit": "kg / meal",
+      "explainer": "The shared figure (facts/diet_effects.json)."
+    },
+    {
+      "id": "cn_kg_co2e_per_kg_meat",
+      "section": "effect",
+      "label": "Climate: greenhouse gases per kg of meat in China's mix, net of the plant-based replacement",
+      "format": "number",
+      "formula": "@diet_effects.cn_kg_co2e_per_kg_meat",
+      "unit": "kg CO2e / kg",
+      "explainer": "The shared figure for Chinese eaters (facts: diet_effects.cn_kg_co2e_per_kg_meat): China's 2024 meat supply by type (55% pork, 27% poultry, 12% beef, 5% mutton) at the shared per-kg figures, without land-use change. Most of the developers' users are in China; Mistral's European users eat a little more beef, inside the range."
+    },
+    {
+      "id": "fish_share_other_meals",
+      "domain": "share",
+      "section": "effect",
+      "label": "Climate and health: share of the meals without land meat that would have had fish",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.35,
+        "high": 0.55
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: of the meals replaced that have no meat or poultry, the share with fish or seafood rather than only eggs or dairy. China's fish and seafood supply is large, 42.2 kg live weight a person in 2024 against 70.7 kg of meat (Our World in Data's copy of FAOSTAT), and its egg supply about 20 kg; dairy is small. At the shared 0.2 kg a fish meal and about 0.12 kg of egg in an egg dish, fish and egg meals are about as many, but much fish is eaten in dishes that also have meat (counted as meat meals). 35%, from 15% to 55%."
+    },
+    {
+      "id": "seafood_per_meal_kg",
+      "section": "effect",
+      "label": "Health and climate: fish per fish meal, live weight",
+      "format": "number",
+      "formula": "@diet_effects.seafood_per_meal_kg",
+      "unit": "kg / meal",
+      "explainer": "The shared figure (facts/diet_effects.json)."
+    },
+    {
+      "id": "seafood_net_kg_co2e_per_kg",
+      "section": "effect",
+      "label": "Greenhouse gases avoided per kg of fish displaced, net of the alternative (kg CO2e per kg live weight)",
+      "format": "number",
+      "formula": "@diet_effects.seafood_net_kg_co2e_per_kg",
+      "unit": "kg CO2e / kg",
+      "explainer": "The shared figure (facts: diet_effects.seafood_net_kg_co2e_per_kg): farmed fish about 6-7 kg CO2e per kg live weight, wild capture about 2, net of the alternative. China's fish is mostly farmed, so its figure is probably above the shared best guess, inside the range."
+    },
+    {
+      "id": "fish_meal_kg_co2e",
+      "section": "effect",
+      "label": "Climate: greenhouse gases avoided per fish meal given up, net",
+      "format": "number",
+      "formula": "seafood_per_meal_kg * seafood_net_kg_co2e_per_kg",
+      "unit": "kg CO2e / meal",
+      "explainer": "The shared fish in a seafood meal (facts: diet_effects.seafood_per_meal_kg, live weight), the same portion the health row reads, times the shared emissions per kg."
+    },
+    {
+      "id": "other_meal_kg_co2e",
+      "section": "effect",
+      "label": "Climate: greenhouse gases avoided per meal given up with only eggs, dairy or fish, net",
+      "format": "number",
+      "formula": "(1 - fish_share_other_meals) * @diet_effects.egg_kg_co2e_per_meal + fish_share_other_meals * fish_meal_kg_co2e",
+      "unit": "kg CO2e / meal",
+      "explainer": "The meals without land meat, by their mix: egg and dairy meals at the shared egg meal (facts: diet_effects.egg_kg_co2e_per_meal; in China eggs are far more common than dairy), fish meals at the shared seafood portion times the shared emissions per kg (fish_meal_kg_co2e), weighted by the share that are fish."
+    },
+    {
+      "id": "kg_co2e_per_meal",
+      "section": "effect",
+      "label": "Climate: greenhouse gases avoided per animal-product meal replaced, net of the plant-based meal",
+      "format": "number",
+      "formula": "land_meat_meal_share * meat_per_meal_kg * cn_kg_co2e_per_kg_meat + (1 - land_meat_meal_share) * other_meal_kg_co2e",
+      "unit": "kg CO2e / meal",
+      "explainer": "Meat meals at the shared Chinese figure per kg times the shared meat per meal, the other meals at their mix of eggs and fish above: about 1 kg."
+    },
+    {
+      "id": "health_dalys_per_kg_meat",
+      "section": "effect",
+      "label": "Health, side effect: healthy years gained by eaters per kg of land meat not eaten",
+      "format": "number",
+      "formula": "@diet_effects.health_dalys_per_kg_meat",
+      "explainer": "The shared judgment (facts/diet_effects.json): red and processed meat's burden in GBD 2021 against poultry's none and the weak evidence for unprocessed red meat. China's meat is mostly pork, red meat, so the shared figure is if anything low here. A side effect, weighed by the shared slider.",
+      "side_effect": "added"
+    },
+    {
+      "id": "seafood_health_dalys_per_kg",
+      "section": "effect",
+      "label": "Health, side effect: healthy years gained by eaters per kg of fish not eaten (a loss: omega-3)",
+      "format": "number",
+      "formula": "@diet_effects.seafood_health_dalys_per_kg",
+      "explainer": "The shared figure (facts/diet_effects.json). A side effect, weighed by the shared slider.",
+      "side_effect": "added"
     },
     {
       "id": "years_of_impact",
@@ -978,13 +1155,37 @@
       "explainer": "Our judgment of a system effect, with no study to anchor it: a developer embarrassed by complaints about its model's answers on food may turn away from other groups' later asks. 1% off the result, from none to 5%."
     },
     {
+      "id": "open_weight_apps_side_effect",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: apps and fine-tunes built on the open weights",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.2,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "explainer": "Our judgment of a route carried as a catch-all (its share of the total is under a fifth): the reach counts only the developers' own assistants (addressable_vs_reference, from their monthly users), but Qwen's and DeepSeek's open weights also run in other companies' apps and fine-tunes, which keep part of the trained behaviour (implementation_adj covers how much of it survives, not their extra traffic). No count of the food questions those apps answer exists: OpenRouter's usage study found Chinese open-weight models averaged about 13% of the tokens routed through it over a year to late 2025, up to nearly 30% in some weeks (https://openrouter.ai/state-of-ai), but most of that is coding and role-play, and it gives no ratio to the developers' own traffic. 20% on top of the modelled result, from none to 60%. It multiplies the climate and health sides too."
+    },
+    {
+      "id": "credited_meals",
+      "section": "outcome",
+      "label": "Meals no longer produced, credited",
+      "format": "number",
+      "formula": "meals_replaced_per_year * discounted_years * production_response * total_adj * (1 + backlash_adj) * (1 + other_channels_side_effect + open_weight_apps_side_effect + developer_turn_away_side_effect)",
+      "unit": "meals",
+      "explainer": "Meals replaced a year × discounted years the changes count × the fall in production × the adjustments × users' backfire, with the side effects added. The animals, the tonnes and the eaters' health are three final changes of these same meals, each counted once from this row."
+    },
+    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Suffering averted (SADs)",
       "format": "number",
-      "formula": "meals_replaced_per_year * discounted_years * sads_per_meal * production_response * total_adj * (1 + backlash_adj) * (1 + other_channels_side_effect + developer_turn_away_side_effect)",
+      "formula": "credited_meals * sads_per_meal",
       "unit": "SADs",
-      "explainer": "Meals replaced a year × discounted years the changes count × SADs averted per meal × the fall in production × the adjustments × users' backfire, with the side effects added."
+      "explainer": "The credited meals × SADs averted per meal."
     },
     {
       "id": "sads_per_dollar",
@@ -993,6 +1194,24 @@
       "format": "number",
       "formula": "outcome_total / cost_total",
       "unit": "SADs / $"
+    },
+    {
+      "id": "tco2e_total",
+      "section": "outcome",
+      "label": "Greenhouse gases avoided (tonnes CO2e)",
+      "format": "number",
+      "formula": "credited_meals * kg_co2e_per_meal / kg_per_tonne",
+      "unit": "tCO2e",
+      "explainer": "The same meals as the animals' side, with the same persistence, production response and adjustments."
+    },
+    {
+      "id": "dalys_total",
+      "section": "outcome",
+      "label": "Eaters' healthy years gained",
+      "format": "number",
+      "formula": "credited_meals * (land_meat_meal_share * meat_per_meal_kg * health_dalys_per_kg_meat + (1 - land_meat_meal_share) * fish_share_other_meals * seafood_per_meal_kg * seafood_health_dalys_per_kg)",
+      "unit": "DALYs",
+      "explainer": "Through the production response, since others eat a little more as prices fall; land meat at the shared per-kg figure, fish meals at the shared omega-3 loss. A side effect, weighed by the shared slider."
     },
     {
       "id": "staff_cost_share",
@@ -1078,13 +1297,68 @@
       "explainer": "Ambitious Impact's species weight (2024 SADs, the version of the shared figure above) taken out and Rethink Priorities' (relative to a chicken) put in. The formula is the standard one; don't edit it except the version, which must match the SAD figure's."
     },
     {
+      "id": "methane_share",
+      "section": "species",
+      "label": "Climate: methane's share of the tonnes",
+      "format": "percent",
+      "formula": "@diet_effects.methane_share",
+      "explainer": "The shared figure (facts: diet_effects.methane_share), read by the tonnes' bridge."
+    },
+    {
+      "id": "air_pollution_weight",
+      "section": "species",
+      "label": "Climate: air pollution from farm ammonia, per the site's tonne",
+      "format": "number",
+      "formula": "@diet_effects.air_pollution_weight",
+      "explainer": "The shared figure (facts: diet_effects.air_pollution_weight), read by the tonnes' bridge."
+    },
+    {
+      "id": "extra_deaths_per_tco2e",
+      "section": "species",
+      "label": "Climate: other deaths per tonne",
+      "format": "number",
+      "formula": "0",
+      "explainer": "0: the ammonia's deaths are in air_pollution_weight, so nothing is counted twice."
+    },
+    {
+      "id": "tco2e_bridged",
+      "section": "species",
+      "label": "Climate: tonnes avoided per dollar you give",
+      "format": "number",
+      "formula": "tco2e_total / cost_total * donor_cost_share"
+    },
+    {
+      "id": "ced_from_tco2e",
+      "section": "species",
+      "label": "Climate: the tonnes, in this model's unit",
+      "format": "number",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one."
+    },
+    {
+      "id": "dalys_bridged",
+      "section": "species",
+      "label": "Health: eaters' healthy years per dollar you give",
+      "format": "number",
+      "formula": "dalys_total / cost_total * donor_cost_share * (1 + $discount_rate) ^ -@diet.meat_health_lag_years",
+      "explainer": "Eaters' health gains come years after the diet change (@diet.meat_health_lag_years), discounted at the shared rate."
+    },
+    {
+      "id": "ced_from_daly",
+      "section": "species",
+      "label": "Health: eaters' healthy years, in this model's unit",
+      "format": "number",
+      "formula": "dalys_bridged * ($uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from healthy years into this model's unit (docs/normalization.md 2.6)."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_fish + ced_chicken + ced_pig",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly",
       "unit": "chicken pain days / $",
-      "explainer": "Every species, already in chicken pain days."
+      "explainer": "Every species, already in chicken pain days, plus the tonnes and the eaters' health through their bridges."
     }
   ],
   "output": {

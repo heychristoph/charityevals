@@ -14,6 +14,28 @@ We chose carp in Andhra Pradesh over shrimp in India, Indonesia or Vietnam becau
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Carp farmers act on dawn water tests: fewer days of low oxygen | modelled | 2% | the owner's idea; about 2% of the result |
+| Farmers lose fewer fish and make fewer distress sales: income | modelled | 87% | about 98% of the result |
+| Intensification: surer oxygen lets farmers stock more fish | in a catch-all | under 1% | -10% of the fish part, a side-effect row |
+| Wrong AI answers harm fish and farms | in a catch-all | 3% | -3% of both parts, a side-effect row |
+| A state fisheries department or a feed company distributes the adviser to more farms | left out | 9% | about +8% to +10%, no anchor for the chance; a branch once a partner is named |
+| Fish Welfare Initiative or others use the adviser to scale their own work | left out | 3% | about +3%, no anchor |
+| Aggregated dawn readings improve the shared carp water-quality figure and others' targeting | left out | unsized | unsized; the fish are 2% of the result |
+| Stocking density and harvest handling advice | left out | under 1% | a few percent of the fish part |
+| Antibiotic and chemical use | left out | unsized | sign unclear, small |
+| Farm workers and consumers | left out | unsized | small, sign unclear |
+| Reputational harm from an AI error | left out | unsized | unsized |
+| Spread to shrimp and other states | ruled out | — | plausibly ×1.5 to 2.5, but no anchor for losses advice can avert: its own idea model |
+| Version: poorer smallholders (Bangladesh, Nigeria), where a dollar of income weighs more | ruled out | — | higher value per dollar of income, no evidence base: unsized |
+
+**The version modelled.** Carp farmers in Andhra Pradesh, where Fish Welfare Initiative's published water-quality ranges give the fish figure. At the site's default weights the model is mostly a farm-income programme, so the version that does the most good is the one with the largest avertable loss per poor household. A shrimp version or one for poorer smallholders elsewhere might do more, but nothing anchors the losses advice could avert there; each would need its own model.
+
+**Counting each change once, and the ceiling.** The fish and the farmers share the same farms and practice, each counted once in its own unit with its own credit share. A partner's distribution would count only farms beyond the charity's own. The farms served ({{row:animals_affected_per_year}} fish a year) are a small fraction of the state's carp farming.
+
 A farm that tests its water and corrects it promptly spares its fish days of low oxygen, high ammonia and the disease poor water brings. Fish Welfare Initiative does this work by visiting each of its roughly 180 farms monthly (weekly for farms with repeated problems), testing the water itself and asking for corrective action ([2025 report](https://www.fishwelfareinitiative.org/post/m-e-january2026)); its farm programme cost about $112,000 in 2023 for about 150 farms, some $750 a farm-year.
 
 What the AI changes:
@@ -66,12 +88,15 @@ About one draw in five of the simulation is zero, where the new charity closes.
 - **Density and handling advice**: the adviser would also give density limits and gentler netting, but density cannot be checked by phone and the shared figure covers water only.
 - **Farms served after year five**: later money's. The part of the practice farms keep after the service ends is counted, with a judged share.
 - **Shrimp and other states**: a shrimp version needs its own figure and model.
+- **Others distributing the adviser**: a state fisheries department or a feed company taking it to more farms (about +8% to +10%, no anchor for the chance), or Fish Welfare Initiative using it (about +3%): left out.
+- **What the readings teach**: aggregated dawn readings could narrow the shared carp figure; unsized.
 - **Antibiotics and chemicals**: better water may cut treatments, or advice may prompt them.
+- **Farm workers and consumers**: small, sign unclear.
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site; the founders' forgone pay counts when credit by share of resources is on.
 
 ### How this model was checked
 
-Preflight passes. An independent audit (audit-cea, idea models) found in its first round: the farmers' own income gain cut by the mobiliser's share, as if they were a third party in their own gain (now credited as a service's users, the fish keeping the mobiliser's share); the years a farm is served capped by the setting for won reforms (the served years are now a delivery flow, never capped; only the part of the practice kept after the service ends is counted until that setting runs out, a better fix than dropping the setting, which the template requires and which has a real question to answer there); the farmers' net gain a bare judgment (now built from the FAO survey's own losses and pumping costs, which raised it); the farmers' consumption above the survey's margins (now from them, lowered); and, smaller, the years served per farm, the reach against Fish Welfare Initiative's in fish, the AI-error harm to farmers, the shared figure's case against fewer poor-water days, and some sources. Its second round accepted those fixes and found one more: the saved losses were counted at their full sale value, though a saved fish still eats feed and is harvested (now netted, {{row:averted_loss_margin_share}} of the value kept, which lowered the farmers' gain by about 30%). Smaller: the gain is now valued on the log scale of the household's consumption rather than at the marginal rate (about 7% lower), the share of practice kept after service now allows for farms leaving carp farming (20% to 15%), and some leftover text was corrected. Its third round accepted those and found the household a typed five that also fixed the consumption per person: it now reads India's shared household size times a judged ratio anchored on Andhra Pradesh's 3.5, and the consumption per person follows from the household's, so a smaller household shares the same income (about 12% lower). Smaller: the log is now taken of the gain each farm actually gets at the practice it achieves, rather than of the full-practice gain scaled afterwards (about 5% higher).
+Preflight passes. An independent audit (audit-cea, idea models) found in its first round: the farmers' own income gain cut by the mobiliser's share, as if they were a third party in their own gain (now credited as a service's users, the fish keeping the mobiliser's share); the years a farm is served capped by the setting for won reforms (the served years are now a delivery flow, never capped; only the part of the practice kept after the service ends is counted until that setting runs out, a better fix than dropping the setting, which the template requires and which has a real question to answer there); the farmers' net gain a bare judgment (now built from the FAO survey's own losses and pumping costs, which raised it); the farmers' consumption above the survey's margins (now from them, lowered); and, smaller, the years served per farm, the reach against Fish Welfare Initiative's in fish, the AI-error harm to farmers, the shared figure's case against fewer poor-water days, and some sources. Its second round accepted those fixes and found one more: the saved losses were counted at their full sale value, though a saved fish still eats feed and is harvested (now netted, {{row:averted_loss_margin_share}} of the value kept, which lowered the farmers' gain by about 30%). Smaller: the gain is now valued on the log scale of the household's consumption rather than at the marginal rate (about 7% lower), the share of practice kept after service now allows for farms leaving carp farming (20% to 15%), and some leftover text was corrected. Its third round accepted those and found the household a typed five that also fixed the consumption per person: it now reads India's shared household size times a judged ratio anchored on Andhra Pradesh's 3.5, and the consumption per person follows from the household's, so a smaller household shares the same income (about 12% lower). Smaller: the log is now taken of the gain each farm actually gets at the practice it achieves, rather than of the full-practice gain scaled afterwards (about 5% higher). A steelman route audit (2026-12-03) listed every route again from the owner's row and the lenses and found nothing large to add; the routes table above records each, with the shrimp and poorer-farmer versions flagged as possible models of their own.
 
 ### Sources
 

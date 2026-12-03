@@ -496,7 +496,7 @@
       "id": "research_side_effects",
       "domain": "signed",
       "section": "effect",
-      "label": "Side effects beyond the spending counted, as a share of its value",
+      "label": "Side effects of the roadmap within the years counted (new money, pilots, harms), as a share of the spending's value",
       "format": "percent",
       "value": {
         "low": -0.2,
@@ -505,7 +505,7 @@
       },
       "kind": "judgment",
       "side_effect": "added",
-      "explainer": "Good and harm the spending changed leaves out. Positive: conservation technology groups (drone and camera-trap networks, wildlife disease programmes) that add welfare measures to their monitoring because of it; funders it brings into the field; datasets that later tools are trained on. Negative: interventions in the wild whose effects on other animals are hard to foresee (Rethink Priorities' shallow reviews warn that some fertility control could lower welfare), drones disturbing the animals they watch, and a 'robots in nature' framing that could cost the field credibility with ecologists. Research that points the wrong way is evidence_adj, and the roadmap's use after the fifth year isn't counted at all. +5% (-20% to +40%), our judgment: the uses are real but small next to the spending counted in the first five years, and the harms about as large."
+      "explainer": "Good and harm within the years counted that the spending changed leaves out, a judgment netting three parts. New money drawn into the field (a quick estimate valued as moved money): funders new to wild animal welfare putting about $350,000 ($100,000 to $1 million) into its technology work over the five years, the Wildlife Technology Fund's 2026 launch showing such money exists, × the roadmap's part in their decisions (share_changed's 10%) × the share no other organisation's work would have brought (counterfactual_adj's 60%), about $21,000, or +14% of the spending changed; a new dollar's gain over the funder's alternative (an ordinary charity) is taken as about a shifted dollar's. Small pilots adopted within the five years, about +1%. Harm: drones disturbing the animals they watch, early interventions whose effects on other animals are hard to foresee (Rethink Priorities' shallow reviews warn that some fertility control could lower welfare), and a 'robots in nature' framing that could cost the field credibility with ecologists, about -10%. Conservation monitoring groups adding welfare measures are not here: like the ruled-out camera-trap scoring version, their value runs through interventions after the years counted (build-idea-cea I1), so the route is left out. Research that points the wrong way is evidence_adj; careers are left out (careers_changed). Net +5% (-20% to +40%), our judgment; the reference class for the new money is the field's own recent entrants (the Wildlife Technology Fund)."
     },
     {
       "id": "value_global_health",
@@ -574,10 +574,10 @@
     {
       "id": "careers_changed",
       "section": "careers",
-      "label": "Careers changed to high-impact work in the year modelled",
+      "label": "Careers changed into wild animal welfare work over the years counted",
       "format": "integer",
-      "explainer": "0: the charity changes no careers it counts; engineers and data scientists who move into wild animal welfare after working with it are in the side effects.",
-      "formula": "0"
+      "formula": "0",
+      "explainer": "0, as for every research or policy organisation in the family that runs no careers programme (Rethink Priorities, the Center for Global Development, LEEP and the others): engineers, data scientists and ecologists the charity contracts or meets at its workshops who later move into wild animal welfare work are a route left out with its size (about 21% of the result at 1.5 careers over five years), pending a template proposal (.claude/skills/build-cea/templates/proposals/2026-12-03-research-org-careers-moved.md) that the family count careers a research organisation moves through its contracts and workshops. Counting them here alone would rank the idea above those organisations for a counting rule, not for its work."
     },
     {
       "id": "career_forgone_pay",
@@ -585,7 +585,7 @@
       "label": "Pay a career changer gives up per year (US$)",
       "format": "usd",
       "formula": "@meta.career_forgone_pay_default",
-      "explainer": "The site's shared default (facts/meta.json) while careers_changed is 0: this roadmap charity changes no careers it counts, so this multiplies nothing."
+      "explainer": "The site's shared default (facts/meta.json): no data on the careers this charity would change, so the site's default for a model without career data."
     },
     {
       "id": "career_years_stayed",
@@ -594,7 +594,7 @@
       "format": "number",
       "formula": "@meta.career_years_stayed_default",
       "unit": "years",
-      "explainer": "The site's shared default (facts/meta.json) while careers_changed is 0: this roadmap charity changes no careers it counts, so this multiplies nothing."
+      "explainer": "The site's shared default (facts/meta.json): no data on the careers this charity would change, so the site's default for a model without career data."
     },
     {
       "id": "career_counterfactual_share",
@@ -602,7 +602,7 @@
       "label": "Share of the career changes the charity caused",
       "format": "percent",
       "formula": "@meta.career_counterfactual_share_default",
-      "explainer": "The site's shared default (facts/meta.json) while careers_changed is 0: this roadmap charity changes no careers it counts, so this multiplies nothing."
+      "explainer": "The site's shared default (facts/meta.json): no data on the careers this charity would change, so the site's default for a model without career data."
     },
     {
       "id": "career_years",
@@ -620,7 +620,7 @@
       "format": "small",
       "formula": "moved_dollar_value",
       "unit": "units of value / $",
-      "explainer": "Unused while careers_changed is 0; it reads the destinations the money goes to."
+      "explainer": "The new employers' work is wild animal welfare work, valued as the spending the roadmap changes is: the animal-welfare portfolio, read live."
     },
     {
       "id": "career_change_value",
@@ -637,15 +637,16 @@
       "label": "Counted less where the outcome isn't measured for this charity",
       "format": "percent",
       "formula": "$missing_data_discount",
-      "explainer": "Unused: no careers changed (careers_changed is 0), so this row multiplies nothing."
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): no charity runs this yet, so the careers changed are a judgment, not a count."
     },
     {
       "id": "careers_value",
       "section": "careers",
       "label": "Value of the career changes (units of value)",
       "format": "number",
-      "formula": "careers_changed * career_change_value * careers_missing_data_adj",
-      "unit": "units of value"
+      "formula": "careers_changed * career_change_value * careers_missing_data_adj * success_adj",
+      "unit": "units of value",
+      "explainer": "Careers changed × the value of one × the missing-data step × the one shared success step (idea-rows.md I4). 0 while careers_changed is 0."
     },
     {
       "id": "evidence_adj",
@@ -760,7 +761,7 @@
       "format": "number",
       "formula": "downstream_value * total_adj + moved_value + careers_value",
       "unit": "units of value",
-      "explainer": "The policy branch and careers are empty; the spending the roadmap changed counts its own adjustments (moved_value)."
+      "explainer": "The policy branch is empty; the spending the roadmap changed counts its own adjustments (moved_value), and careers_value is 0 (careers_changed)."
     },
     {
       "id": "uov_per_dollar",
@@ -828,19 +829,168 @@
       "note": "Left out because an idea counts only the spending changed within the years its budget pays for (build-idea-cea I1), as for a roadmap kept up only while funded. It would raise the result."
     },
     {
-      "what": "The technology's later use: technologies (drone-delivered vaccines, euthanasia of dying animals, automated welfare monitoring) used on wild animals once they are capable and cheap enough, partly because the roadmap prepared the way",
-      "handling": "left-out",
-      "note": "The idea's long-run purpose, left out because an idea counts only what its first five years' budget buys (build-idea-cea I1) and no evidence sizes how much sooner a roadmap brings a technology into use. It would raise the result, by an amount no one can yet tell."
-    },
-    {
-      "what": "New money drawn into wild animal welfare (technology funders, conservation technology groups adding welfare measures) because of the roadmap",
-      "handling": "partial",
-      "note": "Carried only in the side effects (research_side_effects), not counted as money moved: no source sizes it. Counting it would raise the result."
+      "what": "New money drawn into wild animal welfare (technology funders, conservation technology groups)",
+      "handling": "catch-all",
+      "note": "Carried in the side effects (research_side_effects), not as money moved: about $350,000 of new money over five years × the roadmap's 10% part × 60% no one else's, about +14% of the spending's value. It raises the result.",
+      "share": 0.09,
+      "of": "result"
     },
     {
       "what": "The value of a dollar of wild animal welfare spending changed",
       "handling": "stand-in",
       "note": "Valued at the animal-welfare portfolio's gain over an ordinary animal charity, read live (the shared rule for spending research changes within a cause), because no wild animal welfare charity's result stands for the field's average use of money. Either direction."
+    },
+    {
+      "what": "Pilots adopted within the years counted",
+      "handling": "catch-all",
+      "share": 0.006,
+      "of": "result",
+      "note": "Small pilots of a tool (rodent fertility control instead of poison, for example) within the five years: about +1%, in research_side_effects. It raises the result slightly."
+    },
+    {
+      "what": "Harm: interventions with unforeseen ecological effects; credibility cost with ecologists",
+      "handling": "catch-all",
+      "share": 0.06,
+      "of": "result",
+      "note": "About -10% of the spending's value, netted in research_side_effects. It lowers the result."
+    },
+    {
+      "what": "Frontier labs build the datasets, training environments and benchmarks the roadmap names",
+      "handling": "left-out",
+      "note": "The source hopes labs find the roadmap's datasets and benchmarks useful; the payoff comes after the years counted and no anchor sizes it. It would raise the result."
+    },
+    {
+      "what": "Wildlife agencies adopt welfare-led tools",
+      "handling": "left-out",
+      "note": "After the years counted; unsized. It would raise the result."
+    },
+    {
+      "what": "The technology's later use: technologies (drone-delivered vaccines, euthanasia of dying animals, automated welfare monitoring) used on wild animals once they are capable and cheap enough, partly because the roadmap prepared the way",
+      "handling": "left-out",
+      "note": "The idea's long-run purpose, left out because an idea counts only what its first five years' budget buys (build-idea-cea I1) and no evidence sizes how much sooner a roadmap brings a technology into use. It would raise the result, by an amount no one can yet tell."
+    },
+    {
+      "what": "Technologists and scientists move into wild animal welfare work through the roadmap, its workshops and contracts",
+      "handling": "left-out",
+      "note": "About 21% of the result if counted (1.5 careers over five years, 0.3 to 5). Left out because no research organisation in the family counts careers it runs no programme for; pending a template proposal (.claude/skills/build-cea/templates/proposals/2026-12-03-research-org-careers-moved.md). It would raise the result."
+    },
+    {
+      "what": "Conservation monitoring adds welfare measures",
+      "handling": "left-out",
+      "note": "Conservation and wildlife research groups adding a welfare measure to their monitoring because of the roadmap: the data's value comes through interventions after the years counted (I1), as for the ruled-out camera-trap version; under 1% within them. It would raise the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Funders and groups change how wild animal welfare money is spent because of the roadmap",
+      "actor": "wild animal welfare funders, research and policy groups",
+      "outcome": "money shifted",
+      "sign": "good",
+      "share": 0.64,
+      "decision": "modelled",
+      "rows": [
+        "informed_money",
+        "informed_money_value",
+        "moved_value"
+      ],
+      "note": "The model's main route: the spending changed, valued at the gain over where it would have gone."
+    },
+    {
+      "route": "Technologists and scientists move into wild animal welfare work through the roadmap, its workshops and contracts",
+      "actor": "engineers, data scientists, ecologists",
+      "outcome": "careers changed",
+      "sign": "good",
+      "share": 0.21,
+      "decision": "left-out",
+      "note": "Sized at about 21% of the result if counted (1.5 careers over five years, 0.3 to 5, at the site's career step with the one shared success step), but left out: no other research organisation in the family counts careers it doesn't run a programme for, and counting them in one idea alone would rank it for a counting rule (impact-routes.md section 3). Pending the family-wide proposal.",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-research-org-careers-moved.md"
+    },
+    {
+      "route": "New money drawn into wild animal welfare (technology funders, conservation technology groups)",
+      "actor": "technology philanthropists, conservation technology funders",
+      "outcome": "money moved (new)",
+      "sign": "good",
+      "share": 0.09,
+      "decision": "catch-all",
+      "rows": [
+        "research_side_effects"
+      ],
+      "note": "About $350,000 of new money over five years × the roadmap's 10% part × 60% no one else's: about $21,000, +14% of the spending's value, in research_side_effects."
+    },
+    {
+      "route": "Conservation monitoring adds welfare measures",
+      "actor": "conservation and wildlife research groups",
+      "outcome": "welfare data gathered",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "left-out",
+      "note": "After the years counted: the welfare data it gathers is used by interventions later, as for the ruled-out camera-trap scoring version (build-idea-cea I1); within the five years, under 1%."
+    },
+    {
+      "route": "Pilots adopted within the years counted",
+      "actor": "cities, pest managers",
+      "outcome": "wild animals helped",
+      "sign": "good",
+      "share": 0.006,
+      "decision": "catch-all",
+      "rows": [
+        "research_side_effects"
+      ],
+      "note": "About +1%, in research_side_effects."
+    },
+    {
+      "route": "Frontier labs build the datasets, training environments and benchmarks the roadmap names",
+      "actor": "AI labs",
+      "outcome": "later AI tools for wild animals",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "left-out",
+      "note": "Unsized; the payoff comes after the years counted."
+    },
+    {
+      "route": "Wildlife agencies adopt welfare-led tools",
+      "actor": "governments",
+      "outcome": "wild animals helped",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "left-out",
+      "note": "After the years counted; unsized."
+    },
+    {
+      "route": "Technologies (drone vaccines, euthanasia of dying animals, fertility control) used sooner after year 5",
+      "actor": "field programmes, wildlife agencies",
+      "outcome": "wild animals helped",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "The idea's long-run purpose, but after the five years an idea counts (build-idea-cea I1); in gaps."
+    },
+    {
+      "route": "Harm: interventions with unforeseen ecological effects; credibility cost with ecologists",
+      "actor": "field programmes, ecologists",
+      "outcome": "money shifted",
+      "sign": "harm",
+      "share": 0.06,
+      "decision": "catch-all",
+      "rows": [
+        "research_side_effects"
+      ],
+      "note": "About -10% of the spending's value, netted in research_side_effects."
+    },
+    {
+      "route": "Version: build an AI welfare-scoring model for camera-trap networks instead of a roadmap",
+      "actor": "conservation monitoring networks",
+      "outcome": "welfare data gathered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Version not chosen: its value still runs through later interventions after the years counted, so it is not stronger by a quick estimate; the source asks for the roadmap."
+    },
+    {
+      "route": "Version: run a direct pilot (urban rodent fertility control instead of poison, or drone-delivered wildlife vaccines) instead of a roadmap",
+      "actor": "cities, pest managers, wildlife agencies",
+      "outcome": "wild animals helped",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Quick estimate: a single-city pilot over three years spares a few thousand rodents a slow poisoning, valued within the five years; its larger value is in scaling after them (I1), and the source asks for the roadmap that tells which pilots to run. Not stronger on a quick estimate."
     }
   ]
 }
