@@ -9,7 +9,7 @@ the idea model `animal-welfare-estimates-charityevals` (an organisation that doe
 
 Everything here is at Rethink Priorities' moral weights: a chicken's suffering at 0.332 of a person's,
 each species by Rethink's welfare range. `npx tsx scripts/animal-voi.ts --draws 600` reruns it (several minutes; the
-figures move as models and facts land). Checked 2026-12-02.
+figures move as models and facts land). Checked 2026-12-03.
 
 ## How to read "matters"
 
@@ -20,7 +20,8 @@ Two measures, because a number can swing every result without changing any choic
 - **Choice value** (expected value of perfect information): a funder picks the best 1, 3 or 5 options by
   their expected result. If a class of inputs were known exactly, how much better would the picks be, and
   what share of them would change? The inputs are drawn jointly, each from a two-piece lognormal with its
-  low and high as the 5th and 95th percentiles. Three option sets: the 30 ranked animal models, our own
+  low and high as the 5th and 95th percentiles (a signed input, such as a harm, may go below zero; a share stays
+  within 0 and 1). Three option sets: the 30 ranked animal models, our own
   17 ranked builds, and our 55 builds and idea models (this idea's own model among them) (what an incubator or a funder of new work chooses
   among). Models that read other models live (Rethink Priorities, Animal Charity Evaluators and the
   research and meta ideas) are worked out again in each draw, so they move with the figures they read.
@@ -44,16 +45,16 @@ compare with other causes, and for how much good the movement does, which is wha
 
   | A day of disabling pain costs | Global health portfolio | Animal welfare portfolio |
   |---|---|---|
-  | 10 healthy hours (default) | 23.6 | 1.7 |
-  | 24 hours | 20.2 | 4.0 |
-  | 40 hours | 16.5 | 6.7 |
-  | 60 hours | 11.9 | 10.0 |
-  | 107 hours (animal-focused values) | 1.9 | 17.9 |
-  | 240 hours | −22.2 | 40.0 |
+  | 10 healthy hours (default) | 17.2 | 1.7 |
+  | 24 hours | 14.0 | 4.0 |
+  | 40 hours | 10.4 | 6.7 |
+  | 60 hours | 6.1 | 10.0 |
+  | 107 hours (animal-focused values) | −3.5 | 17.9 |
+  | 240 hours | −26.6 | 40.0 |
 
   (Years of healthy life per $1,000, the cause portfolios the site's meta models read. Global health
   falls as pain counts more because the people it saves eat farmed animals: the side effect at its default
-  weight.) The crossover is about 60 hours. Part of this is empirical (how intense "disabling" pain is in
+  weight.) The crossover is about 50 hours. Part of this is empirical (how intense "disabling" pain is in
   the Welfare Footprint definitions, how people trade time against severe pain), but most of the gap
   between 10 and 107 hours is whether pain counts by how bad it feels or by what it stops you doing.
   Research can sharpen it, not settle it.
@@ -64,19 +65,19 @@ Knowing every shared animal-science input exactly would change about a third to 
 
 | What is known exactly | Ranked charities, top 5 | Our builds, top 3 | Builds and ideas, top 5 |
 |---|---|---|---|
-| Species welfare ranges (fish 0.0015 to 1.6 of a chicken, shrimp 0.0015 to 3.5, insects) | +3.8%, 23% of picks change | +11.0%, 21% | +11.6%, 30% |
-| Suffering per welfare change (cage to aviary, broiler standards, stunning, 30 more) | +1.8%, 17% | +3.1%, 14% | +8.3%, 20% |
-| Diet change: meals replaced, production response | +0.7%, 9% | +1.1%, 5% | +3.0%, 10% |
-| Pledge fulfilment (cage-free 38% to 96%, broiler 15% to 50%) | +0.2%, 10% | +0.5%, 5% | +0.3%, 4% |
-| How long a won reform counts (1 to 20 years) | +0.6%, 14% | 0, 0% | 0, 1% |
-| All of the above | +4.3%, 39% | +14.2%, 32% | +16.8%, 41% |
+| Species welfare ranges (fish 0.0015 to 1.6 of a chicken, shrimp 0.0015 to 3.5, insects) | +4.0%, 23% of picks change | +11.2%, 22% | +14.1%, 23% |
+| Suffering per welfare change (cage to aviary, broiler standards, stunning, 30 more) | +1.8%, 17% | +3.0%, 14% | +7.7%, 19% |
+| Diet change: meals replaced, production response | +0.7%, 9% | +1.1%, 5% | +3.7%, 15% |
+| Pledge fulfilment (cage-free 38% to 96%, broiler 15% to 50%) | +0.2%, 10% | +0.3%, 3% | +0.5%, 11% |
+| How long a won reform counts (1 to 20 years) | +0.6%, 14% | 0, 0% | +0.1%, 8% |
+| All of the above | +4.4%, 39% | +17.6%, 31% | +19.7%, 41% |
 
 (600 joint draws. Each class is varied with the other inputs at their best guesses, so the rows don't add up,
 and a class alone can score above all of them together. A funder spreading money over many grantees gains
-less than these top-five figures: a funder's best ten ranked charities would gain 1.5%, its best fifteen 0.4%, and
-the top pick alone 15% to 72%.)
+less than these top-five figures: a funder's best ten ranked charities would gain 1.6%, and
+the top pick alone 19% to 72%.)
 
-So perfect knowledge of the shared animal science would make a funder's animal portfolio about 1.5% to 17%
+So perfect knowledge of the shared animal science would make a funder's animal portfolio about 1.6% to 20%
 better, depending on how concentrated the picks are and how wide the menu is. Real research gets part of
 the way. The species weights matter most: the fish and shrimp ranges span a thousandfold and more, and
 decide between chicken campaigns, fish and shrimp work and insects. Next is the suffering each welfare
@@ -117,7 +118,7 @@ comparisons of countries and companies campaigned on or not, and campaigners' ow
 ## Do better numbers move money?
 
 Mostly they move money that is already going to animals, and only by a little. Our choice-value runs say
-an animal funder who knew every shared animal-science number exactly would do about 1.5% to 17% more good
+an animal funder who knew every shared animal-science number exactly would do about 1.6% to 20% more good
 with the same money; research that narrows the ranges gets a fraction of that. The money that reads these
 numbers is small: the farmed animal movement spends about $260 million a year (Stray Dog Institute, 2024),
 and the funders who weigh cost-effectiveness figures are a part of it.

@@ -5,7 +5,7 @@
 // Prints, at the chosen chicken weight (default Rethink Priorities' 0.332, species by Rethink's ranges):
 //   1. swings: each shared animal input's one-at-a-time swing (e-folds, ln(high/low) of the headline),
 //      summed over the animal models it moves, and the number of models it moves;
-//   2. choice value: for a funder picking the best 1, 3 or 5 options, how much better the picks get if a
+//   2. choice value: for a funder picking the best 1, 3, 5 or 10 options, how much better the picks get if a
 //      class of shared inputs were known exactly (joint draws, two-piece lognormal with each input's low
 //      and high as its 5th and 95th percentiles), and the share of picks that change. Three option sets:
 //      ranked animal models, our own ranked builds, and our builds and idea models together;
@@ -56,10 +56,13 @@ out.swings = shared.map(([id, e]) => ({ id, ...e }));
 let seed = 7;
 const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
 const gauss = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
-const draw = ([lo, b, hi]: number[]) => {
+// Each draw keeps its input's domain: a signed input (a harm such as market leakage) may go negative, a
+// share stays within 0 to 1, anything else stays at or above 0.
+type Input = { lo: number; b: number; hi: number; domain?: string };
+const draw = ({ lo, b, hi, domain }: Input) => {
   const z = Math.max(-2.5, Math.min(2.5, gauss()));
   const v = lo > 0 ? b * Math.exp((Math.log((z < 0 ? b / lo : hi / b)) / 1.645) * z) : b + (((z < 0 ? b - lo : hi - b)) / 1.645) * z;
-  return Math.max(0, v);
+  return domain === "signed" ? v : domain === "share" ? Math.min(1, Math.max(0, v)) : Math.max(0, v);
 };
 const classes: [string, (k: string) => boolean][] = [
   ["species welfare ranges", (k) => k.startsWith("@welfare_ranges.")],
@@ -72,11 +75,11 @@ const classes: [string, (k: string) => boolean][] = [
 // Drawn facts are set on the library itself for each draw (and restored after), so models that read
 // others live (`#id`, `#cause:x`: the research and meta models) move with the draws too; a fresh
 // assumption-values object per draw keeps modelResult's cache from serving last draw's figures.
-const animalFacts = new Map<string, number[]>();
+const animalFacts = new Map<string, Input>();
 for (const m of [...animal, ...animal.flatMap((x) => referencedModels(lib, x).filter((t) => t.cause === "animal-welfare"))])
   for (const k of usedFacts(m, lib, "charityevals")) {
     const f = lib.facts.get(k);
-    if (f && hasRange(f.value)) animalFacts.set(`@${k}`, [pickValue(f.value, "low"), pickValue(f.value, "best"), pickValue(f.value, "high")]);
+    if (f && hasRange(f.value)) animalFacts.set(`@${k}`, { lo: pickValue(f.value, "low"), b: pickValue(f.value, "best"), hi: pickValue(f.value, "high"), domain: f.domain });
   }
 const withFacts = <T>(drawn: Record<string, number>, run: () => T): T => {
   const saved = Object.keys(drawn).map((k) => [lib.facts.get(k.slice(1))!, lib.facts.get(k.slice(1))!.value] as const);
@@ -86,7 +89,7 @@ const withFacts = <T>(drawn: Record<string, number>, run: () => T): T => {
 const choice = (label: string, models: ResolvedModel[]) => {
   const inputs = new Map(animalFacts);
   const w = lib.assumptions.rows.find((a) => a.id === "win_years_counted")!;
-  inputs.set("win_years_counted", [pickValue(w.value, "low"), av.win_years_counted, pickValue(w.value, "high")]);
+  inputs.set("win_years_counted", { lo: pickValue(w.value, "low"), b: av.win_years_counted, hi: pickValue(w.value, "high") });
   console.log(`\n2. Choice value, ${label} (${models.length} options): value gained by the best n picks if the class were known, share of picks changed`);
   const rows: unknown[] = [];
   for (const [name, sel] of classes) {
@@ -100,7 +103,7 @@ const choice = (label: string, models: ResolvedModel[]) => {
     });
     const mean = models.map((_, j) => vals.reduce((s, r) => s + r[j], 0) / draws);
     const top = (x: number[], n: number) => x.map((v, i) => [v, i]).sort((p, q) => q[0] - p[0]).slice(0, n).map((p) => p[1]);
-    const res = [1, 3, 5].map((n) => {
+    const res = [1, 3, 5, 10].map((n) => {
       const prior = top(mean, n);
       const before = prior.reduce((s, i) => s + mean[i], 0) / n;
       const after = vals.reduce((s, r) => s + top(r, n).reduce((t, i) => t + r[i], 0) / n, 0) / draws;
