@@ -3,7 +3,11 @@
   "name": "Align AI models with animal welfare: getting open-weight and non-US AI developers to train their models for care toward animals (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"world":0.6,"CHN":0.36,"FRA":0.04},
+  "beneficiaries": {
+    "world": 0.6,
+    "CHN": 0.36,
+    "FRA": 0.04
+  },
   "beneficiaries_note": "Our idea model, by share of the result at the defaults: the greenhouse gases (about three fifths) worldwide; the eaters' health and the animals among the assistants' users, in China and, for Mistral, France.",
   "template": "diet-change",
   "estimate_basis": "marginal",
@@ -554,11 +558,11 @@
     {
       "id": "reference_food_messages_per_year",
       "section": "reach",
-      "label": "Recipe, cooking and diet messages a year to ChatGPT, at June 2025 volume, in cooking-message equivalents",
+      "label": "Open recipe, cooking and diet requests a year to ChatGPT, at June 2025 volume, in cooking-request equivalents",
       "format": "integer",
       "unit": "messages / year",
-      "formula": "chatgpt_messages_per_day * 365 * (cooking_share + health_share * food_share_of_health * diet_vs_cooking_effect * diet_open_request_share / open_request_share)",
-      "explainer": "Messages a day × 365 days × (the cooking share + the diet-advice share of health messages, weighted by its open share against cooking's and by a changed open diet answer's strength against a cooking one), in cooking-message equivalents, so that the cooking chain's share of answers changed (open_request_share × plant_option_share) applies to the whole."
+      "formula": "chatgpt_messages_per_day * 365 * (cooking_share * open_request_share + health_share * food_share_of_health * diet_vs_cooking_effect * diet_open_request_share)",
+      "explainer": "Messages a day × 365 days × (the cooking share × its open share + the diet-advice share of health messages × its open share, weighted by a changed open diet answer's strength against a cooking one), in cooking-request equivalents. Each kind's open share multiplies its own count, so a 0% open share for one kind leaves the other's requests counted."
     },
     {
       "id": "addressable_vs_reference",
@@ -653,10 +657,10 @@
     {
       "id": "share_answers_changed",
       "section": "reach",
-      "label": "Share of those messages whose answer changes in a way that bears on eating animals",
+      "label": "Share of those open requests whose answer changes in a way that bears on eating animals",
       "format": "percent",
-      "explainer": "Open requests × the share of them answered with a plant-based option the model would otherwise not give. Answers to named dishes are counted as unchanged; notes on welfare when choosing between products are a gap (higher-welfare purchases).",
-      "formula": "open_request_share * plant_option_share"
+      "explainer": "The share of open requests answered with a plant-based option the model would otherwise not give (the open share is applied to the requests above). Answers to named dishes are counted as unchanged; notes on welfare when choosing between products are a gap (higher-welfare purchases).",
+      "formula": "plant_option_share"
     },
     {
       "id": "smd_map_reduction",
