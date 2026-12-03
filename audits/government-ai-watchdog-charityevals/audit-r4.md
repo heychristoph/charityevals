@@ -1,6 +1,6 @@
 # Audit: government-ai-watchdog-charityevals, round 4
 Result: 3.503e-5 daly/$ = 0.03503 years of healthy life per 1,000 dollars (range 0.000–0.3412, 18% of draws at or below zero, as audit-model prints them: the page's); cause median 0.8022 (×0.044). Verdict: pass.
-Model-sha: 75f02b9c24b955ee9328eb77b69f8fa36915f93c1fe311e3748d48771976c4fb
+Model-sha: 7407eeb991cf8734db72e4fd32f60174dde07c5c1762182d42824e357cf0601e
 Rules: 0.7.1
 Scope: a scoped verification (audit-cea "Rounds") of the change since round 3, from commit af50c4d3 to HEAD 3a87a259. The change touches the model (`nuclear_counterfactual_adj`, `nc3_access_factor`, `nuclear_cost_share`'s source title), the write-up, the inventory row and generated/. The rest of the model is the idea model rounds 1 to 3 audited: a US watchdog of frontier AI in the military (including nuclear command and control), intelligence agencies and the executive, valued per dollar of a five-year budget of $4.77M.
 Preflight: pass. Its one low line says generated/distributions.json is out of date. That line is a false positive of the check itself (L3): `npx tsx scripts/summaries.ts --check` and `npm run check` both pass.
@@ -61,3 +61,5 @@ The result is 0.044× the median of ranked catastrophic-risk models, down from r
 5. `missing_data_discount` (shared): 0.0070–0.070.
 
 The model's own NC3 judgments come next: `nc3_access_factor` 0.019–0.067, `nuclear_cost_share` 0.019–0.067 and `nuclear_counterfactual_adj` 0.019–0.057. What would most improve the model is unchanged from round 3. A public record of the AI in NC3 decision support and early warning (DoD's §1638 implementation, GAO or inspector-general reviews, contract awards) would anchor the slice's size and access. A measured case of a disclosure about security-agency AI that changed how a system is governed would anchor `watchdog_uptake_adj`.
+
+Re-stamped (3 Dec 2026): Round 4 lows, value-preserving: Encode's dead link dropped (name kept), a phrase cut from the nuclear counterfactual explainer, status text set to audit round 4 passes. Mechanical: headline unchanged, against 3a87a259.
