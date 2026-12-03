@@ -1,6 +1,6 @@
 # Audit: ai-diet-coach-charityevals, round 7
 Result: 12.84 ced/$ = 0.001466 years of healthy life per 1,000 dollars (range 0.000–0.01160, 22% of draws at or below zero, as audit-model prints them: the page's; generated/distributions.json is out of date, so the range is audit-model's own run); cause median 1.676e-4 (×8.749). Verdict: pass.
-Model-sha: efc23023197ad26f87e64eefad2f38e8fd81737c66a6ce738c4d8c5b40352bca
+Model-sha: a273fd785bcec2430bf9f735edfbb8160b0d9558fea0f01284c5a259c33ccf9c
 Rules: 0.7.1
 Scope: a scoped verification (round 2+ rules) of round 6's medium and low and the changes made for them (the working-tree diff against 21cb7965 of the model and writeups/ai-diet-coach-charityevals.md: partner_signups, the route shares, the partner route and US version notes, the write-up's route table, partner paragraph and history line), plus any new high or medium those changes introduced. The programme is unchanged: an AI coach (WhatsApp and web) taking Brazilian ad recruits through a 30-day challenge, plus the same coach offered free to Veganuary Brasil's sign-ups; years 2–5 cohorts; about $2.7M over five years. charities/ai-diet-coach.json and the facts are unchanged. Unchanged parts that passed rounds 1–6 were not re-audited.
 Preflight: pass (no blocking line, no high or medium). Output:
@@ -38,3 +38,5 @@ Scoped: no route added or dropped. The partner route's share follows round 6 fin
 
 ## Drivers
 Unchanged from round 6: missing_data_discount (slider), tail_years (judgment), deaths_per_tco2e (shared), @diet_effects.health_dalys_per_kg_meat (shared), discount_rate (slider), then evidence_adj, rel_reduction_3m, ai_coach_vs_trial_app, cost_per_registration_2016, ad_spend_full_year, @diet_effects.meat_per_meal_kg and @diet_effects.air_pollution_weight (tornado 0.001006–0.003694). partner_signups is not in the top 12 (the branch is about 1%). Peers: ×8.75 the animal-welfare median, traced in round 5 to the climate and health bridges; not a finding. What would most improve the model is unchanged: a current Brazilian cost per sign-up, an origin-specific air-pollution weight, and Veganuary Brasil's or SVB's own yearly sign-up count, which would make partner_signups observed.
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (version-ratio wording, write-up typo); headline as the round printed it (0.001466). Mechanical: headline unchanged, against HEAD.
