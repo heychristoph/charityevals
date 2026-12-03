@@ -1,6 +1,6 @@
 # Audit: free-vegan-food-charityevals, round 3
 Result: 27.73 ced/$ = 0.07357 years of healthy life per 1,000 dollars (range 0.000–0.3235, 18% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001173 (×62.7). Verdict: pass.
-Model-sha: f4182ba181667fb7259e89f9dabf145544f37c11a5da633bdffc489a8b1bc23f
+Model-sha: f511220edfab14b8cb6a63d038556e4ff5459fbb22dd7e83321e08a1ede52c5b
 Rules: 0.8.0
 Scope: round 3, a scoped verification. It checks round 2's six lows, the changes made for them, and any new high or medium those changes brought in. Round 2's low 1 changes the value, so it is the reason for this round. The programme is unchanged: a daily fortified plant-based meal for a year for each person in poor Malawian households, handed out as a monthly ration, with five years counted (year 1 setup and pilot, years 2–5 handing out food). `theoretical` without `runs`. No accounts exist.
 Preflight: pass (run for this round: "passes (no blocking problem)"). Its one low line says generated/distributions.json is out of date. That line also appears on existing models (for example ai-diet-coach-charityevals), so it is not this model's. audit-model's own lint gives one medium, far-above (×62.7 the cause median). This is round 1's traced peers note: the result is a food-transfer result. It is not a finding.
@@ -71,4 +71,6 @@ No route is newly missing. None counts a change twice: the nutrition share is no
 - What would most improve the model, as in round 2: a Malawian market price for the ration (FEWS NET or Malawi's market price bulletins) for `retail_value_per_meal`. Then a cost per ration split into food and delivery from Mary's Meals' or WFP Malawi's accounts for `food_cost_per_meal` and `distribution_cost_per_meal`.
 
 Verdict: pass. Round 2's lows 1, 2, 3, 5 and 6 are resolved, and low 4 is partly resolved. The value change from low 1 (+2.4%, 0.07182 → 0.07357) checks out and brings in no new high or medium. Findings: 2 low (the builder's to fix; they do not reopen a round).
-Model-sha: f4182ba181667fb7259e89f9dabf145544f37c11a5da633bdffc489a8b1bc23f
+Model-sha: f511220edfab14b8cb6a63d038556e4ff5459fbb22dd7e83321e08a1ede52c5b
+
+Re-stamped (3 Dec 2026): Round 3's two lows fixed: Mary's Meals' Malawi page cited for the porridge, the 10p said to be a 16-country average, the write-up's crowding-out share 20%. Values unchanged. Mechanical: headline unchanged, against 2116787f.
