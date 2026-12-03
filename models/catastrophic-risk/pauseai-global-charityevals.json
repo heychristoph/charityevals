@@ -1150,6 +1150,20 @@
       }
     },
     {
+      "id": "fb_misuse_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Field-building: share of the organisers' later work aimed at misuse in particular",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0,
+        "high": 0.03
+      },
+      "kind": "judgment",
+      "explainer": "The misuse share of the organisers' later work, which starts about a year after the training (fb_years_until_work) and runs for years, kept apart from the year's own field work (ai_misuse_cost_share). Their later work is the pause campaign, aimed at both risks, which counts as misalignment under the family's rule; the one strand aimed at misuse alone, PauseAI UK's Cyber Security and Resilience Bill amendments, ends with the Bill (its last Lords stage is on 7 December 2026), and PauseAI UK's year values the same organisers' work at 0 misuse too. 0, our judgment, up to 3% if some of them take up work on AI-enabled attacks."
+    },
+    {
       "id": "fb_work_years",
       "section": "effect",
       "label": "Field-building: years each stays in the work",
@@ -1208,16 +1222,16 @@
       "section": "effect",
       "label": "Field-building: deaths averted a year by a typical $1 million of the alumni's work",
       "format": "small",
-      "formula": "ai_deaths_per_million",
+      "formula": "((1 - fb_misuse_share) * @catastrophe.ai_extinction_cut_per_million + fb_misuse_share * @catastrophe.ai_misuse_extinction_cut_per_million) * ai_extinction_per_year * deaths_if_extinct + ((1 - fb_misuse_share) * @catastrophe.ai_catastrophe_cut_per_million + fb_misuse_share * @catastrophe.ai_misuse_catastrophe_cut_per_million) * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)",
       "unit": "deaths / year / $1M",
-      "explainer": "The organisers work on AI risk: the AI area's deaths averted per $1 million of typical work."
+      "explainer": "The organisers work on AI risk: the AI area's deaths averted per $1 million of typical work (as ai_deaths_per_million), with the misuse and misalignment presets weighted by their later work's own misuse share (fb_misuse_share), not the year's field work's."
     },
     {
       "id": "fb_future_per_million",
       "section": "effect",
       "label": "Field-building: future healthy years kept a year by a typical $1 million of the alumni's work",
       "format": "small",
-      "formula": "ai_future_per_million",
+      "formula": "((1 - fb_misuse_share) * @catastrophe.ai_extinction_cut_per_million + fb_misuse_share * @catastrophe.ai_misuse_extinction_cut_per_million) * ai_future_per_year",
       "unit": "DALYs / year / $1M",
       "explainer": "As fb_deaths_per_million, for the future healthy years kept."
     },

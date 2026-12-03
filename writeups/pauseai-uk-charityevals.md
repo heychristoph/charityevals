@@ -31,6 +31,8 @@ PauseAI UK's work could change that risk in several ways. We listed each one bef
 | A law or treaty won in the year | none | | nothing is in sight |
 | Drawing money into building AI; radical-flank effects | catch-alls | small | side-effect shares |
 
+Shares are of the good before backlash; after it, chapter-building is about a quarter of the result.
+
 Each dollar of its campaigning is valued as a typical small AI project's cut in that risk. That cut comes from Rethink Priorities' cross-cause model, including its chance that a project backfires. It is then multiplied by how far the evidence on protests and lobbying carries over to PauseAI UK's work. About {{row:ai_misuse_cost_share}} of its campaigning, the amendments on AI-enabled cyberattacks, is aimed at misuse of AI alone, and is valued at the typical project's cut in that risk. The effect starts after a wait of about {{row:ai_years_until_effect}} years, about the time protests in the natural experiments took to show in votes. It counts for the years such progress would otherwise have taken to come ({{row:years_of_impact}} by default), and each year is discounted.
 
 The organisers it trains are valued by the work-years they add later, at what an organiser costs, and the same multiplier is applied. Their work starts about a year after the training and then waits as the field work does, and both waits are discounted. Their later work is counted as work against AI no one can control: the cyberattack amendments end with the Bill, whose last stage is in December 2026, and PauseAI Global's 2025 counts the same organisers' work the same way. Deaths averted are valued like every death on the site. The future lost in an extinction counts only where you count lives that never start (0% by default).
@@ -58,14 +60,14 @@ It has about nine months of runway and is raising £1 million to hire the roles 
 
 ### What drives the result
 
-About a quarter of the result comes from the organisers its local groups bring into new paid or full-time advocacy, valued by their later work. The rest comes from its marches and parliamentary outreach. About 1% of its campaigning, the amendments on AI-enabled cyberattacks, carries about a third of the result, because a typical dollar cuts the risk of misuse far more than the risk of AI no one can control.
+About a quarter of the result comes from the organisers its local groups bring into new paid or full-time advocacy, valued by their later work. The rest comes from its marches and parliamentary outreach. About {{row:ai_misuse_cost_share}} of its campaigning, the amendments on AI-enabled cyberattacks, carries about a third of the result, because a typical dollar cuts the risk of misuse far more than the risk of AI no one can control.
 
 The shared forecasts dominate. These are the chance AI ends humanity's future and the typical project's cut per dollar, whose range runs ten times either way. The other large swings are the share of credit for results that others carry out (a slider), and how much of its lobbying counts as work against misuse.
 
 ### Biggest uncertainties
 
 - **How likely an AI catastrophe is, and how much a dollar of AI safety work cuts it.** These are shared, and wide.
-- **How much of its lobbying is aimed at misuse.** The cyberattack amendments are a small part of its work, but each percent of it moves the result a lot.
+- **How much of its lobbying is aimed at misuse.** The cyberattack amendments are a small part of its work, but each percent of it moves the result a lot. Whether the organisers it trains later work on AI-enabled attacks is a second question: counted as none, but 3% of their work would raise the result by about three quarters.
 - **Whether marches of a thousand people move anything.** The evidence that protests work comes from movements a hundred times larger.
 - **How many organisers take up new work because of it.** No follow-up is published.
 - **Backlash.** There is no measurement for AI; the range runs from none to a third of the value.
