@@ -19,18 +19,18 @@ Every way Horizon's work could do good or harm, and what the model does with eac
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Biosecurity alumni go on to pandemic policy careers they would not otherwise have had | modelled | 41% | the largest: a typical dollar of pandemic work cuts more of the expected deaths than one of AI work |
-| Biosecurity fellows' work inside host offices during placements | modelled | 17% | the fellows' own work, net of what the office would have done |
-| AI alumni go on to AI policy careers | modelled | 13% | most of it through work against misuse |
-| AI fellows' work inside host offices during placements | modelled | 6% | as above |
-| Career guides, advising and workshops move other people into the field | in other benefits | 8% | +10% of the modelled value |
-| Better government handling of AI below catastrophe, ordinary outbreaks | in other benefits | 4% | +5% |
-| Harm: backlash against a funder-created fellowship placing paid staff in Congress | own row | 5% | −7% |
+| Biosecurity alumni go on to pandemic policy careers they would not otherwise have had | modelled | 34% | the largest: a typical dollar of pandemic work cuts more of the expected deaths than one of AI work |
+| Biosecurity fellows' work inside host offices during placements | modelled | 14% | the fellows' own work, net of what the office would have done |
+| AI alumni go on to AI policy careers | modelled | 11% | most of it through work against misuse |
+| AI fellows' work inside host offices during placements | modelled | 4.5% | as above |
+| Career guides, advising and workshops move other people into the field | in other benefits | 6% | +10% of the modelled value |
+| Better government handling of AI below catastrophe, ordinary outbreaks | in other benefits | 3% | +5% |
+| Harm: backlash against a funder-created fellowship placing paid staff in Congress | own row | 4.5% | −7% |
 | Harm: fellows push AI acceleration and race framing | own row | 3% | −4% |
-| Staff who go on to other jobs in the field | left out | 3% | as in every model of the family, until a proposal is applied |
-| Fellows in other areas (space, nuclear), host capacity and copies | left out | 2% each | small in 2024 |
-| Privately paid staff shaping policy in their funders' interest | left out | small | no unit prices it |
-| Displacing whoever else would have filled the alumni's later roles | left out | about −20% | not counted in any field-building model of the family until a careers proposal is applied |
+| Staff who go on to other jobs in the field | left out | 2.5% | as in every model of the family, until a proposal is applied |
+| Fellows in other areas (space, nuclear), host capacity and copies | left out | 1.5% each | small in 2024 |
+| Privately paid staff shaping policy in their funders' interest | left out | 1% | no unit prices it |
+| Displacing whoever else would have filled the alumni's later roles | left out | 14% | about −21% of the result; not counted in any field-building model of the family until a proposal (2026-12-03, field-building displacement) adds it family-wide |
 | Programmes begun in 2025 and 2026 | ruled out | | not in the year modelled |
 
 The routes that end in the same change are counted once: a fellow's placement years and the years after it are different years of work, and AI and biosecurity fellows are different people. The model's version is the programme as run, with government and think-tank placements together.
@@ -81,6 +81,7 @@ Founders Pledge (2024) and Coefficient Giving's AI policy team (2026), which fun
 - Programmes begun in 2025 and 2026 (the career accelerator, the leadership network, rapid-response and AI-for-science fellowships): a model of a later year would add them.
 - The three fellows in other areas (space, general emerging technology, nuclear) count nothing.
 - Horizon's own staff who go on to other jobs in the field, as in every model of the family.
+- Whether whoever else would have filled the alumni's later roles would have done as much (about −21% of the result if they would have done 70% of the work). No field-building model of the family counts it yet; a template proposal (2026-12-03, field-building displacement) would add it to all of them at once.
 - Smaller AI disasters have no shared forecast; losses beyond deaths are a shared figure set to 0.
 
 ### How this model was checked
