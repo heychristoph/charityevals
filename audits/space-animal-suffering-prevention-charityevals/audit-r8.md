@@ -1,6 +1,6 @@
 # Audit: space-animal-suffering-prevention-charityevals, round 8
 Result: 0.02903 ced/$ = 3.314e-6 years of healthy life per 1,000 dollars (range 0.000–4.755e-5, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 1.937e-4 (×0.017). Verdict: pass.
-Model-sha: 8ab882045639833c413841f0c856848e6242a74ebeaef685c90a3e5426df42ca
+Model-sha: 75680677d73b26039a02e652a1d77b0a845e4ea588e1c59233867a36042661f1
 Rules: 0.7.1
 Scope: a scoped verification (audit-cea "Rounds") of round 7's two mediums and the changes made for them, plus a check that the summary, write-up, routes and story match the model.
 
@@ -62,3 +62,5 @@ low generated generated/distributions.json: space-animal-suffering-prevention-ch
 low generated generated/usage.json: out of date for @sad_factors.sads_per_lab_rodent_2026, @aim_sads.other_2026, @welfare_ranges.other_vs_chicken: run npx tsx scripts/summaries.ts
 passes (no blocking problem)
 ```
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (write-up and route-note wording); headline as the round printed it. Mechanical: headline unchanged, against HEAD.
