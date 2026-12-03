@@ -4,7 +4,7 @@
 // generated/bulk-summaries.json): rows that read a shared assumption stay live, the rest is folded into
 // numbers, the text left out. The islands compute identical results under any assumptions without
 // shipping tens of megabytes. A summarised model's own page fetches its full file (fullRaw).
-import { buildLibrary, modelsOf, type Library, type ResolvedModel } from "../engine/model";
+import { buildLibrary, buildLibrarySteps, modelsOf, type Library, type ResolvedModel } from "../engine/model";
 import { primaryModel, rankingPlan } from "../engine/ranking";
 import { renderLibraryProse, renderRaw } from "../engine/prose";
 import assumptions from "../../assumptions/default.json";
@@ -27,7 +27,7 @@ import { repo } from "./site";
  * in the browser without their text (lib/browser-models.ts FACT_TEXT), which addFactText puts back. */
 export const rawFacts: unknown[] = import.meta.env.SSR ? Object.values(factFiles).map((f) => f.default) : browserFactFiles;
 
-export const lib = buildLibrary(
+const libraryArgs: Parameters<typeof buildLibrary> = [
   [...own, ...bulk],
   assumptions,
   rawFacts,
@@ -35,7 +35,33 @@ export const lib = buildLibrary(
   owners,
   // The server validates every file (and npm run check before it); the browser trusts what it built.
   { trusted: !import.meta.env.SSR, distributions },
-);
+];
+
+/** Runs the steps a few milliseconds at a time, yielding to the browser between slices (a message, not
+ * setTimeout, which waits at least 4 ms once nested). */
+async function sliced<T>(steps: Generator<void, T>): Promise<T> {
+  const ch = typeof MessageChannel === "undefined" ? undefined : new MessageChannel();
+  const pause = () => new Promise<void>((resolve) => {
+    if (!ch) return void setTimeout(resolve);
+    ch.port1.onmessage = () => resolve();
+    ch.port2.postMessage(0);
+  });
+  for (;;) {
+    const start = performance.now();
+    for (;;) {
+      const next = steps.next();
+      if (next.done) return next.value;
+      if (performance.now() - start > 8) break;
+    }
+    await pause();
+  }
+}
+
+// Building the library resolves and parses every model: about 1.5 s of a laptop's time, several seconds
+// on a phone. Done at once it was one long task while the page loaded (Lighthouse, December 2026: 7 to 11 s
+// of blocking time). In the browser it is built in slices between frames, and every island that imports
+// this module waits for it (a top-level await) before it hydrates; the page is readable meanwhile.
+export const lib: Library = import.meta.env.SSR ? buildLibrary(...libraryArgs) : await sliced(buildLibrarySteps(...libraryArgs));
 
 if (lib.errors.length) throw new Error(`Model errors (run npm run check):\n${lib.errors.join("\n")}`);
 

@@ -52,7 +52,7 @@ The model has 13 branches, each with its own chain.
 
 ### How the model works
 
-The [model](/the-nature-conservancy/the-nature-conservancy-charityevals) follows the site's conservation template. Each outcome is counted in its own unit (tonnes of CO₂, or units of value for incomes and deaths) and converted to healthy years by the site's shared rates.
+The [model](/the-nature-conservancy) follows the site's conservation template. Each outcome is counted in its own unit (tonnes of CO₂, or units of value for incomes and deaths) and converted to healthy years by the site's shared rates.
 
 **Cost.** TNC's conservation spending was $1,276 million: $1,070 million of activities plus $206 million of land purchases. Administration and fundraising add 33%. The whole $1,694 million is set against the outcomes of all the branches together.
 

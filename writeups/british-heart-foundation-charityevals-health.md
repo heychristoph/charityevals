@@ -1,6 +1,6 @@
 ### Summary
 
-This is the British Heart Foundation's health and support work in the UK, in the year to 31 March 2026. It covers health information, the Heart Helpline, the Heart Matters magazine, online peer support, CPR training and the national defibrillator network. BHF's research, NHS pilots and policy work are the [main model](/british-heart-foundation-charityevals).
+This is the British Heart Foundation's health and support work in the UK, in the year to 31 March 2026. It covers health information, the Heart Helpline, the Heart Matters magazine, online peer support, CPR training and the national defibrillator network. BHF's research, NHS pilots and policy work are the [main model](/british-heart-foundation).
 
 We estimate **{{result}} years of healthy life per $1,000** you give to this work. About nine tenths of that comes from information and support, the rest from CPR training and defibrillators. BHF measures no outcomes for any of it, so every part is built from research on that kind of work and discounted for missing data.
 

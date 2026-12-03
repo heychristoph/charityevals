@@ -22,7 +22,8 @@ export default defineConfig({
       name: "charityevals:client-model",
       hooks: {
         "astro:config:setup": ({ addClientDirective }) =>
-          addClientDirective({ name: "model", entrypoint: fileURLToPath(new URL("./src/lib/model-directive.ts", import.meta.url)) }),
+          addClientDirective({ name: "model", entrypoint: fileURLToPath(new URL("./src/lib/model-directive.ts", import.meta.url)) }) ||
+          addClientDirective({ name: "results", entrypoint: fileURLToPath(new URL("./src/lib/results-directive.ts", import.meta.url)) }),
       },
     },
     sitemap({

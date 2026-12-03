@@ -34,7 +34,7 @@ The forest kept holds carbon. Less clearing of tropical forest may also cut the 
 
 ### How the model works
 
-The [model](/rainforest-foundation-us/rainforest-foundation-us-charityevals) follows the site's conservation template.
+The [model](/rainforest-foundation-us) follows the site's conservation template.
 
 **Cost.** All $9.29 million of programme spending, plus management and fundraising spread over it: $11.25 million in all.
 

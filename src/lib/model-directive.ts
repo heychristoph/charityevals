@@ -19,6 +19,8 @@ const model: ClientDirective = async (load, opts) => {
     const [hydrate, raws, facts] = await Promise.all([load(), Promise.all(ids.map((x) => json(`/models/${x}.json`))), text]);
     ids.forEach((x, i) => ((globalThis.__charityevalsModels ??= {})[x] = raws[i]));
     g.__charityevalsAddFactText?.(facts);
+    // The rankings at the default values, in slices (src/lib/results-directive.ts).
+    await (globalThis as { __charityevalsDefaults?: Promise<void> }).__charityevalsDefaults;
     await hydrate();
   } catch (e) {
     console.warn(`charityevals: model ${id} not loaded, the page stays static`, e);

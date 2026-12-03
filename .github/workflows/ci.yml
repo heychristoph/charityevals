@@ -41,6 +41,12 @@ jobs:
         run: npx astro build
         env:
           SKIP_HISTORY: "1"
+      # Broken internal links, sitemap entries that 404 or are noindex, pages without a title,
+      # description or single <h1>, duplicate titles (docs/seo-audit.md).
+      - name: Check pages for search engines
+        run: npx tsx scripts/seo-check.ts
+        env:
+          SKIP_HISTORY: "1"
       # Cloudflare refuses any file over 25 MiB, and with it the whole deploy.
       - name: Check asset sizes
         run: npx tsx scripts/asset-sizes.ts

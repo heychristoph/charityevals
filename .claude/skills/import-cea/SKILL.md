@@ -237,6 +237,7 @@ writeups/sinergia-animal.md and writeups/givedirectly.md:
 - "Where we differ": one bullet per changed-for-consistency row and per step of ours (species
   weights, discounting, value of life, staff pay, credit by share of resources), with the
   evaluator's number.
+- Links: references/pages.md.
 - Plain language. Glossary terms (SADs, WELLBYs, DALYs, units of value, funging, leverage,
   counterfactual, moral weight, welfare range) get info tips from src/lib/glossary.ts: don't define
   them inline.

@@ -24,7 +24,7 @@ The model has two branches, set against the same cost.
 
 ### How the model works
 
-The [model](/cool-earth/cool-earth-charityevals) follows the site's conservation template.
+The [model](/cool-earth) follows the site's conservation template.
 
 **Cost.** All £3.27 million of programme spending ($4.3 million), plus raising funds spread over it: $5.1 million in all.
 

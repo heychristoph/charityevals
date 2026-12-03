@@ -104,7 +104,7 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
           </div>
           {summarised(model)
             ? <Headline client:model={model.id} id={model.id} bulk main={main} />
-            : <Headline client:load id={model.id} main={main} />}
+            : <Headline client:results id={model.id} main={main} />}
         </div>
         {current.length > 1 && (
           <nav class="owners owners-top" aria-label="Evaluators' models of this charity">
@@ -117,8 +117,8 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
         )}
         <p class="dek story-dek">
           {programs
-            ? fetched ? <WholeStoryLine client:model={fetched} id={model.id} /> : <WholeStoryLine client:load id={model.id} />
-            : summarised(model) ? <StoryLine client:model={model.id} id={model.id} bulk /> : <StoryLine client:load id={model.id} />}
+            ? fetched ? <WholeStoryLine client:model={fetched} id={model.id} /> : <WholeStoryLine client:results id={model.id} />
+            : summarised(model) ? <StoryLine client:model={model.id} id={model.id} bulk /> : <StoryLine client:results id={model.id} />}
         </p>
       </header>
       {model.theoretical && (
@@ -147,7 +147,7 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
               {/* From the evaluator's figure to the one shown: filled by the model's island (Waterfall). */}
               <div class="wf-slot" data-waterfall={model.id}><div class="wf-skeleton" aria-hidden="true"><span class="sk-title"></span><span></span><span></span><span></span><span></span></div></div>
             </section></WholeLayers>
-          : <WholeLayers client:load id={model.id}><section class="writeup">
+          : <WholeLayers client:results id={model.id}><section class="writeup">
               {Writeup && <div class="writeup-body" data-gloss><Writeup /></div>}
               {/* From the evaluator's figure to the one shown: filled by the model's island (Waterfall). */}
               <div class="wf-slot" data-waterfall={model.id}><div class="wf-skeleton" aria-hidden="true"><span class="sk-title"></span><span></span><span></span><span></span><span></span></div></div>
@@ -237,12 +237,12 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
       {similar.length > 0 && (
         <nav class="similar" aria-labelledby="similar-title">
           <h2 id="similar-title">Similar charities</h2>
-          <SimilarCharities client:visible items={similar} />
+          <SimilarCharities client:results items={similar} />
         </nav>
       )}
     </div>
     <aside class="side" aria-label="Assumptions">
-      <AssumptionsPanel client:load />
+      <AssumptionsPanel client:results />
     </aside>
   </div>
 </Base>

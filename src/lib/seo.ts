@@ -117,13 +117,21 @@ export function modelMeta(m: ResolvedModel) {
   const evaluators = new Set(modelsOf(lib, charity.id).map((x) => x.owner)).size;
   // Imported model names can be long and contain line breaks; some don't name the charity.
   const name = seoName(m);
-  const named = name.toLowerCase().includes(charity.name.toLowerCase());
-  // The first candidate that fits a search result (about 60 characters); else the shortest, which is
-  // still unique: model names are.
+  // A name "names" the charity when it has the charity's name, with or without what the name keeps in
+  // brackets ("ARMoR (Alliance for Reducing Microbial Resistance)", "… (idea)").
+  const forms = [charity.name, charity.name.replace(/\s*\([^)]*\)\s*/g, " ").trim(), ...[...charity.name.matchAll(/\(([^)]*)\)/g)].map((x) => x[1])];
+  const named = forms.some((f) => f.length > 2 && f.toLowerCase() !== "idea" && name.toLowerCase().includes(f.toLowerCase()));
+  // The first candidate that fits a search result (about 60 characters); else the last, which is still
+  // unique: model names are. A model page's title always names its charity, the words people search
+  // for: an evaluator's sheet name alone ("Cost-effectiveness analysis of insecticide-treated net (ITN)
+  // distributions, Dec 2024") doesn't say whose work it is.
   const candidates = primary
     ? [`${charity.name}: cost-effectiveness (${owner.short})`, `${charity.name}: cost-effectiveness`, charity.name]
-    : [`${name}: ${owner.name} model`, ...(named ? [] : [`${charity.name}: ${name} (${owner.short})`]), `${name} (${owner.short})`, name];
-  if (primary && evaluators > 1) candidates.shift();
+    : named
+      ? [`${name}: ${owner.name} model`, `${name} (${owner.short})`, name]
+      : [`${charity.name}: ${name} (${owner.short})`, `${charity.name}: ${name}`];
+  // Our own models need no "(CE)": the title ends in the site's name.
+  if (primary && (evaluators > 1 || owner.kind === "charityevals")) candidates.shift();
   const title = candidates.find((t) => t.length <= TITLE_MAX) ?? candidates.at(-1)!;
 
   // A charity's main page leads with the charity's figure; any other model page with its model's.
