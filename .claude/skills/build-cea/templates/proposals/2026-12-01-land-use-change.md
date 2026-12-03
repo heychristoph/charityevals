@@ -43,3 +43,9 @@ and decide under decision 3 whether a Brazilian (school) meal becomes its own sh
 **What.** Decide whether `@diet_effects.methane_share` (0.45, 0.3 to 0.55) gets a Brazilian companion, or a wider range.
 
 **Why.** Brazilian beef's farm emissions are about 92% methane (Cardoso et al. 2016, Table 10, scenario 2: 76.1 Mg CH4 in 2,077 Mg CO2e a herd), so a half-beef school-meat mix's farm tonnes are near 64% methane, outside the shared range: about +7% on the menus model's result (audit-r2 finding 3). Not changed in the model, since the shared figure is the rule.
+
+## 4. Farm air pollution by origin
+
+**What.** Decide whether `@diet_effects.air_pollution_weight` stays one weight per tonne of CO2e for every origin, or becomes a weight by origin: per kg of meat, or per non-enteric tonne (ammonia and manure, the particulate precursors), times an exposure factor for the population living near the farms.
+
+**Why.** The shared weight is built from US farms, where about half of livestock tonnes are not enteric methane (about 52%). Brazilian beef's farm tonnes are about 92% enteric methane (Cardoso et al. 2016, Table 10, as in section 3), so a Brazilian meat mix's non-enteric part is about 26%, and its pastures are sparsely populated, so less of its ammonia reaches people. The AI diet-coach idea model (`ai-diet-coach-charityevals`, placed in Brazil, audit-r5 finding 3) reads the shared weight on Brazilian tonnes (land-use tonnes already kept off it), where farm air pollution is about two fifths of the result: at half the weight the result would be about 21% lower (about 28% lower at the weight's low end). The same weight favours beef-on-pasture placements in that model's country comparison, without changing the ranking (with Brazil's weight halved and the US's kept, Brazil still scores about 1.5 times the US). Not changed in the model, since the shared figure is the rule; listed in its `gaps`.
