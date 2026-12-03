@@ -1,6 +1,6 @@
 # Audit: ai-first-research-integrity-charityevals, round 4
 Result: 0.001041 daly/$ = 1.041 years of healthy life per 1,000 dollars (range 0.000–10.16, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3333 (×3.12). Verdict: pass.
-Model-sha: 394c73a0f5fb4475ef48c3825d9fa818d26257e33e423cc1883a3720553ae710
+Model-sha: f7bd361e43e51afed31a54bf635b61d081d44ec052ef19522e34c2e24592a723
 Rules: 0.7.1
 Scope: an idea with no accounts: our AI-first version of the Coefficient Giving incubation RFP line on strengthening research integrity through replication and fraud detection, including AI-enabled tools, filled in as screening the trials behind WHO's maternal and newborn guidelines and their Cochrane reviews. The RFP page returns HTTP 403 to scripts; the idea's text was taken from inventory/ideas-2026-11.md lines 113-131 and the write-up's quote. This round fully audits what changed after the steelman route audit (diffed against the round-3 model, sha 77356db3…, kept in /home/user/wt-pr76): a birth asphyxia and newborn sepsis branch (`nb_dalys_world`, `nb_dalys_per_year`, `nb_burden_share_guided`, `nb_research_dalys`, `nb_value_per_death`, `nb_yld_share`), entering `uov_bridged` and `dalys_direct`; five new shared facts in facts/death_ages.json (`newborn_asphyxia_sepsis_dalys_world_2023`, `_deaths_per_daly_world`, `_yld_share_world`, `_share_neonatal_world`, `_share_postneonatal_world`); `unmodelled_benefits_adj` 0.15 → 0.27 (stillbirths added, +12%); a `routes` list (10); summary and write-up updated. The budget, the screening chain and every maternal and preterm row are as round 3 passed them.
 Preflight: pass (no blocking line). Output:
@@ -66,3 +66,5 @@ Peers: ×3.12 of the cause median, within 10×.
 4. `uptake_change` 20% (5–40%), judgment with three anchors (round 1).
 5. `share_unmasking` 10% (3–30%), judgment anchored on Xu et al. 2025 (verified in round 1).
 `nb_burden_share_guided` is not among the twelve largest swings. A neonatal sample of trustworthiness screening (Cochrane Neonatal reviews screened with TRACT) would improve the new branch most.
+
+Re-stamped (3 Dec 2026): 0/0 guard on the newborn branch (Codex review); no value changes. Mechanical: headline 1.041 → 1.041 (−2.2e-14%), against HEAD~1.
