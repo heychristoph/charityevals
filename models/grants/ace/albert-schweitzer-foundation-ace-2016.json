@@ -1043,6 +1043,20 @@
       "explainer": "ACE's equivalent animals spared by ASF's other policy wins (animals affected × proportional improvement × credit × years), per dollar of the whole budget. Valued below at the SADs per animal spared, like ACE's other counts, but without the production response: these are welfare reforms, not meals."
     },
     {
+      "id": "other_policy_chicken_share",
+      "domain": "share",
+      "section": "species",
+      "label": "Share of the animals the other policy changes spare that are chickens",
+      "format": "percent",
+      "value": {
+        "low": 0.65,
+        "best": 0.84,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Ours. ASF's other policy wins are welfare reforms, mostly for laying hens: ACE's note on the animals affected calls the 65 million hens that an end to debeaking in Germany affects a lower bound for its 60 to 100 million (median 77.5 million), and its note on the years spared expects \"many of the animals affected to be laying hens and trout\". So 84% chickens (65 of 77.5 million), from 65% (65 of ACE's high end, 100 million) to 95%; the rest farmed fish (trout). Until December 2026 these animals were split like a replaced meal (6.5% chickens, 92% fish, 1% pigs), which fits diet change, not hen welfare reforms."
+    },
+    {
       "id": "diet_animals_per_dollar",
       "section": "species",
       "label": "Animals spared by diet change (leaflets, pledges, media) per dollar",
@@ -1055,7 +1069,7 @@
       "label": "SADs averted per animal spared",
       "format": "number",
       "formula": "@sad_factors.sads_per_meal_replaced / @sad_factors.animals_spared_per_meal_replaced",
-      "explainer": "The shared figures for a replaced meal, in suffering-adjusted days (SADs) and in animals, give the suffering behind each animal spared: about {{row:sads_per_animal_spared}} SADs. Every model that counts animals spared uses this one rate, split by species. ACE's 2016 sheets don't give a species breakdown, so the split is ACE's 2024 estimate of which animals a plant-based diet spares."
+      "explainer": "The shared figures for a replaced meal, in suffering-adjusted days (SADs) and in animals, give the suffering behind each animal spared: about {{row:sads_per_animal_spared}} SADs. Every model that counts animals spared uses this one rate, split by species. ACE's 2016 sheets don't give a species breakdown, so the diet animals are split by ACE's 2024 estimate of which animals a plant-based diet spares; the animals the other policy changes spare are split by their own row, other_policy_chicken_share."
     },
     {
       "id": "production_response",
@@ -1090,7 +1104,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: chickens",
       "format": "number",
-      "formula": "(cage_free_hen_years_per_dollar * sads_per_cage_free_hen_year + (diet_animals_per_dollar * production_response * meal_mix_vs_reference + other_policy_animals_per_dollar * other_wait_discount) * sads_per_animal_spared * @sad_factors.meal_sads_share_chicken) * donor_cost_share",
+      "formula": "(cage_free_hen_years_per_dollar * sads_per_cage_free_hen_year + (diet_animals_per_dollar * production_response * meal_mix_vs_reference * @sad_factors.meal_sads_share_chicken + other_policy_animals_per_dollar * other_wait_discount * other_policy_chicken_share) * sads_per_animal_spared) * donor_cost_share",
       "explainer": "SADs averted for chickens per dollar you give."
     },
     {
@@ -1106,7 +1120,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: fish",
       "format": "number",
-      "formula": "(diet_animals_per_dollar * production_response * meal_mix_vs_reference + other_policy_animals_per_dollar * other_wait_discount) * sads_per_animal_spared * @sad_factors.meal_sads_share_fish * donor_cost_share",
+      "formula": "(diet_animals_per_dollar * production_response * meal_mix_vs_reference * @sad_factors.meal_sads_share_fish + other_policy_animals_per_dollar * other_wait_discount * (1 - other_policy_chicken_share)) * sads_per_animal_spared * donor_cost_share",
       "explainer": "SADs averted for fish per dollar you give."
     },
     {
@@ -1122,7 +1136,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: pigs",
       "format": "number",
-      "formula": "(diet_animals_per_dollar * production_response * meal_mix_vs_reference + other_policy_animals_per_dollar * other_wait_discount) * sads_per_animal_spared * @sad_factors.meal_sads_share_pig * donor_cost_share",
+      "formula": "diet_animals_per_dollar * production_response * meal_mix_vs_reference * sads_per_animal_spared * @sad_factors.meal_sads_share_pig * donor_cost_share",
       "explainer": "SADs averted for pigs per dollar you give."
     },
     {
