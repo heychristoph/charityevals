@@ -978,7 +978,7 @@
       "section": "adjustments",
       "label": "Alarms: share of the alarm branch's gain already counted in the barn branch",
       "format": "percent",
-      "formula": "min(1, barn_animals_affected_per_year * barn_camera_share / animals_affected_per_year) * alarm_wet_litter_share * barn_relative_fall * barn_commitment_chance * barn_implementation_adj",
+      "formula": "if(animals_affected_per_year > 0, min(1, barn_animals_affected_per_year * barn_camera_share / animals_affected_per_year), 0) * alarm_wet_litter_share * barn_relative_fall * barn_commitment_chance * barn_implementation_adj",
       "explainer": "Birds in houses that get both changes, as a share of the alarm branch's birds, × the wet-litter part of an alarm's gain × the share of severe lesions the drier design has already removed (an alarm then has fewer wet-litter lesions to catch) × whether the barn design was committed and delivered. The barn branch counts its lesion gain in full; the alarm branch drops what the drier house took away. Small, because the two commitments must both happen."
     },
     {
