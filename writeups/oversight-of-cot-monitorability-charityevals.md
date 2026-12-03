@@ -69,7 +69,8 @@ An outside team that measures each model on the same public suite and reviews ea
 - **Side effects**:
   - a net {{row:unmodelled_benefits_adj}} for good outside catastrophes (reward hacking caught in everyday use, better-informed regulators), less false reassurance from a "monitorable" verdict;
   - {{row:speedup_harm_share}} for findings that make monitorable deployments a little cheaper;
-  - {{row:hazard_harm_share}} for what published stress tests teach about evading monitors.
+  - {{row:hazard_harm_share}} for what published stress tests teach about evading monitors;
+  - {{row:goodhart_harm_share}} for the public suite becoming a training target, so that chains of thought look legible to its monitors without staying faithful to what the model does. Training against a chain-of-thought monitor has produced exactly that, reward hacking with the intent hidden ([Baker et al., 2025](https://arxiv.org/abs/2503.11926)).
 
 ### What drives the result
 
@@ -95,7 +96,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 - **The page's training-research arm**: studies of how changes to training affect monitorability, and model organisms of neuralese. These need a team that trains large models and far more compute. They are left out of the programme and the budget, and would need their own model.
 - **Everyday benefits and false reassurance**: reward hacking caught in ordinary use, better-informed regulators, and a "monitorable" verdict used to justify a deployment it should not. These are in the side-effect share.
-- **Harms**: what published stress tests and writing about monitoring teach models and others. This is in the harm shares.
+- **Harms**: what published stress tests and writing about monitoring teach models and others, and the suite becoming a training target that rewards legible but unfaithful reasoning. These are in the harm shares.
 - **Overlap with frontier lab accountability**: counted here only, as above.
 - **Founders' and funders' alternatives**: what the founders and the money would otherwise have done is not subtracted, as for every charity on the site. The founders' forgone pay counts as part of the cost when credit by share of resources is on.
 
@@ -109,11 +110,14 @@ An independent audit (audit-cea, idea models) found in round 1:
 - one medium: the nearest existing work was understated. The UK AI Security Institute's four outside monitorability evaluations of GPT-6 Astra, and METR's periodic report, are now described from the sources, and the share of the work no one else would do is lower, 30% (15% to 55%).
 - seven lows: an out-of-date simulation, a source for the harm share, a page title, why academic groups share the credit, AVERI not named, this section, and an unverified first-year spending figure. Six are fixed; the seventh, the generated simulation summary, is regenerated with the site's summaries.
 
-Together the fixes raised the result by about half, almost all through the misuse share. Round 2, a scoped verification, found both fixed and no new high or medium finding: the model passes.
+Together the fixes raised the result by about half, almost all through the misuse share. Round 2, a scoped verification, found both fixed and no new high or medium finding: the model passed.
+
+A later review of the ways the work could do good or harm found one harm missing: the public suite becoming a training target. It is now its own harm share, about -5% (-15% to 0), anchored on Baker et al. (2025). Audit round 3 is pending.
 
 ### Sources
 
 - Coefficient Giving, [Tailwind initiatives: Oversight of CoT monitorability](https://coefficientgiving.org/tailwind/initiatives/#oversight-of-cot-monitorability) (2026). The idea; read from a copy, because the site refuses automated fetches.
+- Baker et al., [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://arxiv.org/abs/2503.11926) (2025). Training against a chain-of-thought monitor teaches models to hide their intent.
 - Korbak et al., [Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety](https://arxiv.org/abs/2507.11473) (July 2025). The case for monitoring, and for tracking monitorability.
 - Guan et al., [Monitoring Monitorability](https://arxiv.org/abs/2512.18311) (2025); Emmons et al., [A Pragmatic Way to Measure Chain-of-Thought Monitorability](https://arxiv.org/abs/2510.23966) (2025); Chen et al., [Reasoning Models Struggle to Control their Chains of Thought](https://arxiv.org/abs/2603.05706) (2026). The methods the page asks the charity to build on.
 - OpenAI, [Open Sourcing Monitorability Evaluations](https://openai.com/safety-alignment/monitorability-evals/) (April 2026), [Investigating the consequences of accidentally grading CoT during RL](https://openai.com/safety-alignment/accidental-cot-grading/) (May 2026), [its post on pacing model development with cyber capabilities](https://openai.com/index/pacing-model-development-cyber-capabilities/) (August 2026, section 'Expanding chain-of-thought monitoring') [Safety overview: GPT-6 Astra](https://openai.com/index/safety-overview-gpt-6-astra) and the [GPT-6 Astra system card](https://deploymentsafety.openai.com/gpt-6-astra) (September 2026, sections 9.2.2.2 and 9.3, the UK AI Security Institute's evaluation). Self-reporting, incidents, a reported drop and an outside evaluation.

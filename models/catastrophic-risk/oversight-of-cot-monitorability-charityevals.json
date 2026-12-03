@@ -132,6 +132,11 @@
       "note": "In hazard_harm_share and speedup_harm_share; lowers the result."
     },
     {
+      "what": "The public suite becoming a training target: chains of thought legible to its monitors but unfaithful to what the model does",
+      "handling": "catch-all",
+      "note": "In goodhart_harm_share (about -5%, -15% to 0), anchored on Baker et al. (2025), who found obfuscated reward hacking after training against a chain-of-thought monitor; lowers the result."
+    },
+    {
       "what": "Overlap with the frontier lab accountability idea, which reviews the safety claims in each system card",
       "handling": "left-out",
       "note": "Neither runs yet, so nothing is taken out for the other; where they meet, the monitorability claims are counted here. If both were founded, that idea would leave these claims to this one."
@@ -1837,6 +1842,27 @@
       }
     },
     {
+      "id": "goodhart_harm_share",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Harm: the public suite becomes a training target (legible but unfaithful reasoning), as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": -0.15,
+        "best": -0.05,
+        "high": 0
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "source": {
+        "title": "Baker et al. (2025), Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation, arXiv:2503.11926",
+        "url": "https://arxiv.org/abs/2503.11926",
+        "quote": "agents learn obfuscated reward hacking, hiding their intent within the CoT",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Beyond a typical project's backfire, and separate from what published stress tests teach (hazard_harm_share): a public suite that the companies report against can become something they optimise for, directly or through choices made to score well on it, so that chains of thought grow legible to the suite's monitors without staying faithful to what the model does. The mechanism is measured: OpenAI found that when a model was trained against a chain-of-thought monitor, with too much optimisation 'agents learn obfuscated reward hacking, hiding their intent within the CoT' (Baker et al., 2025). A score that looks good would then hide the loss the charity exists to catch. Kept small because the companies say they avoid training against their monitors (Google DeepMind's Gemini 4 Argon report; OpenAI's policy against grading chains of thought), the suite measures by stress tests and outcomes as well as by monitors, and the charity keeps its stress-test prompts private. No source sizes it: -5%, our judgment, from -15% (a company tunes its training to the public scores) to 0."
+    },
+    {
       "id": "uov_bridged",
       "section": "bridges",
       "label": "Deaths averted (and losses beyond them, 0 by default) and the climate work, in GiveWell units of value (before adjustments)",
@@ -1866,7 +1892,7 @@
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + speedup_harm_share + hazard_harm_share)",
+      "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + speedup_harm_share + hazard_harm_share + goodhart_harm_share)",
       "unit": "DALYs",
       "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments."
     },
