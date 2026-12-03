@@ -1,6 +1,6 @@
 # Audit: ai-first-faster-grant-review-charityevals, round 2
 Result: 1.446e-4 uov/$ = 0.06287 years of healthy life per 1,000 dollars (range 0.000–0.6544, 22% of draws at or below zero, as audit-model prints them: the page's); cause median 1.128 (×0.056). Verdict: pass
-Model-sha: 4e723d3776875fb1a0327104fec1bc3264be70f597bb5df100da0c0707741dbf
+Model-sha: 4558f226ef440883548db4d6e034790dddd85919bebd68fa6a21c8e5f6b95a9a
 Rules: 0.5.11
 Scope: a scoped verification (audit-cea "Rounds"). It covers round 1's highs and medium (H1–H3, M1) and the changes made for them in 4946f762 and c1580374, plus anything new those changes brought in. Scope, budget and the idea source are as round 1 checked them. The idea is still line 29 of the owner's copy (scratchpad/pages/cg-incubation-ideas.md). The fixes did not touch the version modelled.
 Preflight: pass. The output postdates both fix commits. Its two lows are the generated simulation and usage files, which are out of date because summaries.ts was not run, at the caller's request. audit-model's range comes from its own run.
@@ -50,3 +50,5 @@ Other checks, no finding:
 5. `p_success` (5–40%) → 0.016–0.13, and `admin_cut_if_adopted` (4–30%) → 0.021–0.16.
 
 Spread: on the model's own ranges, with shared figures at their best, the result runs from 3.8e-5 to 12.8.
+
+Re-stamped (3 Dec 2026): Steelman route audit (2026-12-03): routes list added from an independent route audit; missed routes sized in gaps; values unchanged. Mechanical: headline unchanged, 7 rows changed, against c1580374.

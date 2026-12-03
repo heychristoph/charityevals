@@ -16,7 +16,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures proposes making the welfare data that farm and slaughterhouse monitoring now produces visible to auditors, researchers and the public, starting with slaughterhouse cameras; this model fills it in, as our own version of its starting point, as a charity in France, the EU's second-largest chicken producer, where scoring broilers' feet at slaughter is not a legal requirement, that gets large slaughterhouse groups and the grocers they supply to pool every flock's camera scores (footpad and hock lesions, birds dead on arrival, condemned carcasses) in a shared data store and to write Danish-style thresholds, with follow-up of the farms above them, into their purchasing terms. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds and the chance that buyers commit, it comes to about {{result}} years of healthy life per $1,000, counting only the footpad thresholds; the data's value to auditors, researchers and later rules, the idea's main aim, is not counted. About three draws in four are zero (the buyers don't commit or the charity closes), and the rest span more than a hundredfold. The biggest uncertainties are whether companies that treat the data as commercially sensitive will share it and enforce thresholds, how far a buyer's terms cut painful footpad lesions where Denmark's law cut them sharply, and how much a lesion hurts; with no charity's data yet the model carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Sentient Futures proposes making the welfare data that farm and slaughterhouse monitoring now produces visible to auditors, researchers and the public, starting with slaughterhouse cameras; this model fills it in, as our own version of its starting point, as a charity in France, the EU's second-largest chicken producer, where scoring broilers' feet at slaughter is not a legal requirement, that gets large slaughterhouse groups and the grocers they supply to pool every flock's camera scores (footpad and hock lesions, birds dead on arrival, condemned carcasses) in a shared data store and to write Danish-style thresholds, with follow-up of the farms above them, into their purchasing terms. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, the chance that buyers commit and the chance that France's veterinary authority makes footpad scoring at slaughter mandatory using the same data, and a smaller chance and share that the EU does, it comes to about {{result}} years of healthy life per $1,000; the data's other uses (checks of pledges, other buyers, research) are a share or left out. Most draws are zero (neither the buyers commit nor a rule passes, or the charity closes), and the rest span more than a hundredfold. The biggest uncertainties are whether companies that treat the data as commercially sensitive will share it and enforce thresholds, how far a buyer's terms cut painful footpad lesions where Denmark's law cut them sharply, and how much a lesion hurts; with no charity's data yet the model carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Open farm monitoring data, an idea for a new charity (2026)",
@@ -95,24 +95,232 @@
       "note": "Carried by other_indicators_share, a judged 10% (0 to 40%) on top of the footpad gain: no study measures a programme's effect on them. They would raise the result if thresholds press catching crews and hauliers hard."
     },
     {
-      "what": "The data's value beyond the thresholds: research on welfare risk factors, auditors' and certifiers' checks, the evidence base for the EU's revision of its broiler rules, and the ground for on-farm monitoring by AI later",
+      "what": "Researchers find risk factors",
       "handling": "left-out",
-      "note": "The source's main reason for the idea (intervene early, before monitoring data become proprietary by default); no chain fits it yet, so it is left out, which lowers the result."
+      "note": "Research on welfare risk factors using the data store: mostly after the five years counted, about +3% at most, no anchor. It would raise the result."
     },
     {
-      "what": "Other versions of the idea: pigs, other countries, data-sharing tied to certification or import rules, a data trust paid by analytics or licensing fees to producers",
+      "what": "Import rules; AI training data; data-ownership lock-in",
       "handling": "left-out",
-      "note": "The model takes one programme, the source's starting point (slaughterhouse cameras), for broilers in France; the other levers would need models of their own."
+      "note": "The source's other levers (import rules, data for later on-farm AI, keeping monitoring data from becoming proprietary by default): unsized or after the years counted. They would raise the result."
     },
     {
-      "what": "Spread beyond the buyers engaged (other buyers copying the terms, a national rule following them)",
+      "what": "Other versions of the idea: pigs, other countries, a data trust paid by fees",
       "handling": "left-out",
-      "note": "Not counted; it would raise the result."
+      "note": "The model takes broilers in France; pigs at slaughter in France are about a twenty-fifth as large (4.8 million pigs at about 0.1 SADs each), and Spain or Italy would be about as large as France. Not counted; a version not chosen, not a route."
     },
     {
       "what": "Farmers' costs of drier litter and of acting on thresholds",
       "handling": "partial",
       "note": "Counted only through the side-effect row on how many chickens are raised; the costs themselves are a voluntary purchasing term with no regulator's estimate, partly repaid by paws and carcasses not lost (outcome_total's explainer). Counting them would lower the result a little."
+    },
+    {
+      "what": "Certifiers and campaigners verify European Chicken Commitment fulfilment with the data",
+      "handling": "catch-all",
+      "share": 0.05,
+      "of": "result",
+      "note": "About +6%, no anchor, in unmodelled_benefits_adj. It raises the result."
+    },
+    {
+      "what": "Other buyers copy the terms; farmers outside both branches benchmark against the data",
+      "handling": "catch-all",
+      "share": 0.03,
+      "of": "result",
+      "note": "Buyers outside both branches copying the thresholds: about +4%, no anchor, in unmodelled_benefits_adj. It raises the result."
+    },
+    {
+      "what": "Funders and campaigners target their work using the data",
+      "handling": "catch-all",
+      "share": 0.02,
+      "of": "result",
+      "note": "About +3%, no anchor, in unmodelled_benefits_adj. It raises the result."
+    },
+    {
+      "what": "Public and media benchmarks",
+      "handling": "catch-all",
+      "share": 0.01,
+      "of": "result",
+      "note": "About +1%, no anchor, in unmodelled_benefits_adj. It raises the result."
+    },
+    {
+      "what": "Harm: producers resist data sharing; 'monitored means humane'",
+      "handling": "catch-all",
+      "share": 0.02,
+      "of": "result",
+      "note": "About -2%, no anchor, in unmodelled_benefits_adj. It lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Buyers' thresholds (France)",
+      "actor": "French grocers and slaughterhouse groups; their farmers",
+      "outcome": "fewer painful footpad lesions in French broilers",
+      "sign": "good",
+      "share": 0.32,
+      "decision": "modelled",
+      "rows": [
+        "animals_affected_per_year",
+        "sads_per_animal_year",
+        "buyer_outcome",
+        "outcome_total"
+      ],
+      "overlap": "The rule branch counts only flocks outside the engaged buyers (1 - engaged_share), so no flock is counted twice; the rule's extra effect over the buyers' terms on the engaged flocks is left out.",
+      "note": "The model's first route: the engaged buyers write thresholds into their purchasing terms."
+    },
+    {
+      "route": "French official controls make footpad scoring with thresholds mandatory, using the data store",
+      "actor": "France's veterinary authority (DGAL); farmers",
+      "outcome": "fewer painful footpad lesions in French broilers",
+      "sign": "good",
+      "share": 0.43,
+      "decision": "modelled",
+      "rows": [
+        "rule_units",
+        "rule_animals_affected",
+        "rule_sads_per_animal",
+        "rule_total_adj",
+        "rule_outcome"
+      ],
+      "overlap": "Counts only the flocks outside the engaged buyers; the buyer branch counts those.",
+      "note": "The source's 'auditors' and 'later rules': a rule at Denmark's strength, chance 8% (2% to 20%), anchored on Denmark's and Poland's precedents and EFSA 2023."
+    },
+    {
+      "route": "EU revision adds slaughter footpad thresholds elsewhere",
+      "actor": "European Commission, other member states",
+      "outcome": "fewer footpad lesions outside France",
+      "sign": "good",
+      "share": 0.14,
+      "decision": "modelled",
+      "rows": [
+        "eu_units",
+        "eu_p_success",
+        "eu_attribution_share",
+        "eu_outcome"
+      ],
+      "note": "Its own branch on the French rule's per-bird chain: about 1.5 billion conventional broilers a year in member states without footpad scoring, a 6% chance, a 3% share among those pressing times the mobiliser's share, 60% carried out, from about 7 years after the gift.",
+      "overlap": "Different flocks from both French branches (France, Poland and the four states already scoring are taken out), so no flock is counted twice; the French rule and an EU rule are separate events."
+    },
+    {
+      "route": "Certifiers and campaigners verify European Chicken Commitment fulfilment with the data",
+      "actor": "certifiers, L214, CIWF",
+      "outcome": "pledges kept",
+      "sign": "good",
+      "share": 0.045,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About +6%, no anchor, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Other buyers copy the terms; farmers outside both branches benchmark against the data",
+      "actor": "buyers outside both branches",
+      "outcome": "fewer footpad lesions",
+      "sign": "good",
+      "share": 0.03,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About +4%, no anchor, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Funders and campaigners target their work using the data",
+      "actor": "movement funders and campaigners",
+      "outcome": "money better targeted",
+      "sign": "good",
+      "share": 0.023,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About +3%, no anchor, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Public and media benchmarks",
+      "actor": "journalists, the public",
+      "outcome": "pressure on producers",
+      "sign": "good",
+      "share": 0.008,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About +1%, no anchor, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Researchers find risk factors",
+      "actor": "welfare researchers",
+      "outcome": "better advice to farmers",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "left-out",
+      "note": "Mostly after the years counted."
+    },
+    {
+      "route": "Import rules; AI training data; data-ownership lock-in",
+      "actor": "EU, AI developers",
+      "outcome": "later rules and tools",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "left-out",
+      "note": "Unsized or after the years counted."
+    },
+    {
+      "route": "Producers benchmark against peers",
+      "actor": "farmers",
+      "outcome": "fewer footpad lesions",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Same change as the buyer and rule branches for the flocks they cover; for farmers outside both branches who benchmark against the shared data for productivity (the source's 'welfare and productivity alike'), a share inside 'Other buyers copy the terms' in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Other slaughter indicators (dead on arrival, transport injuries, condemnations)",
+      "actor": "catching crews, hauliers, farmers",
+      "outcome": "fewer injuries",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Already inside both branches as other_indicators_share."
+    },
+    {
+      "route": "Version: pigs at slaughter",
+      "actor": "pig slaughterhouses",
+      "outcome": "pigs' welfare",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Version not chosen: about a twenty-fifth of the broiler version (4.8 million French pigs at about 0.1 SADs each)."
+    },
+    {
+      "route": "Version: Spain or Italy; a fee-funded data trust",
+      "actor": "-",
+      "outcome": "-",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Another country is about as large, not stronger; how the trust is funded is not a route."
+    },
+    {
+      "route": "Harm: producers resist data sharing; 'monitored means humane'",
+      "actor": "producers, the public",
+      "outcome": "less pressure for change",
+      "sign": "harm",
+      "share": 0.015,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About -2%, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Harm: farmers' costs change the number of birds raised",
+      "actor": "the chicken market",
+      "outcome": "more or fewer birds raised",
+      "sign": "harm",
+      "share": 0.0,
+      "decision": "modelled",
+      "rows": [
+        "production_side_effect"
+      ],
+      "note": "production_side_effect, 0 (-5% to +5%), on both branches."
     }
   ],
   "sections": [
@@ -149,13 +357,14 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity getting French chicken buyers to share and act on slaughterhouse welfare data would bring **{1000 * animals_affected_per_year / cost_total} broiler chickens a year** under shared scoring with thresholds, if the charity keeps going and the buyers commit.",
+    "sentence": "$1,000 to a new charity getting French chicken buyers to share and act on slaughterhouse welfare data would bring **{1000 * (animals_affected_per_year + rule_animals_affected) / cost_total} broiler chickens a year** under shared or official scoring with thresholds, if the charity keeps going and the buyers commit or a rule passes.",
     "questions": {
       "commitment_chance": "How likely are slaughterhouse groups and grocers to share their data and act on thresholds because of the charity?",
       "severe_lesion_reduction": "How much do a buyer's thresholds cut painful footpad lesions?",
       "sads_per_severe_lesion": "How much does a severe footpad lesion hurt a broiler, and for how long?",
       "engaged_share": "What share of France's broilers would the committing buyers cover?",
-      "organisation_success": "How likely is a new charity to keep going past its first two years?"
+      "organisation_success": "How likely is a new charity to keep going past its first two years?",
+      "rule_p_success": "How likely is France to make footpad scoring at slaughter mandatory because of the charity's data?"
     },
     "steps": [
       {
@@ -163,16 +372,16 @@
         "text": "given to the new charity in its first five years"
       },
       {
-        "op": "× {animals_affected_per_year / cost_total}",
-        "text": "broilers a year newly under shared scoring and thresholds per dollar, if the buyers commit"
+        "op": "× {(animals_affected_per_year + rule_animals_affected) / cost_total}",
+        "text": "broilers a year newly under shared scoring and thresholds per dollar, if the buyers commit or a rule passes"
       },
       {
-        "total": "1000 * animals_affected_per_year / cost_total",
-        "text": "broilers a year whose flocks' data are shared and acted on, if the charity keeps going and the buyers commit"
+        "total": "1000 * (animals_affected_per_year + rule_animals_affected) / cost_total",
+        "text": "broilers a year whose flocks' data are shared and acted on, if the charity keeps going and the buyers commit or a rule passes"
       },
       {
-        "op": "× {result / (1000 * animals_affected_per_year / cost_total)}",
-        "text": "years of healthy life for each, over the years the terms count, after the chances that the buyers don't commit and the charity closes"
+        "op": "× {result / (1000 * (animals_affected_per_year + rule_animals_affected) / cost_total)}",
+        "text": "years of healthy life for each, over the years the terms count, after the chances that the buyers don't commit, that no rule passes and that the charity closes (with an EU rule's birds, if one passes, counted in this figure)"
       },
       {
         "total": "result|y",
@@ -407,6 +616,106 @@
       "explainer": "Broilers at the engaged buyers and slaughterhouse groups whose flocks are not yet scored with consequences, at the share of the hoped-for reach a running charity gets."
     },
     {
+      "id": "rule_share_not_yet_compliant",
+      "domain": "share",
+      "section": "reach",
+      "label": "National rule: share of the other French conventional broilers whose flocks are not yet scored with thresholds that have consequences",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the flocks outside the buyers and slaughterhouse groups the charity works with are slaughtered mostly by smaller groups, less likely than the large ones (share_not_yet_compliant, 45%) to score feet and pay on them already; the anchor is the Réussir Volailles article cited in share_not_yet_compliant, that producer groups and slaughterhouses wrote footpad scoring into only some specifications with a bonus and penalty grid. 60%, from 40% to 80%."
+    },
+    {
+      "id": "rule_units",
+      "section": "reach",
+      "label": "National rule: conventional broilers a year outside the engaged buyers, not yet scored with consequences",
+      "format": "number",
+      "formula": "chickens_per_year * standard_share * (1 - engaged_share) * rule_share_not_yet_compliant",
+      "explainer": "France's chickens × the conventional share × the share outside the buyers and slaughterhouse groups the charity works with (the buyer branch counts those) × the share not yet scored with consequences. The engaged flocks are left to the buyer branch, so no flock is counted twice; what a rule would add on top of the buyers' terms there is left out, a small understatement."
+    },
+    {
+      "id": "rule_animals_affected",
+      "section": "reach",
+      "label": "National rule: broilers a year newly under official scoring with thresholds",
+      "format": "number",
+      "formula": "rule_units * scale_share_if_running",
+      "explainer": "Those broilers, at the share of the hoped-for influence a running new charity gets."
+    },
+    {
+      "id": "eu_chickens_per_year",
+      "domain": "positive",
+      "section": "reach",
+      "label": "EU rule: chickens slaughtered for meat in the EU in a year",
+      "format": "number",
+      "value": {
+        "low": 6400000000.0,
+        "best": 6500000000.0,
+        "high": 6800000000.0
+      },
+      "kind": "observed",
+      "source": {
+        "title": "Humane World for Animals, The Pecking Order 2024 (Poland edition), citing FAOSTAT",
+        "url": "https://www.humaneworld.org/sites/default/files/docs/250225_PeckingOrder24_PL_eng.pdf",
+        "retrieved": "2026-12-03",
+        "quote": "More than 6.4 billion chickens, commonly known as 'broiler chickens', were slaughtered in the European Union in 2023."
+      },
+      "explainer": "More than 6.4 billion chickens were slaughtered in the EU in 2023 (FAOSTAT, as the report cited gives it). Range: 6.4 billion to 6.8 billion, for 'more than' and for growth to the years a rule would count (EU poultry meat output rose about 5% in 2024)."
+    },
+    {
+      "id": "eu_poland_chickens",
+      "domain": "positive",
+      "section": "reach",
+      "label": "EU rule: chickens slaughtered in Poland in a year, already under its veterinary inspectorate’s footpad scoring",
+      "format": "number",
+      "value": {
+        "low": 1200000000.0,
+        "best": 1233000000.0,
+        "high": 1300000000.0
+      },
+      "kind": "observed",
+      "source": {
+        "title": "Humane World for Animals, The Pecking Order 2024 (Poland edition), citing FAOSTAT",
+        "url": "https://www.humaneworld.org/sites/default/files/docs/250225_PeckingOrder24_PL_eng.pdf",
+        "retrieved": "2026-12-03",
+        "quote": "Poland ranked first, about 1.233 billion chickens, followed by France with 726.8 million and Spain with 710.5 million."
+      },
+      "explainer": "Poland slaughtered about 1.233 billion chickens in 2023 (FAOSTAT, as the report cited gives it); its veterinary inspectorate has scored footpads at slaughter with thresholds since its 2017 instruction (revised 2022), so its flocks are taken out."
+    },
+    {
+      "id": "eu_other_scored_chickens",
+      "domain": "positive",
+      "section": "reach",
+      "label": "EU rule: chickens slaughtered a year in Germany, the Netherlands, Denmark and Sweden, already scored with thresholds",
+      "format": "number",
+      "value": {
+        "low": 1000000000.0,
+        "best": 1300000000.0,
+        "high": 1600000000.0
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment of the chickens slaughtered in the four other member states whose flocks are already scored for footpads at slaughter with thresholds that have consequences (Denmark by law since 2002, Sweden's long-running programme, the Netherlands' thresholds and Germany's QS scheme): Germany about 0.6 billion, the Netherlands about 0.5 billion, Denmark and Sweden about 0.1 billion each, from national slaughter statistics as recalled, not fetched; the range covers that. The reference class is the EU's own count by member state (FAOSTAT)."
+    },
+    {
+      "id": "eu_units",
+      "section": "reach",
+      "label": "EU rule: conventional broilers a year in the member states without footpad scoring at slaughter, not yet scored with consequences",
+      "format": "number",
+      "formula": "max(eu_chickens_per_year - eu_poland_chickens - chickens_per_year - eu_other_scored_chickens, 0) * standard_share * rule_share_not_yet_compliant",
+      "explainer": "The EU's chickens less Poland, France (counted in its own branches) and the four other states already scoring, × France's conventional share (a stand-in: most other member states have fewer premium birds, so slightly low) × the share not yet scored with consequences judged for France's smaller groups (a stand-in: some large plants elsewhere already score feet for the paw trade)."
+    },
+    {
+      "id": "eu_animals_affected",
+      "section": "reach",
+      "label": "EU rule: broilers a year newly under scoring with thresholds",
+      "format": "number",
+      "formula": "eu_units * scale_share_if_running",
+      "explainer": "Those broilers, at the share of the hoped-for influence a running new charity gets."
+    },
+    {
       "id": "baseline_severe_share",
       "domain": "share",
       "section": "effect",
@@ -556,6 +865,60 @@
       "explainer": "Years counted, discounted at the shared rate from when the engaged flocks improve."
     },
     {
+      "id": "rule_sads_per_animal",
+      "section": "effect",
+      "label": "National rule: SADs averted per broiler newly under official scoring with thresholds",
+      "format": "small",
+      "formula": "baseline_severe_share * denmark_relative_fall * sads_per_severe_lesion * (1 + other_indicators_share)",
+      "explainer": "A rule at Denmark's strength (limits with sanctions, so all of Denmark's effect rather than a buyer's share of it): the starting share of birds with severe lesions × the share Denmark's scheme removed × the suffering each lesion averted spares, plus the other conditions the data cover."
+    },
+    {
+      "id": "rule_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "National rule: years from the gift until flocks under the rule improve",
+      "format": "number",
+      "value": {
+        "low": 4,
+        "best": 5,
+        "high": 7
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: a rule takes longer than a buyer's terms (years_until_effect): the data store and the buyers' first results in about the third year give the evidence, then an instruction from the veterinary authority (DGAL) or a decree, and limits phased in, as Denmark's were from 2002 to 2004. 5 years, from 4 to 7."
+    },
+    {
+      "id": "rule_discounted_years",
+      "section": "effect",
+      "label": "National rule: years counted, discounted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -rule_years_until_effect",
+      "explainer": "The years a won rule counts (the site's one answer), as a present value at the shared rate, after the wait."
+    },
+    {
+      "id": "eu_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "EU rule: years from the gift until flocks under an EU rule improve",
+      "format": "number",
+      "value": {
+        "low": 5,
+        "best": 7,
+        "high": 10
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: the Commission would have to table its broiler revision (promised under the Farm to Fork strategy for 2023 and not tabled; only the transport and dog-and-cat proposals followed, in December 2023), the Parliament and Council adopt it (two to three years for the transport proposal so far), and member states apply it after a transition. 7 years, from 5 to 10."
+    },
+    {
+      "id": "eu_discounted_years",
+      "section": "effect",
+      "label": "EU rule: years counted, discounted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -eu_years_until_effect",
+      "explainer": "The years a won rule counts (the site's one answer), as a present value at the shared rate, after the wait."
+    },
+    {
       "id": "evidence_adj",
       "domain": "share",
       "section": "adjustments",
@@ -661,6 +1024,139 @@
       "explainer": "Our judgment of one event: the buyers or slaughterhouse groups the charity works with commit, publicly and checkably, to pool their flocks' slaughterhouse scores in the shared store and to act on thresholds, given a running charity at the influence hoped for (a charity that stays small is scale_share_if_running's question). Two reference classes. For: some French producer groups and slaughterhouses already score feet and pay on them (the article cited), clean paws sell for export, cameras that score feet are standard equipment, and Germany's private QS scheme already sets camera-based footpad thresholds for its members (its 2026 guideline, as given in search summaries). Against: companies treat the data as commercially sensitive and have shared it with no outside party so far. 35%, from 10% to 60%."
     },
     {
+      "id": "rule_p_success",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "National rule: chance France's veterinary authority makes footpad scoring at slaughter with thresholds mandatory within the years counted, given the charity's work",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.08,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "single_event": true,
+      "source": {
+        "title": "EFSA Panel on Animal Health and Animal Welfare (2023), Welfare of broilers on farm, EFSA Journal 21(2): 7788",
+        "url": "https://doi.org/10.2903/j.efsa.2023.7788",
+        "quote": "'total mortality', 'wounds', 'carcass condemnation' and 'footpad dermatitis' are proposed as indicators for monitoring at slaughter the welfare of broilers on-farm",
+        "note": "Abstract, read through Europe PMC. Precedents of national rules: Denmark's footpad scoring at slaughter with limits from 2002 (Lassen and Nielsen 2012, the report cited in denmark_relative_fall) and Poland's veterinary inspectorate instruction of 2017, revised in 2022 (the write-up's sources); the 5-in-8 attempt rate is glue-trap-bans-charityevals' p_success anchor.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment of one event, given a running charity at the influence hoped for: France's official controls adopt footpad scoring at slaughter with thresholds and follow-up of the farms above them, using the shared data store. Base rate: of 27 member states, two made footpad scoring at slaughter with thresholds official by law or instruction in about twenty years (Denmark by law in 2002, Poland by its veterinary inspectorate's instruction in 2017, revised 2022), about 2% per state per five years without a campaign; France has not done it in that time. Lift: the charity's data store, EFSA's 2023 broiler opinion proposing footpad dermatitis among the indicators to monitor at slaughter (the source cited) and L214's and CIWF France's campaigns make a serious attempt (a ministry or DGAL draft) about 15% likely within the span, and a campaign-backed animal welfare rule that reaches a government succeeds about 40% of the time (the site's glue-trap-bans model takes 5 successes in 8 attempts before 2020 for bans with a sponsor in government; a rule that costs producers, resisted by them, is less likely). 2% + 15% × 40% ≈ 8%, about four times the background rate, from 2% (the background alone) to 20%."
+    },
+    {
+      "id": "rule_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "National rule: the charity's share among those who pressed for it",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: a rule would come from several pressures, L214's and CIWF France's campaigns, welfare researchers (INRAE, ITAVI) and EFSA's opinion, with the charity supplying the data that shows the problem and how to score it. 30%, from 15% to 60%."
+    },
+    {
+      "id": "rule_attribution_share",
+      "section": "adjustments",
+      "label": "National rule: attribution share used",
+      "format": "percent",
+      "formula": "rule_attribution_share_shared * mobiliser_share",
+      "credit": "win",
+      "explainer": "The share among those who pressed for the rule times the mobiliser's share: the rest of the credit stays with the authority that adopts and enforces it and the farmers who comply (docs/normalization.md 2.24)."
+    },
+    {
+      "id": "rule_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "National rule: share of the rule carried out",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: official veterinarians are already at every slaughterhouse and already inspect contact dermatitis post-mortem, and many plants have cameras that score feet, so a rule is easy to apply; thresholds can still be set loosely or sanctions left unused. It also carries that a French rule adds less than Denmark's whole scheme: Denmark's fall came from the law and paw payments together, and some French groups already pay on paw quality (the flocks they cover are taken out in rule_share_not_yet_compliant, the rest may still gain less than Denmark's full effect). 80%, from 60% to 95%."
+    },
+    {
+      "id": "rule_total_adj",
+      "section": "adjustments",
+      "label": "National rule: all adjustments combined",
+      "format": "percent",
+      "formula": "evidence_adj * counterfactual_adj * rule_attribution_share * rule_implementation_adj * rule_p_success * success_adj * missing_data_adj",
+      "explainer": "Denmark's before-and-after evidence and the named work reaching the same flocks (shared with the buyer branch), the branch's own credit, delivery and chance, the one shared success step and the missing-data step."
+    },
+    {
+      "id": "eu_p_success",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "EU rule: chance the EU makes footpad scoring at slaughter with thresholds and farm follow-up mandatory, applying within the years counted",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.06,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "single_event": true,
+      "source": {
+        "title": "EFSA Panel on Animal Health and Animal Welfare (2023), Welfare of broilers on farm, EFSA Journal 21(2): 7788",
+        "url": "https://doi.org/10.2903/j.efsa.2023.7788",
+        "quote": "'total mortality', 'wounds', 'carcass condemnation' and 'footpad dermatitis' are proposed as indicators for monitoring at slaughter the welfare of broilers on-farm",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment of one event, built from three steps: the Commission tables a broiler revision within about three years (about 35%: promised for 2023 under the Farm to Fork strategy, not tabled; the Commission has since tabled only transport and dogs and cats), it is adopted and applies within the span counted (about 50%, from the transport proposal's pace), and it includes footpad thresholds at slaughter with consequences for the farm rather than the Broiler Directive's present post-mortem check without a score (about 35%: EFSA's 2023 opinion proposes footpad dermatitis among the indicators to monitor at slaughter, and five member states already do it). 0.35 × 0.5 × 0.35 ≈ 6%, from 2% to 15%."
+    },
+    {
+      "id": "eu_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "EU rule: the charity's share among those who pressed for it",
+      "format": "percent",
+      "value": {
+        "low": 0.01,
+        "best": 0.03,
+        "high": 0.1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: an EU rule would come from EFSA's opinion, Eurogroup for Animals and the European Chicken Commitment's campaigners, the member states that already score feet and the Commission's own impact assessment; the charity's French data store would be one piece of evidence among them, a smaller share than in France (rule_attribution_share_shared, 30%). The reference class is the share one national NGO's evidence gets among an EU coalition's inputs: 3%, from 1% to 10%."
+    },
+    {
+      "id": "eu_attribution_share",
+      "section": "adjustments",
+      "label": "EU rule: attribution share used",
+      "format": "percent",
+      "formula": "eu_attribution_share_shared * mobiliser_share",
+      "credit": "win",
+      "explainer": "The share among those who pressed for the rule times the mobiliser's share: the rest of the credit stays with the EU institutions and member states that adopt and enforce it and the farmers who comply (docs/normalization.md 2.24)."
+    },
+    {
+      "id": "eu_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "EU rule: share of the rule carried out",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: EU animal welfare rules are applied unevenly across member states (the Broiler Directive's own post-mortem checks vary by country, and the Commission's audits find gaps), so less than a French rule (rule_implementation_adj, 80%): 60%, from 40% to 85%."
+    },
+    {
+      "id": "eu_total_adj",
+      "section": "adjustments",
+      "label": "EU rule: all adjustments combined",
+      "format": "percent",
+      "formula": "evidence_adj * counterfactual_adj * eu_attribution_share * eu_implementation_adj * eu_p_success * success_adj * missing_data_adj",
+      "explainer": "Denmark's before-and-after evidence and the named work (shared with the other branches), the branch's own credit, delivery and chance, the one shared success step and the missing-data step."
+    },
+    {
       "id": "organisation_success",
       "section": "adjustments",
       "label": "Chance the new charity keeps going past its first two years",
@@ -740,12 +1236,52 @@
       "explainer": "Our judgment of a side effect: drier litter costs farmers more bedding and heating, but sells more paws and loses fewer carcasses and less growth, so the cost of chicken barely moves either way. Cheaper chicken would mean a few more birds raised (lower end); fewer carcasses condemned means slightly fewer birds for the same meat, and dearer chicken a little less sold (upper end). Best guess no net effect, from a 5% loss to a 5% gain."
     },
     {
+      "id": "buyer_outcome",
+      "section": "outcome",
+      "label": "Buyers' thresholds: suffering averted (SADs)",
+      "format": "number",
+      "formula": "animals_affected_per_year * discounted_years * sads_per_animal_year * total_adj * (1 + production_side_effect)",
+      "explainer": "Broilers a year newly under shared scoring and thresholds × years counted (discounted) × SADs averted per broiler × the adjustments, with the side effect added. No compliance cost is counted: the terms are a voluntary purchasing agreement, not a rule."
+    },
+    {
+      "id": "rule_outcome",
+      "section": "outcome",
+      "label": "National rule: suffering averted (SADs)",
+      "format": "number",
+      "formula": "rule_animals_affected * rule_discounted_years * rule_sads_per_animal * rule_total_adj * (1 + production_side_effect)",
+      "explainer": "Broilers a year newly under official scoring × years counted (discounted) × SADs averted per broiler × the branch's adjustments, with the side effect added. Compliance costs (normalization.md 2.21) are not counted as a negative row: drier litter costs farmers more bedding and heating, but it is largely repaid by paws sold for export and carcasses not condemned (Denmark's slaughterhouses paid farmers on foot quality for that reason), so the net cost is about nil; the side effect on how many birds are raised carries what is left."
+    },
+    {
+      "id": "eu_outcome",
+      "section": "outcome",
+      "label": "EU rule: suffering averted (SADs)",
+      "format": "number",
+      "formula": "eu_animals_affected * eu_discounted_years * rule_sads_per_animal * eu_total_adj * (1 + production_side_effect)",
+      "unit": "SADs",
+      "explainer": "Broilers a year newly under an EU rule × years counted (discounted) × SADs averted per broiler at a rule's strength (rule_sads_per_animal, a stand-in for the other member states' starting share) × the branch's adjustments, with the side effect added. Compliance costs are treated as in the French rule branch: drier litter is largely repaid by paws sold and carcasses not condemned."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "outcome",
+      "label": "Effects not modelled, as a share of the result",
+      "format": "percent",
+      "value": {
+        "low": -0.02,
+        "best": 0.12,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "explainer": "Our judgment, each part with no anchor: certifiers and campaigners verifying European Chicken Commitment pledges with the data (about +6%), other buyers copying the terms and farmers outside both branches benchmarking their flocks against the shared data for productivity, the source's 'welfare and productivity alike' (about +4%), funders and campaigners targeting their work with it (about +3%), public and media benchmarks (about +1%), less producers resisting data sharing and 'monitored means humane' claims (about -2%). Rules elsewhere in the EU are their own branch (eu_outcome), not here. +12%, from -2% to +40%."
+    },
+    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Suffering averted (SADs)",
       "format": "number",
-      "formula": "animals_affected_per_year * discounted_years * sads_per_animal_year * total_adj * (1 + production_side_effect)",
-      "explainer": "Broilers a year newly under shared scoring and thresholds × years counted (discounted) × SADs averted per broiler × the adjustments, with the side effect added. No compliance cost is counted: the terms are a voluntary purchasing agreement, not a rule with a regulator's cost estimate (docs/normalization.md 2.21), and the farmers' extra bedding and heating are partly repaid by paws and carcasses not lost."
+      "formula": "(buyer_outcome + rule_outcome + eu_outcome) * (1 + unmodelled_benefits_adj)",
+      "explainer": "The buyers' thresholds, the French rule and an EU rule, each with its own adjustments, plus the effects not modelled. All in 2026 SADs."
     },
     {
       "id": "sads_per_dollar",

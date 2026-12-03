@@ -14,6 +14,28 @@ Over 2,600 companies have pledged to use only cage-free eggs ([Open Wing Allianc
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Companies with unpressed cage-free pledges switch sooner after AI follow-up and escalation | modelled | 66% | the owner's idea; the whole chain |
+| Leakage: caged eggs sold to other buyers, some buyers move to chicken | in a catch-all | 6% | the shared leakage figure, about -10% |
+| Supply-side spillover and national standards made easier | in a catch-all | 3% | 5%; a law built on the tracker would be far larger, but nothing anchors a chance |
+| Governments and courts use the tracker as evidence for cage-free laws or enforcement | ruled out | 0 | the same change as the spillover share |
+| Open Wing Alliance groups use the open pledge database to target their own accountability work | in a catch-all | 3% | 5%, the increase in others' work only |
+| Letters and scorecards add pressure to pledges other groups already press | in a catch-all | 4% | about +6% (0 to 15%); a second presser's added share has no anchor |
+| New pledges won by the follow-up or the scorecards | left out | 10% | +10% to +20% net by a quick estimate with no anchor for pledges won; campaigning for new pledges is a different programme |
+| Reputational harm: wrong AI scores or mass letters harden companies | in a catch-all | 2% | -3%, in the side-effect shares |
+| Investors and lenders use the fulfilment data in ESG screens | left out | 1% | a few percent at most |
+| Movement funders use the regional status data to allocate grants | left out | under 1% | about +1% |
+| Information value: whether automated accountability works | left out | unsized | unsized, no anchor |
+| Broiler (Better Chicken Commitment) pledges | ruled out | 2% | a few percent: few such pledges here, low fulfilment |
+| Version: follow every pledge worldwide (North America, Europe, Africa) | ruled out | 2% | mostly pressed already; less per dollar |
+
+**The version modelled.** Cage-free pledges in Asia-Pacific and Latin America, where most unkept pledges are and the least follow-up happens, and the long tail no one presses: the strongest version the idea allows. Asking for new pledges would add about +10% to +20%, but turns an accountability charity into a campaigning one.
+
+**Counting each change once, and the ceiling.** Every good route ends in hens out of cages. The main chain counts only pledges no one else presses; the open database and the added pressure on pressed pledges act on the other half and stay under 15% together; a law built on the tracker would be the spillover share's change, never added on top. The hens credited are a small fraction of those under the {{row:pledges_unfulfilled}} unkept pledges the model starts from, after a counterfactual of {{row:counterfactual_adj}}, well under what a small organisation could plausibly move.
+
 When a company is reminded, in public, that its pledge is overdue and unreported, some switch sooner: they sign the cage-free contracts, report progress, or use impact incentives where supply is short. Each hen out of a cage sooner is a year of less suffering.
 
 **What the AI changes, against how accountability work is done now.** In the corporate accountability work of The Humane League, the Open Wing Alliance's lead, campaign staff find and read company reports, write to and meet companies, and escalate with protests and supporter actions: ACE's cost-effectiveness sheet puts its US accountability work at $3.37 million and its global work at $1.60 million in 2024, engaging companies with 135 million and 114 million hens in their supply chains ([ACE's sheet](https://docs.google.com/spreadsheets/d/1vM9Ah8mTob9h_Wkw5aqG_GoaaF8bRK1gWlgsGysJxos/edit)); its supporters sent 1.48 million messages to companies in 2025 ([THL annual report](https://act.thehumaneleague.org/annual-report-2025)). Sinergia Animal's tracker follows about 240 companies in eleven countries. The AI-first charity changes:
@@ -33,7 +55,7 @@ When a company is reminded, in public, that its pledge is overdue and unreported
 - **The AI-quality row**: the escalated hens get a campaigner's pressure; the rest get the automated follow-up, judged to give {{row:automated_follow_up_vs_campaigner}} of a campaigner's push (from a backfire to most of it). Together, {{row:follow_up_vs_campaigner}}. It multiplies the pressure's effect: the share of switches this charity brings forward is {{row:counterfactual_adj}}.
 - **Credit**: the charity's share among the groups pressing these pledges ({{row:attribution_share_shared}}: partner groups run part of the escalations), times the mobiliser's share for the companies that switch.
 - **Success**: the shared chance that a new organisation succeeds, in two parts: the charity keeps going past its first two years ({{row:organisation_success}}, drawn as one event), and a running one reaches part of its hoped-for scale. The success step is {{row:success_adj}}.
-- **Side effects** (through the side-effects slider): suppliers' new barns serving other buyers, caged eggs sold elsewhere (the shared figure), other groups' use of the open database, and harm to partner groups from an AI error.
+- **Side effects** (through the side-effects slider): suppliers' new barns serving other buyers, caged eggs sold elsewhere (the shared figure), other groups' use of the open database, added pressure on pledges others already press, and harm to partner groups from an AI error.
 
 ### What drives the result
 
@@ -55,8 +77,9 @@ About one draw in five is zero or below: in those the charity closes, or the aut
 ### What isn't modelled
 
 - **Broiler (Better Chicken Commitment) pledges**: few cover these regions, only 6% of those due by 2025 were kept worldwide, and the breed change is the costliest; left out (would add a little).
-- **The rest of the world's pledges**, and extra pressure on pledges others already press: the same pipeline could follow them; not credited (would add a little).
-- **New pledges** the follow-up might win or reinstate: not counted.
+- **The rest of the world's pledges**: the same pipeline could follow them; not credited (would add a little). Extra pressure on pledges others already press is now a side-effect share ({{row:se_pressed_pledges_share}}).
+- **New pledges** the follow-up might win or reinstate: not counted (about +10% to +20% by a quick estimate, with no anchor for the pledges won, and a different programme).
+- **Investors' screens**, **funders' grants** informed by the data (each a few percent at most) and **what the field learns** about automated accountability (unsized): left out.
 - **AI improving and compute getting cheaper** over the five years: costs and the AI-quality judgment are at December 2026 prices and capabilities (would raise the result a little).
 - **Model-provider and data-protection risks**: a provider's change of terms or price, and data-protection rules on contacts' personal data (Brazil's LGPD, Thailand's PDPA, China's PIPL), could raise costs or limit the work; not modelled (would lower it).
 - **Pledges others press, and the asymmetry.** A pledge followed by a group that also campaigns (Sinergia Animal, the Open Wing Alliance's members) is taken out of the reach in full, while the new charity's own public scorecards get only the AI-quality share of a campaigner's push: the difference is the campaign record behind the sender, which a new charity does not yet have.
@@ -65,7 +88,7 @@ About one draw in five is zero or below: in those the charity closes, or the aut
 
 ### How this model was checked
 
-Built with the build-idea-cea skill; the builder researched the sources itself (no research subagent could be started in its session) and the model passes preflight. The independent audit (audit-cea, idea models) is run separately.
+Built with the build-idea-cea skill; the builder researched the sources itself (no research subagent could be started in its session) and the model passes preflight. The independent audit (audit-cea, idea models) is run separately. A steelman route audit (2026-12-03) listed every route again from the owner's row and the lenses; it added the letters' added pressure on pledges others already press as a side-effect share and listed the rest in the routes table above.
 
 - **Round 1** (fix needed: one medium, seven lows). The medium: hens per pledge, the largest of the model's own judgments, had no numbered anchor for the long tail. It is now built from ACE's 2026 sheet for Sinergia Animal: the hens a year behind the 47 small commitments Sinergia won from restaurants, cafés, hotels and caterers, and the eggs a year of the three national firms it pressed, mixed in a stated share, with the arithmetic in the row. This lowers the result by more than half. The lows: how strong the charity's pressure is (the AI-quality row) moved from the delivery step into the counterfactual, so that delivery is the shared rate of pledges kept and each adjustment asks one question (no change to the result); the pressure row now states the site's numbered anchor for pressed pledges; the wait for the effect was lengthened to the middle of the follow-up years plus the lag from pressure to switch (a small cut); the count of pledges in Asia now cites the announcement it is quoted from; the CDP figure, whose report can no longer be reached, was replaced by CDP's own campaign page ("more than twice as likely"), rather than an archived copy, which could not be fetched here; both reach and the AI-quality row now say why pledges pressed by a campaigning group are netted out in full while the charity's own scorecards get only the AI-quality share; and the share of caged hens in battery cages is anchored on Compassion in World Farming's global review and Mercy For Animals' country shares. Preflight's two lows on generated files are cleared by the site's build, not by the model.
 - **Round 2** (fix needed: the round-1 medium not resolved). Two faults in hens per pledge. The small pledges' hens had been taken net of ACE's credit to other groups, which this model already takes out in reach and credit; they are now the gross hens in the same sheet, which also set the low end. And the share of national firms in the long tail was a judgment with no count; it is now the one count in the sheet, the national firms among Sinergia's pledges. A count of Chicken Watch's due, unreported pledges in the two regions by company type, which the audit preferred, could not be made: its tracker is an embedded table with no export. Together the two changes lower the result by more than a quarter, and the range of the row stays wide.

@@ -19,7 +19,23 @@ Coefficient Giving's request for proposals for incubation lists the organisation
 
 ### How the impact would happen
 
-The group publishes the inventory and a reform package and answers NIH's request for information. NIH adopts some of the reforms in notices, forms and its policy statement, and OMB some in the Uniform Guidance. Investigators then spend less of their research time on requirements and more on research. Universities need less compliance work and spend part of the saving on research. So NIH's money buys more research, and more research brings medical advances forward for patients everywhere. Review changes that shorten the wait for an award help too (fresher ideas, fewer gaps in a lab's funding), but NIH spends its whole budget every year whatever the review speed, so they add no research a year and the model leaves them out.
+Every route by which the group could do good or harm, with what the model does with it (rough shares of all routes' sizes at the defaults; harms count by their size):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| NIH and OMB cut requirements, freeing investigators' time and universities' compliance costs for research | modelled (branch) | about 77% | The source's aim; NIH is the largest health research funder |
+| Postdocs', students' and reviewers' requirement time | left out | about 8% | The survey behind the time gain asks investigators only; no anchor |
+| Other federal funders of health research adopt the same changes | catch-all (already in the other-uses share) | about 5% | DoD, VA, CDC and AHRQ follow the same Uniform Guidance |
+| Faster awards: fresher ideas, fewer funding gaps, early-career scientists kept | left out | about 4% | NIH spends its whole budget either way; unsized |
+| Non-health research and other uses of the open burden inventory | catch-all (already in the other-uses share) | about 3% | Counted only for health spillovers |
+| Weaker oversight from requirements removed (harm) | modelled | about 2% | |
+| Version: all federal research funders through OMB from the start | ruled out | | Adds little health research at a lower chance; no stronger |
+
+**The version chosen.** NIH first, with the other agencies following through the government-wide Uniform Guidance: a version aimed at every federal funder from the start would add little health research at a lower chance of adoption.
+
+**How it works.** The group publishes the inventory and a reform package and answers NIH's request for information. NIH adopts some of the reforms in notices, forms and its policy statement, and OMB some in the Uniform Guidance. Investigators then spend less of their research time on requirements and more on research. Universities need less compliance work and spend part of the saving on research. So NIH's money buys more research, and more research brings medical advances forward for patients everywhere. Review changes that shorten the wait for an award help too (fresher ideas, fewer gaps in a lab's funding), but NIH spends its whole budget every year whatever the review speed, so they add no research a year and the model leaves them out.
+
+**Counted once.** Other agencies' grants are different units from NIH's; the share for them counts only research outside NIH's base. **The ceiling.** The reforms, if adopted, add {{row:research_gain_if_adopted}} to the research NIH's money buys, a small part of the {{row:admin_share_pi_time}} of investigators' research time the FDP survey puts on requirements: a plausible share for one small group's package.
 
 ### How the model works
 
@@ -53,11 +69,11 @@ About one draw in five is zero: these are the draws in which the new charity clo
 
 ### What isn't modelled
 
-- **Other federal funders.** NSF, DOE, USDA and DoD research is left out, because the version modelled works on NIH. Reforms those funders copy are carried by the side effect above. Counting their research would raise the result.
+- **Other federal funders of health research adopt the same changes**, and **non-health research and other uses of the open burden inventory**: carried by the other-uses share ({{row:other_uses_side_effect}}): about +6% for DoD, VA, CDC and AHRQ health research under the same Uniform Guidance, +2% for non-health research's spillovers into health, +2% for the inventory's other users.
 - **A stand-in for the value of NIH research.** Cardiovascular research's yield and ages of death stand in for NIH's whole portfolio, corrected by NIH's yield against it, weighted by its institutes. Either way.
-- **Faster awards.** NIH spends its whole budget every year whatever the review speed, so faster review adds no research a year. What it does give is not sized: fresher ideas started sooner, fewer gaps in a lab's funding, and young researchers kept in science by faster, surer funding. It would raise the result a little.
-- **Others' requirement time.** The FDP surveys principal investigators. The requirement time of postdocs, students and peer reviewers is not counted beyond institutions' compliance staff, which would raise the result. Applications cost about 13% of the value of grants at two UK funders, most of it borne by applicants ([Pollitt et al., 2026](https://doi.org/10.12688/f1000research.176989.2)).
-- **Other uses and weaker oversight.** Both are carried by the side effects above.
+- **Faster awards.** NIH spends its whole budget every year whatever the review speed, so faster review adds no research a year. What it does give is not sized: fresher ideas started sooner, fewer gaps in a lab's funding, and young researchers kept in science by faster, surer funding. It would raise the result a little, perhaps by 5%.
+- **Postdocs', students' and reviewers' requirement time.** The FDP surveys principal investigators. The requirement time of postdocs, students and peer reviewers is not counted beyond institutions' compliance staff, which would raise the result. Applications cost about 13% of the value of grants at two UK funders, most of it borne by applicants ([Pollitt et al., 2026](https://doi.org/10.12688/f1000research.176989.2)); with no anchor for the share a US reform would free, perhaps +5% to +15%.
+- **Weaker oversight** is carried by its side-effect row ({{row:oversight_loss_side_effect}}).
 
 ### How this model was checked
 
@@ -69,6 +85,7 @@ Built with the build-idea-cea skill on the policy-research-meta template plus th
   - Faster awards no longer count as more research a year: NIH spends its whole budget either way.
   - The lows: sources replaced or quoted, page numbers corrected, the investigator-time judgment lowered to 0.4, and the Good Science Project's place explained.
 - The audit also proposed a second credit step for those who take up the research the reforms gain; it was withdrawn, because the site applies the mobiliser's share once per model.
+- **Steelman route audit** (3 December 2026): every route was listed independently. The other federal health funders were already inside the other-uses share and are now named in it; the requirement time of postdocs, students and reviewers and faster awards are left out with their sizes; the result is unchanged. The source page still returned HTTP 403 to automated reading on 3 December 2026.
 
 ### Sources
 

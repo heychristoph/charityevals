@@ -12,6 +12,27 @@ In the AI-first version, the AI does the desk work: it reads each municipality's
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Municipal networks serve a plant-based day: fewer animals farmed | modelled | 3% | the owner's idea; about 3% of the result |
+| The meat not bought: farm and land-use emissions and farm air pollution avoided | modelled | 73% | about 88% of the result, mostly Brazilian beef's land-use carbon |
+| Pupils eat less red and processed meat: later health | modelled | 7% | about 9% of the result |
+| Municipal food budgets save money on plant-based days | left out | 0 | nothing anchors a saving: programmes report no added cost, and a costed comparison found no change in public spending |
+| State school networks, hospitals, universities and community kitchens | in a catch-all | 8% | about +10% with no anchor for a state network's adoption |
+| Other programmes use the charity's tools to serve more networks | in a catch-all | 7% | about +8%, others' networks only |
+| A federal or state procurement rule built on the costed menus | left out | unsized | the tail: +7% at a 0.1% chance, +70% at 1%, no anchor for either |
+| Children's habits and home spillover | left out | unsized | sign unclear, no anchor |
+| Reputational harm from an AI error or from outreach seen as automated or astroturfed | left out | unsized | unsized |
+| Version: plant-based defaults in US or UK hospitals and universities | ruled out | — | less per meal: no land-use carbon, already served |
+
+**The version modelled.** The long tail of Brazilian municipal school networks, the owner's target, where most meals are and Brazilian beef's land-use carbon makes each meal replaced worth most. Widening to state networks and other institutions extends the reach rather than making a better version, so it is a catch-all share ({{row:other_institutions_share}}).
+
+**Savings.** Under the site's rule a change that saves its payers money adds value (normalization.md 2.21), so a plant-based day that cost the networks less would count. Nothing yet says it does: the programmes report "no added cost", and the one costed comparison found, a USP master's dissertation on meat-free days in Barueri's menus (Silva 2023), found no change in public spending. The route stays out until a per-meal cost comparison anchors it; each $0.05 saved per meal would add about a tenth.
+
+**Counting each change once, and the ceiling.** One count of meals feeds the animals, the climate and the pupils' health, each in its own unit. Other programmes' use of the tools counts only their networks and the increase in their reach; their work in the charity's own networks is already out through the counterfactual. The networks credited are a small share of Brazil's {{row:municipalities_brazil}} municipalities, and the meals a small fraction of the national programme's.
+
 A municipality that adopts a plant-based day serves its students a meal of beans, lentils or soy in place of meat once a week and buys less meat. Fewer animals are bred and raised for it (less than one for one, since prices fall and others buy a little more), fewer greenhouse gases are released, mostly from beef and some from the land cleared for it, and the pupils eat a little less red and processed meat, a health gain that comes when they reach the ages of the diseases it prevents. The change lasts as the network's menu and counts the site's standard years a won change counts. The municipality carries it out and so shares the credit.
 
 **What the AI changes, against how existing charities do it.** Sociedade Vegetariana Brasileira's institutional programme, about 30% of a budget of about $700,000, worked with 111 schools in one city, five in another and 65 community kitchens in 2024, with recipes validated by the institutions' nutritionists and acceptability tests with students ([ACE's review](https://animalcharityevaluators.org/charity-review/sociedade-vegetariana-brasileira/)). Humane World for Animals' agreements train each municipality's kitchen teams in person ([Sobral, 2022](https://www.humaneworld.org/en/news/new-initiative-sobral-adds-plant-based)). The AI-first version changes three things. It replaces the consultant's menu design, costing, nutrition calculation and material writing with AI plus a nutritionist's check (costs per package fall from weeks of skilled time to about a day of review); it replaces visits with video training (lower cost and no travel, but less hands-on); and it sends every municipality a tailored proposal, so the team's time goes to the networks that answer rather than to finding them (broader reach). It keeps people for the meetings, the check of every menu and the training itself. The model's reach is judged against those programmes' reach, never their results.
@@ -52,8 +73,10 @@ About one draw in five of the simulation is zero: the new charity closes.
 - **AI getting better and cheaper** over the five years: priced at today's model and prices, and today's evidence on AI menu quality; both would likely raise the result, mostly through quality, since compute is a few percent of the budget.
 - **Model-provider risk** (a change in a provider's terms or prices) and **data-protection and procurement rules** (Brazil's LGPD for outreach to officials and municipal data): not modelled, would lower the result a little.
 - **Reputational harm**: a nutritionally wrong menu reaching children, or a wave of AI-written proposals seen as automated or astroturfed, could bring a backlash like the Brazilian Society of Pediatrics' criticism of Bahia's meat-free school menus in 2018 and harm others' work too. The two nutritionists' checks make the first unlikely; its size is unknown.
-- **Municipalities' savings**: plant-based days usually cost less, which networks can spend on fruit and vegetables; not counted.
-- **Other institutions**: state school networks, hospitals, universities and community kitchens could use the same tools; only municipal school networks are counted.
+- **Municipalities' savings**: not counted, since no cost comparison anchors a saving (above).
+- **A federal or state procurement rule** built on the costed menus: the tail of the result (a 0.1% chance would add about 7%, a 1% chance about 70%), with no anchor for either; not counted.
+- **Children's habits** at home and later: sign unclear, not counted.
+- **Other institutions and other programmes**: state school networks, hospitals, universities and community kitchens served by the same tools ({{row:other_institutions_share}}), and other programmes using the open tools to reach more networks ({{row:tools_for_others_share}}), are catch-all shares of the meals rather than chains of their own.
 - **Egg dishes' emissions** and dairy served instead: small, left out.
 - **Methane's share of the farm tonnes**: the shared 45%, though Brazilian beef's farm emissions are mostly methane, which puts the school-meat mix near 64%, outside the shared range: about 7% more on the result, a question for the shared figure. **Smoke from clearing fires** is not counted with the land-use tonnes; it would raise the result, size unknown.
 - **Stand-ins**: the shared fixed costs of a new charity (international salaries; a Brazilian team costs less: at the shared low end of $250,000 a year the result is about 40% higher), and the shared suffering per meal and its split by species: a Latin American canteen meal in which fish bear most of the suffering, while Brazilian school menus serve almost no fish. The shared chickens' part already matches ACE's own Brazil figure for poultry; ACE's Brazil meal without fish is about 0.07 of the shared total. Whether a Brazilian meal should be its own shared figure is a question for the site's owner; the animals are a few percent of the result either way.
@@ -61,7 +84,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 ### How this model was checked
 
-Preflight passes. Two rounds of independent audit (audit-cea, for idea models) so far.
+Preflight passes. Two rounds of independent audit (audit-cea, for idea models) so far. A steelman route audit (2026-12-03) listed every route again from the owner's row and the lenses; it added catch-all shares for state networks and other institutions and for other programmes' use of the tools, looked for a cost comparison to anchor municipalities' savings (none found that shows a saving), and listed the rest in the routes table above.
 
 **Round 1** found six medium findings and no high ones:
 

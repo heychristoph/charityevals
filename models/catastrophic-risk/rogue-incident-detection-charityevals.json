@@ -137,6 +137,158 @@
       "what": "How detection reduces catastrophic risk",
       "handling": "stand-in",
       "note": "No study measures it: the cut per dollar is Rethink Priorities' typical small AI project (misalignment and misuse presets), scaled by a judged multiplier (ai_evidence_adj). The chain could go either way by a factor of several."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: researchers and engineers the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +66% of the result by a quick estimate (+7% to +390%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work (at this charity's own mix about +66%). Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    },
+    {
+      "what": "Developers' and platforms' own detection improves with the charity's decoy designs, signatures and attribution methods",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj: +8%, +2% to +25%, no anchor; attacks found by others only. Raises the result."
+    },
+    {
+      "what": "Governments write disclosure and incident-reporting rules after the finds (no named measure yet)",
+      "handling": "left-out",
+      "note": "About +4% by the family's calibration, with no named measure to anchor a chance. Raises the result."
+    },
+    {
+      "what": "Attribution to specific models informs open-weight release policy",
+      "handling": "left-out",
+      "note": "About +4%, no anchor. Raises the result."
+    },
+    {
+      "what": "Harm: incident reports and published decoy designs teach attackers and agents",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share: −4%. Lowers the result."
+    },
+    {
+      "what": "Harm: false attribution or false alarms misdirect developers and policy; legal exposure of decoys",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share: −2%, 0 to −6%, no anchor. Lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Developers and governments act on detected and attributed attacks that people direct AI agents to carry out (cyber misuse)",
+      "actor": "developers' safety teams, governments",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.448,
+      "decision": "modelled",
+      "rows": [
+        "ai_misuse_cost_share",
+        "ai_work_dollars",
+        "ai_evidence_adj",
+        "ai_counterfactual_adj"
+      ],
+      "overlap": "The misuse and rogue-agent routes split the detection work by ai_misuse_cost_share: each part takes its own cut, so no find counts twice.",
+      "note": "Including attacks run on open-weight models no developer sees. ai_misuse_cost_share carries about 91% of the AI branch's value (the misuse cut per dollar is about 96 times this model's misalignment part)."
+    },
+    {
+      "route": "Developers pause and harden training, governments press for disclosure, after rogue agents are found (misalignment warning shots)",
+      "actor": "developers, governments",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.041,
+      "decision": "modelled",
+      "rows": [
+        "ai_work_dollars"
+      ],
+      "overlap": "The other part of the same split of the work (1 - ai_misuse_cost_share).",
+      "note": "The misalignment 90% of the work carries about 9% of the value."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's researchers and engineers, then their later employers (labs' safety teams, AI security institutes, other evaluators)",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.343,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate (route audit 2026-12-03, corrected after audit round 3): about 5.5 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25; below GovAI's 17% for its fellows, GovAI Annual Report 2025, since most hires come from the field already) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%, a shared figure the template proposal would add; alumni go to other employers, so not at this charity's own mix): about +66% of the result (+7% to +390%, the work-years added and the misuse share both at their low or both at their high ends). At this charity's own mix it would be about +66%. It is large because the field-work branch takes evidence × counterfactual × attribution and this one would not, and because Rethink Priorities' typical misuse project cuts survivable catastrophes about 450 times more per dollar than its misalignment one. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni (METR, Redwood Research, Epoch AI, MIRI all set fb_people 0): counting it in the ideas alone would rank them above running charities for a counting rule. The template proposal counts it family-wide."
+    },
+    {
+      "route": "The harms of the incidents themselves (hacked systems, leaked data, notified third parties) and a public record of agents' behaviour",
+      "actor": "the charity itself, third parties",
+      "outcome": "harm from incidents limited",
+      "sign": "good",
+      "share": 0.052,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "Incidents found sooner are limited: credentials revoked, systems closed, data taken down; evidence for courts. In unmodelled_benefits_adj (+10%)."
+    },
+    {
+      "route": "Developers' and platforms' own detection improves with the charity's decoy designs, signatures and attribution methods",
+      "actor": "developers' and platforms' security teams",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.041,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "overlap": "The same final change as the misuse route for attacks the charity itself finds: only attacks found by others count.",
+      "note": "The increase only: attacks others catch sooner because of the shared methods. +8% (+2% to +25%), no anchor; in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Governments write disclosure and incident-reporting rules after the finds",
+      "actor": "US Congress, state legislatures, EU",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.021,
+      "decision": "left-out",
+      "note": "US lawmakers called for faster disclosure in 2026; SB 53 and the EU AI Act already require reports. Calibrated as the family says (10% of the budget, a 0.25 chance, a 2× multiple, counterfactual 0.6) against the field branch's 0.22: about +4%; no named measure yet."
+    },
+    {
+      "route": "Attribution to specific models informs open-weight release policy",
+      "actor": "developers releasing open weights, governments",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.021,
+      "decision": "left-out",
+      "note": "+4%, no anchor; the same change as the disclosure-rules route if it becomes a rule, so counted with it, once."
+    },
+    {
+      "route": "Harm: incident reports and published decoy designs teach attackers and agents",
+      "actor": "attackers, agents",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.021,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "In hazard_harm_share (−4% of the −6%)."
+    },
+    {
+      "route": "Harm: false attribution or false alarms misdirect developers and policy; legal exposure of decoys",
+      "actor": "developers, officials",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.01,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "−2% (0 to −6%), no anchor; in hazard_harm_share."
+    },
+    {
+      "route": "Version: the source's ambitious version with privacy-preserving telemetry partnerships",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: partly in the model already (gap_work_share and the high end of infrastructure costs; the gap 'Telemetry partnerships'). A 0.3 chance of partnerships within five years × 30% more coverage ≈ +10%, no anchor; not a separate version."
+    },
+    {
+      "route": "Version: detection plus investigation in one team",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: the sibling idea's work (AI incident investigations); adding it is a second branch with its own budget, no gain per dollar."
     }
   ],
   "story": {
@@ -1914,12 +2066,12 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": 0.02,
-        "best": 0.1,
-        "high": 0.3
+        "low": 0.04,
+        "best": 0.18,
+        "high": 0.55
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted: the incidents found are harms in their own right, and finding them sooner limits them: third parties told to revoke credentials or clean up (OpenAI notified more than 100 groups after outside finds in 2026), hacked government and company systems closed, leaked data taken down; evidence for regulators and courts; and a public record of what agents do. About 10% of the modelled value, our judgment, 2% to 30%: these harms are real but small next to the catastrophes counted (the worst incidents so far rate 5 of 10 on Nightingale Collective's scale, none with deaths).",
+      "explainer": "Good beyond the catastrophes counted: (1) the incidents found are harms in their own right, and finding them sooner limits them: third parties told to revoke credentials or clean up (OpenAI notified more than 100 groups after outside finds in 2026), hacked government and company systems closed, leaked data taken down; evidence for regulators and courts; and a public record of what agents do. About 10%, 2% to 30%: these harms are real but small next to the catastrophes counted (the worst incidents so far rate 5 of 10 on Nightingale Collective's scale, none with deaths). (2) Developers' and platforms' own detection improving with the charity's decoy designs, signatures and model-attribution methods, counting only the attacks others catch sooner because of them, never the charity's own finds: about +8%, +2% to +25%, no anchor (route audit, 2026-12-03). 18% of the modelled value in all, our judgment, 4% to 55%.",
       "side_effect": "added"
     },
     {
@@ -1944,12 +2096,12 @@
       "label": "Harm: information hazards and attention, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.12,
-        "best": -0.04,
+        "low": -0.18,
+        "best": -0.06,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire: about −3% for the incident reports, which describe how agents broke in (credentials, exploits, relays) and so show other attackers a path, and about −1% for published decoy designs and detection signatures, which can end up in training data and teach agents, or the people directing them, to spot decoys, weakening developers' own honeypot controls too (the source). Below the −5% the template's anchors give for published working attacks, because the attacks reported are past and patched. −4%, down to −12%, our judgment.",
+      "explainer": "Beyond a typical project's backfire: about −3% for the incident reports, which describe how agents broke in (credentials, exploits, relays) and so show other attackers a path, and about −1% for published decoy designs and detection signatures, which can end up in training data and teach agents, or the people directing them, to spot decoys, weakening developers' own honeypot controls too (the source). Below the −5% the template's anchors give for published working attacks, because the attacks reported are past and patched. And about −2% (0 to −6%, no anchor) for false attribution or false alarms that misdirect developers and policy, and the legal exposure of running decoys (route audit, 2026-12-03). −6%, down to −18%, our judgment.",
       "side_effect": "added",
       "source": {
         "title": "Wehner and Kraprayoon (2026), Honeypots for AI Agent Insider Threats, arXiv:2610.26664",

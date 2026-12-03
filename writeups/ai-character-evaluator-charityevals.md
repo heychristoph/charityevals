@@ -19,6 +19,30 @@ Results go to the developers before they are published, and the scenario sets ar
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Developers train against the agentic power-concentration evaluation, so deployed agents help a power grab less often | modelled | 2% | the source's own gap (the Dictatorship Eval's agentic follow-up); a branch of the evaluation's spending |
+| Developers fix values that drift in long autonomous runs or long reflection | modelled | 3% | the other half of the evaluation; a branch |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 92% | the largest route (+1,800% by a quick estimate, at the field's typical mix of misuse and misalignment work), but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Other evaluators reuse the open agentic scenarios | in a catch-all | under 1% | a speed-up of others' work only (+10%), no anchor |
+| Government use of the evaluations (no named measure) | left out | 1% | no named measure to anchor a chance (+20% if one appeared) |
+| Everyday character: fairness, political even-handedness, care for users | in a catch-all | under 1% | +10%, already in the benefits share |
+| Harm to liberty from power concentration that kills few people | left out | — | unsized: no shared figure values it |
+| Funders learn which character problems are real | left out | under 1% | +2% at most |
+| Information value: whether frontier agents help power grabs at all | left out | under 1% | +3%, the same change as government use, left out with it |
+| Harms: training to the test, false reassurance, less controllable models | in a catch-all | under 1% | -5%, in the harm share |
+| Harm: published disguised scenarios show how to get a model's help with a power grab | in a catch-all | under 1% | -4%, in the hazard share |
+| Harm: politicisation of character evaluations | in a catch-all | under 1% | -3%, no anchor (the 2025 order on 'woke AI') |
+| Version: the source's full scope (spec adherence and truth-seeking as well) | ruled out | — | about 20% lower per dollar: the other two traits are others' work |
+| Version: values under autonomy only | ruled out | — | +25% per dollar, but it is a different Coefficient Giving initiative |
+| Valuation: power-concentration testing at the misuse cut | ruled out | — | a valuation, not a route; the owner's rule counts power concentration as misalignment |
+
+**The version modelled.** The source's own gap: agentic power-concentration scenarios and values that drift under autonomy, the two traits no funded evaluator covers. The full four-trait scope is weaker per dollar (spec adherence and truth-seeking are others' work), and values alone would be a different initiative.
+
+**Counting each change once, and the ceiling.** All the good routes end in one change, a lower risk of an AI catastrophe. The power and values parts split the evaluation's spending, and other evaluators' reuse counts only their earlier or extra runs, so no test counts twice. Every modelled route values the charity's own spending at a typical small AI-safety project's cut, scaled down by evidence, counterfactual and credit; the catch-alls add {{row:unmodelled_benefits_adj}} of that. So the sum stays below what the same money would buy at a typical project, a small fraction of a field that spends hundreds of millions of dollars a year.
+
 A public evaluation that shows a model will help with a power grab, or that its values drift when it runs on its own, gives the developer's model-behaviour team a target and a reason to fix it. The clearest case so far: the Dictatorship Eval was published on 2 April 2026, and by 30 May Anthropic had folded it into training and its system card. Where developers train against such evaluations, the models deployed to hundreds of millions of users, and increasingly run as agents, become less likely to help a small group seize power by AI or to act on values their makers did not intend. Each of those lowers, a little, the chance of an AI catastrophe. The developers who change their models carry the change out, so they share the credit.
 
 Uptake is far from assured. Of five independent evaluations of character or honesty in 2025-26 (the Dictatorship Eval; the Center for AI Safety and Scale AI's MASK honesty benchmark; SpecEval; the constitutions audit; the Coup Precursor Test), one was confirmed taken up by one developer, a second reportedly so (MASK, per a summary of a system card not confirmed here), and none by more than one. And a developer that trains against a public test may teach its models to pass the test rather than to have the trait.
@@ -31,7 +55,7 @@ Uptake is far from assured. Of five independent evaluations of character or hone
 - **Years**: each cut counts for the site's standard years a change counts, from about {{row:ai_years_until_effect}} years after the gift (the average dollar is spent about {{row:spend_mean_wait}} years after it, and an evaluation reaches the deployed models some {{row:eval_effect_lag}} years later), discounted.
 - **Adjustments**: the uptake of the evaluations against a typical project ({{row:eval_uptake_adj}}); the share no one else would provide, each evaluation's own weighted by its catastrophe-relevant work ({{row:ai_counterfactual_adj}}); the charity's share among those whose work stands behind the change ({{row:ai_attribution_share_shared}}) and the mobiliser's share for the developers; the site's missing-data discount.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for scale. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
-- **Side effects**: good for everyday character, fairness and care for users ({{row:unmodelled_benefits_adj}}), and harms beyond a typical project's backfire: training to the test and models made less controllable by being taught to refuse instructions ({{row:speedup_harm_share}}), and published scenarios that show how to get a model's help ({{row:hazard_harm_share}}).
+- **Side effects**: good for everyday character, fairness and care for users, and other evaluators reusing the agentic scenarios sooner ({{row:unmodelled_benefits_adj}}), and harms beyond a typical project's backfire: training to the test and models made less controllable by being taught to refuse instructions, and evaluations of values read as partisan ({{row:speedup_harm_share}}), and published scenarios that show how to get a model's help ({{row:hazard_harm_share}}).
 
 ### What drives the result
 
@@ -56,13 +80,15 @@ About one draw in five of the simulation is zero: the new charity closes.
 - **The page's other two topics**: spec adherence, which AI Character Evaluations was set up to test, and truth-seeking, the separate misleadingness-evaluations idea; leaving them out keeps the work from counting twice.
 - **Harm to liberty short of a catastrophe**: captured courts, elections and press, and entrenched rule, which kill few people. No shared figure values them; counting them would raise the result by an amount no source sizes.
 - **Power concentration valued as misalignment**: a stand-in, since the site has no figure for power grabs (see above).
-- **Everyday character**: fairness, political even-handedness and care for users, in the side-effect share for benefits.
-- **Harms**: training to the test, false reassurance, less controllable models and published scenarios, in the harm shares.
+- **Everyday character**: fairness, political even-handedness and care for users, and **other evaluators' reuse** of the open agentic scenarios (the speed-up only), in the side-effect share for benefits.
+- **Harms**: training to the test, false reassurance, less controllable models and politicisation of character evaluations, and published scenarios, in the harm shares.
+- **Staff who go on to other AI-safety jobs**: the largest route by a quick estimate (+1,800%, at the field's typical mix of misuse and misalignment work), left out because no charity model of an AI-safety research organisation counts it yet; a template proposal would count it in every model of the family at once.
+- **Government use of the evaluations** (no named measure, about +20% if one appeared), **funders informed** (+2%) and **what the field learns** (+3%): left out, each raising the result.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Built with the build-idea-cea skill on the catastrophic-risk template; the research was done by the builder, without a separate research subagent. Round 1 of the independent audit (audit-cea, idea models) found two high, two medium and four low findings, all fixed: the power-concentration testing had taken Rethink Priorities' misuse cut, and now takes the misalignment cut as a stand-in, as the site's other ideas on power concentration do (the result fell about fiftyfold); the counterfactual was split by evaluation, the values evaluation's set lower for the evaluators who already test scheming and deception; year one now reads the shared first-year budget plus research work-years, with comparable organisations' first-year accounts as cross-checks; the share of power-concentration testing that bears on catastrophes got numbered anchors and fell from 30% to 20%; and the funder's continued listing, a fifth evaluation in the uptake reference class and the hazard's anchor were added.
+Built with the build-idea-cea skill on the catastrophic-risk template; the research was done by the builder, without a separate research subagent. Round 1 of the independent audit (audit-cea, idea models) found two high, two medium and four low findings, all fixed: the power-concentration testing had taken Rethink Priorities' misuse cut, and now takes the misalignment cut as a stand-in, as the site's other ideas on power concentration do (the result fell about fiftyfold); the counterfactual was split by evaluation, the values evaluation's set lower for the evaluators who already test scheming and deception; year one now reads the shared first-year budget plus research work-years, with comparable organisations' first-year accounts as cross-checks; the share of power-concentration testing that bears on catastrophes got numbered anchors and fell from 30% to 20%; and the funder's continued listing, a fifth evaluation in the uptake reference class and the hazard's anchor were added. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it added other evaluators' reuse to the benefits share and politicisation to the harm share, and listed the rest in the routes table above, with staff who go on to other jobs left out pending a family rule.
 
 ### Sources
 

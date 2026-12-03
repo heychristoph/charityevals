@@ -18,6 +18,25 @@ The precedent for technology helping wild animals at scale exists: over a billio
 
 ### How the impact would happen
 
+Every route by which the work could do good or harm was listed from the source and the usual lenses, sized roughly and decided (the model's `routes`):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Funders and groups change how wild animal welfare money is spent | modelled | about 64% | the main route: the gain over where the money would have gone |
+| Technologists and scientists move into wild animal welfare work | left out | about 21% | sized, but no research organisation in the family counts careers it runs no programme for; pending a family-wide proposal |
+| New money drawn into the field | catch-all | about 9% | about $350,000 from new funders × the roadmap's part × no one else's: +14% |
+| Harm: unforeseen ecological effects, credibility with ecologists | catch-all | about 6% | netted in the side effects |
+| Pilots adopted within five years | catch-all | under 1% | small pilots |
+| Conservation monitoring adds welfare measures | left out | under 1% | its value comes through interventions after the years counted |
+| Frontier labs build the datasets and benchmarks; wildlife agencies adopt tools | left out | about 1% each | after the years counted, unsized |
+| Technologies used sooner after year five | ruled out | – | after the five years an idea counts |
+| Version: an AI welfare-scoring model for camera traps | ruled out | – | its value too runs through later interventions |
+| Version: a direct pilot (rodent fertility control, drone vaccines) | ruled out | – | a few thousand animals in one city within five years; the larger value is in scaling later |
+
+**The version chosen.** The source's own: a roadmap put in front of the funders and groups deciding what to fund and run. The careers it changes are left at zero, as in every research organisation's model in the family: counting them in this idea alone would rank it above those organisations for a counting rule, not for its work. A template proposal (2026-12-03-research-org-careers-moved) would count them family-wide; at 1.5 careers over five years they would add about a fifth.
+
+**Ceiling.** The spending changed, about {{row:informed_money}} over the years counted, is a small share of the field's {{row:waw_spending}} a year: plausible for one small organisation.
+
 A funder deciding which wild animal welfare grants to make, a research group choosing what to measure in a field study, or a policy group deciding which intervention to prepare for reads the roadmap and moves some of its money: a welfare measure added to a monitoring grant, a delivery method chosen for a pilot, a pilot held back until the tool it needs is cheap enough. The money would have been spent on wild animal welfare anyway; the good the charity does is the difference between what that money now does and what it would have done. The funders and groups spend it, so they keep most of the credit.
 
 ### How the model works
@@ -27,7 +46,7 @@ A funder deciding which wild animal welfare grants to make, a research group cho
 - **The money changed**: {{row:share_changed}} of the money informed goes to a different use because of the roadmap, against the evidence and staff the deciders already have, and {{row:counterfactual_adj}} of that the named organisations' own work would not have changed anyway. The roadmap is used from about {{row:years_until_first_use}} years after the gift to the end of the fifth year, each year discounted.
 - **Its value**: the shared rule for money all shifted. Each dollar changed counts for the gain of the animal-welfare charities on this site, read live, over an ordinary animal charity, times the mobiliser's share (the funders and groups spend it). Then {{row:evidence_adj}} of that gain is counted as real, since a roadmap's calls on which measures matter and when a tool is ready can be wrong, and the site's missing-data discount applies.
 - **Success**: the shared chance that a new organisation succeeds, {{row:organisation_success}}, drawn as one event, with the shared failure branch for a meta organisation (one that doesn't succeed changes a fifth as much while it runs, and spends three years of budget): a success step of {{row:success_adj}}.
-- **Side effects**: conservation technology groups adding welfare measures, funders drawn into the field and datasets later tools are trained on, against interventions whose effects on other animals are hard to foresee, drones disturbing the animals they watch, and a framing that could cost the field credibility with ecologists: {{row:research_side_effects}} added.
+- **Side effects**: new money drawn into the field (about $350,000 from funders new to it over five years, of which the roadmap's part and no one else's is about +14% of the spending changed) and small pilots, against early interventions whose effects on other animals are hard to foresee, drones disturbing the animals they watch, and a framing that could cost the field credibility with ecologists: {{row:research_side_effects}} added.
 
 ### What drives the result
 
@@ -50,13 +69,16 @@ No draw of the simulation is zero: a new organisation that doesn't succeed still
 
 - **The roadmap's use after the fifth year.** Its last version goes on informing decisions after the budget counted ends, ageing quickly in a fast-moving field; the model counts only the spending changed within the five years.
 - **The technology's later use.** The idea's purpose is that, when capable and cheap robots, drones and models arrive, the movement can use them for wild animals sooner and better. That happens, if at all, after the five years an idea counts, and no evidence says how much sooner a roadmap brings it; it is left out, which understates the idea by an amount no one can yet tell.
-- **New money drawn in.** Funders or conservation technology groups that start spending on wild animal welfare because of the roadmap are carried only in the side effects, not as money moved.
+- **Careers.** Technologists, data scientists and ecologists the charity contracts or meets at its workshops who move into wild animal welfare work (about 1.5 over five years, our judgment) are left out, as every research organisation in the family leaves out careers it runs no programme for; counting them would add about a fifth. A template proposal would count them family-wide.
+- **New money drawn in.** Funders that start spending on wild animal welfare technology because of the roadmap are carried in the side effects (about +14%), not as money moved.
+- **Conservation monitoring.** Monitoring groups adding welfare measures because of the roadmap gather data whose value comes through interventions after the five years counted, as for the camera-trap version; left out.
+- **Frontier labs and wildlife agencies.** Labs building the datasets and benchmarks the roadmap names, and agencies adopting welfare-led tools, come after the years counted and are unsized.
 - **Which uses win.** The money changed is valued at the animal-welfare portfolio's average gain, not at the wild animal interventions the roadmap would favour, which no one can yet value.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Preflight passes with no blocking problem. The first independent audit (audit-cea, idea models) found no high finding and two medium ones: the Wildlife Technology Fund, launched in October 2026, does part of this work and is now named and taken out (the share of the spending changed that no one else's work would have changed went from 75% to 60%), and Wild Animal Initiative's field roadmap and 2027 budget are now cited to the post that states them. It also split what isn't modelled after the fifth year into the roadmap's own use and the technology's, and tightened two anchors.
+Preflight passes with no blocking problem. The first independent audit (audit-cea, idea models) found no high finding and two medium ones: the Wildlife Technology Fund, launched in October 2026, does part of this work and is now named and taken out (the share of the spending changed that no one else's work would have changed went from 75% to 60%), and Wild Animal Initiative's field roadmap and 2027 budget are now cited to the post that states them. It also split what isn't modelled after the fifth year into the roadmap's own use and the technology's, and tightened two anchors. A route audit (2026-12-03) listed every route from the source and the lenses: it first counted the careers the charity changes and raised the side effects to +20%. The route audit's own audit then found both inconsistent: no other research organisation in the family counts careers (now 0 again, the route left out with its size and a family-wide template proposal), and conservation monitoring's value, like the ruled-out camera-trap version's, falls after the years counted (left out; the side effects back to +5%, with new money's share now a stated quick estimate).
 
 ### Sources
 

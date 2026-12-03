@@ -1,7 +1,7 @@
 # Audit: frontier-capabilities-observatory-charityevals, round 2 (scoped verification of round 1)
 Result: 5.991e-4 daly/$ = 0.60 years of healthy life per 1,000 dollars (range 0.000–6.46, 19% of draws at or below zero, as audit-model prints them: the page's); cause median 1.90 (×0.32).
 Verdict: pass
-Model-sha: 772c1d427586c8e9c6df1baa183abf2ff0ff78e2cafcfd2cc96ac96126ec726d
+Model-sha: cfdb20a1b6d7c47e8a0b28b2dc5a833ad84aae3c5d4cdb2c0bc6507eabee3ef9
 Rules: 0.5.11
 Scope: unchanged from round 1. This is an idea (theoretical, no runs): our version of the source's programme, which is high-compute elicitation and "now vs. then" comparisons on cyber offence, autonomous agents and AI R&D, briefed to US decision-makers. The budget is five years, $5.41M. This round checks only round 1's high and medium findings, the fix commit a82aa0cc, and anything the fix broke.
 Preflight: passes. Its only line is a low: generated/distributions.json is out of date. The worktree holds a fresh, uncommitted simulation, and audit-model's page range comes from it. audit-model reports 0 lint and invariant findings.
@@ -58,3 +58,5 @@ The model's own judgments are ai_misuse_spend_share (0.26–0.94), research_upta
 Peers (for the owner, never in site text): 0.60 against a cause median of 1.90 (×0.32). It is about 25× METR (0.024). As in round 1, the gap comes from ai_misuse_cost_share (0.33) at the shared misuse preset. The lower cyber counterfactual narrows it.
 
 Re-stamped (2 Dec 2026): Round-2 lows fixed: CAISI quote verbatim, DeepSeek V4 Pro marked a general evaluation, ai_misuse_value_share weights the future through a never_started row (ai_misuse_future_dalys) as w_ai does, the cyber counterfactual's story question turned to the share no one else would show, ai_misalignment_counterfactual_adj cites METR's time-horizon page; the boundary with independent AI auditors names Illinois' Artificial Intelligence Safety Measures Act and the EU's General-Purpose AI Code of Practice. Mechanical: headline 0.5991 → 0.5977 (−0.22%), 8 rows changed, against a82aa0cc.
+
+Re-stamped (3 Dec 2026): Steelman route audit (2026-12-03): routes list added from an independent route audit; missed routes sized in gaps; values unchanged. Mechanical: headline 0.5977 → 0.5977 (+6.7e-14%), 5 rows changed, against 43e90d06.

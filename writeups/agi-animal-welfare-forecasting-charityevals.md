@@ -18,6 +18,27 @@ The model takes out the part of the decisions that this work, as it grows, would
 
 ### How the impact would happen
 
+Every route by which the idea could do good or harm, with its decision. The shares are each route's rough part of the total at the defaults.
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Funders and leaders move spending to strategies that hold up across AGI scenarios | modelled | 69% | the source's own plan |
+| New money for animal work from AI-safety and longtermist funders | catch-all | 14% | under a fifth; no anchor for the amount |
+| Scenarios read by AI labs, policymakers and forecasters; responses prepared early | catch-all | 7% | no measure of what outside readers do |
+| Wild-animal and other non-farmed animal funders informed | catch-all | 3% | a pool about a tenth the size |
+| People drawn into AI x animals careers | left out | 7% | no anchor for how many careers such work changes |
+| Alarming scenarios demoralise advocates or draw attention from proven work (a harm) | catch-all | 1% | netted in the side effects |
+| A shift made on wrong forecasts moves money to worse work (a harm) | ruled out | — | inside the evidence step, which is net of wrong-way shifts |
+| Path-dependent long-run decisions (space governance, AI systems' values) | left out | unsized | too speculative to size |
+| Use after the fifth year | ruled out | — | the site's rule for ideas: nothing after the budget's years |
+| Versions: a forecasting tournament only; a report for AI labs and policymakers | ruled out | — | narrower, or the same change other ideas count |
+
+**The version chosen.** The source's own plan, scenario reports with outside forecasters and wargames with the movement's funders and leaders; no stronger version was found.
+
+**Counting each change once.** New money counts only from donors outside the movement's pool, so it is not the shifted money counted again, and it counts at the full value of where it goes rather than the gain of a shifted dollar. Where preparing responses changes groups' spending, it is the shifted money, counted once there; the rest sits in the side effects.
+
+**The ceiling.** About {{row:informed_money}} of the movement's spending changed over the years counted, a small fraction of a pool of about {{row:movement_spending}} a year, plus new money of the order of $150,000: within what one small organisation could move.
+
 A large funder deciding how much of next year's budget goes to corporate campaigns that take five years to pay off, or a group deciding whether to start work on how AI systems treat animals, reads scenarios of how AGI could unfold, sees which of its options hold up in most of them, plays out its strategy in a wargame against people playing AI labs, governments and the meat industry, and moves part of its money. The money would have been spent on animals anyway; the good the charity does is the difference between what that money now does and what it would have done. The funders and groups spend it, so they keep most of the credit.
 
 ### How the model works
@@ -28,7 +49,7 @@ A large funder deciding how much of next year's budget goes to corporate campaig
 - **Its value**: the shared rule for money all shifted. Each dollar changed counts for the gain of the animal-welfare charities on this site, read live, over an ordinary animal charity, times the mobiliser's share (the funders and groups spend it). Then {{row:evidence_adj}} of that gain is counted as real, since a shift made on forecasts of something as uncertain as AGI can point the wrong way (more often than research on today's interventions does, because the accuracy of expert forecasts falls with the horizon: [Tetlock, Karvetski, Satopää and Chen](https://ssrn.com/abstract=4377599)), and the site's missing-data discount applies.
 - **Success**: the shared chance that a new organisation succeeds, {{row:organisation_success}}, drawn as one event, with the shared failure branch for a meta organisation (one that doesn't succeed changes a fifth as much while it runs, and spends three years of budget): a success step of {{row:success_adj}}.
 - **Founders' and funders' alternatives**: what the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay counts as part of the cost when credit by share of resources is on.
-- **Side effects**: scenarios read by AI labs and policymakers, decisions on space governance the source names, and forecasters drawn to animal questions, against leaders' time in wargames and attention drawn from proven work: {{row:research_side_effects}} added.
+- **Side effects**: scenarios read by AI labs and policymakers, decisions on space governance the source names, and forecasters drawn to animal questions, against leaders' time in wargames and attention drawn from proven work: {{row:research_side_effects}} added; new money from AI-safety and longtermist funders outside the movement, about $150,000 over five years with no anchor, valued at the full value of where it goes: {{row:new_money_side_effect}}; wild-animal and other non-farmed animal funders using the same work: {{row:wild_animal_funders_side_effect}}.
 
 ### What drives the result
 
@@ -50,7 +71,7 @@ No draw of the simulation is zero: a new organisation that doesn't succeed still
 
 - **The value of a shift in worlds where AGI arrives**, beyond today's results (a stand-in, either way; the model's gaps list).
 - **Path-dependent long-run decisions**: space governance, and whether AI systems' values take animals into account. Their use by AI labs and policymakers is only in the side effects.
-- **Wild and other non-farmed animals' spending**, a much smaller pool the same work would inform.
+- **Careers.** Forecasters, researchers and the staff who play the wargames may move into AI and animals work; about three careers over five years would add about a tenth, but nothing records how many careers such work changes, so none are counted.
 - **Use after the fifth year**: a strategy changed in year four or five keeps shaping spending afterwards; nothing after the budget ends is counted.
 
 ### How this model was checked
@@ -60,6 +81,8 @@ Preflight passes with no blocking problem. Before the independent audit, the bui
 The first independent audit (audit-cea, idea models) found no high finding and three mediums, all fixed: the evidence step, set at 0.5 partly for thin evidence (the missing-data step's question), is now {{row:evidence_adj}} for the one named question, the forecasts' direction, anchored on how the accuracy of long-range forecasts falls; the funders and projects now starting on AI and animals (a pooled AI x Animals fund with a strategic-foresight priority, the Falcon Fund, Sentient Futures' course and second wargame) are named and the share of the change they would not have made is {{row:counterfactual_adj}}; and the share informed, set at full size, is now multiplied by the shared growth into that size. Most of its lows were fixed too (sources quoted with pages, explainers corrected, use after the fifth year added to the gaps); the shared prior for a strategy shift is left to the site's owner.
 
 The second round, a scoped verification, found all three mediums resolved and no new high or medium; its two wording lows (the course's stated aim, and this paragraph) were fixed without changing any value.
+
+A route audit on 2026-12-03 listed every route from the source and the lenses before reading the model; it added new money from AI-safety and longtermist funders and the wild-animal funders as side effects, sized the careers left out, and had the evidence step's explainer say it is net of wrong-way shifts; the routes table above records every decision.
 
 ### Sources
 

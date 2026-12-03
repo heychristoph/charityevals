@@ -25,6 +25,25 @@ None of them founds charities built AI-first from the start with shared infrastr
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Charities founded raise and spend money on animal welfare | modelled | 68% | the owner's idea; about 88% of the result |
+| Each founded charity's dollar does more (or less) because it is AI-first | modelled | 9% | about 12% of the result, the gain per dollar only |
+| Open AI tooling, datasets and idea reports used by other animal organisations | in a catch-all | 7% | about +9%, inside the benefits share |
+| Founders trained go on to lead other organisations | in a catch-all | 2% | a few percent, inside the benefits share |
+| Precedent: Ambitious Impact and other incubators adopt AI-first infrastructure | left out | 12% | about +12% to +19%, with no anchor for the share the incubator would cause |
+| New funders (AI and tech philanthropy) brought into animal welfare | ruled out | 0 | the same money; about +0.3% |
+| Reputational harm from an AI error or from being seen as astroturfing; partners' time on failed charities | in a catch-all | 3% | -4%, in the harm share |
+| Founders and funders diverted from other high-impact work | ruled out | 0 | not subtracted, as for every charity on the site |
+| Version: an infrastructure-only service for existing charities (no founding) | ruled out | — | about half the value, and not the owner's idea |
+| Version: an AI-first track inside an existing incubator | ruled out | — | not a separate charity's dollar |
+
+**The version modelled.** The owner's incubator, founding AI-first animal charities on shared AI infrastructure; an infrastructure-only service would do about half as much per dollar, and a track inside an existing incubator isn't a new charity.
+
+**Counting each change once, and the ceiling.** The founded charities' money is counted once, at the animal-welfare portfolio's value less where it would have gone; the AI-first quality row adds only the extra good per dollar, and others' use of the open tools only their extra effective dollars, never the founded charities' own money again. The money moved, {{row:money_moved}}, is a small fraction of what the movement spends each year and of what Ambitious Impact's charities have raised since 2019.
+
 The incubator does no animal welfare work itself: its good is the charities it founds, and what they do with the money they raise. As in our model of Ambitious Impact (the non-AI version of this work), each charity founded is credited with what an incubated charity raises over its life, the share of its existence the incubator caused, valued at what that money does in the charity's hands, with institutional funders' grants counted only for their gain over where they would have gone.
 
 **What the AI changes compared with Ambitious Impact**, the baseline:
@@ -67,13 +86,14 @@ The incubator does no animal welfare work itself: its good is the charities it f
 - **AI capabilities improving and compute prices falling** over the five years: costs and quality are at today's models and prices; the trend would lower costs and raise quality.
 - **Model-provider policy risk**: terms of use, rate limits, model deprecations or price rises that remove a tool a charity depends on.
 - **Data-protection and AI rules** (GDPR, the EU AI Act) on the farm, company and personal data some charities would handle.
+- **Precedent**: Ambitious Impact or other incubators adopting AI-first infrastructure for their own charities, about +12% to +19% by a quick estimate with no anchor for the share this incubator would cause: left out.
 - **The movement's jobs**: AI-first charities hire fewer advocates, which could shrink the pool of experienced staff over time.
 - **Seed grants passed through the incubator**: counted with what the charities raise, not as the incubator's spending.
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site; staff's forgone pay is counted as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Preflight passes with no blocking problem. The independent audit (audit-cea, idea models) found in its first round no high finding and four medium ones, all fixed: Ambitious Impact's track record (money raised, charities launched, the lifetime multiple and the timing of the money) was typed in both this model and our model of Ambitious Impact, and is now a set of shared facts both read (Ambitious Impact's result unchanged), with this model taking the two-part wait; the compute credits rested on an illustrative example and now rest on measured usage ($30,000 a charity a year, not $12,000), with the cost ratio re-judged at 0.75 and allowed above 1; the speed evidence had entered the quality row as well as the cost row, and now sits only in the cost row; and the budget ratio is now a formula, the cost ratio plus the share of savings spent on reach, anchored on where saved time goes (Humlum and Vestergaard 2025). Its lows were fixed too: Fish Welfare Initiative's 2025 return added, Sentient Futures' Project Incubator named, live placeholders in place of typed values. The changes lowered the result by about a fifth. The second round found one medium: the simulation ignored the pairing the shared facts state (a charity that keeps growing raises more and later), so the lifetime multiple and the later fundraising were drawn apart. The site's simulation now draws paired shared facts together, which narrows this model's range and restores Ambitious Impact's audited one; no best estimate moved. Its low, a paraphrased quote from Humlum and Vestergaard, now quotes the paper verbatim.
+Preflight passes with no blocking problem. The independent audit (audit-cea, idea models) found in its first round no high finding and four medium ones, all fixed: Ambitious Impact's track record (money raised, charities launched, the lifetime multiple and the timing of the money) was typed in both this model and our model of Ambitious Impact, and is now a set of shared facts both read (Ambitious Impact's result unchanged), with this model taking the two-part wait; the compute credits rested on an illustrative example and now rest on measured usage ($30,000 a charity a year, not $12,000), with the cost ratio re-judged at 0.75 and allowed above 1; the speed evidence had entered the quality row as well as the cost row, and now sits only in the cost row; and the budget ratio is now a formula, the cost ratio plus the share of savings spent on reach, anchored on where saved time goes (Humlum and Vestergaard 2025). Its lows were fixed too: Fish Welfare Initiative's 2025 return added, Sentient Futures' Project Incubator named, live placeholders in place of typed values. The changes lowered the result by about a fifth. The second round found one medium: the simulation ignored the pairing the shared facts state (a charity that keeps growing raises more and later), so the lifetime multiple and the later fundraising were drawn apart. The site's simulation now draws paired shared facts together, which narrows this model's range and restores Ambitious Impact's audited one; no best estimate moved. Its low, a paraphrased quote from Humlum and Vestergaard, now quotes the paper verbatim. A steelman route audit (2026-12-03) listed every route again from the owner's row and the lenses and found nothing large to add: precedent is left out with its size, and the routes table above records the rest. It also checked a reported mismatch in the printed money values: the rows are right and match their formulas; the two printed figures had different powers of ten, which had been read as the same.
 
 ### Sources
 

@@ -1,12 +1,12 @@
 {
   "id": "automated-violation-reporting-charityevals",
-  "name": "Automate reporting of policy violations: a new charity flagging US slaughter plants' recorded humane handling failures to their buyers (charityevals idea model, 2026)",
+  "name": "Automate reporting of policy violations: a new charity flagging US farms' manure violations to regulators and slaughter plants' humane handling failures to their buyers (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
   "beneficiaries": {
     "USA": 1
   },
-  "beneficiaries_note": "Our idea model: the new charity is placed in the US, where the federal slaughter inspection records it reads are posted.",
+  "beneficiaries_note": "Our idea model: the new charity is placed in the US, where the federal slaughter inspection records and EPA's records of livestock farms it reads are posted, and the people whose drinking water it protects live.",
   "template": "corporate-campaign",
   "estimate_basis": "marginal",
   "charity": "automated-violation-reporting",
@@ -16,7 +16,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures proposes automating the reporting of documented violations, starting with public records where enforcement is missing. This model takes its first example as a new US charity that reads the humane handling records federal inspectors post for slaughter plants, links each plant to its buyers, brands and certifiers, and sends them the plants with recurring stunning and handling failures, so buyers require a fix; the Animal Welfare Institute and PETA already use the same records for reports and complaints, not for buyer flags. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are how many buyers act on a flag and how much suffering a fixed plant spares each animal, a matter of seconds to minutes at slaughter; with no charity's data yet it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Sentient Futures proposes automating the reporting of documented violations, starting with public records where enforcement is missing. This model takes two of the records its first step names as a new US charity's work: EPA's discharge and enforcement records for large livestock farms, with satellite detection of manure spread illegally, flagged to the agencies and the groups that sue under the Clean Water Act so operations stop over-applying manure; and the humane handling records federal inspectors post for slaughter plants, flagged to each plant's buyers. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, almost all of it people's health from less nitrate in drinking water and EPA's valuation of cleaner water, less the farms' costs of the fixes and the air pollution that spreading manure in warmer months may add; the slaughter flags add little. Gains and harms nearly cancel, and over half of the draws are zero or below. The biggest uncertainties are whether the fixes add or cut ammonia's harm to the air, which at a fraction of a percent of a farm's ammonia matters as much as the whole nitrate gain, whether nitrate at today's levels causes the cancers attributed to it, and how many operations a flag gets fixed; with no charity's data yet it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Automate reporting of policy violations, an idea for a new charity (2026)",
@@ -71,7 +71,37 @@
       "title": "Stanford RegLab, Detecting environmental violations with satellite imagery in near real time",
       "url": "https://reglab.stanford.edu/publications/detecting-environmental-violations-with-satellite-imagery-in-near-real-time-land-application-under-the-clean-water-act/",
       "type": "other",
-      "note": "The idea's next step (farms' environmental violations), not modelled here."
+      "note": "Satellite detection of manure spread on frozen or saturated fields by Wisconsin CAFOs, far more often than facilities report it: the detection the health branch relies on."
+    },
+    {
+      "title": "US EPA, NPDES CAFO Permitting Status Report: National Summary, Endyear 2024",
+      "url": "https://www.epa.gov/system/files/documents/2025-09/cafo-status-report-2024.pdf",
+      "type": "data",
+      "note": "21,279 CAFOs, 6,772 with discharge permits."
+    },
+    {
+      "title": "US EPA (2003), CAFO final rule, Federal Register 68: 7176",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2003-02-12/html/03-3074.htm",
+      "type": "other",
+      "note": "Compliance cost ($326 million a year) and monetised benefits ($204 million to $355 million) of the rule."
+    },
+    {
+      "title": "Temkin et al. (2019), Exposure-based assessment and economic valuation of adverse birth outcomes and cancer risk due to nitrate in United States drinking water, Environmental Research 176",
+      "url": "https://doi.org/10.1016/j.envres.2019.04.009",
+      "type": "other",
+      "note": "6,537 nitrate-attributable cancers a year (2,300 to 12,594) and birth outcomes."
+    },
+    {
+      "title": "Ward et al. (2018), Drinking Water Nitrate and Human Health: An Updated Review, IJERPH 15(7): 1557",
+      "url": "https://doi.org/10.3390/ijerph15071557",
+      "type": "other",
+      "note": "The evidence for nitrate's health effects, strongest for colorectal cancer, thyroid disease and neural tube defects."
+    },
+    {
+      "title": "Siegel, Giaquinto and Jemal (2024), Cancer statistics, 2024",
+      "url": "https://doi.org/10.3322/caac.21820",
+      "type": "data",
+      "note": "US cancer cases and deaths, 2024 projection."
     }
   ],
   "sections": [
@@ -87,6 +117,11 @@
     {
       "id": "effect",
       "title": "Effect per unit"
+    },
+    {
+      "id": "health",
+      "title": "People's health: manure violations and drinking water",
+      "explainer": "The source's first bullet also names EPA discharge data for permitted farms, and its next step satellite detection of farms' environmental violations. The same charity flags large livestock farms that over-apply or spill manure to EPA, state agencies and the groups that sue under the Clean Water Act; operations that fix their practices leak less nitrate into the groundwater and wells people drink from. Valued as deaths and illness averted, plus EPA's own valuation of cleaner water, less the farms' costs of complying."
     },
     {
       "id": "adjustments",
@@ -108,14 +143,15 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity flagging US slaughter plants' recorded failures to their buyers would see **{1000 * animals_affected_per_year / cost_total} animals a year** slaughtered at plants that fix their stunning and handling, if the charity keeps going.",
+    "sentence": "$1,000 to a new charity flagging US livestock farms' manure violations to regulators would get about **{1000 * env_cafos_fixed * scale_share_if_running / cost_total} large livestock farms** to stop over-applying manure, so less nitrate reaches drinking water, if the charity keeps going.",
     "questions": {
-      "py_share_flagged": "What share of the birds are slaughtered at plants with recurring failures on record?",
-      "py_share_changed": "Of the birds at flagged plants, how many are at plants that change after their buyers hear?",
-      "py_sads_per_bird": "How much suffering does a fixed poultry plant spare each bird?",
-      "lv_sads_per_animal": "How much suffering does a fixed plant spare each cow or pig?",
-      "implementation_adj": "How much of a plant's failures does it fix, and for how long?",
-      "organisation_success": "How likely is a new charity to keep going past its first two years?"
+      "env_causal_share": "How much of the cancer linked to nitrate in drinking water does nitrate cause?",
+      "env_cafos_fixed": "How many farms fix their manure practices because of the charity's flags?",
+      "env_manure_share_nitrate": "How much of the nitrate people drink comes from manure?",
+      "env_leaching_cut": "How much less nitrate does a fixed farm leak?",
+      "env_fix_cost_per_year": "What does a fix cost the farm each year?",
+      "organisation_success": "How likely is a new charity to keep going past its first two years?",
+      "env_nh3_emission_ratio": "How much more ammonia does manure spread in spring or summer give off than manure spread in winter?"
     },
     "steps": [
       {
@@ -123,16 +159,16 @@
         "text": "given to the new charity in its first five years"
       },
       {
-        "op": "× {animals_affected_per_year / cost_total}",
-        "text": "animals a year at plants that fix their failures, per dollar, by year five"
+        "op": "× {env_cafos_fixed * scale_share_if_running / cost_total}",
+        "text": "large livestock farms that fix their manure practices, per dollar, by year five"
       },
       {
-        "total": "1000 * animals_affected_per_year / cost_total",
-        "text": "animals a year slaughtered with fewer failed stuns and less rough handling, if the charity keeps going"
+        "total": "1000 * env_cafos_fixed * scale_share_if_running / cost_total",
+        "text": "farms leaking less nitrate into groundwater, if the charity keeps going"
       },
       {
-        "op": "× {result / (1000 * animals_affected_per_year / cost_total)}",
-        "text": "years of healthy life for each, over the years the fix lasts, after the chance the charity closes"
+        "op": "× {result / (1000 * env_cafos_fixed * scale_share_if_running / cost_total)}",
+        "text": "years of healthy life for each: cancers and other harms averted years later, and cleaner water, less the farm's costs and the air pollution its changed spreading may add, after the chance nitrate doesn't cause them, others' work, the credit shared and the chance the charity closes; the slaughter flags add little"
       },
       {
         "total": "result|y",
@@ -169,12 +205,12 @@
       "id": "variable_costs_later_years",
       "domain": "positive",
       "section": "cost",
-      "label": "Yearly costs of the records pipeline and the flags, years 2 to 5 (US dollars)",
+      "label": "Yearly costs of the records pipelines and the flags, years 2 to 5 (US dollars)",
       "format": "usd",
       "value": {
-        "low": 50000,
-        "best": 120000,
-        "high": 250000
+        "low": 60000,
+        "best": 150000,
+        "high": 300000
       },
       "kind": "judgment",
       "source": {
@@ -183,7 +219,7 @@
         "quote": "yearlong snapshot of Humane Handling activities at federally inspected establishments",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Our judgment of what the programme costs each year beyond the team the shared fixed costs pay for: the records themselves are free (FSIS posts its humane handling data and, since a 2022 settlement, the noncompliance records and memoranda of interview quarterly), and reading them with language models costs little. The costs are legal review of every flag before it goes to a plant's buyers (a wrong accusation is the main risk), records requests where FSIS stops posting, data on which brands and distributors a plant supplies, and travel to buyers and certifiers. About $120,000 a year, built up as about 100 flags a year × 2 hours of outside media-law review × about $350 an hour (some $70,000), a supply-chain or product-label data subscription (some $30,000) and travel (some $20,000); the rates are our assumptions, not quotes. From $50,000 (mostly the team's own time, fewer flags) to $250,000 (more flags, more review, paid trade data)."
+      "explainer": "Our judgment of what the programme costs each year beyond the team the shared fixed costs pay for: the records themselves are free (FSIS posts its humane handling data and, since a 2022 settlement, the noncompliance records and memoranda of interview quarterly), and reading them with language models costs little. The costs are legal review of every flag before it goes to a plant's buyers (a wrong accusation is the main risk), records requests where FSIS stops posting, data on which brands and distributors a plant supplies, and travel to buyers and certifiers. Second, the farms' environmental records: EPA's enforcement and discharge records (ECHO) are free, and the satellite detection Stanford RegLab demonstrated needs high-cadence imagery and some engineering, about $30,000 a year more. About $150,000 a year, built up as about 100 flags a year × 2 hours of outside media-law review × about $350 an hour (some $70,000), a supply-chain or product-label data subscription (some $30,000) and travel (some $20,000); the rates are our assumptions, not quotes. From $60,000 (mostly the team's own time, fewer flags, free imagery) to $300,000 (more flags, more review, paid trade data and imagery)."
     },
     {
       "id": "later_years_scale_share",
@@ -589,6 +625,494 @@
       "explainer": "Years counted, discounted at the shared rate from when the plant fixes its failures."
     },
     {
+      "id": "env_cafos",
+      "domain": "positive",
+      "section": "health",
+      "label": "Concentrated animal feeding operations (CAFOs) in the United States",
+      "format": "integer",
+      "value": 21279,
+      "kind": "observed",
+      "source": {
+        "title": "US EPA, NPDES CAFO Permitting Status Report: National Summary, Endyear 2024 (completed July 18, 2025)",
+        "url": "https://www.epa.gov/system/files/documents/2025-09/cafo-status-report-2024.pdf",
+        "quote": "TOTALS 21,279 6,772",
+        "note": "Total CAFOs (medium and large, with or without a permit) and CAFOs with NPDES permits.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "EPA's count of medium and large CAFOs at the end of 2024, with or without a discharge permit (6,772 have one), from the states' reports."
+    },
+    {
+      "id": "env_cafos_fixed",
+      "domain": "positive",
+      "section": "health",
+      "label": "CAFOs that fix their manure practices after the charity's flags, by year 5",
+      "format": "integer",
+      "value": {
+        "low": 10,
+        "best": 40,
+        "high": 150
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Chugg et al. (2022), Detecting environmental violations with satellite imagery in near real time: land application under the Clean Water Act, ACM CIKM (Stanford RegLab)",
+        "url": "https://reglab.stanford.edu/publications/detecting-environmental-violations-with-satellite-imagery-in-near-real-time-land-application-under-the-clean-water-act/",
+        "quote": "we uncover several outlier facilities which appear to apply regularly and excessively. Last, we estimate the population prevalence of land application events in Winter 2021/22. We show that the prevalence of land application is much higher than what is self-reported by facilities.",
+        "note": "330 CAFOs in Wisconsin, daily to weekly 3 m imagery, 2018-20. Enforcement counts: EPA, Former National Compliance Initiative: Preventing Animal Waste from Contaminating Surface and Ground Water (https://19january2021snapshot.epa.gov/enforcement/former-national-compliance-initiative-preventing-animal-waste-contaminating-surface-and_.html): 'concluding 2,213 federal/federally-led inspections and 466 federal enforcement actions between FY2007 and FY2018'; Circle of Blue (2016), https://www.circleofblue.org/2016/water-policy-politics/epa-turns-away-cafo-water-pollution/ (17 actions in 2016, as given in search summaries).",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment, anchored on how many CAFO cases are brought now: EPA concluded 466 federal enforcement actions against CAFOs in FY2007-FY2018, about 39 a year while CAFOs were a national enforcement priority (EPA's former National Compliance Initiative page), 17 in 2016 (Circle of Blue), and ended the initiative in 2018; authorised states bring most CAFO cases (several times the federal count) and Waterkeeper and other groups file a few Clean Water Act citizen suits a year. So perhaps 150 to 300 CAFOs a year change practice after an inspection, a consent order or a suit. The charity reads EPA's and states' discharge and enforcement records and, with satellite detection of manure spread on frozen or saturated fields (Stanford RegLab found it far more common than facilities report among 330 Wisconsin CAFOs, with several outlier facilities applying regularly and excessively: the source cited), flags the worst operations to EPA, state agencies and the groups that bring suits. An operation counts once it changes its practice (storage, timing, rates) after a case. Over years two to five, 40 is a little under a tenth of the national cases in those years at the low end of the range above, or 4% at the high end: 40 by the fifth year, from 10 (a few cases a year, about one state's worth) to 150 (a fifth of national cases). It is a fifth of a percent of the country's CAFOs."
+    },
+    {
+      "id": "env_manure_share_nitrate",
+      "domain": "share",
+      "section": "health",
+      "label": "Share of people's drinking-water nitrate exposure that comes from livestock manure",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Ward et al. (2018), Drinking Water Nitrate and Human Health: An Updated Review, International Journal of Environmental Research and Public Health 15(7): 1557",
+        "url": "https://doi.org/10.3390/ijerph15071557",
+        "quote": "the strongest evidence for a relationship between drinking water nitrate ingestion and adverse health outcomes (besides methemoglobinemia) is for colorectal cancer, thyroid disease, and neural tube defects. Many studies observed increased risk with ingestion of water nitrate levels that were below regulatory limits.",
+        "note": "Abstract, read through Europe PMC. It also says nitrate in water resources has increased 'largely due to applications of inorganic fertilizer and animal manure in agricultural areas' and that risk 'may be increased when nitrate is ingested under conditions that increase formation of N-nitroso compounds'.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment, anchored on the national nitrogen inputs: USGS Circular 1225 (1999) gives about 12 million tons of nitrogen a year as commercial fertiliser and 7 million as manure, so manure is about 37% of those two; with atmospheric deposition, fixation by crops and septic systems adding more, and nitrate in water rising 'largely due to applications of inorganic fertilizer and animal manure in agricultural areas' (the review cited), a quarter, from a tenth to a half (where wells sit in livestock regions)."
+    },
+    {
+      "id": "env_leaching_cut",
+      "domain": "share",
+      "section": "health",
+      "label": "Cut in an operation's manure nitrate reaching water once it fixes its practices",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.2,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, anchored on EPA's own estimate for the 2003 rule: full compliance by all Large CAFOs (most of them already compliant) cut nitrate in the 5.8 million private wells below the limit by about 0.07 mg/L on average ($0.7 million to $1.1 million ÷ $2.09 per mg/L ÷ 5.8 million households), and brought 9.2% of wells above the limit below it (the source cited). With manure supplying perhaps 0.5 to 1 mg/L of a typical 2 to 4 mg/L in wells in livestock counties (a quarter, env_manure_share_nitrate), that is about a tenth (7% to 15%) of the manure contribution, averaged over operations most of which changed little. An operation flagged for violations (spreading on frozen or saturated ground, rates above agronomic need, a leaking lagoon) has more to cut than the average one: a fifth, from 5% to half. The fixed operations are taken as average contributors; the worst violators likely contribute more than average, and CAFOs make most but not all of the manure, which roughly offset.",
+      "source": {
+        "title": "US EPA (2003), National Pollutant Discharge Elimination System Permit Regulation and Effluent Limitation Guidelines and Standards for Concentrated Animal Feeding Operations; final rule, Federal Register 68(29): 7176",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2003-02-12/html/03-3074.htm",
+        "page": "7235, Benefits from improved ground water quality",
+        "quote": "Another 5.8 million households that currently have nitrate levels in their private wells below the MCL will experience further reductions in nitrate levels because of the ELG requirements for Large CAFOs. Studies also show that people are willing to pay $2.09 per mg/L reduced annually (2001$) to get these additional reductions once they are already below the MCL for nitrate. This gives benefits estimates of $0.7 million to $1.1 million annually",
+        "note": "Also: the rule 'is expected to reduce nitrate levels in private drinking wells by reducing the rate at which manure is spread on cropland', and '9.2 percent of households that currently rely on private wells with nitrate concentrations exceeding the MCL will have these concentrations reduced to levels below the MCL'.",
+        "retrieved": "2026-12-03"
+      }
+    },
+    {
+      "id": "env_nitrate_cancers",
+      "domain": "positive",
+      "section": "health",
+      "label": "US cancers a year attributed to nitrate in drinking water",
+      "format": "integer",
+      "value": {
+        "low": 2300,
+        "best": 6537,
+        "high": 12594
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Temkin et al. (2019), Exposure-based assessment and economic valuation of adverse birth outcomes and cancer risk due to nitrate in United States drinking water, Environmental Research 176: 108442",
+        "url": "https://doi.org/10.1016/j.envres.2019.04.009",
+        "quote": "combining nitrate-specific risk estimates for colorectal, ovarian, thyroid, kidney, and bladder cancers results in a range of 2300 to 12,594 annual nitrate-attributable cancer cases (mean: 6537 estimated cases)",
+        "note": "Abstract, read through Europe PMC. The same study counts 2939 cases of very low birth weight, 1725 of very preterm birth and 41 neural tube defects a year that 'could be related to nitrate exposure from drinking water'.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Temkin et al.'s estimate from national nitrate occurrence data and relative risks in the epidemiology literature: colorectal, ovarian, thyroid, kidney and bladder cancers; their range. It counts risk below the legal limit, which their own meta-analysis supports and others dispute (env_causal_share)."
+    },
+    {
+      "id": "env_causal_share",
+      "domain": "share",
+      "section": "health",
+      "label": "Share of those cancers that nitrate in drinking water actually causes",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.3,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Ward et al. (2018), Drinking Water Nitrate and Human Health: An Updated Review, International Journal of Environmental Research and Public Health 15(7): 1557",
+        "url": "https://doi.org/10.3390/ijerph15071557",
+        "quote": "the strongest evidence for a relationship between drinking water nitrate ingestion and adverse health outcomes (besides methemoglobinemia) is for colorectal cancer, thyroid disease, and neural tube defects. Many studies observed increased risk with ingestion of water nitrate levels that were below regulatory limits.",
+        "note": "Abstract, read through Europe PMC. It also says nitrate in water resources has increased 'largely due to applications of inorganic fertilizer and animal manure in agricultural areas' and that risk 'may be increased when nitrate is ingested under conditions that increase formation of N-nitroso compounds'.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment of one named validity question about the study whose effect is used, anchored on IARC's classification: IARC Monograph 94 (2010) classes ingested nitrate or nitrite under conditions that result in endogenous nitrosation as probably carcinogenic to humans (Group 2A): limited evidence in humans, sufficient in animals, with a mechanism (N-nitroso compounds formed in the body). We take that 'probably' as about even odds (0.5) that the association is causal at the levels found in US water, most of it below the legal limit, where the review cited finds positive associations for colorectal cancer, thyroid disease and neural tube defects but inconsistent results across cancers, poor exposure measures and confounding by farm work, diet and water source. If causal, Temkin's pooled dose-responses are more likely too high than too low (publication bias, the strongest studies weighted in), so about 0.6 of the cases estimated are real: 0.5 × 0.6 = 30%. The ends are named views: 80% (Temkin et al. taken as they are, the risks applying at low doses) and 5% (reviews finding no consistent association below the limit). It moves the result in proportion."
+    },
+    {
+      "id": "env_cases_averted_per_year",
+      "section": "health",
+      "label": "Nitrate cancers averted a year by the fixed operations, at full reach",
+      "format": "small",
+      "formula": "env_cafos_fixed / env_cafos * env_manure_share_nitrate * env_leaching_cut * env_nitrate_cancers * env_causal_share * scale_share_if_running",
+      "explainer": "The fixed operations' share of the country's CAFOs × manure's share of nitrate exposure × the cut in leaching × the cancers attributed to nitrate × the share nitrate causes, at the share of the hoped-for reach a running new charity gets."
+    },
+    {
+      "id": "us_cancer_cases",
+      "domain": "positive",
+      "section": "health",
+      "label": "New cancer cases in the United States a year (2024 projection)",
+      "format": "integer",
+      "value": {
+        "low": 1900000,
+        "best": 2001140,
+        "high": 2100000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Siegel, Giaquinto and Jemal (2024), Cancer statistics, 2024, CA: A Cancer Journal for Clinicians 74(1)",
+        "url": "https://doi.org/10.3322/caac.21820",
+        "quote": "In 2024, 2,001,140 new cancer cases and 611,720 cancer deaths are projected to occur in the United States.",
+        "note": "Abstract, read through Europe PMC.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "The American Cancer Society's projection for 2024. The range allows for the projection's error and for the years counted."
+    },
+    {
+      "id": "us_cancer_deaths",
+      "domain": "positive",
+      "section": "health",
+      "label": "Cancer deaths in the United States a year (2024 projection)",
+      "format": "integer",
+      "value": {
+        "low": 590000,
+        "best": 611720,
+        "high": 630000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Siegel, Giaquinto and Jemal (2024), Cancer statistics, 2024, CA: A Cancer Journal for Clinicians 74(1)",
+        "url": "https://doi.org/10.3322/caac.21820",
+        "quote": "In 2024, 2,001,140 new cancer cases and 611,720 cancer deaths are projected to occur in the United States.",
+        "note": "Abstract, read through Europe PMC.",
+        "retrieved": "2026-12-03"
+      },
+      "drawn_with": "us_cancer_cases",
+      "explainer": "The American Cancer Society's projection for 2024. The range allows for the projection's error and for the years counted."
+    },
+    {
+      "id": "env_deaths_per_case",
+      "section": "health",
+      "label": "Deaths per cancer case",
+      "format": "percent",
+      "formula": "us_cancer_deaths / us_cancer_cases",
+      "explainer": "US cancer deaths over new cases, a stand-in for the five nitrate-linked cancers: colorectal, the largest of them, is near this ratio, thyroid cancer far below and ovarian above; their own mix is not published with the attributed cases."
+    },
+    {
+      "id": "env_cancer_value_70plus",
+      "section": "health",
+      "label": "Value of a US cancer death at 70 or older (units of value)",
+      "format": "number",
+      "formula": "(1 - @death_ages.cancer_share_80plus_of_70plus_usa) * 0.5 * (@moral_weights.givewell_age_70_74 + @moral_weights.givewell_age_75_79) + @death_ages.cancer_share_80plus_of_70plus_usa * @moral_weights.givewell_age_80_84",
+      "unit": "units of value",
+      "explainer": "GiveWell's five-year weights above 70, mixed by the share of US cancer deaths at 70 or older that are at 80 or older (facts: death_ages, WHO GHE 2023)."
+    },
+    {
+      "id": "env_cancer_value_per_death",
+      "section": "health",
+      "label": "Value of a US cancer death averted (units of value)",
+      "format": "number",
+      "formula": "(@death_ages.cancer_share_under5_usa * @moral_weights.uov_per_death_under5 + @death_ages.cancer_share_5_14_usa * @moral_weights.uov_per_death_age_5_14 + @death_ages.cancer_share_15_49_usa * @moral_weights.uov_per_death_age_15_49 + @death_ages.cancer_share_50_69_usa * @moral_weights.uov_per_death_age_50_74 + @death_ages.cancer_share_70plus_usa * env_cancer_value_70plus) * $life_value_multiplier",
+      "unit": "units of value",
+      "explainer": "The ages of US cancer deaths (facts: death_ages, WHO GHE 2023) valued by GiveWell's weights by age, × your value of a life."
+    },
+    {
+      "id": "env_illness_dalys_per_death",
+      "section": "health",
+      "label": "Years lived with cancer averted per cancer death averted (DALYs)",
+      "format": "small",
+      "formula": "@death_ages.cancer_yld_share_usa / @death_ages.cancer_deaths_per_daly_usa",
+      "unit": "DALYs",
+      "explainer": "Illness comes with the deaths, and with the cases that are survived: the share of US cancer DALYs that is illness over US cancer deaths per DALY (facts: death_ages, WHO GHE 2023), so both describe one population."
+    },
+    {
+      "id": "env_other_health_share",
+      "domain": "share",
+      "section": "health",
+      "label": "Other health harms of nitrate in drinking water, as a share of the cancers' value",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.3,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Temkin et al. (2019), Exposure-based assessment and economic valuation of adverse birth outcomes and cancer risk due to nitrate in United States drinking water, Environmental Research 176: 108442",
+        "url": "https://doi.org/10.1016/j.envres.2019.04.009",
+        "quote": "combining nitrate-specific risk estimates for colorectal, ovarian, thyroid, kidney, and bladder cancers results in a range of 2300 to 12,594 annual nitrate-attributable cancer cases (mean: 6537 estimated cases)",
+        "note": "Abstract, read through Europe PMC. The same study counts 2939 cases of very low birth weight, 1725 of very preterm birth and 41 neural tube defects a year that 'could be related to nitrate exposure from drinking water'.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment: Temkin et al. also attribute 2,939 cases of very low birth weight, 1,725 very preterm births and 41 neural tube defects a year to nitrate in drinking water (the source cited), some of them infant deaths, which the site values highly; the evidence is weaker than for colorectal cancer except for neural tube defects, and the causal question is the same. Thyroid disease and methemoglobinemia add a little. 30%, from 5% to 100%."
+    },
+    {
+      "id": "env_lag_years",
+      "domain": "positive",
+      "section": "health",
+      "label": "Years from a fixed practice until fewer cancers",
+      "format": "number",
+      "value": {
+        "low": 8,
+        "best": 15,
+        "high": 30
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: nitrate takes years to decades to move from fields through groundwater to wells (shallow wells respond within a few years, deep aquifers carry legacy nitrate for decades), and cancers follow exposure after a latency of a decade or more. 15 years, from 8 to 30, discounted at the shared rate."
+    },
+    {
+      "id": "env_years_until_effect",
+      "domain": "positive",
+      "section": "health",
+      "label": "Years from the gift until flagged operations fix their practices",
+      "format": "number",
+      "value": {
+        "low": 2,
+        "best": 3.5,
+        "high": 5
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: the records pipeline and satellite detection in the first year or two, then complaints, inspections, consent orders or citizen suits, which take a year or more each. 3.5 years, from 2 to 5."
+    },
+    {
+      "id": "env_discounted_years",
+      "section": "health",
+      "label": "Years a fixed practice counts, discounted to the fewer cancers",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -(env_years_until_effect + env_lag_years)",
+      "explainer": "The site's one answer to how many years a won change counts, as a present value at the shared rate, after the wait for the fix and the lag to fewer cancers."
+    },
+    {
+      "id": "env_cost_discounted_years",
+      "section": "health",
+      "label": "Years the farms' costs count, discounted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -env_years_until_effect",
+      "explainer": "The same years, discounted from the fix: the farms pay as soon as they change, years before the cancers fall."
+    },
+    {
+      "id": "env_fix_cost_per_year",
+      "domain": "positive",
+      "section": "health",
+      "label": "Yearly cost to an operation of fixing its manure practices (US dollars)",
+      "format": "usd",
+      "value": {
+        "low": 5000,
+        "best": 18000,
+        "high": 60000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "US EPA (2003), National Pollutant Discharge Elimination System Permit Regulation and Effluent Limitation Guidelines and Standards for Concentrated Animal Feeding Operations; final rule, Federal Register 68(29): 7176",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2003-02-12/html/03-3074.htm",
+        "quote": "EPA estimates total compliance costs to industry of $326 million per year (pre-tax, 2001 dollars). EPA estimates that the monetized benefits of the final regulations range from $204 million to $355 million annually.",
+        "note": "The same rule: 'an estimated 15,500 CAFOs effectively manage the 300 million tons of manure that they produce annually'.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment, anchored on EPA's estimate for the 2003 CAFO rule: $326 million a year for about 15,500 CAFOs to meet all of it (the source cited), about $21,000 an operation a year in 2001 dollars, somewhat under twice that in today's prices. Fixing one practice (winter spreading, rates, a leaking lagoon) is part of full compliance, and manure applied at agronomic rates replaces some bought fertiliser. $18,000 a year, from $5,000 to $60,000."
+    },
+    {
+      "id": "env_water_benefit_cost_ratio",
+      "domain": "positive",
+      "section": "health",
+      "label": "EPA's other monetised benefits of CAFO compliance, per dollar of its cost",
+      "format": "multiple",
+      "value": {
+        "low": 0.63,
+        "best": 0.86,
+        "high": 1.09
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "US EPA (2003), National Pollutant Discharge Elimination System Permit Regulation and Effluent Limitation Guidelines and Standards for Concentrated Animal Feeding Operations; final rule, Federal Register 68(29): 7176",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2003-02-12/html/03-3074.htm",
+        "quote": "EPA estimates total compliance costs to industry of $326 million per year (pre-tax, 2001 dollars). EPA estimates that the monetized benefits of the final regulations range from $204 million to $355 million annually.",
+        "note": "The same rule: 'an estimated 15,500 CAFOs effectively manage the 300 million tons of manure that they produce annually'.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "EPA's monetised benefits of the 2003 rule ($204 million to $355 million a year: cleaner rivers and lakes for recreation, fewer fish kills, shellfish beds, private wells, water treatment) over its compliance cost to the farms ($326 million), both in 2001 dollars: the midpoint is 0.86, the ends 0.63 and 1.09. They value the same fixes another way. The benefits are those of the effluent guidelines for Large CAFOs, while the $326 million is the whole rule's cost (the guidelines alone cost Large CAFOs $283 million a year, the rule says), so the ratio is slightly understated; the value is kept as a cautious figure."
+    },
+    {
+      "id": "env_water_benefit_overlap",
+      "domain": "share",
+      "section": "health",
+      "label": "Share of EPA's monetised benefits that are drinking-water nitrate, already counted in the health rows",
+      "format": "percent",
+      "value": {
+        "low": 0.12,
+        "best": 0.14,
+        "high": 0.2
+      },
+      "kind": "estimate",
+      "explainer": "The private-wells line of EPA's benefits table for the 2003 rule, the same change as the cancers counted above, over the table's total: $30.9 million to $45.7 million of $204 million to $355 million, 13% to 15% (the source cited). The other categories (recreation and non-use value of rivers and lakes, fish kills, shellfish, public water treatment, livestock water) are not the cancers counted. 14%, from 12% to 20% (the top end in case part of the public-water line is the same change).",
+      "source": {
+        "title": "US EPA (2003), National Pollutant Discharge Elimination System Permit Regulation and Effluent Limitation Guidelines and Standards for Concentrated Animal Feeding Operations; final rule, Federal Register 68(29): 7176",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2003-02-12/html/03-3074.htm",
+        "page": "7234-35, Table 7.1, Annualized Benefits of ELG Requirements for Large CAFOs",
+        "quote": "Reduced nitrate contamination of private wells.... $30.9 to $45.7.",
+        "note": "Against the table's total of $204 million to $355 million a year (2001$); the other lines are recreational and non-use value of rivers, streams and lakes ($166.2 to $298.6 million), fish kills, shellfish harvests, public water treatment ($1.1 to $1.7 million) and livestock drinking water.",
+        "retrieved": "2026-12-03"
+      }
+    },
+    {
+      "id": "env_nh3_deaths",
+      "domain": "positive",
+      "section": "health",
+      "label": "US deaths a year from air pollution formed by agricultural ammonia",
+      "format": "number",
+      "value": {
+        "low": 10800,
+        "best": 12400,
+        "high": 14100
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Domingo et al. (2021), Air quality-related health damages of food, PNAS 118(20): e2013637118",
+        "url": "https://doi.org/10.1073/pnas.2013637118",
+        "retrieved": "2026-12-03",
+        "quote": "Damages are driven by NH 3 emissions ( Fig. 1 ; “Pollutant”; 12,400 deaths; 69% of total) mainly from livestock waste and fertilizer application",
+        "note": "Results section, full text through Europe PMC (PMC8158015). Total: 'US agriculture results in 17,900 deaths (range across models: 15,600 to 20,300) per year via reduced air quality'."
+      },
+      "explainer": "Domingo et al. (2021) attribute 17,900 US deaths a year (15,600 to 20,300 across air-quality models) to agriculture's air pollution, 12,400 of them to its ammonia, which forms fine particles (PM2.5), 'mainly from livestock waste and fertilizer application' (the source cited). The range scales 12,400 by the models' range."
+    },
+    {
+      "id": "env_manure_share_nh3",
+      "domain": "positive",
+      "section": "health",
+      "label": "Share of those deaths from the manure of the CAFOs counted",
+      "format": "number",
+      "value": {
+        "low": 0.3,
+        "best": 0.45,
+        "high": 0.65
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "US EPA (2004), National Emission Inventory: Ammonia Emissions from Animal Husbandry Operations, fact sheet",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/nh3inventoryfactsheet_jan2004.pdf",
+        "quote": "Total 2,418,595 2,390,489 2,470,449 2,550,171 2,667,758",
+        "note": "Summary of Ammonia Emissions from U.S. Animal Husbandry Operations, tons a year for 2002, 2010, 2015, 2020 and 2030. The same sheet: 'high temperature increases ammonia volatilization'.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment: EPA's national inventory puts ammonia from animal husbandry at about 2.4 million tons a year (2002; the source cited), against roughly 1 million from fertiliser application, so livestock make about two thirds of agriculture's ammonia; of that, the confined operations counted here hold most of the manure, with pasture and small farms the rest (about 70%). 0.67 × 0.7 ≈ 45%, from 30% to 65%. Unlike the nitrate rows, this assigns the CAFOs only their own share."
+    },
+    {
+      "id": "env_nh3_shifted_share",
+      "domain": "positive",
+      "section": "health",
+      "label": "Share of a fixed operation's ammonia emitted from the manure whose handling the fix changes",
+      "format": "number",
+      "value": {
+        "low": 0.02,
+        "best": 0.06,
+        "high": 0.12
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the fixes change when and how part of an operation's manure is spread (manure that went on frozen or saturated ground now stored and spread in spring or later, rates cut where they ran above agronomic need), not how the animals are housed. Perhaps 15% of a violating operation's manure (5% to 30%: farms short of storage spread a fifth to a third in winter) changes timing, and field application is about 40% of a manure's lifetime ammonia (housing and storage the rest, as in the process models behind EPA's inventory): 0.15 × 0.4 = 6%, from 2% to 12%."
+    },
+    {
+      "id": "env_nh3_emission_ratio",
+      "domain": "positive",
+      "section": "health",
+      "label": "Ammonia emitted from that manure after the fix, as a multiple of before",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 1.5,
+        "high": 2.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: manure spread in spring or summer volatilises more ammonia than manure spread on cold ground ('high temperature increases ammonia volatilization', EPA's inventory sheet cited in env_manure_share_nh3; field emission factors roughly double between about 5°C and 20°C in the EMEP/EEA guidebook's manure chapter), and the months of extra storage add some; where the spring spreading is injected or worked into the soil within hours, losses fall by half or more. 1.5, from 1 (much of it incorporated) to 2.5 (all surface-spread in warm weather)."
+    },
+    {
+      "id": "env_nh3_damage_ratio",
+      "domain": "positive",
+      "section": "health",
+      "label": "Harm per ton of ammonia in the season it moves to, as a multiple of winter",
+      "format": "number",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Domingo et al. (2021), Air quality-related health damages of food, PNAS 118(20): e2013637118",
+        "url": "https://doi.org/10.1073/pnas.2013637118",
+        "retrieved": "2026-12-03",
+        "quote": "social costs per tonne of NH 3 are highest (roughly 2.5× greater) when seasonal emissions are relatively low",
+        "note": "Materials and Methods, Sensitivity Analysis, full text through Europe PMC (PMC8158015); the seasonal damages were 'comparable to those using the annual average option' overall."
+      },
+      "explainer": "Our judgment, anchored on the source's seasonal test: the damage per ton of ammonia is about 2.5 times greater in the seasons when ammonia emissions are low (winter, when particles form readily from the nitric acid in the air) than when they peak (spring), so a ton moved out of winter does less harm (the source cited). Spring and early-summer spreading is mostly not at the peak: 0.7, from 0.4 (1/2.5, all moved to the peak) to 1 (no seasonal difference)."
+    },
+    {
+      "id": "env_ammonia_damage_change",
+      "section": "health",
+      "label": "Change in the air-pollution harm of a fixed operation's ammonia (positive: more harm)",
+      "format": "percent",
+      "formula": "env_nh3_shifted_share * (env_nh3_emission_ratio * env_nh3_damage_ratio - 1)",
+      "domain": "signed",
+      "explainer": "The share of its ammonia from the manure whose handling changes × (more ammonia per ton of manure × less harm per ton of ammonia, less one). At the best guesses a small harm; across the ranges it runs from about -4% (incorporated, moved to the peak) to +9% (surface-spread in warm weather with no seasonal offset)."
+    },
+    {
+      "id": "env_air_deaths_per_cafo",
+      "section": "health",
+      "label": "Air-pollution deaths a year from one CAFO's manure ammonia",
+      "format": "small",
+      "formula": "env_nh3_deaths * env_manure_share_nh3 / env_cafos",
+      "explainer": "Deaths from agricultural ammonia × the CAFOs' manure share ÷ the CAFOs: about a quarter of a death a year per operation, against about a thousandth of a death a year from the nitrate the fix cuts. So a change of a fraction of a percent in its ammonia's harm matters as much as the whole nitrate gain."
+    },
+    {
+      "id": "env_pm_value_70plus",
+      "section": "health",
+      "label": "Value of averting an air-pollution death at 70 or older (units of value)",
+      "format": "number",
+      "formula": "(1 - @death_ages.cvd_share_80plus_of_70plus_usa) * 0.5 * (@moral_weights.givewell_age_70_74 + @moral_weights.givewell_age_75_79) + @death_ages.cvd_share_80plus_of_70plus_usa * @moral_weights.givewell_age_80_84",
+      "explainer": "The site's value of a death at 70 to 79 and at 80 or older, weighted by the share of US cardiovascular deaths at 70 or older that are at 80 or older (most deaths from fine particles are cardiovascular or respiratory, so the cardiovascular ages stand in)."
+    },
+    {
+      "id": "env_pm_value_per_death",
+      "section": "health",
+      "label": "Value of averting a US air-pollution death, by age (units of value)",
+      "format": "number",
+      "formula": "(@death_ages.cvd_share_under5_usa * @moral_weights.uov_per_death_under5 + @death_ages.cvd_share_5_14_usa * @moral_weights.uov_per_death_age_5_14 + @death_ages.cvd_share_15_49_usa * @moral_weights.uov_per_death_age_15_49 + @death_ages.cvd_share_50_69_usa * @moral_weights.uov_per_death_age_50_74 + @death_ages.cvd_share_70plus_usa * env_pm_value_70plus) * $life_value_multiplier",
+      "explainer": "The site's value of a death at each age, weighted by the ages of US cardiovascular deaths (the stand-in for deaths from fine particles the site's other US air-pollution rows use), times the shared multiplier for the value of a life."
+    },
+    {
+      "id": "env_pm_illness_dalys_per_death",
+      "section": "health",
+      "label": "Years lived with illness per air-pollution death (DALYs)",
+      "format": "number",
+      "formula": "@death_ages.cvd_yld_share_usa / @death_ages.cvd_deaths_per_daly_usa",
+      "explainer": "The years lived with disability that come with each US cardiovascular death (the shared US figures), the stand-in for the illness fine particles cause."
+    },
+    {
+      "id": "env_uov_per_dollar_public",
+      "section": "health",
+      "label": "Value of a dollar to the US public (units of value)",
+      "format": "small",
+      "formula": "$uov_per_ln_consumption / @united_states.ce_expenditure_per_person_2024",
+      "explainer": "A dollar of EPA's monetised water benefits, valued on the site's one log scale of consumption at average US household spending per person (facts: united_states.ce_expenditure_per_person_2024)."
+    },
+    {
+      "id": "env_uov_per_dollar_payer",
+      "section": "health",
+      "label": "Value of a dollar to the farms that pay (units of value)",
+      "format": "small",
+      "formula": "$uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * @united_states.ce_expenditure_per_person_2024)",
+      "explainer": "The farms' costs fall on their owners and, through prices, on consumers: the site's shared multiple for those who bear compliance costs (facts: public_funds.compliance_cost_payer_multiple), docs/normalization.md 2.21."
+    },
+    {
       "id": "evidence_adj",
       "section": "adjustments",
       "label": "Evidence adjustment",
@@ -731,6 +1255,65 @@
       "explainer": "The product of the adjustments above."
     },
     {
+      "id": "env_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Health branch: share of the fixes no other group's use of the same records would bring about in the years counted",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment (I8): environmental groups already read EPA's enforcement records and sue CAFOs under the Clean Water Act (Waterkeeper Alliance, Food & Water Watch, the Environmental Integrity Project, Earthjustice), Stanford RegLab has shown satellite detection to regulators, and states inspect on their own. None flags operations systematically across states from satellite data, which is this idea's addition. 60%, from 30% to 90%."
+    },
+    {
+      "id": "env_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Health branch: the charity's share among those who reported or sued",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: a fix follows an inspection, a consent order or a suit that others carry out (the agency's inspectors, the litigants' lawyers), with the charity supplying the detection and the flag; the agencies and the farms that comply are mobilised, under the mobiliser's share. 30%, from 10% to 60%."
+    },
+    {
+      "id": "env_attribution_share",
+      "section": "adjustments",
+      "label": "Health branch: attribution share used",
+      "format": "percent",
+      "formula": "env_attribution_share_shared * mobiliser_share",
+      "credit": "win",
+      "explainer": "The share among those who reported or sued times the mobiliser's share: the rest of the credit stays with the agencies that enforce and the farms that comply (docs/normalization.md 2.24)."
+    },
+    {
+      "id": "env_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Health branch: share of the fixed operations that keep the fix",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: consent orders and permits keep some operations to their fix, but enforcement of CAFOs is thin (most have no discharge permit) and practices can slip back. 60%, from 35% to 85%."
+    },
+    {
+      "id": "env_total_adj",
+      "section": "adjustments",
+      "label": "Health branch: all adjustments combined",
+      "format": "percent",
+      "formula": "evidence_adj * env_counterfactual_adj * env_attribution_share * env_implementation_adj * success_adj * missing_data_adj",
+      "explainer": "The branch's own counterfactual, credit and delivery, with the one shared success step and the missing-data step. The causal question is env_causal_share's, in the effect rows."
+    },
+    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Suffering averted (SADs)",
@@ -745,6 +1328,40 @@
       "format": "small",
       "formula": "outcome_total / cost_total",
       "explainer": "Suffering averted per dollar of the new charity's first five years."
+    },
+    {
+      "id": "env_deaths_averted",
+      "section": "outcome",
+      "label": "Cancer deaths averted, credited (discounted)",
+      "format": "small",
+      "formula": "env_cases_averted_per_year * env_deaths_per_case * env_discounted_years * env_total_adj",
+      "explainer": "Cancers averted a year × deaths per case × the years counted (discounted, after the lag) × the branch's adjustments."
+    },
+    {
+      "id": "env_air_deaths_added",
+      "section": "outcome",
+      "label": "Air-pollution deaths added by the fixes, credited (discounted; negative: averted)",
+      "format": "small",
+      "formula": "env_cafos_fixed * scale_share_if_running * env_air_deaths_per_cafo * env_ammonia_damage_change * env_cost_discounted_years * env_total_adj",
+      "explainer": "Fixed operations × deaths a year from one operation's manure ammonia × the change in its harm × the years counted (discounted, from the fix, with no lag: particles act within the year) × the branch's adjustments."
+    },
+    {
+      "id": "env_uov_total",
+      "section": "outcome",
+      "label": "People's health, air and water: value of the fixes, net of their costs (units of value)",
+      "format": "number",
+      "formula": "env_deaths_averted * env_cancer_value_per_death * (1 + env_other_health_share) - env_air_deaths_added * env_pm_value_per_death + env_cafos_fixed * scale_share_if_running * env_fix_cost_per_year * env_cost_discounted_years * env_total_adj * (env_water_benefit_cost_ratio * (1 - env_water_benefit_overlap) * env_uov_per_dollar_public - env_uov_per_dollar_payer)",
+      "unit": "units of value",
+      "explainer": "The cancer deaths averted, valued by age, with the other health harms as a share; less the air-pollution deaths the changed manure handling adds (or plus those it averts), valued by age; plus EPA's other monetised benefits of the same fixes (less the drinking-water part, counted already), less the farms' costs of the fixes (docs/normalization.md 2.21), both per fixed operation a year over the years counted with the branch's adjustments."
+    },
+    {
+      "id": "env_dalys_total",
+      "section": "outcome",
+      "label": "People's illness averted (DALYs)",
+      "format": "small",
+      "formula": "env_deaths_averted * env_illness_dalys_per_death * (1 + env_other_health_share) - env_air_deaths_added * env_pm_illness_dalys_per_death",
+      "unit": "DALYs",
+      "explainer": "The years lived with cancer that come with the deaths averted, with the other health harms as the same share, less the years lived with illness that come with the air-pollution deaths added."
     },
     {
       "id": "staff_cost_share",
@@ -785,6 +1402,22 @@
       "format": "small",
       "formula": "sads_per_dollar * donor_cost_share",
       "explainer": "The per-dollar result times your dollar's share. An idea's dollar is a forecast (estimate_basis marginal), so no next-dollar step applies."
+    },
+    {
+      "id": "env_uov_per_donor_dollar",
+      "section": "donor",
+      "label": "People's health and water per dollar you give (units of value)",
+      "format": "small",
+      "formula": "env_uov_total / cost_total * donor_cost_share",
+      "explainer": "The health branch's value per dollar, times your dollar's share."
+    },
+    {
+      "id": "env_dalys_per_donor_dollar",
+      "section": "donor",
+      "label": "People's illness averted per dollar you give (DALYs)",
+      "format": "small",
+      "formula": "env_dalys_total / cost_total * donor_cost_share",
+      "explainer": "The health branch's illness averted per dollar, times your dollar's share."
     },
     {
       "id": "sads_chicken",
@@ -835,12 +1468,28 @@
       "explainer": "The shared species step on 2026 SADs, whose species weight is 1: in our view a pig's days of pain counted as a chicken's with Rethink Priorities' welfare range."
     },
     {
+      "id": "ced_from_uov",
+      "section": "species",
+      "label": "People's health and water, in chicken pain days per dollar you give",
+      "format": "number",
+      "formula": "env_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge into the output unit (docs/normalization.md 2.6), the formula fixed: units of value over a chicken pain day's worth. The headline multiplies the conversion back, so these units of value reach the healthy years at exactly their own worth."
+    },
+    {
+      "id": "ced_from_daly",
+      "section": "species",
+      "label": "People's illness averted, in chicken pain days per dollar you give",
+      "format": "number",
+      "formula": "env_dalys_per_donor_dollar * ($uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from healthy years into the output unit (docs/normalization.md 2.6), the formula fixed: the headline turns it back into the same healthy years."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_chicken + ced_cattle + ced_pig",
-      "explainer": "Every species, already in chicken pain days."
+      "formula": "ced_chicken + ced_cattle + ced_pig + ced_from_uov + ced_from_daly",
+      "explainer": "Every species, already in chicken pain days, and the people's health through the fixed bridges."
     }
   ],
   "output": {
@@ -869,19 +1518,261 @@
       "note": "About 2 million a year under federal inspection, 7 of the 56 enforcement actions of 2025; left out for simplicity, which lowers the result slightly."
     },
     {
-      "what": "The idea's other records and later stages: USDA Animal Welfare Act inspection reports, EPA discharge data for permitted farms, satellite detection of farms' environmental violations, abuse detection from on-farm cameras and social media",
+      "what": "APHIS Animal Welfare Act inspection reports on licensed dog breeders flagged to brokers, pet stores, marketplaces and registries; breeders fix the cited conditions",
       "handling": "left-out",
-      "note": "The source names them as further steps; each would need its own chain (environmental harms, companion or laboratory animals, platforms' moderation). Not counted; they would add to the result if the same charity took them up."
+      "note": "The source's 'USDA inspection reports'. Quick estimate: 108,966 breeding dogs at USDA-licensed facilities (Humane World, Puppy Mill Facts and Figures, January 2026) × 20% at cited breeders × 10% that fix after a buyer acts × 5 SADs a dog-year from the fix × a dog's welfare range × a counterfactual of 0.5 (the Horrible Hundred already uses the records): about nine times the slaughter route, under 1% of the total. Left out: no anchor for the suffering a fix spares a breeding dog in a year, and no shared figure exists. Counting it would raise the result, by about 0.3% of the total."
     },
     {
-      "what": "Pressure on the regulator: records that show weak enforcement used to push FSIS and state agencies toward escalating penalties",
+      "what": "AWA inspection reports on research facilities flagged to NIH, AAALAC and journals",
       "handling": "left-out",
-      "note": "Advocates already petition FSIS for mandatory enforcement standards; the charity's data could help, but no chain from a flag to a rule is modelled. It would raise the result."
+      "note": "About twice the slaughter route; no anchor for the share changed. Counting it would raise the result, by about 0.1% of the total."
     },
     {
-      "what": "Possible harms: a dropped plant's animals trucked further to another plant, pressure to stop posting the records, legal disputes over a wrong flag",
+      "what": "Records that show weak enforcement push FSIS and states toward escalating penalties",
       "handling": "left-out",
-      "note": "Each is judged small against the modelled gain (legal review of each flag is in the costs; a buyer that drops a plant is in implementation_adj's leakage). Counting them would lower the result slightly."
+      "note": "About a third of the slaughter route (eight times the livestock, a 5% chance, a tenth of the credit): a ten-thousandth of the total, too small for a share. Counting it would raise the result, by a negligible amount."
+    },
+    {
+      "what": "Journalists' stories lower demand for the products involved",
+      "handling": "left-out",
+      "note": "Welfare stories lower US meat demand (Tonsor and Olynk 2011); no anchor for one charity's share of coverage. Unsized. Counting it would raise the result."
+    },
+    {
+      "what": "Platforms detect animal-cruelty content better (open-source detection tools)",
+      "handling": "left-out",
+      "note": "A later step the source names; unsized. Counting it would raise the result."
+    },
+    {
+      "what": "Abuse detection from on-farm cameras",
+      "handling": "left-out",
+      "note": "A later step ('as they spread'); after the years counted. Counting it would raise the result."
+    },
+    {
+      "what": "Keep automated filters from suppressing legitimate reporting of animal abuse",
+      "handling": "left-out",
+      "note": "Protects others' campaigns; unsized. Counting it would raise the result."
+    },
+    {
+      "what": "Funders see the records and target movement money",
+      "handling": "left-out",
+      "note": "Tiny, no anchor. Counting it would raise the result, by a negligible amount."
+    },
+    {
+      "what": "CAFOs' compliance costs lower production slightly",
+      "handling": "left-out",
+      "note": "Animals spared by the cost passed through; small next to the people's value, no anchor. Counting it would raise the result, by a negligible amount."
+    },
+    {
+      "what": "Harm: agencies pull the records (APHIS removed its inspection records from its site in February 2017)",
+      "handling": "left-out",
+      "note": "About -10% of the dog route if it were counted; EPA's ECHO data have stayed public. Tiny. Counting it would lower the result, by a negligible amount."
+    },
+    {
+      "what": "Harm: a dropped plant's animals trucked further; legal disputes over a wrong flag",
+      "handling": "left-out",
+      "note": "Small against the slaughter route, which is itself tiny; legal review of each flag is in the costs. Counting it would lower the result, by a negligible amount."
+    },
+    {
+      "what": "The detection tool and records pipeline reused abroad or by other agencies",
+      "handling": "left-out",
+      "note": "Groups in other countries or other US agencies reusing the open code and pipeline: mostly after the years counted, under 1% within them. It would raise the result slightly."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Buyers, certifiers and journalists act on flagged FSIS humane handling records; plants fix stunning and handling",
+      "actor": "buyers and certifiers of smaller livestock plants and of poultry plants",
+      "outcome": "suffering at slaughter",
+      "sign": "good",
+      "share": 0.0003,
+      "decision": "modelled",
+      "rows": [
+        "animals_affected_per_year",
+        "sads_per_animal_year",
+        "outcome_total",
+        "ced_chicken",
+        "ced_cattle",
+        "ced_pig"
+      ],
+      "note": "The model's first route: seconds to minutes of suffering spared per animal at slaughter, a few hundredths of a percent of the total."
+    },
+    {
+      "route": "EPA discharge records and satellite detection of CAFO manure violations, reported to agencies and litigants: fewer operations over-apply manure and less nitrate reaches drinking water",
+      "actor": "EPA, state agencies, Clean Water Act litigants; CAFO operators",
+      "outcome": "people's health (nitrate cancers and birth outcomes)",
+      "sign": "good",
+      "share": 0.28,
+      "decision": "modelled",
+      "rows": [
+        "env_cases_averted_per_year",
+        "env_deaths_averted",
+        "env_uov_total",
+        "env_dalys_total",
+        "ced_from_uov",
+        "ced_from_daly"
+      ],
+      "overlap": "Enforcement by agencies and Clean Water Act suits are two causes of the same fixed operations: each operation counts once, with the charity's share among those who reported or sued (env_attribution_share_shared). EPA's monetised benefits of the same fixes have their drinking-water part taken out (env_water_benefit_overlap).",
+      "note": "In the source's first bullet ('EPA discharge data for permitted farms') and its next step (satellite detection). A main branch, not a side effect: the charity would target these violations itself. 40 operations fixed (10 to 150) of 21,279 CAFOs, a quarter of nitrate exposure from manure, a fifth less leaching, Temkin et al.'s 6,537 cancers a year, 30% of them caused by nitrate (5% to 80%), 15 years' lag to fewer cancers."
+    },
+    {
+      "route": "The same fixes give cleaner rivers, lakes and wells (EPA's monetised benefits)",
+      "actor": "the public: anglers, swimmers, shellfish growers, well owners",
+      "outcome": "cleaner water (recreation, fisheries, water treatment)",
+      "sign": "good",
+      "share": 0.25,
+      "decision": "modelled",
+      "rows": [
+        "env_water_benefit_cost_ratio",
+        "env_uov_total"
+      ],
+      "overlap": "Valued per dollar of the same operations' costs; its drinking-water part is taken out, so the cancers count once.",
+      "note": "EPA valued the 2003 CAFO rule's benefits at $204 million to $355 million a year against $326 million of costs: 0.86 per dollar of cost, less a quarter for private wells (counted in health)."
+    },
+    {
+      "route": "Harm: the fixed operations' compliance costs",
+      "actor": "CAFO owners and, through prices, consumers",
+      "outcome": "money spent on manure storage and hauling",
+      "sign": "harm",
+      "share": 0.29,
+      "decision": "modelled",
+      "rows": [
+        "env_fix_cost_per_year",
+        "env_uov_total"
+      ],
+      "note": "About $18,000 a year per operation fixed ($5,000 to $60,000), anchored on EPA's $326 million a year for 15,500 CAFOs in 2001 dollars; valued at the shared payer multiple (normalization.md 2.21)."
+    },
+    {
+      "route": "APHIS Animal Welfare Act inspection reports on licensed dog breeders flagged to brokers, pet stores, marketplaces and registries; breeders fix the cited conditions",
+      "actor": "brokers, pet stores, marketplaces, registries; licensed breeders",
+      "outcome": "breeding dogs' suffering",
+      "sign": "good",
+      "share": 0.003,
+      "decision": "left-out",
+      "note": "The source's 'USDA inspection reports'. Quick estimate: 108,966 breeding dogs at USDA-licensed facilities (Humane World, Puppy Mill Facts and Figures, January 2026) × 20% at cited breeders × 10% that fix after a buyer acts × 5 SADs a dog-year from the fix × a dog's welfare range × a counterfactual of 0.5 (the Horrible Hundred already uses the records): about nine times the slaughter route, under 1% of the total. Left out: no anchor for the suffering a fix spares a breeding dog in a year, and no shared figure exists."
+    },
+    {
+      "route": "AWA inspection reports on research facilities flagged to NIH, AAALAC and journals",
+      "actor": "funders and accreditors of animal research",
+      "outcome": "research animals' suffering",
+      "sign": "good",
+      "share": 0.001,
+      "decision": "left-out",
+      "note": "About twice the slaughter route; no anchor for the share changed."
+    },
+    {
+      "route": "Records that show weak enforcement push FSIS and states toward escalating penalties",
+      "actor": "FSIS, state agencies",
+      "outcome": "suffering at slaughter, all plants",
+      "sign": "good",
+      "share": 0.0001,
+      "decision": "left-out",
+      "note": "About a third of the slaughter route (eight times the livestock, a 5% chance, a tenth of the credit): a ten-thousandth of the total, too small for a share."
+    },
+    {
+      "route": "Journalists' stories lower demand for the products involved",
+      "actor": "journalists, the public",
+      "outcome": "fewer animals raised",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "Welfare stories lower US meat demand (Tonsor and Olynk 2011); quick estimate: a few stories a year from the records, each a small share of a year's welfare coverage, on the same seconds of suffering per animal as the slaughter route: about a tenth of a percent of the result.",
+      "share": 0.001
+    },
+    {
+      "route": "Platforms detect animal-cruelty content better (open-source detection tools)",
+      "actor": "social media platforms",
+      "outcome": "fewer animals tortured for content",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "A later step the source names. Quick estimate: the Social Media Animal Cruelty Coalition counted 5,480 cruelty videos in 2020-21; a tool that helps platforms remove a share of them sooner spares the animals filmed only where removal cuts what is made for views: under 1% of the result.",
+      "share": 0.005
+    },
+    {
+      "route": "Abuse detection from on-farm cameras",
+      "actor": "farms, certifiers, authorities",
+      "outcome": "on-farm abuse",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "A later step ('as they spread'); after the years counted: about a tenth of a percent within them.",
+      "share": 0.001
+    },
+    {
+      "route": "Keep automated filters from suppressing legitimate reporting of animal abuse",
+      "actor": "platforms",
+      "outcome": "reach of investigations",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "Protects others' campaigns; quick estimate: a few investigations a year that reach more people, about a tenth of a percent of the result.",
+      "share": 0.001
+    },
+    {
+      "route": "Funders see the records and target movement money",
+      "actor": "animal movement funders",
+      "outcome": "money better targeted",
+      "sign": "good",
+      "share": 1e-05,
+      "decision": "left-out",
+      "note": "Tiny, no anchor."
+    },
+    {
+      "route": "CAFOs' compliance costs lower production slightly",
+      "actor": "CAFO operators",
+      "outcome": "fewer animals raised",
+      "sign": "good",
+      "share": 0.0002,
+      "decision": "left-out",
+      "note": "Animals spared by the cost passed through; small next to the people's value, no anchor."
+    },
+    {
+      "route": "Harm: changed manure handling adds ammonia air pollution (or cuts it)",
+      "actor": "CAFO operators",
+      "outcome": "people's health (air)",
+      "sign": "harm",
+      "share": 0.18,
+      "decision": "modelled",
+      "rows": [
+        "env_nh3_shifted_share",
+        "env_nh3_emission_ratio",
+        "env_nh3_damage_ratio",
+        "env_ammonia_damage_change",
+        "env_air_deaths_added"
+      ],
+      "overlap": "A different outcome from the nitrate cancers (deaths from fine particles, not from drinking water) and from EPA's water benefits, which leave out air.",
+      "note": "Domingo et al. (2021): 12,400 US deaths a year from agricultural ammonia, about a quarter of a death a year per CAFO from its manure. Spreading moved from frozen ground to spring emits more ammonia per ton (×1.5) but each ton does less harm outside winter (×0.7): +0.3% of a fixed operation's ammonia harm at the best guesses, from -4% to +9%. At the best guesses about as large as the nitrate gain, so the sign of the result rests on it."
+    },
+    {
+      "route": "The detection tool and records pipeline reused abroad or by other agencies",
+      "actor": "other countries' regulators and NGOs, other US agencies",
+      "outcome": "enforcement elsewhere",
+      "sign": "good",
+      "share": 0.005,
+      "decision": "left-out",
+      "note": "Open code reused by groups in other countries or for other permits (a precedent, the field lens); quick estimate: mostly after the years counted, under 1% within them."
+    },
+    {
+      "route": "Harm: agencies pull the records (APHIS removed its inspection records from its site in February 2017)",
+      "actor": "USDA, EPA",
+      "outcome": "less transparency",
+      "sign": "harm",
+      "share": 0.0003,
+      "decision": "left-out",
+      "note": "About -10% of the dog route if it were counted; EPA's ECHO data have stayed public. Tiny."
+    },
+    {
+      "route": "Harm: a dropped plant's animals trucked further; legal disputes over a wrong flag",
+      "actor": "buyers, plants",
+      "outcome": "transport suffering, legal costs",
+      "sign": "harm",
+      "share": 3e-05,
+      "decision": "left-out",
+      "note": "Small against the slaughter route, which is itself tiny; legal review of each flag is in the costs."
+    },
+    {
+      "route": "Version: large slaughter plants; sheep and goats",
+      "actor": "large plants' buyers",
+      "outcome": "suffering at slaughter",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Version not chosen: large plants are audited yearly by their buyers already, and sheep and goats are few; not stronger."
     }
   ]
 }

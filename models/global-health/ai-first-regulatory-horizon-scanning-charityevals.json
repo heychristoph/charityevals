@@ -16,7 +16,7 @@
     "url": "https://coefficientgiving.org/funds/effective-giving-and-careers/request-for-proposals-incubation/#program-team-ideas",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Coefficient Giving wants research that looks ahead at emerging technologies and how US regulation could adapt to them; this model fills it in, as our version, as an AI-first team in Washington that scans for new therapeutic modalities (cell and gene therapies, genome editing, individualised genetic medicines) two to five years before they reach FDA and drafts the guidance, pathways and legislative text that would let them through, with agents doing the scanning and drafting and people the relationships and sign-off. A dollar is a dollar of the new charity's first five years' budget; what it buys is patients treated sooner when FDA adopts a framework the charity pressed, valued by the deaths and illness averted, less what Medicare, Medicaid and insurers spend on their therapies (about $600,000 net a patient). It comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: below zero at the best guess, because on the site's scale the payers' spending outweighs the health these therapies buy at today's prices. Beyond the sign the result is mostly uncertainty: whether FDA adopts any proposal, the charity's share among the many groups pressing on cell and gene therapy rules, and how much sooner a framework gets products to patients are all judgments, and every part is discounted for missing data.",
+  "summary": "An idea, not a charity: Coefficient Giving wants research that looks ahead at emerging technologies and how US regulation could adapt to them; this model fills it in, as our version, as an AI-first team in Washington that scans for technologies two to five years before they reach their regulator and drafts the guidance, pathways, standards and legislative text that would let them through safely, with agents doing the scanning and drafting and people the relationships and sign-off. About two thirds of its proposals are on new therapeutic modalities at FDA (cell and gene therapies, genome editing, individualised genetic medicines) and a third on federal rules for driverless vehicles at NHTSA. A dollar is a dollar of the new charity's first five years' budget; what it buys is patients treated sooner when FDA adopts a framework the charity pressed, valued by the deaths and illness averted less what Medicare, Medicaid and insurers spend on their therapies (about $600,000 net a patient), and road deaths and injuries averted when driverless vehicles come sooner. It comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range; the payers' spending takes about a tenth off the therapies' health gain, and the driverless-vehicle proposals add about a third, held down by the charity's small share among the industry groups pressing the same rules. The result is mostly uncertainty: whether a regulator adopts any proposal, the charity's share among the many groups pressing, how much sooner a framework gets products to patients and how fast driverless miles grow are all judgments, and every part is discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI-first regulatory horizon scanning, an idea for a new charity (2026)",
@@ -73,27 +73,182 @@
     {
       "what": "The price payers pay for the therapies brought forward",
       "handling": "partial",
-      "note": "Netted: Medicare, Medicaid and insurers pay about $600,000 net for each patient counted (payer_net_cost_per_patient), valued per payer dollar and subtracted (payer_cost_uov), as docs/normalization.md 2.24 and 2.23 ask (the mobiliser's share applies to the benefit minus the cost of what it mobilises; money paid to drug makers buys the product and nothing more). At the site's value of a US healthy year against US consumption this outweighs the health gained, so the result is below zero. Partial because the care avoided is a judgment from ICER's reviews of four products rather than each product's own analysis, and the payer mix is one insurer's CAR-T book; what the price funds at the developers (the next products) is not credited, as for every drug on the site (2.23)."
+      "note": "Netted: Medicare, Medicaid and insurers pay about $600,000 net for each patient counted (payer_net_cost_per_patient), valued per payer dollar and subtracted (payer_cost_uov), as docs/normalization.md 2.24 and 2.23 ask (the mobiliser's share applies to the benefit minus the cost of what it mobilises; money paid to drug makers buys the product and nothing more). At the site's value of a US healthy year against US consumption it takes about a tenth off the therapies' health gain at the defaults. Partial because the care avoided is a judgment from ICER's reviews of four products rather than each product's own analysis, and the payer mix is one insurer's CAR-T book; what the price funds at the developers (the next products) is not credited, as for every drug on the site (2.23)."
     },
     {
-      "what": "Other emerging technologies and agencies (AI medical devices, xenotransplantation, synthetic biology outside medicine)",
+      "what": "Other emerging technologies and agencies (AI medical devices, xenotransplantation, drones, advanced nuclear)",
       "handling": "left-out",
-      "note": "The model is one programme, FDA's new therapeutic modalities; a charity scanning more widely would do other good, not counted."
+      "note": "The model covers two technologies, new therapeutic modalities at FDA and driverless vehicles at NHTSA; a charity scanning more widely would do other good, not counted. No anchor sizes AI medical devices or the others; leaving them out may understate, though each takes proposals from the two counted."
     },
     {
-      "what": "Products that exist only because a framework does (individualised therapies for one or a few patients)",
+      "what": "Products that exist only because a pathway does (individualised genetic medicines for one or a few patients)",
       "handling": "left-out",
-      "note": "A pathway for individualised genetic medicines may let products be made that otherwise would not be, not just sooner; unsized, it would raise the result."
+      "note": "A pathway for individualised genetic medicines may let products be made that otherwise would not be, not just sooner; FDA announced such a pathway in 2025, so little is left to add, dozens of patients a year at most: about +5%, no anchor. Leaving it out understates."
     },
     {
-      "what": "Developers' savings, open scans reused by FDA and payers, and patients abroad treated sooner because other regulators follow FDA",
+      "what": "Developers' savings, open scans reused by FDA and payers, and other regulators following FDA",
       "handling": "catch-all",
       "note": "Developers' savings and the reused scans are in the side-effects row (other_effects_side_effect), with FDA and Hill staff time spent on proposals that go nowhere; patients abroad count net of their payers' spending on the therapies (2.23), which at these prices is near zero or below: abroad, prices are mostly set by health technology assessment near thresholds that, at those countries' consumption, are about the site's break-even. So they add nothing at the best guess; the side-effects row's low end leaves room for them netting below zero."
+    },
+    {
+      "what": "Cheaper development brings more therapies (innovation)",
+      "handling": "left-out",
+      "note": "A few months' speed-up saves a few percent of a therapy's capitalised development cost, which in time draws more products; they would arrive after the years a won change counts: about +1 to 3%, no anchor. Leaving it out understates slightly."
+    },
+    {
+      "what": "FDA and Hill staff time on proposals that go nowhere",
+      "handling": "catch-all",
+      "share": 0.005,
+      "of": "result",
+      "note": "Inside the side-effects row (other_effects_side_effect), a small negative part. Lowers the result slightly."
     },
     {
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "What the founders and the money would otherwise have done is not subtracted, as for every charity on the site (normalization.md decision 2026-10-31 #3); the founders' forgone pay counts when credit is by share of resources."
+    }
+  ],
+  "routes": [
+    {
+      "route": "FDA adopts frameworks for new therapies, so products reach US patients sooner",
+      "actor": "FDA, Congress",
+      "outcome": "deaths and illness averted",
+      "sign": "good",
+      "share": 0.57,
+      "decision": "modelled",
+      "rows": [
+        "share_of_approvals_covered",
+        "units_affected_per_year",
+        "value_per_unit_year",
+        "downstream_value",
+        "dalys_bridged",
+        "total_adj"
+      ],
+      "overlap": "Different people from the driverless-vehicle branch (patients with rare diseases and cancers against road users); each proposal is on one technology (av_framework_share), so no framework is counted in both.",
+      "note": "About 2.9 therapy proposals, a tenth of a year's approvals each at 15% adoption, 0.4 years sooner: deaths and illness averted before payers' spending, about 70% of the gross."
+    },
+    {
+      "route": "Version: NHTSA adopts rules for driverless vehicles, so they come sooner and fewer people die on the roads",
+      "actor": "NHTSA, USDOT, Congress",
+      "outcome": "road deaths and injuries averted",
+      "sign": "good",
+      "share": 0.275,
+      "decision": "modelled",
+      "rows": [
+        "av_framework_share",
+        "av_frameworks_pressed",
+        "av_deaths_averted_per_year",
+        "av_value_per_death",
+        "av_downstream_value",
+        "av_total_adj"
+      ],
+      "overlap": "Different people from the therapy branch (road users against patients); each proposal is on one technology (av_framework_share), so no framework is counted in both.",
+      "note": "40,901 US road deaths (NHTSA 2023) × 0.2 points of miles added a year × 0.4 years forward × 80% fewer deaths (Waymo: 95% fewer serious-or-worse crashes) ≈ 26 deaths a year per adopted rule, at younger ages, plus 12 years of disability per death (WHO GHE), p 0.1, no payer cost; the charity's share among industry co-advocates 8% against 22% for therapies. About a third of the gross. The audit's quick estimate (about +80%) used 0.5 points a year of growth and no lower credit share; checked against Waymo's miles and the industry's lobbying, it is smaller."
+    },
+    {
+      "route": "Payers' spending on the therapies brought forward",
+      "actor": "Medicare, Medicaid, insurers",
+      "outcome": "money spent",
+      "sign": "harm",
+      "share": 0.068,
+      "decision": "modelled",
+      "rows": [
+        "payer_cost_uov"
+      ],
+      "note": "About $600,000 net a patient, valued per payer dollar: about a tenth of the therapies' gross health gain."
+    },
+    {
+      "route": "Products reach patients before a harm or lack of benefit is known",
+      "actor": "FDA, patients",
+      "outcome": "harm from faster approval",
+      "sign": "harm",
+      "share": 0.03,
+      "decision": "modelled",
+      "rows": [
+        "safety_harm_share"
+      ],
+      "note": "-5% (-25% to 0) in the therapy chain."
+    },
+    {
+      "route": "Professional drivers lose work sooner",
+      "actor": "taxi, ride-hail and delivery drivers",
+      "outcome": "income lost",
+      "sign": "harm",
+      "share": 0.014,
+      "decision": "modelled",
+      "rows": [
+        "av_driver_loss_share"
+      ],
+      "note": "-5% (-15% to 0) of the driverless-vehicle branch; no anchor."
+    },
+    {
+      "route": "Developers' savings, open scans reused by FDA and payers, and other regulators following FDA",
+      "actor": "developers, FDA, foreign regulators",
+      "outcome": "costs saved, patients abroad sooner",
+      "sign": "good",
+      "share": 0.042,
+      "decision": "catch-all",
+      "note": "+5% (-15% to +30%) in other_effects_side_effect; patients abroad count net of their payers' spending, about zero."
+    },
+    {
+      "route": "FDA and Hill staff time on proposals that go nowhere",
+      "actor": "FDA, congressional staff",
+      "outcome": "officials' time",
+      "sign": "harm",
+      "share": 0.005,
+      "decision": "catch-all",
+      "note": "A small negative part of other_effects_side_effect."
+    },
+    {
+      "route": "Products that exist only because a pathway does (individualised genetic medicines for one or a few patients)",
+      "actor": "developers, FDA",
+      "outcome": "deaths and illness averted",
+      "sign": "good",
+      "share": 0.03,
+      "decision": "left-out",
+      "note": "FDA announced a pathway for individualised therapies in 2025; dozens of patients a year at most, about +5%, no anchor."
+    },
+    {
+      "route": "Cheaper development brings more therapies (innovation)",
+      "actor": "developers, investors",
+      "outcome": "more products in the long run",
+      "sign": "good",
+      "share": 0.015,
+      "decision": "left-out",
+      "note": "Extra products arrive after the counted years; about +1 to 3%, no anchor."
+    },
+    {
+      "route": "Other emerging technologies and agencies (AI medical devices, xenotransplantation, drones, advanced nuclear)",
+      "actor": "FDA, FAA, NRC",
+      "outcome": "deaths and illness averted",
+      "sign": "good",
+      "share": 0.02,
+      "decision": "left-out",
+      "note": "No anchor sizes them; each would take proposals from the two counted, so the net gain is small unless one beats both per proposal."
+    },
+    {
+      "route": "Version: biosecurity rules for emerging biotechnology (DNA synthesis screening, benchtop synthesisers)",
+      "actor": "OSTP, HHS, Commerce",
+      "outcome": "catastrophic risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "A version whose value is lowering catastrophic risk, which the site counts in another cause (catastrophic-risk models); it would need its own model."
+    },
+    {
+      "route": "Version: cultivated meat and precision fermentation rules (FDA and USDA rules, state bans)",
+      "actor": "FDA, USDA, state legislatures",
+      "outcome": "animal welfare",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "A version whose value is animal welfare, which the site counts in another cause; it would need its own model."
+    },
+    {
+      "route": "Version: rules for AI systems themselves",
+      "actor": "Commerce, OSTP, Congress",
+      "outcome": "catastrophic risk lowered",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "A version whose value is lowering catastrophic risk, which the site counts in another cause (catastrophic-risk models); it would need its own model."
     }
   ],
   "story": {
@@ -105,7 +260,9 @@
       "patients_per_product_year": "How many US patients a year does a new cell or gene therapy treat in its first years?",
       "deaths_averted_per_patient": "For each patient treated sooner, what share of deaths does the therapy avert?",
       "share_covered_per_framework": "What share of a year's new gene and cell therapies does one adopted framework speed?",
-      "payer_net_cost_per_patient": "What do payers spend, net of the care avoided, for each patient treated sooner?"
+      "payer_net_cost_per_patient": "What do payers spend, net of the care avoided, for each patient treated sooner?",
+      "av_share_growth_per_year": "How fast does the driverless share of US vehicle miles grow in the early 2030s?",
+      "av_framework_share": "What share of its proposals does the team put on driverless-vehicle rules?"
     },
     "steps": [
       {
@@ -122,7 +279,7 @@
       },
       {
         "op": "× {result / (1000 * units_affected_per_year * p_success * years_of_impact / cost_total)}",
-        "text": "years of healthy life for each, after the deaths and illness averted, less what payers spend on the therapies, the charity's share of the credit, the work already under way, the wait, the chance the charity closes and the missing-data discount"
+        "text": "years of healthy life for each, after the deaths and illness averted, less what payers spend on the therapies, the charity's share of the credit, the work already under way, the wait, the chance the charity closes and the missing-data discount; with the road deaths and injuries the driverless-vehicle proposals avert added in"
       },
       {
         "total": "result|y",
@@ -148,12 +305,12 @@
     {
       "id": "reach",
       "title": "Reach",
-      "explainer": "The regulatory proposals it presses, the new products the adopted ones would cover, and the patients treated sooner a year while they stand."
+      "explainer": "The regulatory proposals it presses, split between therapy frameworks and driverless-vehicle rules; the new products the adopted therapy frameworks would cover and the patients treated sooner a year while they stand; and the road deaths a year a driverless-vehicle rule brought forward averts."
     },
     {
       "id": "effect",
       "title": "Effect per unit",
-      "explainer": "What treating a patient sooner is worth (deaths averted by age, illness averted), the chance a proposal is adopted, how long a won change counts and the wait."
+      "explainer": "What treating a patient sooner is worth (deaths averted by age, illness averted), what averting a road death and its injuries is worth, the chance a proposal is adopted, how long a won change counts and the wait."
     },
     {
       "id": "adjustments",
@@ -474,7 +631,27 @@
       "label": "Regulatory proposals the charity presses over five years",
       "format": "number",
       "formula": "frameworks_conventional * ai_throughput_multiplier * scale_share_if_running",
-      "explainer": "A conventional team's proposals times the AI-first gain, for a running charity at its expected scale. The count already spans the five years, so the hiring ramp is in it: fewer in the first two years, more later."
+      "explainer": "A conventional team's proposals times the AI-first gain, for a running charity at its expected scale. The count already spans the five years, so the hiring ramp is in it: fewer in the first two years, more later. They are split between therapy frameworks and driverless-vehicle frameworks (av_framework_share)."
+    },
+    {
+      "id": "av_framework_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of the proposals on driverless-vehicle rules rather than new therapies",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.33,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "NHTSA National Center for Statistics and Analysis, Overview of Motor Vehicle Traffic Crashes in 2023, Research Note DOT HS 813 705 (April 2025)",
+        "url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813705",
+        "quote": "There were 1,820 fewer people killed in motor vehicle traffic crashes on U.S. roadways during 2023, a 4.3-percent decrease from 42,721 in 2022 to 40,901 in 2023. ... VMT for 2023, reported through the Federal Highway Administration (FHWA), increased by 1.6 percent from 3,196 billion in 2022 to 3,247 billion in 2023.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment of how a horizon-scanning team that follows the stakes splits its proposals. The source names no technology. New therapies were the first version modelled; federal rules for vehicles without a human driver (motor vehicle safety standards written for cars with steering wheels and pedals, the exemption process and its cap, crash reporting) are the other emerging technology on which US rules lag the products and a large health stake turns: 40,901 people died in US road crashes in 2023 (NHTSA). A third of the proposals, from a tenth (the team stays mostly in medicine, where it has its relationships) to a half. Each proposal is on one technology only."
     },
     {
       "id": "share_covered_per_framework",
@@ -495,8 +672,8 @@
       "section": "reach",
       "label": "Share of a year's new approvals the pressed frameworks would speed, per unit of adoption chance",
       "format": "percent",
-      "formula": "(1 - (1 - share_covered_per_framework * p_success) ^ frameworks_pressed) / p_success",
-      "explainer": "The expected share covered by the adopted proposals, divided by the chance per proposal (p_success multiplies back in downstream). Each pressed proposal is adopted with that chance, and the adopted ones overlap: each covers its share of the products not already covered, so the total stays below the sum.",
+      "formula": "(1 - (1 - share_covered_per_framework * p_success) ^ (frameworks_pressed * (1 - av_framework_share))) / p_success",
+      "explainer": "The expected share covered by the adopted therapy proposals (those pressed less the driverless-vehicle share), divided by the chance per proposal (p_success multiplies back in downstream). Each pressed proposal is adopted with that chance, and the adopted ones overlap: each covers its share of the products not already covered, so the total stays below the sum.",
       "domain": "positive"
     },
     {
@@ -549,6 +726,79 @@
       "format": "number",
       "formula": "share_of_approvals_covered * novel_approvals_per_year * patients_per_product_year * years_earlier_per_product",
       "explainer": "Each year a framework stands, the products it covers reach patients sooner by the years above, so that many years of each product's patients are treated sooner: patients whose disease would otherwise have progressed, or who would have died, while waiting. Counted as covered approvals a year times patients per product a year times the years gained."
+    },
+    {
+      "id": "av_frameworks_pressed",
+      "section": "reach",
+      "label": "Driverless-vehicle proposals pressed over five years",
+      "format": "number",
+      "formula": "frameworks_pressed * av_framework_share",
+      "explainer": "The proposals pressed times the share on driverless-vehicle rules."
+    },
+    {
+      "id": "av_road_deaths_per_year",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People killed in US motor vehicle traffic crashes, 2023",
+      "format": "number",
+      "value": 40901,
+      "kind": "observed",
+      "source": {
+        "title": "NHTSA National Center for Statistics and Analysis, Overview of Motor Vehicle Traffic Crashes in 2023, Research Note DOT HS 813 705 (April 2025)",
+        "url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813705",
+        "quote": "There were 1,820 fewer people killed in motor vehicle traffic crashes on U.S. roadways during 2023, a 4.3-percent decrease from 42,721 in 2022 to 40,901 in 2023. ... VMT for 2023, reported through the Federal Highway Administration (FHWA), increased by 1.6 percent from 3,196 billion in 2022 to 3,247 billion in 2023.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Deaths in motor vehicle traffic crashes on US roads in 2023 (NHTSA's FARS count; 42,721 in 2022). WHO's estimate of road-injury deaths is higher (63,132), as it counts more than traffic crashes on public roads; the NHTSA count is the one driverless miles replace."
+    },
+    {
+      "id": "av_share_growth_per_year",
+      "domain": "share",
+      "section": "reach",
+      "label": "Driverless share of US vehicle miles added each year, early 2030s",
+      "format": "percent",
+      "value": {
+        "low": 0.0005,
+        "best": 0.002,
+        "high": 0.01
+      },
+      "kind": "judgment",
+      "shape": "lognormal",
+      "source": {
+        "title": "Waymo, Safety Impact data hub (data through June 2026)",
+        "url": "https://waymo.com/safety/impact/",
+        "quote": "Through June 2026, Waymo has driven 271.3M rider-only miles without a human driver ... Compared to an average human driver over the same distance in our operating cities, the Waymo Driver had ... 95% Fewer serious injury or worse crashes (55 fewer) ... 82% Fewer injury-causing crashes (841 fewer)",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment, with no anchor for the 2030s: how fast the share of US vehicle miles driven with no human driver grows in the years a won framework counts. Waymo, the largest operator, had driven 271.3 million rider-only miles in all by June 2026, a few hundred million a year at its 2026 pace, about 0.01% of the 3,247 billion US vehicle miles of 2023 (NHTSA). For the share to grow 0.2 points a year in the early 2030s, about 6.5 billion more driverless miles each year, the industry's yearly miles would have to be some twenty to thirty times Waymo's 2026 pace. 0.2 points a year, from 0.05 (growth stays near today's) to 1 point (several operators scale fast), skewed. The audit's suggestion of 0.5 points sits in the upper part of the range."
+    },
+    {
+      "id": "av_years_forward",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Years an adopted framework brings driverless deployment forward",
+      "format": "number",
+      "value": {
+        "low": 0.05,
+        "best": 0.4,
+        "high": 1.0
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "NHTSA National Center for Statistics and Analysis, Overview of Motor Vehicle Traffic Crashes in 2023, Research Note DOT HS 813 705 (April 2025)",
+        "url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813705",
+        "quote": "There were 1,820 fewer people killed in motor vehicle traffic crashes on U.S. roadways during 2023, a 4.3-percent decrease from 42,721 in 2022 to 40,901 in 2023. ... VMT for 2023, reported through the Federal Highway Administration (FHWA), increased by 1.6 percent from 3,196 billion in 2022 to 3,247 billion in 2023.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment of how much sooner the driverless share reaches each level when a federal rule the charity pressed is in place (motor vehicle safety standards for vehicles without manual controls, a larger exemption cap than the 2,500 vehicles per maker a year of 49 U.S.C. 30113, uniform crash reporting). Purpose-built vehicles without controls need such rules; vehicles built with controls (Waymo's present fleet) do not, and state permits, liability and the technology itself also set the pace. About five months, from under a month to a year."
+    },
+    {
+      "id": "av_deaths_averted_per_year",
+      "section": "reach",
+      "label": "Road deaths averted a year while an adopted driverless-vehicle framework stands",
+      "format": "number",
+      "formula": "av_road_deaths_per_year * av_share_growth_per_year * av_years_forward * av_harm_reduction",
+      "explainer": "Deaths a year, times the extra driverless share of miles the framework brings (growth a year times the years brought forward), times the share of those miles' deaths a driverless car avoids."
     },
     {
       "id": "money_moved",
@@ -898,6 +1148,91 @@
       "explainer": "The mobilised resources' cost (docs/normalization.md 2.24: the mobiliser's share applies to the benefit minus the cost of the resources it mobilises): patients treated sooner a year times the net spending on each, valued per payer dollar, over the same chance of adoption, years, counterfactual, credit (with the mobiliser's share), success and missing-data steps as the gain, not the evidence, backfire or side-effect steps (a fixed sum paid per patient treated)."
     },
     {
+      "id": "av_harm_reduction",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of deaths avoided on miles driven without a human driver",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Waymo, Safety Impact data hub (data through June 2026)",
+        "url": "https://waymo.com/safety/impact/",
+        "quote": "Through June 2026, Waymo has driven 271.3M rider-only miles without a human driver ... Compared to an average human driver over the same distance in our operating cities, the Waymo Driver had ... 95% Fewer serious injury or worse crashes (55 fewer) ... 82% Fewer injury-causing crashes (841 fewer)",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment, anchored on Waymo's record: over 271.3 million rider-only miles to June 2026, 95% fewer crashes with serious injury or worse and 82% fewer injury-causing crashes than human drivers over the same distance in the same cities (Waymo's data hub; Swiss Re found 92% fewer bodily-injury claims over 25.3 million miles in 2024). Deaths themselves are too few to measure yet, other makers' systems have shorter records, and the first driverless miles are urban ones; so 80%, from 40% to 95% (Waymo's own figure). Crashes driverless cars cause that humans would not are inside the figure."
+    },
+    {
+      "id": "av_value_per_death",
+      "section": "effect",
+      "label": "Value of averting a US road death (units of value)",
+      "format": "number",
+      "formula": "(@death_ages.road_injury_share_under5_usa * @moral_weights.uov_per_death_under5 + @death_ages.road_injury_share_5_14_usa * @moral_weights.uov_per_death_age_5_14 + @death_ages.road_injury_share_15_49_usa * @moral_weights.uov_per_death_age_15_49 + @death_ages.road_injury_share_50plus_usa * @moral_weights.uov_per_death_age_50_74) * $life_value_multiplier",
+      "explainer": "Each death valued by age at GiveWell's moral weights, over the ages of US road-injury deaths (WHO GHE 2023; facts: death_ages.road_injury_share_*_usa), times the value-of-a-life slider. Road deaths come younger than the therapies' patients' (54% at 15 to 49)."
+    },
+    {
+      "id": "av_p_success",
+      "domain": "share",
+      "section": "effect",
+      "label": "Chance a driverless-vehicle proposal is adopted within the five years",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "NHTSA National Center for Statistics and Analysis, Overview of Motor Vehicle Traffic Crashes in 2023, Research Note DOT HS 813 705 (April 2025)",
+        "url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813705",
+        "quote": "There were 1,820 fewer people killed in motor vehicle traffic crashes on U.S. roadways during 2023, a 4.3-percent decrease from 42,721 in 2022 to 40,901 in 2023. ... VMT for 2023, reported through the Federal Highway Administration (FHWA), increased by 1.6 percent from 3,196 billion in 2022 to 3,247 billion in 2023.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment of the chance that NHTSA (or Congress) adopts the core of a given driverless-vehicle proposal within the five years counted. Federal driverless-vehicle bills have stalled in Congress since 2017; NHTSA moves by rulemaking and exemptions, more slowly than FDA issues guidance, and the stakes draw heavy industry and safety-group lobbying. Below the therapy proposals' 15%: 10%, from 3% to 25%."
+    },
+    {
+      "id": "av_driver_loss_share",
+      "domain": "signed",
+      "section": "effect",
+      "label": "Professional drivers' income lost sooner, as a share of the branch's health value",
+      "format": "percent",
+      "value": {
+        "low": -0.15,
+        "best": -0.05,
+        "high": 0
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "source": {
+        "title": "NHTSA National Center for Statistics and Analysis, Overview of Motor Vehicle Traffic Crashes in 2023, Research Note DOT HS 813 705 (April 2025)",
+        "url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813705",
+        "quote": "There were 1,820 fewer people killed in motor vehicle traffic crashes on U.S. roadways during 2023, a 4.3-percent decrease from 42,721 in 2022 to 40,901 in 2023. ... VMT for 2023, reported through the Federal Highway Administration (FHWA), increased by 1.6 percent from 3,196 billion in 2022 to 3,247 billion in 2023.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment, with no anchor: driverless vehicles brought forward put taxi, ride-hail and delivery drivers out of work sooner; most find other work, so the loss is the gap in earnings for some months. -5%, from -15% to 0."
+    },
+    {
+      "id": "av_illness_dalys_per_death",
+      "section": "effect",
+      "label": "Years lived with disability averted per road death averted",
+      "format": "number",
+      "formula": "@death_ages.road_injury_yld_per_death_usa",
+      "explainer": "Crashes averted in proportion avert injuries as well as deaths: about 12 years lived with disability per road-injury death in the US (WHO GHE 2023; facts: death_ages.road_injury_yld_per_death_usa)."
+    },
+    {
+      "id": "av_downstream_value",
+      "section": "effect",
+      "label": "Road deaths averted by the driverless-vehicle frameworks, valued (units of value, before adjustments)",
+      "format": "number",
+      "formula": "av_deaths_averted_per_year * av_frameworks_pressed * av_p_success * av_value_per_death * discounted_years * (1 + av_driver_loss_share)",
+      "explainer": "Deaths averted a year per adopted framework, times the proposals pressed and the chance each is adopted, valued by age, over the same discounted years a won change counts, less drivers' losses. Riders buy the service, so no payer's cost is subtracted."
+    },
+    {
       "id": "moved_value",
       "section": "effect",
       "label": "Value of the money moved (units of value)",
@@ -936,6 +1271,26 @@
       "explainer": "Our judgment of named work already reaching the same products in the years counted (build-idea-cea I8), not FDA writing frameworks later on its own, which is the years-counted slider (Convention 5). What sits here: topics where FDA's cell and gene therapy office already has a draft out (three draft guidances in September 2025, two on genome editing in 2026), which the charity's scanning is meant to avoid but may overlap at the edges; and a federal horizon-scanning function, if Congress enacts the NSCEB's option 10 (the source). 90%, from 75% (both overlap more) to 100%."
     },
     {
+      "id": "av_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the driverless-vehicle frameworks' effect that wouldn't have come anyway in the years counted",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "NHTSA National Center for Statistics and Analysis, Overview of Motor Vehicle Traffic Crashes in 2023, Research Note DOT HS 813 705 (April 2025)",
+        "url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813705",
+        "quote": "There were 1,820 fewer people killed in motor vehicle traffic crashes on U.S. roadways during 2023, a 4.3-percent decrease from 42,721 in 2022 to 40,901 in 2023. ... VMT for 2023, reported through the Federal Highway Administration (FHWA), increased by 1.6 percent from 3,196 billion in 2022 to 3,247 billion in 2023.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment of named work already reaching the same rules (build-idea-cea I8): NHTSA has its own driverless-vehicle framework and rulemakings under way (the exemption programme widened to US-built vehicles in 2025, a proposed rule on standards for vehicles without manual controls), which a proposal may only speed at the edges. 80%, from 50% to 95%."
+    },
+    {
       "id": "attribution_share_shared",
       "domain": "share",
       "section": "adjustments",
@@ -964,6 +1319,35 @@
       "formula": "attribution_share_shared * mobiliser_share",
       "credit": "win",
       "explainer": "The share among co-advocates times the mobiliser's share: FDA, which writes and applies the framework, and the payers and hospitals who then treat the patients, are mobilised, so the rest of the credit stays with them (docs/normalization.md 2.24). The mobiliser's share applies to the good less the payers' spending (payer_cost_uov), as docs/normalization.md 2.24 asks."
+    },
+    {
+      "id": "av_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "The charity's share among those pressing the same driverless-vehicle rule",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.08,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "NHTSA National Center for Statistics and Analysis, Overview of Motor Vehicle Traffic Crashes in 2023, Research Note DOT HS 813 705 (April 2025)",
+        "url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813705",
+        "quote": "There were 1,820 fewer people killed in motor vehicle traffic crashes on U.S. roadways during 2023, a 4.3-percent decrease from 42,721 in 2022 to 40,901 in 2023. ... VMT for 2023, reported through the Federal Highway Administration (FHWA), increased by 1.6 percent from 3,196 billion in 2022 to 3,247 billion in 2023.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment of the charity's share of the resources spent pressing the same rule (Convention 2): its $0.84 million per proposal over five years (as for a therapy proposal) against the makers and operators and their trade groups (the Autonomous Vehicle Industry Association, the Alliance for Automotive Innovation), who spend millions a year on federal driverless-vehicle policy, and safety groups pressing the other way. About $10 million over five years on any one rule: 0.84 / (0.84 + 10) = 8%, from 3% to 25% (a rule few others press). NHTSA, which adopts, is under the mobiliser's share."
+    },
+    {
+      "id": "av_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used, driverless-vehicle frameworks",
+      "format": "percent",
+      "formula": "av_attribution_share_shared * mobiliser_share",
+      "credit": "win",
+      "explainer": "The share among co-advocates times the mobiliser's share: NHTSA, which writes and applies the rule, and the operators who deploy the vehicles are mobilised (docs/normalization.md 2.24)."
     },
     {
       "id": "organisation_success",
@@ -1018,10 +1402,18 @@
     {
       "id": "total_adj",
       "section": "adjustments",
-      "label": "Combined adjustment",
+      "label": "Combined adjustment, therapy frameworks",
       "format": "multiple",
       "formula": "evidence_adj * counterfactual_adj * attribution_share * success_adj * missing_data_adj",
       "explainer": "The product of the adjustments above."
+    },
+    {
+      "id": "av_total_adj",
+      "section": "adjustments",
+      "label": "Combined adjustment, driverless-vehicle frameworks",
+      "format": "multiple",
+      "formula": "evidence_adj * av_counterfactual_adj * av_attribution_share * success_adj * missing_data_adj",
+      "explainer": "As total_adj, with the driverless-vehicle branch's counterfactual and credit; the one success step and the missing-data step are shared (one charity)."
     },
     {
       "id": "other_effects_side_effect",
@@ -1035,7 +1427,7 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Our judgment of good and harm outside the main chain, as a share of the gross health gained (before the payers' spending is subtracted). Patients abroad treated sooner because other regulators follow FDA's frameworks (Health Canada, Australia's TGA and others rely on FDA decisions) count net of what their payers spend on the therapies (docs/normalization.md 2.23), which at these prices is near zero or below on the site's scale: abroad, prices are mostly set by health technology assessment near thresholds (NICE about £20,000-30,000 a QALY) that, at those countries' consumption, are about the site's break-even, while highly specialised and end-of-life routes, and markets without assessment, pay more. So they add nothing at the best guess and can take some off, in the low end. Positive: developers spend less on unclear requirements; the open scans help FDA's own staff, payers preparing for the products and patient groups. Negative: FDA and Hill staff time taken by proposals that go nowhere. +5%, from −15% (patients abroad netting below zero, with the wasted staff time) to +30%.",
+      "explainer": "Our judgment of good and harm outside the main chain, as a share of the gross health gained (before the payers' spending is subtracted). Patients abroad treated sooner because other regulators follow FDA's frameworks (Health Canada, Australia's TGA and others rely on FDA decisions) count net of what their payers spend on the therapies (docs/normalization.md 2.23), which at these prices is near zero or below on the site's scale: abroad, prices are mostly set by health technology assessment near thresholds (NICE about £20,000-30,000 a QALY) that, at those countries' consumption, are about the site's break-even, while highly specialised and end-of-life routes, and markets without assessment, pay more. So they add nothing at the best guess and can take some off, in the low end. Positive: developers spend less on unclear requirements; the open scans help FDA's own staff, payers preparing for the products and patient groups. Negative: FDA and Hill staff time taken by proposals that go nowhere. The share also applies to the driverless-vehicle branch, where other countries' regulators following NHTSA's rules play the part of patients abroad, sized the same. +5%, from −15% (patients abroad netting below zero, with the wasted staff time) to +30%.",
       "side_effect": "added"
     },
     {
@@ -1167,8 +1559,8 @@
       "section": "bridges",
       "label": "Illness averted by the frameworks, after adjustments (healthy years)",
       "format": "number",
-      "formula": "units_affected_per_year * illness_dalys_per_patient * p_success * discounted_years * (1 + safety_harm_share) * total_adj",
-      "explainer": "The illness branch is counted in healthy years and enters through the bridge below, with the same chance, years, backfire and adjustments as the deaths.",
+      "formula": "units_affected_per_year * illness_dalys_per_patient * p_success * discounted_years * (1 + safety_harm_share) * total_adj + av_deaths_averted_per_year * av_frameworks_pressed * av_p_success * av_illness_dalys_per_death * discounted_years * (1 + av_driver_loss_share) * av_total_adj",
+      "explainer": "The illness averted is counted in healthy years and enters through the bridge below: the therapies' with the same chance, years, backfire and adjustments as their deaths, and the road injuries averted with the driverless-vehicle branch's.",
       "unit": "DALYs"
     },
     {
@@ -1185,8 +1577,8 @@
       "section": "outcome",
       "label": "Total good done (units of value)",
       "format": "number",
-      "formula": "(downstream_value * total_adj + uov_from_daly) * (1 + other_effects_side_effect) + payer_cost_uov + moved_value + careers_value",
-      "explainer": "Deaths averted after the adjustments, plus the illness averted through the bridge, with the side effects; less what payers spend on the patients treated sooner; no money moved or careers changed.",
+      "formula": "(downstream_value * total_adj + av_downstream_value * av_total_adj + uov_from_daly) * (1 + other_effects_side_effect) + payer_cost_uov + moved_value + careers_value",
+      "explainer": "Deaths averted by the therapy and driverless-vehicle frameworks after each branch's adjustments, plus the illness and injuries averted through the bridge, with the side effects; less what payers spend on the patients treated sooner; no money moved or careers changed.",
       "unit": "units of value"
     },
     {

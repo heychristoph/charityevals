@@ -23,9 +23,31 @@ The behaviour is well documented. A researcher who uses frontier models daily wr
 
 No one yet publishes ratings of finished AI-safety work at several depths of scrutiny as an ongoing series, but METR is close enough that it may. So the model counts {{row:ai_counterfactual_adj}} of the work as the charity's own. It also shares the credit with these groups by what each spends on the behaviour (our estimates, about $2.4 million a year in all, against the charity's {{row:later_year_budget}} a year), which gives a share of {{row:ai_attribution_share_shared}}.
 
-**Neighbouring ideas on this site.** An AI character evaluator would measure models' dispositions and values: how closely they follow their developer's spec, how truth-seeking they are as advisers, and what they will help with. This charity measures how misleading finished work is under expert scrutiny. Where the two meet, in truth-seeking during research, the model counts the work here and the character evaluator should not count it again. AI incident investigations look into security incidents after deployment, and frontier lab accountability reviews the claims in companies' own safety documents; neither rates model outputs.
+**What this model counts.** This charity measures how misleading finished work is under expert scrutiny. This model counts truth-seeking on finished research work only; models' general dispositions, incidents after deployment and companies' own safety claims are not counted here.
 
 ### How the impact would happen
+
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| AI companies change training (drop gameable RL environments) so models mislead less on hard-to-check AI-safety work | modelled | 5% | the source's own aim; the whole branch |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 92% | the largest missed route (+1,300% by a quick estimate, at the field's typical mix of misuse and misalignment work), but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Safety researchers outside the companies calibrate how far to trust AI-produced safety work | in a catch-all | 2% | +33% (+10% to +90%) on the field's about 600 technical researchers, a multiplier on others' work counted as the increase only; no anchor for its shares |
+| Governments use the method and ratings (AI security institutes' tests, federal 'truth-seeking' procurement) | in a catch-all | under 1% | +5%, mostly everyday honesty |
+| Journalists and the public use the case collection, pressing companies | ruled out | 0 | a cause of the company route, not a change of its own |
+| Funders move money between safety agendas by how trustworthy AI-assisted research proves | left out | under 1% | +2%, no anchor |
+| Model misleadingness in everyday use (medicine, law, coding help) | in a catch-all | under 1% | +10%, already in the benefits share |
+| A company training against the evaluation until its models mislead in subtler ways | in a catch-all | under 1% | -3%, already in the benefits share |
+| Harm: a good score is used to justify handing safety research to AIs sooner | in a catch-all | under 1% | -2%, no anchor |
+| Harm: more reliable models on hard-to-check work speed capabilities | in a catch-all | under 1% | -5%, in the harm share |
+| Harm: published tasks and cases teach models or bad actors | in a catch-all | 0 | -0.5%, in the hazard share |
+| Version: everyday tasks only | ruled out | — | about a third lower per dollar |
+| Version: the collection of real-world cases alone | ruled out | — | about 40% lower per dollar |
+
+**The version modelled.** The source's two examples together, aimed at AI-safety tasks: the measurement at depth plus the collection of cases. An evaluation of everyday tasks only, or the collection alone, does less per dollar.
+
+**Counting each change once, and the ceiling.** The company route and the researchers' route both end in more reliable safety research: the company branch counts the models' improvement, the benefits share only researchers' own checking. Every route values the charity's own spending at a typical small AI-safety project's cut, scaled down by evidence, counterfactual and credit, plus {{row:unmodelled_benefits_adj}} for the catch-alls, so the sum stays below what the same money would buy at a typical project; the researchers' route itself is a few percent of the AI-assisted work of a field of about 600 technical researchers ($150M a year).
 
 AI companies already change their models when a behaviour is measured and made public. After users showed a GPT-4o update was sycophantic, OpenAI rolled it back and made such behaviour "launch blocking" ([May 2025](https://openai.com/index/expanding-on-sycophancy/)). After outside reports of o3 inventing actions and of frontier models reward hacking, OpenAI said, crediting no one, that it had "taken steps to limit GPT-5's propensity to deceive, cheat, or hack problems" ([September 2025](https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/)). Anthropic now trains on an outside evaluation of whether models help seize control of institutions ([Free Systems, May 2026](https://freesystems.substack.com/p/free-systems-trains-claude-directly)).
 
@@ -45,8 +67,8 @@ What gets measured is the easy part. A cheap check catches a model that edits th
   - the site's missing-data discount.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event. A running charity reaches {{row:scale_share_if_running}} of the hoped-for scale. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**:
-  - a net {{row:unmodelled_benefits_adj}} for good outside catastrophes: more honest models for everyday users, less a company training against the evaluation until its models mislead in subtler ways;
-  - {{row:speedup_harm_share}} because more reliable models on hard-to-check work also speed AI research a little;
+  - a net {{row:unmodelled_benefits_adj}} for good not in the branch: more honest models for everyday users, outside researchers checking AI-produced safety work where the ratings show it misleads, and governments' use of the method, less a company training against the evaluation until its models mislead in subtler ways;
+  - {{row:speedup_harm_share}} because more reliable models on hard-to-check work also speed AI research a little, and a good score may be used to hand safety research to AIs sooner;
   - {{row:hazard_harm_share}} for what the published cases show.
 
 ### What drives the result
@@ -69,14 +91,15 @@ About one draw in five of the simulation is zero: the new charity closes.
 ### What isn't modelled
 
 - **Other forms of the idea**: an evaluation of everyday tasks only, or a collection of cases without the expert reviews. Each would need its own model.
-- **Everyday harms**: models misleading users about medicine, law, coding or research outside AI safety. These are in the side-effect share for benefits.
-- **Harms**: a company training against the evaluation, AI research sped up a little, and what the cases show. These are in the side-effect and harm shares.
-- **The AI character evaluator**: overlap with that idea is counted here only, as above.
+- **Everyday harms**: models misleading users about medicine, law, coding or research outside AI safety. These are in the side-effect share for benefits, with **safety researchers outside the companies** calibrating how far to trust AI-produced work (about +33%) and **governments** using the method and ratings (about +5%).
+- **Staff who go on to other AI-safety jobs**: the largest missed route by a quick estimate (+1,300%, at the field's typical mix of misuse and misalignment work), left out because no charity model of an AI-safety research organisation counts it yet; a template proposal would count it in every model of the family at once.
+- **Funders** moving money between safety agendas: about +2%, left out.
+- **Harms**: a company training against the evaluation, AI research sped up a little, a good score used to hand safety research to AIs sooner, and what the cases show. These are in the side-effect and harm shares.
 - **Founders' and funders' alternatives**: what the founders and the money would otherwise have done is not subtracted, as for every charity on the site. The founders' forgone pay counts as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Built with the build-idea-cea skill on the catastrophic-risk template. The builder did the research, without a separate research subagent. Preflight passes.
+Built with the build-idea-cea skill on the catastrophic-risk template. The builder did the research, without a separate research subagent. Preflight passes. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it added outside researchers' calibration and governments' use to the benefits share and an early hand-off of safety research to the harm share, and listed the rest in the routes table above, with staff who go on to other jobs left out pending a family rule.
 
 An independent audit (audit-cea, idea models) found in round 1:
 

@@ -1,7 +1,7 @@
 # Audit: ai-readable-animal-data-charityevals, round 3
 Result: 0.0217 ced/$ = 2.48e-6 years of healthy life per 1,000 dollars (range -3.03e-6 to 3.76e-5, 31% of draws at or below zero, as audit-model prints them: the page's); cause median 2.20e-4 (×0.011).
 Verdict: pass
-Model-sha: 7edc11f4e284bdf0d8e46572c7454c95fce9c6e378b139aa1cdcb27377e2dda3
+Model-sha: fb02b1ae042d871c83c2cedd68f6b00297850f0e7ff63606a495658224c88b5b
 Rules: 0.5.11
 Scope: unchanged from rounds 1 and 2. An idea model: our US version of Sentient Futures' 2027 residency idea, opening welfare certification and product data to AI shopping agents, counting shoppers' egg and chicken purchases (plus procurement agents as a catch-all). No accounts. A scoped verification of round 2's one medium (N1), the fix commit 2107a025, and anything the commit broke.
 Preflight: pass, no blocking lines (scratchpad preflight-ai-readable-animal-data.txt, written 22:47:05, after the fix commit at 22:46:38). The medium lint line on `implementation_adj` is the confirmed false positive (settled; its lint fix is now filed in proposal 2026-11-29-corporate-pledges-kept-exemption.md). Two lows: generated/distributions.json and usage.json out of date (summaries.ts not run, as instructed).
@@ -30,3 +30,5 @@ New source claims in the fix commit.
 - Larger than any of them and left out by the settled decisions: the extra animals the leakage implies, then the breeds' extra emissions, both now sized and filed as site-wide proposals. Settling those would do most for this model; then a test of food-shopping agents with and without certification data.
 
 Re-stamped (1 Dec 2026): round 3 lows: wording anchor on platform_lag_years (values unchanged). Mechanical: headline unchanged, against 2107a025.
+
+Re-stamped (3 Dec 2026): Steelman route audit (2026-12-03): routes list added from an independent route audit; missed routes sized in gaps; values unchanged. Mechanical: headline unchanged, against be7e6b48.

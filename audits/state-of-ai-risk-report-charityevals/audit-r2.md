@@ -1,6 +1,6 @@
 # Audit: state-of-ai-risk-report-charityevals, round 2
 Result: 0.002050 daly/$ = 2.050 years of healthy life per 1,000 dollars (range 0.000–20.55, 21% of draws at or below zero, as audit-model prints them from the model's own compute; the stored simulation is stale, per the preflight); cause median 1.897 (×1.08). Verdict: pass.
-Model-sha: 217c11486c94bcdc5f9b564ac06b3e25dfccf264c0d863f037ff5bfe787b2280
+Model-sha: ac13ea319c965d83f4a03263fd5634d85c9a17b334f1d90f1f93bcc609dd824c
 Rules: 0.5.11
 Scope: a scoped verification of fix commit 116428a8 (round 2, audit-cea "Rounds"). It covers round 1's high and three mediums, the rows changed for them, and anything those changes broke. Lows are not re-opened. The programme is unchanged from round 1: two living reviews, of AI-enabled cyber misuse and of AI-enabled bio/chem misuse, with briefings, run from Washington DC over the shared five years. It is our version of Coefficient Giving's "State of AI risk" Tailwind entry (owner's copy, /tmp/claude-0/-home-user/73b3f29f-1a95-5c7f-8716-8c254a45a79b/scratchpad/pages/cg-tailwind-initiatives.md). Owner rule of 2026-12-02: no power-concentration work is in the misuse share. The only work outside misuse is the cyber review's part on rogue agents (cyber_rogue_share), and it sits in the misalignment share, as the rule requires.
 Preflight: pass. The only line is a low one: generated/distributions.json is stale. summaries.ts was not run, because memory is tight.
@@ -75,3 +75,5 @@ The joint low–high of the model's own ranges is 0.096–7.58.
 What would most improve the model: one AI-bio rule applied across the Tailwind siblings. This model splits its bio review by SecureBio's line. threat-modeling-institute keeps bio_cost_share at 0 and counts its clearing house's bio misuse synthesis wholly as AI misuse. That is a note for the sibling, not a finding here.
 
 Re-stamped (2 Dec 2026): Round 2's three lows fixed: counterfactual weighted by value (cyber's misuse part), the National Academies source added and paraphrased, the gaps stand-in reworded; headline 2.050 -> 1.993 (-2.8%), the effect round 2 measured for its low 1. Mechanical: headline 2.05 → 1.993 (−2.8%), 6 rows changed, against 116428a8.
+
+Re-stamped (3 Dec 2026): Steelman route audit (2026-12-03): routes list added from an independent route audit; missed routes sized in gaps; values unchanged. Mechanical: headline 1.993 → 1.993 (+4.4e-14%), 5 rows changed, against 41c916c1.

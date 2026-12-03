@@ -35,7 +35,7 @@
     "url": "https://coefficientgiving.org/funds/effective-giving-and-careers/request-for-proposals-incubation/#program-team-ideas",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Coefficient Giving's program teams want an independent group that rank-orders the about twenty big global health funding platforms (the Global Fund, Gavi, IDA, the development banks, WHO and others) on how cost-effectively they spend and tells each what reforms would raise its score. This model fills it in, as ours, as an AI-first group based in London: AI agents read and code the platforms' board papers, allocation formulas, procurement prices and results data and draft the scores and reform notes, while a team of about six checks and signs off every score and recommendation and works with the board members and donor officials who decide. It counts the reforms the platforms adopt within its first five years: a share of their health spending, about {{row:platform_spending_per_year}} a year, put to a better use, valued at what a dollar of each platform's spending does, shared with the others who push the same reforms. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty: how much of what an outside benchmark recommends the platforms adopt, and how much better a dollar does once a reform changes its use, are judgments with no study behind them; with no charity's data yet, it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Coefficient Giving's program teams want an independent group that rank-orders the about twenty big global health funding platforms (the Global Fund, Gavi, IDA, the development banks, WHO and others) on how cost-effectively they spend and tells each what reforms would raise its score. This model fills it in, as ours, as an AI-first group based in London: AI agents read and code the platforms' board papers, allocation formulas, procurement prices and results data and draft the scores and reform notes, while a team of about six checks and signs off every score and recommendation and works with the board members and donor officials who decide. It counts the reforms the platforms adopt within its first five years: a share of their health spending, about {{row:platform_spending_per_year}} a year, put to a better use, valued at what a dollar of each platform's spending does, shared with the others who push the same reforms; donors moving some of their contributions toward better-ranked platforms, a second branch valued only for the gain over where the money was going, add about half as much again. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty: how much of what an outside benchmark recommends the platforms adopt, and how much better a dollar does once a reform changes its use, are judgments with no study behind them; with no charity's data yet, it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI-first health platform benchmarking, an idea for a new charity (2026)",
@@ -121,19 +121,14 @@
     {
       "what": "The development (non-health) spending of IDA and the development banks",
       "handling": "left-out",
-      "note": "The source's first line speaks of 'global health and development funding platforms'; the version modelled is its sub-bullet, a benchmark of global health platforms, so IDA's and the banks' other lending, most of what they lend, is out. Benchmarking it would be another programme; it would raise the result."
+      "note": "The source's first line speaks of 'global health and development funding platforms'; the version modelled is its sub-bullet, a benchmark of global health platforms, so IDA's and the banks' other lending, most of what they lend, is out. Benchmarking it would be another programme; it would raise the result. About $25 billion a year more spending, but valued at the shared value of development aid, about a fiftieth of the platforms' health dollar: about +4%."
     },
     {
-      "what": "Donors moving money between platforms by their rank",
-      "handling": "left-out",
-      "note": "Donors could shift pledges toward better-ranked platforms (the UK's 2011 review did), which would add good, or cite a low rank to cut aid, which ranking_misuse_side_effect counts; the shift itself is unsized, and either sign is possible."
-    },
-    {
-      "what": "Other uses of the open benchmark and its data",
+      "what": "Bilateral donors, recipient governments and researchers use the open data (other uses of the open benchmark)",
       "handling": "catch-all",
       "share": 0.09,
       "of": "result",
-      "note": "Carried by other_uses_side_effect (10% on top of the result, about a tenth of the total): bilateral donors, recipient governments and researchers using the data; no anchor sizes it. Raises the result."
+      "note": "Carried by other_uses_side_effect (10% on top of the reforms and the contributions moved, about 9% of the total): bilateral donors, recipient governments and researchers using the data; no anchor sizes it. Raises the result."
     },
     {
       "what": "Platform spending outside the Global Fund and Gavi valued at a government's health spending",
@@ -143,12 +138,101 @@
     {
       "what": "Bilateral health programmes (PEPFAR, the President's Malaria Initiative, other donors' own agencies)",
       "handling": "left-out",
-      "note": "Not platforms the source names, so not benchmarked; a reform they copy is in other_uses_side_effect. Would raise the result if counted."
+      "note": "Not platforms the source names, so not benchmarked; a reform they copy is in other_uses_side_effect. Would raise the result by about 2% if counted.",
+      "share": 0.02,
+      "of": "result"
     },
     {
-      "what": "Errors in the AI-coded scores",
-      "handling": "partial",
-      "note": "A scoring error that a platform finds and publicises would cost the benchmark credibility with boards; no study measures how accurate automated coding of board papers and price data is at this team's level of checking (CGD Working Paper 700 shows such coding is feasible). Carried only in the low end of p_success's range; it lowers the result."
+      "what": "AI coding errors cost the benchmark credibility (errors in the AI-coded scores)",
+      "handling": "left-out",
+      "share": 0.015,
+      "of": "result",
+      "note": "A scoring error that a platform finds and publicises would cost the benchmark credibility with boards; no study measures how accurate automated coding of board papers and price data is at this team's level of checking (CGD Working Paper 700 shows such coding is feasible). Carried only in the low end of p_success's range; about -1.5%. Lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Platform boards and secretariats adopt recommended reforms (allocation formulas, procurement, results)",
+      "actor": "Global Fund, Gavi, IDA, UN agencies, development bank boards",
+      "outcome": "platform spending improved",
+      "sign": "good",
+      "share": 0.6,
+      "decision": "modelled",
+      "rows": [
+        "platform_spending_per_year",
+        "share_reformed_if_adopted",
+        "improvement_per_reformed_dollar",
+        "p_success",
+        "downstream_value"
+      ],
+      "note": "$3.16bn a year reached × 0.0115 units of value per dollar gained × p 0.1 × the years a won change counts × total_adj 0.0103: about two-thirds of the modelled value.",
+      "overlap": "Contributions moved are valued at the destination's value before any reform, and the reforms at the platform's own spending, so no dollar's gain is counted twice; a donor's cut is the misuse harm, never the shift."
+    },
+    {
+      "route": "Donors shift pledges toward better-ranked platforms at replenishments",
+      "actor": "bilateral donors (UK, Germany, the Nordics, Japan)",
+      "outcome": "money moved between platforms",
+      "sign": "good",
+      "share": 0.29,
+      "decision": "modelled",
+      "rows": [
+        "ds_units_affected_per_year",
+        "ds_value_per_unit_year",
+        "ds_attribution_share",
+        "ds_downstream_value"
+      ],
+      "overlap": "Shifted dollars are valued at the destination's value before any reform; the reform route values improvement on the platform's own spending. A donor's cut is the misuse harm, never this route.",
+      "note": "$15bn a year × 0.2% moved because of the ranking (no anchor) × p 0.3 that the benchmark gains standing × the running charity's reach share, at the gap between the Global Fund's and Gavi's dollar and a government-valued platform's, times 0.6 for a rank not tracking value; credit 25% among those informing donors × the mobiliser's share, with the shared success and missing-data steps."
+    },
+    {
+      "route": "Bilateral donors, recipient governments and researchers use the open data",
+      "actor": "bilateral donors, governments, researchers",
+      "outcome": "spending improved",
+      "sign": "good",
+      "share": 0.055,
+      "decision": "catch-all",
+      "rows": [
+        "other_uses_side_effect"
+      ],
+      "note": "The model's own +10% (0 to +30%)."
+    },
+    {
+      "route": "Donors cite a low rank to cut aid; platforms chase the scored indicators",
+      "actor": "donors, platforms",
+      "outcome": "aid lost, distorted priorities",
+      "sign": "harm",
+      "share": 0.035,
+      "decision": "modelled",
+      "rows": [
+        "ranking_misuse_side_effect"
+      ],
+      "note": "The model's own -6% (-30% to 0)."
+    },
+    {
+      "route": "Bilateral health programmes (PEPFAR, the President's Malaria Initiative)",
+      "actor": "US and other donors' agencies",
+      "outcome": "spending improved",
+      "sign": "good",
+      "share": 0.012,
+      "decision": "left-out",
+      "note": "Not platforms the source names; reforms they copy are in other uses. About +3%."
+    },
+    {
+      "route": "AI coding errors cost the benchmark credibility",
+      "actor": "platforms, boards",
+      "outcome": "credibility",
+      "sign": "harm",
+      "share": 0.008,
+      "decision": "left-out",
+      "note": "Only in the low end of p_success's range; about -2%."
+    },
+    {
+      "route": "Version: include IDA's and the development banks' non-health lending",
+      "actor": "development bank boards",
+      "outcome": "development spending improved",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Version not chosen (the source's sub-bullet is health platforms): about $25bn a year more spending, but valued at the shared value of development aid, about a fiftieth of the platforms' health dollar, so about +4% for a broader, harder benchmark."
     }
   ],
   "story": {
@@ -588,6 +672,57 @@
       "explainer": "The platforms' spending a year times the share the recommendations reach, at the share of the hoped-for reach a running charity gets. The share actually adopted is p_success below."
     },
     {
+      "id": "ds_contributions_per_year",
+      "section": "reach",
+      "label": "Donors' contributions to the platforms' health work a year (US dollars)",
+      "format": "usd",
+      "formula": "platform_spending_per_year",
+      "explainer": "What donors pay into the platforms a year, taken as the platforms' health spending: the Global Fund's and Gavi's spending is almost all from donors' pledges (the Global Fund's Eighth Replenishment raised US$12.64 billion for 2026-2028, about $4.2 billion a year; Gavi more than US$9 billion for 2026-2030), and IDA's, the UN agencies' and the regional banks' health work is paid for mostly by donors' contributions, with IDA adding its own reflows. A slight overstatement for IDA, about the right size overall."
+    },
+    {
+      "id": "ds_share_shifted",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of donors' contributions moved toward better-ranked platforms because of the ranking, once the benchmark has standing",
+      "format": "percent",
+      "value": {
+        "low": 0.0005,
+        "best": 0.002,
+        "high": 0.008
+      },
+      "kind": "judgment",
+      "shape": "lognormal",
+      "source": {
+        "title": "Andrew Mitchell, Secretary of State for International Development, statement to Parliament on the bilateral and multilateral aid reviews (1 March 2011)",
+        "url": "https://www.gov.uk/government/speeches/statement-by-the-secretary-of-state-for-international-development-the-bilateral-and-multilateral-aid-reviews",
+        "quote": "DFID will stop voluntary core funding to UN HABITAT, the International Labour Organisation and the UN International Strategy for Disaster Reduction. This will allow over £50m of aid money, to be redirected immediately to better-performing agencies.",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "Our judgment, with no anchor for the share a ranking moves today. The one precedent: after its 2011 Multilateral Aid Review the UK stopped core funding to three agencies and redirected over £50 million to better-performing ones (the source), a few percent of its multilateral aid, but that was a donor's own review with ministers behind it, and in a time of cuts a low rank more often justifies a cut (the harm in ranking_misuse_side_effect) than a shift. An outside ranking, if it gains standing, moving 0.2% of all donors' contributions a year (about $30 million) toward the better-ranked platforms, from 0.05% to 0.8%, skewed."
+    },
+    {
+      "id": "ds_p_success",
+      "domain": "share",
+      "section": "reach",
+      "label": "Chance the benchmark gains the standing with donors that moving pledges needs",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: donors cite a ranking in replenishment decisions only once it is known and trusted at their capitals, as Publish What You Fund's Aid Transparency Index became for transparency after several rounds (Honig and Weaver 2019). Within five years, 30%, from 10% to 50%."
+    },
+    {
+      "id": "ds_units_affected_per_year",
+      "section": "reach",
+      "label": "Donors' contributions moved toward better-ranked platforms a year, in expectation (US dollars)",
+      "format": "usd",
+      "formula": "ds_contributions_per_year * ds_share_shifted * ds_p_success * scale_share_if_running",
+      "explainer": "Contributions times the share moved, the chance the benchmark gains standing, and the share of the hoped-for reach a running charity gets."
+    },
+    {
       "id": "platform_value_per_year",
       "section": "effect",
       "label": "Value of a year of the platforms' spending, units of value",
@@ -702,6 +837,52 @@
       "label": "Value of the reforms adopted, before adjustments (units of value)",
       "format": "number",
       "formula": "units_affected_per_year * value_per_unit_year * p_success * discounted_years"
+    },
+    {
+      "id": "ds_better_value_per_dollar",
+      "section": "effect",
+      "label": "Value of a dollar at the better-ranked platforms (the Global Fund and Gavi, by spending), units of value",
+      "format": "small",
+      "formula": "(gf_spending_per_year * (@givewell_shared.cf_value_global_fund * $global_fund_value_multiplier) + gavi_spending_per_year * (@givewell_shared.cf_value_gavi * $gavi_value_multiplier)) / (gf_spending_per_year + gavi_spending_per_year)",
+      "explainer": "Where moved contributions would go: the platforms whose dollar does most by the model's own values, the Global Fund and Gavi, weighted by their spending, each at its value before any reform (so the reform branch's improvement is not counted on them twice)."
+    },
+    {
+      "id": "ds_worse_value_per_dollar",
+      "section": "effect",
+      "label": "Value of a dollar at the lower-ranked platforms (valued at a government's health spending), units of value",
+      "format": "small",
+      "formula": "@givewell_shared.cf_value_government * $government_value_multiplier",
+      "explainer": "Where moved contributions come from: IDA's, the UN agencies' and the regional banks' health spending, which the model values at GiveWell's figure for a government's health spending."
+    },
+    {
+      "id": "ds_rank_tracks_value",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the value gap a move by rank captures",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: a rank need not track value per dollar, and not every move goes from the lowest-valued platforms to the highest (some move between platforms of similar value). 60%, from 30% to 90%: a gain of about 0.08 units of value a dollar at the defaults."
+    },
+    {
+      "id": "ds_value_per_unit_year",
+      "section": "effect",
+      "label": "Gain per dollar of contributions redirected between platforms, for a year (units of value)",
+      "format": "small",
+      "formula": "(ds_better_value_per_dollar - ds_worse_value_per_dollar) * ds_rank_tracks_value",
+      "explainer": "Contributions moved count only for the gain over where they were going (normalization.md 2.8: money all shifted), at the destination's value before any reform; a donor that cuts instead is the harm in ranking_misuse_side_effect, never this."
+    },
+    {
+      "id": "ds_downstream_value",
+      "section": "effect",
+      "label": "Value of the contributions moved over the years counted, before adjustments (units of value)",
+      "format": "number",
+      "formula": "ds_units_affected_per_year * ds_value_per_unit_year * discounted_years",
+      "explainer": "Contributions moved a year times the gain per dollar, over the same discounted years as the reforms: a move made at a replenishment holds for the cycle and is assumed to persist like a won reform."
     },
     {
       "id": "evidence_adj",
@@ -836,6 +1017,37 @@
       "formula": "evidence_adj * counterfactual_adj * attribution_share * implementation_adj * success_adj * missing_data_adj"
     },
     {
+      "id": "ds_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "The charity's share among those informing donors' choice between platforms",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, by money: the charity's about $0.64 million a year against about $2 million of CGD's and others' work on the multilaterals' effectiveness (CGD's multilateral development finance and global health policy work, ONE's and Results' replenishment advocacy). MOPAN, the donors' own assessment network, and the donors' reviews are the donors' own work, credited under the mobiliser's share. 25%, from 10% (as for the reforms) to 60% (no one else ranks the platforms on cost-effectiveness)."
+    },
+    {
+      "id": "ds_attribution_share",
+      "section": "adjustments",
+      "label": "The charity's share of the credit for contributions moved",
+      "format": "percent",
+      "credit": "win",
+      "formula": "ds_attribution_share_shared * mobiliser_share",
+      "explainer": "Its share among those informing donors, times the site's mobiliser's share: the donors give the money and choose where it goes."
+    },
+    {
+      "id": "ds_total_adj",
+      "section": "adjustments",
+      "label": "Adjustments for contributions moved",
+      "format": "percent",
+      "formula": "evidence_adj * counterfactual_adj * ds_attribution_share * success_adj * missing_data_adj",
+      "explainer": "The same steps as the reforms but the share of credit, and no delivery share: a pledge moved is paid."
+    },
+    {
       "id": "ranking_misuse_side_effect",
       "domain": "signed",
       "section": "adjustments",
@@ -889,8 +1101,8 @@
       "section": "outcome",
       "label": "Total value (units of value)",
       "format": "number",
-      "formula": "downstream_value * total_adj * (1 + unmodelled_benefits_adj)",
-      "explainer": "The value of the reforms adopted, after the adjustments and the side effects."
+      "formula": "(downstream_value * total_adj + ds_downstream_value * ds_total_adj) * (1 + unmodelled_benefits_adj)",
+      "explainer": "The reforms' value and the contributions moved, each after its own adjustments, with the side effects (rankings cited to cut aid or chased; others' use of the data) applied to both."
     },
     {
       "id": "uov_per_dollar",

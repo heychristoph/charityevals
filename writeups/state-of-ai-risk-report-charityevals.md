@@ -14,6 +14,24 @@ The charity would work remotely with a base in Washington DC: two founders (an e
 
 ### How the impact would happen
 
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates; the route audit of 2026-12-03):
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Officials choose evaluations, safeguards and cyber defences sooner and better from the living reviews of AI cyber and bio misuse | modelled | 62% | the source's own aim; most of the value, at the misuse cut |
+| Biological-tool screening and pandemic policy informed by the bio review | modelled | 15% | the bio review's policy half, about 19% of the value |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 6% | +7% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Funders retarget biosecurity and AI-security grants | left out | 4% | +5%, no anchor |
+| Everyday harms the reviews help against (AI in fraud, phishing, ordinary ransomware) and better public understanding | in a catch-all | 8% | +10%, already in the benefits share |
+| A named measure built on the reviews (a DNA-synthesis screening rule, a CAISI testing mandate) | left out | 0 | about nothing by the family's calibration; no measure named |
+| Harm: reviews read as an advertisement for capabilities | in a catch-all | 2% | -2%, in the harm share |
+| Harm: an up-to-date synthesis of uplift evidence | in a catch-all | 3% | -4%, in the hazard share |
+| Version: add loss of control, power concentration and disempowerment reviews | ruled out | — | about 30% lower per dollar |
+
+**The version modelled.** Living reviews of AI-enabled cyber and biological misuse for officials, where no even-handed synthesis exists; adding the loss-of-control and power reviews would do less per dollar and overlap others' work.
+
+**Counting each change once, and the ceiling.** The cyber and bio reviews split the spending, each at its own area's cut, so no review counts twice. Every route values the charity's own spending at a typical small project's cut, scaled down by evidence, counterfactual and credit, plus the catch-alls, so the sum stays below what the same money would buy at a typical project.
+
 Officials deciding which evaluations to require, which safeguards to ask of AI companies, how to protect critical systems and how to screen biological tools make better decisions with a current, even-handed picture of what AI can and can't do for attackers. The reviews and briefings give them that picture sooner than they would otherwise have it. Those who act on it (governments, security institutes, AI companies) carry the change out, so they share the credit.
 
 ### How the model works
@@ -46,12 +64,14 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 - **The other threat models the idea names.** Concentration of power, gradual disempowerment and loss of control are left out of this version (see above).
 - **How decisions change.** No chain from a review to a decision changed is modelled; the reviews are valued as a share of a typical project's effect per dollar.
+- **Staff who go on to other AI-safety jobs** (about +7% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **Funders retargeting grants** with the reviews (about +5%) and **a named measure** built on them (about nothing by the family's calibration): left out.
 - **Smaller disasters.** AI-enabled attacks that kill fewer than a tenth of people have no shared forecast and are not counted, beyond the share for everyday harms.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Preflight passes. An independent audit (audit-cea, idea models) found in its first round the reviews' uptake set below the site's typical project for research acting through others' decisions (now a typical project), the biological review counted wholly as AI work against the site's line for AI-bio work (now split, its policy half as pandemic work), one counterfactual for two differently crowded reviews with no US substitutes named (now judged per review), and credit shared with the authors of the evidence reviewed (now split by resources with the outside reviewers only), plus wording, sourcing and boundary points, all fixed. Its second round passed with three low points (the counterfactual weighted by spending rather than value, an unlisted source, a stale gaps wording), also fixed.
+Preflight passes. An independent audit (audit-cea, idea models) found in its first round the reviews' uptake set below the site's typical project for research acting through others' decisions (now a typical project), the biological review counted wholly as AI work against the site's line for AI-bio work (now split, its policy half as pandemic work), one counterfactual for two differently crowded reviews with no US substitutes named (now judged per review), and credit shared with the authors of the evidence reviewed (now split by resources with the outside reviewers only), plus wording, sourcing and boundary points, all fixed. Its second round passed with three low points (the counterfactual weighted by spending rather than value, an unlisted source, a stale gaps wording), also fixed. A steelman route audit (2026-12-03) listed every route again from the source and the lenses and found nothing else to add; the routes table above records each, with staff who go on to other jobs left out pending a family rule.
 
 ### Sources
 

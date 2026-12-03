@@ -3,7 +3,10 @@
   "name": "AI-first diet-change coach: a 30-day plant-based challenge with an AI coach in the US (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"USA":0.4,"world":0.6},
+  "beneficiaries": {
+    "USA": 0.4,
+    "world": 0.6
+  },
   "beneficiaries_note": "Our idea model: by share of the result at the defaults, about three fifths is the greenhouse gases and farm ammonia of the meals not produced, whose harm falls worldwide (spread by population); the eaters' health and most of the animals are in the US, where the charity is placed.",
   "template": "diet-change",
   "estimate_basis": "marginal",
@@ -14,7 +17,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: the AI-first version of vegan challenges such as Veganuary and Challenge 22, a small US team whose AI coach, in a web app, e-mail and text messages, takes each person who signs up through a 30-day plant-based challenge and checks in for months after, with meal plans, shopping lists, recipes and nutrition answers, while people run the paid recruitment, a dietitian reviews flagged and sampled conversations, and the charity evaluates itself. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, most of it from the greenhouse gases of the meals people skip and their health, the animals spared a smaller part at the site's shared figures. The effect comes from a randomised trial of an app-based 30-day challenge in the Netherlands and Flanders, which cut animal products by about a sixth with a lasting effect when friends were involved; the biggest uncertainties are whether an AI coach does as much as that app, how long the change lasts, and what a sign-up costs, and with every input a judgment or a single trial the model's own ranges span several orders of magnitude, so the result is mostly uncertainty.",
+  "summary": "An idea, not a charity: the AI-first version of vegan challenges such as Veganuary and Challenge 22, a small US team whose AI coach, in a web app, e-mail and text messages, takes each person who signs up through a 30-day plant-based challenge and checks in for months after, with meal plans, shopping lists, recipes and nutrition answers, while people run the paid recruitment, a dietitian reviews flagged and sampled conversations, and the charity evaluates itself; it also offers the coach, free, to people who already sign up for existing challenges such as Veganuary, crediting only the persistence the coaching adds. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, most of it from the greenhouse gases of the meals people skip and their health, the animals spared a smaller part at the site's shared figures. The effect comes from a randomised trial of an app-based 30-day challenge in the Netherlands and Flanders, which cut animal products by about a sixth with a lasting effect when friends were involved; the biggest uncertainties are whether an AI coach does as much as that app, how long the change lasts, and what a sign-up costs, and with every input a judgment or a single trial the model's own ranges span several orders of magnitude, so the result is mostly uncertainty.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI-first diet-change coach, an idea for a new charity (2026)",
@@ -85,13 +88,14 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new AI-first charity coaching Americans through a 30-day plant-based challenge would bring **{1000 * participants_per_later_year * years_of_impact * scale_share_if_running / cost_total} people** through it, who would skip about **{1000 * meals_replaced_per_year * years_of_impact / cost_total} meals** with meat, fish, eggs or dairy over the following year or so, if the charity keeps going.",
+    "sentence": "$1,000 to a new AI-first charity coaching people through a 30-day plant-based challenge, its own US sign-ups and those of existing challenges it partners with, would bring **{1000 * (participants_per_later_year + partner_participants_per_later_year) * years_of_impact * scale_share_if_running / cost_total} people** through it, who would skip about **{1000 * (meals_replaced_per_year + partner_meals_replaced_per_year) * years_of_impact / cost_total} meals** with meat, fish, eggs or dairy beyond what they would have, over the following year or so, if the charity keeps going.",
     "questions": {
       "ai_coach_vs_trial_app": "Do people change their diets as much with an AI coach as with the trial's challenge app?",
       "tail_years": "How long does the change last beyond three months?",
       "cost_per_registration": "What does a sign-up from a US ad cost?",
       "evidence_adj": "How far should one self-reported trial be trusted?",
-      "baseline_meals_per_day": "How many meals a day with animal products does a sign-up eat?"
+      "baseline_meals_per_day": "How many meals a day with animal products does a sign-up eat?",
+      "partner_adoption_chance": "How likely is it that Veganuary or another challenge offers the coach to its sign-ups?"
     },
     "steps": [
       {
@@ -99,23 +103,23 @@
         "text": "given to the new charity in its first five years"
       },
       {
-        "op": "× {participants_per_later_year * years_of_impact * scale_share_if_running / cost_total}",
-        "text": "participants per dollar, over the four years of challenges"
+        "op": "× {(participants_per_later_year + partner_participants_per_later_year) * years_of_impact * scale_share_if_running / cost_total}",
+        "text": "participants per dollar, over the four years of challenges (its own and partners' sign-ups)"
       },
       {
-        "total": "1000 * participants_per_later_year * years_of_impact * scale_share_if_running / cost_total",
+        "total": "1000 * (participants_per_later_year + partner_participants_per_later_year) * years_of_impact * scale_share_if_running / cost_total",
         "text": "people through the challenge, if the charity keeps going"
       },
       {
-        "op": "× {meals_per_participant}",
-        "text": "meals with animal products each skips, by the trial's effect and how long it lasts"
+        "op": "× {(meals_replaced_per_year + partner_meals_replaced_per_year) / ((participants_per_later_year + partner_participants_per_later_year) * scale_share_if_running)}",
+        "text": "meals with animal products each skips, by the trial's effect and how long it lasts (for partners' sign-ups, only what the coach adds to the challenge they do anyway)"
       },
       {
-        "total": "1000 * meals_replaced_per_year * years_of_impact / cost_total",
+        "total": "1000 * (meals_replaced_per_year + partner_meals_replaced_per_year) * years_of_impact / cost_total",
         "text": "meals skipped"
       },
       {
-        "op": "× {result / (1000 * meals_replaced_per_year * years_of_impact / cost_total)}",
+        "op": "× {result / (1000 * (meals_replaced_per_year + partner_meals_replaced_per_year) * years_of_impact / cost_total)}",
         "text": "years of healthy life for each, through the animals, the climate and health, after every adjustment and the chance the charity closes"
       },
       {
@@ -261,12 +265,12 @@
       "label": "Participants who come without paid ads, per paid participant",
       "format": "number",
       "value": {
-        "low": 0.05,
-        "best": 0.3,
-        "high": 1
+        "low": 0.03,
+        "best": 0.2,
+        "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "Our judgment: friends and family the coach encourages participants to invite (the trial's social version, where 12% invited someone in the app), word of mouth, press and partner groups' newsletters bring people at no advertising cost. 0.3 for each paid participant, from almost none (0.05) to one (Veganuary's participants come mostly through press and social media, not ads). Their change is assumed the same as the paid participants'."
+      "explainer": "Our judgment: friends and family the coach encourages participants to invite (the trial's social version, where 12% invited someone in the app), word of mouth and press bring people at no advertising cost. 0.2 for each paid participant, from almost none (0.03) to 0.7 (Veganuary's participants come mostly through press and social media, not ads). Their change is assumed the same as the paid participants'. Partner groups' sign-ups are not here: they are the partner branch's (partner_participants_full_year), so the third of this figure that was partner groups' newsletters was taken out (route audit, 2026-12-03)."
     },
     {
       "id": "participants_full_year",
@@ -459,11 +463,111 @@
       "explainer": "Our judgment: hosting the coach and its database, a recipe and nutrient database licence, e-mail and analytics tools, and a safety-monitoring tool. $10,000, from $3,000 to $30,000."
     },
     {
+      "id": "partner_signups",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Partner branch: yearly sign-ups to existing plant-based challenges (Veganuary's official count)",
+      "format": "integer",
+      "unit": "people / year",
+      "value": {
+        "low": 500000,
+        "best": 706695,
+        "high": 850000
+      },
+      "kind": "observed",
+      "source": {
+        "title": "Veganuary, Record number of people worldwide participate in Veganuary 2023",
+        "url": "https://veganuary.com/en-us/record-number-of-people-worldwide-participate-in-veganuary-2023/",
+        "quote": "with 706,695 people officially signing up from nearly every country in the world and in all 50 US states",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Partner branch (route audit, 2026-12-03): the idea's 'near-zero cost per person' version offers the coach to people who already sign up for existing challenges, so the charity pays for coaching but not for recruitment. Veganuary alone had 706,695 official sign-ups in January 2023 (the source cited), from nearly every country; Challenge 22 and ProVeg's Veggie Challenge are smaller. Best guess Veganuary's 2023 count, from 500,000 (fewer sign-ups by the years counted, as interest in vegan pledges has dipped since) to 850,000 (more, or a second partner's sign-ups added); the count is observed, the range around it our judgment."
+    },
+    {
+      "id": "partner_reachable_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Partner branch: share of the sign-ups the English-language coach can serve",
+      "format": "percent",
+      "value": {
+        "low": 0.12,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, no anchor: the share of a global challenge's sign-ups in English-speaking countries (the UK and the US are its largest campaigns). Low end 12%, a US-only coach; high end 70%, the UK, US, Australia, Canada and Ireland together with English speakers elsewhere."
+    },
+    {
+      "id": "partner_adoption_chance",
+      "domain": "share",
+      "section": "cost",
+      "label": "Partner branch: chance a challenge offers the coach to its sign-ups in the years counted",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.5,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, no anchor: that Veganuary, Challenge 22 or ProVeg agrees to offer the coach to its sign-ups (a white-label coach in its own name, or a link in its welcome e-mails) for the years counted. These groups already run daily e-mails, mentors or an app, so a free coach that adds persistence is an easy offer to accept, but a partner may prefer its own tools or worry about an AI speaking in its name. 50%, from 10% to 90%."
+    },
+    {
+      "id": "partner_optin_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Partner branch: share of reachable sign-ups who start the coach",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Severijns et al. (2024), Involving family and friends helps sustainable diets last longer, npj Climate Action 3:109",
+        "url": "https://doi.org/10.1038/s44168-024-00192-4",
+        "page": "Methods, Participants",
+        "quote": "Out of 2745 registrations, 1606 were eligible and received the baseline survey.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment: of the sign-ups offered the coach, the share who complete its first questionnaire and are not already vegan. The upper anchor is the trial's 44% of registrants who reached the baseline survey (1,213 of 2,745), people who had signed up for that very app; an add-on offered in a challenge's e-mails will be taken up by fewer, and many Veganuary sign-ups are already vegan. 30%, from 10% to 50%."
+    },
+    {
+      "id": "partner_participants_full_year",
+      "section": "cost",
+      "label": "Partner branch: participants a year at full size",
+      "format": "integer",
+      "unit": "people / year",
+      "formula": "partner_signups * partner_reachable_share * partner_adoption_chance * partner_optin_share"
+    },
+    {
+      "id": "partner_coaching_cost",
+      "section": "cost",
+      "label": "Partner branch: coaching a year at full size (US dollars)",
+      "format": "usd",
+      "formula": "partner_participants_full_year * (ai_input_mtok_per_participant * ai_input_price + ai_output_mtok_per_participant * ai_output_price + review_hours_per_1000 / 1000 * review_cost_per_hour + messaging_cost_per_participant)",
+      "explainer": "The same compute, dietitian review and messaging per participant as the charity's own participants; no advertising, since the partner recruits."
+    },
+    {
+      "id": "partner_integration_cost",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Partner branch: partnership and integration work a year (US dollars)",
+      "format": "usd",
+      "value": {
+        "low": 5000,
+        "best": 20000,
+        "high": 50000
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: staff time to agree and keep the partnership, and engineering to put the coach behind a partner's sign-up flow in its name (single sign-on, its branding and messages), on top of the fixed costs. About a tenth of an engineer's and a manager's year, from $5,000 to $50,000 (a separate white-label build for each partner)."
+    },
+    {
       "id": "variable_costs_later_years",
       "section": "cost",
       "label": "Yearly programme costs, years 2 to 5 (US dollars)",
       "format": "usd",
-      "formula": "ad_spend_full_year + ai_compute_cost + review_cost + messaging_cost + evaluation_cost + ai_tooling_cost",
+      "formula": "ad_spend_full_year + ai_compute_cost + review_cost + messaging_cost + evaluation_cost + ai_tooling_cost + partner_coaching_cost + partner_integration_cost",
       "explainer": "The costs that grow with the work, from the rows above: paid recruitment, AI compute, the dietitian's review, messaging, evaluation and software. The human team is in the shared fixed costs."
     },
     {
@@ -554,6 +658,14 @@
       "explainer": "The participants a full-size year brings, at the later years' average size: the advertising that buys them grows with the budget. The pilot in year one is not counted (gaps)."
     },
     {
+      "id": "partner_participants_per_later_year",
+      "section": "reach",
+      "label": "Partner branch: participants in each of years 2 to 5",
+      "format": "integer",
+      "unit": "people / year",
+      "formula": "partner_participants_full_year * later_years_scale_share"
+    },
+    {
       "id": "baseline_meals_per_day",
       "domain": "positive",
       "section": "reach",
@@ -593,6 +705,35 @@
       "formula": "participants_per_later_year * meals_per_participant * scale_share_if_running",
       "unit": "meals / cohort",
       "explainer": "One later year's participants times what each replaces over the time the change lasts, at the share of the hoped-for reach a running new charity gets. The four yearly cohorts are counted by the years row below."
+    },
+    {
+      "id": "partner_uplift_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Partner branch: share of the coached effect the coach adds to a challenge people already do",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Severijns et al. (2024), Involving family and friends helps sustainable diets last longer, npj Climate Action 3:109",
+        "url": "https://doi.org/10.1038/s44168-024-00192-4",
+        "page": "Results, Main effects",
+        "quote": "VC-I reduced APC by 17.3%, and VC-S by 15.5% compared to the control group at the endline",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Partner participants would do the challenge anyway, so only what the coach adds is credited, never the challenge's own effect. In the trial the individual version, an app challenge without the social encouragement, cut animal products as much during the 30 days as the social one (17.3% against 15.5% at the endline, the source cited) but kept little after (5%, not significant, at one month; nothing at three), while the social version kept 12.7% and 11.3%. On meals_per_participant, the challenge month is under a tenth of the meals and the individual version's fading month after about another tenth, so the coach's added persistence is about four fifths of the coached effect. 70%, from 40% (the partner's own e-mails, mentors or community already add some persistence, as Challenge 22's mentors do) to 90%; the AI coach's own quality against the trial's app is in implementation_adj."
+    },
+    {
+      "id": "partner_meals_replaced_per_year",
+      "section": "reach",
+      "label": "Partner branch: animal-product meals the coach adds for one year's partner participants",
+      "format": "integer",
+      "unit": "meals / cohort",
+      "formula": "partner_participants_per_later_year * meals_per_participant * partner_uplift_share * scale_share_if_running"
     },
     {
       "id": "rel_reduction_endline",
@@ -1094,19 +1235,80 @@
     {
       "id": "total_adj",
       "section": "adjustments",
-      "label": "Total adjustment",
+      "label": "Total adjustment (the charity's own ad-recruited participants)",
       "format": "percent",
       "formula": "evidence_adj * counterfactual_adj * attribution_share * implementation_adj * success_adj * missing_data_adj",
       "explainer": "The product of the adjustments above, with the success step."
+    },
+    {
+      "id": "partner_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Partner branch: share of the coach's added effect no one else would have brought",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Convention I8, named work reaching the same people: a partner large enough to adopt the coach could build its own AI coach or add persistence features to its app in the years counted (ProVeg has developed its app for five years; Veganuary runs a US campaign with daily coaching e-mails). 70%, from 40% (a partner builds its own within two years) to 90%."
+    },
+    {
+      "id": "partner_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Partner branch: the charity's share of the credit with the partner challenge",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the partner recruits the people and runs the challenge at its own cost, and the coach's effect depends on people having signed up; the charity builds and runs the coach and pays for it. Half, from 30% to 70%. Own delivery, so no mobiliser's share."
+    },
+    {
+      "id": "partner_attribution_share",
+      "section": "adjustments",
+      "label": "Partner branch: share of credit used",
+      "format": "percent",
+      "formula": "partner_attribution_share_shared",
+      "credit": "delivery",
+      "explainer": "The charity's own coaching service: no mobiliser's share (docs/normalization.md 2.24)."
+    },
+    {
+      "id": "partner_total_adj",
+      "section": "adjustments",
+      "label": "Partner branch: total adjustment",
+      "format": "percent",
+      "formula": "evidence_adj * partner_counterfactual_adj * partner_attribution_share * implementation_adj * success_adj * missing_data_adj",
+      "explainer": "The same evidence, AI-quality, success and missing-data steps as the charity's own participants (one success step for the charity), with the partner branch's own counterfactual and credit."
+    },
+    {
+      "id": "own_credited_meals",
+      "section": "outcome",
+      "label": "Own branch: meals no longer produced, credited",
+      "format": "number",
+      "unit": "meals",
+      "formula": "meals_replaced_per_year * discounted_years * production_response * total_adj"
+    },
+    {
+      "id": "partner_credited_meals",
+      "section": "outcome",
+      "label": "Partner branch: meals no longer produced, credited",
+      "format": "number",
+      "unit": "meals",
+      "formula": "partner_meals_replaced_per_year * discounted_years * production_response * partner_total_adj"
     },
     {
       "id": "credited_meals",
       "section": "outcome",
       "label": "Meals no longer produced, credited",
       "format": "number",
-      "formula": "meals_replaced_per_year * discounted_years * production_response * total_adj",
+      "formula": "own_credited_meals + partner_credited_meals",
       "unit": "meals",
-      "explainer": "The meals each cohort replaces, the four cohorts discounted, the production response and every adjustment."
+      "explainer": "The meals of both branches, each with its own adjustments: the charity's own ad-recruited participants and partner challenges' sign-ups the coach serves. One count of meals feeds the animals, the climate and the health outcomes below."
     },
     {
       "id": "outcome_total",
@@ -1345,9 +1547,9 @@
       "note": "The fish meal reads the shared global figure (facts: diet_effects.seafood_net_kg_co2e_per_kg, best 4 kg CO2e per kg live weight), which mixes farmed and wild fish about half and half. US eaters buy more farmed shrimp and salmon (Poore and Nemecek: farmed prawns 26.87 kg CO2e per kg of product, farmed fish 13.63), so a US fish meal is probably above 4; the range up to 8 covers it. At 6 the result would be about 1% higher."
     },
     {
-      "what": "The invited friends' and household's own change",
+      "what": "Household members eat the participant's plant-based cooking",
       "handling": "left-out",
-      "note": "People a participant brings along are counted only if they sign up (organic_per_paid); household members eating the participant's cooking are not counted. Would raise the result."
+      "note": "People a participant brings along are counted only if they sign up (organic_per_paid); household members eating the participant's cooking are not. A quick estimate (US households of about 2.5 people; half of participants cooking shared meals, a fifth of those meals changing for 1.5 others) gives about +15%, 0 to +40%, with no anchor for how far a participant's change reaches the household. Would raise the result."
     },
     {
       "what": "The pilot year's participants",
@@ -1363,6 +1565,134 @@
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "What the founders and the money would otherwise have done is not subtracted, as for every charity on the site (normalization.md decision 2026-10-31 #3)."
+    },
+    {
+      "what": "The built-in randomised evaluation informs other challenges' design",
+      "handling": "left-out",
+      "note": "Unsized, no anchor; the same change as the partner branch where a partner adopts the coach because of the evidence. Would raise the result."
+    },
+    {
+      "what": "Partner participants' meals valued at US figures",
+      "handling": "stand-in",
+      "note": "The partner branch's sign-ups are mostly British and other English speakers outside the US; their meals take the model's US baseline meals, meal mix, emissions and health figures, which may differ in either direction. Either way, probably by less than the branch's own ranges."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Participants recruited by ads cut animal products: animals spared",
+      "actor": "US adults recruited by the charity's ads",
+      "outcome": "animal suffering averted",
+      "sign": "good",
+      "share": 0.041,
+      "decision": "modelled",
+      "rows": [
+        "participants_per_later_year",
+        "meals_per_participant",
+        "own_credited_meals",
+        "outcome_total",
+        "ced_fish",
+        "ced_chicken",
+        "ced_pig"
+      ],
+      "note": "The owner's idea as first modelled: the own branch is about 59% of the value, of which the animals' part is about 8%."
+    },
+    {
+      "route": "The same meals: emissions avoided",
+      "actor": "the same participants",
+      "outcome": "emissions avoided",
+      "sign": "good",
+      "share": 0.29,
+      "decision": "modelled",
+      "rows": [
+        "tco2e_total",
+        "ced_from_tco2e"
+      ],
+      "overlap": "One count of meals (credited_meals) feeds three outcomes in their own units, so no meal is counted twice in any one outcome.",
+      "note": "About 57% of each branch's value; the share here is the own branch's part."
+    },
+    {
+      "route": "The same meals: participants' health",
+      "actor": "the same participants",
+      "outcome": "participants' health",
+      "sign": "good",
+      "share": 0.18,
+      "decision": "modelled",
+      "rows": [
+        "dalys_total",
+        "ced_from_daly"
+      ],
+      "note": "About 35% of each branch's value; the share here is the own branch's part."
+    },
+    {
+      "route": "Partner challenges offer the AI coach to people who already sign up (Veganuary, Challenge 22, ProVeg)",
+      "actor": "Veganuary, Challenge 22, ProVeg and their sign-ups",
+      "outcome": "meals replaced (animals, climate, health)",
+      "sign": "good",
+      "share": 0.355,
+      "decision": "modelled",
+      "rows": [
+        "partner_signups",
+        "partner_reachable_share",
+        "partner_adoption_chance",
+        "partner_optin_share",
+        "partner_participants_per_later_year",
+        "partner_uplift_share",
+        "partner_meals_replaced_per_year",
+        "partner_counterfactual_adj",
+        "partner_attribution_share_shared",
+        "partner_attribution_share",
+        "partner_total_adj",
+        "partner_credited_meals"
+      ],
+      "overlap": "Partner participants are different people from the charity's own ad recruits (the partner groups' newsletters were taken out of organic_per_paid), and only the coach's added persistence over the partner's own challenge is credited, never the challenge's effect; their meals join the one count that feeds the three outcomes.",
+      "note": "The idea's 'near-zero cost per person' version, which ads alone don't use: a second delivery branch (route audit, 2026-12-03). Veganuary's 706,695 sign-ups in 2023 × English-speaking 0.5 × a partner adopting 0.5 × opt-in 0.3 × the later-years scale, × the coach's share of the coached effect 0.7, counterfactual 0.7 and credit 0.5, at about $2 a participant of coaching costs plus integration work. About 41% of the result (+34% on the own branch alone)."
+    },
+    {
+      "route": "Household members eat the participant's plant-based cooking",
+      "actor": "participants' households",
+      "outcome": "meals replaced (animals, climate, health)",
+      "sign": "good",
+      "share": 0.13,
+      "decision": "left-out",
+      "note": "About +15% (0 to +40%) by a quick estimate with no anchor for how far a participant's change reaches the household: left out with its size."
+    },
+    {
+      "route": "Participants' food spending (savings) against taste and effort costs",
+      "outcome": "participants' private welfare",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Gross savings would be large (about +50% at about $1 a meal), but the change is voluntary: those who keep it judge it worth at least its taste and effort costs, those who revert get nothing, so the net private gain is about zero. Said in the write-up rather than counted."
+    },
+    {
+      "route": "Version: other languages and lower-cost countries (Spanish, Portuguese, Hindi)",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: ads cost far less outside the US, so reach per dollar could be 2 to 4 times, and Brazilian beef carries land-use carbon; but the effect comes from a Dutch and Flemish trial whose transfer is weaker there, and meal values differ: a rough ×1.5 to 3 with no anchor for cost per registration or effect. Kept as the gap 'Other languages and countries'; it would be its own model."
+    },
+    {
+      "route": "Harm from a wrong or unsafe answer, and reputational harm",
+      "actor": "participants, other groups' outreach",
+      "outcome": "participants' health; the movement's reputation",
+      "sign": "harm",
+      "decision": "left-out",
+      "note": "Already a gap: the dietitian's review makes it unlikely; unsized (NEDA's Tessa chatbot, 2023, as the precedent)."
+    },
+    {
+      "route": "Ads seen as automated or manipulative, and backfire",
+      "actor": "people who see the ads",
+      "outcome": "meals replaced",
+      "sign": "harm",
+      "decision": "left-out",
+      "note": "Already a gap, unsized."
+    },
+    {
+      "route": "The built-in randomised evaluation informs other challenges' design",
+      "actor": "Veganuary, ProVeg, Challenge 22",
+      "outcome": "meals replaced (others' participants)",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "Unsized, no anchor; it overlaps the partner route where partners adopt the coach because of the evidence."
     }
   ]
 }

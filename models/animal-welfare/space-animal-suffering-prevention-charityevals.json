@@ -3,7 +3,15 @@
   "name": "Avoid spreading suffering into space: making the case for animal-free space food systems (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"USA":0.3,"SWE":0.2,"FRA":0.1,"ITA":0.1,"CAN":0.1,"JPN":0.1,"CHN":0.1},
+  "beneficiaries": {
+    "USA": 0.3,
+    "SWE": 0.2,
+    "FRA": 0.1,
+    "ITA": 0.1,
+    "CAN": 0.1,
+    "JPN": 0.1,
+    "CHN": 0.1
+  },
   "beneficiaries_note": "Our idea model: the mealworms it would keep from being reared for space food, in the programmes its asks reach: NASA's food research and challenge teams (United States), the European team ESA convened on insects as astronaut food (led from the Swedish University of Agricultural Sciences, with Italian co-authors on its 2025 review) and Interstellar Lab (French-founded), the Canadian Space Agency's cricket work and Japanese researchers, with a tenth for Beihang University's Lunar Palace (China), the hardest to move; a judgment, as no programme publishes the insects it rears.",
   "template": "policy-research-meta",
   "estimate_basis": "marginal",
@@ -14,7 +22,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes keeping factory farming and wild-animal suffering from spreading into space; this model takes the gallery's own first option, a small group that maps space-food programmes and makes the case to agencies, research teams and companies for plant, microbial and cultivated foods instead of rearing insects or fish. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per 1,000 dollars: the only animals it can reach within the years the site counts are the mealworms reared for space-food research and closed-habitat tests, about {{row:larvae_hatched_per_year}} a year. The idea's own case, that early choices shape what far larger settlements eat for much longer, lies beyond the years any won change counts here, and is not modelled. Almost every input is a judgment, and the range runs over several orders of magnitude, from zero (where the charity closes) to {{high}}.",
+  "summary": "An idea, not a charity: Sentient Futures' 2027 residency gallery proposes keeping factory farming and wild-animal suffering from spreading into space; this model takes the gallery's own first option, a small group that maps space-food programmes and makes the case to agencies, research teams and companies for plant, microbial and cultivated foods instead of rearing insects or fish. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per 1,000 dollars: within the years the site counts it reaches the mealworms reared for space-food research and closed-habitat tests, about {{row:larvae_hatched_per_year}} a year, a sliver of the larvae farmed on Earth through the prestige space food lends insect farming (a judgment with no anchor), and, in a second branch, research animals whose protection under NASA's own rules it helps keep at their renewal. The idea's own case, that early choices shape what far larger settlements eat for much longer, lies beyond the years any won change counts here, and is not modelled. Almost every input is a judgment, and the range runs over several orders of magnitude, from zero (where the charity closes) to {{high}}.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Avoid spreading suffering into space, an idea for a new charity (2026)",
@@ -128,7 +136,7 @@
       },
       {
         "op": "× {result / (1000 * units_affected_per_year * p_success / cost_total)}",
-        "text": "years of healthy life for each, over the years a won ask counts, after the chance the charity closes and the shared weight of an insect's suffering"
+        "text": "years of healthy life for each, over the years a won ask counts, after the chance the charity closes and the shared weight of an insect's suffering, with Earth's farmed larvae and NASA's research animals added"
       },
       {
         "total": "result|y",
@@ -153,14 +161,155 @@
       "note": "Fish embryos in CNES and Ifremer's tests number a few hundred a test and are left out; crickets, the other insect tested, are read at the mealworm's shared figure. Both small; leaving fish out lowers the result slightly."
     },
     {
-      "what": "Spillovers to Earth: space-food choices moving terrestrial insect farming or alternative proteins",
+      "what": "Spillover to Earth's alternative proteins: programmes choosing microbial or cultivated foods lend those industries a little prestige",
       "handling": "left-out",
-      "note": "A space programme's choice of insects or of microbial and cultivated foods may lend prestige to one industry on Earth; no source sizes it, and its sign follows which way the choice goes. Left out."
+      "note": "The insect side of the spillover is now modelled (earth_ rows). The other side, a space programme's choice of microbial or cultivated foods helping those industries replace some meat on Earth, is left out: no anchor sizes it. Its sign is positive (the charity's asks only move programmes away from animals), so leaving it out lowers the result."
     },
     {
-      "what": "Cost of the changed research to people",
+      "what": "Harm: research value lost when programmes drop an insect module",
       "handling": "left-out",
       "note": "The decisions reallocate fixed research budgets among food options, so payers pay the same, and plant and microbial systems meet crews' needs on current evidence; no cost to people is counted. A real loss of research value would lower the result."
+    },
+    {
+      "what": "A definitive guide, site or course on animals in space draws readers' money and careers into animal work",
+      "handling": "left-out",
+      "note": "The source's third option. Its size depends on where readers' money and careers go, which nothing anchors: $20,000 over five years moved to wild-animal or space-animal work, valued at that work's modelled value, would add about 5% to the result; $1,000 moved at the average value of animal-welfare charities would be many times the whole result, which says how small the counted result is rather than that a guide is likely to move money. Left out; it would raise the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Space agencies, research teams and companies plan crew food without an insect module, so fewer mealworms are reared for space-food research",
+      "actor": "NASA, ESA, CSA, Beihang, habitat-food companies",
+      "outcome": "mealworm larvae not reared for space food",
+      "sign": "good",
+      "share": 0.61,
+      "decision": "modelled",
+      "rows": [
+        "larvae_hatched_per_year",
+        "share_rearing_removed_if_won",
+        "units_affected_per_year",
+        "sads_per_larva_hatched",
+        "p_success",
+        "downstream_value",
+        "food_total_adj",
+        "food_outcome",
+        "sads_insect",
+        "ced_insect"
+      ],
+      "note": "About 22,600 larvae a year affected × 0.99 SADs × the asks won (20%) × 3.96 discounted years × the adjustments (0.11) = about 2,000 insect SADs, about 77 chicken-equivalent days over the budget."
+    },
+    {
+      "route": "Spillover to Earth: space programmes choosing other foods withhold prestige from insect farming, so a few more larvae are not farmed on Earth",
+      "actor": "insect-food firms, their investors and buyers",
+      "outcome": "larvae not farmed on Earth",
+      "sign": "good",
+      "share": 0.25,
+      "decision": "modelled",
+      "rows": [
+        "earth_insects_harvested_per_year",
+        "earth_share_moved_if_won",
+        "earth_units_affected_per_year",
+        "earth_downstream_value",
+        "earth_outcome"
+      ],
+      "overlap": "Earth's farmed larvae are a different population from the larvae reared for space food, and both follow the same won asks under one success step; nothing is counted twice.",
+      "note": "Added in the route audit (2026-12-03): the gap had its sign as 'depends', but the asks only move programmes away from insects. 3.9 trillion larvae harvested a year by 2030 (Rethink Priorities' median) × a judged three in a billion moved (no anchor; from 1e-11 to 3e-7) = about 8,000 a year at a running charity's scale × the same chances = about 31 chicken-equivalent days. Over a fifth, so a branch with a wide range rather than a gap."
+    },
+    {
+      "route": "NASA's rules for vertebrates and cephalopods (NPR 8910.1D, expiring 9 February 2027) renewed, not relaxed",
+      "actor": "NASA's Office of the Chief Health and Medical Officer; NASA-funded labs and commercial partners",
+      "outcome": "suffering of rodents, fish and cephalopods in NASA's work",
+      "sign": "good",
+      "share": 0.09,
+      "decision": "modelled",
+      "rows": [
+        "nasa_animals_per_year",
+        "nasa_rule_protected_share",
+        "nasa_sads_per_animal",
+        "nasa_relaxed_chance_without",
+        "nasa_p_success",
+        "nasa_downstream_value",
+        "nasa_total_adj",
+        "nasa_outcome",
+        "sads_other",
+        "ced_other"
+      ],
+      "note": "The source's second option, which the first build ruled out because federal law covers most of the animals: a reason for a small protected share, not zero. 5,000 animals a year (no anchor) × 5% of their suffering protected only by the rule × 5 SADs × a quarter chance it is relaxed without the charity × 10% that the charity prevents it × 4.45 discounted years × the adjustments = about 12 chicken-equivalent days."
+    },
+    {
+      "route": "Spillover to Earth's alternative proteins: programmes choosing microbial or cultivated foods lend those industries a little prestige",
+      "actor": "alternative-protein firms, investors, buyers",
+      "outcome": "animal-product meals replaced on Earth",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "No anchor; positive sign. Unsized."
+    },
+    {
+      "route": "A definitive guide, site or course on animals in space draws readers' money and careers into animal work",
+      "actor": "readers, donors, would-be advocates",
+      "outcome": "money and careers moved to animal work",
+      "sign": "good",
+      "share": 0.05,
+      "decision": "left-out",
+      "note": "The source's third option; destination-dependent and unanchored: about 5% of the result if $20,000 went to wild-animal work, far more if money reached the average animal-welfare charity. The share is the first estimate."
+    },
+    {
+      "route": "Long-run lock-in: what later, larger settlements eat",
+      "actor": "future settlements' food systems",
+      "outcome": "animals farmed off Earth for decades",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "The idea's main case, beyond the years a won change counts by the site's shared rule. No anchor."
+    },
+    {
+      "route": "Wild-animal suffering from seeding ecosystems or terraforming",
+      "actor": "NASA, COSPAR",
+      "outcome": "wild animals created off Earth",
+      "sign": "good",
+      "decision": "left-out",
+      "note": "Half the source's title (comments in NASA's planetary-protection review); nothing is introduced off Earth within the years counted. No anchor."
+    },
+    {
+      "route": "Fish (Lunar Hatch) and crickets",
+      "actor": "CNES and Ifremer; Carleton University and the Canadian Space Agency",
+      "outcome": "fish and crickets reared",
+      "sign": "good",
+      "share": 0.005,
+      "decision": "left-out",
+      "note": "Crickets are read at the mealworm's figure; fish embryos, a few hundred a test, are left out. Under 1%."
+    },
+    {
+      "route": "Harm: research value lost when programmes drop an insect module",
+      "actor": "space programmes, crews",
+      "outcome": "research value",
+      "sign": "harm",
+      "share": 0.0,
+      "decision": "left-out",
+      "note": "Research budgets are fixed and plant and microbial systems meet crews' needs on current evidence: about zero."
+    },
+    {
+      "route": "Harm: the good in the never-reared larvae's lives",
+      "actor": "larvae",
+      "outcome": "positive experiences not lived",
+      "sign": "harm",
+      "decision": "ruled-out",
+      "note": "Counted through the site's setting for lives that never start (insect_good_never_lived, zero at the default); not a separate route."
+    },
+    {
+      "route": "version: NASA's animal rules as the charity's main ask",
+      "actor": "NASA",
+      "outcome": "research animals' suffering",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "About a seventh the size of the space-food version, so it is a second branch, not the version chosen."
+    },
+    {
+      "route": "version: a guide for laypeople as the charity's main work",
+      "actor": "readers",
+      "outcome": "money and careers moved",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "No anchor for readers' giving or careers; kept as a route left out above, not chosen as the version."
     }
   ],
   "rows": [
@@ -417,6 +566,91 @@
       "explainer": "Larvae hatched a year for space food, times the share the asks would remove, at the share of the hoped-for reach a running charity gets."
     },
     {
+      "id": "earth_insects_harvested_per_year",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Earth's insect farms: insect larvae harvested a year on Earth's farms",
+      "format": "number",
+      "value": {
+        "low": 1500000000000.0,
+        "best": 3900000000000.0,
+        "high": 8000000000000.0
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Rethink Priorities (2024), Investments into insect farming: recent trends and projected production capacity in 2030",
+        "url": "https://rethinkpriorities.org/research-area/investments-into-insect-farming/",
+        "quote": "The median model projection is consistent with 3.9T black soldier fly larvae and mealworms being harvested in 2030, and around 293B larvae being farmed at any time.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Rethink Priorities' median projection for 2030, the middle of the years a won ask counts: 3.9 trillion black soldier fly larvae and mealworms harvested a year; the range is our reading of its simulations' spread (half of them between about 2 and 6 trillion)."
+    },
+    {
+      "id": "earth_share_moved_if_won",
+      "domain": "share",
+      "section": "reach",
+      "label": "Earth's insect farms: share of those larvae no longer farmed if every ask were won",
+      "format": "small",
+      "value": {
+        "low": 1e-11,
+        "best": 3e-09,
+        "high": 3e-07
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, with no anchor: no study measures how a space programme's food choice moves insect farming on Earth. Space agencies' insect tests are cited by insect-food firms and their investors as a sign of the food's future (the reason the source gives for keeping animals out of space food), so programmes choosing plant, microbial or cultivated foods instead withhold a little of that prestige; the charity's asks only ever move programmes away from insects, so the sign is positive. The prestige bears mainly on insects for human food (mealworms, crickets), a minority of the larvae (most are black soldier flies for feed), and on investors' and buyers' choices only slightly: three in a billion of the larvae, about ten thousand a year, from a hundred-billionth (no effect) to three in ten million (a visible signal in a young industry). It spans four orders of magnitude because nothing narrows it."
+    },
+    {
+      "id": "earth_units_affected_per_year",
+      "section": "reach",
+      "label": "Earth's insect farms: larvae a year no longer farmed on Earth if every ask were won",
+      "format": "number",
+      "formula": "earth_insects_harvested_per_year * earth_share_moved_if_won * scale_share_if_running",
+      "explainer": "Larvae harvested a year on Earth × the share the won asks' signal moves × the share of the hoped-for reach a running charity gets."
+    },
+    {
+      "id": "nasa_animals_per_year",
+      "domain": "positive",
+      "section": "reach",
+      "label": "NASA's rules: vertebrates and cephalopods used a year in NASA-run and NASA-funded work",
+      "format": "number",
+      "value": {
+        "low": 1000,
+        "best": 5000,
+        "high": 20000
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, with no anchor: NASA publishes no total, and the USDA's annual reports, which list NASA's registered facilities, leave out the bred mice and rats that are most of the animals. The rule (NPR 8910.1D) covers every vertebrate and higher-order cephalopod in work NASA runs, funds or supports with its resources, in its own and commercial facilities, aircraft and spacecraft: rodents flown on the ISS's Rodent Research missions and their ground controls, mice irradiated at the NASA Space Radiation Laboratory, fish and other animals in funded university studies. 5,000 a year, from 1,000 to 20,000."
+    },
+    {
+      "id": "nasa_rule_protected_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "NASA's rules: share of those animals' suffering the rules protect beyond federal law and policy",
+      "format": "percent",
+      "value": {
+        "low": 0.01,
+        "best": 0.05,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "NASA, NPR 8910.1D Care and Use of Animals (effective 9 February 2022, expiring 9 February 2027)",
+        "url": "https://nodis3.gsfc.nasa.gov/npg_img/N_PR_8910_001D_/N_PR_8910_001D_.pdf",
+        "quote": "NPR defines procedures and specific NASA requirements levied in addition to the applicable Federal, state, and local animal welfare laws and regulations, policies, and guidelines.",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Our judgment: most of these animals are already covered by the Animal Welfare Act, the Public Health Service policy and institutions' animal care committees, which stay whatever NASA's own rule says; the rule adds NASA's own review board and requirements, cephalopods (no federal law covers them) and commercial partners' flights. The share of the animals' suffering that would be lost if the rule were relaxed is small: 5%, from 1% to 20%."
+    },
+    {
+      "id": "nasa_sads_per_animal",
+      "section": "reach",
+      "label": "NASA's rules: suffering in a research animal's use",
+      "format": "number",
+      "formula": "@sad_factors.sads_per_lab_rodent_2026",
+      "unit": "SADs / animal",
+      "explainer": "The shared figure for a laboratory mouse or rat (facts: sad_factors.sads_per_lab_rodent_2026), the bulk of the animals; fish and cephalopods are read at it."
+    },
+    {
       "id": "share_of_rearing_lived",
       "section": "effect",
       "label": "Share of the rearing a larva hatched lives",
@@ -499,10 +733,76 @@
     {
       "id": "downstream_value",
       "section": "effect",
-      "label": "Suffering of the larvae kept from being farmed, before adjustments (SADs)",
+      "label": "Space food: mealworms' suffering averted, before adjustments",
       "format": "number",
       "formula": "units_affected_per_year * sads_per_larva_hatched * p_success * discounted_years",
       "explainer": "Larvae a year the asks would keep from being farmed × the suffering in each one's farmed life × the share of the asks won × the years counted, discounted. No cost of the change to people is counted: the decisions are which food options a fixed research budget tests, so their payers pay the same, and plant and microbial systems meet crews' needs as well on current evidence (the analogue study and NASA's challenge above), so no loss to crews is counted either."
+    },
+    {
+      "id": "earth_downstream_value",
+      "section": "effect",
+      "label": "Earth's insect farms: larvae's suffering averted, before adjustments",
+      "format": "number",
+      "formula": "earth_units_affected_per_year * @sad_factors.sads_per_farmed_mealworm * p_success * discounted_years",
+      "explainer": "Larvae a year no longer farmed on Earth × the suffering in a farmed mealworm's life (facts: sad_factors.sads_per_farmed_mealworm; a black soldier fly larva's is similar) × the share of the asks won × the years a won ask counts, discounted: the same won asks as the space-food branch, a different population."
+    },
+    {
+      "id": "nasa_relaxed_chance_without",
+      "domain": "share",
+      "section": "effect",
+      "label": "NASA's rules: chance the rules are relaxed or lapse at renewal without the charity",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, with no anchor: the rule expires on 9 February 2027 (the document cited), and the source reports that NASA's administrator opened a deregulatory review in September 2026. Most NASA directives are renewed or extended much as they were; a review aimed at cutting rules raises the chance this one is weakened or left to lapse. A quarter, from 5% to a half."
+    },
+    {
+      "id": "nasa_p_success",
+      "domain": "share",
+      "section": "effect",
+      "label": "NASA's rules: chance the charity keeps them from being relaxed",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, with no anchor: the chance that comments and meetings from the charity, starting during the residency in February and March 2027, keep the rule from being weakened where it would otherwise be. Low because the rule expires before the charity is set up (an extension or the next revision is the realistic target) and other voices (PETA, White Coat Waste Project, research institutions) also weigh in. 10%, from 2% to 30%."
+    },
+    {
+      "id": "nasa_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "NASA's rules: years from the gift until a kept rule matters",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the renewal or its first revision falls in 2027 or 2028. A year, from half a year to two. Discounted at the shared rate."
+    },
+    {
+      "id": "nasa_discounted_years",
+      "section": "effect",
+      "label": "NASA's rules: years counted, discounted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -nasa_years_until_effect",
+      "explainer": "The site's standard years a won rule counts, discounted from when it takes effect."
+    },
+    {
+      "id": "nasa_downstream_value",
+      "section": "effect",
+      "label": "NASA's rules: research animals' suffering averted, before adjustments",
+      "format": "number",
+      "formula": "nasa_animals_per_year * nasa_rule_protected_share * nasa_sads_per_animal * nasa_relaxed_chance_without * nasa_p_success * nasa_discounted_years",
+      "explainer": "Animals a year × the share of their suffering the rule protects × the suffering in each one's use × the chance the rule would be relaxed without the charity × the chance the charity prevents it × the years counted. No cost to people is counted: keeping a rule that exists costs research little beyond what it costs now. The charity's chance of closing is the shared success step below; a running charity's scale is not applied, since this ask comes first."
     },
     {
       "id": "evidence_adj",
@@ -521,10 +821,10 @@
       "explainer": "No organisation was found asking space programmes to keep animals out of their food systems. PETA has issued press releases asking NASA and a planned space hotel for vegan menus (shelf-stable food, not food systems); the Center on Long-Term Risk, the Center for Reducing Suffering and a few academics (Futures, 2024) have written on animals in space settlement without working with programmes; alternative-protein firms (Solar Foods, Aleph Farms) promote their own foods. None reaches the same decisions in the years counted. Programmes that would drop insects anyway are the reach's question (share_rearing_removed_if_won), and changes that would have come later anyway the years-counted slider's ($win_years_counted)."
     },
     {
-      "id": "attribution_share_shared",
+      "id": "food_attribution_share_shared",
       "domain": "share",
       "section": "adjustments",
-      "label": "The charity's share among those who campaigned for the same decisions",
+      "label": "Space food and Earth's insect farms: the charity's share among those who did the same work",
       "format": "percent",
       "value": {
         "low": 0.5,
@@ -549,13 +849,53 @@
       "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): here the agencies, research teams and companies whose decisions carry out the asks."
     },
     {
-      "id": "attribution_share",
+      "id": "food_attribution_share",
       "section": "adjustments",
-      "label": "Attribution share used",
+      "label": "Space food and Earth's insect farms: the share credited",
       "format": "percent",
       "credit": "win",
-      "formula": "attribution_share_shared * mobiliser_share",
+      "formula": "food_attribution_share_shared * mobiliser_share",
       "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with the agencies and companies that decide (docs/normalization.md 2.24)."
+    },
+    {
+      "id": "nasa_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "NASA's rules: the charity's share among those who did the same work",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: on NASA's animal rules others weigh in too (PETA and White Coat Waste Project campaign on federal animal labs; research institutions on the burden of rules), so a rule kept is partly theirs. 60%, from 30% to 90%."
+    },
+    {
+      "id": "nasa_attribution_share",
+      "section": "adjustments",
+      "label": "NASA's rules: the share credited",
+      "format": "percent",
+      "formula": "nasa_attribution_share_shared * mobiliser_share",
+      "credit": "win",
+      "explainer": "The share among co-advocates times the mobiliser's share: the rest stays with NASA, which keeps and applies the rule."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "The charity's share among those who did the same work (average of the branches)",
+      "format": "percent",
+      "formula": "((downstream_value + earth_downstream_value) * food_attribution_share_shared + nasa_downstream_value * nasa_attribution_share_shared) / (downstream_value + earth_downstream_value + nasa_downstream_value)",
+      "explainer": "Outcome-weighted average of the branches' shares, for reading only: each branch applies its own."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "The share credited (average of the branches)",
+      "format": "percent",
+      "formula": "attribution_share_shared * mobiliser_share",
+      "credit": "win",
+      "explainer": "Outcome-weighted average of the branches' shares (food_attribution_share, nasa_attribution_share), for reading only: each branch applies its own."
     },
     {
       "id": "organisation_success",
@@ -608,12 +948,28 @@
       "explainer": "The shared missing-data step (docs/normalization.md 2.12): no charity runs this yet, so nothing is measured; reach, the chance of winning and the suffering spared rest on judgments and the research literature."
     },
     {
+      "id": "food_total_adj",
+      "section": "adjustments",
+      "label": "Space food and Earth's insect farms: the adjustments combined",
+      "format": "percent",
+      "formula": "evidence_adj * counterfactual_adj * food_attribution_share * success_adj * missing_data_adj",
+      "explainer": "The product of the adjustments above, with the branch's own credited share."
+    },
+    {
+      "id": "nasa_total_adj",
+      "section": "adjustments",
+      "label": "NASA's rules: the adjustments combined",
+      "format": "percent",
+      "formula": "evidence_adj * counterfactual_adj * nasa_attribution_share * success_adj * missing_data_adj",
+      "explainer": "The same adjustments with the branch's own credited share: one charity, one success step. The counterfactual of a rule NASA would have kept anyway is in nasa_relaxed_chance_without."
+    },
+    {
       "id": "total_adj",
       "section": "adjustments",
       "label": "Total adjustment",
       "format": "percent",
       "formula": "evidence_adj * counterfactual_adj * attribution_share * success_adj * missing_data_adj",
-      "explainer": "The product of the adjustments above."
+      "explainer": "The outcome-weighted average of the branches' combined adjustments (food_total_adj, nasa_total_adj), for reading only: the outcome takes each branch's own."
     },
     {
       "id": "insect_good_never_lived",
@@ -625,12 +981,36 @@
       "explainer": "None counted. The larvae the asks keep from being farmed are lives that never start; their suffering counts in full above, and any good in them would count only through the setting for lives that never start (docs/normalization.md 2.25). There is no sourced figure for the size or sign of a farmed insect's good time, so, as for wild animals, this is 0."
     },
     {
+      "id": "food_outcome",
+      "section": "outcome",
+      "label": "Space food: mealworms' suffering averted",
+      "format": "number",
+      "formula": "downstream_value * food_total_adj - insect_good_never_lived",
+      "explainer": "The larvae's suffering averted after the adjustments, less the good in their lives that never start (none counted). 2026 SADs."
+    },
+    {
+      "id": "earth_outcome",
+      "section": "outcome",
+      "label": "Earth's insect farms: farmed larvae's suffering averted",
+      "format": "number",
+      "formula": "earth_downstream_value * food_total_adj",
+      "explainer": "Earth's larvae's suffering averted, after the same adjustments as the won asks it follows from. 2026 SADs."
+    },
+    {
+      "id": "nasa_outcome",
+      "section": "outcome",
+      "label": "NASA's rules: research animals' suffering averted",
+      "format": "number",
+      "formula": "nasa_downstream_value * nasa_total_adj",
+      "explainer": "After the branch's adjustments. 2026 SADs."
+    },
+    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "Suffering averted (SADs)",
       "format": "number",
-      "formula": "downstream_value * total_adj - insect_good_never_lived",
-      "explainer": "The larvae's suffering averted after the adjustments, less the good in their lives that never start (none counted). 2026 SADs, with no species weight: the species step below weighs insects."
+      "formula": "food_outcome + earth_outcome + nasa_outcome",
+      "explainer": "The three branches' suffering averted, 2026 SADs with no species weight: the species step below weighs insects and research animals."
     },
     {
       "id": "sads_per_dollar",
@@ -681,12 +1061,20 @@
       "explainer": "The per-dollar result times your dollar's share. An idea's dollar is a forecast (estimate_basis marginal), so no next-dollar step applies."
     },
     {
+      "id": "insect_sads_share",
+      "section": "species",
+      "label": "Insects' share of the suffering averted",
+      "format": "percent",
+      "formula": "(food_outcome + earth_outcome) / outcome_total",
+      "explainer": "The mealworms for space food and Earth's farmed larvae, against the research animals of NASA's rules."
+    },
+    {
       "id": "sads_insect",
       "section": "species",
       "label": "SADs averted per dollar you give: insects",
       "format": "small",
-      "formula": "sads_per_donor_dollar",
-      "explainer": "All of the result is insects' suffering: the mealworm larvae kept from being farmed."
+      "formula": "sads_per_donor_dollar * insect_sads_share",
+      "explainer": "The insects: the mealworms kept from being farmed for space food and the larvae no longer farmed on Earth."
     },
     {
       "id": "ced_insect",
@@ -697,12 +1085,28 @@
       "explainer": "The shared species step on 2026 SADs, whose species weight is 1: in our view days of a larva's pain counted as a chicken's with the shared insect welfare range (facts: welfare_ranges.insect_vs_chicken, Rethink Priorities' black soldier fly median, from the silkworm's to the bee's), which already allows for the chance that a mealworm is not sentient. Rethink Priorities has no estimate for beetles."
     },
     {
+      "id": "sads_other",
+      "section": "species",
+      "label": "SADs averted per donor dollar: research animals",
+      "format": "small",
+      "formula": "sads_per_donor_dollar * (1 - insect_sads_share)",
+      "explainer": "The rodents, fish and cephalopods in NASA's work."
+    },
+    {
+      "id": "ced_other",
+      "section": "species",
+      "label": "Chicken-equivalent pain days per donor dollar: research animals",
+      "format": "small",
+      "formula": "sads_other / @aim_sads.other_2026 * if($rp_species_weights, @welfare_ranges.other_vs_chicken, @aim_sads.other_2026 / @aim_sads.chicken_2024)",
+      "explainer": "The shared species step on 2026 SADs, whose species weight is 1 (normalization.md 2.4): in our view a rodent's days of pain counted with the site's stand-in for mammals Rethink Priorities didn't estimate (a chicken)."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "number",
-      "formula": "ced_insect",
-      "explainer": "The insects' chicken-equivalent pain days: the model's result."
+      "formula": "ced_insect + ced_other",
+      "explainer": "The insects' and the research animals' chicken-equivalent pain days: the model's result."
     }
   ],
   "output": {
@@ -714,7 +1118,8 @@
       "unit": "sad"
     },
     "species": [
-      "insect"
+      "insect",
+      "other"
     ]
   }
 }

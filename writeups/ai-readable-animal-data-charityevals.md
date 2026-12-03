@@ -12,6 +12,31 @@ The model counts the charity that would carry the project on after the residency
 
 ### How the impact would happen
 
+Every route by which the idea could do good or harm, with its decision. The shares are each route's rough part of the total at the defaults, counting the two harms left out.
+
+| Route | Decision | Rough share | Why |
+|---|---|---|---|
+| Shoppers' agents buy certified eggs | modelled | 4% | the version chosen |
+| Cage-free hens' extra feed emissions (a harm) | modelled | 5% | the shared figure; it cancels the hens' gain at the defaults |
+| Shoppers' agents buy chicken from certified farms | modelled | 6% | carries the result |
+| Conventional eggs and chickens still sold to other buyers (a harm) | modelled | 2% | the shared leakage figures |
+| Foodservice and institutional purchasing agents | catch-all | 2% | a share of the shoppers' part |
+| Pledge accountability through readable ChickenWatch data | left out | 1% (about +15% of the result) | the source's named example; no anchor for readability's effect on pledges kept |
+| AI models' knowledge of welfare facts | left out | under 1% | facts, not training for care |
+| Welfare tools built faster on the data | left out | unsized | the source's first reason; no anchor |
+| Other products | left out | under 1% | no shared figures for most |
+| Extra higher-welfare animals raised because of the leakage (a harm) | left out, waiting for a site-wide rule | 69% | would turn the result negative; no model with a market leakage counts it yet |
+| Slower-growing breeds' extra emissions (a harm) | left out, waiting for a site-wide rule | 12% | could turn the result negative; no broiler model counts it yet |
+| Extra barns and energy for chickens given more space | left out | small | no shared figure |
+| Shoppers' higher prices | ruled out | — | a premium paid for a product preferred is not a loss |
+| Versions: datasets for welfare tools; pledge data as the main work | ruled out | — | no anchor; or weaker at the defaults |
+
+**The version chosen.** Opening certification data to shopping agents is ours: it is the version with an anchored chain, and the source's named example, pledge accountability, is weaker at the defaults because its cage-free part nets to about zero. The pledge route and the shoppers' route act on different birds (pledged supply chains against shoppers' own purchases), so the left-out estimate is not a second count of the same birds.
+
+**Two harms larger than the result.** The extra animals raised because of the leakage and the slower breeds' emissions are each larger than everything counted, and either could turn the result negative. They are left out only because no model on the site counts them yet; the site's rule is that a route every model of a family leaves out is settled for the whole family first, and both have proposals waiting (2026-12-01). Until they are settled, the result's sign rests on them.
+
+**The ceiling.** The model credits about {{row:chk_animals_affected}} chickens and {{row:egg_animals_affected}} hens a year once the data is in use, a small share of the US flocks, so no route claims more than a small organisation could.
+
 AI agents now shop for people: online grocery reached a record 20.9% of US grocery spending in the third quarter of 2026 ([Brick Meets Click](https://www.supplychain247.com/article/online-grocery-sales-q3-2026-delivery-growth/other)), and Morgan Stanley expects agents to make about 10% to 20% of US e-commerce by 2030, with groceries leading ([Digital Commerce 360, on Morgan Stanley's estimate](https://www.digitalcommerce360.com/2025/12/09/morgan-stanley-ai-agentic-shoppers-385-billion-online-sales/)). An agent picks from what it can read. Experiments with frontier shopping agents find their choices move with what listings say, with endorsements and with small edits to descriptions ([Allouah et al.](https://arxiv.org/abs/2508.02630)), and agents rarely weigh animal welfare unless asked ([CaML's travel-agent benchmark](https://huggingface.co/papers/2606.18142)). So a shopper who tells an agent to buy higher-welfare eggs or chicken gets them only where the listing says so plainly. Egg listings mostly do ("cage-free", "free-range"); chicken listings mostly don't: "natural", "no antibiotics ever" or an unaudited "humanely raised" don't separate the few certified products from conventional ones. With the certification data in reach, more of those purchases go to hens out of cages and chickens from higher-welfare farms, and producers raise more animals that way and fewer the conventional way. The platforms that take the data in, the shoppers who pay the premium and the farms carry the change out, so they share the credit.
 
 ### How the model works
@@ -48,6 +73,7 @@ About a fifth of the simulation's draws are zero (the new charity closes), and a
 
 - AI models' knowledge of welfare facts once the advocacy datasets are crawlable (companies' pledges in ChickenWatch, facility maps, countries' laws in Wikidata), and what better answers change for journalists, investors and campaigners: the source's other reason, with no anchor to size it. It would raise the result.
 - Faster, better-checked welfare tools built on the data: raises it.
+- **Pledge accountability.** With ChickenWatch's commitment data readable, AI assistants, journalists, investors and campaigners can check whether a company kept its pledge. Only the Better Chicken Commitment part would count at the defaults (the cage-free part nets to about zero); at one in a hundred thousand of the roughly two billion pledged broilers moved a year sooner, it would add about 15%. No anchor sizes readability's effect on pledges kept, so it is left out; it would raise the result.
 - Pork, beef, dairy, turkey, fish and processed foods with egg: small certified shares and no shared suffering figures for most; would raise it a little.
 - **The extra greenhouse gases of slower-growing chicken breeds (a site-wide proposal).** Slower-growing breeds eat more feed per kilogram of meat: Wageningen's study of the European Chicken Commitment found 6% more emissions at farm level and 11% after processing ([Faunalytics' summary](https://faunalytics.org/the-impact-of-the-european-chicken-commitment/)), a study by ADAS for the UK farmers' union 23% to 24% more. On about 6 kg CO2e for a conventional US bird that is about 0.6 kg a bird (0.25 to 1.7). At the site's climate conversion this could outweigh a bird's welfare gain: at 0.6 kg this model's result would be about −5e-6 years per $1,000. No broiler model on the site counts it yet, so it is left out here too, and we propose adding it as one shared figure read by every model that moves broilers to the Better Chicken Commitment's breeds.
 - **The extra higher-welfare animals raised because of the leakage (a site-wide proposal).** Where conventional hens and chickens are still raised for other buyers, the animals the agents buy are extra, each with most of its suffering and a whole animal's emissions; the leakage rows count only the welfare gain lost. On the model's own leakage, about 0.24 extra chickens per switch at about 6 kg CO2e each would take the result to about −3e-5 years per $1,000 (about −3.3e-5 with their remaining suffering); even 5% extra birds turns it negative (about −4e-6), and the eggs' 10% leakage adds more of the same. The other view is that feed, housing and other inputs are shared across welfare tiers, so conventional supply may fall nearly one for one and few extra birds are raised. No model with a market leakage counts these animals yet, so they are left out here too, and we propose that the site either counts them in every such model or rules that a switch between welfare tiers raises no extra animals.
@@ -70,7 +96,7 @@ The lows were fixed too: the US salary anchor for the data costs, USDA's current
 
 The second round (audit-r2.md) confirmed those fixes and found one medium problem: the extra chickens the new chicken leakage implies were left out unsized, though on the model's own figures they would turn the result negative by about ten times its size. They are now sized in the summary, the story and What isn't modelled, and filed as a site-wide proposal, as the breeds' emissions were. The platforms' wait now follows the hosted data's (a lag of about a year, within the budget's years), and the remaining wording was fixed.
 
-The third round (audit-r3.md) confirmed the fixes and found no high or medium problem.
+The third round (audit-r3.md) confirmed the fixes and found no high or medium problem. A route audit on 2026-12-03 listed every route from the source and the lenses before reading the model; it sized pledge accountability (now in the routes table, left out with its size) and confirmed the two harms left out pending site-wide rules, and the routes table above records every decision.
 
 ### Sources
 
