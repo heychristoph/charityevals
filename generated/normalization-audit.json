@@ -26,7 +26,7 @@
   "checked": 664,
   "violations": [],
   "how": "Every row a model wrote itself (variants: only rows they override): assumptionDeps ∩ {$daly_per_sad, $daly_per_wellby, $sads_per_animal_spared, $chicken_vs_person, $daly_per_disabling_day, $deaths_per_tco2e, $climate_heat_share, $climate_heat_death_delay} must be empty, and $uov_per_daly only where evaluator.assumptions pins it. Bridges are exempt (docs/normalization.md 2.6): a row in an ours section whose formula is exactly <input> * (<to_common of a ranked unit>) / (<to_common of the output unit>), which the output unit's conversion cancels, so the outcome in <input> reaches the headline through its own unit's shared conversion; WELLBY models' wellbys_from_uov = uov_valued_outside_wellbys / ($daly_per_wellby * $uov_per_daly) is the bridge from uov (INV-17), and what it converts reads no WELLBY rate. Rows a bridge reads besides its input (a tco2e bridge's air_pollution_weight) are held to the conversion-row rule below. The one sanctioned way a model shapes its conversion is a row the unit's to_common names by a fixed id (tco2e: air_pollution_weight, docs/normalization.md 2.5): it must sit in an ours section, and neither it nor any row feeding it may read a shared assumption.",
-  "waived": 5,
+  "waived": 2,
   "failing_models": []
  },
  {
@@ -53,10 +53,10 @@
   "id": "INV-3",
   "title": "Every animal model passes through the species step, once per species, from the shared table",
   "status": "checked",
-  "checked": 77,
+  "checked": 76,
   "violations": [],
   "how": "Animal models (not money movers, `beneficiaries: \"destinations\"`, which read their destinations live) must report in ced and declare output.species. For each species s there is a row ced_<s> whose formula equals the standard template (AIM SADs: sads_<s> / @aim_sads.<s>_<v> * if($rp_species_weights, @welfare_ranges.<s>_vs_chicken, @aim_sads.<s>_<v> / @aim_sads.chicken_2024), v the SAD version, 2024, 2025 or 2026 (weight 1: ACE's 2026 SADs carry none), whose weight is built into the figure; a second version for the same species goes in ced_<s>_<v> on sads_<s>_<v>; raw days: pain_days_<s> * @welfare_ranges.<s>_vs_chicken) up to whitespace, reads @welfare_ranges.<s>_vs_chicken and feeds the output. No other row reads @welfare_ranges.* or @aim_sads.*. Not checked: that every path from a SAD or pain-day row to the output passes through a ced_* row (rows carry no unit to tell).",
-  "waived": 5,
+  "waived": 2,
   "failing_models": []
  },
  {
@@ -66,17 +66,17 @@
   "checked": 664,
   "violations": [],
   "suppressed": {
-   "input equals a shared value but its label doesn't resemble the shared one's": 794419,
-   "input equals a house-constant fact but under another label": 33679,
-   "round value (one significant digit) and labels only loosely alike": 949,
-   "formula constant equals a shared value but is short (< 5 significant digits, or an integer) and the row label doesn't resemble it": 67786,
+   "input equals a shared value but its label doesn't resemble the shared one's": 809757,
+   "input equals a house-constant fact but under another label": 33687,
+   "round value (one significant digit) and labels only loosely alike": 990,
+   "formula constant equals a shared value but is short (< 5 significant digits, or an integer) and the row label doesn't resemble it": 68133,
    "input equals a country fact but is about another place": 100,
-   "input within 0.2% of a shared value (not equal) and labels only loosely alike": 49,
-   "formula constant is short (one or two significant digits) and the row label only loosely resembles the shared one": 96,
+   "input within 0.2% of a shared value (not equal) and labels only loosely alike": 50,
+   "formula constant is short (one or two significant digits) and the row label only loosely resembles the shared one": 115,
    "shared label too generic (under three significant words) for a loose match": 10
   },
   "how": "Facts have no `match` pattern yet, so (a) an input row is flagged when its value equals a fact's or assumption's low/best/high (within 0.2%) AND its id+label shares at least two significant words (half the smaller label) with the fact's label, or uses one of the synonyms for it (ln(consumption) or a doubled income for $uov_per_ln_consumption; a DALY or disability weight or (DW) for the GBD weights; GiveDirectly's cost-effectiveness or a cash benchmark for @cash); near-equal (not equal) values without a synonym, one-significant-digit values (0.5, 1000) and facts with generic labels (\"Average household size\") need closer labels (50%, 60%, 75% of the larger word set); a country fact (givewell_kenya…) only matches rows naming that country; (b) a formula constant outside lint's ALLOWED_LITERALS is flagged when it equals a fact's or assumption's best value exactly and either has 5+ significant digits and isn't an integer (116.25262, 73.1914) or the row label resembles the shared label. Rows a model wrote itself only (variants: overrides). The evaluator's own number is still a violation: it belongs in `published` on a row that reads the fact. Heuristic by nature (values and words, not meaning); it can't see a copy whose label uses other words (\"CFR\" for case fatality rate), a copy rounded beyond 0.1% or rescaled (a percent written as 12, a rate per 1,000), a short formula constant under an unlike label, a shared number that isn't in facts/ or assumptions yet, or a country fact for a place outside its list; and a matching label can still be a coincidence (normalization-waivers.json).",
-  "waived": 123,
+  "waived": 138,
   "failing_models": []
  },
  {
@@ -193,7 +193,7 @@
   "id": "INV-12",
   "title": "Money moved and career changes are valued one way",
   "status": "partial",
-  "checked": 103,
+  "checked": 104,
   "violations": [],
   "how": "Every model (not variants) whose native unit or a row on the path to the output names money moved, raised, influenced, affected or shifted, a leverage ratio, a gross multiplier or donations from effectiveness-focused donors must reach its output through the shared row moved_dollar_value, with the shared formula (destinations across causes, or global health only); every shared row it has (value_global_health, value_livelihoods, value_tlycs_recommended, prior_dollar_value, new_money_share, mobiliser_share, moved_dollar_net_value, shifted_dollar_value, informed_money_value) must have the shared formula word for word (prior_dollar_value: GiveDirectly for a model filed under global health, an ordinary charity of its own cause for any other, @meta.prior_vs_cash * #givedirectly / #cause:global-health * #cause:<cause>); for a mover whose own split spans several causes, prior_dollar_value may instead be each cause's ordinary charity in the split's shares (@meta.prior_vs_cash * #givedirectly / #cause:global-health * (@meta.<share> * #cause:<cause>) / (@meta.<share>)); moved_dollar_net_value must be on the path, unless the result is already counterfactual dollars of effective donations (CEARCH) or is spending research or advice changed, all shifted, through informed_money_value = informed_money * shifted_dollar_value * evidence_adj * missing_data_adj (evidence_adj a row, missing_data_adj = $missing_data_discount, and the model's own informed_money, the money changed, never read by donor_cost_share: all shifted, it brings no new money); no other row on the path may read prior_dollar_value but as a factor of a product (a cost valued where money would have gone, which then multiplies by mobiliser_share too; the gain of money all shifted is shifted_dollar_value); a result already in counterfactual dollars multiplies by mobiliser_share on its path (the net, shifted and career formulas carry it: docs/normalization.md 2.24, INV-22); a second destination set (rows <set>_moved_dollar_value and the rest) has the main set's rows word for word with the prefix on every set row and on its own money rows, over value_global_health, value_livelihoods, value_tlycs_recommended, under the same rules; and every row on its path stating an organisation's chance of success must read @meta.success_chance_new_org. A row on the path about career changes needs the shared career_change_value = career_forgone_pay * career_years * career_employer_value * career_counterfactual_share * mobiliser_share. Labels stand in for meaning, so money moved under other words isn't seen, and a charity's own fundraising or a funder's value-of-information sheet is waived with its reason.",
   "waived": 2,
@@ -213,7 +213,7 @@
   "id": "INV-14",
   "title": "No house constant without a shared fact",
   "status": "partial",
-  "checked": 17674,
+  "checked": 17662,
   "violations": [],
   "how": "Input rows on the path to the output (not variants) are grouped by whose figure it is (an evaluator, or charityevals; SoGive's copies of GiveWell's sheets count as GiveWell's), by label (significant words, place names and \"overall\" dropped) and by value: a group spanning five or more models is a constant copied by hand. It becomes a shared fact (facts/*.json) that every copy reads (GiveWell's: facts/givewell_common.json; our staff-pay defaults: facts/staff_pay.json). Round structural numbers lint allows in formulas (0, 1, 0.5, 100, 1000, 100000, 1000000, 12, 52, 365, 365.25, 0.000001: no adjustment, a hypothetical $1,000, months in a year) aren't house constants, nor is a number that defines its row (an arbitrary or hypothetical donation's size; a scenario whose label states its value, \"10x bar\" = 10). Rows reading a fact are formulas and never counted, nor are copies that can't move their model's result (a switched-off branch's placeholder); the same number under different labels, or from different evaluators, is a coincidence, not a copy.",
   "waived": 26,
@@ -233,7 +233,7 @@
   "id": "INV-17",
   "title": "Deaths in WELLBY models don't move with the WELLBY rate",
   "status": "checked",
-  "checked": 176,
+  "checked": 175,
   "violations": [],
   "how": "WELLBY models (not variants) that value a death (a row on the path reads @moral_weights.* or $life_value_multiplier) must value it in units of value in uov_valued_outside_wellbys and put it into WELLBYs only in wellbys_from_uov = uov_valued_outside_wellbys / ($daly_per_wellby * $uov_per_daly) (in an ours section; INV-2b), which the unit's conversion ($daly_per_wellby * $uov_per_daly) cancels. Checked by computation: the deaths' part of the headline (headline − headline with uov_valued_outside_wellbys = 0) doesn't move when $daly_per_wellby is ×1.5, and the rest (every bridge's input at 0) doesn't move with $life_value_multiplier. Any other model with a bridge from uov (docs/normalization.md 2.6) values its deaths only upstream of that bridge.",
   "waived": 0,
