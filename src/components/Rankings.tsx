@@ -139,7 +139,7 @@ export default function Rankings({ cause, owner, ideas = false }: { cause?: stri
     <>
     {filtering && (
       <p className="r-filter small muted" role="status">
-        Only charities tax-deductible in {where}: {results.length} of the {givingCharities.length} we've checked so far. Change it in Your values.
+        Only charities tax-deductible in {where}: {results.length} of the {givingCharities.length} we've checked. Change it in Your values.
       </p>
     )}
     <figure className="rankings" aria-labelledby={captionId} data-awaits-values>
