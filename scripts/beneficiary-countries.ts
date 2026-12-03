@@ -292,6 +292,7 @@ const OURS: Record<string, { b: Beneficiaries; note: string }> = {
   "govai-charityevals": { b: "world", note: "Our build: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "institute-for-ai-policy-and-strategy-charityevals": { b: "world", note: "Our build: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "mats-charityevals": { b: "world", note: "Our build: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
+  "horizon-institute-for-public-service-charityevals": { b: "world", note: "Our build: an AI or pandemic catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "epoch-ai-charityevals": { b: "world", note: "Our build: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "frontier-capabilities-observatory-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "threat-modeling-institute-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
