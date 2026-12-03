@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "controlai",
   "owner": "charityevals",
-  "summary": "ControlAI (a London nonprofit company with a small US arm) campaigns to prevent superintelligent AI from being built: it briefs lawmakers in the UK, the US, Canada and Germany and asks them to back its campaign, drafts legislation, and runs a public campaign of messages to lawmakers, creator videos and media. This model covers all its work in 2025; its UK accounts leave out the income and expenditure account, so the spending, about {{row:total_expenses}}, is our estimate from its staff and their cost. At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: each dollar is valued as a typical project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament's experts), scaled by how far its self-reported outputs (110+ UK parliamentarians backing its statement by January 2026, 160,000+ messages to lawmakers) beat or trail a typical project, with deaths valued like every death and the future lost counted only where you count lives that never start (0% by default). No law was won in 2025 (its UK bill was introduced only in September 2026), so nothing is credited as a policy win; the biggest swings are the chance AI ends humanity's future (the slider), whether any of the work counts as aimed at misuse (none by default) and the cut per dollar, whose range runs ten times either way. Every branch is discounted for missing data, since no outcome on the risk is measured. Gifts to ControlAI are not tax-deductible anywhere, and it takes gifts of $100,000 or more only.",
+  "summary": "ControlAI (a London nonprofit company with a small US arm) campaigns to prevent superintelligent AI from being built: it briefs lawmakers in the UK, the US, Canada and Germany and asks them to back its campaign, drafts legislation, and runs a public campaign of messages to lawmakers, creator videos and media. This model covers all its work in 2025; its UK accounts leave out the income and expenditure account, so the spending, about {{row:total_expenses}}, is our estimate from its staff and their cost. At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its plausible range: each dollar is valued as a typical project's cut in the forecast risk of an AI catastrophe (Rethink Priorities' cross-cause model, the Existential Risk Persuasion Tournament's experts), with the briefings scaled by how far their self-reported outputs (110+ UK parliamentarians backing its statement by January 2026) beat or trail a typical project and the public campaign (160,000+ messages to lawmakers) valued at the site's shared figure for public campaigns against AI risk, with deaths valued like every death and the future lost counted only where you count lives that never start (0% by default). No law was won in 2025 (its UK bill was introduced only in September 2026), so nothing is credited as a policy win; the biggest swings are the chance AI ends humanity's future (the slider), whether any of the work counts as aimed at misuse (none by default) and the cut per dollar, whose range runs ten times either way. Every branch is discounted for missing data, since no outcome on the risk is measured. Gifts to ControlAI are not tax-deductible anywhere, and it takes gifts of $100,000 or more only.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: ControlAI",
@@ -49,6 +49,11 @@
       "type": "study"
     },
     {
+      "title": "Michael Dickens, Where I Am Donating in 2026",
+      "url": "https://mdickens.me/2026/11/16/where_I_am_donating_in_2026/",
+      "type": "evaluation"
+    },
+    {
       "title": "Forecasting Existential Risks (Existential Risk Persuasion Tournament, 2023)",
       "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
       "type": "study"
@@ -65,7 +70,7 @@
       "actor": "UK MPs, peers and devolved lawmakers",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.3,
+      "share": 0.28,
       "decision": "modelled",
       "rows": [
         "briefing_share",
@@ -130,10 +135,12 @@
       "rows": [
         "briefing_share",
         "campaign_evidence_adj",
+        "campaign_volunteer_hours",
+        "campaign_resources_per_dollar",
         "ai_evidence_adj"
       ],
       "overlap": "Ends in the same change as the other routes to an AI catastrophe risk lowered: all are one AI field-work branch on one budget (ai_cost_share 1), each part valued once by its share of the spending (briefing_share) times its multiplier, so the change is counted once.",
-      "note": "The larger part of the public campaign (about two thirds of its value). Anchored on Michael Dickens's review of protest outcomes; the 37,000 undelivered US messages lower it."
+      "note": "The larger part of the public campaign (about two thirds of its value). Valued at the shared figure for public campaigns against AI risk (anchored on Michael Dickens's review of protest outcomes) per dollar of its spending and its supporters' time."
     },
     {
       "route": "Videos with content creators and media coverage raise public awareness of extinction risk from superintelligence, shifting what voters and officials will support",
@@ -154,7 +161,7 @@
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "The same change as the public campaign and briefing routes, by a separate group with its own (unpublished, probably small) budget: folded in, not counted twice. Its messages may overlap with ControlAI's counts; its volunteers' time is in ControlAI's attribution share (ai_attribution_share_shared), and copies of the method elsewhere are in the catch-all (the next route)."
+      "note": "The same change as the public campaign and briefing routes, by a separate group with its own (unpublished, probably small) budget: folded in, not counted twice. Its messages may overlap with ControlAI's counts; its volunteers' briefings lower ControlAI's share of the credit for its own (briefing_coadvocate_share), and copies of the method elsewhere are in the catch-all (the next route)."
     },
     {
       "route": "Other groups copy its briefing method and learn from its published conversion rates",
@@ -219,7 +226,7 @@
       "actor": "governments, AI companies",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
-      "share": 0.04,
+      "share": 0.03,
       "decision": "catch-all",
       "rows": [
         "speedup_harm_share"
@@ -227,16 +234,28 @@
       "note": "−3% (0 to −15%) of the modelled value, beyond a typical project's backfire already in the shared cut."
     },
     {
-      "route": "Harm: backlash and polarisation from a blunt ban ask, crowding out and adversarial dealings with other advocates, credibility lost over contested claims",
-      "actor": "lawmakers, other advocates, the public",
+      "route": "Harm: backlash and polarisation from a demand for a ban far outside the mainstream (the issue coded as partisan, officials keeping their distance, industry opposition hardened)",
+      "actor": "lawmakers, researchers, the public",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
-      "share": 0.05,
+      "share": 0.07,
+      "decision": "catch-all",
+      "rows": [
+        "backlash_harm_share"
+      ],
+      "note": "The shared share for public campaigns for a pause or ban (@catastrophe.grassroots_backlash_share, −8%, −35% to 0), on the whole outcome: the briefings press the same demand."
+    },
+    {
+      "route": "Harm: crowding out and adversarial dealings with other advocates",
+      "actor": "other AI-risk advocates",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.01,
       "decision": "catch-all",
       "rows": [
         "hazard_harm_share"
       ],
-      "note": "Most of −5% (0 to −20%) of the modelled value: Oliver Habryka's allegations, partisan coding of the US bill, the undelivered messages."
+      "note": "Part of −2% (0 to −10%): Oliver Habryka's allegations, which Michael Dickens reports. Its record on its own claims is in the run factor of @next_dollar.controlai, not here."
     },
     {
       "route": "Harm: a ban that is hard to define and enforce pushes development underground or to less careful places",
@@ -303,9 +322,14 @@
       "note": "In speedup_harm_share (−3%); lowers the result."
     },
     {
-      "what": "Harm: backlash and polarisation from a blunt ban ask, crowding out and adversarial dealings with other advocates, credibility lost over contested claims",
+      "what": "Harm: backlash and polarisation from a demand for a ban far outside the mainstream (the issue coded as partisan, officials keeping their distance, industry opposition hardened)",
       "handling": "catch-all",
-      "note": "In hazard_harm_share (−5% with the next); lowers the result."
+      "note": "In backlash_harm_share, the shared figure (−8%); lowers the result."
+    },
+    {
+      "what": "Harm: crowding out and adversarial dealings with other advocates",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share (−2% with the next); lowers the result."
     },
     {
       "what": "Harm: a ban that is hard to define and enforce pushes development underground or to less careful places",
@@ -489,7 +513,7 @@
       "section": "cost",
       "label": "Total spending in 2025 (both entities, every programme, management, fundraising)",
       "format": "usd",
-      "explainer": "ControlAI's UK company files micro-entity accounts with no income and expenditure account, so its spending isn't published; this is our estimate: staff pay over staff pay's share of all spending (staff_cost_share), about {{row:total_expenses}}. Cross-checks: the US arm's own return shows $93,682 spent in its first eleven months (Form 990-EZ line 17), part of this total. The UK balance sheet shows grants held for later years ('Accruals and deferred income') rising from £5,126,583 to £7,596,691 in 2025 and cash and other current assets from £5,455,883 to £7,587,477, with a surplus of only £20,122 (income released as it is spent); so the company received about £2.5M more than it spent, whatever it spent, and the balance sheet alone can't bound the spending. ControlAI calls its budget 'small ... compared to the scale of the problem' (impact report p. 2) and asks for $50M a year to scale. A team of about eleven with ads, creator videos and its message tools fits about $1.5M to $3M.",
+      "explainer": "ControlAI's UK company files micro-entity accounts with no income and expenditure account, so its spending isn't published; this is our estimate: staff pay over staff pay's share of all spending (staff_cost_share), about {{row:total_expenses}}. Cross-checks: the US arm's own return shows $93,682 spent in its first eleven months (Form 990-EZ line 17), part of this total. The UK balance sheet shows grants held for later years ('Accruals and deferred income') rising from £5,126,583 to £7,596,691 in 2025 and cash and other current assets from £5,455,883 to £7,587,477, with a surplus of only £20,122 (income released as it is spent); so the company received about £2.5M more than it spent, whatever it spent, and the balance sheet alone can't bound the spending. ControlAI calls its budget 'small ... compared to the scale of the problem' (impact report p. 2) and asks for $50M a year to scale. A team of about eleven with ads, creator videos and its message tools fits about $1.5M to $3M. A higher figure would mean fewer outputs per dollar, but the judged multipliers already span more than that uncertainty.",
       "formula": "staff_pay / staff_cost_share"
     },
     {
@@ -1436,14 +1460,14 @@
         "best": 0.45,
         "high": 0.6
       },
-      "kind": "estimate",
+      "kind": "judgment",
       "source": {
         "title": "LukeMcNally and lgonza (Torchbearer Community), How effective is ControlAI's parliamentary outreach? (4 June 2026)",
         "url": "https://torchbearercommunity.substack.com/p/how-effective-is-controlais-parliamentary",
         "retrieved": "2026-12-03",
         "quote": "ControlAI had a team of 9 to 15 full-time employees over the course of 2025-early 2026, approximately 3 of them worked directly in parliamentary advocacy focused on the UK."
       },
-      "explainer": "The rest is the public campaign (tools for people to message their lawmakers, ads that bring them in, videos with content creators, media work). By staff: about 3 UK parliamentary advisers, about 1.2 in Washington (the Torchbearer review), one each in Canada and Germany from the second half of 2025 (impact report p. 6), plus leadership time on drafting bills and amendments, about half the staff; but most non-staff spending (ads, creator partnerships, the message tools) is the campaign's. 0.45, our estimate, 0.3 to 0.6."
+      "explainer": "The rest is the public campaign (tools for people to message their lawmakers, ads that bring them in, videos with content creators, media work). A judgment anchored on headcount: about 3 UK parliamentary advisers, about 1.2 in Washington (the Torchbearer review), one each in Canada and Germany from the second half of 2025 (impact report p. 6), plus leadership time on drafting bills and amendments, about half the staff; but most non-staff spending (ads, creator partnerships, the message tools) is the campaign's. 0.45, our judgment, 0.3 to 0.6."
     },
     {
       "id": "briefing_evidence_adj",
@@ -1464,7 +1488,67 @@
         "page": "p. 7, UK lawmaker outreach pipeline",
         "quote": "150+ UK parliamentarians briefings"
       },
-      "explainer": "ControlAI's lawmaker briefings against a typical small AI project, anchored on the reported counts. Above typical in uptake: from cold outreach in December 2024, 150+ UK parliamentarians briefed and 110+ backing its campaign statement by January 2026 (about 1 in 2 of those briefed), 20 public statements on extinction risk after its briefings and two House of Lords debates (January 2026); in the second half of 2025, 11 members of the US Congress and 70+ congressional offices, and 40+ lawmakers in Canada and Germany, where a House of Commons committee study followed (impact report pp. 3, 6-7). The Torchbearer Community's review puts the UK rate at about 94 parliamentarians a year, about 31 per adviser a year, faster than any of eight UK campaigns it compared (Zero Hour about 45 a year); but its authors are members of a group some ControlAI staff founded, its data are ControlAI's own, and it says itself that signing a statement is a soft ask and that the counterfactual is unknown. Below typical in how directly it acts: signatures, debates and a tabled amendment are not policy, and nothing was won in 2025. 1.2, our judgment, 0.4 to 3, wide because the counts are self-reported and their link to the risk is untested."
+      "explainer": "ControlAI's lawmaker briefings against a typical small AI project, anchored on the reported counts. Above typical in uptake: from cold outreach in December 2024, 150+ UK parliamentarians briefed and 110+ backing its campaign statement by January 2026 (about 1 in 2 of those briefed), 20 public statements on extinction risk after its briefings and two House of Lords debates (January 2026); in the second half of 2025, 11 members of the US Congress and 70+ congressional offices, and 40+ lawmakers in Canada and Germany, where a House of Commons committee study followed (impact report pp. 3, 6-7). The Torchbearer Community's review puts the UK rate at about 94 parliamentarians a year, about 31 per adviser a year, faster than any of eight UK campaigns it compared (Zero Hour about 45 a year); but its authors are members of a group some ControlAI staff founded, its data are ControlAI's own, and it says itself that sign-ups are not policy impact and that the counterfactual is hard to assess. Below typical in how directly it acts: signatures, debates and a tabled amendment are not policy, and nothing was won in 2025. 1.2, our judgment, 0.4 to 3, wide because the counts are self-reported and their link to the risk is untested."
+    },
+    {
+      "id": "campaign_volunteer_hours",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Supporters' unpaid hours messaging lawmakers in 2025",
+      "format": "integer",
+      "unit": "hours",
+      "value": {
+        "low": 4000,
+        "best": 8000,
+        "high": 20000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "ControlAI, Impact Report 2025 (December 2024 to January 2026)",
+        "url": "https://controlai.b-cdn.net/2025-controlai-impact-report-v3.pdf",
+        "retrieved": "2026-12-03",
+        "page": "p. 3",
+        "quote": "Messages sent to US and UK lawmakers from constituents about superintelligence extinction risk"
+      },
+      "explainer": "No count of hours is published. 160,000+ messages from 30,000+ people (impact report p. 3) at about 3 minutes a message through ControlAI's tools (a prefilled message, the sender's details, often a short note of their own) is about 8,000 hours, our judgment; 4,000 (a minute or two per message, and a few counted twice) to 20,000 (time reading the campaign's emails and videos before acting). Its size barely moves the result: the volunteers add resources to the campaign (campaign_resources_per_dollar) and keep their share of the credit (ai_attribution_share_shared), which nearly cancel."
+    },
+    {
+      "id": "campaign_us_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of the messages sent from the US",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "The messages went to US and UK lawmakers; no split is published for 2025. Its home page (December 2026) describes its community of 300,000 people as mostly in the US, and about 37,000 US messages were sent after November 2025 alone (impact report p. 3); the Torchbearer review puts about a quarter of its mailing list in the UK. 0.6, our judgment, 0.4 to 0.8; it only sets the wage the hours are valued at."
+    },
+    {
+      "id": "campaign_volunteer_hour_value",
+      "section": "reach",
+      "label": "Value of an hour of a supporter's time (US dollars)",
+      "format": "usd",
+      "formula": "campaign_us_share * @united_states.volunteer_hour_value_2025 + (1 - campaign_us_share) * @united_kingdom.volunteer_hour_value_2025 * @fx.usd_per_gbp_2025",
+      "explainer": "The site's value of an hour of volunteer time in the US and the UK (build-cea Convention 2: unpaid hours at the local wage), weighted by where the messages came from, UK pounds at the 2025 rate."
+    },
+    {
+      "id": "campaign_volunteer_value",
+      "section": "reach",
+      "label": "Supporters' unpaid time on the campaign, in dollars",
+      "format": "usd",
+      "formula": "campaign_volunteer_hours * campaign_volunteer_hour_value",
+      "explainer": "Hours × the local wage: a co-funder's resource, never in cost_total. About {{row:campaign_volunteer_value}}."
+    },
+    {
+      "id": "campaign_resources_per_dollar",
+      "section": "adjustments",
+      "label": "Public campaign: resources behind it per dollar of ControlAI's own spending",
+      "format": "multiple",
+      "formula": "(cost_total * (1 - briefing_share) + campaign_volunteer_value) / (cost_total * (1 - briefing_share))",
+      "explainer": "The campaign's own spending plus its supporters' unpaid time, over the spending: how much work a dollar of ControlAI's campaign money carries. Read by campaign_evidence_adj; ai_attribution_share_shared takes the supporters' part of the credit back out."
     },
     {
       "id": "campaign_evidence_adj",
@@ -1472,19 +1556,36 @@
       "section": "adjustments",
       "label": "Public campaign: how far the typical project's effect applies",
       "format": "multiple",
+      "formula": "@catastrophe.grassroots_protest_evidence_adj * campaign_resources_per_dollar",
+      "explainer": "The site's one figure for public campaigns against AI risk (@catastrophe.grassroots_protest_evidence_adj: a dollar of the resources, paid and volunteered, behind protests, online and creator campaigns and messages to lawmakers, against a typical small AI project; anchored on Michael Dickens's review of the natural experiments on protest and Social Change Lab's review, which find that large nationwide US protests very likely worked but transfer weakly to small campaigns for asks far outside the mainstream), times the resources a dollar of ControlAI's campaign spending carries (campaign_resources_per_dollar: its volunteers' time added). The campaign differs from other public campaigns only through its resources and outputs: 160,000+ messages to US and UK lawmakers from 30,000+ people (impact report p. 3; about 37,000 of the US messages, sent after November 2025, were stored but not delivered because of a fault in its tool, and were being posted in mid-2026), 150,000+ email subscribers, 14 videos with content creators with 20M+ subscribers and 18 media pieces; the Torchbearer review estimates its email list brought only 5 to 10 of the 125 UK signers. About {{row:campaign_evidence_adj}}."
+    },
+    {
+      "id": "briefing_coadvocate_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Briefings: ControlAI's share among those who briefed the same lawmakers for the same ask",
+      "format": "percent",
       "value": {
-        "low": 0.15,
-        "best": 0.6,
-        "high": 1.5
+        "low": 0.8,
+        "best": 0.95,
+        "high": 1
       },
       "kind": "judgment",
-      "source": {
-        "title": "Michael Dickens, Do Protests Work? A Critical Review (18 April 2025)",
-        "url": "https://mdickens.me/2025/04/18/protest_outcomes_critical_review/",
-        "retrieved": "2026-12-03",
-        "quote": "Do protests work? Highly likely (credence: 90%) in certain contexts, although it's unclear how well the results generalize."
+      "explainer": "ControlAI's own staff did the briefings and drafting. The Torchbearer Community's volunteers, whose Direct Institutional Plan course trains people to contact lawmakers, reached some of the same lawmakers with the same ask ('Hundreds of lawmakers contacted across multiple countries. Dozens of in-person meetings', its site). 0.95, our judgment, 0.8 (their contacts helped many of the UK signatures) to 1 (none did)."
+    },
+    {
+      "id": "campaign_coorganiser_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Public campaign: ControlAI's share among its co-organisers (creators, journalists), beyond its supporters",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.9,
+        "high": 1
       },
-      "explainer": "ControlAI's public campaign against a typical small AI project. Outputs: 160,000+ messages to US and UK lawmakers from 30,000+ people (impact report p. 3; about 37,000 of the US messages, sent after November 2025, were stored but not delivered because of a fault in its tool, and were being posted in mid-2026), 150,000+ email subscribers, 14 videos with content creators with 20M+ subscribers and 18 media pieces. Evidence that public pressure moves policy: Michael Dickens's review of the natural experiments (rainfall and weather studies of the Tea Party, Women's March and other nationwide US protests) finds they very likely worked, and agrees with Social Change Lab's review on the core claims, but says it is unclear whether the results generalise to smaller campaigns, other countries or asks far outside the mainstream; messages and videos are a weaker, less visible form of pressure than mass protest, and the Torchbearer review estimates its email list brought only 5 to 10 of the 125 UK signers. 0.6, our judgment, 0.15 to 1.5."
+      "kind": "judgment",
+      "explainer": "Content creators made the 14 videos with ControlAI ('working closely with them to produce high-quality informative content', impact report p. 8) and journalists wrote the 18 pieces; whether the creators were paid isn't published (if paid, their time is ControlAI's spending, and the share is 1). 0.9, our judgment, 0.7 (unpaid creators and journalists did much of the work) to 1. Supporters' time is taken out separately (campaign_resources_per_dollar)."
     },
     {
       "id": "ai_evidence_adj",
@@ -1650,17 +1751,11 @@
     },
     {
       "id": "ai_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
-      "label": "AI field work: this charity's share among those who worked for it",
+      "label": "AI field work: ControlAI's share among those who worked for it",
       "format": "percent",
-      "value": {
-        "low": 0.6,
-        "best": 0.85,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "ControlAI's share among those who worked alongside it for the same briefings and messages: its own staff did the briefings and drafting; content creators and journalists gave their own time to the videos and articles, and volunteers (the 30,000+ people who sent messages, the Torchbearer Community's members, whose Direct Institutional Plan also contacts lawmakers) gave theirs. Lawmakers and governments who would act on it are not in this denominator: the mobiliser's share covers them. 0.85, our judgment, 0.6 to 1."
+      "explainer": "ControlAI's share of the resources behind each part, weighted by the part's value: the briefings at briefing_coadvocate_share (Torchbearer volunteers briefed some of the same lawmakers), the public campaign at its spending over its spending plus its supporters' unpaid time (1 / campaign_resources_per_dollar) times campaign_coorganiser_share (creators and journalists). About {{row:ai_attribution_share_shared}}. Lawmakers and governments who would act on it are not in this denominator: the mobiliser's share covers them.",
+      "formula": "(briefing_share * briefing_evidence_adj * briefing_coadvocate_share + (1 - briefing_share) * campaign_evidence_adj * campaign_coorganiser_share / campaign_resources_per_dollar) / ai_evidence_adj"
     },
     {
       "id": "ai_attribution_share",
@@ -1887,22 +1982,31 @@
       "id": "hazard_harm_share",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Harm: backlash, polarisation and crowding out other advocates, as a share of modelled value",
+      "label": "Harm: crowding out other advocates and a ban pushing development elsewhere, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.2,
-        "best": -0.05,
+        "low": -0.1,
+        "best": -0.02,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire: a blunt ask (a ban on superintelligence) that much of the field rejects can make others' proposals look extreme or code the issue as partisan (its US bill's sponsors are Senator Sanders and Representative Casar); a ban is hard to define and enforce and could push development to less careful places; and Oliver Habryka alleges, citing two former employees, that ControlAI has on balance prevented advocacy and behaved adversarially toward other advocates, and that its claim of working closely with the Sanders and Casar teams was misleading (Michael Dickens notes the allegation, which doesn't match what he has seen). The undelivered messages also cost some credibility with offices. −5%, our judgment, 0 to −20%; nothing it publishes is an information hazard in the usual sense.",
+      "explainer": "ControlAI's own harms beyond a typical project's backfire and beyond the shared backlash of a campaign for a pause or ban (backlash_harm_share): Oliver Habryka alleges that ControlAI has on balance prevented advocacy from happening and has behaved adversarially toward other advocates (Michael Dickens reports the allegation and says it doesn't match what he has seen), a harm to others' work; and a ban that is hard to define and enforce could push development to less careful places. Its record on its own claims (the undelivered messages, the Sanders-Casar claim) is how well it is run, in the run factor of @next_dollar.controlai, not here. −2%, our judgment, 0 to −10%; nothing it publishes is an information hazard in the usual sense.",
       "side_effect": "added",
       "source": {
-        "title": "Oliver Habryka, comment on 'Lightcone Commons' funders (and SFF and CG) are mostly NOT funding things that will prevent our extinction' (LessWrong, 14 November 2026)",
-        "url": "https://www.lesswrong.com/posts/7fi2ZhYk3cHGEcXHd/lightcone-commons-funders-and-sff-and-cg-are-mostly-not?commentId=LALuXDr74XKMcusjk",
-        "quote": "I have talked to two ex-employees with ControlAI both of whom have a bunch of context on the Sander's bill and both considered this statement highly misleading.",
+        "title": "Michael Dickens, Where I Am Donating in 2026 (16 November 2026)",
+        "url": "https://mdickens.me/2026/11/16/where_I_am_donating_in_2026/",
+        "quote": "Oliver Habryka (who I have considerable respect for) alleges (1, 2, 3) that ControlAI has on balance prevented advocacy from happening, and has behaved adversarially toward other advocates",
         "retrieved": "2026-12-03"
       }
+    },
+    {
+      "id": "backlash_harm_share",
+      "section": "adjustments",
+      "label": "Harm: backlash, polarisation and reputational cost to the cause, as a share of modelled value",
+      "format": "percent",
+      "formula": "@catastrophe.grassroots_backlash_share",
+      "side_effect": "added",
+      "explainer": "The shared share for public campaigns for a pause or ban on frontier AI (@catastrophe.grassroots_backlash_share): beyond a typical project's backfire, a demand far outside the mainstream can polarise the issue, make officials and researchers who share the concern keep their distance, harden the industry's opposition or let political will be captured by weaker measures. On the whole outcome, the briefings included: they press the same demand, a ban on superintelligence, through a public statement and bills, one of them (the US Ban Artificial Superintelligence Act) led by Senator Sanders and Representative Casar, which risks coding it as partisan."
     },
     {
       "id": "uov_bridged",
@@ -1934,9 +2038,9 @@
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + speedup_harm_share + hazard_harm_share)",
+      "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + speedup_harm_share + hazard_harm_share + backlash_harm_share)",
       "unit": "DALYs",
-      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments."
+      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments and the side effects (other benefits, feeding an AI race, ControlAI's own harms, backlash)."
     },
     {
       "id": "dalys_per_dollar",
@@ -1951,20 +2055,8 @@
       "section": "donor",
       "label": "Staff pay as a share of all spending",
       "format": "percent",
-      "explainer": "Staff pay's share of all spending: no breakdown is filed for the UK company. Anchors: the US arm's own return, 62% salaries and benefits plus 19% contractors (Form 990-EZ, the source); ControlAI's costing of an outreach-only grant, 80% pay (grantmaking.ai application); and the public campaign's costs beyond staff in 2025: ads that brought 30,000+ people to message their lawmakers, 14 creator video partnerships, its message tools and newsletter, offices in London and Washington and travel. 0.55, our estimate, 0.4 to 0.75. It sets total_expenses (staff pay over this share); the result per dollar barely depends on the cost's size, since the cut grows with spending, so it matters only through staff's forgone pay (salary_sacrifice, with credit by share of resources on).",
-      "value": {
-        "low": 0.4,
-        "best": 0.55,
-        "high": 0.75
-      },
-      "kind": "estimate",
-      "domain": "share",
-      "source": {
-        "title": "Control AI US, Inc., Form 990-EZ for 4 February to 31 December 2025 (public disclosure copy, filed with the German Bundestag lobby register)",
-        "url": "https://www.lobbyregister.bundestag.de/media/97/b5/871874/FY25-ControlAI-Form-990EZ-Public-Disclosure-Copy.pdf",
-        "retrieved": "2026-12-03",
-        "page": "p. 1, lines 12-17: salaries and benefits 57,644; professional fees 17,754; occupancy 9,195; total expenses 93,682"
-      }
+      "formula": "briefing_share * @staff_pay.share_advocacy + (1 - briefing_share) * @staff_pay.share_media",
+      "explainer": "No breakdown is filed for the UK company, so the shared figures (facts/staff_pay.json), weighted by the work: the briefings at the share for advocacy groups (@staff_pay.share_advocacy), the public campaign at the share for media work, where staff make the content and the airtime and messages are bought (@staff_pay.share_media): about {{row:staff_cost_share}}. Cross-checks: the US arm's own return, 62% salaries and benefits plus 19% contractors, covers only $93,682 (Form 990-EZ lines 12-17); and its ads had reached about 200M impressions by April 2026 (its $50M plan: 'an order of magnitude increase over our current ~200M'), much of it in 2026, so non-staff spending was large. It sets total_expenses (staff pay over this share); the result per dollar barely depends on the cost's size, so it matters mainly through staff's forgone pay (salary_sacrifice, with credit by share of resources on)."
     },
     {
       "id": "salary_gap",
