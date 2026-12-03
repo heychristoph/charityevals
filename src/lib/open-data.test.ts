@@ -1,5 +1,6 @@
 // The data files (/data/*) and /llms-full.txt: the page's own figures, published models only, and a
 // library.json that rebuilds the site's library.
+import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { lib, rankable } from "./data";
 import { assumptionValues, buildLibrary, headline } from "../engine/model";
@@ -10,7 +11,7 @@ import { GET as modelsGet } from "../pages/data/models.json";
 import { GET as modelGet, getStaticPaths } from "../pages/data/models/[id].json";
 import { GET as assumptionsGet } from "../pages/data/assumptions.json";
 import { GET as factsGet } from "../pages/data/facts.json";
-import { GET as libraryGet } from "../pages/data/library.json";
+import { GET as libraryGet } from "../pages/data/library.json.gz";
 import { GET as resultsGet } from "../pages/data/results.csv";
 import { GET as llmsFullGet } from "../pages/llms-full.txt";
 import { GET as llmsGet } from "../pages/llms.txt";
@@ -18,6 +19,9 @@ import owners from "../../owners.json";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const call = (get: any, params: Record<string, string> = {}) => (get({ params }) as Response).text();
+// /data/library.json is built gzipped (src/pages/data/library.json.gz.ts).
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const gunzipped = async (get: any) => gunzipSync(Buffer.from(await (get({ params: {} }) as Response).arrayBuffer())).toString("utf8");
 const hidden = new Set(owners.filter((o) => (o as { published?: boolean }).published === false).map((o) => o.id));
 
 describe("data files", () => {
@@ -58,7 +62,7 @@ describe("data files", () => {
   });
 
   it("library.json rebuilds the site's library, published models only", async () => {
-    const raw = JSON.parse(await call(libraryGet));
+    const raw = JSON.parse(await gunzipped(libraryGet));
     expect(Object.keys(raw)).toEqual(["models", "assumptions", "facts", "charities", "owners", "options"]);
     expect(raw.owners.some((o: { id: string }) => hidden.has(o.id))).toBe(false);
     // @ts-expect-error: the parsed file's values, in buildLibrary's order

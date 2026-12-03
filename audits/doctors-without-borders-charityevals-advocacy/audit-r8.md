@@ -1,6 +1,6 @@
 # Audit: doctors-without-borders-charityevals-advocacy, round 8 (scoped verification of round 7's findings)
 Result: 1.322e-4 uov/$ = 0.0661 years of healthy life per 1,000 dollars (combined range 0.0046-0.95). Verdict: pass.
-Model-sha: 22271094d886cd69772b7e6b05e1a1bc85252cf88c3373a45386aa8a70f25e49
+Model-sha: f35b18a2d315132e075ef8651d0df904de8a29ed92e6b8016202498f3d59270f
 Rules: 0.3.13
 Verdict: pass
 Scope: only round 7's findings and the changes made for them.
@@ -29,3 +29,5 @@ Re-stamped (23 Nov 2026), rule input-domains: Every input states its kind of num
 Re-stamped (25 Nov 2026): the plain-words story (docs/story.md) added; no value changed.
 
 Re-stamped 27 Nov 2026: source link points to the model's page (the old /<model-id> address was a 404); values unchanged.
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline unchanged, against 6b6868f4.

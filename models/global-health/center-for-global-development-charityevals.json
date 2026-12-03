@@ -894,7 +894,7 @@
       "section": "effect",
       "label": "AMC: what the money spent per child would otherwise have done, units of value",
       "format": "small",
-      "formula": "a_vaccine_cost_per_child * @givewell_shared.cf_value_gavi + a_delivery_cost_per_child * @givewell_shared.cf_value_government",
+      "formula": "a_vaccine_cost_per_child * (@givewell_shared.cf_value_gavi * $gavi_value_multiplier) + a_delivery_cost_per_child * (@givewell_shared.cf_value_government * $government_value_multiplier)",
       "explainer": "Its use is known (normalization.md 2.20): the vaccine money is Gavi's and its donors', valued at GiveWell's figure for a dollar of Gavi spending (@givewell_shared.cf_value_gavi), what Gavi would otherwise have bought; the delivery is the countries' own health spending, at GiveWell's figure for domestic government spending (@givewell_shared.cf_value_government)."
     },
     {
@@ -902,7 +902,7 @@
       "section": "effect",
       "label": "Value of a dollar of aid whose use isn't known, units of value",
       "format": "small",
-      "formula": "@aid_value.oda_vs_cash * @cash.uov_per_dollar",
+      "formula": "(@aid_value.oda_vs_cash * $oda_value_multiplier) * @cash.uov_per_dollar",
       "explainer": "The shared value of a donor's aid budget dollar (@aid_value.oda_vs_cash, about 1 times cash, 0.4 to 2) times cash's value (normalization.md 2.20): what the money the banks lend or MCC spends would otherwise have done (both of unknown use: every sector)."
     },
     {

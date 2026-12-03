@@ -1,6 +1,6 @@
 # Audit: amnesty-international-charityevals, round 3
 Result: 6.063e-6 daly/$ = 0.006063 years of healthy life per 1,000 dollars (range 0.001403–0.03030, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.9521 (×0.0064). Verdict: pass.
-Model-sha: 3255a0f0bd730e27e8901605cb7a5e7bc319ee5b651399038aa387a0a46e3dd5
+Model-sha: e13fe1bcbde85bc0f23ffcad47e2fa0c909f1db6d7b9aecfbb0acb7f05c5ddda
 Rules: 0.5.1
 Scope: unchanged from rounds 1 and 2 (Amnesty International Limited, consolidated, all programmes: research, campaigning, movement support less fundraising grants; cost the 2021–2023 average real spending in 2023 prices, now × `spend_window_adj`). This round is a scoped verification (skill "Rounds"): round 2's high and mediums, the changes made for them (`git diff 7d6a1e32 2a5c8d8a`), and any new high or medium those changes introduced.
 Preflight: pass (one low: generated/distributions.json out of date; run `npx tsx scripts/summaries.ts`).
@@ -39,3 +39,5 @@ What would most improve the model: as in round 2, a sourced count of the people 
 Peers: under a tenth of the cause's median. As in rounds 1 and 2, the gap comes from the rights-advocacy credit stack (`total_adj` 0.0062, within the family's range) and a small gain per person. It is supported, so it is not a finding.
 
 Re-stamped (29 Nov 2026): story step: people per change written as people_affected_per_year / pol_changes so the chain includes pol_named_vs_all; no value changed. Mechanical: headline unchanged, against 2a5c8d8a.
+
+Re-stamped (2 Dec 2026), rule value-mix: Multiples of cash split by what they buy, 1 at the defaults (docs/normalization.md 2.27). Mechanical: headline unchanged, against 6b6868f4.
