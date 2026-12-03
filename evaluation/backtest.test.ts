@@ -94,7 +94,8 @@ describe("backtest cases", () => {
       for (const f of c.audit!.faults) expect(effects[f.id], `${c.id}: ${f.id} doesn't move the result`).not.toBe("×1.00");
     }
     expect(cases.some((c) => c.mode === "audit" && c.set === "test" && c.audit!.faults.length === 0), "a control with no faults").toBe(true);
-  });
+    // About 3 minutes locally and up to 4.5 on a slow CI runner (over the 4-minute default, which failed PR 81).
+  }, 600_000);
   it("prompts exist for every mode and use only the fields prepare fills", () => {
     for (const mode of ["build", "import", "idea", "audit"]) {
       const text = readFileSync(join(root, "evaluation/prompts", `${mode}.md`), "utf8");

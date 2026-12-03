@@ -3,7 +3,10 @@
 name: CI
 
 on:
+  # Not on draft pull requests: a draft is work in progress, often waiting on another PR, and a red run
+  # there only sends a failure email. Marking it ready for review runs CI.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
 
@@ -16,6 +19,7 @@ concurrency:
 
 jobs:
   ci:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     # The history pages are left out (SKIP_HISTORY): the deploy builds them, so an engine or assumptions
     # change pays their cold rebuild once, not again on every pull request and on main.
