@@ -9,6 +9,7 @@ import { licenceOf } from "./licence";
 import { charityHeadline } from "../engine/figures";
 import { charityOf, charitySentence, programsOf, wholeOf } from "./whole";
 import { fillStory } from "./story";
+import { updatedOn } from "./updated";
 
 export const SITE = "https://charityevals.org";
 export const SITE_NAME = "charityevals";
@@ -158,6 +159,8 @@ export function modelSchema(m: ResolvedModel, description: string) {
   const { charity, owner, primary, name } = modelMeta(m);
   const url = abs(modelUrl(lib, m));
   const charityUrl = abs(modelUrl(lib, primaryOf(lib, charity.id)!));
+  // When the page's own content last changed (the date the page and the sitemap show too).
+  const modified = updatedOn(modelUrl(lib, m));
   const ownerNode = owner.kind === "charityevals"
     ? { "@id": ORG_ID }
     : { "@type": "Organization", name: owner.name, url: owner.url };
@@ -179,6 +182,7 @@ export function modelSchema(m: ResolvedModel, description: string) {
     creator: { "@id": ORG_ID },
     publisher: { "@id": ORG_ID },
     isAccessibleForFree: true,
+    ...(modified && { dateModified: modified }),
     license,
     about: { "@id": `${charityUrl}#charity` },
     keywords: ["cost-effectiveness analysis", CAUSE[charity.cause].toLowerCase(), charity.name, owner.name],
@@ -216,6 +220,7 @@ export function modelSchema(m: ResolvedModel, description: string) {
       about: { "@id": `${charityUrl}#charity` },
       mainEntity: { "@id": `${url}#model` },
       breadcrumb: { "@id": `${url}#breadcrumb` },
+      ...(modified && { dateModified: modified }),
     },
     charityNode,
     dataset,

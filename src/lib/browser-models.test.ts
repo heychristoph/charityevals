@@ -5,8 +5,9 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildLibrary, assumptionValues, bottomLine, headline } from "../engine/model";
+import { buildLibrary, assumptionValues, bottomLine, headline, plausibleRange } from "../engine/model";
 import { FACT_TEXT, summarisedIds } from "./browser-models";
+import { slimForBrowser, STAND_IN_TEXT, tightFormula } from "./browser-slim";
 
 const root = join(import.meta.dirname, "../..");
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
@@ -73,5 +74,41 @@ describe("browser models", () => {
     const stripped = facts.flatMap((f: { id: string; rows: Record<string, unknown>[] }) => f.rows.flatMap((r) => FACT_TEXT.filter((k) => r[k] !== undefined).map((k) => `${f.id}.${r.id}:${k}`)));
     const served = [...full.facts].flatMap(([key, f]) => FACT_TEXT.filter((k) => (f as Record<string, unknown>)[k] !== undefined).map((k) => `${key}:${k}`));
     expect(new Set(served)).toEqual(new Set(stripped));
+  });
+
+  it("give the same results as the client build slims them (src/lib/browser-slim.ts)", () => {
+    const models = read(join(root, "generated/browser-models.json"));
+    const standIns = summarisedIds(models, distributions);
+    const slimModels = slimForBrowser(models, (m) => standIns.has(m.id)), slimBulk = slimForBrowser(bulk, () => true);
+    const text = JSON.stringify(slimModels.filter((m) => standIns.has(m.id)));
+    for (const k of STAND_IN_TEXT) expect(text.includes(`"${k}":`)).toBe(false);
+    expect(text.includes('"Folded."')).toBe(false);
+    const slim = buildLibrary([...slimModels, ...slimBulk], read(join(root, "assumptions/default.json")),
+      read(join(root, "generated/browser-facts.json")), walk(join(root, "charities")).map(read), read(join(root, "owners.json")), { distributions, trusted: true });
+    expect(slim.errors).toEqual([]);
+    const over = { daly_per_child_death: 80, discount_rate: 0.01, uov_per_daly: 4, chicken_vs_person: 0.3, long_shot_value: 3, missing_data_discount: 0.8 };
+    const diffs: string[] = [];
+    const close = (a: number, b: number) => (Number.isNaN(a) && Number.isNaN(b)) || Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a));
+    for (const av of [assumptionValues(full.assumptions), assumptionValues(full.assumptions, over)])
+      for (const [id, f] of full.models) {
+        if (f.kind === "template" || !f.output) continue;
+        const b = slim.models.get(id)!;
+        for (const view of ["charityevals", "evaluator"] as const) {
+          const x = bottomLine(full, f, av, {}, view).native, y = bottomLine(slim, b, av, {}, view).native;
+          if (!close(x, y)) diffs.push(`${id} (${view}): ${x} vs ${y}`);
+        }
+        const x = headline(full, f, av), y = headline(slim, b, av);
+        if (!close(x, y)) diffs.push(`${id} headline: ${x} vs ${y}`);
+        const rx = plausibleRange(full, f, x, av), ry = plausibleRange(slim, b, y, av);
+        if (!!rx !== !!ry || (rx && ry && !(close(rx.low, ry.low) && close(rx.high, ry.high)))) diffs.push(`${id} range: ${JSON.stringify(rx)} vs ${JSON.stringify(ry)}`);
+      }
+    expect(diffs).toEqual([]);
+  });
+
+  it("tighten a formula only where it reads the same", () => {
+    expect(tightFormula("a * (b + c)")).toBe("a*(b+c)");
+    expect(tightFormula("sum(a, b) / $discount_rate")).toBe("sum(a,b)/$discount_rate");
+    // A minus after a model id needs its space.
+    expect(tightFormula("#givedirectly - x")).toBe("#givedirectly - x");
   });
 }, 300_000);

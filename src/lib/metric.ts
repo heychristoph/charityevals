@@ -58,7 +58,8 @@ export const METRICS: Metric[] = [
 ];
 
 const KEY = "charityevals:metric";
-let current: MetricId = "daly";
+/** The reader's own choice (the link's `m`, or stored), if they made one; else a page's default shows. */
+let chosen: MetricId | undefined;
 let loaded = false;
 const listeners = new Set<() => void>();
 const isMetric = (x: unknown): x is MetricId => METRICS.some((m) => m.id === x);
@@ -73,12 +74,12 @@ function ensureLoaded() {
   } catch {
     /* private mode */
   }
-  current = isMetric(fromUrl) ? fromUrl : isMetric(stored) ? stored : "daly";
+  chosen = isMetric(fromUrl) ? fromUrl : isMetric(stored) ? stored : undefined;
 }
 
 export function setMetric(id: MetricId) {
   ensureLoaded();
-  current = id;
+  chosen = id;
   try {
     localStorage.setItem(KEY, id);
   } catch {
@@ -88,14 +89,16 @@ export function setMetric(id: MetricId) {
   listeners.forEach((l) => l());
 }
 
-export function useMetricId(): MetricId {
+/** The measure shown: the reader's choice, else the page's default (`fallback`: the animal welfare page
+ * shows dollars of good, as every charity there is under a tenth of a healthy year per $1,000). */
+export function useMetricId(fallback: MetricId = "daly"): MetricId {
   return useSyncExternalStore(
     (l) => {
       listeners.add(l);
       return () => listeners.delete(l);
     },
-    () => (ensureLoaded(), current),
-    () => "daly",
+    () => (ensureLoaded(), chosen ?? fallback),
+    () => fallback,
   );
 }
 
@@ -125,8 +128,8 @@ export function figureIn(metric: Metric, factor: number): Figure {
 }
 
 /** The chosen measure at the reader's values. */
-export function useFigure(lib: Library, av: Record<string, number>): Figure {
-  const id = useMetricId();
+export function useFigure(lib: Library, av: Record<string, number>, fallback?: MetricId): Figure {
+  const id = useMetricId(fallback);
   return useMemo(() => {
     const metric = METRICS.find((m) => m.id === id)!;
     return figureIn(metric, metric.factor(lib, av));

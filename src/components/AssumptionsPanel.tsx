@@ -275,8 +275,8 @@ export function Markdown({ text }: { text: string }) {
 }
 
 /** What the figures are shown in: one factor for every charity, so the order never changes. */
-function Measure() {
-  const id = useMetricId();
+function Measure({ metric }: { metric?: MetricId }) {
+  const id = useMetricId(metric);
   const active = METRICS.find((m) => m.id === id) ?? METRICS[0];
   return (
     <div className="presets-pick measure-pick small tip-host">
@@ -382,7 +382,7 @@ function Presets({ overrides }: { overrides: Record<string, number> }) {
   );
 }
 
-export default function AssumptionsPanel({ compact = true, groups }: { compact?: boolean; groups?: string[] }) {
+export default function AssumptionsPanel({ compact = true, groups, metric }: { compact?: boolean; groups?: string[]; metric?: MetricId }) {
   const overrides = useOverrides();
   const [copied, setCopied] = useState(false);
   // In the side panel each group folds; the values about people and animals, which move the ranking most, start open.
@@ -480,7 +480,7 @@ export default function AssumptionsPanel({ compact = true, groups }: { compact?:
         </div>
       </div>
       {PRESETS.length > 0 && <Presets overrides={overrides} />}
-      <Measure />
+      <Measure metric={metric} />
       <Giving />
       {shown.map((g) => {
         // Evidence-based rates aren't sliders: the side panel leaves them out, the full page lists them.
