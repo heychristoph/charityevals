@@ -79,7 +79,7 @@ const similar = similarTo(lib, primaryOf, charity.id).map((id) => {
   return { id, name: c.name, summary: c.summary, url: modelUrl(lib, primaryOf(lib, id)!) };
 });
 const audit = auditOf(model.id);
-// A button to give, with where the gift is tax-deductible (DonateBox, giving/). Never on an idea: no charity
+// A donate button beside the name, saying where the gift is tax-deductible (DonateBox, giving/). Never on an idea: no charity
 // runs it yet, and the idea's page is about the idea even where one now does.
 const giving = givingOf(charity.id);
 const donatable = !model.theoretical && !isIdeaCharity(lib, charity.id) && !!(charity.donate || giving);
@@ -92,7 +92,12 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
       <nav class="crumbs small" aria-label="Breadcrumb"><a href="/">Rankings</a> / <a href={`/causes/${charity.cause}`}>{CAUSE[charity.cause]}</a>{model.kind === "variant" && <> / <a href={modelUrl(lib, lib.models.get(model.extends!)!)}>{charity.name}</a></>}</nav>
       <header class="m-header">
         <div class="m-title">
-          <h1 class="m-name"><CharityLogo id={charity.id} name={charity.name} size={40} lazy={false} className="m-logo" /> {charity.name}</h1>
+          <div class="m-name-row">
+            <h1 class="m-name"><CharityLogo id={charity.id} name={charity.name} size={40} lazy={false} className="m-logo" /> {charity.name}</h1>
+            {donatable && (
+              <DonateBox client:load charity={charity.id} name={charity.name} donate={charity.donate} donateVia={charity.donate_via} giving={giving} />
+            )}
+          </div>
           {summarised(model)
             ? <Headline client:model={model.id} id={model.id} bulk main={main} />
             : <Headline client:load id={model.id} main={main} />}
@@ -111,9 +116,6 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
             ? fetched ? <WholeStoryLine client:model={fetched} id={model.id} /> : <WholeStoryLine client:load id={model.id} />
             : summarised(model) ? <StoryLine client:model={model.id} id={model.id} bulk /> : <StoryLine client:load id={model.id} />}
         </p>
-        {donatable && (
-          <DonateBox client:load charity={charity.id} name={charity.name} donate={charity.donate} donateVia={charity.donate_via} giving={giving} />
-        )}
       </header>
       {model.theoretical && (
         <aside class="theory-note" role="note" aria-label="Purely theoretical estimate">
@@ -421,6 +423,32 @@ const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString("en-GB", { y
   .m-title {
     display: grid;
     gap: var(--s2);
+  }
+  /* The name, with the donate button beside it on the right (as Giving What We Can does): a long name
+     wraps rather than pushing the button down; on a phone the button goes under the name. */
+  .m-name-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3) var(--s4);
+  }
+  /* The button is inside the island's wrapper element. */
+  .m-name-row > :global(astro-island) {
+    flex: none;
+  }
+  .m-name-row :global(.donate-button) {
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    .m-name-row {
+      flex-wrap: wrap;
+    }
+    .m-name-row > :global(astro-island) {
+      flex: initial;
+    }
+    .m-name-row :global(.donate-button) {
+      white-space: normal;
+    }
   }
   .m-name {
     margin: 0;
