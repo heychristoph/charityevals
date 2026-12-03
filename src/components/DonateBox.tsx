@@ -22,7 +22,7 @@ export default function DonateButton({ charity, name, donate, donateVia, giving 
   const where = country && nameOf(country);
   const title = best
     ? `Tax-deductible in ${where}${best.via === "charity" && best.name === name ? "" : ` through ${best.name}`}${best.note ? ` (${best.note})` : ""}`
-    : `Donate to ${name}${donateVia ? ` via ${donateVia}` : ""}`;
+    : `Donate to ${name}${donateVia ? ` via ${donateVia}` : ""}${giving?.none ? `. ${giving.none}` : ""}`;
   return (
     <a className="donate-button" href={href} rel="noopener" title={title} data-track="donate" data-charity={charity} data-track-detail={best?.via ?? "direct"}>
       Donate{best && <span className="donate-tax"> · tax-deductible in {where}</span>}<span aria-hidden="true"> ↗</span>
