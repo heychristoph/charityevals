@@ -1,62 +1,11 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { COUNTRIES, countryCode, waysIn, deductibleCountries, type Giving, type Way } from "../lib/giving";
+import { useMemo } from "react";
+import { waysIn, deductibleCountries, type Giving, type Way } from "../lib/giving";
+import { useGivingCountry, CountrySelect, nameOf, listed, and } from "./GivingCountry";
 import { inSentence } from "../engine/countries";
 import "./donate.css";
 
 // The donate box on a charity's page: a button to give, and where the gift is tax-deductible from the
-// country the visitor gives from. That country is the visitor's own choice if they made one (kept in this
-// browser), else the one Cloudflare sees their connection come from (/api/country, worker/country.ts),
-// else the region of their browser's language. The page says which, and the visitor can change it.
-
-const CHOSEN = "charityevals:giving-country";
-const DETECTED = "charityevals:detected-country";
-
-type Source = "chosen" | "detected" | "language";
-
-function stored(kind: "local" | "session", key: string): string | undefined {
-  try {
-    return countryCode((kind === "local" ? localStorage : sessionStorage).getItem(key));
-  } catch {
-    return undefined;
-  }
-}
-function store(kind: "local" | "session", key: string, value: string | undefined) {
-  try {
-    const s = kind === "local" ? localStorage : sessionStorage;
-    if (value) s.setItem(key, value);
-    else s.removeItem(key);
-  } catch {
-    /* storage blocked: the choice lasts for this page only */
-  }
-}
-
-/** The region of the browser's first language that names one ("de-AT" → AT). */
-function languageCountry(): string | undefined {
-  for (const l of navigator.languages ?? [navigator.language]) {
-    try {
-      const region = new Intl.Locale(l).maximize().region;
-      if (countryCode(region)) return region;
-    } catch {
-      /* not a locale */
-    }
-  }
-  return undefined;
-}
-
-const names = (() => {
-  try {
-    return new Intl.DisplayNames(["en"], { type: "region" });
-  } catch {
-    return undefined;
-  }
-})();
-const nameOf = (c: string) => names?.of(c) ?? c;
-const listed = (cs: string[]) => cs.map(nameOf).sort((a, b) => a.localeCompare(b));
-
-/** "A, B and C". */
-function and(items: string[]): string {
-  return items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-}
+// country the visitor gives from (GivingCountry.tsx), which they can change in place.
 
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 
@@ -78,91 +27,17 @@ export default function DonateBox({ charity, name, donate, donateVia, giving, fi
   /** The giving file on GitHub, where its sources are. */
   file?: string;
 }) {
-  const id = useId();
-  const [country, setCountry] = useState<string | undefined>();
-  const [source, setSource] = useState<Source | undefined>();
-  const [ready, setReady] = useState(false);
-  // A country the visitor picks while detection is still on its way wins over what detection finds.
-  const picked = useRef(false);
-
-  useEffect(() => {
-    const chosen = stored("local", CHOSEN);
-    if (chosen) {
-      setCountry(chosen);
-      setSource("chosen");
-      setReady(true);
-      return;
-    }
-    const cached = stored("session", DETECTED);
-    if (cached) {
-      setCountry(cached);
-      setSource("detected");
-      setReady(true);
-      return;
-    }
-    let live = true;
-    const fallback = () => {
-      if (picked.current) return;
-      const l = languageCountry();
-      setCountry(l);
-      setSource(l ? "language" : undefined);
-    };
-    fetch("/api/country", { credentials: "omit" })
-      .then((r) => (r.ok ? r.json() : undefined))
-      .then((j: { country?: string | null } | undefined) => {
-        if (!live) return;
-        const c = countryCode(j?.country);
-        if (c) store("session", DETECTED, c);
-        if (picked.current) return;
-        if (c) {
-          setCountry(c);
-          setSource("detected");
-        } else fallback();
-      })
-      .catch(() => live && fallback())
-      .finally(() => live && setReady(true));
-    return () => {
-      live = false;
-    };
-  }, []);
-
+  const giver = useGivingCountry();
+  const { country, ready } = giver;
   const deductible = useMemo(() => deductibleCountries(giving), [giving]);
-  const options = useMemo(() => {
-    const first = new Set(deductible);
-    const byName = (a: string, b: string) => nameOf(a).localeCompare(nameOf(b));
-    return { deductible: [...deductible].sort(byName), others: COUNTRIES.filter((c) => !first.has(c)).sort(byName) };
-  }, [deductible]);
-
   const ways = waysIn(giving, country);
   const best = ways[0];
   const direct = donate ?? giving?.ways.find((w) => w.via === "charity")?.url;
   if (!best && !direct) return null;
 
-  const choose = (c: string) => {
-    const code = countryCode(c);
-    picked.current = true;
-    setCountry(code);
-    setSource(code ? "chosen" : undefined);
-    store("local", CHOSEN, code);
-  };
-
   const label = (
-    <label htmlFor={id} className="donate-from">
-      Giving from{" "}
-      <select id={id} className="donate-country" value={country ?? ""} onChange={(e) => choose(e.target.value)} aria-describedby={`${id}-how`}>
-        <option value="">{ready ? "choose your country" : "…"}</option>
-        {options.deductible.length > 0 && (
-          <optgroup label={`Tax-deductible for ${name}`}>
-            {options.deductible.map((c) => <option key={c} value={c}>{nameOf(c)}</option>)}
-          </optgroup>
-        )}
-        <optgroup label={options.deductible.length ? "Other countries" : "Countries"}>
-          {options.others.map((c) => <option key={c} value={c}>{nameOf(c)}</option>)}
-        </optgroup>
-      </select>
-      {source && source !== "chosen" && (
-        <span className="donate-how muted" id={`${id}-how`}>{source === "detected" ? " (from your connection)" : " (from your browser's language)"}</span>
-      )}
+    <label className="donate-from">
+      Giving from <CountrySelect {...giver} first={deductible} firstLabel={`Tax-deductible for ${name}`} />
     </label>
   );
 

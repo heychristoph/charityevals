@@ -41,6 +41,10 @@ fund the same programme, rather than the charity's general fund.
 
 Ideas never get a donate box: no charity runs them yet.
 
+The rankings (and each cause's and evaluator's) have a filter, "Only charities with a tax-deductible way
+to give from [country]", using the same country. It shows only charities whose routes have been checked,
+and says so: a charity missing from the filtered list may simply not be checked yet.
+
 `npm run check` validates the files (known charity and intermediary, real ISO country codes, a source
 for every route). The charities JSON (`/data/charities.json`) carries the routes as `tax_deductible`.
 
