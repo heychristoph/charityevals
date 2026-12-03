@@ -3,7 +3,7 @@ Runs evaluations for governments and NGOs, including GiveWell-funded randomised 
 
 | Model | By | Date | Years of healthy life per $1,000 | Cells reproduced |
 | --- | --- | --- | --- | --- |
-| [Value of the grant model for New Incentives Endline RCT](/idinsight/idinsight-value-model-new-incentives-endline-rct) | GW | August 2019 | {{result:idinsight-value-model-new-incentives-endline-rct}} | 73 |
+| [Value of the grant model for New Incentives Endline RCT](/idinsight) | GW | August 2019 | {{result:idinsight-value-model-new-incentives-endline-rct}} | 73 |
 | [IDinsight rough estimate](/idinsight) | GW | April 2018 | {{result}} | 226 |
 
 We haven't written our own evaluation of this charity yet. [How imported models work](/method#imported-models).

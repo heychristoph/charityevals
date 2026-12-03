@@ -28,7 +28,7 @@ It also sells training to Bandhan Bank, which our model leaves out because the b
 
 ### How the model works
 
-The [model](/bandhan/bandhan-charityevals) follows the site's cash and income template, with each programme as a branch.
+The [model](/bandhan) follows the site's cash and income template, with each programme as a branch.
 
 - **Cost:** all charitable spending in 2024-25 from the audited accounts, ₹108.8 crore once administration is taken out, less the training sold to Bandhan Bank. Administration is spread over every programme. Each programme's share is a judgment, but the result barely depends on them, because every branch counts its own reach against the same total.
 - **Reach:** the 11,201 households enrolled, from the charity's own count, at India's household size scaled down because women-headed households are smaller.

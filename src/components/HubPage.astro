@@ -9,11 +9,13 @@ import { rankingPlan } from "../engine/ranking";
 
 interface Props {
   title: string;
+  /** The document title, for search results; the heading stays `title`. */
+  docTitle?: string;
   description: string;
   cause?: string;
   owner?: string;
 }
-const { title, description, cause, owner } = Astro.props;
+const { title, docTitle, description, cause, owner } = Astro.props;
 // Ideas never rank (docs/normalization.md), so a hub lists the ones in its cause or by its evaluator
 // under its rankings; an evaluator whose models are all ideas (Ambitious Impact's) shows only those.
 const ranked = rankedCharities.some((c) => (!cause || c.cause === cause) && (!owner || rankingPlan(lib, c.id).some((p) => p.owner === owner && p.parts.some((x) => !x.model.theoretical))));
@@ -22,7 +24,7 @@ const ideas = [...lib.models.values()].filter(
 ).length;
 ---
 
-<Base title={title === "charityevals" ? "Our own models · charityevals" : `${title} · charityevals`} description={description} active="rankings">
+<Base title={docTitle ?? (title === "charityevals" ? "Our own models · charityevals" : `${title} · charityevals`)} description={description} active="rankings">
   <div class="page layout">
     <div class="main">
       <header class="intro">

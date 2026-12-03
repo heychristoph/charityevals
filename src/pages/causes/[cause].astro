@@ -2,13 +2,29 @@
 // One cause's hub: the rankings filtered to its charities.
 import HubPage from "../../components/HubPage.astro";
 import { CAUSE_LABEL } from "../../components/Rankings.tsx";
-import { rankedCharities } from "../../lib/data";
+import { lib, rankedCharities } from "../../lib/data";
+import { rankingPlan } from "../../engine/ranking";
+import { clip } from "../../lib/seo";
 
 export function getStaticPaths() {
   return [...new Set(rankedCharities.map((c) => c.cause))].map((cause) => ({ params: { cause } }));
 }
 const cause = Astro.params.cause!;
 const title = CAUSE_LABEL[cause] ?? cause;
+// What people search for is "<cause> charities" with "best", "top" or "most effective" (DataForSEO,
+// December 2026: "best animal charities" 720 a month, "top animal charities" 720), so the title and
+// description say it in those words; the heading stays the cause.
+const charities = rankedCharities.filter((c) => c.cause === cause);
+const owners = new Set(charities.flatMap((c) => rankingPlan(lib, c.id).map((p) => p.owner)));
+// In owners.json order (GiveWell first), the first three named.
+const evaluators = [...lib.owners.values()].filter((o) => owners.has(o.id) && o.kind !== "charityevals").map((o) => o.short);
+const named = evaluators.length > 3 ? `${evaluators.slice(0, 3).join(", ")}, others'` : evaluators.join(", ");
+const by = evaluators.length ? `${named} and our own models` : "our own models";
 ---
 
-<HubPage title={title} description={`${title} charities, ranked on your values.`} cause={cause} />
+<HubPage
+  title={title}
+  docTitle={`${title} charities ranked by cost-effectiveness`}
+  description={clip(`${charities.length} ${title.toLowerCase()} charities ranked by the good a donation does: years of healthy life per $1,000, from ${by}. Every input sourced; change the values to re-rank.`)}
+  cause={cause}
+/>

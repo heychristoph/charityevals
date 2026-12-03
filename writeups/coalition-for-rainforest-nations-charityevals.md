@@ -27,7 +27,7 @@ In 2024 it spent $4.88 million: $4.05 million on its one reported programme, $0.
 
 ### How the model works
 
-The [model](/coalition-for-rainforest-nations/coalition-for-rainforest-nations-charityevals) follows the site's conservation template, with three branches set against the same cost: all $4.05 million of programme spending plus overhead, $4.88 million in all. We judge that 45% of the work goes to measuring results, a tenth to the finance talks and the rest to carbon markets.
+The [model](/coalition-for-rainforest-nations) follows the site's conservation template, with three branches set against the same cost: all $4.05 million of programme spending plus overhead, $4.88 million in all. We judge that 45% of the work goes to measuring results, a tenth to the finance talks and the rest to carbon markets.
 
 **The finance goal.** The goal raises the target from $100 billion to $300 billion a year by 2035. We take:
 

@@ -11,6 +11,7 @@ import { sensitivity } from "../src/engine/sensitivity";
 import { judgmentShare, modelFlags, modelRange } from "../src/engine/figures";
 import { comparisonFindings, namesFor } from "../src/engine/lint";
 import { checkProseNumbers } from "../src/engine/prose-numbers";
+import { brokenSiteLinks, sitePaths } from "../src/engine/site-links";
 
 const root = join(import.meta.dirname, "..");
 
@@ -87,6 +88,25 @@ if (!only) {
     say(`writeups/${f}`, readFileSync(join(root, "writeups", f), "utf8"), charity);
   }
   for (const c of lib.charities.values()) say(`charities/${c.id}.json summary`, c.summary ?? "", c.id);
+}
+
+// Hand-written links to the site's own pages must reach a page the build makes (src/engine/site-links.ts):
+// a charity's main model is at /<charity>, every other model at /<charity>/<model>.
+if (!only) {
+  const pages = (dir: string, base = ""): string[] =>
+    readdirSync(dir).flatMap((f) => {
+      const p = join(dir, f);
+      if (statSync(p).isDirectory()) return f.startsWith("[") ? [] : pages(p, `${base}/${f}`);
+      if (!f.endsWith(".astro") || f.startsWith("[") || f === "404.astro") return [];
+      return [f === "index.astro" ? base || "/" : `${base}/${f.replace(/\.astro$/, "")}`];
+    });
+  const paths = sitePaths(lib, pages(join(root, "src/pages")));
+  const say = (where: string, text: string) => {
+    for (const href of brokenSiteLinks(text, paths)) errors.push(`${where}: link to ${href}, which is not a page on the site (a charity's main model is at /<charity>)`);
+  };
+  for (const f of readdirSync(join(root, "writeups")).filter((f) => f.endsWith(".md"))) say(`writeups/${f}`, readFileSync(join(root, "writeups", f), "utf8"));
+  for (const f of [...jsonFiles(join(root, "models")), ...jsonFiles(join(root, "charities")), join(root, "owners.json")])
+    say(f.slice(root.length + 1), readFileSync(f, "utf8"));
 }
 
 // Numbers in prose come from the model (docs/prose-numbers.md): a placeholder must name something, and a

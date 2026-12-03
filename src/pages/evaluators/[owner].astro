@@ -3,17 +3,34 @@
 import HubPage from "../../components/HubPage.astro";
 import CharityLogo from "../../components/CharityLogo.tsx";
 import { lib } from "../../lib/data";
+import { clip } from "../../lib/seo";
 
 export function getStaticPaths() {
   const owners = new Set([...lib.models.values()].filter((m) => m.kind !== "template" && m.output).map((m) => m.owner));
   return [...lib.owners.values()].filter((o) => owners.has(o.id)).map((o) => ({ params: { owner: o.id } }));
 }
 const owner = lib.owners.get(Astro.params.owner!)!;
+// "givewell charities" is searched 1,300 times a month (DataForSEO, December 2026): the title says it.
+const own = owner.id === "charityevals";
+const models = [...lib.models.values()].filter((m) => m.owner === owner.id && m.kind !== "template" && m.output);
+// Ideas never rank (docs/normalization.md): an evaluator with only ideas (Ambitious Impact) isn't "ranked",
+// and elsewhere the count is of charities that exist.
+const ideasOnly = models.every((m) => m.theoretical);
+const count = new Set(models.filter((m) => ideasOnly || !m.theoretical).map((m) => m.charity)).size;
 // Our own page doesn't link the site it is on.
 const host = owner.id === "charityevals" ? undefined : owner.url?.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 ---
 
-<HubPage title={owner.name} description={`Every charity ${owner.name} has a model of, ranked on your values.`} owner={owner.id}>
+<HubPage
+  title={owner.name}
+  docTitle={own ? undefined : ideasOnly ? `${owner.name} charity ideas: every estimate` : `${owner.name} charities: every model, ranked`}
+  description={clip(own
+    ? `All ${count} charities charityevals has built its own cost-effectiveness model of, from public evidence, ranked by years of healthy life per $1,000. Every input sourced.`
+    : ideasOnly
+      ? `All ${count} charity ideas ${owner.name} has estimated the cost-effectiveness of, re-implemented with every input sourced, on one scale: years of healthy life per $1,000.`
+      : `All ${count} charities ${owner.name} has a cost-effectiveness model of, re-implemented with every input sourced and ranked on one scale: years of healthy life per $1,000.`)}
+  owner={owner.id}
+>
   <CharityLogo slot="logo" id={`owner-${owner.id}`} name={owner.name} size={40} lazy={false} className="m-logo" />
   {owner.about && <p>{owner.about}{host && <> <a href={owner.url} rel="noopener">{host}</a></>}</p>}
   {owner.permission && <p class="muted">{owner.permission}</p>}

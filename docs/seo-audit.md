@@ -1,5 +1,7 @@
 # SEO audit, October 2026
 
+The December 2026 audit, with what Google actually shows (DataForSEO), is in docs/seo-audit-2026-12.md.
+
 Audit of charityevals.org: the build of `feat/evaluator-imports` (559 HTML pages, ~160 imported models) served
 locally, plus the live site (which still runs `main`). Method: the claude-seo audit checklist (technical,
 on-page, schema, sitemap, performance, AI-search readiness, images, content), run inline with a static
