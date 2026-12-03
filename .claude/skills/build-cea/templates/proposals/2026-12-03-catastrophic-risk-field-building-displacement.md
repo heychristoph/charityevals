@@ -20,7 +20,8 @@ by the alumni stream's share of their value × (1 − the default).
 **Where it applies.** The alumni stream only: `fb_work_dollars`, the work after the programme in jobs
 others pay for. Two streams don't take it:
 - Work during the programme, such as Horizon's `fb_placement_dollars` or MATS's `fb_research_dollars`.
-  Its value share is already net of what the host would have done.
+  Its value share is already net of what would have happened anyway (for Horizon, the work the host
+  office would have done; for MATS, the research the scholars would have done anyway).
 - The proposed staff-alumni stream (2026-12-03-catastrophic-risk-staff-alumni.md). If that is applied,
   its `fb_staff_work_dollars` should take the same row, since staff also move into roles others would
   fill.
@@ -65,8 +66,9 @@ less.
    - mats-charityevals
    - ploughshares-fund-charityevals
    - sentinel-bio-charityevals
-   - The idea models with `fb_people` 0 (independent-ai-auditors-charityevals,
-     rogue-incident-detection-charityevals) take the row with no effect.
+   - Every other catastrophic-risk model (34 at 2026-12-03, `fb_people` 0) carries the template's
+     field-building rows, which src/engine/templates.ts requires, so each takes the new row too, with no
+     effect on its result.
 
    Check each model's `fb_counterfactual_adj` explainer. Where it nets displacement (none does at
    2026-12-03), move that reasoning to the new row.
