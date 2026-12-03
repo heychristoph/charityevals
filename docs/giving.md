@@ -19,7 +19,8 @@ The page says which of these it used ("from your connection", "from your browser
 
 `giving/intermediaries.json`: organisations that take a gift and pass it on to the charity the donor
 picks, with the countries where a gift through them is tax-deductible, a `kind` (`evaluator`,
-`effective-giving`, `platform`, `network`) and the page that says so.
+`effective-giving`, `platform`, `network`), the page that says so, and a `note` for donors (a fee, a minimum,
+a cap on the deduction) that the page shows with every route through it.
 
 `giving/charities/<charity id>.json`: a charity's routes, checked on the date in `checked`. Each route is
 either the charity's own registered entity (`"via": "charity"`, with its `countries`) or an intermediary

@@ -190,6 +190,7 @@ export default function DonateBox({ charity, name, donate, donateVia, giving, fi
             Tax-deductible in {where}
             {best.via !== "charity" ? <> through {best.name}, which passes your gift on to {name}</> : best.name === name ? <>: {name} is registered there</> : <> through {best.name}</>}
             {best.note && <> ({best.note.replace(/\.$/, "")})</>}.
+            {best.about && <> {best.about}</>}
           </p>
         ) : country ? (
           <p>
@@ -208,6 +209,7 @@ export default function DonateBox({ charity, name, donate, donateVia, giving, fi
                   <li key={w.via + w.url}>
                     <WayLink way={w} charity={charity}>{w.name}</WayLink> <span className="muted">({host(w.url)})</span>
                     {w.note && <span className="muted"> · {w.note}</span>}
+                    {w.about && <span className="muted"> · {w.about}</span>}
                   </li>
                 ))}
               </ul>

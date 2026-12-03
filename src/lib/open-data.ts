@@ -59,7 +59,7 @@ export function charitiesJson() {
       ...(c.website && { website: c.website }),
       ...(c.donate && { donate: c.donate }),
       // Where a gift is tax-deductible, and the link from each country (giving/, docs/giving.md).
-      ...(givingOf(c.id) && { tax_deductible: { checked: givingOf(c.id)!.checked, ways: givingOf(c.id)!.ways.map(({ via, name, url, countries, note }) => ({ via, name, url, countries, ...(note && { note }) })) } }),
+      ...(givingOf(c.id) && { tax_deductible: { checked: givingOf(c.id)!.checked, ways: givingOf(c.id)!.ways.map(({ via, name, url, countries, note, about }) => ({ via, name, url, countries, ...(note && { note }), ...(about && { about }) })) } }),
       ...(c.summary && { summary: c.summary }),
       page: abs(`/${c.id}`),
       primary_model: primaryOf(lib, c.id)!.id,

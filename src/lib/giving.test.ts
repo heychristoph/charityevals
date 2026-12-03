@@ -5,7 +5,7 @@ import { lib } from "./data";
 import { isIdeaCharity } from "../engine/model";
 
 const im = {
-  gwwc: { name: "Giving What We Can", url: "https://example.org/gwwc", kind: "effective-giving", countries: ["US", "GB", "NL"], source: "https://example.org/s" },
+  gwwc: { name: "Giving What We Can", url: "https://example.org/gwwc", kind: "effective-giving", countries: ["US", "GB", "NL"], note: "No fee.", source: "https://example.org/s" },
   ge: { name: "Giving Europe", url: "https://example.org/ge", kind: "network", countries: ["BE", "ES"], source: "https://example.org/s" },
 };
 const load = (routes: unknown[]) => loadGiving(im, [{ charity: "x", checked: "2026-12-03", routes }], new Set(["x"]), new Map([["x", "Charity X"]]));
@@ -24,6 +24,8 @@ describe("giving routes", () => {
     expect(waysIn(g, "BR")).toEqual([]);
     expect(waysIn(g, undefined)).toEqual([]);
     expect(deductibleCountries(g)).toEqual(["BE", "ES", "GB", "NL", "US"]);
+    // The intermediary's own note (a fee, a cap) travels with every route through it.
+    expect(waysIn(g, "US")[0].about).toBe("No fee.");
   });
 
   it("lets a route name its own countries in place of the intermediary's", () => {

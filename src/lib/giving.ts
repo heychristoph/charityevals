@@ -84,7 +84,10 @@ export type Way = {
   kind: "charity" | Intermediary["kind"];
   url: string;
   countries: string[];
+  /** About this route for this charity (Gift Aid, a restriction to one programme). */
   note?: string;
+  /** About the intermediary, for every charity it passes gifts to (a fee, a minimum, a cap). */
+  about?: string;
 };
 export type Giving = { checked: string; ways: Way[] };
 
@@ -119,7 +122,7 @@ export function loadGiving(rawIntermediaries: unknown, rawCharities: unknown[], 
         errors.push(`${at}: unknown intermediary ${r.via} (giving/intermediaries.json)`);
         return;
       }
-      ways.push({ via: r.via, name: r.label ?? via.name, kind: via.kind, url: r.url, countries: r.countries ?? via.countries, note: r.note });
+      ways.push({ via: r.via, name: r.label ?? via.name, kind: via.kind, url: r.url, countries: r.countries ?? via.countries, note: r.note, about: via.note });
     });
     byCharity.set(g.charity, { checked: g.checked, ways: ways.sort((a, b) => ORDER[a.kind] - ORDER[b.kind]) });
   }
