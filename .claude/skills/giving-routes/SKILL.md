@@ -18,7 +18,7 @@ Three kinds of file, so one fact lives in one place:
   one line here, not a route in each charity's file.
 - `giving/charities/<id>.json`: the charity's own registered entities (`via: "charity"`, with
   `countries`), any route only its own pages name, `checked`, and `none` when no route exists at all.
-  A route here through an intermediary replaces that intermediary's list entry for this charity.
+  A route here through an intermediary replaces that intermediary's list entry for this charity in the countries it covers.
 
 ## Adding a charity (part of build-cea and import-cea)
 

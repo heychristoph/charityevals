@@ -33,7 +33,7 @@ list. A charity's value can be an array when the intermediary has a different pa
 either the charity's own registered entity (`"via": "charity"`, with its `countries`) or an intermediary
 (`"via": "<intermediary id>"`, inheriting its countries unless the route names its own) that the charity's
 own pages name. A route here through an intermediary replaces that intermediary's list entry for this
-charity. Every route has the `url` to give on (with the charity already chosen where the form allows) and a
+charity in the countries the route covers; the list keeps the others. Every route has the `url` to give on (with the charity already chosen where the form allows) and a
 `source`: the page that says a gift by this route reaches the charity and is deductible in those countries.
 A `note` says what a donor should know (Gift Aid, a minimum, a restriction to one programme). `routes` can
 be empty when the lists carry every route, or when there is no route at all; then `none` says why (a

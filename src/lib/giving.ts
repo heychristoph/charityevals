@@ -118,8 +118,8 @@ export type Giving = { checked: string; ways: Way[]; none?: string };
 const ORDER: Record<Way["kind"], number> = { charity: 0, "effective-giving": 1, evaluator: 2, platform: 3, network: 4 };
 
 /** Parses and checks the files: every error names its file. A charity id must be one of `charities`.
- * A charity's own file comes first; an intermediary's list adds its routes to each charity it names,
- * except where the charity's file already has a route through that intermediary. */
+ * A charity's own file comes first; an intermediary's list adds its routes to each charity it names, in
+ * the countries the charity's file has no route through that intermediary for. */
 export function loadGiving(rawIntermediaries: unknown, rawCharities: unknown[], charities: Set<string>, charityNames: Map<string, string>, rawLists: unknown[] = []) {
   const errors: string[] = [];
   const byCharity = new Map<string, Giving>();
@@ -187,11 +187,16 @@ export function loadGiving(rawIntermediaries: unknown, rawCharities: unknown[], 
         errors.push(`${at}: unknown charity ${charity}`);
         continue;
       }
-      // The charity's own file wins: it was checked against the charity's own pages.
-      if (own.get(charity)?.routes.some((r) => r.via === l.intermediary)) continue;
+      // The charity's own file wins in the countries its routes through this intermediary cover: it was
+      // checked against the charity's own pages. The list adds the other countries.
+      const covered = new Set(
+        (own.get(charity)?.routes ?? []).filter((r) => r.via === l.intermediary).flatMap((r) => r.countries ?? im.data[l.intermediary]?.countries ?? []),
+      );
       for (const e of Array.isArray(entry) ? entry : [entry]) {
         const w = viaIntermediary(at, l.intermediary, e);
-        if (w) add(charity, l.checked, w);
+        if (!w) continue;
+        w.countries = w.countries.filter((c) => !covered.has(c));
+        if (w.countries.length) add(charity, l.checked, w);
       }
     }
   }

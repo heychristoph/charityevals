@@ -39,7 +39,7 @@ describe("giving routes", () => {
     expect(load([{ via: "gwwc", countries: ["UK"], url: "https://example.org", source: "https://example.org/s" }]).errors[0]).toMatch(/country code/);
   });
 
-  it("fills charities from an intermediary's list, unless the charity's own file has a route through it", () => {
+  it("fills charities from an intermediary's list, except where the charity's own file has a route through it", () => {
     const lists = [
       { intermediary: "gwwc", checked: "2026-11-01", source: "https://example.org/list", charities: { x: { url: "https://example.org/gwwc/x-list" }, y: [{ url: "https://example.org/gwwc/y", countries: ["NL"] }, { url: "https://example.org/gwwc/y-us", countries: ["US"], note: "US only" }] } },
       { intermediary: "ge", checked: "2026-12-01", source: "https://example.org/list", charities: { x: { url: "https://example.org/ge/x" } } },
@@ -52,6 +52,9 @@ describe("giving routes", () => {
     expect(errors).toEqual([]);
     expect([...files]).toEqual(["x", "y"]);
     expect(byCharity.get("x")!.ways.map((w) => w.url)).toEqual(["https://example.org/gwwc/x", "https://example.org/ge/x"]);
+    // A charity route naming only some of the intermediary's countries leaves the rest to the list.
+    const partial = loadGiving(im, [{ charity: "x", checked: "2026-12-03", routes: [{ via: "gwwc", countries: ["GB"], url: "https://example.org/gwwc/x", source: "https://example.org/s" }] }], new Set(["x"]), new Map(), lists.slice(0, 1).map((l) => ({ ...l, charities: { x: l.charities.x } })));
+    expect(partial.byCharity.get("x")!.ways.map((w) => [w.url, w.countries])).toEqual([["https://example.org/gwwc/x", ["GB"]], ["https://example.org/gwwc/x-list", ["US", "NL"]]]);
     expect(byCharity.get("x")!.checked).toBe("2026-12-01");
     expect(waysIn(byCharity.get("y"), "US").map((w) => w.note)).toEqual(["US only"]);
     expect(byCharity.get("y")!.checked).toBe("2026-11-01");
