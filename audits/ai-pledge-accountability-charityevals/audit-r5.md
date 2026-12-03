@@ -1,6 +1,6 @@
 # Audit: ai-pledge-accountability-charityevals, round 5
 Result: 0.3365 ced/$ = 3.841e-5 years of healthy life per 1,000 dollars (range 0.000–3.463e-4, 20% of draws at or below zero, as audit-model prints them: the page's; generated/distributions.json is out of date, so the range is audit-model's own run); cause median 1.676e-4 (×0.2292). Verdict: pass.
-Model-sha: ff40345c5b12beb665c064d59863a538d6c3f5ebba244d2bd1ac8651e223f503
+Model-sha: c5b48fa36889bad6dd1b1396bc439fa1b73c9472034fea0f95a611d68ddf773e
 Rules: 0.7.1
 Scope: a scoped verification of round 4's two mediums and the changes made for them (commit 566a2489 against feab0bed: `se_pressed_pledges_share`, `se_spillover_share`, the routes, gaps and write-up). The idea is the owner's row (inventory/ideas-2026-11.md line 87: "AI tracks food companies' cage-free and broiler pledges across countries, drafts follow-ups and progress reports, and hands laggards to human campaigners"); version unchanged (cage-free, Asia-Pacific and Latin America, the unpressed long tail).
 Preflight: pass (no blocking line). Output:
@@ -38,3 +38,5 @@ Round 4's list stands (made from the owner's row and the lenses). Changed status
 
 ## Drivers
 1. `chicken_vs_person` (shared slider). 2. `mobiliser_share`, `win_years_counted`, `daly_per_sad`, `missing_data_discount` (shared). 3. `pressure_share_not_yet` (judgment, anchored). 4. `hens_per_pledge` (judgment from a numbered reference class). 5. `automated_follow_up_vs_campaigner`, `pledges_unfulfilled`, `share_not_pressed_by_others` (judgments). The two side-effect shares are outside the top 12. What would most improve the model: a count of the unkept pledges in the two regions by company type and hens.
+
+Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (wording, audit history); headline as the round printed it. Mechanical: headline unchanged, against HEAD.
