@@ -167,15 +167,25 @@ healthy years                      = chicken-equivalent days × $chicken_vs_pers
 ```
 
 - `$chicken_vs_person`: the chicken's weight against a person, stored as the real number: by default
-  1/10,000 (what people's own spending on chicken welfare implies), 0.332 (Rethink Priorities' median) in
-  the Animal-focused value set. Old `animal_moral_weight` links are mapped to it.
+  0.0023237, about 1/430 (what people's own spending on chicken welfare implies, below), 0.332 (Rethink
+  Priorities' median) in the Animal-focused value set. Old `animal_moral_weight` links are mapped to it.
+  **Grounded in the spending data (owner, 2026-12-03).** The studies (docs/chicken-value-revealed-preferences.md)
+  value a hen-year out of a battery cage: shoppers pay about €25 a year more for a hen's cage-free eggs, against
+  €100,000 for a person's healthy year, so about 10,000 such hen-years (4,000 to 16,000) are worth one healthy
+  year. This weight multiplies days of disabling pain, not hen-years: a year out of a cage spares a hen
+  17.49 / 0.463966 = 37.70 days (`@sad_factors.sads_per_hen_year_cage_to_aviary` over `@aim_sads.chicken_2024`),
+  each `$daly_per_sad` = 0.0011416 healthy years at the default. So the spending gives
+  `$chicken_vs_person` = 1 / (10,000 × 37.70 × 0.0011416) = 0.0023237 (0.0014523–0.0058095 for 16,000–4,000).
+  Until then the default was 1/10,000 itself, which valued the hen-year at 1/232,000 of a healthy year, 23 times
+  less than the spending shows. The default is a number (sliders have no formulas): it holds at the default
+  `$daly_per_sad` and the 2024 hen figure, and a change to either should restate it.
 - Dogs and cats (November 2026, companion-animal models): Rethink Priorities publishes no figure, so
   `@welfare_ranges.dog_vs_chicken` and `cat_vs_chicken` are a ranged judgment anchored on Rethink's
   pig, the mammal it estimated (as cattle already are), labelled as ours.
 - `$daly_per_sad`: healthy life lost per day of a person's disabling pain (0.0011, about 10 hours).
 - `to_common` for `ced` = `$chicken_vs_person * $daly_per_sad * $uov_per_daly`.
-  1 chicken-equivalent day per dollar = 0.00011 healthy years per $1,000 at the default, 0.365 at
-  Rethink Priorities' 0.332.
+  1 chicken-equivalent day per dollar = 0.00265 healthy years per $1,000 at the default (0.00011 at
+  the 1/10,000 default before 2026-12-03), 0.365 at Rethink Priorities' 0.332.
 - The units `sad` and `animals_spared` stop being ranked units. They stay as native units in layer E.
 
 **Shared species table** (new facts/welfare_ranges.json). Rethink Priorities' welfare range

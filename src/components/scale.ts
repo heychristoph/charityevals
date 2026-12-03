@@ -1,5 +1,5 @@
 /** The one log scale every comparison uses: a millionth to 1,000 years of healthy life per $1,000
- * (animal charities at a chicken weight of 10,000 per person sit far below 1). Fixed, so a bar means
+ * (animal charities at the default chicken weight, about 430 per person, mostly sit below 1). Fixed, so a bar means
  * the same length on every page. Values outside are clamped and marked. */
 export const DOMAIN: [number, number] = [1e-6, 1000];
 export const TICKS = [1e-6, 1e-5, 1e-4, 1e-3, 0.01, 0.1, 1, 10, 100, 1000];

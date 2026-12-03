@@ -64,9 +64,11 @@ describe("the lives a result adds", () => {
     expect(withLivesAdded(bare.assumptions, "@moral_weights.uov_per_death_under5", { world: 1 })).toBe("@moral_weights.uov_per_death_under5");
   });
 
-  it("barely move a result at the defaults: animals count for little next to people", () => {
-    // Under 1%: a year of contraception, valued mostly like income, is the smallest figure here (0.7%).
-    for (const m of models) expect(Math.abs(h(m.id) / h(m.id, off) - 1), m.id).toBeLessThan(0.01);
+  it("move a result little at the defaults: a person counts for more than the animals they eat", () => {
+    // Under 1% for deaths. Since the chicken default follows the spending data per day of pain (about 1/430,
+    // 2026-12-03; 23 times the old 1/10,000), the animals a person eats count for more: a year of contraception,
+    // valued mostly like income, moves 17% (0.7% before), a doubled income 3%. Under a fifth for all.
+    for (const m of models) expect(Math.abs(h(m.id) / h(m.id, off) - 1), m.id).toBeLessThan(m.id === "contraception" || m.id === "income" ? 0.2 : 0.01);
   });
 
   it("are a young child's descendants less the births parents forgo, in healthy years, where lives that never start count", () => {
