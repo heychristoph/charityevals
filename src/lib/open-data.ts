@@ -3,6 +3,7 @@
 // at the default assumptions and the plausible range the page shows. Published models only (lib already
 // leaves out the evaluators who asked us not to publish, owners.json `published: false`).
 import { lib, modelUrl, primaryOf, rankable, rawFacts } from "./data";
+import { givingOf } from "./giving-data";
 import { assumptionValues, comparable, headline, plausibleRange, compute, type ResolvedModel } from "../engine/model";
 import { modelRange } from "../engine/figures";
 import { licenceOf, OWN_LICENCE } from "./licence";
@@ -57,6 +58,8 @@ export function charitiesJson() {
       ...(c.area && { area: c.area }),
       ...(c.website && { website: c.website }),
       ...(c.donate && { donate: c.donate }),
+      // Where a gift is tax-deductible, and the link from each country (giving/, docs/giving.md).
+      ...(givingOf(c.id) && { tax_deductible: { checked: givingOf(c.id)!.checked, ways: givingOf(c.id)!.ways.map(({ via, name, url, countries, note, about }) => ({ via, name, url, countries, ...(note && { note }), ...(about && { about }) })) } }),
       ...(c.summary && { summary: c.summary }),
       page: abs(`/${c.id}`),
       primary_model: primaryOf(lib, c.id)!.id,
