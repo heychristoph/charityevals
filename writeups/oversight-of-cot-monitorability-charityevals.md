@@ -112,7 +112,7 @@ An independent audit (audit-cea, idea models) found in round 1:
 
 Together the fixes raised the result by about half, almost all through the misuse share. Round 2, a scoped verification, found both fixed and no new high or medium finding: the model passed.
 
-A later review of the ways the work could do good or harm found one harm missing: the public suite becoming a training target. It is now its own harm share, about -5% (-15% to 0), anchored on Baker et al. (2025). Audit round 3 is pending.
+A later review of the ways the work could do good or harm found one harm missing: the public suite becoming a training target. It is now its own harm share, about -5% (-15% to 0), anchored on Baker et al. (2025). Audit round 3, a scoped verification, found it sound, with no high or medium finding: the model passes.
 
 ### Sources
 

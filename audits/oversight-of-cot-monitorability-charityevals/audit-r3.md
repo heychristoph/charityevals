@@ -1,6 +1,6 @@
 # Audit: oversight-of-cot-monitorability-charityevals, round 3
 Result: 9.255e-6 daly/$ = 0.00926 years of healthy life per 1,000 dollars (range 0.000–0.0829, 18% of draws at or below zero, as audit-model prints them: the page's); cause median 0.802 (×0.0115). Verdict: pass.
-Model-sha: e271e98e18b6d28c61d50eff1f2393c39c18b84f5dfaf9d7be97e4dbc1732a8f
+Model-sha: 20e497c6c67429997e509aa8bd12ea895746cea975fdd94d1ae58494a9fe7a70
 Rules: 0.7.1
 Scope: unchanged from rounds 1 and 2. This is an idea model of the source's measurement-and-audit core: a public monitorability suite run on about 15 frontier reasoning models a year, reviews of system-card claims and reports on the companies' monitoring practice. The source's training studies and model organisms are left out. A dollar is a dollar of the first five years' budget, about $5.82M. Round 3 is a scoped verification of commit c1fef695, the only change to the model, write-up and inventory since round 2. That commit adds one signed harm row, `goodhart_harm_share` −5% (−15% to 0), for the public suite becoming a training target. The row came from section 3 of an independent route review (pr76-pr71.md), anchored on Baker et al. (2025). The row is a sign-side share of modelled value, so this round ran on the strongest model.
 Preflight: pass. One low: the simulation is out of date (finding 3). audit-model raises a medium `far-below` (×0.0115 of the cause median, which moved to 0.802 with merges from main). Round 1 traced the cause to Rethink's misalignment preset, a survivable-catastrophe cut of 2.7e-7 per $1M. That trace stands, so it is not a finding. audit-model also raises a low `spread` (2,018×), which the summary states.
@@ -47,3 +47,5 @@ The model's own drivers are:
 - ai_attribution_share_shared.
 
 The new `goodhart_harm_share` is outside the top 12, with a swing of about −10% to +5%. What would most improve the model is unchanged from round 2: a published figure for how much of a frontier company's chain-of-thought monitoring on cyber-capable deployments is aimed at misuse. For the new row, the most useful fact would be any evidence that a company's training choices moved its scores on a public monitorability benchmark without matching gains in faithfulness.
+
+Re-stamped (3 Dec 2026): Round 3 lows: goodhart_harm_share explainer wording (overlap with false reassurance; Argon citation via Kaufman and Westover); values unchanged. Mechanical: headline unchanged, against c1fef695.
