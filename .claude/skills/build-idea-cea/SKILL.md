@@ -66,6 +66,28 @@ Agent(subagent_type: "general-purpose", model: "sonnet", description: "Research 
                <blind list>. Work only in <repo dir>; don't write to it.")
 ```
 
+## 2b. List every impact route and steelman the idea (before choosing the chain)
+
+The step that keeps a model from crediting only the first route its builder saw. Follow
+[impact-routes.md](../build-cea/references/impact-routes.md) word for word, from the research notes:
+
+1. List every route: each reason the source gives, then the lenses (own delivery, governments and
+   courts, companies and investors, funders, other organisations' work, public and media, talent, field
+   and precedent, AI systems, timing, information value, harms), then two or three versions of the
+   programme the source allows.
+2. Size each one roughly in the model's units and take its share of the total.
+3. Decide each: `modelled` (a fifth or more of the total gets its own branch), `catch-all`, `left-out`
+   (with its size and direction in `gaps`) or `ruled-out` (a reason naming the evidence or the other
+   route). Model the version that does the most good, or the source's own example, never the one that
+   is easiest to model.
+4. Count each change once (section 4 there): routes ending in the same change share one count, a
+   multiplier on others' work counts the increase only, and the sum stays under a ceiling from the top.
+5. Record the list in the model's `routes` and as the table that opens the write-up's "How the impact
+   would happen". Preflight's `routes` check blocks an idea model without it.
+
+Steelman the route list and the version, never the numbers: every figure stays a best guess with a
+range (build-cea principle 2), and harms get the same search.
+
 ## 3. Write the model
 
 Copy `../build-cea/templates/<family>.json`, then add the idea rows (references/idea-rows.json, by the
@@ -91,16 +113,19 @@ recipe in idea-rows.md). Everything in build-cea step 3 applies, except:
   says it is an idea no one runs yet; the result is a live figure, never compared with a charity.
 - **Story** (docs/story.md): "$1,000 to a new charity …, if the charity succeeds".
 - `gaps` (build-cea Convention 14): every part of the idea, outcome or cost the model leaves out,
-  carries in a catch-all share or models with a stand-in, matching the write-up's "What isn't modelled".
+  carries in a catch-all share or models with a stand-in, matching the write-up's "What isn't modelled"
+  and every route of step 2b left out or in a catch-all.
+- `routes` (step 2b): every route listed, with its decision; a branch per `modelled` route.
 
 ## 4. Preflight, then the audit loop
 
 build-cea step 4, word for word; the auditor uses audit-cea with references/idea-models.md (the prompt
-says "an idea model (build-idea-cea)").
+says "an idea model (build-idea-cea)"). Round 1's auditor lists the impact routes itself before reading
+`routes` (idea-models.md, "Routes"), so a route the builder dropped is found by someone who didn't.
 
 ## 5. Verify and report
 
-build-cea step 5. Report: the programme chosen for the idea and why, the result (native unit; years per
+build-cea step 5. Report: the programme chosen for the idea and why, the routes (modelled, left out, ruled out), the result (native unit; years per
 1,000 dollars with its range and the share of draws at zero), top 3 swings, audit rounds, facts added,
 and the idea list's row updated.
 

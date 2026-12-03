@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseUnit } from "./units";
-import { charityAliases, copiedFigureProblems, gapProblems, kindProblems, pairKey, peerMentionProblems, sharedFactProblems, simulationProblems, typedValue, unitProblems } from "./preflight";
+import { charityAliases, copiedFigureProblems, gapProblems, kindProblems, pairKey, peerMentionProblems, routeProblems, sharedFactProblems, simulationProblems, typedValue, unitProblems } from "./preflight";
 import { CONTEXT_ONLY, lintModel } from "./lint";
 import { checkModel } from "./check-model";
 import { assumptionValues } from "./model";
@@ -305,5 +305,54 @@ describe("gaps", () => {
     expect(gapProblems(loose.lib, loose.m).map((p) => p.severity)).toEqual(["low"]);
     const theirs = one(model([], { id: "unit-test-givewell", owner: "givewell" }));
     expect(gapProblems(theirs.lib, theirs.m)).toEqual([]);
+  });
+});
+
+describe("routes", () => {
+  const result = { id: "uov_per_dollar", label: "Units of value per dollar", formula: "people * years / cost_total", explainer: "The result." };
+  const loose = { id: "spare", label: "A row the result doesn't read", value: 1, kind: "judgment", explainer: "Unused, as in no study." };
+  const idea = { theoretical: { reason: "An idea for a new charity that no one runs yet.", url: "https://example.org", checked: "2026-12-01" } };
+  const good = { route: "People reached", outcome: "years of life", sign: "good", share: 0.7, decision: "modelled", rows: ["people"], note: "1,000 people × 2 years." };
+  const harm = { route: "Backlash", outcome: "years of life", sign: "harm", decision: "ruled-out", note: "No mechanism: the work is invisible to opponents." };
+  const ideaModel = (routes: unknown, gaps: unknown[] = []) => one(model([result, loose], { ...idea, gaps, ...(routes ? { routes } : {}) }));
+  it("wants an idea to list its routes, and leaves a charity without one alone", () => {
+    const { lib, m } = ideaModel(undefined);
+    expect(where(routeProblems(lib, m), "routes")).toEqual(["routes"]);
+    expect(routeProblems(lib, m)[0].severity).toBe("high");
+    const charity = one(model([result], { gaps: [] }));
+    expect(routeProblems(charity.lib, charity.m)).toEqual([]);
+  });
+  it("passes a decided list with a harm considered", () => {
+    const { lib, m } = ideaModel([good, harm]);
+    expect(routeProblems(lib, m)).toEqual([]);
+  });
+  it("wants modelled rows that exist and reach the output", () => {
+    const { lib, m } = ideaModel([{ ...good, rows: ["spare", "nope"] }, harm]);
+    expect(routeProblems(lib, m).map((p) => p.message.split(" ").slice(0, 2).join(" "))).toEqual(["row spare", "row nope"]);
+  });
+  it("wants a route of a fifth or more modelled, and a gap for every route left out", () => {
+    const big = { route: "Evidence for regulators", outcome: "rules", sign: "good", share: 0.3, decision: "left-out", note: "No anchor." };
+    const { lib, m } = ideaModel([good, big, harm]);
+    expect(routeProblems(lib, m).map((p) => p.severity).sort()).toEqual(["high", "medium"]);
+    const listed = ideaModel([good, { ...big, share: 0.1 }, harm], [{ what: "Evidence for regulators (the source's second reason)", handling: "left-out", note: "Moves the result up." }]);
+    expect(routeProblems(listed.lib, listed.m)).toEqual([]);
+  });
+  it("lets a large route wait for a family-wide rule only with its proposal written", () => {
+    const big = { route: "Staff who go on", outcome: "careers", sign: "good", share: 0.3, decision: "left-out", pending: "2026-12-03-alumni.md", note: "Waits for the family rule." };
+    const gaps = [{ what: "Staff who go on to other jobs", handling: "left-out", note: "Moves the result up." }];
+    const { lib, m } = ideaModel([good, big, harm], gaps);
+    expect(routeProblems(lib, m, () => true)).toEqual([]);
+    expect(routeProblems(lib, m, () => false).map((p) => p.severity)).toEqual(["high"]);
+  });
+  it("wants two modelled routes ending in the same change to say how it is counted once", () => {
+    const twin = { ...good, route: "Other groups' campaigns", rows: ["years"] };
+    const { lib, m } = ideaModel([good, twin, harm]);
+    expect(routeProblems(lib, m).filter((p) => p.severity === "high")).toHaveLength(2);
+    const said = ideaModel([good, { ...twin, overlap: "Different people: the groups' own regions." }, { ...good, overlap: "The charity's own regions only." }, harm].slice(1));
+    expect(routeProblems(said.lib, said.m)).toEqual([]);
+  });
+  it("wants harms searched", () => {
+    const { lib, m } = ideaModel([good]);
+    expect(routeProblems(lib, m).map((p) => p.severity)).toEqual(["medium"]);
   });
 });

@@ -121,6 +121,9 @@ Copy `templates/<family>.json` to the output path and fill it in.
   - every branch's `missing_data_adj` (Convention 12); other units only through the bridge rows (2.6);
   - animal families: the species step (templates.md), the species split a sourced fact or ranged judgment;
   - climate: the climate skeleton's `years_until_avoided` and `conversion` rows (normalization.md 2.5).
+- **Every route first.** Before fixing the chain, list how the work could do good or harm and decide
+  each route ([references/impact-routes.md](references/impact-routes.md); required for ideas, and for
+  advocacy, research, data or meta work whose good runs through others): the model's `routes`.
 - **Every way the work does good or harm is a row**: side effects are estimated rows tagged
   `side_effect` (normalization.md 2.16), never a list. The good of lives that never start (future
   people, births averted, animals never bred) is a row of its own tagged `never_started` (2.25), their

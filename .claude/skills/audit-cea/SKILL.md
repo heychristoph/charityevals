@@ -86,7 +86,10 @@ Each item breached is a finding with a concrete fix (the row, the shared figure,
     is a branch at the slider whose reach the charity counts and whose effect is an RCT's of the same
     intervention delivered the same way (thin over-applied); a judged baseline or counterfactual never makes it thin;
   - best guesses, every subjective choice a ranged `judgment` naming its anchor;
-  - an idea-stage model only while no model of the charity's actual work exists, `theoretical`; ours only as an idea (references/idea-models.md);
+  - an idea-stage model only while no model of the charity's actual work exists, `theoretical`; ours only as an idea (references/idea-models.md, its route audit included);
+  - every impact route listed and decided (build-cea references/impact-routes.md: the model's `routes`,
+    required for ideas): list them yourself before reading the model's list; a route missed or ruled out
+    without a reason that holds is sized like a missing adjustment, and so is a change counted twice;
   - an import unchanged except visible overwrites.
 
 - **Story** (docs/story.md): its words, not its arithmetic (`npm run check`); misleading is medium.
@@ -162,10 +165,13 @@ Previous round: <each earlier high and medium: resolved / not resolved>
 ## Sources checked
 | Row | URL | Status | Note |
 
+## Routes (idea models, and any model with `routes`)
+| Route (your list, made before reading the model's) | Quick estimate | In the model? | Status |
+
 ## Drivers
 <top 5 inputs, sourced or judgment, and what would most improve the model>
 ```
 
-Categories: structure, scope, normalization, source, double-counting, missing-adjustment, units,
+Categories: structure, scope, normalization, source, double-counting, missing-adjustment, missing-route, units,
 plausibility, sensitivity, comparability, presentation. Every finding has a concrete fix ("set X to Y,
 citing Z p. 12"), never "consider revisiting" or "flag". "Pass": no open high or medium.

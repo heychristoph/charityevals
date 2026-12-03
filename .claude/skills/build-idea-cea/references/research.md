@@ -43,6 +43,17 @@ beats many narrow ones) where connected, else PubMed, Europe PMC or web search. 
 - Unit costs of the programme's parts in the country (field staff pay, travel, equipment, training),
   from programme budgets, government or NGO cost studies.
 
+## Impact routes (for step 2b)
+
+- Every reason the source gives for the idea, quoted: each is a route the model must list.
+- For each lens of build-cea's references/impact-routes.md that the idea's output could reach (governments
+  and courts, companies and investors, funders, other organisations' work, public and media, talent, field
+  and precedent, AI systems, timing, information value, harms), one anchor if one exists: how many such
+  decision makers there are, what they spend or decide each year, and any study or case of similar work
+  changing what they did. "None found" with the queries where there is none.
+- Two or three versions of the programme the source allows (country, species or population, target
+  actor), each with the scale figure that sizes it.
+
 ## Gaps
 
 What wasn't found and where you looked; which judgments therefore rest on the reference class alone.
