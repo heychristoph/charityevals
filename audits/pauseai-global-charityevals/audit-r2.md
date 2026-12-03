@@ -1,6 +1,6 @@
 # Audit: pauseai-global-charityevals, round 2
 Result: 3.690e-5 daly/$ = 0.0369 years of healthy life per 1,000 dollars (range 0.0028–0.258, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.666 (×0.055). Verdict: pass.
-Model-sha: 3e4a978f62a0b85311b5e040e8c071ee64a45fdac78de06cb09d444e81631316
+Model-sha: a77672bc03ab903f314962f50c8df77366b5f79a3227f0a7dad629f5cc152af9
 Rules: 0.8.0
 Scope: unchanged from round 1. Every programme of Stichting PauseAI in calendar 2025, the UK department included: field work (protests and public campaigns 65%, lawmaker outreach 35%) and chapter-building (35% of cost), now on an estimated €190,000 (€130,000–280,000) = $214,447. charities/pauseai-global.json `spending.programme` and its one `lines` entry (214,447) equal `cost_total` (214,446.92). PauseCon Brussels is no longer in 2025 (it sits in the first-half-2026 gap).
 Preflight: pass (preflight4, run after the last model edit): no blocking line. Lows: the four point zeros the family keeps (`ai_smaller_*`, `nuclear_smaller_*`) and generated/distributions.json stale. audit-model: "far-below" medium (traced below to rows the evidence supports: a note, no finding) and the "spread" medium (1,017× on the model's own ranges; met, the summary says the range is wide because almost every step is a judgment).
@@ -61,3 +61,5 @@ What would most improve the model:
 1. A count of 2025's organisers who took new paid or full-time AI-risk roles, excluding Global's moved posts.
 2. PauseAI Global's 2024–2025 annual report, to replace the spending estimate.
 3. A log of volunteer leaders' training hours, to replace `fb_volunteer_hours`.
+
+Re-stamped (3 Dec 2026): Round-2 lows fixed after this audit, value-preserving: BlueDot source object on fb_share_working, donor-list endpoint in the spend_eur_2025 note, fb_years_until_work wording (survey within about two years, an upper bound), Dickens note says weather shocks for the Women's March (facts/catastrophe.json, value unchanged), proposal's wait figure now about -5%. Headline unchanged at 0.0369. Mechanical: headline unchanged, against b3e254fc.
