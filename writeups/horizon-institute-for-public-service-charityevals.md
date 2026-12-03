@@ -8,7 +8,7 @@ Horizon was founded in 2022, inspired by a fellowship Open Philanthropy had begu
 
 Its 2024 tax return, the latest filed, shows {{row:program_spend}} of programme spending and {{row:total_expenses}} in all:
 
-- **The fellowship: 93%.** Of it, $2.57 million went to 38 fellows as stipends and $147,000 to two host think tanks to employ fellows. About {{row:fb_people}} fellows began placements in 2024, half in AI and half in biosecurity on its public roster.
+- **The fellowship: 93%.** Of it, $2.57 million went to 38 fellows as stipends and $147,000 to two host think tanks to employ fellows. About {{row:fb_people}} fellows began placements in 2024, half in AI and half in biosecurity on its public roster; of all the fellows working that year, whom 2024's spending paid for, about 55% were in AI.
 - **Written content: 7%.** Career guides and an opportunity database on emergingtechpolicy.org.
 
 In 2025 Horizon more than doubled its staff, placed its largest cohort (27 fellows) and began a career accelerator and a leadership network for senior policy staff; those come after the year modelled.
@@ -30,6 +30,7 @@ Every way Horizon's work could do good or harm, and what the model does with eac
 | Staff who go on to other jobs in the field | left out | 3% | as in every model of the family, until a proposal is applied |
 | Fellows in other areas (space, nuclear), host capacity and copies | left out | 2% each | small in 2024 |
 | Privately paid staff shaping policy in their funders' interest | left out | small | no unit prices it |
+| Displacing whoever else would have filled the alumni's later roles | left out | about −20% | not counted in any field-building model of the family until a careers proposal is applied |
 | Programmes begun in 2025 and 2026 | ruled out | | not in the year modelled |
 
 The routes that end in the same change are counted once: a fellow's placement years and the years after it are different years of work, and AI and biosecurity fellows are different people. The model's version is the programme as run, with government and think-tank placements together.
@@ -49,8 +50,8 @@ The adjustments:
 
 | Adjustment | Value | Why |
 |---|---|---|
-| How far a typical project's effect applies | {{row:fb_evidence_adj}} | fellows in Congress and agencies work inside the bodies that make the rules, with no wait for someone to take their research up; about three in five have a think-tank stint, which is typical policy research |
-| Work whoever else filled the role would not have done | {{row:fb_counterfactual_adj}} | most roles exist anyway; but offices ask Horizon for more fellows than it can place, and few people with AI expertise enter government |
+| How far a typical project's effect applies | {{row:fb_evidence_adj}} | valued at a typical dollar, as the family does; higher for fellows inside Congress and agencies, whose work needs no one to take it up, lower because most are new to policy and nearly half the alumni go to think tanks |
+| Work no one else would have done now | {{row:fb_counterfactual_adj}} | those who would have reached the field through another fellowship or a direct hire are already out of the alumni share; the low end allows for another fellowship placing these same people now |
 | Horizon's share of the programme's resources | {{row:fb_attribution_share_shared}} | it pays the fellows; the host offices and later employers are credited through the site's mobiliser setting, {{row:mobiliser_share}} by default |
 | Missing data | {{row:missing_data_adj}} | nothing about the fellows' effect on the risk is measured |
 
@@ -65,13 +66,13 @@ The biosecurity fellows give most of the result, both their placements and their
 ### Biggest uncertainties
 
 - **The site's settings.** The mobiliser setting, the years a cut counts and the missing-data discount each move the result several-fold.
-- **How much fellows' work inside government does.** No outcome of it is measured; the evidence multiplier runs {{range:fb_evidence_adj}}.
+- **How much fellows' work inside government does.** No outcome of it is measured; the evidence multiplier runs {{range:fb_evidence_adj}}, and whether whoever else would have filled the alumni's later roles would have done as much is not counted.
 - **How likely an AI or pandemic catastrophe is, and how much a typical dollar cuts it.** Rethink's figures run ten times either way.
 - **How many fellows Horizon adds to the field, and how much of their work bears on a catastrophe.** Horizon's alumni counts are its own and have no comparison group; a reviewer on Manifund who would not fund Horizon argues most of its fellows' highlighted work does not bear on catastrophic risk.
 
 ### Criticism
 
-Politico reported in 2023 that a network "backed by Silicon Valley billionaires and tied to leading artificial intelligence firms" was paying fellows in congressional offices, agencies and think tanks, and called Horizon a nonprofit Open Philanthropy "effectively created". The Project On Government Oversight said such fellows should not draft legislation where their backers stand to gain; the Washington Examiner returned to the story in 2025. Horizon answers that it does not screen fellows for their views, takes no government or corporate money, refuses gifts aimed at particular policy outcomes and that no donor gives a majority of its funding; about 60% of its congressional fellows have been in Republican offices. We count the backlash as a harm of {{row:backlash_harm_share}} ({{range:backlash_harm_share}}): it can make offices wary of fellows and of safety measures linked to them. The cost to democratic accountability itself is not priced.
+Politico reported in 2023 that a network "backed by Silicon Valley billionaires and tied to leading artificial intelligence firms" was paying fellows in congressional offices, agencies and think tanks, and called Horizon a nonprofit Open Philanthropy "effectively created". The Project On Government Oversight said such fellows should not draft legislation where their backers stand to gain. Horizon answers that it does not screen fellows for their views, and says it takes no government or corporate funds and that no foundation or donor provides a majority of its funding; about 60% of its congressional fellows have been in Republican offices. We count the backlash as a harm of {{row:backlash_harm_share}} ({{range:backlash_harm_share}}): it can make offices wary of fellows and of safety measures linked to them. The cost to democratic accountability itself is not priced.
 
 Founders Pledge (2024) and Coefficient Giving's AI policy team (2026), which funds Horizon, recommend it. A Manifund reviewer (2024) would not fund it.
 
@@ -89,7 +90,7 @@ Placeholder: the orchestrator fills this in after the independent audit rounds.
 ### Sources
 
 - Horizon Institute for Public Service, Form 990 for 2024 (IRS e-file).
-- Horizon, Building government capacity for the AI era (2026); its 2025 year in review; its fellows' roster; its support page.
+- Horizon, Building government capacity for the AI era (2026); its 2025 year in review; its fellows' roster; its about-us and support pages.
 - AAAS, independent evaluation of the Science & Technology Policy Fellowships (Goodman Research Group, 2020).
 - Politico, How a billionaire-backed network of AI advisers took over Washington (2023).
 - Coefficient Giving, suggestions for individual donors (2026); Founders Pledge, Horizon Institute for Public Service (2024); Manifund Trace review (2024).

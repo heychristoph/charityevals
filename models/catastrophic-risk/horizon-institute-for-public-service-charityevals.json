@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "horizon-institute-for-public-service",
   "owner": "charityevals",
-  "summary": "The Horizon Institute for Public Service (Washington, DC) recruits people with expertise in AI and biotechnology, trains them in policy and pays them to work for one or two years in congressional offices, federal agencies and think tanks; it also writes career guides for people moving into AI and biosecurity policy. This model covers all its work in 2024, its latest Form 990 ({{row:program_spend}} of programme spending, {{row:total_expenses}} in all), when about {{row:fb_people}} fellows began placements, about half in AI and half in biosecurity. At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}}: the fellows' work during their placements, and the work of those who go on to AI or biosecurity policy because of the fellowship ({{row:fb_share_working}}, our judgment from Horizon's own count that 91% of its alumni stay in policy and an independent evaluation of the AAAS science policy fellowship), are valued at a typical dollar of work against an AI or pandemic catastrophe for the part of their work that bears on one, with the host offices and later employers credited through the site's mobiliser setting. The biosecurity fellows give most of the value ({{row:fb_bio_death_share}} of the deaths averted), because in the shared figures a typical dollar of pandemic work cuts more of the expected deaths than a dollar of AI work. The biggest swings are the mobiliser setting, the years a cut counts, the missing-data discount, how far work inside government beats a typical project, and the next dollar ({{row:marginal_vs_past_average}} of the past average: Horizon held about 3.8 years of its 2024 spending in reserve). Side effects are signed shares: the criticism that a funder-created fellowship paying staff in Congress raises conflicts of interest (Politico, 2023), and fellows' work on speeding up AI, count against it. The branch is discounted for missing data: nothing about the fellows' effect on the risk is measured and the alumni figures have no comparison group.",
+  "summary": "The Horizon Institute for Public Service (Washington, DC) recruits people with expertise in AI and biotechnology, trains them in policy and pays them to work for one or two years in congressional offices, federal agencies and think tanks; it also writes career guides for people moving into AI and biosecurity policy. This model covers all its work in 2024, its latest Form 990 ({{row:program_spend}} of programme spending, {{row:total_expenses}} in all), when about {{row:fb_people}} fellows began placements (half in AI, half in biosecurity) and the fellows working that year were about 55% in AI. At the defaults it averts about {{result}} years of healthy life per $1,000, from {{low}} to {{high}}: the fellows' work during their placements, and the work of those who go on to AI or biosecurity policy because of the fellowship ({{row:fb_share_working}}, our judgment from Horizon's own count that 91% of its alumni stay in policy and an independent evaluation of the AAAS science policy fellowship), are valued at a typical dollar of work against an AI or pandemic catastrophe for the part of their work that bears on one, with the host offices and later employers credited through the site's mobiliser setting. The biosecurity fellows give most of the value ({{row:fb_bio_death_share}} of the deaths averted), because in the shared figures a typical dollar of pandemic work cuts more of the expected deaths than a dollar of AI work. The biggest swings are the mobiliser setting, the years a cut counts, the missing-data discount, how far the fellows' work beats or trails a typical project, and the next dollar ({{row:marginal_vs_past_average}} of the past average: Horizon held about 3.8 years of its 2024 spending in reserve). Side effects are signed shares: the criticism that a funder-created fellowship paying staff in Congress raises conflicts of interest (Politico, 2023), and fellows' work on speeding up AI, count against it. The branch is discounted for missing data: nothing about the fellows' effect on the risk is measured and the alumni figures have no comparison group.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Horizon Institute for Public Service",
@@ -36,6 +36,11 @@
     {
       "title": "Horizon Institute for Public Service, Horizon's 2025 year in review (16 January 2026)",
       "url": "https://horizonpublicservice.org/horizons-2025-year-in-review/",
+      "type": "charity"
+    },
+    {
+      "title": "Horizon Institute for Public Service, About us (supporters and funding policy)",
+      "url": "https://horizonpublicservice.org/about-us/",
       "type": "charity"
     },
     {
@@ -114,13 +119,13 @@
     }
   ],
   "story": {
-    "sentence": "Every **{cost_total / fb_people|$}** places one more AI or biosecurity expert in a congressional office, agency or think tank, and $1,000 of their work could keep **{1000 * deaths_averted / cost_total} people** from dying in a catastrophe.",
+    "sentence": "Every **{cost_total / fb_people|$}** places one more AI or biosecurity expert in a congressional office, agency or think tank; every **{1000 / (1000 * deaths_averted * total_adj * marginal_vs_past_average * donor_cost_share / cost_total)|$}** given keeps **one person** from dying in a catastrophe, in expectation.",
     "questions": {
       "fb_share_working": "How many fellows go on to work in AI or biosecurity policy because of the fellowship?",
       "fb_bio_relevant_share": "How much of the biosecurity fellows' work bears on a pandemic catastrophe?",
       "fb_evidence_adj": "Does a fellow's work inside government do more or less than a typical dollar of work against these risks?",
-      "fb_counterfactual_adj": "How much of their work would whoever else filled the job not have done?",
-      "fb_ai_relevant_share": "How much of the AI fellows' work bears on an AI catastrophe?"
+      "fb_ai_relevant_share": "How much of the AI fellows' work bears on an AI catastrophe?",
+      "fb_placement_value_share": "How much does a fellow's year in a host office add to its work on these risks?"
     },
     "steps": [
       {
@@ -145,7 +150,7 @@
       },
       {
         "op": "× {total_adj * marginal_vs_past_average * donor_cost_share}",
-        "text": "after others' share of the credit, what others would have done, and the next dollar rather than the past average"
+        "text": "after others' share of the credit, what others would have done, unmeasured outcomes and the next dollar rather than the past average"
       },
       {
         "total": "1000 * deaths_averted * total_adj * marginal_vs_past_average * donor_cost_share / cost_total",
@@ -167,7 +172,7 @@
       "handling": "catch-all",
       "share": 0.075,
       "of": "spending",
-      "note": "The written-content line ($360,922, 7% of programme spending) is valued as a share of the fellows' value in unmodelled_benefits_adj (about +10%), not by its own count of readers who changed careers, which Horizon does not publish for 2024."
+      "note": "The written-content line ($360,922, 7% of programme spending) is valued as a share of the fellows' value in unmodelled_benefits_adj (about +10%), not by its own count of people who changed careers, which Horizon does not publish for 2024."
     },
     {
       "what": "Better government handling of AI below catastrophe and of ordinary outbreaks",
@@ -210,6 +215,13 @@
       "what": "The fellows' work valued at a typical dollar of AI or pandemic work",
       "handling": "stand-in",
       "note": "Rethink Priorities' typical project is research and advocacy, not staff work inside government; how far policy work inside Congress and agencies beats or trails it is a judgment (fb_evidence_adj 1.2, 0.4 to 3), with no measured outcome. It may be off in either direction."
+    },
+    {
+      "what": "Displacing the people who would otherwise have filled the roles",
+      "handling": "left-out",
+      "share": 0.2,
+      "of": "result",
+      "note": "About −20% of the result if replacements would have done 70% of the alumni's catastrophe-relevant work; not counted in any field-building model of the family until the careers proposal (2026-11-30-career-added-work-share) is applied family-wide. Leaving it out raises the result."
     }
   ],
   "routes": [
@@ -229,7 +241,6 @@
         "fb_bio_relevant_share",
         "fb_deaths_per_million",
         "fb_evidence_adj",
-        "fb_counterfactual_adj",
         "fb_attribution_share_shared"
       ],
       "overlap": "The same change as the biosecurity fellows' work during placements, counted once by splitting the years: this route counts the five field work-years after the fellowship (fb_work_dollars), the other the placement itself (fb_placement_dollars).",
@@ -248,8 +259,7 @@
         "fb_placement_dollars",
         "fb_bio_share",
         "fb_bio_relevant_share",
-        "fb_evidence_adj",
-        "fb_counterfactual_adj"
+        "fb_evidence_adj"
       ],
       "overlap": "Counted once with the biosecurity alumni route by splitting the years (placement here, the five years after there).",
       "note": "Quick estimate: about 30% of the branch's dollars of typical work × three quarters = about 0.23 of the modelled value. Anchor: AAAS host mentors (88% said fellows did work that would not otherwise have been done)."
@@ -271,7 +281,6 @@
         "ai_misuse_cost_share",
         "fb_deaths_per_million",
         "fb_evidence_adj",
-        "fb_counterfactual_adj",
         "fb_attribution_share_shared"
       ],
       "overlap": "Counted once with the AI fellows' placement route by splitting the years.",
@@ -401,8 +410,10 @@
       "actor": "other candidates",
       "outcome": "AI and pandemic catastrophe risk lowered",
       "sign": "harm",
-      "decision": "ruled-out",
-      "note": "The same change as fb_counterfactual_adj (how much less the replacement would have done), counted there."
+      "decision": "left-out",
+      "note": "Quick estimate: if whoever else filled the alumni's later roles would have done 70% of their catastrophe-relevant work (40% to 95%), the alumni stream is worth about 30% less, about −20% of the result. Not counted in any field-building model of the family; the careers proposal (2026-11-30) would add the step family-wide. Counting it would lower the result.",
+      "share": 0.2,
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-11-30-career-added-work-share.md"
     },
     {
       "route": "Funders move money because of Horizon; AI systems; information hazards",
@@ -1244,7 +1255,7 @@
         "url": "https://horizonpublicservice.org/programs/meet-our-fellows/",
         "retrieved": "2026-12-03",
         "quote": "Horizon Fellows serve across federal agencies, congressional offices, and think tanks.",
-        "note": "Our count of the 96 fellows listed on 3 December 2026: 20 began their first placement in 2024 (10 AI, 10 biosecurity; 5 of them junior fellows), against 14, 21, 25 and 15 in 2022, 2023, 2025 and 2026. Horizon counts 117 fellows to date, so the roster misses about a fifth."
+        "note": "Our count of the 96 fellows listed on 3 December 2026: 20 began their first placement in 2024 (10 AI, 10 biosecurity; 5 of them junior fellows), against 14, 22, 25 and 15 in 2022, 2023, 2025 and 2026. Horizon counts 117 fellows to date, so the roster misses about a fifth."
       }
     },
     {
@@ -1259,7 +1270,7 @@
         "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "Alumni in AI or biosecurity policy roles afterwards, less those who would have got there anyway. Gross: of the 72 fellows who had finished by October 2026, 91% stayed in policy (38% straight into government, 47% think tanks and policy nonprofits, 6% policy-focused graduate study); Horizon's own count, unaudited. The AAAS Science & Technology Policy Fellowship's independent evaluation (Goodman Research Group, 2020; 1,261 alumni) found 42% take government jobs straight after, much like Horizon's 38%. Not every policy role is on AI or biosecurity: about 75% to 80% gross, our judgment. Net: Horizon's fellows are mostly mid-career people who applied because they wanted to move into policy, chosen from thousands of applicants, so many would have got there through another fellowship (AAAS, TechCongress) or a direct hire within a few years; against that, federal hiring, clearances and the pay cut keep most technical experts out (Horizon cites under 1% of AI PhD graduates entering government), and the fellowship pays their salary while they get in. About 40% of the gross share is added by the fellowship: 30%, 12% to 50%, our judgment. There is no comparison group. Whether the job they fill would have gone to someone as good is a separate question (fb_counterfactual_adj); how much of their policy work bears on a catastrophe is fb_ai_relevant_share and fb_bio_relevant_share.",
+      "explainer": "Alumni in AI or biosecurity policy roles afterwards, less those who would have got there anyway. Gross: of the 72 fellows who had finished by October 2026, 91% stayed in policy (38% straight into government, 47% think tanks and policy nonprofits, 6% policy-focused graduate study); Horizon's own count, unaudited. The AAAS Science & Technology Policy Fellowship's independent evaluation (Goodman Research Group, 2020; 1,261 alumni) found 42% take government jobs straight after, much like Horizon's 38%. Not every policy role is on AI or biosecurity: about 75% to 80% gross, our judgment. Net: Horizon's fellows are mostly mid-career people who applied because they wanted to move into policy, chosen from thousands of applicants, so many would have got there through another fellowship (AAAS, TechCongress) or a direct hire within a few years; against that, federal hiring, clearances and the pay cut keep most technical experts out (Founders Pledge, 2024, cites under 1% of AI PhD graduates entering government, and reports that all the fellows it interviewed felt Horizon had meaningfully affected their decision to enter public service), and the fellowship pays their salary while they get in. About 40% of the gross share is added by the fellowship: 30%, 12% to 50%, our judgment. There is no comparison group. Whether the job they fill would have gone to someone as good is a separate question (fb_counterfactual_adj); how much of their policy work bears on a catastrophe is fb_ai_relevant_share and fb_bio_relevant_share.",
       "source": {
         "title": "Horizon Institute for Public Service, Building government capacity for the AI era (23 November 2026)",
         "url": "https://horizonpublicservice.org/building-government-capacity-for-the-ai-era/",
@@ -1282,8 +1293,8 @@
       "section": "effect",
       "label": "Field-building: the alumni's added work, in dollars of typical work",
       "format": "usd",
-      "formula": "fb_people * fb_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year",
-      "explainer": "Work-years added after the fellowship × what a year of such work costs its employer (@catastrophe.cost_per_work_year), so it is valued at a typical dollar of work in the fellows' areas; which areas, and how much of the work bears on a catastrophe, is in fb_deaths_per_million."
+      "formula": "fb_people * fb_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year * (1 + $discount_rate) ^ -fb_placement_years",
+      "explainer": "The alumni's work begins after the placement (fb_placement_years), and that wait is discounted at the shared rate. Work-years added after the fellowship × what a year of such work costs its employer (@catastrophe.cost_per_work_year), so it is valued at a typical dollar of work in the fellows' areas; which areas, and how much of the work bears on a catastrophe, is in fb_deaths_per_million."
     },
     {
       "id": "fb_placement_years",
@@ -1696,12 +1707,12 @@
       "label": "Field-building: how far a typical project's effect applies to the fellows' policy work",
       "format": "multiple",
       "value": {
-        "low": 0.4,
-        "best": 1.2,
-        "high": 3
+        "low": 0.6,
+        "best": 1,
+        "high": 1.6
       },
       "kind": "judgment",
-      "explainer": "Rethink Priorities' typical project is mostly research and advocacy whose effect waits on someone else taking it up; fellows in congressional offices and agencies work inside the bodies that write and carry out the rules, so their catastrophe-relevant work skips that step (above 1), and AAAS's host mentors (95%) said fellows had a meaningful impact on their office's work. Against: most are new to policy and placed for a year or two, about three in five have a think-tank stint, whose work is typical policy research (about 1), and an office's output depends on its member's and party's priorities. Weighting government placements (about 45% of fellow-time) at about 1.5 and think tanks at about 0.9 gives 1.2: 1.2, 0.4 to 3, our judgment, wide because no outcome of the fellows' work on the risk is measured. How much of the work bears on a catastrophe is already in fb_ai_relevant_share and fb_bio_relevant_share, not here.",
+      "explainer": "1, as the family values field-building: the fellows' and alumni's catastrophe-relevant work counts at a typical dollar of work in its area (Rethink Priorities' typical project). The high end, 1.6: fellows in congressional offices and agencies work inside the bodies that write and carry out the rules, so their work skips the wait for someone to take it up, and Coefficient Giving's AI policy team says many become their office's go-to AI expert. The low end, 0.6: most are new to policy and placed for one or two years, and nearly half of the alumni (47%) go to think tanks and policy nonprofits, typical policy research. 1, 0.6 to 1.6, our judgment. How much of the work bears on a catastrophe is in fb_ai_relevant_share and fb_bio_relevant_share; the host mentors' survey is the anchor of fb_placement_value_share only.",
       "source": {
         "title": "Coefficient Giving, Suggestions for individual donors from Coefficient Giving staff, 2026 (30 November 2026)",
         "url": "https://coefficientgiving.substack.com/p/suggestions-for-individual-donors-0ba",
@@ -1783,20 +1794,20 @@
       "id": "fb_counterfactual_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Field-building: share of the alumni's and fellows' work that whoever else would have filled the role would not have done",
+      "label": "Field-building: share of the work no one else would have done now",
       "format": "percent",
       "value": {
-        "low": 0.4,
-        "best": 0.7,
-        "high": 0.95
+        "low": 0.85,
+        "best": 1,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "Most roles an alumnus takes exist anyway, so someone else would have filled them; the question is how much less of the catastrophe-relevant work that person would have done. Horizon says offices send it 'many more requests than we can answer', and Coefficient Giving's AI policy team says the government is short on people who understand AI; host offices have no budget line for a technical expert they don't pay for, so many placements are added posts. Against: later jobs in think tanks and agencies are competitive and filled from a growing pool. 70%, 40% to 95%, our judgment. Whether the fellow would have reached the field anyway is fb_share_working, a separate question.",
+      "explainer": "1, the template's default: those who would have reached the field anyway, through another fellowship (the AAAS Science & Technology Policy Fellowships, TechCongress) or a direct hire, are already out of fb_share_working, and the placement's value is already net of what the office would have done (fb_placement_value_share). The low end, 0.85, allows for placements another fellowship would have offered these same people now. Whether the roles alumni later fill would have gone to someone as good is not counted here, as in every field-building model of the family (see gaps).",
       "source": {
-        "title": "Coefficient Giving, Suggestions for individual donors from Coefficient Giving staff, 2026 (30 November 2026)",
-        "url": "https://coefficientgiving.substack.com/p/suggestions-for-individual-donors-0ba",
+        "title": "AAAS, Science policy fellowship has durable impact, independent evaluation shows (Goodman Research Group evaluation of the S&T Policy Fellowships, 2020)",
+        "url": "https://www.aaas.org/news/science-policy-fellowship-has-durable-impact-independent-evaluation-shows",
         "retrieved": "2026-12-03",
-        "quote": "The government is short on people who understand AI well enough to make good decisions about it."
+        "quote": "Forty-two percent of alumni take government jobs immediately following their fellowships."
       }
     },
     {
@@ -2018,7 +2029,7 @@
         "high": 0.35
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted, each our judgment: the career guides and advising (emergingtechpolicy.org's guides, 150,000 readers since late 2023; Horizon says its programmes together helped over 150 people into emerging-technology policy, about 117 of them fellows): a few readers a year who move into AI or biosecurity policy because of them, about +10% of the modelled value (3% to 25%); better government handling of AI below catastrophe (consumer, labour and children's harms, better use of AI in government) and the biosecurity fellows' work on ordinary outbreaks, about +5%. 15%, 5% to 35%.",
+      "explainer": "Good beyond the catastrophes counted, each our judgment. The career guides and advising: emergingtechpolicy.org had 'more than 150,000 unique visitors since launching in late 2023' (2025 year in review) and Horizon says it has 'helped hundreds of people pivot into public service' in four years, fellows included; if two to four non-fellows a year moved into AI or biosecurity policy partly because of the guides and advising in 2024, with a third of that added by Horizon, that is about one career against the fellows' six added a year (21 × 30%) and their placements: about +10% of the modelled value (3% to 25%). Better government handling of AI below catastrophe (consumer, labour and children's harms, better use of AI in government) and the biosecurity fellows' work on ordinary outbreaks: about +5%. 15%, 5% to 35%.",
       "side_effect": "added"
     },
     {
@@ -2076,7 +2087,7 @@
         "retrieved": "2026-12-03",
         "quote": "An organization backed by Silicon Valley billionaires and tied to leading artificial intelligence firms is funding the salaries of more than a dozen AI fellows in key congressional offices, across federal agencies and at influential think tanks"
       },
-      "explainer": "Politico (2023) described Horizon as a nonprofit Open Philanthropy 'effectively created' that pays fellows placed in Congress; the Project On Government Oversight said such fellows should not draft legislation where their backers stand to gain, and a former chair of the Office of Congressional Ethics' board saw an attempt to mask the funders' ties; the Washington Examiner returned to it in 2025. The conflict-of-interest charge became part of a story used to cast AI-risk policy as a funders' project, which can make offices wary of fellows and of safety measures they are linked to. Horizon answers that it does not screen for views, takes no government or corporate money, refuses gifts aimed at policy outcomes and that no donor provides a majority of its funding; its placements are about 60% in Republican offices. −7%, −25% to 0, our judgment; there is no measure of the effect."
+      "explainer": "Politico (2023) described Horizon as a nonprofit Open Philanthropy 'effectively created' that pays fellows placed in Congress; the Project On Government Oversight said such fellows should not draft legislation where their backers stand to gain, and a former chair of the Office of Congressional Ethics' board saw an attempt to mask the funders' ties. The conflict-of-interest charge became part of a story used to cast AI-risk policy as a funders' project, which can make offices wary of fellows and of safety measures they are linked to. Horizon answers that it does not screen for views ('how they think, not what they think'), and its about-us page says it takes no government or corporate funds and that no foundation or donor provides a majority of its funding; its placements are about 60% in Republican offices. −7%, −25% to 0, our judgment; there is no measure of the effect."
     },
     {
       "id": "uov_bridged",
