@@ -11,6 +11,9 @@ import { cancelAssumptionEvents, track, trackAssumption } from "../lib/analytics
 import type { Row } from "../engine/schema";
 import InfoTip, { WithTip } from "./InfoTip";
 import { METRICS, setMetric, useMetricId, type MetricId } from "../lib/metric";
+import { useGivingCountry, useDeductibleFilter, nameOf } from "./GivingCountry";
+import { givingCharities, givingOf } from "../lib/giving-data";
+import { COUNTRIES as ISO_COUNTRIES, deductibleCountries } from "../lib/giving";
 import "./assumptions.css";
 
 const STEPS = 400;
@@ -295,6 +298,58 @@ function Measure() {
   );
 }
 
+// Every country some checked charity is tax-deductible in, listed first in the giving menu.
+const SOME_DEDUCTIBLE = [...new Set(givingCharities.flatMap((c) => deductibleCountries(givingOf(c))))];
+
+/** Where you give from: "Anywhere" shows every charity; a country shows only those with a tax-deductible
+ * way to give from it, and sends charity pages' donate buttons the best route from there. Not a value, but
+ * it changes what the rankings show, so it sits with them. */
+function Giving() {
+  const giver = useGivingCountry();
+  const [only, setOnly] = useDeductibleFilter();
+  // Country names come from the browser's Intl, which names some differently from the server's.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const byName = (a: string, b: string) => nameOf(a).localeCompare(nameOf(b));
+  const first = [...SOME_DEDUCTIBLE].sort(byName);
+  const rest = ISO_COUNTRIES.filter((c) => !SOME_DEDUCTIBLE.includes(c)).sort(byName);
+  const value = only && giver.country ? giver.country : "";
+  const detected = giver.source === "detected" || giver.source === "language" ? giver.country : undefined;
+  return (
+    <div className="presets-pick measure-pick small tip-host">
+      <label className="presets-pick">
+        <span>Give from</span>
+        <select
+          value={value}
+          onChange={(e) => {
+            const c = e.target.value;
+            if (c) giver.choose(c);
+            setOnly(!!c);
+          }}
+        >
+          <option value="">Any country</option>
+          {mounted && (
+            <>
+              <optgroup label="Tax-deductible for some charities">
+                {first.map((c) => <option key={c} value={c}>{nameOf(c)}{c === detected ? " (detected)" : ""}</option>)}
+              </optgroup>
+              <optgroup label="Other countries">
+                {rest.map((c) => <option key={c} value={c}>{nameOf(c)}{c === detected ? " (detected)" : ""}</option>)}
+              </optgroup>
+            </>
+          )}
+        </select>
+      </label>
+      <InfoTip label="What does this do?">
+        Pick the country you give from to see only charities where a gift is tax-deductible there. Donate buttons then go
+        to the best way to give from that country{mounted && detected ? <> (your connection suggests {nameOf(detected)})</> : null}. We've
+        checked the ways to give for {givingCharities.length} charities so far, so a charity missing from the list may still be
+        tax-deductible.
+      </InfoTip>
+    </div>
+  );
+}
+
 /** Ready-made sets of values; moving any slider from one makes the values Custom. */
 function Presets({ overrides }: { overrides: Record<string, number> }) {
   const active = presetOf(overrides);
@@ -426,6 +481,7 @@ export default function AssumptionsPanel({ compact = true, groups }: { compact?:
       </div>
       {PRESETS.length > 0 && <Presets overrides={overrides} />}
       <Measure />
+      <Giving />
       {shown.map((g) => {
         // Evidence-based rates aren't sliders: the side panel leaves them out, the full page lists them.
         const rows = lib.assumptions.rows.filter((r) => r.section === g.id && !(compact && r.fixed) && offered(r, overrides));

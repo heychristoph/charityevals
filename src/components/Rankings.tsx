@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { AlertTriangle } from "lucide-react";
 import { lib, modelUrl, charityHref } from "../lib/data";
 import { ideaResults, useResults, type CharityResult, type IdeaResult } from "../lib/use-results";
@@ -7,7 +7,7 @@ import { useFigure, type Figure } from "../lib/metric";
 import { DOMAIN, ZONE, START, xFor, tickLabel, clipSpan, pctStr } from "./scale";
 import CharityLogo from "./CharityLogo";
 import InfoTip from "./InfoTip";
-import { useGivingCountry, CountrySelect, nameOf } from "./GivingCountry";
+import { useGivingCountry, useDeductibleFilter, nameOf } from "./GivingCountry";
 import { givingOf, givingCharities } from "../lib/giving-data";
 import { waysIn } from "../lib/giving";
 import { inSentence } from "../engine/countries";
@@ -126,11 +126,9 @@ export default function Rankings({ cause, owner, ideas = false }: { cause?: stri
   // Only charities a gift to is tax-deductible in the visitor's country (giving/, GivingCountry.tsx). Ideas
   // have no charity to give to, so their list has no filter.
   const giver = useGivingCountry();
-  const [deductibleOnly, setDeductibleOnly] = useState(false);
-  const filterId = useId();
-  const filtering = !ideas && deductibleOnly;
+  const [deductibleOnly] = useDeductibleFilter();
+  const filtering = !ideas && deductibleOnly && !!giver.country;
   const results = filtering ? shown.filter((r) => waysIn(givingOf(r.charity.id), giver.country).length > 0) : shown;
-  const checked = shown.filter((r) => givingOf(r.charity.id)).length;
   const where = giver.country ? inSentence(nameOf(giver.country)) : undefined;
   const keyOf = (r: CharityResult | IdeaResult) => ("model" in r ? r.model.id : r.charity.id);
   const flipRef = useFlip(results.map(keyOf).join());
@@ -139,21 +137,10 @@ export default function Rankings({ cause, owner, ideas = false }: { cause?: stri
 
   return (
     <>
-    {!ideas && (
-      <div className="r-filter small">
-        <div className="r-filter-row">
-          <input type="checkbox" id={filterId} checked={deductibleOnly} onChange={(e) => setDeductibleOnly(e.target.checked)} />
-          <label htmlFor={filterId}>Only charities with a tax-deductible way to give from</label>{" "}
-          <CountrySelect {...giver} />
-        </div>
-        {filtering && (
-          <p className="r-filter-note muted" role="status">
-            {!giver.country
-              ? "Choose your country to see which charities have a tax-deductible way to give from it."
-              : <>{results.length === 0 ? "None" : results.length} of the {checked} {checked === 1 ? "charity" : "charities"} here whose ways to give we've checked {results.length === 1 ? "has" : "have"} one from {where}. We've only checked {givingCharities.length} charities so far, so a charity missing from this list may still be tax-deductible there.</>}
-          </p>
-        )}
-      </div>
+    {filtering && (
+      <p className="r-filter small muted" role="status">
+        Only charities tax-deductible in {where}: {results.length} of the {givingCharities.length} we've checked so far. Change it in Your values.
+      </p>
     )}
     <figure className="rankings" aria-labelledby={captionId} data-awaits-values>
       <div className="r-axis">
