@@ -1,6 +1,6 @@
 # Audit: animal-welfare-estimates-charityevals, round 5
 Result: 6.313e-8 uov/$ = 2.745e-5 years of healthy life per 1,000 dollars (range 2.537e-6–1.438e-4, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 1.676e-4 (×0.164). At Rethink Priorities' chicken weight (chicken_vs_person 0.332, rp_species_weights 1): +0.09182. Verdict: pass.
-Model-sha: dd9b54a0cf33bfd535c8500f3b38d12e95794e81a10377d6580ebf881bb413a5
+Model-sha: 6f463e0eda225030ec303d6177ffbd63eaf3cce88588a95b45b3e0f91f62ad1d
 Rules: 0.6.2
 Scope: an idea model (no accounts), unchanged: our own version of the owner's idea (a register of the shared animal figures, a yearly elicitation and 2–4 commissioned studies a year), five years' budget of about $2.53M; two branches, better choices behind funders' grants and extra giving persuaded.
 Preflight: pass (preflight-r5.txt: one low, generated/distributions.json out of date). audit-model: one low (spread; the summary says so); no invariant violation, and no waiver for this model remains in src/engine/normalization-waivers.json.
@@ -49,3 +49,5 @@ Re-stamped (3 Dec 2026): round 5's lows 1 and 2 in wording: the summary names th
 Re-stamped (3 Dec 2026), rule income-wellbeing-anchor: after merging main: the break-even share of giving drawn from global health restated (about one in three hundred at the defaults, under 1% at Rethink Priorities' weights), and choice_gain_if_known's quote and the side effects' incubator share restated from the value-of-information runs redone with each input's domain kept (Codex review); no value changed. Mechanical: headline 0.00002745 → 0.00002829 (+3.1%), 16 rows changed, against fe64ef64.
 
 Re-stamped (3 Dec 2026): Impact-routes list added and the catch-all gaps split one per route (text only); headline unchanged. Mechanical: headline unchanged, against HEAD.
+
+Re-stamped (3 Dec 2026): Two typed inputs (funders' grants that read estimates, the movement's spending) moved to shared facts in facts/meta.json, values unchanged, so the farmed-animal-life-quality idea reads the same figures. Mechanical: headline unchanged, against b0e3d9ba.
