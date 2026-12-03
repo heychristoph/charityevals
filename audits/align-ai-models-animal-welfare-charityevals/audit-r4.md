@@ -1,6 +1,6 @@
 # Audit: align-ai-models-animal-welfare-charityevals, round 4
 Result: 0.3411 ced/$ = 3.894e-5 years of healthy life per 1,000 dollars (range 0.000–8.552e-4, 77% of draws at or below zero, as audit-model prints them: the page's); cause median 1.676e-4 (×0.232). Verdict: pass.
-Model-sha: 95f983dcd21e7bd8f5c339133fdb2eabdbfd040203b0855c7b5c6289999a7cab
+Model-sha: da0c929ca8db0371ac76c857d9d5e979929c5192c9113c5c2bae4bdbe9559a4a
 Rules: 0.7.1
 Scope: an audit of the parts changed after the steelman route audit, plus the route audit itself. Changed parts: the climate and eaters'-health rows on the meals replaced (`kg_per_tonne` to `ced_from_daly`, with the new shared fact `diet_effects.cn_kg_co2e_per_kg_meat`); the per-message figures moved into the new shared file facts/ai_food_answers.json (rows now read `@ai_food_answers.*`); the new catch-all `open_weight_apps_side_effect`; `credited_meals`; `routes` (new); `gaps`; the summary, story and write-up. The programme is unchanged: a new charity getting Chinese and other non-US or open-weight developers to train and test for care toward animals. Unchanged parts passed rounds 1–3 and are not re-audited. Composition at the defaults: climate 60% of the result, eaters' health 34%, animals 6%. The headline moved from 1.911e-6 (round 3, older rules) to 3.894e-5, almost all of it the two new outcomes: the animals alone are about 2.3e-6.
 Preflight: pass (run for this round, no blocking line). Lows: `share_reached` ×0.1/×5 (a judged share's real spread: false positive, as in rounds 2–3); two routes without a `share` (finding 3); generated files out of date (run `npx tsx scripts/summaries.ts`).
@@ -69,3 +69,5 @@ passes (no blocking problem)
 ```
 
 Re-stamped (3 Dec 2026): Value-preserving lows of the passing round fixed (beneficiaries by share of the result, drivers, route notes); headline as the round printed it. Mechanical: headline unchanged, against HEAD.
+
+Re-stamped (3 Dec 2026): Each open share now multiplies its own messages rather than dividing one out (0/0 at a 0% open share; Codex review); headline unchanged. Mechanical: headline unchanged, 4 rows changed, against HEAD~1.
