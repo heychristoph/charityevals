@@ -23,7 +23,7 @@ Every route by which the idea could do good or harm, with its decision. The shar
 | Signatories' assistants offer plant-based options in some open food answers, and some users cook them: fewer animals farmed | modelled | 5% | the chain every route below rides on |
 | The same meals cut greenhouse gases | modelled | 52% | the site's rule for diet change |
 | The same meals improve eaters' health | modelled | 25% | the site's rule for diet change |
-| The evaluation displaces the signatories' and the AI Office's catastrophic-risk safety work (a harm) | modelled | 6% | the same teams run the Code's catastrophic-risk assessments, and that work is worth far more a dollar |
+| The evaluation displaces the signatories' catastrophic-risk safety work (a harm; the AI Office's own time is left out) | modelled | 6% | the same teams run the Code's catastrophic-risk assessments, and that work is worth far more a dollar |
 | The signatories' cost of complying (a harm) | modelled | under 1% | a won rule's compliance costs are always counted |
 | Users react against moralising answers (a harm) | modelled | 4% | in the main chain |
 | Food choices outside recipe and diet messages (shopping agents, attitudes) | catch-all | 7% | no count of these messages |
