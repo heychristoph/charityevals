@@ -79,7 +79,7 @@ The shared forecasts dominate. These are the chance AI ends humanity's future an
 
 ### How this model was checked
 
-To be filled in after the independent audit rounds.
+The model was built from the catastrophic-risk template from PauseAI Global's ANBI publication, its funding page and roadmap, and its leaders' own accounts of the year. Round 1 of the independent audit found two high issues and five medium. The volunteers who trained the organisers had been left out of the chapter-building's co-funders, and the organisers who went on to the work had been counted from staff posts moved between payrolls; both were fixed, with BlueDot Impact's course alumni as the anchor for how many trained people go on to the work. The cost estimate had assumed paid staff from September 2025, before they were hired; the federation's layers each took most of the credit for the same organisers, which are now split; the organisers' later work now waits for its start, as the field work does; and dates and the effect of spending were corrected. Together these lowered the result about four-fold. Round 2 passed; its four lows were fixed or noted without changing the result, and the organisers' later work now has its own share of work against misuse, at none (0 to 3%). Independent audits are in audits/pauseai-global-charityevals/.
 
 ### Sources
 

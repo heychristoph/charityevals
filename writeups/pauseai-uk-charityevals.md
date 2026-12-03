@@ -81,7 +81,7 @@ The shared forecasts dominate. These are the chance AI ends humanity's future an
 
 ### How this model was checked
 
-To be filled in after the independent audit rounds.
+The model was built from the catastrophic-risk template from PauseAI UK's donor prospectus and track record, its Manifund page, its Companies House record and the UK Parliament's bill record. Round 1 of the independent audit found no high issue and four medium. The organisers it supports are also trained by PauseAI Global, and each layer had taken most of the credit for their later work; the credit is now split between the layers. The share of work against AI-enabled cyberattacks was set from when the amendment work began, though it went on into the year; how many trained organisers go on to the work had rested on another model's judgment, and is now anchored on BlueDot Impact's course alumni; and the lawmaker-outreach multiplier quoted the wrong event. Round 2 found one new medium: the organisers' later work had inherited the year's misuse share, which made that small share carry half the result; it now has its own row. Round 3 passed, and its three lows were fixed without changing the result. Independent audits are in audits/pauseai-uk-charityevals/.
 
 ### Sources
 
