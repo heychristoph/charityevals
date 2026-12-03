@@ -76,7 +76,7 @@ The result is a typical AI project's cut in the risk, times the briefings' and t
 
 ### How this model was checked
 
-To be filled in after the independent audit rounds.
+The model was built from the catastrophic-risk template from ControlAI's UK company accounts, its impact report, its campaign counts and the Torchbearer review. Round 1 of the independent audit found three high issues and one medium. The public campaign had its own evidence multiplier and its own backlash harm, on the same anchors as the site's shared figures for grassroots pressure campaigns; it now reads the shared figures, and ControlAI's own harm row keeps only what is specific to it. The staff share had been a typed estimate; it now reads the site's shared figures, weighted by the work. The write-up had misquoted the Torchbearer review on how soft a commitment signing a statement is, and now quotes it. Round 1's lows (double-counted credibility costs, harm shares that didn't match the rows, unsourced staff counts) were fixed too. Round 2 passed, and four of its five lows were fixed without changing the result; the fifth, broadening the shared campaign figure's label, was done when the models were merged. Independent audits are in audits/controlai-charityevals/.
 
 ### Sources
 
