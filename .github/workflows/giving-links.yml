@@ -38,6 +38,9 @@ jobs:
           set +e
           npx tsx scripts/giving-links.ts --report links.md
           echo "broken=$?" >> "$GITHUB_OUTPUT"
+          # The full report, blocked links included, on the run's page every week. Blocked links alone
+          # (bot walls, which don't change week to week) don't open the issue; when it opens, it lists them.
+          cat links.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: List files due for a re-check
         id: stale

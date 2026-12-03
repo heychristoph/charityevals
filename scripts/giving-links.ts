@@ -6,7 +6,7 @@
 //   npx tsx scripts/giving-links.ts --charity amf only one charity's file (and the lists naming it)
 //   npx tsx scripts/giving-links.ts --report out.md   also write a Markdown report
 // Exits 1 when a link is broken (404, 410, a server error, no such host, refused, timeout). A site that
-// turns automated requests away (401, 403, 406, 429, a 503 bot challenge, a cookie redirect loop, oversized
+// turns automated requests away (401, 403, 406, 429, a 503 that is a bot challenge, a cookie redirect loop, oversized
 // headers) is listed as blocked, not broken: open those by hand.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -63,11 +63,13 @@ const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/605.1.15 (K
 async function check(url: string, tries = 2): Promise<Result> {
   try {
     const res = await fetch(url, { redirect: "follow", headers: { "user-agent": UA, accept: "text/html,application/xhtml+xml,*/*" }, signal: AbortSignal.timeout(30_000) });
-    await res.body?.cancel();
     const s = res.status;
+    // A 503 is a bot challenge only when the page says so; otherwise the service is down.
+    const challenge = s === 503 && (!!res.headers.get("cf-mitigated") || /captcha|challenge|cf-chl|prophaze|are you a (human|robot)|verify you are human/i.test((await res.text()).slice(0, 20_000)));
+    await res.body?.cancel().catch(() => {});
     if (s < 400) return { url, status: s, kind: "ok" };
-    if (s >= 500 && tries > 1) return check(url, tries - 1);
-    if ([401, 403, 406, 429, 503, 999].includes(s)) return { url, status: s, kind: "blocked" };
+    if (s >= 500 && !challenge && tries > 1) return check(url, tries - 1);
+    if ([401, 403, 406, 429, 999].includes(s) || challenge) return { url, status: s, kind: "blocked" };
     return { url, status: s, kind: "broken" };
   } catch (e) {
     if (tries > 1) return check(url, tries - 1);
