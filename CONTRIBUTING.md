@@ -29,6 +29,21 @@ npm run check
 npx vitest run src
 ```
 
+## Several pull requests at once
+
+Pull requests that each change models, rules or `generated/` usually pass on their own and fail once
+combined: two edits to one model leave its audit receipt stale, a waiver one adds can go stale under
+another's rule change, and two can both claim the next rules version. To keep red runs (and their emails)
+to the ones that matter:
+
+- Open a pull request that needs another unmerged one (a new schema field, say) as a draft. CI skips drafts
+  and runs when it is marked ready for review, after the one it needs has merged.
+- Bring a branch up to date with `python3 scripts/merge-branch.py <branch>` from main, with its checks on
+  (they include the receipt and waiver tests). Push only once they pass, and when stacking several pull
+  requests, push the next one only after the one below it is green.
+- When two branches both release a rules version, keep main's and re-run `npx tsx scripts/rules-version.ts
+  patch` (or the level the change needs) on the later one.
+
 ## Licence
 
 By contributing you agree that models, data and write-ups are licensed
