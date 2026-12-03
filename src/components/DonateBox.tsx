@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { COUNTRIES, countryCode, waysIn, deductibleCountries, type Giving, type Way } from "../lib/giving";
 import { inSentence } from "../engine/countries";
 import "./donate.css";
@@ -82,6 +82,8 @@ export default function DonateBox({ charity, name, donate, donateVia, giving, fi
   const [country, setCountry] = useState<string | undefined>();
   const [source, setSource] = useState<Source | undefined>();
   const [ready, setReady] = useState(false);
+  // A country the visitor picks while detection is still on its way wins over what detection finds.
+  const picked = useRef(false);
 
   useEffect(() => {
     const chosen = stored("local", CHOSEN);
@@ -100,6 +102,7 @@ export default function DonateBox({ charity, name, donate, donateVia, giving, fi
     }
     let live = true;
     const fallback = () => {
+      if (picked.current) return;
       const l = languageCountry();
       setCountry(l);
       setSource(l ? "language" : undefined);
@@ -109,8 +112,9 @@ export default function DonateBox({ charity, name, donate, donateVia, giving, fi
       .then((j: { country?: string | null } | undefined) => {
         if (!live) return;
         const c = countryCode(j?.country);
+        if (c) store("session", DETECTED, c);
+        if (picked.current) return;
         if (c) {
-          store("session", DETECTED, c);
           setCountry(c);
           setSource("detected");
         } else fallback();
@@ -136,6 +140,7 @@ export default function DonateBox({ charity, name, donate, donateVia, giving, fi
 
   const choose = (c: string) => {
     const code = countryCode(c);
+    picked.current = true;
     setCountry(code);
     setSource(code ? "chosen" : undefined);
     store("local", CHOSEN, code);
