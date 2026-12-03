@@ -1,6 +1,6 @@
 # Audit: ai-risk-forecasting-service-charityevals, round 4
 Result: 3.337e-4 daly/$ = 0.3337 years of healthy life per 1,000 dollars (range 0.000–2.880, 22% of draws at or below zero, as audit-model prints them: the page's); cause median 0.802 (×0.416). Verdict: pass.
-Model-sha: d49cf67f8f012ade6af78e5a7554204e83a78d0636c84024c1b91d4130364346
+Model-sha: e6c378f3f6761e336e6f45cd0497ff96e38ba4a0e6426dc005392d8568964d8b
 Rules: 0.7.1
 Scope: a scoped verification of the changes since round 3 (`git diff 71b0ea1c e3aa36f2`). The changes are the round 3 fixes: M1 (`funder_grants_per_year`), L1 to L5, the write-up's funders paragraph, its round 3 entry and its sources list, and the inventory status line. The programme is unchanged from round 3: five shared years, Brussels, AI questions 85% of the budget, nuclear questions 5%, policy-facing biological questions 10% as pandemic work, plus the funders' informed-money branch.
 Preflight: pass. One low line, carried over: generated/distributions.json is out of date (run `npx tsx scripts/summaries.ts`).
@@ -71,3 +71,5 @@ Then `@catastrophe.ai_catastrophe_death_share` (shared judgment) and `research_u
 Peers: ×0.416 the cause median (0.802). That is within a tenth to 10×, so there is no peer finding. Never to appear in site text.
 
 What would most improve the model, unchanged from round 3: an estimate of how much forecasts change AI safety grant choices, which would replace the borrowed animal-welfare choice gain. For example, a funder's record of grants rerouted by a forecast.
+
+Re-stamped (3 Dec 2026): Round 4 lows fixed in wording only (nuclear counterfactual reason, the $1B described as 2026 catastrophic-risk spending, the grant-to-work lag named as an omission); headline unchanged. Mechanical: headline unchanged, against e3aa36f2.
