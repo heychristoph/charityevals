@@ -53,25 +53,31 @@ the property isn't verified yet.
 | 178 of 324 model sub-pages had no write-up text | `scripts/subpage-writeups.ts` writes a short one from the data for every model page other than a charity's main one without its own: whose model and when, the result as a placeholder, why the rankings use it or not, how much of the source it reproduces. It marks its files, never overwrites a hand-written one, and removes its own when the page goes. |
 | The writing skills didn't say how to link to a page, what a charity's summary is for, or that sub-pages need words | `.claude/skills/import-cea/references/pages.md`, pointed to from import-cea section 7 (read by build-cea and build-idea-cea) and build-cea's charity record. Rules 0.7.4 (patch). |
 
-## Not fixed here, by impact
+## Fixed after (the follow-up pull request)
+
+| Finding | Fix |
+|---|---|
+| A 9.6 MB JavaScript chunk on every page | The client build's copy of the model stand-ins leaves out what no island reads for them: their summaries, gaps, routes and notes on beneficiaries (a stand-in's page fetches its full file), the placeholder explainers and empty labels, and the spaces in formulas where the formula parses the same (src/lib/browser-slim.ts, a Vite plugin; /data/library.json and the MCP server keep the text). `use-results` went from 10.6 MB to 7.9 MB (gzip 1.6 to 1.3 MB); src/lib/browser-models.test.ts checks every model's figures, both views and plausible ranges are unchanged under two sets of values. |
+| The animal welfare hub showed "<0.1" for every charity | A cause page where most charities come to under 0.1 healthy years per $1,000 at the defaults shows dollars of good per $1 until the reader picks a measure (src/lib/metric.ts `useMetricId(fallback)`; a choice they make still applies everywhere), with a sentence saying why. |
+| No visible "last updated" date or `dateModified` | A model page shows "Updated <date>" beside its breadcrumbs, linking its history, and its WebPage and Dataset JSON-LD carry `dateModified`: the same date as the sitemap's `<lastmod>` (src/lib/updated.ts). |
+| No `/causes` page (404) | /causes lists each cause with its count of charities, whose models, and its three highest on the default values, with breadcrumb and ItemList JSON-LD; the footer links it and /evaluators. |
+| www and http weren't redirected | Cloudflare Redirect Rule www → apex (301) and Always Use HTTPS, set 3 December 2026. |
+
+## Not fixed, by impact
 
 1. **Verify the site in Google Search Console and Bing Webmaster Tools** and submit the sitemap. Nothing
    else tells us what Google has indexed. (Needs the domain owner; a DNS TXT record on Cloudflare.)
 2. **Links from real sites.** 11 referring domains is too few to rank for anything competitive. The
    evaluators, the EA Forum and newsletters that cover giving are the natural sources.
-3. **A 9.6 MB JavaScript chunk on every page** (`use-results`, 1.6 MB compressed; 2.6 MB in October): the
-   blocking time is fixed above, the download isn't. Ship less model data to the browser (precomputed
-   default results, model text left out) or load it only on pages that recompute.
+3. **Still 7.9 MB of JavaScript on every page.** What is left is mostly the stand-ins' live formulas and the
+   variant families shipped in full (1.5 MB, their pages show their rows). Further cuts: ship the default
+   results precomputed and load the library only once the reader changes a value, or strip the variant
+   families' text and fetch it on their pages as stand-ins do.
 4. **436 pages share their `<h1>` with another page**: a sub-page's heading is the charity's name. The
    write-ups above give each its own text; a heading that names the model too is a design change.
-5. **www and http aren't redirected** (`http://charityevals.org/`, `https://www.charityevals.org/` answer
-   200, still, from October). Cloudflare: a Redirect Rule www → apex (301) and "Always Use HTTPS". Not code.
-6. **The "is X a good charity" / "X charity rating" searches** (table above). The pages exist and the
+5. **The "is X a good charity" / "X charity rating" searches** (table above). The pages exist and the
    competition is weak, but the titles say "cost-effectiveness". A title like "ASPCA: how much good a
    donation does" or an answer-first sentence in those words would match; "rating" would imply a rating
    the site doesn't give. A wording decision, not made here.
-7. **The animal welfare hub shows "<0.1" for every charity** on default values, so a visitor from "best
-   animal charities" sees no differences. Showing the animal unit by default on that page would help.
-8. **First visit opens a modal** (the values setup on the home page, the consent box elsewhere); Lighthouse
+6. **First visit opens a modal** (the values setup on the home page, the consent box elsewhere); Lighthouse
    measured the consent box as the mobile LCP element.
-9. No visible "last updated" date or `dateModified` in the JSON-LD; no `/causes` index page (404).

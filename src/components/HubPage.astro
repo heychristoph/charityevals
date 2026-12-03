@@ -6,6 +6,7 @@ import Rankings from "./Rankings.tsx";
 import AssumptionsPanel from "./AssumptionsPanel.tsx";
 import { lib, rankedCharities } from "../lib/data";
 import { rankingPlan } from "../engine/ranking";
+import type { MetricId } from "../lib/metric";
 
 interface Props {
   title: string;
@@ -14,8 +15,10 @@ interface Props {
   description: string;
   cause?: string;
   owner?: string;
+  /** The measure the page shows until the reader picks one (src/lib/metric.ts). */
+  metric?: MetricId;
 }
-const { title, docTitle, description, cause, owner } = Astro.props;
+const { title, docTitle, description, cause, owner, metric } = Astro.props;
 // Ideas never rank (docs/normalization.md), so a hub lists the ones in its cause or by its evaluator
 // under its rankings; an evaluator whose models are all ideas (Ambitious Impact's) shows only those.
 const ranked = rankedCharities.some((c) => (!cause || c.cause === cause) && (!owner || rankingPlan(lib, c.id).some((p) => p.owner === owner && p.parts.some((x) => !x.model.theoretical))));
@@ -31,19 +34,19 @@ const ideas = [...lib.models.values()].filter(
         <h1><slot name="logo" /> {title}</h1>
         <slot />
       </header>
-      {ranked && <Rankings client:results cause={cause} owner={owner} />}
+      {ranked && <Rankings client:results cause={cause} owner={owner} metric={metric} />}
       {ideas > 0 && (
         <section class:list={["ideas", { "after-rankings": ranked }]} aria-labelledby="hub-ideas">
           <h2 id="hub-ideas">Ideas</h2>
           <p class="ideas-dek">
             Estimates of ideas for new charities, made before any charity ran them. They sit on the same scale but aren't ranked. <a href="/ideas">All ideas</a>
           </p>
-          <Rankings client:results cause={cause} owner={owner} ideas />
+          <Rankings client:results cause={cause} owner={owner} ideas metric={metric} />
         </section>
       )}
     </div>
     <aside class="side" aria-label="Assumptions">
-      <AssumptionsPanel client:results />
+      <AssumptionsPanel client:results metric={metric} />
     </aside>
   </div>
 </Base>

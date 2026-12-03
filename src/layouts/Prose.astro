@@ -9,11 +9,13 @@ interface Props {
   active?: "about" | "method" | "ai";
   /** The page's sections, for a side menu that follows the reader (a strip along the top on narrow screens). */
   toc?: { id: string; label: string }[];
+  /** schema.org nodes for this page (Base.astro). */
+  schema?: object[];
 }
-const { title, description, updated, active, toc } = Astro.props;
+const { title, description, updated, active, toc, schema } = Astro.props;
 ---
 
-<Base title={title} description={description} active={active}>
+<Base title={title} description={description} active={active} schema={schema}>
   {/* The page's width and edges like every other page; the text in a readable column on its left. */}
   <div class:list={["page", { "with-toc": toc?.length }]}>
     {toc?.length ? (

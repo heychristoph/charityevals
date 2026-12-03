@@ -3,7 +3,7 @@ import { AlertTriangle } from "lucide-react";
 import { lib, modelUrl, charityHref } from "../lib/data";
 import { ideaResults, useResults, type CharityResult, type IdeaResult } from "../lib/use-results";
 import type { Basis } from "../engine/ranking";
-import { useFigure, type Figure } from "../lib/metric";
+import { useFigure, type Figure, type MetricId } from "../lib/metric";
 import { DOMAIN, ZONE, START, xFor, tickLabel, clipSpan, pctStr } from "./scale";
 import CharityLogo from "./CharityLogo";
 import InfoTip from "./InfoTip";
@@ -117,10 +117,10 @@ function RunBy({ charity, name }: { charity: string; name: string }) {
 /** The rankings; a hub page shows them filtered to one cause or one evaluator's charities. With `ideas`,
  * the Ideas page: every purely theoretical model, a row each, on the same scale but not ranked with the
  * charities (src/lib/use-results.ts ideaResults). */
-export default function Rankings({ cause, owner, ideas = false }: { cause?: string; owner?: string; ideas?: boolean }) {
+export default function Rankings({ cause, owner, ideas = false, metric }: { cause?: string; owner?: string; ideas?: boolean; metric?: MetricId }) {
   const site = useResults();
   const { results: all, av } = site;
-  const fig = useFigure(lib, av);
+  const fig = useFigure(lib, av, metric);
   const ticks = ticksFor(fig);
   const shown: (CharityResult | IdeaResult)[] = (ideas ? ideaResults(site) : all).filter((r) => (!cause || r.charity.cause === cause) && (!owner || r.evaluators.some((x) => x.owner === owner)));
   // Only charities a gift to is tax-deductible in the visitor's country (giving/, GivingCountry.tsx). Ideas

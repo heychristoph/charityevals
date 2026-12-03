@@ -84,7 +84,9 @@ export function* buildLibrarySteps(
   const trust = <S,>(schema: S, fill: (x: never) => unknown = (x) => x): S =>
     options.trusted ? ({ safeParse: (x: never) => ({ success: true, data: fill(x) }) } as S) : schema;
   const CharityS = trust(Charity, (c: object) => ({ resources: [], ...c }));
-  const OwnerS = trust(Owner), FactsS = trust(Facts), AssumptionsS = trust(Assumptions), RowS = trust(Row);
+  const OwnerS = trust(Owner), FactsS = trust(Facts), AssumptionsS = trust(Assumptions);
+  // The browser's stand-ins leave out empty labels (src/lib/browser-slim.ts).
+  const RowS = trust(Row, (r: object) => ({ label: "", ...r }));
   const ModelS = trust(Model, (m: object) => ({ resources: [], sections: [], ...m }));
   const parseAll = <T,>(raws: unknown[], schema: { safeParse: (x: unknown) => { success: boolean; data?: T; error?: { issues: { path: PropertyKey[]; message: string }[] } } }, what: string) => {
     const out = new Map<string, T>();

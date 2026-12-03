@@ -5,6 +5,9 @@ import { CAUSE_LABEL } from "../../components/Rankings.tsx";
 import { lib, rankedCharities } from "../../lib/data";
 import { rankingPlan } from "../../engine/ranking";
 import { clip } from "../../lib/seo";
+import { assumptionValues } from "../../engine/model";
+import { rankingsAt } from "../../lib/use-results";
+import { METRICS } from "../../lib/metric";
 
 export function getStaticPaths() {
   return [...new Set(rankedCharities.map((c) => c.cause))].map((cause) => ({ params: { cause } }));
@@ -20,6 +23,13 @@ const owners = new Set(charities.flatMap((c) => rankingPlan(lib, c.id).map((p) =
 const evaluators = [...lib.owners.values()].filter((o) => owners.has(o.id) && o.kind !== "charityevals").map((o) => o.short);
 const named = evaluators.length > 3 ? `${evaluators.slice(0, 3).join(", ")}, others'` : evaluators.join(", ");
 const by = evaluators.length ? `${named} and our own models` : "our own models";
+// Where most charities come to under a tenth of a healthy year per $1,000 on the default values (animal
+// welfare: the site's precision ends there, so every row read "<0.1"), the page shows dollars of good
+// until the reader picks a measure: the same order, one factor for every charity, now readable.
+const av = assumptionValues(lib.assumptions);
+const centrals = rankingsAt(av).results.filter((r) => r.charity.cause === cause).map((r) => r.central);
+const small = centrals.filter((x) => Math.abs(x) < 0.1).length > centrals.length / 2;
+const dollars = METRICS.find((m) => m.id === "dollars")!;
 ---
 
 <HubPage
@@ -27,4 +37,12 @@ const by = evaluators.length ? `${named} and our own models` : "our own models";
   docTitle={`${title} charities ranked by cost-effectiveness`}
   description={clip(`${charities.length} ${title.toLowerCase()} charities ranked by the good a donation does: years of healthy life per $1,000, from ${by}. Every input sourced; change the values to re-rank.`)}
   cause={cause}
-/>
+  metric={small ? "dollars" : undefined}
+>
+  {small && (
+    <p>
+      Shown in {dollars.unit.toLowerCase()}: in healthy years most of these charities come to under 0.1 per $1,000 on
+      the default values, too small to tell apart. The order is the same in every measure; change it under Measure.
+    </p>
+  )}
+</HubPage>

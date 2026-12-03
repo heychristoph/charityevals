@@ -1,0 +1,74 @@
+---
+// Every cause with ranked charities: how many, whose models, and which rank highest on the default values,
+// each linking to its hub (/causes/<cause>). Before this page /causes was a 404 (docs/seo-audit-2026-12.md).
+import Prose from "../../layouts/Prose.astro";
+import { CAUSE_LABEL } from "../../components/Rankings.tsx";
+import { lib, rankedCharities } from "../../lib/data";
+import { assumptionValues } from "../../engine/model";
+import { rankingPlan } from "../../engine/ranking";
+import { rankingsAt } from "../../lib/use-results";
+import { breadcrumbList } from "../../lib/seo";
+
+const { results } = rankingsAt(assumptionValues(lib.assumptions));
+const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+const causes = Object.keys(CAUSE_LABEL)
+  .map((id) => {
+    const charities = rankedCharities.filter((c) => c.cause === id);
+    const owners = new Set(charities.flatMap((c) => rankingPlan(lib, c.id).map((p) => p.owner)));
+    // In owners.json order (GiveWell first), the first three named, as on the cause's own page.
+    const named = [...lib.owners.values()].filter((o) => owners.has(o.id) && o.kind !== "charityevals").map((o) => o.short);
+    const evaluators = named.length > 3 ? [...named.slice(0, 3), "others'"] : named;
+    if ([...lib.owners.values()].some((o) => owners.has(o.id) && o.kind === "charityevals")) evaluators.push("our own");
+    const top = results.filter((r) => r.charity.cause === id).slice(0, 3).map((r) => r.charity);
+    return { id, label: CAUSE_LABEL[id], count: charities.length, evaluators, top };
+  })
+  .filter((c) => c.count > 0);
+const total = causes.reduce((s, c) => s + c.count, 0);
+const site = Astro.site!;
+const schema = [
+  breadcrumbList([{ name: "Rankings", url: new URL("/", site).href }, { name: "Causes", url: new URL("/causes", site).href }]),
+  {
+    "@type": "ItemList",
+    name: "Charity causes",
+    itemListElement: causes.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: `${c.label} charities`, url: new URL(`/causes/${c.id}`, site).href })),
+  },
+];
+---
+
+<Prose
+  title="Causes"
+  description={`${total} charities in ${causes.length} causes, each ranked by the good a donation does in years of healthy life per $1,000: ${list(causes.map((c) => c.label.toLowerCase()))}.`}
+  schema={schema}
+>
+  <p>
+    Every charity on the site is in one cause. Each cause's page ranks its charities on one scale, years of healthy
+    life per $1,000, at your own values. The <a href="/">main rankings</a> put all {total} together.
+  </p>
+  <ul class="cause-list">
+    {causes.map((c) => (
+      <li>
+        <h2><a href={`/causes/${c.id}`}>{c.label} charities</a></h2>
+        <p>
+          {c.count} {c.count === 1 ? "charity" : "charities"}, from {list(c.evaluators)} models.
+          {c.top.length > 0 && <> Highest on the default values: {c.top.map((ch, i) => <>{i > 0 && (i === c.top.length - 1 ? " and " : ", ")}<a href={`/${ch.id}`}>{ch.name}</a></>)}.</>}
+        </p>
+      </li>
+    ))}
+  </ul>
+</Prose>
+
+<style>
+  .cause-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s4);
+  }
+  .cause-list h2 {
+    margin: 0 0 var(--s1);
+    font-size: 22px;
+  }
+  .cause-list p {
+    margin: 0;
+  }
+</style>
