@@ -54,10 +54,13 @@ A model trained in an environment that rewards care for animals answers some que
 
 ### What drives the result
 
-- the mobiliser's share and the years a change counts (shared), and the shared healthy years per kg of meat not eaten;
-- whether any developer adopts, and the share of the developers' traffic its models answer;
-- how strong one changed answer is against a deliberate intervention, and how many food answers change at all;
-- the climate bridge's deaths per tonne (shared): the greenhouse gases and the eaters' health are most of the result, so the weight of an animal against a person matters little here.
+- the share of the developers' traffic an adopting developer's models answer;
+- how strong one changed answer is against a deliberate intervention (shared);
+- the mobiliser's share and the years a change counts (shared);
+- the missing-data discount (shared);
+- how many food answers change at all, and whether any developer adopts.
+
+The greenhouse gases and the eaters' health are most of the result, so the weight of an animal against a person matters little here.
 
 Most draws of the simulation are zero: the new charity closes (about one in five), or no developer adopts within the years counted.
 
@@ -73,13 +76,15 @@ Most draws of the simulation are zero: the new charity closes (about one in five
 - **Shifts to higher-welfare products.** An assistant that notes welfare differences between products may move some buyers to cage-free eggs or higher-welfare chicken; at the site's defaults a cage-free hen's welfare gain and its extra feed emissions about cancel, so the sign is unclear, and it is under 1% of the total.
 - **Switches to beef or pork (a harm).** An answer that counts animals may move a few users from chicken or fish to beef or pork, fewer animals but more greenhouse gases; no anchor says how often, and at 2% of the meals it would lower the result by about 3%.
 - **Farm advice.** Farmers who ask the assistants about stocking or stunning may get welfare advice that costs them money; at the default weights that cost can outweigh the animals' gain, so the sign is unclear and it is left out.
+- **Agents' bookings.** AI agents trained for care may book fewer animal attractions, the setting of the benchmark behind the plant-option share; about 0.02% of the result.
+- **Displaced safety work (a harm).** Developers' post-training effort on animal environments may take some time from their safety work, which the site values far above an animal dollar; unsized, and smaller than for a mandatory duty, since the environments are optional and these developers' safety teams are small.
 - **The field's other work.** Leaderboards, red-teaming reports and making care for animals a recognised part of alignment count only where they bring a developer to train on the environments; their help to other groups' work with US labs is left out (well under 1%).
 - **Side effects in a catch-all.** Food choices outside food messages and apps built on the open weights are side-effect shares on the result, not branches, because no count of their traffic exists.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Built with the build-idea-cea skill on the diet-change template. An independent audit (audit-cea, idea models), in three rounds, found in its first round that nothing let the adoption by a developer fail (now its own chance, drawn as one event, which takes most of the result away), that diet advice sat in a catch-all though it may be as large as cooking (now in the reach from its own share of messages), that the two per-message judgments had no arithmetic behind them (now built from open requests, a benchmark of welfare prompting, the meta-analysis' effect and a trial's spread), and that users' backfire was tagged as a side effect (now in the main chain); it also tightened sources and the story's meals. Its second round found the diet messages' open share folded into one ratio (now a row of its own) and a developer that reports the evaluation without training on it cut twice, in the adoption chance and in delivery (now only in the adoption chance), and asked for ounces of all animal products in a meal, dairy and eggs included. Its third round confirmed those fixes and passed with no high or medium finding; its one wording low (the open share of cooking messages) is fixed. A route audit on 2026-12-03 listed every route from the source and the lenses before reading the model and found that the replaced meals' greenhouse gases and eaters' health, which the site's rule for diet change counts, were missing; they are now modelled on the same credited meals, apps built on the open weights are a side effect, and the routes table above records every decision.
+Built with the build-idea-cea skill on the diet-change template. An independent audit (audit-cea, idea models), in three rounds, found in its first round that nothing let the adoption by a developer fail (now its own chance, drawn as one event, which takes most of the result away), that diet advice sat in a catch-all though it may be as large as cooking (now in the reach from its own share of messages), that the two per-message judgments had no arithmetic behind them (now built from open requests, a benchmark of welfare prompting, the meta-analysis' effect and a trial's spread), and that users' backfire was tagged as a side effect (now in the main chain); it also tightened sources and the story's meals. Its second round found the diet messages' open share folded into one ratio (now a row of its own) and a developer that reports the evaluation without training on it cut twice, in the adoption chance and in delivery (now only in the adoption chance), and asked for ounces of all animal products in a meal, dairy and eggs included. Its third round confirmed those fixes and passed with no high or medium finding; its one wording low (the open share of cooking messages) is fixed. A route audit on 2026-12-03 listed every route from the source and the lenses before reading the model and found that the replaced meals' greenhouse gases and eaters' health, which the site's rule for diet change counts, were missing; they are now modelled on the same credited meals, apps built on the open weights are a side effect, and the routes table above records every decision. The fourth audit round (2026-12-03) passed with lows only, all taken up: the beneficiaries are now set by share of the result (the greenhouse gases worldwide), the drivers follow the tornado, the two unsized routes say why, and two small routes are added (agents' bookings, and displaced safety work as a harm).
 
 ### Sources
 
