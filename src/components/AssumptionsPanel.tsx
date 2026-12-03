@@ -343,8 +343,8 @@ function Giving() {
       <InfoTip label="What does this do?">
         Pick the country you give from to see only charities where a gift is tax-deductible there. Donate buttons then go
         to the best way to give from that country{mounted && detected ? <> (your connection suggests {nameOf(detected)})</> : null}. We've
-        checked the ways to give for {givingCharities.length} charities so far, so a charity missing from the list may still be
-        tax-deductible.
+        checked the ways to give for all {givingCharities.length} charities; one missing from the list may still be tax-deductible
+        by a route we haven't found.
       </InfoTip>
     </div>
   );
