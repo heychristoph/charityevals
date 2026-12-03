@@ -296,13 +296,13 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity forecasting what AGI means for animals would change how **{1000 * moved_per_dollar|$}** of the animal movement's money is spent, if the charity succeeds.",
+    "sentence": "$1,000 to a new charity forecasting what AGI means for animals would change how **{1000 * moved_per_dollar|$}** of the animal movement's money is spent, and draw about **{1000 * outside_money_amount / cost_total|$}** of AI-safety funders' money into animal work, which the site counts as a loss, if the charity succeeds.",
     "questions": {
-      "share_informed": "How much of the movement's spending would its forecasts and wargames reach?",
+      "outside_share_from_scenarios": "How much of an AI-safety funder's animal round would the scenarios add, taken from its AI-safety grants?",
+      "dual_funder_share": "How much of the movement's money is held by donors who also fund AI safety and set both budgets themselves?",
+      "cause_change_share": "Of the funding decisions the work changes, how many switch cause rather than strategy?",
       "share_changed": "How much of the spending it informs goes to a different use?",
-      "movement_spending": "How much does the farmed animal movement spend each year?",
-      "evidence_adj": "How often is a shift made on AGI forecasts an improvement?",
-      "organisation_success": "How likely is a new forecasting charity to succeed?"
+      "share_informed": "How much of the movement's spending would its forecasts and wargames reach?"
     },
     "steps": [
       {
@@ -318,8 +318,24 @@
         "text": "dollars of funders' and advocates' spending changed, if the charity succeeds"
       },
       {
-        "op": "× {result / (1000 * moved_per_dollar)}",
-        "text": "years of healthy life per dollar changed, for the gain over where it would have gone, after the chance the charity doesn't succeed"
+        "op": "× {result * (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect)) / (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect) + ai_safety_shift_value + outside_money_value) / (1000 * moved_per_dollar)}",
+        "text": "years of healthy life per dollar changed that stays in animal work, for the gain over where it would have gone, after the chance the charity doesn't succeed"
+      },
+      {
+        "total": "result * (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect)) / (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect) + ai_safety_shift_value + outside_money_value)|y",
+        "text": "years of healthy life from the movement's money changed"
+      },
+      {
+        "op": "+ {result * ai_safety_shift_value / (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect) + ai_safety_shift_value + outside_money_value)|y}",
+        "text": "from the small part of it moved to general AI-safety work"
+      },
+      {
+        "total": "result * (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect) + ai_safety_shift_value) / (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect) + ai_safety_shift_value + outside_money_value)|y",
+        "text": "years of healthy life from the movement's money"
+      },
+      {
+        "op": "− {-result * outside_money_value / (informed_money_value * (1 - ai_safety_shift_share) * (1 + research_side_effects + wild_animal_funders_side_effect) + ai_safety_shift_value + outside_money_value)|y}",
+        "text": "for AI-safety funders' money drawn into animal work: a loss, as it was taken from catastrophic-risk work the site values far more"
       },
       {
         "total": "result|y",
@@ -745,7 +761,7 @@
         "quote": "We estimate that $2-4MM in funding will be distributed in association with this round",
         "retrieved": "2026-12-03"
       },
-      "explainer": "SFF, funded mainly by an AI-safety donor, runs an Animal Welfare theme round 'particularly interested in the intersection of AI and animal welfare' (the announcement cited): $2 million to $4 million in 2026. $3 million a year, from $1 million (later rounds smaller or not repeated) to $4 million."
+      "explainer": "SFF, funded mainly by an AI-safety donor, runs an Animal Welfare theme round 'particularly interested in the intersection of AI and animal welfare' (the announcement cited): $2 million to $4 million in 2026. Its 2025 grants by cause (https://ea.greaterwrong.com/posts/vhw6R5P52qJr6opou/, read through a mirror: $34.2 million, $29.4 million of it to AI) show no animal line, so the round is new at this scale and later rounds may be smaller. $3 million a year, from $1 million (later rounds smaller or not repeated) to $4 million."
     },
     {
       "id": "outside_share_from_scenarios",
@@ -759,7 +775,7 @@
         "high": 0.05
       },
       "kind": "judgment",
-      "explainer": "Our judgment, with no reference class: SFF's founder sets each round's size across causes, apart from any grantee's report, so the scenarios can add to the animal round's size only at the margin of that split; grants moved among animal grantees inside the round are shifts within the cause, already in the spending changed. SFF ran an Animal Welfare theme round in 2025 as well as 2026 (its 2025 application page lists three new theme rounds), but its 2025 round size and any reason for a change could not be read here (the Forum post on SFF's 2025 funding by cause refused automated requests), so nothing shows how far grantees' work moves a round's size. 1% of the round, from 0.1% to 5%: about $100,000 over the years counted at the defaults."
+      "explainer": "Our judgment, with no reference class: SFF's founder sets each round's size across causes, apart from any grantee's report, so the scenarios can add to the animal round's size only at the margin of that split; grants moved among animal grantees inside the round are shifts within the cause, already in the spending changed. SFF's 2025 grants by cause (https://ea.greaterwrong.com/posts/vhw6R5P52qJr6opou/, read through a mirror) total $34.2 million, of which AI $29.4 million, biosecurity $2.6 million, other catastrophic risk $0.16 million and various $2.1 million, with no animal line, so a 2026 animal round of $2 million to $4 million is new at that scale: the founder sets round sizes, and nothing shows how far grantees' work moves them. 1% of the round, from 0.1% to 5%: about $100,000 over the years counted at the defaults."
     },
     {
       "id": "outside_money_amount",

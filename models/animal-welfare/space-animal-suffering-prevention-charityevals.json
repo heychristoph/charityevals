@@ -106,12 +106,13 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity making the case for animal-free space food would keep about **{1000 * units_affected_per_year * p_success / cost_total} mealworms a year** from being farmed for space-food research, if the charity keeps going.",
+    "sentence": "$1,000 to a new charity making the case for animal-free space food would keep about **{1000 * units_affected_per_year * p_success / cost_total} mealworms a year** out of space-food research and about **{1000 * earth_units_affected_per_year * p_success / cost_total} larvae a year** off Earth's insect farms, if the charity keeps going.",
     "questions": {
-      "crewed_test_person_days_per_year": "How many crew-days a year will closed-habitat tests rear animals for food?",
-      "share_rearing_removed_if_won": "How much of that rearing would the asks remove if all were won?",
-      "p_success": "What share of its asks can a new group win?",
-      "organisation_success": "How likely is a new charity to keep going past its first two years?"
+      "earth_space_insect_research_per_year": "How much do space programmes spend a year on insect-food research?",
+      "earth_crew_research_shade": "How much of research done for astronauts carries over to insect farms on Earth?",
+      "earth_output_elasticity_to_rd": "How much does an industry's output rise when its private research rises?",
+      "share_rearing_removed_if_won": "How much of the space programmes' insect work could the asks remove?",
+      "p_success": "What share of its asks can a new group win?"
     },
     "steps": [
       {
@@ -119,16 +120,16 @@
         "text": "given to the new charity in its first five years"
       },
       {
-        "op": "× {units_affected_per_year * p_success / cost_total}",
-        "text": "mealworms a year kept from being farmed per dollar, once asks are won"
+        "op": "× {(units_affected_per_year + earth_units_affected_per_year) * p_success / cost_total}",
+        "text": "larvae a year kept from being farmed per dollar, in space research and on Earth's farms, once asks are won"
       },
       {
-        "total": "1000 * units_affected_per_year * p_success / cost_total",
-        "text": "mealworms a year never farmed, if the charity keeps going"
+        "total": "1000 * (units_affected_per_year + earth_units_affected_per_year) * p_success / cost_total",
+        "text": "larvae a year never farmed, if the charity keeps going"
       },
       {
-        "op": "× {result / (1000 * units_affected_per_year * p_success / cost_total)}",
-        "text": "years of healthy life for each, over the years a won ask counts, after the chance the charity closes and the shared weight of an insect's suffering, with Earth's farmed larvae and NASA's research animals added"
+        "op": "× {result / (1000 * (units_affected_per_year + earth_units_affected_per_year) * p_success / cost_total)}",
+        "text": "years of healthy life for each, over the years a won ask counts, after the chance the charity closes and the shared weight of an insect's suffering, with NASA's research animals added"
       },
       {
         "total": "result|y",
@@ -155,7 +156,7 @@
     {
       "what": "Spillover to Earth's alternative proteins: programmes choosing microbial or cultivated foods lend those industries a little prestige",
       "handling": "left-out",
-      "note": "By the same chain as the insect branch, research moved to microbial or cultivated foods pulls in a little private investment there, but it is a far smaller share of public alternative-protein research; about 1% by quick estimate, no anchor for the meat it replaces. Its sign is positive, so leaving it out lowers the result slightly."
+      "note": "By the same chain as the insect branch, research moved to microbial or cultivated foods pulls in a little private R&D there, but it is a far smaller share of public alternative-protein research; about 1% by quick estimate, no anchor for the meat it replaces. Its sign is positive, so leaving it out lowers the result slightly."
     },
     {
       "what": "Harm: research value lost when programmes drop an insect module",
@@ -170,7 +171,7 @@
     {
       "what": "Harm: fewer farmed insects on Earth means a little more of what they replace (fishmeal in feed, other protein in food)",
       "handling": "left-out",
-      "note": "The larvae moved are food insects, which replace mostly plant foods in today's markets rather than fishmeal; about 1% by quick estimate, no anchor. Would lower the result a little."
+      "note": "The larvae moved are mealworms, sold mainly as feed and pet food, replacing fishmeal, soy and other feed protein; about 1% by quick estimate, no anchor. Would lower the result a little."
     },
     {
       "what": "NASA's rules extended to more species (fruit flies and other invertebrates in NASA biology), the source's own further ask",
@@ -180,7 +181,7 @@
     {
       "what": "Harm: researchers who lose space-insect work bid for Earth-oriented insect grants, which carry the full crowd-in",
       "handling": "left-out",
-      "note": "About 0 at the best guess, since grant pools are fixed; could cancel the Earth branch only if pools were elastic. Would lower the result."
+      "note": "About 2% of the result by quick estimate, since grant pools are fixed; it could cancel the Earth branch only if pools were elastic. Would lower the result."
     },
     {
       "what": "Harm: a campaign against insects in space food publicises insect food",
@@ -264,7 +265,7 @@
       "outcome": "animal-product meals replaced on Earth",
       "sign": "good",
       "decision": "left-out",
-      "note": "About 1% by quick estimate, positive: by the same chain as the insect branch, the research the programmes move to microbial or cultivated foods pulls in a little private investment there, but it is a far smaller share of public alternative-protein research (hundreds of millions of dollars a year) than of insect-food research, and no anchor says how much meat it replaces. Left out; it would raise the result.",
+      "note": "About 1% by quick estimate, positive: by the same chain as the insect branch, the research the programmes move to microbial or cultivated foods pulls in a little private R&D there, but it is a far smaller share of public alternative-protein research (hundreds of millions of dollars a year) than of insect-food research, and no anchor says how much meat it replaces. Left out; it would raise the result.",
       "share": 0.01
     },
     {
@@ -319,7 +320,7 @@
       "sign": "harm",
       "share": 0.01,
       "decision": "left-out",
-      "note": "The larvae the branch moves are food insects (mealworms, crickets), which replace other foods, mostly plant ones in today's markets, rather than the fishmeal black soldier flies replace; about 1% by quick estimate, no anchor. Would lower the result a little."
+      "note": "The larvae the branch moves are mealworms, sold mainly as feed and pet food, so fewer of them means a little more fishmeal, soy and other feed protein; about 1% by quick estimate, no anchor. Would lower the result a little."
     },
     {
       "route": "Harm: researchers who lose space-insect work bid for Earth-oriented insect grants, which carry the full crowd-in",
@@ -328,7 +329,7 @@
       "sign": "harm",
       "share": 0.02,
       "decision": "left-out",
-      "note": "About 0 at the best guess: EU and national calls have fixed budgets, so a redirected researcher mostly displaces another insect researcher rather than adding farm-oriented research. If grant pools were elastic, a tenth of the space work coming back as farm-oriented research would cancel the Earth branch. A quick estimate of a few percent of the branch, against it."
+      "note": "About 2% of the result by quick estimate, against it: EU and national calls have fixed budgets, so a redirected researcher mostly displaces another insect researcher rather than adding farm-oriented research. If grant pools were elastic, a tenth of the space work coming back as farm-oriented research would cancel the Earth branch."
     },
     {
       "route": "Harm: a campaign against insects in space food publicises insect food",
@@ -684,15 +685,15 @@
       "id": "earth_public_insect_food_research_per_year",
       "domain": "positive",
       "section": "reach",
-      "label": "Earth's insect farms: public research spending a year on farming mealworms and other insects for food and feed, worldwide (US dollars)",
+      "label": "Earth's insect farms: public research spending a year that mealworm and cricket farms can use, worldwide (US dollars)",
       "format": "usd",
       "value": {
-        "low": 8000000,
-        "best": 15000000,
-        "high": 40000000
+        "low": 3000000,
+        "best": 7500000,
+        "high": 20000000
       },
-      "kind": "estimate",
-      "explainer": "Built from the EU's two largest projects plus our judgment of the rest. FARMYNG, industrial mealworm farming for animal feed, received an EU contribution of €19.6 million over June 2019 to June 2025, and SUSINCHAIN, on scaling up the insect value chain, €7.95 million over October 2019 to September 2023 (CORDIS): together about $5.6 million a year from two EU projects alone. Smaller Horizon and Interreg projects and national programmes in the Netherlands, Belgium, South Korea, Thailand and China add more. No source totals it. Scoped to research on farming insects for food and feed, to match the mealworm firms' investment below, which is mostly feed and pet food. $15 million a year, from $8 million (the two EU projects and little else) to $40 million.",
+      "kind": "judgment",
+      "explainer": "Our judgment, anchored on CORDIS: the chain moves mealworm firms' R&D, so this is public research mealworm (and cricket) farms can use. FARMYNG, industrial mealworm farming coordinated by Ÿnsect, received an EU contribution of €19.6 million over June 2019 to June 2025 (CORDIS), about $3.5 million a year, all counted. SUSINCHAIN, on scaling up the insect value chain across black soldier flies, mealworms and crickets, received €7.95 million over October 2019 to September 2023, about $2.1 million a year, counted at about two fifths for its species-general work (regulation, safety, processing, markets). Smaller Horizon and Interreg projects and national mealworm and cricket programmes (the Netherlands, Belgium, South Korea, Thailand, China) add about $3 million. Black soldier fly research is left out: it is on feeding, rearing and processing a different species, and reaches mealworm firms only where it is species-general. $7.5 million a year, from $3 million to $20 million.",
       "source": {
         "title": "CORDIS, FARMYNG (project 837750) and SUSINCHAIN (project 861976)",
         "url": "https://cordis.europa.eu/project/id/837750",
@@ -703,16 +704,16 @@
     {
       "id": "earth_space_share_of_public_research",
       "section": "reach",
-      "label": "Earth's insect farms: space programmes' share of public research on insects as food",
+      "label": "Earth's insect farms: space programmes' share of the public research mealworm farms can use",
       "format": "percent",
       "formula": "earth_space_insect_research_per_year / earth_public_insect_food_research_per_year",
-      "explainer": "The space programmes' insect-food research over all public research on insects as food: the share of that research the charity's asks would remove if every ask were won."
+      "explainer": "The space programmes' insect research over the public research mealworm and cricket farms can use: the percentage cut in that research if all the programmes' insect work stopped."
     },
     {
       "id": "earth_crowd_in_ceiling",
       "domain": "share",
       "section": "reach",
-      "label": "Earth's insect farms: rise in private investment per rise in public research (an elasticity, ceiling)",
+      "label": "Earth's insect farms: rise in private R&D per rise in public research (an elasticity, ceiling)",
       "format": "number",
       "value": {
         "low": 0.3,
