@@ -1,0 +1,63 @@
+# Weekly: checks that every link in giving/ (each route's page to give on, its source, each intermediary's
+# and list's page) still loads, and lists the files not re-checked within a year (docs/giving.md). When a
+# link is broken or a file is due, it opens an issue (or updates the open one) with the report, so routes
+# don't go stale silently. Sites that turn automated requests away are listed for a check by hand.
+name: Giving links
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: "Giving routes: broken links or due for a re-check"
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: package.json # engines.node
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check every link
+        id: links
+        run: |
+          set +e
+          npx tsx scripts/giving-links.ts --report links.md
+          echo "broken=$?" >> "$GITHUB_OUTPUT"
+
+      - name: List files due for a re-check
+        id: stale
+        run: |
+          due=$(node -e '
+            const fs = require("fs"), RECHECK = 365, today = Date.now();
+            const files = ["giving/charities", "giving/lists"].flatMap((d) => fs.readdirSync(d).filter((f) => f.endsWith(".json")).map((f) => d + "/" + f));
+            const old = files.filter((f) => (today - Date.parse(JSON.parse(fs.readFileSync(f, "utf8")).checked)) / 864e5 > RECHECK);
+            console.log(old.length);
+            fs.writeFileSync("due.md", old.length ? "\n## Due for a re-check (checked over a year ago)\n\n" + old.map((f) => "- " + f).join("\n") + "\n" : "");
+          ')
+          echo "due=$due" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the issue
+        if: steps.links.outputs.broken != '0' || steps.stale.outputs.due != '0'
+        run: |
+          { cat links.md; cat due.md; echo; echo "Fix the files in giving/ (docs/giving.md, .claude/skills/giving-routes), then run \`npx tsx scripts/giving-links.ts\`. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
+          n=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+          if [ -n "$n" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$n" -F body=@body.md >/dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$TITLE" -F body=@body.md >/dev/null
+          fi

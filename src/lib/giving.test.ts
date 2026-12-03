@@ -39,6 +39,37 @@ describe("giving routes", () => {
     expect(load([{ via: "gwwc", countries: ["UK"], url: "https://example.org", source: "https://example.org/s" }]).errors[0]).toMatch(/country code/);
   });
 
+  it("fills charities from an intermediary's list, unless the charity's own file has a route through it", () => {
+    const lists = [
+      { intermediary: "gwwc", checked: "2026-11-01", source: "https://example.org/list", charities: { x: { url: "https://example.org/gwwc/x-list" }, y: [{ url: "https://example.org/gwwc/y", countries: ["NL"] }, { url: "https://example.org/gwwc/y-us", countries: ["US"], note: "US only" }] } },
+      { intermediary: "ge", checked: "2026-12-01", source: "https://example.org/list", charities: { x: { url: "https://example.org/ge/x" } } },
+    ];
+    const own = [
+      { charity: "x", checked: "2026-12-03", routes: [{ via: "gwwc", url: "https://example.org/gwwc/x", source: "https://example.org/s" }] },
+      { charity: "y", checked: "2026-12-03", routes: [] },
+    ];
+    const { byCharity, errors, files } = loadGiving(im, own, new Set(["x", "y"]), new Map(), lists);
+    expect(errors).toEqual([]);
+    expect([...files]).toEqual(["x", "y"]);
+    expect(byCharity.get("x")!.ways.map((w) => w.url)).toEqual(["https://example.org/gwwc/x", "https://example.org/ge/x"]);
+    expect(byCharity.get("x")!.checked).toBe("2026-12-01");
+    expect(waysIn(byCharity.get("y"), "US").map((w) => w.note)).toEqual(["US only"]);
+    expect(byCharity.get("y")!.checked).toBe("2026-11-01");
+  });
+
+  it("refuses list entries for unknown charities and lists of unknown intermediaries", () => {
+    const list = (intermediary: string, charity: string) => [{ intermediary, checked: "2026-12-03", source: "https://example.org/l", charities: { [charity]: { url: "https://example.org/x" } } }];
+    expect(loadGiving(im, [], new Set(["x"]), new Map(), list("gwwc", "nobody")).errors[0]).toMatch(/unknown charity nobody/);
+    expect(loadGiving(im, [], new Set(["x"]), new Map(), list("nobody", "x")).errors.join()).toMatch(/unknown intermediary nobody/);
+  });
+
+  it("keeps the reason a charity has no route, and only then", () => {
+    const none = "A 501(c)(4): gifts are not deductible.";
+    const g = loadGiving(im, [{ charity: "x", checked: "2026-12-03", routes: [], none }], new Set(["x"]), new Map());
+    expect(g.byCharity.get("x")!.none).toBe(none);
+    expect(load([{ via: "gwwc", url: "https://example.org", source: "https://example.org/s" }]).byCharity.get("x")!.none).toBeUndefined();
+  });
+
   it("reads Cloudflare's codes: unknown (XX) and Tor (T1) are no country", () => {
     expect(countryCode("de")).toBe("DE");
     expect(countryCode("XX")).toBeUndefined();
@@ -48,12 +79,13 @@ describe("giving routes", () => {
 });
 
 describe("giving/ files", () => {
-  it("cover real charities that are not ideas, each deductible somewhere", () => {
-    expect(givingCharities.length).toBeGreaterThan(0);
-    for (const id of givingCharities) {
-      expect(lib.charities.has(id), id).toBe(true);
-      expect(isIdeaCharity(lib, id), id).toBe(false);
-      expect(deductibleCountries(givingOf(id)).length, id).toBeGreaterThan(0);
+  it("cover every charity that is not an idea, each deductible somewhere or saying why not", () => {
+    for (const c of lib.charities.values()) {
+      if (isIdeaCharity(lib, c.id)) continue;
+      const g = givingOf(c.id);
+      expect(g, c.id).toBeDefined();
+      expect(deductibleCountries(g).length > 0 || !!g!.none, c.id).toBe(true);
     }
+    for (const id of givingCharities) expect(isIdeaCharity(lib, id), id).toBe(false);
   });
 });

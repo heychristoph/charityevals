@@ -220,6 +220,9 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
   currencies at facts/fx.json's rate. Each evaluator's figure stands alone, never blended with another's;
   under 90% coverage, a caveat. A model with location variants gets `locations` (every
   location, unfunded ones at 0, each with `weight_source`). Never guess a figure.
+- A new charity also gets its giving routes: `giving/charities/<id>.json` (its own registered entities)
+  and its line in each intermediary's list in `giving/lists/` that names it (giving-routes skill).
+  `npm run check` fails without the file.
 
 ## 7. Write-up
 

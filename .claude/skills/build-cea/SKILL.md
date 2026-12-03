@@ -140,6 +140,9 @@ Copy `templates/<family>.json` to the output path and fill it in.
   and explainers are placeholders (`{{result}}`, `{{row:<id>}}`; docs/prose-numbers.md), never typed.
 - **Story** in the model file (docs/story.md).
 - **Charity record** `charities/<id>.json` if missing, with `spending` and `lines`.
+- **Giving routes** `giving/charities/<id>.json` for a new charity, and its line in each intermediary's
+  list in `giving/lists/` that names it: where a gift is tax-deductible and the link to give from each
+  country (giving-routes skill). `npm run check` fails without the file.
 - **A template or family-doc gap** (a missing path, row or recipe): model this charity right, and write
   `.claude/skills/build-cea/templates/proposals/<date>-<slug>.md` (what, why, the diff) instead of a
   note in the report; the orchestrator applies proposals between waves (README.md there).
