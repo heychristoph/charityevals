@@ -1,9 +1,10 @@
 // Where a gift to a charity is tax-deductible, and the link to give from each country (docs/giving.md).
 // The data is in giving/: intermediaries.json lists the organisations that pass gifts on (evaluators,
 // national effective-giving organisations, donation platforms, cross-border networks) with the countries
-// they give a deduction in; giving/charities/<charity id>.json lists a charity's routes, each through the
-// charity itself (one of its registered entities) or through one of those intermediaries. Pure functions
-// over the raw files, so the site (giving-data.ts) and npm run check (scripts/check.ts) share them.
+// they give a deduction in; giving/lists/<intermediary id>.json lists every charity one intermediary passes
+// gifts on to, so one file fills many charities; giving/charities/<charity id>.json lists a charity's own
+// registered entities and any route its own pages name. Pure functions over the raw files, so the site
+// (giving-data.ts), npm run check (scripts/check.ts) and the link check (scripts/giving-links.ts) share them.
 import { z } from "zod";
 
 /** ISO 3166-1 alpha-2 codes, plus XK (Kosovo), which Cloudflare reports. */
@@ -69,12 +70,34 @@ export type Route = z.infer<typeof Route>;
 export const CharityGiving = z
   .object({
     charity: z.string(),
-    /** When the routes were last checked against their sources. */
+    /** When the charity's own entities and routes were last checked against their sources. */
     checked: Day,
-    routes: z.array(Route).min(1),
+    /** Its own registered entities, and routes its own pages name. May be empty when the intermediaries'
+     * lists carry every route, or when there is none (then `none` says why). */
+    routes: z.array(Route),
+    /** Why no gift to it is tax-deductible anywhere (a 501(c)(4), a government body), when that's so. */
+    none: z.string().optional(),
   })
   .strict();
 export type CharityGiving = z.infer<typeof CharityGiving>;
+
+/** One charity's entry in an intermediary's list: a route through that intermediary. */
+const ListEntry = Route.omit({ via: true, source: true }).extend({
+  /** Only where it's not the list's own source. */
+  source: z.string().url().optional(),
+});
+/** Every charity one intermediary passes gifts on to, checked against its published list. */
+export const GivingList = z
+  .object({
+    intermediary: z.string(),
+    /** When the list was last checked against `source`. */
+    checked: Day,
+    /** The intermediary's page that lists the charities it passes gifts on to. */
+    source: z.string().url(),
+    charities: z.record(z.string(), z.union([ListEntry, z.array(ListEntry).min(1)])),
+  })
+  .strict();
+export type GivingList = z.infer<typeof GivingList>;
 
 /** One way to give, ready for the page. */
 export type Way = {
@@ -89,16 +112,20 @@ export type Way = {
   /** About the intermediary, for every charity it passes gifts to (a fee, a minimum, a cap). */
   about?: string;
 };
-export type Giving = { checked: string; ways: Way[] };
+/** `checked`: the oldest date among the files its routes come from. `none`: why there's no route at all. */
+export type Giving = { checked: string; ways: Way[]; none?: string };
 
 const ORDER: Record<Way["kind"], number> = { charity: 0, "effective-giving": 1, evaluator: 2, platform: 3, network: 4 };
 
-/** Parses and checks the files: every error names its file. A charity id must be one of `charities`. */
-export function loadGiving(rawIntermediaries: unknown, rawCharities: unknown[], charities: Set<string>, charityNames: Map<string, string>) {
+/** Parses and checks the files: every error names its file. A charity id must be one of `charities`.
+ * A charity's own file comes first; an intermediary's list adds its routes to each charity it names, in
+ * the countries the charity's file has no route through that intermediary for. */
+export function loadGiving(rawIntermediaries: unknown, rawCharities: unknown[], charities: Set<string>, charityNames: Map<string, string>, rawLists: unknown[] = []) {
   const errors: string[] = [];
   const byCharity = new Map<string, Giving>();
   const im = Intermediaries.safeParse(rawIntermediaries);
-  if (!im.success) return { byCharity, errors: [`giving/intermediaries.json: ${z.prettifyError(im.error)}`] };
+  if (!im.success) return { byCharity, files: new Set<string>(), errors: [`giving/intermediaries.json: ${z.prettifyError(im.error)}`] };
+  const own = new Map<string, CharityGiving>();
   for (const raw of rawCharities) {
     const name = (raw as { charity?: string })?.charity ?? "?";
     const parsed = CharityGiving.safeParse(raw);
@@ -108,26 +135,86 @@ export function loadGiving(rawIntermediaries: unknown, rawCharities: unknown[], 
     }
     const g = parsed.data;
     if (!charities.has(g.charity)) errors.push(`giving/charities/${g.charity}.json: unknown charity ${g.charity}`);
-    if (byCharity.has(g.charity)) errors.push(`giving/charities/${g.charity}.json: listed twice`);
-    const ways: Way[] = [];
+    if (own.has(g.charity)) errors.push(`giving/charities/${g.charity}.json: listed twice`);
+    if (g.routes.length && g.none) errors.push(`giving/charities/${g.charity}.json: has routes, so no \`none\``);
+    own.set(g.charity, g);
+  }
+
+  const add = (charity: string, checked: string, way: Way) => {
+    const g = byCharity.get(charity) ?? { checked, ways: [] };
+    if (checked < g.checked) g.checked = checked;
+    g.ways.push(way);
+    byCharity.set(charity, g);
+  };
+  const viaIntermediary = (at: string, id: string, r: { label?: string; countries?: string[]; url: string; note?: string }): Way | undefined => {
+    const via = im.data[id];
+    if (!via) {
+      errors.push(`${at}: unknown intermediary ${id} (giving/intermediaries.json)`);
+      return;
+    }
+    return { via: id, name: r.label ?? via.name, kind: via.kind, url: r.url, countries: r.countries ?? via.countries, note: r.note, about: via.note };
+  };
+
+  for (const g of own.values()) {
+    byCharity.set(g.charity, { checked: g.checked, ways: [], ...(g.none && !g.routes.length && { none: g.none }) });
     g.routes.forEach((r, i) => {
       const at = `giving/charities/${g.charity}.json routes[${i}]`;
       if (r.via === "charity") {
         if (!r.countries) errors.push(`${at}: a charity's own route names its countries`);
-        ways.push({ via: "charity", name: r.label ?? charityNames.get(g.charity) ?? g.charity, kind: "charity", url: r.url, countries: r.countries ?? [], note: r.note });
+        add(g.charity, g.checked, { via: "charity", name: r.label ?? charityNames.get(g.charity) ?? g.charity, kind: "charity", url: r.url, countries: r.countries ?? [], note: r.note });
         return;
       }
-      const via = im.data[r.via];
-      if (!via) {
-        errors.push(`${at}: unknown intermediary ${r.via} (giving/intermediaries.json)`);
-        return;
-      }
-      ways.push({ via: r.via, name: r.label ?? via.name, kind: via.kind, url: r.url, countries: r.countries ?? via.countries, note: r.note, about: via.note });
+      const w = viaIntermediary(at, r.via, r);
+      if (w) add(g.charity, g.checked, w);
     });
-    byCharity.set(g.charity, { checked: g.checked, ways: ways.sort((a, b) => ORDER[a.kind] - ORDER[b.kind]) });
   }
-  return { byCharity, intermediaries: im.data, errors };
+
+  const seenLists = new Set<string>();
+  for (const raw of rawLists) {
+    const name = (raw as { intermediary?: string })?.intermediary ?? "?";
+    const parsed = GivingList.safeParse(raw);
+    if (!parsed.success) {
+      errors.push(`giving/lists/${name}.json: ${z.prettifyError(parsed.error)}`);
+      continue;
+    }
+    const l = parsed.data;
+    if (!im.data[l.intermediary]) errors.push(`giving/lists/${l.intermediary}.json: unknown intermediary ${l.intermediary} (giving/intermediaries.json)`);
+    if (seenLists.has(l.intermediary)) errors.push(`giving/lists/${l.intermediary}.json: listed twice`);
+    seenLists.add(l.intermediary);
+    for (const [charity, entry] of Object.entries(l.charities)) {
+      const at = `giving/lists/${l.intermediary}.json ${charity}`;
+      if (!charities.has(charity)) {
+        errors.push(`${at}: unknown charity ${charity}`);
+        continue;
+      }
+      // The charity's own file wins in the countries its routes through this intermediary cover: it was
+      // checked against the charity's own pages. The list adds the other countries.
+      const covered = new Set(
+        (own.get(charity)?.routes ?? []).filter((r) => r.via === l.intermediary).flatMap((r) => r.countries ?? im.data[l.intermediary]?.countries ?? []),
+      );
+      for (const e of Array.isArray(entry) ? entry : [entry]) {
+        const w = viaIntermediary(at, l.intermediary, e);
+        if (!w) continue;
+        w.countries = w.countries.filter((c) => !covered.has(c));
+        if (w.countries.length) add(charity, l.checked, w);
+      }
+    }
+  }
+
+  for (const g of byCharity.values()) {
+    g.ways.sort((a, b) => ORDER[a.kind] - ORDER[b.kind]);
+    if (g.ways.length) delete g.none;
+  }
+  return { byCharity, intermediaries: im.data, files: new Set(own.keys()), errors };
 }
+
+/** Days from `checked` (YYYY-MM-DD) to `today`. */
+export function ageInDays(checked: string, today: string): number {
+  return Math.round((Date.parse(today) - Date.parse(checked)) / 86_400_000);
+}
+
+/** After this many days a file's routes are due for a re-check (docs/giving.md, scripts/giving-links.ts). */
+export const RECHECK_DAYS = 365;
 
 /** The ways to give that are tax-deductible in `country`, best first: the charity's own entity, then
  * national effective-giving organisations, evaluators, platforms, and cross-border networks last. */
