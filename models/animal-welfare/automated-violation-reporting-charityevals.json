@@ -16,7 +16,7 @@
     "url": "https://www.sentientfutures.ai/residency/",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Sentient Futures proposes automating the reporting of documented violations, starting with public records where enforcement is missing. This model takes two of the records its first step names as a new US charity's work: EPA's discharge and enforcement records for large livestock farms, with satellite detection of manure spread illegally, flagged to the agencies and the groups that sue under the Clean Water Act so operations stop over-applying manure; and the humane handling records federal inspectors post for slaughter plants, flagged to each plant's buyers. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, almost all of it people's health from the farm fixes: less ammonia harm in the air (manure spread outside winter does less harm per ton), less nitrate in drinking water and EPA's valuation of cleaner water, less the farms' costs and the methane from storing manure longer; the slaughter flags add little. The result is near zero: gains and harms are almost equal, the methane from longer storage about as large as the air gain, and slightly more than half of the draws are zero or below. It is barely positive at the best guesses and turns negative if a ton of ammonia outside winter does more than about 0.73 of its winter harm (best guess 0.7), or if more than about nine in ten of the farms fixed are liquid-manure dairies and hog farms (best guess seven in ten). The biggest uncertainties are whether moving spreading out of winter cuts or adds ammonia's harm, which at a fraction of a percent of a farm's ammonia outweighs the whole nitrate gain, how much methane the longer storage adds and how many of the farms fixed are dairies, and whether nitrate at today's levels causes cancer at all, which the evidence leaves open; with no charity's data yet it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Sentient Futures proposes automating the reporting of documented violations, starting with public records where enforcement is missing. This model takes two of the records its first step names as a new US charity's work: EPA's discharge and enforcement records for large livestock farms, with satellite detection of manure spread illegally, flagged to the agencies and the groups that sue under the Clean Water Act so operations stop over-applying manure; and the humane handling records federal inspectors post for slaughter plants, flagged to each plant's buyers. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, almost all of it the net of gains and harms to people's health from the farm fixes: less ammonia harm in the air (manure spread outside winter does less harm per ton), less nitrate in drinking water and EPA's valuation of cleaner water, less the farms' costs and the methane from storing manure longer; the slaughter flags add little. The result is about zero, slightly positive at the best guesses: gains and harms are almost equal, the methane from longer storage is the largest single term, larger than the air gain, and slightly more than half of the draws are zero or below. What sets the sign is the air term against the methane: on the dairies and hog farms fixed, the methane outweighs their air gain; on the poultry and beef operations fixed, whose solid manure makes little methane, the lower harm per ton outside winter outweighs the extra ammonia from months longer in houses, stockpiles and pens, and that small gain tips the total. It turns negative if a ton of ammonia outside winter does more than about 0.73 of its winter harm (best guess 0.7), if the solid manure's ammonia rises more than about 1.44 times (best guess 1.3), or if the slurry's rises more than about 1.34 times (best guess 1.25). The biggest uncertainties are whether moving spreading out of winter cuts or adds ammonia's harm, which at a fraction of a percent of a farm's ammonia outweighs the whole nitrate gain, how much methane the longer storage adds and how many of the farms fixed are dairies, how much more ammonia the poultry and beef operations' solid manure gives off when held past winter, and whether nitrate at today's levels causes cancer at all, which the evidence leaves open; with no charity's data yet it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Automate reporting of policy violations, an idea for a new charity (2026)",
@@ -153,7 +153,8 @@
       "organisation_success": "How likely is a new charity to keep going past its first two years?",
       "env_nh3_emission_ratio": "How much more ammonia does manure spread in spring or autumn give off than manure spread in winter?",
       "env_nh3_damage_ratio": "How much less harm does a ton of ammonia do outside winter?",
-      "env_liquid_share_fixed": "How many of the farms fixed are liquid-manure dairies and hog farms, which make most of the methane?"
+      "env_liquid_share_fixed": "How many of the farms fixed are liquid-manure dairies and hog farms, which make most of the methane?",
+      "env_nh3_emission_ratio_solid": "How much more ammonia does poultry litter or feedlot manure give off when it waits in storage and is spread in spring or autumn instead of winter?"
     },
     "steps": [
       {
@@ -1012,7 +1013,7 @@
       "id": "env_nh3_emission_ratio",
       "domain": "positive",
       "section": "health",
-      "label": "Ammonia emitted from that manure after the fix, as a multiple of before",
+      "label": "Ammonia emitted from dairy and hog slurry after the fix, as a multiple of before",
       "format": "number",
       "value": {
         "low": 0.9,
@@ -1020,7 +1021,7 @@
         "high": 1.8
       },
       "kind": "judgment",
-      "explainer": "Our judgment, anchored on the ALFAM2 model of ammonia from field-applied slurry (parameter set 3, fitted to 722 field plots; the source cited): air temperature raises the fast emission rate by 10^0.033 a degree, which at the model's reference conditions takes the cumulative loss of broadcast cattle slurry from 0.53 of its ammoniacal nitrogen at 2°C to 0.62 at 15°C (×1.18), and of trailing-hose slurry ×1.24 (our run of the published parameters). Manure on frozen ground can't soak in, which raises its loss, but some runs off with the melt, which lowers it; the extra months in storage add some ammonia; incorporation at spring planting, which ALFAM2 finds moves most of the fast pool out of reach, lowers it where it is done. 1.25, from 0.9 (much of it incorporated) to 1.8 (all broadcast in warm weather, with storage losses).",
+      "explainer": "Our judgment for the liquid-manure dairies and hog farms (solid manure has its own row, env_nh3_emission_ratio_solid), anchored on the ALFAM2 model of ammonia from field-applied slurry (parameter set 3, fitted to 722 field plots; the source cited): air temperature raises the fast emission rate by 10^0.033 a degree, which at the model's reference conditions takes the cumulative loss of broadcast cattle slurry from 0.53 of its ammoniacal nitrogen at 2°C to 0.62 at 15°C (×1.18), and of trailing-hose slurry ×1.24 (our run of the published parameters). Manure on frozen ground can't soak in, which raises its loss, but some runs off with the melt, which lowers it; the extra months in storage add some ammonia; incorporation at spring planting, which ALFAM2 finds moves most of the fast pool out of reach, lowers it where it is done. 1.25, from 0.9 (much of it incorporated) to 1.8 (all broadcast in warm weather, with storage losses).",
       "source": {
         "title": "Hafner et al. (2025), ALFAM2 parameter set 3: an updated model for ammonia emission from field-applied manure, Atmospheric Environment 340: 120910 (the model of Hafner et al. 2019, Atmospheric Environment 198)",
         "url": "https://pure.au.dk/ws/files/419924137/1-s2.0-S1352231024005855-main.pdf",
@@ -1029,6 +1030,28 @@
         "note": "The r1 (fast pool emission rate constant, transformation 10^y) parameter for air temperature, with its standard error and 90% interval. 'Cumulative emission is predicted to monotonically increase with increasing air temperature, wind speed, and slurry pH.'",
         "retrieved": "2026-12-03"
       }
+    },
+    {
+      "id": "env_nh3_emission_ratio_solid",
+      "domain": "positive",
+      "section": "health",
+      "label": "Ammonia from poultry litter and feedlot manure after the fix, as a multiple of before",
+      "format": "number",
+      "value": {
+        "low": 0.9,
+        "best": 1.3,
+        "high": 2.1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Hafner et al. (2025), ALFAM2 parameter set 3: an updated model for ammonia emission from field-applied manure, Atmospheric Environment 340: 120910",
+        "url": "https://pure.au.dk/ws/files/419924137/1-s2.0-S1352231024005855-main.pdf",
+        "retrieved": "2026-12-03",
+        "page": "Section 4 (discussion of dry matter)",
+        "quote": "Available emission measurements from solid manure are so variable they cannot confirm this response; they range from values similar to predicted emission in Fig. 4 up to (and even above) 100% of applied TAN (Pedersen et al., 2023; Sommer and Hansen, 2022; Sommer and Hutchings, 2001; Webb et al., 2012).",
+        "note": "ALFAM2 is fitted to slurry. Pedersen, Hafner and Adamsen (2023), Ammonia emissions from field applied solid manure (DCA advisory report), refused this environment (403). EPA's 2004 draft inventory, Table E-2: nitrogen lost as ammonia, poultry 31% in housing, 5% in production areas, 15% at land application (51% in all); beef 10%, 0%, 3% (12%)."
+      },
+      "explainer": "Our judgment for solid manure, which lies outside ALFAM2's fit: field measurements from solid manure are so variable they range from about the slurry model's prediction to all of the manure's ammoniacal nitrogen (the source cited, on Pedersen et al. 2023, Sommer and Hansen 2022 and Webb et al. 2012), so they give no temperature response of their own. Two parts. In the field, spread in spring or autumn instead of winter, we take the slurry row's warmth effect, about 1.2, a little less (about 1.15) because litter spread before spring planting is often worked in. In storage, manure not spread in winter waits three to four more months in the houses, stockpiles or feedlot pens, still losing ammonia. EPA's inventory puts poultry's housing and storage losses at 36% of manure nitrogen against 15% at land application (Table E-2). For beef, Table E-2's row includes pasture cattle, which spread no manure, so we use the feedlots alone: of their 300,385 tons (Table 4-1, env_nh3_beef_t), 164,162 are lost at land application (beef's 3% of 12% of all beef tons, env_land_share_solid) and 136,223 in pens and storage, 0.83 of the land loss. At a quarter of the yearly in-house rate for stockpiled litter (old litter emits far less than fresh droppings) and half of it for manure left in feedlot pens, over 3.5/12 of a year, that adds 0.36/0.15 × 1/4 × 3.5/12 ≈ 0.175 of the land loss for poultry and 0.83 × 1/2 × 3.5/12 ≈ 0.12 for feedlots; weighted by each group's land-application tons, about +0.15. 1.15 + 0.15 = 1.3, from 0.9 (incorporated soon after spreading, stockpiles covered) to 2.1 (broadcast in warm weather, litter kept under birds or pens scraped late): wider than the slurry row's, since no study measures it. Two smaller effects pull opposite ways and about cancel, so neither is added: the storage ammonia comes off nearer winter, at more harm per ton than the damage ratio gives it (about +0.06), but it leaves less ammoniacal nitrogen to lose in the field (about -0.05 to -0.1)."
     },
     {
       "id": "env_nh3_damage_ratio",
@@ -1052,13 +1075,38 @@
       "explainer": "Our judgment on a verified range whose season mapping we could not source. Heo et al. (2016) estimate emission-weighted seasonal averages of $23,000 to $66,000 per tonne of NH3 in the US (the lowest season about 0.35 of the highest), and Domingo et al. (2021), using the same model, find the cost per tonne about 2.5 times greater in the season when ammonia emissions are relatively low (the source cited). Winter has the lowest emissions and the highest cost per tonne; which of spring, summer and autumn holds the lowest cost is not in what we could read (the papers' seasonal tables and EASIUR's seasonal coefficients were not reachable), so the split is ours: manure moved out of winter goes mostly to spring and some to autumn, seasons between winter's cost and the lowest season's. Part of the ammonia from winter-spread manure comes off at the thaw rather than in midwinter, which narrows the gap further. 0.7, about the middle of the verified range (0.35 to 1), from 0.4 (all moved to the lowest-cost season) to 0.95 (almost no seasonal difference)."
     },
     {
+      "id": "env_air_deaths_moved_liquid",
+      "section": "health",
+      "label": "Air-pollution deaths a year from the slurry ammonia a fixed operation moves (average fixed operation, before the fix)",
+      "format": "number",
+      "formula": "env_manure_moved_share * env_liquid_share_fixed * (env_dairy_share_liquid_fixed * env_air_deaths_per_dairy * env_land_share_dairy + (1 - env_dairy_share_liquid_fixed) * env_air_deaths_per_swine * env_land_share_swine)",
+      "explainer": "The manure moved × the liquid-manure share of the fixed operations × each kind's ammonia deaths × the share of its ammonia lost at land application: the same dairies and hog farms as the methane row."
+    },
+    {
+      "id": "env_air_deaths_moved_solid",
+      "section": "health",
+      "label": "Air-pollution deaths a year from the solid-manure ammonia a fixed operation moves (average fixed operation, before the fix)",
+      "format": "number",
+      "formula": "env_manure_moved_share * (1 - env_liquid_share_fixed) * env_air_deaths_per_solid * env_land_share_solid",
+      "explainer": "The same for the poultry and beef operations among those fixed."
+    },
+    {
       "id": "env_ammonia_damage_change",
       "section": "health",
-      "label": "Change in the air-pollution harm of the moved manure's ammonia (positive: more harm)",
+      "label": "Change in the air-pollution harm of the moved slurry's ammonia (positive: more harm)",
       "format": "percent",
       "formula": "env_nh3_emission_ratio * env_nh3_damage_ratio - 1",
       "domain": "signed",
-      "explainer": "More ammonia per ton of manure × less harm per ton of ammonia, less one. At the best guesses a small cut in the harm, because the seasonal fall in harm per ton slightly outweighs the extra ammonia from warmer spreading; across the ranges it runs from about -64% (the full seasonal difference, less ammonia) to +71% (broadcast in warm weather with almost no seasonal offset), and it is zero where the two ratios multiply to 1."
+      "explainer": "More ammonia per ton of slurry × less harm per ton of ammonia, less one. At the best guesses a small cut in the harm, because the seasonal fall in harm per ton slightly outweighs the extra ammonia from warmer spreading; across the ranges it runs from about -64% (the full seasonal difference, less ammonia) to +71% (broadcast in warm weather with almost no seasonal offset), and it is zero where the two ratios multiply to 1."
+    },
+    {
+      "id": "env_ammonia_damage_change_solid",
+      "section": "health",
+      "label": "Change in the air-pollution harm of the moved solid manure's ammonia (positive: more harm)",
+      "format": "percent",
+      "formula": "env_nh3_emission_ratio_solid * env_nh3_damage_ratio - 1",
+      "domain": "signed",
+      "explainer": "The same for poultry litter and feedlot manure, with their own emission ratio: at the best guesses about -9%, the lower harm per ton outside winter outweighing the extra ammonia from longer storage and warmer spreading; across the ranges from about -64% to +100%."
     },
     {
       "id": "env_pm_value_70plus",
@@ -1097,14 +1145,14 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "US GAO (2008), Concentrated Animal Feeding Operations: EPA Needs More Information and a Clearly Defined Strategy to Protect Air and Water Quality from Pollutants of Concern, GAO-08-944",
-        "url": "https://www.gao.gov/assets/a280238.html",
-        "page": "Table 1, Nationwide Trends in the Number of Large Farms Raising Animals for All Animal Types, 1982 through 2002",
+        "title": "US EPA (2003), National Pollutant Discharge Elimination System Permit Regulation and Effluent Limitation Guidelines and Standards for Concentrated Animal Feeding Operations (CAFOs), final rule, Federal Register 68(29): 7176",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2003-02-12/html/03-3074.htm",
+        "page": "Table 8.1, Annual Pre-tax Cost of the Rule, $2001 (No. operations, Large CAFOs and Medium CAFOs)",
         "retrieved": "2026-12-03",
-        "quote": "consistent with EPA's CAFO thresholds",
-        "note": "GAO's analysis of USDA census data, large farms by EPA's large-CAFO thresholds (700 dairy cows, 2,500 hogs, 1,000 cattle on feed, 125,000 broilers, 82,000 layers, 55,000 turkeys), 2002: dairy cow 1,939, hog 5,571, total of all animal types 11,995 (a farm large for two animal types counts twice)."
+        "quote": "Total.............................................          10,526           4,452           326.0           283.2            39.1            3.8",
+        "note": "Operations by sector, Large and Medium CAFOs: dairy 1,450 and 1,949; hogs 3,924 and 1,485; fed cattle 1,766 and 174; veal 12 and 230; heifer 242 and 7; broilers 1,632 and 520; layers dry 729 and 26; layers wet 383 and 24; turkeys 388 and 37; total 10,526 and 4,452."
       },
-      "explainer": "Our judgment of which operations the flags fix. Dairies and hog farms are 63% of the country's large livestock farms (GAO's count from USDA's census at EPA's large-CAFO thresholds, 2002: 1,939 dairies and 5,571 hog farms of 11,995; the source cited), and the violations the fix ends (stored slurry spread on frozen or saturated ground, lagoons over capacity) are mostly theirs: the Wisconsin CAFOs whose winter spreading Chugg et al. studied are mostly dairies, and most state and EPA winter-spreading cases are dairies and hog farms with liquid storage. Poultry litter and feedlot manure are solids, stacked or spread, and are fixed less often for these violations. 70%, from 45% (the census mix less a little) to 90% (almost all slurry operations)."
+      "explainer": "Our judgment of which operations the flags fix. Dairies and hog farms are 59% of the country's CAFOs (EPA's count by sector for its 2003 rule: 3,399 dairies and 5,409 hog farms of 14,978 Large and Medium CAFOs; the source cited), and the violations the fix ends (stored slurry spread on frozen or saturated ground, lagoons over capacity) are mostly theirs: the Wisconsin CAFOs whose winter spreading Chugg et al. studied are mostly dairies, and most state and EPA winter-spreading cases are dairies and hog farms with liquid storage. Poultry litter and feedlot manure are solids, stacked or spread, and are fixed less often for these violations. 70%, from 45% (below the CAFO mix, if solid-manure violations are flagged as often) to 90% (almost all slurry operations)."
     },
     {
       "id": "env_dairy_share_liquid_fixed",
@@ -1113,81 +1161,81 @@
       "label": "Share of those liquid-manure operations that are dairies (the rest swine farms)",
       "format": "percent",
       "value": {
-        "low": 0.3,
+        "low": 0.4,
         "best": 0.6,
         "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "Our judgment: dairies are 26% of the large dairy and hog farms by count (1,939 of 7,510 in GAO's census count, cited in env_liquid_share_fixed), but they spread more often from smaller storage (slurry tanks of a few months against swine farms' deep pits and lagoons of six months to a year), so more of the winter spreading and of the cases are theirs; Chugg et al.'s Wisconsin CAFOs are mostly dairies. 60%, from 30% (near the count) to 85% (almost all dairies). The share matters: a large dairy makes about four times the manure methane of a large hog farm and about four times its ammonia."
+      "explainer": "Our judgment: dairies are 39% of the dairy and hog CAFOs by count (3,399 of 8,808 in EPA's count for its 2003 rule, cited in env_liquid_share_fixed), but they spread more often from smaller storage (slurry tanks of a few months against swine farms' deep pits and lagoons of six months to a year), so more of the winter spreading and of the cases are theirs; Chugg et al.'s Wisconsin CAFOs are mostly dairies. 60%, from 40% (the count) to 85% (almost all dairies). The share matters: a dairy CAFO makes about twice the manure methane of a hog CAFO and about twice its ammonia."
     },
     {
-      "id": "env_large_farms",
+      "id": "env_cafos_2003",
       "domain": "positive",
       "section": "health",
-      "label": "Large livestock farms in the US by EPA's large-CAFO thresholds (GAO count, 2002)",
+      "label": "Large and Medium CAFOs counted for EPA's 2003 CAFO rule",
       "format": "number",
-      "value": 11995,
+      "value": 14978,
       "kind": "observed",
       "source": {
-        "title": "US GAO (2008), Concentrated Animal Feeding Operations: EPA Needs More Information and a Clearly Defined Strategy to Protect Air and Water Quality from Pollutants of Concern, GAO-08-944",
-        "url": "https://www.gao.gov/assets/a280238.html",
-        "page": "Table 1, Nationwide Trends in the Number of Large Farms Raising Animals for All Animal Types, 1982 through 2002",
+        "title": "US EPA (2003), National Pollutant Discharge Elimination System Permit Regulation and Effluent Limitation Guidelines and Standards for Concentrated Animal Feeding Operations (CAFOs), final rule, Federal Register 68(29): 7176",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2003-02-12/html/03-3074.htm",
+        "page": "Table 8.1, Annual Pre-tax Cost of the Rule, $2001 (No. operations, Large CAFOs and Medium CAFOs)",
         "retrieved": "2026-12-03",
-        "quote": "consistent with EPA's CAFO thresholds",
-        "note": "GAO's analysis of USDA census data, large farms by EPA's large-CAFO thresholds (700 dairy cows, 2,500 hogs, 1,000 cattle on feed, 125,000 broilers, 82,000 layers, 55,000 turkeys), 2002: dairy cow 1,939, hog 5,571, total of all animal types 11,995 (a farm large for two animal types counts twice)."
+        "quote": "Total.............................................          10,526           4,452           326.0           283.2            39.1            3.8",
+        "note": "Operations by sector, Large and Medium CAFOs: dairy 1,450 and 1,949; hogs 3,924 and 1,485; fed cattle 1,766 and 174; veal 12 and 230; heifer 242 and 7; broilers 1,632 and 520; layers dry 729 and 26; layers wet 383 and 24; turkeys 388 and 37; total 10,526 and 4,452."
       },
-      "explainer": "GAO's count from USDA's census of farms above EPA's large-CAFO thresholds, all animal types (the source cited); used only for the mix by animal type of the CAFOs counted."
+      "explainer": "EPA's count by sector for the 2003 rule: 10,526 Large and 4,452 Medium CAFOs (the source cited); used only for the mix by animal type of today's count, which also includes Medium CAFOs."
     },
     {
-      "id": "env_large_dairy_farms",
+      "id": "env_cafos_dairy_2003",
       "domain": "positive",
       "section": "health",
-      "label": "Of which dairies (GAO count, 2002)",
+      "label": "Of which dairies (2003 rule count)",
       "format": "number",
-      "value": 1939,
+      "value": 3399,
       "kind": "observed",
       "source": {
-        "title": "US GAO (2008), Concentrated Animal Feeding Operations: EPA Needs More Information and a Clearly Defined Strategy to Protect Air and Water Quality from Pollutants of Concern, GAO-08-944",
-        "url": "https://www.gao.gov/assets/a280238.html",
-        "page": "Table 1, Nationwide Trends in the Number of Large Farms Raising Animals for All Animal Types, 1982 through 2002",
+        "title": "US EPA (2003), National Pollutant Discharge Elimination System Permit Regulation and Effluent Limitation Guidelines and Standards for Concentrated Animal Feeding Operations (CAFOs), final rule, Federal Register 68(29): 7176",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2003-02-12/html/03-3074.htm",
+        "page": "Table 8.1, Annual Pre-tax Cost of the Rule, $2001 (No. operations, Large CAFOs and Medium CAFOs)",
         "retrieved": "2026-12-03",
-        "quote": "consistent with EPA's CAFO thresholds",
-        "note": "GAO's analysis of USDA census data, large farms by EPA's large-CAFO thresholds (700 dairy cows, 2,500 hogs, 1,000 cattle on feed, 125,000 broilers, 82,000 layers, 55,000 turkeys), 2002: dairy cow 1,939, hog 5,571, total of all animal types 11,995 (a farm large for two animal types counts twice)."
+        "quote": "Dairy...................................................           1,450           1,949           151.1           128.2            22.0             0.9",
+        "note": "Operations by sector, Large and Medium CAFOs: dairy 1,450 and 1,949; hogs 3,924 and 1,485; fed cattle 1,766 and 174; veal 12 and 230; heifer 242 and 7; broilers 1,632 and 520; layers dry 729 and 26; layers wet 383 and 24; turkeys 388 and 37; total 10,526 and 4,452."
       },
-      "explainer": "GAO's count of dairies with 700 cows or more (the source cited)."
+      "explainer": "1,450 Large and 1,949 Medium dairy CAFOs (the source cited)."
     },
     {
-      "id": "env_large_hog_farms",
+      "id": "env_cafos_hog_2003",
       "domain": "positive",
       "section": "health",
-      "label": "Of which hog farms (GAO count, 2002)",
+      "label": "Of which hog farms (2003 rule count)",
       "format": "number",
-      "value": 5571,
+      "value": 5409,
       "kind": "observed",
       "source": {
-        "title": "US GAO (2008), Concentrated Animal Feeding Operations: EPA Needs More Information and a Clearly Defined Strategy to Protect Air and Water Quality from Pollutants of Concern, GAO-08-944",
-        "url": "https://www.gao.gov/assets/a280238.html",
-        "page": "Table 1, Nationwide Trends in the Number of Large Farms Raising Animals for All Animal Types, 1982 through 2002",
+        "title": "US EPA (2003), National Pollutant Discharge Elimination System Permit Regulation and Effluent Limitation Guidelines and Standards for Concentrated Animal Feeding Operations (CAFOs), final rule, Federal Register 68(29): 7176",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2003-02-12/html/03-3074.htm",
+        "page": "Table 8.1, Annual Pre-tax Cost of the Rule, $2001 (No. operations, Large CAFOs and Medium CAFOs)",
         "retrieved": "2026-12-03",
-        "quote": "consistent with EPA's CAFO thresholds",
-        "note": "GAO's analysis of USDA census data, large farms by EPA's large-CAFO thresholds (700 dairy cows, 2,500 hogs, 1,000 cattle on feed, 125,000 broilers, 82,000 layers, 55,000 turkeys), 2002: dairy cow 1,939, hog 5,571, total of all animal types 11,995 (a farm large for two animal types counts twice)."
+        "quote": "Hogs....................................................           3,924           1,485            34.8            24.9             9.5             0.4",
+        "note": "Operations by sector, Large and Medium CAFOs: dairy 1,450 and 1,949; hogs 3,924 and 1,485; fed cattle 1,766 and 174; veal 12 and 230; heifer 242 and 7; broilers 1,632 and 520; layers dry 729 and 26; layers wet 383 and 24; turkeys 388 and 37; total 10,526 and 4,452."
       },
-      "explainer": "GAO's count of farms with 2,500 hogs or more (the source cited)."
+      "explainer": "3,924 Large and 1,485 Medium hog CAFOs (the source cited)."
     },
     {
       "id": "env_cafos_dairy",
       "section": "health",
       "label": "Dairy CAFOs in the US (estimated)",
       "format": "number",
-      "formula": "env_cafos * env_large_dairy_farms / env_large_farms",
-      "explainer": "EPA's count of CAFOs split by GAO's census mix of large farms: the dairies' share. The mix is from 2002 and from large farms only; dairies and hog farms have grown larger and fewer since, which leaves the shares roughly where they were."
+      "formula": "env_cafos * env_cafos_dairy_2003 / env_cafos_2003",
+      "explainer": "EPA's 2024 count of Large and Medium CAFOs split by the sector mix of EPA's own count for its 2003 rule: the dairies' share. The mix is 2003's; no later count by sector was found (USDA's census counts farms by herd size, not CAFOs)."
     },
     {
       "id": "env_cafos_swine",
       "section": "health",
       "label": "Swine CAFOs in the US (estimated)",
       "format": "number",
-      "formula": "env_cafos * env_large_hog_farms / env_large_farms",
+      "formula": "env_cafos * env_cafos_hog_2003 / env_cafos_2003",
       "explainer": "The same split: the hog farms' share."
     },
     {
@@ -1196,7 +1244,7 @@
       "label": "Poultry and beef CAFOs in the US (estimated)",
       "format": "number",
       "formula": "env_cafos - env_cafos_dairy - env_cafos_swine",
-      "explainer": "The rest of EPA's count: poultry houses and cattle feedlots, whose manure is mostly solid."
+      "explainer": "The rest of EPA's count: poultry houses and cattle feedlots, whose manure is mostly solid (and a few hundred veal and liquid-manure layer operations, 4% of the 2003 count, kept with them)."
     },
     {
       "id": "env_nh3_livestock_t",
@@ -1253,18 +1301,19 @@
       "id": "env_nh3_beef_t",
       "domain": "positive",
       "section": "health",
-      "label": "Of which from beef cattle (tons)",
+      "label": "Of which from beef feedlots (tons)",
       "format": "number",
-      "value": 656648,
+      "value": 300385,
       "kind": "observed",
       "source": {
-        "title": "US EPA (2004), National Emission Inventory: Ammonia Emissions from Animal Husbandry Operations, fact sheet",
-        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/nh3inventoryfactsheet_jan2004.pdf",
+        "title": "US EPA (2004), National Emission Inventory: Ammonia Emissions from Animal Husbandry Operations, draft report",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/nh3inventorydraft_jan2004.pdf",
         "retrieved": "2026-12-03",
-        "page": "Summary of Ammonia Emissions from U.S. Animal Husbandry Operations (tons a year; columns 2002, 2010, 2015, 2020, 2030)",
-        "quote": "Beef 2 656,648 691,174 689,669 705,659 733,662"
+        "page": "Table 4-1, National Ammonia Emission Estimates (tons; columns 2002, 2010, 2015, 2020, 2030)",
+        "quote": "Feedlot 300,385 332,923 352,763 372,602 412,281",
+        "note": "Beef and heifers: feedlot 300,385, outdoor confinement 356,263, total beef 656,648 (2002)."
       },
-      "explainer": "The same inventory, beef cattle, bulls and calves (the source cited)."
+      "explainer": "The same inventory, beef cattle and heifers on feedlots only (the source cited); the other 356,263 tons come from beef cows, bulls, calves and stockers in outdoor confinement on pasture, which are not CAFOs and spread no manure."
     },
     {
       "id": "env_nh3_poultry_t",
@@ -1305,7 +1354,7 @@
       "label": "Air-pollution deaths a year from one poultry or beef CAFO's manure ammonia",
       "format": "number",
       "formula": "env_nh3_deaths * env_manure_share_nh3 * (env_nh3_beef_t + env_nh3_poultry_t) / env_nh3_livestock_t / env_cafos_solid",
-      "explainer": "The same for poultry houses and feedlots (sheep, goats and horses, 5% of the ammonia, are left out of every group)."
+      "explainer": "The same for poultry houses and feedlots (pasture cattle, sheep, goats and horses are left out of every group)."
     },
     {
       "id": "env_land_share_dairy",
@@ -1338,8 +1387,8 @@
         "url": "https://www.epa.gov/sites/default/files/2020-10/documents/nh3inventorydraft_jan2004.pdf",
         "page": "Table E-2, Summary of Nitrogen Lost as Ammonia from Animal Husbandry Operations",
         "retrieved": "2026-12-03",
-        "quote": "Swine 29% 24% 10% 63%",
-        "note": "Columns: housing area, production area, land application area, total. The draft prints the row as in the quote, with a footnote mark after Swine."
+        "quote": "Swine4 29% 24% 10% 63%",
+        "note": "Columns: housing area, production area, land application area, total."
       },
       "explainer": "The same inventory: swine 10% at land application out of 63% (the source cited): 0.159. Most of a hog farm's ammonia comes off in the barns and lagoons."
     },
@@ -1349,17 +1398,17 @@
       "section": "health",
       "label": "Share of a poultry or beef operation's manure ammonia lost at land application",
       "format": "percent",
-      "value": 0.272,
+      "value": 0.373,
       "kind": "observed",
       "source": {
         "title": "US EPA (2004), National Emission Inventory: Ammonia Emissions from Animal Husbandry Operations, draft report",
         "url": "https://www.epa.gov/sites/default/files/2020-10/documents/nh3inventorydraft_jan2004.pdf",
-        "page": "Table E-2, Summary of Nitrogen Lost as Ammonia from Animal Husbandry Operations",
         "retrieved": "2026-12-03",
-        "quote": "Dairy1 11% 14% 13% 38%",
-        "note": "Columns: housing area, production area, land application area, total. Beef 10%, 0%, 3%, 12%; poultry 31%, 5%, 15%, 51%."
+        "page": "Table E-2, Summary of Nitrogen Lost as Ammonia from Animal Husbandry Operations",
+        "quote": "Poultry3 31% 5% 15% 51%",
+        "note": "Columns: housing area, production area, land application area, total. Beef: 'Beef 2 10% 0% 3% 12%'."
       },
-      "explainer": "The same inventory: poultry 15% of 51%, beef 3% of 12%, weighted by each group's tons (env_nh3_poultry_t, env_nh3_beef_t): 0.272."
+      "explainer": "The same inventory: poultry lose 15% of their manure nitrogen as ammonia at land application out of 51%, weighted by poultry's tons; beef 3% of 12%, all of the land application from feedlots (pasture cattle spread none), so beef's land-application tons over the feedlots' tons: (664,238 × 15/51 + 656,648 × 3/12) ÷ (664,238 + 300,385) = 0.373."
     },
     {
       "id": "env_manure_moved_share",
@@ -1374,14 +1423,6 @@
       },
       "kind": "judgment",
       "explainer": "Our judgment: the fixes change when and how part of an operation's manure is spread (manure that went on frozen or saturated ground now stored and spread in spring or autumn, rates cut where they ran above agronomic need), not how the animals are housed. Farms short of storage spread a fifth to a third of a year's manure in winter; one that fixes it moves most of that. 15%, from 5% to 30%."
-    },
-    {
-      "id": "env_air_deaths_moved_per_fixed",
-      "section": "health",
-      "label": "Air-pollution deaths a year from the ammonia of the manure a fixed operation moves (before the fix)",
-      "format": "number",
-      "formula": "env_manure_moved_share * (env_liquid_share_fixed * (env_dairy_share_liquid_fixed * env_air_deaths_per_dairy * env_land_share_dairy + (1 - env_dairy_share_liquid_fixed) * env_air_deaths_per_swine * env_land_share_swine) + (1 - env_liquid_share_fixed) * env_air_deaths_per_solid * env_land_share_solid)",
-      "explainer": "The manure moved × each kind of operation's ammonia deaths × the share of its ammonia lost at land application, mixed by the fixed operations' kinds: the same operations as the methane row."
     },
     {
       "id": "env_ch4_cafo_share",
@@ -1734,8 +1775,8 @@
       "section": "outcome",
       "label": "Air-pollution deaths added by the fixes, credited (discounted; negative: averted)",
       "format": "small",
-      "formula": "env_cafos_fixed * scale_share_if_running * env_air_deaths_moved_per_fixed * env_ammonia_damage_change * env_cost_discounted_years * env_total_adj",
-      "explainer": "Fixed operations × deaths a year from the ammonia of the manure each moves × the change in that ammonia's harm × the years counted (discounted, from the fix, with no lag: particles act within the year) × the branch's adjustments."
+      "formula": "env_cafos_fixed * scale_share_if_running * (env_air_deaths_moved_liquid * env_ammonia_damage_change + env_air_deaths_moved_solid * env_ammonia_damage_change_solid) * env_cost_discounted_years * env_total_adj",
+      "explainer": "Fixed operations × (the deaths a year from each kind of moved manure's ammonia × the change in its harm, slurry and solids apart) × the years counted (discounted, from the fix, with no lag: particles act within the year) × the branch's adjustments."
     },
     {
       "id": "env_tco2e_total",
@@ -2042,7 +2083,7 @@
       "actor": "EPA, state agencies, Clean Water Act litigants; CAFO operators",
       "outcome": "people's health (nitrate cancers and birth outcomes)",
       "sign": "good",
-      "share": 0.12,
+      "share": 0.14,
       "decision": "modelled",
       "rows": [
         "env_cases_averted_per_year",
@@ -2060,7 +2101,7 @@
       "actor": "the public: anglers, swimmers, shellfish growers, well owners",
       "outcome": "cleaner water (recreation, fisheries, water treatment)",
       "sign": "good",
-      "share": 0.15,
+      "share": 0.17,
       "decision": "modelled",
       "rows": [
         "env_water_benefit_cost_ratio",
@@ -2074,7 +2115,7 @@
       "actor": "CAFO owners and, through prices, consumers",
       "outcome": "money spent on manure storage and hauling",
       "sign": "harm",
-      "share": 0.17,
+      "share": 0.19,
       "decision": "modelled",
       "rows": [
         "env_fix_cost_per_year",
@@ -2168,26 +2209,29 @@
       "actor": "CAFO operators",
       "outcome": "people's health (air)",
       "sign": "good",
-      "share": 0.27,
+      "share": 0.23,
       "decision": "modelled",
       "rows": [
         "env_liquid_share_fixed",
         "env_manure_moved_share",
-        "env_air_deaths_moved_per_fixed",
+        "env_air_deaths_moved_liquid",
+        "env_air_deaths_moved_solid",
         "env_nh3_emission_ratio",
+        "env_nh3_emission_ratio_solid",
         "env_nh3_damage_ratio",
         "env_ammonia_damage_change",
+        "env_ammonia_damage_change_solid",
         "env_air_deaths_added"
       ],
       "overlap": "A different outcome from the nitrate cancers (deaths from fine particles, not from drinking water) and from EPA's water benefits, which leave out air.",
-      "note": "Domingo et al. (2021): 12,400 US deaths a year from agricultural ammonia; of the CAFOs' manure share, about 0.37 of a death a year per dairy, 0.10 per hog farm and 0.38 per poultry or beef operation (EPA's inventory by animal type over EPA's CAFO count split by GAO's census count). The operations fixed are the same mix as the methane route: 70% liquid-manure dairies and hog farms, 60% of those dairies. Each moves 15% of its manure out of winter, at each kind's land-application share of its ammonia (EPA's inventory by stage). ALFAM2 gives about 1.2 times the ammonia in warmer weather (1.25 with storage, less incorporation); the harm per tonne outside winter is taken as 0.7 of winter's, about the middle of Heo et al.'s verified seasonal range, since which season is cheapest could not be sourced. At the best guesses a 12.5% cut of the moved manure's ammonia harm; it turns to a harm if the damage ratio is above about 0.73 at the emission ratio's best guess."
+      "note": "Domingo et al. (2021): 12,400 US deaths a year from agricultural ammonia; of the CAFOs' manure share, about 0.27 of a death a year per dairy, 0.13 per hog farm and 0.25 per poultry or beef operation (EPA's inventory by animal type, beef feedlots only, over EPA's 2024 CAFO count split by the sector count for its 2003 rule). The operations fixed are the same mix as the methane route: 70% liquid-manure dairies and hog farms, 60% of those dairies. Each moves 15% of its manure out of winter, at each kind's land-application share of its ammonia (EPA's inventory by stage). Slurry: ALFAM2 gives about 1.2 times the ammonia in warmer weather (1.25 with storage, less incorporation). Poultry litter and feedlot manure lie outside ALFAM2's fit; with the months longer in houses, stockpiles and pens (feedlots' pen losses from their own tons, not the pasture cattle's), 1.3 (0.9 to 2.1), our judgment. The harm per tonne outside winter is taken as 0.7 of winter's, about the middle of Heo et al.'s verified seasonal range, since which season is cheapest could not be sourced. At the best guesses a 12.5% cut of the moved slurry's ammonia harm and a 9% cut of the moved solids': a net gain somewhat smaller than the methane harm; either sign across the ranges."
     },
     {
       "route": "Harm: methane from storing the moved manure longer",
       "actor": "CAFO operators",
       "outcome": "climate (heat and ozone deaths)",
       "sign": "harm",
-      "share": 0.29,
+      "share": 0.27,
       "decision": "modelled",
       "rows": [
         "env_ch4_dairy_t",
@@ -2200,7 +2244,7 @@
         "ced_from_tco2e"
       ],
       "overlap": "A different outcome from the air branch (ammonia's fine particles) and from the nitrate and water branches; valued through the site's climate conversion with methane's own timing and ozone.",
-      "note": "EPA's inventory by animal type (2022): dairies 1,193 and swine 851 thousand tonnes of manure methane, 80% at CAFOs: about 7,500 t CO2e a year per dairy CAFO and 1,900 per hog farm, about 3,700 for the average fixed operation in the same mix as the air route (poultry and beef operations' solids add none). Holding the moved manure (15%) three to four more months in liquid storage at cold-weather rates adds 7% of its yearly methane (2.5% to 20%), so about 1% of the operation's. Now as large as the air gain."
+      "note": "EPA's inventory by animal type (2022): dairies 1,193 and swine 851 thousand tonnes of manure methane, 80% at CAFOs: about 5,300 t CO2e a year per dairy CAFO and 2,400 per hog farm, about 2,900 for the average fixed operation in the same mix as the air route (poultry and beef operations' solids add none). Holding the moved manure (15%) three to four more months in liquid storage at cold-weather rates adds 7% of its yearly methane (2.5% to 20%), so about 1% of the operation's. The largest single term, larger than the air gain."
     },
     {
       "route": "The detection tool and records pipeline reused abroad or by other agencies",
