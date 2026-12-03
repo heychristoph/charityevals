@@ -1,6 +1,6 @@
 # Audit: peta-charityevals-companion-animals, round 2
 Result: 0.4773 ced/$ = 5.449e-5 years of healthy life per 1,000 dollars (range 1.161e-5–2.566e-4, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 1.100e-4 (×0.50). Verdict: pass.
-Model-sha: caf97b175177e69f979ccd87f9e1b351e9767d4e7cf2619c3125d5689b181489
+Model-sha: 381f5877afa596c8e2a03ee08a572d6573e5286356d879a15fb6f743222d0086
 Rules: 0.5.1
 Scope: unchanged from round 1 (PETA, Inc., year to 31 July 2025; the companion share of research, investigations and rescue plus 10% of outreach, campaigns and merchandise; seven branches), now in cash: donated advertising, services and goods (AFS note 11) are off the cost and off every branch's credit through `cash_credit_share` (97%).
 Preflight: pass (lows only: generated/ out of date).
@@ -50,3 +50,5 @@ What would most improve the model: a sourced duration for an owner's burden, and
 Re-stamped (29 Nov 2026): Round-2 lows: the fieldwork term reads own_ls_gain and the euthanasia term its own eol_owner_ls_gain (same values); shared facts' domain and format corrected; staff share over cash expenses (moves only with credit by share of resources). Mechanical: headline unchanged, 3 rows changed, against cc92dda5.
 
 Re-stamped (2 Dec 2026), rule pain-weights-2026: 2026 SADs weight hurtful pain at 0.245 and annoying at 0.057 of disabling pain (AIM's v2 pain scaling), not the unsourced tenth and hundredth; judgments restated from their hours by pain level. Mechanical: headline 0.00005449 → 0.00005477 (+0.52%), 40 rows changed, against the tree before the rule.
+
+Re-stamped (3 Dec 2026): enforcement taken out of the evidence adjustment, where it repeated the share delivered or enforced (double-counting audit). Mechanical: headline 0.00007536 → 0.00007544 (+0.10%), 16 rows changed, against HEAD.
