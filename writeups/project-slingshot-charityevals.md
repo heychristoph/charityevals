@@ -32,12 +32,15 @@ Every route by which Slingshot could do good or harm, listed before the chain wa
 | Other campaigns use the pressure to win other changes (hen cages, a factory-farm moratorium, farrowing crates) | catch-all | 5% | in the side-benefits share |
 | Retailers drop or change farmed salmon | catch-all | 2% | in the side-benefits share; shoppers mostly switch store |
 | Factory farming loses its social licence, and laws, investment and demand follow | catch-all | 5% | its main bet, in the side-benefits share, the most uncertain part |
+| Shoppers switch to higher-welfare chicken or pork rather than cutting meals | catch-all | 3% | in the side-benefits share; supporters ask "so what do I buy?" and a buying guide is planned |
 | Backlash and polarisation | catch-all | −3% | in the side-harms share |
 | New money for the movement from donors the posters reach | left out | 1% | no figure for money brought to others |
 | Investigations change policy (bird flu compensation, biosecurity) | left out | 1% | nothing to size yet |
+| Other countries copy the UK ban on CO2 stunning of pigs | left out | under 1% | at the site's values it would add more cost than gain, as the UK ban does |
 | Companies' and buyers' cost of the chicken pledges | left out | −5% | the site counts compliance costs for won rules only, in every model |
 | Grants to AI projects | ruled out | — | made in 2025, before the years counted, and not planned again |
 | Funders' money that would have gone to other animal groups | ruled out | — | a funder's alternative is never subtracted |
+| Shoppers who avoid pork or fast-growing chicken switch to another meat | ruled out | — | the demand lost to animal-welfare news leaves meat rather than moving to other meats (Tonsor and Olynk 2011) |
 | Version: a diet campaign asking people to go vegan | ruled out | — | not its plan |
 | Version: London only | ruled out | — | its plan includes US cities from 2027 |
 
@@ -45,7 +48,7 @@ Every route by which Slingshot could do good or harm, listed before the chain wa
 
 **Counting each change once.** The broiler branch counts chickens raised better; the diet branch counts animals not raised at all because their meals were not eaten. A chicken spared by both is a small overlap, left in. One count of meals feeds the diet branch's animals, climate and health, each in its own unit. The pigs' gain and the ban's cost go through the same chance, wait and credit.
 
-**The ceiling.** The broiler branch reaches about {{row:brl_broilers_per_year}} chickens a year under extra pledges, about 1.5% of the UK's 1.1 billion broilers plus the US birds its city campaigns press. The diet branch's meals cut are about {{row:diet_meals_replaced}} over five years, a few thousandths of one per cent of the meals with animal products eaten in the UK in that time.
+**The ceiling.** The broiler branch reaches about {{row:brl_broilers_per_year}} chickens a year under extra pledges, 3% of the chicken sold by the companies pressed in the UK and the US cities, about half of them in each; the UK part is under 1% of the UK's 1.1 billion broilers. A restated pledge by a company already signed up counts only for the chance of delivery it adds. The diet branch's meals cut are about {{row:diet_meals_replaced}} over five years, a few thousandths of one per cent of the meals with animal products eaten in the UK in that time.
 
 **Other work, netted out.** Slingshot's share of the credit is set against the many groups pressing the same companies and government: Anima International, The Humane League, Compassion in World Farming, the RSPCA, Open Cages and Animal Justice Project in the UK, Mercy For Animals and The Humane League in the US. For the broilers and the pigs, the companies and government that make the change are mobilised, so the site's mobiliser's share applies on top.
 
@@ -57,7 +60,7 @@ Every route by which Slingshot could do good or harm, listed before the chain wa
 - **Diet**: the {{row:diet_aware_adults_year1}} UK adults aware after one drumbeat, times the five years' budget in first-year budgets ({{row:campaign_budget_multiple}}), the share of each later year's reach that is new ({{row:diet_new_reach_share}}) and a running organisation's scale: about {{row:diet_people_reached}} people. Of these, {{row:diet_changer_share}} cut meals with animal products for a year (from {{low:diet_changer_share}} to {{high:diet_changer_share}}), about {{row:diet_meals_per_changer}} meals each. Each meal not eaten spares the site's shared suffering per meal times the production response, avoids about {{row:kg_co2e_per_meal}} kg CO2e (the shared US meat mix standing in for the UK's) and changes the eater's health at the shared per-kg figures.
 - **Credit**: Slingshot's share among those whose public pressure produced the pledges ({{row:brl_attribution_share_shared}}) and the ban ({{row:pig_attribution_share_shared}}), each times the site's mobiliser's share; for the meals, its share among the campaigns the same people saw ({{row:diet_attribution_share_shared}}).
 - **Success**: a running organisation reaches {{row:scale_share_if_running}} of the hoped-for scale on average; it keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; the success step is {{row:success_adj}}.
-- **Side effects**: good beyond the three branches ({{row:side_benefits_share}}: other campaigns' wins, salmon, the social licence) and harm ({{row:side_harms_share}}: backlash), as shares of the branches' value.
+- **Side effects**: good beyond the three branches ({{row:side_benefits_share}}: other campaigns' wins, salmon, the social licence, shoppers switching to higher-welfare meat) and harm ({{row:side_harms_share}}: backlash), as shares of the branches' value.
 - **Animals**: the suffering is counted in each species' days of pain and converted with the site's welfare ranges; climate, health and the ban's cost enter through the site's bridges.
 
 ### What drives the result
@@ -74,15 +77,16 @@ About one draw in five of the simulation is zero: the organisation closes.
 
 - **Whether the pressure changes what companies do.** No company had changed course by December 2026: Pret said it remains a signatory meeting five of the six Better Chicken Commitment standards, Marks & Spencer had not moved on salmon, and eighteen UK chains had left the chicken pledge in February 2026. Slingshot's case is that commitments without public pressure behind them get abandoned; the model's extra share pledged is a judgment with a range to four times the best guess and to a sixth of it.
 - **Whether people who see the campaigns eat differently.** Slingshot doesn't ask them to. A meta-analysis of 41 studies of interventions to cut meat and animal products, mostly direct exposure in trials, finds a pooled effect of 0.07 standard deviations ([Green, Smith and Mathur 2025](https://doi.org/10.1016/j.appet.2025.108233)); animal-welfare appeals raise intentions and short-term self-reports more ([Mathur et al. 2021](https://doi.org/10.1016/j.appet.2021.105277)); news coverage of animal welfare lowers US pork and poultry demand a little ([Tonsor and Olynk 2011](https://doi.org/10.1111/j.1477-9552.2010.00266.x)). Social Change Lab found that those who had seen the ads were no more opposed to factory farming. Slingshot's analysis of supermarket sales in London against the rest of the UK would settle much of this branch.
-- **The pigs' ban and its cost.** The government had committed to consult before Slingshot launched, its Animal Welfare Committee had advised a ban within five years, and Defra's impact assessment is dated a month into the first drumbeat; the model gives the pressure a {{row:pig_counterfactual_adj}} chance of having brought the ban forward. At the site's shared values the ban's cost, about 80p a pig, outweighs the gain of half a minute less distress per pig by about ninety times. With a higher weight on pigs' suffering against people's (Your values), the branch turns positive, but it stays a small part of the result.
+- **The pigs' ban and its cost.** The government had committed to consult before Slingshot launched, its Animal Welfare Committee had advised a ban within five years, and Defra's impact assessment is dated a month into the first drumbeat; the model gives the pressure a {{row:pig_counterfactual_adj}} chance of having brought the ban forward. At the site's shared values the ban's cost, about 80p a pig, outweighs the gain of half a minute less distress per pig by about ninety times. Even with every Your-values weight at its animal-side end, the ban's cost still outweighs the pigs' gain under Rethink Priorities' species weights; the pig branch stays a small part of the result either way.
 - **The US cities.** None has launched; the US birds pressed range from {{low:brl_us_pressed_broilers}} (one city, a regional chain) to {{high:brl_us_pressed_broilers}} (a national fast-food chain), and its US funding is not yet raised.
 - **Its social licence bet.** The US "truth" antismoking campaign, which Slingshot models itself on, was credited with about a fifth of a three-year fall in youth smoking ([Farrelly et al. 2005](https://doi.org/10.2105/AJPH.2004.049692)); after the first drumbeat, national attitudes to factory farming had not moved. It is in the side-benefits share with a range to three times the best guess.
 - **Its budget.** Slingshot publishes no budget and its first full-year Form 990, for 2026, is not yet due; the £3 million comes from press reports and the £15 million plan from one secondary source.
 
 ### What isn't modelled
 
-- **Other campaigns that use the pressure** (the hen cage ban Defra consulted on in 2026, a moratorium on new factory farms, farrowing crates, later drumbeats), **salmon** and **the loss of social licence**: in the side-benefits share, not as branches; they would raise the result, the last possibly by much more.
-- **Backlash**: industry bodies and farm groups call it "dark money" from "rich American vegans" and raised it with ministers; in the side-harms share.
+- **Other campaigns that use the pressure** (the hen cage ban Defra consulted on in 2026, a moratorium on new factory farms, farrowing crates, later drumbeats), **salmon**, **the loss of social licence** and **shoppers switching to higher-welfare chicken or pork**: in the side-benefits share, not as branches; they would raise the result, the social licence possibly by much more.
+- **Other countries copying the UK ban**: left out; under 1% either way.
+- **Backlash**: industry and farm groups call its US foundation funding "dark money"; in the side-harms share.
 - **New money for the movement** from donors the posters reach, and **investigations** (bird flu compensation paid to poultry producers): no figure yet; each would raise the result a little.
 - **Companies' and buyers' cost of the chicken pledges**: the site counts compliance costs for won rules only, in every model, so a pledge's cost isn't added to this one alone; it would lower the result.
 - **UK meat's climate footprint**: the shared US meat mix stands in, with no land-use change counted.
@@ -92,7 +96,11 @@ About one draw in five of the simulation is zero: the organisation closes.
 
 ### How this model was checked
 
-Preflight passes. The audit rounds are recorded below as they are run.
+Preflight passes. An independent audit (audit-cea, idea models), round 1, listed the impact routes itself before reading the model's, verified the two new shared figures against Defra's consultation and impact assessment and the Animal Welfare Committee's opinion, and found nothing counted twice. It asked for one fix and eight smaller changes, all made:
+
+- The write-up had said a higher weight on pigs' suffering would turn the pig branch positive; it doesn't under the site's species weights, and the sentence now says so (finding 1).
+- Shoppers switching to higher-welfare chicken or pork is in the side-benefits share (about +3%, so +23% in all); switching to other meats is ruled out on Tonsor and Olynk's finding that welfare news moves demand out of meat; other countries copying the UK ban is left out (finding 2).
+- The extra share of chicken pledged counts restated pledges only for the chance of delivery they add (finding 4); the corporate campaigners are named as co-advocates inside Slingshot's share, not as mobilised (finding 3); the backlash quote is the source's own sentence (finding 5); the US and UK broiler counts cite USDA and Defra (finding 7); the chance the pressure brought the ban forward is drawn as one event (finding 9); the story, the ceiling and a page number are corrected (findings 6 and 8).
 
 ### Sources
 
