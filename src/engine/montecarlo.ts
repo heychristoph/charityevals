@@ -5,7 +5,7 @@
 // the stored shape with the reader's values, so the risk slider and the ranges cost nothing to move.
 import { normInv, type Node } from "./expr";
 import type { Domain } from "./domains";
-import { QUANTILES, RISK_OFF, RISK_POWERS, RISK_SETTING, assumptionValues, compute, headline, headlineAndRows, pickValue, type Distribution, type Library, type ResolvedModel } from "./model";
+import { MAX_MEAN_MULTIPLE, QUANTILES, RISK_OFF, RISK_POWERS, RISK_SETTING, assumptionValues, compute, headline, headlineAndRows, pickValue, type Distribution, type Library, type ResolvedModel } from "./model";
 import { uncertainty, type Driver } from "./uncertainty";
 
 const Z90 = 1.6448536269514722;
@@ -332,7 +332,7 @@ function summarise(xs: number[], smooth: number[], draws: number, central: numbe
   // caveat says so), and a middle far from the best guess is a result near zero (a net of large opposite
   // effects): its range is stored in the result's own units, the reader's values moving it by the change in
   // the best guess, since multiples of a best guess near zero mean nothing.
-  const unstable = redrawn / (redrawn + draws) > MAX_IMPOSSIBLE;
+  const impossible = redrawn / (redrawn + draws) > MAX_IMPOSSIBLE;
   void lo; void hi;
   if (!(mid > 1 / 3 && mid < 3)) {
     const abs = quantiles(xs.map((x) => x * central), central);
@@ -343,13 +343,18 @@ function summarise(xs: number[], smooth: number[], draws: number, central: numbe
       additive: true,
       at: Number(central.toPrecision(6)),
       ...(conv !== undefined && Number.isFinite(conv) ? { conv: Number(conv.toPrecision(6)) } : {}),
-      ...(unstable ? { unstable: true } : {}),
+      ...(impossible ? { unstable: true } : {}),
     };
   }
+  const mean = round(xs.reduce((s, x) => s + x, 0) / xs.length);
+  const rw = riskWeighted(xs, negative);
+  // Every risk setting reads one of these: none may be absurd (or not a number).
+  const absurd = ![mean, ...rw].every((x) => Math.abs(x) <= MAX_MEAN_MULTIPLE);
+  const unstable = impossible || absurd;
   return {
     q,
-    mean: round(xs.reduce((s, x) => s + x, 0) / xs.length),
-    rw: riskWeighted(xs, negative),
+    mean,
+    rw,
     // Draws whose result is at zero or below: multiples at or below zero, or for a negative best guess at or above.
     zero: round(xs.filter((x) => (negative ? x >= -1e-6 : x <= 1e-6)).length / xs.length),
     ...(unstable ? { unstable: true } : {}),

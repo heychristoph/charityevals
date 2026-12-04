@@ -1011,6 +1011,15 @@ past averages followed the same day (November 2026: 16 charities, 31-56% except 
 Conservancy 24%, both holding years of spending in reserve), and the slider was retired (15 November 2026): every past average reads its
 charity's figure, and templates read `@next_dollar.no_evidence`, the neutral factors above (49%, 20–90%).
 
+**One figure per average (4 December 2026).** A next-dollar figure compares the next dollar with one
+average. When a charity's models start from different averages, and the "use" reason (what the next dollar
+buys) is already inside one model's scope, that model reads its own figure, with room and run unchanged and
+only the part of "use" its average doesn't already hold. ACE's estimate of The Humane League covers only
+its accountability work on pledges not yet kept, which is the harder rest the charity-wide 51% cuts for, so
+it reads `@next_dollar.the_humane_league_ace_accountability` (0.85 × 0.85 × 1.0 = 72%, 45–95%; only the
+newer regions stay in "use"); our builds of its whole programme keep 51%. The Humane League (ACE) 0.057 →
+0.080. A new figure's note names the model and the average it is for.
+
 ### 2.11 Old estimates count less: a slider for an estimate's age (November 2026)
 
 The rankings use each evaluator's newest model of a charity however old it is (src/engine/ranking.ts). HSUS's
@@ -1168,6 +1177,17 @@ the same definition of measured and thin. Built like the age and distance factor
   evaluator's figure in `published` ("changed for consistency"): GiveWell's 25% "overall skeptical
   adjustment" on Evidence Action's own coverage guess in its two iron and folic acid sheets, its 20%
   skeptical adjustment on Nutrition International's projected rice-fortification coverage.
+- **Our builds too (4 December 2026).** The same holds for `evidence_adj` in our own builds: it asks how
+  well a study's effect holds here (internal and external validity: self-report, small or single trials,
+  publication bias, ex-ante projections, carrying an effect to other people or delivery). Where no study
+  measures the effect (a reasoned guess, a judged count, "no trial", "no evaluation"), it is 1: that the
+  result rests on judgment is this step's question, and the judgments carry the doubt in their ranges.
+  A double-counting audit found 58 rows in 22 builds that cut thinness both ways; they now read 1, or keep
+  only the named validity part (Danish Refugee Council's and Jesuit Refugee Service's protection, the
+  relief branches' harvests and markets). An evidence row that names both says which part is its own
+  ("that it isn't measured is the missing-data step; this row is about …"). The lint flags an evidence
+  adjustment below 1 on a thin branch whose only reason is that nothing measures the effect
+  (`evidence-twice`, medium, src/engine/lint.ts).
 
 Checked by INV-21 (every comparable model is classified: our builds by their markers and no field, imports
 by `missing_data` with a reason and no row reading the slider; at 1 an import's factor is exactly 1 and an
@@ -1587,6 +1607,22 @@ didn't cause: `own_effect_share`, `new_money_share`, `career_counterfactual_shar
 `counterfactual_adj`, `$win_years_counted`. (2) s then splits what it did cause. A credit share that already
 puts the adopter or implementer in its denominator (the ministry's staff time, the producers' own spending)
 is re-judged to count only those who campaigned or delivered alongside the organisation.
+
+The same goes for an evaluator's share (4 December 2026): where an import is `mobilised` and the
+evaluator's credit, attribution or "involvement of others" share puts the adopters in its denominator, our
+view re-judges it among co-advocates and co-deliverers only, the evaluator's figure in `published`.
+Dansk Vegetarisk Forening (ACE's 70% to the schools and kitchens that run the training and cook the meals:
+0.00086 → 0.0029) and Lead Research for Action's idea sheet (Ambitious Impact's 25% for research "as
+opposed to action": 50%, 30–75%, in our view) were the two found. A coalition share among campaigning groups
+that only mentions the companies is fine. `scripts/audit-model.ts` notes every such row of a mobilised
+import (`credit-adopters`, low: a heuristic for the auditor, src/engine/lint.ts `importCreditNotes`), and
+the audit checklist asks for it.
+
+Funging stays under "Give each funder credit for its share" (checked 4 December 2026). Funging asks
+whether other funders would have paid for the same delivery, a counterfactual among funders. The toggle
+replaces exactly that counterfactual among funders with a split by what each actually spent, so with the
+toggle on GiveWell's funging and leverage both give way to the pro-rata denominator; keeping funging as well
+would split the same co-funders twice. The default view keeps GiveWell's counterfactual credit, funging included.
 
 **In the models.** One row reads the setting, `mobiliser_share = $mobiliser_share`; every formula multiplies
 by that row.

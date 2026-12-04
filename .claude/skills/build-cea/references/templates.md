@@ -48,7 +48,7 @@ lists each family's required rows, bounds, basis and shared reads, which the lin
 |---|---|
 | `program_spend` | spending on the modelled programme, same year as reach (the audited accounts) |
 | `overhead_ratio` | total ÷ programme expenses: management and fundraising spread over every programme by cost |
-| `evidence_adj` | trust in the effect size here: internal × external validity; 1 = face value (a judgment anchored on studies) |
+| `evidence_adj` | trust in the effect size here: internal × external validity; 1 = face value, or no study (common-misses 11) |
 | `counterfactual_adj` | share of the outcome that wouldn't have happened anyway (coverage, trend, other providers) |
 | `attribution_share_shared` / `attribution_share` | the charity's share among those who paid for or did the same work; the share used (Convention 2) |
 | `mobiliser_share` | `$mobiliser_share`, in a win's or research branch's used share (Convention 2) |

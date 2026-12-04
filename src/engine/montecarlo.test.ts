@@ -2,7 +2,11 @@
 // their ranges, the result's shape stored relative to the best guess.
 import { describe, expect, it } from "vitest";
 import { normInv } from "./expr";
-import { buildLibrary } from "./model";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { MAX_MEAN_MULTIPLE, buildLibrary, type Distribution } from "./model";
+import { PREFLIGHT_WAIVERS } from "./preflight";
+import waivers from "./normalization-waivers.json";
 import { simulate } from "./montecarlo";
 
 const assumptions = {
@@ -104,5 +108,29 @@ describe("monte carlo", () => {
     const lib = buildLibrary([model("m", [input("slope", -0.03), input("x", 10), { id: "out", label: "out", formula: "x * exp(slope * 10)" }])], assumptions);
     const d = simulate(lib, lib.models.get("m")!, 2000)!;
     expect(d.q[18] / d.q[9]).toBeLessThan(2);
+  });
+  it("marks a simulation unstable where a draw or two swamp the average, so the risk setting can't read it", () => {
+    // Toys for Tots, December 2026: a cost net of donated goods (two large figures drawn apart) near zero
+    // made the years to spend a gift a large negative power, and one draw in a thousand 10^38× the best guess.
+    const rows = [input("total", 100), input("donated", 80), { id: "years", label: "years", formula: "20 / (total - donated)" }, { id: "out", label: "out", formula: "2 ^ (20 * years) / 2 ^ 20" }];
+    const apart = buildLibrary([model("m", rows)], assumptions);
+    const d = simulate(apart, apart.models.get("m")!, 1000)!;
+    expect(Math.abs(d.mean) > MAX_MEAN_MULTIPLE || !Number.isFinite(d.mean)).toBe(true);
+    expect(d.unstable).toBe(true);
+    // Drawn together (one set of accounts), the remainder keeps its sign and the simulation is sound.
+    const together = buildLibrary([model("m", rows.map((r) => (r.id === "donated" ? { ...r, drawn_with: "total" } : r)))], assumptions);
+    const t = simulate(together, together.models.get("m")!, 1000)!;
+    expect(t.unstable).toBeUndefined();
+    expect(Math.abs(t.mean)).toBeLessThan(MAX_MEAN_MULTIPLE);
+  });
+  it("stores no shape for a model whose average, or any risk-weighted result, is absurd", () => {
+    // generated/distributions.json, as the build writes it: every risk setting reads one of these.
+    const stored: Record<string, Distribution> = JSON.parse(readFileSync(join(import.meta.dirname, "../../generated/distributions.json"), "utf8"));
+    const absurd = Object.entries(stored).filter(([, d]) => !d.additive && !d.unstable && ![d.mean, ...(d.rw ?? [])].every((x) => Math.abs(x) <= MAX_MEAN_MULTIPLE)).map(([id]) => id);
+    expect(absurd).toEqual([]);
+    // An unstable simulation counts at its best guess: a model's to fix (scripts/simulation-check.ts), or to
+    // waive where its spread is honest.
+    const waived = Object.keys((waivers as Record<string, Record<string, string>>)[PREFLIGHT_WAIVERS.simulation] ?? {});
+    expect(Object.entries(stored).filter(([id, d]) => d.unstable && !waived.includes(id)).map(([id]) => id)).toEqual([]);
   });
 });

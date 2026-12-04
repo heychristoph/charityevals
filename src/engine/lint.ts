@@ -45,6 +45,12 @@ export type Finding = { severity: Severity; code: string; row?: string; message:
 export const ALLOWED_LITERALS = new Set([0, 1, 0.5, 100, 1000, 1e5, 1e6, 12, 52, 365, 365.25, 1e-6]);
 
 const MIN_EXPLAINER = 60;
+/** An evidence adjustment's reason that is only "nothing measures this" (the missing-data step's question). */
+export const NO_STUDY = /\b(no (study|trial|evaluation|outcome study|reference class)|not measured|unmeasured|reasoned guess|(is|are) (a |our )?judg(e)?ments?\b|judged (from|with)|no count|not a count|not counted)/i;
+/** The explainer already says thinness is the missing-data step's question, and what this row is about instead. */
+export const SAYS_MISSING_STEP = /missing[- ]data step|missing_data_discount/i;
+/** A named study or bias whose validity an evidence adjustment can discount. */
+export const STUDY_ANCHOR = /\b(anchored on|stud(y|ies) (of|find|found)|trials? (of|elsewhere|find|found)|from (the |psychosocial |focused )?trials|meta-analys|reviews? (of|find|found)|cochrane|cohorts?|case series|observational|self-report|publication bias|small (trials|studies)|ex-ante|projection|microsimulation|modell?ed|disease models|survey figures|extrapolat|internal validity|external validity|untested|independent trackers|selection|before-after)/i;
 const STALE_MONTHS = 18;
 
 /** Every numeric constant in a formula, in order (shared with src/engine/invariants.ts INV-4). */
@@ -341,6 +347,19 @@ export function lintModel(lib: Library, m: ResolvedModel, today = new Date(), op
     }
   }
 
+  // Thinness counted once (docs/normalization.md 2.12): on a branch the missing-data step already discounts,
+  // an evidence adjustment below 1 whose only stated reason is that nothing measures the effect cuts the same
+  // thing twice. evidence_adj asks how well a study's effect holds here (internal and external validity); with
+  // no study it is 1.
+  for (const ev of m.rows.filter((r) => /(^|_)evidence_adj$/.test(r.id) && path.has(r.id) && isInput(r.id))) {
+    const v = typeof ev.value === "number" ? ev.value : (ev.value as { best?: number } | undefined)?.best;
+    const mk = m.byId.get(ev.id.replace(/evidence_adj$/, "missing_data_adj"));
+    if (v === undefined || v >= 1 || !mk || squash(mk.formula ?? "") !== `$${MISSING}`) continue;
+    const text = ev.explainer ?? "";
+    if (NO_STUDY.test(text) && !STUDY_ANCHOR.test(text) && !SAYS_MISSING_STEP.test(text))
+      add("medium", "evidence-twice", `${ev.id} cuts the effect for not being measured, which ${mk.id} ($${MISSING}) already does`, `Set ${ev.id} = 1 and say that no study measures the effect (docs/normalization.md 2.12), or name the study whose internal or external validity it discounts and why.`, ev.id);
+  }
+
   // When the estimate was made: the estimate-age slider counts from it (docs/normalization.md 2.11).
   const s = m.source;
   if (!s?.published || Number.isNaN(new Date(s.published).getTime()))
@@ -571,4 +590,25 @@ export function namesFor(lib: Library, charity?: string): string[] {
 /** A finding for each comparison in a piece of site text (high: site text never compares). */
 export function comparisonFindings(where: string, text: string, names: string[]): Finding[] {
   return comparisons(text, names).map((phrase) => ({ severity: "high" as const, code: "comparison", message: `${where} compares with others ("${phrase}"); comparisons move whenever models land`, fix: "Delete the comparison and keep the model's own reasons; linking another charity or cause is fine, comparing with it is not." }));
+}
+
+/** An evaluator's credit row that may still count the adopters (docs/normalization.md 2.24): in an import
+ * whose good is done with mobilised resources, a credit, attribution or involvement share the evaluator
+ * wrote, unchanged in our view, whose label or explainer names governments, companies, kitchens, schools or
+ * "action". The mobiliser's share already gives those parties their part, so a share that also counts them
+ * cuts the charity twice (Dansk Vegetarisk Forening's 70% to the kitchens, Lead Research for Action's
+ * research-versus-action split). Heuristic, so a note for the auditor (audit-model), never a gate: a share
+ * among campaigning groups that only mentions the companies is fine. */
+const CREDIT_ROW = /\b(attribution|credit(ed)?|contribution|involvement|share of (the )?(credit|result|success|impact))\b|as opposed to/i;
+const ADOPTER_WORDS = /\b(governments?|ministr(y|ies)|regulators?|compan(y|ies)|producers?|kitchens?|schools?|manufacturers?|adopt(er|ers|s|ed)?|as opposed to action|implement(ers?|ing|ation))\b/i;
+export function importCreditNotes(m: ResolvedModel): Finding[] {
+  if (m.owner === "charityevals" || !m.mobilised || m.kind === "variant") return [];
+  const path = rowsFeeding(m);
+  const ours = new Set(m.sections.filter((x) => x.kind === "ours").map((x) => x.id));
+  return m.rows
+    .filter((r) => path.has(r.id) && !(r.section && ours.has(r.section)) && r.published === undefined && r.formula === undefined)
+    .filter((r) => { const t = `${r.label ?? ""} ${r.explainer ?? ""}`; return CREDIT_ROW.test(t) && ADOPTER_WORDS.test(t); })
+    .map((r) => ({ severity: "low" as const, code: "credit-adopters", row: r.id,
+      message: `${r.id} is the evaluator's credit share, unchanged in our view, and names adopters: check it splits credit only among those who campaigned or delivered alongside the charity`,
+      fix: "If its denominator includes the governments, companies or other parties that carry out the result, they are already under mobiliser_share (docs/normalization.md 2.24): re-judge the share in our view and keep the evaluator's figure in `published`." }));
 }

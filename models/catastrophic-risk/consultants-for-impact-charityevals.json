@@ -1,0 +1,807 @@
+{
+  "id": "consultants-for-impact-charityevals",
+  "name": "Consultants for Impact (charityevals)",
+  "kind": "charity",
+  "cause": "catastrophic-risk",
+  "beneficiaries": "destinations",
+  "beneficiaries_note": "Moves people: each cause its career transitions go into, read live, brings its own countries.",
+  "template": "policy-research-meta",
+  "estimate_basis": "past_average",
+  "charity": "consultants-for-impact",
+  "owner": "charityevals",
+  "summary": "Consultants for Impact helps management consultants move into high-impact work through one-on-one career conversations, referrals into partner organisations' hiring rounds, workplace groups at large consulting firms and a newsletter; it is a fiscally sponsored project of Rethink Priorities, funded mainly by Coefficient Giving. This model credits the spending behind its 2025 career transitions (2024's and 2025's, blended by the lag from help to a move, from Rethink Priorities' audited accounts) with the 57 transitions it reported for 2025, each valued by the site's shared career-change step: pay given up ({{row:career_forgone_pay}} a year, our judgment for consultants moving to charities and public bodies) for the years people stay, × the share it caused (the site's default, {{row:career_counterfactual_share}}, as it publishes no criterion or survey) × the value of a dollar of work in the causes its partner organisations' hiring rounds were in (catastrophic risk about 60%, global health about 20%, animal welfare 5%, read live) × the mobiliser's share, counted at the missing-data discount and at {{row:marginal_vs_past_average}} for the next dollar. At the defaults it averts about {{result}} years of healthy life per $1,000 ({{range}}). The biggest uncertainties are the missing-data discount, how much it caused the transitions, the pay people give up and which causes they go into, since a career in global health counts for much more per dollar on this site than one in AI safety.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: Consultants for Impact",
+    "url": "https://charityevals.org/consultants-for-impact",
+    "published": "2026-12-03",
+    "retrieved": "2026-12-03"
+  },
+  "resources": [
+    {
+      "title": "Consultants for Impact, 2025 Impact Report",
+      "url": "https://cdn.prod.website-files.com/66428464eeb21bddd4d990a0/69a098af4e85614a73eecde3_Consultants%20for%20Impact-2025%20Impact%20Report.pdf",
+      "type": "charity",
+      "note": "57 career transitions in 2025 (121 so far), 545 career conversations, 167 hiring rounds supported and their split by cause."
+    },
+    {
+      "title": "Rethink Priorities (its fiscal sponsor), audited consolidated financial statements, year ended 31 December 2025",
+      "url": "https://rethinkpriorities.org/wp-content/uploads/2026/10/Signed-Final-Report-and-Financial-Statements.pdf",
+      "type": "charity",
+      "note": "Note 3: $924,328 of money restricted to Consultants for Impact released (spent) in 2025, $654,817 still held at the year end."
+    },
+    {
+      "title": "Consultants for Impact, About",
+      "url": "https://www.consultantsforimpact.org/about",
+      "type": "charity"
+    },
+    {
+      "title": "Open Philanthropy (now Coefficient Giving), grants to Consultants for Impact (Longterm Wiki copy of the grants database)",
+      "url": "https://www.longtermwiki.com/grants/Wkgxb1Q1Ps",
+      "type": "evaluation",
+      "note": "$1,397,395 over two years for general support (June 2024) and $318,000 for a career transition fellowship pilot, under global catastrophic risks capacity building; no written evaluation."
+    }
+  ],
+  "output": {
+    "row": "uov_per_donor_dollar",
+    "unit": "uov",
+    "label": "Units of value per dollar you give",
+    "native": {
+      "row": "uov_per_dollar",
+      "unit": "uov"
+    }
+  },
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "moved_money",
+      "title": "Value of a dollar moved (shared)",
+      "kind": "ours",
+      "explainer": "charityevals' shared method for money a meta charity moves, the same rows in every such model (docs/normalization.md 2.8). A dollar moved is worth what the charities it reaches achieve, each at its live result on this site under your values; new money counts in full, shifted money only for the gain over where it would have gone."
+    },
+    {
+      "id": "careers",
+      "title": "Career changes",
+      "kind": "ours",
+      "explainer": "People the charity moves into high-impact jobs: per career changed, the pay they give up for the years they stay, valued at the new employer's live result per dollar, times the share of changes the charity caused (docs/normalization.md 2.8). The mirror of staff pay below market."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "story": {
+    "sentence": "Every **{cost_total / careers_changed|$}** spent on **career advice for consultants** supports one consultant's move into high-impact work.",
+    "questions": {
+      "career_counterfactual_share": "What share of those career transitions would not have happened without it?",
+      "career_forgone_pay": "How much pay does a consultant give up to move into high-impact work?",
+      "priority_role_share": "How many of the transitions are into the causes its partner organisations work on?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Consultants for Impact"
+      },
+      {
+        "op": "× {careers_changed / cost_total}",
+        "text": "career transitions per dollar it spends"
+      },
+      {
+        "total": "1000 * careers_changed / cost_total",
+        "text": "career transitions it helps"
+      },
+      {
+        "op": "× {result / (1000 * careers_changed / cost_total)}",
+        "text": "years of healthy life for each, for the next dollar, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "restricted_released_2025",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Money restricted to Consultants for Impact that its fiscal sponsor released (spent) in 2025 (US$)",
+      "format": "usd",
+      "value": 924328,
+      "kind": "observed",
+      "source": {
+        "title": "Rethink Priorities, audited consolidated financial statements, year ended 31 December 2025 (CliftonLarsonAllen), note 3",
+        "url": "https://rethinkpriorities.org/wp-content/uploads/2026/10/Signed-Final-Report-and-Financial-Statements.pdf",
+        "page": "p. 13, note 3, 'Sponsored Project Releases'",
+        "quote": "Consultants for Impact 924,328",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Consultants for Impact has no accounts of its own: it is a project of Rethink Priorities, which holds the money given for it as restricted funds and releases them as they are spent. In 2025 it released $924,328 for Consultants for Impact (note 3), our measure of what the project spent that year. Rethink Priorities' Form 990 names Consultants for Impact only in its list of sponsored projects."
+    },
+    {
+      "id": "releases_2024",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Money restricted to Consultants for Impact that its fiscal sponsor spent in 2024 (US$)",
+      "format": "usd",
+      "value": {
+        "low": 351314,
+        "best": 351314,
+        "high": 450000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Rethink Priorities, audited financial statements for 2023 and 2024, note 3 (net assets with donor restrictions)",
+        "url": "https://rethinkpriorities.org/wp-content/uploads/2025/11/Rethink-Priorities-Audited-Financial-Statements-12-31-24.pdf",
+        "page": "note 3",
+        "quote": "Effective Altruism Consulting Network / Consultants for Impact 1,573,145",
+        "retrieved": "2026-12-03",
+        "note": "The 2023 statements (note 3, https://rethinkpriorities.org/wp-content/uploads/2024/11/Rethink-Priorities-Audited-FS-December-2023-final.pdf) give $209,064 restricted to it at the end of 2023; Open Philanthropy's June 2024 grants ($1,397,395 and $318,000) came in during 2024; $1,573,145 was left at the end of 2024. Spent in 2024: 209,064 + 1,715,395 − 1,573,145 = $351,314. The range allows for small gifts not seen in these figures."
+      },
+      "explainer": "Its spending in 2024, worked out from Rethink Priorities' audited notes: the restricted balance at the start of the year, plus the grants received, less the balance at the end: about $351,000, up to $450,000 if restricted gifts beyond Open Philanthropy's grants were spent and not seen in these figures. Spending rose about 2.6 times into 2025."
+    },
+    {
+      "id": "advice_lag_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the year's transitions bought by the previous year's spending",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment of the lag between help and a move: a career conversation or referral comes first, then a job search and an offer, typically some months (two of the three members its report profiles took a degree or a year out first). A lag of about six months puts half of 2025's transitions on 2024's spending: 50%, from 25% (three months) to 75% (nine months). Templates.md Convention 11: cost and outcomes from the same period."
+    },
+    {
+      "id": "spend_outside_releases_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Costs of Consultants for Impact not in the released restricted funds, as a share of them",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.05,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. The released funds miss any cost of the project that Rethink Priorities met from its own unrestricted money: part of its fiscal-sponsorship services if the fee (Rethink Priorities' special projects page gives fees 'typically around 14%', https://rethinkpriorities.org/our-services/special-projects/) did not cover them, and any gift for the project not booked as restricted. Most should be inside the releases, so 5%, from 0 to 20%."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Spending behind the 2025 transitions (US$)",
+      "format": "usd",
+      "formula": "(advice_lag_share * releases_2024 * @cpi.usa_2025 / @cpi.usa_2024 + (1 - advice_lag_share) * restricted_released_2025) * (1 + spend_outside_releases_share)",
+      "explainer": "The spending that bought 2025's transitions: 2024's spending (in 2025 prices, by the US price index) and 2025's spending blended by the lag from help to a move, plus any of its costs outside the released funds."
+    },
+    {
+      "id": "program_expenses",
+      "section": "cost",
+      "label": "Program expenses (all programs) behind the 2025 transitions (US$)",
+      "format": "usd",
+      "formula": "total_expenses",
+      "explainer": "One programme: career conversations, referrals into hiring rounds, workplace groups, the newsletter and events all work as one funnel to the same outcome, career transitions, and no split by activity or overhead is published, so all spending counts."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending on career advice and referrals for consultants (US$)",
+      "format": "usd",
+      "formula": "program_expenses",
+      "explainer": "Every activity: career conversations, talent matching and referrals, workplace groups and outreach, one funnel to career transitions; no split is published."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ program expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads management and fundraising over programs in proportion to their cost, as GiveWell and ACE do."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the work behind 2025's transitions, including overhead (US$)",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio",
+      "explainer": "2024's and 2025's spending, blended by the lag from help to a move, against 2025's transitions."
+    },
+    {
+      "id": "units_affected_per_year",
+      "domain": "positive",
+      "section": "reach",
+      "label": "People or animals per year the policy or research would affect",
+      "format": "integer",
+      "value": 0,
+      "kind": "observed",
+      "explainer": "0: Consultants for Impact wins no law or research result of its own; its outcome is people changing careers, valued in the career rows. The policy branch's rows below multiply nothing.",
+      "source": {
+        "title": "Consultants for Impact, 2025 Impact Report",
+        "url": "https://cdn.prod.website-files.com/66428464eeb21bddd4d990a0/69a098af4e85614a73eecde3_Consultants%20for%20Impact-2025%20Impact%20Report.pdf",
+        "page": "p. 8",
+        "quote": "Instead, we saw 57 people",
+        "retrieved": "2026-12-03",
+        "note": "Its outcomes are career transitions; it reports no law, research result or donations moved of its own."
+      }
+    },
+    {
+      "id": "money_moved",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Money moved or raised for other charities in the year modelled (US$)",
+      "format": "usd",
+      "value": 0,
+      "kind": "observed",
+      "explainer": "0: Consultants for Impact moves no donations of its own; giving by its workplace groups and readers is in the side-benefit row, not counted twice here.",
+      "source": {
+        "title": "Consultants for Impact, 2025 Impact Report",
+        "url": "https://cdn.prod.website-files.com/66428464eeb21bddd4d990a0/69a098af4e85614a73eecde3_Consultants%20for%20Impact-2025%20Impact%20Report.pdf",
+        "page": "p. 8",
+        "quote": "Instead, we saw 57 people",
+        "retrieved": "2026-12-03",
+        "note": "Its outcomes are career transitions; it reports no law, research result or donations moved of its own."
+      }
+    },
+    {
+      "id": "moved_per_dollar",
+      "section": "reach",
+      "label": "Money moved per dollar of the charity's cost",
+      "format": "multiple",
+      "formula": "money_moved / cost_total",
+      "explainer": "Context."
+    },
+    {
+      "id": "value_per_unit_year",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Value per unit affected per year, in units of value",
+      "format": "small",
+      "value": {
+        "low": 0.001,
+        "best": 0.003,
+        "high": 0.01
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the policy branch is 0 (units_affected_per_year), so this row multiplies nothing. It keeps the template's figure and range only so the canonical row exists; changing it moves no result."
+    },
+    {
+      "id": "p_success",
+      "domain": "share",
+      "section": "effect",
+      "label": "Probability the change happens because of this work",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the policy branch is 0 (units_affected_per_year), so this row multiplies nothing. It keeps the template's figure and range only so the canonical row exists; changing it moves no result."
+    },
+    {
+      "id": "years_of_impact",
+      "section": "effect",
+      "label": "Years a won reform counts before it would have come anyway",
+      "format": "number",
+      "formula": "$win_years_counted",
+      "unit": "years",
+      "explainer": "The site's one answer (Your values → How impact is counted; docs/normalization.md 2.9). Never the charity's or an evaluator's own years."
+    },
+    {
+      "id": "years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from the win until the policy takes effect",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Unused: the policy branch is 0 (units_affected_per_year), so this row multiplies nothing. It keeps the template's figure and range only so the canonical row exists; changing it moves no result."
+    },
+    {
+      "id": "wait_discount",
+      "section": "effect",
+      "label": "Discount for the wait until the policy takes effect",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -years_until_effect",
+      "explainer": "The wait discounted at the shared rate, like every future benefit."
+    },
+    {
+      "id": "discounted_years",
+      "section": "effect",
+      "label": "Discounted years of impact",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * wait_discount",
+      "unit": "years"
+    },
+    {
+      "id": "downstream_value",
+      "section": "effect",
+      "label": "Expected value of the policy or research (before adjustments)",
+      "format": "number",
+      "formula": "units_affected_per_year * value_per_unit_year * p_success * discounted_years"
+    },
+    {
+      "id": "value_global_health",
+      "section": "moved_money",
+      "label": "Value of a dollar to global health and poverty charities (GiveWell's Top Charities, live), units of value",
+      "format": "small",
+      "formula": "@meta.gw_weight_amf * #givewell:against-malaria-foundation + @meta.gw_weight_smc * #givewell:malaria-consortium + @meta.gw_weight_vas * #givewell:helen-keller-intl + @meta.gw_weight_ni * #givewell:new-incentives",
+      "explainer": "GiveWell's four Top Charities (Against Malaria Foundation, Malaria Consortium, Helen Keller Intl, New Incentives), each at GiveWell's figure for the charity on the rankings (its programmes and locations weighted by funding) under your values, weighted by what GiveWell directed to each in 2024 (50%, 29%, 18%, 4%)."
+    },
+    {
+      "id": "value_destinations",
+      "section": "moved_money",
+      "label": "Value of a dollar of work in the causes Consultants for Impact's transitions go into (live), units of value",
+      "format": "small",
+      "formula": "(@meta.cfi_transitions_share_catastrophic * (@meta.cfi_catastrophic_share_ai * #cause:ai + (1 - @meta.cfi_catastrophic_share_ai) * avg(#cause:biosecurity, #cause:nuclear)) + @meta.cfi_transitions_share_global_health * value_global_health + @meta.cfi_hiring_rounds_2025_share_animals * #ace:the-humane-league) / (@meta.cfi_transitions_share_catastrophic + @meta.cfi_transitions_share_global_health + @meta.cfi_hiring_rounds_2025_share_animals)",
+      "explainer": "Where the people it moves go to work, by cause. It publishes no split of its transitions, so its 2025 hiring rounds anchor it (its report p. 9): catastrophic risk (facts: meta.cfi_transitions_share_catastrophic, 60%), global health and development (facts: meta.cfi_transitions_share_global_health, 20%), both ranged because the people moved needn't follow the rounds, and animal welfare 5% (facts: meta.cfi_hiring_rounds_2025_share_animals); the 12% at ecosystem-building organisations (effective giving, careers and community groups) and the 3% the chart leaves out take the share-weighted average of these. Catastrophic risk is split 75% AI safety and governance, 25% biosecurity and nuclear (our judgment from the employers it names, cfi_catastrophic_share_ai). Each cause at the figure the rankings show under your values: AI the AI portfolio (#cause:ai); biosecurity and nuclear each half; global health GiveWell's Top Charities (value_global_health); animal welfare The Humane League (ACE's figure). By the site's rule for a split (normalization.md 2.8), here for careers rather than money. Where money would otherwise have gone (prior_dollar_value) uses the same shares."
+    },
+    {
+      "id": "moved_dollar_value",
+      "section": "moved_money",
+      "label": "Value of a dollar moved, units of value",
+      "format": "small",
+      "formula": "value_destinations",
+      "explainer": "Valued by where this organisation's people go: its split by cause, each cause at its live result on this site (value_destinations). It moves no money (money_moved is 0); the new employers' value per dollar below reads this row."
+    },
+    {
+      "id": "prior_dollar_value",
+      "section": "moved_money",
+      "label": "Value of a dollar where shifted money would otherwise have gone (our judgment: an ordinary charity of each cause its money goes to, in its own mix), units of value",
+      "format": "small",
+      "formula": "@meta.prior_vs_cash * #givedirectly / #cause:global-health * (@meta.cfi_transitions_share_catastrophic * #cause:catastrophic-risk + @meta.cfi_transitions_share_global_health * #cause:global-health + @meta.cfi_hiring_rounds_2025_share_animals * #cause:animal-welfare) / (@meta.cfi_transitions_share_catastrophic + @meta.cfi_transitions_share_global_health + @meta.cfi_hiring_rounds_2025_share_animals)",
+      "explainer": "Our judgment, the shared rule for an organisation whose money goes to several causes. Shifted money would have gone to an ordinary charity of the same cause: each cause's at the rule for a mover in that cause (GiveDirectly's live result, times a shared multiple, 1×, from 0 to 3×, over the global-health charities' on the rankings, times that cause's charities'), weighted by the organisation's own split, all live under your values."
+    },
+    {
+      "id": "new_money_share",
+      "section": "moved_money",
+      "label": "Share of money moved that is new money",
+      "format": "percent",
+      "formula": "@meta.new_money_share",
+      "explainer": "The site's one figure for every meta charity: about half the money moved wouldn't otherwise have been given (Ambitious Impact's Effective Giving Incubation report), from 35% to 80%."
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "moved_money",
+      "label": "This charity's share of the good done with money, work or budgets it brings in",
+      "format": "percent",
+      "formula": "$mobiliser_share",
+      "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): the charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work."
+    },
+    {
+      "id": "moved_dollar_net_value",
+      "section": "moved_money",
+      "label": "Value of a dollar moved, net of where shifted money would have gone, at the mobiliser's share, units of value",
+      "format": "small",
+      "formula": "mobiliser_share * (new_money_share * moved_dollar_value + (1 - new_money_share) * (moved_dollar_value - prior_dollar_value))",
+      "explainer": "New money counts in full; shifted money counts for the gain over where it would have gone. The donors gave it, so the organisation is credited its share of that good (mobiliser_share)."
+    },
+    {
+      "id": "moved_value",
+      "section": "effect",
+      "label": "Value of the money moved (units of value)",
+      "format": "number",
+      "formula": "money_moved * moved_dollar_net_value",
+      "unit": "units of value"
+    },
+    {
+      "id": "transitions_2025",
+      "domain": "positive",
+      "section": "careers",
+      "label": "Career transitions Consultants for Impact reported for 2025",
+      "format": "integer",
+      "value": 57,
+      "kind": "observed",
+      "source": {
+        "title": "Consultants for Impact, 2025 Impact Report",
+        "url": "https://cdn.prod.website-files.com/66428464eeb21bddd4d990a0/69a098af4e85614a73eecde3_Consultants%20for%20Impact-2025%20Impact%20Report.pdf",
+        "page": "p. 8, '2025 Organizational Highlights'",
+        "quote": "57 members transitioned into full-time social impact roles in 2025",
+        "retrieved": "2026-12-03"
+      },
+      "explainer": "Members who moved into full-time social-impact roles in 2025, its own count: the most in a year so far, against a goal of 35, and up nearly 60% on 2024 (about 36). 121 since it began (p. 5). It publishes no criterion for a transition (how much it must have helped) and no method for counting, so the count is its own and the share it caused is a separate row. 19 of the people it referred to partner organisations' hiring rounds were hired (p. 9), part of the 57."
+    },
+    {
+      "id": "careers_changed",
+      "section": "careers",
+      "label": "Career changes in the year",
+      "format": "integer",
+      "explainer": "The year's transitions into the causes its hiring rounds cover. Advice comes some months before a move, so they are set against 2024's and 2025's spending blended by that lag (total_expenses).",
+      "formula": "transitions_2025 * priority_role_share"
+    },
+    {
+      "id": "career_forgone_pay",
+      "domain": "positive",
+      "section": "careers",
+      "label": "Pay a career changer gives up per year (US$)",
+      "format": "usd",
+      "value": {
+        "low": 10000,
+        "best": 40000,
+        "high": 90000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "US Bureau of Labor Statistics, Occupational Outlook Handbook, Management analysts (2025 median pay)",
+        "url": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm",
+        "quote": "$101,860 per year",
+        "retrieved": "2026-12-03",
+        "note": "Read from search results (bls.gov refuses this environment's requests), to check against the page; the May 2024 figure was $101,190. Consulting pay: Poets&Quants, 'Consulting pay: what MBAs earned in 2025' (January 2026, https://poetsandquants.com/2026/01/26/consulting-pay-what-mbas-earned-in-2025/): base about $190,000 to $192,000 after an MBA at the three largest firms, total about $267,000 to $285,000. Destination pay: UK AI Security Institute postings (job-boards.greenhouse.io/aisi): a delivery advisor £47,355 to £52,090 in London; technical and programme roles 'between £65,000 and £145,000'. All read from search results, to check against the pages."
+      },
+      "explainer": "Our judgment, in place of the site's default ($15,000), which is for people from all kinds of work; worked as a mix. Its members are current and former consultants at many firms and in many countries (workplace groups at McKinsey, BCG, Bain, Accenture and Deloitte; members in 101 countries). About a third, our guess, are at the largest firms in the US or UK, where pay after an MBA is about $190,000 in base and $270,000 in all (Poets&Quants, 2025); moving to a senior role at a charity, institute or public body paying $120,000 to $170,000 gives up about $100,000 a year. The rest earn nearer the median US management analyst's $101,860 (BLS, 2025) or less outside the US, and move to roles paying about $70,000 to $90,000 (a UK AI Security Institute advisor earns £47,000 to £52,000 plus a large pension; its technical roles £65,000 to £145,000): about $15,000 a year. A third × $100,000 + two thirds × $15,000 ≈ $43,000: $40,000, from $10,000 (few from the largest firms, or moves to well-paid employers such as AI companies) to $90,000 (most from the largest firms)."
+    },
+    {
+      "id": "career_years_stayed",
+      "section": "careers",
+      "label": "Years a career changer stays in high-impact work",
+      "format": "number",
+      "formula": "@meta.career_years_stayed_default",
+      "unit": "years",
+      "explainer": "The site's shared default (5 years, 2–10): Consultants for Impact publishes no follow-up of how long the people it moves stay in the work. They are mostly mid-career professionals taking senior or specialist roles, which can argue for longer; some return to consulting or the private sector, which the low end covers."
+    },
+    {
+      "id": "career_years",
+      "section": "careers",
+      "label": "Years a career changer stays, discounted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, career_years_stayed)",
+      "unit": "years",
+      "explainer": "Discounted at the shared rate."
+    },
+    {
+      "id": "priority_role_share",
+      "domain": "share",
+      "section": "careers",
+      "label": "Share of the transitions into organisations working on the causes its hiring rounds cover",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. It counts moves into any full-time social-impact role. At least a third are at its partner organisations (19 of the 57 came through its referrals into 76 partners' hiring rounds), and every move its report and site name is at an organisation working on one of the four causes (the Gates Foundation, Clinton Health Access Initiative, Malaria Consortium, the World Bank; EU AI Office, UK AI Security Institute, RAND, Anthropic, MATS; SecureBio; Mercy for Animals). The rest of the count can include roles at governments, multilaterals, consultancies' social-impact practices or ordinary charities whose work doesn't serve those causes. Only the transitions into the causes are counted; the others are valued at 0, a little low (worth about what an ordinary charity's work is; in gaps). 80%, from 60% to 95%."
+    },
+    {
+      "id": "career_employer_value",
+      "section": "careers",
+      "label": "Value of a dollar of the new employers' work (units of value)",
+      "format": "small",
+      "formula": "moved_dollar_value",
+      "unit": "units of value / $",
+      "explainer": "A dollar of work at the new employer, in the causes its hiring rounds cover: the causes' live value (moved_dollar_value)."
+    },
+    {
+      "id": "career_counterfactual_share",
+      "section": "careers",
+      "label": "Share of the career changes the charity caused",
+      "format": "percent",
+      "explainer": "The site's shared default (30%, from 10% to 60%): Consultants for Impact publishes no criterion for counting a transition and no survey of how much it caused each one. Its chief executive has said its survey data show most of the transitions wouldn't have happened without structured support (Consulting Magazine, July 2025; not published, so not used). Against that, members who seek it out are already looking to move, and much of the help is a referral or a conversation alongside others' (80,000 Hours, employers' own recruiting). Testimonials in its report describe both moves that wouldn't have happened and moves made faster.",
+      "formula": "@meta.career_counterfactual_share_default"
+    },
+    {
+      "id": "career_change_value",
+      "section": "careers",
+      "label": "Value of one career change (units of value)",
+      "format": "number",
+      "formula": "career_forgone_pay * career_years * career_employer_value * career_counterfactual_share * mobiliser_share",
+      "unit": "units of value",
+      "explainer": "The site's one career-change step (docs/normalization.md 2.8), at the mobiliser's share (2.24): the person gives up the pay."
+    },
+    {
+      "id": "career_start_wait_years",
+      "domain": "positive",
+      "section": "careers",
+      "label": "Years from the transition counted to the start of the new work",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 0,
+        "best": 0.25,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, anchored on how the count is made and on the three moves its report profiles. It counts members who moved into full-time roles, so most have started; some counted on accepting an offer start after a notice period (one to three months is usual when leaving a consulting firm), and a few study or take a year out first (of the three profiled, one took a degree in public policy before the move and one a year of 'reflection, networking and idea testing'). A quarter of a year, from none to a year."
+    },
+    {
+      "id": "careers_missing_data_adj",
+      "section": "careers",
+      "label": "Counted less where the outcome isn't measured for this charity",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The site's discount for missing outcome data: the count is its own, with no criterion or counting method published, and no study compares members it helped with members it didn't."
+    },
+    {
+      "id": "careers_side_benefits",
+      "domain": "share",
+      "section": "careers",
+      "label": "Side benefits of the career changes and content, as a share of their value",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "explainer": "Good beyond the transitions counted: its 10 workplace groups at McKinsey, BCG, Bain and Accenture run pro bono projects and fundraisers for impact organisations, and its newsletter (13,000+ new subscribers in 2025) and conversations lead some consultants to give more without changing jobs. 10% (0 to 30%) of the modelled value, our judgment with no reference class. Better hires than the ones employers would otherwise have made aren't counted: the shared career step credits only the pay given up.",
+      "side_effect": "added"
+    },
+    {
+      "id": "careers_backfire_share",
+      "domain": "signed",
+      "section": "careers",
+      "label": "Backfire of the career changes (work that speeds up dangerous AI), as a share of their value",
+      "format": "percent",
+      "value": {
+        "low": -0.2,
+        "best": -0.05,
+        "high": 0
+      },
+      "kind": "judgment",
+      "explainer": "A few of the roles it fills are at AI companies that also build more capable systems (Anthropic is among the employers its chief executive's profile names, consultantsforimpact.org/about), which can speed that work up. A backfire of the work itself, so in the main chain (normalization.md 2.16). −5% (−20% to 0) of the modelled value, our judgment: smaller than for a careers organisation focused on AI, since most of its catastrophic-risk placements are in government and policy roles; the catastrophic-risk models' backfire step already nets a typical project's harm out of the AI figures. Talent drawn from other good work is already netted by counting only forgone pay."
+    },
+    {
+      "id": "careers_value",
+      "section": "careers",
+      "label": "Value of the career changes (units of value)",
+      "format": "number",
+      "formula": "careers_changed * career_change_value * (1 + $discount_rate) ^ -career_start_wait_years * careers_missing_data_adj * (1 + careers_backfire_share + careers_side_benefits)",
+      "unit": "units of value",
+      "explainer": "The year's transitions, each at the shared career-change value after the wait until the work starts, counted less for missing data, net of backfire and with their side benefits."
+    },
+    {
+      "id": "evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Evidence adjustment (internal and external validity), a multiplier",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the policy branch is 0 (units_affected_per_year), so this row multiplies nothing. It keeps the template's figure and range only so the canonical row exists; changing it moves no result."
+    },
+    {
+      "id": "counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the outcome that wouldn't have happened anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the policy branch is 0 (units_affected_per_year), so this row multiplies nothing. It keeps the template's figure and range only so the canonical row exists; changing it moves no result."
+    },
+    {
+      "id": "attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "This charity's share of the resources behind the outcome",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the policy branch is 0 (units_affected_per_year), so this row multiplies nothing. It keeps the template's figure and range only so the canonical row exists; changing it moves no result."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used",
+      "format": "percent",
+      "formula": "attribution_share_shared * mobiliser_share",
+      "credit": "win",
+      "explainer": "The skeleton's policy branch, unused here (0): its share among co-advocates times the mobiliser's share (docs/normalization.md 2.24). The money moved and the careers take the mobiliser's share in their own rows."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured for this charity",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "Unused: the policy branch is 0, so this row multiplies nothing; the career branch has its own missing-data step (careers_missing_data_adj)."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined",
+      "format": "multiple",
+      "formula": "evidence_adj * counterfactual_adj * attribution_share * missing_data_adj",
+      "explainer": "The product of the adjustments above."
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Total value (units of value)",
+      "format": "number",
+      "formula": "downstream_value * total_adj + moved_value + careers_value",
+      "unit": "units of value",
+      "explainer": "The adjustments apply to the policy and research branch; money moved counts its counterfactual through the shared new-money share (its dollars are measured, so no missing-data step), career changes through their own share and missing-data step."
+    },
+    {
+      "id": "uov_per_dollar",
+      "section": "outcome",
+      "label": "Value per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total",
+      "explainer": "For WELLBYs, rename the uov_* rows to wellbys_* and report in wellby. For animals, rename them to sads_* and add the species section of the corporate-campaign template (output ced_per_donor_dollar). For climate, start from the climate skeleton."
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of program cost",
+      "format": "percent",
+      "explainer": "The site's shared staff share for research and policy organisations (60%, 45% to 75%): no breakdown of its costs is published. About seven staff, with paid advertising its other main cost. It matters only with credit by share of resources on.",
+      "formula": "@staff_pay.share_research_policy"
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_research_policy",
+      "explainer": "The shared pay gap for research and policy staff (@staff_pay.gap_research_policy): its staff are career advisers, recruiters and marketers, several of them former consultants who could earn more in consulting."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "marginal_vs_past_average",
+      "section": "donor",
+      "label": "How much the next dollar does compared with the average dollar so far",
+      "format": "percent",
+      "formula": "@next_dollar.consultants_for_impact",
+      "published": 1,
+      "explainer": "Consultants for Impact's own figure (facts/next_dollar.json): {{row:marginal_vs_past_average}} (15–60%). The result is the average of the work behind 2025's transitions; since June 2026 it has about two years of funding in hand from Coefficient Giving, and its 2025 growth in spending brought fewer extra transitions per dollar than the average, so the next dollar does much less than the average one."
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "uov_per_donor_dollar",
+      "section": "donor",
+      "label": "Units of value per dollar you give",
+      "format": "small",
+      "formula": "uov_per_dollar * donor_cost_share * marginal_vs_past_average",
+      "unit": "Units of value / $"
+    }
+  ],
+  "gaps": [
+    {
+      "what": "Hiring rounds' split by cause standing in for the transitions'",
+      "handling": "stand-in",
+      "note": "No split of the transitions by cause is published; the 2025 hiring rounds it supported (60% catastrophic risk, 20% global health, 5% animal welfare) stand in. Global health careers count far more per dollar on this site than AI ones, so if more of the people it moves go into AI than its hiring rounds, the result is too high, and the reverse."
+    },
+    {
+      "what": "Workplace groups' pro bono projects and fundraisers; readers' giving",
+      "handling": "catch-all",
+      "share": 0.1,
+      "note": "In careers_side_benefits (10% of the career value, 0 to 30%), with no data on their size. Either way.",
+      "of": "result"
+    },
+    {
+      "what": "Its candidates are better hires than employers would otherwise make",
+      "handling": "left-out",
+      "note": "The shared career step credits only the pay given up, not people doing the work better than the next candidate; hiring managers say its leads advance more often than other applicants (report p. 6). Leaving it out moves the result down."
+    },
+    {
+      "what": "The career transition fellowship pilot (Coefficient Giving, $318,000, June 2024)",
+      "handling": "left-out",
+      "note": "No participants or outcomes found; its spending, if any fell in 2025, is in the cost and any transitions in the 57. Neither way."
+    },
+    {
+      "what": "Transitions into social-impact roles outside the causes its hiring rounds cover",
+      "handling": "left-out",
+      "share": 0.02,
+      "of": "result",
+      "note": "About a fifth of the transitions (priority_role_share, 5% to 40%) may be roles at governments, multilaterals or ordinary charities outside the causes; they are not counted. Valued as an ordinary charity's work they would add about 1–3% to the result, so leaving them out moves it down a little."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Consultants it advises and refers move into high-impact jobs",
+      "actor": "consultants and their new employers",
+      "outcome": "career changes into high-impact work",
+      "sign": "good",
+      "share": 0.85,
+      "decision": "modelled",
+      "rows": [
+        "transitions_2025",
+        "careers_changed",
+        "career_change_value",
+        "careers_value"
+      ],
+      "note": "The whole chain: 57 transitions in 2025, valued by the shared career step."
+    },
+    {
+      "route": "Its candidates are better hires than employers would otherwise make",
+      "actor": "partner organisations",
+      "outcome": "more good per dollar of partner organisations",
+      "sign": "good",
+      "share": 0.05,
+      "decision": "left-out",
+      "note": "Hiring managers say its leads advance more often than other applicants; the shared career step credits only the pay given up. In gaps."
+    },
+    {
+      "route": "Workplace groups' pro bono projects and fundraisers; readers' giving",
+      "actor": "current consultants",
+      "outcome": "money and skilled work for high-impact organisations",
+      "sign": "good",
+      "share": 0.08,
+      "decision": "catch-all",
+      "rows": [
+        "careers_side_benefits"
+      ],
+      "note": "In careers_side_benefits (+10%, 0 to +30%)."
+    },
+    {
+      "route": "Roles at AI companies that speed up more capable systems",
+      "actor": "people placed at AI companies",
+      "outcome": "risk from advanced AI",
+      "sign": "harm",
+      "share": 0.04,
+      "decision": "modelled",
+      "rows": [
+        "careers_backfire_share"
+      ],
+      "note": "In the main chain (−5%, −20% to 0)."
+    },
+    {
+      "route": "Talent drawn from other good work",
+      "actor": "other organisations",
+      "outcome": "career changes into high-impact work",
+      "sign": "harm",
+      "share": 0,
+      "decision": "ruled-out",
+      "note": "Already netted: the shared career step counts only the pay given up, which someone leaving other good work for less pay also gives up only where they earn less."
+    }
+  ]
+}

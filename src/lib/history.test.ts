@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { assumptionsKeyOf, modelHistory, runnableCode } from "./history";
+import { assumptionsKeyOf, codeFiles, modelHistory, modelsNeeded, runnableCode, type ModelInfo } from "./history";
 import { buildLibrary } from "../engine/model";
 
 const repo = join(import.meta.dirname, "../..");
@@ -55,5 +55,41 @@ describe("the history cache key", () => {
     const base = assumptionsKeyOf({ rows, groups: [{ id: "people", title: "People" }], presets: [] });
     expect(assumptionsKeyOf({ rows: [{ ...rows[1], label: "Where" }, { ...rows[0], explainer: "Other words" }], groups: [] })).toBe(base);
     expect(assumptionsKeyOf({ rows: [{ ...rows[0], value: { low: 1, best: 3, high: 4 } }, rows[1]] })).not.toBe(base);
+  });
+});
+
+describe("the models a past commit's library holds", () => {
+  const infos: ModelInfo[] = [
+    { id: "a", refs: [], charity: "ca" },
+    { id: "a-kenya", extends: "a", refs: [] },
+    { id: "b", refs: ["a"], charity: "cb" },
+    { id: "meta", refs: ["givewell:ca", "spending:cb"], charity: "cm" },
+    { id: "fund", refs: ["cause:health"], charity: "cf" },
+    { id: "c", refs: [], charity: "cc" },
+    { id: "bench", refs: [], charity: "cbench" },
+  ];
+  const need = (...ids: string[]) => [...modelsNeeded(infos, ids, { health: { members: [{ charity: "cb" }] } }, "bench")!].sort();
+
+  it("are the models asked for, whom they extend and the models they read, and the benchmark", () => {
+    expect(need("a")).toEqual(["a", "bench"]);
+    expect(need("a-kenya")).toEqual(["a", "a-kenya", "bench"]);
+    expect(need("b")).toEqual(["a", "b", "bench"]);
+  });
+
+  it("hold every model of a charity read as a figure, with its location variants", () => {
+    expect(need("meta")).toEqual(["a", "a-kenya", "bench", "meta"]);
+    expect(need("fund")).toEqual(["a", "b", "bench", "fund"]);
+  });
+
+  it("are the whole library when a file has no id", () => {
+    expect(modelsNeeded([...infos, { refs: [] }], ["a"])).toBeUndefined();
+  });
+});
+
+describe("the code the history cache is keyed on", () => {
+  it("is what a history entry runs, not the engine's checks and simulations", () => {
+    const files = codeFiles(repo).map((f) => f.slice(repo.length + 1));
+    expect(files).toEqual(expect.arrayContaining(["src/lib/history.ts", "src/engine/model.ts", "src/engine/expr.ts", "src/lib/format.ts"]));
+    for (const f of ["src/engine/preflight.ts", "src/engine/montecarlo.ts", "src/engine/site-links.ts", "src/engine/lint.ts"]) expect(files).not.toContain(f);
   });
 });

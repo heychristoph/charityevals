@@ -1,6 +1,6 @@
 # Audit: drug-policy-alliance-charityevals, round 10
 Result: -0.001944 years of healthy life per 1,000 dollars (range -7.336 – 1.125e-05, as the page shows it). Verdict: pass.
-Model-sha: cd12e5deb22662827ee40a35fe5e26b007d8017dbe9a614425bff6b8ede7e1ba
+Model-sha: 5d15fbd238ac1e5ad001ea71bdf69d5b6f79a50faa02b40013c34b9c86b209c9
 Rules: 0.7.1
 Scope: A scoped verification (round 10) of rule income-wellbeing-anchor (rules 0.7.0, docs/normalization.md 2.1: a healthy year is worth 51 doubled-income years, calibrated on 0.3 points of life satisfaction per doubling), which moved the headline -0.001296 → -0.001944. The rule changed shared assumptions only, so the check is mechanical.
 Previous round (r9): pass.
@@ -11,3 +11,5 @@ Checks:
 3. Applied as it says: the headline rises 1.5×: costs or the money's other uses that the model values like income now count less next to the health and lives it counts.
 
 No open high or medium.
+
+Re-stamped (4 Dec 2026), rule double-counting-2026-12: a discount applied twice is applied once (double-counting audit, 4 Dec 2026): evidence_adj is 1 where no study measures the effect (2.12), counterfactual_adj asks only about the years counted (Convention 5), one next-dollar figure per average (2.10), evaluator credit shares re-judged without the adopters (2.24). Mechanical: headline -0.001943 → -0.001932 (+0.56%), 13 rows changed, against the tree before the rule.

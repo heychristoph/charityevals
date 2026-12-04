@@ -186,6 +186,13 @@ describe("lint", () => {
     expect(sev(withRow(old, "total_adj", { formula: "evidence_adj * counterfactual_adj * attribution_share * implementation_adj" }))).toContain("medium required-row:missing_data_adj");
     expect(sev(withRow(without(raw, "missing_data_adj"), "total_adj", { formula: "evidence_adj * counterfactual_adj * attribution_share * implementation_adj" }))).toContain("high required-row:missing_data_adj");
   });
+  it("thinness counted once: an evidence adjustment whose only reason is that nothing measures the effect", () => {
+    const raw = withRow(base(), "missing_data_adj", { formula: "$missing_data_discount", value: undefined });
+    const ev = (explainer: string) => withRow(raw, "evidence_adj", { value: { low: 0.5, best: 0.7, high: 0.9 }, kind: "judgment", formula: undefined, explainer });
+    expect(codes(ev("Our judgment, with no reference class: the pain spared per animal is a reasoned guess, not measured."))).toContain("evidence-twice:evidence_adj");
+    expect(codes(ev("Our judgment: the trials are mostly short and self-reported, often students in one session; 0.7, from 0.5 to 0.9."))).not.toContain("evidence-twice:evidence_adj");
+    expect(codes(ev("Our judgment about the counts only (that the outcome isn't measured is the missing-data step): the count is the charity's own and unaudited."))).not.toContain("evidence-twice:evidence_adj");
+  });
 });
 
 describe("site text never compares", () => {
