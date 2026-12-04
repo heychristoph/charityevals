@@ -25,6 +25,22 @@ describe("monte carlo", () => {
     expect(Math.log(d.q[9] / d.q[0])).toBeCloseTo(s, 0);
     expect(d.zero).toBe(0);
   });
+  it("draws the inputs of an exploration's candidate ranked last at the best guesses (build-idea-cea I11)", () => {
+    // c is last at the best guesses (weight 0 there), but its wide range ranks it first in many draws.
+    const rows = (cRange: object | number) => [
+      input("a", { low: 5, best: 10, high: 20 }),
+      input("b", { low: 4, best: 8, high: 16 }),
+      input("c", cRange),
+      { id: "a_pick_weight", label: "a", formula: "if(a >= max(b, c), 0.7, if(a > min(b, c), 0.3, 0))" },
+      { id: "b_pick_weight", label: "b", formula: "if(b > a, if(b >= c, 0.7, 0.3), if(b > c, 0.3, 0))" },
+      { id: "c_pick_weight", label: "c", formula: "1 - a_pick_weight - b_pick_weight" },
+      { id: "out", label: "out", formula: "a_pick_weight * a + b_pick_weight * b + c_pick_weight * c" },
+    ];
+    const lib = buildLibrary([model("m", rows({ low: 0.1, best: 1, high: 1000 })), model("fixed", rows(1))], assumptions);
+    const drawn = simulate(lib, lib.models.get("m")!, 4000)!;
+    const fixed = simulate(lib, lib.models.get("fixed")!, 4000)!;
+    expect(drawn.q[18]).toBeGreaterThan(fixed.q[18] * 2);
+  });
   it("on a page, an edited number is the reader's: fixed, not drawn", () => {
     const lib = buildLibrary([model("m", [input("a", { low: 1, best: 4, high: 16 }), input("b", { low: 1, best: 9, high: 81 }), { id: "out", label: "out", formula: "a * b" }])], assumptions);
     const m = lib.models.get("m")!;
