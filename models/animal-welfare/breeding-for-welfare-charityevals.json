@@ -179,7 +179,7 @@
       "section": "cost",
       "label": "Extra cost of exploring two species' breeders before picking one (US dollars)",
       "format": "usd",
-      "explainer": "The shared figure (facts: new_charity.exploration_extra_cost_field): the founders' exploration of the candidates before committing to one, on top of the shared first-year budget. Trips to the producers or officials of each candidate and a few weeks of a consultant's time on each: about $60,000, from $20,000 to $150,000.",
+      "explainer": "The shared figure (facts: new_charity.exploration_extra_cost_field): the founders' exploration of the candidates before committing to one, on top of the shared first-year budget. Trips to the producers or officials of each candidate and a few weeks of a consultant's time on each: about {{row:exploration_extra_cost}} (from $20,000 to $150,000 in the shared figure's range).",
       "formula": "@new_charity.exploration_extra_cost_field"
     },
     {
@@ -422,12 +422,20 @@
       "explainer": "The shared figure (facts: sad_factors.broiler_welfare_selection_buildup_generations): the extra gain grows a generation (about a year) at a time and levels off after about this many, as leg disorders did in a breeder's own lines."
     },
     {
+      "id": "broiler_parent_hunger_sads_per_broiler",
+      "section": "effect",
+      "label": "Broilers: SADs of the parent hens' hunger spared per broiler, once built up",
+      "format": "small",
+      "formula": "@sad_factors.sads_per_broiler_breeder_hunger_selection",
+      "explainer": "The shared figure for this part of the ask (facts: sad_factors.sads_per_broiler_breeder_hunger_selection, 2025 SADs): the hens that lay the broilers' eggs are kept hungry under feed restriction for most of their lives, because selection for growth has raised their appetite (Welfare Footprint: at least 2,000 hours of disabling and 4,170 of hurtful pain from hunger per female breeder, about 14 and 30 hours per broiler she produces). A commitment can include the parent stock (dwarf female lines that keep laying well when fed more, or selection that uncouples appetite from growth), and less weight on growth eases restriction a little anyway. Most commitments won would not include it, as dwarf dams cost the breeder broiler growth: at the expected size of a commitment won, about 5% of the hunger, 0.013 SADs per broiler, from 0.003 to 0.05. It counts the parents of the same broilers, so it adds to their per-bird gain once and builds up on the same timing."
+    },
+    {
       "id": "broiler_sads_per_animal_year",
       "section": "effect",
-      "label": "Broilers: SADs averted per broiler once the extra gain has built up",
+      "label": "Broilers: SADs averted per broiler once the extra gain has built up, with its parents' hunger",
       "format": "number",
-      "formula": "min(broiler_sads_per_generation * broiler_buildup_generations, @sad_factors.broiler_welfare_selection_max_share * @sad_factors.sads_per_broiler_bcc)",
-      "explainer": "The full extra gain per bird raised: the gain of each generation times the generations it builds up over, at most what selection can still close in a line that stays fast-growing (sad_factors.broiler_welfare_selection_max_share of the breed gap, sads_per_broiler_bcc). Broilers count per bird raised (about six weeks), not per year. How the build-up is counted over time is in discounted_years."
+      "formula": "min(broiler_sads_per_generation * broiler_buildup_generations, @sad_factors.broiler_welfare_selection_max_share * @sad_factors.sads_per_broiler_bcc) + broiler_parent_hunger_sads_per_broiler",
+      "explainer": "The full extra gain per bird raised: the gain of each generation times the generations it builds up over, at most what selection can still close in a line that stays fast-growing (sad_factors.broiler_welfare_selection_max_share of the breed gap, sads_per_broiler_bcc), plus the hunger its parent hens are spared (broiler_parent_hunger_sads_per_broiler). Broilers count per bird raised (about six weeks), not per year. How the build-up is counted over time is in discounted_years."
     },
     {
       "id": "broiler_years_until_effect",
@@ -523,8 +531,8 @@
       "section": "adjustments",
       "label": "Broilers: share of a breeder's welfare commitment carried out",
       "format": "percent",
-      "formula": "@sad_factors.commitment_fulfilment_broiler",
-      "explainer": "The shared rate at which broiler welfare pledges are kept (facts: sad_factors.commitment_fulfilment_broiler, our judgment at ACE's 30%, from 15% to 50%), the one fulfilment rate for broiler pledges. A breeder controls its own breeding goal, which would argue for more; but the change costs it growth against its rival, its customers buy on growth and feed efficiency, and outsiders can check it only through the breeder's own reports, which argue for less."
+      "formula": "@sad_factors.commitment_fulfilment_breeder",
+      "explainer": "The shared rate for a breeding company's commitment to its own breeding goal (facts: sad_factors.commitment_fulfilment_breeder, our judgment at 30%, from 15% to 77%), read by both branches, so one draw serves both and the pick sees no gap the rate would make. It sits at the rate for broiler pledges (commitment_fulfilment_broiler): the change costs the breeder growth against its rival, its customers buy on growth and feed efficiency, and outsiders can check it only through the breeder's own reports. The breeder controls its own goal, with no supply chain to convert, which argues for more: the range reaches the rate for cage-free egg pledges (commitment_fulfilment_cage_free, 77%)."
     },
     {
       "id": "broiler_commitment_chance",
@@ -584,37 +592,42 @@
         "quote": "a widespread transition to SG strains could negatively affect sustainability because these birds tend to have higher feed conversion ratios and longer production cycles",
         "retrieved": "2026-11-29"
       },
-      "explainer": "Our judgment of a side effect: a line selected harder for welfare grows a little slower. Producers mostly grow birds to a slaughter weight, so the same number of birds live a few days longer, which the shared per-bird figure already counts. Where producers keep the slaughter age and sell lighter birds, more birds are raised for the same meat, each with most of a conventional broiler's suffering (lower end); dearer chicken sells a little less (upper end). Best guess no net effect, from a 25% loss to a 10% gain. Feed and land use are not counted."
+      "explainer": "Our judgment of a side effect: a line selected harder for welfare grows a little slower. Producers mostly grow birds to a slaughter weight, so the same number of birds live a few days longer, which the shared per-bird figure already counts. Where producers keep the slaughter age and sell lighter birds, more birds are raised for the same meat, each living a fast-growing broiler's life of suffering (broiler_life_sads_2026, {{row:broiler_life_sads_2026}} days of disabling-pain equivalent, about a third of that in this branch's 2025 SADs, against the {{row:broiler_sads_per_animal_year}} averted per bird here, so a few tenths of a per cent more birds is about a 25% loss: the lower end); dearer chicken sells a little less (upper end). Best guess no net effect, from a 25% loss to a 10% gain. Feed and land use are not counted. The good of the lives of birds raised or not raised is broiler_never_started_good."
     },
     {
-      "id": "broiler_parent_hunger_side_effect",
-      "domain": "signed",
+      "id": "broiler_life_sads_2026",
+      "domain": "positive",
       "section": "adjustments",
-      "label": "Broilers: side effect, less hunger in the parent flocks, as a share of the branch's result",
-      "format": "percent",
-      "value": {
-        "low": 0,
-        "best": 0.05,
-        "high": 0.2
-      },
-      "kind": "judgment",
-      "side_effect": "added",
+      "label": "Broilers: days of disabling-pain equivalent in a fast-growing broiler's life (2026 SADs)",
+      "format": "number",
+      "value": 5.2,
+      "kind": "observed",
       "source": {
-        "title": "Welfare Footprint Institute, The Better Chicken Commitment",
-        "url": "https://welfarefootprint.org/?p=5677",
-        "quote": "at least 2,000 hours of Disabling pain and 4,170 hours in Hurtful pain as a result of hunger",
-        "note": "The quote as the independent audit fetched it (round 1, 2026-11-30); the page could not be fetched from this environment.",
-        "retrieved": "2026-11-30"
+        "title": "ACE, 2026 SADs summary sheet (Ambitious Impact's v2 SADs)",
+        "url": "https://docs.google.com/spreadsheets/d/14D-LlxdO88dVXyY9FlNJd6oJfX9PCCIJCKavTERTQEU/edit",
+        "cell": "Fast growing breed broilers, rows 33-39",
+        "quote": "SADs,5.2,5.2,100%",
+        "note": "The whole life (annoying 20.3 days, hurtful 11.0, disabling 1.4, about 33 days of some pain in a life of about 44), fetched as CSV on 2026-12-04.",
+        "retrieved": "2026-12-04"
       },
-      "explainer": "Our judgment of a side effect, a gain: the hens and roosters that lay the broilers' eggs are kept hungry under feed restriction because selection for growth raises their appetite (each female breeder of a fast-growing strain spends at least 2,000 hours in disabling and 4,170 in hurtful pain from hunger, the source; about 14 and 29 hours per broiler she produces). Less weight on growth slows the rise in that restriction a little. Best guess 5% of the result, from none to 20%."
+      "explainer": "The suffering of a fast-growing broiler's whole life (about six weeks), all harms, in days of disabling-pain equivalent with no species weight (2026 SADs): what each bird raised or not raised for the same meat counts in the side effect above. In this branch's 2025 SADs, which carry Ambitious Impact's 2025 hen weight, it is about a third of this; the row below needs only the ratio of a bird's pain-free days to its days of pain, which is the same in either version."
+    },
+    {
+      "id": "broiler_never_started_good",
+      "section": "adjustments",
+      "label": "Broilers: side effect, good of the broilers' lives that start or never start, as a share of the branch's result (counted only with your settings)",
+      "format": "percent",
+      "never_started": true,
+      "formula": "-broiler_slower_growth_side_effect / broiler_life_sads_2026 * $pain_free_time_good / (365 * $daly_per_sad) * (@lives.lifespan_days_broiler - broiler_life_sads_2026)",
+      "explainer": "The birds raised or not raised for the same meat (the side effect above) are lives that start or never start (docs/normalization.md 2.25). Their suffering counts in the side effect; their pain-free days count as good only with the settings for lives that never start and for an animal's pain-free time (both 0% by default): each bird is a broiler's life (lives.lifespan_days_broiler, about 44 days) less its days of pain, each pain-free day a healthy day at the chicken's weight (1 / (365 × the SAD's healthy-life loss) in days of pain), as a share of the branch's result like the side effect: the side effect's share times the ratio of a bird's good to its suffering, so the SAD version cancels. More birds raised (a negative side effect) gain that good, fewer lose it. The side effect's weight reaches this row through the side effect it reads."
     },
     {
       "id": "broiler_outcome",
       "section": "outcome",
       "label": "Broilers: suffering averted if picked (SADs)",
       "format": "number",
-      "formula": "broiler_animals_affected_per_year * broiler_discounted_years * broiler_sads_per_animal_year * broiler_total_adj * (1 + broiler_slower_growth_side_effect + broiler_parent_hunger_side_effect)",
-      "explainer": "Broilers a year whose breeding changes × full-gain years counted (discounted) × SADs averted per broiler × the adjustments, with the side effects added, if the charity picks broilers. In 2025 SADs."
+      "formula": "broiler_animals_affected_per_year * broiler_discounted_years * broiler_sads_per_animal_year * broiler_total_adj * (1 + broiler_slower_growth_side_effect + broiler_never_started_good)",
+      "explainer": "Broilers a year whose breeding changes × full-gain years counted (discounted) × SADs averted per broiler (its parents' hunger included) × the adjustments, with the side effect and the good of the lives it adds or removes, if the charity picks broilers. In 2025 SADs."
     },
     {
       "id": "broiler_sads_per_donor_dollar",
@@ -640,7 +653,7 @@
         "title": "FAOSTAT, Crops and livestock products (QCL): laying hens, World, 2023, as cited on the EA Forum",
         "url": "https://ea.greaterwrong.com/posts/yBBmb9J2uYyx8zjuv/the-10-billion-chickens-you-didn-t-know-were-living-in-cages/comment/MD75iLH6CprXqcGBX",
         "quote": "FAO says there were 8.44 billion laying hens alive globally in 2023.",
-        "note": "FAOSTAT itself (https://www.fao.org/faostat/en/#data/QCL) could not be read from this environment; the figure is a reader's citation of it, to check against FAOSTAT. Low end: 7.9 billion in 2020 (Compassion in World Farming, Review of global egg production 2023, as a search summary gives it, to check against the page).",
+        "note": "FAOSTAT itself (https://www.fao.org/faostat/en/#data/QCL, item 'Hen eggs in shell, fresh', element 'Laying', World, 2023) could not be read from this environment (its data service refused, 2026-12-04); the figure is a reader's citation of it, to check against FAOSTAT. Second source: Fernyhough et al. (2019, https://doi.org/10.1007/s10806-019-09810-2, verified): 'The global population of laying hens stands at between 6.1 billion (International Egg Commission 2018b, p. 22) and 7.6 billion (FAOSTAT 2018)', five years earlier. Low end: 7.9 billion in 2020 (Compassion in World Farming, Review of global egg production 2023, as a search summary gives it, to check against the page).",
         "retrieved": "2026-12-04"
       },
       "explainer": "The UN's count of laying hens alive in 2023 (FAOSTAT, as cited): about 8.44 billion, each about a hen-year of laying each year. It includes village and backyard hens and China's domestic lines, which the breeder share below leaves out. The range allows for the count's year and FAO's imputed country figures; it is not a trend."
@@ -662,7 +675,7 @@
         "url": "https://doi.org/10.1007/s10806-019-09810-2",
         "quote": "Hendrix Genetics and the EW Group are each indirectly responsible for some 2–3 billion layer hens globally at any given time.",
         "retrieved": "2026-12-04",
-        "note": "The same paper: outside China 'the vast majority' of commercial layers are of these two groups' breeds; in China a domestic breeder (Yukou) has more than half the market (a search summary, to check). EW Group's layer brands are Hy-Line, Lohmann, H&N and, since 2021, Novogen; Hendrix Genetics' include ISA, Dekalb, Bovans, Shaver and Babcock."
+        "note": "The same paper: 'Of these, the vast majority producing eggs for commercial production outside China are breeds from either of two European-based global genetics companies, Hendrix Genetics and Erich Wesjohann Group GmbH (EW Group)'; in China, 'the Chinese company Yukou has more than half of the market'. Verified in the Springer PDF (https://link.springer.com/content/pdf/10.1007/s10806-019-09810-2.pdf, fetched 2026-12-04). EW Group's layer brands are Hy-Line, Lohmann, H&N and, since 2021, Novogen; Hendrix Genetics' include ISA, Dekalb, Bovans, Shaver and Babcock."
       },
       "explainer": "Our judgment: layer genetics is close to a duopoly outside China. EW Group (Hy-Line, Lohmann, H&N, Novogen) and Hendrix Genetics (ISA, Dekalb, Bovans and others) each breed some 2 to 3 billion of the world's laying hens (the paper cited), about 30% of them each. A commitment by one group would cover its commercial lines: 30%, from 20% (one brand only) to 60% (both groups follow)."
     },
@@ -829,8 +842,8 @@
       "section": "adjustments",
       "label": "Laying hens: share of a breeder's welfare commitment carried out",
       "format": "percent",
-      "formula": "@sad_factors.commitment_fulfilment_broiler",
-      "explainer": "The shared rate at which broiler welfare pledges are kept (facts: sad_factors.commitment_fulfilment_broiler, our judgment at ACE's 30%, from 15% to 50%), as in the broiler branch: a breeder's commitment to its breeding goal is the same kind of change in both species, costing production against its rival and checkable by outsiders only through the breeder's own reports, so both branches take one rate. The shared rate for hen pledges (commitment_fulfilment_cage_free, food companies' cage-free egg pledges, cheap to check) would raise this branch about 2.5-fold."
+      "formula": "@sad_factors.commitment_fulfilment_breeder",
+      "explainer": "The shared rate for a breeding company's commitment to its own breeding goal (facts: sad_factors.commitment_fulfilment_breeder, 30%, from 15% to 77%), as in the broiler branch: a breeder's commitment is the same kind of change in both species, costing production against its rival and checkable by outsiders only through the breeder's own reports, so both branches read one rate and one draw. Its range reaches the shared rate for food companies' cage-free egg pledges (commitment_fulfilment_cage_free, 77%), at which this branch would be about 2.5 times larger."
     },
     {
       "id": "hen_commitment_chance",
@@ -851,7 +864,8 @@
         "title": "Fernyhough, Nicol, van de Braak, Toscano and Tønnessen (2019), The Ethics of Laying Hen Genetics, Journal of Agricultural and Environmental Ethics 33: 15-36",
         "url": "https://doi.org/10.1007/s10806-019-09810-2",
         "quote": "Although selection on welfare parameters is reported, the relative weighting of such traits compared to production values is not publicly available",
-        "retrieved": "2026-12-04"
+        "retrieved": "2026-12-04",
+        "note": "Verified in the Springer PDF (https://link.springer.com/content/pdf/10.1007/s10806-019-09810-2.pdf, fetched 2026-12-04)."
       },
       "explainer": "Our judgment of one event: a layer breeder group (EW Group or Hendrix Genetics) commits, publicly and checkably, to weigh bone strength and keel health more in its commercial lines, any such commitment, token or substantial (the per-generation figure takes the expected size of a commitment won), given a running charity at the influence hoped for. For, against the broiler branch's 10%: the breeders already select for some welfare traits and co-fund keel research (Hy-Line's matching funds at UC Davis, Lohmann in the Edinburgh consortium); stronger bones go with stronger eggshells, which producers value; and the cage-free transition makes fractures their customers' problem. Against: stronger keels may cost eggs, the breeders keep their trait weights secret (the source), and keel fractures cannot yet be scored at scale in the pedigree flocks. 12%, from 4% to 30%. Drawn as one event together with the broiler branch's chance (the breeders' willingness moves together)."
     },
@@ -888,17 +902,44 @@
         "title": "Fernyhough, Nicol, van de Braak, Toscano and Tønnessen (2019), The Ethics of Laying Hen Genetics, Journal of Agricultural and Environmental Ethics 33: 15-36",
         "url": "https://doi.org/10.1007/s10806-019-09810-2",
         "quote": "Studies suggest there is potential to utilise genetic selection techniques to improve rates of keel bone damage (Stratmann et al. 2016; Fleming et al. 2004) although this may be to the detriment of laying performance",
-        "retrieved": "2026-12-04"
+        "retrieved": "2026-12-04",
+        "note": "Verified in the Springer PDF (https://link.springer.com/content/pdf/10.1007/s10806-019-09810-2.pdf, fetched 2026-12-04)."
       },
-      "explainer": "Our judgment of a side effect: a line selected harder for bone and keel health may lay a little less (the source), so slightly more hens are kept for the same eggs, each with a whole hen's suffering, which is large against the per-hen gain. Stronger bones also go with stronger shells (fewer cracked eggs, a small gain). Best guess a 5% loss, from a 30% loss (a percent fewer eggs a hen) to a 5% gain."
+      "explainer": "Our judgment of a side effect: a line selected harder for bone and keel health may lay a little less (the source), so slightly more hens are kept for the same eggs, each living a hen's year of suffering (hen_cage_free_sads_per_year, 12.6 SADs for a cage-free hen; about 29.5 for a caged one in ACE's 2026 SADs), which is large against the {{row:hen_sads_per_animal_year}} averted per hen-year here: a line laying 0.3% fewer eggs is about a 5% loss. Stronger bones also go with stronger shells (fewer cracked eggs, a small gain). Best guess a 5% loss, from a 30% loss (one to two per cent fewer eggs a hen) to a 5% gain. The good of the lives of hens kept or not kept is hen_never_started_good."
+    },
+    {
+      "id": "hen_cage_free_sads_per_year",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Laying hens: SADs in a year of a cage-free hen's life (2026 SADs)",
+      "format": "number",
+      "value": 12.6,
+      "kind": "observed",
+      "source": {
+        "title": "ACE, 2026 SADs summary sheet (Ambitious Impact's v2 SADs)",
+        "url": "https://docs.google.com/spreadsheets/d/14D-LlxdO88dVXyY9FlNJd6oJfX9PCCIJCKavTERTQEU/edit",
+        "cell": "Cage-free hen, rows 17-23",
+        "quote": "SADs,12.6,12.6,100%",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The suffering of a year of a cage-free hen's life, all harms, in 2026 SADs (days of disabling-pain equivalent, the basis of this branch's other figures): the hen-years kept or not kept for the same eggs, in the side effect above, are taken as cage-free hens' years, the hens whose fractures this branch mostly spares. A caged hen's year (29.5 in the same sheet) would count fewer extra hens for the same side effect and lower the row below about 2.3-fold."
+    },
+    {
+      "id": "hen_never_started_good",
+      "section": "adjustments",
+      "label": "Laying hens: side effect, good of the hens' lives that start or never start, as a share of the branch's result (counted only with your settings)",
+      "format": "percent",
+      "never_started": true,
+      "formula": "-hen_fewer_eggs_side_effect / hen_cage_free_sads_per_year * $pain_free_time_good / (365 * $daly_per_sad) * (@lives.lifespan_days_laying_hen / hen_laying_years_per_hen - hen_cage_free_sads_per_year)",
+      "explainer": "The hens kept or not kept for the same eggs (the side effect above) are lives that start or never start (docs/normalization.md 2.25). Their suffering counts in the side effect; their pain-free days count as good only with the settings for lives that never start and for an animal's pain-free time (both 0% by default): each hen-year of lay stands for a hen's whole life over her laying years (lives.lifespan_days_laying_hen, rearing included), less its suffering, each pain-free day a healthy day at the chicken's weight, here in SAD units (1 / (365 × the SAD's healthy-life loss); 2026 SADs carry no species weight) and as a share of the branch's result like the side effect. More hens kept (a negative side effect) gain that good, fewer lose it. The side effect's weight reaches this row through the side effect it reads."
     },
     {
       "id": "hen_outcome",
       "section": "outcome",
       "label": "Laying hens: suffering averted if picked (SADs)",
       "format": "number",
-      "formula": "hen_animals_affected_per_year * hen_discounted_years * hen_sads_per_animal_year * hen_total_adj * (1 + hen_fewer_eggs_side_effect)",
-      "explainer": "Hens a year whose breeding changes × full-gain years counted (discounted) × SADs averted per hen-year × the adjustments, with the side effect added, if the charity picks laying hens. In 2026 SADs."
+      "formula": "hen_animals_affected_per_year * hen_discounted_years * hen_sads_per_animal_year * hen_total_adj * (1 + hen_fewer_eggs_side_effect + hen_never_started_good)",
+      "explainer": "Hens a year whose breeding changes × full-gain years counted (discounted) × SADs averted per hen-year × the adjustments, with the side effect and the good of the lives it adds or removes, if the charity picks laying hens. In 2026 SADs."
     },
     {
       "id": "hen_sads_per_donor_dollar",
@@ -977,9 +1018,9 @@
     {
       "id": "pick_accuracy",
       "section": "adjustments",
-      "label": "Chance the exploration picks the better candidate",
+      "label": "Chance the exploration picks the better candidate (else the other)",
       "format": "percent",
-      "explainer": "The shared chance that a new charity's exploration picks the best of its candidate programmes, else the runner-up (facts: new_charity.pick_accuracy; idea-rows.md I11). In each draw of the simulation the candidates are ranked and weighted by it, so the result is the expected value of exploring and then picking, not the best candidate's.",
+      "explainer": "The shared figure (facts: new_charity.pick_accuracy; idea-rows.md I11): the founders pick the candidate that would truly do more good 70% of the time and the other otherwise. The figure shown weights the two candidates as the best guesses rank them (the better one at this chance, the other at the rest); in each draw of the simulation they are ranked again, so the simulated average also counts what the exploration learns.",
       "formula": "@new_charity.pick_accuracy"
     },
     {
@@ -988,7 +1029,7 @@
       "label": "Chance the charity ends up working with broiler breeders",
       "format": "percent",
       "formula": "if(ced_broiler_if_picked >= ced_hen_if_picked, pick_accuracy, 1 - pick_accuracy)",
-      "explainer": "The better candidate in the draw is picked with the chance the exploration picks right, the other otherwise (a tie goes to broilers)."
+      "explainer": "The candidates are ranked by their result if picked (in each draw of the simulation, and at the best guesses for the figure shown): the better is picked with the chance the exploration picks right, the other otherwise (a tie goes to broilers)."
     },
     {
       "id": "hen_pick_weight",
@@ -996,7 +1037,7 @@
       "label": "Chance the charity ends up working with laying hen breeders",
       "format": "percent",
       "formula": "if(ced_hen_if_picked > ced_broiler_if_picked, pick_accuracy, 1 - pick_accuracy)",
-      "explainer": "The better candidate in the draw is picked with the chance the exploration picks right, the other otherwise (a tie goes to broilers)."
+      "explainer": "The candidates are ranked by their result if picked (in each draw of the simulation, and at the best guesses for the figure shown): the better is picked with the chance the exploration picks right, the other otherwise (a tie goes to broilers)."
     },
     {
       "id": "animals_per_year",
@@ -1225,41 +1266,56 @@
       "actor": "EW Group (Aviagen; Hy-Line, Lohmann, H&N) and Tyson's Cobb-Vantress for broilers; EW Group and Hendrix Genetics for laying hens",
       "outcome": "animal suffering averted",
       "sign": "good",
-      "share": 0.85,
+      "share": 0.79,
       "decision": "modelled",
       "rows": [
         "broiler_outcome",
         "hen_outcome",
         "ced_per_donor_dollar"
       ],
-      "note": "Nearly all of the result: two candidate versions of one route, one picked (idea-rows.md I11); at the defaults the two are within a fifth of each other.",
-      "overlap": "The two branches are alternatives: the charity runs the one it picks, weighted by the chance it is picked, never both added. The parent flocks' hunger is other birds' suffering, counted as a share of the broiler branch only."
+      "note": "Most of the result: two candidate versions of one route, one picked (idea-rows.md I11); at the defaults broilers come first (about 9.8 chicken-equivalent days per dollar if picked, against 5.1 for laying hens), and by outcome the result is about four fifths broilers.",
+      "overlap": "The two branches are alternatives: the charity runs the one it picks, weighted by the chance it is picked, never both added. The broilers' parent hens are other birds, counted in the route below, once."
     },
     {
       "route": "More animals raised for the same meat or eggs: a broiler line that grows a little slower, a hen line that lays a little less",
       "actor": "producers",
       "outcome": "animals farmed",
       "sign": "harm",
-      "share": 0.03,
+      "share": 0.01,
       "decision": "modelled",
       "rows": [
         "broiler_slower_growth_side_effect",
         "hen_fewer_eggs_side_effect"
       ],
-      "note": "Side effects of each branch: no net effect for broilers at the best guess (birds are grown to a weight), a 5% loss for hens."
+      "note": "Side effects of each branch: no net effect for broilers at the best guess (birds are grown to a weight), a 5% loss for hens (about 1% of the result).",
+      "overlap": "The suffering of the animals added or removed; the good of their lives is the route below, which reads this one's count, so each counts once."
     },
     {
-      "route": "Less hunger in the broiler parent flocks, whose feed restriction comes from selection for growth",
-      "actor": "broiler breeder flocks",
-      "outcome": "animal suffering averted",
+      "route": "Lives that start or never start: the birds raised or not raised for the same meat or eggs (docs/normalization.md 2.25)",
+      "actor": "producers",
+      "outcome": "animals farmed",
       "sign": "good",
-      "share": 0.03,
+      "share": 0.0,
       "decision": "modelled",
       "rows": [
-        "broiler_parent_hunger_side_effect"
+        "broiler_never_started_good",
+        "hen_never_started_good"
       ],
-      "note": "A side effect of the broiler branch, 5% of its result.",
-      "overlap": "Other birds (the broilers' parents), not the broilers the main route counts, so the change is counted once, as a share of the broiler branch."
+      "note": "Counted only with the settings for lives that never start and for an animal's pain-free time (both 0% by default): at 100% and 10%, the hen branch's extra hens add about half of it, and the result about a tenth.",
+      "overlap": "The good of the same animals whose suffering the route above counts, read from its count of lives: their pain-free days, never their suffering again."
+    },
+    {
+      "route": "Broiler breeders' parent stock bred to need less feed restriction (dwarf dam lines, or selection that uncouples appetite from growth), with the small easing that comes with less weight on growth",
+      "actor": "EW Group (Aviagen) and Tyson's Cobb-Vantress, their parent flocks",
+      "outcome": "animal suffering averted",
+      "sign": "good",
+      "share": 0.21,
+      "decision": "modelled",
+      "rows": [
+        "broiler_parent_hunger_sads_per_broiler"
+      ],
+      "note": "Part of the broiler ask, sized by a shared figure (sad_factors.sads_per_broiler_breeder_hunger_selection): the breeder hens' hunger is large (Welfare Footprint: at least 2,000 hours disabling and 4,170 hurtful per female breeder, about 0.26 SADs per broiler), but most commitments won would not include dwarf dams, which cost the breeder broiler growth, so the expected share spared is about 5%: 0.013 SADs per broiler, about a third of the broilers' own gain. Before 4 December 2026 only the by-product of less weight on growth was counted, as a 5% side effect.",
+      "overlap": "Other birds (the broilers' parents), not the broilers the main route counts; it replaces the former side effect, which it includes, so the change is counted once."
     },
     {
       "route": "Precedent: the rival breeder group follows, national breeders copy the asks, regulators write them into rules",
@@ -1284,9 +1340,9 @@
       "actor": "layer breeders",
       "outcome": "animal suffering averted",
       "sign": "good",
-      "share": 0.03,
+      "share": 0.01,
       "decision": "left-out",
-      "note": "Breeders already select some lines for lower pecking; a commitment could add it. Not sized from an anchor; would raise the laying hen branch."
+      "note": "Sized roughly: pecking's pain per hen is smaller than keel fractures' (Welfare Footprint, Quantifying Pain in Laying Hens, ch. 4 and 8: a hen dying of an infected vent wound suffers about 53 hours of disabling pain, but only 0.15% to 0.8% of cage-free hens die of a cannibalistic attack; most of the rest is hurtful and annoying pain from feather loss and skin wounds), breeders already select against it (group selection, Fernyhough et al. 2019) and its heritability is about 0.1. A commitment's expected extra on it is perhaps a tenth of the keel gain: a few per cent of the hen branch, about 1% of the result; would raise it."
     },
     {
       "route": "Pig breeders (PIC, Topigs Norsvin, DanBred) select harder for piglet survival, sow longevity and leg soundness",
@@ -1296,6 +1352,15 @@
       "share": 0.0,
       "decision": "left-out",
       "note": "A third version, sized at about a tenth of the broiler candidate (gaps); never picked under the explore-then-pick rule at that size, so it adds nothing at the defaults."
+    },
+    {
+      "route": "Turkey breeders (Aviagen Turkeys, Hendrix Genetics' Hybrid) select harder for leg health and slower growth",
+      "actor": "turkey breeding companies",
+      "outcome": "animal suffering averted",
+      "sign": "good",
+      "share": 0.0,
+      "decision": "left-out",
+      "note": "A version sized at under a tenth of the broiler candidate (gaps): about 0.5 billion turkeys a year (FAOSTAT 2024) against 78.5 billion chickens."
     },
     {
       "route": "Fish breeders (salmon: AquaGen, Benchmark Genetics, Mowi; tilapia: GenoMar, the GIFT strain) select for fewer deformities and less disease",
@@ -1314,6 +1379,15 @@
       "share": 0.0,
       "decision": "left-out",
       "note": "A version sized at under a hundredth of the broiler candidate (gaps): disease resistance is already the suppliers' main commercial goal."
+    },
+    {
+      "route": "Dual-purpose laying hen breeds, whose males are reared for meat instead of killed as chicks",
+      "actor": "layer breeders",
+      "outcome": "animal suffering averted",
+      "sign": "good",
+      "share": 0.0,
+      "decision": "left-out",
+      "note": "Another breeding-for-welfare version, not a candidate: the harm it ends, the killing of male chicks, is the in-ovo sexing branch of welfare-technology-charityevals; the males reared live a meat bird's life, which costs about as much as the cull spares, and the lines lay fewer eggs, so more hens are kept ('likely to reduce the productivity either of eggs, of meat or of both', Fernyhough et al. 2019)."
     },
     {
       "route": "Ablation-free shrimp broodstock",
@@ -1347,12 +1421,22 @@
     {
       "what": "Selection against injurious pecking in laying hens (feather pecking and cannibalism), alongside bone and keel health",
       "handling": "left-out",
-      "note": "A layer breeder's commitment could weigh lower feather pecking and cannibalism too; not sized from an anchor, perhaps a few per cent; would raise the laying hen branch."
+      "note": "Sized roughly: pecking's pain per hen is smaller than keel fractures' (Welfare Footprint, Quantifying Pain in Laying Hens, ch. 4 and 8: a hen dying of an infected vent wound suffers about 53 hours of disabling pain, but only 0.15% to 0.8% of cage-free hens die of a cannibalistic attack; most of the rest is hurtful and annoying pain from feather loss and skin wounds), breeders already select against it (group selection, Fernyhough et al. 2019) and its heritability is about 0.1. A commitment's expected extra on it is perhaps a tenth of the keel gain: a few per cent of the hen branch, about 1% of the result; would raise it."
     },
     {
       "what": "Pig breeders (PIC, Topigs Norsvin, DanBred) select harder for piglet survival, sow longevity and leg soundness",
       "handling": "left-out",
       "note": "Sized, not modelled: about 1.5 billion pigs a year (FAOSTAT 2024), a breeder group like PIC siring perhaps 30% of commercial pigs (a search summary, to check), and a built-up gain of about 1% of a pig's suffering (most of it comes from housing and mutilations, which selection doesn't touch; the Danish and PIC lines already select for piglet survival): about a tenth of the broiler candidate. Never picked at that size, so adding it would raise the simulated result only in the draws where it beats a chicken candidate."
+    },
+    {
+      "what": "Turkey breeders (Aviagen Turkeys, Hendrix Genetics' Hybrid) select harder for leg health and slower growth",
+      "handling": "left-out",
+      "note": "Sized, not modelled: about 0.5 billion turkeys a year (FAOSTAT 2024 via Our World in Data: 504 million, against 78.5 billion chickens), from the same two groups; even at several times a broiler's gain per bird, under a tenth of the broiler candidate, so never picked."
+    },
+    {
+      "what": "Dual-purpose laying hen breeds, whose males are reared for meat instead of killed as chicks",
+      "handling": "left-out",
+      "note": "Not a candidate: the harm it ends, the killing of day-old male chicks, is counted by welfare-technology-charityevals' in-ovo sexing branch; the males reared live a meat bird's life, which costs about as much as the cull spares, and dual-purpose lines lay fewer eggs, so more hens are kept (Fernyhough et al. 2019: 'likely to reduce the productivity either of eggs, of meat or of both'). Its net effect is small and of either sign."
     },
     {
       "what": "Fish breeders (salmon: AquaGen, Benchmark Genetics, Mowi; tilapia: GenoMar, the GIFT strain) select for fewer deformities and less disease",
@@ -1368,11 +1452,6 @@
       "what": "The charity's flock welfare data used by certifiers, researchers and other campaigners",
       "handling": "left-out",
       "note": "Information value: certifiers, researchers and campaigners may use the charity's flock data; small, perhaps a hundredth of the result, not counted; would raise it."
-    },
-    {
-      "what": "The laying hen branch's fulfilment rate",
-      "handling": "left-out",
-      "note": "Both branches take the shared broiler pledges' rate for a breeder's commitment; the shared rate for hen pledges (cage-free egg pledges) would raise the laying hen branch about 2.5-fold."
     }
   ]
 }
