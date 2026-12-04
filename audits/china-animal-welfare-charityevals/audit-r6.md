@@ -1,6 +1,6 @@
 # Audit: china-animal-welfare-charityevals, round 6
 Result: 0.1160 ced/$ = 3.077e-4 years of healthy life per 1,000 dollars (unchanged from round 5). Verdict: **pass** (no high or medium open; four lows).
-Model-sha: 42562a032a08413bfa6275113e1cb26e08169b1897ac85be75fd8d8e20b44d03
+Model-sha: 34fbf06e464e7e7deeea44c785cfc962314e32b4886b02703ef034d886668d94
 Rules: 0.8.6
 Scope: this round checks round 5's only medium (two stale write-up figures), whether any other write-up number contradicts the model, and whether anything in the model changed since round 5 (commit f9fb8f7c). It covers commits 79a6ae6a (the write-up wording) and 64662cf7 (the site data regenerated after a merge).
 Preflight: pass. Two lows, both known: generated/distributions.json is stale, and the prose types "$60,000". `npx tsx scripts/headlines.ts china-animal-welfare-charityevals` prints 0.000307652.
@@ -41,3 +41,5 @@ The one loose figure is the routes table's shares (low #1 below).
 The drivers are unchanged from rounds 4 and 5, because the model did not change.
 
 What would most improve the model: make the routes table's shares one convention (#1), then work through the three carried lows.
+
+Re-stamped (4 Dec 2026): Species shares keep the sign of a net harm (outcome_total <> 0 instead of > 0, I11), from the Codex review of PR 106; values at the defaults unchanged. Mechanical: headline unchanged, against HEAD.

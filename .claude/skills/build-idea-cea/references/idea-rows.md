@@ -125,8 +125,8 @@ when the rows change.
     maximum (pick_accuracy 1) nor a bet on one version. The figure shown weights the candidates as the best
     guesses rank them (best `pick_accuracy`, runner-up the rest); the write-up says so and never calls it
     the expected value of the per-draw pick.
-  - The output sums each branch's share weighted by its pick weight (`sads_<s> = if(outcome_total > 0,
-    sads_per_donor_dollar × <b>_pick_weight × <b>_outcome / outcome_total, 0)`, so a zero total gives zero); the canonical rows
+  - The output sums each branch's share weighted by its pick weight (`sads_<s> = if(outcome_total <> 0,
+    sads_per_donor_dollar × <b>_pick_weight × <b>_outcome / outcome_total, 0)`, so a zero total gives zero and a net harm keeps its sign); the canonical rows
     are the branches' outcome-weighted averages, for reading only. Branches are alternatives: never added.
   - The exploration learns what it can: reach, cost and producers' willingness, not shared value judgments
     (a species' weight, SADs per change). The per-draw ranking also ranks on those; that small upward lean

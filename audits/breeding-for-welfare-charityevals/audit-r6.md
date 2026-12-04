@@ -1,6 +1,6 @@
 # Audit: breeding-for-welfare-charityevals, round 6
 Result: 7.706 ced/$ = 0.02044 years of healthy life per 1,000 dollars (range 0.000–0.5477, 88% of draws at or below zero, as audit-model prints them from generated/distributions.json, which is stale for this model); headlines.ts 0.0204407. Verdict: pass.
-Model-sha: e44943cf6770ec374d65fced4cea0c3381dc077e3c0ae58f13610f070d86794d
+Model-sha: 59cf04baf9eeb437dc07af0c97eab052609a2bf01686108348e237d5c5572cc1
 Rules: 0.8.0
 Scope: a scoped verification round (round 2 and later) of the fix for round 5's one medium, made in e077659c (HEAD). That commit changes this model and its write-up. It also touches writeups/china-animal-welfare-charityevals.md, which is outside this audit. No shared fact or waiver changed. The model is unchanged otherwise: an I11 idea that explores broiler and laying hen breeders and then picks one. Its budget is $1.854M over five years. At the best guesses:
 - broilers: about 8.8 ced/$ if picked (9.81 before), weight 0.7;
@@ -67,3 +67,5 @@ The tornado is unchanged in order from round 5:
 The new side effect is not in the top 12.
 
 Peers: the result is above the cause median from reach (about 1.9e10 broilers a year under one breeder's lines), as noted in rounds 4 and 5. This is a note, not site text.
+
+Re-stamped (4 Dec 2026): Species shares keep the sign of a net harm (outcome_total <> 0 instead of > 0, I11), from the Codex review of PR 106; values at the defaults unchanged. Mechanical: headline unchanged, against HEAD.
