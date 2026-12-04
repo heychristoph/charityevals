@@ -277,9 +277,12 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[], ws: number
       }
       // The smooth draw with the rare events missed, for the anchor (summarise).
       const rareIds = p.events.filter((e) => e.key in p.rare).map((e) => e.id);
+      // A rare event's chance as this draw's rows give it (a formula over drawn inputs, or a drawn input),
+      // so its own range enters the simulation.
+      const drawnChance: Record<string, number> = rareIds.length ? compute(p.lib, p.m, p.av, inputs) : {};
       const yOff = rareIds.length ? headline(p.lib, p.m, p.av, { ...inputs, ...Object.fromEntries(rareIds.map((id) => [id, MISS])) }) / p.central : NaN;
       for (const e of p.events) {
-        const x = (u[e.key] ??= p.random()), q = inputs[e.id] ?? e.p;
+        const x = (u[e.key] ??= p.random()), drawn = drawnChance[e.id], q = inputs[e.id] ?? (e.key in p.rare && drawn >= 0 && drawn <= 1 ? drawn : e.p);
         if (e.one_of) {
           const from = below[e.key] ?? 0;
           below[e.key] = from + q;
@@ -308,6 +311,8 @@ const round = (x: number, scale = 1) => (Math.abs(x) < 1e-6 * Math.abs(scale) ? 
 export const RARE = 0.02;
 /** The share of draws a rare key spends where its least likely event happens. */
 const RARE_SHARE = 0.1;
+/** Draws for a model with a rare event (its long shot's payoff, in a tenth of them, needs more to settle). */
+const RARE_DRAWS = 10000;
 
 /** Weighted quantiles (draws of a stratified simulation): the value at which the weight below reaches each
  * of QUANTILES, each draw's weight centred on its place. */
@@ -429,6 +434,8 @@ function summarise(xs: number[], smooth: number[], draws: number, central: numbe
 export function simulate(lib: Library, m: ResolvedModel, draws = 1000, av?: Record<string, number>, edits: Record<string, number> = {}): Distribution | undefined {
   const p = plan(lib, m, av, edits);
   if (!p) return undefined;
+  // A rare long shot's payoff is drawn in only a tenth of the draws: more draws, so its average settles.
+  if (Object.keys(p.rare).length) draws = Math.max(draws, RARE_DRAWS);
   const xs: number[] = [], smooth: number[] = [], ws: number[] = [], off: number[] = [];
   const redrawn = drawInto(p, draws, xs, smooth, ws, off);
   return summarise(xs, smooth, draws, p.central, redrawn, convOf(p), ws, off, p.centralOff / p.central);
@@ -439,6 +446,7 @@ export function simulate(lib: Library, m: ResolvedModel, draws = 1000, av?: Reco
 export async function simulateInSteps(lib: Library, m: ResolvedModel, av: Record<string, number>, edits: Record<string, number>, cancelled: () => boolean, draws = 1000): Promise<Distribution | undefined> {
   const p = plan(lib, m, av, edits);
   if (!p) return undefined;
+  if (Object.keys(p.rare).length) draws = Math.max(draws, RARE_DRAWS);
   const xs: number[] = [], smooth: number[] = [], ws: number[] = [], off: number[] = [];
   let redrawn = 0;
   const batch = 50;
