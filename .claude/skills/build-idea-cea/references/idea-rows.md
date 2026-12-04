@@ -117,8 +117,7 @@ when the rows change.
     for animals, the shared species step; `<b>_<unit>_if_picked` otherwise).
   - `pick_accuracy` = `@new_charity.pick_accuracy` (shared, 0.7, 0.5 to 0.9): the chance the founders pick the branch that is truly
     best in the draw; otherwise the runner-up; the weakest of three or more never.
-    `<b>_pick_weight = if(<b> >= max(all), pick_accuracy, if(<b> > min(all), 1 - pick_accuracy, 0))` for
-    three branches (two: `pick_accuracy` and `1 - pick_accuracy`; four or more: the rank as a sum of
+    `<b>_pick_weight`, ties to the branch listed first: two branches: `if(<a> >= <b>, pick_accuracy, 1 - pick_accuracy)` and `if(<b> > <a>, …)`; three or more: the rank as a sum of
     `if(<other> > <b>, 1, 0)` terms, `>=` for branches listed earlier so ties go to the first, then
     `if(rank > 1, 0, if(rank > 0, 1 - pick_accuracy, pick_accuracy))`, as welfare-technology does). The simulation ranks the candidates in each draw (and draws every candidate's inputs, also one ranked
     last at the best guesses), so its mean counts what the exploration can learn, never the oracle's

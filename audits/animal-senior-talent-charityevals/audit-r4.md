@@ -1,6 +1,6 @@
 # Audit: animal-senior-talent-charityevals, round 4 (scoped verification of round 3's fixes and the shared I11 changes)
 Result: 3.367e-5 uov/$ = 6.595e-4 years of healthy life per 1,000 dollars (range 1.119e-4–0.003370, 0% of draws at or below zero, as audit-model prints them). generated/distributions.json is stale (not regenerated, as instructed); a scratch simulation of the current model with the current engine (`storedDistribution`, the summaries path, nothing written; /tmp/reaudit-animal-senior-talent-charityevals/page.ts) puts the page at about **5.23e-4** (best guess × 0.794), range 8.9e-5–2.68e-3. Cause median 0.001225 (×0.54). Verdict: **pass**.
-Model-sha: 7b53497305bcd2a65de51ca75f7d90760fd228a79cb4217a417d576bc0381733
+Model-sha: e103d25dde5eff2a56172b580f7215fe7013bccaf81fcd005feec3f20112670a
 Rules: 0.8.0
 Scope: unchanged from round 3. An idea model (build-idea-cea I11, explore then pick) of AIM's "talent meta-charities" problem, with three candidate fellowships: industry operators (US and Europe), the Global South, and food and agriculture executives. One budget of $1.824M over five years. The exploration now reads `@new_charity.exploration_extra_cost_desk` ($30k). Desk is the right shared figure for a talent programme. The delay reads `@new_charity.exploration_delay` (0.25).
 Preflight: pass. The only lines are lows: generated/distributions.json and usage.json are stale. audit-model reports one low (spread 1102×, and the summary says so). The story holds (`scripts/story.ts <id> --check`). `headlines.ts` gives 0.000659505, which matches the builder's stated 6.595e-4.
@@ -44,3 +44,5 @@ Previous round: M1 (medium) is **resolved** on the model side. Round 3 had no hi
 Unchanged from round 3: `$mobiliser_share` 43% of the spread and `$missing_data_discount` 25% (both shared), then `$win_years_counted`, `$daly_per_sad` and `$discount_rate`, all shared. The first own inputs are the industry version's share caused, pay given up and fellows. All are judgments anchored on AAC's placements and ICAP ratios, Faunalytics and BLS pay. The relative factors tie the other versions to these anchors.
 
 What would most improve the model: the owner's decision on crediting g (1.25 here), and an anchor for the share kept that is specific to senior placements.
+
+Re-stamped (4 Dec 2026): Pick weights of three candidates from a unique rank, ties to the first listed (Codex review of PR 106); values at the defaults unchanged. Mechanical: headline unchanged, against HEAD.

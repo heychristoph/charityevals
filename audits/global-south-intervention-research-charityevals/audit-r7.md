@@ -1,6 +1,6 @@
 # Audit: global-south-intervention-research-charityevals, round 7
 Result: 5.847e-5 uov/$ = 1.145e-3 years of healthy life per 1,000 dollars (range 2.399e-4–5.168e-3, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001225 (×0.93). Verdict: **pass**.
-Model-sha: b71c40a1e18aea4aada504a3df2454a8068d2a08c7ecaf7e4a868ea2523c689b
+Model-sha: 4322f152d13f0653bb9e16d0fd717649ed3eabca593ece1acd94f42d0b50afb0
 Rules: 0.8.0
 Scope: A scoped verification (round 2 or later) of the fix for round 6's one medium (commit 2dbd9a51), on the strongest model because the fix touches every version's years of use, a top driver. It also checks whether that fix introduced a new high or medium. The idea's scope is unchanged from round 6: one five-year budget, three candidates (regions_, funders_, trials_) valued by the shared moved-money rows, and no accounts, as is right for an idea.
 Preflight: pass (no blocking line). There are two lows: the stale generated/distributions.json and usage.json. Run `scripts/summaries.ts` when merging; it was not run here. headlines.ts: 0.00114508. audit-model: no lint or invariant line.
@@ -39,3 +39,5 @@ Not re-opened: r6's lows #2 (stale `research_side_effects` explainer, still stal
 5. `@new_charity.fixed_costs_at_scale`: a shared estimate.
 
 What would most improve the model: Stray Dog Institute's 2026 survey for the size of the pool.
+
+Re-stamped (4 Dec 2026): Pick weights of three candidates from a unique rank, ties to the first listed (Codex review of PR 106); values at the defaults unchanged. Mechanical: headline unchanged, against HEAD.

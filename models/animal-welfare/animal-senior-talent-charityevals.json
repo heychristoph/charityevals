@@ -1073,7 +1073,7 @@
       "section": "adjustments",
       "label": "Chance the charity ends up running the industry operators version",
       "format": "percent",
-      "formula": "if(industry_uov_if_picked >= max(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), pick_accuracy, if(industry_uov_if_picked > min(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), 1 - pick_accuracy, 0))",
+      "formula": "if(if(south_uov_if_picked > industry_uov_if_picked, 1, 0) + if(food_uov_if_picked > industry_uov_if_picked, 1, 0) > 1, 0, if(if(south_uov_if_picked > industry_uov_if_picked, 1, 0) + if(food_uov_if_picked > industry_uov_if_picked, 1, 0) > 0, 1 - pick_accuracy, pick_accuracy))",
       "explainer": "The version ranked best is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order). At the best guesses this gives the weights of the figure shown; the simulation re-ranks the versions in each draw."
     },
     {
@@ -1081,7 +1081,7 @@
       "section": "adjustments",
       "label": "Chance the charity ends up running the global south version",
       "format": "percent",
-      "formula": "if(south_uov_if_picked >= max(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), pick_accuracy, if(south_uov_if_picked > min(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), 1 - pick_accuracy, 0))",
+      "formula": "if(if(industry_uov_if_picked >= south_uov_if_picked, 1, 0) + if(food_uov_if_picked > south_uov_if_picked, 1, 0) > 1, 0, if(if(industry_uov_if_picked >= south_uov_if_picked, 1, 0) + if(food_uov_if_picked > south_uov_if_picked, 1, 0) > 0, 1 - pick_accuracy, pick_accuracy))",
       "explainer": "The version ranked best is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order). At the best guesses this gives the weights of the figure shown; the simulation re-ranks the versions in each draw."
     },
     {
@@ -1089,7 +1089,7 @@
       "section": "adjustments",
       "label": "Chance the charity ends up running the food and agriculture version",
       "format": "percent",
-      "formula": "if(food_uov_if_picked >= max(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), pick_accuracy, if(food_uov_if_picked > min(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), 1 - pick_accuracy, 0))",
+      "formula": "if(if(industry_uov_if_picked >= food_uov_if_picked, 1, 0) + if(south_uov_if_picked >= food_uov_if_picked, 1, 0) > 1, 0, if(if(industry_uov_if_picked >= food_uov_if_picked, 1, 0) + if(south_uov_if_picked >= food_uov_if_picked, 1, 0) > 0, 1 - pick_accuracy, pick_accuracy))",
       "explainer": "The version ranked best is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order). At the best guesses this gives the weights of the figure shown; the simulation re-ranks the versions in each draw."
     },
     {

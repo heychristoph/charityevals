@@ -3,7 +3,9 @@
  "name": "Animal welfare work in China: a new charity that explores sow group housing, water quality on carp farms and in-ovo sexing with Chinese producers and runs the best (charityevals idea model, 2026)",
  "kind": "charity",
  "cause": "animal-welfare",
- "beneficiaries": {"CHN":1},
+ "beneficiaries": {
+  "CHN": 1
+ },
  "beneficiaries_note": "Our idea model: the new charity is placed in China, where the sows, carp and chicks of all three candidates are.",
  "template": "corporate-campaign",
  "estimate_basis": "marginal",
@@ -1695,7 +1697,7 @@
    "section": "adjustments",
    "label": "Chance the charity ends up running sow group housing",
    "format": "percent",
-   "formula": "if(ced_pig_if_picked >= max(ced_pig_if_picked, ced_fish_if_picked, ced_chicken_if_picked), pick_accuracy, if(ced_pig_if_picked > min(ced_pig_if_picked, ced_fish_if_picked, ced_chicken_if_picked), 1 - pick_accuracy, 0))",
+   "formula": "if(if(ced_fish_if_picked > ced_pig_if_picked, 1, 0) + if(ced_chicken_if_picked > ced_pig_if_picked, 1, 0) > 1, 0, if(if(ced_fish_if_picked > ced_pig_if_picked, 1, 0) + if(ced_chicken_if_picked > ced_pig_if_picked, 1, 0) > 0, 1 - pick_accuracy, pick_accuracy))",
    "explainer": "The best candidate in the draw is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order)."
   },
   {
@@ -1703,7 +1705,7 @@
    "section": "adjustments",
    "label": "Chance the charity ends up running fish water quality",
    "format": "percent",
-   "formula": "if(ced_fish_if_picked >= max(ced_pig_if_picked, ced_fish_if_picked, ced_chicken_if_picked), pick_accuracy, if(ced_fish_if_picked > min(ced_pig_if_picked, ced_fish_if_picked, ced_chicken_if_picked), 1 - pick_accuracy, 0))",
+   "formula": "if(if(ced_pig_if_picked >= ced_fish_if_picked, 1, 0) + if(ced_chicken_if_picked > ced_fish_if_picked, 1, 0) > 1, 0, if(if(ced_pig_if_picked >= ced_fish_if_picked, 1, 0) + if(ced_chicken_if_picked > ced_fish_if_picked, 1, 0) > 0, 1 - pick_accuracy, pick_accuracy))",
    "explainer": "The best candidate in the draw is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order)."
   },
   {
@@ -1711,7 +1713,7 @@
    "section": "adjustments",
    "label": "Chance the charity ends up running in-ovo sexing",
    "format": "percent",
-   "formula": "if(ced_chicken_if_picked >= max(ced_pig_if_picked, ced_fish_if_picked, ced_chicken_if_picked), pick_accuracy, if(ced_chicken_if_picked > min(ced_pig_if_picked, ced_fish_if_picked, ced_chicken_if_picked), 1 - pick_accuracy, 0))",
+   "formula": "if(if(ced_pig_if_picked >= ced_chicken_if_picked, 1, 0) + if(ced_fish_if_picked >= ced_chicken_if_picked, 1, 0) > 1, 0, if(if(ced_pig_if_picked >= ced_chicken_if_picked, 1, 0) + if(ced_fish_if_picked >= ced_chicken_if_picked, 1, 0) > 0, 1 - pick_accuracy, pick_accuracy))",
    "explainer": "The best candidate in the draw is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order)."
   },
   {
