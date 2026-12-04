@@ -360,6 +360,13 @@ export function lintModel(lib: Library, m: ResolvedModel, today = new Date(), op
       add("medium", "evidence-twice", `${ev.id} cuts the effect for not being measured, which ${mk.id} ($${MISSING}) already does`, `Set ${ev.id} = 1 and say that no study measures the effect (docs/normalization.md 2.12), or name the study whose internal or external validity it discounts and why.`, ev.id);
   }
 
+  // New charities are valued at charities like them (docs/normalization.md 2.8, 4 December 2026): a model
+  // crediting the money the charities it founds will raise values that money at charities an incubator has
+  // launched, never at a cause's portfolio, the field's established, recommended charities.
+  const dest = m.byId.get("value_destinations");
+  if (dest && path.has(dest.id) && ["founding_counterfactual_share", "raised_per_charity_to_date"].every((r) => path.has(r)) && /#cause:/.test(dest.formula ?? ""))
+    add("high", "founded-destination", "the founded charities' money is valued at a cause's portfolio of established charities", "Value it at the charities an incubator has launched in the cause, each at its figure on the rankings: wavg(#spending:<charity>, #<owner>:<charity>, ...), as our model of Ambitious Impact does.", dest.id);
+
   // When the estimate was made: the estimate-age slider counts from it (docs/normalization.md 2.11).
   const s = m.source;
   if (!s?.published || Number.isNaN(new Date(s.published).getTime()))

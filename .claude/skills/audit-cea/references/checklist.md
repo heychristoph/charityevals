@@ -10,10 +10,10 @@ Each item is a way a model can count something twice, miss a step or mix units; 
       the charity's share of reach × full-credit totals; or the adopter (government, company) in the
       share's denominator *and* `mobiliser_share` applied (imports: audit-model's `credit-adopters`).
 - [ ] Counterfactual twice: the effect is an RCT treatment-vs-control difference (already net of
-      what would have happened) *and* `counterfactual_adj` discounts for the same thing. In this
-      setting `counterfactual_adj` is only for what's different from the trial (other providers here).
+      what would have happened) *and* `counterfactual_adj` discounts for the same thing. Here
+      `counterfactual_adj` covers only what differs from the trial (other providers).
 - [ ] Discounting twice: an input that is already a present value (a PV of lifetime income) multiplied
-      by `discounted_years`. A typed-in present value is a finding anyway: rebuild it on `$discount_rate`.
+      by `discounted_years`. Rebuild a typed-in present value on `$discount_rate`.
 - [ ] Benefits twice: illness in `dalys_averted_per_person` *and* in `unmodelled_benefits_adj`;
       household spillovers in the effect size *and* in `household_multiplier`; mortality inside a
       consumption effect *and* as its own branch.
@@ -26,6 +26,7 @@ Each item is a way a model can count something twice, miss a step or mix units; 
       cost against many years' wins.
 - [ ] Credit twice: money moved valued with the shared new-money share (already counterfactual) *and*
       a counterfactual_adj.
+- [ ] New charities' money at `#cause:x`, not an incubator's launched ones (lint `founded-destination`).
 - [ ] Any cut twice (build-cea common-misses 11): "not measured" outside `missing_data_adj` (lint
       `evidence-twice`); "brings it forward" in `counterfactual_adj`; a co-campaigner in two rows; an
       evaluator's discount stacked with ours.

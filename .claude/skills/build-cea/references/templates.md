@@ -255,7 +255,7 @@ Branches summed into `outcome_total`:
   section. Climate (`tco2e`): the climate skeleton (normalization.md 2.5).
 
 **Money moved** (shared rows verbatim, INV-12: `python3 scripts/moved-money.py <model> <set> net <cause>`;
-how each read is valued: the header of src/engine/moved-money.ts):
+valuation: src/engine/moved-money.ts header):
 
 - `money_moved` = donations recorded × recording (unrecorded giving) × own effect (its donor survey,
   else `@meta.own_effect_share`); never an evaluator's multiplier or effectiveness step.
@@ -264,11 +264,12 @@ how each read is valued: the header of src/engine/moved-money.ts):
 - A published split: set `own-split`, weights `@meta.<org>_moved_*`: recipients at `#owner:charity`
   (`#id` only without one), funds that follow an evaluator at its charities, the rest at
   `#cause:<cause or area>` (never a typed list), meta and unmodelled causes the average of the rest,
-  below the organisation's own bar `@meta.prior_vs_cash × #givedirectly`. No split: the cause's set.
+  below the organisation's own bar `@meta.prior_vs_cash × #givedirectly`. No split: the cause's set. New
+  charities: an incubator's launched ones, never `#cause:` (2.8).
   Not yet proven: `@meta.success_chance_new_org` and the success step. Each destination brings its
   own missing-data step. Not a `"destinations"` model (a grantmaker, an advocate's money moved)? List
   every grantee, destination and prior reference in `destination_reads`.
-- Research or advice that changes where money is spent: `informed_money` (a judged share of the money
+- Research or advice changing spending: `informed_money` (a judged share of the money
   it informed, all shifted) at `informed_money_value` (set `informed`), never in `donor_cost_share`
   (`money_moved` stays gross). A second destination set: the same rows prefixed `<set>_`
   (`moved-money.ts set <set> <destination>`). A split across causes: the prior by the same shares

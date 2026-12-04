@@ -193,6 +193,11 @@ describe("lint", () => {
     expect(codes(ev("Our judgment: the trials are mostly short and self-reported, often students in one session; 0.7, from 0.5 to 0.9."))).not.toContain("evidence-twice:evidence_adj");
     expect(codes(ev("Our judgment about the counts only (that the outcome isn't measured is the missing-data step): the count is the charity's own and unaudited."))).not.toContain("evidence-twice:evidence_adj");
   });
+  it("new charities valued at charities like them, not at a cause's portfolio of established ones", () => {
+    const raw = JSON.parse(readFileSync(join(root, "models/animal-welfare/ai-first-animal-incubator-charityevals.json"), "utf8")) as Raw;
+    expect(codes(raw)).not.toContain("founded-destination:value_destinations");
+    expect(codes(withRow(raw, "value_destinations", { formula: "#cause:animal-welfare" }))).toContain("founded-destination:value_destinations");
+  }, 120_000);
 });
 
 describe("site text never compares", () => {
