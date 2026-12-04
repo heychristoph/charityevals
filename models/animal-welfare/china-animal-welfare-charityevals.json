@@ -3,7 +3,9 @@
  "name": "Animal welfare work in China: a new charity that explores sow group housing, water quality on carp farms and in-ovo sexing with Chinese producers and runs the best (charityevals idea model, 2026)",
  "kind": "charity",
  "cause": "animal-welfare",
- "beneficiaries": {"CHN":1},
+ "beneficiaries": {
+  "CHN": 1
+ },
  "beneficiaries_note": "Our idea model: the new charity is placed in China, where the sows, carp and chicks of all three candidates are.",
  "template": "corporate-campaign",
  "estimate_basis": "marginal",
@@ -184,7 +186,7 @@
   }
  ],
  "story": {
-  "sentence": "$1,000 to a new charity that explores three programmes with China's producers and runs the best would spare animals about **{result * 365}** days of healthy life's worth of suffering, if the charity keeps going.",
+  "sentence": "$1,000 to a new charity that explores three programmes with China's producers and runs the best would do about **{result * 365}** days of healthy life's worth of good, sparing animals suffering and, if it picks the carp farms, raising the farmers' income, if the charity keeps going.",
   "questions": {
    "pick_accuracy": "How likely is the exploration to pick the best programme?",
    "fish_share_reached": "What share of China's pond carp could the charity's farms manage their water for?",
@@ -1512,6 +1514,121 @@
    "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the farmers' gain reaches healthy years through the shared money conversion, not the animal one."
   },
   {
+   "id": "fish_aeration_electricity_share",
+   "domain": "share",
+   "section": "adjustments",
+   "label": "Carp water quality: share of the farmers' added running cost that is aerator electricity",
+   "format": "percent",
+   "value": {
+    "low": 0.4,
+    "best": 0.67,
+    "high": 0.9
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Guangdong Provincial Aquatic Animal Epidemic Disease Prevention and Control Center, forecast for August 2026 (aeration advice)",
+    "url": "http://www.gdaaah.com/article/detail/1970.html",
+    "quote": "池塘水体长期重度分层、底层缺氧问题更为突出",
+    "retrieved": "2026-12-04"
+   },
+   "explainer": "Our judgment: the farmers' net added cost of managing water on readings (fish_added_aeration_cost_share) is mostly extra aerator hours at night and in summer, when ponds stratify and the bottom runs short of oxygen (the source), and partly test kits and the time to test. About two thirds electricity, from 40% (testing is most of it) to 90%."
+  },
+  {
+   "id": "fish_power_price_cny_per_kwh",
+   "domain": "positive",
+   "section": "adjustments",
+   "label": "Carp water quality: price farmers pay for aerator electricity (yuan per kWh)",
+   "format": "number",
+   "value": {
+    "low": 0.38,
+    "best": 0.5,
+    "high": 0.75
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Shanghai Municipal Development and Reform Commission, catalogue sales electricity prices (agricultural production use, under 1 kV)",
+    "url": "https://www.shanghai.gov.cn/cmsres/8e/8e8ae7d883594b1f813a165049b442b4/2bc92766927baf0e48e08002725f7a06.doc",
+    "quote": "农业生产用电",
+    "retrieved": "2026-12-04",
+    "note": "From a search summary of the table: 0.707 yuan per kWh untimed, 0.749 at peak and 0.383 off-peak, for agricultural production use under 1 kV; fisheries production is agricultural production use in the national classification. To check against the table."
+   },
+   "explainer": "Our judgment: fish farming pays China's agricultural production tariff, about 0.7 yuan per kWh untimed in Shanghai's table and 0.38 off-peak (the source); most added aeration runs at night, off-peak. About 0.5 yuan, from 0.38 (all off-peak) to 0.75 (untimed, peak)."
+  },
+  {
+   "id": "fish_aeration_tco2_per_farm_year",
+   "domain": "positive",
+   "section": "adjustments",
+   "label": "Carp water quality: CO2 from the added aerator electricity per farm-year (tonnes)",
+   "format": "number",
+   "explainer": "The farm's crop value (fish a year times weight times price) times the net added running cost, its electricity share, divided by the power price to get kilowatt-hours, times China's average grid emission factor (facts: climate.china_grid_kg_co2_per_kwh_2023). About 2 tonnes a year for a 10-hectare farm.",
+   "formula": "fish_years_per_farm / carp_growout_years * carp_kg_per_fish * carp_price_cny_per_kg * fish_added_aeration_cost_share * fish_aeration_electricity_share / fish_power_price_cny_per_kwh * @climate.china_grid_kg_co2_per_kwh_2023 / 1000"
+  },
+  {
+   "id": "fish_tco2e_total",
+   "domain": "signed",
+   "section": "adjustments",
+   "label": "Carp water quality: side effect, CO2 from the added aerator electricity (tonnes, negative)",
+   "unit": "tCO2e",
+   "format": "number",
+   "side_effect": "added",
+   "explainer": "A harm the carp candidate adds (docs/normalization.md 2.16): the farms reached run their aerators longer on low readings, and China's grid is mostly coal. Farms reached, times the years counted (discounted), the share carried out as intended, and the steps the farmers' own income takes (counterfactual, the charity's share without the mobiliser's share, success and missing data), as the harm comes with the farmers' change.",
+   "formula": "-(fish_animals_affected_per_year / fish_years_per_farm) * fish_discounted_years * fish_implementation_adj * fish_farmers_total_adj * fish_aeration_tco2_per_farm_year"
+  },
+  {
+   "id": "methane_share",
+   "section": "species",
+   "label": "Share of the added tonnes that are methane",
+   "format": "percent",
+   "explainer": "0: the aerators' added tonnes are the grid's CO2, with no methane (facts: climate.china_grid_kg_co2_per_kwh_2023).",
+   "formula": "0"
+  },
+  {
+   "id": "air_pollution_weight",
+   "domain": "positive",
+   "section": "species",
+   "label": "Fine-particle deaths per tonne of the aerators' CO2 (China's grid), against the fossil-fuel average",
+   "format": "multiple",
+   "value": {
+    "low": 0.5,
+    "best": 1,
+    "high": 2
+   },
+   "kind": "judgment",
+   "source": {
+    "title": "Ministry of Ecology and Environment of China (5 January 2026), answers on the 2023 electricity CO2 emission factors",
+    "url": "https://www.mee.gov.cn/ywdt/zbft/202601/t20260105_1139911.shtml",
+    "quote": "火力发电燃煤单位热值含碳量有所降低",
+    "retrieved": "2026-12-04"
+   },
+   "explainer": "Our judgment: China's grid is mostly coal (the source), which carries more fine particles per tonne of CO2 than the fossil-fuel average the shared air-pollution deaths are (facts: climate.deaths_per_tco2e_air_pollution), but its large plants mostly run under ultra-low emission limits. About the average, from half to twice it."
+  },
+  {
+   "id": "extra_deaths_per_tco2e",
+   "section": "species",
+   "label": "Extra deaths per tonne beyond heat and fine particles",
+   "format": "number",
+   "explainer": "0: the fine particles are in air_pollution_weight, so nothing is counted twice.",
+   "formula": "0"
+  },
+  {
+   "id": "fish_tco2e_bridged",
+   "domain": "signed",
+   "section": "species",
+   "label": "Carp water quality: CO2 per dollar you give, if picked (tonnes, negative)",
+   "format": "number",
+   "formula": "fish_tco2e_total / cost_total * donor_cost_share",
+   "explainer": "The tonnes per dollar of the budget, the donor's share."
+  },
+  {
+   "id": "fish_ced_from_tco2e",
+   "domain": "signed",
+   "section": "species",
+   "label": "Carp water quality: the electricity's climate harm in chicken-equivalent pain days per dollar you give, if picked",
+   "format": "number",
+   "formula": "fish_tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+   "explainer": "The tonnes valued by the site's shared climate step (the deaths from heat, with their non-death damages, and from fine particles, by age), as people's healthy years, then in chicken-equivalent pain days by the shared person-to-chicken step, as the farmers' income is."
+  },
+  {
    "id": "ovo_missing_data_adj",
    "section": "adjustments",
    "label": "In-ovo sexing: missing-data step",
@@ -1556,7 +1673,7 @@
    "section": "species",
    "label": "Fish water quality: chicken-equivalent pain days per dollar, if picked",
    "format": "number",
-   "formula": "fish_sads_per_donor_dollar / @aim_sads.fish_2026 * if($rp_species_weights, @welfare_ranges.fish_vs_chicken, @aim_sads.fish_2026 / @aim_sads.chicken_2024) + fish_ced_from_uov",
+   "formula": "fish_sads_per_donor_dollar / @aim_sads.fish_2026 * if($rp_species_weights, @welfare_ranges.fish_vs_chicken, @aim_sads.fish_2026 / @aim_sads.chicken_2024) + fish_ced_from_uov + fish_ced_from_tco2e",
    "explainer": "The candidate's result if picked, to compare the candidates in one unit: the fish's suffering averted on the shared species step (fish, 2026 SADs) plus the carp farmers' income gain through the shared money conversion."
   },
   {
@@ -1832,11 +1949,20 @@
    "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the farmers' gain reaches healthy years through the shared money conversion."
   },
   {
+   "id": "climate_harm_ced",
+   "domain": "signed",
+   "section": "species",
+   "label": "The added aerator electricity's climate harm, in chicken-equivalent pain days per dollar you give",
+   "format": "number",
+   "formula": "fish_pick_weight * fish_ced_from_tco2e",
+   "explainer": "The carp candidate's climate harm weighted by the chance it is picked, as its fish and its farmers' income are."
+  },
+  {
    "id": "ced_per_donor_dollar",
    "section": "species",
    "label": "Chicken-equivalent pain days averted per dollar you give",
    "format": "number",
-   "formula": "ced_pig + ced_fish + ced_chicken + ced_from_uov",
+   "formula": "ced_pig + ced_fish + ced_chicken + ced_from_uov + climate_harm_ced",
    "explainer": "The three species' shares and the carp farmers' income gain, each weighted by the chance its candidate is picked, in chicken-equivalent pain days."
   },
   {
@@ -1950,8 +2076,12 @@
    "outcome": "greenhouse gases",
    "sign": "harm",
    "share": 0.0,
-   "decision": "ruled-out",
-   "note": "Running aerators on readings adds hours during lows and saves timer hours when oxygen is high; the net cost to farmers (fish_added_aeration_cost_share, 0.3% of the crop) is in their income, and its climate cost is a small fraction of that."
+   "decision": "modelled",
+   "note": "Running aerators on readings adds hours during lows and saves timer hours when oxygen is high; the net added electricity (two thirds of the farmers' 0.3% added running cost) is about 2 tonnes of CO2 a farm-year on China's mostly coal grid, valued by the shared climate step.",
+   "rows": [
+    "fish_tco2e_total",
+    "fish_ced_from_tco2e"
+   ]
   },
   {
    "route": "Making intensive systems look acceptable: better crates, ponds or hatcheries keep demand up",
