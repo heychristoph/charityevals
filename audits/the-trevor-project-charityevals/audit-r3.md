@@ -1,6 +1,6 @@
 # Audit: the-trevor-project-charityevals, round 3
 Result: 5.180e-5 wellby/$ = 0.003381 years of healthy life per 1,000 dollars (range 0.000824–0.01518, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.9356 (×0.0036). Verdict: pass.
-Model-sha: 148b51f39bca16f401c95ae2175a00334f82683106edb64edf8e176d9e2bc93a
+Model-sha: f355052acca740860f1c44ec400fe35d771603828f397616512caab395bf9e7a
 Rules: 0.5.1
 Scope: unchanged since round 1 and not re-audited (round 3 is a scoped check). The model covers the Crisis Services column of the audited FY2025 accounts, $54.7M of $59.7M programme spending. Research and Advocacy and Education are in the sister model.
 Preflight: pass. I re-ran it on the committed model (cc8f6963) and got the same output as the given preflight-r3.txt. Two lows: generated/distributions.json and generated/usage.json are stale; run `npx tsx scripts/summaries.ts`. The site-wide `npm run check` did not finish inside 10 minutes, so I didn't run it to the end. The changes are only question wording, an explainer and the write-up, with no story arithmetic.
@@ -32,3 +32,5 @@ Checked against `git diff f688f0d9 cc8f6963` and the current model. No value cha
 5. `repeat_contact_credit` (judgment, 0–0.6).
 
 These are unchanged from round 2. The far-below flag (×0.0036 of the cause's median) was traced in round 1 to cost and effect per person, not to scope or counting. What would most improve the model is still Trevor's count of unique young people across all its contacts.
+
+Re-stamped (4 Dec 2026), rule double-counting-2026-12: a discount applied twice is applied once (double-counting audit, 4 Dec 2026): evidence_adj is 1 where no study measures the effect (2.12), counterfactual_adj asks only about the years counted (Convention 5), one next-dollar figure per average (2.10), evaluator credit shares re-judged without the adopters (2.24). Mechanical: headline unchanged, against the tree before the rule.

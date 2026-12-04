@@ -1,7 +1,7 @@
 # Audit: toys-for-tots-charityevals, round 5
 Result: 4.196e-7 daly/$ = 0.0004196 years of healthy life per 1,000 dollars (range 0.0001531–0.001019, 2% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3270 (×0.001283). Verdict: pass.
 Model-sha: 1cb26228d9df20ecb4702c32a663c89fc5f3ca16428d5445a93a9efb804e0375
-Rules: 0.8.0
+Rules: 0.8.1
 Scope: unchanged from rounds 1 to 4. The model covers every programme of the Marine Toys for Tots Foundation for calendar 2025 (Form 990), less the donated toys and boxes. This is a scoped check of one model change: twelve Form 990 rows gained `"drawn_with": "total_expenses_reported"`. The engine also changed in the same tree (src/engine/montecarlo.ts, model.ts: `MAX_MEAN_MULTIPLE`). The fall from round 4's 0.0004624 to 0.0004196 comes from rules releases after 0.7.1, not from this change (check 2).
 Preflight: 1 blocking line, from before this change: `gaps`: the model has no `gaps` list. The rule dates from rules 0.5.10, which round 4 (rules 0.7.1) already ran under. The diff does not touch it, and 222 of 281 charityevals models have the same line. The builder should add a `gaps` list (templates.md Convention 14), but it is outside this scoped round. Also a low "generated … out of date" line. It is a preflight artefact: it fires on convoy-of-hope-charityevals too. A fresh `simulate` matches the stored q, mean, rw and zero exactly. The audit-model medium "far-below" (×0.00128 of the cause median) is the same gap rounds 1–4 traced to the model's scope: one-off toys for US families, valued as income at the US consumption level.
 Previous round (r4): pass, with no open high or medium.
