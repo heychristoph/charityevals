@@ -48,7 +48,7 @@ lists each family's required rows, bounds, basis and shared reads, which the lin
 |---|---|
 | `program_spend` | spending on the modelled programme, same year as reach (the audited accounts) |
 | `overhead_ratio` | total ÷ programme expenses: management and fundraising spread over every programme by cost |
-| `evidence_adj` | trust in the effect size here: internal × external validity; 1 = face value (a judgment anchored on studies) |
+| `evidence_adj` | trust in the effect size here: internal × external validity of the study it comes from; 1 = face value (a judgment anchored on studies), and 1 where no study measures the effect (thinness is `missing_data_adj`'s, normalization.md 2.12; lint `evidence-twice`) |
 | `counterfactual_adj` | share of the outcome that wouldn't have happened anyway (coverage, trend, other providers) |
 | `attribution_share_shared` / `attribution_share` | the charity's share among those who paid for or did the same work; the share used (Convention 2) |
 | `mobiliser_share` | `$mobiliser_share`, in a win's or research branch's used share (Convention 2) |
@@ -90,7 +90,11 @@ lists each family's required rows, bounds, basis and shared reads, which the lin
    one model, a branch per sector on its family's chain.
 5. **One question per adjustment.** Years brought forward and the
    counterfactual are one question: a change that would have come anyway gets zero years or a zero
-   counterfactual, not both. Completion and dosage lower `implementation_adj` only where the evidence
+   counterfactual, not both. `counterfactual_adj` asks only what would have happened within the years
+   counted (a falling baseline, a law already passed); "the work brings the change forward" is the years
+   question, never its reason. Each cause of a cut sits in one row: a party taken out in
+   `counterfactual_adj` (a co-campaigner) is not also in the credit share, enforcement gaps are delivery
+   (`implementation_adj`), not evidence, and "not measured" is `missing_data_adj`, not `evidence_adj`. Completion and dosage lower `implementation_adj` only where the evidence
    shows a dose-response. Validity and delivery adjustments are multipliers; a downside (funging inside
    the organisation, bottlenecks, monitoring errors, harms) is a negative share in
    `unmodelled_benefits_adj`.
