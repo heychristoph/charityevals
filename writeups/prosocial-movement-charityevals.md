@@ -6,6 +6,8 @@ Counting a dollar as part of the new movement's first five years' budget, about 
 
 Almost all of that is the members' giving. Their career changes add about a tenth. Their diet change (animals, climate, their own health), their wellbeing and longer lives from belonging, and their campaigning are each real but together well under 1% of the result at the site's default values. The reason is scale: a member who keeps the commitment gives about {{row:giving_per_pledger_year}} a year to charities that avert a healthy year for a few thousand dollars, while a year of a vegan diet spares animals whose suffering the site's default weights count at a small fraction of a person's, and a year of belonging raises one well-off person's life satisfaction a little.
 
+One long shot is sized but left beside the result: a chance of about 1 in 360 that the movement takes off into a mass movement of a million members or more, on the scale of a world religion. At its expected value it would more than double the result. Drawn as one event, it happens in about one simulated world in 360, too rare for the page's simulation to represent, and the site's default setting for long shots would weigh it at about a twentieth of its odds. It is left out by the rule that an idea model counts only what its first five years buy, pending a proposal to count it in every idea of this kind.
+
 ### What the idea is
 
 A movement with the structure that keeps congregations going, and the commitments of effective giving and plant-based living. A central team writes the gatherings' format and the small-group curriculum, recruits and trains chapter organisers, tracks the commitments and raises funds. Chapters meet weekly for a talk, a shared vegan meal and small groups, mark members' life events and run campaign days. Membership means the four commitments; anyone can come.
@@ -28,24 +30,25 @@ The model counts only what the movement adds: the share of members' giving they 
 
 ### How the impact would happen
 
-Every route by which the movement could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates):
+Every route by which the movement could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates, the long shot at its expected value):
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Members give 10% of their income to highly effective charities | modelled | 82% | about 180 commitments, giving over their working lives by the site's shared pledge persistence, 30% caused by the movement, GiveWell's share of the credit taken out |
-| Members move into high-impact careers | modelled | 11% | about 2% of new regulars, at the site's shared career step |
-| The norm of giving 10% spreads beyond the members | catch-all | 4% | the shared side effects of a pledge organisation |
-| Backlash: read as a cult, worse attitudes to vegans and to effective giving | catch-all (harm) | {{row:movement_side_harms}} | a twentieth off, up to a fifth |
-| Copies elsewhere and what the field learns | catch-all | 3% | no anchor |
+| Members give 10% of their income to highly effective charities | modelled | 38% | about 180 commitments, giving over their working lives by the site's shared pledge persistence, 30% caused by the movement, GiveWell's share of the credit taken out |
+| The movement takes off into a mass movement of a million members or more | left out (long shot, pending a proposal) | 54% at its expected value | a chance of about 1 in 360 (succeeds × then takes off) × about 3 million members, each valued as a base-case member net of the movement's own cost of reaching them, after a longer wait, at half the value of money at that scale, 30% of the credit to the founding years |
+| Members move into high-impact careers | modelled | 5% | about 2% of new regulars, at the site's shared career step |
+| The norm of giving 10% spreads beyond the members | catch-all | 2% | the shared side effects of a pledge organisation |
+| Backlash: read as a cult, worse attitudes to vegans and to effective giving | catch-all (harm) | about −2% | a twentieth off the base case, up to a fifth |
+| Copies elsewhere and what the field learns | catch-all | 1.4% | no anchor |
 | Members' wellbeing from belonging and its practices, households included | modelled | under 0.5% | about 1,200 years of taking part, a small causal gain in life satisfaction |
 | Members live longer from weekly attendance | modelled | under 0.5% | 26% lower yearly deaths in attendance studies, half of it causal |
 | Members go vegan: animals, climate, their own health | modelled | under 0.02% each | about 150 converts keeping the diet about four years |
 | Members campaign for animals and climate | modelled | under 0.02% | about 25 hours a year from half of the members, valued as campaign work |
 | Members' households eat fewer animal products | catch-all | tiny | a share on the diet branch |
-| The movement keeps growing after year five on members' money | left out | about +15% | the rule every idea model follows: no reach bought after the budget counted |
+| The movement keeps growing after year five on members' money, short of a takeoff | left out | about +7% | the rule every idea model follows: no reach bought after the budget counted |
 | Members' own consumption falls by the tenth they give | left out (harm) | under 0.1% | as in every pledge model on the site |
 | Demanding commitments strain members and partners; leavers fare worse | catch-all (harm) | tiny | in the harms share |
-| Members' children grow up with the commitments | left out | a few % | after the years counted, by the same idea rule |
+| Members' children grow up with the commitments | left out | about 1% | after the years counted, by the same idea rule |
 | The chapters' mutual aid reaches non-members | catch-all | tiny | in the benefits share |
 | Crowding out other pledge organisations | ruled out | — | the same change as the giving route: taken out by the share caused |
 | AI systems, timing and lock-in | ruled out | — | nothing for the movement's output to reach or act before |
@@ -72,22 +75,26 @@ The tornado of `scripts/audit-model.ts` (years of healthy life per $1,000 with e
 - **Whether people join and commit.** No secular movement has asked for this bundle. Sunday Assembly, asking far less, shrank to 48 active places by 2019. Strict groups keep committed members but stay small, so the bundle could produce fewer and more committed givers or simply few members. The page's range spans about fifty-fold.
 - **Whether a weekly community keeps people giving longer than an online pledge.** The model uses the site's shared pledge persistence, because there is no data either way. Community may help, since most people who stopped being vegetarian or vegan belonged to no group. It may also hurt, if leaving the diet means leaving the whole movement.
 - **Where members give.** A vegan movement's members would likely give more to animal charities. Each dollar shifted from global health to animals lowers the result at the site's default weights.
+- **Whether a movement like this can spread at all.** Of the two thousand or more new religions in the West and the low tens of thousands worldwide (Barker 1999), only a very few claim millions of members. Alcoholics Anonymous, a fellowship without a church, reached about 2 million in 80 years. Secular congregations have stayed small: Ethical Culture, founded in 1876, has fewer than 10,000 members, and Sunday Assembly shrank from about 70 chapters to 48 by 2019. Having run 12 chapters for five years would raise the odds and the demands would lower them: about 0.5% (0.1% to 2%) if the first five years succeed. A takeoff would add about 3 million members (1 million to 20 million) about 20 years after the gift; the routes list sizes it, and it is left out of the result for the reasons in the summary.
 - **Whether belonging causes the wellbeing and longer lives seen in congregations** or reflects who attends. At the site's values this barely moves the result either way.
 
 ### What isn't modelled
 
-- Growth after the first five years, funded by members' own dues and gifts (left out by the idea rule; about 15% more if half of successful movements kept their size for ten more years).
+- Growth after the first five years, funded by members' own dues and gifts (left out by the idea rule; about 15% more if half of successful movements kept their size for ten more years), short of a takeoff.
+- The long shot that the movement takes off into a mass movement (about 1 in 360; at its expected value about 1.3 times the result, weighed at about a twentieth of its odds at the default setting for long shots; pending a proposal to count it in every idea of this kind).
 - Members' own consumption given up (as in every pledge model; under 0.1%).
 - Members' wellbeing after they leave, and members' children carrying the commitments on (after the years counted).
 - What the field learns and copies of the model elsewhere, the norm of giving spreading, backlash, and leavers faring worse, which are carried by signed shares.
 
 ### How this model was checked
 
-Three rounds of independent audit (audits/prosocial-movement-charityevals/).
+Five rounds of independent audit (audits/prosocial-movement-charityevals/).
 
 - **Round 1** (fix needed: one high, three medium). The high: giving that follows GiveWell's recommendations was credited in full, though GiveWell's research shares the credit for it; it is now split, as for pledge organisations. The mediums: not every pledged dollar goes to effective charities (now an effective share), the reach anchor was quoted too loosely, and volunteers' time was left out of the resources (now counted when credit is shared by resources). The result fell from 1.8 to about 0.56.
 - **Round 2** (fix needed: two medium, both wording). A cross-check compared a yearly number of pledges with a standing number of pledged members (now a stock against a stock, {{row:pledged_regulars_per_chapter}}), and the story used two different figures for donations caused (now one). Low findings fixed with them: stale notes, the ineffective share's value, a typed figure.
 - **Round 3** (pass). Both mediums resolved; four lows on wording and attribution, fixed afterwards without changing any value.
+- **Round 4** (fix needed: one high, one medium), after the long shot that the movement takes off was added beside the result. The high: the route was recorded at its weight under the site's long-shot setting, which kept it under the rule that a route of a fifth or more must be modelled; it is now recorded at its expected value (54% of the total), left out by the idea rule with a proposal to count it in every idea of this kind. The medium: a percentage for its weight that the page couldn't reproduce, now gone.
+- **Round 5** (pass). Both resolved; three lows on the proposal and the write-up, fixed afterwards. No value changed in rounds 4 and 5.
 
 ### Sources
 
@@ -108,3 +115,6 @@ Three rounds of independent audit (audits/prosocial-movement-charityevals/).
 - [NCHS Data Brief 492, Mortality in the United States, 2022](https://www.cdc.gov/nchs/products/databriefs/db492.htm)
 - [Menzies et al. (2023), vegan protests and attitudes](https://doi.org/10.1016/j.appet.2023.106555)
 - [The Humane League: reporting of programs (ACE, 2020)](https://animalcharityevaluators.org/wp-content/uploads/2020/11/the-humane-league-reporting-of-programs.pdf)
+- [Barker (1999), New religious movements: their incidence and significance](https://researchonline.lse.ac.uk/id/eprint/11887)
+- [Ethical movement (Wikipedia)](https://en.wikipedia.org/wiki/Ethical_movement)
+- [Alcoholics Anonymous (Wikipedia)](https://en.wikipedia.org/wiki/Alcoholics_Anonymous)
