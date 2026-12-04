@@ -154,7 +154,7 @@ for (const m of lib.models.values()) {
 
 // Logos (scripts/fetch-logos.ts, generated/logos.json): every charity that isn't an idea, and every
 // evaluator with a website, shows its own logo. Without one its rankings row and page fall back to
-// initials, which is how 35 charities added between 2026-11-18 and 2026-12-03 went out.
+// initials, which is how 35 charities added between 2026-11-18 and 2026-12-03 went out (docs/logos.md).
 {
   const logos = read(join(root, "generated/logos.json")) as Record<string, { file: string }>;
   const hint = (id: string) => `npx tsx scripts/fetch-logos.ts --only ${id}, or --source ${id}=<logo url> when its site blocks the fetch`;

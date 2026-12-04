@@ -24,7 +24,7 @@ merge of JSON can still drop or duplicate rows):
   Anything left unmerged (a file deleted on one side and changed on the other): stops, merge left in progress.
 Then (unless --no-regen) the after-merge scripts: missing-data.ts, beneficiary-countries.ts --all, summaries.ts,
 normalization-audit.ts, fetch-logos.ts --missing (a builder never commits generated/, so a new charity's logo lands
-here; one the fetch can't get fails check.ts, which names the fix); generated/, public/logos/ and the models they
+here; one the fetch can't get fails check.ts, which names the fix; docs/logos.md); generated/, public/logos/ and the models they
 touched are staged. Then (unless --no-checks)
 npx tsc --noEmit, npx tsx scripts/check.ts and npx vitest run src. All pass: one merge commit holding the
 regenerated files, so no separate "After-merge" commit. A failure: the merge is left staged, not committed;

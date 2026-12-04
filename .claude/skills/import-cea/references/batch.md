@@ -56,7 +56,7 @@ dropping what the base removed).
 
 ## Between waves
 
-1. Merge each finished branch with `python3 scripts/merge-branch.py <branch>` (it merges, regenerates `generated/`, fetches a new charity's logo and runs the checks): no separate After-merge commit. A logo the fetch can't get fails check.ts: pick the charity's own logo file by hand (build-cea, Logo) and look at every new logo before the wave ends. Check each
+1. Merge each finished branch with `python3 scripts/merge-branch.py <branch>` (it merges, regenerates `generated/`, fetches a new charity's logo and runs the checks): no separate After-merge commit. A logo the fetch can't get fails check.ts (docs/logos.md); look at every new logo before the wave ends. Check each
    new fact against facts/ by concept and value: two ids for one concept become one. A failure goes back to the agent
    (or a fresh one) for that model; the others proceed.
 2. Apply `.claude/skills/build-cea/templates/proposals/` (its README).

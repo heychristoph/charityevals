@@ -139,14 +139,7 @@ Copy `templates/<family>.json` to the output path and fill it in.
   "How this model was checked" (audit rounds and what changed). Model numbers in the summary, write-up
   and explainers are placeholders (`{{result}}`, `{{row:<id>}}`; docs/prose-numbers.md), never typed.
 - **Story** in the model file (docs/story.md).
-- **Charity record** `charities/<id>.json` if missing (`spending`, `lines`, `website`), giving routes (giving-routes skill).
-- **Logo**: `npx tsx scripts/fetch-logos.ts --only <id>` (the charity's own icon from its `website`, re-encoded
-  to public/logos/<id>.webp and recorded in generated/logos.json). Then look at the file: a CMS default, a
-  generic globe, a photo or someone else's mark is not its logo. If the fetch fails or picks wrong (16px
-  favicon, bot wall, a Wix or Squarespace default), find the charity's own logo file on its site and run
-  `--source <id>=<url>` (`--bg <id>=#rrggbb` for a white mark), and add the URL to OVERRIDES in the script
-  so a full re-run keeps it. No website (a closed charity): its incubator's or a giving platform's copy.
-  `npm run check` fails for any charity that isn't an idea without a logo.
+- **Charity record** `charities/<id>.json` if missing (`spending`, `lines`), logo (docs/logos.md), giving-routes skill.
 - **A template or family-doc gap** (a missing path, row or recipe): model this charity right, and write
   `.claude/skills/build-cea/templates/proposals/<date>-<slug>.md` (what, why, the diff) instead of a
   report note; the orchestrator applies proposals between waves (README.md there).
@@ -178,8 +171,8 @@ Agent(subagent_type: "general-purpose", model: "opus", description: "Audit CEA <
 
 ## 5. Verify and report
 
-`npm run check` (it fails on a missing logo or giving file), `npx vitest run`, `npx tsc --noEmit` and the pages (`npm run dev`: `/<charity>`,
-`/<id>`: the logo shows, not initials; not in an unattended run; many at once: import-cea references/batch.md).
+`npm run check`, `npx vitest run`, `npx tsc --noEmit` and the pages (`npm run dev`: `/<charity>`,
+`/<id>`; not in an unattended run; many at once: import-cea references/batch.md).
 
 Report: the result (native unit; years per 1,000 dollars with its range), year and programmes (weights;
 which are thin), top 3 swings, audit rounds with counts, facts, assumptions and proposals added.
