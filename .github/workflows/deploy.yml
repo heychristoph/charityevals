@@ -24,8 +24,14 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # A cold history cache rebuilds the library at every past model commit (about 45 minutes); warm, a few.
-    timeout-minutes: 180
+    # Time budget. A deploy takes about 10 minutes; with a cold history cache (after an engine or
+    # assumptions change) a few more, since each past commit builds only the models it touched
+    # (src/lib/history.ts modelsNeeded). Before that a cold cache cost 45 to 87 minutes and grew with every
+    # commit. "Check the time budget" below fails the run loudly past BUDGET_MINUTES; this timeout stops a
+    # runaway build. Past either, find what grew (the step times are in the run) rather than raising them.
+    timeout-minutes: 40
+    env:
+      BUDGET_MINUTES: 20
     steps:
       - name: Refuse refs other than main
         if: github.ref != 'refs/heads/main'
@@ -43,7 +49,9 @@ jobs:
           persist-credentials: false
 
       - name: Show deployed commit
-        run: echo "::notice::Deploying main at $(git rev-parse --short HEAD)"
+        run: |
+          echo "::notice::Deploying main at $(git rev-parse --short HEAD)"
+          echo "DEPLOY_STARTED=$(date +%s)" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
@@ -64,6 +72,16 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npm run deploy
+
+      # The site is live by now; this only makes a slow deploy impossible to miss.
+      - name: Check the time budget
+        run: |
+          took=$(( ($(date +%s) - DEPLOY_STARTED) / 60 ))
+          echo "::notice::Build and deploy took ${took} minutes (budget ${BUDGET_MINUTES})"
+          if [ "$took" -gt "$BUDGET_MINUTES" ]; then
+            echo "::error::Deploy took ${took} minutes, over its ${BUDGET_MINUTES}-minute budget. The deploy went out; find which step grew (history pages, model checks, og images) before it creeps further."
+            exit 1
+          fi
 
       # Saved even when a later step fails, so a cold cache warms up once rather than on every run.
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

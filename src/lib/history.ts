@@ -4,7 +4,7 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { transformSync } from "esbuild";
 import { AGE_DISCOUNT, MISSING_DATA_DISCOUNT, buildLibrary, assumptionValues, comparable, compute, headline, type Library, type ResolvedModel } from "../engine/model";
 import { formatValue } from "./format";
@@ -26,31 +26,128 @@ export type HistoryEntry = {
 };
 
 /** False with SKIP_HISTORY=1: the build leaves out the history pages, which rebuild every past version of
- * each model (about 45 minutes when the engine or the assumptions change). CI on pull requests skips them;
- * the deploy builds them. */
+ * each model (a few minutes when the engine or the assumptions change, seconds from the cache). CI skips
+ * them; the deploy builds them. */
 export const historyPages = process.env.SKIP_HISTORY !== "1";
 
 const git = (root: string, args: string[]) =>
   execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
 
-/** Every JSON file under `dir` at a commit, read in one `git cat-file --batch` rather than one process
- * per file: a past library is hundreds of files. */
-function jsonFilesAt(root: string, sha: string, dir: string): unknown[] {
-  const names = git(root, ["ls-tree", "-r", "--name-only", sha, "--", dir]).split("\n").filter((n) => n.endsWith(".json"));
-  if (!names.length) return [];
+type TreeEntry = { path: string; oid: string };
+
+/** The JSON files under these directories at a commit, by blob id, in the order the library loads them. */
+function treeAt(root: string, sha: string, dirs: string[]): TreeEntry[] {
+  // "<mode> <type> <oid>\t<path>"
+  return git(root, ["ls-tree", "-r", sha, "--", ...dirs]).split("\n").filter((l) => l.endsWith(".json")).map((l) => {
+    const tab = l.indexOf("\t");
+    return { path: l.slice(tab + 1), oid: l.slice(0, tab).split(" ")[2] };
+  });
+}
+
+/** Blobs by id, read in one `git cat-file --batch` rather than one process per file: a past library is
+ * hundreds of files. */
+function readBlobs(root: string, oids: string[]): Map<string, string> {
+  const texts = new Map<string, string>();
+  if (!oids.length) return texts;
   const out = execFileSync("git", ["cat-file", "--batch"], {
-    cwd: root, input: names.map((n) => `${sha}:${n}`).join("\n") + "\n", maxBuffer: 1024 * 1024 * 1024, stdio: ["pipe", "pipe", "ignore"],
+    cwd: root, input: oids.join("\n") + "\n", maxBuffer: 1024 * 1024 * 1024, stdio: ["pipe", "pipe", "ignore"],
   });
   // Each object: "<oid> blob <size>\n<content>\n".
-  const files: unknown[] = [];
   let at = 0;
   while (at < out.length) {
     const nl = out.indexOf(10, at);
-    const size = Number(out.subarray(at, nl).toString("utf8").split(" ")[2]);
-    files.push(JSON.parse(out.subarray(nl + 1, nl + 1 + size).toString("utf8")));
-    at = nl + 1 + size + 1;
+    const [oid, , size] = out.subarray(at, nl).toString("utf8").split(" ");
+    texts.set(oid, out.subarray(nl + 1, nl + 1 + Number(size)).toString("utf8"));
+    at = nl + 1 + Number(size) + 1;
   }
-  return files;
+  return texts;
+}
+
+/** Small files (facts, charities) by blob id: a past commit shares almost all of them with the one before,
+ * so each version is read from git once per build. Kept as text and parsed per library, so no library can
+ * change another's input. */
+const smallTexts = new Map<string, string>();
+function smallFilesAt(root: string, sha: string, dir: string): unknown[] {
+  const entries = treeAt(root, sha, [dir]);
+  for (const [oid, text] of readBlobs(root, [...new Set(entries.map((e) => e.oid).filter((o) => !smallTexts.has(o)))])) smallTexts.set(oid, text);
+  return entries.map((e) => JSON.parse(smallTexts.get(e.oid)!));
+}
+
+/** What a model file says about the other models it needs: whom it extends, its charity, and the `#refs`
+ * its formulas read (src/engine/expr.ts). Kept per blob id: model files are large (bulk imports), so a
+ * past library loads in full only the files the commit's models need (modelsNeeded). */
+export type ModelInfo = { id?: string; extends?: string; charity?: string; refs: string[] };
+const MODEL_REF = /#[a-z0-9]+(?:-[a-z0-9]+)*(?::[a-z0-9]+(?:-[a-z0-9]+)*)?/g;
+const modelInfo = new Map<string, ModelInfo>();
+function infoOf(raw: unknown): ModelInfo {
+  const m = (raw && typeof raw === "object" ? raw : {}) as { id?: unknown; extends?: unknown; charity?: unknown; rows?: unknown };
+  const refs = new Set<string>();
+  for (const r of Array.isArray(m.rows) ? m.rows : []) {
+    const f = (r as { formula?: unknown })?.formula;
+    if (typeof f === "string") for (const x of f.match(MODEL_REF) ?? []) refs.add(x.slice(1));
+  }
+  const str = (v: unknown) => (typeof v === "string" ? v : undefined);
+  return { id: str(m.id), extends: str(m.extends), charity: str(m.charity), refs: [...refs] };
+}
+
+/** The models a past library must hold for these models' results to come out exactly as in the whole
+ * library: each one, whom it extends, the models its `#refs` read, and for a charity's or a cause's
+ * figure (`#owner:charity`, `#cause:x`) every model of those charities with their location variants
+ * (src/engine/ranking.ts locationsOf), plus the benchmark. Undefined: load everything (a file without an
+ * id). A commit's models need a handful of files where the whole library is hundreds. */
+export function modelsNeeded(infos: ModelInfo[], ids: string[], portfolios: Record<string, { members?: { charity: string }[] }> = {}, benchmark?: string): Set<string> | undefined {
+  if (infos.some((m) => !m.id)) return undefined;
+  const byId = new Map<string, ModelInfo[]>(), children = new Map<string, string[]>();
+  for (const m of infos) {
+    byId.set(m.id!, [...(byId.get(m.id!) ?? []), m]);
+    if (m.extends) children.set(m.extends, [...(children.get(m.extends) ?? []), m.id!]);
+  }
+  const charityOf = (id: string, seen = new Set<string>()): string | undefined => {
+    const m = byId.get(id)?.[0];
+    if (!m || seen.has(id)) return undefined;
+    seen.add(id);
+    return m.charity ?? (m.extends ? charityOf(m.extends, seen) : undefined);
+  };
+  const byCharity = new Map<string, string[]>();
+  for (const id of byId.keys()) {
+    const c = charityOf(id);
+    if (c) byCharity.set(c, [...(byCharity.get(c) ?? []), id]);
+  }
+  const need = new Set<string>(), withVariants = new Set<string>();
+  // [model, whether its location variants are read too]
+  const queue: [string, boolean][] = [...ids, ...(benchmark ? [benchmark] : [])].map((id) => [id, false]);
+  const charity = (c: string) => queue.push(...(byCharity.get(c) ?? []).map((id): [string, boolean] => [id, true]));
+  while (queue.length) {
+    const [id, variants] = queue.pop()!;
+    if (!byId.has(id)) continue;
+    if (variants && !withVariants.has(id)) {
+      withVariants.add(id);
+      queue.push(...(children.get(id) ?? []).map((c): [string, boolean] => [c, true]));
+    }
+    if (need.has(id)) continue;
+    need.add(id);
+    for (const m of byId.get(id)!) {
+      if (m.extends) queue.push([m.extends, false]);
+      for (const ref of m.refs) {
+        if (ref.startsWith("spending:")) continue; // a charity's spending: charities/ loads in full
+        if (ref.startsWith("cause:")) for (const p of portfolios[ref.slice(6)]?.members ?? []) charity(p.charity);
+        else if (ref.includes(":")) charity(ref.split(":")[1]);
+        else queue.push([ref, false]);
+      }
+    }
+  }
+  return need;
+}
+
+/** The model files at a commit that these models need (all of them when `ids` is undefined), parsed. */
+function modelFilesAt(root: string, sha: string, ids: string[] | undefined, assumptions: { portfolios?: Record<string, { members?: { charity: string }[] }>; common?: { benchmark?: string } }): unknown[] {
+  const entries = treeAt(root, sha, ["models"]);
+  const fresh = readBlobs(root, [...new Set(entries.map((e) => e.oid).filter((o) => !modelInfo.has(o)))]);
+  for (const [oid, text] of fresh) modelInfo.set(oid, infoOf(JSON.parse(text)));
+  const need = ids && modelsNeeded(entries.map((e) => modelInfo.get(e.oid)!), ids, assumptions.portfolios, assumptions.common?.benchmark);
+  const keep = need ? entries.filter((e) => need.has(modelInfo.get(e.oid)!.id!)) : entries;
+  const texts = readBlobs(root, [...new Set(keep.map((e) => e.oid).filter((o) => !fresh.has(o)))]);
+  return keep.map((e) => JSON.parse(fresh.get(e.oid) ?? texts.get(e.oid)!));
 }
 
 function jsonFilesWorking(root: string, dir: string): unknown[] {
@@ -101,8 +198,10 @@ function withMissingData(models: unknown[], root: string): unknown[] {
 
 /** The library as it was at a commit, or in the working copy when sha is null. Never cached: a library
  * holds every model, bulk imports included, and one per commit doesn't fit in memory (see
- * prepareHistories, which builds each commit's library once for every page). */
-function loadLibrary(root: string, sha: string | null): Library | undefined {
+ * histories, which builds each commit's library once for every page). `ids`: only the models these
+ * need (modelsNeeded), which give the same results as the whole library at a fraction of its cost:
+ * resolving all models at every past commit is what made a cold history build take over an hour. */
+export function loadLibrary(root: string, sha: string | null, ids?: string[]): Library | undefined {
   try {
     if (sha === null)
       return buildLibrary(
@@ -113,11 +212,12 @@ function loadLibrary(root: string, sha: string | null): Library | undefined {
         jsonFilesWorking(root, "charities"),
         existsSync(join(root, "owners.json")) ? JSON.parse(readFileSync(join(root, "owners.json"), "utf8")) : [],
       );
+    const assumptions = JSON.parse(git(root, ["show", `${sha}:assumptions/default.json`]));
     return buildLibrary(
-      withMissingData(jsonFilesAt(root, sha, "models"), root),
-      withAgeDiscount(JSON.parse(git(root, ["show", `${sha}:assumptions/default.json`])), root),
-      jsonFilesAt(root, sha, "facts"),
-      jsonFilesAt(root, sha, "charities"),
+      withMissingData(modelFilesAt(root, sha, ids, assumptions), root),
+      withAgeDiscount(assumptions, root),
+      smallFilesAt(root, sha, "facts"),
+      smallFilesAt(root, sha, "charities"),
       ownersAt(root, sha),
     );
   } catch {
@@ -132,26 +232,24 @@ type Snapshot = { rows?: SnapRow[]; ours?: number; values?: Record<string, numbe
 type Snap = { rows: SnapRow[]; byId: Map<string, SnapRow> };
 const snapOf = (rows: SnapRow[] | undefined): Snap | undefined => (rows ? { rows, byId: new Map(rows.map((r) => [r.id, r])) } : undefined);
 
-function snapshot(lib: Library | undefined, id: string): Snapshot {
+export function snapshot(lib: Library | undefined, id: string): Snapshot {
   const m = lib?.models.get(id);
   if (!m) return {};
   const rows = m.rows.map((r) => ({ id: r.id, label: r.label, formula: r.formula, value: r.value, format: r.format }));
   return { rows, ...evaluate(lib, id) };
 }
 
-/** On-disk cache of past commits' snapshots (.cache/history, kept between CI runs by actions/cache): a past
- * commit's files never change, so only a change to the engine or to this file (the hash) makes them
- * stale. Without it every build rebuilds the library at every commit that touched a model (about 40 minutes
- * on CI). The hash reads code as it runs and data as it computes: comments, types and the assumptions'
- * wording, order and grouping don't make the cache stale. */
+/** On-disk cache of past commits' snapshots (.cache/history, kept between deploys by actions/cache): a past
+ * commit's files never change, so only a change to the code that computes them makes them stale. The
+ * hash reads code as it runs and data as it computes: comments, types and the assumptions' wording, order
+ * and grouping don't make the cache stale, and neither does engine code a history entry never runs (the
+ * checks, simulations and page helpers: codeFiles). */
 let cacheDir: string | null | undefined;
 function historyCache(root: string): string | null {
   if (cacheDir !== undefined) return cacheDir;
   try {
     const h = createHash("sha1");
-    const engine = join(root, "src/engine");
-    for (const f of readdirSync(engine).filter((f) => f.endsWith(".ts") && !f.endsWith(".test.ts")).sort()) h.update(f).update(runnable(join(engine, f)));
-    h.update(runnable(join(root, "src/lib/history.ts"))).update(runnable(join(root, "src/lib/format.ts")));
+    for (const f of codeFiles(root)) h.update(relative(root, f)).update(f.endsWith(".ts") ? runnable(f) : readFileSync(f, "utf8"));
     // Past versions are read with today's assumptions rows and missing-data classification (withAgeDiscount,
     // withMissingData), so those are part of the key too.
     h.update(assumptionsKey(root));
@@ -166,6 +264,24 @@ function historyCache(root: string): string | null {
     cacheDir = null;
   }
   return cacheDir;
+}
+
+/** The files a history entry runs: this file and every file it imports, as the code runs (type-only
+ * imports, which esbuild drops, don't count), following imports transitively. Sorted, as paths. */
+export function codeFiles(root: string): string[] {
+  const seen = new Set<string>();
+  const stack = [join(root, "src/lib/history.ts")];
+  while (stack.length) {
+    const f = stack.pop()!;
+    if (seen.has(f)) continue;
+    seen.add(f);
+    if (!f.endsWith(".ts")) continue;
+    for (const [, spec] of runnable(f).matchAll(/(?:\bfrom|\bimport)\s*["'](\.{1,2}\/[^"']+)["']/g)) {
+      const p = join(dirname(f), spec);
+      stack.push(/\.(ts|json)$/.test(p) ? p : `${p}.ts`);
+    }
+  }
+  return [...seen].sort();
 }
 
 /** TypeScript as it runs: comments and types stripped (esbuild, which tsx and Vite bring). */
@@ -201,8 +317,9 @@ function snapshotsAt(root: string, sha: string, ids: string[]): Map<string, Snap
     }
   }
   if (!ids.every((id) => id in cached)) {
-    const lib = loadLibrary(root, sha);
-    for (const id of ids) if (!(id in cached)) cached[id] = snapshot(lib, id);
+    const missing = ids.filter((id) => !(id in cached));
+    const lib = loadLibrary(root, sha, missing);
+    for (const id of missing) cached[id] = snapshot(lib, id);
     if (file) {
       try {
         writeFileSync(file, JSON.stringify(cached));
