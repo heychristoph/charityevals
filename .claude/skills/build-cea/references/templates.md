@@ -264,7 +264,9 @@ how each read is valued: the header of src/engine/moved-money.ts):
 - A published split: set `own-split`, weights `@meta.<org>_moved_*`: recipients at `#owner:charity`
   (`#id` only without one), funds that follow an evaluator at its charities, the rest at
   `#cause:<cause or area>` (never a typed list), meta and unmodelled causes the average of the rest,
-  below the organisation's own bar `@meta.prior_vs_cash × #givedirectly`. No split: the cause's set.
+  below the organisation's own bar `@meta.prior_vs_cash × #givedirectly`. No split: the cause's set. Money
+  the charities it founds will raise: an incubator's launched charities in the cause, `wavg(#spending:<c>,
+  #<owner>:<c>, ...)`, never `#cause:` (normalization.md 2.8, lint `founded-destination`).
   Not yet proven: `@meta.success_chance_new_org` and the success step. Each destination brings its
   own missing-data step. Not a `"destinations"` model (a grantmaker, an advocate's money moved)? List
   every grantee, destination and prior reference in `destination_reads`.
