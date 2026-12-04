@@ -6,6 +6,8 @@ This is an idea, not a charity's track record: Project Slingshot exists, but it 
 
 Project Slingshot was founded by Matthew Glover, a co-founder of Veganuary, and Naomi Hallum, its chief executive. It is a US nonprofit (Project Slingshot Inc, Delaware, 501(c)(3), tax-exempt since January 2026) working mostly in the UK, with most of its money from US foundations, the Karuna Foundation and Coefficient Giving named in the press, and over 3,000 individual donors. Before launching it spent about $250,000 in the last months of 2025, mostly on grants to AI projects ([Form 990 for 2025](https://assets.projectslingshot.com/documents/project-slingshot-form-990-2025.pdf)).
 
+**Giving to it.** Gifts from the US are tax-deductible: Project Slingshot Inc is a 501(c)(3), EIN 39-3915501 ([ProPublica](https://projects.propublica.org/nonprofits/organizations/393915501)), with its own [donate page](https://projectslingshot.com/donate/). From the UK, gifts can go through Veg Trust, a registered charity in England and Wales (1195550) whose trustees include Matthew Glover, on its [Slingshot appeal](https://donorbox.org/slingshot), so Gift Aid can be added. As an idea model, its page shows no donate box; once Slingshot is modelled as a charity, these routes go into the site's giving files.
+
 It calls itself a pressure engine: it doesn't ask people to change their diet ("Don't Buy It" means don't buy the industry's story), and it doesn't negotiate with companies or governments. It makes a farming practice widely known and disliked, so that companies are "already rattled" when the corporate campaigners ask and politicians hear from constituents. Over 88% of its budget goes to marketing and communications ([The case for funding Slingshot](https://projectslingshot.com/the-case-for-funding-slingshot/)). Its first year, a reported £3 million "Don't Buy It" campaign, ran three drumbeats:
 
 - **CO2 gas chambers** (April to June 2026): about nine in ten British pigs are stunned with high-concentration carbon dioxide. Posters in over 200 Underground stations, comedians and projections on Parliament, 83,000 digital actions, 13,000 emails to MPs from 646 constituencies.
@@ -101,6 +103,8 @@ Preflight passes. An independent audit (audit-cea, idea models), round 1, listed
 - The write-up had said a higher weight on pigs' suffering would turn the pig branch positive; it doesn't under the site's species weights, and the sentence now says so (finding 1).
 - Shoppers switching to higher-welfare chicken or pork is in the side-benefits share (about +3%, so +23% in all); switching to other meats is ruled out on Tonsor and Olynk's finding that welfare news moves demand out of meat; other countries copying the UK ban is left out (finding 2).
 - The extra share of chicken pledged counts restated pledges only for the chance of delivery they add (finding 4); the corporate campaigners are named as co-advocates inside Slingshot's share, not as mobilised (finding 3); the backlash quote is the source's own sentence (finding 5); the US and UK broiler counts cite USDA and Defra (finding 7); the chance the pressure brought the ban forward is drawn as one event (finding 9); the story, the ceiling and a page number are corrected (findings 6 and 8).
+
+Round 2, a scoped verification, confirmed each fix (it fetched the funding source again and re-ran the pig branch at the ends of Your values) and passed; its one small change, marking the copied-ban route as a harm, was made.
 
 ### Sources
 

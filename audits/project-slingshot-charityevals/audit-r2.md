@@ -1,6 +1,6 @@
 # Audit: project-slingshot-charityevals, round 2
 Result: 0.1892 ced/$ = 0.0005019 years of healthy life per 1,000 dollars (range 0.000–0.004423, 20% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001173 (×0.43). Verdict: pass.
-Model-sha: 2dfcf0e93ec982b713bb4b22992b5f13f2359eaa76457f66bb40735b03f8af64
+Model-sha: 5987a2ea02037f6a6aed699aa8ca487d96d3f796a41d5eae7381b1d0b07b1088
 Rules: 0.8.0
 Scope: unchanged from round 1. This is an idea-stage model (`theoretical`) of Slingshot's 2026–2030 plan: London drumbeats, then US cities from 2027. The charity has no full-year accounts or results yet. Round 2 is a scoped verification (skill "Rounds"): round 1's one medium, the changes made for all nine findings, and any new high or medium those changes introduced.
 Preflight: pass. Its one low is the stale generated/distributions.json, the known regeneration note. audit-model reports 0 findings, and `scripts/check.ts` prints "all models valid".
@@ -55,3 +55,5 @@ The drivers are unchanged from round 1.
 5. `$daly_per_sad` (shared).
 
 The round's only value change, `side_benefits_share` 0.20 → 0.23, is outside the top 12. What would most improve the model is unchanged: Slingshot's analysis of London supermarket sales against the rest of the UK, then a repeat of the awareness survey after the US launch. Once its 2026 Form 990 and those data exist, a build-cea model of its actual work should replace this idea model.
+
+Re-stamped (4 Dec 2026): Round 2's low fixed: the route 'Other countries copy the UK ban' is marked harm (left out, no value change). Mechanical: headline unchanged, against daf8da4d.
