@@ -1637,12 +1637,12 @@
       "label": "Evidence adjustment, food security",
       "format": "multiple",
       "value": {
-        "low": 0.5,
-        "best": 0.75,
+        "low": 0.65,
+        "best": 0.85,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.75 (0.5-1): the death share is a judgment without a trial, and part of the value (seeds, livestock, business grants) depends on harvests and markets."
+      "explainer": "Judgment 0.85 (0.65-1), changed for consistency (4 Dec 2026): part of the value (seeds, livestock, business grants, training) depends on harvests and markets. That the death share is a judgment without a trial is the missing-data step (docs/normalization.md 2.12), not this row's. Was 0.75 (0.5 to 1), which counted that twice."
     },
     {
       "id": "lfs_counterfactual_adj",
@@ -1688,17 +1688,11 @@
     },
     {
       "id": "shl_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment, shelter",
       "format": "multiple",
-      "value": {
-        "low": 0.5,
-        "best": 0.75,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 0.75 (0.5-1): the value of shelter is its cost to the household, but the health effects are judgments without trials (Maynard et al. 2017)."
+      "formula": "1",
+      "explainer": "1, changed for consistency (4 Dec 2026): no study measures this effect for the work, so there is no study effect whose validity to discount. That the result rests on judgment rather than measurement is the missing-data step ($missing_data_discount, docs/normalization.md 2.12), and the judgments above carry the doubt in their ranges; cutting it here as well counted it twice. Was 0.75 (0.5 to 1): Judgment 0.75 (0.5-1): the value of shelter is its cost to the household, but the health effects are judgments without trials (Maynard et al. 2017)."
     },
     {
       "id": "shl_counterfactual_adj",
@@ -1772,17 +1766,25 @@
     },
     {
       "id": "pro_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment, protection",
       "format": "multiple",
+      "formula": "1",
+      "explainer": "1 for the legal-aid part (pro_uov), changed for consistency (4 Dec 2026): no study measures what legal aid does to displaced people's consumption, so there is no study effect whose validity to discount; that it isn't measured is the missing-data step (docs/normalization.md 2.12). The protection part's evidence doubt is its own row, pro_protection_evidence_adj, applied to pro_wellbys only. Was 0.55 (0.3 to 0.9) on both parts, which cut the legal part's thinness twice."
+    },
+    {
+      "id": "pro_protection_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Protection: evidence adjustment (the psychosocial part only)",
+      "format": "multiple",
       "value": {
         "low": 0.3,
-        "best": 0.55,
+        "best": 0.6,
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.55 (0.3-0.9): legal aid's income effect is unmeasured (NRC's legal branch 0.5) and protection's wellbeing effect is a judgment from more focused psychosocial trials (NRC's protection 0.6); weighted by the branch's two parts."
+      "explainer": "Judgment 0.6 (0.3 to 0.9), for the protection part only (pro_wellbys): its wellbeing effect is carried from psychosocial trials of more focused programmes (NRC's protection 0.6), and protection work is lighter-touch than those trials. Split out 4 Dec 2026 so the legal-aid part, which no study measures, isn't cut for it (pro_evidence_adj is 1)."
     },
     {
       "id": "pro_counterfactual_adj",
@@ -1800,17 +1802,11 @@
     },
     {
       "id": "mna_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment, mine action",
       "format": "multiple",
-      "value": {
-        "low": 0.25,
-        "best": 0.5,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 0.5 (0.25-0.9): casualty rates on released land, item risks and risk education's effect are judgments with no study of DRC's work; mine action's own evaluations count area and items, not casualties averted."
+      "formula": "1",
+      "explainer": "1, changed for consistency (4 Dec 2026): no study measures this effect for the work, so there is no study effect whose validity to discount. That the result rests on judgment rather than measurement is the missing-data step ($missing_data_discount, docs/normalization.md 2.12), and the judgments above carry the doubt in their ranges; cutting it here as well counted it twice. Was 0.5 (0.25 to 0.9): Judgment 0.5 (0.25-0.9): casualty rates on released land, item risks and risk education's effect are judgments with no study of DRC's work; mine action's own evaluations count area and items, not casualties averted."
     },
     {
       "id": "mna_counterfactual_adj",
@@ -1856,17 +1852,11 @@
     },
     {
       "id": "sit_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment, site management",
       "format": "multiple",
-      "value": {
-        "low": 0.2,
-        "best": 0.5,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 0.5 (0.2-0.9): aid per resident and site management's effect on it are judgments; no evaluation compares managed and unmanaged sites."
+      "formula": "1",
+      "explainer": "1, changed for consistency (4 Dec 2026): no study measures this effect for the work, so there is no study effect whose validity to discount. That the result rests on judgment rather than measurement is the missing-data step ($missing_data_discount, docs/normalization.md 2.12), and the judgments above carry the doubt in their ranges; cutting it here as well counted it twice. Was 0.5 (0.2 to 0.9): Judgment 0.5 (0.2-0.9): aid per resident and site management's effect on it are judgments; no evaluation compares managed and unmanaged sites."
     },
     {
       "id": "sit_counterfactual_adj",
@@ -1884,17 +1874,11 @@
     },
     {
       "id": "sbr_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment, Standby Roster",
       "format": "multiple",
-      "value": {
-        "low": 0.3,
-        "best": 0.6,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 0.6 (0.3-1): the budget and improvement are judgments; secondees' value is reported by the hosts, not measured. As NRC's NORCAP."
+      "formula": "1",
+      "explainer": "1, changed for consistency (4 Dec 2026): no study measures this effect for the work, so there is no study effect whose validity to discount. That the result rests on judgment rather than measurement is the missing-data step ($missing_data_discount, docs/normalization.md 2.12), and the judgments above carry the doubt in their ranges; cutting it here as well counted it twice. Was 0.6 (0.3 to 1): Judgment 0.6 (0.3-1): the budget and improvement are judgments; secondees' value is reported by the hosts, not measured. As NRC's NORCAP."
     },
     {
       "id": "sbr_counterfactual_adj",
@@ -1912,17 +1896,11 @@
     },
     {
       "id": "mmc_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment, Mixed Migration Centre",
       "format": "multiple",
-      "value": {
-        "low": 0.2,
-        "best": 0.5,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 0.5 (0.2-0.9): research use is hard to trace; the budget informed and its improvement are judgments."
+      "formula": "1",
+      "explainer": "1, changed for consistency (4 Dec 2026): no study measures this effect for the work, so there is no study effect whose validity to discount. That the result rests on judgment rather than measurement is the missing-data step ($missing_data_discount, docs/normalization.md 2.12), and the judgments above carry the doubt in their ranges; cutting it here as well counted it twice. Was 0.5 (0.2 to 0.9): Judgment 0.5 (0.2-0.9): research use is hard to trace; the budget informed and its improvement are judgments."
     },
     {
       "id": "mmc_counterfactual_adj",
@@ -1940,17 +1918,11 @@
     },
     {
       "id": "dnk_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment, Denmark",
       "format": "multiple",
-      "value": {
-        "low": 0.3,
-        "best": 0.5,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 0.5 (0.3-0.9): no study measures what NGO legal counselling changes in Danish asylum outcomes, or what light-touch integration work does to wellbeing."
+      "formula": "1",
+      "explainer": "1, changed for consistency (4 Dec 2026): no study measures this effect for the work, so there is no study effect whose validity to discount. That the result rests on judgment rather than measurement is the missing-data step ($missing_data_discount, docs/normalization.md 2.12), and the judgments above carry the doubt in their ranges; cutting it here as well counted it twice. Was 0.5 (0.3 to 0.9): Judgment 0.5 (0.3-0.9): no study measures what NGO legal counselling changes in Danish asylum outcomes, or what light-touch integration work does to wellbeing."
     },
     {
       "id": "dnk_counterfactual_adj",
@@ -2454,7 +2426,7 @@
       "section": "bridges",
       "label": "Protection: mental health, in WELLBYs (adjusted)",
       "format": "number",
-      "formula": "pro_people * (1 - pro_legal_share) * pfv_wellbys_per_person * pro_total_adj",
+      "formula": "pro_people * (1 - pro_legal_share) * pfv_wellbys_per_person * pro_total_adj * pro_protection_evidence_adj",
       "unit": "WELLBYs"
     },
     {
