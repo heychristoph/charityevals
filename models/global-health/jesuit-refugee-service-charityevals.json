@@ -1213,17 +1213,11 @@
     },
     {
       "id": "emr_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment, emergency aid, relief and assistance",
       "format": "multiple",
-      "value": {
-        "low": 0.5,
-        "best": 0.75,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 0.75 (0.5-1): the death share is a judgment without a trial, and goods valued at their cost need little evidence step; as NRC's food security."
+      "formula": "1",
+      "explainer": "1, changed for consistency (4 Dec 2026): no study measures this effect for the work, so there is no study effect whose validity to discount. That the result rests on judgment rather than measurement is the missing-data step ($missing_data_discount, docs/normalization.md 2.12), and the judgments above carry the doubt in their ranges; cutting it here as well counted it twice. Was 0.75 (0.5 to 1): Judgment 0.75 (0.5-1): the death share is a judgment without a trial, and goods valued at their cost need little evidence step; as NRC's food security."
     },
     {
       "id": "emr_counterfactual_adj",
@@ -1297,17 +1291,25 @@
     },
     {
       "id": "pro_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment, protection and legal advice",
       "format": "multiple",
+      "formula": "1",
+      "explainer": "1 for the legal-aid part (pro_uov), changed for consistency (4 Dec 2026): no study measures what legal aid does to displaced people's consumption, so there is no study effect whose validity to discount; that it isn't measured is the missing-data step (docs/normalization.md 2.12). The protection part's evidence doubt is its own row, pro_protection_evidence_adj, applied to pro_wellbys only. Was 0.55 (0.3 to 0.9) on both parts, which cut the legal part's thinness twice."
+    },
+    {
+      "id": "pro_protection_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Protection: evidence adjustment (the psychosocial part only)",
+      "format": "multiple",
       "value": {
         "low": 0.3,
-        "best": 0.55,
+        "best": 0.6,
         "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.55 (0.3-0.9): no study measures what legal aid does for displaced people's consumption, and the protection effect is a judgment from more focused programmes."
+      "explainer": "Judgment 0.6 (0.3 to 0.9), for the protection part only (pro_wellbys): its wellbeing effect is carried from psychosocial trials of more focused programmes (as NRC's protection), and protection work is lighter-touch than those trials. Split out 4 Dec 2026 so the legal-aid part, which no study measures, isn't cut for it (pro_evidence_adj is 1)."
     },
     {
       "id": "pro_counterfactual_adj",
@@ -1381,17 +1383,11 @@
     },
     {
       "id": "rec_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment, reconciliation",
       "format": "multiple",
-      "value": {
-        "low": 0.2,
-        "best": 0.4,
-        "high": 0.8
-      },
-      "kind": "judgment",
-      "explainer": "Judgment 0.4 (0.2-0.8): no trial measures wellbeing from reconciliation work."
+      "formula": "1",
+      "explainer": "1, changed for consistency (4 Dec 2026): no study measures this effect for the work, so there is no study effect whose validity to discount. That the result rests on judgment rather than measurement is the missing-data step ($missing_data_discount, docs/normalization.md 2.12), and the judgments above carry the doubt in their ranges; cutting it here as well counted it twice. Was 0.4 (0.2 to 0.8): Judgment 0.4 (0.2-0.8): no trial measures wellbeing from reconciliation work."
     },
     {
       "id": "rec_counterfactual_adj",
@@ -1777,7 +1773,7 @@
       "section": "bridges",
       "label": "Protection: mental health, in WELLBYs (adjusted)",
       "format": "number",
-      "formula": "pro_people * (1 - pro_legal_share) * pro_wellbys_per_person * pro_total_adj",
+      "formula": "pro_people * (1 - pro_legal_share) * pro_wellbys_per_person * pro_total_adj * pro_protection_evidence_adj",
       "unit": "WELLBYs"
     },
     {

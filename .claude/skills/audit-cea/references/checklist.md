@@ -8,7 +8,7 @@ Each item is a way a model can count something twice, miss a step or mix units; 
 - [ ] Overhead counted twice: `program_spend` already includes allocated overhead *and* `overhead_ratio` > 1.
 - [ ] Credit shared twice: reach attributed to the charity *and* `attribution_share_shared` < 1;
       the charity's share of reach × full-credit totals; or the adopter (government, company) in the
-      share's denominator *and* `mobiliser_share` applied.
+      share's denominator *and* `mobiliser_share` applied (imports: audit-model's `credit-adopters`).
 - [ ] Counterfactual twice: the effect is an RCT treatment-vs-control difference (already net of
       what would have happened) *and* `counterfactual_adj` discounts for the same thing. In this
       setting `counterfactual_adj` is only for what's different from the trial (other providers here).
@@ -26,8 +26,9 @@ Each item is a way a model can count something twice, miss a step or mix units; 
       cost against many years' wins.
 - [ ] Credit twice: money moved valued with the shared new-money share (already counterfactual) *and*
       a counterfactual_adj.
-- [ ] Species weight twice: Ambitious Impact's (AIM's) SADs already carry its species weight; only the
-      `ced_<s>` rows (the species step) swap it for Rethink Priorities'. A SAD figure scaled by a welfare range anywhere else counts it twice.
+- [ ] Any cut twice (build-cea common-misses 11): "not measured" outside `missing_data_adj` (lint
+      `evidence-twice`); "brings it forward" in `counterfactual_adj`; a co-campaigner in two rows; an
+      evaluator's discount stacked with ours.
 
 ## Missing adjustments
 
