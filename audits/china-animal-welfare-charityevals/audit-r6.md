@@ -1,6 +1,6 @@
 # Audit: china-animal-welfare-charityevals, round 6
 Result: 0.1160 ced/$ = 3.077e-4 years of healthy life per 1,000 dollars (unchanged from round 5). Verdict: **pass** (no high or medium open; four lows).
-Model-sha: e83692ac249e0a108b2eb58307f5c2f6412da1a2c753569421e72387d5faff19
+Model-sha: dafb3634c788814a10b9c0b4b980c52fdbc09f71a3cdcc20107ab03f218a79ef
 Rules: 0.8.6
 Scope: this round checks round 5's only medium (two stale write-up figures), whether any other write-up number contradicts the model, and whether anything in the model changed since round 5 (commit f9fb8f7c). It covers commits 79a6ae6a (the write-up wording) and 64662cf7 (the site data regenerated after a merge).
 Preflight: pass. Two lows, both known: generated/distributions.json is stale, and the prose types "$60,000". `npx tsx scripts/headlines.ts china-animal-welfare-charityevals` prints 0.000307652.
@@ -45,3 +45,5 @@ What would most improve the model: make the routes table's shares one convention
 Re-stamped (4 Dec 2026): Species shares keep the sign of a net harm (outcome_total <> 0 instead of > 0, I11), from the Codex review of PR 106; values at the defaults unchanged. Mechanical: headline unchanged, against HEAD.
 
 Re-stamped (4 Dec 2026): Pick weights of three candidates from a unique rank, ties to the first listed (Codex review of PR 106); values at the defaults unchanged. Mechanical: headline unchanged, against HEAD.
+
+Re-stamped (4 Dec 2026): Name-only change: the short name the Ideas page lists the idea by (at most 45 characters, main's rule), chosen to cover every version the model explores; no formula, value or other text changed. Mechanical: headline unchanged, against HEAD.

@@ -1,7 +1,7 @@
 # Audit: animal-movement-growth-charityevals, round 5
 Result: 4.434e-5 uov/$ = 8.684e-4 years of healthy life per 1,000 dollars (headlines 0.000868353; range 2.274e-4–0.003011, 0% of draws at or below zero, as audit-model prints them from generated/distributions.json, which is stale for this model and is not flagged); cause median 0.001225 (×0.71). Unchanged from the builder's figure after round 4 (−1.8% from round 4's 8.846e-4: the exploration's shared cost and delay).
 Verdict: **pass**: no high or medium open.
-Model-sha: 30a472e3a1e1ee94f5e1b203a9498a5b746af6d7d415a9cae14ca29091602511
+Model-sha: e0351a3da5eeebe70e73b3569e70bb95df402c7eb2d3159c9d92267c54663df9
 Rules: 0.8.0
 Scope: round 5, a scoped verification of commit 17d4f9f8 (the rebuild as explore-then-pick: candidate (a) funded generic entry roles, candidate (b) funded fundraising roles) and of the shared changes since round 4: the exploration cost and delay read from `@new_charity.exploration_extra_cost_desk` and `@new_charity.exploration_delay`, `failure_cost_share` includes the exploration, and the simulation's handling of candidates ranked last. Every new row was checked: `fr_funds_raised_per_role_dollar`, `fr_supervision_share`, `fr_funds_raised`, `fr_work_value`, `moved_value`, `money_moved`, the pick rows, `outcome_total`, and the two `_if_picked` rows. The routes, gaps, summary and write-up were checked against the model at its best guesses. The rows that are unchanged since round 3 were not re-audited.
 Preflight: pass (/tmp/reaudit/amg-preflight.txt). Two lows, not this model's: generated/distributions.json and generated/usage.json are stale. audit-model: lint and invariants clean. The INV-22 waivers ("once", "once moved_dollar_net_value") were checked: only (b) is mobilised, so the pick swaps when the mobiliser's share halves, and the reasons hold.
@@ -68,3 +68,5 @@ At the best guesses, from the tornado:
 2. Then the model's own judgments: `fr_funds_raised_per_role_dollar` (6.6e-4 to 2.2e-3, one pilot of eight as its reference class), `apprentices_per_year`, `placement_productivity` (anchored on measured ramp-up times) and `new_job_pay` (Faunalytics).
 
 What would most improve the model: a second measured run of funded fundraising placements (funds raised per pay dollar, counterfactual, at hosts not hand-picked).
+
+Re-stamped (4 Dec 2026): Name-only change: the short name the Ideas page lists the idea by (at most 45 characters, main's rule), chosen to cover every version the model explores; no formula, value or other text changed. Mechanical: headline unchanged, against HEAD.

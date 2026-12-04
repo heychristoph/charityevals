@@ -1,6 +1,6 @@
 # Audit: foundational-animal-welfare-research-charityevals, round 6
 Result: 2.219e-5 uov/$ = 4.346e-4 years of healthy life per 1,000 dollars, the same as r5. audit-model prints a range of 2.565e-5 – 0.003806 with 0% of draws at or below zero, but that comes from the stale generated/distributions.json. A fresh scratch simulation (src/engine/montecarlo `simulate`, 4,000 draws, current engine and facts) gives 0.083× – 10.87× the point, a mean of 2.678× and a median of 0.94×, with no draw at zero. That is identical to r5. Cause median 0.001225 (×0.355). Verdict: pass.
-Model-sha: 81dc31a2c850792d8d30ef5c0caf702c74b121bc2fb732da580cb200bf078955
+Model-sha: 140ad7cff81dc80650e15ae18d4a50f7e5f1ef478be497f6618e1217e981b123
 Rules: 0.8.0
 Scope: a scoped verification of r5's M2 and M3 and of the changes made for them in af24c701:
 - the write-up;
@@ -57,3 +57,5 @@ r5's L6 and L7 are lows and remain the builder's to fix. They do not reopen the 
 5. `daly_per_sad` (shared)
 
 Unchanged from r5 otherwise. What would most improve the model is a measured study of how much campaign or funder spending a used animal welfare study redirects.
+
+Re-stamped (4 Dec 2026): Name-only change: the short name the Ideas page lists the idea by (at most 45 characters, main's rule), chosen to cover every version the model explores; no formula, value or other text changed. Mechanical: headline unchanged, against HEAD.

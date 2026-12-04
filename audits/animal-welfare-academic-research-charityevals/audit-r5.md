@@ -1,6 +1,6 @@
 # Audit: animal-welfare-academic-research-charityevals, round 5
 Result: 6.813e-4 years of healthy life per 1,000 dollars (`npx tsx scripts/headlines.ts animal-welfare-academic-research-charityevals` prints 0.000681334, the same as round 4). Verdict: pass.
-Model-sha: 2dcade34d7ee7727534a69abada52e90b3a8d7763ed5d40e43b31681b167fa3a
+Model-sha: 04561f44b5392fb560761cfae413d9e4e1aa2c4153da958260b98bfb936bfe77
 Rules: 0.8.6
 Scope: A text-only verification round (round 5) of round 4's one medium (M1). Round 4 found that line 80 of writeups/animal-welfare-academic-research-charityevals.md gave the result's move as "from about 0.00065 to about 0.00051", which did not match the live headline. This round checks three things: that line 80 now gives the move as a ratio, that no other number in the write-up contradicts the model, and that the model's fingerprint is unchanged since round 4. The model, the facts and the sources were not re-audited.
 
@@ -29,3 +29,5 @@ Scope: A text-only verification round (round 5) of round 4's one medium (M1). Ro
 | # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
 |---|---|---|---|---|---|---|---|
 | — | — | — | — | No new findings. M1 (round 4) is resolved. | Line 80 as quoted above; Model-sha unchanged; headlines.ts 0.000681334 | — | none |
+
+Re-stamped (4 Dec 2026): Name-only change: the short name the Ideas page lists the idea by (at most 45 characters, main's rule), chosen to cover every version the model explores; no formula, value or other text changed. Mechanical: headline unchanged, against HEAD.

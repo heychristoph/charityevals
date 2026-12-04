@@ -1,6 +1,6 @@
 # Audit: insect-farming-lmics-charityevals, round 11
 Result: 4.864 ced/$ = 0.01290 years of healthy life per 1,000 dollars (range 0.000–0.1812, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001145 (×11.3). Verdict: pass.
-Model-sha: fa280da680c8732eedb513e01f88c927b710f94108f688a6edeaf7673a795b95
+Model-sha: d49248c49e30f380e6e33057e6e24b52f53c1bdc7ae7e83c9482ea360cfc4249
 Rules: 0.8.0
 Scope: a scoped verification round (audit-cea "Round 2 and later") of an idea model: one new advocacy group that explores Kenya, China and Vietnam and works in the one it picks (pick weights China 0.7, Vietnam 0.3, Kenya 0 at the best guesses). Checked: round 10's one medium and the builder's change for it (commit af24c701: `beneficiaries` and `beneficiaries_note` in the model and the OURS entry of scripts/beneficiary-countries.ts). The model's computed rows, write-up, facts and waivers are unchanged since round 10 (same Model-sha; af24c701 touched no insect write-up, fact or waiver line). headlines.ts prints 0.0129016, the same as round 10.
 Preflight: pass (no blocking line). Lows only: the welfare-range swing, stale generated/distributions.json and usage.json (`summaries.ts` not run by auditors, per the brief).
@@ -36,3 +36,5 @@ None. The change touches only the reader's distance weight (`$home_country` on);
 What would most improve the model: as in round 10, a sourced count of Vietnam's larvae output and of how near capacity Entobel runs.
 
 Re-stamped (4 Dec 2026): Pick weights of three candidates from a unique rank, ties to the first listed (Codex review of PR 106); values at the defaults unchanged. Mechanical: headline unchanged, against HEAD.
+
+Re-stamped (4 Dec 2026): Name-only change: the short name the Ideas page lists the idea by (at most 45 characters, main's rule), chosen to cover every version the model explores; no formula, value or other text changed. Mechanical: headline unchanged, against HEAD.

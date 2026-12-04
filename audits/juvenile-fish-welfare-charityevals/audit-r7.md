@@ -1,6 +1,6 @@
 # Audit: juvenile-fish-welfare-charityevals, round 7
 Result: 1.801 ced/$ = 0.004778 years of healthy life per 1,000 dollars (range 0.000–0.06118, 20% of draws at or below zero, as audit-model prints them: the page's, simulated fresh by audit-model's own run, so not the stale generated/distributions.json); cause median 0.001145 (×4.17). Verdict: pass.
-Model-sha: 2fb008958476f40d4eb7cdfe937c4c98c3a59f940a8d4ddd58cd84c55d0c3f4a
+Model-sha: d94d0f02e10e37cf2649162c58c30f26b0a1213cb7e19b61f80a42b43d2b398c
 Rules: 0.8.0
 Scope: a scoped verification of round 6's highs and mediums and the changes made for them: China's reach re-derived, two China sources re-cited, the shared nursery figure restated per larva-day with each candidate's own nursery days, and Vietnam pangasius added as a fourth branch. Also checked: the shared I11 changes (the exploration cost and delay facts, the exploration cost in `failure_cost_share`, the simulation drawing every candidate's inputs) and the write-up against the model. An idea model, so there are no accounts. Total budget $1.79M: shared $130k + $60k exploration + 4 × ($400k + $100k) × the later-years scale. At the best guesses each branch, if picked, gives India 1.848, Vietnam 1.692, China 1.687 and Bangladesh 1.309 ced/$. The pick weights are 0.7 / 0.3 / 0 / 0, so the result is 0.7 × India + 0.3 × Vietnam. Recomputed with `compute`, which matches the builder's response.
 Preflight: pass (no blocking line). Four lows: the fish welfare range swing note; generated/distributions.json and usage.json out of date (summaries.ts not run, as briefed); the `exploration_extra_cost` explainer types "$60,000" (finding 5). audit-model: one low (spread 1,812×, and the summary says so). headlines.ts: 0.00477809. check.ts: nothing for this model.
@@ -58,3 +58,5 @@ No open high or medium. Lows (the builder's to fix; they do not reopen a round):
 5. `india_share_reached` (the model's own top input; the pick), then `vnm_share_reached` (it overtakes India above about 2.7%).
 
 What would most improve the model: check Vinh Hoan's and the Mediterranean production figures against primary pages (findings 1–2), and replace the secondary sources for China's and India's national seed counts with primary ones (round 6's lows 6 and 11, still open).
+
+Re-stamped (4 Dec 2026): Name-only change: the short name the Ideas page lists the idea by (at most 45 characters, main's rule), chosen to cover every version the model explores; no formula, value or other text changed. Mechanical: headline unchanged, against HEAD.

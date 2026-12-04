@@ -1,6 +1,6 @@
 # Audit: welfare-technology-charityevals, round 7
 Result: 0.08112 ced/$ = 2.152e-4 years of healthy life per 1,000 dollars (range 5.66e-10–0.02075, 19% of draws at or below zero, as audit-model prints them: audit-model re-simulates; generated/distributions.json is still stale, not rebuilt per the brief). Cause median 0.001225 (×0.18). Verdict: **pass** (no open high or medium).
-Model-sha: de3b0511ca3416210256495e2f3a4fd8c887556c7ae1aead74f441bb51a172dc
+Model-sha: 275bd70de25395a438e9611e0dd2262011c2bd6a80474cbdfd6363a167ed560c
 Rules: 0.8.0
 Scope: A scoped verification round. It covers round 6's one open finding (medium, no highs) and its fix in commit af24c701. That commit is text only for this model: the `gaps` note "Other welfare technologies" and the write-up's "What isn't modelled" bullet. No input, formula or shared fact this model reads changed. The figures are the same as in round 6: the branches in ced/$ if picked are shrimp 0.0890, wq 0.0628, fish 0.0474 and ovo 0.0415, the pick weights are shrimp 0.7 and wq 0.3, and the result is 0.08112. The China idea has a later commit (ba5db569) that touches only its carp candidate (aerator electricity), so its in-ovo branch is unchanged.
 Preflight: pass (/tmp/reaudit2-welfare-technology/preflight.txt). It has no blocking line. Its lows are the same as round 6's: the two shrimp shared facts' swings, which are checked false positives; stale generated/ files; and the prose lint for "$60,000" in `exploration_extra_cost`. `scripts/headlines.ts` gives 0.000215200, which matches.
@@ -30,3 +30,5 @@ These are unchanged from round 6. The top drivers are shared figures and site-wi
 Re-stamped (4 Dec 2026): Species shares keep the sign of a net harm (outcome_total <> 0 instead of > 0, I11), from the Codex review of PR 106; values at the defaults unchanged. Mechanical: headline unchanged, against HEAD.
 
 Re-stamped (4 Dec 2026): Title without inner brackets for the Ideas page; values unchanged. Mechanical: headline unchanged, against HEAD.
+
+Re-stamped (4 Dec 2026): Name-only change: the short name the Ideas page lists the idea by (at most 45 characters, main's rule), chosen to cover every version the model explores; no formula, value or other text changed. Mechanical: headline unchanged, against HEAD.

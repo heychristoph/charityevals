@@ -92,6 +92,8 @@ const coverageFlags = new WeakMap<Library, Map<string, Flag | null>>();
 
 /** The caveat on a model whose evaluator's models leave part of the charity's programmes out: the figure
  * still ranks (owner, 2026-11-12), flagged like any other caveat. */
+const possessive = (name: string) => (name.endsWith("s") ? `${name}'` : `${name}'s`);
+
 export function coverageFlag(lib: Library, m: ResolvedModel): Flag | undefined {
   let cache = coverageFlags.get(lib);
   if (!cache) coverageFlags.set(lib, (cache = new Map()));
@@ -99,7 +101,7 @@ export function coverageFlag(lib: Library, m: ResolvedModel): Flag | undefined {
   if (!cache.has(key)) {
     const c = coverage(lib, m.charity, m.owner);
     cache.set(key, c && c.share < COVERAGE_FLAG_BELOW
-      ? { level: "warn", short: "partial coverage", text: `${lib.owners.get(m.owner)?.short ?? m.owner}'s models cover about ${Math.round(c.share * 100)}% of the money behind the charity's programmes; ${c.unmodelled.map((l) => l.label).join(", ")} ${c.unmodelled.length === 1 ? "isn't" : "aren't"} modelled` }
+      ? { level: "warn", short: "partial coverage", text: `${possessive(lib.owners.get(m.owner)?.short ?? m.owner)} models cover about ${Math.round(c.share * 100)}% of the money behind the charity's programmes; ${c.unmodelled.map((l) => l.label).join(", ")} ${c.unmodelled.length === 1 ? "isn't" : "aren't"} modelled` }
       : null);
   }
   return cache.get(key) ?? undefined;

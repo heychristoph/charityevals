@@ -1,6 +1,6 @@
 # Audit: animal-talent-placements-charityevals, round 4
 Result: 3.215e-5 uov/$ = 0.0006296 years of healthy life per 1,000 dollars (range 9.070e-5–0.003189, 0% of draws at or below zero, as audit-model prints them from the stored simulation, which is stale; a fresh simulation of the current model in a scratch copy gives 7.30e-5–0.002567, mean 1.29× the figure, 0% at or below zero); cause median 0.001225 (×0.514). Verdict: pass.
-Model-sha: 7a11c05f7ba5e67c2283b99f4d78f26d38fefa7ee5a8b20a9ba46506f6b34fba
+Model-sha: 6c34d708e19642b937cebd0eb8f92b0ceb9aa653d2495d1658c159c1c66542ca
 Rules: 0.8.0
 Scope: scoped verification (round 2 and later) of the fixes for round 3's high and two mediums, of the rows and text they added, and of the shared I11 changes since (exploration cost and delay read from `@new_charity.exploration_extra_cost_desk` and `@new_charity.exploration_delay`, exploration cost in `failure_cost_share`, the simulation drawing a last-ranked candidate's inputs). The idea model is unchanged otherwise: two settings, UK and EU (`europe_*`) or US (`us_*`), 38.4 placements over five years in either, budget $1.696M.
 Preflight: pass (no blocking line). Two lows: generated/distributions.json and generated/usage.json out of date (summaries.ts not run in this task; the owner regenerates). audit-model: 0 findings, invariants pass. headlines.ts: 0.000629559.
@@ -46,3 +46,5 @@ Effects below are from a scratch copy (`compute`/`simulate`, nothing written to 
 5. `europe_placements_per_full_year` and `career_counterfactual_share` (judgments, AAC anchor). These set the picked branch at the best guesses. `us_placements_per_full_year` is 12th in the tornado.
 
 What would most improve the model: a sourced figure for the pay given up in each setting's role mix, built the same way for both (round 3's alternative), and the US share caused drawn with the UK and EU share (L2).
+
+Re-stamped (4 Dec 2026): Name-only change: the short name the Ideas page lists the idea by (at most 45 characters, main's rule), chosen to cover every version the model explores; no formula, value or other text changed. Mechanical: headline unchanged, against HEAD.
