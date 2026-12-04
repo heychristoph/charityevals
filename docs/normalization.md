@@ -1436,7 +1436,17 @@ the charity, one event under several funding bars, drawn so the likelier happens
 does); a model's scenarios split one draw (`{ one_of }`). A miss is drawn as a vanishing chance and a hit
 as all but certain, so a cost per success (1/p) or scenarios given no failure (1/(1 − p)) stay numbers.
 The risk factor divides by the middle of the same draws with each chance at its value (`middle`); the
-unstable test reads those smooth draws too. `RISK_OFF` (−1) turns the factor off: a model read by another
+unstable test reads those smooth draws too. **Rare events** (December 2026, rule rare-long-shots): a key whose least likely event has a chance under 2%
+(`RARE`, src/engine/montecarlo.ts) is drawn by stratifying: a tenth of the draws fall where that event happens,
+each draw weighted back to its chance (weighted quantiles, average and risk weighting), on a random stream of
+its own so the other draws stay as they were; a 1-in-360 long shot is then seen in about 100 draws of 1,000,
+not about 3. Its anchor is the middle of the smooth draws with the rare events missed, over the best guess with
+them missed, so a positive long shot adds its weighted value to the headline and never lowers it (anchored on
+the middle with it at its chance, a long shot whose payoff varies on its own lowered the headline: the best
+guess and the middle both carried it). Where the rest is next to nothing (the long shot is all of the result)
+the anchor is the middle as before. December 2026: two models carry one (Ambitious Impact's growth-policy
+advocacy and Centre for Effective Aid Policy sheets, each a 1% chance of success); their best guesses are
+unchanged and their page figures move with the better-sampled draws. `RISK_OFF` (−1) turns the factor off: a model read by another
 (`#id`), the simulation's own runs and the waterfall's start. Not marked: yearly rates (a law passing
 anyway each year, a chance per year), and shares across many grants or companies. November 2026: 343 rows in
 30 models. Where a model is a ratio of expected good to expected cost
