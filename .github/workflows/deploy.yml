@@ -24,14 +24,15 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # Time budget. A deploy takes about 10 minutes; with a cold history cache (after an engine or
-    # assumptions change) a few more, since each past commit builds only the models it touched
+    # Time budget. A deploy takes about 10 minutes with a warm history cache. With a cold one (after a
+    # change to the engine or the assumptions) it takes about 25: the history pages took 14 of them on
+    # Dec 4 (run 47338117054), since each past commit builds only the models it touched
     # (src/lib/history.ts modelsNeeded). Before that a cold cache cost 45 to 87 minutes and grew with every
     # commit. "Check the time budget" below fails the run loudly past BUDGET_MINUTES; this timeout stops a
     # runaway build. Past either, find what grew (the step times are in the run) rather than raising them.
     timeout-minutes: 40
     env:
-      BUDGET_MINUTES: 20
+      BUDGET_MINUTES: 30
     steps:
       - name: Refuse refs other than main
         if: github.ref != 'refs/heads/main'

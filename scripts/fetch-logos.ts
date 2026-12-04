@@ -8,6 +8,9 @@
 //                                                wordmark (up to 7:1) is fitted onto the square, not cropped.
 //   --bg <id>=#rrggbb   (repeatable) with --source: for a logo drawn for a dark ground (white text), composite it
 //                                                onto a square of that colour (the charity's own brand colour).
+//   --saved <id>=<file> (repeatable) with --source: that image as saved by hand from the --source URL, for when
+//                                                this machine can't fetch it (rate limit, bot wall); same decode
+//                                                and encode, and the manifest still records the URL.
 //
 // Candidates, best first: the icons the homepage declares (apple-touch-icon, <link rel="icon"> with
 // sizes or an SVG) and the conventional /apple-touch-icon.png and /favicon.ico; only when none of
@@ -43,6 +46,24 @@ const OVERRIDES: Record<string, string> = {
   "american-red-cross": "https://commons.wikimedia.org/wiki/Special:FilePath/American_Red_Cross_logo.svg",
   "habitat-for-humanity": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_Habitat_for_Humanity_02.svg",
   "international-rescue-committee": "https://commons.wikimedia.org/wiki/Special:FilePath/International_Rescue_Committee_Logo.svg",
+  // Its og:image is a photo and its favicon a plain dot; its site draws the wordmark inline.
+  "cepi": "https://upload.wikimedia.org/wikipedia/en/0/0e/Coalition_for_Epidemic_Preparedness_Innovations_%28logo%29.svg",
+  // Their own icons are plain colour squares with no mark: the wordmark from their own sites instead.
+  "innocence-project": "https://innocenceproject.org/wp-content/uploads/2023/03/innocence-project-logo-stacked-black.svg",
+  "refugees-international": "https://d3jwam0i5codb7.cloudfront.net/wp-content/uploads/2024/12/RI_Logo_Night-1.png",
+  // Sites whose declared icon is only 16px, a Wix default (static.parastorage.com/client/pfavico.ico),
+  // or behind a bot wall: the charity's own logo file, picked by hand from its site (2026-12-04).
+  "american-heart-association": "https://www.heart.org/-/media/Images/Logos/Global-Do-No-Edit/Header/AHA_icon.svg",
+  "center-for-alcohol-policy-solutions": "https://static.wixstatic.com/media/fa42d6_efd39e12c93c41cfa803142d2d698b79~mv2.png",
+  "centre-for-effective-aid-policy": "https://irp.cdn-website.com/2fccfc53/dms3rep/multi/CEAP+-vector-+%281%29.svg",
+  "peta": "https://www.peta.org/apple-touch-icon.png",
+  "uduma": "https://www.uduma.net/wp-content/uploads/2016/05/Logo-Uduma-2.png",
+  // Shut down, its domain since taken over: the logo from Ambitious Impact's directory of its charities.
+  "healthier-hens": "https://aidan-alexander.github.io/aim-charity-directory/img/logos/healthier-hens-69ae43fb34.webp",
+  // Now Setuwelt, whose site draws its mark inline (no file to fetch): the same directory's copy.
+  "rahi-impact": "https://aidan-alexander.github.io/aim-charity-directory/img/logos/setuwelt-8c93785640.webp",
+  // Its site sits behind a bot wall (Imperva) for every fetcher: the logo it gave the Endaoment giving platform.
+  "sierra-club-foundation": "https://storage.googleapis.com/endaoment-static/org-logos/org_logo_261da727-0850-473b-8581-b52932720e15.webp",
 };
 
 /** Logos checked by eye and found unusable at 24-40px; these charities get the monogram instead. */
@@ -58,7 +79,7 @@ type Candidate = { url: string; kind: string; declared: number };
 const PAGE_LOGO = -1;
 const OG_IMAGE = -2;
 /** Platform default icons that identify the CMS, not the charity. */
-const GENERIC = [/\/wp-includes\/images\/w-logo/i, /static\d*\.squarespace\.com\/static\/ta\//i, /wix\.com\/favicon\.ico/i];
+const GENERIC = [/\/wp-includes\/images\/w-logo/i, /static\d*\.squarespace\.com\/static\/ta\//i, /wix\.com\/favicon\.ico/i, /static\.parastorage\.com\/client\/pfavico\.ico/i];
 
 const args = process.argv.slice(2);
 const only = args.flatMap((a, i) => (a === "--only" ? [args[i + 1]] : []));
@@ -69,6 +90,15 @@ const backgrounds = new Map(
     const m = (args[i + 1] ?? "").match(/^([^=]+)=#([0-9a-f]{6})$/i);
     if (!m) throw new Error(`--bg expects <id>=#rrggbb, got "${args[i + 1]}"`);
     return [[m[1], `#${m[2]}`] as [string, string]];
+  }),
+);
+const saved = new Map(
+  args.flatMap((a, i) => {
+    if (a !== "--saved") return [];
+    const v = args[i + 1] ?? "";
+    const eq = v.indexOf("=");
+    if (eq < 1) throw new Error(`--saved expects <id>=<file>, got "${v}"`);
+    return [[v.slice(0, eq), v.slice(eq + 1)] as [string, string]];
   }),
 );
 const sources = new Map(
@@ -318,7 +348,8 @@ async function logoFor(c: { id: string; name: string; website: string }): Promis
     try {
       const res = await get(cand.url, "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8");
       if (GENERIC.some((re) => re.test(res.url))) continue; // e.g. /favicon.ico redirecting to a CMS default
-      const dec = await decode(res.body, res.type, res.url);
+      // A hand-picked override may be a wordmark (up to 7:1), fitted onto the square as --source does.
+      const dec = await decode(res.body, res.type, res.url, cand.kind === "override" ? 7 : undefined);
       if (!dec) continue;
       if (!best || rank(dec.px) > rank(best.dec.px)) best = { cand: { ...cand, url: res.url }, dec };
       if (cand.kind === "override" || rank(dec.px) >= SIZE) break; // good enough; stop downloading
@@ -327,7 +358,7 @@ async function logoFor(c: { id: string; name: string; website: string }): Promis
     }
   }
   if (!best) return { error: homepageError ?? "no usable icon found" };
-  if (best.dec.px !== "svg" && best.dec.px < MIN_PX) return { error: `best icon is only ${best.dec.px}px (${best.cand.url})` };
+  if (best.dec.px !== "svg" && best.dec.px < (best.cand.kind === "override" ? MIN_SOURCE_PX : MIN_PX)) return { error: `best icon is only ${best.dec.px}px (${best.cand.url})` };
   const data = await encode(best.dec.img);
   const bleed = await fillsCorners(data);
   return {
@@ -338,7 +369,8 @@ async function logoFor(c: { id: string; name: string; website: string }): Promis
 
 /** --source: exactly the given image, through the same decode, size check and encode. */
 async function logoFromSource(c: { id: string }, url: string): Promise<{ entry: Entry; data: Buffer } | { error: string }> {
-  const res = await get(url, "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8");
+  const file = saved.get(c.id);
+  const res = file ? { body: readFileSync(file), type: /\.svg$/i.test(url) ? "image/svg+xml" : "", url } : await get(url, "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8");
   const dec = await decode(res.body, res.type, res.url, 7);
   if (!dec) return { error: `could not decode ${url}, or its shape is beyond 7:1` };
   if (dec.px !== "svg" && dec.px < MIN_SOURCE_PX) return { error: `image is only ${dec.px}px (${url})` };
@@ -353,6 +385,7 @@ async function logoFromSource(c: { id: string }, url: string): Promise<{ entry: 
 mkdirSync(outDir, { recursive: true });
 const known = new Set(charities.map((c) => c.id));
 for (const id of backgrounds.keys()) if (!sources.has(id)) throw new Error(`--bg ${id} needs a --source for it`);
+for (const id of saved.keys()) if (!sources.has(id)) throw new Error(`--saved ${id} needs the --source URL it was saved from`);
 for (const id of sources.keys()) if (!known.has(id)) throw new Error(`--source: unknown id ${id}`);
 const todo = charities.filter((c) => c.website && !REJECTED[c.id] && !sources.has(c.id) && (only.length ? only.includes(c.id) : missingOnly ? !manifest[c.id] : sources.size === 0));
 const failures: string[] = [];
@@ -386,7 +419,7 @@ for (const [id, url] of sources) {
 }
 // Our own models' evaluator page shows the site's own mark, rendered from its favicon.
 const OWN = "owner-charityevals";
-{
+if (!manifest[OWN] || (!missingOnly && !only.length && !sources.size)) {
   const dec = await decode(readFileSync(join(root, "public/favicon.svg")), "image/svg+xml", "/favicon.svg");
   if (dec) {
     const data = await encode(dec.img);

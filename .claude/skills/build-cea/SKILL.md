@@ -139,7 +139,7 @@ Copy `templates/<family>.json` to the output path and fill it in.
   "How this model was checked" (audit rounds and what changed). Model numbers in the summary, write-up
   and explainers are placeholders (`{{result}}`, `{{row:<id>}}`; docs/prose-numbers.md), never typed.
 - **Story** in the model file (docs/story.md).
-- **Charity record** `charities/<id>.json` if missing (`spending`, `lines`), giving routes (giving-routes skill).
+- **Charity record** `charities/<id>.json` if missing (`spending`, `lines`), logo (docs/logos.md), giving-routes skill.
 - **A template or family-doc gap** (a missing path, row or recipe): model this charity right, and write
   `.claude/skills/build-cea/templates/proposals/<date>-<slug>.md` (what, why, the diff) instead of a
   report note; the orchestrator applies proposals between waves (README.md there).
