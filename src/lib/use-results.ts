@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useReducer, useState, useSyncExternalStore } from "react";
 import { lib, rankedCharities } from "./data";
 import { assumptionValues, headline, type ResolvedModel } from "../engine/model";
+import { ideaName } from "../engine/attribution";
 import type { Charity } from "../engine/schema";
 import { sensitivity, type Sensitivity, type Flag } from "../engine/sensitivity";
 import { barLow, charityFigure, judgmentShare, modelFigure, modelFlags, modelRange, type CharityFigure, type EvaluatorFigure, type ModelFigure, type ProgrammeFigure } from "../engine/figures";
@@ -268,7 +269,7 @@ export function ideaResults({ pages, offPages }: { pages: Map<string, EvaluatorR
     const charity = lib.charities.get(m.charity)!;
     const p: ProgramResult = { program: "", central: r.central, low: r.low, high: r.high, result: r, locations: 1, locationBasis: "single" };
     out.push({
-      charity, primary: m.owner, central: r.central, low: r.low, high: r.high, barLow: r.low > 0 ? r.low : r.barLow, model: m, idea: ideaName(m, charity.name),
+      charity, primary: m.owner, central: r.central, low: r.low, high: r.high, barLow: r.low > 0 ? r.low : r.barLow, model: m, idea: ideaName(lib, m),
       evaluators: [{ owner: m.owner, basis: "single", central: r.central, low: r.low, high: r.high, programs: [p], flags: r.flags, theoretical: true }],
     });
   }
@@ -280,7 +281,7 @@ export function ideaResults({ pages, offPages }: { pages: Map<string, EvaluatorR
         if (!m.theoretical) continue;
         const barLow = p.low > 0 ? p.low : p.result.barLow;
         out.push({
-          charity, primary: e.owner, central: p.central, low: p.low, high: p.high, barLow, model: m, idea: ideaName(m, charity.name),
+          charity, primary: e.owner, central: p.central, low: p.low, high: p.high, barLow, model: m, idea: ideaName(lib, m),
           evaluators: [{ owner: e.owner, basis: "single", central: p.central, low: p.low, high: p.high, programs: [p], flags: p.result.flags, theoretical: true }],
         });
       }
@@ -288,14 +289,6 @@ export function ideaResults({ pages, offPages }: { pages: Map<string, EvaluatorR
   out.sort((a, b) => b.central - a.central);
   ideaCache.set(pages, out);
   return out;
-}
-
-/** "Neev: brick kiln energy efficiency to cut air pollution (Ambitious Impact, 2026 idea report)" reads
- * "Brick kiln energy efficiency to cut air pollution". */
-function ideaName(m: ResolvedModel, charity: string): string {
-  let s = m.name.replace(/\s*\([^)]*\)\s*$/, "").trim();
-  if (s.startsWith(`${charity}:`)) s = s.slice(charity.length + 1).trim();
-  return s ? s[0].toUpperCase() + s.slice(1) : m.name;
 }
 
 /** One evaluator's figure for a charity as its own pages show it: every programme, old estimates
