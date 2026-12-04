@@ -72,6 +72,28 @@
       "explainer": "The suffering a laying hen in a barn, aviary or free-range system goes through from keel bone fractures over her laying life, in suffering-adjusted days with no species weight (2026 version): the acute pain of each fracture and the weeks of pain while it heals, often badly. Most cage-free hens fracture their keel at least once by the end of lay, many several times.\n\nFrom Welfare Footprint's estimate for a hen with three fractures (about 160 hours of disabling pain, 2,250 of hurtful and 1,800 of annoying), weighted as the 2026 SADs weight pain intensities: about 34 days of disabling-pain equivalent, from 10 (fewer, later fractures, and the lower keel pain implied by ACE's 2026 figure for a whole cage-free hen) to 50 (Welfare Footprint's upper bounds). A model that averts part of hens' fractures multiplies the share of hens fractured, the share of that pain averted and this figure."
     },
     {
+      "id": "hen_keel_laying_cycle_years",
+      "domain": "positive",
+      "label": "Years of the laying cycle that the keel fracture pain figure covers",
+      "change": "the length of a laying hen's laying cycle, from the onset of lay to depopulation, over which sads_per_hen_keel_fractured_2026 counts her fractures: dividing by it turns that figure into a year's",
+      "unit": "years",
+      "format": "number",
+      "value": {
+        "low": 0.85,
+        "best": 0.96,
+        "high": 1.4
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Schuck-Paim, Negro-Calduch, Salinas-Salazar and Alonso (2021), Quantifying Pain in Laying Hens, chapter 3 (Welfare Footprint Project)",
+        "url": "https://welfarefootprint.org/publications/laying-hens-ch03.pdf",
+        "page": "p. 14",
+        "quote": "5,600 hours, considering an average cycle of 70 weeks, the onset of lay at 20 weeks, and 16 active hours per day",
+        "retrieved": "2026-12-01"
+      },
+      "explainer": "The 50 weeks from the onset of lay to depopulation that the shared keel fracture pain figure covers (Welfare Footprint's assumption: onset at 20 weeks, depopulation at 70), 0.96 years: dividing by it turns a laying cycle's keel fracture pain into a year's, since models count hens housed, about the hen-years lived each year. Range: from 0.85 (an earlier depopulation) to 1.4 (US flocks moulted and kept to about 90 weeks); the shared figure's three fractures are per cycle, so a longer cycle spreads them over more years."
+    },
+    {
       "id": "pain_weight_hurtful_2026",
       "domain": "share",
       "label": "Weight of a day of hurtful pain against a day of disabling pain (2026 SADs)",
@@ -238,6 +260,72 @@
         "retrieved": "2026-11-30"
       },
       "explainer": "The ceiling on the build-up of harder selection for broiler welfare: a line that stays fast-growing can close only the part of the gap to a slower-growing breed that selection reaches (lameness, heart and lung disorders, about half) and that its existing breeding goal has not already closed by the time the change runs (about a third). Our judgment: 17% of the breed change's gain (sads_per_broiler_bcc), from 5% to 50%."
+    },
+    {
+      "id": "layer_keel_selection_share_per_generation",
+      "domain": "share",
+      "label": "Share of a laying hen's keel fracture pain spared for each generation her breeder selects harder for bone and keel health",
+      "change": "one generation (about a year) of a layer breeding company putting more weight on bone strength and keel bone health in its commercial lines than its existing breeding goal, per commercial hen of the line, as a share of the keel fracture pain of a hen that fractures (sads_per_hen_keel_fractured_2026): the extra over the line under its existing goal",
+      "unit": "share / generation",
+      "format": "percent",
+      "value": {
+        "low": 0.002,
+        "best": 0.008,
+        "high": 0.03
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Duenk et al. (2025), Genetic analysis of keel bone fractures in laying hens housed in a quasi-commercial aviary, Poultry Science 104(12): 106067",
+        "url": "https://doi.org/10.1016/j.psj.2025.106067",
+        "quote": "supporting the feasibility of selection for reduced KBF susceptibility within commercial breeding programs",
+        "note": "Our judgment, step by step. (1) What selection can do: Bishop et al. (2000, British Poultry Science 41: 33-40, https://doi.org/10.1080/00071660086376) selected a commercial-origin line on a bone index (tibial and humeral strength, keel density; heritability 0.40): after three generations of divergent selection the lines were 25% apart in tibial strength and 19% in keel density, and humeral fractures six-fold apart (the abstract as a search summary gives it; the journal page refused this environment, to check against the page), about a third less fracture per generation in each direction at full selection weight. Keel fractures themselves are less heritable: 0.08 (0.22 on a log scale) in about 1,060 hens in a quasi-commercial aviary (Duenk et al. 2025, the source), and lines differ in susceptibility. (2) What a commitment adds: the breeders already include some welfare traits, with weights not published ('a wider range of traits relevant to hen welfare are now included within breeding goals', Fernyhough et al. 2019, https://doi.org/10.1007/s10806-019-09810-2), and Hy-Line and Lohmann co-fund research to make keel phenotypes selectable (the FFAR and Open Philanthropy keel bone programme, UC Davis, 31 August 2023). A substantial commitment, keel and bone health at about a tenth of the selection weight with radiographs of the pedigree hens, might cut fracture pain by about 2% to 3.5% a generation relative to the existing goal (a tenth of the full-weight response, halved for keel fractures' lower heritability at the low end); a token one by about 0.3%. A breeder's likeliest commitment is the cheaper one, so over the commitments won about 0.8% a generation (0.2% to 3%), matching the chance in the models, which is of any public, checkable commitment. The build-up stops at what selection can close (layer_keel_selection_max_share).",
+        "retrieved": "2026-12-04"
+      },
+      "explainer": "How much of a laying hen's keel bone fracture pain one generation of harder selection for bone strength and keel health spares: her breeding company puts more weight on these traits than its existing breeding goal does, in the commercial lines that supply most of the world's egg farms. A share of the pain of a hen that fractures her keel (facts: sad_factors.sads_per_hen_keel_fractured_2026), per hen, for each generation (about a year) of the extra selection.\n\nThe gain builds up: after n generations a hen carries n times this, until it levels off (facts: sad_factors.layer_keel_selection_buildup_generations), and never past what selection can close (sad_factors.layer_keel_selection_max_share). Models count it the site's way for a change that builds up and is brought forward.\n\nNo study measures this: the figure is our judgment, built from a bone-strength selection experiment, the heritability of keel fractures and the expected weight of a commitment won (the source's note). 0.8% a generation, from 0.2% to 3%."
+    },
+    {
+      "id": "layer_keel_selection_buildup_generations",
+      "domain": "positive",
+      "label": "Generations until the gain of harder selection for laying hens' bone and keel health levels off",
+      "change": "the generations (about a year each) over which the extra gain of a layer breeding goal that weighs bone strength and keel health more keeps growing before it levels off",
+      "unit": "generations",
+      "format": "number",
+      "value": {
+        "low": 5,
+        "best": 10,
+        "high": 20
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Kapell et al. (2012), Twenty-five years of selection for improved leg health in purebred broiler lines and underlying genetic parameters, Poultry Science",
+        "url": "https://doi.org/10.3382/ps.2012-02578",
+        "quote": "The prevalence of CT and HB decreased mainly in the first decade (range among lines -1.2 to -2.3% and -1.3 to -1.5% per year, respectively), after which it stabilized at low levels.",
+        "note": "Reference class: the nearest record of a breeder's selection on a skeletal welfare trait over decades, in broiler pure lines: some disorders fell mainly in the first decade (the quote), long-bone deformities still after 25 years. Laying hens' bone index responded steadily over three generations of selection with no sign of levelling (Bishop et al. 2000, https://doi.org/10.1080/00071660086376). Our judgment, as for broilers (broiler_welfare_selection_buildup_generations): 10 generations (one a year), from 5 to 20 (keel fractures' low heritability, 0.08 to 0.22, Duenk et al. 2025, slows the response).",
+        "retrieved": "2026-12-04"
+      },
+      "explainer": "How long the extra gain of a layer breeding goal that weighs bone strength and keel health more keeps growing, a generation (about a year) at a time, before it levels off: the gain of each generation (sad_factors.layer_keel_selection_share_per_generation) adds up over these generations. Our judgment, anchored on a breeder's 25 years of selecting broilers for leg health and a selection experiment on hens' bone strength: 10 generations, from 5 to 20."
+    },
+    {
+      "id": "layer_keel_selection_max_share",
+      "domain": "share",
+      "label": "Share of laying hens' keel fracture pain that harder selection can close",
+      "change": "the most that a layer breeding goal weighing bone strength and keel health more can, at its full build-up, spare a hen, as a share of the keel fracture pain of a hen that fractures (sads_per_hen_keel_fractured_2026)",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Fernyhough, Nicol, van de Braak, Toscano and Tønnessen (2019), The Ethics of Laying Hen Genetics, Journal of Agricultural and Environmental Ethics 33: 15-36",
+        "url": "https://doi.org/10.1007/s10806-019-09810-2",
+        "quote": "Studies suggest there is potential to utilise genetic selection techniques to improve rates of keel bone damage (Stratmann et al. 2016; Fleming et al. 2004) although this may be to the detriment of laying performance",
+        "note": "Our judgment: much of the fracture risk is the housing (perches, ramps and tiers that hens collide with or fall from), rearing (hens reared in aviaries fractured less, 41.6% against 60.3%, Casey-Trott et al. 2017, Poultry Science, as a search summary gives it, to check against the page) and the calcium demand of high lay, which selection on bone leaves; the genetic part is moderate (keel fractures' heritability 0.08 to 0.22, Duenk et al. 2025, https://doi.org/10.1016/j.psj.2025.106067; humeral fractures six-fold apart after three generations of divergent selection on bone strength, Bishop et al. 2000, a search summary, to check against the page). A third of the pain at the full build-up, from a tenth to a half.",
+        "retrieved": "2026-12-04"
+      },
+      "explainer": "The ceiling on the build-up of harder selection for laying hens' bone and keel health: selection reaches only the genetic part of fracture risk, while the housing, the hens' rearing and the calcium drain of high lay cause much of it. Our judgment: 30% of the keel fracture pain of a hen that fractures, from 10% to 50%."
     },
     {
       "id": "sads_per_meal_replaced",
