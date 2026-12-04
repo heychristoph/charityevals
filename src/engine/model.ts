@@ -1126,7 +1126,9 @@ export type Distribution = {
   conv?: number;
   /** For a model with single-event chances: the middle of the same draws with each chance counted at its
    * value instead of happening or not, as a multiple of the best guess. The risk factor divides by it, so
-   * the shape around the best guess is the smooth one's and a long shot's yes/no sits on top. */
+   * the shape around the best guess is the smooth one's and a long shot's yes/no sits on top. With rare
+   * events (a chance under 2%, montecarlo.ts RARE): the middle of those draws with the rare events missed,
+   * over the best guess with them missed, so a positive long shot never lowers the headline. */
   middle?: number;
   /** At the defaults, from the one-at-a-time sensitivity (src/engine/sensitivity.ts): the share of the
    * uncertainty from judgment calls and shared assumptions, and how many inputs on the result's path have
