@@ -3,7 +3,19 @@
   "name": "Research on finding effective interventions in the Global South: a new charity that explores field tests across Asia, Africa and Latin America, research embedded with the largest funders and randomised trials in India and Brazil, then runs the best (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"MEX":0.1787,"BRA":0.2505,"CHL":0.0349,"CHN":0.099,"IDN":0.0553,"THA":0.0482,"IND":0.2358,"EGY":0.0157,"KEN":0.0273,"NGA":0.0273,"ZAF":0.0273},
+  "beneficiaries": {
+    "MEX": 0.1787,
+    "BRA": 0.2505,
+    "CHL": 0.0349,
+    "CHN": 0.099,
+    "IDN": 0.0553,
+    "THA": 0.0482,
+    "IND": 0.2358,
+    "EGY": 0.0157,
+    "KEN": 0.0273,
+    "NGA": 0.0273,
+    "ZAF": 0.0273
+  },
   "beneficiaries_note": "Our idea model: the farmed animal spending its research changes. The new charity explores three versions and runs the one it picks, so split by how often the simulation ends up running each (about 0.3 each for the first two and 0.4 for the third): two (field tests across the regions, research embedded with the largest funders) change spending in Asia, Africa and Latin America, weighted by where Stray Dog Institute's 2024 survey found it spent (Fig. 7 by region, Israel and Singapore out; within a region by the countries Fig. 8 names; Sub-Saharan Africa split equally over Kenya, Nigeria and South Africa and Northern Africa's remainder to Egypt, a judgment); the third (randomised trials) 68% in India and Brazil, split equally, and 32% elsewhere in the regions on the same weights without the two countries (its spending informed abroad, 0.7 × 3%, against 0.3 × 15% at home). The animal-welfare portfolio and the shifted money's counterfactual are read as destinations without their own weight (destination_reads).",
   "destination_reads": [
     "cause:animal-welfare",
@@ -383,12 +395,32 @@
       "explainer": "The years counted after the exploration and the first results, when the research informs decisions within the five years. The use of its studies after the fifth year is counted in the next row; work the charity does after the fifth year isn't (the dollar is a share of the first five years' budget)."
     },
     {
+      "id": "post_budget_use_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Use of each published study after the fifth year, as a share of the per-study count",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Ambitious Impact (3 August 2026), AIM's first ever dedicated animal welfare incubation program",
+        "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
+        "quote": "frontier problems rather than fully-scoped solutions",
+        "retrieved": "2026-12-04"
+      },
+      "explainer": "Our judgment: each published study's use after the fifth year, as a share of counting every study in full for the site's years a won change counts from its first use (the per-study count, as foundational-animal-welfare-research counts its studies; 1 here). The anchors' informed money (Animal Ask's advice to its partners, Rethink Priorities' commissioned work) includes the charity presenting its results to the groups that use them, which the counted budget no longer pays for after year five, so a study is used less once the charity stops presenting it. Half, from a quarter (results are rarely read without someone presenting them) to the full per-study count (results keep being found and used as when presented). Studies come out evenly over the years used, so the stock published at the end of the fifth year is twice the years' average; the after-year-five term divides this share by a half for that."
+    },
+    {
       "id": "regions_years_used_discounted",
       "section": "reach",
       "label": "Field tests across the three regions: years of use counted, within the five years and the studies' use after them, discounted from the gift",
       "format": "number",
-      "formula": "if(regions_years_used > 0, pv_annuity_due(1, $discount_rate, regions_years_used) * (1 + $discount_rate) ^ -(regions_years_until_first_use + exploration_delay) + pv_annuity_due(1, $discount_rate, $win_years_counted - regions_years_used * 0.5) * (1 + $discount_rate) ^ -years_counted, 0)",
-      "explainer": "Each year of use within the years counted, discounted at the shared rate from when the money is given, plus the use of the studies already published at the end of the fifth year. A study's finding keeps informing decisions after the budget that bought it ends, so, as the site's other research ideas count each study's use (foundational-animal-welfare-research and animal-welfare-academic-research; build-idea-cea I1, Convention 3), each study counts for the site's years a won change counts ($win_years_counted) from its first use. Studies come out evenly over the years used, so at the end of the fifth year the average one has $win_years_counted less half those years left: the studies then inform the same share of decisions as on average before, for that long, counted from the end of the fifth year and discounted from the gift. That share is the years' average, not the stock's higher level at the end of the fifth year (twice the average if it grew evenly from nothing): part of the use within the five years comes from the charity presenting its results to the deciders, which the budget counted no longer buys after them, so this is the lower way to count the stock. No study counts for more than its own years. Studies first used after the fifth year are not counted (the row is 0 if the wait runs past it)."
+      "formula": "if(regions_years_used > 0, pv_annuity_due(1, $discount_rate, regions_years_used) * (1 + $discount_rate) ^ -(regions_years_until_first_use + exploration_delay) + pv_annuity_due(1, $discount_rate, $win_years_counted - regions_years_used * 0.5) * (1 + $discount_rate) ^ -years_counted * post_budget_use_share / 0.5, 0)",
+      "explainer": "Each year of use within the years counted, discounted at the shared rate from when the money is given, plus the use of the studies already published at the end of the fifth year. A study's finding keeps informing decisions after the budget that bought it ends, so, as the site's other research ideas count each study's use (foundational-animal-welfare-research and animal-welfare-academic-research; build-idea-cea I1, Convention 3), each study counts for the site's years a won change counts ($win_years_counted) from its first use. Studies come out evenly over the years used, so at the end of the fifth year the average one has $win_years_counted less half those years left: the studies then inform the same share of decisions as on average before, for that long, counted from the end of the fifth year and discounted from the gift. That share is the years' average, not the stock's higher level at the end of the fifth year (twice the average if it grew evenly from nothing): part of the use within the five years comes from the charity presenting its results to the deciders, which the budget counted no longer buys after them, so this is the lower way to count the stock. No study counts for more than its own years. Studies first used after the fifth year are not counted (the row is 0 if the wait runs past it). After the fifth year each study counts at post_budget_use_share of the per-study count (half at the best guess), as the charity no longer presents it."
     },
     {
       "id": "regions_counterfactual_adj",
@@ -517,8 +549,8 @@
       "section": "reach",
       "label": "Research embedded with the largest funders: years of use counted, within the five years and the studies' use after them, discounted from the gift",
       "format": "number",
-      "formula": "if(funders_years_used > 0, pv_annuity_due(1, $discount_rate, funders_years_used) * (1 + $discount_rate) ^ -(funders_years_until_first_use + exploration_delay) + pv_annuity_due(1, $discount_rate, $win_years_counted - funders_years_used * 0.5) * (1 + $discount_rate) ^ -years_counted, 0)",
-      "explainer": "Each year of use within the years counted, discounted at the shared rate from when the money is given, plus the use of the studies already published at the end of the fifth year. A study's finding keeps informing decisions after the budget that bought it ends, so, as the site's other research ideas count each study's use (foundational-animal-welfare-research and animal-welfare-academic-research; build-idea-cea I1, Convention 3), each study counts for the site's years a won change counts ($win_years_counted) from its first use. Studies come out evenly over the years used, so at the end of the fifth year the average one has $win_years_counted less half those years left: the studies then inform the same share of decisions as on average before, for that long, counted from the end of the fifth year and discounted from the gift. That share is the years' average, not the stock's higher level at the end of the fifth year (twice the average if it grew evenly from nothing): part of the use within the five years comes from the charity presenting its results to the deciders, which the budget counted no longer buys after them, so this is the lower way to count the stock. No study counts for more than its own years. Studies first used after the fifth year are not counted (the row is 0 if the wait runs past it)."
+      "formula": "if(funders_years_used > 0, pv_annuity_due(1, $discount_rate, funders_years_used) * (1 + $discount_rate) ^ -(funders_years_until_first_use + exploration_delay) + pv_annuity_due(1, $discount_rate, $win_years_counted - funders_years_used * 0.5) * (1 + $discount_rate) ^ -years_counted * post_budget_use_share / 0.5, 0)",
+      "explainer": "Each year of use within the years counted, discounted at the shared rate from when the money is given, plus the use of the studies already published at the end of the fifth year. A study's finding keeps informing decisions after the budget that bought it ends, so, as the site's other research ideas count each study's use (foundational-animal-welfare-research and animal-welfare-academic-research; build-idea-cea I1, Convention 3), each study counts for the site's years a won change counts ($win_years_counted) from its first use. Studies come out evenly over the years used, so at the end of the fifth year the average one has $win_years_counted less half those years left: the studies then inform the same share of decisions as on average before, for that long, counted from the end of the fifth year and discounted from the gift. That share is the years' average, not the stock's higher level at the end of the fifth year (twice the average if it grew evenly from nothing): part of the use within the five years comes from the charity presenting its results to the deciders, which the budget counted no longer buys after them, so this is the lower way to count the stock. No study counts for more than its own years. Studies first used after the fifth year are not counted (the row is 0 if the wait runs past it). After the fifth year each study counts at post_budget_use_share of the per-study count (half at the best guess), as the charity no longer presents it."
     },
     {
       "id": "funders_counterfactual_adj",
@@ -660,8 +692,8 @@
       "section": "reach",
       "label": "Randomised trials in India and Brazil: years of use counted, within the five years and the studies' use after them, discounted from the gift",
       "format": "number",
-      "formula": "if(trials_years_used > 0, pv_annuity_due(1, $discount_rate, trials_years_used) * (1 + $discount_rate) ^ -(trials_years_until_first_use + exploration_delay) + pv_annuity_due(1, $discount_rate, $win_years_counted - trials_years_used * 0.5) * (1 + $discount_rate) ^ -years_counted, 0)",
-      "explainer": "Each year of use within the years counted, discounted at the shared rate from when the money is given, plus the use of the studies already published at the end of the fifth year. A study's finding keeps informing decisions after the budget that bought it ends, so, as the site's other research ideas count each study's use (foundational-animal-welfare-research and animal-welfare-academic-research; build-idea-cea I1, Convention 3), each study counts for the site's years a won change counts ($win_years_counted) from its first use. Studies come out evenly over the years used, so at the end of the fifth year the average one has $win_years_counted less half those years left: the studies then inform the same share of decisions as on average before, for that long, counted from the end of the fifth year and discounted from the gift. That share is the years' average, not the stock's higher level at the end of the fifth year (twice the average if it grew evenly from nothing): part of the use within the five years comes from the charity presenting its results to the deciders, which the budget counted no longer buys after them, so this is the lower way to count the stock. No study counts for more than its own years. Studies first used after the fifth year are not counted (the row is 0 if the wait runs past it)."
+      "formula": "if(trials_years_used > 0, pv_annuity_due(1, $discount_rate, trials_years_used) * (1 + $discount_rate) ^ -(trials_years_until_first_use + exploration_delay) + pv_annuity_due(1, $discount_rate, $win_years_counted - trials_years_used * 0.5) * (1 + $discount_rate) ^ -years_counted * post_budget_use_share / 0.5, 0)",
+      "explainer": "Each year of use within the years counted, discounted at the shared rate from when the money is given, plus the use of the studies already published at the end of the fifth year. A study's finding keeps informing decisions after the budget that bought it ends, so, as the site's other research ideas count each study's use (foundational-animal-welfare-research and animal-welfare-academic-research; build-idea-cea I1, Convention 3), each study counts for the site's years a won change counts ($win_years_counted) from its first use. Studies come out evenly over the years used, so at the end of the fifth year the average one has $win_years_counted less half those years left: the studies then inform the same share of decisions as on average before, for that long, counted from the end of the fifth year and discounted from the gift. That share is the years' average, not the stock's higher level at the end of the fifth year (twice the average if it grew evenly from nothing): part of the use within the five years comes from the charity presenting its results to the deciders, which the budget counted no longer buys after them, so this is the lower way to count the stock. No study counts for more than its own years. Studies first used after the fifth year are not counted (the row is 0 if the wait runs past it). After the fifth year each study counts at post_budget_use_share of the per-study count (half at the best guess), as the charity no longer presents it."
     },
     {
       "id": "trials_counterfactual_adj",
