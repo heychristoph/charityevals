@@ -311,6 +311,8 @@ const OURS: Record<string, { b: Beneficiaries; note: string }> = {
   "ambitious-impact-charityevals": { b: "destinations", note: "Founds charities: each charity it launched, read live, brings its own countries." },
   "giving-what-we-can-charityevals": { b: "destinations", note: "Moves money: each recipient its donors give to, read live, brings its own countries." },
   "80000-hours-charityevals": { b: "destinations", note: "Moves people: each cause its plan changes go into, read live, brings its own countries." },
+  "consultants-for-impact-charityevals": { b: "destinations", note: "Moves people: each cause its career transitions go into, read live, brings its own countries." },
+  "first-domino-charityevals": { b: "destinations", note: "Our idea model: founds talent and giving organisations, valued at the causes their people and money go to, read live, each bringing its own countries." },
   "givewell-charityevals": { b: "destinations", note: "Moves money: each charity it funds, read live, brings its own countries." },
   "effektiv-spenden-charityevals": { b: "destinations", note: "Moves money: each recipient its donors give to, read live, brings its own countries." },
   "one-for-the-world-charityevals": { b: "destinations", note: "Moves money: each recipient its donors give to, read live, brings its own countries." },
