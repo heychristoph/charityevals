@@ -12,7 +12,7 @@
  "theoretical": {
   "reason": "An idea for a new charity that no one runs yet: Ambitious Impact names talent meta-charities that move new talent into the animal movement among the problems for its 2027 animal welfare incubation round.",
   "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
-  "checked": "2026-11-29"
+  "checked": "2026-12-04"
  },
  "summary": "An idea, not a charity: Ambitious Impact names talent meta-charities that move new talent into the animal movement among the problems for its 2027 animal welfare round, with no example for this one; this model fills it in, as our version, as a charity that pays for nine-month entry roles for people new to animal advocacy at vetted farmed-animal organisations and mentors them into permanent jobs, the step after the courses and fellowships others already run (Animal Advocacy Careers, Anima International), which none now funds. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, the apprentices' work valued at the host organisations' live result and each permanent career change by the site's shared career-change step, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The biggest uncertainties are whether the movement gains work from new people or only fills junior jobs it would have filled anyway, and what a newcomer achieves in a funded role: the result is mostly uncertainty, its range spanning about tenfold, and with no charity's data yet it carries the site's missing-data discount.",
  "source": {
@@ -64,6 +64,30 @@
    "url": "https://docs.google.com/spreadsheets/d/1i3RAtRytLMSrSRFB6mHGxRI6B2XDS2Ok1fiKniOszwk/edit",
    "type": "model",
    "note": "Suggested first-year and at-scale fixed costs of a new charity."
+  },
+  {
+   "title": "New Roots Institute, Empowering the next generation of leaders to end factory farming (EA Forum, November 2025)",
+   "url": "https://forum.effectivealtruism.org/posts/FgEbh2RdNYPmSGwwF/empowering-the-next-generation-of-leaders-to-end-factory",
+   "type": "evaluation",
+   "note": "A version not modelled, already run in the US: a student fellowship ('600+ alumni across 300+ schools in 26 countries'; '23% of alumni have obtained an anti–factory farming position'); the anchor for a university funnel's conversion."
+  },
+  {
+   "title": "The Navigation Fund, Coefficient Giving and Mobius, Request for proposals: US college farm animal advocacy program (EA Forum, March 2026)",
+   "url": "https://forum.effectivealtruism.org/posts/8ALccXGPfhAfqGdz5/request-for-proposals-us-college-farm-animal-advocacy",
+   "type": "evaluation",
+   "note": "A version not modelled, funded in the US from 2026/27: 'up to $250,000 per year' for a two-year pilot seeding student groups at 'up to 11 US target universities'."
+  },
+  {
+   "title": "Animal Advocacy Africa, 2025 review and strategic plans (EA Forum, December 2025)",
+   "url": "https://forum.effectivealtruism.org/posts/nBzebJ3sX7oucFc2r/animal-advocacy-africa-s-2025-review-and-strategic",
+   "type": "evaluation",
+   "note": "Existing work for the Global South version: a training programme (406 applications, 19 accepted), career advising and a Nigeria fellowship pilot; 'the ecosystem's limited capacity to absorb many new organisations at once'."
+  },
+  {
+   "title": "Open Philanthropy (now Coefficient Giving), grants to People For Animals Uttarakhand for a farm animal welfare movement-building fellowship (2021 to 2024)",
+   "url": "https://www.openphilanthropy.org/organization-name/people-for-animals-uttarakhand/",
+   "type": "data",
+   "note": "Existing work for the Global South version in India: a ten-month fellowship with Humane Society International India that 'trains fellows and places them in animal welfare jobs and internships' (2024: about $248,632 over two years). Read from search summaries (the page redirects to coefficientgiving.org, not reachable here): to check against the page."
   }
  ],
  "sections": [
@@ -869,5 +893,188 @@
    "row": "uov_per_dollar",
    "unit": "uov"
   }
- }
+ },
+ "routes": [
+  {
+   "route": "Apprentices' work in the funded roles at the host organisations",
+   "actor": "host farmed-animal organisations and the apprentices",
+   "outcome": "animal advocacy work done",
+   "sign": "good",
+   "share": 0.72,
+   "decision": "modelled",
+   "rows": [
+    "placement_work_value"
+   ],
+   "note": "The charity's own spending on the roles, valued at a newcomer's share of what the host's average dollar does (placement_productivity, net of supervision): most of the result."
+  },
+  {
+   "route": "Apprentices who stay on in permanent animal advocacy jobs",
+   "actor": "apprentices, their later employers",
+   "outcome": "career changes into animal advocacy",
+   "sign": "good",
+   "share": 0.07,
+   "decision": "modelled",
+   "rows": [
+    "careers_changed",
+    "career_change_value",
+    "careers_value"
+   ],
+   "note": "The shared career-change step at the mobiliser's share, for the share caused and the share that adds work to a job market that is mostly funding-constrained (jobs_added_share)."
+  },
+  {
+   "route": "Hosts that would have hired anyway",
+   "actor": "host organisations",
+   "outcome": "animal advocacy work done",
+   "sign": "good",
+   "share": 0.15,
+   "decision": "left-out",
+   "note": "A host that drops a planned hire because the charity pays for a role turns that part of the funding into a grant worth the host's full dollar, more than the newcomer's work counted; quick estimate: a sixth of hosts × 1.5 times the role's counted value, about 15% of the total. Left out, so the result is understated."
+  },
+  {
+   "route": "Better work by better hires",
+   "actor": "host organisations",
+   "outcome": "animal advocacy work done",
+   "sign": "good",
+   "share": 0.03,
+   "decision": "left-out",
+   "note": "Apprentices who stay may do better work than the person who would otherwise have been hired; the career step counts only the pay given up. No anchor; a few per cent, raising the result."
+  },
+  {
+   "route": "Apprentices who rise to senior roles",
+   "actor": "apprentices",
+   "outcome": "career changes into animal advocacy",
+   "sign": "good",
+   "share": 0.02,
+   "decision": "left-out",
+   "note": "A few newcomers may become the managers and leaders the movement lacks, beyond the shared career years counted; a small share of the careers' value, raising the result."
+  },
+  {
+   "route": "Side effects: apprentices who leave but give or volunteer, hosts that learn to bring in newcomers",
+   "actor": "former apprentices, hosts",
+   "outcome": "animal advocacy work done",
+   "sign": "good",
+   "share": 0.004,
+   "decision": "catch-all",
+   "note": "careers_side_benefits, 5% (0 to 20%) of the careers' value."
+  },
+  {
+   "route": "Weak hires that cost hosts more than they give",
+   "actor": "host organisations",
+   "outcome": "animal advocacy work done",
+   "sign": "harm",
+   "share": 0.02,
+   "decision": "left-out",
+   "note": "A newcomer who fails can take more supervision than the work is worth or harm a campaign; the supervision time is netted in placement_productivity (whose low end is 15%), the rest left out, lowering the result by a few per cent."
+  },
+  {
+   "route": "People drawn away from other good work",
+   "actor": "apprentices",
+   "outcome": "career changes into animal advocacy",
+   "sign": "harm",
+   "decision": "ruled-out",
+   "note": "The same change as the career step: a career change is valued only by the pay given up, net of where the person would otherwise have worked, so nothing is added or taken here."
+  },
+  {
+   "route": "Money moved to animal organisations",
+   "actor": "funders",
+   "outcome": "money moved",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "Not this version's work: the charity runs no giving programme; the roles' pay is its own spending, in the cost."
+  },
+  {
+   "route": "Version: career-focused fellowships and groups at UK and European universities (top of the funnel)",
+   "actor": "students, university groups",
+   "outcome": "career changes into animal advocacy",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "A version not chosen, sized through this model's career chain on the same budget: about $4,000 a fellow ($2,000 to $10,000), 15% of fellows taking an animal advocacy job (5% to 30%; New Roots Institute's selected US fellows: 23% of alumni), 30% caused, a five-and-a-half-year wait. Its whole value runs through the career step (mobiliser's share and the share that adds work), with no funded work: about 0.4 times the modelled version per dollar, ahead in about one draw in nine. In the US it is run: New Roots Institute's fellowship and a 2026 funders' pilot seeding groups at up to 11 universities."
+  },
+  {
+   "route": "Version: funded entry roles in the Global South (Brazil, Indonesia, Nigeria, Kenya)",
+   "actor": "farmed-animal groups in those countries",
+   "outcome": "animal advocacy work done",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "A version not chosen: roles cost about $8,000 a year ($4,000 to $15,000), so the same money funds more apprentices, but hosts' capacity caps them (about 30 a year; Animal Advocacy Africa notes the ecosystem's limited capacity to absorb new organisations), the fixed costs stay, and the destinations the work is valued at, on this site's live figures, do less per dollar than the whole portfolio; a higher share adding work and caused does not make up for it. About 0.35 times the modelled version per dollar, ahead in about one draw in fifty. In India it is run: People For Animals Uttarakhand's fellowship with Humane Society International India places fellows in jobs and internships."
+  },
+  {
+   "route": "Version: a mid-funnel bootcamp that places its graduates",
+   "actor": "career changers, hiring organisations",
+   "outcome": "career changes into animal advocacy",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "A version not chosen: an eight- to twelve-week course with stipends (about $8,000 a participant) and placement help, employers paying the jobs; 40% placed, 25% caused. All through the career step: about 0.4 times the modelled version per dollar. Close to existing work: the Campaigner's Edge course, Anima International's fellowship, Animal Advocacy Careers' advising."
+  },
+  {
+   "route": "Version: a scaled free online course",
+   "actor": "people new to the cause",
+   "outcome": "career changes into animal advocacy",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "Run already: Animal Advocacy Careers' free course and facilitated cohorts, after which 30 people changed careers, fewer than 5 with its major influence."
+  },
+  {
+   "route": "Version: explore the funnel, the Global South roles and a bootcamp first, then pick",
+   "actor": "the founders",
+   "outcome": "animal advocacy work done",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "The explore-then-pick form (idea-rows I11), sized on the quick estimates above: with the founders picking the truly best 70% of the time and the runner-up otherwise, exploring the funded roles with the funnel and the bootcamp comes to about 0.8 to 0.9 times the funded roles alone (the runner-up's share costs more than the rare swaps gain), and even always picking the best would add under a tenth. So the model bets on the funded roles."
+  },
+  {
+   "route": "AI systems",
+   "outcome": "animal advocacy work done",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "No link: the charity's work reaches people, not AI systems."
+  }
+ ],
+ "gaps": [
+  {
+   "what": "Hosts that would have hired anyway",
+   "handling": "left-out",
+   "share": 0.15,
+   "of": "result",
+   "note": "The funded roles are taken as extra to the hosts' plans; a host that drops a planned hire turns part of the funding into a grant worth the host's full dollar, more than the newcomer's work counted. Perhaps a sixth of the result; leaving it out understates the result."
+  },
+  {
+   "what": "Better work by better hires",
+   "handling": "left-out",
+   "share": 0.03,
+   "of": "result",
+   "note": "Only the pay the apprentices who stay give up is counted, not any better work than whoever would have been hired; a few per cent, raising the result."
+  },
+  {
+   "what": "Apprentices who rise to senior roles",
+   "handling": "left-out",
+   "share": 0.02,
+   "of": "result",
+   "note": "Leaders the movement lacks, beyond the shared career years; small, raising the result."
+  },
+  {
+   "what": "Side effects: apprentices who leave but give or volunteer, hosts that learn to bring in newcomers",
+   "handling": "catch-all",
+   "share": 0.004,
+   "of": "result",
+   "note": "careers_side_benefits: 5% (0 to 20%) of the careers' value."
+  },
+  {
+   "what": "Weak hires that cost hosts more than they give",
+   "handling": "left-out",
+   "share": 0.02,
+   "of": "result",
+   "note": "Beyond the supervision time netted in placement_productivity; a few per cent, lowering the result."
+  },
+  {
+   "what": "The apprentices' forgone pay during the funded roles",
+   "handling": "left-out",
+   "note": "Small beside the roles' pay; would raise the result slightly."
+  },
+  {
+   "what": "Other versions of the idea: a university funnel, funded roles in the Global South, a bootcamp, exploring before picking",
+   "handling": "left-out",
+   "note": "Sized through this model's chain on the same budget (routes): career-focused fellowships at UK and European universities about 0.4 times the version modelled per dollar, funded entry roles in Brazil, Indonesia, Nigeria and Kenya about 0.35 times, a bootcamp that places graduates about 0.4 times; exploring among them first, then picking, about 0.8 to 0.9 times the funded roles alone. Alternatives, not additions: leaving them out doesn't lower the result; a version found stronger later would raise it."
+  }
+ ]
 }
