@@ -1,6 +1,6 @@
 # Audit: keel-bone-fractures-charityevals, round 2
 Result: 3.435 ced/$ = 3.922e-4 years of healthy life per 1,000 dollars (range 0.000–0.008572, 79% of draws at or below zero, as audit-model prints them: the page's); cause median 2.199e-4 (×1.783). Verdict: pass.
-Model-sha: 065c0f971b593d994af696f552d032f68d8e396bc2c89691d7e51c5d84f06c63
+Model-sha: c322f82d2d7353ab88ff9e2b938f909a50bd534266a66eed068bd73b6486970a
 Rules: 0.5.11
 Scope: a scoped verification (round 2) of the round-1 fixes in commit 6d310ab8 (`git diff HEAD~1 -- models facts writeups src`): facts/sad_factors.json (the keel fact restated, two new intensity weights), the model, src/engine/normalization-waivers.json and the write-up. The idea and its scope are unchanged from round 1: one certification scheme in Germany, the UK and the US adopts a flock limit on keel fractures within the new charity's first five years, budget $1.794M, reach 226.5M cage-free hens × 15% under the adopting scheme.
 Preflight: pass (no blocking line). Lows only: the simulation isn't stored and usage.json is stale (expected, not regenerated), and the prose types `missing_data_adj` as "50%" (the write-up's cross-check; see below). audit-model: own ranges span 6,518× (named in the summary now).
@@ -41,3 +41,5 @@ Peers (audit only, never in site text): ×1.78 the ranked animal-welfare median.
 What would most improve the model is the tension the fact's note already names. On the 2026 basis, Welfare Footprint's keel pain alone (about 28 SADs a fractured-hen-year) is more than ACE's 12.6 for a cage-free hen's whole year. The best is Welfare Footprint's and the low end is ACE's. A source that reconciles the two (how AIM's v2 SADs count keel pain in the cage-free hen) would narrow the fact's range. Separately, the owner pass restating the other "2026 SADs" facts on the shared weights (round 1's 1(e)).
 
 Re-stamped (1 Dec 2026): round 2 lows N1-N3 fixed: wording and the side effect's quote only, no value changed. Mechanical: headline unchanged, against 6d310ab8.
+
+Re-stamped (4 Dec 2026): Shared figures moved to facts without changing values (carp water-testing share averted; hen keel laying-cycle years), read by the steelmanned China and breeding ideas. Mechanical: headline unchanged, against origin/main.
