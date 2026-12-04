@@ -59,3 +59,15 @@ describe("the risk-weighted results the simulation stores", () => {
     for (let i = 1; i < d.rw!.length; i++) expect(d.rw![i]).toBeLessThanOrEqual(d.rw![i - 1]);
   });
 });
+
+describe("a stored shape that is absurd", () => {
+  // Toys for Tots' stored shape before the guard: one draw in a thousand at 4 × 10^38 the best guess.
+  const rw = RISK_POWERS.map((a) => 4.345e35 / 10 ** (3 * (a - 1)));
+  const toys = buildLibrary([model("toys")], assumptions, [], [], [], { distributions: { toys: { q: Q, mean: 4.345e35, zero: 0, rw } } });
+  it("is never read by the risk setting: the model counts at its best guess", () => {
+    const t = toys.models.get("toys")!;
+    const sure = headline(toys, t, at(RISK_OFF));
+    for (const v of [1, 3, 10]) expect(headline(toys, t, at(v))).toBe(sure);
+  });
+});
+
