@@ -3,7 +3,11 @@
   "name": "Slowing down insect farming in LMICs: a new advocacy group that compares Kenya, China and Vietnam and works against public support for insect farms in the one it picks (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"KEN":0.34,"CHN":0.33,"VNM":0.33},
+  "beneficiaries": {
+    "KEN": 0.34,
+    "CHN": 0.33,
+    "VNM": 0.33
+  },
   "beneficiaries_note": "Our idea model: the new advocacy group explores Kenya, China and Vietnam, where the insects it would keep from being farmed are raised, and works in the one it picks; split evenly as the pick isn't known.",
   "template": "policy-research-meta",
   "estimate_basis": "marginal",
@@ -161,23 +165,11 @@
     },
     {
       "id": "exploration_extra_cost",
-      "domain": "positive",
       "section": "cost",
       "label": "Extra cost of exploring several countries before picking one (US dollars)",
       "format": "usd",
-      "value": {
-        "low": 20000,
-        "best": 50000,
-        "high": 120000
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Ambitious Impact (3 August 2026), AIM's first ever dedicated animal welfare incubation program",
-        "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
-        "quote": "frontier problems rather than fully-scoped solutions",
-        "retrieved": "2026-12-04"
-      },
-      "explainer": "Our judgment: Ambitious Impact's 2027 round incubates frontier problems rather than fully scoped solutions, and the idea's title leaves the country open, so the founders spend the first months comparing candidate countries (here Kenya, China and Vietnam) before committing: scoping trips, conversations with researchers, officials, financiers and producers in each, and a few weeks of a local consultant's time in each. About $50,000 on top of the shared first-year budget; from $20,000 (desk research and calls) to $120,000 (longer scoping visits in all three)."
+      "explainer": "The shared figure (facts: new_charity.exploration_extra_cost_field): the founders' exploration of the candidates before committing to one, on top of the shared first-year budget. Trips to the producers or officials of each candidate and a few weeks of a consultant's time on each: about $60,000, from $20,000 to $150,000.",
+      "formula": "@new_charity.exploration_extra_cost_field"
     },
     {
       "id": "fixed_costs_at_scale",
@@ -336,23 +328,11 @@
     },
     {
       "id": "exploration_delay",
-      "domain": "positive",
       "section": "effect",
       "label": "Extra wait for exploring before picking a country (years)",
       "format": "number",
-      "value": {
-        "low": 0.25,
-        "best": 0.5,
-        "high": 1
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Ambitious Impact (3 August 2026), AIM's first ever dedicated animal welfare incubation program",
-        "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
-        "quote": "frontier problems rather than fully-scoped solutions",
-        "retrieved": "2026-12-04"
-      },
-      "explainer": "Our judgment: comparing three countries before committing takes about six months more than starting in one, from three months (the comparison is clear early) to a year. Added to each candidate's wait."
+      "explainer": "The shared figure (facts: new_charity.exploration_delay): Ambitious Impact funds about three months of exploration before seed funding, so the exploration adds about a quarter of a year to each candidate's wait, from about a month to nine months.",
+      "formula": "@new_charity.exploration_delay"
     },
     {
       "id": "share_of_rearing_lived",
@@ -1393,7 +1373,7 @@
       "section": "adjustments",
       "label": "Share of the budget a failing charity spends",
       "format": "percent",
-      "formula": "(budget_year_1 + (@new_charity.closing_years - 1) * later_year_budget) / total_expenses",
+      "formula": "(budget_year_1 + exploration_extra_cost + (@new_charity.closing_years - 1) * later_year_budget) / total_expenses",
       "explainer": "A charity that closes spends its first years' budget before it does: the shared years a closing new charity runs (facts: new_charity.closing_years, about two) out of the five counted."
     },
     {

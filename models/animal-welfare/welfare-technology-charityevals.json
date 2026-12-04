@@ -3,7 +3,10 @@
   "name": "Welfare technology development: a new charity that explores four technologies in Asia (in-ovo sexing, shrimp and fish stunning, pond oxygen sensors) and brings the best to producers (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"CHN":0.72,"BGD":0.28},
+  "beneficiaries": {
+    "CHN": 0.72,
+    "BGD": 0.28
+  },
   "beneficiaries_note": "Our idea model, by share of the result at the defaults: the candidates picked at the best guesses, shrimp stunning in China and pond oxygen sensors in Bangladesh.",
   "template": "corporate-campaign",
   "estimate_basis": "marginal",
@@ -184,23 +187,11 @@
     },
     {
       "id": "exploration_extra_cost",
-      "domain": "positive",
       "section": "cost",
       "label": "Extra cost of exploring several technologies before picking one (US dollars)",
       "format": "usd",
-      "value": {
-        "low": 20000,
-        "best": 60000,
-        "high": 150000
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Ambitious Impact (3 August 2026), AIM's first ever dedicated animal welfare incubation program",
-        "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
-        "quote": "frontier problems rather than fully-scoped solutions",
-        "retrieved": "2026-12-04"
-      },
-      "explainer": "Our judgment: Ambitious Impact's 2027 round incubates frontier problems rather than fully scoped solutions, so the founders spend the first months comparing candidate technologies (here in-ovo sexing in India, shrimp stunning in China, fish stunning in Vietnam and water-quality technology in Bangladesh) before committing: scoping trips to hatcheries and processors in three countries, conversations with technology providers, and a few weeks of a consultant's or researcher's time on each. About $60,000 on top of the shared first-year budget; from $20,000 (desk research and calls) to $150,000 (a small pilot of two technologies)."
+      "explainer": "The shared figure (facts: new_charity.exploration_extra_cost_field): the founders' exploration of the candidates before committing to one, on top of the shared first-year budget. Trips to the producers or officials of each candidate and a few weeks of a consultant's time on each: about $60,000, from $20,000 to $150,000.",
+      "formula": "@new_charity.exploration_extra_cost_field"
     },
     {
       "id": "fixed_costs_at_scale",
@@ -317,23 +308,11 @@
     },
     {
       "id": "exploration_delay",
-      "domain": "positive",
       "section": "effect",
       "label": "Extra wait for exploring before picking a technology (years)",
       "format": "number",
-      "value": {
-        "low": 0.1,
-        "best": 0.25,
-        "high": 0.75
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Ambitious Impact (3 August 2026), AIM's first ever dedicated animal welfare incubation program",
-        "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
-        "quote": "frontier problems rather than fully-scoped solutions",
-        "retrieved": "2026-12-04"
-      },
-      "explainer": "Our judgment: Ambitious Impact funds about three months of exploration before seed funding (its 2027 round), so comparing four technologies adds about a quarter of a year before the founders commit, from about a month (the comparison is clear early) to nine months (a small pilot of two). Added to each candidate's wait; each candidate's own wait already includes the year of signing its first producer."
+      "explainer": "The shared figure (facts: new_charity.exploration_delay): Ambitious Impact funds about three months of exploration before seed funding, so the exploration adds about a quarter of a year to each candidate's wait, from about a month to nine months.",
+      "formula": "@new_charity.exploration_delay"
     },
     {
       "id": "commercial_layers",
@@ -1336,7 +1315,7 @@
       "section": "adjustments",
       "label": "Share of the budget a failing charity spends",
       "format": "percent",
-      "formula": "(budget_year_1 + (@new_charity.closing_years - 1) * later_year_budget) / total_expenses",
+      "formula": "(budget_year_1 + exploration_extra_cost + (@new_charity.closing_years - 1) * later_year_budget) / total_expenses",
       "explainer": "A charity that closes spends its first years' budget before it does: the shared years a closing new charity runs (facts: new_charity.closing_years, about two) out of the five counted."
     },
     {
@@ -1520,7 +1499,7 @@
       "section": "adjustments",
       "label": "Chance the exploration picks the best candidate (else the second best)",
       "format": "percent",
-      "explainer": "The shared figure (facts: new_charity.pick_accuracy): the founders pick the candidate that would truly do the most good 70% of the time and the runner-up otherwise; a clearly weaker candidate is never picked. In each draw of the simulation the candidates' results are ranked and weighted by this chance, so the result is the expected value of exploring and then picking, not the best candidate's.",
+      "explainer": "The shared figure (facts: new_charity.pick_accuracy): the founders pick the candidate that would truly do the most good 70% of the time and the runner-up otherwise; a clearly weaker candidate is never picked. The figure shown weights the candidates as the best guesses rank them; in each draw of the simulation they are ranked again, so the simulated average also counts what the exploration learns.",
       "formula": "@new_charity.pick_accuracy"
     },
     {

@@ -3,7 +3,9 @@
  "name": "Animal welfare work in China: a new charity that explores sow group housing, water quality on carp farms and in-ovo sexing with Chinese producers and runs the best (charityevals idea model, 2026)",
  "kind": "charity",
  "cause": "animal-welfare",
- "beneficiaries": {"CHN":1},
+ "beneficiaries": {
+  "CHN": 1
+ },
  "beneficiaries_note": "Our idea model: the new charity is placed in China, where the sows, carp and chicks of all three candidates are.",
  "template": "corporate-campaign",
  "estimate_basis": "marginal",
@@ -190,23 +192,11 @@
   },
   {
    "id": "exploration_extra_cost",
-   "domain": "positive",
    "section": "cost",
    "label": "Extra cost of exploring several programmes before picking one (US dollars)",
    "format": "usd",
-   "value": {
-    "low": 20000,
-    "best": 50000,
-    "high": 120000
-   },
-   "kind": "judgment",
-   "source": {
-    "title": "Ambitious Impact (3 August 2026), AIM's first ever dedicated animal welfare incubation program",
-    "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
-    "quote": "frontier problems rather than fully-scoped solutions",
-    "retrieved": "2026-12-04"
-   },
-   "explainer": "Our judgment: Ambitious Impact's 2027 round incubates frontier problems rather than fully scoped solutions, so the founders spend the first months comparing candidate programmes in China (here sow group housing with pig producers, water-quality management with carp farmers and in-ovo sexing with layer hatcheries) before committing: visits to producers in a few provinces, conversations with the groups already working there and with technology providers, and a few weeks of a Chinese consultant's or researcher's time on each. About $50,000 on top of the shared first-year budget, less than for an exploration across several countries; from $20,000 (desk research and calls) to $120,000 (a small pilot of two programmes)."
+   "explainer": "The shared figure (facts: new_charity.exploration_extra_cost_field): the founders' exploration of the candidates before committing to one, on top of the shared first-year budget. Trips to the producers or officials of each candidate and a few weeks of a consultant's time on each: about $60,000, from $20,000 to $150,000.",
+   "formula": "@new_charity.exploration_extra_cost_field"
   },
   {
    "id": "fixed_costs_at_scale",
@@ -322,23 +312,11 @@
   },
   {
    "id": "exploration_delay",
-   "domain": "positive",
    "section": "effect",
    "label": "Extra wait for exploring before picking a programme (years)",
    "format": "number",
-   "value": {
-    "low": 0.25,
-    "best": 0.5,
-    "high": 1
-   },
-   "kind": "judgment",
-   "source": {
-    "title": "Ambitious Impact (3 August 2026), AIM's first ever dedicated animal welfare incubation program",
-    "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
-    "quote": "frontier problems rather than fully-scoped solutions",
-    "retrieved": "2026-12-04"
-   },
-   "explainer": "Our judgment: comparing three programmes before committing takes about six months more than starting on one, from three months (the comparison is clear early) to a year. Added to each candidate's wait."
+   "explainer": "The shared figure (facts: new_charity.exploration_delay): Ambitious Impact funds about three months of exploration before seed funding, so the exploration adds about a quarter of a year to each candidate's wait, from about a month to nine months.",
+   "formula": "@new_charity.exploration_delay"
   },
   {
    "id": "national_sows",
@@ -1128,7 +1106,7 @@
    "section": "adjustments",
    "label": "Share of the budget a failing charity spends",
    "format": "percent",
-   "formula": "(budget_year_1 + (@new_charity.closing_years - 1) * later_year_budget) / total_expenses",
+   "formula": "(budget_year_1 + exploration_extra_cost + (@new_charity.closing_years - 1) * later_year_budget) / total_expenses",
    "explainer": "A charity that closes spends its first years' budget before it does: the shared years a closing new charity runs (facts: new_charity.closing_years, about two) out of the five counted."
   },
   {
@@ -1272,7 +1250,7 @@
    "section": "adjustments",
    "label": "Chance the exploration picks the best candidate (else the second best)",
    "format": "percent",
-   "explainer": "The shared figure (facts: new_charity.pick_accuracy): the founders pick the candidate that would truly do the most good 70% of the time and the runner-up otherwise; a clearly weaker candidate is never picked. In each draw of the simulation the candidates' results are ranked and weighted by this chance, so the result is the expected value of exploring and then picking, not the best candidate's.",
+   "explainer": "The shared figure (facts: new_charity.pick_accuracy): the founders pick the candidate that would truly do the most good 70% of the time and the runner-up otherwise; a clearly weaker candidate is never picked. The figure shown weights the candidates as the best guesses rank them; in each draw of the simulation they are ranked again, so the simulated average also counts what the exploration learns.",
    "formula": "@new_charity.pick_accuracy"
   },
   {
