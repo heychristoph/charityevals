@@ -383,14 +383,22 @@ export function lintModel(lib: Library, m: ResolvedModel, today = new Date(), op
     return family === "corporate-campaign" && row === "implementation_adj" && r?.kind === "judgment" && hasRange(r.value)
       && ((species.length > 0 && species.every((s) => ["fish", "pig", "shrimp"].includes(s))) || noPledge());
   };
-  // A multi-branch model's canonical row that only averages its branches for reading (convention 4) is
-  // checked on the branches instead: each reads the shared figure, or is a ranged judgment where no shared
-  // rate applies to the branch's change (an explore-then-pick idea's candidates, idea-rows.md I11).
+  // A multi-branch model's canonical implementation_adj that only averages its branches for reading
+  // (convention 4; an explore-then-pick idea, idea-rows.md I11) is checked on its branches instead: each
+  // reads the shared pledges-kept rate, or is a ranged judgment for a change no shared rate tracks (its
+  // branch's SADs figure a no-pledge one, or a fish, pig or shrimp change).
   const branchSummary = (row: string) => {
+    if (row !== "implementation_adj" || family !== "corporate-campaign") return false;
     const r = m.byId.get(row);
+    const ref = spec.reads.find((x) => x.row === row)!.ref;
     const branches = m.rows.filter((x) => x.id.endsWith(`_${row}`) && x.id !== row);
+    const branchNoPledge = (b: string) => {
+      const facts = [...upstream(m, `${b}_sads_per_animal_year`)].flatMap((id) => m.byId.get(id)?.factDeps ?? []);
+      return facts.length > 0 && !facts.some((f) => PLEDGE_TRACKED.some((p) => f.startsWith(p)))
+        && facts.some((f) => NO_PLEDGE_RATE.includes(f) || /^sad_factors\.sads_per_(shrimp|pangasius|carp|fish|juvenile_fish|sow|pig)/.test(f));
+    };
     return !!r?.formula && branches.length > 0 && /\b(average|summary|weighted)\b[^.]*\bbranch/i.test(`${r.label}. ${r.explainer ?? ""}`)
-      && branches.every((b) => readsRef(m, b.id, spec.reads.find((x) => x.row === row)!.ref) || (b.kind === "judgment" && hasRange(b.value)));
+      && branches.every((b) => readsRef(m, b.id, ref) || (b.kind === "judgment" && hasRange(b.value) && branchNoPledge(b.id.slice(0, -row.length - 1))));
   };
   for (const rd of spec.reads)
     if (m.byId.has(rd.row) && !observedOnly(rd.row) && !noSharedRate(rd.row) && !branchSummary(rd.row) && !readsRef(m, rd.row, rd.ref))

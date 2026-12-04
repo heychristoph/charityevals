@@ -118,9 +118,12 @@ when the rows change.
     three branches (two: `pick_accuracy` and `1 - pick_accuracy`; four: the runner-up is the second
     largest). The simulation ranks the candidates in each draw, so the expected value counts what the
     exploration can learn, never the oracle's maximum (pick_accuracy 1) nor a bet on one version.
-  - The output sums each branch's share weighted by its pick weight (`sads_<s> = sads_per_donor_dollar ×
-    <b>_pick_weight × <b>_outcome / outcome_total`); the canonical rows are the branches' outcome-weighted
-    averages, for reading only. Branches are alternatives: never added.
+  - The output sums each branch's share weighted by its pick weight (`sads_<s> = if(outcome_total > 0,
+    sads_per_donor_dollar × <b>_pick_weight × <b>_outcome / outcome_total, 0)`, so a zero total gives zero); the canonical rows
+    are the branches' outcome-weighted averages, for reading only. Branches are alternatives: never added.
+  - The exploration learns what it can: reach, cost and producers' willingness, not shared value judgments
+    (a species' weight, SADs per change). The per-draw ranking also ranks on those; that small upward lean
+    (a few per cent) is accepted and said in the write-up.
   - Candidates are chosen by step 2b's versions (the most good, sized roughly first), each placed where it
     does the most and no charity runs it yet (I8); a candidate a charity already runs is never one. Adding a
     weak candidate does not lower the result (it is never picked), so list the candidates considered and
