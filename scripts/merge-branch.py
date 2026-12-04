@@ -23,7 +23,9 @@ merge of JSON can still drop or duplicate rows):
     (CONFLICT printed). A receipt's fingerprint is checked by vitest afterwards like any other.
   Anything left unmerged (a file deleted on one side and changed on the other): stops, merge left in progress.
 Then (unless --no-regen) the after-merge scripts: missing-data.ts, beneficiary-countries.ts --all, summaries.ts,
-normalization-audit.ts; generated/ and the models they touched are staged. Then (unless --no-checks)
+normalization-audit.ts, fetch-logos.ts --missing (a builder never commits generated/, so a new charity's logo lands
+here; one the fetch can't get fails check.ts, which names the fix); generated/, public/logos/ and the models they
+touched are staged. Then (unless --no-checks)
 npx tsc --noEmit, npx tsx scripts/check.ts and npx vitest run src. All pass: one merge commit holding the
 regenerated files, so no separate "After-merge" commit. A failure: the merge is left staged, not committed;
 fix, then `git commit --no-edit`.
@@ -376,7 +378,7 @@ def main(argv, log=lambda s: print(s, flush=True)):
     if left:
         log("UNRESOLVED (merge left in progress):"); [log(f"  {p}") for p in left]; return 1
     if "--no-regen" not in argv:
-        for script in (["scripts/missing-data.ts"], ["scripts/beneficiary-countries.ts", "--all"], ["scripts/summaries.ts"], ["scripts/normalization-audit.ts"]):
+        for script in (["scripts/missing-data.ts"], ["scripts/beneficiary-countries.ts", "--all"], ["scripts/summaries.ts"], ["scripts/normalization-audit.ts"], ["scripts/fetch-logos.ts", "--missing"]):
             ok, out = run(["npx", "tsx", *script], " ".join(script), log)
             if script[0].endswith("normalization-audit.ts"):
                 for l in out:
@@ -384,7 +386,7 @@ def main(argv, log=lambda s: print(s, flush=True)):
                         log(f"     {l}")
             if not ok:
                 log("regeneration failed: merge staged, not committed"); return 1
-        git("add", "-A", "--", "generated")
+        git("add", "-A", "--", "generated", "public/logos")
         git("add", "-u", "--", "models")
     if "--no-checks" not in argv:
         results = [run(c, l, log)[0] for c, l in ((["npx", "tsc", "--noEmit"], "tsc"), (["npx", "tsx", "scripts/check.ts"], "check.ts"), (["npx", "vitest", "run", "src"], "vitest"))]

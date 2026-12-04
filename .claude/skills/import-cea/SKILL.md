@@ -203,7 +203,7 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
 - Outcomes not on the scale (papers, people reached, policy wins) need a bridge: our judgments, with
   ranges and reasons, in an `ours` section; a model without one isn't finished.
 
-## 6. Ranking, the charity record, giving routes (giving-routes skill)
+## 6. Ranking, the charity record, its logo, giving routes (giving-routes skill)
 
 - Rules in src/engine/ranking.ts: per evaluator and program, the newest model by `source.published`
   (the sheet's own date, not the first grant page that links it) counts, hand-built or bulk alike
@@ -221,6 +221,13 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
   currencies at facts/fx.json's rate. Each evaluator's figure stands alone, never blended with another's;
   under 90% coverage, a caveat. A model with location variants gets `locations` (every
   location, unfunded ones at 0, each with `weight_source`). Never guess a figure.
+- **Logo** (a new charity record, and a new evaluator in owners.json as `owner-<id>`): `npx tsx scripts/fetch-logos.ts --only <id>` (the charity's own icon from its `website`, re-encoded
+  to public/logos/<id>.webp and recorded in generated/logos.json). Then look at the file: a CMS default, a
+  generic globe, a photo or someone else's mark is not its logo. If the fetch fails or picks wrong (16px
+  favicon, bot wall, a Wix or Squarespace default), find the charity's own logo file on its site and run
+  `--source <id>=<url>` (`--bg <id>=#rrggbb` for a white mark), and add the URL to OVERRIDES in the script
+  so a full re-run keeps it. No website (a closed charity): its incubator's or a giving platform's copy.
+  `npm run check` fails for any charity that isn't an idea without a logo.
 
 ## 7. Write-up
 
@@ -250,8 +257,8 @@ writeups/sinergia-animal.md and writeups/givedirectly.md:
   fix it, never `expected`. A flag checked by hand and found false (a coincidence of values, a word used
   otherwise) gets a waiver with its reason in src/engine/normalization-waivers.json; the allowlist
   stays empty. Remove stale waivers. An unstable simulation: fix the cause it prints in our view.
-- `npx tsx scripts/summaries.ts`, `npm run check`, `npx vitest run`, `npx tsc --noEmit`, the page
-  (`npm run dev`); in a batch run these come after merging (references/batch.md).
+- `npx tsx scripts/summaries.ts`, `npm run check` (it fails on a missing logo or giving file), `npx vitest run`, `npx tsc --noEmit`, the page
+  (`npm run dev`: the charity's logo shows, not initials); in a batch run these come after merging (references/batch.md).
 
 ## 9. Report
 
