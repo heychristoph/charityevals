@@ -1437,7 +1437,8 @@ does); a model's scenarios split one draw (`{ one_of }`). A miss is drawn as a v
 as all but certain, so a cost per success (1/p) or scenarios given no failure (1/(1 − p)) stay numbers.
 The risk factor divides by the middle of the same draws with each chance at its value (`middle`); the
 unstable test reads those smooth draws too. **Rare events** (December 2026, rule rare-long-shots): a key whose least likely event has a chance under 2%
-(`RARE`, src/engine/montecarlo.ts) is drawn by stratifying: a tenth of the draws fall where that event happens,
+(`RARE`, src/engine/montecarlo.ts) is drawn by stratifying: a tenth of the draws fall where that event happens (below its chance in that draw, so
+every draw where it happens is in the stratum),
 each draw weighted back to its chance (weighted quantiles, average and risk weighting), on a random stream of
 its own so the other draws stay as they were; such a model takes 10,000 draws (`RARE_DRAWS`), so a 1-in-360
 long shot is seen in about 1,000 of them, not about 3 of 1,000, and its long-tailed payoff settles. A rare

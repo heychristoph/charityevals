@@ -269,21 +269,24 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[], ws: number
       // One uniform draw per key: events sharing it happen together as far as their chances allow; a key's
       // scenarios (one_of) split it, so exactly one happens.
       const u: Record<string, number> = {}, below: Record<string, number> = {};
-      // A rare key's uniform draw is stratified: below its least chance p0 in RARE_SHARE of the draws.
-      let w = 1;
-      for (const [key, p0] of Object.entries(p.rare)) {
-        const hit = p.rareRandom() < RARE_SHARE;
-        u[key] = hit ? p.rareRandom() * p0 : p0 + p.rareRandom() * (1 - p0);
-        w *= hit ? p0 / RARE_SHARE : (1 - p0) / (1 - RARE_SHARE);
-      }
       // The smooth draw with the rare events missed, for the anchor (summarise).
       const rareIds = p.events.filter((e) => e.key in p.rare && e.p < RARE).map((e) => e.id);
       // A rare event's chance as this draw's rows give it (a formula over drawn inputs, or a drawn input),
       // so its own range enters the simulation.
       const drawnChance: Record<string, number> = rareIds.length ? compute(p.lib, p.m, p.av, inputs) : {};
+      const chance = (e: { id: string; p: number }) => { const d = inputs[e.id] ?? drawnChance[e.id]; return d >= 0 && d <= 1 ? d : e.p; };
+      // A rare key's uniform draw is stratified: below its least chance p0 in this draw (so every draw where
+      // the long shot happens falls in the stratum) in RARE_SHARE of the draws, each weighted back.
+      let w = 1;
+      for (const key of Object.keys(p.rare)) {
+        const p0 = Math.min(...p.events.filter((e) => e.key === key && e.p < RARE).map(chance));
+        const hit = p.rareRandom() < RARE_SHARE;
+        u[key] = hit ? p.rareRandom() * p0 : p0 + p.rareRandom() * (1 - p0);
+        w *= hit ? p0 / RARE_SHARE : (1 - p0) / (1 - RARE_SHARE);
+      }
       const yOff = rareIds.length ? headline(p.lib, p.m, p.av, { ...inputs, ...Object.fromEntries(rareIds.map((id) => [id, MISS])) }) / p.central : NaN;
       for (const e of p.events) {
-        const x = (u[e.key] ??= p.random()), drawn = drawnChance[e.id], q = inputs[e.id] ?? (e.key in p.rare && drawn >= 0 && drawn <= 1 ? drawn : e.p);
+        const x = (u[e.key] ??= p.random()), q = e.key in p.rare ? chance(e) : inputs[e.id] ?? e.p;
         if (e.one_of) {
           const from = below[e.key] ?? 0;
           below[e.key] = from + q;
