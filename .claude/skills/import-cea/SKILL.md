@@ -130,17 +130,10 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
   done with resources others commit only because of the organisation (money moved, a government's or
   company's delivery of what it advised or won, research adopted), `false` for own delivery. If true: a
   row `mobiliser_share = $mobiliser_share` in an `ours` section, the row after `output.native`
-  multiplied by it (the shared money rows already are), and `mobiliser_share: 1` in
-  `evaluator.assumptions`. No double cut: a credit share with the adopter's own resources in its
-  denominator (ACE's "involvement of others" where the others are the kitchens or companies that carry
-  the change out, Ambitious Impact's research "as opposed to action") is re-judged to co-advocates only
-  (theirs in `published`); `scripts/audit-model.ts` notes candidate rows as `credit-adopters`.
-- **No discount twice** (normalization.md 2.10, 2.12, 2.24): before adding any of our steps, list what
-  the evaluator's inputs already discount (credit split, compliance, this year's share, speed-up or years,
-  fulfilment, a generic evidence haircut, room for more funding). Each of our steps replaces its
-  evaluator counterpart (theirs in `published`) or covers something the evaluator left out; it never
-  stacks on it. If the evaluator's estimate covers only the part of the work that a charity's next-dollar
-  "use" reason is about, add a model-specific figure to facts/next_dollar.json. scripts/link-mobiliser-share.py
+  multiplied by it, and `mobiliser_share: 1` in `evaluator.assumptions`. No cut twice (normalization.md
+  2.10, 2.12, 2.24): a credit share counting adopters is re-judged to co-advocates (theirs in
+  `published`; audit-model notes `credit-adopters`); ours replaces the evaluator's, never stacks.
+  scripts/link-mobiliser-share.py
   does the field, row and pin from its RULES (by evaluator and kind of programme): run it last.
 
 ## 5. Our steps to the scale (layers B and C)

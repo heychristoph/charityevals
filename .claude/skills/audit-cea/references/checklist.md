@@ -8,7 +8,7 @@ Each item is a way a model can count something twice, miss a step or mix units; 
 - [ ] Overhead counted twice: `program_spend` already includes allocated overhead *and* `overhead_ratio` > 1.
 - [ ] Credit shared twice: reach attributed to the charity *and* `attribution_share_shared` < 1;
       the charity's share of reach × full-credit totals; or the adopter (government, company) in the
-      share's denominator *and* `mobiliser_share` applied.
+      share's denominator *and* `mobiliser_share` applied (imports: audit-model's `credit-adopters`).
 - [ ] Counterfactual twice: the effect is an RCT treatment-vs-control difference (already net of
       what would have happened) *and* `counterfactual_adj` discounts for the same thing. In this
       setting `counterfactual_adj` is only for what's different from the trial (other providers here).
@@ -26,21 +26,9 @@ Each item is a way a model can count something twice, miss a step or mix units; 
       cost against many years' wins.
 - [ ] Credit twice: money moved valued with the shared new-money share (already counterfactual) *and*
       a counterfactual_adj.
-- [ ] Thinness twice: an `evidence_adj` below 1 whose reason is only that nothing measures the effect
-      ("no study", "reasoned guess", "judged count") on a branch whose `missing_data_adj` is the slider.
-      evidence_adj discounts a named study's validity; with no study it is 1 (normalization.md 2.12;
-      the lint's `evidence-twice` catches the plain wording, not every paraphrase).
-- [ ] The same party or cause in two rows: a co-campaigner (a UN campaign, a partner NGO) in both
-      `counterfactual_adj` and the credit share; enforcement in both `evidence_adj` and
-      `implementation_adj`; "brings the change forward" in `counterfactual_adj` *and* the years a win counts.
-- [ ] An evaluator's discount repeated by ours (imports): the evaluator's credit share puts the adopters
-      (governments, companies, kitchens, "action") in its denominator *and* the model is `mobilised`
-      (audit-model notes these rows as `credit-adopters`); the evaluator's own generic evidence haircut
-      *and* our missing-data step; a next-dollar figure whose "use" reason (what the next dollar buys) is
-      already inside the evaluator's scope (normalization.md 2.10, one figure per average); the evaluator's
-      fulfilment, speed-up or persistence *and* our shared one (ours replaces it, never stacks).
-- [ ] Species weight twice: Ambitious Impact's (AIM's) SADs already carry its species weight; only the
-      `ced_<s>` rows (the species step) swap it for Rethink Priorities'. A SAD figure scaled by a welfare range anywhere else counts it twice.
+- [ ] Any cut twice (build-cea common-misses 11): "not measured" outside `missing_data_adj` (lint
+      `evidence-twice`); "brings it forward" in `counterfactual_adj`; a co-campaigner in two rows; an
+      evaluator's discount stacked with ours.
 
 ## Missing adjustments
 
