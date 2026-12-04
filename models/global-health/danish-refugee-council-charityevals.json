@@ -1766,17 +1766,25 @@
     },
     {
       "id": "pro_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Evidence adjustment, protection",
       "format": "multiple",
+      "formula": "1",
+      "explainer": "1 for the legal-aid part (pro_uov), changed for consistency (4 Dec 2026): no study measures what legal aid does to displaced people's consumption, so there is no study effect whose validity to discount; that it isn't measured is the missing-data step (docs/normalization.md 2.12). The protection part's evidence doubt is its own row, pro_protection_evidence_adj, applied to pro_wellbys only. Was 0.55 (0.3 to 0.9) on both parts, which cut the legal part's thinness twice."
+    },
+    {
+      "id": "pro_protection_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Protection: evidence adjustment (the psychosocial part only)",
+      "format": "multiple",
       "value": {
-        "low": 0.65,
-        "best": 0.8,
-        "high": 0.95
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "Judgment 0.8 (0.65 to 0.95), changed for consistency (4 Dec 2026): half the branch is legal aid, whose income effect no study measures, so its part is 1 (that it isn't measured is the missing-data step, docs/normalization.md 2.12); the other half is protection, judged from more focused psychosocial trials (NRC's protection 0.6), 0.6 (0.3 to 0.9). Was 0.55 (0.3 to 0.9), which cut the legal part's thinness twice."
+      "explainer": "Judgment 0.6 (0.3 to 0.9), for the protection part only (pro_wellbys): its wellbeing effect is carried from psychosocial trials of more focused programmes (NRC's protection 0.6), and protection work is lighter-touch than those trials. Split out 4 Dec 2026 so the legal-aid part, which no study measures, isn't cut for it (pro_evidence_adj is 1)."
     },
     {
       "id": "pro_counterfactual_adj",
@@ -2418,7 +2426,7 @@
       "section": "bridges",
       "label": "Protection: mental health, in WELLBYs (adjusted)",
       "format": "number",
-      "formula": "pro_people * (1 - pro_legal_share) * pfv_wellbys_per_person * pro_total_adj",
+      "formula": "pro_people * (1 - pro_legal_share) * pfv_wellbys_per_person * pro_total_adj * pro_protection_evidence_adj",
       "unit": "WELLBYs"
     },
     {

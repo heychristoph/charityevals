@@ -46,7 +46,7 @@ round; auditors check them in round 1 and wherever a later fix touched them.
    measured" in `missing_data_adj` only (`evidence_adj` is 1 without a study, lint `evidence-twice`);
    "brings it forward" in the years a win counts only; a co-campaigner in the credit share only, not
    also in `counterfactual_adj`; enforcement in `implementation_adj` only; adopters under
-   `mobiliser_share` only, never also in the credit share. Before the audit, list every cut on each
+   `mobiliser_share` only, never also in the credit share. A row that applies to two outcomes takes one value for both: a doubt about one part gets its own row on that part, never a blend. Before the audit, list every cut on each
    branch with the cause it is for, and merge any two that name the same one (the double-counting audit
    of 4 December 2026 found 58 evidence rows and 4 counterfactual rows that didn't).
 
