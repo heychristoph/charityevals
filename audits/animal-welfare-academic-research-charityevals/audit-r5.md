@@ -1,7 +1,7 @@
 # Audit: animal-welfare-academic-research-charityevals, round 5
 Result: 6.813e-4 years of healthy life per 1,000 dollars (`npx tsx scripts/headlines.ts animal-welfare-academic-research-charityevals` prints 0.000681334, the same as round 4). Verdict: pass.
 Model-sha: 2dcade34d7ee7727534a69abada52e90b3a8d7763ed5d40e43b31681b167fa3a
-Rules: 0.8.5
+Rules: 0.8.6
 Scope: A text-only verification round (round 5) of round 4's one medium (M1). Round 4 found that line 80 of writeups/animal-welfare-academic-research-charityevals.md gave the result's move as "from about 0.00065 to about 0.00051", which did not match the live headline. This round checks three things: that line 80 now gives the move as a ratio, that no other number in the write-up contradicts the model, and that the model's fingerprint is unchanged since round 4. The model, the facts and the sources were not re-audited.
 
 **Fingerprint:** `scripts/audit-receipt.ts` (the `modelSha` that src/engine/audit-receipts.test.ts uses) prints 2dcade34…fa3a, the same as round 4. So the model has not changed since round 4.
