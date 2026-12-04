@@ -48,6 +48,9 @@ const OVERRIDES: Record<string, string> = {
   "international-rescue-committee": "https://commons.wikimedia.org/wiki/Special:FilePath/International_Rescue_Committee_Logo.svg",
   // Its og:image is a photo and its favicon a plain dot; its site draws the wordmark inline.
   "cepi": "https://upload.wikimedia.org/wikipedia/en/0/0e/Coalition_for_Epidemic_Preparedness_Innovations_%28logo%29.svg",
+  // Their own icons are plain colour squares with no mark: the wordmark from their own sites instead.
+  "innocence-project": "https://innocenceproject.org/wp-content/uploads/2023/03/innocence-project-logo-stacked-black.svg",
+  "refugees-international": "https://d3jwam0i5codb7.cloudfront.net/wp-content/uploads/2024/12/RI_Logo_Night-1.png",
   // Sites whose declared icon is only 16px, a Wix default (static.parastorage.com/client/pfavico.ico),
   // or behind a bot wall: the charity's own logo file, picked by hand from its site (2026-12-04).
   "american-heart-association": "https://www.heart.org/-/media/Images/Logos/Global-Do-No-Edit/Header/AHA_icon.svg",
