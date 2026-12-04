@@ -23,7 +23,7 @@ Others do some of this: Rethink Priorities' animal welfare department, Faunalyti
 | Funders and groups move their Global South farmed animal spending to interventions the research finds work better | modelled | about 80% | Three versions of one route; one is picked |
 | Version: farmed fish and shrimp in Asia only | ruled out (a version) | none | An alternative, about half to two thirds of each modelled version; in gaps |
 | Side effects: reports read by deciders it never hears from, local researchers trained, data a producer or government uses, against partners' time and decisions delayed | catch-all | about a tenth | research_side_effects, net 10% (0% to +40%) |
-| Funders move money from rich-country work into the Global South | left out | about 4% | Quick estimate: 10% to 20% of the embedded version (5% to 60%), which ranks last at the best guesses; would raise the result |
+| Funders move money from rich-country work into the Global South | left out | about 4% | Quick estimate: 10% to 20% of the embedded version (5% to 60%), the weakest of the three at the best guesses; would raise the result |
 | Deciders follow a result that doesn't hold | ruled out | none | The same change, counted once in each version's evidence adjustment |
 | AI systems reading its published studies | catch-all | about 1% | Inside the side effects |
 | Foundational research on what matters to each species | ruled out | none | A parallel idea in the same round |
