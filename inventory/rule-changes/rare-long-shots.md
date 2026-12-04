@@ -30,3 +30,5 @@ spread now shows. Centre for Effective Aid Policy turns slightly negative at the
 setting 10, stays positive: 0.122); before, 1,000 draws held about 10 successes and the figure was noise.
 
 Every other model's stored simulation is unchanged (checked by regenerating it: only these two entries differ).
+
+**Later in the same release:** the anchor misses only the events under 2%. A likely event that shares a rare event's key (the success a long shot needs first) stays in the draws the anchor is set on; before, it was missed too, setting the anchor on the failures. Neither model above shares a key with its long shot, so their figures are unchanged; the first model it reaches is prosocial-movement-charityevals (PR 99).

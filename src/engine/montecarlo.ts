@@ -189,8 +189,9 @@ function plan(lib: Library, m: ResolvedModel, avIn?: Record<string, number>, edi
   const rare: Record<string, number> = {};
   for (const e of events) if (!e.one_of && e.p > 0 && e.p < RARE) rare[e.key] = Math.min(rare[e.key] ?? 1, e.p);
   for (const e of events) if (e.one_of) delete rare[e.key];
-  // The best guess with the rare events missed: what the risk factor is anchored on (summarise).
-  const rareIds = events.filter((e) => e.key in rare).map((e) => e.id);
+  // The best guess with the rare events missed: what the risk factor is anchored on (summarise). Only the
+  // rare events themselves: a likely event sharing their key (the success a long shot needs first) stays.
+  const rareIds = events.filter((e) => e.key in rare && e.p < RARE).map((e) => e.id);
   const centralOff = rareIds.length ? headline(lib, m, av, { ...edits, ...Object.fromEntries(rareIds.map((id) => [id, MISS])) }) : central;
   const random = rng(hash(m.id));
   const gauss = () => {
@@ -276,7 +277,7 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[], ws: number
         w *= hit ? p0 / RARE_SHARE : (1 - p0) / (1 - RARE_SHARE);
       }
       // The smooth draw with the rare events missed, for the anchor (summarise).
-      const rareIds = p.events.filter((e) => e.key in p.rare).map((e) => e.id);
+      const rareIds = p.events.filter((e) => e.key in p.rare && e.p < RARE).map((e) => e.id);
       // A rare event's chance as this draw's rows give it (a formula over drawn inputs, or a drawn input),
       // so its own range enters the simulation.
       const drawnChance: Record<string, number> = rareIds.length ? compute(p.lib, p.m, p.av, inputs) : {};

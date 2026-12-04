@@ -81,6 +81,19 @@ describe("monte carlo", () => {
     // At the default (a ≈ 1.5) a 1-in-400 chance counts at a small part of its odds: well under the best guess.
     expect(head("b", 350, 5)).toBeLessThan(200);
   });
+  it("a long shot that needs a likely success first (one key) is anchored with the success kept", () => {
+    // The success (70%) and the long shot (0.35%, only if it succeeds) share a draw. The part that needs the
+    // success is skewed (its middle below its best guess), the part that doesn't isn't: missing the success
+    // too in the anchor would set the middle on the failures alone, not where the model without it sets it.
+    const ev = { format: "percent", single_event: { with: "org" } };
+    const rest = [input("x", { low: 90, best: 100, high: 110 }), input("y", { low: 10, best: 100, high: 110 }), input("w", { low: 80, best: 100, high: 125 }), input("s", 0.7, ev)];
+    const shot = { id: "p", label: "p", formula: "s * 0.005", single_event: { with: "org" } };
+    const lib = buildLibrary([model("a", [...rest, { id: "out", label: "out", formula: "x / 4 + 0.75 * s * y" }]), model("b", [...rest, shot, { id: "out", label: "out", formula: "x / 4 + 0.75 * s * y + p * 10000 * w" }])], assumptions);
+    const a = simulate(lib, lib.models.get("a")!, 4000)!.middle!, b = simulate(lib, lib.models.get("b")!, 4000)!.middle!;
+    expect(a).toBeLessThan(0.95);
+    expect(b / a).toBeGreaterThan(0.97);
+    expect(b / a).toBeLessThan(1.03);
+  });
   it("events sharing a key happen together: with the charity at least whenever without it", () => {
     const ev = { format: "percent", single_event: { with: "law" } };
     const lib = buildLibrary([model("m", [input("with", 0.3, ev), input("without", 0.1, ev), { id: "out", label: "out", formula: "with - without" }])], assumptions);
