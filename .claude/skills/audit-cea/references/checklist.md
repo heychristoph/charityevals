@@ -26,6 +26,9 @@ Each item is a way a model can count something twice, miss a step or mix units; 
       cost against many years' wins.
 - [ ] Credit twice: money moved valued with the shared new-money share (already counterfactual) *and*
       a counterfactual_adj.
+- [ ] New charities at a portfolio: money the charities it founds will raise valued at `#cause:x` (the
+      field's established charities) rather than at charities an incubator launched (normalization.md 2.8;
+      lint `founded-destination`).
 - [ ] Any cut twice (build-cea common-misses 11): "not measured" outside `missing_data_adj` (lint
       `evidence-twice`); "brings it forward" in `counterfactual_adj`; a co-campaigner in two rows; an
       evaluator's discount stacked with ours.
