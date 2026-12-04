@@ -1,7 +1,7 @@
 # Audit: ai-first-animal-incubator-charityevals, round 8
 Result: 2.421e-4 uov/$ = 0.004742 years of healthy life per 1,000 dollars (range 0.001046–0.02164, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001225 (×3.872).
 Verdict: pass
-Model-sha: a39064e9c724767a81b9f612902c6951fa54677bb145dced0b02bfb9f44fa5a4
+Model-sha: fd81c290560d07c4443cd9eb0ab1853a9189404ea6326c78d98fa4f92e7c18e9
 Rules: 0.9.0
 Scope: A scoped verification (round 8, text only) of the uncommitted write-up change that answers round 7's finding 1 (two phrases failing the comparison lint). The model file is unchanged since round 7 (sha confirmed with `npx tsx scripts/audit-receipt.ts`), so the result, range and tornado are round 7's. Only the previous round's open high and the change's own effects were checked.
 Preflight: not re-run (model unchanged). `npm run check`: passes (exit 0, "all models valid").
@@ -25,3 +25,5 @@ Previous round: r7 finding 1 resolved (high, `npm run check` failing on two writ
 
 ## Drivers
 Unchanged: `mobiliser_share`, `missing_data_discount`, `daly_per_sad`, `chicken_vs_person` (shared judgments), then `founding_counterfactual_share` (the model's own judgment, 0.25–0.8). Nothing in this round's scope remains open.
+
+Re-stamped (4 Dec 2026): Merged main's name-only change (the model's name shortened to the words the Ideas page lists it by); values unchanged. Mechanical: headline unchanged, against 6f37ed66.
