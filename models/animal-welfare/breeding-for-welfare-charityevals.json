@@ -3,7 +3,17 @@
   "name": "Breeding for welfare: a new charity getting broiler or laying hen breeders to select for welfare (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"CHN":0.12,"USA":0.11,"BRA":0.07,"IND":0.06,"IDN":0.06,"MEX":0.04,"RUS":0.03,"JPN":0.02,"world":0.49},
+  "beneficiaries": {
+    "CHN": 0.12,
+    "USA": 0.11,
+    "BRA": 0.07,
+    "IND": 0.06,
+    "IDN": 0.06,
+    "MEX": 0.04,
+    "RUS": 0.03,
+    "JPN": 0.02,
+    "world": 0.49
+  },
   "beneficiaries_note": "Our idea model: the broilers and laying hens of the global breeders' lines are raised in more than a hundred countries; the two candidates weighted about equally as the pick isn't known, each by its birds (FAOSTAT: chickens slaughtered 2024, laying hens), the rest spread by world population.",
   "template": "corporate-campaign",
   "estimate_basis": "marginal",
@@ -585,6 +595,27 @@
       "explainer": "Our judgment of a side effect: a line selected harder for welfare grows a little slower. Producers mostly grow birds to a slaughter weight, so the same number of birds live a few days longer, which the shared per-bird figure already counts. Where producers keep the slaughter age and sell lighter birds, more birds are raised for the same meat, each living a fast-growing broiler's life of suffering (broiler_life_sads_2026, {{row:broiler_life_sads_2026}} days of disabling-pain equivalent, about a third of that in this branch's 2025 SADs, against the {{row:broiler_sads_per_animal_year}} averted per bird here, so a few tenths of a per cent more birds is about a 25% loss: the lower end); dearer chicken sells a little less (upper end). Best guess no net effect, from a 25% loss to a 10% gain. Feed and land use are not counted. The good of the lives of birds raised or not raised is broiler_never_started_good."
     },
     {
+      "id": "broiler_dwarf_dam_growth_side_effect",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: broilers from dwarf dams grow lighter, so more birds are raised or each lives longer, as a share of the result",
+      "format": "percent",
+      "value": {
+        "low": -0.25,
+        "best": -0.1,
+        "high": 0
+      },
+      "kind": "judgment",
+      "side_effect": "added",
+      "source": {
+        "title": "de Jong and van Krimpen, Feeding Broiler Breeder Flocks in Relation to Bird Welfare Aspects (Wageningen UR), p. 5",
+        "url": "https://edepot.wur.nl/217695",
+        "quote": "the use of dwarf or other slower growing genotypes is unacceptable for economic reasons in many cases",
+        "retrieved": "2026-12-04"
+      },
+      "explainer": "Our judgment of a harm the parent-stock part of the ask adds (broiler_parent_hunger_sads_per_broiler): broilers hatched from dwarf dams keep their day-old weight but reach a lower weight at slaughter (the source's economic reason; trials of dwarf-dam progeny report lower slaughter weight, e.g. https://agris.fao.org/search/ru/records/6473aa6813d110e4e7a7c441), so the same meat takes either more birds or each bird grown a day or two longer, at the most painful end of a fast-growing life. With broilers a few per cent lighter (our judgment: no clean figure for modern lines was found), the one-in-ten chance that a commitment includes dwarf dams (the shared parent-stock figure's step 3) and a broiler life of about 5 days of pain (2026 SADs), that is about 0.005 SADs per broiler, about a tenth of this branch's gain per broiler. −10%, from −25% (heavier weight loss, more commitments include dwarf dams) to none (no dwarf dams used). Its extra birds are read in broiler_never_started_good."
+    },
+    {
       "id": "broiler_life_sads_2026",
       "domain": "positive",
       "section": "adjustments",
@@ -608,7 +639,7 @@
       "label": "Broilers: side effect, good of the broilers' lives that start or never start, as a share of the branch's result (counted only with your settings)",
       "format": "percent",
       "never_started": true,
-      "formula": "-broiler_slower_growth_side_effect / broiler_life_sads_2026 * $pain_free_time_good / (365 * $daly_per_sad) * (@lives.lifespan_days_broiler - broiler_life_sads_2026)",
+      "formula": "-(broiler_slower_growth_side_effect + broiler_dwarf_dam_growth_side_effect) / broiler_life_sads_2026 * $pain_free_time_good / (365 * $daly_per_sad) * (@lives.lifespan_days_broiler - broiler_life_sads_2026)",
       "explainer": "The birds raised or not raised for the same meat (the side effect above) are lives that start or never start (docs/normalization.md 2.25). Their suffering counts in the side effect; their pain-free days count as good only with the settings for lives that never start and for an animal's pain-free time (both 0% by default): each bird is a broiler's life (lives.lifespan_days_broiler, about 44 days) less its days of pain, each pain-free day a healthy day at the chicken's weight (1 / (365 × the SAD's healthy-life loss) in days of pain), as a share of the branch's result like the side effect: the side effect's share times the ratio of a bird's good to its suffering, so the SAD version cancels. More birds raised (a negative side effect) gain that good, fewer lose it. The side effect's weight reaches this row through the side effect it reads."
     },
     {
@@ -616,7 +647,7 @@
       "section": "outcome",
       "label": "Broilers: suffering averted if picked (SADs)",
       "format": "number",
-      "formula": "broiler_animals_affected_per_year * broiler_discounted_years * broiler_sads_per_animal_year * broiler_total_adj * (1 + broiler_slower_growth_side_effect + broiler_never_started_good)",
+      "formula": "broiler_animals_affected_per_year * broiler_discounted_years * broiler_sads_per_animal_year * broiler_total_adj * (1 + broiler_slower_growth_side_effect + broiler_dwarf_dam_growth_side_effect + broiler_never_started_good)",
       "explainer": "Broilers a year whose breeding changes × full-gain years counted (discounted) × SADs averted per broiler (its parents' hunger included) × the adjustments, with the side effect and the good of the lives it adds or removes, if the charity picks broilers. In 2025 SADs."
     },
     {
@@ -1395,6 +1426,18 @@
       "share": 0.01,
       "decision": "left-out",
       "note": "Information value; small, not counted."
+    },
+    {
+      "route": "Broilers from dwarf dams grow lighter",
+      "actor": "broiler breeders",
+      "outcome": "more broilers raised, or each grown longer",
+      "sign": "harm",
+      "share": 0.07,
+      "decision": "modelled",
+      "rows": [
+        "broiler_dwarf_dam_growth_side_effect"
+      ],
+      "note": "A 10% loss of the broiler candidate's result (from 25% to none): the parent-stock part of the ask spares the hens' hunger but their broilers are lighter at slaughter."
     }
   ],
   "gaps": [

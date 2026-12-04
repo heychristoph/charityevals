@@ -34,7 +34,7 @@ Since the source names no programme and the round explores before it commits, th
 | The charity's farms feed industry standards or government guidance | left out | a few per cent | No anchor for a small charity's part; would raise the result |
 | Carp farmers lose fewer fish to poor water | modelled | about 30% | The same farms' income, if the carp candidate is picked, valued on the log of their consumption with their own credit share |
 | More fish survive, cheaper carp, more eaten | ruled out | none | A few per cent of a hundred or so farms' output moves no prices |
-| Aeration run on readings: electricity's climate harm | modelled (harm) | about a third of the carp candidate's value | Net added aerator hours (two thirds of the farmers' 0.3% added cost) on China's mostly coal grid, about 2 tonnes of CO2 a farm-year, valued by the shared climate step |
+| Aeration run on readings: electricity's climate harm | modelled (harm) | about a quarter of the carp candidate's value | Net added aerator hours (two thirds of the farmers' 0.3% added cost) on China's mostly coal grid, about 2 tonnes of CO2 a farm-year, valued by the shared climate step |
 | Piglets and the cost of production | modelled | about 0 | A side effect in the sow branch, best guess zero |
 | The good of male chicks' lives that never start | modelled | 0 by default | Counted only with the settings for lives that never start |
 | Making intensive systems look acceptable | ruled out | none | Each change is sold to producers on productivity and costs little per animal |
