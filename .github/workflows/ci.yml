@@ -1,5 +1,13 @@
 # Checks for every pull request and every push to main: schema, formulas, reproduction of each
 # source's published numbers (`expected`), engine tests, types, and the site build.
+#
+# The checks run as parallel jobs, not one after another: in one job they took 15 minutes (model checks
+# about 5, tests about 7, build about 5); side by side the slowest sets the time.
+#
+# Time budget: each job's timeout-minutes is about twice what it takes today. A job that grows past it
+# fails loudly instead of slowing every merge round a little more each week. If one fails on time, find
+# what grew (the step times are in the run) and make it faster; raise a budget only for a reason you can
+# name in the commit.
 name: CI
 
 on:
@@ -18,27 +26,60 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ci:
+  check:
+    name: Validate models
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    # The history pages are left out (SKIP_HISTORY): the deploy builds them, so an engine or assumptions
-    # change pays their cold rebuild once, not again on every pull request and on main.
-    timeout-minutes: 30
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: package.json # engines.node
+          cache: npm
+      - run: npm ci
+      - name: Validate models
+        run: npm run check
+
+  test:
+    name: Tests (${{ matrix.shard }}/2)
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
           persist-credentials: false
           fetch-depth: 0
-
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: package.json # engines.node
           cache: npm
-
       - run: npm ci
-      - name: Validate models
-        run: npm run check
-      - run: npm test
+      - run: npx vitest run --shard=${{ matrix.shard }}/2
+
+  build:
+    name: Types and site build
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    # The history pages are left out (SKIP_HISTORY): the deploy builds them.
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the sitemap's last-modified dates come from git log
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: package.json # engines.node
+          cache: npm
+      - run: npm ci
       - name: Typecheck
         run: npx tsc --noEmit && npx tsc -p worker
       - name: Build site

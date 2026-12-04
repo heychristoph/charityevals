@@ -42,6 +42,13 @@ round; auditors check them in round 1 and wherever a later fix touched them.
 10. **The easy version.** The programme modelled is the narrowest the source allows (one country, one
    species, one actor) because its chain was easiest, while a version the source names reaches far more.
    Size two or three versions before choosing (impact-routes.md section 1.3).
+11. **The same discount twice.** Each cause of a cut sits in one row (templates Convention 5): "not
+   measured" in `missing_data_adj` only (`evidence_adj` is 1 without a study, lint `evidence-twice`);
+   "brings it forward" in the years a win counts only; a co-campaigner in the credit share only, not
+   also in `counterfactual_adj`; enforcement in `implementation_adj` only; adopters under
+   `mobiliser_share` only, never also in the credit share. A row that applies to two outcomes takes one value for both: a doubt about one part gets its own row on that part, never a blend. Before the audit, list every cut on each
+   branch with the cause it is for, and merge any two that name the same one (the double-counting audit
+   of 4 December 2026 found 58 evidence rows and 4 counterfactual rows that didn't).
 
 Severity: high when it sets the sign, moves the result over 25% or breaks a rule; medium for 10–25%,
 or text that no longer matches; low for wording and arithmetic stated loosely.
