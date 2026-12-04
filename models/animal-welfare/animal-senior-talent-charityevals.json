@@ -12,7 +12,7 @@
     "url": "https://ambitiousimpact.substack.com/p/aims-first-ever-dedicated-animal",
     "checked": "2026-12-04"
   },
-  "summary": "An idea, not a charity: Ambitious Impact lists talent meta-charities among the problems for its 2027 animal welfare round, with a structured fellowship placing experienced industry operators into animal organisations as its example, and asks founders to explore before they pick. This model fills the idea in as a charity that compares three versions of a senior fellowship and runs the one it picks: Ambitious Impact's example (industry operators for animal organisations in the US and Europe), the same for fast-growing groups in India, Brazil, Southeast Asia and Africa, and one that recruits food and agriculture executives for corporate-campaign and alternative-protein organisations. The organisations hire and pay the fellows; each fellow who stays is valued by the site's one career-change step: the pay given up, at the animal organisations' live result per dollar, for the share of the move the fellowship caused. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}}: the expected value of picking the best version most of the time and the runner-up otherwise. The biggest uncertainties are how many experienced outsiders take and keep senior roles, the share of those moves the fellowship causes, and the pay they give up.",
+  "summary": "An idea, not a charity: Ambitious Impact lists talent meta-charities among the problems for its 2027 animal welfare round, with a structured fellowship placing experienced industry operators into animal organisations as its example, and asks founders to explore before they pick. This model fills the idea in as a charity that compares three versions of a senior fellowship and runs the one it picks: Ambitious Impact's example (industry operators for animal organisations in the US and Europe), the same for fast-growing groups in India, Brazil, Southeast Asia and Africa, and one that recruits food and agriculture executives for corporate-campaign and alternative-protein organisations. The organisations hire and pay the fellows; each fellow who stays is valued by the site's one career-change step: the pay given up, at the animal organisations' live result per dollar, for the share of the move the fellowship caused. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}}, weighting the versions as the best guesses rank them: the best at the chance the founders pick it, the runner-up the rest of the time. The result is mostly uncertainty: almost every number is a judgment, and the largest uncertainties are how many experienced outsiders take and keep senior roles, the share of those moves the fellowship causes, and the pay they give up.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Talent bottlenecks – attracting new senior talent, an idea for a new charity (2026)",
@@ -522,18 +522,18 @@
         "quote": "experts on the developing world or specific neglected but populous countries",
         "retrieved": "2026-12-04"
       },
-      "explainer": "Our judgment for the same fellowship run from India or Brazil for farmed animal groups in India, Brazil, Southeast Asia and Africa: fifteen experienced managers a year, from six to thirty. More than in the US and Europe for the same team, because recruiting, assessing and convening fellows costs less there and the groups are growing fast: the movement's leaders ranked support for the Global South first among its talent gaps, with 71% naming experts on populous neglected countries (Rethink Priorities' strategy forum, 2023, search summary, to check against the page); Animal Advocacy Africa counted 83 organisations funded for farmed animal work in Africa alone (2015 to 2022). Capped by how many senior roles those groups can pay for: many run on a few international grants."
+      "explainer": "Our judgment for the same fellowship run from India or Brazil for farmed animal groups in India, Brazil, Southeast Asia and Africa: fifteen experienced managers a year, from six to thirty. More than in the US and Europe for the same team, because recruiting, assessing and convening fellows costs less there and the groups are growing fast: the movement's leaders ranked support for the Global South first among its talent gaps, with 71% naming experts on populous neglected countries (Rethink Priorities' strategy forum, 2023); Animal Advocacy Africa counted 83 organisations funded for farmed animal work in Africa alone (2015 to 2022). Capped by how many senior roles those groups can pay for: many run on a few international grants."
     },
     {
-      "id": "south_share_hired_senior",
+      "id": "south_share_hired_vs_industry",
+      "domain": "positive",
       "section": "careers",
-      "label": "Global South: share of fellows who take a lasting senior role at an animal organisation",
-      "format": "percent",
-      "domain": "share",
+      "label": "Global South: share of fellows who keep a senior role, relative to the industry operators version",
+      "format": "multiple",
       "value": {
-        "low": 0.25,
-        "best": 0.45,
-        "high": 0.7
+        "low": 0.7,
+        "best": 0.9,
+        "high": 1.1
       },
       "kind": "judgment",
       "source": {
@@ -542,7 +542,16 @@
         "quote": "Our Fundraising Work Placement programme helped bring 8 new people into the movement to test their fit in fundraising, resulting in 4 permanent new positions in our movement",
         "retrieved": "2026-11-29"
       },
-      "explainer": "Our judgment: a little below the US and European version's half (45%, from 25% to 70%), on the same anchors (Animal Advocacy Careers' work placements, 4 permanent roles from 8; Encore fellowships, about half kept): growing groups want senior managers, but fewer can fund a senior salary for long, and a fellow who takes a large pay cut in a country with less social safety net is likelier to leave."
+      "explainer": "Our judgment: the Global South version keeps a senior role for 0.9 times as many fellows as the US and European version, from 0.7 to 1.1. The versions share their evidence (Animal Advocacy Careers' work placements, 4 permanent roles from 8; Encore fellowships, about half kept), so the share kept is drawn once, on the industry version, and this factor carries only what differs: growing groups want senior managers, but fewer can fund a senior salary for long, and a fellow who takes a large pay cut in a country with less social safety net is likelier to leave (anchor 1, the same evidence; the reasons push down by about a tenth, and up to three tenths). Drawn this way, a draw in which experienced outsiders rarely keep senior roles is such a draw for every version."
+    },
+    {
+      "id": "south_share_hired_senior",
+      "section": "careers",
+      "label": "Global South: share of fellows who take a lasting senior role at an animal organisation",
+      "format": "percent",
+      "domain": "share",
+      "explainer": "The industry version's share kept times the Global South's relative factor (south_share_hired_vs_industry), at most all of them. The versions share their evidence, so the common part is drawn once.",
+      "formula": "min(1, industry_share_hired_senior * south_share_hired_vs_industry)"
     },
     {
       "id": "south_career_forgone_pay",
@@ -557,23 +566,23 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "Payscale, Average Deputy Executive Director, Non-Profit Organization salary in India (2025)",
-        "url": "https://www.payscale.com/research/IN/Job=Deputy_Executive_Director%2C_Non-Profit_Organization/Salary",
-        "quote": "₹984,000 (search summary, to check against the page)",
+        "title": "Salary.com, Nonprofit Executive Director salary in India (Global Salary IQ, modelled data, 22 April 2025)",
+        "url": "https://www.salary.com/research/in/nonprofit-executive-director-salary",
+        "quote": "₹ 16,75,318 (average and median); the average salary ranges from ₹ 11,04,985 to ₹ 21,93,087",
         "retrieved": "2026-12-04"
       },
-      "explainer": "Our judgment: $15,000 a year, from $5,000 to $35,000, in US dollars at market exchange rates (the employer value is per dollar spent, so pay is counted at what the organisation would pay). A deputy director at an Indian non-profit earns about ₹1 million a year (about $12,000; Payscale 2025, search summary, to check), while an experienced manager in Indian industry earns two to three times that; in Brazil managers' salaries in large firms reach R$39,000 to R$52,000 a month at the top (Michael Page's 2026 salary guide, search summary, to check), well above non-profit pay; in Kenya, Nigeria, Indonesia or Thailand both sides are lower. Lower than the US and European version's $35,000 because the same gap is fewer dollars."
+      "explainer": "Our judgment: $15,000 a year, from $5,000 to $35,000, in US dollars at market exchange rates (the employer value is per dollar spent, so pay is counted at what the organisation would pay). In India, Salary.com's modelled data (April 2025) put a non-profit executive director at a median ₹16.75 lakh a year (25th percentile ₹11.05 lakh; the source quoted) and an operations director at ₹22.55 lakh (https://www.salary.com/research/in/operations-director-salary): at the 2025 rate (facts: fx.usd_per_inr_2025) about $19,200, $12,700 and $25,900. The fellows join as heads of operations or programme directors, below the executive director, and come from experienced managers above their occupation's median, so the Indian gap is about $7,000 (median to median) to $13,000 (an operations director joining at the director's 25th percentile), more for managers from large firms. In Brazil managers' salaries in large firms reach R$39,000 to R$52,000 a month at the top (Michael Page's 2026 salary guide, search summary, to check), well above non-profit pay; in Kenya, Nigeria, Indonesia or Thailand both sides are lower. So India anchors the lower half and Brazil the upper. Lower than the US and European version's $35,000 because the same gap is fewer dollars. Payscale's India pages, cited before, now return 410 Gone."
     },
     {
-      "id": "south_career_counterfactual_share",
+      "id": "south_counterfactual_vs_industry",
+      "domain": "positive",
       "section": "careers",
-      "label": "Global South: share of the career changes the fellowship caused",
-      "format": "percent",
-      "domain": "share",
+      "label": "Global South: share of the career changes the fellowship caused, relative to the industry operators version",
+      "format": "multiple",
       "value": {
-        "low": 0.25,
-        "best": 0.5,
-        "high": 0.75
+        "low": 1.05,
+        "best": 1.25,
+        "high": 1.5
       },
       "kind": "judgment",
       "source": {
@@ -582,7 +591,16 @@
         "quote": "Applications are open to individuals from their early- to mid-career stages.",
         "retrieved": "2026-12-04"
       },
-      "explainer": "Our judgment: 50%, from 25% to 75%, above the US and European version's 40% because fewer routes bring experienced managers into these groups: the School for Moral Ambition's fellowships place people in Europe, the US and Kenya; Effective Altruism Singapore's Southeast Asia Farmed Animal Welfare Fellowship is an online course for people early to mid career; Animal Advocacy Careers' advising and courses are online and open to all, but its placements were mostly in the US and Europe. Some fellows would still have joined on their own, and a fellow may take a role a local candidate would otherwise have filled (taken out here; build-idea-cea I8)."
+      "explainer": "Our judgment: 1.25 times the US and European version's share caused, from 1.05 to 1.5. The versions share their anchor (Animal Advocacy Careers' counterfactual-adjusted placements, about half its placements), so it is drawn once, on the industry version; this factor carries only what differs. Fewer routes bring experienced managers into these groups: the School for Moral Ambition's fellowships place people in Europe, the US and Kenya; Effective Altruism Singapore's Southeast Asia Farmed Animal Welfare Fellowship is an online course for people early to mid career; India's Ahimsa Fellowship (PFA Public Policy Foundation, eight months, mentors from Humane Society International India and Mercy For Animals India) trains advocates, not managers from industry; Animal Advocacy Careers' advising and courses are online and open to all, but its placements were mostly in the US and Europe. Some fellows would still have joined on their own, and a fellow may take a role a local candidate would otherwise have filled (taken out here; build-idea-cea I8)."
+    },
+    {
+      "id": "south_career_counterfactual_share",
+      "section": "careers",
+      "label": "Global South: share of the career changes the fellowship caused",
+      "format": "percent",
+      "domain": "share",
+      "explainer": "The industry version's share caused times the Global South's relative factor (south_counterfactual_vs_industry), at most all. Drawn once for the versions' common anchor.",
+      "formula": "min(1, industry_career_counterfactual_share * south_counterfactual_vs_industry)"
     },
     {
       "id": "food_fellows_per_year_at_scale",
@@ -605,15 +623,15 @@
       "explainer": "Our judgment for a fellowship that recruits only senior people from food and agriculture companies (procurement, supply chain, food safety, quality and animal welfare, product and operations managers at retailers, food-service firms, food manufacturers and producers) for corporate-campaign organisations (the groups that win and follow up companies' welfare pledges) and the non-profits of the alternative-protein field: six a year, from three to twelve. Fewer than the general version's ten: the pool is narrower, fewer of its people want to move to the other side of the table, and each search takes longer. Alternative-protein companies pay near market rates, so roles there count nothing (no pay given up) and are left out. Anchors, as for the general version: Animal Advocacy Careers' fundraising work placement placed 9 of 150 applicants in its first year (2022); High Impact Professionals supported 50+ career transitions of experienced professionals across causes in 2025 with 1.6 staff; the School for Moral Ambition's food fellowships take mid-career people from all backgrounds in cohorts of a few dozen across its tracks. A food-only search sits at the low end of what such teams place."
     },
     {
-      "id": "food_share_hired_senior",
+      "id": "food_share_hired_vs_industry",
+      "domain": "positive",
       "section": "careers",
-      "label": "Food and agriculture: share of fellows who take a lasting senior role at an animal organisation",
-      "format": "percent",
-      "domain": "share",
+      "label": "Food and agriculture: share of fellows who keep a senior role, relative to the industry operators version",
+      "format": "multiple",
       "value": {
-        "low": 0.35,
-        "best": 0.55,
-        "high": 0.8
+        "low": 0.9,
+        "best": 1.1,
+        "high": 1.3
       },
       "kind": "judgment",
       "source": {
@@ -622,7 +640,16 @@
         "quote": "Our Fundraising Work Placement programme helped bring 8 new people into the movement to test their fit in fundraising, resulting in 4 permanent new positions in our movement",
         "retrieved": "2026-11-29"
       },
-      "explainer": "Our judgment: a little above the general version's half (55%, from 35% to 80%): corporate-campaign organisations have a defined need these people fill (heads of corporate relations, implementation and accountability, supply-chain programmes), which answers the obstacle Animal Advocacy Careers met in its headhunting, organisations unsure what they wanted; on the same anchors (its work placements, 4 permanent roles from 8; Encore fellowships, about half kept)."
+      "explainer": "Our judgment: 1.1 times the US and European version's share kept, from 0.9 to 1.3. The common evidence (Animal Advocacy Careers' work placements, 4 permanent roles from 8; Encore fellowships, about half kept) is drawn once, on the industry version; this factor carries only what differs: corporate-campaign organisations have a defined need these people fill (heads of corporate relations, implementation and accountability, supply-chain programmes), which answers the obstacle Animal Advocacy Careers met in its headhunting, organisations unsure what they wanted; but a food-company manager may find the other side of the table harder to settle on, hence a range that reaches below 1."
+    },
+    {
+      "id": "food_share_hired_senior",
+      "section": "careers",
+      "label": "Food and agriculture: share of fellows who take a lasting senior role at an animal organisation",
+      "format": "percent",
+      "domain": "share",
+      "explainer": "The industry version's share kept times the food version's relative factor (food_share_hired_vs_industry), at most all. Drawn once for the versions' common evidence.",
+      "formula": "min(1, industry_share_hired_senior * food_share_hired_vs_industry)"
     },
     {
       "id": "food_career_forgone_pay",
@@ -645,15 +672,15 @@
       "explainer": "Our judgment: $40,000 a year, from $15,000 to $80,000. Purchasing managers in US food manufacturing earn a median of about $125,000 (hourly median $60.20) and a mean of $133,610, marketing and sales managers there a mean of about $153,000 (BLS, May 2023, the page read); senior roles at US farmed animal organisations with over $1 million of revenue pay a median $84,500 (management) to $114,000 (leadership) (Faunalytics 2024). European food-company and non-profit pay are both lower. A little above the general version's $35,000, since food-company managers are among the better paid of the people that version recruits."
     },
     {
-      "id": "food_career_counterfactual_share",
+      "id": "food_counterfactual_vs_industry",
+      "domain": "positive",
       "section": "careers",
-      "label": "Food and agriculture: share of the career changes the fellowship caused",
-      "format": "percent",
-      "domain": "share",
+      "label": "Food and agriculture: share of the career changes the fellowship caused, relative to the industry operators version",
+      "format": "multiple",
       "value": {
-        "low": 0.2,
-        "best": 0.45,
-        "high": 0.7
+        "low": 0.95,
+        "best": 1.125,
+        "high": 1.3
       },
       "kind": "judgment",
       "source": {
@@ -662,7 +689,16 @@
         "quote": "Recruitment 3.5 1.4 30,353",
         "retrieved": "2026-11-29"
       },
-      "explainer": "Our judgment: 45%, from 20% to 70%, a little above the general version's 40%. People inside food companies rarely see the movement's roles as open to them, and no programme seeks them out; but the School for Moral Ambition's US Food System Reform Fellowship (mid-career, all backgrounds, six-month placements in food system organisations) and its EU Food Transition Fellowship reach some of them, and corporate-campaign groups already hire some former industry staff directly. Their share is taken out here, not their results (build-idea-cea I8)."
+      "explainer": "Our judgment: 1.125 times the US and European version's share caused, from 0.95 to 1.3. The common anchor (Animal Advocacy Careers' counterfactual-adjusted placements, about half its placements) is drawn once, on the industry version; this factor carries what differs. People inside food companies rarely see the movement's roles as open to them, and no programme seeks them out; but the School for Moral Ambition's US Food System Reform Fellowship (mid-career, all backgrounds, six-month placements in food system organisations) and its EU Food Transition Fellowship reach some of them, and corporate-campaign groups already hire some former industry staff directly. Their share is taken out here, not their results (build-idea-cea I8)."
+    },
+    {
+      "id": "food_career_counterfactual_share",
+      "section": "careers",
+      "label": "Food and agriculture: share of the career changes the fellowship caused",
+      "format": "percent",
+      "domain": "share",
+      "explainer": "The industry version's share caused times the food version's relative factor (food_counterfactual_vs_industry), at most all. Drawn once for the versions' common anchor.",
+      "formula": "min(1, industry_career_counterfactual_share * food_counterfactual_vs_industry)"
     },
     {
       "id": "career_years_stayed",
@@ -710,7 +746,7 @@
         "quote": "Core program 1st February to 5th April 2027, followed by the three-month exploration phase and seed funding from July.",
         "retrieved": "2026-11-29"
       },
-      "explainer": "Our judgment: the first year is founding and exploration (Ambitious Impact's 2027 round: core programme to April 2027, three months' exploration, seed funding from July), cohorts follow in years 2 to 5, larger in the later years, and each fellow starts the role a few months into the fellowship: on average about three years after the gift, from two and a half to four. Discounted at the shared rate. The exploration's extra wait (exploration_delay) is added on top."
+      "explainer": "Our judgment: the first year is founding and a pilot (Ambitious Impact's 2027 round: core programme to April 2027, seed funding from July), cohorts follow in years 2 to 5, larger in the later years, and each fellow starts the role a few months into the fellowship: on average about three years after the gift, from two and a half to four. Discounted at the shared rate. The exploration's three months are not in this figure: its wait (exploration_delay) is added on top, once."
     },
     {
       "id": "exploration_delay",
@@ -819,9 +855,9 @@
       "section": "careers",
       "label": "Food and agriculture: value of the career changes if picked (units of value)",
       "format": "number",
-      "formula": "food_careers_changed * food_career_change_value * (1 + $discount_rate) ^ -(career_start_wait_years + exploration_delay) * careers_missing_data_adj * (1 + senior_hire_backfire_share + senior_hire_side_benefits)",
+      "formula": "food_careers_changed * food_career_change_value * (1 + $discount_rate) ^ -(career_start_wait_years + exploration_delay) * careers_missing_data_adj * (1 + senior_hire_backfire_share + food_backfire_extra + senior_hire_side_benefits)",
       "unit": "units of value",
-      "explainer": "The version's career changes, each at its career-change value, discounted for the wait until the role starts (with the exploration's), counted less for missing data, net of the backfire and with the side benefits."
+      "explainer": "The version's career changes, each at its career-change value, discounted for the wait until the role starts (with the exploration's), counted less for missing data, net of the shared backfire and this version's own (food_backfire_extra) and with the side benefits."
     },
     {
       "id": "careers_changed",
@@ -882,7 +918,27 @@
         "quote": "0% of founder EDs but 60% of non-founder EDs agreed with the statement “My board was not supportive enough.”",
         "retrieved": "2026-11-30"
       },
-      "explainer": "Our judgment of a backfire of the work itself, kept in the main chain (normalization.md 2.16): a senior hire who fails, leaves early, clashes with the organisation or steers it towards industry-friendly goals costs the organisation more than the pay the hire gave up (a failed search, a gap, lost staff). −10%, from −30% to none. Anchors: executive directors who did not found their organisation report far less board support than founders (60% against 0% unsupported, Faunalytics' study of former directors), and burnout is the commonest reason directors leave; Animal Advocacy Careers found organisations' unclear role definitions a main obstacle in its headhunting (its five-year post). These are about non-founders in general, not hires from industry, which have no study of their own."
+      "explainer": "Our judgment of a backfire of the work itself, kept in the main chain (normalization.md 2.16): a senior hire who fails, leaves early, or clashes with the organisation costs the organisation more than the pay the hire gave up (a failed search, a gap, lost staff). −10%, from −30% to none. Anchors: executive directors who did not found their organisation report far less board support than founders (60% against 0% unsupported, Faunalytics' study of former directors), and burnout is the commonest reason directors leave; Animal Advocacy Careers found organisations' unclear role definitions a main obstacle in its headhunting (its five-year post). These are about non-founders in general, not hires from industry, which have no study of their own. The risk of steering a campaign group towards industry-friendly goals falls mostly on the food and agriculture version, whose fellows come from the companies those groups campaign against: it is that version's own extra backfire (food_backfire_extra)."
+    },
+    {
+      "id": "food_backfire_extra",
+      "domain": "signed",
+      "section": "careers",
+      "label": "Backfire, food and agriculture version only: hires from the food industry who soften campaigns against their former employers or sector, as a share of that version's careers' value",
+      "format": "percent",
+      "value": {
+        "low": -0.2,
+        "best": -0.1,
+        "high": 0
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Animal Advocacy Careers, Effective animal advocacy bottlenecks surveys (EA Forum, January 2021), footnote 35",
+        "url": "https://forum.effectivealtruism.org/posts/PSZwciNjojHFAvyLq/effective-animal-advocacy-bottlenecks-surveys",
+        "quote": "Finding mission-aligned people who are qualified and have the gravitas to sit at the table with corporate executives, and will also work within our salary bands\" is very difficult.",
+        "retrieved": "2026-12-04"
+      },
+      "explainer": "Our judgment of a harm that falls on the food and agriculture version alone, on top of the shared backfire (senior_hire_backfire_share): its fellows join the organisations that campaign against the companies they come from, so a hire may steer a group towards industry-friendly goals, slower deadlines or softer pressure, or carry a conflict of interest with a former employer. −10%, from −20% to none, kept in the main chain on food_careers_value only (normalization.md 2.16). Anchors: a respondent to Animal Advocacy Careers' bottlenecks survey found it very difficult to find 'mission-aligned people who are qualified and have the gravitas to sit at the table with corporate executives' (footnote 35): this version's fellows bring the gravitas, and the harm is the share who lack the alignment; the shared backfire's anchors on non-founder leaders (Faunalytics' study of former directors). No study of hires from industry into campaign groups exists; the range is set at about the shared backfire's best guess and below its low end (−10%, −30% to none), because it covers only one of that row's harms."
     },
     {
       "id": "senior_hire_side_benefits",
@@ -906,13 +962,21 @@
       "explainer": "Our judgment of a side effect beyond the pay the fellows give: experienced managers improve how their colleagues are managed, hired and kept, good the career step does not count. +10%, from none to +15%."
     },
     {
+      "id": "careers_net_effect",
+      "section": "careers",
+      "label": "Backfire and side effects on the careers' value, the versions' average weighted by the value each causes and the chance it is picked",
+      "format": "multiple",
+      "formula": "1 + senior_hire_backfire_share + senior_hire_side_benefits + food_backfire_extra * food_pick_weight * food_careers_changed * food_career_counterfactual_share * food_career_forgone_pay / (careers_changed * career_counterfactual_share * career_forgone_pay)",
+      "explainer": "One plus the shared backfire and side effects, plus the food version's own backfire at that version's share of the pick-weighted pay given up caused (careers × share caused × pay), so careers_value below stays exactly the pick-weighted sum of the versions' values."
+    },
+    {
       "id": "careers_value",
       "section": "careers",
       "label": "Value of the career changes (units of value)",
       "format": "number",
-      "formula": "careers_changed * career_change_value * (1 + $discount_rate) ^ -(career_start_wait_years + exploration_delay) * careers_missing_data_adj * (1 + senior_hire_backfire_share + senior_hire_side_benefits)",
+      "formula": "careers_changed * career_change_value * (1 + $discount_rate) ^ -(career_start_wait_years + exploration_delay) * careers_missing_data_adj * careers_net_effect",
       "unit": "units of value",
-      "explainer": "The expected career changes at the shared career-change value, discounted for the wait until the role starts (with the exploration's), counted less for missing data, net of the backfire and with the side benefits: the pick-weighted sum of the versions' values (industry_careers_value, south_careers_value, food_careers_value)."
+      "explainer": "The expected career changes at the shared career-change value, discounted for the wait until the role starts (with the exploration's), counted less for missing data, net of the backfires and with the side benefits (careers_net_effect): the pick-weighted sum of the versions' values (industry_careers_value, south_careers_value, food_careers_value)."
     },
     {
       "id": "evidence_adj",
@@ -986,7 +1050,7 @@
       "label": "Share of the budget a failing organisation spends",
       "format": "percent",
       "formula": "(budget_year_1 + exploration_extra_cost + (@meta.failure_years_run - 1) * later_year_budget) / total_expenses",
-      "explainer": "A failing meta organisation spends for the shared years it runs before closing (facts: meta.failure_years_run, three) out of the five counted: the first year's budget and two later years'."
+      "explainer": "A failing meta organisation spends for the shared years it runs before closing (facts: meta.failure_years_run, three) out of the five counted: the first year's budget with the exploration's extra cost (a charity that closes has spent it too), and two later years'."
     },
     {
       "id": "success_adj",
@@ -1001,7 +1065,7 @@
       "section": "adjustments",
       "label": "Chance the exploration picks the best version (else the second best)",
       "format": "percent",
-      "explainer": "The shared chance that a new charity's exploration picks the best of its candidate programmes, else the runner-up (facts: new_charity.pick_accuracy; idea-rows.md I11). In each draw of the simulation the candidates are ranked and weighted by it, so the result is the expected value of exploring and then picking, not the best candidate's.",
+      "explainer": "The shared chance that a new charity's exploration picks the best of its candidate programmes, else the runner-up (facts: new_charity.pick_accuracy; idea-rows.md I11). The figure shown weights the versions as the best guesses rank them: the best at this chance, the runner-up at the rest. The simulation also ranks them in each draw, so its average counts what the exploration learns; under the site's current method that raises the simulated average, not the figure shown.",
       "formula": "@new_charity.pick_accuracy"
     },
     {
@@ -1010,7 +1074,7 @@
       "label": "Chance the charity ends up running the industry operators version",
       "format": "percent",
       "formula": "if(industry_uov_if_picked >= max(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), pick_accuracy, if(industry_uov_if_picked > min(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), 1 - pick_accuracy, 0))",
-      "explainer": "The best version in the draw is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order)."
+      "explainer": "The version ranked best is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order). At the best guesses this gives the weights of the figure shown; the simulation re-ranks the versions in each draw."
     },
     {
       "id": "south_pick_weight",
@@ -1018,7 +1082,7 @@
       "label": "Chance the charity ends up running the global south version",
       "format": "percent",
       "formula": "if(south_uov_if_picked >= max(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), pick_accuracy, if(south_uov_if_picked > min(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), 1 - pick_accuracy, 0))",
-      "explainer": "The best version in the draw is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order)."
+      "explainer": "The version ranked best is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order). At the best guesses this gives the weights of the figure shown; the simulation re-ranks the versions in each draw."
     },
     {
       "id": "food_pick_weight",
@@ -1026,7 +1090,7 @@
       "label": "Chance the charity ends up running the food and agriculture version",
       "format": "percent",
       "formula": "if(food_uov_if_picked >= max(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), pick_accuracy, if(food_uov_if_picked > min(industry_uov_if_picked, south_uov_if_picked, food_uov_if_picked), 1 - pick_accuracy, 0))",
-      "explainer": "The best version in the draw is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order)."
+      "explainer": "The version ranked best is picked with the chance the exploration picks right, the runner-up otherwise, the weakest never (ties go to the first in order). At the best guesses this gives the weights of the figure shown; the simulation re-ranks the versions in each draw."
     },
     {
       "id": "outcome_total",
@@ -1170,7 +1234,7 @@
         "food_careers_value",
         "careers_value"
       ],
-      "note": "Nearly all of the counted result: three candidate versions of one route (industry operators for US and European organisations, Ambitious Impact's example; managers for Global South groups; food and agriculture executives for corporate-campaign and alternative-protein organisations), one picked. Quick estimate per version: fellows a year × share hired × pay given up × share caused, about 70, 50 and 60 thousand dollars a year of pay given up caused at full size, within 1.5× of each other.",
+      "note": "Nearly all of the counted result: three candidate versions of one route (industry operators for US and European organisations, Ambitious Impact's example; managers for Global South groups; food and agriculture executives for corporate-campaign and alternative-protein organisations), one picked. Quick estimate per version: fellows a year × share hired × pay given up × share caused, about 70, 51 and 54 thousand dollars a year of pay given up caused at full size (the food version after its own backfire), within 1.5× of each other. The versions share their evidence for the share kept and the share caused: drawn once, with a relative factor per version.",
       "overlap": "The backfire route ends in the same career changes: it is a negative share of this route's value (senior_hire_backfire_share), never a separate change."
     },
     {
@@ -1193,10 +1257,11 @@
       "share": 0.07,
       "decision": "modelled",
       "rows": [
-        "senior_hire_backfire_share"
+        "senior_hire_backfire_share",
+        "food_backfire_extra"
       ],
       "overlap": "A backfire on the same career changes, counted as a share of their value, never a separate change.",
-      "note": "−10% of the careers' value (−30% to none), in the main chain."
+      "note": "−10% of the careers' value (−30% to none), in the main chain; the food and agriculture version carries a further −10% (−20% to none) for hires who soften campaigns against their former industry (food_backfire_extra)."
     },
     {
       "route": "A better hire's value beyond the pay given up",
@@ -1206,7 +1271,7 @@
       "share": 0.1,
       "decision": "left-out",
       "pending": ".claude/skills/build-cea/templates/proposals/2026-12-04-careers-senior-hire-value.md",
-      "note": "Insider knowledge of food companies, management skill and faster growth: the site values every career change at the pay given up, the same in every careers model; organisations say a top candidate for their hardest roles is worth more than half the role's salary as a donation. Left out until the family counts it the same way everywhere (the proposal); would raise the result, most for the food and agriculture version."
+      "note": "Insider knowledge of food companies, management skill and faster growth: the site values every career change at the pay given up, the same in every careers model. Animal Advocacy Careers' survey puts an excellent hire for the hardest roles at more than about $25,000 a year of donations to the organisation, a lower bound near the pay counted here; what a better hire adds beyond the pay is unmeasured (the tenth is a guess). Left out until the family counts it the same way everywhere (the proposal)."
     },
     {
       "route": "Who the fellow displaces",
@@ -1234,7 +1299,7 @@
       "sign": "good",
       "share": 0.0,
       "decision": "ruled-out",
-      "note": "Quick estimate about 0.5× to 1× of the industry version per dollar (fifteen searches a year, two in five filled from outside the movement, a third of those caused), but Animal Advocacy Careers already runs recruitment for organisations' hardest roles (over 150 organisations supported), its headhunting for leadership roles made only 3.5 placements before it stopped, commercial search firms serve the largest organisations, and interim leaders stay months, which the career step values at little. A version a charity already runs is not a candidate (build-idea-cea I8)."
+      "note": "Quick estimate about 40 thousand dollars a year of pay given up caused at full size (3 senior searches a year × 60% filled × $90,000 × 25% caused), below the three modelled (industry about 70): commercial search firms already serve the largest organisations' top roles (Bridge Partners' search for Mercy For Animals' president), and few such roles open a year. Animal Advocacy Careers stopped headhunting for leadership roles after 3.5 placements, so it does not run it; interim leaders stay months, which the career step values at little."
     },
     {
       "route": "Version: a paid placement fellowship with stipends (the hosts don't pay at first)",
@@ -1253,6 +1318,24 @@
       "share": 0.0,
       "decision": "ruled-out",
       "note": "Unpaid board seats give a few hours a month, so the career step values them at a few thousand dollars of time a year each, about a tenth of a senior hire; not a candidate. Its governance value is the same left-out value beyond pay as above."
+    },
+    {
+      "route": "Version: high earners from technology and finance",
+      "actor": "technology and finance managers",
+      "outcome": "career changes (pay given up, at the organisations' results)",
+      "sign": "good",
+      "share": 0.0,
+      "decision": "ruled-out",
+      "note": "Quick estimate about 43 thousand dollars a year of pay given up caused (6 fellows × 40% kept × $60,000 × 30% caused), up to about 76; below the runner-up (food, about 54) at the central estimate, and largely within the industry version's recruits. See gaps."
+    },
+    {
+      "route": "Version: late-career and retiring executives (Encore's model)",
+      "actor": "executives near the end of their careers",
+      "outcome": "career changes (pay given up, at the organisations' results)",
+      "sign": "good",
+      "share": 0.0,
+      "decision": "ruled-out",
+      "note": "Quick estimate about 35 thousand dollars a year of pay given up caused (6 × 40% × $45,000 × 45% × 0.73 for a shorter stay), from about 25 to 100; below the runner-up at the central estimate. See gaps."
     },
     {
       "route": "Funders, governments, AI systems",
@@ -1274,9 +1357,7 @@
     {
       "what": "A better hire's value beyond the pay given up",
       "handling": "left-out",
-      "share": 0.1,
-      "of": "result",
-      "note": "The career step credits only the pay given up, at the organisations' average result per dollar, so it can't tell a better hire from a worse one; organisations value top candidates for their hardest roles above half the salary as a donation. Would raise the result; the same in every careers model until the family counts it (proposal 2026-12-04-careers-senior-hire-value)."
+      "note": "The career step credits only the pay given up, at the organisations' average result per dollar, so it can't tell a better hire from a worse one. Animal Advocacy Careers' survey puts an excellent hire for the hardest roles at more than about $25,000 a year of donations to the organisation, a lower bound near the pay given up counted here; how much a better hire adds beyond the pay is unmeasured, so whether counting it would raise the result is unknown. The same in every careers model until the family counts it (proposal 2026-12-04-careers-senior-hire-value)."
     },
     {
       "what": "Who the fellow displaces",
@@ -1291,9 +1372,9 @@
       "note": "As volunteers, board members or donors; small and unsized, would raise the result slightly."
     },
     {
-      "what": "Versions considered and not modelled: an executive search and interim-leadership service; a paid stipend fellowship; board placements",
+      "what": "Versions considered and not modelled: high earners from technology and finance; late-career and retiring executives; an executive search and interim-leadership service; a paid stipend fellowship; board placements",
       "handling": "left-out",
-      "note": "Search: Animal Advocacy Careers already recruits for organisations' hardest roles and stopped headhunting for leadership roles after 3.5 placements; interim stints are short. Stipend fellowship: the School for Moral Ambition runs it. Board seats: a few hours a month. Each at most about the industry version per dollar; adding a weaker candidate could not raise the result, since it would never be picked."
+      "note": "Sized roughly on the same chain as the three modelled (fellows a year × share kept × pay given up × share caused, thousands of dollars of pay given up caused a year at full size; industry 70, food 54 after its own backfire, Global South 51). High earners from technology and finance: 6 × 40% × $60,000 (US computer and information systems managers earn a median $175,140 and financial managers $166,570, May 2025, BLS Occupational Outlook Handbook, against the movement's $84,500 to $114,000 senior pay, Faunalytics; movers are rarely the top earners; $30,000 to $110,000) × 30% caused (High Impact Professionals, Probably Good, 80,000 Hours and Animal Advocacy Careers already reach these people, and they are a subset of the industry version's recruits) = about 43, up to about 76 at 45% kept and 35% caused: below the runner-up at the central estimate, so not a fourth version; some of these people would otherwise have donated, which the career step does not net out. Late-career and retiring executives (Encore's model: fellowships of six to twelve months, part- or full-time, for people moving from the private sector late in their careers): 6 × 40% × $45,000 × 45% caused × about 0.73 for a shorter stay (three and a half of the shared five years, discounted) = about 35, from about 25 to 100 (ten fellows, half kept, $50,000, half caused, four years): Encore's Silicon Valley pilot placed ten fellows across all community non-profits, and many such fellows want part-time roles, which senior posts rarely are; below the runner-up at the central estimate. Executive search: commercial search firms already serve the largest organisations' top roles (Bridge Partners' search for Mercy For Animals' president), and few such roles open a year (3 × 60% × $90,000 × 25% = about 40, below the three modelled); interim stints are short. Stipend fellowship: the School for Moral Ambition runs it. Board seats: a few hours a month. A candidate below the runner-up at the best guesses would not change the figure shown; at their high estimates the first two would come second or first in some draws, which the simulation would count."
     },
     {
       "what": "Alternative-protein companies as employers",
