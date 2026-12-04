@@ -108,7 +108,7 @@ Round 2, a scoped verification, confirmed each fix (it fetched the funding sourc
 
 After round 2, a code review found that the share of later reach that is new was also applied to the first year's measured audience; it now applies to later spending only, which raised the result by about 8%. Round 3, a scoped verification of that change, passed; its small changes (the routes' rough shares, a tonnage in a note, an explainer's wording) were made.
 
-After round 3, the pigs' shared figure was steelmanned against the timing studies: the time from first sensing the gas to unconsciousness (about 27 seconds; unconsciousness at about 33 seconds from the start of the descent in 95% CO2 by EEG) is now counted at the excruciating level, raising the gain to 0.0034 SADs a pig (0.0005 to 0.008); the result moves by about 0.01%. Round 4, a scoped verification, asked for the count to start when pigs first sense the gas rather than at the descent, which was made.
+After round 3, the pigs' shared figure was steelmanned against the timing studies: the time from first sensing the gas to unconsciousness (about 27 seconds; unconsciousness at about 33 seconds from the start of the descent in 95% CO2 by EEG) is now counted at the excruciating level, raising the gain to 0.0034 SADs a pig (0.0005 to 0.008); the result moves by about 0.01%. Round 4, a scoped verification, asked for the count to start when pigs first sense the gas rather than at the descent, which was made. Round 5 verified it against the study's table and passed.
 
 ### Sources
 
