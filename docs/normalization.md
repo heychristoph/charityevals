@@ -793,6 +793,22 @@ charities carried 96% of the weight).
 | 80,000 Hours (ours) | 1.07 → 1.20 (AI 5 → 7; biosecurity and nuclear 2 → 5, the two areas half each) | — |
 | Better Futures Guide | 7.97 → 16.7 (livelihoods: GiveDirectly, One Acre Fund, Precision Development, Better Season Project; Raising the Village has no ranked figure) | 27.9 |
 
+**New charities at charities like them (4 December 2026).** A cause's portfolio is the value of money to
+the field's established, recommended charities. Money the charities an organisation founds will raise is
+valued at what new charities in the cause have done: the charities an incubator has launched that the site
+ranks, each at its figure on the rankings, weighted by spending, as our model of Ambitious Impact values its
+founded charities (`wavg(#spending:<charity>, #<owner>:<charity>, ...)`). The portfolio stays for money given to
+existing charities and for side effects that reach them. The lint flags a model whose founded charities'
+money (`founding_counterfactual_share` and `raised_per_charity_to_date` on the path) reads `#cause:` in
+`value_destinations` (`founded-destination`, high). The AI-first animal incubator idea read the animal
+portfolio (Animal Charity Evaluators' Recommended Charity Fund): now Ambitious Impact's launched animal
+charities (Shrimp Welfare Project, Animal Policy International), and its open tooling for established
+charities, at the portfolio's higher value per dollar, +25% in place of +10%.
+
+| Model | Our view before → after (defaults) | Animal-focused values |
+|---|---|---|
+| AI-first animal incubator (idea) | 0.0116 → 0.0047 | 387 → 75 |
+
 **November 2026: shifted money in the mover's own cause.** Shifted money was compared with GiveDirectly
 everywhere, so an animal mover's shifted dollar (a thousandth of GiveDirectly's in units of value) was a
 loss for a choice between causes its donors never faced; Animal Charity Evaluators' model priced it with
