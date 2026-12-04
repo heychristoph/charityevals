@@ -172,7 +172,12 @@ export const Owner = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
     name: z.string(),
+    /** The label beside each of its models on the rankings and the Ideas page. Never "CE" or "AIM" for
+     * anyone but Ambitious Impact: both read as Ambitious Impact (formerly Charity Entrepreneurship). */
     short: z.string(),
+    /** The label inside its dot on a rankings row with several evaluators, where `short` is too long to fit
+     * (about five characters at most); `short` when unset. */
+    mark: z.string().optional(),
     /** None for an umbrella owner, such as charities' own analyses. */
     url: z.string().url().optional(),
     kind: z.enum(["evaluator", "charityevals"]),

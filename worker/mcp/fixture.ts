@@ -25,7 +25,7 @@ export const fixture = (): LibraryInput => ({
   owners: [
     { id: "givewell", name: "GiveWell", short: "GW", url: "https://www.givewell.org", kind: "evaluator" },
     { id: "founders-pledge", name: "Founders Pledge", short: "FP", url: "https://www.founderspledge.com", kind: "evaluator", published: false },
-    { id: "charityevals", name: "charityevals", short: "CE", url: "https://charityevals.org", kind: "charityevals" },
+    { id: "charityevals", name: "charityevals", short: "charityevals", mark: "Ours", url: "https://charityevals.org", kind: "charityevals" },
   ],
   charities: [
     { id: "cash", name: "Cash Charity", cause: "global-health", summary: "Sends money to poor households." },

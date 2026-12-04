@@ -5,6 +5,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { buildLibrary, assumptionValues, compute, comparable, isIdeaCharity } from "../src/engine/model";
 import { checkModel } from "../src/engine/check-model";
+import { attributionErrors } from "../src/engine/attribution";
 import { checkCharityStory, checkStory, storyValueSets } from "../src/engine/story";
 import { primaryModel, rankingPlan } from "../src/engine/ranking";
 import { sensitivity } from "../src/engine/sensitivity";
@@ -50,6 +51,9 @@ for (const m of lib.models.values()) {
   const vals = compute(lib, m, av);
   const { errors: own, matched } = checkModel(lib, m, (id) => existsSync(join(root, "writeups", `${id}.md`)), av);
   errors.push(...own);
+  // Credit only where it is due (an evaluator's label only on an import of its own estimate), and every idea a
+  // short name on the Ideas page (src/engine/attribution.ts).
+  errors.push(...attributionErrors(lib, m));
   // A story's steps chain to the model's own result, at the defaults and at other values (src/engine/story.ts).
   // Every model leads its page with a story (docs/story.md); variants inherit their parent's.
   if (!m.story && m.output) errors.push(`${m.id}: no story (docs/story.md; npx tsx scripts/story.ts ${m.id})`);
