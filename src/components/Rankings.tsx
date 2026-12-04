@@ -224,7 +224,7 @@ export default function Rankings({ cause, owner, ideas = false, metric }: { caus
                 {r.evaluators.map((x, k) => (
                   <span key={x.owner} className="r-dot-layer" style={{ transform: `translateX(${pct(x.central)})`, ["--lane" as string]: multi ? `${k % 2 ? LANE : -LANE}px` : undefined }}>
                     <span className={`r-dot ${multi ? "r-dot-owner" : ""} ${multi && x.owner !== r.primary ? "r-dot-other" : ""}`} title={`${owners[k].name}: ${fig.format(x.central)}${BASIS[x.basis](x.programs.length)}`}>
-                      {multi && <span className="r-dot-label">{owners[k].short}</span>}
+                      {multi && <span className="r-dot-label">{owners[k].mark ?? owners[k].short}</span>}
                     </span>
                   </span>
                 ))}
