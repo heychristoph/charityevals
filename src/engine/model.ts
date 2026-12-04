@@ -1087,6 +1087,14 @@ export const RISK_SETTING = "long_shot_value";
 export const RISK_OFF = -1;
 /** The powers each model's risk-weighted result is stored at (src/engine/montecarlo.ts): 1 to 2 in tenths. */
 export const RISK_POWERS = Array.from({ length: 11 }, (_, i) => 1 + i / 10);
+/** Where the simulated average is more than this many times the best guess, a draw or two swamp the rest: a
+ * remainder of large figures drawn independently down to zero (a cost net of donated goods), a divisor near
+ * zero, a negative number of years in an exponent. No long shot does that: a chance that hits once in a
+ * thousand draws pays about a thousand times its share of the best guess. The simulation is marked unstable
+ * (src/engine/montecarlo.ts), and the risk factor never reads one stored beyond it,
+ * so the model counts at its best guess and carries a caveat, rather than its average reaching the reader's
+ * risk factor (Toys for Tots ranked first at 6.6 × 10³⁰ years of healthy life per dollar, December 2026). */
+export const MAX_MEAN_MULTIPLE = 1e4;
 /** The shares of a model's simulated result stored (src/engine/montecarlo.ts): 5% to 95% in steps of 5. */
 export const QUANTILES = Array.from({ length: 19 }, (_, i) => (i + 1) / 20);
 const MIDDLE = 9;
@@ -1146,6 +1154,8 @@ export function riskNode(lib: Library, m: ResolvedModel, view: View = "charityev
   if (view === "evaluator" || !lib.assumptions.rows.some((r) => r.id === RISK_SETTING)) return undefined;
   const d = lib.distributions?.[m.id];
   if (!d || d.unstable || d.additive || !d.rw || !(anchorOf(d) > 0)) return undefined;
+  // A stored shape from before the guard (or written by hand) that is absurd counts as unstable too.
+  if (![d.mean, ...d.rw].every((x) => Math.abs(x / anchorOf(d)) <= MAX_MEAN_MULTIPLE)) return undefined;
   const power: Node = { type: "bin", op: "-", left: num(2), right: { type: "call", fn: "log10", args: [{ type: "call", fn: "max", args: [assumption(RISK_SETTING), num(0.01)] }] } };
   const weighted: Node = { type: "call", fn: "interp", args: [power, ...RISK_POWERS.flatMap((a, i) => [num(a), num(d.rw![i] / anchorOf(d))])] };
   // RISK_OFF reads 1: the factor off.
