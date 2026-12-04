@@ -34,10 +34,12 @@ What is different:
 
 - Inputs: the idea's title, a short description and its source link (the incubator's or funder's page);
   optionally an output path, a blind list and a date to use as today.
-- **An idea, not an area.** A cause area or a "frontier problem" with no programme named (a funder's
-  priority area; Ambitious Impact's 2027 categories) is filled in as **one** concrete programme: who
-  acts, on whom, where, with what: the source's own example, or another version only with the reason in the write-up and the summary naming it as ours (a version the source argues against: never); where the source gives no example, the version the evidence
-  supports best, named as ours. Others would need their own model. An area (a funder's priority area) is
+- **An idea, not an area.** A "frontier problem" or incubation category with no single programme fixed
+  (Ambitious Impact's 2027 categories and titles, whose founders explore before they pick) is modelled as
+  that exploration (references/idea-rows.md I11): two to four concrete candidate programmes (who acts, on
+  whom, where, with what), the source's own example among them where it gives one, each the strongest
+  credible version of its kind, valued as the expected value of picking among them. A version the source
+  argues against: never. An idea that names one programme is modelled as that programme. An area (a funder's priority area) is
   first turned into a concrete idea in the idea list's column for it, and modelled only then.
 - **Ids**: `<idea-id>` is the title in kebab case (`juvenile-fish-welfare`); the model is
   `<idea-id>-charityevals` in `models/<cause>/`; the charity record `charities/<idea-id>.json`

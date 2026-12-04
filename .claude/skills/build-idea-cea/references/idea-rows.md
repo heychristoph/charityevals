@@ -101,3 +101,27 @@ when the rows change.
   counted for the share of the period they live), and a young animal's
   capacity to suffer reads the shared stage weight (`@sad_factors.young_fish_capacity_vs_adult` for fish
   larvae and fry; normalization.md 2.4), never a typed one.
+- **I11. Explore, then pick (a category or a frontier problem).** Where the source names an area to explore
+  rather than one programme (Ambitious Impact's 2027 categories and titles: "frontier problems rather than
+  fully-scoped solutions"), the idea is the founders' exploration and their pick, not one version. Model
+  two to four candidate versions, each the strongest credible programme of its kind (the source's example
+  among them where it gives one), as branches of one model (Convention 4, prefixed `<b>_…`), and value the
+  idea as the expected value of picking among them:
+  - One budget: the shared rows plus `exploration_extra_cost` (a ranged judgment: scoping the candidates
+    before committing) in `total_expenses`; one success step for all branches. Each branch's wait adds
+    `exploration_delay` (a ranged judgment).
+  - Each branch's result on its own chain, in the model's output unit if picked (`ced_<species>_if_picked`
+    for animals, the shared species step; `<b>_<unit>_if_picked` otherwise).
+  - `pick_accuracy` (ranged judgment, about 0.7): the chance the founders pick the branch that is truly
+    best in the draw; otherwise the runner-up; the weakest of three or more never.
+    `<b>_pick_weight = if(<b> >= max(all), pick_accuracy, if(<b> > min(all), 1 - pick_accuracy, 0))` for
+    three branches (two: `pick_accuracy` and `1 - pick_accuracy`; four: the runner-up is the second
+    largest). The simulation ranks the candidates in each draw, so the expected value counts what the
+    exploration can learn, never the oracle's maximum (pick_accuracy 1) nor a bet on one version.
+  - The output sums each branch's share weighted by its pick weight (`sads_<s> = sads_per_donor_dollar ×
+    <b>_pick_weight × <b>_outcome / outcome_total`); the canonical rows are the branches' outcome-weighted
+    averages, for reading only. Branches are alternatives: never added.
+  - Candidates are chosen by step 2b's versions (the most good, sized roughly first), each placed where it
+    does the most and no charity runs it yet (I8); a candidate a charity already runs is never one. Adding a
+    weak candidate does not lower the result (it is never picked), so list the candidates considered and
+    not modelled in `gaps`.
