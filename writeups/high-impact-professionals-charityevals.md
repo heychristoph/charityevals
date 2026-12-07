@@ -71,7 +71,7 @@ Pledges are valued by Giving What We Can's figures for its pledgers: what a 10% 
 
 ### How this model was checked
 
-Audit rounds are recorded in audits/high-impact-professionals-charityevals/. Round 1 found that the pledges were also credited in Giving What We Can's model and their GiveWell share not split, that the new employers were valued at their causes' figures rather than the named employers' own, and that the pay given up used the site's placeholder instead of a figure for these professionals; it also asked for foundings not to be counted twice and for wording fixes. All were fixed, and the result fell from about 5.2 to about 2.7 years per $1,000. Round 2 confirmed the fixes and asked for the GiveWell share of the pledged money to be taken out of the money credited, as Giving What We Can's model does, for the arithmetic behind the pay given up, and for a wording fix; all were done.
+Audit rounds are recorded in audits/high-impact-professionals-charityevals/. Round 1 found that the pledges were also credited in Giving What We Can's model and their GiveWell share not split, that the new employers were valued at their causes' figures rather than the named employers' own, and that the pay given up used the site's placeholder instead of a figure for these professionals; it also asked for foundings not to be counted twice and for wording fixes. All were fixed, and the result fell from about 5.2 to about 2.7 years per $1,000. Round 2 confirmed the fixes and asked for the GiveWell share of the pledged money to be taken out of the money credited, as Giving What We Can's model does, for the arithmetic behind the pay given up, and for a wording fix; all were done. Round 3 confirmed them and passed.
 
 ### Sources
 
