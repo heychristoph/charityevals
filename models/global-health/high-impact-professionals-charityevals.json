@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "high-impact-professionals",
   "owner": "charityevals",
-  "summary": "High Impact Professionals helps experienced professionals move into high-impact careers and take giving pledges, through a free six-week virtual accelerator run by volunteer facilitators, a lighter Career Impact Track, a Talent Directory used by high-impact organisations to hire, and a Pledge Club; it is a fiscally sponsored project of Players Philanthropy Fund, funded mainly by Coefficient Giving. This model credits its 2025 spending (about $150,000, our estimate, as no accounts are published) with the 53 career transitions and 68 giving pledges it reported for 2025. Each transition is valued by the site's shared career step (pay given up, the share it caused and the years people stay all at the site's defaults, as it publishes no data on them) times the value of a dollar of work in the causes the employers it names work on (global health about 30%, catastrophic risk 35%, animal welfare 10%, climate 5%, read live), and the pledges by Giving What We Can's figures for pledgers' giving; both at the mobiliser's share, counted at the missing-data discount and at {{row:marginal_vs_past_average}} for the next dollar. At the defaults it averts about {{result}} years of healthy life per $1,000 ({{range}}). The biggest uncertainties are the missing-data discount, how much it caused each move, the pay people give up, which causes they go into and its spending, which isn't published.",
+  "summary": "High Impact Professionals helps experienced professionals move into high-impact careers and take giving pledges, through a free six-week virtual accelerator run by volunteer facilitators, a lighter Career Impact Track, a Talent Directory used by high-impact organisations to hire, and a Pledge Club; it is a fiscally sponsored project of Players Philanthropy Fund, funded mainly by Coefficient Giving. This model credits its 2025 spending (about $150,000, our estimate, as no accounts are published) with the 53 career transitions and 68 giving pledges it reported for 2025. Each transition is valued by the site's shared career step: pay given up ({{row:career_forgone_pay}} a year, our judgment, as no pay data is published) for the years people stay and the share it caused (both the site's defaults), times the value of a dollar of the new employers' work (by cause from the employers its reports name, global health about 30%, catastrophic risk 35%, animal welfare 10%, climate 5%, each named employer the site models read live). Pledges are valued by Giving What We Can's figures for its pledgers' giving, the credit shared with Giving What We Can. Both are at the mobiliser's share, counted at the missing-data discount and at {{row:marginal_vs_past_average}} for the next dollar. At the defaults it averts about {{result}} years of healthy life per $1,000 ({{range}}). The biggest uncertainties are the missing-data discount, how much it caused each move, the pay people give up, which employers they join and its spending, which isn't published.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: High Impact Professionals",
@@ -216,21 +216,11 @@
     },
     {
       "id": "money_moved",
-      "domain": "positive",
       "section": "reach",
       "label": "Money moved or raised for other charities in the year modelled (US$)",
       "format": "usd",
-      "value": 0,
-      "kind": "observed",
-      "explainer": "0 in the main set: the donations its pledgers make are counted in the pledge rows (pledge_money_moved), valued at global health charities; nothing is counted twice here.",
-      "source": {
-        "title": "High Impact Professionals, Impact Report 2025 (linked as 'Annual Report' from its Our impact page)",
-        "url": "https://drive.google.com/file/d/1kCCHIeSKKEQ2lKVa-Omm0Ox1ykNrUyZS/view",
-        "retrieved": "2026-12-07",
-        "page": "p. 7",
-        "quote": "In total, 75 new pledges were made in 2025",
-        "note": "Pledge giving is counted in the pledge rows."
-      }
+      "formula": "pledge_money_moved",
+      "explainer": "The giving its 2025 pledges cause over their lifetime (discounted), at its share of the credit: the pledge rows below."
     },
     {
       "id": "moved_per_dollar",
@@ -449,21 +439,20 @@
       "explainer": "10% pledges: yearly giving × discounted years still giving; Trial Pledges: one pledge's giving; in 2025 prices, scaled up for unrecorded giving, times the share it caused."
     },
     {
-      "id": "pledge_gh_share",
-      "domain": "share",
+      "id": "gwwc_credit_share",
       "section": "reach",
-      "label": "Share of pledgers' donations that goes to global health and poverty charities it rates high-impact",
+      "label": "Its share of the credit for pledges Giving What We Can also counts",
       "format": "percent",
-      "formula": "@meta.gwwc_effective_share_2023_24 * @meta.gwwc_high_impact_2023_24_ghw / (@meta.gwwc_high_impact_2023_24_ghw + @meta.gwwc_high_impact_2023_24_animals + @meta.gwwc_high_impact_2023_24_gcr)",
-      "explainer": "Giving What We Can's pledgers' giving in 2023–2024 (facts/meta.json): 82% to charities and funds it rates high-impact, of which about two thirds to global health and wellbeing. Only that part is valued (at GiveWell's Top Charities, pledge_moved_dollar_value); the giving to animal welfare and catastrophic risk (about a third of the high-impact giving) and to other charities is left out, which moves the result down a little."
+      "formula": "@meta.shared_credit_donor_side",
+      "explainer": "Every pledge here is a Giving What We Can pledge, which Giving What We Can's own model also credits itself with. The site's one split for a dollar two organisations both moved (docs/normalization.md 2.24, overlap): {{row:gwwc_credit_share}} to the one nearer the donor, High Impact Professionals here, the rest to Giving What We Can."
     },
     {
       "id": "pledge_money_moved",
       "section": "reach",
-      "label": "Pledged donations it caused that go to global health charities (US$)",
+      "label": "Pledged donations it caused, after Giving What We Can's share of the credit (US$)",
       "format": "usd",
-      "formula": "pledge_caused_donations * pledge_gh_share * pledges_missing_data_adj",
-      "explainer": "Caused donations to global health, counted less for missing data (its pledge counts are its own and no survey of its pledgers is published)."
+      "formula": "pledge_caused_donations * pledges_missing_data_adj * gwwc_credit_share",
+      "explainer": "Caused donations, counted less for missing data (its pledge counts are its own and no survey of its pledgers is published), at its share of the credit with Giving What We Can."
     },
     {
       "id": "pledges_missing_data_adj",
@@ -484,10 +473,10 @@
     {
       "id": "value_destinations",
       "section": "moved_money",
-      "label": "Value of a dollar of work in the causes High Impact Professionals' career changers go into (live), units of value",
+      "label": "Value of a dollar to the charities Giving What We Can's pledgers give to (its 2023–2024 split, live), units of value",
       "format": "small",
-      "formula": "(@meta.hip_transitions_share_global_health * value_global_health + @meta.hip_transitions_share_catastrophic * (@meta.hip_catastrophic_share_ai * #cause:ai + (1 - @meta.hip_catastrophic_share_ai) * avg(#cause:biosecurity, #cause:nuclear)) + @meta.hip_transitions_share_animals * #ace:the-humane-league + @meta.hip_transitions_share_climate * #cause:climate) / (@meta.hip_transitions_share_global_health + @meta.hip_transitions_share_catastrophic + @meta.hip_transitions_share_animals + @meta.hip_transitions_share_climate)",
-      "explainer": "Where the people it moves go to work, by cause. It publishes no split, so the employers its 2024 and 2025 reports name anchor it (facts: meta.hip_transitions_share_*): of 29 named, 9 in global health and development, 10 in catastrophic risk (9 of them AI safety and governance, 1 biosecurity), 3 in animal welfare, 2 in climate and 5 at organisations that build the wider field (careers, effective giving, research across causes). Global health 30% (15% to 45%), catastrophic risk 35% (20% to 50%), animal welfare 10%, climate 5%; field-building takes the share-weighted average of these. Each cause at the figure the rankings show under your values: global health GiveWell's Top Charities (value_global_health), AI the AI portfolio, biosecurity and nuclear each half, animal welfare The Humane League (ACE's figure), climate the climate portfolio. By the site's rule for a split (normalization.md 2.8), here for careers rather than money."
+      "formula": "(@meta.gwwc_effective_share_2023_24 * (@meta.gwwc_high_impact_2023_24_ghw * (@meta.gwwc_moved_2023_24_global_health_funds * value_global_health + @meta.gwwc_moved_2023_24_against_malaria_foundation * #givewell:against-malaria-foundation + @meta.gwwc_moved_2023_24_givedirectly * #givewell:givedirectly + @meta.gwwc_moved_2023_24_malaria_consortium_smc * #givewell:malaria-consortium + @meta.gwwc_moved_2023_24_malaria_consortium * #givewell:malaria-consortium + @meta.gwwc_moved_2023_24_helen_keller_intl * #givewell:helen-keller-intl + @meta.gwwc_moved_2023_24_new_incentives * #givewell:new-incentives + @meta.gwwc_moved_2023_24_deworm_the_world * #givewell:evidence-action + @meta.gwwc_moved_2023_24_unlimit_health * #sogive:unlimit-health + @meta.gwwc_moved_2023_24_strongminds * #hli:strongminds) / (@meta.gwwc_moved_2023_24_global_health_funds + @meta.gwwc_moved_2023_24_against_malaria_foundation + @meta.gwwc_moved_2023_24_givedirectly + @meta.gwwc_moved_2023_24_malaria_consortium_smc + @meta.gwwc_moved_2023_24_malaria_consortium + @meta.gwwc_moved_2023_24_helen_keller_intl + @meta.gwwc_moved_2023_24_new_incentives + @meta.gwwc_moved_2023_24_deworm_the_world + @meta.gwwc_moved_2023_24_unlimit_health + @meta.gwwc_moved_2023_24_strongminds) + @meta.gwwc_high_impact_2023_24_animals * #ace:the-humane-league + @meta.gwwc_high_impact_2023_24_gcr * #cause:catastrophic-risk) / (@meta.gwwc_high_impact_2023_24_ghw + @meta.gwwc_high_impact_2023_24_animals + @meta.gwwc_high_impact_2023_24_gcr) + (1 - @meta.gwwc_effective_share_2023_24) * @meta.prior_vs_cash * #givedirectly - (1 - @meta.shared_credit_donor_side) * (@meta.gwwc_moved_2023_24_global_health_funds * value_global_health + @meta.gwwc_moved_2023_24_against_malaria_foundation * #givewell:against-malaria-foundation + @meta.gwwc_moved_2023_24_malaria_consortium_smc * #givewell:malaria-consortium + @meta.gwwc_moved_2023_24_malaria_consortium * #givewell:malaria-consortium + @meta.gwwc_moved_2023_24_helen_keller_intl * #givewell:helen-keller-intl + @meta.gwwc_moved_2023_24_new_incentives * #givewell:new-incentives) / (@meta.gwwc_donations_2023_24_pledge + @meta.gwwc_donations_2023_24_other)) / (1 - (1 - @meta.shared_credit_donor_side) * (@meta.gwwc_moved_2023_24_global_health_funds + @meta.gwwc_moved_2023_24_against_malaria_foundation + @meta.gwwc_moved_2023_24_malaria_consortium_smc + @meta.gwwc_moved_2023_24_malaria_consortium + @meta.gwwc_moved_2023_24_helen_keller_intl + @meta.gwwc_moved_2023_24_new_incentives) / (@meta.gwwc_donations_2023_24_pledge + @meta.gwwc_donations_2023_24_other))",
+      "explainer": "Its pledgers are Giving What We Can's pledgers, so their giving is valued as Giving What We Can's model values it, word for word: Giving What We Can's donors' split in 2023–2024 (82% to charities and funds it rates high-impact: about two thirds global health, each named recipient at its live figure, the rest animal welfare at The Humane League and catastrophic risk at the cause's figure; the rest at an ordinary charity), with the money GiveWell also directed shared with GiveWell."
     },
     {
       "id": "moved_dollar_value",
@@ -495,15 +484,15 @@
       "label": "Value of a dollar moved, units of value",
       "format": "small",
       "formula": "value_destinations",
-      "explainer": "Valued by where this organisation's people go: its split by cause, each cause at its live result on this site (value_destinations). The career changers' employers' value per dollar below reads this row; pledge money has its own set (pledge_moved_dollar_value)."
+      "explainer": "Valued by where its pledgers' money goes: Giving What We Can's pledgers' split, each recipient at its live result on this site (value_destinations)."
     },
     {
       "id": "prior_dollar_value",
       "section": "moved_money",
       "format": "small",
-      "label": "Value of a dollar where shifted money would otherwise have gone (our judgment: an ordinary charity of each cause its money goes to, in its own mix), units of value",
-      "formula": "@meta.prior_vs_cash * #givedirectly / #cause:global-health * (@meta.hip_transitions_share_global_health * #cause:global-health + @meta.hip_transitions_share_catastrophic * #cause:catastrophic-risk + @meta.hip_transitions_share_animals * #cause:animal-welfare + @meta.hip_transitions_share_climate * #cause:climate) / (@meta.hip_transitions_share_global_health + @meta.hip_transitions_share_catastrophic + @meta.hip_transitions_share_animals + @meta.hip_transitions_share_climate)",
-      "explainer": "Our judgment, the shared rule for an organisation whose money goes to several causes. Shifted money would have gone to an ordinary charity of the same cause: each cause's at the rule for a mover in that cause (GiveDirectly's live result, times a shared multiple, 1×, from 0 to 3×, over the global-health charities' on the rankings, times that cause's charities'), weighted by the organisation's own split, all live under your values."
+      "label": "Value of a dollar where shifted money would otherwise have gone (our judgment: 1× GiveDirectly), units of value",
+      "formula": "@meta.prior_vs_cash * #givedirectly",
+      "explainer": "Our judgment, the site's rule for a mover filed under global health. Shifted money was going to be given anyway; it is credited only for the gain. Where it would have gone is valued at GiveDirectly's live result, times a shared multiple (1×, from 0 to 3×)."
     },
     {
       "id": "new_money_share",
@@ -530,37 +519,13 @@
       "explainer": "New money counts in full; shifted money counts for the gain over where it would have gone. The donors gave it, so the organisation is credited its share of that good (mobiliser_share)."
     },
     {
-      "id": "pledge_moved_dollar_value",
-      "section": "moved_money",
-      "label": "Value of a dollar of pledged giving to global health, units of value",
-      "format": "small",
-      "formula": "value_global_health",
-      "explainer": "The pledge set: the global health part of its pledgers' giving, valued at GiveWell's Top Charities (live)."
-    },
-    {
-      "id": "pledge_prior_dollar_value",
-      "section": "moved_money",
-      "label": "Value of a dollar of pledged giving where it would otherwise have gone, units of value",
-      "format": "small",
-      "formula": "@meta.prior_vs_cash * #givedirectly",
-      "explainer": "Shifted money would have gone to an ordinary global health charity: GiveDirectly's live result times the shared multiple (1×, from 0 to 3×)."
-    },
-    {
-      "id": "pledge_moved_dollar_net_value",
-      "section": "moved_money",
-      "label": "Value of a dollar of pledged giving, net of where shifted money would have gone, at the mobiliser's share, units of value",
-      "format": "small",
-      "formula": "mobiliser_share * (new_money_share * pledge_moved_dollar_value + (1 - new_money_share) * (pledge_moved_dollar_value - pledge_prior_dollar_value))",
-      "explainer": "New money counts in full; shifted money counts for the gain over where it would have gone. The pledgers give it, so the organisation is credited its share of that good (mobiliser_share)."
-    },
-    {
       "id": "moved_value",
       "section": "effect",
       "label": "Value of the money moved (units of value)",
       "format": "number",
-      "formula": "money_moved * moved_dollar_net_value + pledge_money_moved * pledge_moved_dollar_net_value",
+      "formula": "money_moved * moved_dollar_net_value",
       "unit": "units of value",
-      "explainer": "The pledges' global health giving at its net value; the main set moves no money."
+      "explainer": "Its pledgers' caused giving at its net value."
     },
     {
       "id": "transitions_2025",
@@ -589,11 +554,24 @@
     },
     {
       "id": "career_forgone_pay",
+      "domain": "positive",
       "section": "careers",
       "label": "Pay a career changer gives up per year (US$)",
       "format": "usd",
-      "formula": "@meta.career_forgone_pay_default",
-      "explainer": "The site's shared default ($15,000, $5,000 to $30,000): no data on its participants' pay before and after is published. They are experienced professionals from 42 countries (report p. 4) and from many fields; some leave well-paid private-sector roles for charities and institutes, others move within the non-profit or public sector or from countries with lower pay, so the default for people from all kinds of work fits better than a figure for one profession."
+      "value": {
+        "low": 5000,
+        "best": 20000,
+        "high": 45000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "GiveWell, Research Analyst (job page)",
+        "url": "https://www.givewell.org/about/jobs/research-analyst",
+        "quote": "$105,800",
+        "retrieved": "2026-12-07",
+        "note": "Read from search results, to check against the page: Tier 1 (San Francisco Bay Area or New York) $105,800, Tier 2 (rest of the US) $95,900; a 2025 posting gives $105,000 to $116,000 (builtin.com/job/research-analyst/9850356). Pay before: US management analysts' median $101,860 (BLS Occupational Outlook Handbook, 2025, as in the Consultants for Impact model)."
+      },
+      "explainer": "Our judgment, worked as a mix, in place of the site's placeholder default ($15,000), as no data on its participants' pay is published. They are experienced, mid-career professionals in 42 countries (report p. 4), many in Europe and the US. A US professional near the median for management analysts ($101,860) moving to a research role at GiveWell ($95,900 to $105,800) gives up little; one leaving a senior private-sector or tech role at $150,000 or more for a $90,000 to $110,000 non-profit role gives up $40,000 to $60,000; in Europe, non-profit pay sits further below private-sector pay for the same seniority. $20,000, from $5,000 (most move at near parity) to $45,000 (most leave senior private-sector roles)."
     },
     {
       "id": "career_years_stayed",
@@ -632,9 +610,9 @@
       "section": "careers",
       "label": "Value of a dollar of the new employers' work (units of value)",
       "format": "small",
-      "formula": "moved_dollar_value",
       "unit": "units of value / $",
-      "explainer": "A dollar of work at the new employer, in the causes its career changers go into: the causes' live value (moved_dollar_value)."
+      "formula": "(@meta.hip_transitions_share_global_health * avg(#givewell-charityevals, #givewell:malaria-consortium, #givedirectly, #respira-health-charityevals, #lead-exposure-elimination-project-charityevals) + @meta.hip_transitions_share_catastrophic * avg(#mats-charityevals, #epoch-ai-charityevals, #far-ai-charityevals, #securebio-charityevals) + @meta.hip_transitions_share_animals * #ace:the-humane-league + @meta.hip_transitions_share_climate * #cause:climate) / (@meta.hip_transitions_share_global_health + @meta.hip_transitions_share_catastrophic + @meta.hip_transitions_share_animals + @meta.hip_transitions_share_climate)",
+      "explainer": "Where the people it moves go to work, by cause (facts: meta.hip_transitions_share_*, from the 28 employers its 2024 and 2025 reports name: global health 30%, catastrophic risk 35%, animal welfare 10%, climate 5%; field-building organisations take the share-weighted average). Within a cause, the named employers the site models are read live at their figures on the rankings, each employer once, as no count per employer is published (the own-split rule, normalization.md 2.8): global health GiveWell, Malaria Consortium, GiveDirectly, Respira Health and LEEP; catastrophic risk MATS, Epoch AI, FAR.AI and SecureBio. Named employers without a model here (High-Impact Medicine, HealthLearn; LawAI, the Center for AI Policy, IAPS, The Future Society, Eleos AI) take the average of the modelled ones in their cause. Animal welfare (ProVeg, New Roots Institute, Scale Welfare, none modelled) at The Humane League, ACE's figure; climate at the climate portfolio. A job's value is the employer's value per dollar: a GiveWell analyst's work is worth what GiveWell's is, not what the charities it recommends are."
     },
     {
       "id": "career_counterfactual_share",
@@ -684,11 +662,11 @@
       "format": "percent",
       "value": {
         "low": 0,
-        "best": 0.12,
-        "high": 0.35
+        "best": 0.08,
+        "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "Good beyond the transitions and pledges counted: the Talent Directory saves partner organisations hiring time and found 4 fellowship placements (report p. 6); alumni take board roles (Good Ancestors Project, Overcome) and skilled volunteering, found charities (two through Charity Entrepreneurship in 2025, p. 4) and sign Founders Pledges (four in 2025); the Career Impact Track's 500+ participants and the book reach people who don't change jobs. 12% (0 to 35%) of the modelled value, our judgment with no reference class; the founding is the largest and least certain part. Better hires than employers would otherwise have made aren't counted: the shared career step credits only the pay given up.",
+      "explainer": "Good beyond the transitions and pledges counted: the Talent Directory saves partner organisations hiring time and found 4 fellowship placements (report p. 6); alumni take board roles (Good Ancestors Project, Overcome) and skilled volunteering and sign Founders Pledges (four in 2025); the Career Impact Track's 500+ participants and the book reach people who don't change jobs. 8% (0 to 25%) of the modelled value, our judgment with no reference class. Alumni who founded charities (Respira Health, Scale Welfare) are counted as transitions, and Charity Entrepreneurship's model credits the founding, so they aren't counted again here. Better hires than employers would otherwise have made aren't counted: the shared career step credits only the pay given up.",
       "side_effect": "added"
     },
     {
@@ -850,7 +828,7 @@
       "label": "Value of the facilitators' unpaid time (US$)",
       "format": "usd",
       "formula": "volunteer_hours_2025 * @united_states.volunteer_hour_value_2025",
-      "explainer": "Volunteers' hours at the shared value of a volunteer hour: a resource behind the outcome, not the charity's cost, so it shares the credit with your dollar only with credit by share of resources on."
+      "explainer": "Volunteers' hours at the shared value of a US volunteer hour, a stand-in for its facilitators' mostly high-income mix of countries: a resource behind the outcome, not the charity's cost, so it shares the credit with your dollar only with credit by share of resources on."
     },
     {
       "id": "marginal_vs_past_average",
@@ -884,16 +862,9 @@
       "note": "A fiscally sponsored project with no accounts of its own; $150,000 ($120,000 to $200,000) from the figures its own multipliers imply and its funding appeal's budgets. If it spent more, the result is lower in proportion."
     },
     {
-      "what": "Employers its reports name standing in for the transitions' split by cause",
+      "what": "Employers its reports name standing in for the transitions' split by cause and for the employers' value",
       "handling": "stand-in",
-      "note": "No split is published; the 29 employers named in its 2024 and 2025 reports stand in. Named examples lean to well-known organisations. Global health careers count far more per dollar on this site than AI ones, so if more of its people go into AI than the named employers suggest, the result is too high, and the reverse."
-    },
-    {
-      "what": "Pledgers' giving to animal welfare, catastrophic risk and other charities",
-      "handling": "left-out",
-      "share": 0.02,
-      "of": "result",
-      "note": "Only the global health part of pledgers' giving is valued (pledge_gh_share). Including the rest would raise the result a little."
+      "note": "No split is published; the 28 employers named in its 2024 and 2025 reports stand in, and within each cause the named employers the site models are read at their own figures. Named examples lean to well-known organisations, some of them (GiveWell, Malaria Consortium) with high figures here. If its people go more often to organisations with lower figures, or more into AI, the result is too high, and the reverse."
     },
     {
       "what": "Seven of the 75 pledges of 2025 not described as 10% or Trial Pledges",
@@ -901,11 +872,11 @@
       "note": "Left out; possibly Founders Pledges or other pledges. Neither way much."
     },
     {
-      "what": "Alumni found charities, join boards and volunteer; directory saves hiring time",
+      "what": "Alumni join boards and volunteer; directory saves hiring time",
       "handling": "catch-all",
       "share": 0.1,
       "of": "result",
-      "note": "In careers_side_benefits (12%, 0 to 35%)."
+      "note": "In careers_side_benefits (8%, 0 to 25%): board roles, skilled volunteering, Founders Pledges, the directory's hiring time saved; foundings are counted as transitions. Either way."
     },
     {
       "what": "Its candidates are better hires than employers would otherwise make",
@@ -926,7 +897,7 @@
       "actor": "experienced professionals and their new employers",
       "outcome": "career changes into high-impact work",
       "sign": "good",
-      "share": 0.75,
+      "share": 0.74,
       "decision": "modelled",
       "rows": [
         "transitions_2025",
@@ -941,7 +912,7 @@
       "actor": "pledgers",
       "outcome": "donations to high-impact charities",
       "sign": "good",
-      "share": 0.12,
+      "share": 0.19,
       "decision": "modelled",
       "rows": [
         "pledges_10pct_2025",
@@ -950,19 +921,19 @@
         "pledge_money_moved",
         "moved_value"
       ],
-      "note": "18 10% Pledges and 50 Trial Pledges, at Giving What We Can's figures; global health part only."
+      "note": "18 10% Pledges and 50 Trial Pledges, at Giving What We Can's figures and destinations, the credit shared with Giving What We Can."
     },
     {
-      "route": "Alumni found charities, join boards and volunteer; directory saves hiring time",
+      "route": "Alumni join boards and volunteer; directory saves hiring time",
       "actor": "alumni and partner organisations",
       "outcome": "new organisations and skilled help",
       "sign": "good",
-      "share": 0.08,
+      "share": 0.05,
       "decision": "catch-all",
       "rows": [
         "careers_side_benefits"
       ],
-      "note": "In careers_side_benefits (+12%, 0 to +35%)."
+      "note": "In careers_side_benefits (+8%, 0 to +25%)."
     },
     {
       "route": "Its candidates are better hires than employers would otherwise make",
