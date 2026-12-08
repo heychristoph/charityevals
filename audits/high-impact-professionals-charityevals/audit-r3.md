@@ -1,7 +1,7 @@
 # Audit: high-impact-professionals-charityevals, round 3
 Result: 0.1387 uov/$ = 2.716 years of healthy life per 1,000 dollars (range 0.644–11.9, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.324 (×8.37). Verdict: pass.
 Model-sha: b53034fc03cd066f94c94752f2a29c3c0cfb1311e13ddc8bc1566b62bbe01a07
-Rules: 0.9.0
+Rules: 0.9.1
 Scope: unchanged since round 1. One chain covers the Impact Accelerator Program, Career Impact Track, Talent Directory and Pledge Club. Cost is 2025 spending, our estimate of $150,000 ($120,000–200,000). Reach is 53 transitions and 18 10% Pledges plus 50 Trial Pledges.
 Preflight: pass (/tmp/cea/preflight-r3.txt: one low, generated/distributions.json stale).
 Previous round: 2 (medium, `npm run check` failing on the write-up) resolved. Round 2's lows (1 and 3) were also done and are checked below; lows do not reopen a round.
