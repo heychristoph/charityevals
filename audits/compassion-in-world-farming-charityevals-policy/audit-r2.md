@@ -1,6 +1,6 @@
 # Audit: compassion-in-world-farming-charityevals-policy, round 2 (scoped verification)
 Result: 0.08048 ced/$ = 0.0002135 years of healthy life per 1,000 dollars (range −0.001602–0.004711, 45% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001206 (×0.18). Round 1: 0.0000352. Verdict: pass.
-Model-sha: 37bd063fbb074d40d677f0bbf0f3738f3803dc7a4cb982ee862db0d8df5db223
+Model-sha: 5c476c7ba49edc5dbdffcfcfde40584fa7affe7cfc80cc211eb497794c2e7562
 Rules: 0.9.1
 Scope of this round: round 1's highs and mediums, the changes made for them (commit bfd40472), and any new high or medium those changes introduced. That includes the two new shared facts this model now reads (`compliance_costs.cage_free_cost_per_hen_year_eur`, `farm_animal_laws.england_cage_ban_year_share_all_groups`), which The Humane League's owa-grants also reads. The fixes touched top-5 drivers and the sign, so this is a full-strength round.
 Preflight (/tmp/build/compassion-in-world-farming/preflight-r2.txt): pass. The lows are the known out-of-date simulation and five "net near zero" simulation lines, which are true: the result is a small difference of large terms. audit-model: 0 findings, invariants clean.
@@ -53,3 +53,5 @@ No new high or medium. The Humane League owa-grants moves −0.44% through the s
 Top inputs (tornado): daly_per_sad, chicken_vs_person, @sad_factors.sads_per_hen_year_enriched_to_aviary, @public_funds.compliance_cost_payer_multiple, uov_per_daly, eu_p_law_hens, deaths_per_tco2e, @compliance_costs.cage_free_cost_per_hen_year_eur, eu_p_law_sows, discount_rate, @compliance_costs.free_farrowing_cost_per_sow_year_eur. Each of the first eight can flip the sign within its range. The result rises with the hens' chance and falls with the sows'. What would most improve the model is the Commission's impact assessment, if it publishes one with the hens' proposal: its cost per hen and its expected adoption.
 
 Re-stamped (8 Dec 2026): round-2 lows fixed as text only: the hens' and sows' laws are described as one shared draw, without the claim that a sows' law comes only with a hens' law; the shared per-hen cost fact now quotes API p. 4; write-up records round 2. Mechanical: headline unchanged, against HEAD.
+
+Re-stamped (8 Dec 2026), rule ecosystem-earth-systems: Rules 0.10.0 merged from main: the tonne conversion's tipping factor and species term (bridge rows only, via the rule scripts). Mechanical: headline 0.0002135 → 0.0002076 (−2.8%), 2 rows changed, against 4a8c815c.

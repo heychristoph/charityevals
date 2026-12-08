@@ -1,6 +1,6 @@
 # Audit: lever-foundation-charityevals, round 2
 Result: 8.992 ced/$ = 0.02385 years of healthy life per 1,000 dollars (range 0.004024–0.1316, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001225 (×19.5). Verdict: pass.
-Model-sha: 4235045f4ddb877f51e736bdf8a20241d78f7d6448c2139d65e88a71ccf5897f
+Model-sha: fb762d3288d1f7c1997747c43378286acdea0f62525b1c124beb786a9af1ea7d
 Rules: 0.9.1
 Scope: Round 2, scoped verification: round 1's three highs and four mediums, the changes made for them (builder's list, commit fe0aceae), and any new high or medium those changes introduced. Cost is now 45% (shared fact, 30–70%) of Form 990 Part III line 4a ($852,000), plus overhead, plus a judged 10% (0–50%) for spending outside the return (Lever China): $427,100. Charity record lines $383,400 + $443,342 + $140,580 = $967,322, matching the accounts (2.17 holds).
 Preflight: pass. One low, known: generated/distributions.json is out of date (regenerated at merge).
@@ -42,3 +42,5 @@ No new high or medium. The changes keep one count of hens across the two branche
 3. `missing_data_discount`, `chicken_vs_person` (shared).
 4. `@next_dollar.lever_foundation` (0.45, 0.2–0.76).
 5. egg_new_pledges, then the shared cage-free share and fulfilment rate.
+
+Re-stamped (8 Dec 2026), rule ecosystem-earth-systems: Rules 0.10.0 merged from main: the tonne conversion's tipping factor and species term (bridge rows only, via the rule scripts). Mechanical: headline 0.02385 → 0.02382 (−0.15%), 2 rows changed, against ee632aa4.

@@ -1,6 +1,6 @@
 # Audit: compassion-in-world-farming-charityevals, round 2 (scoped verification)
 Result: 0.9101 ced/$ = 0.002414 years of healthy life per 1,000 dollars (range 0.0006996–0.009073, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001206 (×2.00). Unchanged from round 1. Verdict: pass.
-Model-sha: e9dcc3b0355cb6bbf2e6f8e419f8f93f88688ee8ad76ea2e41012ff415259de9
+Model-sha: fd133aebafd3a0fe93bbf222358cf2a7845a967a5d5400b3b6dbdb93ad7de0bb
 Rules: 0.9.1
 Scope of this round: round 1's high and medium findings and the changes made for them (commit bfd40472), plus any new high or medium those changes introduced. The new model compassion-in-world-farming-charityevals-other gets its own full audit; here only its coverage of the line and the overlap with this model are checked.
 Preflight (/tmp/build/compassion-in-world-farming/preflight-r2.txt): pass; the one low (generated/distributions.json out of date) is known. audit-model: 0 findings, invariants clean.
@@ -32,3 +32,5 @@ These are unchanged from round 1 (mobiliser_share, daly_per_sad, win_years_count
 Re-stamped (8 Dec 2026): round-2 low 1 fixed (route note names the fc_ rows); low 2's overlap sentence added to the other model's BBFAW route; write-up records round 2. Mechanical: headline unchanged, against HEAD.
 
 Re-stamped (8 Dec 2026): source URL now the model's own page: the other-campaigns model, the largest line by dollars, is the charity's main page. Mechanical: headline unchanged, against 4a8c815c.
+
+Re-stamped (8 Dec 2026), rule ecosystem-earth-systems: Rules 0.10.0 merged from main: the tonne conversion's tipping factor and species term (bridge rows only, via the rule scripts). Mechanical: headline 0.002414 → 0.002407 (−0.31%), 2 rows changed, against 6621ba98.
