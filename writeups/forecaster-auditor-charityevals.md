@@ -29,15 +29,15 @@ What they leave: products that never enter, human firms' track records, buyers' 
 
 ### How the impact would happen
 
-Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates, the staff route included; without it, the policymakers' and companies' routes are about two fifths of the total and the funders' about a third):
+Every route by which the charity could do good or harm, listed before the chain was chosen and sized roughly (shares of the total by the quick estimates, the staff route included; without it, the policymakers', companies' and firms' routes are about a fifth of the total and the funders' about three fifths):
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
 | Policymakers' staff and AI security institutes choose and weight forecast providers by audited accuracy | modelled | 2% | the pitch's own reason; our split of the one uptake judgment |
 | AI companies' policy teams rely on better forecasters for release and safeguard decisions | modelled | 1% | inside the same uptake judgment |
 | Audited firms improve their products because they are checked | modelled | under 1% | the same change, better forecasts behind decisions: inside the uptake judgment |
-| AI safety funders trust better forecasts when choosing grants | modelled | 3% | the pitch's other reason; its own branch |
-| Buyers of forecasts outside AI risk avoid weak providers | in a catch-all | under 1% | most of the audits' users, but not catastrophic risk |
+| AI safety funders trust better forecasts when choosing grants | modelled | 11% | the pitch's other reason; its own branch |
+| Buyers of forecasts outside AI risk avoid weak providers | in a catch-all | 1% | most of the audits' users, but not catastrophic risk |
 | Buyers stop paying for weak forecasts (money saved) | in a catch-all | under 1% | a transfer from firms; small |
 | Journalists and the public tell tested claims from marketing | in a catch-all | under 1% | small |
 | Funders of forecasting itself back the more accurate providers | in a catch-all | under 1% | forecasting's funding is small |
@@ -48,25 +48,27 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Harm: audit data speeding up AI forecasting capability | in a catch-all | under 1% | −0.5% |
 | Harm: misuse question sets hinting at buyers' fears | in a catch-all | under 1% | −0.2% |
 | Harm: firms' and buyers' time | left out | under 1% | small, unsized |
+| Audits as a signal of AI forecasting capability for security institutes and AI companies | left out | under 1% | the public benchmarks already track it; about +1% |
 | Version: a public leaderboard of AI forecasters only | ruled out | — | ForecastBench, FutureEval and Prophet Arena run it already |
 | Version: a certification body | ruled out | — | needs a mandate no one has proposed; a later step |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | about 92% | about +1,000% by the template proposal's recipe; no charity model of an AI-safety organisation counts it yet |
+| Version: a claims-check desk review only | ruled out | — | cheaper, but cannot score buyers' own questions or products outside public contests, which is what funders act on |
+| Staff who go on to other AI-safety jobs | left out (pending a family rule) | about 81% | about +400% by the template proposal's recipe; no charity model of an AI-safety organisation counts it yet |
 
 **The version modelled.** Audits for buyers, on their own questions and with human firms included, because a builders' leaderboard is what the existing benchmarks already are.
 
 **Counting each change once, and the ceiling.** Officials, security institutes, AI companies and the firms that improve because they are checked all end in one change, AI-risk decisions made with better forecasts, and sit inside one uptake judgment. The funders' route counts only the better choice of grants, never the funded work, valued at the field's own mix of work. The sum values the charity's spending at a small fraction of a typical project's effect plus a small gain on a small share of funders' grants: a vanishing share of the risk and of the money at stake.
 
-**The staff route.** By the family's pending recipe, the AI-safety work its few staff would later add elsewhere would be worth about ten times what the audits themselves are worth here. That says the audits are worth little at these inputs, not that staffing is the point; it is left out, as for every running AI-safety organisation on the site, until the family counts it.
+**The staff route.** By the family's pending recipe, the AI-safety work its few staff would later add elsewhere would be worth about four times what the audits themselves are worth here. That says the audits are worth little at these inputs, not that staffing is the point; it is left out, as for every running AI-safety organisation on the site, until the family counts it.
 
 A buyer who knows which forecaster is accurate on its kind of question, and how far a firm's claims hold, weights forecasts better; a firm that knows it will be checked has a reason to improve. Those who act carry the change out, so they share the credit. It can also do harm: an audit score on near-term questions can lend a forecaster authority on long-horizon AI-risk questions no audit can score, and firms can tune their products to the audit.
 
 ### How the model works
 
 - **What a dollar is**: a dollar of the new charity's budget over its first five years (the site's shared span for ideas). Year one is the shared first-year budget; later years the shared fixed costs (mostly the two founders' pay) plus about {{row:variable_costs_later_years}} a year for an engineer and an analyst at London pay (the AI Security Institute's adverts: most offers £65,000 to £145,000), the comparator panel's fees (one posting's superforecaster rate is $140 to $245 an hour), subscriptions and model costs and travel, growing into full size: about {{row:cost_total}} in all.
-- **What the work is worth**: each dollar is valued at the site's one figure for a typical project's cut in the risk of an AI catastrophe per $1 million (Rethink Priorities' cross-cause model), at the field's mix of misuse work ({{row:ai_misuse_cost_share}}, the shared figure) and misalignment work, with the shared forecasts of AI catastrophe (the slider).
-- **The audits against a typical project**: about {{row:catastrophe_relevant_share}} of what the audits change bears on AI catastrophe (most forecasts bought are about finance, business and geopolitics), and that part changes decisions {{row:research_uptake_adj}} times as much as a typical project, together {{row:ai_evidence_adj}}. The anchors: forecasting's own record in decisions is weak; the leading systems differ by a few per cent on Bench to the Future 3; and the questions that matter most resolve years ahead. On the other side, buyers in government have no independent check of what they buy.
+- **What the work is worth**: each dollar is valued at the site's one figure for a typical project's cut in the risk of an AI catastrophe per $1 million (Rethink Priorities' cross-cause model), at the field's mix of misuse work ({{row:ai_misuse_cost_share}}, the shared figure from 2025 AI safety grants coded by whether they work against misuse; the decisions the audited forecasts inform mix the same way, security institutes' testing leaning to misuse and policy and companies' decisions to misalignment) and misalignment work, with the shared forecasts of AI catastrophe (the slider).
+- **The audits against a typical project**: about {{row:catastrophe_relevant_share}} of the audit work is aimed at decisions about AI catastrophe (the question sets are written with AI-risk buyers first; a minority on finance and geopolitics keeps firms' general claims testable), and that part changes decisions {{row:research_uptake_adj}} times as much as a typical project, together {{row:ai_evidence_adj}}. The anchors: forecasting's own record in decisions is weak; the leading systems differ by a few per cent on Bench to the Future 3; and the questions that matter most resolve years ahead. On the other side, buyers in government have no independent check of what they buy.
 - **What others would do anyway**: ForecastBench, Metaculus' FutureEval and Cup, Bench to the Future and Prophet Arena are the baseline; the audits add {{row:ai_counterfactual_adj}} beyond them.
-- **Funders' better-informed grants**: AI safety funders give about {{row:funder_grants_per_year}} a year (the shared figure); about {{row:funder_share_bearing}} of those grants rest on an outside forecaster's numbers, knowing the answer would make them about {{row:funder_choice_gain}} better (shared, no AI-specific anchor), and the audits realise {{row:funder_gain_realised}} of that gain, since they change which forecast is trusted rather than answer the question. Over the years they run, the full gain is {{row:fb_work_dollars}} of typical AI safety work, valued at the field's mix, never at the gap between misuse and misalignment work.
+- **Funders' better-informed grants**: AI safety funders give about {{row:funder_grants_per_year}} a year (the shared figure); about {{row:funder_share_bearing}} of those grants rest on an outside forecaster's numbers, knowing the answer would make them about {{row:funder_choice_gain}} better (shared, the full value of knowing, no AI-specific anchor), and the audits realise {{row:funder_gain_realised}} of that gain, since they change which forecast is trusted rather than answer the question. Over the years they run, the full gain is {{row:fb_work_dollars}} of typical AI safety work, valued at the field's mix, never at the gap between misuse and misalignment work.
 - **Years**: each year's cut counts for the site's standard years, from about {{row:ai_years_until_effect}} years after the gift (the money is spent over five years, and an audit reaches a buyer's choice within about nine months), discounted.
 - **Credit**: the charity's share of the resources behind its audits, its own budget against unpaid advisers' time ({{row:ai_attribution_share_shared}}), times the mobiliser's share for those who act on them; and the site's missing-data discount.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event, since ratings of products that keep changing are soon stale; a running charity reaches {{row:scale_share_if_running}} of the hoped-for reach on average. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
@@ -78,7 +80,7 @@ A buyer who knows which forecaster is accurate on its kind of question, and how 
 - the mobiliser's share, the years a cut counts and the missing-data discount (shared);
 - how much of the checking the public benchmarks would do anyway;
 - how far a better-chosen forecaster changes AI-risk decisions;
-- the funders' route: the shared choice gain and the share of it the audits realise.
+- the funders' route, about three quarters of the modelled value: the shared choice gain and the share of it the audits realise.
 
 About one draw in five of the simulation is zero: the new charity closes.
 
@@ -101,7 +103,10 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 ### How this model was checked
 
-Built with the site's idea recipe on the catastrophic-risk template, the same skeleton and idea rows as the other AI-risk idea models, and checked by the mechanical preflight. The builder then fetched the key sources again (Bench to the Future 3's leaderboard, ForecastBench's January 2026 figures, the pay advert) and corrected two quotes. **Not yet independently audited**: the independent audit round could not be run in the build session, so this model awaits one before it is relied on.
+Built with the site's idea recipe on the catastrophic-risk template, the same skeleton and idea rows as the other AI-risk idea models, and checked by the mechanical preflight. The builder then fetched the key sources again (Bench to the Future 3's leaderboard, ForecastBench's January 2026 figures, the pay advert) and corrected two quotes.
+
+- **Round 1** (an independent audit; 3 high, 3 medium, 5 low). The share of the audits bearing on AI risk sat below the version modelled and repeated the uptake judgment's doubt; it is now the share of the audit work aimed at AI-risk decisions, 50% (30% to 75%). The shared gain from a better-informed grant was a portfolio average shaded for partial knowledge, which the audits' realised share already cuts; it is now the full value of knowing for a grant whose choice turns on the question, 10% (2% to 30%). The funders' misuse share is re-anchored on Coefficient Giving's and the Survival and Flourishing Fund's 2025 AI grants, coded by us (8%, 4% to 15%), and the funders' yearly grants are netted of the largest funder's biosecurity part and repeats ($1.2B). The paid forecasting-service idea now reads the same shared figures. Also: the summary says the result is mostly uncertainty; two routes were added (audits as a capability signal, left out; a claims-check-only version, ruled out); the costs gained two small-organisation anchors (QURI's accounts, the Swift Centre's start), a larger subscriptions line and 28% on-costs. Together these raised the result about threefold, mostly through the shared choice gain.
+- **Round 2**: pending, a scoped check of these changes.
 
 ### Sources
 
@@ -114,5 +119,7 @@ Built with the site's idea recipe on the catastrophic-risk template, the same sk
 - Reuters via The Star, [AI startup Mantic raises $25 million for superhuman forecasting](https://www.thestar.com.my/tech/tech-news/2026/09/18/ai-startup-mantic-raises-25-million-for-superhuman-forecasting) (18 September 2026).
 - [Forecasting is Way Overrated, and We Should Stop Funding It](https://ea.greaterwrong.com/posts/zmbfZjK54xF4oGjSB/forecasting-is-way-overrated-and-we-should-stop-funding-it) (2026) and James Newport, [Why Forecasting Fails Decision Makers](https://www.lesswrong.com/posts/KrN8er2mALEJa83vw/why-forecasting-fails-decision-makers) (2026).
 - Manifund, [AI Safety Funder Bulletin](https://manifund.org/ais-funder-bulletin) (1 November 2026).
+- Coefficient Giving's 2025 Navigating Transformative AI grants, through the [Longterm Wiki's copy](https://www.longtermwiki.com/organizations/coefficient-giving/divisions/navigating-transformative-ai) of its grants database, and the Survival and Flourishing Fund's [2025 recommendations](https://survivalandflourishing.fund/2025/recommendations): the funders' misuse share.
+- Quantified Uncertainty Research Institute, [Form 990s](https://projects.propublica.org/nonprofits/organizations/843847921) (2021 to 2024), and the EA Forum's [Swift Centre entry](https://ea.greaterwrong.com/tag/swift-centre-for-applied-forecasting): small forecasting organisations' costs.
 - AI Security Institute, [Research Engineer, Societal Impacts](https://builtinlondon.uk/job/research-engineer-societal-impacts/8732555) (job advert).
 - Rethink Priorities' cross-cause model and the Existential Risk Persuasion Tournament, through the site's shared figures.
