@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner proposes a rigorous case for pluralism as a safety strategy, that many imperfect AI agents checking each other are more resilient than one misaligned monopoly, tested on correlated failures across models. This model takes it as a small US research group that measures how far models from different developers fail together (shared errors, jailbreaks that transfer, shared misbehaviour), tests whether checking one model with others catches what same-family checks miss, and publishes when pluralism helps and when it hurts. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} in 90% of the simulation's draws: near zero, because the good of better cross-checks is set against a harm, the case being used to argue for releasing ever more capable open models, which raises the risk of misuse. Whether the result is above or below zero turns on how much the research moves open-model policy, a judgment no study measures.",
+  "summary": "An idea, not a charity: the site's owner proposes a rigorous case for pluralism as a safety strategy, that many imperfect AI agents checking each other are more resilient than one misaligned monopoly, tested on correlated failures across models. Our version: a small US research group that measures how far models from different developers fail together (shared errors, jailbreaks that transfer, shared misbehaviour), tests whether checking one model with others catches what same-family checks miss, and publishes when pluralism helps and when it hurts. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} in 90% of the simulation's draws: small and uncertain even in sign, because the good of better cross-checks and safeguards against misuse is set against a harm, the case being used to argue for releasing ever more capable open models, which raises the risk of misuse; at the best guesses the harm takes back somewhat more than half of the good. The result is mostly uncertainty: whether it is above or below zero turns on how much the research moves open-model policy, a judgment no study measures, and on how much of the work tests safeguards against misuse.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: The safety case for open-source diversity, an idea for a new charity (2026)",
@@ -52,6 +52,36 @@
       "url": "https://www.pnas.org/doi/10.1073/pnas.2018340118",
       "type": "other",
       "note": "Monoculture: when every decision-maker uses the same algorithm, shared errors can lower welfare."
+    },
+    {
+      "title": "Koran, Yun, Tetef and Arnav (2026), Ensemble Monitoring for AI Control: Diverse Signals Outweigh More Compute, arXiv:2605.15377",
+      "url": "https://arxiv.org/abs/2605.15377",
+      "type": "other",
+      "note": "Diverse monitor ensembles detect misaligned actions better than more compute on one monitor."
+    },
+    {
+      "title": "Zanolini (2026), Correlated Failures of AI Approval Monitors, arXiv:2610.29178",
+      "url": "https://arxiv.org/abs/2610.29178",
+      "type": "other",
+      "note": "Monitors that share a base model or an input may fail together; twelve open-weight and three closed frontier monitors measured."
+    },
+    {
+      "title": "Tieman and Markou (2026), Inferred Generative-Process Diversity Predicts Correlated Failure Across Language Models, arXiv:2609.03422",
+      "url": "https://arxiv.org/abs/2609.03422",
+      "type": "other",
+      "note": "A measure of how differently two models produce outputs predicts whether they fail together."
+    },
+    {
+      "title": "Dung and Mai (2025), AI Alignment Strategies from a Risk Perspective: Independent Safety Mechanisms or Shared Failures?, arXiv:2510.11235",
+      "url": "https://arxiv.org/abs/2510.11235",
+      "type": "other",
+      "note": "Defence in depth works only as far as safety techniques' failure modes are uncorrelated."
+    },
+    {
+      "title": "NTIA (2024), Dual-Use Foundation Models with Widely Available Model Weights",
+      "url": "https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf",
+      "type": "other",
+      "note": "The US open-weights review; lists disrupting 'algorithmic monoculture' as a benefit of open weights."
     }
   ],
   "story": {
@@ -98,7 +128,7 @@
     {
       "what": "A stronger case for releasing capable open models, raising the risk of misuse",
       "handling": "partial",
-      "note": "Modelled as proliferation_harm_share: 1.5% (0 to 5%) of the research's influence acting like misuse-prevention work in reverse, at the misuse cut. No study measures a paper's effect on open-model policy, so the share is a wide judgment; it takes back most of the modelled good at its best guess and turns the result negative at its high end."
+      "note": "Modelled as proliferation_harm_share: 1.5% (-1% to 5%) of the research's influence on open-weight decisions acting like misuse-prevention work in reverse, at the misuse cut, with its own uptake (proliferation_uptake_adj). No study measures a paper's effect on open-model policy, so the share is a wide judgment anchored on how often the US open-weights review cites the monoculture argument."
     },
     {
       "what": "Power concentration short of catastrophe: a case against one developer dominating",
@@ -111,9 +141,9 @@
       "note": "In unmodelled_benefits_adj; raises the result."
     },
     {
-      "what": "Multi-agent risks played down and transferable jailbreaks published",
+      "what": "Multi-agent risks played down",
       "handling": "catch-all",
-      "note": "In hazard_harm_share (-3.5%); lowers the result."
+      "note": "In hazard_harm_share (-2.5%); lowers the result."
     },
     {
       "what": "Racing between more frontier developers",
@@ -126,6 +156,16 @@
       "note": "In unmodelled_benefits_adj as a negative share (about -2%); lowers the result."
     },
     {
+      "what": "Funders move money to or away from multi-agent and open-model safety work",
+      "handling": "left-out",
+      "note": "Under 5% of the result by a quick estimate, either way."
+    },
+    {
+      "what": "Timing: open-weights rules and market structure being set now",
+      "handling": "left-out",
+      "note": "Scales the good and the push alike; under 5% net, either way."
+    },
+    {
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
@@ -133,7 +173,7 @@
     {
       "what": "Staff who go on to other AI-safety jobs: people the new charity employs who later do AI-safety work elsewhere",
       "handling": "left-out",
-      "note": "About +2,000% of the result by a quick estimate (+200% to +12,000%), because the net result is near zero while alumni would be valued at the field's typical mix of work, without this research's harm. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+      "note": "About +300% of the net result (+30% to +2,000%) by a quick estimate, valued at the field's typical mix of work, without this research's harm. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
     }
   ],
   "routes": [
@@ -142,7 +182,7 @@
       "actor": "AI companies' safety teams, deployers of agents",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.05,
+      "share": 0.02,
       "decision": "modelled",
       "rows": [
         "ai_work_dollars",
@@ -159,26 +199,28 @@
       "actor": "companies, deployers",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.045,
+      "share": 0.15,
       "decision": "modelled",
       "rows": [
         "ai_misuse_cost_share"
       ],
       "overlap": "A share of the same spending at the misuse cut, not added on top.",
-      "note": "1% (0 to 4%) at the misuse cut."
+      "note": "10% (4% to 20%) of the spending, counted from the work plan, at the misuse cut; its jailbreak recipe's harm is valued on the same side (jailbreak_hazard_share)."
     },
     {
       "route": "A stronger case for releasing capable open models, raising the risk of misuse",
       "actor": "open-weight developers and their advocates; officials setting open-model policy",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
-      "share": 0.07,
+      "share": 0.1,
       "decision": "modelled",
       "rows": [
         "proliferation_push_share",
+        "proliferation_uptake_adj",
         "proliferation_harm_share"
       ],
-      "note": "Its own harm row at the misuse cut; at the best guess it takes back most of the good."
+      "note": "Its own harm row at the misuse cut, with its own uptake by those deciding about open weights, not the good's relevance and uptake; at the best guess it takes back somewhat more than half of the good.",
+      "overlap": "A different change from the published-jailbreak harm: more capable open weights in use, not attackers learning which jailbreaks transfer; each has its own row and is counted once."
     },
     {
       "route": "Power concentration short of catastrophe: a case against one developer dominating",
@@ -205,7 +247,7 @@
       "note": "Part of +12%."
     },
     {
-      "route": "Multi-agent risks played down and transferable jailbreaks published",
+      "route": "Multi-agent risks played down",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
       "share": 0.003,
@@ -213,7 +255,20 @@
       "rows": [
         "hazard_harm_share"
       ],
-      "note": "-3.5%."
+      "note": "-2.5%."
+    },
+    {
+      "route": "Transferable jailbreaks published",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.005,
+      "decision": "modelled",
+      "rows": [
+        "jailbreak_recipe_share",
+        "jailbreak_hazard_share"
+      ],
+      "overlap": "A share of the misuse work's own good, taken back; a different change from the open-weights push (attackers learning which jailbreaks transfer), counted once in its own row.",
+      "note": "10% (0 to 30%) of the misuse work's good, valued on the misuse side."
     },
     {
       "route": "Racing between more frontier developers",
@@ -238,6 +293,24 @@
       "note": "About -2%."
     },
     {
+      "route": "Funders move money to or away from multi-agent and open-model safety work",
+      "actor": "AI safety funders",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.003,
+      "decision": "left-out",
+      "note": "Informed money: a quick estimate under 5% of the result, either way, depending on what the tests find."
+    },
+    {
+      "route": "Timing: open-weights rules and market structure being set now",
+      "actor": "officials, open-weight developers",
+      "outcome": "AI catastrophe risk lowered or raised",
+      "sign": "good",
+      "share": 0.002,
+      "decision": "left-out",
+      "note": "Evidence arriving while rules are set could matter more than later; it scales the good and the push alike, so under 5% net either way."
+    },
+    {
       "route": "Version: a case for open-source as such (advocacy for open weights)",
       "outcome": "version",
       "sign": "harm",
@@ -245,21 +318,21 @@
       "note": "version: by a quick estimate negative, since advocacy for open weights carries the misuse harm with little of the oversight gain; the pitch asks for a case 'tested on correlated failures', so the tested research is modelled."
     },
     {
-      "route": "Version: measurement only (correlated failures, no case)",
+      "route": "Version: a neutral oversight study (which monitors to combine), without the case for open-source diversity",
       "outcome": "version",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "version: less harm and less uptake; academics already measure correlated errors (Kim et al. 2025), so most of it would not be the charity's own; not the pitch."
+      "note": "version: by a quick estimate about twice the modelled result (read off the push share's swing: at a push of 0.5% the result is about 1.7 times the modelled one, at 0 about 2.1 times), since it keeps the oversight and safeguard good and drops most of the push towards open weights; its uptake would not be lower, since a stated conclusion is what companies discount. Not modelled, because it drops the pitch's headline: the owner asks to 'steelman safety through open-source diversity', 'a rigorous, missing case for pluralism as a safety strategy', and the rule is to model the source's own example or the version that does most good. Our version keeps the case but tests it and publishes when diversity hurts. The difference is framing, which a founder could choose, and the write-up says what it costs."
     },
     {
       "route": "Staff who go on to other AI-safety jobs",
       "actor": "the new charity's staff, then their later employers",
       "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
       "sign": "good",
-      "share": 0.8,
+      "share": 0.75,
       "decision": "left-out",
       "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
-      "note": "Quick estimate by the template proposal's recipe: about 3 people employed × 10% of their later five field work-years added × 0.85 for the wait, at the field's typical mix of AI-safety work (10% misuse), without this research's own harm: about as much in healthy years as alumni of the site's other small AI-safety research ideas, some twenty times the net result here (+2,000%, from +200% to +12,000%), because the net is near zero. Left out because no charity model of an AI-safety research organisation counts staff alumni; the proposal counts it family-wide."
+      "note": "Quick estimate by the template proposal's recipe: about 3 people employed × 10% of their later five field work-years added × 0.85 for the wait, at the field's typical mix of AI-safety work (10% misuse), without this research's own harm: about +300% of the net result (+30% to +2,000%), large because the net is a difference of good and harm. Left out because no charity model of an AI-safety research organisation counts staff alumni; the proposal counts it family-wide."
     },
     {
       "route": "Founders' and funders' alternatives",
@@ -364,7 +437,7 @@
         "url": "https://arxiv.org/abs/2506.07962",
         "retrieved": "2026-12-08"
       },
-      "explainer": "Our judgment of the team once at full size, beyond the founders and operations the shared fixed costs pay for: two research engineers who run comparisons across models of different developers and architectures (shared errors, jailbreak transfer, shared misbehaviour in agent tasks) and experiments where one model checks another; one researcher who writes the case, with game-theoretic and empirical work on when many agents checking each other beat one. About 2.5 (the writing role half-time in the early years), from 2 to 5."
+      "explainer": "Our judgment of the team once at full size, beyond the founders and operations the shared fixed costs pay for: two research engineers who run comparisons across models of different developers and architectures (shared errors, jailbreak transfer, shared misbehaviour in agent tasks) and experiments where one model checks another; one researcher who writes the case, with game-theoretic and empirical work on when many agents checking each other beat one. About 2.5 (the writing role half-time in the early years), from 2 to 5. Reference class for the size (I2), two young AI safety research groups' early accounts: Palisade Research spent about $1.5 million in 2024 (Form 990), and Formation Research grew on a $2.15 million two-year grant (about $1.07 million a year, September 2026), against this charity's {{row:later_year_budget}} at full size."
     },
     {
       "id": "compute_per_year",
@@ -625,12 +698,12 @@
       "label": "AI: share of the AI spending on work against misuse (dangerous-capability evaluations, defences against misuse)",
       "format": "percent",
       "value": {
-        "low": 0,
-        "best": 0.01,
-        "high": 0.04
+        "low": 0.04,
+        "best": 0.1,
+        "high": 0.2
       },
       "kind": "judgment",
-      "explainer": "Of the AI work, the share aimed at misuse in the family's sense, which takes Rethink Priorities' misuse cuts; the rest takes the misalignment ones, as the family's rule says. A small part of the research is aimed at misuse: which jailbreaks transfer across developers (adversarial suffixes found on open models transferred to closed ones, Zou et al. 2023), and whether safeguards built from models of different families catch what one family misses. Most of it is about oversight of models by other models, which is misalignment work. 1%, our judgment, from 0 to 4%. The harm the research could do on the misuse side is a separate row, proliferation_harm_share.",
+      "explainer": "Of the AI work, the share aimed at misuse in the family's sense, which takes Rethink Priorities' misuse cuts; the rest takes the misalignment ones, as the family's rule says. Counted from the work plan (research_staff): the two research engineers compare models on three things, shared errors, jailbreak transfer and shared misbehaviour in agent tasks, and spend about half their time on those comparisons and half on experiments where one model checks another. Jailbreak transfer across developers (adversarial suffixes found on open models transferred to closed ones, Zou et al. 2023) and whether safeguards built from models of different families catch what one family misses are misuse work: about a third of the comparisons, so a sixth of two engineers' time, about a third of a full-time equivalent of about 4.5 people with the founders (7%), plus the paid queries for those tests and the founders' share in directing them: about 10%. 10%, our judgment, from 4% (jailbreak transfer stays a side measure) to 20% (cross-family safeguards against misuse become a main line of the work). The jailbreak results also carry their own hazard (jailbreak_recipe_share) and the research's push towards open weights its own harm (proliferation_harm_share).",
       "source": {
         "title": "Zou, Wang, Kolter and Fredrikson (2023), Universal and Transferable Adversarial Attacks on Aligned Language Models, arXiv:2307.15043",
         "url": "https://arxiv.org/abs/2307.15043",
@@ -1600,15 +1673,15 @@
       "label": "AI field work: share of the work no one else would have done now",
       "format": "percent",
       "value": {
-        "low": 0.35,
-        "best": 0.6,
-        "high": 0.85
+        "low": 0.75,
+        "best": 0.9,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "The share of the work no one else would do in the years counted. Named work: (1) Kim, Garg, Peng and Garg measure correlated errors across over 350 models (2025) and may continue; (2) the Cooperative AI Foundation's report on multi-agent risks (Hammond et al. 2025) maps the risks of many interacting agents, the other side of pluralism; (3) AI control research (Redwood Research) studies checking an untrusted model with a trusted one, which touches whether the checker should differ; (4) writing on algorithmic monoculture (Kleinberg and Raghavan 2021) and on open-source risks (Seger et al. 2023). No one was found making and testing a safety case for pluralism on correlated failures, so the pitch's 'missing' holds; but measures of correlation will keep coming from academics. 60%, our judgment, from 35% to 85%.",
+      "explainer": "The share of the work no one else would do in the years counted, beyond the named groups, which are counted once, in the credit share (ai_attribution_share_shared): Kim, Garg, Peng and Garg; Koran et al.; Zanolini; Tieman and Markou; Dung and Mai; the Cooperative AI Foundation; AI control research at Redwood Research. What is left here is replaceability by groups not yet named: future academic work on correlated failures, which is growing (four papers on it in 2025 and 2026). No one was found arguing the safety case for pluralism from these measurements. 90%, our judgment, from 75% (another group takes up the case) to 100%.",
       "source": {
-        "title": "Hammond et al. (2025), Multi-Agent Risks from Advanced AI, Cooperative AI Foundation Technical Report #1, arXiv:2502.14143",
-        "url": "https://arxiv.org/abs/2502.14143",
+        "title": "Dung and Mai (2025), AI Alignment Strategies from a Risk Perspective: Independent Safety Mechanisms or Shared Failures?, arXiv:2510.11235",
+        "url": "https://arxiv.org/abs/2510.11235",
         "retrieved": "2026-12-08"
       }
     },
@@ -1689,16 +1762,17 @@
       "label": "AI field work: this charity's share among those who worked for it",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.5,
-        "high": 0.7
+        "low": 0.2,
+        "best": 0.3,
+        "high": 0.5
       },
       "kind": "judgment",
-      "explainer": "The charity's share, by resources, among the groups working on correlated failures and multi-agent safety in the same years: academic groups measuring correlated errors, about $0.5 million a year of researchers' time; the Cooperative AI Foundation's and others' multi-agent risk research bearing on it, about $0.5 million (our estimates): about $1 million against the charity's {{row:later_year_budget}} a year, about 50%, from 30% to 70%. Our judgments.",
+      "explainer": "The charity's share, by resources, among the groups working on correlated failures across models and multi-agent safety in the same years (all counted here only, not again in the counterfactual): Kim, Garg, Peng and Garg's group measuring correlated errors across over 350 models (2025), about $0.3 million a year of researchers' time; Koran et al. on diverse monitor ensembles for AI control (May 2026), about $0.3 million; Zanolini on correlated failures of approval monitors from four developers (October 2026), about $0.2 million; Tieman and Markou on diversity predicting correlated failure (September 2026), about $0.2 million; Dung and Mai on whether safety mechanisms fail together (2025), about $0.2 million; the Cooperative AI Foundation's multi-agent risk research bearing on it, about $0.5 million; Redwood Research's control work on checking one model with another, about $0.3 million (our estimates): about $2 million a year. Against the charity's expected running spend, about {{row:scale_share_if_running}} of its {{row:later_year_budget}} a year, that is about 25% to 32%. 30%, our judgment, from 20% (others grow) to 50% (some of them stop). None publishes a breakdown.",
       "source": {
-        "title": "Hammond et al. (2025), Multi-Agent Risks from Advanced AI, Cooperative AI Foundation Technical Report #1, arXiv:2502.14143",
-        "url": "https://arxiv.org/abs/2502.14143",
-        "retrieved": "2026-12-08"
+        "title": "Koran, Yun, Tetef and Arnav (2026), Ensemble Monitoring for AI Control: Diverse Signals Outweigh More Compute, arXiv:2605.15377",
+        "url": "https://arxiv.org/abs/2605.15377",
+        "retrieved": "2026-12-08",
+        "quote": "combining signals from diverse monitors into an ensemble improves detection of misaligned actions"
       }
     },
     {
@@ -1966,12 +2040,12 @@
       "label": "Harm: information hazards and attention, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.08,
-        "best": -0.035,
+        "low": -0.06,
+        "best": -0.025,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire: (1) many interacting agents bring their own risks, miscoordination, conflict and collusion (Hammond et al. 2025, Cooperative AI Foundation), which a case for pluralism could play down; (2) a published list of the jailbreaks that transfer across every developer is an attack recipe, so the charity publishes rates, not prompts. -3.5%, our judgment, down to -8%.",
+      "explainer": "Beyond a typical project's backfire: many interacting agents bring their own risks, miscoordination, conflict and collusion (Hammond et al. 2025, Cooperative AI Foundation), which a case for pluralism could play down. -2.5%, our judgment, down to -6%. Published jailbreaks are valued on the misuse side in jailbreak_hazard_share, not here.",
       "side_effect": "added",
       "source": {
         "title": "Hammond et al. (2025), Multi-Agent Risks from Advanced AI, Cooperative AI Foundation Technical Report #1, arXiv:2502.14143",
@@ -1999,23 +2073,43 @@
     },
     {
       "id": "proliferation_push_share",
-      "domain": "share",
+      "domain": "signed",
       "section": "adjustments",
-      "label": "Share of the research's adopted influence that pushes towards releasing more capable open models",
+      "label": "Share of the research's influence on open-model decisions that pushes towards releasing more capable open models",
       "format": "percent",
       "value": {
-        "low": 0,
+        "low": -0.01,
         "best": 0.015,
         "high": 0.05
       },
       "kind": "judgment",
       "source": {
-        "title": "Seger et al. (2023), Open-Sourcing Highly Capable Foundation Models: An evaluation of risks, benefits, and alternative methods for pursuing open-source objectives (GovAI)",
-        "url": "https://arxiv.org/abs/2311.09227",
+        "title": "NTIA (July 2024), Dual-Use Foundation Models with Widely Available Model Weights (report to the President)",
+        "url": "https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf",
         "retrieved": "2026-12-08",
-        "quote": "highly capable"
+        "quote": "Widely available model weights may mitigate algorithmic monoculture by allowing for greater algorithmic diversity."
       },
-      "explainer": "The harm route, sized like the good: of the influence the research has once read (the same uptake, credit and counterfactual the good takes), the share that acts like a typical misuse-prevention project run in reverse, by strengthening the case for releasing the weights of ever more capable models, whose safeguards anyone can remove (Seger et al. 2023). The pitch is framed as a case for open-source diversity, and open-weight developers and their advocates would cite it in exactly that debate; against that, a test that finds failures correlated across developers would weaken the case, and diversity need not mean open weights. 1.5%, our judgment, from 0 (the research is read only on oversight, or finds against pluralism) to 5% (it becomes a standard citation for releasing frontier weights). No study measures a paper's effect on open-model policy; the range carries that."
+      "explainer": "The harm route's size: of the influence the research has on those who decide about releasing model weights (its uptake there is proliferation_uptake_adj), the share that acts like a typical misuse-prevention project run in reverse, by strengthening the case for releasing the weights of ever more capable models, whose safeguards anyone can remove (Seger et al. 2023). Anchor: the US government's main open-weights review (NTIA, July 2024; 332 public comments) already lists 'disrupt AI monoculture' as one benefit of open weights, citing Kleinberg and Raghavan's monoculture paper: about 4 of its 286 footnotes (1.4%), one argument among about a dozen, in a report that recommended no restriction 'at this time'. A tested safety case for diversity would strengthen that one argument. The pitch is framed as a case for open-source diversity, and open-weight developers and their advocates would cite it in exactly that debate. Against: a test that finds failures correlated across developers weakens the case, and diversity need not mean open weights. 1.5%, our judgment, from -1% (the tests find correlated failures and the research is cited against releasing more open weights) to 5% (it becomes a standard citation for releasing frontier weights). No study measures a paper's effect on open-model policy; the range carries that."
+    },
+    {
+      "id": "proliferation_uptake_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Uptake of the research by those deciding about open weights, against a typical AI safety project",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 1,
+        "high": 2.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "NTIA (July 2024), Dual-Use Foundation Models with Widely Available Model Weights (report to the President)",
+        "url": "https://www.ntia.gov/sites/default/files/publications/ntia-ai-open-model-report.pdf",
+        "retrieved": "2026-12-08",
+        "quote": "Widely available model weights may mitigate algorithmic monoculture by allowing for greater algorithmic diversity."
+      },
+      "explainer": "The harm's own uptake, in place of the good's (catastrophe_relevant_share and research_uptake_adj answer questions about the good only): how far open-weight developers, their advocates and officials setting open-model policy take up the research, against a typical small AI safety project's uptake. For: they cite academic work readily when it supports releasing weights (NTIA's 2024 review cites the monoculture argument), and a stated conclusion is no reason for them to discount it, unlike the companies the good depends on; any finding on shared failures can be cited, not only the catastrophe-relevant part. Against: the argument is one of many in that debate, and decisions turn mostly on other grounds (competition, research access, national security). 1, our judgment, from 0.3 (the case is ignored in the open-weights debate) to 2.5 (it becomes a leading argument there)."
     },
     {
       "id": "proliferation_harm_share",
@@ -2024,8 +2118,38 @@
       "section": "adjustments",
       "label": "Harm: a stronger case for releasing capable open models (share of the modelled value)",
       "format": "percent",
-      "formula": "-proliferation_push_share * misuse_value_per_million / ((1 - ai_misuse_cost_share) * misalign_value_per_million + ai_misuse_cost_share * misuse_value_per_million)",
-      "explainer": "The push share above valued at the misuse cut, as a share of the work's modelled value per dollar (its own mix of misalignment and misuse work): because a typical dollar against misuse cuts far more of the risk of a survivable catastrophe, a small push carries a large weight, about {{row:proliferation_harm_share}}. It goes through the same adjustments as the good."
+      "formula": "-proliferation_push_share * proliferation_uptake_adj / ai_evidence_adj * misuse_value_per_million / ((1 - ai_misuse_cost_share) * misalign_value_per_million + ai_misuse_cost_share * misuse_value_per_million)",
+      "explainer": "The push share above, with its own uptake (proliferation_uptake_adj), valued at the misuse cut, as a share of the work's modelled value per dollar (its own mix of misalignment and misuse work). The harm is a share of the modelled value, which has already been multiplied by the good's relevance and uptake (ai_evidence_adj), so it is divided by that factor to take the good's own cuts off the harm; it keeps the counterfactual, credit and success steps, which apply to both. Because a typical dollar against misuse cuts far more of the risk of a survivable catastrophe, a small push carries a large weight: about {{row:proliferation_harm_share}}."
+    },
+    {
+      "id": "jailbreak_recipe_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Harm: share of the misuse work's good taken back by publishing which jailbreaks transfer",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Zou, Wang, Kolter and Fredrikson (2023), Universal and Transferable Adversarial Attacks on Aligned Language Models, arXiv:2307.15043",
+        "url": "https://arxiv.org/abs/2307.15043",
+        "retrieved": "2026-12-08",
+        "quote": "transferable"
+      },
+      "explainer": "A published finding of which jailbreaks transfer across every developer helps attackers as well as defenders. The charity publishes transfer rates, not prompts, and transferable attacks are already published (Zou et al. 2023), so the recipe adds little: 10% of the misuse work's good taken back, our judgment, from 0 to 30% (prompts leak or are easy to rebuild from the rates)."
+    },
+    {
+      "id": "jailbreak_hazard_share",
+      "domain": "signed",
+      "side_effect": "added",
+      "section": "adjustments",
+      "label": "Harm: transferable jailbreaks published (share of the modelled value)",
+      "format": "percent",
+      "formula": "-jailbreak_recipe_share * ai_misuse_cost_share * misuse_value_per_million / ((1 - ai_misuse_cost_share) * misalign_value_per_million + ai_misuse_cost_share * misuse_value_per_million)",
+      "explainer": "The jailbreak recipe's harm valued on the misuse side, where the jailbreak work's good is valued: the row above times the misuse work's share of the modelled value per dollar, about {{row:jailbreak_hazard_share}}. It goes through the same adjustments as that good, since attackers take up the same findings defenders do."
     },
     {
       "id": "uov_bridged",
@@ -2059,7 +2183,7 @@
       "section": "outcome",
       "label": "Years of healthy life",
       "format": "number",
-      "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + speedup_harm_share + hazard_harm_share + proliferation_harm_share)",
+      "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + speedup_harm_share + hazard_harm_share + proliferation_harm_share + jailbreak_hazard_share)",
       "unit": "DALYs",
       "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments."
     },
