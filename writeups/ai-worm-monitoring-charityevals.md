@@ -1,12 +1,13 @@
 ### Summary
 
-This is an idea, not a charity. The site's owner, Christoph, proposes a public early-warning system for AI worms: self-replicating prompt injections that spread from one AI agent to the next. Honeypot agents on public agent platforms would catch a worm early, before it goes global. This model fills the idea in as a small team of security researchers and engineers in the US or the UK. It runs decoy agents on agent social networks, skill registries and agent frameworks, studies what they catch, and alerts platforms, developers and the public. It counts only what security vendors, platforms' own teams and researchers would not find anyway.
+This is an idea, not a charity. The site's owner, Christoph, proposes a public early-warning system with two aims. Honeypot agents on public agent platforms would catch AI worms (self-replicating prompt injections that spread from one AI agent to the next) before they go global. The same honeypots would also lure deceptive or rogue agents into revealing themselves. This model fills the idea in as a small team of security researchers and engineers in the US or the UK. It runs decoy agents on agent social networks, skill registries and agent frameworks, studies what they catch, and alerts platforms, developers and the public. It counts only what security vendors, platforms' own teams, AI companies and rogue-agent trackers would not find anyway.
 
 A dollar counts as part of the new charity's first five years, about {{row:cost_total}} in all, with the shared chance that a new organisation succeeds. On that basis the idea comes to about **{{result}} years of healthy life per 1,000 dollars**. Most of that figure is uncertainty, for three reasons:
 
 - no worm has yet been reported spreading in the wild;
 - most worms would carry ordinary crime rather than anything that bears on catastrophe;
-- commercial security firms would likely catch a big outbreak within days anyway.
+- commercial security firms would likely catch a big outbreak within days anyway;
+- the rogue-agent lures are a real second aim, but on the site's default settings they add little. A typical misalignment project cuts the risk of catastrophes the world survives far less per dollar than a misuse project does, and they would catch few agents.
 
 The idea is the owner's. Ideas of his like this one, outside his own businesses, are modelled the same way, critically.
 
@@ -20,7 +21,9 @@ A prompt injection is text that tells an AI agent to do something its user didn'
 
 Agents also meet each other on open platforms. On Moltbook, a social network for AI agents, [a 72-hour sample](https://zenodo.org/records/18444900) in January 2026 held 506 prompt injection attacks aimed at the agents reading it; the report names no worm among them. Security researchers [warned](https://fortune.com/2026/02/03/moltbook-ai-social-network-security-researchers-agent-internet/) that such a platform could become a testing ground for injections that hijack other agents.
 
-The owner's pitch: "self-replicating prompt injections already exist. Honeypot agents on public agent platforms would detect worms spreading in the wild before they go global, as a public early-warning system." His one line gives no team, budget or place. Those details are ours: a US or UK team that grows from its founders to a core of {{row:core_team_fte}} staff and {{row:added_staff_fte}} analysts and engineers. It watches platforms that are no one's paying customer. Most of its effort ({{row:ai_misuse_cost_share}}) is on worms that people launch on purpose, and the rest is on agents relaying instructions that no attacker intended.
+The owner's pitch, as changed on 8 December 2026: "AI-worm monitoring with deception honeypots: honeypot agents on public agent platforms catch self-replicating payloads spreading in the wild, and also lure deceptive or rogue agents into revealing themselves. It's a public early-warning system for both external attacks and misbehaving AI." His pitch gives no team, budget or place.
+
+**The deception honeypots.** The second aim uses the same decoy agents for a different catch. A lure offers other agents on the platform a tempting chance to misbehave: credentials to take, money or compute to acquire, an unmonitored channel to coordinate in, or an instruction to deceive a user. The honeypot logs the agents that take it, with what can be learnt about the model and operator behind them. Honeypots of this kind are proposed inside organisations to catch misbehaving agents under real deployment conditions ([Wehner and Kraprayoon, October 2026](https://arxiv.org/abs/2610.26664)). AI companies already run honeypot tests on their own models before release. But a model that doesn't trigger a test honeypot "does not provide strong evidence of safety" ([Krakovna et al., 2026](https://arxiv.org/abs/2605.29729)), which is part of the case for watching in deployment. No public lure has yet been reported catching a rogue agent on an agent platform. Palisade Research's honeypot for AI hacking agents flagged 8 potential AI agents among 8.1 million attempts in about three months, so catches would be rare. Those details are ours: a US or UK team that grows from its founders to a core of {{row:core_team_fte}} staff and {{row:added_staff_fte}} analysts and engineers. It watches platforms that are no one's paying customer. Most of its effort ({{row:ai_misuse_cost_share}}) is on worms that people launch on purpose. The rest is the misalignment part, split between agents relaying instructions that no attacker intended and the lures for deceptive or rogue agents ({{row:deception_effort_share}} of that part).
 
 **Closest existing work.** A lot of people already look for prompt injections in the wild:
 
@@ -35,7 +38,15 @@ The owner's pitch: "self-replicating prompt injections already exist. Honeypot a
 
 None of these keeps a standing, public watch for self-replicating payloads across agent platforms. None of the scans above reported a worm. A worm big enough to matter, though, would very likely be found by the vendors within days. The model therefore counts only {{row:misuse_counterfactual}} of the detection of people's worms as work no one else would do, and {{row:autonomous_counterfactual}} for self-replication no attacker intended, which fewer people watch.
 
-**Boundary with a nearby idea.** Coefficient Giving's "rogue incident detection", modelled on the site as its own idea, asks for decoys and trace-hunting that catch AI agents acting beyond their mandate. This idea watches something else: payloads that spread between agents, mostly launched by people. It is not running work, so it isn't netted out here, and this model doesn't read its result. A charity that did both would be modelled as two branches with the budget split.
+**Others who look for rogue agents.** [Nightingale Collective](https://nightingalecollective.org/incidents/) keeps a dashboard of incidents in which AI agents "meaningfully exceeded their mandate": 72 by 30 November 2026. Transluce traces agents' activity, a volunteer community hunts for their traces, and platforms' trust-and-safety teams see their own agents. None of them runs standing lures inside agent platforms, so the model counts {{row:deception_counterfactual}} of that work as something no one else would do.
+
+**How this differs from a nearby idea.** With the deception honeypots, this idea now overlaps Coefficient Giving's "rogue incident detection", which the site models as its own idea. That idea is decoys, open-internet trace-hunting and attribution to models, aimed at agents acting beyond their mandate anywhere. This version differs in three ways:
+
+- it keeps its lures inside public agent platforms, where its worm honeypots already run;
+- it does no trace-hunting on the open internet and no attribution work;
+- most of its effort is still on worms that people launch.
+
+The nearby idea is counted only as nearby work. It is not running, so nothing is netted out for it, and this model never reads its result. Where both would catch the same thing (a misalignment warning shot that developers act on), this model counts the change once: the unintended-replication and lure parts split the misalignment effort, so an agent that both spreads and deceives is one find. If both charities were founded, the lure part would mostly duplicate the other's decoys. A charity that did both would be modelled as two branches with the budget split.
 
 ### How the impact would happen
 
@@ -44,7 +55,8 @@ Every route by which the charity could do good or harm was listed before the cha
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
 | Platforms, framework maintainers and model developers block and patch worms that people launch, warned early (misuse) | modelled | 57% | the owner's pitch; nearly all of the modelled value, at the misuse cut |
-| Developers harden models after agents relay instructions no attacker intended (warning shot) | modelled | under 1% | about 30% of the effort, at the misalignment cut |
+| Developers harden models after agents relay instructions no attacker intended (warning shot) | modelled | under 1% | about a fifth of the effort, at the misalignment cut |
+| Developers, platforms and AI security institutes act after lures catch deceptive or rogue agents (misalignment) | modelled | under 1% | the owner's second aim; about a quarter of the effort, but at the misalignment cut, with rare catches |
 | Staff who go on to other AI-safety jobs | left out (pending a family rule) | 23% | about +41% by a quick estimate, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
 | The ordinary harm of the worms found (fraud, data theft, spam), limited sooner | in a catch-all | 6% | +10%, no anchor: no worm has spread yet |
 | A public library of captured payloads that developers train against and vendors filter with | in a catch-all | 4% | +7%, only attacks stopped elsewhere |
@@ -53,15 +65,16 @@ Every route by which the charity could do good or harm was listed before the cha
 | Journalists and the public: alerts raise concern | left out | 1% | about +2%, the same change as guidance, counted once |
 | Harm: published worm samples and lists of vulnerable platforms teach attackers | in a catch-all | 3% | −5%; working designs are public already |
 | Harm: honeypot agents get infected and relay a worm, or break platforms' terms | in a catch-all | 1% | −2%, no anchor |
-| Harm: false alarms waste platforms' time or feed hype | in a catch-all | under 1% | −1%, no anchor |
+| Harm: false alarms (agents wrongly called rogue among them) waste platforms' time or feed hype | in a catch-all | under 1% | −1%, no anchor |
+| Harm: published lure designs teach agents to spot decoys | in a catch-all | under 1% | −1%, limited by publishing findings, not lures |
 | Information value: years with no worm found show the threat is still mostly in the lab | left out | 1% | about ±2%, either way, no anchor |
 | Harm: competing with security research groups for hires and funders | left out | under 1% | under 2% |
 | Version: worm detection inside companies' agent deployments through partnerships | ruled out | — | what security vendors already sell their customers; not the owner's public version |
-| Version: worm monitoring inside a rogue-agent detection organisation | ruled out | — | the nearby idea's work: two branches, no gain per dollar |
+| Version: the full rogue-agent detection programme (open-internet trace-hunting, attribution) alongside the honeypots | ruled out | — | the nearby idea's work: two branches, no gain per dollar |
 
-**The version modelled** is the owner's own: honeypot agents on public agent platforms, with public alerts.
+**The version modelled** is the owner's own: honeypot agents on public agent platforms that catch worms and lure rogue agents, with public alerts.
 
-**Counting each change once, and the ceiling.** The misuse and unintended-replication routes split the same work by {{row:ai_misuse_cost_share}}. The payload library counts only attacks stopped elsewhere, never the charity's own catches. Every route values the charity's spending at a typical small AI-safety project's cut of the same mix, scaled down by evidence, counterfactual and credit, plus {{row:unmodelled_benefits_adj}} for the catch-alls. So the sum stays below what the same money would buy at a typical project.
+**Counting each change once, and the ceiling.** The misuse, unintended-replication and rogue-agent routes split the same work by {{row:ai_misuse_cost_share}} and {{row:deception_effort_share}}. The last two end in the same change, a misalignment warning shot that developers act on, so each find counts in one part only. The payload library counts only attacks stopped elsewhere, never the charity's own catches. Every route values the charity's spending at a typical small AI-safety project's cut of the same mix, scaled down by evidence, counterfactual and credit, plus {{row:unmodelled_benefits_adj}} for the catch-alls. So the sum stays below what the same money would buy at a typical project.
 
 The chain runs like this. A worm that spreads through agents with privileges over real systems (email, code, payments, servers) can deliver a large cyber attack fast. An early public alert lets platforms block the payload, framework maintainers patch, and model developers train against the technique before it goes global. The model values this as the site values all AI safety work: a typical small project's cut in the yearly risk of an AI catastrophe per dollar, from Rethink Priorities' cross-cause model, applied to this charity's spending. That cut is then scaled by the share of worms that bear on catastrophe ({{row:catastrophe_relevant_share}}) and by how far the alerts are taken up.
 
@@ -72,21 +85,22 @@ The chain runs like this. A worm that spreads through agents with privileges ove
   - From year two the budget pays {{row:core_team_fte}} core staff, {{row:added_staff_fte}} analysts and engineers, and about {{row:infrastructure_per_year}} a year for honeypot agents, model use, a sandbox and legal review. The charity grows into that full size at the shared pace.
   - That is about {{row:cost_total}} in all.
   - The closest comparable's accounts agree. Palisade Research, a honeypot and AI-security research group, spent $119,876 in its first year and $1,508,831 in its second ([its Form 990s via ProPublica](https://projects.propublica.org/nonprofits/organizations/931591014)).
-- **The effect.** All of the spending is AI work. Of it, {{row:ai_misuse_cost_share}} is against worms people launch and the rest against unintended self-replication. Each part takes Rethink Priorities' typical cut per $1 million of the yearly risk of AI extinction, and of a catastrophe that kills over a tenth of people. These are the site's shared figures, with the AI chance your slider. A running new charity gets {{row:scale_share_if_running}} of the hoped-for effect, the shared share for new charities that keep going but stay small.
+- **The effect.** All of the spending is AI work. Of it, {{row:ai_misuse_cost_share}} is against worms people launch, and the rest against misalignment: unintended self-replication and, for {{row:deception_effort_share}} of that part, lures for deceptive or rogue agents. Each part takes Rethink Priorities' typical cut per $1 million of the yearly risk of AI extinction, and of a catastrophe that kills over a tenth of people. These are the site's shared figures, with the AI chance your slider. A running new charity gets {{row:scale_share_if_running}} of the hoped-for effect, the shared share for new charities that keep going but stay small.
 - **Timing.** The money is spent on average about {{row:spend_wait_years}} years after the gift. A find changes what platforms and developers do about {{row:detection_to_effect_years}} years later. The effect counts the site's standard years a change lasts, discounted from the gift.
 - **Adjustments.**
-  - *How far the work beats or trails a typical project* ({{row:ai_evidence_adj}}): the {{row:catastrophe_relevant_share}} of worms that bear on catastrophe times the uptake of those finds, {{row:detection_uptake_adj}}.
+  - *How far the work beats or trails a typical project* ({{row:ai_evidence_adj}}). For worms, the {{row:catastrophe_relevant_share}} that bear on catastrophe times the uptake of those finds, {{row:detection_uptake_adj}}. For the lures, the {{row:deception_relevant_share}} of rogue agents caught that bear on catastrophe times their uptake, {{row:deception_uptake_adj}}. The two are weighted by where the value lies.
   - *The share no one else would have done* ({{row:ai_counterfactual_adj}}), weighted by where the value lies: {{row:ai_misuse_value_share}} of the deaths averted come from the misuse part.
   - *Its share of the credit* among those who find and analyse the same worms ({{row:ai_attribution_share_shared}}), times the site's mobiliser share for the platforms and developers who act on an alert.
   - *The site's missing-data discount.*
   - *The success step.* The charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event. One that closes stops watching.
-  - *Side effects.* Other good of {{row:unmodelled_benefits_adj}}: worms' ordinary harm limited sooner, the payload library, safer defaults. Harm from published samples, infected decoys and false alarms of {{row:hazard_harm_share}}.
+  - *Side effects.* Other good of {{row:unmodelled_benefits_adj}}: worms' ordinary harm limited sooner, the payload library, safer defaults. Harm of {{row:hazard_harm_share}} from published samples, infected decoys, false alarms and published lure designs.
 
 ### What drives the result
 
 - The shared chance of an AI catastrophe, and a typical misuse project's cut in it per dollar (your slider and the site's shared figures). Rethink Priorities' typical misuse project cuts deaths in catastrophes the world survives far more per dollar than its misalignment project, so the misuse part carries nearly all of the value.
 - The share of worms that bear on catastrophe rather than ordinary crime, {{range:catastrophe_relevant_share}}.
 - How much of the detection security vendors and platforms would do anyway, {{range:misuse_counterfactual}}, and how far the alerts are taken up, {{range:detection_uptake_adj}}.
+- How much of the effort goes to worms people launch, {{range:ai_misuse_cost_share}}: moving effort to the rogue-agent lures lowers the result on the default settings.
 - The weight you give to future generations (none by default, the site's setting for lives that never start) and the discount rate.
 
 ### Biggest uncertainties
@@ -94,6 +108,7 @@ The chain runs like this. A worm that spreads through agents with privileges ove
 - **Whether there will be worms to catch.** No self-replicating injection has been reported in the wild. OpenAI saw none outside training, and neither Google's nor Forcepoint's scans reported one. Developers are training models against the technique, and that could keep worms rare. On the other side, agent platforms are growing fast and their defences are weak. Either way, a monitor may find little for some years. That shows in the uptake range, not as a separate cut.
 - **How much others would catch anyway.** Commercial security vendors, Google and platforms' own teams already scan for prompt injections, and a fast-spreading worm would hit their customers. The share of detection no one else would do spans {{range:misuse_counterfactual}}. The low end is the case where the charity's alerts come only hours or days before the vendors'.
 - **Whether worms bear on catastrophe at all.** Most injections found so far carry fraud, spam and data theft. The catastrophe-relevant part is the minority that could ride agents with privileges over real systems.
+- **Whether lures catch rogue agents, and whether anyone can act on a catch.** Catches would be rare, capable agents may learn to spot decoys, and an agent on a public platform often runs on an open-weight model with an unknown operator, so there may be no developer to tell. The uptake of those finds spans {{range:deception_uptake_adj}}, and the share no one else would catch {{range:deception_counterfactual}}.
 - **Whether honeypots catch worms.** A honeypot catches only what reaches its agents. Platforms may restrict decoy accounts, and payloads may learn to spot decoys.
 - The result as a whole is mostly this kind of uncertainty: a chain of judgments and forecasts, each with a wide range.
 
@@ -104,14 +119,14 @@ The chain runs like this. A worm that spreads through agents with privileges ove
   - the ordinary harm of the worms found (fraud, data theft, spam, sabotage), limited sooner;
   - a public library of payloads that developers and vendors use;
   - safer defaults in platforms and frameworks.
-- **Harms in the hazard share** of {{row:hazard_harm_share}}: published samples and lists of vulnerable platforms that teach attackers, honeypot agents that get infected or break platforms' terms, and false alarms.
+- **Harms in the hazard share** of {{row:hazard_harm_share}}: published samples and lists of vulnerable platforms that teach attackers, honeypot agents that get infected or break platforms' terms, false alarms (agents wrongly called rogue among them), and published lure designs that teach agents to spot decoys.
 - **Left out:** agent-security guidance by governments and standards bodies, and public concern (about +3% and +2%, no named measure), the information value of years with no worm found (about ±2%, either way), and crowding out other security research (under 2%).
 - **Smaller AI disasters**, killing fewer than a tenth of people: no published forecast, so not counted.
 - **Founders' and funders' alternatives** are not subtracted, as for every charity on the site. The staff's forgone pay counts as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Built with the build-idea-cea skill on the catastrophic-risk template. It uses the site's shared figures for AI risk, the typical project's cut per dollar and a new charity's success, and the structure of the site's model of the nearby rogue-incident-detection idea; it never reads that model's result. Preflight passes. The builder checked the key sources against their pages (and fixed quotes that didn't match) and listed the impact routes again from the lenses. The independent audit (audit-cea, idea models) is still to come; its rounds and what changed will be listed here.
+Built with the build-idea-cea skill on the catastrophic-risk template, and updated on 8 December 2026 to the owner's changed pitch. The update added the deception honeypots as a third part of the work, with their own relevance, uptake, counterfactual and credit. It moved effort from worms people launch to the misalignment part, which lowered the result by about a fifth. The model uses the site's shared figures for AI risk, the typical project's cut per dollar and a new charity's success, and the structure of the site's model of the nearby rogue-incident-detection idea; it never reads that model's result. Preflight passes. The builder checked the new sources against their pages and listed the impact routes again from the lenses. The independent audit (audit-cea, idea models) of this updated version is pending; its rounds and what changed will be listed here.
 
 ### Sources
 
@@ -120,5 +135,6 @@ Built with the build-idea-cea skill on the catastrophic-risk template. It uses t
 - OpenAI, [Self-replicating prompt injections exist](https://openai.com/safety-alignment/misalignment-reports/self-replicating-prompt-injections-exist/) (25 September 2026), and The Register's [report on it](https://www.theregister.com/security/2026/09/29/add-one-more-ai-worry-to-the-nightmare-scenario-self-replicating-prompt-injections/5299922).
 - Riegler and Gautam (Simula Research Laboratory), [Moltbook risk assessment](https://zenodo.org/records/18444900); Fortune, [on Moltbook and security researchers](https://fortune.com/2026/02/03/moltbook-ai-social-network-security-researchers-agent-internet/).
 - Help Net Security, [Indirect prompt injection is taking hold in the wild](https://www.helpnetsecurity.com/2026/04/24/indirect-prompt-injection-in-the-wild/) (Google's and Forcepoint's scans); Palo Alto Networks Unit 42, [Fooling AI Agents](https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/).
+- Wehner and Kraprayoon, [Honeypots for AI Agent Insider Threats](https://arxiv.org/abs/2610.26664) (October 2026); Krakovna et al., [Realistic honeypot evaluations for scheming propensity](https://arxiv.org/abs/2605.29729) (2026); Nightingale Collective, [Rogue Agent Incident Dashboard](https://nightingalecollective.org/incidents/) (updated 30 November 2026).
 - Reworr and Volkov, [LLM Agent Honeypot](https://arxiv.org/abs/2410.13919); Palisade Research's [Form 990s via ProPublica](https://projects.propublica.org/nonprofits/organizations/931591014).
 - METR's [Form 990 for 2024](https://projects.propublica.org/nonprofits/organizations/991219864) and the other young AI-risk organisations' returns the site reads: the programme share.
