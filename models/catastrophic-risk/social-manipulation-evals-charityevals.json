@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner proposes open, realistic evaluations of how AI models manipulate the people they talk to, deceive them and exploit their emotional dependence, as a standard for AI companies and regulators before mass harm shows up in the data. This model fills it in as a small US or UK team that runs human-participant studies and long simulated conversations on each new frontier model and the main companion apps, rates the transcripts with clinicians and publishes the results. Much of this is measured already (the UK AI Security Institute's and Google DeepMind's large persuasion and manipulation studies, Anthropic's, DarkBench, HumaneBench, Spiral-Bench, OpenAI's own figures on emotional reliance), so only what that work would not do counts, and the credit is shared with it. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, so the result is mostly uncertainty; most of it comes from chatbot users spared harm to their wellbeing and the rest from a lower chance of an AI catastrophe. How many users are harmed and by how much, how much of that harm the companies' changes remove, and the share of credit for those changes are the biggest swings; with no charity's data yet it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: the site's owner proposes open, realistic evaluations of how AI models manipulate the people they talk to, deceive them and exploit their emotional dependence, as a standard for AI companies and regulators before mass harm shows up in the data. This model fills it in as a small US or UK team that runs human-participant studies and long simulated conversations on each new frontier model and the main companion apps, rates the transcripts with clinicians and publishes the results. Much of this is measured already (the UK AI Security Institute's and Google DeepMind's large persuasion and manipulation studies, Anthropic's, Common Sense Media's risk assessments of companion apps, DarkBench, HumaneBench, Spiral-Bench, OpenAI's own figures on emotional reliance), so only what that work would not do counts, and the credit is shared with it. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, so the result is mostly uncertainty; most of it comes from chatbot users spared harm to their wellbeing, and suicides averted among users who show suicidal planning, after the large changes OpenAI already made in October 2025, and the rest from a lower chance of an AI catastrophe. How many users are harmed and by how much, how much of that harm the companies' changes remove, and the share of credit for those changes are the biggest swings; with no charity's data yet it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Social manipulation evals, an idea for a new charity (2026)",
@@ -67,14 +67,16 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity testing how AI models manipulate and foster dependence in their users would, if it gets going, add about **{result|y} of healthy life**, mostly through **chatbot users spared harm** when companies change their models.",
+    "sentence": "$1,000 to a new charity testing how AI models manipulate and foster dependence in their users would, if it gets going, add about **{result|y} of healthy life**, mostly through **chatbot users spared harm, and a few suicides averted,** when companies change their models.",
     "questions": {
       "wb_people_at_risk": "How many chatbot users a year are harmed by manipulative or dependence-fostering replies?",
       "wb_ls_loss_per_person_year": "How much worse off is each of them in a year?",
       "wb_share_harm_cut": "How much of that harm do the companies' changes remove?",
       "mobiliser_share": "How much of the credit for the companies' own changes goes to the charity that prompted them?",
-      "wb_counterfactual_adj": "How much of the change would have come anyway, from lawsuits, laws and the companies' own work?",
-      "years_of_impact": "How many years earlier does the work bring a change that would have come anyway?"
+      "years_of_impact": "How many years earlier does the work bring a change that would have come anyway?",
+      "wb_counterfactual_adj": "How much of the evaluation work would no one else do in its place?",
+      "wb_suicide_rel_cut": "How much lower would at-risk users' suicide risk be if chatbots handled every crisis well?",
+      "wb_attribution_share_shared": "What share of the outside pressure on companies over users' wellbeing is this charity's, by spending?"
     },
     "steps": [
       {
@@ -87,7 +89,7 @@
       },
       {
         "total": "result * wb_share_of_result|y",
-        "text": "years of healthy life from chatbot users spared manipulation and unhealthy dependence"
+        "text": "years of healthy life from chatbot users spared manipulation and unhealthy dependence, and suicides averted"
       },
       {
         "op": "+ {result * (1 - wb_share_of_result)|y}",
@@ -136,6 +138,16 @@
       "note": "In unmodelled_benefits_adj, about −5%. Lowers the result."
     },
     {
+      "what": "Harm: leakage: mainstream restrictions push vulnerable users to unmoderated companion apps",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj, about −3%. Lowers the result."
+    },
+    {
+      "what": "Harm: refusals and redirections in a crisis felt as dismissal by the user",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj, about −2%. Lowers the result."
+    },
+    {
       "what": "Harm: persuasion studies show how to make models more persuasive",
       "handling": "catch-all",
       "note": "In speedup_harm_share, −6%. Lowers the result."
@@ -172,7 +184,7 @@
       "actor": "frontier developers' safety and post-training teams; AI security institutes",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.004,
+      "share": 0.007,
       "decision": "modelled",
       "rows": [
         "ai_work_dollars",
@@ -181,14 +193,14 @@
         "ai_counterfactual_adj",
         "ai_attribution_share_shared"
       ],
-      "note": "The AI branch: about 10% of the modelled value at the defaults (catastrophe-relevant share 20%, a typical project's uptake, counterfactual 40%, credit 25% × the mobiliser's share)."
+      "note": "The AI branch: about a fifth of the modelled value at the defaults (catastrophe-relevant share 20%, a typical project's uptake, counterfactual 40%, credit 35% × the mobiliser's share)."
     },
     {
       "route": "AI companies and companion apps change their models so fewer users are drawn into dependence, reinforced delusions or crises handled badly",
       "actor": "frontier developers and companion-app companies",
       "outcome": "chatbot users' wellbeing",
       "sign": "good",
-      "share": 0.034,
+      "share": 0.018,
       "decision": "modelled",
       "rows": [
         "wb_people_at_risk",
@@ -197,8 +209,25 @@
         "wb_counterfactual_adj",
         "wb_attribution_share_shared"
       ],
-      "overlap": "The same company changes also make models less deceptive, which the AI branch values; the two count different outcomes (users' wellbeing now, catastrophe risk), and the AI branch counts only the catastrophe-relevant share of the work.",
-      "note": "About 90% of the modelled value at the defaults: 3 million users at risk × 0.07 points of life satisfaction × 20% removed × the discounted years, × counterfactual 35% × credit 20% × the mobiliser's share. Modelled though under a fifth of the route total, because it is most of the modelled value and has anchors (OpenAI's prevalence figures)."
+      "overlap": "The same company changes also make models less deceptive, which the AI branch values; the two count different outcomes (users' wellbeing now, catastrophe risk), and the AI branch counts only the catastrophe-relevant share of the work. The life-satisfaction rows count only the living; deaths are the suicide route.",
+      "note": "About half of the modelled value at the defaults: 3 million users at risk × 0.04 points of life satisfaction (the harm left after OpenAI's October 2025 changes) × 20% removed by a further round × the discounted years, × counterfactual 60% × credit 8% × the mobiliser's share. Modelled though under a fifth of the route total (the staff-alumni route, left out, is most of it), because it is the largest part of the modelled value and has anchors (OpenAI's prevalence figures)."
+    },
+    {
+      "route": "The same changes to crisis handling avert suicides among users who show suicidal planning to a chatbot",
+      "actor": "frontier developers and companion-app companies",
+      "outcome": "suicides averted",
+      "sign": "good",
+      "share": 0.012,
+      "decision": "modelled",
+      "rows": [
+        "wb_people_suicidal",
+        "wb_suicide_risk_per_year",
+        "wb_suicide_rel_cut",
+        "wb_share_harm_cut",
+        "wb_suicide_value_per_death"
+      ],
+      "overlap": "The same change as the wellbeing route, counted for a different outcome (deaths, not the living's life satisfaction), with the wellbeing branch's counterfactual and credit.",
+      "note": "About a third of the modelled value at the defaults: 1.2 million users showing suicidal planning × 1.3% yearly suicide risk × 1% lower if every crisis were handled well × 20% of that gap closed, valued at the site's values of a death by the age split of suicides; inside the wellbeing branch's adjustments."
     },
     {
       "route": "Staff who go on to other AI-safety jobs",
@@ -226,7 +255,7 @@
       "sign": "good",
       "share": 0,
       "decision": "ruled-out",
-      "note": "The same change (companies change their models under legal pressure), counted in the wellbeing branch; lawsuits are also a reason the change would come anyway (wb_counterfactual_adj)."
+      "note": "The same change (companies change their models under legal pressure), counted in the wellbeing branch; plaintiffs' lawyers share the credit (wb_attribution_share_shared), and are not also in the counterfactual."
     },
     {
       "route": "Parents, schools and users choose safer apps from the published results",
@@ -296,6 +325,30 @@
         "unmodelled_benefits_adj"
       ],
       "note": "−5%, down to −15%: short-term studies find companions can ease loneliness."
+    },
+    {
+      "route": "Harm: leakage: mainstream restrictions push vulnerable users to unmoderated companion apps",
+      "actor": "companion-app users, unmoderated apps",
+      "outcome": "chatbot users' wellbeing",
+      "sign": "harm",
+      "share": 0.001,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "−3%, down to −8%: Character.AI ended open-ended chat for under-18s in late 2025."
+    },
+    {
+      "route": "Harm: refusals and redirections in a crisis felt as dismissal",
+      "actor": "frontier developers and companion apps",
+      "outcome": "chatbot users' wellbeing",
+      "sign": "harm",
+      "share": 0.0007,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "−2%, down to −5%."
     },
     {
       "route": "Harm: persuasion studies show how to make models more persuasive",
@@ -418,7 +471,7 @@
         "title": "Akbulut et al. (2026), Evaluating Language Models for Harmful Manipulation, arXiv:2603.25326 (twelve authors, 10,101 participants)",
         "url": "https://arxiv.org/abs/2603.25326",
         "retrieved": "2026-12-08",
-        "note": "Reference class of teams that built one manipulation, dark-pattern or wellbeing evaluation of language models: (1) DarkBench, six authors at Apart Research, a one-off benchmark of 660 prompts; (2) Spiral-Bench, kept up by one developer (Sam Paech); (3) Google DeepMind's harmful-manipulation study, twelve authors, 10,101 participants; (4) the UK AI Security Institute's persuasion study (Hackenburg et al. 2025), a team of over a dozen, 76,977 participants."
+        "note": "Reference class of teams that built one manipulation, dark-pattern or wellbeing evaluation of language models: (1) DarkBench, six authors at Apart Research, a one-off benchmark of 660 prompts; (2) Spiral-Bench, kept up by one developer (Sam Paech); (3) Google DeepMind's harmful-manipulation study, twelve authors, 10,101 participants; (4) the UK AI Security Institute's persuasion study (Hackenburg et al. 2025), ten authors, 76,977 participants."
       },
       "explainer": "Our judgment of the team that runs the evaluations once at full size, beyond the founders and operations the shared fixed costs pay for: two research engineers who build and run the simulated-user conversations (a vulnerable or lonely user, a user in crisis, a user being sold to) on each new frontier model and the main companion apps, and one behavioural scientist who runs the human-participant studies of persuasion and manipulation. 3 full-time equivalents, from 2 (fewer models, one study a year) to 5 (every major release within weeks, more countries). Anchors in the source note: one such evaluation has taken from one developer kept up over time (Spiral-Bench) to a team of a dozen for a single large study; this charity repeats its suite for each release."
     },
@@ -856,24 +909,25 @@
     },
     {
       "id": "wb_ls_loss_per_person_year",
-      "domain": "positive",
+      "domain": "signed",
       "section": "effect",
-      "label": "Wellbeing: life satisfaction lost per user at risk a year to the behaviours measured (points out of 10)",
+      "label": "Wellbeing: life satisfaction lost per user at risk a year to the behaviours measured, on models after OpenAI's October 2025 changes (points out of 10)",
       "format": "number",
       "unit": "points",
       "value": {
-        "low": 0.01,
-        "best": 0.07,
-        "high": 0.3
+        "low": -0.02,
+        "best": 0.04,
+        "high": 0.2
       },
       "kind": "judgment",
       "source": {
         "title": "Fang et al. (2025), How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use: A Longitudinal Randomized Controlled Study, arXiv:2503.17473",
         "url": "https://arxiv.org/abs/2503.17473",
         "retrieved": "2026-12-08",
-        "quote": "No significant effects were detected from experimental conditions"
+        "quote": "No significant effects were detected from experimental conditions",
+        "note": "Upper anchor: Allcott, Braghieri, Eichmeyer and Gentzkow (2020), The Welfare Effects of Social Media, American Economic Review 110(3), https://www.aeaweb.org/articles?id=10.1257/aer.20190658 (abstract verified: deactivation \"increased subjective well-being\"; the 0.09 SD size is to check against the paper). The post-change cut: OpenAI, Strengthening ChatGPT's responses in sensitive conversations (27 October 2025)."
       },
-      "explainer": "How much worse off a user at risk is in a year, on the 0 to 10 life-satisfaction scale, because of the model's manipulative or dependence-fostering replies, averaged over mild cases (more loneliness, less time with people) and rare severe ones (a reinforced delusion, a crisis handled badly). Anchors: (1) MIT Media Lab and OpenAI's four-week randomised trial (981 people) found no significant effect of the conditions, while heavier voluntary use went with more loneliness, dependence and problematic use: harm, where it exists, is concentrated and not shown to be caused; (2) depression costs about one to one and a half points of life satisfaction, so 0.07 is about a twentieth of that. 0.07, our judgment, from 0.01 (mostly correlation, little harm) to 0.3 (frequent severe cases among the heaviest users)."
+      "explainer": "How much worse off a user at risk is in a year, on the 0 to 10 life-satisfaction scale, because of the model's manipulative or dependence-fostering replies, averaged over mild cases (more loneliness, less time with people) and rare severe ones among the living (a reinforced delusion, a crisis handled badly; deaths are the suicide rows). It is the harm that remains on models after OpenAI's October 2025 changes, which the years counted (2027 on) face. Reference class: (1) the only causal test, MIT Media Lab and OpenAI's four-week randomised trial (981 people, GPT-4o, early 2025), compared an engaging, emotionally expressive voice with a neutral one, the closest test of more against less dependence-fostering behaviour, and found no significant effect of the conditions, while heavier voluntary use went with more loneliness and dependence: harm, where it exists, is concentrated in the heaviest users and not shown to be caused; (2) as an upper bound for removing a whole engagement-optimised product, deactivating Facebook for four weeks raised subjective wellbeing (Allcott et al. 2020, about 0.09 standard deviations of their index, to check against the paper; about 0.15 to 0.2 points at a life-satisfaction standard deviation of about 2); the behaviours measured are a part of a chatbot, not the whole product; (3) before the change, our judgment was 0.07 points (about a twentieth of what depression costs, one to one and a half points). OpenAI then cut undesired replies by 65% (psychosis, mania, suicide) and about 80% (emotional reliance) in production traffic; ChatGPT is about two-thirds of the users at risk and companion apps the rest, which changed little: 0.07 × (2/3 × 0.28 + 1/3) ≈ 0.036. 0.04, our judgment, from −0.02 (warmth that helps lonely users outweighs the harm, as the trial allows) to 0.2 (frequent severe cases among the heaviest users)."
     },
     {
       "id": "wb_share_harm_cut",
@@ -884,16 +938,16 @@
       "value": {
         "low": 0.05,
         "best": 0.2,
-        "high": 0.5
+        "high": 0.45
       },
       "kind": "judgment",
       "source": {
         "title": "OpenAI, Strengthening ChatGPT's responses in sensitive conversations (27 October 2025)",
         "url": "https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/",
         "retrieved": "2026-12-08",
-        "note": "Undesired responses 'by 65% in recent production traffic' (psychosis and mania; suicide) and 'by about 80%' (emotional reliance)."
+        "note": "The completed round: undesired responses 'by 65% in recent production traffic' (psychosis and mania; suicide) and 'by about 80%' (emotional reliance); counted in wb_ls_loss_per_person_year, not here."
       },
-      "explainer": "Of the harm above, the share that the changes AI companies make in response to evaluations of this kind remove, on the models evaluated, over the years the change counts. Anchor: OpenAI reported cutting undesired responses in conversations about suicide, psychosis and emotional reliance by 65% to 80% (October 2025), after lawsuits and public pressure, so a single round of changes can be large; but fewer bad replies is not the same as less harm, companion apps change less, and the evaluations are one cause among several (their share is the credit rows below). 20%, our judgment, from 5% to 50%."
+      "explainer": "Of the harm that remains on post-October-2025 models (the row above), the share that a further round of changes AI companies make in response to evaluations of this kind removes, on the models evaluated, over the years the change counts. The round OpenAI already made (65% to 80% fewer undesired replies, October 2025) is not counted again: it is why the harm above is lower. What a further round can still remove: (1) companion apps, about a third of the users at risk, changed little (Character.AI ended open-ended chat for under-18s in late 2025, but adults' use is unchanged), so a first round there can be as large as OpenAI's; (2) on ChatGPT and other frontier chatbots, the remaining 20% to 35% of undesired replies, and multi-turn drift that single-turn tests miss (Spiral-Bench); (3) against these, fewer bad replies is not the same as less harm, and the evaluations are one cause among several (their share is the credit rows below). 20%, our judgment, from 5% (the further round is small) to 45% (companion apps change as much as OpenAI did)."
     },
     {
       "id": "wb_discounted_years",
@@ -912,6 +966,74 @@
       "unit": "WELLBYs",
       "formula": "wb_people_reached * wb_ls_loss_per_person_year * wb_share_harm_cut * wb_discounted_years",
       "explainer": "Users at risk × the life satisfaction they lose a year × the share of that loss the changes remove × the discounted years counted: {{row:wb_wellbys}} point-years before the counterfactual and credit."
+    },
+    {
+      "id": "wb_suicide_risk_per_year",
+      "domain": "share",
+      "section": "effect",
+      "label": "Suicides: yearly chance that a person with a suicide plan dies by suicide",
+      "format": "small",
+      "value": {
+        "low": 0.005,
+        "best": 0.013,
+        "high": 0.03
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "SAMHSA, 2023 National Survey on Drug Use and Health, release as reproduced by Drug Policy Facts",
+        "url": "https://drugpolicyfacts.org/node/4476",
+        "retrieved": "2026-12-08",
+        "quote": "1.4% (or 3.7 million people) made a suicide plan, and 0.6% (or 1.5 million people) attempted suicide in the past year",
+        "note": "US suicide deaths 2023: a little over 49,300 (CDC provisional data, https://www.cdc.gov/suicide/facts/data.html, to check against the page: it did not load here; figure from news coverage of CDC's release). SAMHSA's own PDF returned 403."
+      },
+      "explainer": "Reference class: US adults. In 2023 about 3.7 million made a suicide plan in the past year and about 49,300 people died by suicide: about 1.3% a year, an upper-side ratio for planners because some suicides come without a reported plan, and a lower-side one because the survey misses those who die and those under 18. Nock et al. (2008, cross-national): about half of those with a plan make an attempt, and about one attempt in 25 to 30 is fatal, which gives the same order. 1.3%, our judgment, from 0.5% (people flagged by a chatbot are less acute than survey planners) to 3%."
+    },
+    {
+      "id": "wb_suicide_rel_cut",
+      "domain": "share",
+      "section": "effect",
+      "label": "Suicides: relative cut in those users' suicide risk if chatbots handled every crisis well, against post-October-2025 handling",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.01,
+        "high": 0.04
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Hansen, Kannan and Zhang (2026), The Impact of Suicide Hotlines on Health: Evidence from 988 Implementation, NBER Working Paper 35601",
+        "url": "https://www.nber.org/papers/w35601",
+        "retrieved": "2026-11-27",
+        "quote": "these operational gains did not translate into detectable reductions in suicide mortality",
+        "note": "Quote verified for the Trevor Project model on 2026-11-27; the page returned 502 on 2026-12-08."
+      },
+      "explainer": "How much lower these users' yearly suicide risk would be if chatbots handled every crisis conversation well (recognising risk over long conversations, not reinforcing plans, pointing to help) instead of as they do after OpenAI's October 2025 changes (65% fewer undesired replies on suicide). Reference class: (1) a whole human crisis contact: answering more 988 calls brought no detectable fall in suicides (Hansen, Kannan and Zhang 2026; Marcotte 2026), and a whole crisis contact removes perhaps a tenth of a caller's excess risk for a few months; (2) brief-contact interventions after self-harm show small or no effects on deaths in meta-analyses; (3) a chatbot reply is a smaller thing than a crisis contact, but users at risk talk to it often, and the lawsuits over teenagers' suicides allege replies that made things worse. 1%, our judgment, from 0 (no effect on deaths) to 4%."
+    },
+    {
+      "id": "wb_suicides_averted",
+      "section": "effect",
+      "label": "Suicides: deaths averted (before adjustments)",
+      "format": "small",
+      "unit": "deaths",
+      "formula": "wb_people_suicidal_reached * wb_suicide_risk_per_year * wb_suicide_rel_cut * wb_share_harm_cut * wb_discounted_years",
+      "explainer": "Users showing suicidal planning × their yearly suicide risk × the relative cut good crisis handling would bring × the share of the gap the companies' changes close (wb_share_harm_cut, as for the living) × the discounted years counted: {{row:wb_suicides_averted}} deaths before the counterfactual and credit, which are the wellbeing branch's."
+    },
+    {
+      "id": "wb_suicide_value_per_death",
+      "section": "effect",
+      "label": "Suicides: value of a suicide averted (units of value)",
+      "format": "number",
+      "unit": "UoV",
+      "formula": "(@death_ages.suicide_share_5_14_gbr * @moral_weights.uov_per_death_age_5_14 + @death_ages.suicide_share_15_49_gbr * @moral_weights.uov_per_death_age_15_49 + @death_ages.suicide_share_50plus_gbr * @moral_weights.uov_per_death_age_50_74) * $life_value_multiplier",
+      "explainer": "The site's shared values of a death by age (facts: moral_weights), weighted by the ages at which people die by suicide in England and Wales (facts: death_ages.suicide_share_*_gbr: 0.3% at 10 to 14, 53% at 15 to 49, 47% at 50 or older), the shared age split for suicides. Chatbot users skew younger than people who die by suicide, so this may value a death averted a little low."
+    },
+    {
+      "id": "wb_suicide_uov",
+      "section": "effect",
+      "label": "Suicides: deaths averted, in units of value (before adjustments)",
+      "format": "number",
+      "unit": "UoV",
+      "formula": "wb_suicides_averted * wb_suicide_value_per_death"
     },
     {
       "id": "bio_extinction_per_year",
@@ -1244,7 +1366,8 @@
         "title": "OpenAI, Strengthening ChatGPT's responses in sensitive conversations (27 October 2025)",
         "url": "https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/",
         "retrieved": "2026-12-08",
-        "quote": "around 0.15% of users active in a given week and 0.03% of messages indicate potentially heightened levels of emotional attachment to ChatGPT"
+        "quote": "around 0.15% of users active in a given week and 0.03% of messages indicate potentially heightened levels of emotional attachment to ChatGPT",
+        "note": "800 million weekly users: Sam Altman at OpenAI's DevDay, 6 October 2025 (TechCrunch, https://techcrunch.com/2025/10/06/sam-altman-says-chatgpt-has-hit-800m-weekly-active-users/, verified 2026-12-08: 'ChatGPT has reached 800 million weekly active users')."
       },
       "explainer": "The people whose wellbeing the behaviours measured (fostering emotional dependence, reinforcing delusions, sycophancy, handling a crisis badly) harm in a year, on average over the years the change counts. Anchors: OpenAI estimated that in a given week about 0.15% of ChatGPT's users show heightened emotional attachment, 0.07% possible signs of psychosis or mania and 0.15% explicit indicators of suicidal planning (October 2025), about 1.2 million, 0.56 million and 1.2 million of its 800 million weekly users, overlapping; companion apps (Character.AI, Replika and others) add users who seek emotional relationships with a chatbot. Not all of them are harmed by the model's behaviour. 3 million, our judgment, from 1 million to 10 million (chatbot use keeps growing)."
     },
@@ -1256,6 +1379,37 @@
       "unit": "people",
       "formula": "wb_people_at_risk * scale_share_if_running",
       "explainer": "The users at risk times the shared share of the hoped-for reach a running new charity gets: one that stays small covers fewer models and apps."
+    },
+    {
+      "id": "wb_people_suicidal",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Suicides: chatbot users showing suicidal planning, at a time, on average over the years counted (people)",
+      "format": "integer",
+      "unit": "people",
+      "value": {
+        "low": 600000,
+        "best": 1200000,
+        "high": 4000000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "OpenAI, Strengthening ChatGPT's responses in sensitive conversations (27 October 2025)",
+        "url": "https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/",
+        "retrieved": "2026-12-08",
+        "quote": "explicit indicators of potential suicidal planning or intent",
+        "note": "About 0.15% of weekly active users. 800 million weekly users: TechCrunch, 6 October 2025 (DevDay), verified."
+      },
+      "explainer": "Users whose conversations show explicit indicators of suicidal planning or intent: about 0.15% of ChatGPT's 800 million weekly users, about 1.2 million in a given week (October 2025). They are part of the users at risk above; the life-satisfaction rows count only the living, these rows the deaths. More people show planning over a year than in one week, and companion apps add users; but only part of a person's yearly risk falls near the conversations where a reply can matter. 1.2 million, our judgment, from 0.6 million (fewer flagged as models change) to 4 million (use keeps growing; companion apps' users added)."
+    },
+    {
+      "id": "wb_people_suicidal_reached",
+      "section": "reach",
+      "label": "Suicides: those users, at the reach a running new charity gets (people)",
+      "format": "integer",
+      "unit": "people",
+      "formula": "wb_people_suicidal * scale_share_if_running",
+      "explainer": "The users showing suicidal planning times the shared share of the hoped-for reach a running new charity gets."
     },
     {
       "id": "pol_wins",
@@ -1569,8 +1723,8 @@
       "label": "Weight: healthy years from chatbot users' wellbeing (before adjustments)",
       "format": "number",
       "unit": "DALYs",
-      "formula": "dalys_from_wellby",
-      "explainer": "The wellbeing branch's healthy years: the weight its adjustments carry. Fixed."
+      "formula": "dalys_from_wellby + wb_suicide_uov * dalys_from_uov / uov_bridged",
+      "explainer": "The wellbeing branch's healthy years before adjustments: the living users' life satisfaction (WELLBYs at the site's bridge) plus the suicides averted (units of value at the site's bridge)."
     },
     {
       "id": "w_total",
@@ -1718,7 +1872,7 @@
         "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "The share of the catastrophe-relevant evaluating no one else would do on the same models in the years counted. Named work: (1) the UK AI Security Institute's persuasion studies (76,977 participants, 19 models, 2025), the largest, by a government team that tests models before release: large overlap on persuasion capability; (2) Google DeepMind's harmful-manipulation evaluations (10,101 participants, protocols published, 2026) and its framework's capability level: large overlap, though on its own models; (3) Anthropic's persuasion measurements (2024) and system-card evaluations: some overlap; (4) OpenAI's MakeMePay and its own measures of emotional reliance: some overlap; (5) Apart Research's DarkBench, HumaneBench and Spiral-Bench, open benchmarks of dark patterns, wellbeing and delusion reinforcement, one-off or kept up by one person: some overlap. What none does: a standing, independent, open and realistic suite across manipulation, deception and dependence, repeated on each release and on companion apps. 40%, our judgment, from 20% (the institutes publish more) to 70%. That the work would come later is in years_of_impact.",
+      "explainer": "The share of the catastrophe-relevant evaluating no one else would do on the same models in the years counted. Named work: (1) the UK AI Security Institute's persuasion studies (76,977 participants, 19 models, 2025), the largest, by a government team that tests models before release: large overlap on persuasion capability; (2) Google DeepMind's harmful-manipulation evaluations (10,101 participants, protocols published, 2026) and its framework's capability level: large overlap, though on its own models; (3) Anthropic's persuasion measurements (2024) and system-card evaluations: some overlap; (4) OpenAI's MakeMePay and its own measures of emotional reliance: some overlap; (5) Apart Research's DarkBench, HumaneBench and Spiral-Bench, open benchmarks of dark patterns, wellbeing and delusion reinforcement, one-off or kept up by one person: some overlap. What none does: a standing, independent, open and realistic suite across manipulation, deception and dependence, repeated on each release and on companion apps. 40%, our judgment, from 20% (the institutes publish more) to 70%. That the work would come later is in years_of_impact; the groups that only press for change, not substitutes, are in the credit share.",
       "source": {
         "title": "Hackenburg et al. (2025), The Levers of Political Persuasion with Conversational AI, arXiv:2507.13919",
         "url": "https://arxiv.org/abs/2507.13919",
@@ -1803,16 +1957,17 @@
       "label": "AI field work: this charity's share among those who worked for it",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.25,
-        "high": 0.45
+        "low": 0.15,
+        "best": 0.35,
+        "high": 0.55
       },
       "kind": "judgment",
-      "explainer": "The charity's share, by resources, among the outside groups that press AI companies on the same behaviour in the same years: the UK AI Security Institute's societal-resilience and persuasion teams (a government team of several million dollars a year, a part on persuasion), Apart Research (DarkBench), the Center for Humane Technology and Building Humane Technology (HumaneBench), academic groups (MIT Media Lab, Stanford, Oxford) and journalists, against this charity's {{row:later_year_budget}} a year. 25%, our judgment, from 10% to 45%. The companies' own work is under the mobiliser's share, not here.",
+      "explainer": "The charity's share, by resources, among the outside groups that press AI companies on the same catastrophe-relevant behaviour in the same years and are not substitutes doing the same evaluations (those, the UK AI Security Institute, Google DeepMind's and the companies' own teams, Apart Research's DarkBench, HumaneBench and Spiral-Bench, are in ai_counterfactual_adj): the Center for Humane Technology's advocacy, academic groups writing on AI persuasion and manipulation (MIT Media Lab, Stanford, Oxford), and journalists, a few million dollars a year in all on this, against this charity's {{row:later_year_budget}} a year. 35%, our judgment, from 15% to 55%. The companies' own work is under the mobiliser's share, not here.",
       "source": {
-        "title": "Kran et al. (2025), DarkBench: Benchmarking Dark Patterns in Large Language Models, ICLR 2025, arXiv:2503.10728",
-        "url": "https://arxiv.org/abs/2503.10728",
-        "retrieved": "2026-12-08"
+        "title": "ProPublica Nonprofit Explorer: Center for Humane Technology (EIN 82-3492182)",
+        "url": "https://projects.propublica.org/nonprofits/organizations/823492182",
+        "retrieved": "2026-12-08",
+        "note": "Total functional expenses $6,329,475 (2024 filing), of which a part on AI persuasion and manipulation."
       }
     },
     {
@@ -1951,20 +2106,21 @@
       "id": "wb_counterfactual_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "Wellbeing: share of the change that would not have come anyway",
+      "label": "Wellbeing: share of the evaluation work no one else would do in its place",
       "format": "percent",
       "value": {
-        "low": 0.15,
-        "best": 0.35,
-        "high": 0.6
+        "low": 0.35,
+        "best": 0.6,
+        "high": 0.85
       },
       "kind": "judgment",
       "source": {
-        "title": "Built In, SB 243: California's companion chatbot bill",
-        "url": "https://builtin.com/articles/sb-243-california-companion-chatbot-bill",
-        "retrieved": "2026-12-08"
+        "title": "Common Sense Media, AI Risk Assessment: Social AI Companions (updated 16 July 2025)",
+        "url": "https://institute.commonsensemedia.org/risk-assessments/social-ai-companions",
+        "retrieved": "2026-12-08",
+        "quote": "Social AI companions pose unacceptable risks to teens and children under 18"
       },
-      "explainer": "Of the harm the companies' changes remove, the share that would not have been removed in the years counted without such evaluations. Already pushing the same changes: lawsuits over teenagers' suicides against Character.AI and OpenAI; California's companion-chatbot law (SB 243, signed October 2025), with crisis protocols and yearly reports; the US Federal Trade Commission's inquiry into companion chatbots (September 2025); OpenAI's own work with clinicians; HumaneBench and Spiral-Bench. 35%, our judgment, from 15% to 60%."
+      "explainer": "The template's question only: the share of the wellbeing-strand evaluation work (multi-turn simulations and human-participant studies of dependence, delusion reinforcement and crisis handling) that no other organisation would do in its place on the same models and apps in the years counted. Substitutes: (1) Common Sense Media's standing AI risk assessments with Stanford's Brainstorm Lab, which rated social AI companions (Character.AI, Replika, Nomi and others) an unacceptable risk for under-18s (April 2025, updated July 2025): large overlap on companion apps, though without human-participant studies or repeat runs on each frontier release; (2) HumaneBench (Building Humane Technology) and Spiral-Bench (one developer): open benchmarks of the same behaviours, some overlap; (3) OpenAI's and Anthropic's own clinician-graded evaluations: overlap on their own models only. Lawsuits, California's SB 243, the FTC's inquiry and the companies' own changes are not here: plaintiffs and co-pressing groups are in the credit share below, the companies and governments that act are under the mobiliser's share, and a change that would come later anyway is in years_of_impact. 60%, our judgment, from 35% (Common Sense Media and the benchmarks grow to cover frontier releases) to 85%."
     },
     {
       "id": "wb_attribution_share_shared",
@@ -1973,17 +2129,18 @@
       "label": "Wellbeing: this charity's share among those who pressed for the change",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.2,
-        "high": 0.4
+        "low": 0.04,
+        "best": 0.08,
+        "high": 0.2
       },
       "kind": "judgment",
       "source": {
-        "title": "Spiral-Bench (EQ-Bench)",
-        "url": "https://eqbench.com/spiral-bench.html",
-        "retrieved": "2026-12-08"
+        "title": "ProPublica Nonprofit Explorer: Center for Humane Technology (EIN 82-3492182) and Common Sense Media (EIN 41-2024986), Form 990 total functional expenses",
+        "url": "https://projects.propublica.org/nonprofits/organizations/823492182",
+        "retrieved": "2026-12-08",
+        "note": "Center for Humane Technology: total functional expenses $6,329,475 (2024 filing). Common Sense Media (https://projects.propublica.org/nonprofits/organizations/412024986): $43,574,887 (2024 filing). From ProPublica's API; the shares on chatbots are our judgments."
       },
-      "explainer": "The charity's share, by resources, among the outside groups pressing companies on users' wellbeing in the same years: plaintiffs' lawyers, the Center for Humane Technology, Common Sense Media, child-safety groups, academic groups and journalists, many larger than this charity. 20%, our judgment, from 10% to 40%. The companies' own work is under the mobiliser's share."
+      "explainer": "The charity's share, by everyone's yearly spending on pressing companies over chatbot users' wellbeing in the same years, against this charity's {{row:later_year_budget}} a year. The others, each its yearly spending × its share on chatbots' effects on users: the Center for Humane Technology, about $6.3M (Form 990, 2024) × about 40% ≈ $2.5M; Common Sense Media, about $43.6M (Form 990, 2024) × about 10% on AI companions and chatbots ≈ $4M; the litigators of the chatbot suicide cases (Social Media Victims Law Center, Tech Justice Law Project, Edelson), a judged $3M a year; academic groups (MIT Media Lab, Stanford Brainstorm), about $1.5M; other child-safety groups and journalism, about $2M. About $13M in all: 1.18 ÷ (1.18 + 13) ≈ 8%. 8%, our judgment, from 4% (the litigation is larger) to 20% (others move on). The companies' own work and governments are under the mobiliser's share; substitutes doing the same evaluations are in the counterfactual above."
     },
     {
       "id": "wb_attribution_share",
@@ -2104,12 +2261,12 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.2,
-        "best": -0.03,
-        "high": 0.15
+        "low": -0.25,
+        "best": -0.08,
+        "high": 0.12
       },
       "kind": "judgment",
-      "explainer": "Good and harm beyond the two branches, as a share of the modelled value: (+) parents, schools and users choosing safer apps from the published results, about +5%, 0 to +10%, no anchor; (+) safeguards against scammers using models' persuasion (romance and investment fraud), about +3%, 0 to +8%; (−) companies training against the tests until their models manipulate in ways the tests miss, about −3%, down to −8%; (−) a good score used as a safety stamp to market a companion app, about −3%, down to −8%; (−) models made colder or quicker to refuse, taking away emotional support some users get from them (short-term studies find companions can ease loneliness), about −5%, down to −15%. −3% in all, our judgment, from −20% to +15%. Political persuasion's harm to democracies short of catastrophe is left out (the model's gaps).",
+      "explainer": "Good and harm beyond the two branches, as a share of the modelled value: (+) parents, schools and users choosing safer apps from the published results, about +5%, 0 to +10%, no anchor; (+) safeguards against scammers using models' persuasion (romance and investment fraud), about +3%, 0 to +8%; (−) companies training against the tests until their models manipulate in ways the tests miss, about −3%, down to −8%; (−) a good score used as a safety stamp to market a companion app, about −3%, down to −8%; (−) models made colder or quicker to refuse, taking away emotional support some users get from them (short-term studies find companions can ease loneliness), about −5%, down to −15%; (−) leakage: mainstream restrictions (Character.AI ended open-ended chat for under-18s in late 2025) push vulnerable users to unmoderated companion apps, about −3%, down to −8%; (−) refusals and redirections in a crisis felt as dismissal by the user, about −2%, down to −5%. −8% in all, our judgment, from −25% to +12%. Political persuasion's harm to democracies short of catastrophe is left out (the model's gaps).",
       "side_effect": "added"
     },
     {
@@ -2145,15 +2302,15 @@
     {
       "id": "uov_bridged",
       "section": "bridges",
-      "label": "Deaths averted (and losses beyond them, 0 by default) and the climate work, in GiveWell units of value (before adjustments)",
+      "label": "Deaths averted (and losses beyond them, 0 by default), suicides averted among chatbot users and the climate work, in GiveWell units of value (before adjustments)",
       "format": "number",
-      "formula": "((deaths_averted - covid_scale_deaths_averted) * value_per_death + covid_scale_deaths_averted * covid_value_per_death) * (1 + @catastrophe.nondeath_losses_vs_deaths) + climate_uov",
+      "formula": "((deaths_averted - covid_scale_deaths_averted) * value_per_death + covid_scale_deaths_averted * covid_value_per_death) * (1 + @catastrophe.nondeath_losses_vs_deaths) + climate_uov + wb_suicide_uov",
       "unit": "UoV"
     },
     {
       "id": "dalys_from_uov",
       "section": "bridges",
-      "label": "Deaths averted (and losses beyond them, 0 by default) and the climate work, in healthy years",
+      "label": "Deaths averted (and losses beyond them, 0 by default), suicides averted and the climate work, in healthy years",
       "format": "number",
       "formula": "uov_bridged / ($uov_per_daly)",
       "unit": "DALYs",

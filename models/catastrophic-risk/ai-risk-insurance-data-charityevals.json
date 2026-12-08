@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner, Christoph, argues that insurers pricing AI deployment risk would make safety a cost companies feel, and that independent risk models and loss data are the public good the existing players (AIUC, Armilla) don't publish. This model is the nonprofit version: a small US organisation that builds an open AI loss database on a common taxonomy (public lawsuits, settlements, fines and incident costs, plus anonymised claims that carriers agree to share) and open risk models, including scenarios of correlated and severe losses, for insurers, reinsurers and insurance regulators. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe and scaled down hard: insurance prices frequent small losses, catastrophic AI risk is beyond what insurers cover (RAND), and cyber insurance has so far been a weak lever on companies' security. The biggest uncertainty is whether better pricing of small losses moves the practices that matter for catastrophe at all.",
+  "summary": "An idea, not a charity: the site's owner, Christoph, argues that insurers pricing AI deployment risk would make safety a cost companies feel, and that independent risk models and loss data are the public good the existing players (AIUC, Armilla) don't publish. This model is the nonprofit version: a small US organisation that builds an open AI loss database on a common taxonomy (public lawsuits, settlements, fines and incident costs, plus anonymised claims that carriers agree to share) and open risk models, including scenarios of correlated and severe losses, for insurers, reinsurers and insurance regulators. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe and scaled down hard: insurance prices frequent small losses, catastrophic AI risk is beyond what insurers cover (RAND), cyber insurance has so far been a weak lever on companies' security, and cheaper cover can make insured companies less careful and speed deployment. The biggest uncertainty is whether better pricing of small losses moves the practices that matter for catastrophe at all.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI risk insurance data, an idea for a new charity (2026)",
@@ -31,7 +31,7 @@
     },
     {
       "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-      "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5130-1/RAND_RRA5130-1.pdf",
+      "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5100/RRA5130-1/RAND_RRA5130-1.pdf",
       "type": "study",
       "note": "Public AI claims data is nonexistent; recommends a common taxonomy for AI incidents, claims and controls; extinction-level AI risk is beyond US insurability."
     },
@@ -130,12 +130,27 @@
     {
       "what": "Harm: moral hazard, and insurance that makes risky AI deployment easier and sooner",
       "handling": "catch-all",
-      "note": "In speedup_harm_share: −8%, −25% to 0. Lowers the result."
+      "note": "In speedup_harm_share: −35%, −100% to 0. Lowers the result."
     },
     {
       "what": "Harm: false precision, 'insured means safe', and insurance offered instead of regulation",
       "handling": "catch-all",
       "note": "In hazard_harm_share: −3%, −10% to 0. Lowers the result."
+    },
+    {
+      "what": "Plaintiffs' lawyers use the loss data in tort claims against developers",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj: about +2%. Raises the result."
+    },
+    {
+      "what": "Carriers use the data to exclude AI, so deployers carry the risk themselves",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj: about 0, −5% to +5%, either way."
+    },
+    {
+      "what": "Timing: the taxonomy set early becomes the standard",
+      "handling": "left-out",
+      "note": "Under 5%, either way, no anchor."
     },
     {
       "what": "Journalists and the public read the loss figures",
@@ -275,12 +290,12 @@
       "actor": "companies deploying AI",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
-      "share": 0.013,
+      "share": 0.05,
       "decision": "catch-all",
       "rows": [
         "speedup_harm_share"
       ],
-      "note": "−8% (−25% to 0); the cyber precedent is the anchor."
+      "note": "−35% (−100% to 0): moral hazard on the insured deployers plus cheaper cover across the whole market, against a benefit cut to the catastrophe-relevant tenth; the cyber precedent's near-zero net effect is the anchor."
     },
     {
       "route": "Harm: false precision, 'insured means safe', and insurance offered instead of regulation",
@@ -293,6 +308,39 @@
         "hazard_harm_share"
       ],
       "note": "−3% (−10% to 0)."
+    },
+    {
+      "route": "Plaintiffs' lawyers use the loss data in tort claims against developers",
+      "actor": "plaintiffs' lawyers, courts",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.003,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About +2% (0 to +5%), in unmodelled_benefits_adj; Weil's tort route."
+    },
+    {
+      "route": "Carriers use the data to exclude AI, so deployers carry the risk themselves",
+      "actor": "carriers, deployers",
+      "outcome": "AI catastrophe risk, either way",
+      "sign": "good",
+      "share": 0.001,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About 0 (−5% to +5%), in unmodelled_benefits_adj: exclusions (Verisk's forms) may slow risky deployment or leave it uninsured."
+    },
+    {
+      "route": "Timing: the taxonomy set early becomes the standard",
+      "actor": "insurers, regulators",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.002,
+      "decision": "left-out",
+      "note": "Under 5% either way, no anchor: an early open taxonomy can shape what the market measures, for better or worse."
     },
     {
       "route": "Information value: whether AI losses can be measured and priced at all",
@@ -331,7 +379,7 @@
       "outcome": "version",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "version: a policy charity, another chain; the data's use by regulators is the regulators route here."
+      "note": "version: a policy charity, another chain; the data's use by regulators is the regulators route here. It may be the stronger version, because liability requirements for frontier developers bear on catastrophe more than pricing deployers' everyday losses does, but there is no anchor for it, and the owner's pitch is the data public good."
     }
   ],
   "story": {
@@ -340,8 +388,8 @@
       "catastrophe_relevant_share": "What share of the losses insurers price bears on catastrophe, rather than everyday errors and lawsuits?",
       "uptake_adj": "How far do insurers' prices and regulators' rules change what AI companies do, against a typical AI safety project?",
       "misuse_counterfactual": "How much of the data and models would insurers and others not have produced and published anyway?",
-      "speedup_harm_share": "How much does insurance make risky AI deployment easier (moral hazard)?",
-      "attr_misuse": "What share of the credit is the charity's, rather than the carriers' who share claims and the researchers' who build the taxonomy?"
+      "speedup_harm_share": "How much does insurance make risky AI deployment easier and cheaper, and let insured companies relax (moral hazard)?",
+      "attr_misuse": "What share of the credit is the charity's, rather than the researchers' who build the taxonomy and the incident databases' it reuses?"
     },
     "steps": [
       {
@@ -450,14 +498,7 @@
         "high": 100000
       },
       "kind": "judgment",
-      "explainer": "A pilot's costs beyond staff: licences for court-records and insurance-filings databases (RAND's report used a commercial filings platform for exclusion forms, the source), hosting, and legal work on data-sharing agreements that let carriers contribute anonymised claims. No published price list: about $40,000, our judgment, $15,000 to $100,000.",
-      "source": {
-        "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5130-1/RAND_RRA5130-1.pdf",
-        "quote": "public information on AI claims data is nonexistent, and insurers’ AI assessment approaches are heterogeneous at best",
-        "note": "Recommends a common taxonomy for AI incidents, claims and controls, with each carrier's data kept confidential and only aggregated or anonymised outputs shared; a footnote puts AI-caused pandemics and extinction-level events 'beyond the scope of U.S. insurability'. Read from the PDF (www.rand.org/t/RRA5130-1).",
-        "retrieved": "2026-12-08"
-      }
+      "explainer": "A pilot's costs beyond staff: licences for court-records and insurance-filings databases (RAND's report used a commercial filings platform for exclusion forms, the source), hosting, and legal work on data-sharing agreements that let carriers contribute anonymised claims. No published price list: about $40,000, our judgment, $15,000 to $100,000. No source: a judgment, anchored on the cost of commercial court-records and filings databases and of a small organisation's legal and hosting bills."
     },
     {
       "id": "budget_year_1",
@@ -483,8 +524,7 @@
       "source": {
         "title": "Route Fifty (April 2017), DHS preps Cyber Incident Data Repository",
         "url": "https://www.route-fifty.com/cybersecurity/2017/04/dhs-preps-cyber-incident-data-repository/291403/",
-        "quote": "insurers told DHS they would need 10 to 15 years of data to make a difference in the insurance market",
-        "note": "The US Department of Homeland Security's planned anonymised repository of cyber incidents and their costs for insurers and risk managers (CIDAR), proposed from 2015 to give insurers the actuarial data they lacked; no public dataset from it was found.",
+        "note": "The US Department of Homeland Security's planned anonymised repository of cyber incidents and their costs for insurers and risk managers (CIDAR), proposed from 2015 to give insurers the actuarial data they lacked; no public dataset from it was found. Cited for the precedent of a data trust for insurers, not for the staff count, which is our judgment.",
         "retrieved": "2026-12-08"
       }
     },
@@ -511,9 +551,9 @@
       "explainer": "The staff that grow with the work: analysts who code lawsuits, settlements, fines and incidents into the taxonomy with their costs, and a modeller who builds and maintains the open frequency, severity and accumulation models. Two and a half, our judgment, 1.5 to 4. RAND found no data that could estimate AI losses (the source), so the first years are mostly collection.",
       "source": {
         "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5130-1/RAND_RRA5130-1.pdf",
+        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5100/RRA5130-1/RAND_RRA5130-1.pdf",
         "quote": "public information on AI claims data is nonexistent, and insurers’ AI assessment approaches are heterogeneous at best",
-        "note": "Recommends a common taxonomy for AI incidents, claims and controls, with each carrier's data kept confidential and only aggregated or anonymised outputs shared; a footnote puts AI-caused pandemics and extinction-level events 'beyond the scope of U.S. insurability'. Read from the PDF (www.rand.org/t/RRA5130-1).",
+        "note": "Supports that the first years are mostly collection, not the staff count, which is our judgment. Comparable data organisations: the AI Incident Database is kept mostly by volunteers (the Responsible AI Collaborative reports no expenses on its Form 990-N filings, https://projects.propublica.org/nonprofits/organizations/881046583), the low end.",
         "retrieved": "2026-12-08"
       }
     },
@@ -529,14 +569,7 @@
         "high": 250000
       },
       "kind": "judgment",
-      "explainer": "Court-records and filings databases, hosting, secure handling of contributed claims, legal review, and travel to insurance and regulator meetings (NAIC, Lloyd's, EIOPA). No published price list: about $90,000 a year, our judgment, $40,000 to $250,000.",
-      "source": {
-        "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5130-1/RAND_RRA5130-1.pdf",
-        "quote": "public information on AI claims data is nonexistent, and insurers’ AI assessment approaches are heterogeneous at best",
-        "note": "Recommends a common taxonomy for AI incidents, claims and controls, with each carrier's data kept confidential and only aggregated or anonymised outputs shared; a footnote puts AI-caused pandemics and extinction-level events 'beyond the scope of U.S. insurability'. Read from the PDF (www.rand.org/t/RRA5130-1).",
-        "retrieved": "2026-12-08"
-      }
+      "explainer": "Court-records and filings databases, hosting, secure handling of contributed claims, legal review, and travel to insurance and regulator meetings (NAIC, Lloyd's, EIOPA). No published price list: about $90,000 a year, our judgment, $40,000 to $250,000. No source: a judgment, anchored on the cost of commercial court-records and filings databases and of a small organisation's legal and hosting bills."
     },
     {
       "id": "variable_costs_later_years",
@@ -749,24 +782,11 @@
     },
     {
       "id": "ai_misuse_cost_share",
-      "domain": "share",
       "section": "effect",
-      "label": "AI: share of the AI spending on work against misuse (attacks and fraud using AI)",
+      "label": "AI: share of the catastrophe-relevant data and models that bears on catastrophic misuse",
       "format": "percent",
-      "value": {
-        "low": 0.2,
-        "best": 0.4,
-        "high": 0.7
-      },
-      "kind": "judgment",
-      "explainer": "Of the data and models, the share about losses that people cause on purpose with AI (deepfake fraud, AI-assisted cyber attacks, universal attacks on deployed models), against the misuse presets; the rest is about AI systems failing or acting beyond what their deployers meant (errors, hallucinations, agents' failures, model drift), against the misalignment presets. Anchor: RAND finds misinformation, deepfakes, harmful content and agents' failures dominate public incidents and lawsuits are mostly about intellectual property, privacy, fraud, defamation and product liability (the source); insurers' AI products (Armilla, Munich Re) cover underperformance and errors. 40%, our judgment, 20% to 70%.",
-      "source": {
-        "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5130-1/RAND_RRA5130-1.pdf",
-        "quote": "public information on AI claims data is nonexistent, and insurers’ AI assessment approaches are heterogeneous at best",
-        "note": "Recommends a common taxonomy for AI incidents, claims and controls, with each carrier's data kept confidential and only aggregated or anonymised outputs shared; a footnote puts AI-caused pandemics and extinction-level events 'beyond the scope of U.S. insurability'. Read from the PDF (www.rand.org/t/RRA5130-1).",
-        "retrieved": "2026-12-08"
-      }
+      "explainer": "Of the catastrophe-relevant part of the data and models (catastrophe_relevant_share), the share that bears on catastrophic misuse (AI-enabled attacks on critical infrastructure, weapons uplift), valued at Rethink Priorities' misuse presets; the rest (frontier developers' controls, monitoring, human oversight of powerful agents, correlated failures) at the misalignment presets. The misuse losses insurers price are deepfake fraud, misinformation and ordinary cyber losses, which are not catastrophic misuse, and RAND puts the catastrophic channels (AI-discovered pandemics, extinction-level events) beyond what US insurance can cover (p. 27, footnote 5), so loss data bears on catastrophic misuse no more than the AI safety field's typical work does. The shared share of AI safety funders' marginal dollars spent against misuse (facts: catastrophe.ai_safety_grants_misuse_share, {{row:ai_misuse_cost_share}}), whose rule is that work not aimed at misuse is valued at the field's mix, never at the gap between the two presets.",
+      "formula": "@catastrophe.ai_safety_grants_misuse_share"
     },
     {
       "id": "ai_deaths_per_year",
@@ -827,12 +847,12 @@
       "label": "From published data and models to insurers' pricing and regulators' rules (years)",
       "format": "number",
       "value": {
-        "low": 1,
-        "best": 2,
-        "high": 4
+        "low": 2,
+        "best": 5,
+        "high": 12
       },
       "kind": "judgment",
-      "explainer": "Insurers reprice at renewal, once a year, and only once the data are trusted; regulators' rules take longer. Insurers told the US government's cyber incident repository project they would need 10 to 15 years of data to make a difference (the source); AI losses arrive faster but lawsuits lag. Two years, our judgment, one to four; discounted at the shared rate.",
+      "explainer": "From published data and models to insurers' pricing and regulators' rules. The data start from nothing (RAND: no public AI claims data). Insurers price on sparse data before it is actuarially credible (AIUC and Armilla already do, on their own), so a first effect can come within a few years; but insurers told the US government's cyber incident repository project they would need 10 to 15 years of data to make a difference in the insurance market (the source), the upper anchor, and regulators' rules take longer. Five years, our judgment, two to twelve; discounted at the shared rate.",
       "source": {
         "title": "Route Fifty (April 2017), DHS preps Cyber Incident Data Repository",
         "url": "https://www.route-fifty.com/cybersecurity/2017/04/dhs-preps-cyber-incident-data-repository/291403/",
@@ -1525,10 +1545,10 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Insurance prices frequent, diversifiable losses: errors, hallucinations, intellectual property, privacy, fraud. The losses that bear on catastrophe are the tail, and insurers exclude or cap it: RAND scopes AI-caused pandemics and extinction-level events as beyond what US insurance can cover (the source), Verisk's forms let carriers exclude generative-AI losses from general liability from January 2026, and policy limits run to tens of millions of dollars (Armilla's $25 million, AIUC's $50 million). What does bear on catastrophe: controls priced on frontier developers and on deployers of powerful agents (misuse safeguards, monitoring, human oversight) that also cut tail risk, and accumulation scenarios that make correlated, severe losses visible to reinsurers and regulators. 10%, our judgment, 3% to 30%; the small losses priced better are in unmodelled_benefits_adj.",
+      "explainer": "Insurance prices frequent, diversifiable losses: errors, hallucinations, intellectual property, privacy, fraud. The losses that bear on catastrophe are the tail, and insurers exclude or cap it: RAND scopes AI-caused pandemics and extinction-level events as beyond what US insurance can cover (the source), Verisk's forms let carriers exclude generative-AI losses from general liability from January 2026, and policy limits run to tens of millions of dollars (Armilla's $25 million, AIUC's $50 million). What does bear on catastrophe: controls priced on frontier developers and on deployers of powerful agents (misuse safeguards, monitoring, human oversight) that also cut tail risk, and accumulation scenarios that make correlated, severe losses visible to reinsurers and regulators. 10%, our judgment, 3% to 30%, for both parts; which share of this part is catastrophic misuse is ai_misuse_cost_share; the small losses priced better are in unmodelled_benefits_adj.",
       "source": {
         "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5130-1/RAND_RRA5130-1.pdf",
+        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5100/RRA5130-1/RAND_RRA5130-1.pdf",
         "quote": "these are beyond the scope of U.S. insurability and, therefore, of this research",
         "note": "Footnote 5, on AI-caused pandemics and other human-extinction-level events; the report's accumulation scenarios stop at losses across many firms and carriers. Read from the PDF.",
         "retrieved": "2026-12-08"
@@ -1541,12 +1561,12 @@
       "label": "Uptake of the catastrophe-relevant data against a typical project",
       "format": "multiple",
       "value": {
-        "low": 0.15,
-        "best": 0.5,
-        "high": 1.2
+        "low": 0.05,
+        "best": 0.3,
+        "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "How far the catastrophe-relevant part of the data and models changes what insurers price, what companies do to get a lower premium and what regulators require, against Rethink Priorities' typical small projects. For uptake: (1) demand for AI cover is high (over 90% of 600 businesses surveyed by the Geneva Association) and the market is growing fast (Deloitte: about $4.7 billion of premiums a year by 2032), and insurers lack the data (RAND); (2) liability insurance requirements scaled to dangerous capabilities are a live proposal (Gabriel Weil) that needs risk models. Against it: (3) the precedent is weak: cyber insurance has been 'a weak form of governance', with 45% of filed pricing algorithms ignoring security and no evidence that premium discounts improved it (the source); (4) carriers guard claims data as proprietary (RAND); (5) commercial players (AIUC, Armilla, Munich Re) already price controls for their own books; (6) moral hazard is the low end. 0.5, our judgment, 0.15 to 1.2, the template's bound.",
+      "explainer": "How far the catastrophe-relevant part of the data and models changes what insurers price, what companies do to get a lower premium and what regulators require, against Rethink Priorities' typical small projects. Reference class: the cyber insurance market, which after about twenty years shows no measured effect of premiums on security: 'a weak form of governance', with 45% of filed pricing algorithms ignoring security and no evidence that premium discounts improved it (the source); RAND calls carriers' ability to tell which controls reduce risk 'a chronic problem for cyber insurance' too. That record is the low end. For more: demand for AI cover is high (over 90% of 600 businesses surveyed by the Geneva Association), insurers lack the data, and liability or insurance requirements scaled to dangerous capabilities (Gabriel Weil) would need risk models: the high end is where regulators' requirements bite. Against: carriers guard claims data as proprietary, and commercial players (AIUC, Armilla, Munich Re) already price controls for their own books. 0.3, our judgment, 0.05 to 0.8.",
       "source": {
         "title": "Woods and Moore, Does insurance have a future in governing cybersecurity?, IEEE Security & Privacy 18(1): 21-27 (2020), accepted manuscript",
         "url": "https://tylermoore.utulsa.edu/govins20.pdf",
@@ -1639,7 +1659,7 @@
       "label": "Share of the deaths averted that come from the misuse part",
       "format": "percent",
       "formula": "ai_misuse_cost_share * (@catastrophe.ai_misuse_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_misuse_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) / ai_deaths_per_million",
-      "explainer": "The misuse part's deaths over all the deaths a typical $1 million of the work averts: about {{row:ai_misuse_value_share}}. Nearly all of the value is in the misuse part, because Rethink Priorities' typical misuse project cuts deaths in catastrophes the world survives far more per dollar than its misalignment project; so that part takes its own counterfactual and credit."
+      "explainer": "The misuse part's deaths over all the deaths a typical $1 million of the work averts: about {{row:ai_misuse_value_share}}. Much of the value is in the misuse part even at the field's 10% mix, because Rethink Priorities' typical misuse project cuts deaths in catastrophes the world survives far more per dollar than its misalignment project; so that part takes its own counterfactual and credit."
     },
     {
       "id": "misuse_counterfactual",
@@ -1677,9 +1697,9 @@
       "explainer": "Losses from AI systems failing or acting beyond their deployers' intent: the commercial insurers price these most (Armilla's and Munich Re's products cover underperformance), but no one publishes the losses or the models (the source). 40%, our judgment, 15% to 70%.",
       "source": {
         "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5130-1/RAND_RRA5130-1.pdf",
+        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5100/RRA5130-1/RAND_RRA5130-1.pdf",
         "quote": "public information on AI claims data is nonexistent, and insurers’ AI assessment approaches are heterogeneous at best",
-        "note": "Recommends a common taxonomy for AI incidents, claims and controls, with each carrier's data kept confidential and only aggregated or anonymised outputs shared; a footnote puts AI-caused pandemics and extinction-level events 'beyond the scope of U.S. insurability'. Read from the PDF (www.rand.org/t/RRA5130-1).",
+        "note": "Supports that no one publishes AI losses; the 40% is our judgment.",
         "retrieved": "2026-12-08"
       }
     },
@@ -1768,17 +1788,17 @@
       "label": "Credit share for the misuse loss data and models",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.5,
-        "high": 0.8
+        "low": 0.5,
+        "best": 0.75,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "The new charity's share among those who do the work that makes the data useful: the carriers and brokers who contribute claims, the researchers who build the taxonomy with it (RAND proposes that policy researchers, brokers, carriers and reinsurers build it together, the source), and the incident databases it draws on. 50%, our judgment, 30% to 80%. The insurers who price on the data, the companies that adopt controls and the regulators who set rules are mobilised, under the mobiliser's share (docs/normalization.md 2.24), not in this share.",
+      "explainer": "The new charity's share among those who do the work that makes the data and models useful and are not the ones who act on them: the researchers who build the taxonomy with it (RAND and other policy researchers, who propose it, the source), the volunteer incident databases whose records it reuses (the AI Incident Database, the OECD's monitor), and co-funders. 75%, our judgment, 50% to 90%. The carriers and brokers, who contribute claims and also price on the data, are adopters: they are credited once, under the mobiliser's share (docs/normalization.md 2.24), with the companies that adopt controls and the regulators who set rules, not in this share.",
       "source": {
         "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5130-1/RAND_RRA5130-1.pdf",
-        "quote": "public information on AI claims data is nonexistent, and insurers’ AI assessment approaches are heterogeneous at best",
-        "note": "Recommends a common taxonomy for AI incidents, claims and controls, with each carrier's data kept confidential and only aggregated or anonymised outputs shared; a footnote puts AI-caused pandemics and extinction-level events 'beyond the scope of U.S. insurability'. Read from the PDF (www.rand.org/t/RRA5130-1).",
+        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5100/RRA5130-1/RAND_RRA5130-1.pdf",
+        "quote": "Therefore, policy researchers and brokers, carriers, and reinsurers should develop a common taxonomy for AI incidents, claims, and controls.",
+        "note": "The report's recommendation (Standardize Data Collection Taxonomy for Attritional and Accumulation Loss). Verified at the corrected URL.",
         "retrieved": "2026-12-08"
       }
     },
@@ -1789,17 +1809,17 @@
       "label": "Credit share for the failure loss data and models",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.5,
-        "high": 0.8
+        "low": 0.5,
+        "best": 0.75,
+        "high": 0.9
       },
       "kind": "judgment",
-      "explainer": "As for misuse losses: the contributors and co-builders of the taxonomy share the credit (the source). 50%, our judgment, 30% to 80%; the insurers, companies and regulators who act on it are mobilised, under the mobiliser's share.",
+      "explainer": "The new charity's share among those who do the work that makes the data and models useful and are not the ones who act on them: the researchers who build the taxonomy with it (RAND and other policy researchers, who propose it, the source), the volunteer incident databases whose records it reuses (the AI Incident Database, the OECD's monitor), and co-funders. 75%, our judgment, 50% to 90%. The carriers and brokers, who contribute claims and also price on the data, are adopters: they are credited once, under the mobiliser's share (docs/normalization.md 2.24), with the companies that adopt controls and the regulators who set rules, not in this share.",
       "source": {
         "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5130-1/RAND_RRA5130-1.pdf",
-        "quote": "public information on AI claims data is nonexistent, and insurers’ AI assessment approaches are heterogeneous at best",
-        "note": "Recommends a common taxonomy for AI incidents, claims and controls, with each carrier's data kept confidential and only aggregated or anonymised outputs shared; a footnote puts AI-caused pandemics and extinction-level events 'beyond the scope of U.S. insurability'. Read from the PDF (www.rand.org/t/RRA5130-1).",
+        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5100/RRA5130-1/RAND_RRA5130-1.pdf",
+        "quote": "Therefore, policy researchers and brokers, carriers, and reinsurers should develop a common taxonomy for AI incidents, claims, and controls.",
+        "note": "The report's recommendation (Standardize Data Collection Taxonomy for Attritional and Accumulation Loss). Verified at the corrected URL.",
         "retrieved": "2026-12-08"
       }
     },
@@ -2046,18 +2066,18 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": 0,
-        "best": 0.12,
-        "high": 0.4
+        "low": -0.05,
+        "best": 0.14,
+        "high": 0.45
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted: (1) everyday AI losses priced better, so more of them are insured and their victims compensated, and deployers with poor controls pay more: about +8%, 0 to +25%, no anchor; (2) accumulation scenarios that show reinsurers and regulators correlated losses from shared models and infrastructure (RAND's recommendation), below catastrophe size: about +3%, 0 to +10%; (3) funders and researchers using the data to choose what to work on: about +1%. +12% of the modelled value in all, our judgment, 0 to +40%.",
+      "explainer": "Good beyond the catastrophes counted: (1) everyday AI losses priced better, so more of them are insured and their victims compensated, and deployers with poor controls pay more: about +8%, 0 to +25%, no anchor; (2) accumulation scenarios that show reinsurers and regulators correlated losses from shared models and infrastructure (RAND's recommendation), below catastrophe size: about +3%, 0 to +10%; (3) funders and researchers using the data to choose what to work on: about +1%. Plus two small routes of either sign: (4) plaintiffs' lawyers using the loss data in tort claims against developers, about +2%, 0 to +5%; (5) carriers using the data to exclude AI, so deployers carry the risk themselves, which may slow risky deployment or leave it uninsured, about 0, −5% to +5%. +14% of the modelled value in all, our judgment, −5% to +45%.",
       "side_effect": "added",
       "source": {
         "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5130-1/RAND_RRA5130-1.pdf",
-        "quote": "public information on AI claims data is nonexistent, and insurers’ AI assessment approaches are heterogeneous at best",
-        "note": "Recommends a common taxonomy for AI incidents, claims and controls, with each carrier's data kept confidential and only aggregated or anonymised outputs shared; a footnote puts AI-caused pandemics and extinction-level events 'beyond the scope of U.S. insurability'. Read from the PDF (www.rand.org/t/RRA5130-1).",
+        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5100/RRA5130-1/RAND_RRA5130-1.pdf",
+        "quote": "Therefore, insurers and reinsurers should conduct and disclose AI aggregation scenario analysis focusing on actual deployment use cases of AI tools, shared model dependency, common infrastructure failure, and regulatory shock.",
+        "note": "The anchor for the accumulation-scenarios part (2); the other parts have no anchor.",
         "retrieved": "2026-12-08"
       }
     },
@@ -2068,12 +2088,12 @@
       "label": "Harm: moral hazard and faster deployment, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.25,
-        "best": -0.08,
+        "low": -1.0,
+        "best": -0.35,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire: insurance that prices AI risk also makes it insurable, so companies deploy AI agents sooner and with less care once covered (moral hazard; the cyber precedent found 'little additional incentive to comply with the security policy once a policy has been purchased', the source). Better data makes that cover cheaper and more available. −8%, down to −25%, our judgment.",
+      "explainer": "Beyond a typical project's backfire: (1) moral hazard on the same insured deployers whose controls are priced: on the cyber precedent insured organisations 'face little additional incentive to comply' once covered, and there is no evidence premium discounts improved security (the source), so it offsets much of the pricing incentive; (2) faster, cheaper deployment across the whole data product: better loss data makes AI cover cheaper and more available for the whole AI deployment market, the stated aim of AIUC-type insurers being to unlock enterprise adoption, while the benefit counts only the catastrophe-relevant tenth, so as a share of the modelled value the harm is large. Reference class: the cyber market's near-zero net effect of insurance on security after about twenty years. −35%, our judgment, −100% (insurance's net effect on catastrophe-relevant practice is nil or negative, as in cyber) to 0.",
       "side_effect": "added",
       "source": {
         "title": "Woods and Moore, Does insurance have a future in governing cybersecurity?, IEEE Security & Privacy 18(1): 21-27 (2020), accepted manuscript",
@@ -2099,7 +2119,7 @@
       "side_effect": "added",
       "source": {
         "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5130-1/RAND_RRA5130-1.pdf",
+        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5100/RRA5130-1/RAND_RRA5130-1.pdf",
         "quote": "these are beyond the scope of U.S. insurability and, therefore, of this research",
         "note": "Footnote 5, on AI-caused pandemics and other human-extinction-level events; the report's accumulation scenarios stop at losses across many firms and carriers. Read from the PDF.",
         "retrieved": "2026-12-08"
