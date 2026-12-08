@@ -447,18 +447,22 @@ describe("climate conversion", () => {
     // The value of a life: the life slider in healthy years, over GiveWell's value of a death under five, in units of value.
     const life = (a: Record<string, number>) => (a.daly_per_child_death * a.uov_per_daly) / (fact("moral_weights.uov_per_death_under5") as number);
     const one = (w: number, a = av, extra = 0, methane = 0) => toCommon(l, "tco2e", a, { air_pollution_weight: w, extra_deaths_per_tco2e: extra, methane_share: methane }) / (a.deaths_per_tco2e * life(a));
-    const share = av.climate_heat_share, df = (1 + av.discount_rate) ** -av.climate_heat_death_delay;
-    // Methane's tonnes: their own, earlier and shorter warming, and the ozone they make, discounted over methane's lifetime.
     const best = (k: string) => (fact(`climate.${k}`) as { best: number }).best;
+    // Heat deaths carry the tipping-point feedbacks they leave out (docs/normalization.md 2.5, 2.28): share is the
+    // heat share times that factor; air-pollution deaths keep the plain remainder (heatShare).
+    const heatShare = av.climate_heat_share, share = heatShare * (1 + best("tipping_feedback_vs_heat_deaths")), df = (1 + av.discount_rate) ** -av.climate_heat_death_delay;
+    expect(assumptions.units.tco2e.to_common).toContain("$climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths)");
+    expect(best("tipping_tail_deaths_vs_heat_deaths")).toBeLessThan(best("tipping_feedback_vs_heat_deaths"));
+    // Methane's tonnes: their own, earlier and shorter warming, and the ozone they make, discounted over methane's lifetime.
     const dfm = (a: Record<string, number>) => best("methane_heat_deaths_vs_co2") * (1 + a.discount_rate) ** -best("methane_heat_death_delay");
     const ozone = (a: Record<string, number>) => best("ozone_deaths_per_tco2e_methane") / (1 + Math.log(1 + a.discount_rate) * best("methane_lifetime_years"));
     expect(one(0, av, 0, 1)).toBeCloseTo(share * dfm(av) * H + (ozone(av) * AP) / av.deaths_per_tco2e, 9);
     expect(one(0, av, 0, 0.5)).toBeCloseTo((one(0) + one(0, av, 0, 1)) / 2, 9);
     expect(one(0, { ...av, discount_rate: 0 }, 0, 1)).toBeCloseTo(share * best("methane_heat_deaths_vs_co2") * H + (best("ozone_deaths_per_tco2e_methane") * AP) / av.deaths_per_tco2e, 9);
-    expect(one(1)).toBeCloseTo((1 - share) * AP + share * df * H, 9);
+    expect(one(1)).toBeCloseTo((1 - heatShare) * AP + share * df * H, 9);
     expect(one(0)).toBeCloseTo(share * df * H, 9);
     expect(one(0, { ...av, discount_rate: 0 })).toBeCloseTo(share * H, 9);
-    expect(one(0.25)).toBeCloseTo(share * df * H + 0.25 * (1 - share) * AP, 9);
+    expect(one(0.25)).toBeCloseTo(share * df * H + 0.25 * (1 - heatShare) * AP, 9);
     // Deaths an evaluator counts itself are added per tonne at the air-pollution value, not scaled by the climate rate.
     expect(one(0, av, 1e-4) - one(0)).toBeCloseTo((1e-4 * AP) / av.deaths_per_tco2e, 9);
     expect(toCommon(l, "tco2e", av)).toBeNaN();
@@ -485,8 +489,8 @@ describe("climate conversion", () => {
     expect(l.errors).toEqual(["missing: unit tco2e reads row air_pollution_weight, which the model doesn't define (docs/normalization.md 2.5)"]);
     expect(inv2b(l).violations.map(keyOf).sort()).toEqual(["outside air_pollution_weight section", "reads air_pollution_weight $discount_rate"]);
     const av: Record<string, number> = { ...assumptionValues(assumptions), lives_added: 0 };
-    const df = (1 + av.discount_rate) ** -av.climate_heat_death_delay, h = av.climate_heat_share;
-    expect(headline(l, l.models.get("base")!, av)).toBeCloseTo(2 * av.deaths_per_tco2e * (h * df * heatDeathValue() + (1 - h) * 0.5 * airPollutionDeathValue()) * av.daly_per_child_death / (fact("moral_weights.uov_per_death_under5") as number) * 1000, 9);
+    const df = (1 + av.discount_rate) ** -av.climate_heat_death_delay, h = av.climate_heat_share, tip = 1 + (fact("climate.tipping_feedback_vs_heat_deaths") as { best: number }).best;
+    expect(headline(l, l.models.get("base")!, av)).toBeCloseTo(2 * av.deaths_per_tco2e * (h * tip * df * heatDeathValue() + (1 - h) * 0.5 * airPollutionDeathValue()) * av.daly_per_child_death / (fact("moral_weights.uov_per_death_under5") as number) * 1000, 9);
   });
 
   it("INV-10 flags a non-climate model that moves with the climate rate, and passes a climate model", () => {

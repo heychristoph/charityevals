@@ -406,8 +406,21 @@ Concentric Policies 17.4 → 14.7, ARMoR 9.1 → 8.1 (evaluator views unchanged)
   $90 is the same heat deaths valued at income-weighted, 2%-discounted prices (Rethink Priorities' re-run; a cross-check, no longer stored as a fact since no model reads it);
   Giving What We Can's 2016 estimate, 258,200 tonnes per life (a cross-check, no longer stored as a fact),
   about 50 times below our default because it leaves out air pollution.
-- What it leaves out: damage the social cost of carbon's sectors don't cover (migration, conflict, biodiversity),
-  tipping points and growth effects (Rethink's Model 2+ multiplies its whole-damages figure by 2.5 to 6). Air pollution per
+- **Tipping-point feedbacks (8 December 2026, issue #37).** The heat part is multiplied by
+  `(1 + @climate.tipping_feedback_vs_heat_deaths)`, 0.10 (0 to 0.25): Dietz et al. (2021, PNAS) element by
+  element. Permafrost carbon adds 8.4% to a tonne's damage, which the climate model behind the heat deaths (FaIR)
+  captures only in part; deaths from an AMOC collapse and from sea-level displacement add about 2% per tonne
+  (`@climate.tipping_tail_deaths_vs_heat_deaths`, arithmetic on Rethink Priorities' 2026 Earth-systems inputs).
+  Methane hydrates (+13.1%) are contested (the US EPA's 2023 report leaves them out) and enter only at the top of
+  the range. Albedo, sea ice and the AMOC's effect on temperature are already in the CMIP6 models FaIR is fitted
+  to, so they are not added again. A fact with a range, not a slider: an empirical question. Every model's copy
+  of the conversion (its bridge rows) carries the factor; applied by scripts/_ecosystem-earth-systems.py. A model
+  that counts tipping-event deaths in channels of its own (2.28) multiplies its tonnes by
+  `(1 + tipping − tail) / (1 + tipping)`, so those deaths count once.
+- What it leaves out: damage the social cost of carbon's sectors don't cover (migration, conflict), growth
+  effects (Rethink's Model 2+ multiplies its whole-damages figure by 2.5 to 6) and the tipping points not in the
+  factor above (hydrates at the best guess; Amazon dieback's carbon, +0.1% in Dietz, below materiality).
+  Biodiversity is counted per hectare, not per tonne (2.28). Air pollution per
   tonne differs by fuel and place; each model's `air_pollution_weight` carries that. Methane is valued by its own timing and ozone (Methane, above). At the slider's high end
   (a stand-in for all damage) the 23% heat share undercounts what tonnes with a low `air_pollution_weight` carry.
 - **The wait is discounted.** Most tonnes are avoided years after the grant (a policy that takes
@@ -1496,6 +1509,13 @@ future share is 0 at its best guess, so its headline is unchanged). Every branch
 used, is now `catastrophic-risk` ("Catastrophic risk"). First model: the Nuclear Threat Initiative, 21 years of
 healthy life per $1,000 at the defaults (1.1-410).
 
+Two more chances are sliders in the same group since 8 December 2026 (issue #37; 2.28), neither with a
+forecasting tournament behind it: `$eco_catastrophe_chance` (0.03%, 0-1%: a third of Ord's 1 in 1,000 for
+environmental damage other than climate, the third our judgment), read per intact hectare by the conservation
+family, and `$climate_catastrophe_chance` (0.1%, 0-3%: Ord's figure for climate), read only by models of work
+that could change that chance directly (SilverLining). The `catastrophic-risk` family reads neither: no typical
+dollar's cut exists for them.
+
 ### 2.20 Aid won or kept: what that aid does per dollar (November 2026)
 
 A dollar of aid or public money a model's work wins, keeps, displaces or improves is valued at what that aid
@@ -1850,6 +1870,80 @@ only as a multiple (a grant, a value-of-information sheet) would count as income
 
 A new import or model that reads a multiple of cash for a health programme splits it the same way.
 Applied by scripts/_value-mix-split.py.
+
+### 2.28 Ecosystem breakdown and Earth-systems tipping: counted once each (8 December 2026, owner; issue #37)
+
+Two things the site left out are now counted, each in one place.
+
+**An intact hectare kept (conservation family).** Beside its carbon (the tonnes) and its disease risk
+(`risk_per_ha_year`), a hectare kept from conversion counts for what its ecosystem does. The unit is the **intact
+hectare kept**: hectares of lasting loss avoided × the intactness a conversion destroys
+(`@ecosystem.intactness_lost_*`, GLOBIO 4's mean species abundance: 0.725 for intensive crops or pasture, 0.668
+extensive, 0.576 logged or planted forest). Per intact hectare, from shared facts only (facts/ecosystem.json):
+
+```
+S  eco_service_dalys_per_intact_ha    pollination: 27.0M healthy years a year if all were lost (Smith et al. 2015)
+                                      × discounted years counted ÷ 7.28bn intact ha left × the hectares' weight   (DALYs)
+P  eco_partial_uov_per_intact_ha      chance some services collapse worldwide by 2050 (10%, a judgment)
+                                      ÷ intact ha lost by 2050 × 2.3% of world income (World Bank 2021)             (uov)
+R  eco_amazon_uov_per_intact_ha       share of the Amazon's tipping risk clearing drives (0.5) ÷ hectares across the
+                                      threshold's range (80M) × dieback damage (Lapola et al. 2018)   Amazon ha only (uov)
+X  eco_catastrophe_uov_per_intact_ha  $eco_catastrophe_chance ÷ intact ha lost by 2100 × everyone alive, plus a
+                                      judged ratio of survivable catastrophes; the future in future_dalys_averted    (uov)
+value = S + κ × (P + R + X),  κ = @ecosystem.fragility_marginal_vs_average = 1.4 (1.15-1.8)
+```
+
+- Each breakdown term has one form: a chance, spread evenly over the hectares whose loss would cause it, times the
+  harm if it happens. κ says how much worse the next hectare lost is than the average one so far (concave
+  biodiversity-function curves; a fact, not a slider). It never multiplies S, the measured service.
+- Income losses are valued as a share of income × people (2.26), deaths at the one value of a death, the future
+  through `future_years_per_person` and `$never_started_weight` (2.19, 2.25). The rows are fixed in every
+  conservation model (src/engine/templates.ts reads); a model sets only its hectares, what they would become, its
+  Amazon share and its pollination weight.
+- The part readers can set to 0 is X, through the slider `$eco_catastrophe_chance` (Catastrophic risks). The
+  chances behind P and R are facts with ranges, labelled judgments.
+- `$species_existence_value` (group Nature, default 0) × `species_kept` (0 unless a published measure such as the
+  IUCN's STAR gives the work's share of an extinction risk) is the only place a species counts for its own sake.
+- At the defaults a remote Amazon hectare is worth about 0.08 healthy years on top of its carbon and disease risk
+  (S 0.02, κP 0.009, κR 0.017, κX 0.034); a forest model rises by a tenth or so. What holds conservation down is
+  hectares kept per dollar, not the value of a hectare.
+
+**Tipping events (work that changes their chance directly).** A tonne carries its share through the 0.10 factor
+(2.5). A model of research on cooling the planet (SilverLining) counts the deaths in channels of its own, from
+facts/earth_systems.json: AMOC collapse (10% by 2100, 3-40%; 17.1M deaths if it happens, Rethink Priorities'
+count; × the share of the chance cooling removes), sea-level displacement (2.9M deaths per metre × 0.13 m per °C
+× the cooling), and, at `$climate_catastrophe_chance`, a catastrophe that ends the future (deaths, and the future
+as lives that never start). Only Rethink's death inputs are used, rebuilt by the site's steps; its
+willingness-to-pay figures ($100k per DALY, a 2000x bar) are an evaluator's own conversion and are not. Its
+"albedo" and "warming-induced emissions" pathways are warming, already in the cooling or the tonne.
+
+**Who owns what (each effect counted exactly once):**
+
+| Effect | Counted in | Not in |
+|---|---|---|
+| Warming deaths, with the feedbacks climate models capture (albedo, sea ice, the AMOC's effect on temperature) | the tonne (`tco2e`) | anything per hectare |
+| Permafrost feedback, and about 2% for tipping-event deaths | the tonne, through `@climate.tipping_feedback_vs_heat_deaths` | the heat channel of a model with tail channels: it takes the 2% back out (`heat_tail_excluded`) |
+| AMOC famine and monsoon deaths, sea-level displacement deaths | the tail channels of models that change their chance directly | ecosystem P, R, X |
+| Sea-level property damage | the tonne's damage beyond deaths (`@climate.nondeath_damages_vs_deaths`) | the tail channels, which count deaths only |
+| Amazon dieback: carbon released | the tonne (Dietz: +0.1%, inside the 0.10's range) | ecosystem rows |
+| Amazon dieback: lost services, rain and income | ecosystem R only, per Amazon hectare, with the land-use share applied; the climate-driven share is not counted per tonne (a stated exclusion, below materiality) | the tonne, the tail channels |
+| Boreal forest, coral reefs, other biomes | not counted: `eco_other_biome_uov_per_intact_ha`, a row at 0 | |
+| Pollination's health loss | ecosystem S | P (the World Bank's income loss only) |
+| A collapse of some services worldwide (income) | ecosystem P | climate |
+| Disease from habitat loss | the pandemic step (`risk_per_ha_year`) | ecosystem rows |
+| Ecological breakdown that ends the future | `$eco_catastrophe_chance` (a third of Ord's "other environmental damage") | the climate slider |
+| Climate breakdown that ends the future | `$climate_catastrophe_chance` (Ord's 1 in 1,000); no ratio of survivable catastrophes, which are the tail channels | the eco slider |
+| A measured local service (water, fisheries or farm income) | the model's own livelihoods or health branch, with the pollination weight 0 for those hectares | ecosystem S |
+| "Biodiversity and water" in `unmodelled_benefits_adj` | removed where the branch is added | |
+| Resilient food after an AMOC famine | not added; if it is, it reads the same AMOC facts | |
+| Wild animals' own welfare | 0, sign unknown (issue #33) | |
+
+Least grounded, said on the rows: the chance per hectare (every breakdown term spreads a judged chance evenly;
+if collapse depends on a few places the value is concentrated there), deaths in a regional collapse (none
+sourced, none counted), the survivable-catastrophe ratio (the pandemic forecasts' stands in), and the share of
+the tipping chances that cooling would remove. Facts, sliders and the conversion's factor: applied by
+scripts/_ecosystem-earth-systems.py. Not built yet: a stabilisation-fund idea model, an ice-sheet organisation,
+marine intactness (no unit sourced), hectares spared by diet change.
 
 ## 3. Invariants
 

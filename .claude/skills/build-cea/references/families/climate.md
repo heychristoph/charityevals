@@ -1,7 +1,8 @@
 # climate (tco2e; policy-research-meta climate skeleton, conservation, past_average or unit_cost)
 
 Every climate programme ends in tonnes of CO₂-equivalent averted (`tco2e`). The unit's one conversion
-(normalization.md 2.5) turns a tonne into heat deaths (discounted over `$climate_heat_death_delay`)
+(normalization.md 2.5) turns a tonne into heat deaths (raised by the deaths from tipping-point feedbacks
+they leave out, `@climate.tipping_feedback_vs_heat_deaths`, and discounted over `$climate_heat_death_delay`)
 plus the air-pollution deaths its fuel carries; the model supplies the tonnes and how smoky they are.
 Advocacy, litigation and research use `templates/policy-research-meta-climate.json`; forest and land
 protection the `conservation` template's climate branch; direct cuts (stoves, capture plants, methane
@@ -29,6 +30,26 @@ conversion (ours): fuel_share × fuel_smoke_factor = air_pollution_weight; extra
   only a little).
 - **Direct emissions cuts** (`unit_cost`): units installed × tonnes per unit-year, measured where it can
   be, × years of use, discounted; no win years.
+
+## Tipping events and climate catastrophe (normalization.md 2.28)
+
+A tonne already carries its share of tipping-point deaths in the conversion; an emissions model adds nothing.
+Only work that changes a tipping event's chance directly (research and governance of cooling the planet, work
+on ice sheets) counts the deaths in channels of its own, as SilverLining's model does:
+
+- From facts/earth_systems.json, never typed in a model: `amoc_collapse_by_2100` × `amoc_deaths_if_collapse` ×
+  the share of the chance the work removes; the sea-level rise averted (m) × `slr_displacement_deaths_per_m`;
+  each death at `tail_value_per_death` (ages between heat deaths' and the population's), discounted over
+  `tail_death_delay_years`. They enter `uov_bridged` and the fixed bridge into tonnes.
+- The model's tonnes then take the tail's share back out (`heat_tail_excluded`:
+  `(1 + tipping − @climate.tipping_tail_deaths_vs_heat_deaths) / (1 + tipping)`), so the deaths count once.
+- `$climate_catastrophe_chance` (slider, 0.1%) × the share of it the work removes: deaths of everyone alive
+  (`descendants: false`) in `uov_bridged`, the future in `future_dalys_averted` (`never_started`) with
+  `future_animal_harm`, through `dalys_bridged` and `tco2e_from_daly`. No ratio of survivable catastrophes: those
+  are the tail channels.
+- Never Rethink Priorities' willingness-to-pay figures, and never its albedo or warming-induced-emissions
+  pathways beside a cooling or a tonne (they are the same warming). Property lost to the sea is in the tonne's
+  damage beyond deaths; Amazon dieback's lost services are the conservation family's, per hectare.
 
 ## Shared figures (facts/climate.json)
 

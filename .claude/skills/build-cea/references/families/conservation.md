@@ -15,6 +15,12 @@ livelihoods    livelihood_people × ln_gain_per_person_year × years × $uov_per
 catastrophe    catastrophe_deaths × annual_risk_reduction × years × catastrophe_value_per_death
 future         annual_risk_reduction × years × future_share_lost × @catastrophe.world_population_long_run
                × future_years_per_person                         (DALYs, counted directly)
+ecosystems     eco_intact_ha_kept = hectares kept from conversion × eco_intactness_lost (@ecosystem, GLOBIO)
+               × S  eco_service_dalys_per_intact_ha (pollination)              → ecosystem_dalys → dalys_direct
+               × κ × (P collapse of services + R Amazon dieback × eco_amazon_share + X global catastrophe,
+                      $eco_catastrophe_chance)                                 → ecosystem_uov
+               X's future generations                                          → future_dalys_averted
+existence      species_kept × $species_existence_value (0 by default)          → existence_dalys → dalys_direct
                                                                 → uov_bridged → dalys_from_uov
 wellbeing      nature_people × ls_gain_per_person_year × years  → wellbys_bridged → dalys_from_wellby
 wild animals   wild_animal_years × wild_pain_days_per_animal_year × years × @welfare_ranges.<s>_vs_chicken
@@ -38,6 +44,29 @@ bridge applies the shared deaths per tonne, heat-death delay and value of a deat
   (2.25).
 - `$uov_per_ln_consumption`, `@wellby_factors.wellbys_per_sd_year`, `@gbd_disability_weights.*`,
   `@welfare_ranges.*` (only in `ced_<s>`), `$discount_rate` on every year.
+- `@ecosystem.*` (intactness lost by land use, pollination, the collapse and dieback chances and harms, the
+  fragility multiplier), `$eco_catastrophe_chance` and `$species_existence_value` in the fixed ecosystem rows.
+
+## Ecosystem breakdown (normalization.md 2.28)
+
+Every conservation model carries the ecosystem rows; all but four are fixed and read shared facts
+(facts/ecosystem.json), so an intact hectare is worth the same in every model. The model sets:
+
+- `eco_intact_ha_kept`: the hectares that would have been converted (after the wait; × each branch's credit in a
+  model with branches, with `<b>_intact_ha` rows) × `eco_intactness_lost`. 0 for marine and freshwater work (no
+  intactness unit sourced) and for land whose use doesn't change (rangeland kept as rangeland).
+- `eco_intactness_lost`: the fact for what the land would become (`_intensive`, `_extensive`, `_plantation`).
+- `eco_amazon_share` (or `<b>_amazon_share` and `eco_amazon_intact_ha_kept`): the share of the hectares in the
+  Amazon basin, from the charity's places; `@ecosystem.amazon_share_of_tropical_forest` where it reports none.
+  Other biomes: none counted.
+- `eco_service_weight`: `@ecosystem.pollination_weight_remote_forest` for remote forest, a higher judged weight
+  (to 3) for habitat inside farmland, **0 where the model already counts a measured local service of those
+  hectares** (water, fisheries or farm income in its livelihoods or health branch).
+- `species_kept`: 0 unless a published measure gives the work's share of an extinction risk.
+
+When the branch is added, take "biodiversity", "ecosystem services" and "water" out of
+`unmodelled_benefits_adj` and say so in its explainer. Never add disease risk (the pandemic rows), carbon from
+a dieback (the tonnes) or wild animals' welfare here: the ownership table in 2.28 says where each is counted.
 
 ## Evidence to look for
 

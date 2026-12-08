@@ -3,7 +3,12 @@
   "name": "Environmental Defense Fund: health and nature (charityevals)",
   "kind": "charity",
   "cause": "climate",
-  "beneficiaries": {"USA":0.99,"MEX":0.004,"IDN":0.004,"world":0.002},
+  "beneficiaries": {
+    "USA": 0.99,
+    "MEX": 0.004,
+    "IDN": 0.004,
+    "world": 0.002
+  },
   "beneficiaries_note": "Our build: by share of the result at the defaults. EPA's soot and lead-pipe rules in the US (99%); fisheries reforms, split by judgment between Mexico and Indonesia, EDF's largest fisheries countries (0.8%); farm tonnes, spread by world population (0.2%).",
   "template": "conservation",
   "estimate_basis": "past_average",
@@ -73,7 +78,44 @@
       "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind; and the next dollar does less than the period's average."
     }
   ],
-  "story": {"sentence":"Environmental Defense Fund works for cleaner air and safer drinking water. Every **{cost_per_period_year / ((pm_uov / pm_value_per_death * pm_credit + lcri_uov / lcri_value_per_death * lcri_credit) / period_years * donor_cost_share * marginal_vs_past_average)|$}** given keeps one person from dying early.","questions":{"pm_attribution_share_shared":"How much of the credit for the soot rule belongs to EDF?","lcri_deaths_per_year":"How many heart-disease deaths a year does replacing lead pipes prevent?","unmodelled_benefits_adj":"How much good does EDF's other work add?"},"steps":[{"total":"1000|$","text":"given to Environmental Defense Fund's health and nature work"},{"op":"× {(pm_uov / pm_value_per_death * pm_credit + lcri_uov / lcri_value_per_death * lcri_credit) / period_years / cost_per_period_year}","text":"early deaths prevented per dollar, after its share of the credit"},{"total":"1000 * (pm_uov / pm_value_per_death * pm_credit + lcri_uov / lcri_value_per_death * lcri_credit) / period_years / cost_per_period_year","text":"early deaths prevented"},{"op":"× {donor_cost_share * marginal_vs_past_average|%}","text":"for the next dollar, compared with its past average"},{"total":"1000 * (pm_uov / pm_value_per_death * pm_credit + lcri_uov / lcri_value_per_death * lcri_credit) / period_years / cost_per_period_year * donor_cost_share * marginal_vs_past_average","text":"early deaths prevented"},{"op":"× {result / (1000 * (pm_uov / pm_value_per_death * pm_credit + lcri_uov / lcri_value_per_death * lcri_credit) / period_years / cost_per_period_year * donor_cost_share * marginal_vs_past_average)}","text":"years of healthy life for each, counting illness avoided and other work"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {
+    "sentence": "Environmental Defense Fund works for cleaner air and safer drinking water. Every **{cost_per_period_year / ((pm_uov / pm_value_per_death * pm_credit + lcri_uov / lcri_value_per_death * lcri_credit) / period_years * donor_cost_share * marginal_vs_past_average)|$}** given keeps one person from dying early.",
+    "questions": {
+      "pm_attribution_share_shared": "How much of the credit for the soot rule belongs to EDF?",
+      "lcri_deaths_per_year": "How many heart-disease deaths a year does replacing lead pipes prevent?",
+      "unmodelled_benefits_adj": "How much good does EDF's other work add?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Environmental Defense Fund's health and nature work"
+      },
+      {
+        "op": "× {(pm_uov / pm_value_per_death * pm_credit + lcri_uov / lcri_value_per_death * lcri_credit) / period_years / cost_per_period_year}",
+        "text": "early deaths prevented per dollar, after its share of the credit"
+      },
+      {
+        "total": "1000 * (pm_uov / pm_value_per_death * pm_credit + lcri_uov / lcri_value_per_death * lcri_credit) / period_years / cost_per_period_year",
+        "text": "early deaths prevented"
+      },
+      {
+        "op": "× {donor_cost_share * marginal_vs_past_average|%}",
+        "text": "for the next dollar, compared with its past average"
+      },
+      {
+        "total": "1000 * (pm_uov / pm_value_per_death * pm_credit + lcri_uov / lcri_value_per_death * lcri_credit) / period_years / cost_per_period_year * donor_cost_share * marginal_vs_past_average",
+        "text": "early deaths prevented"
+      },
+      {
+        "op": "× {result / (1000 * (pm_uov / pm_value_per_death * pm_credit + lcri_uov / lcri_value_per_death * lcri_credit) / period_years / cost_per_period_year * donor_cost_share * marginal_vs_past_average)}",
+        "text": "years of healthy life for each, counting illness avoided and other work"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
   "rows": [
     {
       "id": "program_spend",
@@ -938,6 +980,161 @@
       "explainer": "Unused here (no catastrophe counted); kept so the template's rows stay whole."
     },
     {
+      "id": "eco_intactness_lost",
+      "section": "effect",
+      "label": "Ecosystems: share of a hectare's wildlife intactness lost when it is converted",
+      "format": "percent",
+      "formula": "@ecosystem.intactness_lost_intensive",
+      "explainer": "What these hectares would become if lost: cleared for crops or cattle pasture, the main fate of tropical forest lost: GLOBIO's intensive cropland and pasture (0.725: about a quarter of the original wildlife is left). It turns hectares kept into intact hectares kept, the unit the ecosystem rows count in (docs/normalization.md 2.28)."
+    },
+    {
+      "id": "eco_intact_ha_kept",
+      "section": "effect",
+      "label": "Ecosystems: intact hectares kept (before adjustments)",
+      "format": "number",
+      "formula": "hectares_protected * eco_intactness_lost * (1 + $discount_rate) ^ -years_until_avoided",
+      "unit": "ha",
+      "explainer": "0: this model counts no hectares kept from conversion (hectares_protected is 0), so the ecosystem rows add nothing. They are here because every conservation model carries them (docs/normalization.md 2.28); a build that counts hectares fills them and adds the future row."
+    },
+    {
+      "id": "eco_amazon_share",
+      "section": "effect",
+      "label": "Ecosystems: share of these hectares in the Amazon basin",
+      "format": "percent",
+      "formula": "0",
+      "explainer": "No hectares counted; 0."
+    },
+    {
+      "id": "eco_service_weight",
+      "section": "effect",
+      "label": "Ecosystems: pollination these hectares give, relative to an average intact hectare",
+      "format": "number",
+      "formula": "@ecosystem.pollination_weight_remote_forest",
+      "explainer": "No hectares counted, so the weight changes nothing: the remote-forest default."
+    },
+    {
+      "id": "eco_harm_years",
+      "section": "effect",
+      "label": "Ecosystems: years of lost services counted, discounted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, @ecosystem.harm_years_counted)",
+      "unit": "years",
+      "explainer": "The years a converted hectare's services stay lost (@ecosystem.harm_years_counted), discounted at the shared rate. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "eco_service_dalys_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: healthy years of pollination an intact hectare gives",
+      "format": "small",
+      "formula": "@ecosystem.pollination_dalys_per_year_if_lost * eco_harm_years / @ecosystem.intact_ha_remaining * eco_service_weight",
+      "unit": "DALYs / ha",
+      "explainer": "The health lost a year if all pollinators went (Smith et al. 2015), spread over the world's intact hectares, for the years counted, times these hectares' weight. The one measured service: no fragility multiplier."
+    },
+    {
+      "id": "eco_partial_uov_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: a collapse of some services worldwide, per intact hectare (units of value)",
+      "format": "small",
+      "formula": "@ecosystem.partial_collapse_chance_by_2050 / @ecosystem.intact_ha_lost_by_2050 * @ecosystem.partial_collapse_gdp_loss_share * @catastrophe.world_population_now * $uov_per_ln_consumption * eco_harm_years * (1 + $discount_rate) ^ -@ecosystem.partial_collapse_delay_years",
+      "unit": "units of value / ha",
+      "explainer": "The chance that wild pollination, sea fisheries and native timber fail together by 2050, spread evenly over the intact hectares set to be lost by then, times the World Bank's income loss: that share of a year's income for everyone alive, valued like every income change on the site, for the years counted, discounted over the wait. Income only: pollination's health loss is the row above. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "eco_amazon_uov_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: Amazon dieback, per intact Amazon hectare (units of value)",
+      "format": "small",
+      "formula": "@ecosystem.amazon_land_use_share_of_tipping / @ecosystem.amazon_threshold_width_ha * @ecosystem.amazon_dieback_damage_usd_per_year / @ecosystem.brazil_gdp_per_person_usd_2015 * $uov_per_ln_consumption * pv_annuity_due(1, $discount_rate, @ecosystem.amazon_dieback_damage_years) * (1 + $discount_rate) ^ -@ecosystem.amazon_dieback_delay_years",
+      "unit": "units of value / ha",
+      "explainer": "The chance that one more hectare cleared tips the Amazon into dieback (the share of the risk clearing drives, over the hectares across the threshold's range), times the yearly damage (Lapola et al. 2018) in years of Brazilian income, valued like every income change, for the study's 30 years, discounted over the wait. Income only: no study gives a dieback's deaths (none counted); its carbon is the tonnes'. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "eco_other_biome_uov_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: tipping of other biomes (boreal forest, coral reefs), per intact hectare: none counted",
+      "format": "small",
+      "formula": "0",
+      "unit": "units of value / ha",
+      "explainer": "Other biomes may have thresholds of their own; no published threshold and damage estimate was found for any (boreal forest, coral reefs, the Congo basin), so none is counted: a row at 0 so it shows (docs/normalization.md 2.28)."
+    },
+    {
+      "id": "eco_catastrophe_discount",
+      "section": "effect",
+      "label": "Ecosystems: discount for when in the century a catastrophe would come",
+      "format": "percent",
+      "formula": "pv_annuity_due(1, $discount_rate, @catastrophe.xpt_end_year - @catastrophe.xpt_forecast_year) / (@catastrophe.xpt_end_year - @catastrophe.xpt_forecast_year)",
+      "explainer": "The chance by 2100 is spread evenly over the years until then, each discounted at the shared rate. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "eco_extinction_chance_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: chance that ecological breakdown ends humanity's future, per intact hectare lost (discounted)",
+      "format": "small",
+      "formula": "$eco_catastrophe_chance * eco_catastrophe_discount / @ecosystem.intact_ha_lost_by_2100",
+      "explainer": "Your chance that ecological breakdown ends humanity's future by 2100 (the slider), spread evenly over the intact hectares set to be lost by then. 0 if you set the slider to 0. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "eco_catastrophe_uov_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: deaths in a global ecological catastrophe, per intact hectare (units of value)",
+      "format": "small",
+      "formula": "eco_extinction_chance_per_intact_ha * (1 + @ecosystem.survivable_vs_existential_chance * @ecosystem.survivable_death_share) * @catastrophe.world_population_now * catastrophe_value_per_death",
+      "unit": "units of value / ha",
+      "explainer": "Everyone alive dies in a catastrophe that ends the future; a judged number of survivable ones per such catastrophe (@ecosystem.survivable_vs_existential_chance, the pandemic forecasts' ratio standing in) kill a share (@ecosystem.survivable_death_share). Each death valued like every death on the site. The people never born are in future_dalys_averted. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "eco_fragility",
+      "section": "effect",
+      "label": "Ecosystems: harm of the next hectare lost, relative to the average one so far",
+      "format": "number",
+      "formula": "@ecosystem.fragility_marginal_vs_average",
+      "explainer": "Ecosystems lose function faster as they thin, so the next hectare lost does more harm than the average one: the multiplier on the three breakdown terms, never on the measured service. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "eco_uov_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: breakdown risk an intact hectare carries anywhere (units of value)",
+      "format": "small",
+      "formula": "eco_fragility * (eco_partial_uov_per_intact_ha + eco_catastrophe_uov_per_intact_ha + eco_other_biome_uov_per_intact_ha)",
+      "unit": "units of value / ha",
+      "explainer": "The worldwide terms, times the fragility multiplier. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "ecosystem_uov",
+      "section": "effect",
+      "label": "Ecosystems: breakdown risk averted (units of value, before adjustments)",
+      "format": "number",
+      "formula": "eco_intact_ha_kept * (eco_uov_per_intact_ha + eco_amazon_share * eco_fragility * eco_amazon_uov_per_intact_ha)",
+      "unit": "units of value",
+      "explainer": "Intact hectares kept × what each carries; the Amazon term only for the Amazon's share. Enters the units-of-value bridge, so it moves with the income and value-of-life settings like every other outcome."
+    },
+    {
+      "id": "ecosystem_dalys",
+      "section": "effect",
+      "label": "Ecosystems: pollination kept (healthy years, before adjustments)",
+      "format": "number",
+      "formula": "eco_intact_ha_kept * eco_service_dalys_per_intact_ha",
+      "unit": "DALYs",
+      "explainer": "Intact hectares kept × the pollination each gives. Counted directly in healthy years."
+    },
+    {
+      "id": "species_kept",
+      "section": "effect",
+      "label": "Species kept from extinction (species-equivalents)",
+      "format": "number",
+      "formula": "0",
+      "explainer": "None counted: the fisheries and farmland work claims no species kept from extinction, and no published measure gives a share of any species' extinction risk. Marine intactness has no sourced unit (none counted)."
+    },
+    {
+      "id": "existence_dalys",
+      "section": "effect",
+      "label": "Species kept, at your value of a species' existence (healthy years)",
+      "format": "number",
+      "formula": "species_kept * $species_existence_value",
+      "unit": "DALYs",
+      "explainer": "Species-equivalents kept × the Nature setting 'A species kept from extinction counts as … years of healthy life' (0 by default: none counted). What species do for people is in the rows above. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
       "id": "evidence_adj",
       "domain": "positive",
       "section": "adjustments",
@@ -1379,7 +1576,7 @@
       "section": "bridges",
       "label": "Deaths and income, in units of value, after adjustments",
       "format": "number",
-      "formula": "pm_uov * pm_credit + lcri_uov * lcri_credit + fish_uov * fish_credit + catastrophe_deaths * annual_risk_reduction * protection_years * catastrophe_value_per_death + (pm_compliance_uov + lcri_compliance_uov) / (1 + unmodelled_benefits_adj)",
+      "formula": "pm_uov * pm_credit + lcri_uov * lcri_credit + fish_uov * fish_credit + catastrophe_deaths * annual_risk_reduction * protection_years * catastrophe_value_per_death + (pm_compliance_uov + lcri_compliance_uov) / (1 + unmodelled_benefits_adj) + ecosystem_uov",
       "unit": "UoV",
       "explainer": " The won rules' compliance costs (docs/normalization.md 2.21, negative) are added here, divided by one plus the unmodelled-benefits share so that share, applied to the total below, doesn't scale them."
     },
@@ -1481,7 +1678,7 @@
       "section": "bridges",
       "label": "Climate, in healthy years",
       "format": "number",
-      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($uov_per_daly)",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($uov_per_daly)",
       "unit": "DALYs"
     },
     {
@@ -1519,7 +1716,7 @@
       "section": "outcome",
       "label": "Healthy years counted directly (illness averted with the soot and lead-pipe rules' deaths, after adjustments)",
       "format": "number",
-      "formula": "health_people * dalys_per_person_year * protection_years + pm_illness_dalys * pm_credit + lcri_illness_dalys * lcri_credit",
+      "formula": "health_people * dalys_per_person_year * protection_years + pm_illness_dalys * pm_credit + lcri_illness_dalys * lcri_credit + ecosystem_dalys + existence_dalys",
       "unit": "DALYs"
     },
     {
