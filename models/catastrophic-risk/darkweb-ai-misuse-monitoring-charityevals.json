@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner proposes tracking what illicit actors can actually do with AI (the tools, services and prices on dark-web forums and Telegram markets) to give governments and labs ground truth on misuse instead of speculation. This model fills it in as a small US or UK team of threat-intelligence analysts and AI evaluators that samples those markets, tests the tools it finds and publishes an open, independent series, counting only what commercial threat-intelligence firms, labs' own threat reports and academics don't already cover. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty: most of what these markets sell is ordinary fraud and malware, commercial firms already cover them, and publishing what works can advertise it; with no charity's data yet, it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: the site's owner proposes tracking what illicit actors can actually do with AI (the tools, services and prices on dark-web forums and Telegram markets) to give governments and labs ground truth on misuse instead of speculation. This model fills it in as a small US or UK team of threat-intelligence analysts and AI evaluators that samples those markets and the uncensored open-weight models and Tor-hosted assistants illicit actors use, tests the tools it finds and publishes an open, independent series, counting only what commercial threat-intelligence firms, labs' own threat reports and academics don't already cover. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000. The result is mostly uncertainty: most of what these markets sell is ordinary fraud and malware, commercial firms already cover them, and publishing what works can advertise it; with no charity's data yet, it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Dark-web AI-capability monitoring, an idea for a new charity (2026)",
@@ -92,7 +92,7 @@
       "handling": "catch-all",
       "share": 0.08,
       "of": "result",
-      "note": "In unmodelled_benefits_adj: about 8% of the modelled value (2% to 25%), no anchor. Raises the result."
+      "note": "In unmodelled_benefits_adj: about 8% of the modelled value (2% to 25%), no anchor; it includes ransomware against hospitals and infrastructure, which is serious crime but not a step toward a catastrophe that kills over a tenth of people. Raises the result."
     },
     {
       "what": "Defenders and security vendors use the open data to prioritise defences",
@@ -117,17 +117,22 @@
     {
       "what": "Harm: publishing which tools work, their prices and where they are sold advertises them",
       "handling": "catch-all",
-      "note": "In hazard_harm_share: −6%. Lowers the result."
+      "note": "In hazard_harm_share: about −11% (−6% on its own chain, divided by the uptake and credit cuts). Lowers the result."
     },
     {
       "what": "Harm: false reassurance, since forums show small criminals' tools, not what capable or state-backed groups do privately",
       "handling": "catch-all",
-      "note": "In hazard_harm_share: −3%, no anchor. Lowers the result."
+      "note": "In hazard_harm_share: about −5%, no anchor. Lowers the result."
     },
     {
       "what": "Harm: test purchases pay criminals; legal and personal risk to analysts",
       "handling": "catch-all",
-      "note": "In hazard_harm_share: −1%. Lowers the result."
+      "note": "In hazard_harm_share: about −2%. Lowers the result."
+    },
+    {
+      "what": "Harm: open data of working jailbreak prompts and tested tools gives uplift until patched",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share: about −2%, held back until patched at the best guess. Lowers the result."
     },
     {
       "what": "Harm: hiring from the few experienced cybercrime analysts that commercial and government teams also need",
@@ -142,7 +147,7 @@
     {
       "what": "How ground truth on criminals' AI capabilities reduces catastrophic risk",
       "handling": "stand-in",
-      "note": "No study measures it: the cut per dollar is Rethink Priorities' typical small AI misuse project, scaled by the share of findings that bear on catastrophe and a judged uptake multiplier (ai_evidence_adj). The chain could go either way by a factor of several."
+      "note": "No study measures it: the cut per dollar is Rethink Priorities' typical small AI misuse project, scaled by the share of findings that bear on catastrophe (markets and open models, each its own share) and a judged uptake multiplier (ai_evidence_adj). The chain could go either way by a factor of several."
     }
   ],
   "routes": [
@@ -156,10 +161,12 @@
       "rows": [
         "ai_work_dollars",
         "ai_evidence_adj",
+        "open_weight_effort_share",
         "misuse_counterfactual",
+        "open_weight_counterfactual",
         "attr_misuse"
       ],
-      "note": "The owner's pitch, both actors it names: one final change (misuse risk lowered), counted once at the misuse cut, the two actors' responses together in detection_uptake_adj."
+      "note": "The owner's pitch, both actors it names: one final change (misuse risk lowered), counted once at the misuse cut, the two actors' responses together in detection_uptake_adj. Covers both parts of the version modelled: the markets and the uncensored open-weight models and Tor-hosted assistants illicit actors use."
     },
     {
       "route": "Staff who go on to other AI-safety jobs",
@@ -233,36 +240,48 @@
       "actor": "would-be buyers, sellers",
       "outcome": "AI catastrophe risk raised; crime harm raised",
       "sign": "harm",
-      "share": 0.028,
+      "share": 0.05,
       "decision": "catch-all",
       "rows": [
         "hazard_harm_share"
       ],
-      "note": "−6% of the −10%."
+      "note": "About −11% of the −20%: −6% on its own chain, which runs through buyers, not through uptake and credit."
     },
     {
       "route": "Harm: false reassurance, since forums show small criminals' tools, not what capable or state-backed groups do privately",
       "actor": "labs, governments",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
-      "share": 0.014,
+      "share": 0.02,
       "decision": "catch-all",
       "rows": [
         "hazard_harm_share"
       ],
-      "note": "−3%, no anchor."
+      "note": "About −5%, no anchor."
     },
     {
       "route": "Harm: test purchases pay criminals; legal and personal risk to analysts",
       "actor": "the charity itself",
       "outcome": "crime harm raised",
       "sign": "harm",
-      "share": 0.005,
+      "share": 0.009,
       "decision": "catch-all",
       "rows": [
         "hazard_harm_share"
       ],
-      "note": "−1%."
+      "note": "About −2%."
+    },
+    {
+      "route": "Harm: open data of working jailbreak prompts and tested tools gives uplift until patched",
+      "actor": "would-be attackers",
+      "outcome": "AI catastrophe risk raised; crime harm raised",
+      "sign": "harm",
+      "share": 0.009,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "About −2%, held back until the developer has patched at the best guess; the low end assumes it isn't."
     },
     {
       "route": "Harm: hiring from the few experienced cybercrime analysts that commercial and government teams also need",
@@ -271,6 +290,19 @@
       "share": 0.005,
       "decision": "left-out",
       "note": "Under 2%, no anchor; lowers the result."
+    },
+    {
+      "route": "Version: track the openly distributed uncensored open-weight models and Tor-hosted assistants illicit actors use, beside the paid market tools",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "modelled",
+      "rows": [
+        "open_weight_effort_share",
+        "open_weight_relevant_share",
+        "open_weight_counterfactual"
+      ],
+      "note": "version: within the pitch (\"what illicit actors can actually do with AI\"); legal to collect without test purchases and nearer the frontier, so a higher share bears on catastrophe (20% against the markets' 10%), but AI security institutes and academics already evaluate open-weight models (a counterfactual of 12% against 20%). A third of the work at the best guess; about +6% against markets alone. Modelled, as the version that does the most good.",
+      "share": 0.03
     },
     {
       "route": "Version: confidential briefings for governments and labs only, no public series",
@@ -288,10 +320,10 @@
     }
   ],
   "story": {
-    "sentence": "Every **{cost_total / (deaths_averted * total_adj * donor_cost_share / success_adj)|$}** given to a new organisation that tracks what criminals can actually do with AI would keep **one person** from dying in an AI catastrophe, in expectation, if the charity succeeds.",
+    "sentence": "Every **{cost_total / (deaths_averted * total_adj * donor_cost_share / success_adj)|$}** given to a new organisation that tracks what criminals can actually do with AI would keep **one person** from dying in an AI catastrophe, in expectation, if the charity keeps running.",
     "questions": {
       "catastrophe_relevant_share": "What share of what it finds bears on catastrophe, rather than ordinary fraud and malware?",
-      "misuse_counterfactual": "How much of its monitoring would threat-intelligence firms, labs and academics not have done anyway?",
+      "misuse_counterfactual": "How much of its market monitoring would threat-intelligence firms, labs and academics not have done anyway?",
       "detection_uptake_adj": "How far do labs and governments act on its findings, against a typical AI safety project?",
       "attr_misuse": "What share of the credit for its findings is the monitor's?",
       "hazard_harm_share": "How much harm does publishing what works and what it costs do?"
@@ -1457,7 +1489,49 @@
       "id": "catastrophe_relevant_share",
       "domain": "share",
       "section": "adjustments",
-      "label": "Share of the findings that bear on catastrophic risk",
+      "label": "Share of the market findings that bear on catastrophic risk",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "CXOToday (7 October 2026), Hackers on the Dark Web are Shopping for AI Tools: Halcyon Report (on Halcyon's Ransomware Research Center, as shared by Axios)",
+        "url": "https://cxotoday.com/cybersecurity/hackers-on-the-dark-web-are-shopping-for-ai-tools-halcyon-report/",
+        "retrieved": "2026-12-08",
+        "quote": "their researchers did not find any evidence of criminals selling AI systems capable of running fully autonomous attacks",
+        "note": "Close to 4,000 posts across 77 Telegram channels, 20 dark-web forums and five underground markets, October 2025 to May 2026; ads for AI tools rose from under 50 a month to about 1,400 by February 2026."
+      },
+      "explainer": "The value counted is a cut in catastrophes that kill over a tenth of the world (Rethink Priorities' misuse preset), so the question is what share of what the market monitoring finds bears on an outcome that large. Only evidence that low-skill actors gain autonomous or self-propagating attack capability, or chemical or biological help, does; ransomware against hospitals and infrastructure, fraud, phishing and commodity malware are serious crime, not steps toward catastrophe, and their harm is in unmodelled_benefits_adj. Count of cases: none of the published market studies shows either. Halcyon's study of about 4,000 posts on 102 venues found no AI system sold that could run fully autonomous attacks (the source); Trend Micro found criminals reselling jailbreaks of mainstream models rather than training their own; Unit 42 found WormGPT 4 short of an automated attack pipeline; of the cases in Anthropic's August 2025 threat report (data extortion of 17 organisations run largely by Claude Code, North Korean employment fraud, ransomware sold for $400 to $1,200, fraud agents, an attempt on Vietnamese telecoms), one or two show attacks automated by an agent and none chemical or biological help. So the share is the chance the series catches the first such offering in its years, plus what its null findings tell misuse evaluators. 10%, our judgment, 2% to 30%, against a typical misuse project whose findings bear on catastrophe directly."
+    },
+    {
+      "id": "open_weight_effort_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the work on openly distributed uncensored models and Tor-hosted assistants",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Resecurity (18 December 2025), DIG AI: uncensored darknet AI assistant at the service of criminals and terrorists",
+        "url": "https://www.resecurity.com/en/blog/article/dig-ai-uncensored-darknet-ai-assistant-at-the-service-of-criminals-and-terrorists",
+        "quote": "DIG AI doesn't require an account and can be accessed via the Tor browser in just a few clicks.",
+        "note": "Identified on 29 September 2025; use by malicious actors rose in the fourth quarter of 2025.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The version modelled tracks what illicit actors can do with AI in both the places they get it: the paid tools on dark-web and Telegram markets, and the openly distributed uncensored and fine-tuned open-weight models (abliterated models) and free Tor-hosted assistants such as DIG AI (the source) that they use. The owner's pitch, \"what illicit actors can actually do with AI\", covers both. The open part needs no test purchases (less legal risk, no payments to criminals) and is where chemical or biological uplift would show first. A third of the work, our judgment, 15% to 50%: the markets stay the core, since that is where offerings, prices and buyers can be tracked over time."
+    },
+    {
+      "id": "open_weight_relevant_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the findings on uncensored open-weight models and Tor-hosted assistants that bear on catastrophic risk",
       "format": "percent",
       "value": {
         "low": 0.05,
@@ -1465,13 +1539,7 @@
         "high": 0.45
       },
       "kind": "judgment",
-      "source": {
-        "title": "Trend Micro (Ciancaglini and Sancho), Back to the Hype: An Update on How Cybercriminals Are Using GenAI",
-        "url": "https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/back-to-the-hype-an-update-on-how-cybercriminals-are-using-genai",
-        "quote": "criminals seem to have abandoned any attempt at training real criminal large language models (LLMs). Instead, they are jailbreaking existing ones.",
-        "retrieved": "2026-12-08"
-      },
-      "explainer": "Most of what illicit markets sell is phishing kits, fraud, commodity malware and wrappers around jailbroken mainstream models: Trend Micro found criminals had stopped training their own models and resold jailbreaks (the source); Google's Threat Intelligence Group found a maturing market of multifunctional tools for phishing, malware and vulnerability research (November 2025); Unit 42 found WormGPT 4 still short of a fully automated attack pipeline. What bears on catastrophe is the minority of findings that show whether criminals gain the kind of capability that matters at scale (ransomware against hospitals and infrastructure, autonomous attack agents, any market for biological or chemical help), which is what labs' and governments' misuse thresholds are about. Lower than for findings about frontier models directly, because criminals work a step behind the frontier. 20%, our judgment, 5% to 45%; the ordinary crime's harm is in unmodelled_benefits_adj."
+      "explainer": "The same question as catastrophe_relevant_share for the open part: what share of what is found about the uncensored models and assistants illicit actors use bears on catastrophes that kill over a tenth of people. Higher than for the markets, because these models have their safeguards removed and are where chemical, biological and autonomous cyber help would appear first, without the market's lag behind the frontier; but most of their use is still fraud, malware and illegal content (Resecurity's DIG AI report names cybercrime, extremism and abuse material). Twice the markets' share, 20%, our judgment, 5% to 45%."
     },
     {
       "id": "detection_uptake_adj",
@@ -1498,8 +1566,8 @@
       "section": "adjustments",
       "label": "AI field work: how far the typical project's effect applies",
       "format": "multiple",
-      "explainer": "The share of the findings that bears on catastrophe × how far that part's uptake beats or trails Rethink Priorities' typical small misuse project: about {{row:ai_evidence_adj}}.",
-      "formula": "catastrophe_relevant_share * detection_uptake_adj"
+      "explainer": "The share of findings that bear on catastrophe, the markets' (catastrophe_relevant_share) and the open models' (open_weight_relevant_share) weighted by the work on each (open_weight_effort_share), times how far those findings are taken up against Rethink Priorities' typical small misuse project (detection_uptake_adj): about {{row:ai_evidence_adj}}.",
+      "formula": "((1 - open_weight_effort_share) * catastrophe_relevant_share + open_weight_effort_share * open_weight_relevant_share) * detection_uptake_adj"
     },
     {
       "id": "bio_evidence_adj",
@@ -1575,30 +1643,44 @@
       "id": "misuse_counterfactual",
       "domain": "share",
       "section": "adjustments",
-      "label": "Share of the monitoring no one else would do",
+      "label": "Share of the market monitoring no one else would do",
       "format": "percent",
       "value": {
-        "low": 0.08,
-        "best": 0.25,
-        "high": 0.5
+        "low": 0.05,
+        "best": 0.2,
+        "high": 0.45
       },
       "kind": "judgment",
       "source": {
-        "title": "KELA, 2025 AI Threat Report (press release, 25 March 2025)",
-        "url": "https://prnewswire.co.uk/news-releases/kela-cyber-finds-200-surge-in-cybercriminals-seeking-ai-to-launch-attacks-302410479.html",
-        "quote": "revealing a 200% increase in mentions of malicious AI tools on cybercrime forums in 2024",
-        "note": "A 200% rise in mentions of malicious AI tools on cybercrime forums in 2024 and a 52% rise in jailbreak discussions, from KELA's own monitoring.",
-        "retrieved": "2026-12-08"
+        "title": "CXOToday (7 October 2026), Hackers on the Dark Web are Shopping for AI Tools: Halcyon Report (on Halcyon's Ransomware Research Center, as shared by Axios)",
+        "url": "https://cxotoday.com/cybersecurity/hackers-on-the-dark-web-are-shopping-for-ai-tools-halcyon-report/",
+        "retrieved": "2026-12-08",
+        "quote": "The report by the research company further noted that the market for AI tools was organised around four categories of AI-as-a-service",
+        "note": "Halcyon studied close to 4,000 posts across 77 Telegram channels, 20 dark-web forums and five underground markets, October 2025 to May 2026, with monthly counts of AI-tool ads."
       },
-      "explainer": "Illicit AI markets are watched already: (1) commercial threat-intelligence firms sell this coverage to governments and companies and publish free summaries (KELA's 2025 AI Threat Report, the source; Flashpoint, Recorded Future, Intel 471; Trend Micro's reports on criminal models; Palo Alto Networks' Unit 42 on WormGPT 4 and KawaiiGPT); (2) labs publish what they disrupt on their own platforms (OpenAI's periodic reports on malicious uses, Anthropic's threat reports, Google's Threat Intelligence Group); (3) academics catalogue the services (Malla, 212 services, USENIX Security 2024); (4) the Alan Turing Institute's centre and Europol report on AI-enabled crime. What the new charity adds is a public, systematic, independent series (the same markets tracked the same way over time, the tools tested against baselines, the data open), free of a vendor's reason to sell alarm or a lab's view limited to its own platform. Most of the facts would be found anyway; the series and its independence are the gap. 25%, our judgment, 8% to 50%."
+      "explainer": "Illicit AI markets are watched already, and since 2025 more of the watching is published free: (1) commercial threat-intelligence firms sell this coverage and publish recurring summaries: KELA's annual AI Threat Report, Group-IB's report on weaponised AI, Halcyon's Ransomware Research Center (close to 4,000 posts across 102 venues over eight months, with monthly counts of AI-tool ads, the source), Resecurity (DIG AI, December 2025), Flashpoint, Recorded Future, Intel 471, Trend Micro's reports on criminal models and Palo Alto Networks' Unit 42 on WormGPT 4 and KawaiiGPT; (2) labs publish what they disrupt on their own platforms (OpenAI's periodic reports, Anthropic's threat reports, Google's Threat Intelligence Group); (3) academics catalogue the services (Malla, 212 services, USENIX Security 2024); (4) the Alan Turing Institute's centre and Europol report on AI-enabled crime. Count of the public recurring series: about eight, and none known tests the tools it finds against baselines and publishes the data; tracking the same markets over time is now done by several. What is left for the new charity is the capability testing, the open data and independence from a vendor's reason to sell alarm, about a fifth of a series' value. 20%, our judgment, 5% to 45%."
+    },
+    {
+      "id": "open_weight_counterfactual",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the work on uncensored open-weight models and Tor-hosted assistants no one else would do",
+      "format": "percent",
+      "value": {
+        "low": 0.04,
+        "best": 0.12,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "explainer": "Open-weight models are evaluated already: AI security institutes and academic groups test open-weight models' dangerous capabilities, and the uncensoring of open models (abliteration, malicious fine-tunes) is studied by academics and reported by threat-intelligence firms (Resecurity on DIG AI). What the new charity adds is tracking which uncensored versions illicit actors actually use, alongside the markets. Lower than for the markets, 12%, our judgment, 4% to 30%."
     },
     {
       "id": "ai_counterfactual_adj",
       "section": "adjustments",
       "label": "AI field work: share of the work no one else would have done now",
       "format": "percent",
-      "explainer": "The share of the work no one else would have done in the years counted: all of the work is misuse monitoring, at misuse_counterfactual. About {{row:ai_counterfactual_adj}}.",
-      "formula": "misuse_counterfactual"
+      "explainer": "The share of the work no one else would do, the markets' (misuse_counterfactual) and the open models' (open_weight_counterfactual) weighted by the catastrophe-relevant findings each gives: about {{row:ai_counterfactual_adj}}.",
+      "formula": "((1 - open_weight_effort_share) * catastrophe_relevant_share * misuse_counterfactual + open_weight_effort_share * open_weight_relevant_share * open_weight_counterfactual) / ((1 - open_weight_effort_share) * catastrophe_relevant_share + open_weight_effort_share * open_weight_relevant_share)"
     },
     {
       "id": "bio_counterfactual_adj",
@@ -1677,9 +1759,9 @@
       "label": "Credit share for the monitoring",
       "format": "percent",
       "value": {
-        "low": 0.45,
-        "best": 0.7,
-        "high": 0.9
+        "low": 0.75,
+        "best": 0.9,
+        "high": 1
       },
       "kind": "judgment",
       "source": {
@@ -1689,7 +1771,7 @@
         "note": "Eight backend models and 182 jailbreak prompts found behind the services.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "The new charity's share among those who produce the same picture alongside it, each by their resources: the academic groups and vendors whose collections and reports it builds on and that co-author or check its findings, and journalists. 70%, our judgment, 45% to 90%. The labs and governments that change safeguards or policy because of it, and the police who act on it, are mobilised, under the mobiliser's share (docs/normalization.md 2.24), not in this share."
+      "explainer": "The new charity's share among those who produce the same findings alongside it, each by their resources: unpaid co-authors' and reviewers' time, at cost. Vendors' data the charity licenses is its own purchase (in infrastructure_per_year, so in the cost), and the vendors', labs' and academics' own reports are netted in misuse_counterfactual and open_weight_counterfactual, so they are not in this share too. Journalists who report the series are its channel to the adopters, not co-producers. 90%, our judgment, 75% to 100%. The labs and governments that change safeguards or policy because of it, and the police who act on it, are mobilised, under the mobiliser's share (docs/normalization.md 2.24), not in this share."
     },
     {
       "id": "ai_attribution_share_shared",
@@ -1939,7 +2021,7 @@
         "high": 0.45
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted: (1) police and platforms disrupt criminal AI services and their users sooner with a public record of who sells what (the ordinary harm of fraud, phishing and ransomware): about 8%, 2% to 25%, no anchor; (2) defenders and security vendors use the open data to prioritise defences, counting only attacks stopped because of it: about +4%, +1% to +12%; (3) researchers and evaluators calibrate their uplift studies on it: about +3%, 0 to +10%. 15% of the modelled value in all, our judgment, 4% to 45%.",
+      "explainer": "Good beyond the catastrophes counted: (1) police and platforms disrupt criminal AI services and their users sooner with a public record of who sells what (the ordinary harm of fraud, phishing and ransomware, including ransomware against hospitals and infrastructure): about 8%, 2% to 25%, no anchor; (2) defenders and security vendors use the open data to prioritise defences, counting only attacks stopped because of it: about +4%, +1% to +12%; (3) researchers and evaluators calibrate their uplift studies on it: about +3%, 0 to +10%. 15% of the modelled value in all, our judgment, 4% to 45%.",
       "side_effect": "added",
       "source": {
         "title": "Lancaster University (March 2025), UK law enforcement inadequately equipped to tackle AI-enabled crime (on Burton et al., AI and Serious Online Crime, Centre for Emerging Technology and Security, The Alan Turing Institute)",
@@ -1971,12 +2053,12 @@
       "label": "Harm: information hazards and attention, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.3,
-        "best": -0.1,
+        "low": -0.5,
+        "best": -0.2,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire: (1) about −6% for publishing which tools work, what they cost and where they are sold, which advertises them to would-be buyers (press coverage of WormGPT 4 led with its $220 price, the source) and tells sellers what to fix; a public monitor can publish capabilities and trends without names, links or rankings, which the low end assumes it doesn't manage; (2) about −3% for false reassurance: forums show what is sold to small criminals, not what capable or state-backed groups do privately, so ground truth from them can understate the threat; (3) about −1% for test purchases that pay criminals and for the legal and personal risk of analysts working these markets. −10%, down to −30%, our judgment.",
+      "explainer": "Beyond a typical project's backfire. These harms run through criminals, not through labs' and governments' uptake and the charity's credit share, so each is sized on its own chain and divided by those cuts (detection_uptake_adj about 0.6 and attr_misuse about 0.9 together about 0.55) to express it as a share of the modelled value: (1) about −11% for publishing which tools work, what they cost and where they are sold, which advertises them to would-be buyers (press coverage of WormGPT 4 led with its $220 price, the source) and tells sellers what to fix: about −6% on its own chain, rebuilt here; a public monitor can publish capabilities and trends without names, links or rankings, which the low end assumes it doesn't manage; (2) about −2% for publishing working jailbreak prompts and tested tools as open data, a direct uplift until the developer patches, held back until then at the best guess; (3) about −5% for false reassurance: forums show what is sold to small criminals, not what capable or state-backed groups do privately, so ground truth from them can understate the threat; (4) about −2% for test purchases that pay criminals and for the legal and personal risk of analysts working these markets (in the UK, the Computer Misuse Act's offence of obtaining tools for misuse). −20%, down to −50% if the series becomes a buyer's guide and its data is not held back, our judgment.",
       "side_effect": "added",
       "source": {
         "title": "The Register (25 November 2025), Lifetime access to AI-for-evil WormGPT 4 costs just $220 (on Palo Alto Networks Unit 42's research)",
