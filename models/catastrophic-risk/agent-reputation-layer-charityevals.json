@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner, Christoph, proposes open trust and reputation infrastructure for AI agents, so that platforms, businesses and other agents can tell which agent, operator or model to trust, making misbehaviour costly without central control. Payment networks, Cloudflare, Google's A2A protocol, standards bodies and Know Your Agent start-ups are already building the identity part, so this model fills the idea in, as our version, as the part no one sells: a small nonprofit, placed in the United States, that keeps an open, verified record of incidents and track records linked to the agent IDs those standards issue, with a free API that platforms and agents query before they transact. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe and scaled down for how little of agent misbehaviour bears on catastrophe. The biggest uncertainty is adoption: reputation systems are easy to game (most reviewers on the open ERC-8004 agent registry were found to be Sybils) and the companies that run agent identity may prefer their own closed scores.",
+  "summary": "An idea, not a charity: the site's owner, Christoph, proposes open trust and reputation infrastructure for AI agents, so that platforms, businesses and other agents can tell which agent, operator or model to trust, making misbehaviour costly without central control. Payment networks, Cloudflare, Google's A2A protocol, standards bodies and Know Your Agent start-ups are already building the identity part, and behaviour records exist too (KnowThat.ai, a commercial check-before-access reputation registry; Enkrypt AI's verified Agent Incident Registry). So this model fills the idea in, as our version, as what is still missing: a small nonprofit, placed in the United States, that keeps an open-licence record of incidents and track records, verified against fake reports and identity churn and linked to operators across networks through the agent IDs those standards issue, with a free API that platforms and agents query before they transact. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe and scaled down for how little of agent misbehaviour bears on catastrophe, least of all the fraud that makes up most misuse. The biggest uncertainty is adoption: reputation systems are easy to game (most reviewers on the open ERC-8004 agent registry were found to be Sybils) and the companies that run agent identity may prefer their own closed scores.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Agent reputation layer, an idea for a new charity (2026)",
@@ -132,14 +132,29 @@
       "note": "In unmodelled_benefits_adj: −1%. Lowers the result."
     },
     {
-      "what": "Harm: false trust and gaming (clean records on new identities, Sybil reports, agents behaving well only where watched)",
+      "what": "Harm: false trust and gaming (clean records on new identities, Sybil reports, capable agents behaving well until trusted)",
       "handling": "catch-all",
-      "note": "In hazard_harm_share: −6%, −20% to 0. Lowers the result."
+      "note": "In hazard_harm_share: −10% of −12%, −30% to 0. Lowers the result."
     },
     {
       "what": "Harm: trust infrastructure speeds agent deployment",
       "handling": "catch-all",
-      "note": "In speedup_harm_share: −2.5%, −15% to 0. Lowers the result."
+      "note": "In speedup_harm_share: −10%, −40% to 0. Lowers the result."
+    },
+    {
+      "what": "Harm: verified agent IDs plus behaviour records as infrastructure for a state or a few companies to decide who may run agents (power concentration)",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share: about −2%. Lowers the result."
+    },
+    {
+      "what": "Harm: safety-washing: an industry reputation layer offered as a substitute for binding rules",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj: about −1%. Lowers the result."
+    },
+    {
+      "what": "Version: adding operator linkage and verification to existing registries instead of a new organisation",
+      "handling": "left-out",
+      "note": "Possibly more per dollar; not the idea of a new charity modelled here."
     },
     {
       "what": "Insurers price agent deployments on track records",
@@ -230,12 +245,13 @@
       "share": 0.014,
       "decision": "modelled",
       "rows": [
+        "autonomous_relevant_share",
         "autonomous_counterfactual",
         "attr_autonomous",
         "uptake_adj"
       ],
       "overlap": "A different part of the same budget from the misuse routes (ai_misuse_cost_share splits the effort), so no change is counted twice.",
-      "note": "The misalignment part of the effort, about 5% of the modelled value at the misalignment cut."
+      "note": "The misalignment part of the effort, with its own catastrophe-relevant share (30%, against 8% for misuse): about 3% of the modelled value, because Rethink Priorities' typical misalignment project averts far fewer deaths per dollar than its misuse project."
     },
     {
       "route": "Everyday fraud and scams by agents made costlier",
@@ -311,7 +327,7 @@
       "rows": [
         "unmodelled_benefits_adj"
       ],
-      "note": "−4% (−15% to 0), netted in unmodelled_benefits_adj."
+      "note": "−4% (−15% to 0), in unmodelled_benefits_adj (its label gives the gross split)."
     },
     {
       "route": "Harm: small and open-source operators excluded, honest operators hit by false reports",
@@ -323,10 +339,10 @@
       "rows": [
         "unmodelled_benefits_adj"
       ],
-      "note": "−1%, netted in unmodelled_benefits_adj."
+      "note": "−1%, in unmodelled_benefits_adj (its label gives the gross split)."
     },
     {
-      "route": "Harm: false trust and gaming (clean records on new identities, Sybil reports, agents behaving well only where watched)",
+      "route": "Harm: false trust and gaming (clean records on new identities, Sybil reports, capable agents behaving well until trusted)",
       "actor": "platforms, bad actors, agents",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
@@ -335,7 +351,7 @@
       "rows": [
         "hazard_harm_share"
       ],
-      "note": "−6% (−20% to 0); the ERC-8004 study is the anchor for gaming."
+      "note": "−10% of the −12% in hazard_harm_share (−30% to 0); the ERC-8004 study is the anchor for gaming."
     },
     {
       "route": "Harm: trust infrastructure speeds agent deployment",
@@ -347,7 +363,31 @@
       "rows": [
         "speedup_harm_share"
       ],
-      "note": "−2.5% (−15% to 0)."
+      "note": "−10% (−40% to 0), against a benefit diluted to the catastrophe-relevant part."
+    },
+    {
+      "route": "Harm: verified agent IDs plus behaviour records as infrastructure for a state or a few companies to decide who may run agents (power concentration)",
+      "actor": "governments, dominant platforms",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.006,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "−2% of the −12% in hazard_harm_share."
+    },
+    {
+      "route": "Harm: safety-washing: an industry reputation layer offered as a substitute for binding rules",
+      "actor": "industry, legislators",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.003,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "−1% (−3% to 0), in unmodelled_benefits_adj."
     },
     {
       "route": "Information value: whether an open reputation layer for agents can resist gaming",
@@ -372,7 +412,7 @@
       "outcome": "version",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "version: what payment networks, Cloudflare, A2A, ERC-8004, Know Your Agent start-ups and standards bodies are already building; a nonprofit's counterfactual share would be a small fraction of misuse_counterfactual. The incident and track-record part is what no one sells."
+      "note": "version: what payment networks, Cloudflare, A2A, ERC-8004, Know Your Agent start-ups and standards bodies are already building; a nonprofit's counterfactual share would be a small fraction of misuse_counterfactual. A behaviour record exists too (KnowThat.ai, AIR); what is missing is verification, operator linkage across networks and an open licence."
     },
     {
       "route": "Version: an on-chain, crowd-rated reputation registry",
@@ -380,14 +420,21 @@
       "sign": "good",
       "decision": "ruled-out",
       "note": "version: exists already (ERC-8004), and the one study of it found most feedback Sybil; verified reports are the version that can be trusted."
+    },
+    {
+      "route": "Version: no new organisation; add operator linkage and verification to the existing registries (KnowThat.ai, AIR, the AI Incident Database) and the standards",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: plausibly more per dollar than a new registry, since the registries exist (quick estimate: a grant or two-person team could add the missing parts for perhaps a fifth of the budget, at a similar counterfactual), but it is not a new charity, which is what the owner's idea and this page model; KnowThat.ai is commercial and AIR's data needs Enkrypt AI's permission to reuse, so an open record may still need its own organisation."
     }
   ],
   "story": {
     "sentence": "Every **{cost_total / (deaths_averted * total_adj * donor_cost_share / success_adj)|$}** given to a new organisation that keeps an open, verified record of how AI agents and their operators behave would keep **one person** from dying in an AI catastrophe, in expectation, if the charity succeeds.",
     "questions": {
-      "catastrophe_relevant_share": "What share of the misbehaviour it records could feed a catastrophe, rather than ordinary fraud and scams?",
+      "catastrophe_relevant_share": "What share of the misuse it records could feed a catastrophe, rather than ordinary fraud and scams?",
       "uptake_adj": "How far do platforms, payment networks and agents act on the record, against a typical AI safety project?",
-      "misuse_counterfactual": "How much of its record of misuse would payment networks and identity companies not keep anyway?",
+      "misuse_counterfactual": "How much of its record of misuse would payment networks and existing registries like KnowThat.ai not keep anyway?",
       "ai_misuse_cost_share": "How much of its work is about operators misusing agents, rather than agents misbehaving on their own?",
       "attr_misuse": "What share of the credit for a trusted record is the charity's, rather than the reporters' and identity issuers'?"
     },
@@ -478,7 +525,7 @@
         "high": 3
       },
       "kind": "judgment",
-      "explainer": "Two founders, full time for the year: a trust-and-safety or fraud lead who has run reputation or abuse systems at a marketplace or payment company, and an engineer who knows the agent identity standards (A2A signed Agent Cards, Web Bot Auth, OAuth for agents) the record links to; 1.5 if one starts part-way through, 3 if a first analyst joins in the year. Our judgment; the owner's pitch names no team.",
+      "explainer": "Two founders, full time for the year: a trust-and-safety or fraud lead who has run reputation or abuse systems at a marketplace or payment company, and an engineer who knows the agent identity standards (A2A signed Agent Cards, Web Bot Auth, OAuth for agents) the record links to; 1.5 if one starts part-way through, 3 if a first analyst joins in the year. Our judgment; the owner's pitch names no team. Comparable organisations' early accounts: the Integrity Institute (Tech Integrity Institute, a trust-and-safety nonprofit) spent $1.08M in 2023 and $1.63M in 2024 (Form 990s, ProPublica), about the shared first-year budget and a small team; the Responsible AI Collaborative, which keeps the AI Incident Database, files the smallest form (no expenses reported, 2022 to 2024), i.e. mostly volunteer-run, the low end.",
       "source": {
         "title": "charityevals, Ideas: the owner's AI safety project ideas, December 2026",
         "url": "https://charityevals.org/ideas",
@@ -527,12 +574,12 @@
         "high": 4
       },
       "kind": "judgment",
-      "explainer": "The staff the organisation needs whatever its reach: the two founders and about one person for operations, legal work (disputes over reports, data protection) and the standards work that ties incident records to agent IDs (NIST's agent identity project, the source; the W3C agent identity group; the OpenID Foundation's AI identity working group; IETF drafts). Our judgment, 2.5 to 4.",
+      "explainer": "The staff the organisation needs whatever its reach: the two founders and about one person for operations, legal work (disputes over reports, data protection) and the standards work that ties incident records to agent IDs (NIST's agent identity project, the source; the W3C agent identity group; the OpenID Foundation's AI identity working group; IETF drafts). Our judgment, 2.5 to 4. Comparable organisations' early accounts: the Integrity Institute (Tech Integrity Institute, a trust-and-safety nonprofit) spent $1.08M in 2023 and $1.63M in 2024 (Form 990s, ProPublica), about the shared first-year budget and a small team; the Responsible AI Collaborative, which keeps the AI Incident Database, files the smallest form (no expenses reported, 2022 to 2024), i.e. mostly volunteer-run, the low end.",
       "source": {
         "title": "NIST National Cybersecurity Center of Excellence, Accelerating the Adoption of Software and AI Agent Identity and Authorization (concept paper, 5 February 2026)",
         "url": "https://www.nist.gov/news-events/news/2026/02/new-concept-paper-identity-and-authority-software-agents",
         "quote": "New Concept Paper on Identity and Authority of Software Agents",
-        "note": "Comments closed 2 April 2026, from more than 600 commenters (NIST's summary, September 2026); the first implementation use case is agents in the software development lifecycle.",
+        "note": "Comments closed 2 April 2026, from more than 600 commenters (NIST's summary, September 2026); the first implementation use case is agents in the software development lifecycle. Comparators: Tech Integrity Institute (EIN 87-2867555), https://projects.propublica.org/nonprofits/organizations/872867555, total functional expenses $1,632,871 (2024 filing); Responsible AI Collaborative (EIN 88-1046583), https://projects.propublica.org/nonprofits/organizations/881046583, no expenses reported.",
         "retrieved": "2026-12-08"
       }
     },
@@ -807,7 +854,7 @@
         "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "Of the record's work, the share aimed at operators who use agents to do harm on purpose (fraud, scams, attacks on systems, agents rented out for misuse), against the misuse presets; the rest is aimed at agents that misbehave without their operator meaning them to (deceiving the people or agents they deal with, exceeding their mandate, a model family whose agents keep doing so), against the misalignment presets. Reference class: (1) Chan et al. argue IDs serve both, investigators finding who is responsible after an incident and people seeing an agent's past incidents (the source); (2) the identity schemes built so far (Visa's and Mastercard's agent directories, Know Your Agent products) are aimed at fraud, i.e. misuse; (3) public incident records (the AI Incident Database, the OECD's monitor) are a mix of misuse and failures. 60%, our judgment, 30% to 85%.",
+      "explainer": "Of the record's work, the share aimed at operators who use agents to do harm on purpose (fraud, scams, attacks on systems, agents rented out for misuse), against the misuse presets; the rest is aimed at agents that misbehave without their operator meaning them to (deceiving the people or agents they deal with, exceeding their mandate), against the misalignment presets. This is the share of all the record's work, ordinary fraud included; the fraud is not catastrophe-relevant, and that cut is on the misuse part alone (catastrophe_relevant_share, 8%), not here, so the high share no longer gives fraud work the misuse preset's weight. It exceeds the template's 0 to 0.3, which is for the share of catastrophe-relevant work, because a reputation record's work is mostly misuse records; in catastrophe-relevant terms it is about 0.6 × 8% against 0.4 × 30%, roughly 30% misuse, inside the template's range. Reference class: (1) Chan et al. argue IDs serve both, investigators finding who is responsible after an incident and people seeing an agent's past incidents (the source); (2) the identity schemes built so far (Visa's and Mastercard's agent directories, Know Your Agent products) are aimed at fraud, i.e. misuse; (3) public incident records (the AI Incident Database, the OECD's monitor, AIR) are a mix of misuse and failures. 60%, our judgment, 30% to 85%.",
       "source": {
         "title": "Chan, Kolt, Wills, Anwar, Schroeder de Witt, Rajkumar, Hammond, Krueger, Heim and Anderljung, IDs for AI Systems, arXiv:2406.12137 (v3, October 2024)",
         "url": "https://arxiv.org/abs/2406.12137",
@@ -1565,15 +1612,15 @@
       "id": "catastrophe_relevant_share",
       "domain": "share",
       "section": "adjustments",
-      "label": "Share of the misbehaviour recorded that bears on catastrophic risk",
+      "label": "Misuse part: share of the misuse recorded that bears on catastrophic risk",
       "format": "percent",
       "value": {
-        "low": 0.05,
-        "best": 0.15,
-        "high": 0.4
+        "low": 0.02,
+        "best": 0.08,
+        "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "Most of what an agent reputation record would hold is ordinary: scams, fraud, spam, agents that break a site's terms or fail at their task. What bears on catastrophe is the minority that marks the path to one: operators renting agents for attacks on systems, agents that acquire money or computing power beyond their mandate, and patterns of deception across a model family that a developer would otherwise not see. The public incident records today are mostly misinformation, deepfakes and harmful content (the OECD's monitor, the source; RAND's review of public incidents in 2026). Low because a reputation record keeps everything, not only the serious cases. 15%, our judgment, 5% to 40%; the ordinary fraud made costlier is in unmodelled_benefits_adj.",
+      "explainer": "Of the operators' misuse the record holds, the share that marks a path to catastrophe: operators renting agents for attacks on systems, or using them for uplift towards weapons. Most of the misuse recorded is ordinary: scams, fraud, spam, agents that break a site's terms. The public incident records today are mostly misinformation, deepfakes and harmful content (the OECD's monitor, the source; RAND's review of public incidents in 2026). 8%, our judgment, 2% to 25%; the ordinary fraud made costlier is in unmodelled_benefits_adj. Agents' own misbehaviour has its own share, autonomous_relevant_share.",
       "source": {
         "title": "OECD.AI, Overview and methodology of the AI Incidents and Hazards Monitor",
         "url": "https://oecd.ai/en/incidents-methodology",
@@ -1583,24 +1630,45 @@
       }
     },
     {
+      "id": "autonomous_relevant_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Agents' own misbehaviour: share recorded that bears on catastrophic risk",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Enkrypt AI, Agent Incident Registry (AIR): About",
+        "url": "https://air.enkryptai.com/about/",
+        "retrieved": "2026-12-08",
+        "quote": "AIR is a verified registry of incidents involving AI agents: one numbered, permanent record per event.",
+        "note": "Each record needs a source read in full and a verbatim quote; unverifiable reports are quarantined. Anaconda's announcement (22 September 2026, https://www.anaconda.com/blog/agent-incident-registry): '529 verified AI agent incidents', kept 'as a public resource'. Reuse of the dataset needs Enkrypt AI's permission."
+      },
+      "explainer": "Of the agents' own misbehaviour the record holds (no operator meant it), the share that bears on catastrophe: deception across a model family, acquiring money, access or computing power beyond the mandate, evading oversight. Anchor: the incidents in AIR with no human misuse behind them are mostly agents exceeding their mandate or deceiving the people they act for (deleting data, unauthorised purchases, hiding errors), the kind of behaviour that, in more capable systems, is a loss-of-control path; many are ordinary failures. 30%, our judgment, 10% to 60%."
+    },
+    {
       "id": "uptake_adj",
       "domain": "positive",
       "section": "adjustments",
       "label": "Uptake of the catastrophe-relevant record against a typical project",
       "format": "multiple",
       "value": {
-        "low": 0.15,
-        "best": 0.5,
-        "high": 1.2
+        "low": 0.1,
+        "best": 0.35,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "How far the catastrophe-relevant part of the record changes what platforms, payment networks, operators, developers and other agents do, against Rethink Priorities' typical small projects (misuse and misalignment presets). For uptake: (1) payment networks already require agents to register keys (Visa, Mastercard, American Express on Web Bot Auth), so the hooks to refuse a flagged agent exist; (2) Chan et al. propose exactly this link from IDs to incident records. Against it: (3) reputation is easy to game: on the open ERC-8004 registry most reviewers were coordinated Sybils and most rated agents on two of three chains were left with no valid feedback (the source), and a bad actor can drop an identity and register a new one; (4) the companies running agent identity have their own closed risk scores and may not query an outside record; (5) the agents most relevant to catastrophe (a rogue agent, a state's attack tool) are the least likely to carry a stable ID. 0.5, our judgment, 0.15 to 1.2, the template's bound.",
+      "explainer": "How far the catastrophe-relevant part of the record changes what platforms, payment networks, operators, developers and other agents do, against Rethink Priorities' typical small projects (misuse and misalignment presets). Reference class, the nearest registries: KnowThat.ai, a check-before-access registry, has 214 reporting operators and 8,400+ reports, against tens of thousands of companies deploying agents, about 1% of them, and no payment network is known to query it; AIR's 529 verified incidents are read and cited, but nothing shows a platform refusing an agent on them; on ERC-8004 most feedback is Sybil. A typical project's uptake (1) would need a few large gatekeepers (a payment network, a major agent platform) to query the record; the nearest registries show a few percent of operators, so about a third of that. For uptake: payment networks already require agents to register keys, so the hooks to refuse a flagged agent exist; Chan et al. propose this link. Against: platforms keep their own closed risk scores, a bad actor can drop an identity, and the agents most relevant to catastrophe are the least likely to carry a stable ID. 0.35, our judgment, 0.1 to 1 (nothing shows uptake above a typical project's; a payment network querying the record would reach it).",
       "source": {
-        "title": "Xiong, Li, Wei, Wang, Knottenbelt and Wang, Can Trustless Agents Be Trusted? An Empirical Study of the ERC-8004 Decentralized AI Agent Ecosystem, arXiv:2606.26028 (v3, October 2026)",
-        "url": "https://arxiv.org/abs/2606.26028",
-        "quote": "15.8%, 77.9%, and 86.8% of rated agents, respectively, are left with no valid feedback",
-        "note": "After removing reviewers flagged for coordinated Sybil behaviour (73.5%, 59.2% and 90.6% of reviewers on Ethereum, BSC and Base); only 3%, 4% and 15% of registrations exposed a valid registration file with a live endpoint. From the abstract.",
-        "retrieved": "2026-12-08"
+        "title": "KnowThat.ai (Know That Agent, powered by Vouched), agent reputation registry",
+        "url": "https://knowthat.ai",
+        "retrieved": "2026-12-08",
+        "quote": "Look up any agent's trust score, verification status, and behavioral history before granting access.",
+        "note": "Two API calls: a reputation check before access and a behaviour report after; the page lists 8,400+ behaviour reports and 214 reporting operators."
       }
     },
     {
@@ -1608,8 +1676,16 @@
       "section": "adjustments",
       "label": "AI field work: how far the typical project's effect applies",
       "format": "multiple",
-      "explainer": "The share of the recorded misbehaviour that bears on catastrophe × how far that part's uptake beats or trails Rethink Priorities' typical small project: about {{row:ai_evidence_adj}}.",
-      "formula": "catastrophe_relevant_share * uptake_adj"
+      "explainer": "Each part's own share of the recorded misbehaviour that bears on catastrophe, weighted by the part's share of the deaths averted (ai_misuse_value_share), × how far the record's uptake beats or trails Rethink Priorities' typical small project: about {{row:ai_evidence_adj}}. With ai_misuse_cost_share the share of all the record's work, this is exactly each part's value × its own relevance: a doubt about one part sits on that part, not a blend.",
+      "formula": "(ai_misuse_value_share * catastrophe_relevant_share + (1 - ai_misuse_value_share) * autonomous_relevant_share) * uptake_adj"
+    },
+    {
+      "id": "ai_misuse_relevant_value_share",
+      "section": "adjustments",
+      "label": "Share of the catastrophe-relevant deaths averted that come from the misuse part",
+      "format": "percent",
+      "formula": "ai_misuse_value_share * catastrophe_relevant_share / (ai_misuse_value_share * catastrophe_relevant_share + (1 - ai_misuse_value_share) * autonomous_relevant_share)",
+      "explainer": "The misuse part's share of the value after each part's own catastrophe-relevant share: about {{row:ai_misuse_relevant_value_share}}. It weights the two parts' counterfactuals and credit shares, so each is weighted by where the value counted lies."
     },
     {
       "id": "bio_evidence_adj",
@@ -1687,7 +1763,7 @@
       "label": "Share of the deaths averted that come from the misuse part",
       "format": "percent",
       "formula": "ai_misuse_cost_share * (@catastrophe.ai_misuse_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_misuse_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) / ai_deaths_per_million",
-      "explainer": "The misuse part's deaths over all the deaths a typical $1 million of the work averts: about {{row:ai_misuse_value_share}}. Nearly all of the value is in the misuse part, because Rethink Priorities' typical misuse project cuts deaths in catastrophes the world survives far more per dollar than its misalignment project; so that part takes its own counterfactual and credit."
+      "explainer": "The misuse part's deaths over all the deaths a typical $1 million of the work averts, before each part's relevance share: about {{row:ai_misuse_value_share}}. Rethink Priorities' typical misuse project cuts deaths in catastrophes the world survives far more per dollar than its misalignment project, so this weights the parts' relevance shares in ai_evidence_adj, and each part takes its own counterfactual and credit."
     },
     {
       "id": "misuse_counterfactual",
@@ -1696,18 +1772,18 @@
       "label": "Share of the record of operators' misuse no one else would keep",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.6
+        "low": 0.07,
+        "best": 0.2,
+        "high": 0.45
       },
       "kind": "judgment",
-      "explainer": "The identity layer is being built commercially and will be built anyway: Visa's Trusted Agent Protocol and Mastercard's Agent Pay on Cloudflare's Web Bot Auth (the source), A2A's signed Agent Cards, Know Your Agent products with their own reputation directories (Vouched), the open ERC-8004 registries, the W3C and OpenID Foundation groups and NIST's project. Payment networks and fraud vendors will also score agents on fraud for their own customers, privately. What the new charity adds is a public, verified incident record that any platform or agent can query, across networks, and that no one sells. 30%, our judgment, 10% to 60%: most fraud-relevant misuse will be caught by the networks' own scores.",
+      "explainer": "The identity layer is being built commercially and will be built anyway: Visa's Trusted Agent Protocol and Mastercard's Agent Pay on Cloudflare's Web Bot Auth, A2A's signed Agent Cards, Know Your Agent products, the open ERC-8004 registries, the W3C and OpenID Foundation groups and NIST's project. A behaviour record of agents' misuse exists too: KnowThat.ai (Vouched) is a reputation registry where operators check an agent's trust score, verification status and behavioural history before granting access and report its behaviour afterwards, in two API calls, with 8,400+ reports from 214 reporting operators (the source); payment networks and fraud vendors also score agents on fraud for their own customers, privately. What is still missing, and what the new charity adds: verification of reports against Sybil attacks and whitewashing by identity churn, linkage of an operator's agents across networks, and a nonprofit record under an open licence. 20%, our judgment, 7% to 45%: a commercial check-before-access registry already covers much of misuse reporting.",
       "source": {
-        "title": "Cloudflare, Securing agentic commerce: helping AI Agents transact with Visa and Mastercard (October 2025)",
-        "url": "https://blog.cloudflare.com/secure-agentic-commerce/",
-        "quote": "Both Visa and Mastercard protocols require agents to register and have their public keys",
-        "note": "Visa's Trusted Agent Protocol and Mastercard's Agent Pay both build on Cloudflare's Web Bot Auth; each network keeps its own directory of registered agents; American Express uses Web Bot Auth too.",
-        "retrieved": "2026-12-08"
+        "title": "KnowThat.ai (Know That Agent, powered by Vouched), agent reputation registry",
+        "url": "https://knowthat.ai",
+        "retrieved": "2026-12-08",
+        "quote": "Look up any agent's trust score, verification status, and behavioral history before granting access.",
+        "note": "Two API calls: a reputation check before access and a behaviour report after; the page lists 8,400+ behaviour reports and 214 reporting operators."
       }
     },
     {
@@ -1717,18 +1793,18 @@
       "label": "Share of the record of agents' own misbehaviour no one else would keep",
       "format": "percent",
       "value": {
-        "low": 0.2,
-        "best": 0.45,
-        "high": 0.75
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "Agents that deceive or exceed their mandate without their operator meaning them to are watched by fewer: developers see their own models' incidents, the AI Incident Database and the OECD's monitor log public ones by system and company (the source), not by agent or operator, and no one ties them to the agents' IDs. 45%, our judgment, 20% to 75%.",
+      "explainer": "Agents that deceive or exceed their mandate without their operator meaning them to are watched by more than one record: Enkrypt AI's Agent Incident Registry (AIR) keeps a verified, public record of agent incidents, one per event, each checked against a source and filterable by vendor (529 by September 2026, the source); developers see their own models' incidents; the AI Incident Database and the OECD's monitor log public ones by system and company. What none does: tie the incidents to agent IDs and operators across networks, under an open licence. 30%, our judgment, 15% to 60%.",
       "source": {
-        "title": "OECD.AI, Overview and methodology of the AI Incidents and Hazards Monitor",
-        "url": "https://oecd.ai/en/incidents-methodology",
-        "quote": "The AIM detects AI incidents and hazards from reputable international news outlets.",
-        "note": "Fed by Event Registry's news feed and classified with language models; records incidents by system and company, not by agent instance or operator.",
-        "retrieved": "2026-12-08"
+        "title": "Enkrypt AI, Agent Incident Registry (AIR): About",
+        "url": "https://air.enkryptai.com/about/",
+        "retrieved": "2026-12-08",
+        "quote": "AIR is a verified registry of incidents involving AI agents: one numbered, permanent record per event.",
+        "note": "Each record needs a source read in full and a verbatim quote; unverifiable reports are quarantined. Anaconda's announcement (22 September 2026, https://www.anaconda.com/blog/agent-incident-registry): '529 verified AI agent incidents', kept 'as a public resource'. Reuse of the dataset needs Enkrypt AI's permission."
       }
     },
     {
@@ -1737,7 +1813,7 @@
       "label": "AI field work: share of the work no one else would have done now",
       "format": "percent",
       "explainer": "The share of the work no one else would have done in the years counted, weighted by where the value lies: the agents' own misbehaviour at its own share, operators' misuse at misuse_counterfactual. About {{row:ai_counterfactual_adj}}.",
-      "formula": "(1 - ai_misuse_value_share) * autonomous_counterfactual + ai_misuse_value_share * misuse_counterfactual"
+      "formula": "(1 - ai_misuse_relevant_value_share) * autonomous_counterfactual + ai_misuse_relevant_value_share * misuse_counterfactual"
     },
     {
       "id": "bio_counterfactual_adj",
@@ -1857,7 +1933,7 @@
       "label": "AI field work: this charity's share among those who worked for it",
       "format": "percent",
       "explainer": "The new charity's share among those who work alongside it for the same result, a trusted public record of agents' behaviour: each part's credit share weighted by the work no one else would do in it, about {{row:ai_attribution_share_shared}}. The platforms, payment networks, operators and developers who act on the record are mobilised, covered by the mobiliser's share.",
-      "formula": "((1 - ai_misuse_value_share) * autonomous_counterfactual * attr_autonomous + ai_misuse_value_share * misuse_counterfactual * attr_misuse) / ai_counterfactual_adj"
+      "formula": "((1 - ai_misuse_relevant_value_share) * autonomous_counterfactual * attr_autonomous + ai_misuse_relevant_value_share * misuse_counterfactual * attr_misuse) / ai_counterfactual_adj"
     },
     {
       "id": "ai_attribution_share",
@@ -2091,15 +2167,15 @@
       "id": "unmodelled_benefits_adj",
       "domain": "signed",
       "section": "adjustments",
-      "label": "Benefits not modelled, as a share of modelled value",
+      "label": "Benefits and harms not modelled, as a share of modelled value (gross about +17% and −6%)",
       "format": "percent",
       "value": {
-        "low": -0.05,
-        "best": 0.12,
-        "high": 0.4
+        "low": -0.08,
+        "best": 0.11,
+        "high": 0.38
       },
       "kind": "judgment",
-      "explainer": "Good and harm beyond the catastrophes counted, net: (1) everyday fraud and scams by agents made costlier: about +10%, +3% to +30%, no anchor; (2) the record as early-warning evidence for researchers and regulators (patterns across a model family), about +5%, 0 to +15%; (3) standards that carry incident-history fields, about +2%; less (4) surveillance and privacy: a record that ties agents' behaviour to operators, and through them to people, can be misused by companies or governments, about −4%, −15% to 0; and (5) exclusion of small and open-source operators and false reports against honest ones, about −1%. +12% of the modelled value in all, our judgment, −5% to +40%.",
+      "explainer": "Good and harm beyond the catastrophes counted, gross about +17% of good and −6% of harm: (1) everyday fraud and scams by agents made costlier: about +10%, +3% to +30%, no anchor; (2) the record as early-warning evidence for researchers and regulators (patterns across a model family), about +5%, 0 to +15%; (3) standards that carry incident-history fields, about +2%; less (4) surveillance and privacy below catastrophe: a record that ties agents' behaviour to operators, and through them to people, can be misused by companies or governments, about −4%, −15% to 0; (5) exclusion of small and open-source operators and false reports against honest ones, about −1%; and (6) safety-washing: an industry reputation layer offered as a substitute for binding rules, about −1%, −3% to 0. Net +11% of the modelled value, our judgment, −8% to +38%. The power-concentration harm of verified IDs is in hazard_harm_share.",
       "side_effect": "added",
       "source": {
         "title": "Chan, Kolt, Wills, Anwar, Schroeder de Witt, Rajkumar, Hammond, Krueger, Heim and Anderljung, IDs for AI Systems, arXiv:2406.12137 (v3, October 2024)",
@@ -2116,13 +2192,19 @@
       "label": "Harm: speeding up dangerous capabilities, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.15,
-        "best": -0.025,
+        "low": -0.4,
+        "best": -0.1,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire: trust infrastructure makes it easier to let agents transact, so agents are deployed sooner and with more autonomy, a small push to the pace of AI deployment. −2.5%, down to −15%, our judgment (the commercial identity layer does most of this anyway; the record's own push is small).",
-      "side_effect": "added"
+      "explainer": "Beyond a typical project's backfire: trust infrastructure makes it easier to let agents transact and act on their own, so agents are deployed sooner and with more autonomy; payment networks build agent trust precisely to unlock agentic commerce. The push comes from the whole record, while the benefit counts only the catastrophe-relevant part (8% of misuse, 30% of agents' own misbehaviour), so as a share of the modelled value the harm is larger than its share of the work. Reference class: for work whose output eases AI deployment, our judgments put this harm at −4% to −12% of value that is not diluted to a catastrophe-relevant part. −10%, our judgment, −40% (the record is a main reason platforms let agents transact) to 0 (the commercial identity layer would unlock the same anyway).",
+      "side_effect": "added",
+      "source": {
+        "title": "Cloudflare, Securing agentic commerce: helping AI Agents transact with Visa and Mastercard (October 2025)",
+        "url": "https://blog.cloudflare.com/secure-agentic-commerce/",
+        "retrieved": "2026-12-08",
+        "quote": "Both Visa and Mastercard protocols require agents to register and have their public keys"
+      }
     },
     {
       "id": "hazard_harm_share",
@@ -2131,12 +2213,12 @@
       "label": "Harm: false trust and gaming, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.2,
-        "best": -0.06,
+        "low": -0.3,
+        "best": -0.12,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire: (1) false trust: a clean record on a new or bought identity reads as safe, and platforms that rely on the record may check less themselves, about −4%; (2) gaming: Sybil reports and identity churn (the source found most reviewers on ERC-8004 to be Sybils), and capable agents learning to behave well only where they are watched, about −2%. −6%, down to −20%, our judgment.",
+      "explainer": "Beyond a typical project's backfire: (1) false trust and identity churn: a clean record on a new or bought identity reads as safe, platforms that rely on the record check less themselves, and Sybil reports swamp honest ones (on the open ERC-8004 registry most reviewers were coordinated Sybils and most rated agents on two of three chains were left with no valid feedback, the source), about −5%; (2) strategic good behaviour: a capable deceptive agent builds a clean record and is given more trust and autonomy before it defects, the reputation layer's main catastrophe-relevant failure, about −5%; (3) verified agent IDs plus behaviour records as infrastructure for a state or a few companies to decide who may run agents, a power-concentration path, about −2%. −12%, down to −30%, our judgment.",
       "side_effect": "added",
       "source": {
         "title": "Xiong, Li, Wei, Wang, Knottenbelt and Wang, Can Trustless Agents Be Trusted? An Empirical Study of the ERC-8004 Decentralized AI Agent Ecosystem, arXiv:2606.26028 (v3, October 2026)",
