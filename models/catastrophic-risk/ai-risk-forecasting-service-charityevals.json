@@ -1347,7 +1347,7 @@
       "section": "effect",
       "label": "Philanthropic grants for AI safety a year (US dollars)",
       "format": "usd",
-      "explainer": "The yearly grants of the philanthropic funders of AI safety the service's forecasts could inform, in the years it informs (years two to five, about 2028 to 2031): the shared figure (facts: catastrophe.ai_safety_grants_per_year), with the source moved there unchanged. The field gave about $570M in 2025 and expects about $1.85B in 2026 (the bulletin's table); best guess $1B, the largest funder's stated $1B for catastrophic risks in 2026, which the bulletin counts as AI safety, and the inflow model's about $0.92B deployed in 2028; $400M (the largest funder's 2025 grants alone, no growth) to $2B (the bulletin's 2026 expectations summed, held). funder_share_bearing then keeps only the grants a forecast question bears on.",
+      "explainer": "The yearly grants of the philanthropic funders of AI safety the service's forecasts could inform, in the years it informs (years two to five, about 2028 to 2031): the shared figure (facts: catastrophe.ai_safety_grants_per_year), about {{row:funder_grants_per_year}}, from the AI Safety Funder Bulletin's figures (about $570M in 2025, about $1.85B expected in 2026, about $1.5B net of repeats and of the largest funder's biosecurity part) and an inflow model's about $0.92B for 2028. funder_share_bearing then keeps only the grants a forecast question bears on.",
       "formula": "@catastrophe.ai_safety_grants_per_year"
     },
     {
@@ -1368,15 +1368,10 @@
       "id": "funder_choice_gain",
       "domain": "share",
       "section": "effect",
-      "label": "Gain in those grants' value from a better-informed choice",
+      "label": "Gain in those grants' value if the forecast question were known",
       "format": "percent",
-      "value": {
-        "low": 0.005,
-        "best": 0.02,
-        "high": 0.1
-      },
-      "kind": "judgment",
-      "explainer": "How much better the grants turning on a forecast question are when the funder knows the answer better. No AI-specific anchor; borrowed from the site's value-of-information runs on animal-welfare funding, where perfect knowledge of the shared figures would make a funder's portfolio about 1.5% (best ten grantees) to 17% (top five) better, and real forecasts give part of perfect knowledge. 2%, our judgment, 0.5% to 10%."
+      "explainer": "How much better a grant whose choice turns on a forecast question becomes when the funder knows the answer: the shared figure (facts: catastrophe.forecast_grant_choice_gain), about {{row:funder_choice_gain}}, anchored on the site's value-of-information runs on animal-welfare funding, no AI-specific anchor. It is the full value of knowing; the service's part of it is funder_gain_realised.",
+      "formula": "@catastrophe.forecast_grant_choice_gain"
     },
     {
       "id": "funder_gain_realised",
@@ -1408,13 +1403,8 @@
       "section": "effect",
       "label": "Share of the funders' marginal AI safety dollars against misuse",
       "format": "percent",
-      "value": {
-        "low": 0.05,
-        "best": 0.1,
-        "high": 0.2
-      },
-      "kind": "judgment",
-      "explainer": "The better-chosen grants are valued as typical AI safety dollars at the funders' portfolio mix of misuse and misalignment work, never at the gap between the two presets (a choice moving money from misalignment to misuse work valued at that gap would count it about a hundred times). Anchor: MATS's published mentor tracks (https://www.lesswrong.com/posts/LvswJts75fnpdjAEj/mats-mentor-selection; Winter 2024-25: 'Evaluations: 17 scholars (22%)'), a fair picture of the AI safety field's mix; that about half of the evaluations work is on misuse, the rest misalignment work, is our judgment. 10%, our judgment, 5% to 20%."
+      "explainer": "The better-chosen grants are valued as typical AI safety dollars at the funders' portfolio mix of misuse and misalignment work, never at the gap between the two presets (a choice moving money from misalignment to misuse work valued at that gap would count it about a hundred times): the shared figure (facts: catastrophe.ai_safety_grants_misuse_share), about {{row:funder_misuse_share}}.",
+      "formula": "@catastrophe.ai_safety_grants_misuse_share"
     },
     {
       "id": "funder_counterfactual_adj",
