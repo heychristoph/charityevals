@@ -1,6 +1,6 @@
 # Audit: compassion-in-world-farming-charityevals-other, round 4
 Result: 0.02874 ced/$ = 0.00007625 years of healthy life per 1,000 dollars (range 0.00001231–0.0003667, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.002194 (×0.0348). Verdict: pass.
-Model-sha: c9fd78b305c0d64bb812db07440a5d3f840ce5ed8c2c0503cc783e93f05a0466
+Model-sha: a9a3b2bd0c494c6ffb8e92aeaa69beda33f7435afa98d711f054ee6acd2fe51f
 Rules: 0.9.2
 Scope: unchanged from round 2 (the other campaigns, year to 31 March 2026). Not re-audited.
 Preflight: pass (no blocking line); the known low about the out-of-date simulation (`npx tsx scripts/summaries.ts`), expected.
@@ -30,3 +30,5 @@ No open high or medium.
 
 ## Drivers
 Unchanged from round 3: the shared `mobiliser_share`, `win_years_counted`, `missing_data_discount`, `daly_per_sad` and the fish welfare range lead the tornado; the finance branch's own `bb_counterfactual_adj`, `bb_hen_share_moved` and `bb_attribution_share_shared` are judgments inside the benchmark branch.
+
+Re-stamped (8 Dec 2026): Relabel ced_chicken_2025 to include enriched-cage hens (r4 low; text only). Mechanical: headline unchanged, against 6621ba98.
