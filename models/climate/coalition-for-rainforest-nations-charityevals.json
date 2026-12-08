@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "coalition-for-rainforest-nations",
   "owner": "charityevals",
-  "summary": "The Coalition for Rainforest Nations helps rainforest countries in the UN climate talks, trains their teams to measure and report their forest results so they can be paid for cutting deforestation, and helps them sell forest carbon credits under Article 6 of the Paris Agreement. We model all of its 2024 programme spending ($4.0 million) in three branches: the forest kept by donors' results-based payments; the forest kept by credit sales, less the extra emissions of buyers who count the credits against their own targets; and the climate-finance goal agreed at COP29, its adaptation money valued as aid and its mitigation money in tonnes. The result is a small net harm, close to zero, and nearly all of it is the finance goal: some climate finance is aid moved from health, education and other development work into mitigation, which is worth far less in healthy years, and at the best guesses the aid lost slightly outweighs the new adaptation aid and the mitigation gained, with its cleaner air. The share of the goal's money that is new aid decides the sign: at about half new the result is zero, and above it positive. The forest branches rest on one evaluation, Norway's payments to Guyana, credit CfRN with its small share of all the money behind the forest kept, and are small; the credit sales are a small net harm. Every branch takes the missing-data discount, and the result is mostly uncertainty: in the simulation it is harmful in about three draws of five.",
+  "summary": "The Coalition for Rainforest Nations helps rainforest countries in the UN climate talks, trains their teams to measure and report their forest results so they can be paid for cutting deforestation, and helps them sell forest carbon credits under Article 6 of the Paris Agreement. We model all of its 2024 programme spending ($4.0 million) in three branches: the forest kept by donors' results-based payments; the forest kept by credit sales, less the extra emissions of buyers who count the credits against their own targets; and the climate-finance goal agreed at COP29, its adaptation money valued as aid and its mitigation money in tonnes. The result is a small net harm, close to zero, and nearly all of it is the finance goal: some climate finance is aid moved from health, education and other development work into mitigation, which is worth far less in healthy years, and at the best guesses the aid lost slightly outweighs the new adaptation aid and the mitigation gained, with its cleaner air. The share of the goal's money that is new aid decides the sign: at about half new the result is zero, and above it positive. The forest branches rest on one evaluation, Norway's payments to Guyana, credit CfRN with its small share of all the money behind the forest kept, and are small; they count the forest's carbon and disease risk, what intact forest does for people (its pollination, and its share of the risk that ecosystems break down) and the species it holds, for their own sake at a value the reader sets, which at the default takes about a third off the harm; the credit sales are a small net harm. Every branch takes the missing-data discount, and the result is mostly uncertainty: in the simulation it is harmful in about three draws of five.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Coalition for Rainforest Nations",
@@ -108,7 +108,46 @@
       "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
     }
   ],
-  "story": {"sentence":"$1,000 helps rainforest countries get paid for protecting forests, keeping **{1000 * donor_cost_share * tco2e_bridged / cost_total} tonnes of CO₂** out of the air.","questions":{"fin_new_aid_share":"How much of the new climate-finance money is truly new, not taken from other aid?","fin_rebadged_share":"Of the money that isn't new, how much is just relabelled and spent the same way?","fin_adaptation_share":"How much of the money goes to helping people adapt rather than cutting emissions?","fin_others_resources_per_year":"How much do all the other groups on this goal spend each year?","fin_added_by_goal_share":"How much of the rise in climate finance does the goal itself cause?"},"steps":[{"total":"1000|$","text":"given to the Coalition for Rainforest Nations"},{"op":"× {donor_cost_share * tco2e_bridged / cost_total}","text":"tonnes of CO₂ kept out per dollar, by tipping the talks"},{"total":"1000 * donor_cost_share * tco2e_bridged / cost_total","text":"tonnes of CO₂ kept out of the air"},{"op":"× {1000 * donor_cost_share * dalys_from_tco2e * leverage_funging_adj / cost_total / (1000 * donor_cost_share * tco2e_bridged / cost_total)}","text":"years of healthy life spared from heat for each tonne"},{"total":"1000 * donor_cost_share * dalys_from_tco2e * leverage_funging_adj / cost_total","text":"years of healthy life from a cooler climate"},{"op":"+ {result - 1000 * donor_cost_share * dalys_from_tco2e * leverage_funging_adj / cost_total|y}","text":"from the finance's cost to payers and the aid it displaces"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {
+    "sentence": "$1,000 helps rainforest countries get paid for protecting forests, keeping **{1000 * donor_cost_share * tco2e_bridged / cost_total} tonnes of CO₂** out of the air.",
+    "questions": {
+      "fin_new_aid_share": "How much of the new climate-finance money is truly new, not taken from other aid?",
+      "fin_rebadged_share": "Of the money that isn't new, how much is just relabelled and spent the same way?",
+      "fin_adaptation_share": "How much of the money goes to helping people adapt rather than cutting emissions?",
+      "fin_others_resources_per_year": "How much do all the other groups on this goal spend each year?",
+      "fin_added_by_goal_share": "How much of the rise in climate finance does the goal itself cause?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to the Coalition for Rainforest Nations"
+      },
+      {
+        "op": "× {donor_cost_share * tco2e_bridged / cost_total}",
+        "text": "tonnes of CO₂ kept out per dollar, by tipping the talks"
+      },
+      {
+        "total": "1000 * donor_cost_share * tco2e_bridged / cost_total",
+        "text": "tonnes of CO₂ kept out of the air"
+      },
+      {
+        "op": "× {1000 * donor_cost_share * dalys_from_tco2e * leverage_funging_adj / cost_total / (1000 * donor_cost_share * tco2e_bridged / cost_total)}",
+        "text": "years of healthy life spared from heat for each tonne"
+      },
+      {
+        "total": "1000 * donor_cost_share * dalys_from_tco2e * leverage_funging_adj / cost_total",
+        "text": "years of healthy life from a cooler climate"
+      },
+      {
+        "op": "+ {result - 1000 * donor_cost_share * dalys_from_tco2e * leverage_funging_adj / cost_total|y}",
+        "text": "from the finance's cost to payers and the aid it displaces"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
   "rows": [
     {
       "id": "program_expenses",
@@ -710,7 +749,7 @@
       "format": "number",
       "unit": "t CO₂ / ha",
       "formula": "@climate.tropical_primary_loss_emissions_2023 / @climate.tropical_primary_loss_2023_ha",
-      "explainer": "The tropics' average, 2.4 billion tonnes over 3.7 million hectares lost in 2023 (about {{row:tco2_per_ha_lost}} tonnes a hectare; World Resources Institute, the shared figures every forest model reads). Only used to turn tonnes into hectares for the pandemic-risk rows."
+      "explainer": "The tropics' average, 2.4 billion tonnes over 3.7 million hectares lost in 2023 (about {{row:tco2_per_ha_lost}} tonnes a hectare; World Resources Institute, the shared figures every forest model reads). Only used to turn tonnes into hectares, for the pandemic-risk, ecosystem and species rows."
     },
     {
       "id": "tco2e_per_hectare_year",
@@ -1094,6 +1133,200 @@
       "explainer": "The site's one count of future generations (docs/normalization.md 2.19): the healthy years of people not yet born, discounted for ever at the shared rate. People alive now die in the catastrophe and are counted as deaths, so this stream rises from nothing to the long-run population over one lifetime (@catastrophe.life_expectancy_now) and then runs on: about 8 years at the default 4%, about 960 at the 0.1% floor. Fixed; don't edit."
     },
     {
+      "id": "eco_intactness_lost",
+      "section": "effect",
+      "label": "Ecosystems: share of a hectare's wildlife intactness lost when it is converted",
+      "format": "percent",
+      "formula": "@ecosystem.intactness_lost_intensive",
+      "explainer": "What these hectares would become if lost: cleared for crops or cattle pasture, the main fate of tropical forest lost: GLOBIO's intensive cropland and pasture (0.725: about a quarter of the original wildlife is left). It turns hectares kept into intact hectares kept, the unit the ecosystem rows count in (docs/normalization.md 2.28)."
+    },
+    {
+      "id": "rbf_intact_ha",
+      "section": "effect",
+      "label": "Results-based finance: intact hectares kept (before credit)",
+      "format": "number",
+      "formula": "rbf_ha_per_year * protection_years * eco_intactness_lost",
+      "unit": "ha",
+      "explainer": "The branch's hectares of lasting loss avoided, discounted like its tonnes, × the intactness a conversion destroys."
+    },
+    {
+      "id": "rbf_amazon_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Results-based finance: share of these hectares in the Amazon basin",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.4,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "The payments counted are all REDD+ results-based payments, to rainforest nations on three continents. The largest by far is Brazil's Amazon Fund (Norway, Germany); with Guyana's (about 5% of the total, in the Guiana Shield, counted with the Amazon as RAISG maps it), Colombia's and Ecuador's Amazon results they come to roughly two fifths. No split of the forest kept is published: our judgment, 40% (10% to 80%)."
+    },
+    {
+      "id": "itmo_intact_ha",
+      "section": "effect",
+      "label": "Carbon markets: intact hectares kept (before credit)",
+      "format": "number",
+      "formula": "itmo_ha_per_year * protection_years * eco_intactness_lost",
+      "unit": "ha",
+      "explainer": "The branch's hectares of lasting loss avoided, discounted like its tonnes, × the intactness a conversion destroys."
+    },
+    {
+      "id": "itmo_amazon_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Carbon markets: share of these hectares in the Amazon basin",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.4,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "As for results-based finance: the same countries sell the credits. Our judgment, 40% (10% to 80%)."
+    },
+    {
+      "id": "eco_intact_ha_kept",
+      "section": "effect",
+      "label": "Ecosystems: intact hectares kept, after each branch's credit",
+      "format": "number",
+      "formula": "rbf_intact_ha * rbf_credit + itmo_intact_ha * itmo_credit",
+      "unit": "ha",
+      "explainer": "The forest branches' intact hectares, each × its branch's credit, as their tonnes and pandemic risk are counted. Other branches keep no countable hectares: marine and freshwater work has no sourced intactness unit (none counted)."
+    },
+    {
+      "id": "eco_amazon_intact_ha_kept",
+      "section": "effect",
+      "label": "Ecosystems: of those, intact hectares in the Amazon basin",
+      "format": "number",
+      "formula": "rbf_intact_ha * rbf_credit * rbf_amazon_share + itmo_intact_ha * itmo_credit * itmo_amazon_share",
+      "unit": "ha",
+      "explainer": "The hectares that also carry the Amazon's own tipping risk. Boreal forest, coral reefs and other biomes with no published threshold and damage estimate: none counted."
+    },
+    {
+      "id": "eco_service_weight",
+      "section": "effect",
+      "label": "Ecosystems: pollination these hectares give, relative to an average intact hectare",
+      "format": "number",
+      "formula": "@ecosystem.pollination_weight_remote_forest",
+      "explainer": "Remote forest: pollinators forage within a few kilometres, so forest far from fields serves few crops (@ecosystem.pollination_weight_remote_forest, 0.3 of an average intact hectare; our judgment). No measured local service of these hectares is counted elsewhere in the model, so the service counts here."
+    },
+    {
+      "id": "eco_harm_years",
+      "section": "effect",
+      "label": "Ecosystems: years of lost services counted, discounted",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, @ecosystem.harm_years_counted)",
+      "unit": "years",
+      "explainer": "The years a converted hectare's services stay lost (@ecosystem.harm_years_counted), discounted at the shared rate. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "eco_service_dalys_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: healthy years of pollination an intact hectare gives",
+      "format": "small",
+      "formula": "@ecosystem.pollination_dalys_per_year_if_lost * eco_harm_years / @ecosystem.intact_ha_remaining * eco_service_weight",
+      "unit": "DALYs / ha",
+      "explainer": "The health lost a year if all pollinators went (Smith et al. 2015), spread over the world's intact hectares, for the years counted, times these hectares' weight. The one measured service: no fragility multiplier."
+    },
+    {
+      "id": "eco_partial_uov_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: a collapse of some services worldwide, per intact hectare (units of value)",
+      "format": "small",
+      "formula": "@ecosystem.partial_collapse_chance_by_2050 / @ecosystem.intact_ha_lost_by_2050 * @ecosystem.partial_collapse_gdp_loss_share * @catastrophe.world_population_now * $uov_per_ln_consumption * eco_harm_years * (1 + $discount_rate) ^ -@ecosystem.partial_collapse_delay_years",
+      "unit": "units of value / ha",
+      "explainer": "The chance that wild pollination, sea fisheries and native timber fail together by 2050, spread evenly over the intact hectares set to be lost by then, times the World Bank's income loss: that share of a year's income for everyone alive, valued like every income change on the site, for the years counted, discounted over the wait. Income only: pollination's health loss is the row above. Spread over land hectares only, although the World Bank's scenario includes sea fisheries and part of the land lost by 2050 is lost to warming: a stated simplification that counts a land hectare's share high (facts: ecosystem.partial_collapse_chance_by_2050). Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "eco_amazon_uov_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: Amazon dieback, per intact Amazon hectare (units of value)",
+      "format": "small",
+      "formula": "@ecosystem.amazon_land_use_share_of_tipping / @ecosystem.amazon_threshold_width_ha * @ecosystem.amazon_dieback_damage_usd_per_year / @ecosystem.brazil_gdp_per_person_usd_2015 * $uov_per_ln_consumption * pv_annuity_due(1, $discount_rate, @ecosystem.amazon_dieback_damage_years) * (1 + $discount_rate) ^ -@ecosystem.amazon_dieback_delay_years",
+      "unit": "units of value / ha",
+      "explainer": "The chance that one more hectare cleared tips the Amazon into dieback (the share of the risk clearing drives, over the hectares across the threshold's range), times the yearly damage (Lapola et al. 2018) in years of Brazilian income, valued like every income change, for the study's 30 years, discounted over the wait. Income only: no study gives a dieback's deaths (none counted); its carbon is the tonnes'. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "eco_other_biome_uov_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: tipping of other biomes (boreal forest, coral reefs), per intact hectare: none counted",
+      "format": "small",
+      "formula": "0",
+      "unit": "units of value / ha",
+      "explainer": "Other biomes may have thresholds of their own; no published threshold and damage estimate was found for any (boreal forest, coral reefs, the Congo basin), so none is counted: a row at 0 so it shows (docs/normalization.md 2.28)."
+    },
+    {
+      "id": "eco_fragility",
+      "section": "effect",
+      "label": "Ecosystems: harm of the next hectare lost, relative to the average one so far",
+      "format": "number",
+      "formula": "@ecosystem.fragility_marginal_vs_average",
+      "explainer": "How much more harm the next hectare lost does than the average of the hectares the breakdown terms (a collapse of services, Amazon dieback) spread their chance over: 1 (facts: ecosystem.fragility_marginal_vs_average), since those terms already look forward over the hectares still to be lost. Never on the measured service. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "eco_uov_per_intact_ha",
+      "section": "effect",
+      "label": "Ecosystems: breakdown risk an intact hectare carries anywhere (units of value)",
+      "format": "small",
+      "formula": "eco_fragility * (eco_partial_uov_per_intact_ha + eco_other_biome_uov_per_intact_ha)",
+      "unit": "units of value / ha",
+      "explainer": "The worldwide terms (a collapse of some services; other biomes at 0), times the fragility multiplier. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "ecosystem_uov",
+      "section": "effect",
+      "label": "Ecosystems: breakdown risk averted (units of value, after credit)",
+      "format": "number",
+      "formula": "eco_intact_ha_kept * eco_uov_per_intact_ha + eco_amazon_intact_ha_kept * eco_fragility * eco_amazon_uov_per_intact_ha",
+      "unit": "units of value",
+      "explainer": "Intact hectares kept × what each carries; the Amazon term only for the Amazon's share. Enters the units-of-value bridge, so it moves with the income and value-of-life settings like every other outcome."
+    },
+    {
+      "id": "ecosystem_dalys",
+      "section": "effect",
+      "label": "Ecosystems: pollination kept (healthy years, after credit)",
+      "format": "number",
+      "formula": "eco_intact_ha_kept * eco_service_dalys_per_intact_ha",
+      "unit": "DALYs",
+      "explainer": "Intact hectares kept × the pollination each gives. Counted directly in healthy years."
+    },
+    {
+      "id": "eco_species_richness_weight",
+      "section": "effect",
+      "label": "Species: how rich in species these hectares are, relative to average land",
+      "format": "number",
+      "formula": "@nature.richness_tropical_forest_vs_average",
+      "explainer": "Tropical forest: about 3.5 times the species of average land per hectare (facts: nature.richness_tropical_forest_vs_average), a judgment from the usual figure that half of land species live in tropical forests. A model sets only which of the two shared figures its land takes."
+    },
+    {
+      "id": "eco_species_per_intact_ha",
+      "section": "effect",
+      "label": "Species: species-equivalents lost per intact hectare converted",
+      "format": "small",
+      "formula": "@nature.species_share_lost_per_ha * @nature.species_total * eco_species_richness_weight",
+      "unit": "species / ha",
+      "explainer": "The share of the world's species lost per hectare of natural land converted (the species-area rule of thumb, checked against the LIFE metric; facts: nature.species_share_lost_per_ha) × all species (nature.species_total) × how rich these hectares are. Habitat-driven loss only: what warming does to species is in the tonnes. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "species_kept",
+      "section": "effect",
+      "label": "Species kept from extinction (species-equivalents)",
+      "format": "small",
+      "formula": "eco_intact_ha_kept * eco_species_per_intact_ha",
+      "explainer": "Intact hectares kept (after the same credit and wait as the other ecosystem rows) × the species-equivalents an intact hectare converted costs. Species-extinction-equivalents: a share of all species at risk × the species pool, the unit the tonnes and the diet models count in too. Wins for single species (a listing, a population kept) add none: no published measure gives their share of a species' extinction risk."
+    },
+    {
+      "id": "existence_dalys",
+      "section": "effect",
+      "label": "Species kept, at your value of a species' existence (healthy years)",
+      "format": "number",
+      "formula": "species_kept * $species_existence_value",
+      "unit": "DALYs",
+      "explainer": "Species-equivalents kept × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. A value judgment the reader sets; 0 there counts none. What species do for people is in the rows above. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
       "id": "future_dalys_averted",
       "section": "effect",
       "label": "Catastrophic risk: future generations' healthy years",
@@ -1103,14 +1336,14 @@
       "never_started": true
     },
     {
-        "id": "future_animal_harm",
-        "section": "effect",
-        "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
-        "format": "number",
-        "formula": "-((rbf_risk_years * rbf_credit + itmo_risk_years * itmo_credit) * future_share_lost * @catastrophe.world_population_long_run * future_years_per_person) * $lives_added * $animal_dalys_per_person_year_world",
-        "unit": "DALYs",
-        "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
-        "side_effect": "added"
+      "id": "future_animal_harm",
+      "section": "effect",
+      "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
+      "format": "number",
+      "formula": "-((rbf_risk_years * rbf_credit + itmo_risk_years * itmo_credit) * future_share_lost * @catastrophe.world_population_long_run * future_years_per_person) * $lives_added * $animal_dalys_per_person_year_world",
+      "unit": "DALYs",
+      "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
+      "side_effect": "added"
     },
     {
       "id": "dalys_per_person_year",
@@ -1142,7 +1375,7 @@
       "label": "Wild animals: days of disabling pain spared per animal-year",
       "format": "number",
       "formula": "0",
-      "explainer": "Not reached: the matching reach row is 0."
+      "explainer": "Not reached: the matching reach row is 0. The sign of a wild animal's welfare is unresolved (docs/normalization.md 2.28: Tomasik's argument that habitat loss reduces wild-animal suffering, against the answer that the net welfare of wild lives is 'unproven and unprovable'; Wild Animal Initiative treats it as open), so none is counted for or against keeping habitat."
     },
     {
       "id": "rbf_evidence_adj",
@@ -1413,14 +1646,14 @@
       "section": "adjustments",
       "label": "Results-based finance: healthy years before adjustments (weight for the averages)",
       "format": "number",
-      "formula": "abs(rbf_tco2e * tco2e_value_here + (rbf_uov_pandemic + rbf_payer_uov) * uov_value_here)"
+      "formula": "abs(rbf_tco2e * tco2e_value_here + (rbf_uov_pandemic + rbf_payer_uov) * uov_value_here + rbf_intact_ha * (eco_species_per_intact_ha * $species_existence_value + eco_service_dalys_per_intact_ha + (eco_uov_per_intact_ha + rbf_amazon_share * eco_fragility * eco_amazon_uov_per_intact_ha) * uov_value_here))"
     },
     {
       "id": "itmo_dalys_raw",
       "section": "adjustments",
       "label": "Carbon markets: healthy years before adjustments, ignoring sign (weight for the averages)",
       "format": "number",
-      "formula": "abs(itmo_tco2e * tco2e_value_here + (itmo_uov_pandemic + itmo_payer_uov) * uov_value_here)"
+      "formula": "abs(itmo_tco2e * tco2e_value_here + (itmo_uov_pandemic + itmo_payer_uov) * uov_value_here + itmo_intact_ha * (eco_species_per_intact_ha * $species_existence_value + eco_service_dalys_per_intact_ha + (eco_uov_per_intact_ha + itmo_amazon_share * eco_fragility * eco_amazon_uov_per_intact_ha) * uov_value_here))"
     },
     {
       "id": "fin_dalys_raw",
@@ -1600,7 +1833,7 @@
       "section": "bridges",
       "label": "Catastrophic risk, aid and public money, in units of value (credited)",
       "format": "number",
-      "formula": "livelihood_people * ln_gain_per_person_year * protection_years * $uov_per_ln_consumption + rbf_uov_pandemic * rbf_credit + itmo_uov_pandemic * itmo_credit + fin_uov * fin_credit + rbf_payer_uov * rbf_credit / rbf_evidence_adj + itmo_payer_uov * itmo_credit",
+      "formula": "livelihood_people * ln_gain_per_person_year * protection_years * $uov_per_ln_consumption + rbf_uov_pandemic * rbf_credit + itmo_uov_pandemic * itmo_credit + fin_uov * fin_credit + rbf_payer_uov * rbf_credit / rbf_evidence_adj + itmo_payer_uov * itmo_credit + ecosystem_uov",
       "unit": "uov",
       "explainer": "Each forest branch's pandemic deaths averted, the climate-finance goal's aid and the cost of the public money that pays for forest results and credits, each × its credit (the payments without the evidence step, which is about the tonnes); the template's income term stays, at 0 (no incomes are counted)."
     },
@@ -1643,7 +1876,7 @@
       "section": "bridges",
       "label": "Climate, in healthy years",
       "format": "number",
-      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($uov_per_daly)",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly) / ($uov_per_daly)",
       "unit": "DALYs",
       "explainer": "The bridge from t CO₂e into healthy years (docs/normalization.md 2.6): fixed, don't edit."
     },
@@ -1668,7 +1901,7 @@
       "section": "outcome",
       "label": "Healthy years counted directly",
       "format": "number",
-      "formula": "health_people * dalys_per_person_year * protection_years + (future_dalys_averted + future_animal_harm)"
+      "formula": "health_people * dalys_per_person_year * protection_years + ecosystem_dalys + existence_dalys + (future_dalys_averted + future_animal_harm)"
     },
     {
       "id": "outcome_before_unmodelled",

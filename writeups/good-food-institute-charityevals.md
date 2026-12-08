@@ -1,6 +1,6 @@
 ### Summary
 
-The Good Food Institute (GFI) works to make plant-based, cultivated and fermentation-made foods good and cheap enough to replace part of the meat, seafood, milk and eggs people eat. Our model credits its 2024 spending with its share of what the whole alternative-protein field may achieve, and comes to **{{result}} years of healthy life per 1,000 dollars**. At the site's default weights most of that is the greenhouse gases and farm air pollution of the meat not produced, about a third the eaters' health, and under one percent the animals spared. Nothing in the chain is measured, so the figure is very uncertain.
+The Good Food Institute (GFI) works to make plant-based, cultivated and fermentation-made foods good and cheap enough to replace part of the meat, seafood, milk and eggs people eat. Our model credits its 2024 spending with its share of what the whole alternative-protein field may achieve, and comes to **{{result}} years of healthy life per 1,000 dollars**. At the site's default weights over half of that is the greenhouse gases and farm air pollution of the meat not produced, over a fifth the eaters' health, about a sixth the animals spared and about a tenth the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets). Nothing in the chain is measured, so the figure is very uncertain.
 
 ### What the charity does
 
@@ -46,7 +46,7 @@ The market share alternative proteins gain moves the result most, then the years
 
 ### What isn't modelled
 
-- Land freed from feed and grazing, and what grows back. That helps wild species, but the effect on wild animals' welfare could go either way.
+- Wild animals' welfare on the land freed from feed and grazing: the sign is unresolved (docs/normalization.md 2.28), so none is counted. The species themselves are counted (above).
 - Antibiotic resistance and pandemic risk from livestock.
 - Jobs and farm incomes that shift from meat to alternative proteins.
 

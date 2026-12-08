@@ -39,7 +39,7 @@ Every route by which the movement could do good or harm, listed before the chain
 | Copies elsewhere and what the field learns | catch-all | 3% | no anchor |
 | Members' wellbeing from belonging and its practices, households included | modelled | under 0.5% | about 1,200 years of taking part, a small causal gain in life satisfaction |
 | Members live longer from weekly attendance | modelled | under 0.5% | 26% lower yearly deaths in attendance studies, half of it causal |
-| Members go vegan: animals, climate, their own health | modelled | under 0.02% each | about 150 converts keeping the diet about four years |
+| Members go vegan: animals, climate, their own health, species on the land freed | modelled | under 0.02% each | about 150 converts keeping the diet about four years |
 | Members campaign for animals and climate | modelled | under 0.02% | about 25 hours a year from half of the members, valued as campaign work |
 | Members' households eat fewer animal products | catch-all | tiny | a share on the diet branch |
 | The movement keeps growing after year five on members' money | left out | about +15% | the rule every idea model follows: no reach bought after the budget counted |

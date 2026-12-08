@@ -19,6 +19,7 @@ Every route by which the idea could do good or harm, with its decision. The shar
 | Trained assistants offer a plant-based option to open food requests, and some users cook it: fewer animals farmed | modelled | 4% | the chain every other route below rides on |
 | The same meals cut greenhouse gases | modelled | 43% | the site's rule for diet change; China's meat mix from FAOSTAT |
 | The same meals improve eaters' health | modelled | 25% | the diet family's standard side effect; China's meat is mostly pork |
+| The same meals: species that can live on the land the meat would have used | modelled | 5% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
 | Food choices outside recipe and diet messages (shopping agents, attitudes) | catch-all | 7% | no count of these messages |
 | Apps and fine-tunes built on the open weights | catch-all | 14% | under a fifth; no count of derived apps' food traffic |
 | Users react against moralising answers | modelled (harm) | 4% | in the main chain |
@@ -60,7 +61,7 @@ A model trained in an environment that rewards care for animals answers some que
 - the missing-data discount (shared);
 - how many food answers change at all, and whether any developer adopts.
 
-The greenhouse gases and the eaters' health are most of the result, so the weight of an animal against a person matters little here.
+At the defaults the animals are over half of the result, the greenhouse gases about a quarter, the eaters' health about a seventh and the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets) about a twentieth, so the weight of an animal against a person matters most here.
 
 Most draws of the simulation are zero: the new charity closes (about one in five), or no developer adopts within the years counted.
 
