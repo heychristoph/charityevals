@@ -135,6 +135,11 @@
       "note": "In hazard_harm_share: about −2%, held back until patched at the best guess. Lowers the result."
     },
     {
+      "what": "Harm: naming which uncensored open models and assistants work signposts free, unpatchable tools",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share: about −4%, with model versions and download sources held back at the best guess. Lowers the result."
+    },
+    {
       "what": "Harm: hiring from the few experienced cybercrime analysts that commercial and government teams also need",
       "handling": "left-out",
       "note": "Under 2%, no anchor. Lowers the result."
@@ -284,6 +289,18 @@
       "note": "About −2%, held back until the developer has patched at the best guess; the low end assumes it isn't."
     },
     {
+      "route": "Harm: naming which uncensored open models and assistants work signposts free, unpatchable tools",
+      "actor": "would-be attackers",
+      "outcome": "AI catastrophe risk raised; crime harm raised",
+      "sign": "harm",
+      "share": 0.018,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "About −4% in hazard_harm_share: open weights and their uncensored copies can't be patched once released, so holding back until patched does not apply; at the best guess the series reports capability by category without model versions or download sources; the low end assumes it doesn't."
+    },
+    {
       "route": "Harm: hiring from the few experienced cybercrime analysts that commercial and government teams also need",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
@@ -301,8 +318,8 @@
         "open_weight_relevant_share",
         "open_weight_counterfactual"
       ],
-      "note": "version: within the pitch (\"what illicit actors can actually do with AI\"); legal to collect without test purchases and nearer the frontier, so a higher share bears on catastrophe (20% against the markets' 10%), but AI security institutes and academics already evaluate open-weight models (a counterfactual of 12% against 20%). A third of the work at the best guess; about +6% against markets alone. Modelled, as the version that does the most good.",
-      "share": 0.03
+      "note": "version: within the pitch (\"what illicit actors can actually do with AI\"); legal to collect without test purchases and nearer the frontier, so a somewhat higher share bears on catastrophe (15% against the markets' 10%), but developers, AI security institutes and academics already test open-weight models (a counterfactual of 12% against 20%), and naming which free models work is its own signposting harm (about −4%). A third of the work at the best guess. Kept: about 5% less good per dollar than markets alone by a quick estimate after audit round 2 (a lower open-part relevance and its own signposting harm, partly offset by fewer test purchases), well inside the model's uncertainty; it is within the owner's words (\"what illicit actors can actually do with AI\"), its collection is legal without paying criminals, and it gives early warning where an uncensored model nearer the frontier would show catastrophe-relevant help first, the upper tail the markets alone would miss.",
+      "share": 0.0
     },
     {
       "route": "Version: confidential briefings for governments and labs only, no public series",
@@ -326,7 +343,8 @@
       "misuse_counterfactual": "How much of its market monitoring would threat-intelligence firms, labs and academics not have done anyway?",
       "detection_uptake_adj": "How far do labs and governments act on its findings, against a typical AI safety project?",
       "attr_misuse": "What share of the credit for its findings is the monitor's?",
-      "hazard_harm_share": "How much harm does publishing what works and what it costs do?"
+      "hazard_harm_share": "How much harm does publishing what works and what it costs do?",
+      "open_weight_relevant_share": "What share of what it finds on uncensored open models bears on catastrophe?"
     },
     "steps": [
       {
@@ -1525,7 +1543,7 @@
         "note": "Identified on 29 September 2025; use by malicious actors rose in the fourth quarter of 2025.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "The version modelled tracks what illicit actors can do with AI in both the places they get it: the paid tools on dark-web and Telegram markets, and the openly distributed uncensored and fine-tuned open-weight models (abliterated models) and free Tor-hosted assistants such as DIG AI (the source) that they use. The owner's pitch, \"what illicit actors can actually do with AI\", covers both. The open part needs no test purchases (less legal risk, no payments to criminals) and is where chemical or biological uplift would show first. A third of the work, our judgment, 15% to 50%: the markets stay the core, since that is where offerings, prices and buyers can be tracked over time."
+      "explainer": "The version modelled tracks what illicit actors can do with AI in both the places they get it: the paid tools on dark-web and Telegram markets, and the openly distributed uncensored and fine-tuned open-weight models (abliterated models) and free Tor-hosted assistants that they use: DIG AI (the source) is one of the latter, a free assistant on Tor that by its author's account runs on a commercial model, so nearer the market tools than an open-weight model; Resecurity's report also describes open-source models fine-tuned and jailbroken for illegal content, the open-weight case, without naming them. The owner's pitch, \"what illicit actors can actually do with AI\", covers both. The open part needs no test purchases (less legal risk, no payments to criminals) and is where chemical or biological uplift would show first. A third of the work, our judgment, 15% to 50%: the markets stay the core, since that is where offerings, prices and buyers can be tracked over time."
     },
     {
       "id": "open_weight_relevant_share",
@@ -1534,12 +1552,18 @@
       "label": "Share of the findings on uncensored open-weight models and Tor-hosted assistants that bear on catastrophic risk",
       "format": "percent",
       "value": {
-        "low": 0.05,
-        "best": 0.2,
-        "high": 0.45
+        "low": 0.03,
+        "best": 0.15,
+        "high": 0.4
       },
       "kind": "judgment",
-      "explainer": "The same question as catastrophe_relevant_share for the open part: what share of what is found about the uncensored models and assistants illicit actors use bears on catastrophes that kill over a tenth of people. Higher than for the markets, because these models have their safeguards removed and are where chemical, biological and autonomous cyber help would appear first, without the market's lag behind the frontier; but most of their use is still fraud, malware and illegal content (Resecurity's DIG AI report names cybercrime, extremism and abuse material). Twice the markets' share, 20%, our judgment, 5% to 45%."
+      "explainer": "The same question as catastrophe_relevant_share for the open part: what share of what is found about the uncensored models and assistants illicit actors use bears on catastrophes that kill over a tenth of people. Anchored on a count: of the documented uncensored assistants and maliciously fine-tuned open models, none shows chemical, biological or autonomous-attack help. DIG AI, the free Tor-hosted assistant Resecurity documents, offers explosives, fraud and abuse-material help, and by its author's account runs on a commercial model (\"ChatGPT Turbo\"); Resecurity's report describes open-source models fine-tuned and jailbroken for illegal content, not for weapons; and OpenAI's worst-case malicious fine-tuning of its open-weight gpt-oss for biology and cyber (the source) found it below its High threshold and not substantially beyond other open-weight models. So parity with the markets' 10%, plus a premium for being nearer the frontier and a fatter upper tail if an uncensored open model does give such help: 15%, our judgment, 3% to 40%.",
+      "source": {
+        "title": "Wallace et al. (OpenAI, 2025), Estimating Worst-Case Frontier Risks of Open-Weight LLMs, arXiv:2508.03153",
+        "url": "https://arxiv.org/abs/2508.03153",
+        "quote": "MFT gpt-oss underperforms OpenAI o3, a model that is below Preparedness High capability level for biorisk and cybersecurity. Compared to open-weight models, gpt-oss may marginally increase biological capabilities but does not substantially advance the frontier.",
+        "retrieved": "2026-12-08"
+      }
     },
     {
       "id": "detection_uptake_adj",
@@ -1672,7 +1696,13 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Open-weight models are evaluated already: AI security institutes and academic groups test open-weight models' dangerous capabilities, and the uncensoring of open models (abliteration, malicious fine-tunes) is studied by academics and reported by threat-intelligence firms (Resecurity on DIG AI). What the new charity adds is tracking which uncensored versions illicit actors actually use, alongside the markets. Lower than for the markets, 12%, our judgment, 4% to 30%."
+      "explainer": "Anchored on a count of who already publishes tests of what uncensored open-weight models can do: (1) the developers themselves, with worst-case malicious fine-tuning before release (OpenAI on gpt-oss, the source); (2) AI security institutes' evaluations of open-weight releases; (3) academic work on abliteration and malicious fine-tuning; (4) threat-intelligence reports on the uncensored assistants criminals use (Resecurity on DIG AI). None tracks over time which uncensored versions illicit actors actually use and what those can do, which is the share left. Lower than for the markets, where no one tests tools against baselines with open data: 12%, our judgment, 4% to 30%.",
+      "source": {
+        "title": "Wallace et al. (OpenAI, 2025), Estimating Worst-Case Frontier Risks of Open-Weight LLMs, arXiv:2508.03153",
+        "url": "https://arxiv.org/abs/2508.03153",
+        "quote": "we hope that our MFT approach can serve as useful guidance for estimating harm from future open-weight releases",
+        "retrieved": "2026-12-08"
+      }
     },
     {
       "id": "ai_counterfactual_adj",
@@ -2053,12 +2083,12 @@
       "label": "Harm: information hazards and attention, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.5,
-        "best": -0.2,
+        "low": -0.55,
+        "best": -0.24,
         "high": 0
       },
       "kind": "judgment",
-      "explainer": "Beyond a typical project's backfire. These harms run through criminals, not through labs' and governments' uptake and the charity's credit share, so each is sized on its own chain and divided by those cuts (detection_uptake_adj about 0.6 and attr_misuse about 0.9 together about 0.55) to express it as a share of the modelled value: (1) about −11% for publishing which tools work, what they cost and where they are sold, which advertises them to would-be buyers (press coverage of WormGPT 4 led with its $220 price, the source) and tells sellers what to fix: about −6% on its own chain, rebuilt here; a public monitor can publish capabilities and trends without names, links or rankings, which the low end assumes it doesn't manage; (2) about −2% for publishing working jailbreak prompts and tested tools as open data, a direct uplift until the developer patches, held back until then at the best guess; (3) about −5% for false reassurance: forums show what is sold to small criminals, not what capable or state-backed groups do privately, so ground truth from them can understate the threat; (4) about −2% for test purchases that pay criminals and for the legal and personal risk of analysts working these markets (in the UK, the Computer Misuse Act's offence of obtaining tools for misuse). −20%, down to −50% if the series becomes a buyer's guide and its data is not held back, our judgment.",
+      "explainer": "Beyond a typical project's backfire. These harms run through criminals, not through labs' and governments' uptake and the charity's credit share, so each is sized on its own chain and divided by those cuts (detection_uptake_adj about 0.6 and attr_misuse about 0.9 together about 0.55) to express it as a share of the modelled value: (1) about −11% for publishing which tools work, what they cost and where they are sold, which advertises them to would-be buyers (press coverage of WormGPT 4 led with its $220 price, the source) and tells sellers what to fix: about −6% on its own chain, rebuilt here; a public monitor can publish capabilities and trends without names, links or rankings, which the low end assumes it doesn't manage; (2) about −2% for publishing working jailbreak prompts and tested tools as open data, a direct uplift until the developer patches, held back until then at the best guess; (3) about −5% for false reassurance: forums show what is sold to small criminals, not what capable or state-backed groups do privately, so ground truth from them can understate the threat; (4) about −2% for test purchases that pay criminals and for the legal and personal risk of analysts working these markets (in the UK, the Computer Misuse Act's offence of obtaining tools for misuse). (5) about −4% for publishing which uncensored open-weight models and Tor-hosted assistants give working help, and for what: a signpost to free tools that need no purchase, leave no seller to disrupt and cannot be patched once released, on the part nearest chemical and biological help; much of it (which open models exist, their download counts) is public already. At the best guess the series reports capability levels by category without naming model versions or where to download them, which the low end assumes it doesn't manage. −24%, down to −55% if the series becomes a buyer's guide and its data is not held back, our judgment.",
       "side_effect": "added",
       "source": {
         "title": "The Register (25 November 2025), Lifetime access to AI-for-evil WormGPT 4 costs just $220 (on Palo Alto Networks Unit 42's research)",
