@@ -1334,8 +1334,8 @@
       "format": "number",
       "unit": "uov",
       "side_effect": "added",
-      "formula": "((gov_credited_meals * us_public_payer_uov_per_dollar + gs_credited_meals * gs_payer_uov_per_dollar) * sav_usd_per_meal_us + sch_credited_meals * sav_usd_per_meal_bra * bra_public_payer_uov_per_dollar) / production_response",
-      "explainer": "What the county and city kitchens, Guest Services and the Brazilian municipalities save on the meals moved, over the same years, credit, delivered share and missing-data step as the animals' side (savings follow the meals served, so the production response is taken back out), valued for their payers on the log scale (docs/normalization.md 2.23). A side effect, through the side-effects slider (added after audit round 1)."
+      "formula": "((gov_credited_meals / gov_evidence_adj * us_public_payer_uov_per_dollar + gs_credited_meals / gs_evidence_adj * gs_payer_uov_per_dollar) * sav_usd_per_meal_us + sch_credited_meals / sch_evidence_adj * sav_usd_per_meal_bra * bra_public_payer_uov_per_dollar) / production_response",
+      "explainer": "What the county and city kitchens, Guest Services and the Brazilian municipalities save on the meals moved, over the same years, credit, delivered share and missing-data step as the animals' side (savings follow the meals served, so the production response is taken back out, and so is the evidence step, whose doubt is whether diners eat meat at other meals, which doesn't change what a canteen saves on the meals it serves), valued for their payers on the log scale (docs/normalization.md 2.23). A side effect, through the side-effects slider (added after audit round 1)."
     },
     {
       "id": "program_staff_pay",
@@ -1462,8 +1462,8 @@
       "section": "species",
       "label": "Land-use change's share of the tonnes",
       "format": "percent",
-      "formula": "sch_new_meals * sch_attribution_share_shared * sch_implementation_adj * luc_kg_co2_per_kg_meat / ((gov_meals * gov_attribution_share_shared * gov_implementation_adj + gs_meals * gs_attribution_share_shared * gs_implementation_adj) * us_kg_co2e_per_kg_meat + sch_new_meals * sch_attribution_share_shared * sch_implementation_adj * (bra_kg_co2e_per_kg_meat + luc_kg_co2_per_kg_meat))",
-      "explainer": "The land-use carbon dioxide over the meal branches' tonnes: these tonnes carry no methane and no farm ammonia, so the two weights below apply to the farm tonnes only (as the AI plant-based menus model does). Taken from each meal branch's meals, credit share and delivered share, without the years, mobiliser share and missing-data step the three branches have in common, since the tonnes' conversion may read no slider; the coffee-shop dairy tonnes, a small part, are left out of the share, so methane's share is a shade low (the result about 1% below the exact share's)."
+      "formula": "sch_new_meals * sch_attribution_share_shared * sch_implementation_adj * luc_kg_co2_per_kg_meat / ((gov_meals * gov_attribution_share_shared * gov_implementation_adj + gs_meals * gs_attribution_share_shared * gs_implementation_adj) * us_kg_co2e_per_kg_meat + sch_new_meals * sch_attribution_share_shared * sch_implementation_adj * (bra_kg_co2e_per_kg_meat + luc_kg_co2_per_kg_meat) + milk_servings * milk_attribution_share_shared * milk_implementation_adj * dairy_kg_co2e_per_serving / meat_per_meal_kg)",
+      "explainer": "The land-use carbon dioxide over the meal branches' tonnes: these tonnes carry no methane and no farm ammonia, so the two weights below apply to the farm tonnes only (as the AI plant-based menus model does). Taken from each meal branch's meals, credit share and delivered share, without the years, mobiliser share and missing-data step the three branches have in common, since the tonnes' conversion may read no slider; the coffee-shop dairy tonnes are in the denominator on the same basis (servings, credit share and delivered share, each serving's carbon over the kilograms of meat in a meal), without land-use carbon, so methane's share is not left a shade low."
     },
     {
       "id": "methane_share",

@@ -23,3 +23,5 @@ The first independent audit round found one serious problem and one moderate one
 - **Institutions' savings.** These had been left out as small, but they are more than twice the eaters' health gain. They are now a branch, valued for their payers by the site's rule for public money.
 
 We also fixed four smaller points. The Brazilian school meals now come from the 16 million a year running in 2025, set against the spending of the years that won them. The shared land-use carbon figure for Brazilian school meat is now read. The note on food prices now says the effect is a transfer. This page now says what is counted. One point is left to the site's owner: the shared reference meal's suffering is mostly fish, while Brazilian school meat has none. The result went from 0.00028 to 0.00022 years of healthy life per $1,000.
+
+The second round found one moderate point and one minor one. The institutions' savings had been cut for the doubt that diners eat meat at other meals, which has no bearing on what a canteen saves on the meals it serves, so that step is taken back out of them. The land-use carbon share now counts the coffee-shop dairy tonnes in its denominator.

@@ -36,7 +36,7 @@ Each won change counts the site's years a won reform counts, discounted for the 
 - the switches spread to other buyers;
 - slower-growing chickens need more birds per kilogram.
 
-The cost is set against what years of campaigning won, so the next dollar counts at MFA's own next-dollar figure, {{row:marginal_vs_past_average}}. In 2025 revenue fell to $14.9 million against $18.6 million of spending. Net assets of $24.2 million at the end of 2025, about 16 months of that year's spending, cover the gap for now. Grants to the affiliates fell from $6.8 million to $2.7 million in 2025, and none went to South America. We don't lower the figure for that here, because Brazil is a larger share of this work's spending than of its result.
+The cost is set against what years of campaigning won, so the next dollar counts at MFA's own next-dollar figure, {{row:marginal_vs_past_average}}. In 2025 revenue fell to $14.9 million against $18.6 million of spending. Net assets of $24.2 million at the end of 2025, about 16 months of that year's spending, cover the gap for now. Grants to the affiliates fell from $6.8 million to $2.7 million in 2025, and none went to South America. Brazil is about a tenth of this work's result but, by our judgment, about a quarter of its spending (10% to 35%; MFA doesn't report the split), so a dollar given now does better than the past average here, and the next-dollar figure is raised for it.
 
 ### How we avoid counting the same animals twice
 
@@ -72,6 +72,8 @@ The first independent audit round found two serious problems, and we fixed both:
 - **A cut applied twice.** The hens' count had been cut to 0.7 for reasons that other steps already cover: other groups' share, the counterfactual and delivery. It is now 0.9, kept only for hens counted at both a supplier and its buyer.
 
 We also fixed four smaller points. The broilers' ten-year window is now marked as our judgment. The next-dollar note now gives the 2025 return and the drop in grants to the affiliates. This page uses the end-2025 net assets. Buyers' higher prices are listed as a gap. The result went from 0.0028 to 0.0060 years of healthy life per $1,000.
+
+The second round found one moderate point and two minor ones. The first round's note argued that the end of the Brazilian grants helps a dollar given now but left the figure unchanged, while the plant-based model applied the same reasoning in full. Both models now use one method: the share of the result outside Brazil over the judged share of the spending outside Brazil, which raises the next-dollar figure and the result. We also corrected the name of a row in the hens' note and kept the ten-year campaign count as a judgment, since it cancels.
 
 ### Sources
 
