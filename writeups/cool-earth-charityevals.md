@@ -54,12 +54,13 @@ Credit and the counterfactual are 1: the cash is Cool Earth's own, and no one el
 
 At the defaults, the cash is about two thirds of the result. The species the forest holds and the pandemic risk are about an eighth each, the forest's carbon about a twentieth and what intact forest does for people about a hundredth. The biggest swings are:
 
+- the value of a species kept from extinction, the reader's setting: at 4 healthy years a species the result is about an eighth lower, at 50,000 about 16 times the default's;
 - the missing-data discount;
 - how many units of value make a healthy year;
 - how poor the communities are (the consumption share);
 - how much of the money is cash.
 
-The forest's judgments (the loss rate, what the support changes, permanence) barely move the total.
+The forest's judgments move it less but no longer barely: the loss rate without the partnerships moves it from −16% to +80%, what the support changes by about a quarter either way.
 
 ### Biggest uncertainties
 
@@ -70,7 +71,7 @@ The forest's judgments (the loss rate, what the support changes, permanence) bar
 
 ### What isn't modelled
 
-- Water. The species the forest holds are counted since 8 December 2026, for their own sake, at a value the reader sets.
+- Water the forest keeps for the villages, a small positive share in the forest branch. The species the forest holds are counted since 8 December 2026, for their own sake, at a value the reader sets.
 - Cool Earth's policy work for climate finance paid directly to forest communities, which is a small positive share in the forest branch.
 - Returns on cash invested in crops, and health from health posts beyond their cost, which are a small positive share in the cash branch.
 - Leakage (clearing pushed elsewhere) and income forgone from loggers, which are negative shares.

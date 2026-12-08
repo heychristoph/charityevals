@@ -18,7 +18,7 @@
   "estimate_basis": "past_average",
   "charity": "the-nature-conservancy",
   "owner": "charityevals",
-  "summary": "The Nature Conservancy (TNC) buys and protects land and water in the US and about 80 countries, brokers debt-for-nature deals with governments, and works on clean energy, food systems, fresh water and fisheries. We model all of its fiscal year 2025 spending (July 2024 to June 2025, $1.28 billion of conservation programmes and land purchases), each of its nine pathways from the research on its kind of work, in 13 branches: forest kept by the Ecuador Amazon deal, the land it bought and its protection policy; power displaced by mine-land solar and renewable siting maps; Pará's deforestation-free cattle rule, zero-conversion soy in the Gran Chaco, regenerative farming and the PRANA no-burn programme in India; restoration; fisheries rules; and climate adaptation. The result is about {{result}} years of healthy life per $1,000, because most of TNC's work keeps land carbon, which is worth little in healthy years, and TNC is a small share of the resources behind its large deals, rules and policies. Nearly two fifths of it is the Pará cattle rule, through the species the forest kept holds and the least grounded step, a small cut in pandemic risk, and its roll-out has barely begun; about a third is the air-pollution deaths averted by less crop burning in Punjab and Haryana, most of whose fall would have come anyway. The four forest branches also count the species their hectares hold, for their own sake at a value the reader sets (three tenths of the result at the default), and what intact forest does for people beyond its carbon and disease risk (its pollination, and its share of the risk that ecosystems break down), a few hundredths of it. Every branch rests on thin data and is discounted for missing data, and the result is mostly uncertainty (plausible range {{range}}).",
+  "summary": "The Nature Conservancy (TNC) buys and protects land and water in the US and about 80 countries, brokers debt-for-nature deals with governments, and works on clean energy, food systems, fresh water and fisheries. We model all of its fiscal year 2025 spending (July 2024 to June 2025, $1.28 billion of conservation programmes and land purchases), each of its nine pathways from the research on its kind of work, in 13 branches: forest kept by the Ecuador Amazon deal, the land it bought and its protection policy; power displaced by mine-land solar and renewable siting maps; Pará's deforestation-free cattle rule, zero-conversion soy in the Gran Chaco, regenerative farming and the PRANA no-burn programme in India; restoration; fisheries rules; and climate adaptation. The result is about {{result}} years of healthy life per $1,000, because most of TNC's work keeps land carbon, which is worth little in healthy years, and TNC is a small share of the resources behind its large deals, rules and policies. Nearly two fifths of it is the Pará cattle rule, through the species the forest kept holds and the least grounded step, a small cut in pandemic risk, and its roll-out has barely begun; about a third is the air-pollution deaths averted by less crop burning in Punjab and Haryana, most of whose fall would have come anyway. The four forest branches and the land it bought also count the species their hectares hold, for their own sake at a value the reader sets (three tenths of the result at the default), and what intact forest does for people beyond its carbon and disease risk (its pollination, and its share of the risk that ecosystems break down), a few hundredths of it. Every branch rests on thin data and is discounted for missing data, and the result is mostly uncertainty (plausible range {{range}}).",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: The Nature Conservancy",
@@ -1985,6 +1985,15 @@
       "explainer": "What these hectares would become if lost: cleared for crops or cattle pasture, the main fate of tropical forest lost: GLOBIO's intensive cropland and pasture (0.725: about a quarter of the original wildlife is left). It turns hectares kept into intact hectares kept, the unit the ecosystem rows count in (docs/normalization.md 2.28)."
     },
     {
+      "id": "land_intact_ha",
+      "section": "effect",
+      "label": "Land bought: intact hectares kept (before credit)",
+      "format": "number",
+      "unit": "hectares",
+      "formula": "land_at_risk_ha_per_year * land_protection_years * eco_intactness_lost",
+      "explainer": "The bought and eased land's hectares of loss avoided a year (land_at_risk_ha_per_year), over the years a purchase counts, discounted like its tonnes, × the intactness a conversion destroys. The land is mostly temperate (forest, grassland, wetland) at risk of development, logging or farming; the intensive class is a stand-in for those fates."
+    },
+    {
       "id": "deal_intact_ha",
       "section": "effect",
       "label": "Ecuador Amazon: intact hectares kept (before credit)",
@@ -2057,9 +2066,9 @@
       "section": "effect",
       "label": "Ecosystems: intact hectares kept, after each branch's credit",
       "format": "number",
-      "formula": "deal_intact_ha * deal_credit + prot_intact_ha * prot_credit + zdc_intact_ha * zdc_credit + conv_intact_ha * conv_credit",
+      "formula": "deal_intact_ha * deal_credit + prot_intact_ha * prot_credit + zdc_intact_ha * zdc_credit + conv_intact_ha * conv_credit + land_intact_ha * land_credit",
       "unit": "ha",
-      "explainer": "The forest branches' intact hectares, each × its branch's credit, as their tonnes and pandemic risk are counted. Other branches keep no countable hectares: marine and freshwater work has no sourced intactness unit (none counted). TNC's bought and eased land in the United States is left out: it counts carbon at a management weight, not hectares kept from conversion."
+      "explainer": "The forest branches' and the bought land's intact hectares, each × its branch's credit, as their tonnes and pandemic risk are counted. Other branches keep no countable hectares: marine and freshwater work has no sourced intactness unit (none counted). TNC's bought and eased land in the United States counts the hectares its purchases keep from conversion (land_intact_ha), at the temperate species figure."
     },
     {
       "id": "eco_amazon_intact_ha_kept",
@@ -2176,12 +2185,20 @@
       "explainer": "The share of the world's species lost per hectare of natural land converted (the species-area rule of thumb, checked against the LIFE metric; facts: nature.species_share_lost_per_ha) × all species (nature.species_total) × how rich these hectares are. Habitat-driven loss only: what warming does to species is in the tonnes. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
     },
     {
+      "id": "eco_temperate_species_per_intact_ha",
+      "section": "effect",
+      "label": "Species: species-equivalents lost per intact hectare of temperate land converted",
+      "format": "small",
+      "formula": "@nature.species_share_lost_per_ha * @nature.species_total * @nature.richness_temperate_vs_average",
+      "explainer": "As eco_species_per_intact_ha, at the site's figure for land outside the tropical forests (facts: nature.richness_temperate_vs_average, 0.6 of average land): for the land TNC buys in the United States."
+    },
+    {
       "id": "species_kept",
       "section": "effect",
       "label": "Species kept from extinction (species-equivalents)",
       "format": "small",
-      "formula": "eco_intact_ha_kept * eco_species_per_intact_ha",
-      "explainer": "Intact hectares kept (after the same credit and wait as the other ecosystem rows) × the species-equivalents an intact hectare converted costs. Species-extinction-equivalents: a share of all species at risk × the species pool, the unit the tonnes and the diet models count in too. Wins for single species (a listing, a population kept) add none: no published measure gives their share of a species' extinction risk."
+      "formula": "(eco_intact_ha_kept - land_intact_ha * land_credit) * eco_species_per_intact_ha + land_intact_ha * land_credit * eco_temperate_species_per_intact_ha",
+      "explainer": "Intact hectares kept (after the same credit and wait as the other ecosystem rows) × the species-equivalents an intact hectare converted costs: the tropical figure for the forest branches, the temperate one for the land bought in the United States. Species-extinction-equivalents: a share of all species at risk × the species pool, the unit the tonnes and the diet models count in too. Wins for single species (a listing, a population kept) add none: no published measure gives their share of a species' extinction risk."
     },
     {
       "id": "existence_dalys",
@@ -3576,7 +3593,7 @@
       "section": "adjustments",
       "label": "For reading: land bought, healthy years before adjustments",
       "format": "number",
-      "formula": "land_tco2e * tco2e_value_here",
+      "formula": "land_tco2e * tco2e_value_here + land_intact_ha * (eco_temperate_species_per_intact_ha * $species_existence_value + eco_service_dalys_per_intact_ha + eco_uov_per_intact_ha * uov_value_here)",
       "explainer": "The branch's outcomes before its adjustments, in healthy years: the weight of the branch in the averages below."
     },
     {

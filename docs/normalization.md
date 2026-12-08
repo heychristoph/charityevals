@@ -1922,9 +1922,9 @@ biodiversity mainly for itself (round 2, 8 December 2026), so the default is not
   `@nature.extinction_share_per_c` (0.03, 0.015-0.06: Urban 2015 and 2024, Science) × the pool = 1.2e-7 species
   committed to extinction a tonne (from 5e-10, vertebrates and the low slope, to 2.3e-7). It is a term of the
   `tco2e` conversion (2.5), × the slider, discounted like the heat deaths and with methane's own timing, so every
-  tonne on the site carries it: +0.0000045 healthy years a tonne at the defaults, +2.4% on a tonne without smoke
-  and +0.14% on an average fossil tonne. A model of cooling (SilverLining) gets the same per degree through its
-  equivalent tonnes. INV-10 checks a tonne's proportionality to deaths with the slider at 0.
+  tonne on the site carries it: +0.0000045 healthy years a tonne at the defaults, +2.6% on a tonne without smoke
+  (2.4% of one with the tipping factor in) and +0.14% on an average fossil tonne. A model of cooling
+  (SilverLining) gets the same per degree through its equivalent tonnes. INV-10 checks a tonne's proportionality to deaths with the slider at 0.
 - **Habitat-driven loss, per hectare (conservation family).** `species_kept` = `eco_intact_ha_kept` ×
   `eco_species_per_intact_ha`, the latter `@nature.species_share_lost_per_ha` (3.2e-11 of all species per intact
   hectare converted: the species-area relationship, z = 0.25 over the 7.8 billion hectares of natural land left;
@@ -2013,7 +2013,8 @@ derived from the facts below: 10% × 40% ÷ 0.6°C = 6.7 points of AMOC chance p
 facts/earth_systems.json: AMOC collapse (10% by 2100, 3-40%; 17.1M deaths if it happens, Rethink Priorities'
 count; × the share of the chance cooling removes), sea-level displacement (2.9M deaths per metre × 0.13 m per °C
 × the cooling × the share of the years to 2100 it is held, `slr_share_held`), and, at `$climate_catastrophe_chance`, a catastrophe that ends the future (deaths, and the future
-as lives that never start). The share of that chance the cooling removes is the model's own cooling over the
+as lives that never start; the chance by 2100 spread over the years from a decision to use cooling, about 2040,
+to 2100, since cooling cuts it only once used: `catastrophe_discount`). The share of that chance the cooling removes is the model's own cooling over the
 warming expected by 2100 (`cooling_c ÷ @earth_systems.warming_by_2100_c`, 0.6 ÷ 2.7 = 22%) × a ranged judgment of how the chance moves
 with that share (`catastrophe_cut_vs_warming_share`, 1, 0.3 to 2), credited through the
 same chance of use and share of the decision as the heat deaths (`use_share_credited`); the first build's judged

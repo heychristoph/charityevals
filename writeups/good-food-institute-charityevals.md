@@ -46,7 +46,7 @@ The market share alternative proteins gain moves the result most, then the years
 
 ### What isn't modelled
 
-- Land freed from feed and grazing, and what grows back. That helps wild species, but the effect on wild animals' welfare could go either way.
+- Wild animals' welfare on the land freed from feed and grazing: the sign is unresolved (docs/normalization.md 2.28), so none is counted. The species themselves are counted (above).
 - Antibiotic resistance and pandemic risk from livestock.
 - Jobs and farm incomes that shift from meat to alternative proteins.
 

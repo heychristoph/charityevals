@@ -288,9 +288,12 @@ def conservation():
                     r["explainer"] = r["explainer"].replace("; plus the future an ecological breakdown would end, at your chance of it, per intact hectare kept", "").replace(" a catastrophe would take", " the catastrophe would take")
                 m.put(r)
         r = m.get("species_kept")
-        r["formula"] = "eco_intact_ha_kept * eco_species_per_intact_ha"; r["format"] = "small"; r.pop("value", None); r.pop("kind", None); r.pop("source", None)
-        r["explainer"] = "Intact hectares kept (after the same credit and wait as the other ecosystem rows) × the species-equivalents an intact hectare converted costs. Species-extinction-equivalents: a share of all species at risk × the species pool, the unit the tonnes and the diet models count in too. Wins for single species (a listing, a population kept) add none: no published measure gives their share of a species' extinction risk."
-        m.put(r)
+        # Scoped verifications of 8 December 2026: WWF's and TNC's temperate hectares (companies' forests, ranch
+        # grassland, land bought) take the temperate figure, by hand in species_kept; keep it.
+        if "eco_temperate_species_per_intact_ha" not in r.get("formula", ""):
+            r["formula"] = "eco_intact_ha_kept * eco_species_per_intact_ha"; r["format"] = "small"; r.pop("value", None); r.pop("kind", None); r.pop("source", None)
+            r["explainer"] = "Intact hectares kept (after the same credit and wait as the other ecosystem rows) × the species-equivalents an intact hectare converted costs. Species-extinction-equivalents: a share of all species at risk × the species pool, the unit the tonnes and the diet models count in too. Wins for single species (a listing, a population kept) add none: no published measure gives their share of a species' extinction risk."
+            m.put(r)
         rows = species_rows(biome)
         m.s = m.s  # rows go just before species_kept
         prev = "eco_species_richness_weight"
@@ -298,7 +301,10 @@ def conservation():
             mm = ROW("species_kept").search(m.s)
             m.s = m.s[:mm.start()] + m.text(rows[0]) + ",\n" + m.text(rows[1]) + ",\n" + m.s[mm.start():]
         else:
-            for x in rows: m.put(x)
+            for x in rows:  # a model's own note after the shared explainer (an audit's check) is kept
+                old = m.get(x["id"]).get("explainer", "")
+                if old.startswith(x["explainer"]): x = {**x, "explainer": old}
+                m.put(x)
         r = m.get("existence_dalys")
         r["explainer"] = "Species-equivalents kept × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. A value judgment the reader sets; 0 there counts none. What species do for people is in the rows above." + FIXED
         m.put(r)
@@ -306,7 +312,7 @@ def conservation():
         # the species an intact hectare holds, at the reader's value, beside its services.
         for raw in re.findall(r'"id": "(\w+_dalys_raw)"', m.s):
             r = m.get(raw)
-            if "_intact_ha * (" not in r.get("formula", "") or "eco_species_per_intact_ha" in r["formula"]: continue
+            if "_intact_ha * (" not in r.get("formula", "") or "species_per_intact_ha" in r["formula"]: continue
             r["formula"] = r["formula"].replace("_intact_ha * (", "_intact_ha * (eco_species_per_intact_ha * $species_existence_value + ", 1)
             m.put(r)
         n += m.save()
@@ -540,7 +546,7 @@ def silverlining():
     # deaths; the tonnes' tail share at its derived 1.6%.
     m.after("extinction_cut_if_used", {"id": "catastrophe_cut_vs_warming_share", "domain": "positive", "section": "effect", "label": "Climate catastrophe: cut in its chance, relative to the share of the century's warming the cooling takes away", "format": "number",
         "value": {"low": 0.3, "best": 1, "high": 2}, "kind": "judgment",
-        "explainer": "Our judgment, 1 (0.3 to 2): the chance that climate breakdown ends humanity's future falls in step with the share of the warming the cooling takes away. Higher if that chance lies mostly in the hottest outcomes, which an emergency cooling would be aimed at; lower because cooling leaves the oceans' acidification and the carbon in the air as they are, and a sudden halt (termination_shock_share) brings the warming back. No study gives it."})
+        "explainer": "Our judgment, 1 (0.3 to 2): the chance that climate breakdown ends humanity's future falls in step with the share of the warming the cooling takes away. Higher if that chance lies mostly in the hottest outcomes, which an emergency cooling would be aimed at; lower because cooling leaves the oceans' acidification and the carbon in the air as they are (a sudden halt is counted apart, in termination_shock_share). No study gives it."})
     r = m.get("extinction_cut_if_used")
     r["formula"] = "$climate_catastrophe_chance * min(1, catastrophe_cut_vs_warming_share * cooling_c / @earth_systems.warming_by_2100_c)"
     r["explainer"] = "Your chance that climate breakdown ends humanity's future by 2100 (the slider) × the share of the century's warming the cooling would take away: this model's own cooling (cooling_c) over the warming expected by 2100 (facts: earth_systems.warming_by_2100_c, 2.7°C), about 22%, × how the chance moves with that share (catastrophe_cut_vs_warming_share, 1, a ranged judgment). Whether the cooling is used, and how much of the decision is this work's, are the same rows as for the heat deaths (use_share_credited). 0 if you set the slider to 0."
@@ -552,9 +558,9 @@ def silverlining():
         m.drop("catastrophe_cut_vs_warming_share")
         a = ROW("extinction_cut_if_used").search(m.s)
         m.s = m.s[:a.start()] + row + ",\n" + m.s[a.start():]
-    m.after("deployment_years", {"id": "slr_years_to_2100", "domain": "positive", "section": "effect", "label": "Sea level: years from a decision to use cooling to 2100", "format": "number", "unit": "years",
+    m.after("deployment_years", {"id": "slr_years_to_2100", "domain": "positive", "section": "effect", "label": "Years from a decision to use cooling to 2100", "format": "number", "unit": "years",
         "value": {"low": 45, "best": 60, "high": 75}, "kind": "judgment",
-        "explainer": "Our judgment, 60 years (45 to 75): from a decision about 2040 (research from about 2020 plus field_years_to_decision) to 2100, the year the sea-level figure (facts: earth_systems.slr_m_per_c_by_2100) counts to. Sea level answers to how long the warming lasts, so a cooling held for fewer of these years holds back less of the rise."})
+        "explainer": "Our judgment, 60 years (45 to 75): from a decision about 2040 (research from about 2020 plus field_years_to_decision) to 2100, the year the sea-level figure (facts: earth_systems.slr_m_per_c_by_2100) counts to. Sea level answers to how long the warming lasts, so a cooling held for fewer of these years holds back less of the rise. The climate-catastrophe channel spreads the chance by 2100 over the same years (catastrophe_discount)."})
     m.after("slr_years_to_2100", {"id": "slr_share_held", "section": "effect", "label": "Sea level: share of the years to 2100 the cooling is held", "format": "percent", "formula": "min(1, deployment_years / slr_years_to_2100)",
         "explainer": "The years the cooling is used over the years to 2100, at most all of them: the sea-level rise per degree is a figure for the century, and rise after 2100 is not counted."})
     r = m.get("slr_deaths_averted_if_used")

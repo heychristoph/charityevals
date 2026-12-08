@@ -57,7 +57,7 @@ In the randomised trial (Slough et al. 2021, 76 communities in Loreto), alerts, 
 
 Elsewhere, most of the work is the organisations RFUS strengthens, such as Guyana's district councils pursuing illegal miners. Over the last decade their budgets came to about twice what RFUS raised for them, so RFUS's share is lower. Delivery is 90% in both.
 
-**Global work.** The alliance's communities hold 958 million hectares. We take a tenth of a percent of that land's yearly forest loss as prevented by a year of the alliance's work, and give RFUS 10% of the credit. This branch is thin and small: about 3% of the result.
+**Global work.** The alliance's communities hold 958 million hectares. We take a tenth of a percent of that land's yearly forest loss as prevented by a year of the alliance's work, and give RFUS 10% of the credit. This branch is thin and small: about 1.6% of the result.
 
 **Titles.** The 27,400 hectares titled in 2025, plus a tenth of the 780,000 hectares whose titling advanced. We multiply by:
 
@@ -77,6 +77,7 @@ RFUS's credit here is 40%: the regional government grants the titles, and the fe
 
 The biggest swings are:
 
+- the value of a species kept from extinction, the reader's setting, and the species a hectare holds (a shared judgment): at 4 healthy years a species the result is about three fifths of the default's, at 50,000 about 49 times it;
 - how much of the pandemic risk from land use scales with forest loss, and how likely a COVID-scale pandemic is;
 - how much of the forest kept stays standing;
 - the discount rate;

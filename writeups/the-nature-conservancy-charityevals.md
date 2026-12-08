@@ -86,6 +86,7 @@ At the defaults the Pará cattle rule gives nearly two fifths of the result (the
 
 The biggest swings:
 
+- **The value of a species kept from extinction:** the reader's setting, now the widest driver. At 4 healthy years a species the result is about seven tenths of the default's; at 50,000, about 40 times it.
 - **Shared settings:** the missing-data discount, the years a win counts, the value of a healthy year in units of value, the discount rate and the next-dollar slider.
 - **The cattle rule's inputs:** TNC's share, the years of work behind it, and the share of land-use disease risk that scales with tropical clearing.
 - **PRANA's counterfactual and credit:** how much of the burning cut would have come anyway, and TNC's share of what caused the rest.
@@ -102,7 +103,7 @@ There is no evaluator model of TNC to differ from. TNC's own goals count hectare
 
 ### What isn't modelled
 
-- **Freshwater and marine species.** The species the forest branches' land holds are counted since 8 December 2026, for their own sake, at a value the reader sets; no shared measure exists yet for species in rivers and the sea.
+- **Freshwater and marine species.** The species the forest branches' land and the land TNC buys hold are counted since 8 December 2026, for their own sake, at a value the reader sets; no shared measure exists yet for species in rivers and the sea.
 - **Wild animals' welfare.** TNC claims no effect on it, and the sign is unknown.
 - **Effects counted only as shares of each branch.** On the plus side: clean water for cities from the water funds, illness from crop smoke, fire protection from forest thinning, and grassland, wetland and ocean protection under the policy pathways. On the minus side: leakage of clearing onto land the rules don't cover.
 - **Room for more funding**, and how TNC would spend an extra dollar across its priorities.

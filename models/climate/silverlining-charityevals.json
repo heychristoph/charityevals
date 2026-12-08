@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "silverlining",
   "owner": "charityevals",
-  "summary": "SilverLining (Washington, DC) funds and coordinates research on solar radiation modification (cooling the planet by reflecting a little sunlight) and works with governments and others on how it is researched and governed; this model values what it added to that field in 2019-2024: its own research grants and science, its engagement work and grants abroad, other funders' money it directed, and the US federal research line (NOAA's Earth's Radiation Budget, about $8M a year since 2020) its policy work helped start, against its spending over those years ($6.5M in 2024). A dollar of the field's work is worth a share of the heat deaths a use of cooling would avert, put into tonnes of CO₂ by how much a tonne warms: a 30% chance of a use this century, 0.6°C for 50 years, the field's work adding a tenth of its benefit by improving how it is used, over all the field's funding until then. Three smaller channels count deaths a tonne's heat deaths leave out, each from shared facts and put into the same tonnes: an AMOC collapse made less likely, less sea-level rise and, at your chance of it, a climate catastrophe that ends humanity's future; the tonnes' own share for tipping events is taken out, so those deaths count once. At the defaults a dollar given is worth the deaths of about {{row:tco2e_per_donor_dollar}} tonnes of CO₂, about {{result}} years of healthy life per $1,000, nearly a fifth of it the catastrophe channel; cooling acts on the warming itself, so the decision the field informs weighs hundreds of billions of tonnes, and the field is small (about $44M a year). Whether cooling is used at all is one event, so at the default risk setting the counted figure is near zero. The result is mostly uncertainty, resting on judgments no study settles (how much the field's work improves a use, whether there is one), and every branch is discounted for missing data.",
+  "summary": "SilverLining (Washington, DC) funds and coordinates research on solar radiation modification (cooling the planet by reflecting a little sunlight) and works with governments and others on how it is researched and governed; this model values what it added to that field in 2019-2024: its own research grants and science, its engagement work and grants abroad, other funders' money it directed, and the US federal research line (NOAA's Earth's Radiation Budget, about $8M a year since 2020) its policy work helped start, against its spending over those years ($6.5M in 2024). A dollar of the field's work is worth a share of the heat deaths a use of cooling would avert, put into tonnes of CO₂ by how much a tonne warms: a 30% chance of a use this century, 0.6°C for 50 years, the field's work adding a tenth of its benefit by improving how it is used, over all the field's funding until then. Three smaller channels count deaths a tonne's heat deaths leave out, each from shared facts and put into the same tonnes: an AMOC collapse made less likely, less sea-level rise and, at your chance of it, a climate catastrophe that ends humanity's future; the tonnes' own share for tipping events is taken out, so those deaths count once. At the defaults a dollar given is worth the deaths of about {{row:tco2e_per_donor_dollar}} tonnes of CO₂, about {{result}} years of healthy life per $1,000, about an eighth of it the catastrophe channel; cooling acts on the warming itself, so the decision the field informs weighs hundreds of billions of tonnes, and the field is small (about $44M a year). Whether cooling is used at all is one event, so at the default risk setting the counted figure is near zero. The result is mostly uncertainty, resting on judgments no study settles (how much the field's work improves a use, whether there is one), and every branch is discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: SilverLining",
@@ -688,7 +688,7 @@
       "id": "slr_years_to_2100",
       "domain": "positive",
       "section": "effect",
-      "label": "Sea level: years from a decision to use cooling to 2100",
+      "label": "Years from a decision to use cooling to 2100",
       "format": "number",
       "unit": "years",
       "value": {
@@ -697,7 +697,7 @@
         "high": 75
       },
       "kind": "judgment",
-      "explainer": "Our judgment, 60 years (45 to 75): from a decision about 2040 (research from about 2020 plus field_years_to_decision) to 2100, the year the sea-level figure (facts: earth_systems.slr_m_per_c_by_2100) counts to. Sea level answers to how long the warming lasts, so a cooling held for fewer of these years holds back less of the rise."
+      "explainer": "Our judgment, 60 years (45 to 75): from a decision about 2040 (research from about 2020 plus field_years_to_decision) to 2100, the year the sea-level figure (facts: earth_systems.slr_m_per_c_by_2100) counts to. Sea level answers to how long the warming lasts, so a cooling held for fewer of these years holds back less of the rise. The climate-catastrophe channel spreads the chance by 2100 over the same years (catastrophe_discount)."
     },
     {
       "id": "slr_share_held",
@@ -884,8 +884,8 @@
       "section": "effect",
       "label": "Climate catastrophe: discount for when in the century it would come",
       "format": "percent",
-      "formula": "pv_annuity_due(1, $discount_rate, @catastrophe.xpt_end_year - @catastrophe.xpt_forecast_year) / (@catastrophe.xpt_end_year - @catastrophe.xpt_forecast_year)",
-      "explainer": "The chance by 2100 is spread evenly over the years until then, each discounted at the shared rate."
+      "formula": "pv_annuity_due(1, $discount_rate, slr_years_to_2100) / slr_years_to_2100 * (1 + $discount_rate) ^ -(@catastrophe.xpt_end_year - slr_years_to_2100 - period_last_year)",
+      "explainer": "Cooling can cut the chance only once it is used: the chance by 2100 is spread evenly over the years from a decision to use it (about 2040: 2100 less slr_years_to_2100) to 2100, each discounted at the shared rate from the last year of the spending counted (period_last_year)."
     },
     {
       "id": "catastrophe_cut_vs_warming_share",
