@@ -1,6 +1,6 @@
 ### Summary
 
-FarmKind runs a giving platform for farmed animals. Donors give through it, with no fee, to six charities it recommends, mostly through an Impact Fund that splits each gift between them. Its Bonus Fund tops up their gifts. This model is of a gift for FarmKind's own work, not of the money that passes through it. It comes to **{{result}} years of healthy life per $1,000** ({{range}}). In 2025 the giving it caused came to about {{row:moved_per_dollar}} its own spending. That giving goes to animal charities, which at the site's animal weights do little per dollar on the common scale, so FarmKind does too.
+FarmKind runs a giving platform for farmed animals. Donors give through it, with no fee, to six charities it recommends, mostly through an Impact Fund that splits each gift between them. Its Bonus Fund tops up their gifts. This model is of a gift for FarmKind's own work, not of the money that passes through it. It comes to **{{result}} years of healthy life per $1,000** ({{range}}). In 2025 the giving it caused came to about {{row:moved_per_dollar}} its own spending.
 
 ### What the charity does
 
@@ -36,7 +36,7 @@ Half of the money caused counts as new giving. The other half would have gone to
 ### What drives the result
 
 - **The animal weights.** All the money FarmKind moves goes to animals, so the result scales with how much the site counts animal suffering against human health.
-- **Its next-dollar figure ({{row:marginal_vs_past_average}}, 8–60%).** The 2025 average rests on one podcast match drive. FarmKind's own review of its January 2026 media campaign found it raised one to three dollars per dollar spent, much less than the year's average. Its running costs are paid by grants, and it publishes no funding gap.
+- **Its next-dollar figure ({{row:marginal_vs_past_average}}).** The 2025 average rests on one podcast match drive. It is set against FarmKind's own monthly counterfactual figures: the months before the drive caused well under the year's average per dollar spent, and the last quarter more. Its January 2026 media campaign review (one to three dollars raised per dollar of media spend) is a supporting check. Its running costs are paid by grants, and it publishes no funding gap, though its sheet implies reserves of roughly three to nine months of spending.
 - **The share of giving it caused ({{row:donor_own_effect}}).** This is FarmKind's own unpublished estimate. The range of our multiplier on it moves the result by more than a factor of two.
 - **The mobiliser's share.** Donors give their own money, so the site credits FarmKind with only part of the good done with it.
 
@@ -56,7 +56,7 @@ Half of the money caused counts as new giving. The other half would have gone to
 
 ### How this model was checked
 
-Built on 8 December 2026 from FarmKind's public donation and spending spreadsheet (last updated 20 January 2026) and its January 2026 campaign review. The automatic checks were run (preflight, `npm run check`). The independent audit (audit-cea) has not been run yet. Its rounds will be recorded in audits/farmkind-charityevals/.
+Built on 8 December 2026 from FarmKind's public donation and spending spreadsheet (last updated 20 January 2026) and its January 2026 campaign review. The automatic checks were run (preflight, `npm run check`). An independent audit (audit-cea) ran in round 1 (audits/farmkind-charityevals/audit-r1.md). It found a comparison with other causes in the summary, which we deleted. It found text copied from another model naming the wrong charity in six places, which we corrected. It found that the next-dollar factor was anchored on the wrong measure (the January campaign's gross figures set against a counterfactual average). We re-anchored it on FarmKind's own monthly counterfactual multipliers, which moved it from 0.45 to 0.5 (0.2 to 1.0) and raised the result by about an eighth. It also asked for the tracker cell to be the primary source for the 2.94x figure, the reserves worked out from the sheet, the evaluators named in the shared-credit gap, and a gap line for the health and savings forgone by people who give instead of cutting meat (under 0.1%). Later rounds are recorded in the same folder.
 
 ### Sources
 
