@@ -1,74 +1,49 @@
-# Next dollar by forecast: trial on three charities (8 December 2026)
+# Next dollar: forecast vs hand-set, blind and independent (8 December 2026)
 
 Can a charity's "next dollar vs past average" figure come from forecasts instead of the hand-set
-room × use × run (docs/normalization.md 2.10)? The procedure,
-.claude/skills/build-cea/references/next-dollar-forecast.md, copies FutureSearch's published method
-(not its product): one agent, a few searches, one resolvable outcome forecast under each of a set of
-alternatives ($0, the funding gap, twice the gap), every alternative its own hypothetical, p10 / p50 /
-p90, three repeats. No live figure changed: facts/next_dollar.json and the models are as they were.
+room × use × run (docs/normalization.md 2.10)? Both methods were run on three charities, three times
+each, every run a fresh agent (Claude Fable) that saw neither the other runs nor the stored figure.
+The forecast runs follow .claude/skills/build-cea/references/next-dollar-forecast.md, after
+FutureSearch's published method (not its product): one counted outcome forecast at $0, the funding
+gap and twice the gap, p10 / p50 / p90. Each run is in [runs/](runs/). No live figure changed.
 
 ## Results
 
-| Charity | Outcome, horizon | Hand-set | Forecast (80% range) | Three runs' p50 | Spread | Flag |
-|---|---|---|---|---|---|---|
-| [The Humane League](the-humane-league.md) | hens out of cages, 2028–29 | 51% (30–80%) | 40% (9–94%) | 21%, 40%, 42% | 21 points | fall back: rests on the model's judged 30% counterfactual |
-| [Wild Animal Initiative](wild-animal-initiative.md) | research projects funded or started, 2027–28 | 32% (15–60%) | 47% (15–84%) | 45%, 47%, 52% | 7 points | none |
-| [High Impact Professionals](high-impact-professionals.md) | career transitions, 2027–28 | 48% (20–95%) | 44% (11–85%) | 40%, 44%, 54% | 14 points | none |
+Best = median of the three runs; range = median of the runs' lows and highs; spread = largest minus
+smallest best.
 
-Every forecast is inside the hand-set range; every forecast range is as wide or wider. The one real
-move, Wild Animal Initiative (32% → 47%), comes from the refresh searches (a main funder left the
-field and its grants were cut by two thirds), which the room factor would also pick up if redone.
+| Charity | Stored now | Hand-set, 3 blind runs | Spread | Forecast, 3 blind runs | Spread |
+|---|---|---|---|---|---|
+| The Humane League | 51% (30–80%) | 42% (22–72%): 42, 42, 36 | 6 pts | 40% (11–80%): 40, 42, 25 | 17 pts |
+| Wild Animal Initiative | 32% (15–60%) | 38% (18–76%): 36, 41, 38 | 5 pts | 36% (11–65%): 38, 29, 36 | 9 pts |
+| High Impact Professionals | 48% (20–95%) | 51% (25–85%): 51, 51, 52 | 1 pt | 38% (9–76%): 42, 38, 34 | 8 pts |
 
-The 21 forecasts are in [forecasts.json](forecasts.json) with the dates and sources they resolve by
-(2029–2030).
+- **Repeatability:** hand-set repeats 2–6 times more tightly, and its ranges are narrower.
+- **Level:** the methods agree within 2 points for two charities; for High Impact Professionals the
+  forecast is 13 points lower (it weighs the risk that its main grant isn't renewed).
+- **Stored figures:** blind hand-set reruns land 9 points below The Humane League's stored 51% and 6
+  above Wild Animal Initiative's 32%: the stored figures carry one analyst's judgment, not noise-free.
+- **Accuracy:** unknown for both. Only the forecasts' $0 branch can ever be scored (2029–2030); the gap,
+  which sets the ratio, is never observed.
+
+## How the runs were kept blind
+
+- A copy of the repo without the three charities' rows in facts/next_dollar.json, text quoting them in
+  models, write-ups and normalization.md 2.10, this trial's earlier results and git history.
+- A first batch for Wild Animal Initiative and High Impact Professionals saw a figure the scrub missed
+  (normalization.md's trial sentence, the HIP write-up's range) and was thrown away and redone.
+- Remaining leak: two other rows' notes quote Wild Animal Initiative's room (0.5) and run (1.05); two
+  hand-set WAI runs saw them (their run factor matches 1.05, their room doesn't).
+- The earlier single-session trial (three "repeats" by one agent) understated the spread and is replaced.
 
 ## Cost
 
-- One agent, one session, about 20 minutes by the clock for the three charities, reading the repo and
-  running the checks included: 4 searches and 4 pages read in all (4 more failed, most on rate
-  limits), against a budget of 5 searches a charity.
-- Tokens weren't metered. Rough estimate: 15,000–25,000 a charity as run here (the model's rows and
-  note, the refresh, three runs written out). With a fresh subagent for each run, as the procedure
-  asks, about 60,000–100,000 a charity. Either is small beside building the model.
-
-## What the trial did not test
-
-- **The repeats weren't independent.** One agent wrote all three in one session, each from different
-  starting evidence (outside view, bottom-up, funders) but knowing the others. Three share one $0
-  branch. The spreads above (7–21 points) understate real run-to-run noise; FutureSearch's own check
-  was separate runs.
-- **Accuracy.** Nothing resolves before 2029. FutureSearch's backtests rest on searching the web as it
-  stood on a past date, which we don't have.
-- Web pages were read through a summariser, not verbatim; one figure rests on a search summary.
+About 80–100k tokens and 1–2 minutes per run for either method; forecast runs used more tool calls
+(11–16 vs 7–13). Several web reads failed on rate limits, so some runs rest on the model and write-up.
 
 ## Verdict
 
-Worth adopting as a check and a record, not as the source of the stored figure.
-
-For:
-- It is cheap, and it reuses what the model already holds.
-- One causal question replaces three factors that overlap (reserves, other funders' reactions and
-  what the money buys all sit in "what happens with and without the money"), and the scenario mix
-  shows why a figure is what it is (High Impact Professionals: 23–44% if its grant is renewed, 64–78%
-  if not).
-- The $0 forecasts are the dated, scoreable record docs/evaluator-review-todo.md asks for ("check past
-  estimates against what happened").
-- It forces the refresh that moved Wild Animal Initiative.
-
-Against:
-- **The gap is never observed.** Only one branch happens, so resolution scores the forecaster's level,
-  never the ratio. The method doesn't make the next-dollar figure checkable.
-- **The gap is small beside the baseline.** The Humane League's is 3% of a count known to within a
-  factor of three; it is a judged elasticity written as a forecast. The linearity assumption (the
-  first dollar does what the average dollar of a $4M gap does) carries the result.
-- **Where money adds pressure, not units**, the ratio divides by the model's own counterfactual row
-  and is as uncertain as that row. That is the "conditional read as causal" failure in our terms, and
-  it covers most past averages built on won pledges and laws.
-- The ranges are wider than the hand-set ones without being better founded.
-- With the same evidence, the same model lands near the hand-set figure: the method is the same
-  judgment in a different order.
-
-Suggested next step, if any: run the three with fresh subagents (true repeats) and add a $0-branch
-forecast to each new build's record; keep room × use × run in facts/next_dollar.json until some $0
-branches have resolved; use the forecast only for charities whose money adds counted units and whose
-gap is over a fifth of the budget.
+Keep room × use × run as the stored method. The forecast doesn't beat it on repeatability and can't
+be checked on the ratio. What's worth keeping: the independent-runs rule (for both methods: the
+hand-set figures moved 6–9 points between analysts), and the $0-branch forecasts as a dated record to
+score later.

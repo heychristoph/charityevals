@@ -1039,9 +1039,10 @@ newer regions stay in "use"); our builds of its whole programme keep 51%. The Hu
 **By forecast (trial, 8 December 2026).** A second way to the figure, after FutureSearch's decision
 forecasts: forecast one counted outcome with $0, the funding gap and twice the gap of extra money, and
 divide the gap per dollar by the model's average (.claude/skills/build-cea/references/next-dollar-forecast.md).
-Tried on three charities (evaluation/next-dollar-forecast/): every forecast fell inside its hand-set
-range, with a wider range of its own; the gap can't be scored, only the $0 branch. No figure changed:
-room × use × run stays the stored method.
+Tried blind on three charities against room × use × run, three independent runs each
+(evaluation/next-dollar-forecast/): the hand-set method repeats far more tightly (1–6 points between
+runs against 8–17) with narrower ranges; the two agree within 13 points; the gap can't be scored, only
+the $0 branch. No figure changed: room × use × run stays the stored method.
 
 ### 2.11 Old estimates count less: a slider for an estimate's age (November 2026)
 

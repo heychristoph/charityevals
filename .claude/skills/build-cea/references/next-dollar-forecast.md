@@ -59,8 +59,10 @@ Research all branches together, then state, as p10 / p50 / p90:
 
 ## 4. Three repeats
 
-Independent runs: a fresh subagent each where possible, given the same question and sources and none
-of the other runs' numbers. Each starts from different evidence: (A) the outside view (returns
+Independent runs, required: each run is a separate fresh subagent, started from a blind copy of the
+repo without the charity's stored next-dollar figure, this trial's results or the other runs (made as
+evaluation/next-dollar-forecast/README.md describes). Never write two runs in one session: they share
+context and understate the noise. A run that saw another run's numbers is void. Each starts from different evidence: (A) the outside view (returns
 curves of normalization.md 2.10, similar organisations' cost as they grew); (B) bottom-up (what the
 increment buys by the charity's own plan and prices); (C) funders and scenarios (who else funds it,
 what they do in each branch, a weighted mix).
@@ -77,14 +79,12 @@ what they do in each branch, a weighted mix).
 - A row shaped like facts/next_dollar.json's (`value` low / best / high, `interval` 0.8, `source` with
   `retrieved`, a note naming outcome, horizon, branches and the three ratios; `explainer` with the
   arithmetic), compared with the hand-set figure.
-- A record per forecast in evaluation/next-dollar-forecast/forecasts.json: question, branch, p10 /
-  p50 / p90, date made, date and source it resolves by. Score the $0 branch when it resolves (inside
+- A record per run in evaluation/next-dollar-forecast/runs/: question, branch, p10 / p50 / p90, date made, date and source it resolves by. Score the $0 branch when it resolves (inside
   p10–p90 about 8 times in 10); a gap resolves only if the charity really receives about that much.
 
 ## Known limits
 
 - A gap is never observed: only one branch happens. Resolution checks the forecaster's level, not the
   ratio.
-- Small gaps sit inside the baseline's range and inside run-to-run noise; three runs by one agent in
-  one session share their context and understate that noise.
+- Small gaps sit inside the baseline's range and inside run-to-run noise.
 - One precise figure anchors readers: always give the range and the repeats' spread.

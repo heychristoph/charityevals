@@ -37,7 +37,7 @@ default (normalization.md 2.15).
   charity its model, and record any corrections and statements (docs/permissions.md style).
 - [ ] **Check past estimates against what happened**, as GiveWell reviews its grant forecasts. For now:
   record each model's headline and its key forecasts with dates, so we can score them later.
-  Started: evaluation/next-dollar-forecast/forecasts.json (three charities' outcomes for 2027–2029).
+  Started: evaluation/next-dollar-forecast/runs/ (three charities' $0-branch outcomes for 2027–2029).
 
 ## Decided against (2026-11-09)
 
