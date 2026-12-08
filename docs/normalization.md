@@ -1036,6 +1036,13 @@ it reads `@next_dollar.the_humane_league_ace_accountability` (0.85 × 0.85 × 1.
 newer regions stay in "use"); our builds of its whole programme keep 51%. The Humane League (ACE) 0.057 →
 0.080. A new figure's note names the model and the average it is for.
 
+**By forecast (trial, 8 December 2026).** A second way to the figure, after FutureSearch's decision
+forecasts: forecast one counted outcome with $0, the funding gap and twice the gap of extra money, and
+divide the gap per dollar by the model's average (.claude/skills/build-cea/references/next-dollar-forecast.md).
+Tried on three charities (evaluation/next-dollar-forecast/): every forecast fell inside its hand-set
+range, with a wider range of its own; the gap can't be scored, only the $0 branch. No figure changed:
+room × use × run stays the stored method.
+
 ### 2.11 Old estimates count less: a slider for an estimate's age (November 2026)
 
 The rankings use each evaluator's newest model of a charity however old it is (src/engine/ranking.ts). HSUS's

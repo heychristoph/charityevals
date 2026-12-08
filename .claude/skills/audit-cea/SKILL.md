@@ -79,7 +79,7 @@ never a finding.
     step a row in our section; a known effect left out is missing-adjustment, high if `gaps` omits it;
   - the simulation (2.18): each input's `domain` its real kind; ranges' `interval` and `shape` as stated;
     one-off chances `single_event`, no yearly rate or share of many; no range on a year or remainder;
-  - a past average's `@next_dollar` figure sourced and dated within a year (2.10);
+  - a past average's `@next_dollar` figure sourced and dated within a year (2.10; forecast-made: build-cea references/next-dollar-forecast.md);
   - missing data (Convention 12, glossary "measured / thin", both ways): a thin branch at 1 is high; so
     is a branch at the slider whose reach the charity counts and whose effect is an RCT's of the same
     intervention delivered the same way (thin over-applied); a judged baseline or counterfactual never makes it thin;

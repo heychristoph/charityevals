@@ -97,8 +97,8 @@ Copy `templates/<family>.json` to the output path and fill it in.
 - **Keep every canonical row id, `output` and the section kinds**. Replace every `TEMPLATE:` explainer
   and example value; each says which shared figure the row reads and when to change it. A branch that
   doesn't apply stays at 0 with an explainer saying why. Added rows feed canonical rows.
-- **Before you type a number**, look for it in this order: facts/ (grep concept and value), then
-  `@next_dollar.<charity>`, then the template's default. Missing shared data goes into the right facts
+- **Before you type a number**, look in this order: facts/ (grep concept and value), then
+  `@next_dollar.<charity>` (trial: [references/next-dollar-forecast.md](references/next-dollar-forecast.md)), then the template's default. Missing shared data goes into the right facts
   file with a source and range. The usual reads:
   - deaths `@moral_weights.<age band>` (an `@death_ages` mix for many ages), stillbirths
     `@givewell_shared.uov_per_stillbirth`, both × `$life_value_multiplier`;
