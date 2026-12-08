@@ -2,7 +2,7 @@
 
 Mercy For Animals (MFA) presses food companies to take hens out of cages, raise broiler chickens to higher standards and stun shrimp before slaughter. It works in the US and Canada and, through affiliates it funds, in Brazil, Mexico and India. Undercover investigations supply the evidence for its campaigns, and a smaller programme helps contract farmers switch from raising animals to growing crops. Our estimate for a dollar given to this work is **{{result}} years of healthy life per $1,000** (range {{range}}).
 
-Most of the result comes from hens. MFA counts 125 million hens out of cages in 2024 under policies it helped secure. That is ten years of campaigns' work, so we set it against ten years of spending. MFA gets a share of the credit, since many groups campaigned for the same policies and state laws pushed the same way. Every count is MFA's own, so each part takes the site's shared discount for missing data.
+Most of the result comes from hens. MFA counts 125 million hens out of cages in 2024 under policies it helped secure. A switch comes about three years after the campaigning that wins it, so we set these hens against the spending of 2015–2021, the years that delivered them. MFA gets a share of the credit, since many groups campaigned for the same policies and state laws pushed the same way. Every count is MFA's own, so each part takes the site's shared discount for missing data.
 
 ### What the charity does
 
@@ -22,11 +22,11 @@ Companies that pledged to go cage-free, or to adopt the Better Chicken Commitmen
 
 The model uses the site's corporate-campaign template, with four branches.
 
-- **Hens.** MFA counts 125 million hens out of cages in 2024. We spread these over the ten years of campaigns (2015–2024), at 2024's level of spending: average real spending over those years was {{row:average_spend_vs_year}} of 2024's. That gives {{row:hen_switches_per_year}} hens a year.
+- **Hens.** MFA counts 125 million hens out of cages in 2024. These hens are already delivered, and a switch comes about three years after the spending that won it. So we set them against the spending of 2015–2021, about three and a half years of 2024's spending in real terms. MFA's three largest years, 2022–2024, buy hens that aren't in the 2024 count yet. That gives {{row:hen_switches_per_year}} hens a year at 2024's level of spending.
   - We judge that {{row:hen_counterfactual_adj}} of the switches weren't caused by state laws or by demand that would have come anyway.
   - We credit MFA with {{row:hen_attribution_share_shared}} among the groups behind the policies.
-  - We trust the count at {{row:hen_evidence_adj}}. It is about the size of the whole US cage-free flock, and the 2025 count jumps to 190 million.
-- **Broilers.** MFA counts 650 million chickens a year in the US and Canada under policies it helped win, spread the same way. Each bird counts at the shared figure for the Better Chicken Commitment, times the site's shared rate of broiler pledges kept. MFA's share among the groups is {{row:br_attribution_share_shared}}.
+  - We count the hens at {{row:hen_evidence_adj}} because a hen at a cage-free supplier may also be counted at its buyer, and the figure is rounded. Other groups' share, hens that would have left cages anyway and the missing measurement each have their own step, so this one cuts for nothing else.
+- **Broilers.** MFA counts 650 million chickens a year in the US and Canada under policies it helped win. These are birds under commitments, not yet delivered, so we spread them over the ten years of campaigns (2015–2024). Average real spending over those years was {{row:average_spend_vs_year}} of 2024's. Each bird counts at the shared figure for the Better Chicken Commitment, times the site's shared rate of broiler pledges kept. MFA's share among the groups is {{row:br_attribution_share_shared}}.
 - **Shrimp.** The two retailers' policies cover 5.9 billion shrimp a year, by MFA's own posts. We count electrical stunning at the shared figure per shrimp, with our judgment of the share of pledges kept.
 - **Transfarmation.** Nine farms changed over in six years, each raising about {{row:tf_broilers_per_farm}} broilers a year. Only {{row:tf_not_replaced}} of those birds are counted, because the integrators contract the rest elsewhere.
 
@@ -36,7 +36,7 @@ Each won change counts the site's years a won reform counts, discounted for the 
 - the switches spread to other buyers;
 - slower-growing chickens need more birds per kilogram.
 
-The cost is set against what years of campaigning won, so the next dollar counts at MFA's own next-dollar figure, {{row:marginal_vs_past_average}}. In 2025 revenue fell to $14.9 million against $18.6 million of spending, but $29 million of net assets covers the gap.
+The cost is set against what years of campaigning won, so the next dollar counts at MFA's own next-dollar figure, {{row:marginal_vs_past_average}}. In 2025 revenue fell to $14.9 million against $18.6 million of spending. Net assets of $24.2 million at the end of 2025, about 16 months of that year's spending, cover the gap for now. Grants to the affiliates fell from $6.8 million to $2.7 million in 2025, and none went to South America. We don't lower the figure for that here, because Brazil is a larger share of this work's spending than of its result.
 
 ### How we avoid counting the same animals twice
 
@@ -46,7 +46,7 @@ The cage-free and broiler policies were won by coalitions. MFA's credit is its o
 
 - The site-wide sliders: a chicken against a person, the years a won reform counts, how much an unmeasured result counts, and the mobiliser's share.
 - MFA's share among the groups behind the cage-free policies, and how many of the switches the laws or demand would have brought anyway.
-- How far MFA's count of 125 million hens holds up, and the shared figure per hen.
+- The shared figure per hen, and the three-year wait that sets which years' spending the hens are counted against.
 
 ### Biggest uncertainties
 
@@ -60,13 +60,21 @@ The cage-free and broiler policies were won by coalitions. MFA's credit is its o
 - The investigations' own effects beyond the campaigns, such as public attitudes and a Brazilian slaughterhouse that closed.
 - Transfarmation's policy and narrative work.
 - Pigs and calves out of crates. These are reported only for 2025.
+- Buyers' higher egg and chicken prices. No corporate-pledge model on the site counts these, so this result is a little high.
 
 ### How this model was checked
 
-Built with charityevals' corporate-campaign template on 8 December 2026. The mechanical checks and the site's invariants pass. The independent audit rounds have not run yet.
+Built with charityevals' corporate-campaign template on 8 December 2026. The mechanical checks and the site's invariants pass.
+
+The first independent audit round found two serious problems, and we fixed both:
+
+- **The hens' cost window.** The hens were set against spending from 2015 to 2024. Hens out of cages in 2024 were bought by spending up to about 2021, so they now count against 2015–2021 spending. This raised the result by about 70%.
+- **A cut applied twice.** The hens' count had been cut to 0.7 for reasons that other steps already cover: other groups' share, the counterfactual and delivery. It is now 0.9, kept only for hens counted at both a supplier and its buyer.
+
+We also fixed four smaller points. The broilers' ten-year window is now marked as our judgment. The next-dollar note now gives the 2025 return and the drop in grants to the affiliates. This page uses the end-2025 net assets. Buyers' higher prices are listed as a gap. The result went from 0.0028 to 0.0060 years of healthy life per $1,000.
 
 ### Sources
 
-- Mercy For Animals, [audited financial statements 2024](https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/07/Mercy-For-Animals-FY-2024-Financials.pdf) and [Form 990 for 2024](https://projects.propublica.org/nonprofits/organizations/542076145/202502259349301135/full); earlier returns on [ProPublica](https://projects.propublica.org/nonprofits/organizations/542076145).
+- Mercy For Animals, [audited financial statements 2024](https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/07/Mercy-For-Animals-FY-2024-Financials.pdf) [Form 990 for 2024](https://projects.propublica.org/nonprofits/organizations/542076145/202502259349301135/full) and [Form 990 for 2025](https://projects.propublica.org/nonprofits/organizations/542076145/202642799349300724/full); earlier returns on [ProPublica](https://projects.propublica.org/nonprofits/organizations/542076145).
 - Mercy For Animals, [2024 Annual Report](https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/04/2024-Annual-Report-Digital-1.pdf) and [2025 Annual Report](https://file-cdn.mercyforanimals.org/mfaorg.wpenginepowered.com/sites/2/2026/07/2025-Annual-Report-PAGES.pdf).
 - Mercy For Animals on the [Albert Heijn](https://mercyforanimals.org/blog/one-of-worlds-first-shrimp-welfare-policies/) and [Tesco](https://mercyforanimals.org/blog/tesco-shrimp-welfare-progress/) shrimp policies.

@@ -7,6 +7,19 @@ It counts four kinds of 2024 win, each against MFA's share among the groups behi
 - plant-based school meals added in Brazil;
 - seasonal plant-milk-default drinks at 16,000 coffee shops.
 
-Each replaced meal spares animals, cuts greenhouse gases and changes the eaters' health, all through the site's shared figures. The meals each win moves are our judgments, so every branch takes the shared discount for missing data and the range is wide.
+Each replaced meal spares animals and cuts greenhouse gases, including the land cleared for Brazilian school meat. It also improves the eaters' health, about 7% of the result. All of these use the site's shared figures. The meals each win moves are mostly our judgments, so every branch takes the shared discount for missing data and the range is wide. The Brazilian school meals are about 70% of the result.
 
-The model leaves out what the eaters save on cheaper meals and any fall in food prices. Both are listed in its gaps.
+The model also counts what institutions save on cheaper plant-based meals, about a sixth of the result. These are the county and city kitchens, Guest Services and the Brazilian municipalities. Each saving is valued for those who pay: taxpayers, or the company's customers and owners. A dollar saved by poorer Brazilian taxpayers counts for more than one saved by US taxpayers. Meat getting cheaper for everyone else isn't counted as a gain. It moves money from producers to buyers, and its effect on animals is already in the production response: others eat about a quarter of the meat not bought.
+
+Mercy For Animals stopped funding its South American affiliate in 2025, after $4.7 million of grants in 2024. A dollar given now therefore buys mostly the US work, which does less per dollar here. So the next dollar counts at {{row:marginal_vs_past_average}} of the past average, below the 43% we use for MFA's corporate work.
+
+### How this model was checked
+
+Built with charityevals' diet-change template on 8 December 2026. The mechanical checks and the site's invariants pass.
+
+The first independent audit round found one serious problem and one moderate one, and we fixed both:
+
+- **The next dollar.** It used MFA's charity-wide figure, which missed that the grants to Brazil ended in 2025. This programme now has its own figure.
+- **Institutions' savings.** These had been left out as small, but they are more than twice the eaters' health gain. They are now a branch, valued for their payers by the site's rule for public money.
+
+We also fixed four smaller points. The Brazilian school meals now come from the 16 million a year running in 2025, set against the spending of the years that won them. The shared land-use carbon figure for Brazilian school meat is now read. The note on food prices now says the effect is a transfer. This page now says what is counted. One point is left to the site's owner: the shared reference meal's suffering is mostly fish, while Brazilian school meat has none. The result went from 0.00028 to 0.00022 years of healthy life per $1,000.

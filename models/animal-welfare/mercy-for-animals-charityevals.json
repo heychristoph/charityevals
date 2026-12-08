@@ -3,13 +3,13 @@
   "name": "Mercy For Animals: corporate campaigns, investigations and Transfarmation (charityevals)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"USA":0.7,"BRA":0.09,"MEX":0.09,"CAN":0.05,"IND":0.04,"world":0.03},
-  "beneficiaries_note": "Our build: animals, by share of the result at the defaults. Hens out of cages (about 89%), 125 million worldwide, about the size of the US cage-free flock, so mostly US with the affiliates' wins in Brazil and Mexico and a little in Canada and India (a judgment); broilers under the Better Chicken Commitment in the US and Canada (about 9%); shrimp under two European retailers' policies, farmed in Asia and Latin America, spread by world population (about 2%).",
+  "beneficiaries": {"USA":0.72,"BRA":0.09,"MEX":0.09,"CAN":0.05,"IND":0.04,"world":0.01},
+  "beneficiaries_note": "Our build: animals, by share of the result at the defaults. Hens out of cages (about 95%), 125 million worldwide, about the size of the US cage-free flock, so mostly US with the affiliates' wins in Brazil and Mexico and a little in Canada and India (a judgment); broilers under the Better Chicken Commitment in the US and Canada (about 4%); shrimp under two European retailers' policies, farmed in Asia and Latin America, spread by world population (about 1%).",
   "template": "corporate-campaign",
   "estimate_basis": "past_average",
   "charity": "mercy-for-animals",
   "owner": "charityevals",
-  "summary": "Mercy For Animals campaigns for food companies to take hens out of cages, raise broiler chickens to the Better Chicken Commitment and stun shrimp, in the US, Canada, Brazil, Mexico and India, backed by undercover investigations; it also helps US contract farmers turn their farms to crops (Transfarmation). We model this work at its 2024 cost, against the 125 million hens out of cages and 650 million broilers a year under policies MFA says it helped secure over 2015-2024 (spread over those years and their spending) and the year's two shrimp policies, with MFA's share among the many groups behind the same policies. The result is {{result}} years of healthy life per $1,000, mostly from the hens. The biggest uncertainties are MFA's share among the groups and how many of the hens it counts its campaigns, rather than state laws or others, moved; every branch rests on MFA's own counts and is discounted for missing data.",
+  "summary": "Mercy For Animals campaigns for food companies to take hens out of cages, raise broiler chickens to the Better Chicken Commitment and stun shrimp, in the US, Canada, Brazil, Mexico and India, backed by undercover investigations; it also helps US contract farmers turn their farms to crops (Transfarmation). We model this work at its 2024 cost, against the 125 million hens out of cages in 2024 (set against the 2015-2021 spending that delivered them, three years earlier) and the 650 million broilers a year under commitments MFA says it helped secure over 2015-2024 (spread over those years and their spending) and the year's two shrimp policies, with MFA's share among the many groups behind the same policies. The result is {{result}} years of healthy life per $1,000, mostly from the hens. The biggest uncertainties are MFA's share among the groups and how many of the hens it counts its campaigns, rather than state laws or others, moved; every branch rests on MFA's own counts and is discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Mercy For Animals, corporate campaigns, investigations and Transfarmation (2024)",
@@ -100,6 +100,11 @@
       "what": "Affiliates' own fundraising",
       "handling": "partial",
       "note": "The affiliates in Brazil, Mexico, Canada and India are separate organisations; only MFA's grants to them are in the cost, and any money they raise themselves is not (it is inside the share among the groups)."
+    },
+    {
+      "what": "Buyers' higher egg and chicken prices",
+      "handling": "left-out",
+      "note": "Cage-free eggs and Better Chicken Commitment chicken cost more to produce, and buyers pay part of that. Not counted, as for every corporate-pledge model on the site (the compliance-cost rule, docs/normalization.md 2.21, covers won rules, not company pledges); counting it would lower the result a little. Whether pledges should take 2.21's compliance row is a question for the owner."
     }
   ],
   "routes": [
@@ -168,6 +173,15 @@
         "br_se_more_birds_share"
       ],
       "note": "Side effects through the slider."
+    },
+    {
+      "route": "Buyers' higher egg and chicken prices",
+      "actor": "Egg and chicken buyers",
+      "outcome": "Money spent on dearer cage-free eggs and higher-welfare chicken",
+      "sign": "harm",
+      "share": 0.02,
+      "decision": "left-out",
+      "note": "See gaps: as in every corporate-pledge model; added after audit round 1."
     },
     {
       "route": "Investigations' own effects",
@@ -534,28 +548,33 @@
     {
       "id": "average_spend_vs_year",
       "section": "cost",
-      "label": "Average yearly spending 2015-2024 in 2024 prices, over 2024's",
+      "label": "Average yearly spending 2015-2024 in 2024 prices, over 2024's (broilers)",
       "format": "percent",
       "formula": "(expenses_2015 * @cpi.usa_2024 / @cpi.usa_2015 + expenses_2016 * @cpi.usa_2024 / @cpi.usa_2016 + expenses_2017 * @cpi.usa_2024 / @cpi.usa_2017 + expenses_2018 * @cpi.usa_2024 / @cpi.usa_2018 + expenses_2019 * @cpi.usa_2024 / @cpi.usa_2019 + expenses_2020 * @cpi.usa_2024 / @cpi.usa_2020 + expenses_2021 * @cpi.usa_2024 / @cpi.usa_2021 + expenses_2022 * @cpi.usa_2024 / @cpi.usa_2022 + expenses_2023 * @cpi.usa_2024 / @cpi.usa_2023 + expenses_2024 * @cpi.usa_2024 / @cpi.usa_2024) / campaign_years / expenses_2024",
-      "explainer": "Convention 11: the hens and broilers below are what ten years of campaigns built up, so they are set against the average real spending over those years, about {{row:average_spend_vs_year}} of 2024's (Form 990 totals, US consumer prices). The same share of spending is assumed to have gone on corporate work each year."
+      "explainer": "Convention 11: the broilers below are under commitments that ten years of campaigns built up, so they are set against the average real spending over those years, about {{row:average_spend_vs_year}} of 2024's (Form 990 totals, US consumer prices). The same share of spending is assumed to have gone on corporate work each year. The hens, a delivered stock, use the window that bought them (hen_average_spend_vs_year)."
     },
     {
       "id": "campaign_years",
-      "domain": "positive",
       "section": "cost",
-      "label": "Years of campaigning over which the counted wins built up (2015-2024)",
+      "label": "Years of campaigning over which the counted broiler wins built up (2015-2024)",
       "format": "number",
-      "value": 10,
-      "kind": "observed",
       "unit": "Year",
-      "source": {
-        "title": "Mercy For Animals, 2024 Annual Report",
-        "url": "https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/04/2024-Annual-Report-Digital-1.pdf",
-        "page": "p. 3",
-        "quote": "900+ brands committed to ending the worst abuses",
-        "retrieved": "2026-12-08"
+      "explainer": "Our judgment of the window, 2015 to 2024: corporate cage-free campaigns began in 2015 (Walmart's and McDonald's pledges) and the Better Chicken Commitment in 2016, so nearly all of the 650 million broilers MFA counts in 2024 are under commitments won from 2015 to 2024 (9 if counted from 2016). The broilers are birds under commitments, not delivered, so their window runs to 2024 and their delivery is the shared rate of pledges kept. The count cancels out of the broilers a year (it divides both the stock and the average spending); the hens have their own window (hen_real_spend_2015_2021).",
+      "domain": "positive",
+      "value": {
+        "low": 9,
+        "best": 10,
+        "high": 10
       },
-      "explainer": "The window: the corporate cage-free campaigns began in 2015 and the Better Chicken Commitment in 2016, so nearly all of the hens and broilers MFA counts in 2024 are under policies won from 2015 to 2024. A fixed count of years; the uncertainty about when the wins came is in the evidence adjustments."
+      "kind": "judgment"
+    },
+    {
+      "id": "hen_real_spend_2015_2021",
+      "section": "cost",
+      "label": "Total spending 2015-2021 in 2024 prices (the spending that delivered the hens counted in 2024)",
+      "format": "usd",
+      "formula": "expenses_2015 * @cpi.usa_2024 / @cpi.usa_2015 + expenses_2016 * @cpi.usa_2024 / @cpi.usa_2016 + expenses_2017 * @cpi.usa_2024 / @cpi.usa_2017 + expenses_2018 * @cpi.usa_2024 / @cpi.usa_2018 + expenses_2019 * @cpi.usa_2024 / @cpi.usa_2019 + expenses_2020 * @cpi.usa_2024 / @cpi.usa_2020 + expenses_2021 * @cpi.usa_2024 / @cpi.usa_2021",
+      "explainer": "Convention 11, tied to the wait below: the hens MFA counts are a stock already out of cages in 2024, and a switch comes about hen_years_until_effect (3 years) after the spending that won it, so the 2024 stock was bought by spending up to 2024 - 3 = 2021, from the first corporate cage-free campaigns in 2015: {{row:hen_real_spend_2015_2021}} in 2024 prices (Form 990 totals, US consumer prices), about three and a half years of 2024's spending. Spending of 2022-2024, MFA's three largest years, buys hens not yet in the 2024 count. The same share of spending is assumed to have gone on corporate work each year. With a one-year wait (window to 2023) the hens per dollar would be about a third lower."
     },
     {
       "id": "hen_spared_2024",
@@ -573,16 +592,16 @@
         "quote": "Through corporate welfare policies we've helped secure, over 125 million hens around the world were spared cage confinement in 2024.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "MFA's own count of hens living cage-free in 2024 under policies it helped secure: a stock built up over the years of campaigning, not the year's switches. Its 2025 report gives 190 million, which suggests the count includes hens under commitments not all kept; that doubt is in the evidence adjustment."
+      "explainer": "MFA's own count of hens living cage-free in 2024 under policies it helped secure: a stock delivered over the years of campaigning, not the year's switches. Its 2025 report gives 190 million, as more pledges fell due in 2025. The report says the hens were spared cage confinement in 2024, so they are counted as delivered; that a hen at a supplier and at its buyer may be counted twice is the evidence adjustment, and that nobody checked the count is the missing-data step."
     },
     {
       "id": "hen_switches_per_year",
       "section": "reach",
       "label": "Hens a year brought out of cages, at 2024's level of spending",
       "format": "integer",
-      "formula": "hen_spared_2024 / campaign_years / average_spend_vs_year",
+      "formula": "hen_spared_2024 * expenses_2024 / hen_real_spend_2015_2021",
       "unit": "hens / year",
-      "explainer": "The stock over the ten years it built up, scaled to 2024's spending (Convention 11; templates.md, a stock of running wins): about {{row:hen_switches_per_year}} hens a year."
+      "explainer": "The stock over the spending that delivered it (2015-2021, three years before the count), scaled to 2024's spending (Convention 11; templates.md, a stock of running wins): about {{row:hen_switches_per_year}} hens a year."
     },
     {
       "id": "br_chickens_2024",
@@ -994,12 +1013,12 @@
       "label": "Validity of MFA's count of hens spared (hens)",
       "format": "multiple",
       "value": {
-        "low": 0.4,
-        "best": 0.7,
+        "low": 0.75,
+        "best": 0.9,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Our judgment, about the count only (that the outcome isn't measured is the missing-data step): 125 million is about the whole US cage-free flock in 2024, so MFA counts every cage-free hen at a company whose policy it helped secure, and the jump to 190 million a year later suggests some hens under policies not yet kept are in it. 0.7, from 0.4 to 1."
+      "explainer": "Our judgment, only about doubts no other row holds: a hen at a supplier with a cage-free policy (Cal-Maine, Burnbrae) may also be counted at its buyer's policy, so overlapping buyer and supplier policies can count one hen twice, and 'over 125 million' is a rounded figure. Other groups' share of the same policies is the attribution share, hens that would have been cage-free anyway (premium brands, state laws) the counterfactual, pledges not kept the delivered share, and that the count is MFA's own and unmeasured the missing-data step. 0.9, from 0.75 to 1 (changed from 0.7 after audit round 1, which found the old figure cut again for those)."
     },
     {
       "id": "br_evidence_adj",
@@ -1232,7 +1251,7 @@
       "label": "Share of commitments kept: none applied (hens already out of cages)",
       "format": "percent",
       "formula": "1",
-      "explainer": "1: the hens counted live cage-free already, an observed stock delivered, so the shared rate of pledges kept doesn't apply; the doubt that some are pledged rather than delivered is in the evidence adjustment."
+      "explainer": "1: the hens counted live cage-free already, an observed stock delivered (the report: 'spared cage confinement in 2024'), so the shared rate of pledges kept doesn't apply; their spending window ends three years before the count for the same reason (hen_window_years)."
     },
     {
       "id": "br_implementation_adj",
@@ -1522,7 +1541,7 @@
       "label": "How much Mercy For Animals' next dollar does compared with its average so far",
       "format": "percent",
       "formula": "@next_dollar.mercy_for_animals",
-      "explainer": "This model's cost per outcome is MFA's spending over what ten years of campaigns won (estimate_basis past_average), so the next dollar is valued at MFA's own next-dollar figure (room for more money × what the next dollar buys × how well it is run; docs/normalization.md 2.10). 1 in `published`: what the past average itself says.",
+      "explainer": "This model's cost per outcome is MFA's spending over what years of campaigns won (estimate_basis past_average), so the next dollar is valued at MFA's own next-dollar figure (room for more money × what the next dollar buys × how well it is run; docs/normalization.md 2.10). In 2025 grants to the affiliates fell from $6.79 million to $2.73 million, none to South America (Form 990 for 2025, Schedule F), so a dollar now may not reach the Brazilian affiliate; Brazil is about a tenth of this model's result but, if its grant split like the line, about a quarter of its spending, so a dollar that skips Brazil does no worse here and the figure is not cut for it (the plant-based model, where Brazil carries most of the result, has its own figure). 1 in `published`: what the past average itself says.",
       "published": 1
     },
     {
