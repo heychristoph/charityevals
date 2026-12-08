@@ -18,6 +18,7 @@ export const CAUSE_LABEL: Record<string, string> = {
   "animal-welfare": "Animal welfare",
   "catastrophic-risk": "Catastrophic risk",
   climate: "Climate",
+  meta: "Meta",
 };
 
 const pct = (v: number) => pctStr(xFor(v, 100));
