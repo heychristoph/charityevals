@@ -2,7 +2,7 @@
 
 Result: 0.06423 years of healthy life per $1,000 (0.335 t CO₂e per dollar given; range -2.097e-5 – 1.026, 68% of draws at or below zero, as audit-model prints them). Round 7 was 0.06849 (−6%). Composition at the defaults: the heat channel about 85%, the climate-catastrophe channel 13% (1,817,874 of 2,085,374 outcome with `$climate_catastrophe_chance` at 0), AMOC and sea-level deaths about 2%.
 Verdict: pass
-Model-sha: 561e1f2c1778a145a60bcc37c213acef9107fbd0b348e25f660e304eb4dfe6f7
+Model-sha: 80de607579cb82f55a72fb2119dfbcdc5adc2dac295dc098e7735c9ce16b48eb
 Rules: 0.10.0
 Scope: only round 7's findings and the fix (`git diff b36c2df4..e2c8e91f`): `catastrophe_discount`, `slr_years_to_2100`'s label and explainer, the summary's share and the write-up. Everything else as in round 7, not re-audited.
 Preflight: 1 blocking line (gaps), pre-existing on main, out of scope. No new blocking line. audit-model's outlier and far-above mediums are pre-existing (round 7).
@@ -24,3 +24,5 @@ No open finding.
 
 ## Drivers
 Unchanged at the top: the mobiliser's share, the discount rate, `decision_value_share`, the missing-data discount. `$climate_catastrophe_chance` at 0.03 gives 0.30; `slr_years_to_2100` now also moves the catastrophe channel.
+
+Re-stamped (8 Dec 2026): catastrophe channel counted only while cooling lasts (Codex review on PR 114). Mechanical: headline 0.06423 → 0.06381 (−0.65%), 12 rows changed, against HEAD.

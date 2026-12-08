@@ -80,11 +80,3 @@ A smaller AI or nuclear size needs a sourced forecast in facts/, else a named sh
   adjacent research, dangerous-capability evaluations, published threat analyses).
 - **Don't** type a funder's dollars-per-basis-point bar, an evaluator's value of the future or a
   premium for a catastrophe's size; compare in the write-up only.
-
-## Not in this family: climate breakdown
-
-`$climate_catastrophe_chance` sits beside the three sliders above (normalization.md 2.28) but no model of this
-family reads it: there is no typical dollar's cut for it. It is read by climate models of work that could change
-that chance directly (families/climate.md), by the share of the century's warming the work would take away.
-Ecological breakdown has no slider (dropped 8 December 2026): nature counts for its own sake, through the Nature
-slider. A catastrophic-risk model never adds either to its areas.

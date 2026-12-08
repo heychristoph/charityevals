@@ -884,8 +884,8 @@
       "section": "effect",
       "label": "Climate catastrophe: discount for when in the century it would come",
       "format": "percent",
-      "formula": "pv_annuity_due(1, $discount_rate, slr_years_to_2100) / slr_years_to_2100 * (1 + $discount_rate) ^ -(@catastrophe.xpt_end_year - slr_years_to_2100 - period_last_year)",
-      "explainer": "Cooling can cut the chance only once it is used: the chance by 2100 is spread evenly over the years from a decision to use it (about 2040: 2100 less slr_years_to_2100) to 2100, each discounted at the shared rate from the last year of the spending counted (period_last_year)."
+      "formula": "pv_annuity_due(1, $discount_rate, min(deployment_years, slr_years_to_2100)) / slr_years_to_2100 * (1 + $discount_rate) ^ -(@catastrophe.xpt_end_year - slr_years_to_2100 - period_last_year)",
+      "explainer": "Cooling can cut the chance only once it is used: the chance by 2100 is spread evenly over the years from a decision to use it (about 2040: 2100 less slr_years_to_2100) to 2100, each discounted at the shared rate from the last year of the spending counted (period_last_year); the cut counts only while cooling lasts (deployment_years, if shorter than the years to 2100)."
     },
     {
       "id": "catastrophe_cut_vs_warming_share",

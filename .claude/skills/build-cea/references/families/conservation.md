@@ -1,9 +1,8 @@
 # conservation (tco2e, uov, WELLBYs, DALYs, ced → daly; unit_cost, past_average for campaigns)
 
 Land and water protection, restoration, species and habitat work, ocean and fisheries campaigns. A
-hectare protected counts for what it does for people and animals and for the species it holds, for their
-own sake, at the reader's value of a species (the Nature slider; normalization.md 2.28); a single species'
-win has no shared measure and adds none. Each branch the evidence supports is counted in its own unit and bridged into healthy years
+hectare protected counts for what it does for people and animals and for its species (the Nature slider,
+2.28). Each branch the evidence supports is counted in its own unit and bridged into healthy years
 (normalization.md 2.6); a branch without evidence stays at 0 with the reason.
 
 ## The chain
@@ -48,40 +47,18 @@ bridge applies the shared deaths per tonne, heat-death delay and value of a deat
   fragility multiplier, 1), `@nature.*` (species per hectare, richness by biome) and `$species_existence_value` in the
   fixed ecosystem and species rows.
 
-## Ecosystem breakdown (normalization.md 2.28)
+## Ecosystem breakdown and species (normalization.md 2.28)
 
-Every conservation model carries the ecosystem rows; all but four are fixed and read shared facts
-(facts/ecosystem.json), so an intact hectare is worth the same in every model. The model sets:
+Copy the fixed ecosystem and species rows from an existing forest model. The model sets only:
 
-- `eco_intact_ha_kept`: the hectares that would have been converted (after the wait; × each branch's credit in a
-  model with branches, with `<b>_intact_ha` rows) × `eco_intactness_lost`. 0 for marine and freshwater work (no
-  intactness unit sourced) and for land whose use doesn't change (rangeland kept as rangeland).
-- `eco_intactness_lost`: the fact for what the land would become (`_intensive`, `_extensive`, `_plantation`).
-- `eco_amazon_share` (or `<b>_amazon_share` and `eco_amazon_intact_ha_kept`): the share of the hectares in the
-  Amazon basin, from the charity's places; `@ecosystem.amazon_share_of_tropical_forest` where it reports none.
-  Other biomes: none counted.
-- `eco_service_weight`: `@ecosystem.pollination_weight_remote_forest` for remote forest, a higher judged weight
-  (to 3) for habitat inside farmland, **0 where the model already counts a measured local service of those
-  hectares** (water, fisheries or farm income in its livelihoods or health branch).
-- `eco_species_richness_weight`: `@nature.richness_tropical_forest_vs_average` (3.5) for tropical forest,
-  `@nature.richness_temperate_vs_average` (0.6) for temperate or boreal land; a mix by a weight row where the
-  hectares differ. Never a figure of the model's own, and never a charity's species count: `species_kept` is
-  fixed (intact hectares kept × the shared species per hectare), in species-extinction-equivalents. Wins for
-  single species (a listing, a population kept) add none.
-- A model with several branches weighs its averaged adjustments by `<branch>_dalys_raw`: each forest branch's
-  weight counts everything the result counts per intact hectare, the species included
-  (`<branch>_intact_ha * (eco_species_per_intact_ha * $species_existence_value + eco_service_dalys_per_intact_ha + …)`),
-  so the weights times the credits add up to the result.
+- `eco_intact_ha_kept`: hectares that would have been converted (× each branch's credit) × `eco_intactness_lost`
+  (the `@ecosystem.intactness_lost_*` fact for the would-be use); 0 for water or unchanged land use.
+- `eco_amazon_share`: the hectares' Amazon share, else `@ecosystem.amazon_share_of_tropical_forest`.
+- `eco_service_weight`: the remote-forest fact, up to 3 in farmland, **0 where a local service is counted**.
+- `eco_species_richness_weight`: the biome's `@nature.richness_*` fact, or a mix.
 
-At the default of the Nature slider the species are most of a forest model's result; say so in the summary and
-name the parts of the rest. The species count for their own sake, a value judgment the reader sets
-(normalization.md 2.28): what they do for people is the ecosystem rows, and wild animals' own welfare stays 0,
-its sign unresolved (Tomasik's argument that habitat loss reduces wild-animal suffering against the answer that
-the net welfare of wild lives is "unproven and unprovable"; Wild Animal Initiative treats it as open).
-
-When the branch is added, take "biodiversity", "ecosystem services" and "water" out of
-`unmodelled_benefits_adj` and say so in its explainer. Never add disease risk (the pandemic rows), carbon from
-a dieback (the tonnes) or wild animals' welfare here: the ownership table in 2.28 says where each is counted.
+Take biodiversity, ecosystem services and counted water out of `unmodelled_benefits_adj`. Never add disease
+risk, a dieback's carbon or wild animals' welfare (0) here. Diet models' land spared: 2.28.
 
 ## Evidence to look for
 

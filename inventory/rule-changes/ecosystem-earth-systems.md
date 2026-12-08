@@ -97,7 +97,7 @@ Healthy years per $1,000, our view, defaults; before = main at 844622f8. "at 0" 
 | rewiring-america-charityevals | 0.0002902 | 0.0003045 | +4.9% | +3.9% | bridge |
 | shelterbox-charityevals | 0.01275 | 0.01274 | -0.0% | -0.0% | bridge |
 | sierra-club-foundation-charityevals | 0.001855 | 0.001972 | +6.3% | +5.0% | edited |
-| silverlining-charityevals | 0.05186 | 0.06423 | +23.9% | +21.4% | edited |
+| silverlining-charityevals | 0.05186 | 0.06381 | +23.0% | +21.4% | edited |
 | supermarket-plant-protein-ratio-aim | 0.3762 | 0.3836 | +2.0% | +1.6% | bridge |
 | supermarket-plant-protein-ratio-charityevals | 0.02267 | 0.02508 | +10.6% | +1.0% | edited |
 | terrapraxis-charityevals | 0.001327 | 0.001375 | +3.6% | +2.8% | bridge |
