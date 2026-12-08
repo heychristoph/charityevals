@@ -55,7 +55,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Harm: coaching lowers output (AI pushed into work it does badly, deskilling, safety work leaning on the models it studies) | modelled | 3% | the range of what coaching adds goes below zero, from METR's randomised results |
 | Harm: money, data and dependence flow to frontier AI companies | in a catch-all | 1% | −2% |
 | Harm: published uplift evidence speeds AI research automation and feeds the race narrative | in a catch-all | under 1% | −0.7%, a third of the evidence's own value; labs hold better evidence on their own staff |
-| Harm: tracking, AI tools and the measurement's records inside sensitive safety organisations leak what they know | in a catch-all | 3% | −5% |
+| Harm: tracking, AI tools and the measurement's records inside sensitive safety organisations leak what they know | in a catch-all | 3% | −6% |
 | Harm: staff time and trust lost to tracking and engagements that don't pay off | in a catch-all | 1% | −2% |
 | Version: the coaching alone, without the measurement | ruled out | — | about a fifth more good per dollar, but the pitch names both uses and the trial is what tests the coaching |
 | Version: subsidise the owner's (or any vendor's) software | ruled out | — | pays mostly for what would be bought anyway, and ties the charity to one company |
