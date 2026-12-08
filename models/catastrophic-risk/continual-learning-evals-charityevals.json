@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner proposes measuring how far AI systems that keep learning after release drift away from the safety evaluations they passed. This model takes it as a small US team that builds re-evaluation methods, runs safety evaluations again and again on systems that change after release (memory, learned skills, customer fine-tuning and, once it ships, learning in the weights), on open-weight models it can update itself and on closed systems through their public interfaces, and proposes to companies and AI security institutes when an evaluation must be re-run. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} in 90% of the simulation's draws, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe. Much of the value comes from the share of the work that re-checks safeguards against misuse, which counts for far more per dollar; the biggest uncertainties are that share and whether, by the years counted, frontier systems learn in their weights after release at all: no frontier company was found to ship that by December 2026.",
+  "summary": "An idea, not a charity: the site's owner proposes measuring how far AI systems that keep learning after release drift away from the safety evaluations they passed. This model takes it as a small US team that builds re-evaluation methods, runs safety evaluations again and again on systems that change after release (memory, learned skills, customer fine-tuning and, once it ships, learning in the weights), on open-weight models it can update itself and on closed systems through their public interfaces, and proposes to companies and AI security institutes when an evaluation must be re-run. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} in 90% of the simulation's draws, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe. Most of the value comes from the small share of the work that re-checks safeguards against misuse on hosted systems, which counts for far more per dollar but is the part others already cover most (the fine-tuning providers check every fine-tune for refusals). The result is mostly uncertainty: on the model's own ranges it spans over a thousandfold. The biggest uncertainties are that share and whether, by the years counted, frontier systems learn in their weights after release at all: no frontier company was found to ship that by December 2026.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Continual-learning evaluations, an idea for a new charity (2026)",
@@ -103,7 +103,7 @@
     {
       "what": "Everyday regressions caught: sycophancy, memory leaking between users, worse task performance",
       "handling": "catch-all",
-      "note": "In unmodelled_benefits_adj (about +8%); raises the result."
+      "note": "In unmodelled_benefits_adj (about +5%); raises the result."
     },
     {
       "what": "False assurance: no drift found over a short window, leaned on for a longer one",
@@ -121,6 +121,21 @@
       "note": "In hazard_harm_share (-2.5%); lowers the result."
     },
     {
+      "what": "Other evaluators reuse the published re-evaluation suites and triggers",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj (about +4% beyond uptake); raises the result."
+    },
+    {
+      "what": "Information value: the field learns where drift is large and where it is small",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj (about +3%); raises the result."
+    },
+    {
+      "what": "Goodhart: companies train to the published re-evaluation suites, so they stop detecting drift",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj as a negative share (about -1%); lowers the result."
+    },
+    {
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
@@ -128,7 +143,7 @@
     {
       "what": "Staff who go on to other AI-safety jobs: people the new charity employs who later do AI-safety work elsewhere",
       "handling": "left-out",
-      "note": "About +100% of the result by a quick estimate (+10% to +600%), valued at the field's typical mix of misuse and misalignment work; smaller than for misalignment-only ideas because this charity's own work already carries a large misuse share. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+      "note": "About +250% of the result by a quick estimate (+25% to +1,500%), valued at the field's typical mix of misuse and misalignment work. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
     }
   ],
   "routes": [
@@ -137,31 +152,33 @@
       "actor": "frontier AI companies' safety and evaluation teams",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.03,
+      "share": 0.035,
       "decision": "modelled",
       "rows": [
         "ai_work_dollars",
         "catastrophe_relevant_share",
         "learning_deployed_share",
         "eval_uptake_adj",
-        "ai_counterfactual_adj",
+        "ai_misalignment_counterfactual_adj",
         "ai_attribution_share_shared"
       ],
       "overlap": "The security-institute and safeguard routes end in the same lowered risk; all sit inside one uptake judgment on one spending, so the change is counted once.",
-      "note": "The owner's own reason. Quick estimate: the AI branch, its misalignment part (dispositions drifting): at the misalignment cut, about a twentieth of the modelled value."
+      "note": "The owner's own reason. Quick estimate: the AI branch, its misalignment part (dispositions drifting) at the misalignment cut: about an eighth of the modelled value."
     },
     {
-      "route": "Safeguards against misuse re-checked: refusals worn away or dangerous capability gained through learning are caught",
+      "route": "Safeguards against misuse re-checked on hosted systems: refusals worn away or dangerous capability gained through customer fine-tuning, memory, updates or learning are caught",
       "actor": "companies, fine-tuning service providers",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.42,
+      "share": 0.26,
       "decision": "modelled",
       "rows": [
-        "ai_misuse_cost_share"
+        "ai_misuse_cost_share",
+        "misuse_learning_deployed_share",
+        "ai_misuse_counterfactual_adj"
       ],
       "overlap": "A share of the same spending at the misuse cut; not added on top of the company route.",
-      "note": "20% of the work at the misuse cut, which per dollar is far larger for survivable catastrophes: about nineteen twentieths of the modelled value."
+      "note": "10% of the work (closed-system tracking and the open-weight runs that set its triggers, two thirds of those tests misuse) at the misuse cut, which per dollar is far larger for survivable catastrophes, with its own deployment share (hosted systems change now) and its own, lower counterfactual (providers already check every fine-tune): about seven eighths of the modelled value. Open-weight refusal drift is counted at the misalignment cut: attackers remove those safeguards on purpose for cents (Qi et al. 2023)."
     },
     {
       "route": "AI security institutes add post-release re-testing",
@@ -181,7 +198,7 @@
       "actor": "regulators",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.02,
+      "share": 0.015,
       "decision": "left-out",
       "note": "About +5% by a quick estimate; no measure proposed."
     },
@@ -190,18 +207,18 @@
       "actor": "users",
       "outcome": "wellbeing short of catastrophe",
       "sign": "good",
-      "share": 0.035,
+      "share": 0.015,
       "decision": "catch-all",
       "rows": [
         "unmodelled_benefits_adj"
       ],
-      "note": "About +8%."
+      "note": "About +5%."
     },
     {
       "route": "False assurance: no drift found over a short window, leaned on for a longer one",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
-      "share": 0.013,
+      "share": 0.009,
       "decision": "catch-all",
       "rows": [
         "unmodelled_benefits_adj"
@@ -212,7 +229,7 @@
       "route": "Speed-up: tools that make learning after release look safe, so companies ship it sooner",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
-      "share": 0.018,
+      "share": 0.012,
       "decision": "catch-all",
       "rows": [
         "speedup_harm_share"
@@ -223,12 +240,48 @@
       "route": "Attack recipes: which learning data wears safeguards away fastest",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
-      "share": 0.011,
+      "share": 0.007,
       "decision": "catch-all",
       "rows": [
         "hazard_harm_share"
       ],
       "note": "-2.5% (down to -8%)."
+    },
+    {
+      "route": "Other evaluators reuse the published re-evaluation suites and triggers",
+      "actor": "UK AI Security Institute (Inspect), METR, Apollo Research",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.012,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About +4% beyond what uptake already counts, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Information value: the field learns where drift is large and where it is small",
+      "actor": "AI safety researchers, funders",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.009,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About +3%, in unmodelled_benefits_adj."
+    },
+    {
+      "route": "Goodhart: companies train to the published re-evaluation suites, so they stop detecting drift",
+      "actor": "AI companies",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.003,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About -1% (down to -3%), netted in unmodelled_benefits_adj."
     },
     {
       "route": "Being ready before learning in the weights ships (timing)",
@@ -253,14 +306,28 @@
       "note": "version: about half the uptake by a quick estimate; the academic framework already exists, and the pitch asks for measurement."
     },
     {
+      "route": "Version: a safeguard-drift monitor for hosted systems (misuse tests only)",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: a quick estimate puts it well above the modelled version: all the work at the misuse cut, with the misuse part's own deployment share (0.8) and a counterfactual of about 0.2, gives about 0.36 years per $1,000, roughly seven times the modelled result, almost all of it from the shared misuse cut per dollar being hundreds of times the misalignment one. Ruled out because it is not the owner's idea and its premise fails: the pitch is that evaluations stop holding 'as labs ship models that keep learning' and that 'nobody measures that drift'; for misuse safeguards on hosted fine-tunes, the drift is measured already, at every fine-tune, by the providers themselves (OpenAI's refusal evaluation, Azure's safety evaluation, with thresholds customers can't change), so a misuse-only monitor would mostly re-run their checks from outside, through the interface, with less access; the part they don't check (memory, updates, learning on the job) is already in the modelled version's misuse share. The quick estimate also assumes the same uptake as the modelled version, which a duplicate of the providers' own gate would not get."
+    },
+    {
+      "route": "Version: screening fine-tuned open-weight derivatives on model hubs",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: below the modelled version by a quick estimate: open-weight safeguards can be removed on purpose for cents (Qi et al. 2023), so screening derivatives catches only accidental removal, which adds nothing to what an attacker can do, so its misuse value is near zero; its misalignment value (broad misalignment from narrow fine-tunes, Betley et al. 2025) is a small part of the modelled version's open-weight work, and hubs host hundreds of thousands of derivatives few people use."
+    },
+    {
       "route": "Staff who go on to other AI-safety jobs",
       "actor": "the new charity's staff, then their later employers",
       "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
       "sign": "good",
-      "share": 0.45,
+      "share": 0.7,
       "decision": "left-out",
       "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
-      "note": "Quick estimate by the template proposal's recipe: about 4.5 people employed × 10% of their later five field work-years added (0.03 to 0.25) × 0.85 for the wait, at the field's typical mix (10% misuse): about +100% of the result (+10% to +600%), about as much in healthy years as alumni of the site's misalignment-only evaluation ideas, against a result that already carries a large misuse share. Left out because no charity model of an AI-safety research organisation counts staff alumni; the proposal counts it family-wide."
+      "note": "Quick estimate by the template proposal's recipe: about 4.5 people employed × 10% of their later five field work-years added (0.03 to 0.25) × 0.85 for the wait, at the field's typical mix (10% misuse): about +250% of the result (+25% to +1,500%). Left out because no charity model of an AI-safety research organisation counts staff alumni; the proposal counts it family-wide."
     },
     {
       "route": "Founders' and funders' alternatives",
@@ -337,7 +404,7 @@
         "url": "https://cl-eval.github.io/",
         "retrieved": "2026-12-08"
       },
-      "explainer": "The founders need to be machine-learning researchers who can fine-tune open-weight models and run safety evaluations on them, paid near the field's rate, while the shared first-year budget pays a founding pair at stipend level and buys little compute. About one work-year at the field's cost covers the founders' pay above the stipend and the first runs: 1, our judgment, from 0.4 (founders on stipends) to 1.5 (a first research engineer hired early). Anchor: the closest academic group wrote its framework with thirteen authors across six institutions, part-time (source)."
+      "explainer": "The founders need to be machine-learning researchers who can fine-tune open-weight models and run safety evaluations on them, paid near the field's rate, while the shared first-year budget pays a founding pair at stipend level and buys little compute. About one work-year at the field's cost covers the founders' pay above the stipend and the first runs: 1, our judgment, from 0.4 (founders on stipends) to 1.5 (a first research engineer hired early). Our judgment, not from the source: the closest academic group wrote its framework with thirteen authors across six institutions, part-time, which shows the field's size, not a cost."
     },
     {
       "id": "budget_year_1",
@@ -361,11 +428,11 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
-        "url": "https://cl-eval.github.io/",
+        "title": "Palisade Research, Form 990 for 2024 (ProPublica Nonprofit Explorer)",
+        "url": "https://projects.propublica.org/nonprofits/organizations/931591014",
         "retrieved": "2026-12-08"
       },
-      "explainer": "Our judgment of the team once at full size, beyond the founders and operations the shared fixed costs pay for: two research engineers who run the learning simulations (fine-tuning open-weight models on streams of realistic user and task data, memory and skill libraries that grow) and re-run the evaluations after each step; one researcher who designs measures of drift and tests of when re-evaluation is due; and half a role on access to closed systems and the security institutes. About 3.5, from 2 (open-weight models only) to 6 (several deployed systems tracked continuously)."
+      "explainer": "Our judgment of the team once at full size, beyond the founders and operations the shared fixed costs pay for: two research engineers who run the learning simulations (fine-tuning open-weight models on streams of realistic user and task data, memory and skill libraries that grow) and re-run the evaluations after each step; one researcher who designs measures of drift and tests of when re-evaluation is due; and half a role on access to closed systems and the security institutes. About 3.5, from 2 (open-weight models only) to 6 (several deployed systems tracked continuously). Reference class for the size (I2): Palisade Research, a young AI safety research nonprofit, spent about $1.5 million in 2024 (Form 990), against this charity's {{row:later_year_budget}} at full size."
     },
     {
       "id": "compute_per_year",
@@ -380,11 +447,12 @@
       },
       "kind": "judgment",
       "source": {
-        "title": "Qi et al. (2023), Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!, arXiv:2310.03693",
-        "url": "https://arxiv.org/abs/2310.03693",
-        "retrieved": "2026-12-08"
+        "title": "Lambda, GPU cloud pricing (on-demand NVIDIA H100 SXM, per GPU-hour)",
+        "url": "https://lambda.ai/pricing",
+        "retrieved": "2026-12-08",
+        "quote": "$4.69"
       },
-      "explainer": "Repeated fine-tuning of open-weight models in the 7 to 70 billion parameter range and re-running a safety suite after each step take many GPU-hours; tracking closed systems means thousands of paid queries a month. About $200,000 a year, from $80,000 (small models, few steps) to $500,000 (frontier-size open-weight models updated often)."
+      "explainer": "Repeated fine-tuning of open-weight models in the 7 to 70 billion parameter range and re-running a safety suite after each step take many GPU-hours; tracking closed systems means thousands of paid queries a month. At an on-demand H100 price of about $4.69 a GPU-hour (Lambda, December 2026), $200,000 buys about 40,000 GPU-hours, about five GPUs all year. About $200,000 a year, from $80,000 (small models, few steps) to $500,000 (frontier-size open-weight models updated often)."
     },
     {
       "id": "fixed_costs_at_scale",
@@ -627,11 +695,11 @@
       "format": "percent",
       "value": {
         "low": 0.05,
-        "best": 0.2,
-        "high": 0.4
+        "best": 0.1,
+        "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "Of the AI work, the share aimed at misuse in the family's sense (weapons, cyber and bio uplift to people), which takes Rethink Priorities' misuse cuts; the rest, including work that serves both, takes the misalignment ones, as the family's rule says. Two kinds of drift are measured: safeguards against misuse wearing away (refusals of dangerous requests, which a few fine-tuning examples can remove, Qi et al. 2023) and dangerous capabilities growing as a system learns on the job, which are uplift and refusal work, the family's misuse examples; and dispositions drifting (deception, reward hacking, broad misalignment from narrow learning, Betley et al. 2025), which is misalignment. The pitch says 'safety evals', and the companies' published safety evaluations are mostly of weapons and cyber capabilities. 20%, our judgment, from 5% (the charity concentrates on dispositions) to 40% (about half its evaluations re-check misuse safeguards and capabilities).",
+      "explainer": "Of the AI work, the share aimed at misuse in the family's sense (weapons, cyber and bio uplift to people), which takes Rethink Priorities' misuse cuts; the rest, including work that serves both, takes the misalignment ones, as the family's rule says. Counted from the programme's own work plan (research_staff): misuse value lies only in hosted systems, where a would-be attacker cannot remove safeguards himself (customer fine-tuning, memory and updates of closed models, capabilities that grow as they learn). Refusal drift on open-weight models adds nothing an attacker cannot already do on purpose, for under $0.20 with ten examples (Qi et al. 2023), so the open-weight simulations count at the misalignment cut. Work on hosted systems: the half role on closed systems (0.5 of 3.5 research staff, about 14%) plus the open-weight runs used to set closed-system triggers, about 15% to 20% of the work; about two thirds of those tests are refusal and dangerous-capability tests (two of the programme's three kinds of test), the rest dispositions. 15% to 20% × two thirds ≈ 10% to 13%; drift measures and re-evaluation triggers serve both kinds of risk and count at the misalignment cut. Cross-check: the field's mix, @catastrophe.ai_safety_grants_misuse_share, is 10%. 10%, our judgment, from 5% (closed-system work stays at half a role) to 25% (the charity moves towards hosted systems as they start learning in their weights).",
       "source": {
         "title": "Qi et al. (2023), Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!, arXiv:2310.03693",
         "url": "https://arxiv.org/abs/2310.03693",
@@ -674,6 +742,23 @@
       "formula": "((1 - ai_misuse_cost_share) * @catastrophe.ai_extinction_cut_per_million + ai_misuse_cost_share * @catastrophe.ai_misuse_extinction_cut_per_million) * ai_future_per_year",
       "unit": "DALYs / year / $1M",
       "explainer": "As ai_deaths_per_million, for the future lost in an extinction-level catastrophe: the two presets' extinction cuts weighted by ai_misuse_cost_share."
+    },
+    {
+      "id": "ai_misuse_deaths_per_million",
+      "section": "effect",
+      "label": "AI: deaths averted a year by a typical $1 million of the work, from its misuse part",
+      "format": "small",
+      "unit": "deaths / year / $1M",
+      "formula": "ai_misuse_cost_share * (@catastrophe.ai_misuse_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_misuse_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths))",
+      "explainer": "The misuse part of ai_deaths_per_million: its share of the counted work at Rethink Priorities' misuse preset. Used only to weight each part's counterfactual and deployment share by its value."
+    },
+    {
+      "id": "ai_misuse_future_per_million",
+      "section": "effect",
+      "label": "AI: future healthy years kept a year by a typical $1 million of the work, from its misuse part",
+      "format": "small",
+      "formula": "ai_misuse_cost_share * @catastrophe.ai_misuse_extinction_cut_per_million * ai_future_per_year",
+      "explainer": "The misuse part of ai_future_per_million, as the row above."
     },
     {
       "id": "ai_cost_share",
@@ -751,6 +836,15 @@
       "unit": "DALYs",
       "never_started": true,
       "explainer": "Future healthy years kept by the charity's AI work, counted only where the slider for lives that never start is above 0 (expected, before adjustments)."
+    },
+    {
+      "id": "ai_misuse_future_dalys",
+      "section": "effect",
+      "label": "AI: future healthy years kept by the misuse part of the work",
+      "format": "number",
+      "never_started": true,
+      "formula": "ai_work_dollars / 1e6 * ai_misuse_future_per_million * ai_discounted_years",
+      "explainer": "The misuse part of ai_future_dalys, the good of lives that never start, so it counts by your weight on them as ai_future_dalys does (0% by default). Used only to weight each part's counterfactual and deployment share by its value."
     },
     {
       "id": "bio_extinction_per_year",
@@ -1493,13 +1587,13 @@
         "url": "https://arxiv.org/abs/2307.09009",
         "retrieved": "2026-12-08"
       },
-      "explainer": "Most of the value of tracking drift is in catching a system that loses its safeguards, gains dangerous capability or drifts towards deception as it learns, before it does harm. The rest catches everyday regressions (a system getting worse at a task, more sycophantic, leaking a user's memory to another), which matter to users but not to catastrophes; observed drift in deployed models so far is mostly of this kind (Chen, Zaharia and Zou 2023). 65%, our judgment, from 45% to 85%."
+      "explainer": "Most of the value of tracking drift is in catching a system that loses its safeguards, gains dangerous capability or drifts towards deception as it learns, before it does harm. The rest catches everyday regressions (a system getting worse at a task, more sycophantic, leaking a user's memory to another), which matter to users but not to catastrophes. Chen, Zaharia and Zou (2023) anchor only that observed drift in deployed models so far is mostly everyday (maths, code and formatting changes); the 65% is our judgment, from 45% (catastrophe-relevant drift stays rare) to 85% (learning in the weights ships and dispositions drift as Betley et al. 2025 found)."
     },
     {
       "id": "learning_deployed_share",
       "domain": "share",
       "section": "adjustments",
-      "label": "Share of the work's value that holds given how far deployed systems learn in the years counted",
+      "label": "Misalignment part: share of the work's value that holds given how far deployed systems learn in the years counted",
       "format": "percent",
       "value": {
         "low": 0.25,
@@ -1513,7 +1607,43 @@
         "retrieved": "2026-12-08",
         "quote": "post-deployment weight modification under research"
       },
-      "explainer": "The pitch assumes labs ship models that keep learning. By December 2026 deployed systems already change through memory, learned skills, retrieval and customer fine-tuning, and companies update the model behind a name every few months, but no frontier company was found to ship learning in the weights from use; the closest academic paper calls it 'under research'. Re-evaluation of memory and frequent updates has value now; the bigger part of the work pays off only if weight-level learning ships within the years counted. 55%, our judgment, from 25% (no frontier system learns in its weights before the five years end, so the work mostly prepares) to 85% (it ships within two years). Not the charity's success, which is the success step; this is whether the problem it measures arrives in time."
+      "explainer": "For the misalignment part of the work (dispositions drifting as a system learns, measured mostly on open-weight simulations), the misuse part has its own row below. The pitch assumes labs ship models that keep learning. By December 2026 deployed systems already change through memory, learned skills, retrieval and customer fine-tuning, and companies update the model behind a name every few months, but no frontier company was found to ship learning in the weights from use; the closest academic paper calls it 'under research'. Re-evaluation of memory and frequent updates has value now; the bigger part of the work pays off only if weight-level learning ships within the years counted. 55%, our judgment, from 25% (no frontier system learns in its weights before the five years end, so the work mostly prepares) to 85% (it ships within two years). Not the charity's success, which is the success step; this is whether the problem it measures arrives in time."
+    },
+    {
+      "id": "ai_misuse_value_share",
+      "section": "adjustments",
+      "label": "AI work: the misuse part's share of the AI work's value",
+      "format": "percent",
+      "formula": "(ai_work_dollars / 1e6 * ai_misuse_deaths_per_million * ai_discounted_years * value_per_death * dalys_per_death_value + ai_misuse_future_dalys) / w_ai",
+      "explainer": "The misuse part's share of the AI branch's healthy years, weighted as w_ai weights the branch (deaths in healthy years plus the future kept times your weight on lives that never start, 0% by default): about {{row:ai_misuse_value_share}}, most of it, although it is {{row:ai_misuse_cost_share}} of the spending, because Rethink's typical project against misuse cuts far more of the deaths in catastrophes the world survives per dollar. It weights the two parts' deployment shares and counterfactuals below."
+    },
+    {
+      "id": "misuse_learning_deployed_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Misuse part: share of the work's value that holds given how far hosted systems change in the years counted",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.8,
+        "high": 0.95
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Microsoft Learn, Safety evaluation for fine-tuning (preview), Azure OpenAI in Foundry Models",
+        "url": "https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/fine-tuning-safety-evaluation",
+        "retrieved": "2026-12-08",
+        "quote": "we have implemented extra evaluation steps to help detect and prevent harmful content in the training and outputs of fine-tuned models"
+      },
+      "explainer": "The misuse part re-checks safeguards and dangerous capability on hosted systems, which already change after release: customers fine-tune closed models through the companies' services (Microsoft and OpenAI run safety evaluations on every fine-tune for that reason), systems keep memory and learned skills, and companies update the model behind a name every few months. So most of this part's value does not wait for learning in the weights. 80%, our judgment, from 60% (hosted fine-tuning and memory change refusals little, so the part matters only once weight-level learning ships) to 95%."
+    },
+    {
+      "id": "learning_deployed_weighted",
+      "section": "adjustments",
+      "label": "AI work: share of the work's value that holds given how far systems learn in the years counted, both parts",
+      "format": "percent",
+      "formula": "ai_misuse_value_share * misuse_learning_deployed_share + (1 - ai_misuse_value_share) * learning_deployed_share",
+      "explainer": "The two parts' deployment shares (the two rows above) weighted by each part's share of the value (ai_misuse_value_share): about {{row:learning_deployed_weighted}}."
     },
     {
       "id": "eval_uptake_adj",
@@ -1541,8 +1671,8 @@
       "section": "adjustments",
       "label": "AI field work: how far the typical project's effect applies",
       "format": "multiple",
-      "explainer": "How far a typical AI project's cut per dollar applies to the work: the share that bears on catastrophic risk × the share of its value that holds given how far deployed systems learn in the years counted × uptake against a typical project (the three rows above), about {{row:ai_evidence_adj}}.",
-      "formula": "catastrophe_relevant_share * learning_deployed_share * eval_uptake_adj"
+      "explainer": "How far a typical AI project's cut per dollar applies to the work: the share that bears on catastrophic risk × the share of its value that holds given how far systems learn in the years counted (both parts, weighted by value) × uptake against a typical project, about {{row:ai_evidence_adj}}.",
+      "formula": "catastrophe_relevant_share * learning_deployed_weighted * eval_uptake_adj"
     },
     {
       "id": "bio_evidence_adj",
@@ -1615,10 +1745,30 @@
       "explainer": "Unused: the charity trains or places no one as a programme (fb_people 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
     },
     {
-      "id": "ai_counterfactual_adj",
+      "id": "ai_misuse_counterfactual_adj",
       "domain": "share",
       "section": "adjustments",
-      "label": "AI field work: share of the work no one else would have done now",
+      "label": "AI work: share of the misuse part (safeguards and dangerous capability on hosted systems) no one else would do now",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.25,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "OpenAI Developer Community (October 2025), Fine-tuning safety evaluation error",
+        "url": "https://community.openai.com/t/fine-tuning-safety-evaluation-error/1362213",
+        "retrieved": "2026-12-08",
+        "quote": "Error while running moderation eval refusals_v3"
+      },
+      "explainer": "The share of the misuse part (re-checking refusals and dangerous capability on hosted systems after they change) that no one else would do in the years counted. It is the crowded part: (1) OpenAI runs a refusal evaluation on every customer fine-tune before it can be deployed (its developer forum shows jobs failing on 'moderation eval refusals_v3'); (2) Microsoft's Azure OpenAI runs automatic safety evaluations of fine-tuned models, with thresholds customers can't change (Microsoft Learn, 'Safety evaluation for fine-tuning'); (3) commercial red-teaming firms sell continuous safety testing of customers' models (Circuit Breaker Labs, mostly behavioural health; its fine-tune evaluation page is gone, to check against the page); (4) a large research literature measures how fine-tuning lowers safety (Qi et al. 2023; Fraser et al. 2025, 'Fine-Tuning Lowers Safety and Disrupts Evaluation Consistency'). What is left is memory and learned skills, model updates, and capabilities that grow as hosted systems learn, which those per-fine-tune checks don't cover. 25%, our judgment, from 15% (the providers extend their checks to memory and updates) to 45%. The crowding sits in this row only, not again in the credit share."
+    },
+    {
+      "id": "ai_misalignment_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "AI work: share of the misalignment part (dispositions drifting) no one else would do now",
       "format": "percent",
       "value": {
         "low": 0.3,
@@ -1626,12 +1776,20 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "The share of the work no one else would do in the years counted, testing the owner's 'nobody measures that drift yet'. Named work: (1) Pacchiardi and twelve co-authors at Cambridge, Oxford, Valencia, MIT, the Future of Life Institute and Stanford (May 2026) set out how to evaluate trajectories of systems that keep learning; it is a framework, not a standing measurement; (2) the companies re-evaluate their own models at each release and say their frameworks call for re-evaluation after significant changes; (3) academic papers measured drift in deployed models (Chen, Zaharia and Zou 2023) and in fine-tuned ones (Qi et al. 2023), one-off; (4) the AI security institutes test models before release, not after; (5) companies that sell fine-tuning screen customers' training data and re-check fine-tuned models for safety, which covers part of the drift customers cause. No one was found who measures drift standing, so the claim holds, but the companies will re-run their own suites once they ship learning in the weights. 50%, our judgment, from 30% (companies or a security institute track drift themselves) to 80%.",
       "source": {
         "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
         "url": "https://cl-eval.github.io/",
         "retrieved": "2026-12-08"
-      }
+      },
+      "explainer": "The share of the misalignment part of the work (measures of how a learning system's dispositions drift: deception, reward hacking, broad misalignment from narrow learning, and the re-evaluation triggers for them) that no one else would do in the years counted, testing the owner's 'nobody measures that drift'. Named work: (1) Pacchiardi and twelve co-authors at Cambridge, Oxford, Valencia, MIT, the Future of Life Institute and Stanford (May 2026) set out how to evaluate trajectories of systems that keep learning, and urge evaluators to start; it is a framework, not a standing measurement; (2) the companies re-evaluate their own models at each release and say their frameworks call for re-evaluation after significant changes; (3) academic papers measured drift in deployed models (Chen, Zaharia and Zou 2023), one-off; (4) the AI security institutes test models before release, not after. No one was found who measures disposition drift standing, so the claim holds here, but the companies will re-run their own suites once they ship learning in the weights. 50%, our judgment, from 30% (companies or a security institute track drift themselves) to 80%."
+    },
+    {
+      "id": "ai_counterfactual_adj",
+      "section": "adjustments",
+      "label": "AI field work: share of the work no one else would have done now",
+      "format": "percent",
+      "explainer": "The share of the work no one else would do now: each part's share (the two rows above) weighted by its share of the value (ai_misuse_value_share) and its deployment share, divided by the weighted deployment share, so that deployment × counterfactual is each part's own product: about {{row:ai_counterfactual_adj}}.",
+      "formula": "(ai_misuse_value_share * misuse_learning_deployed_share * ai_misuse_counterfactual_adj + (1 - ai_misuse_value_share) * learning_deployed_share * ai_misalignment_counterfactual_adj) / learning_deployed_weighted"
     },
     {
       "id": "bio_counterfactual_adj",
@@ -1715,7 +1873,7 @@
         "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "The charity's share, by resources, among the outside groups working on evaluating systems that change after release in the same years (the companies' own staff are adopters, counted in mobiliser_share): the academic group behind the trajectories framework and others writing on drift, about $0.6 million a year of researchers' time (our estimate), and the AI security institutes' work on post-release testing, about $0.6 million (our estimate): about $1.2 million against the charity's {{row:later_year_budget}} a year, about 50%, from 30% (others grow) to 70%. Our judgments; none publishes a breakdown.",
+      "explainer": "The charity's share, by resources, among the outside groups working on evaluating systems that change after release in the same years (the companies' own staff, and the fine-tuning providers' own safety checks, are adopters or are counted in the counterfactuals, not here): the academic group behind the trajectories framework and others writing on drift, about $0.6 million a year of researchers' time (our estimate), and the AI security institutes' work on post-release testing, about $0.6 million (our estimate): about $1.2 million against the charity's {{row:later_year_budget}} a year, about 50%, from 30% (others grow) to 70%. Our judgments; none publishes a breakdown.",
       "source": {
         "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
         "url": "https://cl-eval.github.io/",
@@ -1957,12 +2115,12 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.06,
-        "best": 0.05,
-        "high": 0.2
+        "low": -0.1,
+        "best": 0.08,
+        "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "Good and harm beyond the catastrophes counted, as a share of the modelled value: (+) everyday regressions caught (sycophancy, memory leaking between users, a system getting worse at its tasks), customers of fine-tuning services warned, re-evaluation written into procurement, about +8%, 0 to +20%; (-) false assurance: 'no drift found' over a short window may be leaned on for a longer one, about -3%, down to -8%. Net +5%, our judgment, -6% to +20%.",
+      "explainer": "Good and harm beyond the catastrophes counted, as a share of the modelled value: (+) everyday regressions caught (sycophancy, memory leaking between users, a system getting worse at its tasks), customers of fine-tuning services warned, about +5%; other evaluators reuse the published re-evaluation suites and triggers (the UK AI Security Institute's Inspect, METR, Apollo), the part not already in uptake, about +4%; information value: the field learns where drift is large and where it is small, and moves its effort, about +3%; together about +12%, 0 to +30%. (-) false assurance: 'no drift found' over a short window may be leaned on for a longer one, about -3%, down to -8%; companies train to the published re-evaluation suites, so the suites stop detecting drift (Goodhart), about -1%, down to -3%. Net +8%, our judgment, -10% to +25%. Re-evaluation written into rules is left out, sized in routes.",
       "side_effect": "added"
     },
     {
