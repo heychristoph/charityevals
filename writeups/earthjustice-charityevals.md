@@ -4,7 +4,7 @@ Earthjustice is the largest US non-profit environmental law firm. It represents 
 
 - **Climate and clean energy:** **{{result}} years of healthy life per $1,000**, about $180 a tonne of CO₂e averted.
 - **Healthy communities:** **{{result:earthjustice-charityevals-health}} years of healthy life per $1,000**, from cleaner air and drinking water.
-- **Biodiversity:** **{{result:earthjustice-charityevals-biodiversity}} years of healthy life per $1,000**, from the Tongass forest's carbon.
+- **Biodiversity:** **{{result:earthjustice-charityevals-biodiversity}} years of healthy life per $1,000**, from the Tongass forest's carbon (about 70% of it), the species its old growth holds (about a fifth, at a value the reader sets) and what the intact forest does for people, such as pollination (the rest).
 
 All three are low for the same reasons. Earthjustice is one of many groups behind each rule. Advocacy is only one cause of a rule. And the federal rules it won are now being weakened or repealed.
 
@@ -26,7 +26,7 @@ Earthjustice sues agencies to make them act, defends their rules against industr
 - **US coal plants that closed in 2022 to 2025: 28.9 GW (EIA).** Most closed for economic reasons. Advocacy is credited with {{row:coal_advocacy_share}} of the closings and Earthjustice with a tenth of that advocacy. Sierra Club's Beyond Coal campaign leads that field.
 - **EPA's 2024 fine-particle (PM2.5) air standard.** EPA's two estimates for 2032 are 2,100 and 4,500 deaths a year avoided; we take 3,000. Earthjustice's clients pressed for it and defended it in court, where it was upheld in June 2026. Earthjustice is credited with 25% of the advocacy.
 - **EPA's 2024 PFAS drinking-water standards.** EPA estimates 9,600 deaths prevented over its 82-year analysis. Earthjustice represents community groups defending the standards and is credited with {{row:coal_advocacy_share}}.
-- **The Tongass National Forest's roadless protection, restored in January 2023 on 9.37 million acres.** Earthjustice represented the tribes and groups that sued over the 2020 exemption. It is counted for the old-growth carbon that logging would have released.
+- **The Tongass National Forest's roadless protection, restored in January 2023 on 9.37 million acres.** Earthjustice represented the tribes and groups that sued over the 2020 exemption. It is counted for the old-growth carbon that logging would have released, the species the old growth holds and what it does for people while intact.
 
 ### How the model works
 
@@ -53,7 +53,7 @@ The Forest Service expected the 2020 exemption to change overall logging little,
 
 ### What isn't modelled
 
-Wins before July 2021 aren't counted, and neither is their cost. Smaller wins of the period count only through the share for other wins. These include vehicle standards, gas plants blocked, building electrification and efficiency programmes, offshore lease sales, chemical-plant and coal-ash rules, community enforcement. Gray wolves and other species count nothing: their welfare effect is unknown.
+Wins before July 2021 aren't counted, and neither is their cost. Smaller wins of the period count only through the share for other wins. These include vehicle standards, gas plants blocked, building electrification and efficiency programmes, offshore lease sales, chemical-plant and coal-ash rules, community enforcement. Gray wolves and other single species count nothing: no published measure gives a listing's share of a species' risk of extinction, and the effect on wild animals' welfare is unknown.
 
 Compliance costs to industry and water systems are subtracted, from EPA's own figures; for the PFAS standards they exceed the value of the deaths averted on our scale. Species and wild animals count only where a welfare effect is known: we don't know whether more wild animals alive is good or bad for them, so they count nothing.
 

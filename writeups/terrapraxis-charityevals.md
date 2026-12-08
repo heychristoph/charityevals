@@ -1,6 +1,6 @@
 ### Summary
 
-TerraPraxis works to re-power the world's coal plants with advanced nuclear reactors, so the sites, grid connections and jobs outlive coal. It does this through designs, software and convening rather than by building anything itself. Our model counts what its work of 2022-2024 adds to the deployment of advanced nuclear power, against what it spent in those years. It comes to **{{result}} years of healthy life per 1,000 dollars**. About three tenths of that is the tonnes of CO₂ the reactors avoid. The rest is money: mostly what reactors on coal sites save in construction, for power customers in China and other middle-income countries, where a dollar matters far more to the people paying. The result is mostly uncertainty. No coal plant has been re-powered yet, every step from TerraPraxis's work to a working reactor is a judgment, and the sign turns on what nuclear power will cost against what it replaces.
+TerraPraxis works to re-power the world's coal plants with advanced nuclear reactors, so the sites, grid connections and jobs outlive coal. It does this through designs, software and convening rather than by building anything itself. Our model counts what its work of 2022-2024 adds to the deployment of advanced nuclear power, against what it spent in those years. It comes to **{{result}} years of healthy life per 1,000 dollars**. About 93% of that is the tonnes of CO₂ the reactors avoid. The rest, about 7%, is money: mostly what reactors on coal sites save in construction, for power customers in China and other middle-income countries, where a dollar matters far more to the people paying. The result is mostly uncertainty. No coal plant has been re-powered yet, every step from TerraPraxis's work to a working reactor is a judgment, and the sign turns on what nuclear power will cost against what it replaces.
 
 ### What the charity does
 
@@ -43,9 +43,9 @@ Where the reactors are built decides who pays: 45% in China, 10% in India, 15% i
 
 ### What drives the result
 
-The two lines give about equal parts of the tonnes. The money comes to about two and a half times the tonnes' value. Most of it is the construction saved on coal-site reactors, and part of that is offset by the advanced nuclear line's power costing more than India's wind and solar. The biggest inputs are these:
+The two lines give about equal parts of the tonnes. The money comes to about a twelfth of the tonnes' value. Most of it is the construction saved on coal-site reactors and the cheaper power of the extra reactors on coal sites; about an eighth of that is offset by the advanced nuclear line's power costing more than what it replaces, mostly India's wind and solar. The biggest inputs are these:
 
-- **The shared uncertainty on nuclear's projected costs.** At $15 a MWh more than projected, the result turns negative.
+- **The shared uncertainty on nuclear's projected costs.** At $15 a MWh more than projected, the result falls by about a third; it turns negative only at about $41 more.
 - **The discount rate.**
 - **The system cost of wind and solar.**
 

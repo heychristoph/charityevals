@@ -19,6 +19,9 @@ const amfParts = (() => {
 })();
 const amfTotal = formatYears(amf?.central ?? NaN);
 
+// The default value of a species, read from the setting so this page follows it (docs/normalization.md 2.28).
+const speciesDefault = av.species_existence_value.toLocaleString("en-US");
+
 // The file-format example at the end: a valid model (about 5.8 healthy years per $1,000 at the defaults).
 const example = `{
   "id": "example-nets",
@@ -63,6 +66,7 @@ const toc = [
   { id: "animals", label: "Animals" },
   { id: "near-and-far", label: "Near and far" },
   { id: "catastrophic", label: "Catastrophic risks" },
+  { id: "nature", label: "Nature" },
   { id: "evidence", label: "Evidence, age and risk" },
   { id: "credit", label: "How credit is shared" },
   { id: "ranges", label: "Reading the rankings" },
@@ -221,9 +225,21 @@ const toc = [
 
   <h2 id="catastrophic">Catastrophic risks</h2>
   <p>
-    Work on AI, pandemics and nuclear war is valued by how much it cuts the chance of a catastrophe this century. How likely each catastrophe is, is yours to set. The default for AI is the median answer of 1,321 AI researchers in 2023; those for pandemics and nuclear war are the median expert forecasts in a 2022 forecasting tournament.
+    Work on AI, pandemics and nuclear war is valued by how much it cuts the chance of a catastrophe this century. How likely each catastrophe is, is yours to set. The default for AI is the median answer of 1,321 AI researchers in 2023; those for pandemics and nuclear war are the median expert forecasts in a 2022 forecasting tournament. One more chance has no forecast behind it, only Toby Ord's estimate in The Precipice: that climate change itself ends humanity's future. It is read by research on cooling the planet in an emergency.
   </p>
-  <Setting client:load ids={["ai_catastrophe_chance", "bio_catastrophe_chance", "nuclear_catastrophe_chance"]} />
+  <Setting client:load ids={["ai_catastrophe_chance", "bio_catastrophe_chance", "nuclear_catastrophe_chance", "climate_catastrophe_chance"]} />
+
+  <h2 id="nature">Nature</h2>
+  <p>
+    Biodiversity counts here mainly for its own sake: a species kept from extinction is worth what you set, apart from anything it does for people. That is a value judgment. Many effective altruists would set it near 0, because a species is not a being that can suffer; only its members are. It is counted for forest kept standing, for every tonne of CO₂ (warming sets species on a path to extinction) and for the land that meat not eaten would have used.
+  </p>
+  <p>
+    Two ways of putting a number on it lie a thousand times apart. What keeping species costs, about $200,000 a species a year to move every threatened species a step back from extinction, comes to about 4 years of healthy life. What people say they would pay to keep a species they will never see, summed over the rich world's households and divided by 10, comes to about 4,000. The second fails a simple test: such answers don't add up. The setting counts every one of the world's 8.7 million species, and over all of them only about 4 a species comes to less than a year of the rich world's whole income: 125 (the exact middle of the two anchors on a scale of ratios) comes to about 29 years of it, 400 to about 91 and 4,000 to about 900. The first is a cost, not a worth. The default, {speciesDefault} years of healthy life, is a judgment within that span: anything well above 4 expresses a view that species count in themselves, not a sum anyone would pay for all of them.
+  </p>
+  <p>
+    What nature does for people is counted separately and does not move with this setting: land kept intact also counts for its carbon, for the diseases its clearing would let loose, for the pollination it gives and for its share of the risk that ecosystems' services fail.
+  </p>
+  <Setting client:load ids={["species_existence_value"]} />
 
   <h2 id="evidence">Evidence, age and risk</h2>
   <h3 id="estimate-age">Old estimates</h3>
