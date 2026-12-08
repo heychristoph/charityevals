@@ -423,7 +423,9 @@ describe("climate conversion", () => {
   it("the climate unit values each death by age (GiveWell's moral weights by age over the ages of heat and air-pollution deaths), times the value-of-life slider", () => {
     expect(assumptions.units.tco2e_no_smoke).toBeUndefined();
     const to = assumptions.units.tco2e.to_common;
-    expect(to).toMatch(/\* \$life_value_multiplier$/);
+    // Deaths times the value-of-life slider, plus the species a tonne's warming costs at the reader's value of a
+    // species (docs/normalization.md 2.28): the species term is outside the life multiplier.
+    expect(to).toMatch(/\* \$life_value_multiplier \+ @climate\.tcre_c_per_tco2 \* @nature\.extinction_share_per_c \* @nature\.species_total \* .* \* \$species_existence_value \* \$uov_per_daly$/);
     expect(to).not.toMatch(/uov_per_death_over5/);
     for (const band of ["under5", "5_14", "15_49", "50plus"]) {
       expect(to).toContain(`@death_ages.heat_share_${band}`);
@@ -442,7 +444,8 @@ describe("climate conversion", () => {
 
   it("heat deaths are discounted over the delay; air-pollution deaths scale with the model's air_pollution_weight row", () => {
     const l = { ...buildLibrary([], assumptions), facts: lib.facts };
-    const av = assumptionValues(assumptions);
+    // The deaths' part alone: the species a tonne costs are set to 0 here and checked in the next test.
+    const av: Record<string, number> = { ...assumptionValues(assumptions), species_existence_value: 0 };
     const H = heatDeathValue(), AP = airPollutionDeathValue();
     // The value of a life: the life slider in healthy years, over GiveWell's value of a death under five, in units of value.
     const life = (a: Record<string, number>) => (a.daly_per_child_death * a.uov_per_daly) / (fact("moral_weights.uov_per_death_under5") as number);
@@ -472,6 +475,36 @@ describe("climate conversion", () => {
     expect(years({ ...av, daly_per_child_death: av.daly_per_child_death * 1.5 })).toBeCloseTo(1.5 * years(av), 12);
   });
 
+  it("a tonne's climate-driven species: warming per tonne x share of species per degree x all species, at the reader's value, discounted like the heat deaths", () => {
+    const l = { ...buildLibrary([], assumptions), facts: lib.facts };
+    const av = assumptionValues(assumptions);
+    const best = (k: string) => { const v = fact(k) as number | { best: number }; return typeof v === "number" ? v : v.best; };
+    const rows = (methane: number) => ({ air_pollution_weight: 0, extra_deaths_per_tco2e: 0, methane_share: methane });
+    const species = (a: Record<string, number>, methane = 0) => (toCommon(l, "tco2e", a, rows(methane)) - toCommon(l, "tco2e", { ...a, species_existence_value: 0 }, rows(methane))) / a.uov_per_daly;
+    const perTonne = best("climate.tcre_c_per_tco2") * best("nature.extinction_share_per_c") * best("nature.species_total");
+    expect(perTonne).toBeGreaterThan(1e-7); expect(perTonne).toBeLessThan(1.3e-7);
+    expect(species(av)).toBeCloseTo(perTonne * (1 + av.discount_rate) ** -av.climate_heat_death_delay * av.species_existence_value, 12);
+    expect(species({ ...av, discount_rate: 0 })).toBeCloseTo(perTonne * av.species_existence_value, 12);
+    expect(species(av, 1)).toBeCloseTo(perTonne * best("climate.methane_heat_deaths_vs_co2") * (1 + av.discount_rate) ** -best("climate.methane_heat_death_delay") * av.species_existence_value, 12);
+    // It moves with the species slider only: not with the value of a life, and not at all at 0.
+    expect(species({ ...av, daly_per_child_death: av.daly_per_child_death * 2 })).toBeCloseTo(species(av), 12);
+    expect(species({ ...av, species_existence_value: 0 })).toBe(0);
+  });
+
+  it("the default value of a species is what people say they would pay, at the site's income rate (docs/normalization.md 2.28)", () => {
+    const av = assumptionValues(assumptions);
+    const n = (k: string) => { const v = fact(`nature.${k}`) as number | { best: number }; return typeof v === "number" ? v : v.best; };
+    const perIncomeYear = av.uov_per_ln_consumption / av.uov_per_daly;
+    const value = (wtp: number) => (wtp * n("wtp_households")) / n("wtp_gdp_per_person_usd_2016") * perIncomeYear / n("wtp_adding_up_divisor");
+    // The default is the arithmetic rounded to one significant figure; the mean of the studies sits inside the range.
+    const exact = value(n("wtp_usd_per_household_non_charismatic"));
+    expect(Number(exact.toPrecision(1))).toBe(av.species_existence_value);
+    const r = row("species_existence_value").value as unknown as { low: number; best: number; high: number };
+    expect(value(n("wtp_usd_per_household_mean"))).toBeGreaterThan(r.best); expect(value(n("wtp_usd_per_household_mean"))).toBeLessThan(r.high);
+    // The removed slider stays removed: nature counts for its own sake, not as an existential risk.
+    expect(assumptions.rows.some((x: { id: string }) => x.id === "eco_catastrophe_chance")).toBe(false);
+  });
+
   it("a tco2e model must define air_pollution_weight in an ours section, reading no shared assumption", () => {
     const base = {
       id: "base", name: "Base", kind: "charity", cause: "climate",
@@ -488,7 +521,7 @@ describe("climate conversion", () => {
     const l = buildLibrary([base, missing, outside, reads], { ...assumptions, common: { ...assumptions.common, benchmark: "base" } }, walk(join(root, "facts")).map(read));
     expect(l.errors).toEqual(["missing: unit tco2e reads row air_pollution_weight, which the model doesn't define (docs/normalization.md 2.5)"]);
     expect(inv2b(l).violations.map(keyOf).sort()).toEqual(["outside air_pollution_weight section", "reads air_pollution_weight $discount_rate"]);
-    const av: Record<string, number> = { ...assumptionValues(assumptions), lives_added: 0 };
+    const av: Record<string, number> = { ...assumptionValues(assumptions), lives_added: 0, species_existence_value: 0 };
     const df = (1 + av.discount_rate) ** -av.climate_heat_death_delay, h = av.climate_heat_share, tip = 1 + (fact("climate.tipping_feedback_vs_heat_deaths") as { best: number }).best;
     expect(headline(l, l.models.get("base")!, av)).toBeCloseTo(2 * av.deaths_per_tco2e * (h * tip * df * heatDeathValue() + (1 - h) * 0.5 * airPollutionDeathValue()) * av.daly_per_child_death / (fact("moral_weights.uov_per_death_under5") as number) * 1000, 9);
   });

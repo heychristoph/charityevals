@@ -3,7 +3,9 @@
 Every climate programme ends in tonnes of CO₂-equivalent averted (`tco2e`). The unit's one conversion
 (normalization.md 2.5) turns a tonne into heat deaths (raised by the deaths from tipping-point feedbacks
 they leave out, `@climate.tipping_feedback_vs_heat_deaths`, and discounted over `$climate_heat_death_delay`)
-plus the air-pollution deaths its fuel carries; the model supplies the tonnes and how smoky they are.
+plus the air-pollution deaths its fuel carries, plus the species its warming sets on a path to extinction at
+the reader's value of a species (`@nature.extinction_share_per_c`, `$species_existence_value`; 2.28); the model
+supplies the tonnes and how smoky they are, never a species figure of its own.
 Advocacy, litigation and research use `templates/policy-research-meta-climate.json`; forest and land
 protection the `conservation` template's climate branch; direct cuts (stoves, capture plants, methane
 capture) the climate skeleton with `unit_cost`.
@@ -43,7 +45,8 @@ on ice sheets) counts the deaths in channels of its own, as SilverLining's model
   `tail_death_delay_years`. They enter `uov_bridged` and the fixed bridge into tonnes.
 - The model's tonnes then take the tail's share back out (`heat_tail_excluded`:
   `(1 + tipping − @climate.tipping_tail_deaths_vs_heat_deaths) / (1 + tipping)`), so the deaths count once.
-- `$climate_catastrophe_chance` (slider, 0.1%) × the share of it the work removes: deaths of everyone alive
+- `$climate_catastrophe_chance` (slider, 0.1%) × the share of it the work removes, which is the model's own
+  cooling over `@earth_systems.warming_by_2100_c` (never a judged share of its own): deaths of everyone alive
   (`descendants: false`) in `uov_bridged`, the future in `future_dalys_averted` (`never_started`) with
   `future_animal_harm`, through `dalys_bridged` and `tco2e_from_daly`. No ratio of survivable catastrophes: those
   are the tail channels.

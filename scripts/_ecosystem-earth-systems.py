@@ -3,8 +3,9 @@
 
 The shared, mechanical part (docs/normalization.md 2.5, 2.19, 2.28):
   1. facts/ecosystem.json and facts/earth_systems.json, two tipping facts in facts/climate.json;
-  2. three sliders ($eco_catastrophe_chance, $climate_catastrophe_chance, $species_existence_value) and the
-     group "Nature" in assumptions/default.json;
+  2. two sliders ($climate_catastrophe_chance, $species_existence_value) and the group "Nature" in
+     assumptions/default.json (round 2, scripts/_species-intrinsic-value.py, sets the species slider's default
+     and removed $eco_catastrophe_chance and the global-catastrophe term X);
   3. the factor (1 + @climate.tipping_feedback_vs_heat_deaths) on the heat part of the tco2e conversion, in
      the unit and in every model row that carries a copy of it (a bridge must match the unit's conversion).
 The model edits (the conservation family's branch, SilverLining's tail channels) are in the same commit.
@@ -64,9 +65,6 @@ ECOSYSTEM = {"id": "ecosystem", "label": "Ecosystem breakdown: what an intact he
     fact("intact_ha_lost_by_2050", "positive", "Intact hectares the world is set to lose by 2050", "ha", "integer", rng(0.26e9, 0.7e9, 0.78e9), "estimate",
          {**SCHIPPER, "quote": "losses of 0.02–0.06 in global mean MSA are equivalent to roughly 2.5–8 million km 2 of pristine habitat (i.e. MSA = 1) being converted to habitat where all the original species are extirpated", "note": "Declines by 2050: 0.02 (sustainability), 0.06 (regional rivalry), 0.05 (fossil-fuelled development), × 13.0 billion ha of ice-free land: 0.26, 0.78 and 0.65 billion ha. Best: between the two higher-pressure scenarios."},
          "The hectares whose loss a collapse of ecosystem services by 2050 would follow from: the chance of that collapse is spread evenly over them, so each intact hectare kept takes one share of it."),
-    fact("intact_ha_lost_by_2100", "positive", "Intact hectares the world is set to lose by 2100", "ha", "integer", rng(0.5e9, 1.3e9, 2e9), "judgment",
-         {"title": OURS, "url": SCHIPPER["url"], "page": "extrapolated from Schipper et al.'s 2015-2050 decline (Table S2)", "note": "No projection to 2100 on this scale was found: the 2050 loss carried on at about the same pace."},
-         "The same spread for a breakdown by 2100: the hectares over which the chance of a global ecological catastrophe is shared. Our extrapolation; no source."),
     fact("pollination_dalys_per_year_if_lost", "positive", "Healthy years lost a year if all animal pollination were lost", "DALYs / year", "integer", rng(25.8e6, 27.0e6, 29.1e6), "estimate",
          {**SMITH, "note": "Full loss of pollinators: 1.42 million (1.38-1.48) more deaths a year from non-communicable and malnutrition-related disease and 27.0 million (25.8-29.1) more DALYs; a 50% loss: 700,000 deaths and 13.2 million DALYs. Checked in the abstract and in the Lancet's commentary (Daily & Karp 2015); the full paper returned 403."},
          "The one sourced health service of wild nature at world scale: without pollinators people eat less fruit, vegetables, nuts and seeds. Spread over the world's intact hectares it values the service one hectare gives (the row eco_service_dalys_per_intact_ha). Counted here only, never in the collapse of services below."),
@@ -105,16 +103,10 @@ ECOSYSTEM = {"id": "ecosystem", "label": "Ecosystem breakdown: what an intact he
     fact("brazil_gdp_per_person_usd_2015", "positive", "Brazil: income per person in 2015 (current dollars)", "$", "number", 8936.2, "observed",
          {"title": "World Bank, World Development Indicators: GDP per capita, current US$ (NY.GDP.PCAP.CD), Brazil, 2015", "url": "https://api.worldbank.org/v2/country/BRA/indicator/NY.GDP.PCAP.CD?format=json&date=2015", "page": "Brazil, 2015: 8,936.2"},
          "Turns the dieback's dollar damage (2015 dollars) into years of income lost: damage ÷ income per person is the number of people whose whole year's income it equals, the site's rule for income losses spread over a country (docs/normalization.md 2.26)."),
-    fact("survivable_vs_existential_chance", "positive", "Ecological catastrophes the world survives, per one that ends its future", "ratio", "number", rng(1, 5, 10), "judgment",
-         {"title": OURS, "note": "No source for ecosystems. The ratio the pandemic facts have (catastrophe.bio_catastrophe_by_2100 over the tournament's extinction chance is about 5) stands in."},
-         "For every chance that ecological breakdown ends humanity's future, how many chances of a catastrophe that kills over a tenth of people but is survived. No one has estimated it; the pandemic forecasts' ratio stands in. Our judgment, labelled as one."),
-    fact("survivable_death_share", "share", "Share of people who die in an ecological catastrophe the world survives", "share", "percent", rng(0.1, 0.15, 0.4), "judgment",
-         {"title": OURS, "note": "The same as catastrophe.bio_catastrophe_death_share: most such outcomes sit near the 10% threshold."},
-         "As for pandemics: 15%, from the 10% threshold to 40%."),
     fact("fragility_marginal_vs_average", "positive", "Harm of the next intact hectare lost, relative to the average hectare lost so far", "ratio", "number", rng(1.15, 1.4, 1.8), "estimate",
          {"title": "Derived from Liang et al., Positive biodiversity-productivity relationship predominant in global forests (Science 354:aaf8957, 2016), with Hooper et al. (Nature 486:105, 2012) and Tilman, Reich & Knops (Nature 441:629, 2006)", "url": "https://doi.org/10.1126/science.aaf8957",
-          "page": "the fitted power law, exponent about 0.26", "note": "Biodiversity-function curves are concave: the slope at today's global intactness of 0.56 (Schipper et al. 2020), over the average slope since 1.0, is 1.26 for a power law with exponent 0.26, 1.36 for a log curve and at most 1.79 for a saturating (Michaelis-Menten) curve. The three papers were not re-read at build; the derivation is the project's (decided 8 December 2026). Above about 1.8 would need tipping dynamics, which the collapse chances already carry."},
-         "Ecosystems lose function slowly at first and faster as they thin: the next hectare lost does more harm than the average one so far. This multiplies the three breakdown terms (collapse of services, Amazon dieback, global catastrophe), never the measured pollination service. An empirical question, so a fact with a range, not a slider."),
+          "page": "the fitted power law, exponent about 0.26", "note": "Biodiversity-function curves are concave: the slope at today's global intactness of 0.56 (Schipper et al. 2020), over the average slope since 1.0, is 1.26 for a power law with exponent 0.26, 1.36 for a log curve and at most 1.79 for a saturating (Michaelis-Menten) curve. The three papers were not re-read at build; the derivation is the project's (decided 8 December 2026). Above about 1.8 would need tipping dynamics, which the collapse chances already carry. A chance that ecological breakdown ends humanity's future was a third term until the owner dropped it (8 December 2026, round 2): nature counts for its own sake through $species_existence_value, not as an existential risk."},
+         "Ecosystems lose function slowly at first and faster as they thin: the next hectare lost does more harm than the average one so far. This multiplies the two breakdown terms (a collapse of services, Amazon dieback), never the measured pollination service. An empirical question, so a fact with a range, not a slider."),
 ]}
 
 EARTH = {"id": "earth_systems", "label": "Earth systems: tipping points whose deaths a tonne's heat deaths leave out", "rows": [
@@ -139,9 +131,9 @@ EARTH = {"id": "earth_systems", "label": "Earth systems: tipping points whose de
     fact("srm_amoc_collapse_cut", "share", "Share of the AMOC collapse chance that cooling the planet with reflective particles would remove", "share", "percent", rng(0.1, 0.4, 0.8), "judgment",
          {"title": OURS, "note": "Models disagree: reported to vary by model version (Li et al. 2023) and by the latitude of injection (Bednarz et al. 2025); both seen only in search summaries, not opened."},
          "Cooling slows the AMOC's weakening in most model runs, by how much is unsettled."),
-    fact("srm_existential_cut", "share", "Share of the chance of a climate catastrophe that ends humanity's future that such cooling would remove", "share", "percent", rng(0.05, 0.3, 0.7), "judgment",
-         {"title": OURS, "note": "No source. Cooling of 0.6°C against warming of 2.7°C or more removes a part of the extreme-warming tail, and a deployment may fail or stop."},
-         "If warming's worst outcomes come from temperatures far above the central path, a means to cool by half a degree or more cuts their chance by some share. Our judgment."),
+    fact("warming_by_2100_c", "positive", "Warming expected by the end of the century, above pre-industrial", "°C", "number", rng(2.1, 2.7, 3.5), "estimate",
+         {**AR6, "page": "Table SPM.1", "note": "Global surface temperature in 2081-2100 relative to 1850-1900 under the intermediate scenario (SSP2-4.5): best estimate 2.7°C, very likely range 2.1-3.5°C."},
+         "The warming a cooling of the planet is set against: a model of research on such cooling takes the share of this warming its cooling would remove as the share of the climate-catastrophe chance it removes, so that share follows from the model's own cooling and is no separate judgment."),
 ]}
 
 TIPPING = [
@@ -162,11 +154,6 @@ def facts():
     dump("facts/climate.json", c)
 
 SLIDERS = [
-    {"id": "eco_catastrophe_chance", "section": "catastrophic-risk", "label": "Chance ecological breakdown ends humanity's future by 2100",
-     "technical": "Probability that the loss of ecosystems causes extinction or a similarly permanent loss of the future by 2100, read by every conservation model's ecosystem-breakdown rows; catastrophes the world survives follow by @ecosystem.survivable_vs_existential_chance",
-     "format": "percent", "value": {"low": 0.00001, "best": 0.0003, "high": 0.01}, "slider": {"low": 0.00001, "high": 0.01, "zero": True}, "kind": "judgment",
-     "source": dict(ORD, retrieved=D),
-     "explainer": "How likely you think it is that the loss of wild nature (species, forests, soils, pollinators) brings down the systems people live on, for good, this century. It decides how much keeping land intact is worth beyond its carbon.\n\nThe default, 0.03%, is a third of the 1 in 1,000 Toby Ord gives all environmental damage other than climate change in The Precipice (2020); the third is our judgment. No forecasting tournament has asked this question. Set it to 0 if you think the biosphere has no such global threshold: the measured services (pollination, income) still count."},
     {"id": "climate_catastrophe_chance", "section": "catastrophic-risk", "label": "Chance climate breakdown ends humanity's future by 2100",
      "technical": "Probability that climate change causes extinction or a similarly permanent loss of the future by 2100, read by models of work that could change that chance directly (research on cooling the planet); catastrophes the world survives are the Earth-systems tail channels (@earth_systems), not a ratio of this",
      "format": "percent", "value": {"low": 0.0001, "best": 0.001, "high": 0.03}, "slider": {"low": 0.0001, "high": 0.03, "zero": True}, "kind": "judgment",

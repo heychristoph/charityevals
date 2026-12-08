@@ -14,7 +14,7 @@
     "url": "https://www.ambitiousimpact.com/post/introducing-our-newest-charity-recommendations-from-reducing-brick-kiln-emissions-to-securing-scale",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Ambitious Impact recommends a new policy group that gets governments to fund the scale-up of plant-based, fermentation-made and cultivated meat through loan guarantees, grants for shared facilities and similar finance; this model fills it in as a London-based group asking the UK government for such a programme, one of the six places the idea's report suggests. A dollar is part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds. The public money a won programme adds to the field is valued the way the site values every dollar into alternative proteins, by its share of all the resources behind the market share these products are expected to gain (most of that good is greenhouse gases and eaters' health; the animals spared are under one percent at the default weight of an animal against a person), and is netted against what the money costs UK taxpayers, as the site's rule for public money that buys tonnes or funds climate work requires (most of this money's good is tonnes). At the defaults that cost is larger than the good it buys, so the result is a net harm of about {{result}} years of healthy life per $1,000, and nearly every draw is zero (no programme won, or the charity closes) or below. It turns positive only if the field's gain is much larger than the shared best guess, if a scale-up dollar does more than about three times what the field's average dollar does, if a won change counts for much longer than the shared years, or if the programme is all guarantees and their losses are below about a seventh of the sums guaranteed. Nothing here is measured, so the result carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Ambitious Impact recommends a new policy group that gets governments to fund the scale-up of plant-based, fermentation-made and cultivated meat through loan guarantees, grants for shared facilities and similar finance; this model fills it in as a London-based group asking the UK government for such a programme, one of the six places the idea's report suggests. A dollar is part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds. The public money a won programme adds to the field is valued the way the site values every dollar into alternative proteins, by its share of all the resources behind the market share these products are expected to gain (most of that good is greenhouse gases and eaters' health; the animals spared are under one percent at the default weight of an animal against a person), and is netted against what the money costs UK taxpayers, as the site's rule for public money that buys tonnes or funds climate work requires (most of this money's good is tonnes). At the defaults that cost is larger than the good it buys, so the result is a net harm of about {{result}} years of healthy life per $1,000, and nearly every draw is zero (no programme won, or the charity closes) or below. It turns positive only if the field's gain is much larger than the shared best guess, if a scale-up dollar does more than about three times what the field's average dollar does, if a won change counts for much longer than the shared years, or if the programme is all guarantees and their losses are below about a seventh of the sums guaranteed. Nothing here is measured, so the result carries the site's missing-data discount. Since December 2026 the result also counts the species kept by the land the meat would have used, for their own sake, at the Nature setting 'Value of one species kept from extinction'; at its default that is most of the result, and the parts named above are parts of the rest.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Securing scale-up funding for alternative proteins, an idea for a new charity (2026)",
@@ -156,11 +156,11 @@
         "text": "meat and seafood meals replaced"
       },
       {
-        "op": "× {(ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly) / ced_per_donor_dollar * result / (1000 * credited_meals / cost_total)}",
-        "text": "years of healthy life per meal: greenhouse gases avoided, eaters' better health and animals spared"
+        "op": "× {(ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_existence) / ced_per_donor_dollar * result / (1000 * credited_meals / cost_total)}",
+        "text": "years of healthy life per meal: greenhouse gases avoided, species kept by the land spared, eaters' better health and animals spared"
       },
       {
-        "total": "(ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly) / ced_per_donor_dollar * result|y",
+        "total": "(ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_existence) / ced_per_donor_dollar * result|y",
         "text": "years of healthy life from the meals replaced"
       },
       {
@@ -1094,6 +1094,25 @@
       "formula": "credited_meals * dalys_per_meal"
     },
     {
+      "id": "habitat_species_per_kg_meat",
+      "section": "outcome",
+      "label": "Species: species-equivalents the land behind a kg of meat costs, net of the plant food",
+      "format": "small",
+      "formula": "@nature.life_extinctions_per_kg_grain * (@nature.ruminant_share_of_meat * @nature.life_ruminant_meat_vs_grain + (1 - @nature.ruminant_share_of_meat) * @nature.life_other_meat_vs_grain - @nature.life_plant_protein_vs_grain) / @nature.life_species_covered * @nature.species_total / pv_annuity_due(1, $discount_rate, @ecosystem.harm_years_counted)",
+      "unit": "species / kg",
+      "side_effect": "added",
+      "explainer": "The LIFE metric's extinctions per kg of yearly production (Ball et al. 2025; facts: nature.life_*): the world's meat mix, a quarter beef and lamb at about 340 times grain's cost and the rest poultry and pork at about 14 times, less a kg of legumes eaten instead; as a share of the land vertebrates LIFE covers × all species; and for one year's kilogram, 1 ÷ the discounted years a hectare's loss is counted over (ecosystem.harm_years_counted), so that land spared for a year counts as that share of a hectare kept for good. Habitat-driven loss only; what the meat's emissions do to species is in the tonnes. One world mix for every diet model (docs/normalization.md 2.28). Dairy, eggs and fish: none counted. A side effect, weighed by the shared slider."
+    },
+    {
+      "id": "existence_dalys_total",
+      "section": "outcome",
+      "label": "Species: species kept by the land spared, at your value of a species (healthy years)",
+      "format": "number",
+      "formula": "credited_meals * (1 - seafood_share) * meat_per_meal_kg * habitat_species_per_kg_meat * $species_existence_value",
+      "unit": "DALYs",
+      "explainer": "The kilograms of meat no longer produced (the same kilograms the health row counts, after the production response where the model has one) × the species-equivalents a kilogram's land costs × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. 0 if you set it to 0."
+    },
+    {
       "id": "public_cost_uov",
       "section": "outcome",
       "label": "What the programme costs its payers, units of value (negative)",
@@ -1226,7 +1245,7 @@
       "section": "species",
       "label": "Tonnes avoided, in chicken-equivalent pain days per dollar you give",
       "format": "number",
-      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
       "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one."
     },
     {
@@ -1243,6 +1262,21 @@
       "label": "Eaters' health, in chicken-equivalent pain days per dollar you give",
       "format": "number",
       "formula": "dalys_bridged * ($uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from healthy years into this model's unit (docs/normalization.md 2.6)."
+    },
+    {
+      "id": "existence_dalys_bridged",
+      "section": "species",
+      "label": "Species: healthy years per dollar you give",
+      "format": "number",
+      "formula": "existence_dalys_total / cost_total * donor_cost_share"
+    },
+    {
+      "id": "ced_from_existence",
+      "section": "species",
+      "label": "Species: the land spared, in this model's unit",
+      "format": "number",
+      "formula": "existence_dalys_bridged * ($uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
       "explainer": "The bridge from healthy years into this model's unit (docs/normalization.md 2.6)."
     },
     {
@@ -1266,7 +1300,7 @@
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
       "unit": "chicken pain days / $",
-      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_uov",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_existence + ced_from_uov",
       "explainer": "Every species, already in chicken pain days, plus the tonnes, the eaters' health and the payers' cost through their bridges."
     }
   ],

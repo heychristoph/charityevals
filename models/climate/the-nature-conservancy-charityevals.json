@@ -18,7 +18,7 @@
   "estimate_basis": "past_average",
   "charity": "the-nature-conservancy",
   "owner": "charityevals",
-  "summary": "The Nature Conservancy (TNC) buys and protects land and water in the US and about 80 countries, brokers debt-for-nature deals with governments, and works on clean energy, food systems, fresh water and fisheries. We model all of its fiscal year 2025 spending (July 2024 to June 2025, $1.28 billion of conservation programmes and land purchases), each of its nine pathways from the research on its kind of work, in 13 branches: forest kept by the Ecuador Amazon deal, the land it bought and its protection policy; power displaced by mine-land solar and renewable siting maps; Pará's deforestation-free cattle rule, zero-conversion soy in the Gran Chaco, regenerative farming and the PRANA no-burn programme in India; restoration; fisheries rules; and climate adaptation. The result is about {{result}} years of healthy life per $1,000, because most of TNC's work keeps land carbon, which is worth little in healthy years, and TNC is a small share of the resources behind its large deals, rules and policies. Nearly half of it is the air-pollution deaths averted by less crop burning in Punjab and Haryana, most of whose fall would have come anyway; a third is the Pará cattle rule, mostly through the least grounded step, a small cut in pandemic risk from forest kept, and its roll-out has barely begun. The four forest branches also count what intact forest gives beyond its carbon and disease risk (its pollination, and its share of the risk that ecosystems break down), under a tenth of the result. Every branch rests on thin data and is discounted for missing data, and the result is mostly uncertainty (plausible range {{range}}).",
+  "summary": "The Nature Conservancy (TNC) buys and protects land and water in the US and about 80 countries, brokers debt-for-nature deals with governments, and works on clean energy, food systems, fresh water and fisheries. We model all of its fiscal year 2025 spending (July 2024 to June 2025, $1.28 billion of conservation programmes and land purchases), each of its nine pathways from the research on its kind of work, in 13 branches: forest kept by the Ecuador Amazon deal, the land it bought and its protection policy; power displaced by mine-land solar and renewable siting maps; Pará's deforestation-free cattle rule, zero-conversion soy in the Gran Chaco, regenerative farming and the PRANA no-burn programme in India; restoration; fisheries rules; and climate adaptation. The result is about {{result}} years of healthy life per $1,000, because most of TNC's work keeps land carbon, which is worth little in healthy years, and TNC is a small share of the resources behind its large deals, rules and policies. Nearly half of it is the air-pollution deaths averted by less crop burning in Punjab and Haryana, most of whose fall would have come anyway; a third is the Pará cattle rule, mostly through the least grounded step, a small cut in pandemic risk from forest kept, and its roll-out has barely begun. The four forest branches also count what intact forest gives beyond its carbon and disease risk (its pollination, and its share of the risk that ecosystems break down), under a tenth of the result. Every branch rests on thin data and is discounted for missing data, and the result is mostly uncertainty (plausible range {{range}}). Since December 2026 the result also counts the species the land kept holds, for their own sake, at the Nature setting 'Value of one species kept from extinction'; at its default that is most of the result, and the parts named above are parts of the rest.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: The Nature Conservancy",
@@ -1799,7 +1799,7 @@
       },
       "kind": "judgment",
       "unit": "days",
-      "explainer": "Not reached (wild_animal_years is 0). On Ambitious Impact's pain scale the sign is unknown for a protected forest, hence the range across 0."
+      "explainer": "Not reached (wild_animal_years is 0). On Ambitious Impact's pain scale the sign is unknown for a protected forest, hence the range across 0. The sign of a wild animal's welfare is unresolved (docs/normalization.md 2.28: Tomasik's argument that habitat loss reduces wild-animal suffering, against the answer that the net welfare of wild lives is 'unproven and unprovable'; Wild Animal Initiative treats it as open), so none is counted for or against keeping habitat."
     },
     {
       "id": "catastrophe_deaths",
@@ -2124,46 +2124,21 @@
       "explainer": "Other biomes may have thresholds of their own; no published threshold and damage estimate was found for any (boreal forest, coral reefs, the Congo basin), so none is counted: a row at 0 so it shows (docs/normalization.md 2.28)."
     },
     {
-      "id": "eco_catastrophe_discount",
-      "section": "effect",
-      "label": "Ecosystems: discount for when in the century a catastrophe would come",
-      "format": "percent",
-      "formula": "pv_annuity_due(1, $discount_rate, @catastrophe.xpt_end_year - @catastrophe.xpt_forecast_year) / (@catastrophe.xpt_end_year - @catastrophe.xpt_forecast_year)",
-      "explainer": "The chance by 2100 is spread evenly over the years until then, each discounted at the shared rate. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
-    },
-    {
-      "id": "eco_extinction_chance_per_intact_ha",
-      "section": "effect",
-      "label": "Ecosystems: chance that ecological breakdown ends humanity's future, per intact hectare lost (discounted)",
-      "format": "small",
-      "formula": "$eco_catastrophe_chance * eco_catastrophe_discount / @ecosystem.intact_ha_lost_by_2100",
-      "explainer": "Your chance that ecological breakdown ends humanity's future by 2100 (the slider), spread evenly over the intact hectares set to be lost by then. 0 if you set the slider to 0. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
-    },
-    {
-      "id": "eco_catastrophe_uov_per_intact_ha",
-      "section": "effect",
-      "label": "Ecosystems: deaths in a global ecological catastrophe, per intact hectare (units of value)",
-      "format": "small",
-      "formula": "eco_extinction_chance_per_intact_ha * (1 + @ecosystem.survivable_vs_existential_chance * @ecosystem.survivable_death_share) * @catastrophe.world_population_now * catastrophe_value_per_death",
-      "unit": "units of value / ha",
-      "explainer": "Everyone alive dies in a catastrophe that ends the future; a judged number of survivable ones per such catastrophe (@ecosystem.survivable_vs_existential_chance, the pandemic forecasts' ratio standing in) kill a share (@ecosystem.survivable_death_share). Each death valued like every death on the site. The people never born are in future_dalys_averted. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
-    },
-    {
       "id": "eco_fragility",
       "section": "effect",
       "label": "Ecosystems: harm of the next hectare lost, relative to the average one so far",
       "format": "number",
       "formula": "@ecosystem.fragility_marginal_vs_average",
-      "explainer": "Ecosystems lose function faster as they thin, so the next hectare lost does more harm than the average one: the multiplier on the three breakdown terms, never on the measured service. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+      "explainer": "Ecosystems lose function faster as they thin, so the next hectare lost does more harm than the average one: the multiplier on the breakdown terms (a collapse of services, Amazon dieback), never on the measured service. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "eco_uov_per_intact_ha",
       "section": "effect",
       "label": "Ecosystems: breakdown risk an intact hectare carries anywhere (units of value)",
       "format": "small",
-      "formula": "eco_fragility * (eco_partial_uov_per_intact_ha + eco_catastrophe_uov_per_intact_ha + eco_other_biome_uov_per_intact_ha)",
+      "formula": "eco_fragility * (eco_partial_uov_per_intact_ha + eco_other_biome_uov_per_intact_ha)",
       "unit": "units of value / ha",
-      "explainer": "The worldwide terms, times the fragility multiplier. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+      "explainer": "The worldwide terms (a collapse of some services; other biomes at 0), times the fragility multiplier. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "ecosystem_uov",
@@ -2184,12 +2159,29 @@
       "explainer": "Intact hectares kept × the pollination each gives. Counted directly in healthy years."
     },
     {
+      "id": "eco_species_richness_weight",
+      "section": "effect",
+      "label": "Species: how rich in species these hectares are, relative to average land",
+      "format": "number",
+      "formula": "@nature.richness_tropical_forest_vs_average",
+      "explainer": "Tropical forest: about 3.5 times the species of average land per hectare (facts: nature.richness_tropical_forest_vs_average), a judgment from the usual figure that half of land species live in tropical forests. A model sets only which of the two shared figures its land takes."
+    },
+    {
+      "id": "eco_species_per_intact_ha",
+      "section": "effect",
+      "label": "Species: species-equivalents lost per intact hectare converted",
+      "format": "small",
+      "formula": "@nature.species_share_lost_per_ha * @nature.species_total * eco_species_richness_weight",
+      "unit": "species / ha",
+      "explainer": "The share of the world's species lost per hectare of natural land converted (the species-area rule of thumb, checked against the LIFE metric; facts: nature.species_share_lost_per_ha) × all species (nature.species_total) × how rich these hectares are. Habitat-driven loss only: what warming does to species is in the tonnes. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
       "id": "species_kept",
       "section": "effect",
       "label": "Species kept from extinction (species-equivalents)",
-      "format": "number",
-      "formula": "0",
-      "explainer": "None counted: no published measure (such as the IUCN's STAR score) gives this work's share of any species' extinction risk. Valued only by the reader's existence-value setting, 0 by default."
+      "format": "small",
+      "formula": "eco_intact_ha_kept * eco_species_per_intact_ha",
+      "explainer": "Intact hectares kept (after the same credit and wait as the other ecosystem rows) × the species-equivalents an intact hectare converted costs. Species-extinction-equivalents: a share of all species at risk × the species pool, the unit the tonnes and the diet models count in too. Wins for single species (a listing, a population kept) add none: no published measure gives their share of a species' extinction risk."
     },
     {
       "id": "existence_dalys",
@@ -2198,7 +2190,7 @@
       "format": "number",
       "formula": "species_kept * $species_existence_value",
       "unit": "DALYs",
-      "explainer": "Species-equivalents kept × the Nature setting 'A species kept from extinction counts as … years of healthy life' (0 by default: none counted). What species do for people is in the rows above. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+      "explainer": "Species-equivalents kept × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. A value judgment the reader sets; 0 there counts none. What species do for people is in the rows above. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "future_dalys_averted",
@@ -2206,8 +2198,8 @@
       "label": "Catastrophic risk: future years of healthy life kept, discounted",
       "format": "number",
       "unit": "DALYs",
-      "formula": "(deal_risk_years * deal_credit + prot_risk_years * prot_credit + zdc_risk_years * zdc_credit) * future_share_lost * @catastrophe.world_population_long_run * future_years_per_person + eco_intact_ha_kept * eco_fragility * eco_extinction_chance_per_intact_ha * @catastrophe.world_population_long_run * future_years_per_person",
-      "explainer": "Every later year's healthy life the catastrophe would take from people not yet born (the long-run world population × the share lost × future_years_per_person), discounted for ever at the shared rate; 0 at the best guess (future_share_lost). Already credited by branch. Plus the future an ecological breakdown would end, at your chance of it (the slider), per intact hectare kept (docs/normalization.md 2.28).",
+      "formula": "(deal_risk_years * deal_credit + prot_risk_years * prot_credit + zdc_risk_years * zdc_credit) * future_share_lost * @catastrophe.world_population_long_run * future_years_per_person",
+      "explainer": "Every later year's healthy life the catastrophe would take from people not yet born (the long-run world population × the share lost × future_years_per_person), discounted for ever at the shared rate; 0 at the best guess (future_share_lost). Already credited by branch.",
       "never_started": true
     },
     {
@@ -2215,7 +2207,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((deal_risk_years * deal_credit + prot_risk_years * prot_credit + zdc_risk_years * zdc_credit) * future_share_lost * @catastrophe.world_population_long_run * future_years_per_person + eco_intact_ha_kept * eco_fragility * eco_extinction_chance_per_intact_ha * @catastrophe.world_population_long_run * future_years_per_person) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((deal_risk_years * deal_credit + prot_risk_years * prot_credit + zdc_risk_years * zdc_credit) * future_share_lost * @catastrophe.world_population_long_run * future_years_per_person) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used."
     },
@@ -3956,7 +3948,7 @@
       "section": "bridges",
       "label": "Climate, in healthy years",
       "format": "number",
-      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($uov_per_daly)",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly) / ($uov_per_daly)",
       "unit": "DALYs",
       "explainer": "The bridge from t CO₂e into healthy years (docs/normalization.md 2.6): fixed, don't edit."
     },

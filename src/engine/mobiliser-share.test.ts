@@ -88,8 +88,11 @@ describe("views", () => {
 // the chicken default came to follow the spending data per day of pain (2026-12-03): the animals' good now outweighs
 // the companies' compliance costs (ai-consultation-engagement, animal-policy-international and cage-free-outreach-asia
 // and agi-animal-welfare-forecasting of ours, AIM's cage-free outreach in Asia, ASPCA's and HSUS's farm-animal work).
+// coalition-for-rainforest-nations-charityevals left it when species came to count for their own sake (2026-12-08,
+// docs/normalization.md 2.28): at the default of $species_existence_value the species its forest holds outweigh
+// the aid its finance goal moves from other aid; with that setting at 0 it is net harm as before.
 const NET_HARM = [
-  "animal-law-enforcement-charityevals", "coalition-for-rainforest-nations-charityevals", "headache-services-advocacy-aim",
+  "animal-law-enforcement-charityevals", "headache-services-advocacy-aim",
   "drug-policy-alliance-charityevals",
   "meals-on-wheels-charityevals-advocacy", "opportunity-green-charityevals", "peta-charityevals-policy",
   "ai-welfare-lobbying-charityevals",

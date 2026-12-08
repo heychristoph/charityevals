@@ -17,10 +17,9 @@ future         annual_risk_reduction × years × future_share_lost × @catastrop
                × future_years_per_person                         (DALYs, counted directly)
 ecosystems     eco_intact_ha_kept = hectares kept from conversion × eco_intactness_lost (@ecosystem, GLOBIO)
                × S  eco_service_dalys_per_intact_ha (pollination)              → ecosystem_dalys → dalys_direct
-               × κ × (P collapse of services + R Amazon dieback × eco_amazon_share + X global catastrophe,
-                      $eco_catastrophe_chance)                                 → ecosystem_uov
-               X's future generations                                          → future_dalys_averted
-existence      species_kept × $species_existence_value (0 by default)          → existence_dalys → dalys_direct
+               × κ × (P collapse of services + R Amazon dieback × eco_amazon_share)  → ecosystem_uov
+species        species_kept = eco_intact_ha_kept × eco_species_per_intact_ha (@nature × eco_species_richness_weight)
+               × $species_existence_value (the Nature slider)                  → existence_dalys → dalys_direct
                                                                 → uov_bridged → dalys_from_uov
 wellbeing      nature_people × ls_gain_per_person_year × years  → wellbys_bridged → dalys_from_wellby
 wild animals   wild_animal_years × wild_pain_days_per_animal_year × years × @welfare_ranges.<s>_vs_chicken
@@ -45,7 +44,8 @@ bridge applies the shared deaths per tonne, heat-death delay and value of a deat
 - `$uov_per_ln_consumption`, `@wellby_factors.wellbys_per_sd_year`, `@gbd_disability_weights.*`,
   `@welfare_ranges.*` (only in `ced_<s>`), `$discount_rate` on every year.
 - `@ecosystem.*` (intactness lost by land use, pollination, the collapse and dieback chances and harms, the
-  fragility multiplier), `$eco_catastrophe_chance` and `$species_existence_value` in the fixed ecosystem rows.
+  fragility multiplier), `@nature.*` (species per hectare, richness by biome) and `$species_existence_value` in the
+  fixed ecosystem and species rows.
 
 ## Ecosystem breakdown (normalization.md 2.28)
 
@@ -62,7 +62,17 @@ Every conservation model carries the ecosystem rows; all but four are fixed and 
 - `eco_service_weight`: `@ecosystem.pollination_weight_remote_forest` for remote forest, a higher judged weight
   (to 3) for habitat inside farmland, **0 where the model already counts a measured local service of those
   hectares** (water, fisheries or farm income in its livelihoods or health branch).
-- `species_kept`: 0 unless a published measure gives the work's share of an extinction risk.
+- `eco_species_richness_weight`: `@nature.richness_tropical_forest_vs_average` (3.5) for tropical forest,
+  `@nature.richness_temperate_vs_average` (0.6) for temperate or boreal land; a mix by a weight row where the
+  hectares differ. Never a figure of the model's own, and never a charity's species count: `species_kept` is
+  fixed (intact hectares kept × the shared species per hectare), in species-extinction-equivalents. Wins for
+  single species (a listing, a population kept) add none.
+
+At the default of the Nature slider the species are most of a forest model's result; say so in the summary and
+name the parts of the rest. The species count for their own sake, a value judgment the reader sets
+(normalization.md 2.28): what they do for people is the ecosystem rows, and wild animals' own welfare stays 0,
+its sign unresolved (Tomasik's argument that habitat loss reduces wild-animal suffering against the answer that
+the net welfare of wild lives is "unproven and unprovable"; Wild Animal Initiative treats it as open).
 
 When the branch is added, take "biodiversity", "ecosystem services" and "water" out of
 `unmodelled_benefits_adj` and say so in its explainer. Never add disease risk (the pandemic rows), carbon from

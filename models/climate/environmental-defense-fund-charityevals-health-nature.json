@@ -952,7 +952,8 @@
       "label": "Pain days per wild fish-year changed (not counted)",
       "format": "number",
       "formula": "0",
-      "unit": "days"
+      "unit": "days",
+      "explainer": "The sign of a wild animal's welfare is unresolved (docs/normalization.md 2.28: Tomasik's argument that habitat loss reduces wild-animal suffering, against the answer that the net welfare of wild lives is 'unproven and unprovable'; Wild Animal Initiative treats it as open), so none is counted for or against keeping habitat."
     },
     {
       "id": "catastrophe_deaths",
@@ -1058,46 +1059,21 @@
       "explainer": "Other biomes may have thresholds of their own; no published threshold and damage estimate was found for any (boreal forest, coral reefs, the Congo basin), so none is counted: a row at 0 so it shows (docs/normalization.md 2.28)."
     },
     {
-      "id": "eco_catastrophe_discount",
-      "section": "effect",
-      "label": "Ecosystems: discount for when in the century a catastrophe would come",
-      "format": "percent",
-      "formula": "pv_annuity_due(1, $discount_rate, @catastrophe.xpt_end_year - @catastrophe.xpt_forecast_year) / (@catastrophe.xpt_end_year - @catastrophe.xpt_forecast_year)",
-      "explainer": "The chance by 2100 is spread evenly over the years until then, each discounted at the shared rate. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
-    },
-    {
-      "id": "eco_extinction_chance_per_intact_ha",
-      "section": "effect",
-      "label": "Ecosystems: chance that ecological breakdown ends humanity's future, per intact hectare lost (discounted)",
-      "format": "small",
-      "formula": "$eco_catastrophe_chance * eco_catastrophe_discount / @ecosystem.intact_ha_lost_by_2100",
-      "explainer": "Your chance that ecological breakdown ends humanity's future by 2100 (the slider), spread evenly over the intact hectares set to be lost by then. 0 if you set the slider to 0. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
-    },
-    {
-      "id": "eco_catastrophe_uov_per_intact_ha",
-      "section": "effect",
-      "label": "Ecosystems: deaths in a global ecological catastrophe, per intact hectare (units of value)",
-      "format": "small",
-      "formula": "eco_extinction_chance_per_intact_ha * (1 + @ecosystem.survivable_vs_existential_chance * @ecosystem.survivable_death_share) * @catastrophe.world_population_now * catastrophe_value_per_death",
-      "unit": "units of value / ha",
-      "explainer": "Everyone alive dies in a catastrophe that ends the future; a judged number of survivable ones per such catastrophe (@ecosystem.survivable_vs_existential_chance, the pandemic forecasts' ratio standing in) kill a share (@ecosystem.survivable_death_share). Each death valued like every death on the site. The people never born are in future_dalys_averted. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
-    },
-    {
       "id": "eco_fragility",
       "section": "effect",
       "label": "Ecosystems: harm of the next hectare lost, relative to the average one so far",
       "format": "number",
       "formula": "@ecosystem.fragility_marginal_vs_average",
-      "explainer": "Ecosystems lose function faster as they thin, so the next hectare lost does more harm than the average one: the multiplier on the three breakdown terms, never on the measured service. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+      "explainer": "Ecosystems lose function faster as they thin, so the next hectare lost does more harm than the average one: the multiplier on the breakdown terms (a collapse of services, Amazon dieback), never on the measured service. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "eco_uov_per_intact_ha",
       "section": "effect",
       "label": "Ecosystems: breakdown risk an intact hectare carries anywhere (units of value)",
       "format": "small",
-      "formula": "eco_fragility * (eco_partial_uov_per_intact_ha + eco_catastrophe_uov_per_intact_ha + eco_other_biome_uov_per_intact_ha)",
+      "formula": "eco_fragility * (eco_partial_uov_per_intact_ha + eco_other_biome_uov_per_intact_ha)",
       "unit": "units of value / ha",
-      "explainer": "The worldwide terms, times the fragility multiplier. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+      "explainer": "The worldwide terms (a collapse of some services; other biomes at 0), times the fragility multiplier. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "ecosystem_uov",
@@ -1118,12 +1094,29 @@
       "explainer": "Intact hectares kept × the pollination each gives. Counted directly in healthy years."
     },
     {
+      "id": "eco_species_richness_weight",
+      "section": "effect",
+      "label": "Species: how rich in species these hectares are, relative to average land",
+      "format": "number",
+      "formula": "@nature.richness_temperate_vs_average",
+      "explainer": "Temperate or boreal land: about 0.6 times the species of average land per hectare (facts: nature.richness_temperate_vs_average), the mirror of the tropical figure. A model sets only which of the two shared figures its land takes."
+    },
+    {
+      "id": "eco_species_per_intact_ha",
+      "section": "effect",
+      "label": "Species: species-equivalents lost per intact hectare converted",
+      "format": "small",
+      "formula": "@nature.species_share_lost_per_ha * @nature.species_total * eco_species_richness_weight",
+      "unit": "species / ha",
+      "explainer": "The share of the world's species lost per hectare of natural land converted (the species-area rule of thumb, checked against the LIFE metric; facts: nature.species_share_lost_per_ha) × all species (nature.species_total) × how rich these hectares are. Habitat-driven loss only: what warming does to species is in the tonnes. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+    },
+    {
       "id": "species_kept",
       "section": "effect",
       "label": "Species kept from extinction (species-equivalents)",
-      "format": "number",
-      "formula": "0",
-      "explainer": "None counted: the fisheries and farmland work claims no species kept from extinction, and no published measure gives a share of any species' extinction risk. Marine intactness has no sourced unit (none counted)."
+      "format": "small",
+      "formula": "eco_intact_ha_kept * eco_species_per_intact_ha",
+      "explainer": "Intact hectares kept (after the same credit and wait as the other ecosystem rows) × the species-equivalents an intact hectare converted costs. Species-extinction-equivalents: a share of all species at risk × the species pool, the unit the tonnes and the diet models count in too. Wins for single species (a listing, a population kept) add none: no published measure gives their share of a species' extinction risk."
     },
     {
       "id": "existence_dalys",
@@ -1132,7 +1125,7 @@
       "format": "number",
       "formula": "species_kept * $species_existence_value",
       "unit": "DALYs",
-      "explainer": "Species-equivalents kept × the Nature setting 'A species kept from extinction counts as … years of healthy life' (0 by default: none counted). What species do for people is in the rows above. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+      "explainer": "Species-equivalents kept × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. A value judgment the reader sets; 0 there counts none. What species do for people is in the rows above. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "evidence_adj",
@@ -1678,7 +1671,7 @@
       "section": "bridges",
       "label": "Climate, in healthy years",
       "format": "number",
-      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($uov_per_daly)",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly) / ($uov_per_daly)",
       "unit": "DALYs"
     },
     {

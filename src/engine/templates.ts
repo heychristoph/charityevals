@@ -295,7 +295,7 @@ export const TEMPLATES: Record<Family, TemplateSpec> = {
     "daly",
     "dalys",
     ["hectares_protected", "tco2e_per_hectare_year", "years_protected", "years_until_avoided", "air_pollution_weight", "extra_deaths_per_tco2e", "methane_share", "tco2e_bridged", "dalys_from_tco2e", "health_people", "dalys_per_person_year", "livelihood_people", "ln_gain_per_person_year", "nature_people", "ls_gain_per_person_year", "ced_bridged", "dalys_from_ced", "catastrophe_deaths", "annual_risk_reduction", "catastrophe_value_per_death",
-      "eco_intactness_lost", "eco_intact_ha_kept", "eco_service_dalys_per_intact_ha", "eco_partial_uov_per_intact_ha", "eco_amazon_uov_per_intact_ha", "eco_extinction_chance_per_intact_ha", "eco_catastrophe_uov_per_intact_ha", "eco_other_biome_uov_per_intact_ha", "eco_fragility", "eco_uov_per_intact_ha", "ecosystem_uov", "ecosystem_dalys", "species_kept", "existence_dalys",
+      "eco_intactness_lost", "eco_intact_ha_kept", "eco_service_dalys_per_intact_ha", "eco_partial_uov_per_intact_ha", "eco_amazon_uov_per_intact_ha", "eco_other_biome_uov_per_intact_ha", "eco_fragility", "eco_uov_per_intact_ha", "ecosystem_uov", "ecosystem_dalys", "eco_species_richness_weight", "eco_species_per_intact_ha", "species_kept", "existence_dalys",
       "implementation_adj", "leverage_funging_adj", "unmodelled_benefits_adj", ...BRIDGED],
     { annual_risk_reduction: [0, 0.01], years_protected: [0, 100], tco2e_per_hectare_year: [0, 50], eco_intactness_lost: [0, 1], eco_service_weight: [0, 3] },
     "unit_cost",
@@ -307,9 +307,11 @@ export const TEMPLATES: Record<Family, TemplateSpec> = {
       { row: "eco_service_dalys_per_intact_ha", ref: "@ecosystem.pollination_dalys_per_year_if_lost", why: "the pollination an intact hectare gives is the site's one figure" },
       { row: "eco_partial_uov_per_intact_ha", ref: "@ecosystem.partial_collapse_chance_by_2050", why: "the chance and harm of a collapse of ecosystem services are shared facts" },
       { row: "eco_amazon_uov_per_intact_ha", ref: "@ecosystem.amazon_threshold_width_ha", why: "the Amazon's threshold and dieback damage are shared facts" },
-      { row: "eco_extinction_chance_per_intact_ha", ref: "$eco_catastrophe_chance", why: "the chance that ecological breakdown ends humanity's future is the reader's slider" },
       { row: "eco_fragility", ref: "@ecosystem.fragility_marginal_vs_average", why: "the fragility multiplier is the site's one figure" },
-      { row: "existence_dalys", ref: "$species_existence_value", why: "a species' existence counts only at the reader's setting (0 by default)" },
+      // A species for its own sake: habitat-driven loss per intact hectare, from shared facts, at the reader's value.
+      { row: "eco_species_richness_weight", ref: "@nature.richness_", why: "how rich in species the land is, is one of the site's two figures (tropical forest, temperate land)" },
+      { row: "eco_species_per_intact_ha", ref: "@nature.species_share_lost_per_ha", why: "the species an intact hectare converted costs is the site's one figure" },
+      { row: "existence_dalys", ref: "$species_existence_value", why: "a species' existence counts at the reader's setting, the Nature slider" },
     ],
   ) },
   "rights-advocacy": spec(
