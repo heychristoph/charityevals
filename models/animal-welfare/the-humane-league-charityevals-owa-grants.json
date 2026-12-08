@@ -3,16 +3,7 @@
   "name": "The Humane League: grants to Open Wing Alliance groups, THL UK and US policy groups (charityevals)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {
-    "GBR": 0.865,
-    "USA": 0.014,
-    "GHA": 0.036,
-    "BRA": 0.032,
-    "POL": 0.03,
-    "IDN": 0.011,
-    "EGY": 0.007,
-    "IND": 0.005
-  },
+  "beneficiaries": {"GBR":0.865,"USA":0.014,"GHA":0.036,"BRA":0.032,"POL":0.03,"IDN":0.011,"EGY":0.007,"IND":0.005},
   "beneficiaries_note": "Our build: by share of the result (chicken pain days) at the defaults: the grant to THL UK (UK commitments, switches, the cage ban and the breed case, 86%), the US policy grants (1%), and the Open Wing Alliance grants abroad (12%) split by Schedule F's grant regions (Sub-Saharan Africa 30%, South America 26%, Europe outside the UK 25%, East Asia 9%, Middle East and North Africa 6%, South Asia 4%), each region at a stand-in country (Ghana, Brazil, Poland, Indonesia, Egypt, India; the review names wins in Ghana and Indonesia, the 990 in Poland).",
   "template": "corporate-campaign",
   "estimate_basis": "past_average",
@@ -1357,18 +1348,34 @@
       "explainer": "Our judgment: three groups follow UK cage-free pledges (THL UK's corporate relations team, Compassion in World Farming's EggTrack, the RSPCA); an equal split would be a third, and THL UK's direct pressure on slipping companies a little less than that: 30%, from 15% to 50%."
     },
     {
-      "id": "ukban_coalition_share",
+      "id": "ukban_year_share_all_groups",
+      "section": "adjustments",
+      "label": "UK cage ban: share of the credit one year of all the groups' campaigning earns",
+      "format": "percent",
+      "formula": "@farm_animal_laws.england_cage_ban_year_share_all_groups",
+      "explainer": "The shared judgment (facts/farm_animal_laws.json), read by every model crediting a group's year on this ban so the credits add up: about ten groups (Compassion in World Farming, the RSPCA, Humane World for Animals UK, Four Paws, Animal Equality, Open Cages, the Conservative Animal Welfare Foundation, THL UK) over some five years before Defra's consultation (January 2026), so a year of all their work is about a fifth, from a tenth to a third."
+    },
+    {
+      "id": "ukban_thl_share_of_year",
       "domain": "share",
+      "section": "adjustments",
+      "label": "UK cage ban: THL UK's part of all the groups' year of campaigning",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.15,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: an equal share among about ten groups would be a tenth; THL UK's public affairs is one post and its supporters' emails, beside Compassion in World Farming's petition and debate and the RSPCA's lobbying, but its corporate pressure on retailers adds to it. 15%, from 5% to 40%."
+    },
+    {
+      "id": "ukban_coalition_share",
       "section": "adjustments",
       "label": "THL UK's year's share of all resources behind a cage ban",
       "format": "percent",
-      "value": {
-        "low": 0.01,
-        "best": 0.03,
-        "high": 0.08
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: about ten groups (Compassion in World Farming, the RSPCA, Humane World for Animals UK, Four Paws, Animal Equality, Open Cages, the Conservative Animal Welfare Foundation, THL UK) over some five years before Defra's consultation (January 2026); an equal share would be one tenth of one fifth, 2% a year. THL UK's public affairs is one post and its supporters' emails: 3%, from 1% to 8%."
+      "formula": "ukban_year_share_all_groups * ukban_thl_share_of_year",
+      "explainer": "The year's share of the credit times THL UK's part of that year (Convention 7: two judged rows, not a typed product)."
     },
     {
       "id": "ukjr_coalition_share",
@@ -2119,9 +2126,9 @@
       "section": "outcome",
       "label": "UK cage ban: its compliance costs, units of value (negative)",
       "format": "number",
-      "formula": "-@compliance_costs.uk_laying_hen_cage_ban_cost_per_year_gbp * @fx.usd_per_gbp_2025 * @cpi.usa_2024 / @cpi.usa_2025 * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * @united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr) * ukban_p_law * ukban_discounted_years * ukban_counterfactual_adj * ukban_attribution_share * ukban_implementation_adj * ukban_missing_data_adj",
+      "formula": "-uk_caged_hens * ukban_share_still_caged * ukban_share_covered * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * @united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr) * ukban_p_law * ukban_discounted_years * ukban_counterfactual_adj * ukban_attribution_share * ukban_implementation_adj * ukban_missing_data_adj",
       "unit": "uov",
-      "explainer": "The ban's compliance costs (docs/normalization.md 2.21): Defra's de minimis bound on the direct cost to egg producers (the shared figure), in 2024 dollars, valued as money lost by those who bear it (producers' owners and their customers: the shared payer multiple times UK consumption per person), on the log scale; over the same chance, years, counterfactual, credit, delivered share and missing-data step as the hens' gain, not its evidence adjustment."
+      "explainer": "The ban's compliance costs (docs/normalization.md 2.21): the hens it moves times the shared extra cost of keeping a hen cage-free instead of in an enriched cage (facts: compliance_costs.cage_free_cost_per_hen_year_eur, about €8 a hen a year, the same figure the EU's cage ban is costed at: the same physical change), in 2024 dollars, valued as money lost by those who bear it (producers' owners and their customers: the shared payer multiple times UK consumption per person), on the log scale; over the same chance, years, counterfactual, credit, delivered share and missing-data step as the hens' gain, not its evidence adjustment. Defra's de minimis assessment (under £5 million a year, about £0.8 a hen) counts only egg businesses' direct cost after a long phase-out, with the higher cost passed on to shoppers, so it is a lower bound on one part of this."
     },
     {
       "id": "ukjr_sads",

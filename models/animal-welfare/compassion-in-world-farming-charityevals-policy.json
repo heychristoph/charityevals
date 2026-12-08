@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "compassion-in-world-farming",
   "owner": "charityevals",
-  "summary": "Compassion in World Farming campaigns for laws ending cages for hens and farrowing crates for sows: in England, where the government's December 2025 Animal Welfare Strategy took up both, and in the EU, where it leads the End the Cage Age coalition and took the Commission to court over its broken promise. We model its year to March 2026, about {{row:cost_total}} with fundraising, as a share of the credit for each law times the chance it passes. The hens and sows spared count against what the laws cost farmers and shoppers and the extra feed of cage-free hens, at the site's values: the costs take most of the animals' gain, and the result is {{result}} years of healthy life per $1,000. The biggest uncertainties are whether the EU legislates, the charity's share of a decade-long campaign, and how much more cage-free eggs and free-farrowing pens cost; every branch is discounted for missing data.",
+  "summary": "Compassion in World Farming campaigns for laws ending cages for hens and farrowing crates for sows: in England, where the government's December 2025 Animal Welfare Strategy took up both, and in the EU, where it leads the End the Cage Age coalition, took the Commission to court over its broken promise and now presses the proposals the Commission's July 2026 Livestock Strategy scheduled. We model its year to March 2026, about {{row:cost_total}} with fundraising, as a share of the credit for each law times the chance it passes. The hens and sows spared count against what the laws cost farmers and shoppers and the extra feed of cage-free hens, at the site's values: the hen cage bans do more good than they cost, while the farrowing-crate laws cost more than the sows gain, and the result is {{result}} years of healthy life per $1,000. The biggest uncertainties are whether the EU legislates for hens and for sows, the charity's share of a decade-long campaign, and how much more cage-free eggs and free-farrowing pens cost; every branch is discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Compassion in World Farming, campaigns for laws against cages and crates (England, EU), year to March 2026",
@@ -39,8 +39,18 @@
       "type": "data"
     },
     {
-      "title": "Guy et al. (2012), Economic evaluation of high welfare indoor farrowing systems for pigs",
-      "url": "https://core-prod.cambridgecore.org/core/services/aop-cambridge-core/content/view/D46513C59C68B5BB7EE24F17AE5ED408/S0962728600004401a.pdf/economic-evaluation-of-high-welfare-indoor-farrowing-systems-for-pigs.pdf",
+      "title": "AHDB, EU strategy on livestock and protein explained (30 September 2026)",
+      "url": "https://ahdb.org.uk/news/eu-strategy-on-livestock-and-protein-explained",
+      "type": "data"
+    },
+    {
+      "title": "vegconomist, End the Cage Age proposals left out of the European Commission's 2027 work programme (November 2026)",
+      "url": "https://vegconomist.com/politics-law/end-the-cage-age-proposals-left-out-european-commissions-2027-work-programme/",
+      "type": "data"
+    },
+    {
+      "title": "Malak-Rawlikowska et al. (2024), Unlocking Sows' Welfare: The Farm-Level Economic Impact of Phasing out Farrowing Crates for Sows in the EU's Pig Breeding Industry",
+      "url": "https://www.mdpi.com/2077-0472/14/2/187",
       "type": "study"
     }
   ],
@@ -329,18 +339,35 @@
       "explainer": "A ban that would have come anyway later is the shared years counted (Convention 5), so nothing more is taken off here."
     },
     {
+      "id": "ukban_year_share_all_groups",
+      "section": "adjustments",
+      "label": "England hen cages: share of the credit one year of all the groups' campaigning earns",
+      "format": "percent",
+      "formula": "@farm_animal_laws.england_cage_ban_year_share_all_groups",
+      "explainer": "The shared judgment (facts/farm_animal_laws.json), read by every model crediting a group's year on this ban so the credits add up: about ten groups over some five years up to Defra's consultation, so a year of all their work is about a fifth, from a tenth to a third."
+    },
+    {
+      "id": "ukban_ciwf_share_of_year",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "England hen cages: the charity's part of all the groups' 2025/26 campaigning",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.35,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: in 2025/26 Compassion in World Farming's petition reached 100,000 signatures in three months and won a Commons debate, it held a parliamentary reception with the Defra minister and five food companies, and its six-week campaign sent over 15,000 actions to Defra; the strategy took up its demands. The RSPCA, Humane World for Animals UK, Four Paws, Animal Equality, Open Cages, the Conservative Animal Welfare Foundation and The Humane League UK did the rest. About a third of the year's work: 35%, from 15% to 60%."
+    },
+    {
       "id": "ukban_attribution_share_shared",
       "domain": "share",
       "section": "adjustments",
       "label": "England hen cages: the charity's share of the credit for the ban, for its 2025/26 work",
       "format": "percent",
-      "value": {
-        "low": 0.03,
-        "best": 0.07,
-        "high": 0.14
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: about ten groups (Compassion in World Farming, the RSPCA, Humane World for Animals UK, Four Paws, Animal Equality, Open Cages, the Conservative Animal Welfare Foundation, THL UK) over some five years up to Defra's consultation, so a year of all their work is about a fifth. In 2025/26 Compassion in World Farming's petition reached 100,000 signatures in three months and won a Commons debate, it held a parliamentary reception with the Defra minister and five food companies, and its six-week campaign sent over 15,000 actions to Defra; the strategy took up its demands. About a third of the year's fifth: 7%, from 3% to 14%."
+      "formula": "ukban_year_share_all_groups * ukban_ciwf_share_of_year",
+      "explainer": "The year's share of the credit times the charity's part of that year (Convention 7: two judged rows, not a typed product)."
     },
     {
       "id": "ukban_attribution_share",
@@ -387,8 +414,8 @@
       "section": "outcome",
       "label": "England hen cages: compliance cost, in units of value (negative)",
       "format": "small",
-      "formula": "-@compliance_costs.uk_laying_hen_cage_ban_cost_per_year_gbp * @fx.usd_per_gbp_2025 * @cpi.usa_2024 / @cpi.usa_2025 * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * payer_consumption) * ukban_p_law * discounted_years * ukban_wait_discount * ukban_counterfactual_adj * ukban_attribution_share * ukban_implementation_adj * ukban_missing_data_adj",
-      "explainer": "The ban's compliance costs (docs/normalization.md 2.21): Defra's de minimis bound on the direct cost to egg producers (the shared figure), in 2024 dollars, valued as money lost by those who bear it (the shared payer multiple times UK consumption per person), on the log scale; over the same chance, years, credit, delivered share and missing-data step as the hens' gain, not its evidence adjustment.",
+      "formula": "-uk_caged_hens * ukban_share_still_caged * ukban_share_covered * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * payer_consumption) * ukban_p_law * discounted_years * ukban_wait_discount * ukban_counterfactual_adj * ukban_attribution_share * ukban_implementation_adj * ukban_missing_data_adj",
+      "explainer": "The ban's compliance costs (docs/normalization.md 2.21): the hens it moves times the shared extra cost of keeping a hen cage-free instead of in an enriched cage (about €8 a hen a year, the same figure as the EU branch: the same physical change), in 2024 dollars, valued as money lost by those who bear it (the shared payer multiple times UK consumption per person), on the log scale; over the same chance, years, credit, delivered share and missing-data step as the hens' gain, not its evidence adjustment. Defra's de minimis assessment (under £5 million a year, about £0.8 a hen) counts only egg businesses' direct cost after a long phase-out, with the higher cost passed on to shoppers, so it is a lower bound on one part of this.",
       "unit": "uov"
     },
     {
@@ -549,17 +576,18 @@
       "id": "eu_caged_hens",
       "domain": "positive",
       "section": "reach",
-      "label": "EU: laying hens in enriched cages, 2023",
+      "label": "EU: laying hens in enriched cages, 2025",
       "format": "integer",
-      "value": 151800000,
+      "value": 135200000,
       "kind": "observed",
       "source": {
-        "title": "European Commission, DG AGRI, Eggs market situation dashboard (laying hens by farming method, 2023)",
+        "title": "European Commission, DG AGRI, Eggs market situation dashboard (last update 2 December 2026): Number of Laying Hens 2025 by way of keeping",
         "url": "https://agriculture.ec.europa.eu/document/download/9bdf9842-1eb6-41a2-8845-49738b812b2b_en",
-        "quote": "enriched cages 151.8 million (39.2%) of 387.4 million laying hens",
+        "page": "p. 9",
+        "quote": "Total Enriched cage 135.2 million laying hens = 34.5% ... Total Laying Hens 391.6 million laying hens",
         "retrieved": "2026-12-08"
       },
-      "explainer": "The Commission's latest count by farming method (2023): 39% of the EU's 387 million laying hens, most in Poland, Spain, France and Italy.",
+      "explainer": "The Commission's latest count by farming method (2025, maximum capacity, from the member states' reports): 34.5% of the EU's 391.6 million laying hens, most in Poland, Spain, France and Italy.",
       "unit": "hens"
     },
     {
@@ -569,28 +597,29 @@
       "label": "EU: share of those hens that would still be caged at a ban's phase-out without it",
       "format": "percent",
       "value": {
-        "low": 0.45,
+        "low": 0.35,
         "best": 0.65,
         "high": 0.85
       },
       "kind": "judgment",
-      "explainer": "Our judgment: the EU's caged share fell from 56% (2016) to 39% (2023), about 2.4 points a year, as companies' cage-free pledges came due; with most pledges' deadlines past, the rest (Poland and Spain hold about 70% of hens in cages, processed eggs) moves more slowly. About 65% of today's caged hens would still be caged about ten years on, from 45% to 85%."
+      "explainer": "Our judgment: the EU's caged share fell from 56% (2016) to 34.5% (2025), about 2.4 points a year, and 2.2 a year from 2023 (39%) to 2025, as companies' cage-free pledges came due. At the full pace a third of today's caged hens would still be caged ten years on; with most pledges' deadlines past, the rest (Poland and Spain hold most hens in cages, processed eggs, discount lines) moves more slowly, at about half that pace, leaving about two thirds of today's caged hens in cages. 65%, from 35% (the 2016-25 pace kept up) to 85%."
     },
     {
       "id": "eu_sows",
       "domain": "positive",
       "section": "reach",
-      "label": "EU: breeding sows, December 2024",
+      "label": "EU: breeding sows, December 2025",
       "format": "integer",
-      "value": 10148000,
+      "value": 10291000,
       "kind": "observed",
       "source": {
-        "title": "European Commission, DG AGRI, Pigmeat market situation (June 2025), Eurostat December 2024 livestock survey",
+        "title": "European Commission, DG AGRI, EU Pigmeat Market Situation (22 October 2026), livestock December survey (1000 heads)",
         "url": "https://agriculture.ec.europa.eu/document/download/8664c88b-e509-47a7-8c5b-68820eee1f5d_en",
-        "quote": "Breeding sows 10,148 (thousand head, 2024)",
+        "page": "Livestock, December survey table, EU row",
+        "quote": "Breeding sows, live weight 50 kg or over: 2023 10 518; 2024 10 214; 2025 10 291",
         "retrieved": "2026-12-08"
       },
-      "explainer": "Eurostat's December 2024 count of breeding sows in the EU.",
+      "explainer": "Eurostat's December 2025 count of breeding sows in the EU.",
       "unit": "sows"
     },
     {
@@ -608,19 +637,38 @@
       "explainer": "Our judgment: nearly all indoor EU sows farrow in crates; Sweden bans them, Austria (2033) and Germany (2035, with a short confinement period still allowed) are phasing them out, and outdoor herds are small outside the UK. 80%, from 60% to 95%."
     },
     {
-      "id": "eu_p_law",
+      "id": "eu_p_law_hens",
       "domain": "share",
       "section": "effect",
-      "label": "EU: chance the EU adopts a law phasing out cages for hens and farrowing crates",
+      "label": "EU hens: chance the EU adopts a law phasing out cages for laying hens",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.55
+        "low": 0.12,
+        "best": 0.35,
+        "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "Our judgment. The Commission answered the End the Cage Age initiative (1.4 million signatures) in 2021 with a promise to propose a ban by 2023 and didn't; Commissioner Várhelyi promised first animal welfare proposals by 2026, the Commission says it will present them in the last quarter of 2026 (Brussels Times, 26 March 2026), but the 2026 work programme left the cage ban out and the farm lobby and several member states oppose it. A proposal must then pass Parliament and Council. Reference class: the EU's earlier cage laws (battery cages 1999, sow stalls 2001) passed once proposed; the question is the proposal. 30%, from 10% to 55%. One event, drawn as happening or not.",
-      "single_event": true
+      "explainer": "Our judgment. The Commission answered the End the Cage Age initiative (1.4 million signatures) in 2021 with a promise to propose a ban by 2023 and didn't. Its Livestock Strategy (adopted 7 July 2026) schedules a targeted revision of the rules for laying hens and broilers, phasing out cages, by the end of 2026 (AHDB's summary, 30 September 2026); the 2027 work programme (4 November 2026) doesn't list it, which the European Institute for Animal Law & Policy reads as a sign it may still come in December 2026 (vegconomist). A proposal must then pass Parliament and Council against the farm lobby and several member states. Reference class: the EU's earlier cage laws (battery cages 1999, sow stalls 2001) passed once proposed; the question is the proposal and how far it is watered down. 35%, from 12% to 60%. One event, drawn as happening or not, together with the sows' law (a sows' law without a hens' law is not drawn).",
+      "single_event": {
+        "with": "eu_cage_laws"
+      }
+    },
+    {
+      "id": "eu_p_law_sows",
+      "domain": "share",
+      "section": "effect",
+      "label": "EU sows: chance the EU adopts a law phasing out farrowing crates",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.2,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. The Livestock Strategy (7 July 2026) schedules a separate proposal for pigs, 'transitioning from crates to pen systems', by the second quarter of 2027 (AHDB, 30 September 2026), later than the hens' and absent from the 2027 work programme (vegconomist, November 2026), with no explanation offered; the pig sector's opposition is stronger (the investment, about €4-7 billion, Malak-Rawlikowska et al. 2024), and a proposal may end crates only for part of the cycle. Below the hens' chance: 20%, from 5% to 45%. One event, drawn with the hens' law: when this one happens, so does the hens'.",
+      "single_event": {
+        "with": "eu_cage_laws"
+      }
     },
     {
       "id": "eu_years_until_effect",
@@ -634,7 +682,7 @@
         "high": 15
       },
       "kind": "judgment",
-      "explainer": "Our judgment: a proposal at the end of 2026 or later, adoption about 2028, then a transition (the battery-cage ban gave 12 years, the sow-stall ban 12; the initiative asked for 2027, the Commission's study options run to the mid-2030s). About 10 years from 2026, from 7 to 15.",
+      "explainer": "Our judgment: proposals at the end of 2026 (hens) and in 2027 (sows) or later, adoption about 2028, then a transition (the battery-cage ban gave 12 years, the sow-stall ban 12; the initiative asked for 2027, the Commission's study options run to the mid-2030s). About 10 years from 2026, from 7 to 15.",
       "unit": "years"
     },
     {
@@ -650,7 +698,7 @@
       "section": "effect",
       "label": "EU hens: SADs averted before adjustments",
       "format": "number",
-      "formula": "eu_caged_hens * eu_share_still_caged * hen_sads_enriched * eu_p_law * discounted_years * eu_wait_discount",
+      "formula": "eu_caged_hens * eu_share_still_caged * hen_sads_enriched * eu_p_law_hens * discounted_years * eu_wait_discount",
       "unit": "SADs"
     },
     {
@@ -658,7 +706,7 @@
       "section": "effect",
       "label": "EU sows: SADs averted before adjustments",
       "format": "number",
-      "formula": "eu_sows * eu_sows_crated_share * sow_sads_free_farrowing * eu_p_law * discounted_years * eu_wait_discount",
+      "formula": "eu_sows * eu_sows_crated_share * sow_sads_free_farrowing * eu_p_law_sows * discounted_years * eu_wait_discount",
       "unit": "SADs"
     },
     {
@@ -777,77 +825,28 @@
       "unit": "SADs"
     },
     {
-      "id": "eu_egg_value_eur",
-      "domain": "positive",
-      "section": "outcome",
-      "label": "EU egg production value at basic prices, 2025 (euros)",
-      "format": "number",
-      "value": 20788140000,
-      "kind": "observed",
-      "source": {
-        "title": "Eurostat, Economic accounts for agriculture (aact_eaa01), eggs, EU27, production value at basic price, 2025",
-        "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/aact_eaa01?geo=EU27_2020&time=2025&format=JSON&am_item=AM122000&indic_agr=PRD_BP&unit=MIO_EUR",
-        "quote": "20,788.14 (million euros)",
-        "retrieved": "2026-11-18",
-        "note": "As quoted in the source note of the shared fact compliance_costs.eu_cage_free_egg_imports_cost_per_year_eur."
-      },
-      "explainer": "What the EU's eggs are worth at the farm a year: the base for the cost per hen below.",
-      "unit": "eur"
-    },
-    {
-      "id": "eu_hens_total",
-      "domain": "positive",
-      "section": "outcome",
-      "label": "EU laying hens, all systems, 2023",
-      "format": "integer",
-      "value": 387400000,
-      "kind": "observed",
-      "source": {
-        "title": "European Commission, DG AGRI, Eggs market situation dashboard (laying hens by farming method, 2023)",
-        "url": "https://agriculture.ec.europa.eu/document/download/9bdf9842-1eb6-41a2-8845-49738b812b2b_en",
-        "quote": "387.4 million laying hens",
-        "retrieved": "2026-12-08"
-      },
-      "explainer": "The same count as the caged hens above.",
-      "unit": "hens"
-    },
-    {
-      "id": "eu_cost_gap",
-      "domain": "share",
-      "section": "outcome",
-      "label": "EU: extra cost of cage-free over enriched-cage eggs, as a share of production value",
-      "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.15,
-        "high": 0.25
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Animal Policy International, The Cost of Cage-Free Egg Imports (November 2026)",
-        "url": "https://www.animalpolicyinternational.org/_files/ugd/71ce25_663c9ebe1509429e8cfc42b91d2a5b24.pdf",
-        "quote": "applying equivalent cage-free requirements to imported eggs and egg products would raise EU egg prices by around 0.3% (or 0.6% under a deliberately high-cost stress test)",
-        "page": "pp. 4-5",
-        "retrieved": "2026-12-08",
-        "note": "API's central case puts cage-free production costs 15% above enriched cages, with 10% and 25% as its low and stress cases (the cost gaps behind the shared fact compliance_costs.eu_cage_free_egg_imports_cost_per_year_eur)."
-      },
-      "explainer": "Cage-free eggs cost about 15% more to produce than enriched-cage eggs (10% to 25%), the gaps Animal Policy International's EU estimate uses."
-    },
-    {
       "id": "eu_cost_per_hen_eur",
       "section": "outcome",
       "label": "EU: extra cost per hen-year out of a cage (euros)",
       "format": "number",
-      "formula": "eu_egg_value_eur / eu_hens_total * eu_cost_gap",
-      "explainer": "Production value per hen times the cost gap: about €8 a hen a year. Applied to every hen at the average hen's value, a small overstatement where caged hens are cheaper to keep.",
+      "formula": "@compliance_costs.cage_free_cost_per_hen_year_eur",
+      "explainer": "The shared figure (facts/compliance_costs.json), the same in every model costing a hen out of an enriched cage: the EU's egg production value per hen (Eurostat 2025 over the Commission's 391.6 million hens, €53) times the 15% higher cost of cage-free production Animal Policy International uses (10% to 25%): about €8 a hen a year.",
       "unit": "eur / hen-year"
     },
     {
-      "id": "eu_cost_usd",
+      "id": "eu_cost_usd_hens",
       "section": "outcome",
-      "label": "EU: yearly compliance cost of the hens and sows moved, 2024 dollars",
+      "label": "EU hens: yearly compliance cost of the hens moved, 2024 dollars",
       "format": "usd",
-      "formula": "(eu_caged_hens * eu_share_still_caged * eu_cost_per_hen_eur + eu_sows * eu_sows_crated_share * @compliance_costs.free_farrowing_cost_per_sow_year_eur) * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025"
+      "formula": "eu_caged_hens * eu_share_still_caged * eu_cost_per_hen_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025"
+    },
+    {
+      "id": "eu_cost_usd_sows",
+      "section": "outcome",
+      "label": "EU sows: yearly compliance cost of the sows moved, 2024 dollars",
+      "format": "usd",
+      "formula": "eu_sows * eu_sows_crated_share * @compliance_costs.free_farrowing_cost_per_sow_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025",
+      "explainer": "The shared extra cost of free farrowing, about €95 a sow a year (an EU farm-level study of a crate phase-out), for the sows moved."
     },
     {
       "id": "eu_payer_consumption",
@@ -858,12 +857,21 @@
       "explainer": "The shared ratio of EU to UK consumption per person, on the UK's survey scale."
     },
     {
-      "id": "eu_compliance_uov",
+      "id": "eu_compliance_uov_hens",
       "section": "outcome",
-      "label": "EU: compliance cost, in units of value (negative)",
+      "label": "EU hens: compliance cost, in units of value (negative)",
       "format": "small",
-      "formula": "-eu_cost_usd * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * eu_payer_consumption) * eu_p_law * discounted_years * eu_wait_discount * eu_counterfactual_adj * eu_attribution_share * eu_implementation_adj * eu_missing_data_adj",
-      "explainer": "A won rule's compliance cost (docs/normalization.md 2.21): the yearly cost above, valued as money lost by those who bear it (farmers' owners and shoppers: the shared payer multiple times EU consumption per person), on the log scale; over the same chance, years, credit, delivered share and missing-data step as the animals' gain.",
+      "formula": "-eu_cost_usd_hens * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * eu_payer_consumption) * eu_p_law_hens * discounted_years * eu_wait_discount * eu_counterfactual_adj * eu_attribution_share * eu_implementation_adj * eu_missing_data_adj",
+      "explainer": "A won rule's compliance cost (docs/normalization.md 2.21): the hens' yearly cost above, valued as money lost by those who bear it (farmers' owners and shoppers: the shared payer multiple times EU consumption per person), on the log scale; over the same chance, years, credit, delivered share and missing-data step as the hens' gain.",
+      "unit": "uov"
+    },
+    {
+      "id": "eu_compliance_uov_sows",
+      "section": "outcome",
+      "label": "EU sows: compliance cost, in units of value (negative)",
+      "format": "small",
+      "formula": "-eu_cost_usd_sows * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * eu_payer_consumption) * eu_p_law_sows * discounted_years * eu_wait_discount * eu_counterfactual_adj * eu_attribution_share * eu_implementation_adj * eu_missing_data_adj",
+      "explainer": "As for the hens, for the sows' yearly cost, over the sows' law's chance.",
       "unit": "uov"
     },
     {
@@ -880,7 +888,7 @@
       "section": "effect",
       "label": "Chance of the laws (outcome-weighted, for reading only)",
       "format": "percent",
-      "formula": "(ukban_raw * ukban_p_law + ukcrate_raw * ukcrate_p_law + eu_raw * eu_p_law) / downstream_value",
+      "formula": "(ukban_raw * ukban_p_law + ukcrate_raw * ukcrate_p_law + eu_raw_hens * eu_p_law_hens + eu_raw_sows * eu_p_law_sows) / downstream_value",
       "explainer": "The branches' chances weighted by their animals' SADs; each branch applies its own."
     },
     {
@@ -935,11 +943,11 @@
       "format": "percent",
       "value": {
         "low": -0.05,
-        "best": 0.1,
-        "high": 0.3
+        "best": 0.08,
+        "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "Our judgment, signed shares of the modelled animal result. Good not modelled: the strategy's other commitments the charity pressed for (consulting on ending carbon dioxide stunning of pigs, fish welfare at slaughter, labelling), which other models credit in part; Italy's permanent Cage-Free Fund in its 2026 budget law and Spain's ban on caged eggs in public purchasing, both small next to an EU ban; and the precedent an EU or English ban sets abroad: +12%. Harm: free farrowing can raise piglets crushed by their mothers a little where pens are poorly designed: −2%. +10%, from −5% to +30%. A side effect, weighed by the shared slider.",
+      "explainer": "Our judgment, signed shares of the modelled animal result. Good not modelled: the strategy's other commitments the charity pressed for (consulting on ending carbon dioxide stunning of pigs, labelling), which other models credit in part; Italy's permanent Cage-Free Fund in its 2026 budget law and Spain's ban on caged eggs in public purchasing, both small next to an EU ban; and the precedent an EU or English ban sets abroad: +10%. Fish welfare at slaughter, also in England's strategy, is credited in our model of the charity's other campaigns, not here. Harm: free farrowing can raise piglets crushed by their mothers a little where pens are poorly designed: −2%. +8%, from −5% to +25%. A side effect, weighed by the shared slider.",
       "side_effect": "added"
     },
     {
@@ -963,7 +971,7 @@
       "section": "outcome",
       "label": "Compliance costs of the laws, in units of value (negative)",
       "format": "small",
-      "formula": "ukban_compliance_uov + ukcrate_compliance_uov + eu_compliance_uov",
+      "formula": "ukban_compliance_uov + ukcrate_compliance_uov + eu_compliance_uov_hens + eu_compliance_uov_sows",
       "explainer": "What the laws cost the farmers and shoppers who bear them, all branches (docs/normalization.md 2.21).",
       "unit": "uov",
       "side_effect": "added"
@@ -1146,10 +1154,10 @@
   "story": {
     "sentence": "$1,000 presses England and the EU to end cages for hens and crates for sows, sparing animals **{1000 * (ced_chicken + ced_pig)} days of suffering** but making eggs and pork cost more.",
     "questions": {
-      "eu_p_law": "How likely is the EU to pass a law ending cages and farrowing crates?",
+      "eu_p_law_hens": "How likely is the EU to pass a law ending cages for laying hens?",
+      "eu_p_law_sows": "How likely is the EU to pass a law ending farrowing crates?",
       "eu_campaign_share": "What share of the EU campaign is Compassion in World Farming's?",
       "eu_year_share": "What share of the whole EU campaign was this one year's work?",
-      "eu_cost_gap": "How much more do cage-free eggs cost to produce than caged ones?",
       "eu_share_still_caged": "How many of the EU's caged hens would still be caged in ten years without a ban?",
       "ukban_attribution_share_shared": "What share of the credit for England's hen cage ban is the charity's, for this year's work?"
     },
@@ -1186,29 +1194,43 @@
   },
   "routes": [
     {
-      "route": "EU ban on cages for hens and farrowing crates (End the Cage Age, the court case, the consultation)",
-      "actor": "the European Commission, Parliament and Council; EU farmers",
-      "outcome": "hen and sow suffering averted",
+      "route": "EU ban on cages for laying hens (End the Cage Age, the court case, the consultation, the Livestock Strategy's hens proposal)",
+      "actor": "the European Commission, Parliament and Council; EU egg farmers",
+      "outcome": "hen suffering averted",
       "sign": "good",
-      "share": 0.65,
+      "share": 0.75,
       "decision": "modelled",
       "rows": [
         "eu_raw_hens",
-        "eu_raw_sows",
         "eu_outcome_hens",
+        "outcome_total",
+        "ced_chicken"
+      ],
+      "overlap": "England's ban moves England's hens, this one the EU's: different hens, each counted once.",
+      "note": "135.2 million caged hens (2025); the chance the EU legislates for hens is a judgment, drawn with the sows' law."
+    },
+    {
+      "route": "EU ban on farrowing crates (the Livestock Strategy's pig proposal)",
+      "actor": "the European Commission, Parliament and Council; EU pig farmers",
+      "outcome": "sow suffering averted",
+      "sign": "good",
+      "share": 0.04,
+      "decision": "modelled",
+      "rows": [
+        "eu_raw_sows",
         "eu_outcome_sows",
         "outcome_total",
-        "ced_chicken",
         "ced_pig"
       ],
-      "note": "151.8 million caged hens and 10.1 million sows; the chance the EU legislates is a judgment."
+      "overlap": "England's phase-out moves England's sows, this one the EU's: different sows, each counted once.",
+      "note": "10.3 million breeding sows (December 2025); a separate, later proposal with a lower chance."
     },
     {
       "route": "England's ban on hen cages",
       "actor": "Defra and Parliament; egg producers",
       "outcome": "hen suffering averted",
       "sign": "good",
-      "share": 0.13,
+      "share": 0.14,
       "decision": "modelled",
       "rows": [
         "ukban_raw",
@@ -1216,7 +1238,8 @@
         "outcome_total",
         "ced_chicken"
       ],
-      "note": "The chance, phase-out and caged share are shared facts, one figure for every model crediting the ban; the charity's share for its year."
+      "overlap": "England's hens only; the EU branch counts the EU's.",
+      "note": "The chance, phase-out, caged share, coverage and a year's share of the credit are shared facts, one figure for every model crediting the ban; the charity's part of the year is its own."
     },
     {
       "route": "England's phase-out of farrowing crates",
@@ -1231,6 +1254,7 @@
         "outcome_total",
         "ced_pig"
       ],
+      "overlap": "England's sows only; the EU branch counts the EU's.",
       "note": "Committed in the strategy, no consultation yet."
     },
     {
@@ -1238,17 +1262,18 @@
       "actor": "farmers, shoppers",
       "outcome": "payers' consumption",
       "sign": "harm",
-      "share": 0.9,
+      "share": 0.6,
       "decision": "modelled",
       "rows": [
         "ukban_compliance_uov",
         "ukcrate_compliance_uov",
-        "eu_compliance_uov",
+        "eu_compliance_uov_hens",
+        "eu_compliance_uov_sows",
         "compliance_uov",
         "ced_from_uov"
       ],
       "overlap": "The same laws as the animal routes; the costs take the same chance, credit and years, counted once (normalization.md 2.21).",
-      "note": "At the site's default weights they take most of the animals' gain."
+      "note": "At the site's default weights the hens' costs take about two fifths of the hens' gain; the sows' costs exceed the sows' gain."
     },
     {
       "route": "Cage-free hens' extra feed",
@@ -1269,31 +1294,24 @@
       "actor": "governments",
       "outcome": "animal suffering averted",
       "sign": "good",
-      "share": 0.1,
+      "share": 0.08,
       "decision": "catch-all",
       "rows": [
         "unmodelled_benefits_adj"
       ],
-      "note": "In the signed catch-all with the piglet-crushing harm (+10% net)."
+      "note": "In the signed catch-all with the piglet-crushing harm (+8% net). Fish welfare at slaughter is in our model of the charity's other campaigns."
     }
   ],
   "gaps": [
     {
       "what": "Other commitments in England's strategy and national wins",
       "handling": "catch-all",
-      "note": "Consulting on ending CO2 stunning of pigs (credited in part to Project Slingshot's idea model), fish welfare at slaughter, labelling, Italy's permanent Cage-Free Fund and Spain's ban on caged eggs in public purchasing, in unmodelled_benefits_adj (+12%) with the piglet-crushing harm (−2%)."
+      "note": "Consulting on ending CO2 stunning of pigs (credited in part to Project Slingshot's idea model), labelling, Italy's permanent Cage-Free Fund and Spain's ban on caged eggs in public purchasing, in unmodelled_benefits_adj (+10%) with the piglet-crushing harm (−2%). Fish welfare at slaughter is modelled in compassion-in-world-farming-charityevals-other."
     },
     {
       "what": "Other species in an EU cage ban (rabbits, ducks, quail, calves, gestating sows' first weeks)",
       "handling": "left-out",
-      "note": "The End the Cage Age initiative asks for all caged farmed animals; no shared SADs figures for rabbits, ducks or quail. Leaving them out lowers both the animals' gain and the costs; the hens and sows carry most of both."
-    },
-    {
-      "what": "Other campaigns (END.IT, fish and octopus welfare, reducing animal products, UN and FAO food-systems work, finance-sector benchmark)",
-      "handling": "left-out",
-      "share": 0.4,
-      "of": "spending",
-      "note": "A line of the charity record without a model: END.IT, fish and octopus welfare, reducing animal products, UN and FAO food-systems work and BBFAW: a line of the charity record without a model."
+      "note": "The End the Cage Age initiative asks for all caged farmed animals; the Livestock Strategy schedules proposals for hens, broilers and pigs only, and there are no shared SADs figures for rabbits, ducks or quail. Leaving them out lowers both the animals' gain and the costs; the hens and sows carry most of both."
     }
   ]
 }
