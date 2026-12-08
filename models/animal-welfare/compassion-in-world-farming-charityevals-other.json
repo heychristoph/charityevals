@@ -13,7 +13,7 @@
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Compassion in World Farming, other campaigns (fish and octopus, reducing animal products, END.IT and UN work, the finance sector), year to March 2026",
-    "url": "https://charityevals.org/compassion-in-world-farming/compassion-in-world-farming-charityevals-other",
+    "url": "https://charityevals.org/compassion-in-world-farming",
     "published": "2026-12-08",
     "retrieved": "2026-12-08"
   },
@@ -1466,10 +1466,19 @@
     {
       "id": "bb_hen_sads",
       "section": "effect",
-      "label": "Finance sector: SADs averted per hen-year cage-free (2024 SADs)",
+      "label": "Finance sector: SADs averted per hen-year cage-free, from battery cages (2024 SADs)",
       "format": "number",
-      "formula": "bb_hen_battery_share * @sad_factors.sads_per_hen_year_cage_to_aviary + (1 - bb_hen_battery_share) * @sad_factors.sads_per_hen_year_enriched_to_aviary",
-      "explainer": "The shared cage-free figures, from battery and from enriched cages, weighted by the share above.",
+      "formula": "bb_hen_battery_share * @sad_factors.sads_per_hen_year_cage_to_aviary",
+      "explainer": "The shared battery-cage-to-aviary figure (2024 SADs), weighted by the share of hens in battery cages above. Hens leaving enriched cages are in the next row: that figure is in 2025 SADs, so it stays a separate stream and the species step divides each by its own year's hen weight.",
+      "unit": "SADs / hen-year"
+    },
+    {
+      "id": "bb_hen_sads_enr",
+      "section": "effect",
+      "label": "Finance sector: SADs averted per hen-year cage-free, from enriched cages (2025 SADs)",
+      "format": "number",
+      "formula": "(1 - bb_hen_battery_share) * @sad_factors.sads_per_hen_year_enriched_to_aviary",
+      "explainer": "The shared enriched-cage-to-aviary figure (2025 SADs), weighted by the share of hens in enriched cages (1 minus the battery share).",
       "unit": "SADs / hen-year"
     },
     {
@@ -1483,9 +1492,17 @@
     {
       "id": "bb_raw_hens",
       "section": "effect",
-      "label": "Finance sector: hens' SADs averted before adjustments",
+      "label": "Finance sector: hens' SADs averted before adjustments, from battery cages (2024 SADs)",
       "format": "number",
       "formula": "bb_hens * bb_hen_sads * discounted_years",
+      "unit": "SADs"
+    },
+    {
+      "id": "bb_raw_hens_enr",
+      "section": "effect",
+      "label": "Finance sector: hens' SADs averted before adjustments, from enriched cages (2025 SADs)",
+      "format": "number",
+      "formula": "bb_hens * bb_hen_sads_enr * discounted_years",
       "unit": "SADs"
     },
     {
@@ -1493,8 +1510,8 @@
       "section": "effect",
       "label": "Finance sector: SADs averted before adjustments",
       "format": "number",
-      "formula": "bb_raw_broilers + bb_raw_hens",
-      "explainer": "The broilers and hens newly under better conditions, for the shared years a won change counts (company practice persists); already in place, so no wait.",
+      "formula": "bb_raw_broilers + bb_raw_hens + bb_raw_hens_enr",
+      "explainer": "The broilers and hens newly under better conditions (broilers and enriched-cage hens in 2025 SADs, battery-cage hens in 2024 SADs; the mix is used only to split the branch's outcome between the two SAD years below), for the shared years a won change counts (company practice persists); already in place, so no wait.",
       "unit": "SADs"
     },
     {
@@ -1896,7 +1913,7 @@
       "label": "SADs averted per dollar you give: chickens in meals replaced (2024 SADs)",
       "format": "small",
       "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome) * ((dt_outcome + en_outcome) * @sad_factors.meal_sads_share_chicken + bb_outcome * bb_raw_hens / bb_raw)",
-      "explainer": "As above, chickens; with the finance branch's hens (2024 SADs, like the cage-free figures)."
+      "explainer": "As above, chickens; with the finance branch's battery-cage hens (2024 SADs, like the battery cage-free figure)."
     },
     {
       "id": "sads_pig",
@@ -1909,10 +1926,10 @@
     {
       "id": "sads_chicken_2025",
       "section": "species",
-      "label": "SADs averted per dollar you give: broilers at benchmarked companies (2025 SADs)",
+      "label": "SADs averted per dollar you give: broilers and enriched-cage hens at benchmarked companies (2025 SADs)",
       "format": "small",
-      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome) * bb_outcome * bb_raw_broilers / bb_raw",
-      "explainer": "The finance branch's broilers, on the shared 2025 broiler figure."
+      "formula": "sads_per_donor_dollar / (fc_outcome + fu_outcome + fe_outcome + oc_outcome + dt_outcome + en_outcome + bb_outcome) * bb_outcome * (bb_raw_broilers + bb_raw_hens_enr) / bb_raw",
+      "explainer": "The finance branch's broilers and enriched-cage hens, on the shared 2025 broiler and enriched-cage figures."
     },
     {
       "id": "ced_fish",
