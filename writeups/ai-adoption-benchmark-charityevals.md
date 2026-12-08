@@ -93,7 +93,7 @@ Decision-makers who know how fast AI is taking over real work, rather than bench
 
 Built with the site's idea recipe on the catastrophic-risk template (with a labour branch valued, as the site values better-used public money, at the IMF's efficiency gap and US consumption) and checked by the mechanical preflight, then audited in two rounds. The audits were run by the building agent in separate passes, not by an independent reviewer, so a fresh audit is still worth having.
 
-- **Round 1** (0 high, 3 medium, 3 low). Medium: a missed route (legislators and the public moved by a measured labour-market signal to back rules on AI, or a jobs race), now listed and left out with its size; a quote on the uptake judgment that was not in the cited abstract, now the abstract's finding; a panel budget too low for recordings that need employers' agreement, now raised, with the narrowing of the panel stated. Lows: an explainer's arithmetic, an unreachable source dropped, and the result's distance from the cause's median traced to the all-misalignment preset.
+- **Round 1** (0 high, 3 medium, 3 low). Medium: a missed route (legislators and the public moved by a measured labour-market signal to back rules on AI, or a jobs race), now listed and left out with its size; a quote on the uptake judgment that was not in the cited abstract, now the abstract's finding; a panel budget too low for recordings that need employers' agreement, now raised, with the narrowing of the panel stated. Lows: an explainer's arithmetic, an unreachable source dropped, and the low result traced to the all-misalignment preset (the AI work it informs is valued at Rethink Priorities' misalignment figures alone).
 - **Round 2** (pass): each medium resolved; nothing new.
 
 ### Sources
