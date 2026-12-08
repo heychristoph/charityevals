@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "silverlining",
   "owner": "charityevals",
-  "summary": "SilverLining (Washington, DC) funds and coordinates research on solar radiation modification (cooling the planet by reflecting a little sunlight) and works with governments and others on how it is researched and governed; this model values what it added to that field in 2019-2024: its own research grants and science, its engagement work and grants abroad, other funders' money it directed, and the US federal research line (NOAA's Earth's Radiation Budget, about $8M a year since 2020) its policy work helped start, against its spending over those years ($6.5M in 2024). A dollar of the field's work is worth a share of the heat deaths a use of cooling would avert, put into tonnes of CO₂ by how much a tonne warms: a 30% chance of a use this century, 0.6°C for 50 years, the field's work adding a tenth of its benefit by improving how it is used, over all the field's funding until then. Three smaller channels count deaths a tonne's heat deaths leave out, each from shared facts and put into the same tonnes: an AMOC collapse made less likely, less sea-level rise and, at your chance of it, a climate catastrophe that ends humanity's future; the tonnes' own share for tipping events is taken out, so those deaths count once. At the defaults a dollar given is worth the deaths of about {{row:tco2e_per_donor_dollar}} tonnes of CO₂, about {{result}} years of healthy life per $1,000, over a fifth of it the catastrophe channel; cooling acts on the warming itself, so the decision the field informs weighs hundreds of billions of tonnes, and the field is small (about $44M a year). Whether cooling is used at all is one event, so at the default risk setting the counted figure is near zero. The result is mostly uncertainty, resting on judgments no study settles (how much the field's work improves a use, whether there is one), and every branch is discounted for missing data.",
+  "summary": "SilverLining (Washington, DC) funds and coordinates research on solar radiation modification (cooling the planet by reflecting a little sunlight) and works with governments and others on how it is researched and governed; this model values what it added to that field in 2019-2024: its own research grants and science, its engagement work and grants abroad, other funders' money it directed, and the US federal research line (NOAA's Earth's Radiation Budget, about $8M a year since 2020) its policy work helped start, against its spending over those years ($6.5M in 2024). A dollar of the field's work is worth a share of the heat deaths a use of cooling would avert, put into tonnes of CO₂ by how much a tonne warms: a 30% chance of a use this century, 0.6°C for 50 years, the field's work adding a tenth of its benefit by improving how it is used, over all the field's funding until then. Three smaller channels count deaths a tonne's heat deaths leave out, each from shared facts and put into the same tonnes: an AMOC collapse made less likely, less sea-level rise and, at your chance of it, a climate catastrophe that ends humanity's future; the tonnes' own share for tipping events is taken out, so those deaths count once. At the defaults a dollar given is worth the deaths of about {{row:tco2e_per_donor_dollar}} tonnes of CO₂, about {{result}} years of healthy life per $1,000, nearly a fifth of it the catastrophe channel; cooling acts on the warming itself, so the decision the field informs weighs hundreds of billions of tonnes, and the field is small (about $44M a year). Whether cooling is used at all is one event, so at the default risk setting the counted figure is near zero. The result is mostly uncertainty, resting on judgments no study settles (how much the field's work improves a use, whether there is one), and every branch is discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: SilverLining",
@@ -685,6 +685,29 @@
       "unit": "years"
     },
     {
+      "id": "slr_years_to_2100",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Sea level: years from a decision to use cooling to 2100",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 45,
+        "best": 60,
+        "high": 75
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, 60 years (45 to 75): from a decision about 2040 (research from about 2020 plus field_years_to_decision) to 2100, the year the sea-level figure (facts: earth_systems.slr_m_per_c_by_2100) counts to. Sea level answers to how long the warming lasts, so a cooling held for fewer of these years holds back less of the rise."
+    },
+    {
+      "id": "slr_share_held",
+      "section": "effect",
+      "label": "Sea level: share of the years to 2100 the cooling is held",
+      "format": "percent",
+      "formula": "min(1, deployment_years / slr_years_to_2100)",
+      "explainer": "The years the cooling is used over the years to 2100, at most all of them: the sea-level rise per degree is a figure for the century, and rise after 2100 is not counted."
+    },
+    {
       "id": "p_deployment",
       "domain": "share",
       "section": "effect",
@@ -735,7 +758,7 @@
       "label": "A tonne's heat deaths without the tipping-event deaths counted separately below",
       "format": "percent",
       "formula": "(1 + @climate.tipping_feedback_vs_heat_deaths - @climate.tipping_tail_deaths_vs_heat_deaths) / (1 + @climate.tipping_feedback_vs_heat_deaths)",
-      "explainer": "Every tonne's heat deaths carry a share for tipping-point feedbacks (facts: climate.tipping_feedback_vs_heat_deaths), about 2 points of it deaths from an AMOC collapse and flooded coasts. This model counts those deaths in channels of its own (the rows below), so its tonnes take that part back out: counted once (docs/normalization.md 2.5). The rest of the share, the extra warming from thawing permafrost, stays: less warming also means less of it."
+      "explainer": "Every tonne's heat deaths carry a share for tipping-point feedbacks (facts: climate.tipping_feedback_vs_heat_deaths), about 1.6 points of it deaths from an AMOC collapse and flooded coasts (climate.tipping_tail_deaths_vs_heat_deaths). This model counts those deaths in channels of its own (the rows below), so its tonnes take that part back out: counted once (docs/normalization.md 2.5). The rest of the share, the extra warming from thawing permafrost, stays: less warming also means less of it. The factor scales the whole tonne, the species its warming costs too, which it should not: about 0.04% of the result, not corrected, because the split would need a tonne's heat-death value, a rate a model's own row may not read (docs/normalization.md INV-2b)."
     },
     {
       "id": "tco2e_equiv_if_used",
@@ -843,9 +866,9 @@
       "section": "effect",
       "label": "Sea-level rise: deaths among the displaced averted if cooling is used",
       "format": "integer",
-      "formula": "cooling_c * @earth_systems.slr_m_per_c_by_2100 * @earth_systems.slr_displacement_deaths_per_m",
+      "formula": "cooling_c * @earth_systems.slr_m_per_c_by_2100 * @earth_systems.slr_displacement_deaths_per_m * slr_share_held",
       "unit": "deaths",
-      "explainer": "The cooling × the sea-level rise a degree of warming brings by 2100 (IPCC) × the deaths among people displaced per metre (Rethink Priorities' count). Deaths only: property lost to the sea is in the tonnes' damage beyond deaths."
+      "explainer": "The cooling × the sea-level rise a degree of warming brings by 2100 (IPCC) × the deaths among people displaced per metre (Rethink Priorities' count) × the share of the years to 2100 the cooling is held. Deaths only: property lost to the sea is in the tonnes' damage beyond deaths."
     },
     {
       "id": "tail_uov_if_used",
@@ -865,12 +888,26 @@
       "explainer": "The chance by 2100 is spread evenly over the years until then, each discounted at the shared rate."
     },
     {
+      "id": "catastrophe_cut_vs_warming_share",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Climate catastrophe: cut in its chance, relative to the share of the century's warming the cooling takes away",
+      "format": "number",
+      "value": {
+        "low": 0.3,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, 1 (0.3 to 2): the chance that climate breakdown ends humanity's future falls in step with the share of the warming the cooling takes away. Higher if that chance lies mostly in the hottest outcomes, which an emergency cooling would be aimed at; lower because cooling leaves the oceans' acidification and the carbon in the air as they are, and a sudden halt (termination_shock_share) brings the warming back. No study gives it."
+    },
+    {
       "id": "extinction_cut_if_used",
       "section": "effect",
       "label": "Climate catastrophe: cut in the chance that climate breakdown ends humanity's future, if cooling is used",
       "format": "small",
-      "formula": "$climate_catastrophe_chance * min(1, cooling_c / @earth_systems.warming_by_2100_c)",
-      "explainer": "Your chance that climate breakdown ends humanity's future by 2100 (the slider) × the share of the century's warming the cooling would take away: this model's own cooling (cooling_c) over the warming expected by 2100 (facts: earth_systems.warming_by_2100_c, 2.7°C), about 22%. The chance is taken to fall in step with the warming; no separate judgment. Whether the cooling is used, and how much of the decision is this work's, are the same rows as for the heat deaths (use_share_credited). 0 if you set the slider to 0."
+      "formula": "$climate_catastrophe_chance * min(1, catastrophe_cut_vs_warming_share * cooling_c / @earth_systems.warming_by_2100_c)",
+      "explainer": "Your chance that climate breakdown ends humanity's future by 2100 (the slider) × the share of the century's warming the cooling would take away: this model's own cooling (cooling_c) over the warming expected by 2100 (facts: earth_systems.warming_by_2100_c, 2.7°C), about 22%, × how the chance moves with that share (catastrophe_cut_vs_warming_share, 1, a ranged judgment). Whether the cooling is used, and how much of the decision is this work's, are the same rows as for the heat deaths (use_share_credited). 0 if you set the slider to 0."
     },
     {
       "id": "extinction_value_per_death",
@@ -1497,8 +1534,9 @@
       "section": "bridges",
       "label": "Future generations kept, with the animals they would eat (healthy years a year)",
       "format": "number",
-      "formula": "future_dalys_averted + future_animal_harm",
-      "unit": "DALYs"
+      "formula": "(future_dalys_averted + future_animal_harm) * (1 + unmodelled_benefits_adj + moral_hazard_share + premature_use_share + termination_shock_share)",
+      "unit": "DALYs",
+      "explainer": "The future a climate catastrophe would end, and the farmed animals' lives it would bring, with the same side effects as the deaths (unmodelled benefits, moral hazard, premature use, a halt), as tail_uov_per_year and the tonnes have them."
     },
     {
       "id": "tco2e_from_uov",

@@ -1793,7 +1793,7 @@
       "format": "small",
       "formula": "@ecosystem.partial_collapse_chance_by_2050 / @ecosystem.intact_ha_lost_by_2050 * @ecosystem.partial_collapse_gdp_loss_share * @catastrophe.world_population_now * $uov_per_ln_consumption * eco_harm_years * (1 + $discount_rate) ^ -@ecosystem.partial_collapse_delay_years",
       "unit": "units of value / ha",
-      "explainer": "The chance that wild pollination, sea fisheries and native timber fail together by 2050, spread evenly over the intact hectares set to be lost by then, times the World Bank's income loss: that share of a year's income for everyone alive, valued like every income change on the site, for the years counted, discounted over the wait. Income only: pollination's health loss is the row above. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+      "explainer": "The chance that wild pollination, sea fisheries and native timber fail together by 2050, spread evenly over the intact hectares set to be lost by then, times the World Bank's income loss: that share of a year's income for everyone alive, valued like every income change on the site, for the years counted, discounted over the wait. Income only: pollination's health loss is the row above. Spread over land hectares only, although the World Bank's scenario includes sea fisheries and part of the land lost by 2050 is lost to warming: a stated simplification that counts a land hectare's share high (facts: ecosystem.partial_collapse_chance_by_2050). Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "eco_amazon_uov_per_intact_ha",
@@ -1819,7 +1819,7 @@
       "label": "Ecosystems: harm of the next hectare lost, relative to the average one so far",
       "format": "number",
       "formula": "@ecosystem.fragility_marginal_vs_average",
-      "explainer": "Ecosystems lose function faster as they thin, so the next hectare lost does more harm than the average one: the multiplier on the breakdown terms (a collapse of services, Amazon dieback), never on the measured service. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+      "explainer": "How much more harm the next hectare lost does than the average of the hectares the breakdown terms (a collapse of services, Amazon dieback) spread their chance over: 1 (facts: ecosystem.fragility_marginal_vs_average), since those terms already look forward over the hectares still to be lost. Never on the measured service. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "eco_uov_per_intact_ha",
@@ -1854,7 +1854,7 @@
       "label": "Species: how rich in species these hectares are, relative to average land",
       "format": "number",
       "formula": "@nature.richness_tropical_forest_vs_average",
-      "explainer": "Tropical forest: about 3.5 times the species of average land per hectare (facts: nature.richness_tropical_forest_vs_average), a judgment from the usual figure that half of land species live in tropical forests. A model sets only which of the two shared figures its land takes."
+      "explainer": "Tropical forest: about 3.5 times the species of average land per hectare (facts: nature.richness_tropical_forest_vs_average), a judgment from the usual figure that half of land species live in tropical forests. A model sets only which of the two shared figures its land takes. The mangrove branch takes it too: mangroves hold fewer land vertebrates a hectare than rainforest but many species that need them (fish nurseries, birds, crabs), and no figure by biome could be read; the branch is about an eighth of the intact hectares kept (a judgment kept, checked at the audit of 8 December 2026). Mangroves cleared for shrimp ponds or rice take the intensive class's intactness (eco_intactness_lost), a stand-in that GLOBIO has no class for."
     },
     {
       "id": "eco_species_per_intact_ha",
@@ -2344,7 +2344,7 @@
         "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "Negative: leakage. Positive: non-forest habitats (Namibia's savanna, Nepal's grasslands, oceans), species and fisheries policy, and the US-facing public affairs work on conservation funding and trade in illegal timber and wildlife, none counted. Net +10% (−40% to +60%).",
+      "explainer": "Negative: leakage. Positive: non-forest habitats (Namibia's savanna, Nepal's grasslands, oceans), species policy that keeps no hectares (wildlife trade, single-species protection) and fisheries policy, and the US-facing public affairs work on conservation funding and trade in illegal timber and wildlife, none counted. Net +10% (−40% to +60%).",
       "side_effect": "added"
     },
     {

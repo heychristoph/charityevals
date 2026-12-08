@@ -517,20 +517,28 @@ describe("climate conversion", () => {
   });
 
   it("land a diet change frees is one stock: the species term takes the share that returns to nature, a later food-price effect its own share, at most 1 together", () => {
-    const n = (k: string) => fact(`nature.${k}`) as number;
-    expect(n("freed_land_to_nature_share")).toBe(1);
-    expect(n("freed_land_to_cheaper_food_share")).toBe(0);
-    expect(n("freed_land_to_nature_share") + n("freed_land_to_cheaper_food_share")).toBeLessThanOrEqual(1);
+    const n = (k: string) => { const v = fact(`nature.${k}`) as number | { low: number; best: number; high: number }; return typeof v === "number" ? { low: v, best: v, high: v } : v; };
+    // Half of the freed land returns to nature (audit of 8 December 2026: LIFE's figures assume it all does, at once).
+    expect(n("freed_land_to_nature_share").best).toBeLessThanOrEqual(1);
+    expect(n("freed_land_to_nature_share").high).toBeLessThanOrEqual(1);
+    expect(n("freed_land_to_cheaper_food_share").best).toBe(0);
+    for (const end of ["low", "best", "high"] as const) expect(n("freed_land_to_nature_share")[end] + n("freed_land_to_cheaper_food_share")[end]).toBeLessThanOrEqual(1);
+    expect(n("restoration_lag_years").best).toBeGreaterThan(0);
     // Every model with the habitat term writes it the same way, from the shared facts, so the slot is shared too.
     const diet = [...lib.models.values()].filter((m) => m.rows.some((r) => r.id === "existence_dalys_total"));
     expect(diet.length).toBeGreaterThanOrEqual(12);
     for (const m of diet) {
       const f = (id: string) => m.rows.find((r) => r.id === id)?.formula;
-      expect(f("existence_dalys_total"), m.id).toBe("freed_land_to_nature_share * freed_land_ha * habitat_species_per_freed_ha * $species_existence_value");
+      expect(f("existence_dalys_total"), m.id).toBe("freed_land_to_nature_share * freed_land_ha * habitat_species_per_freed_ha * restoration_discount * $species_existence_value");
+      expect(f("restoration_discount"), m.id).toBe("(1 + $discount_rate) ^ -@nature.restoration_lag_years");
+      // The model's own meat mix, from the shared country (or world) fact its emissions per kilogram cite.
+      expect(f("ruminant_share"), m.id).toMatch(/^@(diet_effects\.[a-z_]+_ruminant_share_of_meat|nature\.ruminant_share_of_meat)$/);
+      // A year's kilogram as a share of land spared for good: ÷ the perpetuity (1 + r) / r, as a kept hectare counts.
+      expect(f("habitat_species_per_kg_meat"), m.id).toBe("@nature.life_extinctions_per_kg_grain * (ruminant_share * @nature.life_ruminant_meat_vs_grain + (1 - ruminant_share) * @nature.life_other_meat_vs_grain - @nature.life_plant_protein_vs_grain) / @nature.life_species_covered * @nature.species_total * $discount_rate / (1 + $discount_rate)");
       expect(f("freed_land_to_nature_share"), m.id).toBe("min(@nature.freed_land_to_nature_share, 1 - @nature.freed_land_to_cheaper_food_share)");
       expect(f("habitat_species_per_freed_ha"), m.id).toBe("habitat_species_per_kg_meat / freed_land_ha_per_kg_meat");
       expect(f("freed_land_ha"), m.id).toMatch(/ \* freed_land_ha_per_kg_meat$/);
-      expect(f("freed_land_ha_per_kg_meat"), m.id).toBe("@nature.ruminant_share_of_meat * @nature.land_ha_per_kg_ruminant_meat + (1 - @nature.ruminant_share_of_meat) * @nature.land_ha_per_kg_other_meat - @nature.land_ha_per_kg_legumes");
+      expect(f("freed_land_ha_per_kg_meat"), m.id).toBe("ruminant_share * @nature.land_ha_per_kg_ruminant_meat + (1 - ruminant_share) * @nature.land_ha_per_kg_other_meat - @nature.land_ha_per_kg_legumes");
     }
   });
 

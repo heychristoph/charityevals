@@ -690,7 +690,7 @@
       "label": "Ecosystems: share of a hectare's wildlife intactness lost when it is converted",
       "format": "percent",
       "formula": "@ecosystem.intactness_lost_intensive",
-      "explainer": "What these hectares would become if lost: cleared for crops or cattle pasture, the main fate of tropical forest lost: GLOBIO's intensive cropland and pasture (0.725: about a quarter of the original wildlife is left). It turns hectares kept into intact hectares kept, the unit the ecosystem rows count in (docs/normalization.md 2.28)."
+      "explainer": "What these hectares would become if lost. None are counted (hectares_protected is 0), so this changes nothing; the template's default is kept: GLOBIO's intensive cropland and pasture (0.725), the main fate of tropical forest lost. A build that counts the US public lands the Sierra Club's wins keep from drilling, mining and roads would point it at @ecosystem.intactness_lost_extensive (roads, pads and grazing leave part of the wildlife), not this. It turns hectares kept into intact hectares kept, the unit the ecosystem rows count in (docs/normalization.md 2.28)."
     },
     {
       "id": "eco_intact_ha_kept",
@@ -699,7 +699,7 @@
       "format": "number",
       "formula": "hectares_protected * eco_intactness_lost * (1 + $discount_rate) ^ -years_until_avoided",
       "unit": "ha",
-      "explainer": "0: this model counts no hectares kept from conversion (hectares_protected is 0), so the ecosystem rows add nothing. They are here because every conservation model carries them (docs/normalization.md 2.28); a build that counts hectares fills them and adds the future row."
+      "explainer": "0: this model counts no hectares kept from conversion (hectares_protected is 0), so the ecosystem rows add nothing. They are here because every conservation model carries them (docs/normalization.md 2.28); a build that counts hectares fills them and adds the future row. The template's form takes hectares_protected to be land that would have been converted without the work, with the model's adjustments (counterfactual_adj and the rest) as the credit; a build that counts protected hectares here must first multiply them by the share that would have been lost without the work (a yearly loss rate times the years of protection)."
     },
     {
       "id": "eco_amazon_share",
@@ -715,7 +715,7 @@
       "label": "Ecosystems: pollination these hectares give, relative to an average intact hectare",
       "format": "number",
       "formula": "@ecosystem.pollination_weight_remote_forest",
-      "explainer": "No hectares counted, so the weight changes nothing: the remote-forest default."
+      "explainer": "No hectares counted, so the weight changes nothing. The remote-forest default (0.3) also fits the lands the Sierra Club's wins concern, mostly far from cropland (the Western Arctic, the Thompson Divide); a build that counts land inside US farmland would set a higher weight."
     },
     {
       "id": "eco_harm_years",
@@ -742,7 +742,7 @@
       "format": "small",
       "formula": "@ecosystem.partial_collapse_chance_by_2050 / @ecosystem.intact_ha_lost_by_2050 * @ecosystem.partial_collapse_gdp_loss_share * @catastrophe.world_population_now * $uov_per_ln_consumption * eco_harm_years * (1 + $discount_rate) ^ -@ecosystem.partial_collapse_delay_years",
       "unit": "units of value / ha",
-      "explainer": "The chance that wild pollination, sea fisheries and native timber fail together by 2050, spread evenly over the intact hectares set to be lost by then, times the World Bank's income loss: that share of a year's income for everyone alive, valued like every income change on the site, for the years counted, discounted over the wait. Income only: pollination's health loss is the row above. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+      "explainer": "The chance that wild pollination, sea fisheries and native timber fail together by 2050, spread evenly over the intact hectares set to be lost by then, times the World Bank's income loss: that share of a year's income for everyone alive, valued like every income change on the site, for the years counted, discounted over the wait. Income only: pollination's health loss is the row above. Spread over land hectares only, although the World Bank's scenario includes sea fisheries and part of the land lost by 2050 is lost to warming: a stated simplification that counts a land hectare's share high (facts: ecosystem.partial_collapse_chance_by_2050). Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "eco_amazon_uov_per_intact_ha",
@@ -768,7 +768,7 @@
       "label": "Ecosystems: harm of the next hectare lost, relative to the average one so far",
       "format": "number",
       "formula": "@ecosystem.fragility_marginal_vs_average",
-      "explainer": "Ecosystems lose function faster as they thin, so the next hectare lost does more harm than the average one: the multiplier on the breakdown terms (a collapse of services, Amazon dieback), never on the measured service. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
+      "explainer": "How much more harm the next hectare lost does than the average of the hectares the breakdown terms (a collapse of services, Amazon dieback) spread their chance over: 1 (facts: ecosystem.fragility_marginal_vs_average), since those terms already look forward over the hectares still to be lost. Never on the measured service. Fixed: shared facts only (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "eco_uov_per_intact_ha",
@@ -1060,7 +1060,7 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "Left out of the branches, which cover only a small part of this model's cost (the clean-air work behind the soot standard and the outdoors trips): the lands wins (Our Wild America, $17.2M and $15.0M in 2022 and 2023; national monuments; the Public Lands Rule, the bonding and royalty rule and the Western Arctic leasing rule, the first and last rescinded in 2025; the Thompson Divide withdrawal, which stands), the Snake River salmon commitments, the defence of grizzly and wolf protections, the EXPLORE Act and park and urban-tree grants, clean-water and toxic-air cases (the 2023 closing of the startup-shutdown-malfunction loophole), and the chapters' local work. Their spending is in the cost, so leaving them out would count them as worth nothing. On this scale they are worth far less a dollar than the soot work: their species count nothing here, and their good is fossil fuel left unleased, of which a large part, around half in supply-side studies of US federal leasing (Erickson & Lazarus 2018; Prest 2022), is produced elsewhere instead, on mostly rescinded rules. Our judgment, 30% of the modelled value (10% to 80%): the unmodelled work is most of the cost, at perhaps a twentieth of the soot work's value per dollar.",
+      "explainer": "Left out of the branches, which cover only a small part of this model's cost (the clean-air work behind the soot standard and the outdoors trips): the lands wins (Our Wild America, $17.2M and $15.0M in 2022 and 2023; national monuments; the Public Lands Rule, the bonding and royalty rule and the Western Arctic leasing rule, the first and last rescinded in 2025; the Thompson Divide withdrawal, which stands), the Snake River salmon commitments, the defence of grizzly and wolf protections, the EXPLORE Act and park and urban-tree grants, clean-water and toxic-air cases (the 2023 closing of the startup-shutdown-malfunction loophole), and the chapters' local work. Their spending is in the cost, so leaving them out would count them as worth nothing. On this scale they are worth far less a dollar than the soot work: the species on the land they keep are not counted (the species term counts intact hectares kept from conversion, and these wins keep land from drilling, mining and roads, which no row turns into intact hectares; single-species wins add none), and their good is fossil fuel left unleased, of which a large part, around half in supply-side studies of US federal leasing (Erickson & Lazarus 2018; Prest 2022), is produced elsewhere instead, on mostly rescinded rules. Our judgment, 30% of the modelled value (10% to 80%): the unmodelled work is most of the cost, at perhaps a twentieth of the soot work's value per dollar.",
       "source": {
         "title": "Sierra Club, Form 990 for 2024 (IRS e-file XML, object 202503169349309600), Schedule O, Part III line 4a",
         "url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11A.zip",

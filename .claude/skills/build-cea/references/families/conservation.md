@@ -45,7 +45,7 @@ bridge applies the shared deaths per tonne, heat-death delay and value of a deat
 - `$uov_per_ln_consumption`, `@wellby_factors.wellbys_per_sd_year`, `@gbd_disability_weights.*`,
   `@welfare_ranges.*` (only in `ced_<s>`), `$discount_rate` on every year.
 - `@ecosystem.*` (intactness lost by land use, pollination, the collapse and dieback chances and harms, the
-  fragility multiplier), `@nature.*` (species per hectare, richness by biome) and `$species_existence_value` in the
+  fragility multiplier, 1), `@nature.*` (species per hectare, richness by biome) and `$species_existence_value` in the
   fixed ecosystem and species rows.
 
 ## Ecosystem breakdown (normalization.md 2.28)

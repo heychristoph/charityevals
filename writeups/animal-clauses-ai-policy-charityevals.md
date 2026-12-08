@@ -23,7 +23,7 @@ Every route by which the idea could do good or harm, with its decision. The shar
 | Signatories' assistants offer plant-based options in some open food answers, and some users cook them: fewer animals farmed | modelled | 5% | the chain every route below rides on |
 | The same meals cut greenhouse gases | modelled | 52% | the site's rule for diet change |
 | The same meals improve eaters' health | modelled | 25% | the site's rule for diet change |
-| The same meals: species that can live on the land the meat would have used | modelled | 29% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
+| The same meals: species that can live on the land the meat would have used | modelled | 7% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
 | The evaluation displaces the signatories' catastrophic-risk safety work (a harm; the AI Office's own time is left out) | modelled | 6% | the same teams run the Code's catastrophic-risk assessments, and that work is worth far more a dollar |
 | The signatories' cost of complying (a harm) | modelled | under 1% | a won rule's compliance costs are always counted |
 | Users react against moralising answers (a harm) | modelled | 4% | in the main chain |
@@ -69,7 +69,7 @@ The mechanism, in words: a signatory that must assess risks to animals runs an e
 - the share of open requests a model trained for care answers with a plant-based option, and the years a won change counts (shared);
 - the size and length of a deliberate intervention's effect, the missing-data discount and the health gain per kg of meat (shared).
 
-At the defaults the animals are about two fifths of the result, the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets) about three tenths, and the greenhouse gases and the eaters' health the rest, so the weight of an animal against a person and the value of a species both matter here.
+At the defaults the animals are over half of the result, the greenhouse gases over a quarter, the eaters' health about an eighth and the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets) about a fourteenth, so the weight of an animal against a person matters most here.
 
 Most draws are zero: the clause is not adopted, or the new charity closes.
 

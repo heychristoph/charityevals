@@ -53,7 +53,7 @@ The Forest Service expected the 2020 exemption to change overall logging little,
 
 ### What isn't modelled
 
-Wins before July 2021 aren't counted, and neither is their cost. Smaller wins of the period count only through the share for other wins. These include vehicle standards, gas plants blocked, building electrification and efficiency programmes, offshore lease sales, chemical-plant and coal-ash rules, community enforcement. Gray wolves and other species count nothing: their welfare effect is unknown.
+Wins before July 2021 aren't counted, and neither is their cost. Smaller wins of the period count only through the share for other wins. These include vehicle standards, gas plants blocked, building electrification and efficiency programmes, offshore lease sales, chemical-plant and coal-ash rules, community enforcement. Gray wolves and other single species count nothing: no published measure gives a listing's share of a species' risk of extinction, and the effect on wild animals' welfare is unknown.
 
 Compliance costs to industry and water systems are subtracted, from EPA's own figures; for the PFAS standards they exceed the value of the deaths averted on our scale. Species and wild animals count only where a welfare effect is known: we don't know whether more wild animals alive is good or bad for them, so they count nothing.
 

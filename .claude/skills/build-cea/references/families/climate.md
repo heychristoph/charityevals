@@ -42,13 +42,15 @@ on ice sheets) counts the deaths in channels of its own, as SilverLining's model
 - From facts/earth_systems.json, never typed in a model: `amoc_collapse_by_2100` × `amoc_deaths_if_collapse` ×
   the share of the chance the work removes; the sea-level rise averted (m) × `slr_displacement_deaths_per_m`;
   each death at `tail_value_per_death` (ages between heat deaths' and the population's), discounted over
-  `tail_death_delay_years`. They enter `uov_bridged` and the fixed bridge into tonnes.
+  `tail_death_delay_years` (a fact, not `$climate_heat_death_delay`: a model row may not read that rate, INV-2b);
+  sea-level deaths × the share of the years to 2100 the work's effect lasts. They enter `uov_bridged` and the fixed bridge into tonnes.
 - The model's tonnes then take the tail's share back out (`heat_tail_excluded`:
   `(1 + tipping − @climate.tipping_tail_deaths_vs_heat_deaths) / (1 + tipping)`), so the deaths count once.
 - `$climate_catastrophe_chance` (slider, 0.1%) × the share of it the work removes, which is the model's own
-  cooling over `@earth_systems.warming_by_2100_c` (never a judged share of its own): deaths of everyone alive
+  cooling over `@earth_systems.warming_by_2100_c`, × a ranged judgment of how the chance moves with that share
+  (1 in SilverLining's model): deaths of everyone alive
   (`descendants: false`) in `uov_bridged`, the future in `future_dalys_averted` (`never_started`) with
-  `future_animal_harm`, through `dalys_bridged` and `tco2e_from_daly`. No ratio of survivable catastrophes: those
+  `future_animal_harm`, through `dalys_bridged` (× the same side effects as the deaths) and `tco2e_from_daly`. No ratio of survivable catastrophes: those
   are the tail channels.
 - Never Rethink Priorities' willingness-to-pay figures, and never its albedo or warming-induced-emissions
   pathways beside a cooling or a tonne (they are the same warming). Property lost to the sea is in the tonne's

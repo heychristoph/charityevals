@@ -874,23 +874,31 @@
       "explainer": "Through the production response, since others eat a little more as prices fall; land meat at the shared per-kg figure, fish meals at the shared omega-3 loss. A side effect, weighed by the shared slider."
     },
     {
+      "id": "ruminant_share",
+      "section": "outcome",
+      "label": "Meat: beef and lamb's share of the meat not eaten, by weight",
+      "format": "percent",
+      "formula": "@diet_effects.us_ruminant_share_of_meat",
+      "explainer": "The share of US meat (the mix of diet_effects.us_kg_co2e_per_kg_meat) that is beef, buffalo, sheep or goat (facts: diet_effects.us_ruminant_share_of_meat): the same mix the model's emissions per kilogram rest on. Beef and lamb carry nearly all of meat's cost in land and species, so the species term follows it."
+    },
+    {
       "id": "habitat_species_per_kg_meat",
       "section": "outcome",
       "label": "Species: species-equivalents the land behind a kg of meat costs, net of the plant food",
       "format": "small",
-      "formula": "@nature.life_extinctions_per_kg_grain * (@nature.ruminant_share_of_meat * @nature.life_ruminant_meat_vs_grain + (1 - @nature.ruminant_share_of_meat) * @nature.life_other_meat_vs_grain - @nature.life_plant_protein_vs_grain) / @nature.life_species_covered * @nature.species_total / pv_annuity_due(1, $discount_rate, @ecosystem.harm_years_counted)",
+      "formula": "@nature.life_extinctions_per_kg_grain * (ruminant_share * @nature.life_ruminant_meat_vs_grain + (1 - ruminant_share) * @nature.life_other_meat_vs_grain - @nature.life_plant_protein_vs_grain) / @nature.life_species_covered * @nature.species_total * $discount_rate / (1 + $discount_rate)",
       "unit": "species / kg",
       "side_effect": "added",
-      "explainer": "The LIFE metric's extinctions per kg of yearly production (Ball et al. 2025; facts: nature.life_*): the world's meat mix, a quarter beef and lamb at about 340 times grain's cost and the rest poultry and pork at about 14 times, less a kg of legumes eaten instead; as a share of the land vertebrates LIFE covers × all species; and for one year's kilogram, 1 ÷ the discounted years a hectare's loss is counted over (ecosystem.harm_years_counted), so that land spared for a year counts as that share of a hectare kept for good. Habitat-driven loss only; what the meat's emissions do to species is in the tonnes. One world mix for every diet model (docs/normalization.md 2.28). Dairy, eggs and fish: none counted. A side effect, weighed by the shared slider."
+      "explainer": "The LIFE metric's extinctions per kg of yearly production (Ball et al. 2025; facts: nature.life_*): beef and lamb at about 340 times grain's cost and poultry and pork at about 14 times, in this model's meat mix (ruminant_share), less a kg of legumes eaten instead; as a share of the land vertebrates LIFE covers × all species. LIFE counts the extinctions averted while the land stays out of use, so one year's kilogram is that share of land spared for good: × r ÷ (1 + r) at the shared discount rate, about 1/26 at 4%, as a hectare kept in the conservation models counts for good. Habitat-driven loss only; what the meat's emissions do to species is in the tonnes. Dairy, eggs and fish: none counted. A side effect, weighed by the shared slider."
     },
     {
       "id": "freed_land_ha_per_kg_meat",
       "section": "outcome",
       "label": "Land: farmland a kg of meat frees for a year, net of the plant food",
       "format": "small",
-      "formula": "@nature.ruminant_share_of_meat * @nature.land_ha_per_kg_ruminant_meat + (1 - @nature.ruminant_share_of_meat) * @nature.land_ha_per_kg_other_meat - @nature.land_ha_per_kg_legumes",
+      "formula": "ruminant_share * @nature.land_ha_per_kg_ruminant_meat + (1 - ruminant_share) * @nature.land_ha_per_kg_other_meat - @nature.land_ha_per_kg_legumes",
       "unit": "ha year / kg",
-      "explainer": "The land the world's meat mix uses, a quarter beef and lamb (about 0.033 hectares a kilogram, most of it pasture) and the rest poultry and pork (0.0015), less the land of a kilogram of legumes eaten instead (Poore & Nemecek 2018; facts: nature.land_ha_per_kg_*). One world mix for every diet model, as for the species."
+      "explainer": "The land this model's meat mix uses (ruminant_share): beef and lamb about 0.033 hectares a kilogram, most of it pasture, poultry and pork 0.0015, less the land of a kilogram of legumes eaten instead (Poore & Nemecek 2018; facts: nature.land_ha_per_kg_*)."
     },
     {
       "id": "freed_land_ha",
@@ -907,7 +915,7 @@
       "label": "Land: share of the freed land that returns to nature",
       "format": "percent",
       "formula": "min(@nature.freed_land_to_nature_share, 1 - @nature.freed_land_to_cheaper_food_share)",
-      "explainer": "All of it (facts: nature.freed_land_to_nature_share), and never more than what cheaper food leaves (1 − nature.freed_land_to_cheaper_food_share, a slot at 0: no food-price effect is modelled). Shared facts, the same in every diet model (docs/normalization.md 2.28); don't edit."
+      "explainer": "Half of it (facts: nature.freed_land_to_nature_share, our judgment: the rest stays in other use), and never more than what cheaper food leaves (1 − nature.freed_land_to_cheaper_food_share, a slot at 0: no food-price effect is modelled). Shared facts, the same in every diet model (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "habitat_species_per_freed_ha",
@@ -916,16 +924,24 @@
       "format": "small",
       "formula": "habitat_species_per_kg_meat / freed_land_ha_per_kg_meat",
       "unit": "species / (ha year)",
-      "explainer": "The species a kilogram's land costs (the LIFE metric, measured per kilogram) ÷ the land a kilogram frees: the same figure per hectare, so that the land can be shared out. While all freed land returns to nature the land cancels and the result is LIFE's per kilogram."
+      "explainer": "The species a kilogram's land costs (the LIFE metric, measured per kilogram) ÷ the land a kilogram frees: the same figure per hectare, so that the land can be shared out between uses."
+    },
+    {
+      "id": "restoration_discount",
+      "section": "outcome",
+      "label": "Species: the wait before freed land holds its species, discounted",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -@nature.restoration_lag_years",
+      "explainer": "Land that returns to nature takes years to hold its species again (facts: nature.restoration_lag_years, 20 years, a judgment): the species are counted after that wait, discounted at the shared rate. Shared facts, the same in every diet model (docs/normalization.md 2.28); don't edit."
     },
     {
       "id": "existence_dalys_total",
       "section": "outcome",
       "label": "Species: species kept on the freed land that returns to nature, at your value of a species (healthy years)",
       "format": "number",
-      "formula": "freed_land_to_nature_share * freed_land_ha * habitat_species_per_freed_ha * $species_existence_value",
+      "formula": "freed_land_to_nature_share * freed_land_ha * habitat_species_per_freed_ha * restoration_discount * $species_existence_value",
       "unit": "DALYs",
-      "explainer": "The share of the freed land that returns to nature × the land freed × the species a hectare of it holds × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. 0 if you set it to 0. The eaters' own health is not here: it is in the health row (facts: diet_effects.health_dalys_per_kg_meat)."
+      "explainer": "The share of the freed land that returns to nature × the land freed × the species a hectare of it holds × the wait before it holds them × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. 0 if you set it to 0. The eaters' own health is not here: it is in the health row (facts: diet_effects.health_dalys_per_kg_meat)."
     },
     {
       "id": "compliance_uov",
@@ -1246,7 +1262,7 @@
       "actor": "the same eaters; the farmland no longer needed",
       "outcome": "species kept from extinction, for their own sake",
       "sign": "good",
-      "share": 0.29,
+      "share": 0.072,
       "decision": "modelled",
       "rows": [
         "freed_land_ha",
