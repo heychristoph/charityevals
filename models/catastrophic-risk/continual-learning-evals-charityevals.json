@@ -1,0 +1,2099 @@
+{
+  "id": "continual-learning-evals-charityevals",
+  "name": "Continual-learning evaluations: measuring safety drift in AI systems that keep learning (charityevals idea model, 2026)",
+  "kind": "charity",
+  "cause": "catastrophic-risk",
+  "beneficiaries": "world",
+  "beneficiaries_note": "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population, as in every catastrophic-risk model; the new charity itself is placed in the US.",
+  "template": "catastrophic-risk",
+  "estimate_basis": "marginal",
+  "charity": "continual-learning-evals",
+  "owner": "charityevals",
+  "theoretical": {
+    "reason": "An idea for a new charity that no one runs yet: the site's owner proposes it in his list of AI safety project ideas.",
+    "url": "https://charityevals.org/ideas",
+    "checked": "2026-12-08"
+  },
+  "summary": "An idea, not a charity: the site's owner proposes measuring how far AI systems that keep learning after release drift away from the safety evaluations they passed. This model takes it as a small US team that builds re-evaluation methods, runs safety evaluations again and again on systems that change after release (memory, learned skills, customer fine-tuning and, once it ships, learning in the weights), on open-weight models it can update itself and on closed systems through their public interfaces, and proposes to companies and AI security institutes when an evaluation must be re-run. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} in 90% of the simulation's draws, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe. Much of the value comes from the share of the work that re-checks safeguards against misuse, which counts for far more per dollar; the biggest uncertainties are that share and whether, by the years counted, frontier systems learn in their weights after release at all: no frontier company was found to ship that by December 2026.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: Continual-learning evaluations, an idea for a new charity (2026)",
+    "url": "https://charityevals.org/continual-learning-evals",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-08"
+  },
+  "resources": [
+    {
+      "title": "The owner's idea list: AI safety projects (charityevals Ideas page)",
+      "url": "https://charityevals.org/ideas",
+      "type": "evaluation",
+      "note": "The idea's source: a one-line pitch, 'today's safety evals assume models stay fixed after evaluation. As labs ship models that keep learning, an eval passed once can stop being true, and nobody measures that drift yet.'"
+    },
+    {
+      "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
+      "url": "https://cl-eval.github.io/",
+      "type": "other",
+      "note": "The closest existing work: argues that evaluation practice 'structurally ignore[s] the behavioural trajectory of a system that continues to learn', and that learning in the weights after release is still under research."
+    },
+    {
+      "title": "Qi et al. (2023), Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!, arXiv:2310.03693",
+      "url": "https://arxiv.org/abs/2310.03693",
+      "type": "other",
+      "note": "A few fine-tuning examples remove safety training: guardrails drift when weights change."
+    },
+    {
+      "title": "Betley et al. (2025), Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs, arXiv:2502.17424",
+      "url": "https://arxiv.org/abs/2502.17424",
+      "type": "other",
+      "note": "Narrow fine-tuning produced broad misalignment: learning on new data can change dispositions an evaluation measured."
+    },
+    {
+      "title": "Chen, Zaharia and Zou (2023), How is ChatGPT's behavior changing over time?, arXiv:2307.09009",
+      "url": "https://arxiv.org/abs/2307.09009",
+      "type": "other",
+      "note": "Behaviour of the 'same' deployed model changed markedly within months: drift measured from outside."
+    }
+  ],
+  "story": {
+    "sentence": "A new charity that measures how far AI systems drift from their safety evaluations as they keep learning would, if it gets going, prevent one death in a catastrophe, in expectation, for every **{cost_total / (deaths_averted * total_adj * donor_cost_share)|$}** given.",
+    "questions": {
+      "ai_catastrophe_chance": "How likely is it that AI ends humanity's future by 2100?",
+      "ai_misuse_cost_share": "How much of the work re-checks safeguards against weapons or cyber misuse?",
+      "eval_uptake_adj": "How much do companies change their re-evaluation practice because of outside drift measurements, compared with a typical AI safety project?",
+      "learning_deployed_share": "How much of the work pays off, given how soon AI systems learn in their weights after release?",
+      "mobiliser_share": "How much of the credit for the companies' own changes goes to the charity that prompted them?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to the new charity in its first five years"
+      },
+      {
+        "op": "× {deaths_averted * total_adj / cost_total}",
+        "text": "deaths prevented per dollar, in expectation, after its share of the credit and the chance it closes"
+      },
+      {
+        "total": "1000 * deaths_averted * total_adj / cost_total",
+        "text": "deaths in catastrophes prevented, in expectation"
+      },
+      {
+        "op": "× {donor_cost_share|%}",
+        "text": "the share of the cost donors pay (less where the staff's forgone pay is counted)"
+      },
+      {
+        "total": "1000 * deaths_averted * total_adj / cost_total * donor_cost_share",
+        "text": "deaths prevented, in expectation, per $1,000 given"
+      },
+      {
+        "op": "× {result / (1000 * deaths_averted * total_adj / cost_total * donor_cost_share)}",
+        "text": "years of healthy life for each death prevented (and any future kept, where counted)"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "what": "Re-evaluation written into rules: the EU AI Office or security institutes require re-testing after learning",
+      "handling": "left-out",
+      "note": "No measure is proposed; a quick estimate (a 15% chance, a fifth of the uptake) is about +5%. Raises the result."
+    },
+    {
+      "what": "Everyday regressions caught: sycophancy, memory leaking between users, worse task performance",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj (about +8%); raises the result."
+    },
+    {
+      "what": "False assurance: no drift found over a short window, leaned on for a longer one",
+      "handling": "catch-all",
+      "note": "In unmodelled_benefits_adj as a negative share (about -3%); lowers the result."
+    },
+    {
+      "what": "Speed-up: tools that make learning after release look safe, so companies ship it sooner",
+      "handling": "catch-all",
+      "note": "In speedup_harm_share (-4%, down to -12%); lowers the result."
+    },
+    {
+      "what": "Attack recipes: which learning data wears safeguards away fastest",
+      "handling": "catch-all",
+      "note": "In hazard_harm_share (-2.5%); lowers the result."
+    },
+    {
+      "what": "Founders' and funders' alternatives",
+      "handling": "left-out",
+      "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
+    },
+    {
+      "what": "Staff who go on to other AI-safety jobs: people the new charity employs who later do AI-safety work elsewhere",
+      "handling": "left-out",
+      "note": "About +100% of the result by a quick estimate (+10% to +600%), valued at the field's typical mix of misuse and misalignment work; smaller than for misalignment-only ideas because this charity's own work already carries a large misuse share. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Companies re-evaluate or roll back systems that drift, and write re-evaluation triggers into their safety frameworks",
+      "actor": "frontier AI companies' safety and evaluation teams",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.03,
+      "decision": "modelled",
+      "rows": [
+        "ai_work_dollars",
+        "catastrophe_relevant_share",
+        "learning_deployed_share",
+        "eval_uptake_adj",
+        "ai_counterfactual_adj",
+        "ai_attribution_share_shared"
+      ],
+      "overlap": "The security-institute and safeguard routes end in the same lowered risk; all sit inside one uptake judgment on one spending, so the change is counted once.",
+      "note": "The owner's own reason. Quick estimate: the AI branch, its misalignment part (dispositions drifting): at the misalignment cut, about a twentieth of the modelled value."
+    },
+    {
+      "route": "Safeguards against misuse re-checked: refusals worn away or dangerous capability gained through learning are caught",
+      "actor": "companies, fine-tuning service providers",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.42,
+      "decision": "modelled",
+      "rows": [
+        "ai_misuse_cost_share"
+      ],
+      "overlap": "A share of the same spending at the misuse cut; not added on top of the company route.",
+      "note": "20% of the work at the misuse cut, which per dollar is far larger for survivable catastrophes: about nineteen twentieths of the modelled value."
+    },
+    {
+      "route": "AI security institutes add post-release re-testing",
+      "actor": "UK AI Security Institute, US CAISI, EU AI Office",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.005,
+      "decision": "modelled",
+      "rows": [
+        "eval_uptake_adj"
+      ],
+      "overlap": "Inside the same uptake judgment; counted once.",
+      "note": "Part of the high end of the uptake range."
+    },
+    {
+      "route": "Re-evaluation written into rules: the EU AI Office or security institutes require re-testing after learning",
+      "actor": "regulators",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.02,
+      "decision": "left-out",
+      "note": "About +5% by a quick estimate; no measure proposed."
+    },
+    {
+      "route": "Everyday regressions caught: sycophancy, memory leaking between users, worse task performance",
+      "actor": "users",
+      "outcome": "wellbeing short of catastrophe",
+      "sign": "good",
+      "share": 0.035,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About +8%."
+    },
+    {
+      "route": "False assurance: no drift found over a short window, leaned on for a longer one",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.013,
+      "decision": "catch-all",
+      "rows": [
+        "unmodelled_benefits_adj"
+      ],
+      "note": "About -3%."
+    },
+    {
+      "route": "Speed-up: tools that make learning after release look safe, so companies ship it sooner",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.018,
+      "decision": "catch-all",
+      "rows": [
+        "speedup_harm_share"
+      ],
+      "note": "-4% (down to -12%)."
+    },
+    {
+      "route": "Attack recipes: which learning data wears safeguards away fastest",
+      "outcome": "AI catastrophe risk raised",
+      "sign": "harm",
+      "share": 0.011,
+      "decision": "catch-all",
+      "rows": [
+        "hazard_harm_share"
+      ],
+      "note": "-2.5% (down to -8%)."
+    },
+    {
+      "route": "Being ready before learning in the weights ships (timing)",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0,
+      "decision": "ruled-out",
+      "note": "The same change as the company route: the timing is learning_deployed_share and the wait, not a route of its own."
+    },
+    {
+      "route": "Version: evaluate only weight-level continual learning, once it ships",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: lower per dollar in the years counted, since it ships late or not at all; the modelled version covers memory and updates now and weights when they come."
+    },
+    {
+      "route": "Version: a methods-only research group (no standing measurement)",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: about half the uptake by a quick estimate; the academic framework already exists, and the pitch asks for measurement."
+    },
+    {
+      "route": "Staff who go on to other AI-safety jobs",
+      "actor": "the new charity's staff, then their later employers",
+      "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
+      "sign": "good",
+      "share": 0.45,
+      "decision": "left-out",
+      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
+      "note": "Quick estimate by the template proposal's recipe: about 4.5 people employed × 10% of their later five field work-years added (0.03 to 0.25) × 0.85 for the wait, at the field's typical mix (10% misuse): about +100% of the result (+10% to +600%), about as much in healthy years as alumni of the site's misalignment-only evaluation ideas, against a result that already carries a large misuse share. Left out because no charity model of an AI-safety research organisation counts staff alumni; the proposal counts it family-wide."
+    },
+    {
+      "route": "Founders' and funders' alternatives",
+      "outcome": "the founders' and the money's other uses",
+      "sign": "harm",
+      "share": 0,
+      "decision": "left-out",
+      "note": "Not subtracted, as for every charity on the site (build-idea-cea I5)."
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "bridges",
+      "title": "Other outcomes, in this model's unit",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for outcomes in more than one unit (docs/normalization.md 2.6): each outcome is counted in its own unit (units of value for income and deaths, WELLBYs for life satisfaction, tonnes of CO₂e, chicken pain days) and put into this model's unit by its unit's conversion over this unit's, which the headline's conversion cancels. So each moves only with its own sliders, exactly as in a model of its own unit. The rows are fixed; don't edit them."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    }
+  ],
+  "rows": [
+    {
+      "id": "years_counted",
+      "section": "cost",
+      "label": "Years of the new charity's work counted",
+      "format": "number",
+      "formula": "@new_charity.years_counted",
+      "explainer": "The shared span every idea model counts (facts: new_charity.years_counted): the dollar donated is a dollar of the new charity's budget over its first five years, the years seed money and early grants pay for."
+    },
+    {
+      "id": "year_1_research_work_years",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Research work-years in the first year beyond a new charity's shared first-year budget",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 0.4,
+        "best": 1,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
+        "url": "https://cl-eval.github.io/",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The founders need to be machine-learning researchers who can fine-tune open-weight models and run safety evaluations on them, paid near the field's rate, while the shared first-year budget pays a founding pair at stipend level and buys little compute. About one work-year at the field's cost covers the founders' pay above the stipend and the first runs: 1, our judgment, from 0.4 (founders on stipends) to 1.5 (a first research engineer hired early). Anchor: the closest academic group wrote its framework with thirteen authors across six institutions, part-time (source)."
+    },
+    {
+      "id": "budget_year_1",
+      "section": "cost",
+      "label": "Budget in the first year (US dollars)",
+      "format": "usd",
+      "formula": "@new_charity.budget_year_1 + year_1_research_work_years * @catastrophe.cost_per_work_year",
+      "explainer": "The shared first-year budget of a newly founded charity (facts: new_charity.budget_year_1) plus the research work-years above at the shared yearly cost of such work (facts: catastrophe.cost_per_work_year): {{row:budget_year_1}} at the best guesses. In year one the founders build a harness that re-runs a fixed set of safety evaluations (refusals of dangerous requests, dangerous-capability probes, tests of deception and reward hacking) on an open-weight model after each round of simulated learning, and start tracking deployed systems with memory through their public interfaces."
+    },
+    {
+      "id": "research_staff",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Research staff once at full size, beyond the founders (full-time equivalents)",
+      "format": "number",
+      "unit": "people",
+      "value": {
+        "low": 2,
+        "best": 3.5,
+        "high": 6
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
+        "url": "https://cl-eval.github.io/",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Our judgment of the team once at full size, beyond the founders and operations the shared fixed costs pay for: two research engineers who run the learning simulations (fine-tuning open-weight models on streams of realistic user and task data, memory and skill libraries that grow) and re-run the evaluations after each step; one researcher who designs measures of drift and tests of when re-evaluation is due; and half a role on access to closed systems and the security institutes. About 3.5, from 2 (open-weight models only) to 6 (several deployed systems tracked continuously)."
+    },
+    {
+      "id": "compute_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Model access, compute and human labelling a year once at full size (US dollars)",
+      "format": "usd",
+      "value": {
+        "low": 80000,
+        "best": 200000,
+        "high": 500000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Qi et al. (2023), Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!, arXiv:2310.03693",
+        "url": "https://arxiv.org/abs/2310.03693",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Repeated fine-tuning of open-weight models in the 7 to 70 billion parameter range and re-running a safety suite after each step take many GPU-hours; tracking closed systems means thousands of paid queries a month. About $200,000 a year, from $80,000 (small models, few steps) to $500,000 (frontier-size open-weight models updated often)."
+    },
+    {
+      "id": "fixed_costs_at_scale",
+      "section": "cost",
+      "label": "Yearly fixed costs once running (US dollars)",
+      "format": "usd",
+      "formula": "@new_charity.fixed_costs_at_scale",
+      "explainer": "The shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale): the founders' lead roles (one directs and works with companies and AI security institutes on when to re-evaluate, one leads the methods), operations, legal review before publishing a finding about a company's system, and travel. The research staff and compute, which grow with the systems tracked, are variable_costs_later_years."
+    },
+    {
+      "id": "variable_costs_later_years",
+      "section": "cost",
+      "label": "Yearly programme costs, years 2 to 5 (US dollars)",
+      "format": "usd",
+      "explainer": "The costs that grow with the work: the research staff at the shared cost of a year of such work to its employer (facts: catastrophe.cost_per_work_year, US pay with benefits and overheads), plus compute and model access.",
+      "formula": "research_staff * @catastrophe.cost_per_work_year + compute_per_year"
+    },
+    {
+      "id": "later_years_scale_share",
+      "section": "cost",
+      "label": "Average size of years 2 to 5 against the full-size budget",
+      "format": "percent",
+      "formula": "@new_charity.later_years_scale_share",
+      "explainer": "The shared growth of a new charity into its full budget (facts: new_charity.later_years_scale_share); the source gives no plan for its growth."
+    },
+    {
+      "id": "later_year_budget",
+      "section": "cost",
+      "label": "Budget in each of years 2 to 5 (US dollars)",
+      "format": "usd",
+      "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
+      "explainer": "The full-size budget (the shared fixed costs plus the programme's own costs) times the later years' average size: about {{row:later_year_budget}} a year. Checked against comparable young AI safety nonprofits' accounts: Palisade Research, founded in 2023, spent $1,508,831 in 2024 (its Form 990, ProPublica, EIN 93-1591014); Redwood Research spent $2,922,498 in 2024 (Form 990). A small evaluation team in its second to fifth years sits near the first."
+    },
+    {
+      "id": "total_expenses",
+      "section": "cost",
+      "label": "Total budget over the years counted (US dollars)",
+      "format": "usd",
+      "formula": "budget_year_1 + (years_counted - 1) * later_year_budget",
+      "explainer": "The first year's budget plus each later year's. Costs are not discounted: the dollar is given now and spent over the years counted."
+    },
+    {
+      "id": "programme_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the budget spent on the programme",
+      "format": "percent",
+      "value": {
+        "low": 0.75,
+        "best": 0.85,
+        "high": 0.92
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "METR's Form 990 for 2024 (IRS e-file XML, 2025 batch 11C), Part IX line 25: total functional expenses 8,234,524, programme service expenses 6,924,735",
+        "url": "https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11C.zip",
+        "retrieved": "2026-11-14"
+      },
+      "explainer": "Our judgment, anchored on young AI evaluation nonprofits' accounts: METR spent 84% of its 2024 expenses on its programme (6,924,735 of 8,234,524, Form 990 Part IX), its first year as a charity of its own. 85%, from 75% (a small team's management weighs more) to 92%. It does not move the result: the overhead ratio puts the whole budget back into the cost."
+    },
+    {
+      "id": "program_expenses",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Program expenses (all programs)",
+      "format": "usd",
+      "explainer": "The budget's programme share: the learning simulations, the repeated evaluations, the drift measures and the re-evaluation proposals.",
+      "formula": "total_expenses * programme_share"
+    },
+    {
+      "id": "program_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Spending on the modelled programme over the years counted",
+      "format": "usd",
+      "explainer": "The whole programme is the one modelled: measuring how far AI systems that keep learning drift from the safety evaluations they passed, and proposing when to re-evaluate.",
+      "formula": "program_expenses"
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ program expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads management and fundraising over programs in proportion to their cost, as GiveWell and ACE do."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled program, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio",
+      "explainer": "The whole budget over the five years counted: what a dollar donated is a share of."
+    },
+    {
+      "id": "forecast_years",
+      "section": "effect",
+      "label": "Years the shared forecasts cover",
+      "format": "number",
+      "formula": "@catastrophe.xpt_end_year - @catastrophe.xpt_forecast_year",
+      "unit": "years",
+      "explainer": "From the year the chances were forecast to 2100: turns a chance by 2100 into a yearly one. Fixed."
+    },
+    {
+      "id": "deaths_if_extinct",
+      "section": "effect",
+      "label": "Deaths in a catastrophe that ends humanity's future",
+      "format": "integer",
+      "formula": "@catastrophe.world_population_now",
+      "unit": "deaths",
+      "explainer": "Everyone alive. Fixed."
+    },
+    {
+      "id": "share_under5",
+      "section": "effect",
+      "label": "Share of the deaths that are of children under five",
+      "format": "percent",
+      "formula": "@death_ages.population_world_share_under5",
+      "explainer": "A global catastrophe kills every age alike: the world's age split (@death_ages.population_world_*). Fixed."
+    },
+    {
+      "id": "share_5_14_of_over5",
+      "section": "effect",
+      "label": "Of the deaths at five or older, share aged 5 to 14",
+      "format": "percent",
+      "formula": "@death_ages.population_world_share_5_14_of_over5",
+      "explainer": ""
+    },
+    {
+      "id": "share_15_49_of_over15",
+      "section": "effect",
+      "label": "Of the deaths at 15 or older, share aged 15 to 49",
+      "format": "percent",
+      "formula": "@death_ages.population_world_share_15_49_of_over15",
+      "explainer": ""
+    },
+    {
+      "id": "value_per_death",
+      "section": "effect",
+      "label": "Value of a death averted (units of value)",
+      "format": "number",
+      "formula": "(share_under5 * @moral_weights.uov_per_death_under5 + (1 - share_under5) * (share_5_14_of_over5 * @moral_weights.uov_per_death_age_5_14 + (1 - share_5_14_of_over5) * (share_15_49_of_over15 * @moral_weights.uov_per_death_age_15_49 + (1 - share_15_49_of_over15) * @moral_weights.uov_per_death_age_50_74))) * $life_value_multiplier",
+      "unit": "units of value",
+      "explainer": "GiveWell's moral weights by age band × your value of a life, the site's one value of a death; no premium for a catastrophe's size.",
+      "descendants": false
+    },
+    {
+      "id": "future_years_per_person",
+      "section": "effect",
+      "label": "Discounted future years of healthy life per person of the long-run population, if the future ends now",
+      "format": "number",
+      "formula": "(1 - (1 + $discount_rate) ^ -@catastrophe.life_expectancy_now) / (ln(1 + $discount_rate) * ln(1 + $discount_rate) * @catastrophe.life_expectancy_now)",
+      "unit": "years",
+      "explainer": "The site's one count of future generations (docs/normalization.md 2.19): the healthy years of people not yet born, discounted for ever at the shared rate. People alive now die in the catastrophe and are counted as deaths, so this stream rises from nothing to the long-run population over one lifetime (@catastrophe.life_expectancy_now) and then runs on: about 8 years at the default 4%, about 960 at the 0.1% floor. Fixed; don't edit."
+    },
+    {
+      "id": "future_dalys_if_extinct",
+      "section": "effect",
+      "label": "Future healthy years lost if humanity's future ends",
+      "format": "number",
+      "formula": "@catastrophe.world_population_long_run * future_years_per_person",
+      "unit": "DALYs",
+      "explainer": "The long-run world population's healthy years, of people not yet born, discounted at the shared rate. These are lives that never start: the outcome counts them times your weight on such lives (docs/normalization.md 2.25)."
+    },
+    {
+      "id": "years_of_impact",
+      "section": "effect",
+      "label": "Years a cut in the risk counts before it would have come anyway",
+      "format": "number",
+      "formula": "$win_years_counted",
+      "unit": "years",
+      "explainer": "The site's one answer (docs/normalization.md 2.9): work, a won policy or a trained person's career brings a cut in the risk forward by these years; Rethink Priorities' 15-25 years of persistence is replaced by it."
+    },
+    {
+      "id": "ai_extinction_per_year",
+      "section": "effect",
+      "label": "AI: yearly chance of a catastrophe that ends humanity's future",
+      "format": "small",
+      "formula": "$ai_catastrophe_chance / forecast_years",
+      "unit": "per year",
+      "explainer": "The shared chance by 2100 spread over the forecasts' years (@catastrophe, from the Existential Risk Persuasion Tournament, the AI chance your slider). Fixed; don't edit."
+    },
+    {
+      "id": "ai_catastrophe_per_year",
+      "section": "effect",
+      "label": "AI: yearly chance of a catastrophe the world survives (over 10% of people die)",
+      "format": "small",
+      "formula": "$ai_catastrophe_chance * (@catastrophe.ai_catastrophe_vs_extinction - 1) / forecast_years",
+      "unit": "per year",
+      "explainer": "The tournament's catastrophes (over 10% of the people alive die within five years) less the extinction-level ones, per year. Fixed; don't edit."
+    },
+    {
+      "id": "ai_smaller_per_year",
+      "domain": "positive",
+      "section": "effect",
+      "label": "AI: yearly chance of a smaller catastrophe",
+      "format": "small",
+      "value": 0,
+      "kind": "observed",
+      "unit": "per year",
+      "explainer": "No published forecast of a smaller AI disaster (one that kills fewer than 10% of people) is on the site: 0, as in every catastrophic-risk model; harms below a catastrophe that re-evaluation helps avoid are in unmodelled_benefits_adj.",
+      "source": {
+        "title": "charityevals: no published forecast of a smaller AI disaster",
+        "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+        "page": "Tables 2-3 forecast only catastrophes over 10% and extinction",
+        "retrieved": "2026-11-14"
+      }
+    },
+    {
+      "id": "ai_smaller_deaths",
+      "domain": "positive",
+      "section": "effect",
+      "label": "AI: deaths in a smaller catastrophe",
+      "format": "integer",
+      "value": 0,
+      "kind": "observed",
+      "unit": "deaths",
+      "explainer": "0: the row above is 0.",
+      "source": {
+        "title": "charityevals: no published forecast of a smaller AI disaster",
+        "url": "https://forecastingresearch.org/pdf/existential-risk-persuasion-tournament.pdf",
+        "page": "Tables 2-3 forecast only catastrophes over 10% and extinction",
+        "retrieved": "2026-11-14"
+      }
+    },
+    {
+      "id": "ai_deaths_if_catastrophe",
+      "section": "effect",
+      "label": "AI: deaths in a catastrophe the world survives",
+      "format": "integer",
+      "formula": "@catastrophe.world_population_now * @catastrophe.ai_catastrophe_death_share",
+      "unit": "deaths",
+      "explainer": "Everyone alive × the shared share such a catastrophe kills (over the tournament's 10% threshold; @catastrophe.<area>_catastrophe_death_share). Fixed."
+    },
+    {
+      "id": "ai_misuse_cost_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "AI: share of the AI spending on work against misuse (dangerous-capability evaluations, defences against misuse)",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.2,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "Of the AI work, the share aimed at misuse in the family's sense (weapons, cyber and bio uplift to people), which takes Rethink Priorities' misuse cuts; the rest, including work that serves both, takes the misalignment ones, as the family's rule says. Two kinds of drift are measured: safeguards against misuse wearing away (refusals of dangerous requests, which a few fine-tuning examples can remove, Qi et al. 2023) and dangerous capabilities growing as a system learns on the job, which are uplift and refusal work, the family's misuse examples; and dispositions drifting (deception, reward hacking, broad misalignment from narrow learning, Betley et al. 2025), which is misalignment. The pitch says 'safety evals', and the companies' published safety evaluations are mostly of weapons and cyber capabilities. 20%, our judgment, from 5% (the charity concentrates on dispositions) to 40% (about half its evaluations re-check misuse safeguards and capabilities).",
+      "source": {
+        "title": "Qi et al. (2023), Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!, arXiv:2310.03693",
+        "url": "https://arxiv.org/abs/2310.03693",
+        "retrieved": "2026-12-08",
+        "quote": "fine-tuning aligned language models compromises safety"
+      }
+    },
+    {
+      "id": "ai_deaths_per_year",
+      "section": "effect",
+      "label": "AI: expected deaths a year from these catastrophes",
+      "format": "number",
+      "formula": "ai_extinction_per_year * deaths_if_extinct + ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths",
+      "unit": "deaths / year",
+      "explainer": "Each size's yearly chance × the people it kills."
+    },
+    {
+      "id": "ai_future_per_year",
+      "section": "effect",
+      "label": "AI: expected future healthy years lost a year (extinction-level)",
+      "format": "number",
+      "formula": "ai_extinction_per_year * future_dalys_if_extinct",
+      "unit": "DALYs / year",
+      "explainer": "Only a catastrophe that ends humanity's future takes the future; the world recovers from the others."
+    },
+    {
+      "id": "ai_deaths_per_million",
+      "section": "effect",
+      "label": "AI: deaths averted a year by a typical $1 million of work, while its cut counts",
+      "format": "small",
+      "formula": "((1 - ai_misuse_cost_share) * @catastrophe.ai_extinction_cut_per_million + ai_misuse_cost_share * @catastrophe.ai_misuse_extinction_cut_per_million) * ai_extinction_per_year * deaths_if_extinct + ((1 - ai_misuse_cost_share) * @catastrophe.ai_catastrophe_cut_per_million + ai_misuse_cost_share * @catastrophe.ai_misuse_catastrophe_cut_per_million) * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)",
+      "unit": "deaths / year / $1M",
+      "explainer": "The share of each yearly risk a typical $1 million of work in the area removes (Rethink Priorities' cross-cause model, its backfire step included; shared), × the deaths that risk carries: misuse work at Rethink's misuse preset, other AI work at its misalignment preset, weighted by ai_misuse_cost_share. The catastrophe figure also applies to the smaller size. Fixed; don't edit."
+    },
+    {
+      "id": "ai_future_per_million",
+      "section": "effect",
+      "label": "AI: future healthy years kept a year by a typical $1 million of work",
+      "format": "small",
+      "formula": "((1 - ai_misuse_cost_share) * @catastrophe.ai_extinction_cut_per_million + ai_misuse_cost_share * @catastrophe.ai_misuse_extinction_cut_per_million) * ai_future_per_year",
+      "unit": "DALYs / year / $1M",
+      "explainer": "As ai_deaths_per_million, for the future lost in an extinction-level catastrophe: the two presets' extinction cuts weighted by ai_misuse_cost_share."
+    },
+    {
+      "id": "ai_cost_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "AI: share of the cost spent on work against ai risk (research, evaluations, convening, advocacy)",
+      "format": "percent",
+      "explainer": "Every dollar is AI work: re-evaluating AI systems that change after release, on risks from AI alone, with no pandemic, nuclear, climate, policy-win or training branch.",
+      "formula": "1 - bio_cost_share - nuclear_cost_share - climate_cost_share - pol_cost_share - fb_cost_share"
+    },
+    {
+      "id": "spend_mean_wait",
+      "section": "effect",
+      "label": "Average wait from the gift to the spending (years)",
+      "format": "number",
+      "unit": "years",
+      "formula": "(0.5 * budget_year_1 + (total_expenses - budget_year_1) * 0.5 * (years_counted + 1)) / total_expenses",
+      "explainer": "The budget is spent over the five years counted, each year's at its middle (half a year for year one; the later years' equal budgets at one and a half to four and a half years, on average half of one more than the years counted), weighted by each year's budget: most of it falls in the larger later years, so the average dollar is spent about {{row:spend_mean_wait}} years after the gift."
+    },
+    {
+      "id": "eval_effect_lag",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Lag from a published evaluation to its effect on the risk (years)",
+      "format": "number",
+      "unit": "years",
+      "value": {
+        "low": 1,
+        "best": 2,
+        "high": 4
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
+        "url": "https://cl-eval.github.io/",
+        "retrieved": "2026-12-08",
+        "quote": "current evaluation practices structurally ignore the behavioural trajectory of a system that continues to learn"
+      },
+      "explainer": "From a published drift measurement or a re-evaluation proposal to a change: a company whose system drifts can roll back an update at once, but the main effect, companies and AI security institutes writing re-evaluation triggers into their safety frameworks and tests, takes a framework revision or two, and part of the work waits for learning in the weights to ship. Anchor: the closest academic paper (May 2026) proposes the practice and finds none in place. 2 years, our judgment, from 1 to 4."
+    },
+    {
+      "id": "ai_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "AI: years from the spending until the work cuts the risk",
+      "format": "number",
+      "unit": "years",
+      "explainer": "From the gift to the evaluations' effect on the risk: the average dollar's wait until it is spent plus an evaluation's lag to the companies' training and to the models' use in safety work (the two rows above), about {{row:ai_years_until_effect}} years; discounted at the shared rate.",
+      "formula": "spend_mean_wait + eval_effect_lag"
+    },
+    {
+      "id": "ai_discounted_years",
+      "section": "effect",
+      "label": "AI: discounted years the cut counts",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -ai_years_until_effect",
+      "unit": "years",
+      "explainer": ""
+    },
+    {
+      "id": "ai_deaths_averted",
+      "section": "effect",
+      "label": "AI: deaths averted by the work (expected, before adjustments)",
+      "format": "small",
+      "formula": "ai_work_dollars / 1e6 * ai_deaths_per_million * ai_discounted_years",
+      "unit": "deaths",
+      "explainer": "Deaths in AI catastrophes averted by the charity's AI work in the years counted: its dollars of work at a typical project's cut per $1 million, while the cut counts, discounted (expected, before adjustments)."
+    },
+    {
+      "id": "ai_future_dalys",
+      "section": "effect",
+      "label": "AI: future healthy years kept (expected, before adjustments)",
+      "format": "number",
+      "formula": "ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years",
+      "unit": "DALYs",
+      "never_started": true,
+      "explainer": "Future healthy years kept by the charity's AI work, counted only where the slider for lives that never start is above 0 (expected, before adjustments)."
+    },
+    {
+      "id": "bio_extinction_per_year",
+      "section": "effect",
+      "label": "Pandemics: yearly chance of a catastrophe that ends humanity's future",
+      "format": "small",
+      "formula": "$bio_catastrophe_chance / forecast_years",
+      "unit": "per year",
+      "explainer": "The shared chance by 2100 spread over the forecasts' years (@catastrophe, from the Existential Risk Persuasion Tournament). Fixed; don't edit."
+    },
+    {
+      "id": "bio_catastrophe_per_year",
+      "section": "effect",
+      "label": "Pandemics: yearly chance of a catastrophe the world survives (over 10% of people die)",
+      "format": "small",
+      "formula": "max(0, @catastrophe.bio_catastrophe_by_2100 - $bio_catastrophe_chance) / forecast_years",
+      "unit": "per year",
+      "explainer": "The tournament's catastrophes (over 10% of the people alive die within five years) less the extinction-level ones, per year. Fixed; don't edit."
+    },
+    {
+      "id": "bio_smaller_per_year",
+      "section": "effect",
+      "label": "Pandemics: yearly chance of a smaller catastrophe (a COVID-scale pandemic)",
+      "format": "small",
+      "formula": "@catastrophe.pandemic_probability_covid_scale",
+      "unit": "per year",
+      "explainer": "The shared yearly chance of a pandemic as deadly as COVID-19 (@catastrophe.pandemic_probability_covid_scale). Fixed."
+    },
+    {
+      "id": "bio_smaller_deaths",
+      "section": "effect",
+      "label": "Pandemics: deaths in a smaller catastrophe",
+      "format": "integer",
+      "formula": "@catastrophe.covid_excess_deaths",
+      "unit": "deaths",
+      "explainer": "WHO's excess deaths of COVID-19's first two years (@catastrophe.covid_excess_deaths). Fixed."
+    },
+    {
+      "id": "bio_deaths_if_catastrophe",
+      "section": "effect",
+      "label": "Pandemics: deaths in a catastrophe the world survives",
+      "format": "integer",
+      "formula": "@catastrophe.world_population_now * @catastrophe.bio_catastrophe_death_share",
+      "unit": "deaths",
+      "explainer": "Everyone alive × the shared share such a catastrophe kills (over the tournament's 10% threshold; @catastrophe.<area>_catastrophe_death_share). Fixed."
+    },
+    {
+      "id": "bio_deaths_per_year",
+      "section": "effect",
+      "label": "Pandemics: expected deaths a year from these catastrophes",
+      "format": "number",
+      "formula": "bio_extinction_per_year * deaths_if_extinct + bio_catastrophe_per_year * bio_deaths_if_catastrophe + bio_smaller_per_year * bio_smaller_deaths",
+      "unit": "deaths / year",
+      "explainer": "Each size's yearly chance × the people it kills."
+    },
+    {
+      "id": "bio_future_per_year",
+      "section": "effect",
+      "label": "Pandemics: expected future healthy years lost a year (extinction-level)",
+      "format": "number",
+      "formula": "bio_extinction_per_year * future_dalys_if_extinct",
+      "unit": "DALYs / year",
+      "explainer": "Only a catastrophe that ends humanity's future takes the future; the world recovers from the others."
+    },
+    {
+      "id": "bio_deaths_per_million",
+      "section": "effect",
+      "label": "Pandemics: deaths averted a year by a typical $1 million of work, while its cut counts",
+      "format": "small",
+      "formula": "@catastrophe.bio_extinction_cut_per_million * bio_extinction_per_year * deaths_if_extinct + @catastrophe.bio_catastrophe_cut_per_million * (bio_catastrophe_per_year * bio_deaths_if_catastrophe + bio_smaller_per_year * bio_smaller_deaths)",
+      "unit": "deaths / year / $1M",
+      "explainer": "The share of each yearly risk a typical $1 million of work in the area removes (Rethink Priorities' cross-cause model, its backfire step included; shared), × the deaths that risk carries. The catastrophe figure also applies to the smaller size. Fixed; don't edit."
+    },
+    {
+      "id": "bio_future_per_million",
+      "section": "effect",
+      "label": "Pandemics: future healthy years kept a year by a typical $1 million of work",
+      "format": "small",
+      "formula": "@catastrophe.bio_extinction_cut_per_million * bio_future_per_year",
+      "unit": "DALYs / year / $1M",
+      "explainer": ""
+    },
+    {
+      "id": "bio_covid_scale_share",
+      "section": "effect",
+      "label": "Pandemics: share of those deaths averted that are in a COVID-scale pandemic",
+      "format": "percent",
+      "formula": "@catastrophe.bio_catastrophe_cut_per_million * bio_smaller_per_year * bio_smaller_deaths / bio_deaths_per_million",
+      "explainer": "The COVID-scale size's part of the deaths a typical $1 million of pandemic work averts: valued at COVID-19's age mix (covid_value_per_death), the rest at the world's. Fixed; don't edit."
+    },
+    {
+      "id": "bio_cost_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Pandemics: share of the cost spent on work against pandemics risk (research, evaluations, convening, advocacy)",
+      "format": "percent",
+      "value": 0,
+      "kind": "observed",
+      "source": {
+        "title": "The owner's list of AI safety project ideas (charityevals, Ideas page; one-line pitches with no public write-up)",
+        "url": "https://charityevals.org/ideas",
+        "retrieved": "2026-12-08",
+        "page": "The owner's ideas: AI safety projects (a one-line pitch per idea; the programme's branches are this model's reading of it)"
+      },
+      "explainer": "0: the charity does no pandemic work; it re-evaluates AI systems that change after release only."
+    },
+    {
+      "id": "bio_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Pandemics: years from the spending until the work cuts the risk",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Unused: the charity does no pandemic work (bio_cost_share 0), so this branch's weight is 0 and the value does not move the result; the family's neutral wait is kept."
+    },
+    {
+      "id": "bio_discounted_years",
+      "section": "effect",
+      "label": "Pandemics: discounted years the cut counts",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -bio_years_until_effect",
+      "unit": "years",
+      "explainer": ""
+    },
+    {
+      "id": "bio_deaths_averted",
+      "section": "effect",
+      "label": "Pandemics: deaths averted by the work (expected, before adjustments)",
+      "format": "small",
+      "formula": "cost_total * bio_cost_share / 1e6 * bio_deaths_per_million * bio_discounted_years",
+      "unit": "deaths",
+      "explainer": ""
+    },
+    {
+      "id": "bio_future_dalys",
+      "section": "effect",
+      "label": "Pandemics: future healthy years kept (expected, before adjustments)",
+      "format": "number",
+      "formula": "cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years",
+      "unit": "DALYs",
+      "never_started": true,
+      "explainer": ""
+    },
+    {
+      "id": "nuclear_extinction_per_year",
+      "section": "effect",
+      "label": "Nuclear war: yearly chance of a catastrophe that ends humanity's future",
+      "format": "small",
+      "formula": "$nuclear_catastrophe_chance / forecast_years",
+      "unit": "per year",
+      "explainer": "The shared chance by 2100 spread over the forecasts' years (@catastrophe, from the Existential Risk Persuasion Tournament). Fixed; don't edit."
+    },
+    {
+      "id": "nuclear_catastrophe_per_year",
+      "section": "effect",
+      "label": "Nuclear war: yearly chance of a catastrophe the world survives (over 10% of people die)",
+      "format": "small",
+      "formula": "max(0, @catastrophe.nuclear_catastrophe_by_2100 - $nuclear_catastrophe_chance) / forecast_years",
+      "unit": "per year",
+      "explainer": "The tournament's catastrophes (over 10% of the people alive die within five years) less the extinction-level ones, per year. Fixed; don't edit."
+    },
+    {
+      "id": "nuclear_smaller_per_year",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Nuclear war: yearly chance of a smaller catastrophe",
+      "format": "small",
+      "value": 0,
+      "kind": "observed",
+      "unit": "per year",
+      "explainer": "Unused: the charity does no nuclear work.",
+      "source": {
+        "title": "The owner's list of AI safety project ideas (charityevals, Ideas page; one-line pitches with no public write-up)",
+        "url": "https://charityevals.org/ideas",
+        "retrieved": "2026-12-08",
+        "page": "The owner's ideas: AI safety projects (a one-line pitch per idea; the programme's branches are this model's reading of it)"
+      }
+    },
+    {
+      "id": "nuclear_smaller_deaths",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Nuclear war: deaths in a smaller catastrophe",
+      "format": "integer",
+      "value": 0,
+      "kind": "observed",
+      "unit": "deaths",
+      "explainer": "0: the row above is 0.",
+      "source": {
+        "title": "The owner's list of AI safety project ideas (charityevals, Ideas page; one-line pitches with no public write-up)",
+        "url": "https://charityevals.org/ideas",
+        "retrieved": "2026-12-08",
+        "page": "The owner's ideas: AI safety projects (a one-line pitch per idea; the programme's branches are this model's reading of it)"
+      }
+    },
+    {
+      "id": "nuclear_deaths_if_catastrophe",
+      "section": "effect",
+      "label": "Nuclear war: deaths in a catastrophe the world survives",
+      "format": "integer",
+      "formula": "@catastrophe.world_population_now * @catastrophe.nuclear_catastrophe_death_share",
+      "unit": "deaths",
+      "explainer": "Everyone alive × the shared share such a catastrophe kills (over the tournament's 10% threshold; @catastrophe.<area>_catastrophe_death_share). Fixed."
+    },
+    {
+      "id": "nuclear_deaths_per_year",
+      "section": "effect",
+      "label": "Nuclear war: expected deaths a year from these catastrophes",
+      "format": "number",
+      "formula": "nuclear_extinction_per_year * deaths_if_extinct + nuclear_catastrophe_per_year * nuclear_deaths_if_catastrophe + nuclear_smaller_per_year * nuclear_smaller_deaths",
+      "unit": "deaths / year",
+      "explainer": "Each size's yearly chance × the people it kills."
+    },
+    {
+      "id": "nuclear_future_per_year",
+      "section": "effect",
+      "label": "Nuclear war: expected future healthy years lost a year (extinction-level)",
+      "format": "number",
+      "formula": "nuclear_extinction_per_year * future_dalys_if_extinct",
+      "unit": "DALYs / year",
+      "explainer": "Only a catastrophe that ends humanity's future takes the future; the world recovers from the others."
+    },
+    {
+      "id": "nuclear_deaths_per_million",
+      "section": "effect",
+      "label": "Nuclear war: deaths averted a year by a typical $1 million of work, while its cut counts",
+      "format": "small",
+      "formula": "@catastrophe.nuclear_extinction_cut_per_million * nuclear_extinction_per_year * deaths_if_extinct + @catastrophe.nuclear_catastrophe_cut_per_million * (nuclear_catastrophe_per_year * nuclear_deaths_if_catastrophe + nuclear_smaller_per_year * nuclear_smaller_deaths)",
+      "unit": "deaths / year / $1M",
+      "explainer": "The share of each yearly risk a typical $1 million of work in the area removes (Rethink Priorities' cross-cause model, its backfire step included; shared), × the deaths that risk carries. The catastrophe figure also applies to the smaller size. Fixed; don't edit."
+    },
+    {
+      "id": "nuclear_future_per_million",
+      "section": "effect",
+      "label": "Nuclear war: future healthy years kept a year by a typical $1 million of work",
+      "format": "small",
+      "formula": "@catastrophe.nuclear_extinction_cut_per_million * nuclear_future_per_year",
+      "unit": "DALYs / year / $1M",
+      "explainer": ""
+    },
+    {
+      "id": "nuclear_cost_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Nuclear war: share of the cost spent on work against nuclear war risk (research, evaluations, convening, advocacy)",
+      "format": "percent",
+      "value": 0,
+      "kind": "observed",
+      "source": {
+        "title": "The owner's list of AI safety project ideas (charityevals, Ideas page; one-line pitches with no public write-up)",
+        "url": "https://charityevals.org/ideas",
+        "retrieved": "2026-12-08",
+        "page": "The owner's ideas: AI safety projects (a one-line pitch per idea; the programme's branches are this model's reading of it)"
+      },
+      "explainer": "0: the charity does no nuclear work; it re-evaluates AI systems that change after release only."
+    },
+    {
+      "id": "nuclear_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Nuclear war: years from the spending until the work cuts the risk",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Unused: the charity does no nuclear work (nuclear_cost_share 0), so this branch's weight is 0 and the value does not move the result; the family's neutral wait is kept."
+    },
+    {
+      "id": "nuclear_discounted_years",
+      "section": "effect",
+      "label": "Nuclear war: discounted years the cut counts",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -nuclear_years_until_effect",
+      "unit": "years",
+      "explainer": ""
+    },
+    {
+      "id": "nuclear_deaths_averted",
+      "section": "effect",
+      "label": "Nuclear war: deaths averted by the work (expected, before adjustments)",
+      "format": "small",
+      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_deaths_per_million * nuclear_discounted_years",
+      "unit": "deaths",
+      "explainer": ""
+    },
+    {
+      "id": "nuclear_future_dalys",
+      "section": "effect",
+      "label": "Nuclear war: future healthy years kept (expected, before adjustments)",
+      "format": "number",
+      "formula": "cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years",
+      "unit": "DALYs",
+      "never_started": true,
+      "explainer": ""
+    },
+    {
+      "id": "climate_cost_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Climate: share of the cost spent on climate work (an option: 0 where there is none)",
+      "format": "percent",
+      "value": 0,
+      "kind": "observed",
+      "explainer": "0: the charity does no climate work; it re-evaluates AI systems that change after release only.",
+      "source": {
+        "title": "The owner's list of AI safety project ideas (charityevals, Ideas page; one-line pitches with no public write-up)",
+        "url": "https://charityevals.org/ideas",
+        "retrieved": "2026-12-08",
+        "page": "The owner's ideas: AI safety projects (a one-line pitch per idea; the programme's branches are this model's reading of it)"
+      }
+    },
+    {
+      "id": "climate_value_per_dollar",
+      "section": "effect",
+      "label": "Climate: value of a dollar of typical climate work (units of value)",
+      "format": "small",
+      "formula": "#cause:climate",
+      "unit": "units of value / $",
+      "explainer": "The site's own climate average: the equal-weight mean of the climate charities on the rankings, per dollar, in units of value (its tonnes already valued by the climate skeleton, normalization.md 2.5, 2.8). Not a Rethink figure or a bridge of the model's own. Fixed."
+    },
+    {
+      "id": "climate_uov",
+      "section": "effect",
+      "label": "Climate: value of the climate work (units of value, before adjustments)",
+      "format": "number",
+      "formula": "cost_total * climate_cost_share * climate_value_per_dollar",
+      "unit": "UoV",
+      "explainer": "The climate spending × a typical climate dollar's value; how far this charity's climate work beats or trails a typical dollar is climate_evidence_adj. The average already counts its own wait and years."
+    },
+    {
+      "id": "pol_cost_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Policy win: share of the cost spent on the campaign that won it",
+      "format": "percent",
+      "value": 0,
+      "kind": "observed",
+      "source": {
+        "title": "The owner's list of AI safety project ideas (charityevals, Ideas page; one-line pitches with no public write-up)",
+        "url": "https://charityevals.org/ideas",
+        "retrieved": "2026-12-08",
+        "page": "The owner's ideas: AI safety projects (a one-line pitch per idea; the programme's branches are this model's reading of it)"
+      },
+      "explainer": "0: the charity campaigns for no law or standard; its measurements act through the companies' and security institutes' own evaluation practice, valued as field work in the AI branch. Re-evaluation written into rules is a route left out (gaps)."
+    },
+    {
+      "id": "scale_share_if_running",
+      "section": "reach",
+      "label": "Share of the hoped-for reach a running new charity gets",
+      "format": "percent",
+      "formula": "@meta.success_chance_new_org / @new_charity.survival_chance",
+      "explainer": "The shared chance of success for a new organisation (facts: meta.success_chance_new_org) over the shared chance it keeps running (new_charity.survival_chance): of the new charities that keep going, some become the group companies and security institutes ask about re-evaluation, and some stay small. The closing itself is the success step's single event below, so the expected success is the one shared chance."
+    },
+    {
+      "id": "ai_work_dollars",
+      "section": "reach",
+      "label": "Dollars of AI risk work the charity does, at the reach a running new charity gets (US dollars)",
+      "format": "usd",
+      "formula": "cost_total * ai_cost_share * scale_share_if_running",
+      "explainer": "The family's reach for field work is the money spent on it, valued below at a typical project's cut in the risk per dollar; the budget's ramp-up is in cost_total, year by year. A running new charity that stays smaller than hoped tracks fewer systems and is read by fewer companies, so its work counts at the shared share of the hoped-for reach (scale_share_if_running); the charity closing is the success step's event."
+    },
+    {
+      "id": "pol_wins",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Policy win: wins of this kind in the year",
+      "format": "integer",
+      "value": 0,
+      "kind": "observed",
+      "source": {
+        "title": "The owner's list of AI safety project ideas (charityevals, Ideas page; one-line pitches with no public write-up)",
+        "url": "https://charityevals.org/ideas",
+        "retrieved": "2026-12-08",
+        "page": "The owner's ideas: AI safety projects (a one-line pitch per idea; the programme's branches are this model's reading of it)"
+      },
+      "explainer": "0: no specific policy win is modelled (pol_cost_share 0)."
+    },
+    {
+      "id": "pol_p_success",
+      "domain": "share",
+      "section": "effect",
+      "label": "Policy win: chance it happens because of this work",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.3,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the model counts no specific policy win (pol_wins 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept.",
+      "single_event": true
+    },
+    {
+      "id": "pol_relative_cut",
+      "domain": "share",
+      "section": "effect",
+      "label": "Policy win: share of the area's yearly risk it removes while in force",
+      "format": "percent",
+      "value": {
+        "low": 0.001,
+        "best": 0.01,
+        "high": 0.05
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the model counts no specific policy win (pol_wins 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "pol_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Policy win: years until it takes effect",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 1,
+        "high": 3
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Unused: the model counts no specific policy win (pol_wins 0), so this branch's weight is 0 and the value does not move the result; the family's neutral wait is kept."
+    },
+    {
+      "id": "pol_discounted_years",
+      "section": "effect",
+      "label": "Policy win: discounted years the cut counts",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * (1 + $discount_rate) ^ -pol_years_until_effect",
+      "unit": "years",
+      "explainer": ""
+    },
+    {
+      "id": "pol_deaths_per_year",
+      "section": "effect",
+      "label": "Policy win: expected deaths a year from the area's catastrophes",
+      "format": "number",
+      "formula": "ai_deaths_per_year",
+      "unit": "deaths / year",
+      "explainer": "Unused (pol_wins 0); pointed at the AI area, the only one the charity works on."
+    },
+    {
+      "id": "pol_future_per_year",
+      "section": "effect",
+      "label": "Policy win: expected future healthy years lost a year in the area",
+      "format": "number",
+      "formula": "ai_future_per_year",
+      "unit": "DALYs / year",
+      "explainer": "Unused (pol_wins 0); pointed at the AI area, the only one the charity works on."
+    },
+    {
+      "id": "pol_deaths_averted",
+      "section": "effect",
+      "label": "Policy win: deaths averted (expected, before adjustments)",
+      "format": "small",
+      "formula": "pol_wins * pol_p_success * pol_relative_cut * pol_deaths_per_year * pol_discounted_years",
+      "unit": "deaths",
+      "explainer": ""
+    },
+    {
+      "id": "pol_future_dalys",
+      "section": "effect",
+      "label": "Policy win: future healthy years kept (expected, before adjustments)",
+      "format": "number",
+      "formula": "pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years",
+      "unit": "DALYs",
+      "never_started": true,
+      "explainer": ""
+    },
+    {
+      "id": "fb_cost_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Field-building: share of the cost spent training or placing people",
+      "format": "percent",
+      "value": 0,
+      "kind": "observed",
+      "explainer": "0: the charity runs no training or placement programme.",
+      "source": {
+        "title": "The owner's list of AI safety project ideas (charityevals, Ideas page; one-line pitches with no public write-up)",
+        "url": "https://charityevals.org/ideas",
+        "retrieved": "2026-12-08",
+        "page": "The owner's ideas: AI safety projects (a one-line pitch per idea; the programme's branches are this model's reading of it)"
+      }
+    },
+    {
+      "id": "fb_people",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Field-building: people trained or placed in the year",
+      "format": "integer",
+      "value": 0,
+      "kind": "observed",
+      "explainer": "0: no training or placement programme (fb_cost_share 0).",
+      "source": {
+        "title": "The owner's list of AI safety project ideas (charityevals, Ideas page; one-line pitches with no public write-up)",
+        "url": "https://charityevals.org/ideas",
+        "retrieved": "2026-12-08",
+        "page": "The owner's ideas: AI safety projects (a one-line pitch per idea; the programme's branches are this model's reading of it)"
+      }
+    },
+    {
+      "id": "fb_share_working",
+      "domain": "share",
+      "section": "effect",
+      "label": "Field-building: share who go on to work on these risks because of it",
+      "format": "percent",
+      "value": {
+        "low": 0.05,
+        "best": 0.2,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity trains or places no one as a programme (fb_people 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "fb_work_years",
+      "section": "effect",
+      "label": "Field-building: years each stays in the work",
+      "format": "number",
+      "formula": "@catastrophe.field_work_years",
+      "unit": "years",
+      "explainer": "The shared figure (@catastrophe.field_work_years), one for every model; discounted at the shared rate. Fixed."
+    },
+    {
+      "id": "fb_work_dollars",
+      "section": "effect",
+      "label": "Field-building: the alumni's added work, in dollars of typical work",
+      "format": "usd",
+      "formula": "fb_people * fb_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year",
+      "explainer": "Work-years added × what a year of such work costs its employer (@catastrophe.cost_per_work_year), so it is valued at the area's typical dollar."
+    },
+    {
+      "id": "fb_credit_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Field-building: the training's share among those who trained or placed the same people",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity trains or places no one as a programme (fb_people 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "fb_deaths_per_million",
+      "section": "effect",
+      "label": "Field-building: deaths averted a year by a typical $1 million of the alumni's work",
+      "format": "small",
+      "formula": "ai_deaths_per_million",
+      "unit": "deaths / year / $1M",
+      "explainer": "Unused (fb_people 0); pointed at the AI area, the only one the charity works on."
+    },
+    {
+      "id": "fb_future_per_million",
+      "section": "effect",
+      "label": "Field-building: future healthy years kept a year by a typical $1 million of the alumni's work",
+      "format": "small",
+      "formula": "ai_future_per_million",
+      "unit": "DALYs / year / $1M",
+      "explainer": "Unused (fb_people 0); pointed at the AI area, the only one the charity works on."
+    },
+    {
+      "id": "fb_deaths_averted",
+      "section": "effect",
+      "label": "Field-building: deaths averted (expected, before adjustments)",
+      "format": "small",
+      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "unit": "deaths",
+      "explainer": ""
+    },
+    {
+      "id": "fb_future_dalys",
+      "section": "effect",
+      "label": "Field-building: future healthy years kept (expected, before adjustments)",
+      "format": "number",
+      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "unit": "DALYs",
+      "never_started": true,
+      "explainer": ""
+    },
+    {
+      "id": "cost_shares_total",
+      "section": "effect",
+      "label": "Check: the cost shares add up to all the modelled spending",
+      "format": "percent",
+      "formula": "ai_cost_share + bio_cost_share + nuclear_cost_share + climate_cost_share + pol_cost_share + fb_cost_share",
+      "explainer": "Must be 1: every dollar of the modelled programme is in exactly one branch."
+    },
+    {
+      "id": "deaths_averted",
+      "section": "effect",
+      "label": "Deaths averted, every branch (expected, before adjustments)",
+      "format": "small",
+      "formula": "ai_deaths_averted + bio_deaths_averted + nuclear_deaths_averted + pol_deaths_averted + fb_deaths_averted",
+      "unit": "deaths",
+      "explainer": ""
+    },
+    {
+      "id": "covid_scale_deaths_averted",
+      "section": "effect",
+      "label": "Deaths averted that are in a COVID-scale pandemic (a part of deaths_averted)",
+      "format": "small",
+      "formula": "bio_deaths_averted * bio_covid_scale_share",
+      "unit": "deaths",
+      "explainer": "A natural or zoonotic pandemic on COVID's scale kills mostly older people, so its deaths are valued at COVID-19's age mix; every other size (a catastrophe that kills a share of the world, extinction) at the world's. A policy or field-building branch pointed at the pandemic area adds its deaths averted × bio_covid_scale_share here. Fixed."
+    },
+    {
+      "id": "covid_value_per_death",
+      "section": "effect",
+      "label": "Value of a death averted in a COVID-scale pandemic (units of value)",
+      "format": "number",
+      "formula": "(@death_ages.covid_scale_share_under5 * @moral_weights.uov_per_death_under5 + (1 - @death_ages.covid_scale_share_under5) * (@death_ages.covid_scale_share_5_14_of_over5 * @moral_weights.uov_per_death_age_5_14 + (1 - @death_ages.covid_scale_share_5_14_of_over5) * (@death_ages.covid_scale_share_15_49_of_over15 * @moral_weights.uov_per_death_age_15_49 + (1 - @death_ages.covid_scale_share_15_49_of_over15) * @moral_weights.uov_per_death_age_50_74))) * $life_value_multiplier",
+      "unit": "units of value",
+      "explainer": "As value_per_death, with the shared COVID-scale age mix (@death_ages.covid_scale_*): the one value of a death by age. Fixed.",
+      "descendants": false
+    },
+    {
+      "id": "future_dalys_averted",
+      "section": "effect",
+      "label": "Future healthy years kept, every branch (expected, before adjustments)",
+      "format": "number",
+      "formula": "ai_future_dalys + bio_future_dalys + nuclear_future_dalys + pol_future_dalys + fb_future_dalys",
+      "unit": "DALYs",
+      "explainer": ""
+    },
+    {
+      "id": "future_animal_harm",
+      "section": "effect",
+      "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
+      "format": "number",
+      "formula": "-((ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "unit": "DALYs",
+      "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
+      "side_effect": "added"
+    },
+    {
+      "id": "dalys_per_death_value",
+      "section": "adjustments",
+      "label": "Healthy years per unit of value of the deaths averted (for the weights below)",
+      "format": "small",
+      "formula": "dalys_from_uov / uov_bridged * (1 + @catastrophe.nondeath_losses_vs_deaths)",
+      "explainer": "The bridge's healthy years per unit of value, over all value in the bridge (deaths and any other branch valued in units of value, such as a government's), scaled back to a death's own value: turns each branch's deaths into healthy years for the weights. Fixed."
+    },
+    {
+      "id": "w_ai",
+      "section": "adjustments",
+      "label": "Weight: healthy years from the AI work (before adjustments)",
+      "format": "number",
+      "formula": "ai_deaths_averted * value_per_death * dalys_per_death_value + ai_future_dalys",
+      "unit": "DALYs",
+      "explainer": "The branch's deaths averted in healthy years, plus its future healthy years kept: the weight its adjustments carry. Fixed."
+    },
+    {
+      "id": "w_bio",
+      "section": "adjustments",
+      "label": "Weight: healthy years from the pandemic work (before adjustments)",
+      "format": "number",
+      "formula": "bio_deaths_averted * ((1 - bio_covid_scale_share) * value_per_death + bio_covid_scale_share * covid_value_per_death) * dalys_per_death_value + bio_future_dalys",
+      "unit": "DALYs",
+      "explainer": "The branch's deaths averted in healthy years (the COVID-scale part at COVID-19's age mix), plus its future healthy years kept: the weight its adjustments carry. Fixed."
+    },
+    {
+      "id": "w_nuclear",
+      "section": "adjustments",
+      "label": "Weight: healthy years from the nuclear work (before adjustments)",
+      "format": "number",
+      "formula": "nuclear_deaths_averted * value_per_death * dalys_per_death_value + nuclear_future_dalys",
+      "unit": "DALYs",
+      "explainer": "The branch's deaths averted in healthy years, plus its future healthy years kept: the weight its adjustments carry. Fixed."
+    },
+    {
+      "id": "w_climate",
+      "section": "adjustments",
+      "label": "Weight: healthy years from the climate work (before adjustments)",
+      "format": "number",
+      "formula": "climate_uov * dalys_per_death_value",
+      "unit": "DALYs",
+      "explainer": "The branch's value in healthy years, by the same bridge: the weight its adjustments carry. Fixed."
+    },
+    {
+      "id": "w_pol",
+      "section": "adjustments",
+      "label": "Weight: healthy years from the policy win (before adjustments)",
+      "format": "number",
+      "formula": "pol_deaths_averted * value_per_death * dalys_per_death_value + pol_future_dalys",
+      "unit": "DALYs",
+      "explainer": "The branch's deaths averted in healthy years (a policy or field-building branch pointed at pandemics: its deaths at w_bio's mix, as in covid_scale_deaths_averted), plus its future healthy years kept: the weight its adjustments carry. Fixed."
+    },
+    {
+      "id": "w_fb",
+      "section": "adjustments",
+      "label": "Weight: healthy years from the people trained (before adjustments)",
+      "format": "number",
+      "formula": "fb_deaths_averted * value_per_death * dalys_per_death_value + fb_future_dalys",
+      "unit": "DALYs",
+      "explainer": "The branch's deaths averted in healthy years (a policy or field-building branch pointed at pandemics: its deaths at w_bio's mix, as in covid_scale_deaths_averted), plus its future healthy years kept: the weight its adjustments carry. Fixed."
+    },
+    {
+      "id": "w_total",
+      "section": "adjustments",
+      "label": "Weight: healthy years from every branch (before adjustments)",
+      "format": "number",
+      "formula": "w_ai + w_bio + w_nuclear + w_climate + w_pol + w_fb",
+      "unit": "DALYs",
+      "explainer": ""
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "adjustments",
+      "label": "This charity's share of the good done with money, work or budgets it brings in",
+      "format": "percent",
+      "formula": "$mobiliser_share",
+      "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): here the AI companies' and security institutes' own work when they re-evaluate or roll back a system after a drift finding. The charity is credited this share of the good done with them; the rest stays with those who do the work. Fixed."
+    },
+    {
+      "id": "catastrophe_relevant_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the work that bears on catastrophic risk",
+      "format": "percent",
+      "value": {
+        "low": 0.45,
+        "best": 0.65,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Chen, Zaharia and Zou (2023), How is ChatGPT's behavior changing over time?, arXiv:2307.09009",
+        "url": "https://arxiv.org/abs/2307.09009",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Most of the value of tracking drift is in catching a system that loses its safeguards, gains dangerous capability or drifts towards deception as it learns, before it does harm. The rest catches everyday regressions (a system getting worse at a task, more sycophantic, leaking a user's memory to another), which matter to users but not to catastrophes; observed drift in deployed models so far is mostly of this kind (Chen, Zaharia and Zou 2023). 65%, our judgment, from 45% to 85%."
+    },
+    {
+      "id": "learning_deployed_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the work's value that holds given how far deployed systems learn in the years counted",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.55,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
+        "url": "https://cl-eval.github.io/",
+        "retrieved": "2026-12-08",
+        "quote": "post-deployment weight modification under research"
+      },
+      "explainer": "The pitch assumes labs ship models that keep learning. By December 2026 deployed systems already change through memory, learned skills, retrieval and customer fine-tuning, and companies update the model behind a name every few months, but no frontier company was found to ship learning in the weights from use; the closest academic paper calls it 'under research'. Re-evaluation of memory and frequent updates has value now; the bigger part of the work pays off only if weight-level learning ships within the years counted. 55%, our judgment, from 25% (no frontier system learns in its weights before the five years end, so the work mostly prepares) to 85% (it ships within two years). Not the charity's success, which is the success step; this is whether the problem it measures arrives in time."
+    },
+    {
+      "id": "eval_uptake_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Uptake of the evaluations against a typical small AI safety project",
+      "format": "multiple",
+      "value": {
+        "low": 0.25,
+        "best": 0.9,
+        "high": 2.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
+        "url": "https://cl-eval.github.io/",
+        "retrieved": "2026-12-08",
+        "quote": "deployment-time monitors"
+      },
+      "explainer": "How far a typical small AI safety project's cut in the risk per dollar applies to a dollar of this work that bears on catastrophes, for a charity that gets going. For: (1) the gap is real: release evaluations measure a fixed checkpoint and deployment monitors are calibrated on it (Pacchiardi et al. 2026), while a few fine-tuning examples remove safeguards (Qi et al. 2023) and narrow learning can produce broad misalignment (Betley et al. 2025); (2) companies' safety frameworks already ask for re-evaluation after significant changes, so a measured trigger fits a slot they have. Against: (1) companies control their own updates and may re-run their suites anyway once they ship learning in the weights; (2) an outsider sees closed systems only through their interfaces, not their weights or learning data. 0.9, our judgment, from 0.25 (companies re-run their own suites and ignore outside measures) to 2.5 (re-evaluation triggers from this work enter the companies' frameworks and the security institutes' tests)."
+    },
+    {
+      "id": "ai_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "AI field work: how far the typical project's effect applies",
+      "format": "multiple",
+      "explainer": "How far a typical AI project's cut per dollar applies to the work: the share that bears on catastrophic risk × the share of its value that holds given how far deployed systems learn in the years counted × uptake against a typical project (the three rows above), about {{row:ai_evidence_adj}}.",
+      "formula": "catastrophe_relevant_share * learning_deployed_share * eval_uptake_adj"
+    },
+    {
+      "id": "bio_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Pandemic field work: how far the typical project's effect applies",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1.2
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity does no pandemic work (bio_cost_share 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "nuclear_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Nuclear field work: how far the typical project's effect applies",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1.2
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity does no nuclear work (nuclear_cost_share 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "climate_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Climate work: how far the typical project's effect applies",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1.2
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity does no climate work (climate_cost_share 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "pol_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Policy win: how far the typical project's effect applies",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1.2
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the model counts no specific policy win (pol_wins 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "fb_evidence_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Field-building: how far the typical project's effect applies",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1.2
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity trains or places no one as a programme (fb_people 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "ai_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "AI field work: share of the work no one else would have done now",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "The share of the work no one else would do in the years counted, testing the owner's 'nobody measures that drift yet'. Named work: (1) Pacchiardi and twelve co-authors at Cambridge, Oxford, Valencia, MIT, the Future of Life Institute and Stanford (May 2026) set out how to evaluate trajectories of systems that keep learning; it is a framework, not a standing measurement; (2) the companies re-evaluate their own models at each release and say their frameworks call for re-evaluation after significant changes; (3) academic papers measured drift in deployed models (Chen, Zaharia and Zou 2023) and in fine-tuned ones (Qi et al. 2023), one-off; (4) the AI security institutes test models before release, not after; (5) companies that sell fine-tuning screen customers' training data and re-check fine-tuned models for safety, which covers part of the drift customers cause. No one was found who measures drift standing, so the claim holds, but the companies will re-run their own suites once they ship learning in the weights. 50%, our judgment, from 30% (companies or a security institute track drift themselves) to 80%.",
+      "source": {
+        "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
+        "url": "https://cl-eval.github.io/",
+        "retrieved": "2026-12-08"
+      }
+    },
+    {
+      "id": "bio_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Pandemic field work: share of the work no one else would have done now",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity does no pandemic work (bio_cost_share 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "nuclear_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Nuclear field work: share of the work no one else would have done now",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity does no nuclear work (nuclear_cost_share 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "climate_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Climate work: share of the work no one else would have done now",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity does no climate work (climate_cost_share 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "pol_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Policy win: share of the work no one else would have done now",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the model counts no specific policy win (pol_wins 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "fb_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Field-building: share of the work no one else would have done now",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity trains or places no one as a programme (fb_people 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "ai_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "AI field work: this charity's share among those who worked for it",
+      "format": "percent",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "The charity's share, by resources, among the outside groups working on evaluating systems that change after release in the same years (the companies' own staff are adopters, counted in mobiliser_share): the academic group behind the trajectories framework and others writing on drift, about $0.6 million a year of researchers' time (our estimate), and the AI security institutes' work on post-release testing, about $0.6 million (our estimate): about $1.2 million against the charity's {{row:later_year_budget}} a year, about 50%, from 30% (others grow) to 70%. Our judgments; none publishes a breakdown.",
+      "source": {
+        "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
+        "url": "https://cl-eval.github.io/",
+        "retrieved": "2026-12-08"
+      }
+    },
+    {
+      "id": "ai_attribution_share",
+      "section": "adjustments",
+      "label": "AI field work: share of credit used",
+      "format": "percent",
+      "formula": "ai_attribution_share_shared * mobiliser_share",
+      "credit": "research",
+      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with those who carry out the result (docs/normalization.md 2.24). For a branch of the charity's own services, grants or purchases, drop mobiliser_share from the formula and set \"credit\": \"delivery\"."
+    },
+    {
+      "id": "bio_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Pandemic field work: this charity's share among those who worked for it",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity does no pandemic work (bio_cost_share 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "bio_attribution_share",
+      "section": "adjustments",
+      "label": "Pandemic field work: share of credit used",
+      "format": "percent",
+      "formula": "bio_attribution_share_shared * mobiliser_share",
+      "credit": "research",
+      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with those who carry out the result (docs/normalization.md 2.24). For a branch of the charity's own services, grants or purchases, drop mobiliser_share from the formula and set \"credit\": \"delivery\"."
+    },
+    {
+      "id": "nuclear_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Nuclear field work: this charity's share among those who worked for it",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity does no nuclear work (nuclear_cost_share 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "nuclear_attribution_share",
+      "section": "adjustments",
+      "label": "Nuclear field work: share of credit used",
+      "format": "percent",
+      "formula": "nuclear_attribution_share_shared * mobiliser_share",
+      "credit": "research",
+      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with those who carry out the result (docs/normalization.md 2.24). For a branch of the charity's own services, grants or purchases, drop mobiliser_share from the formula and set \"credit\": \"delivery\"."
+    },
+    {
+      "id": "climate_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Climate work: this charity's share among those who worked for it",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity does no climate work (climate_cost_share 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "climate_attribution_share",
+      "section": "adjustments",
+      "label": "Climate work: share of credit used",
+      "format": "percent",
+      "formula": "climate_attribution_share_shared * mobiliser_share",
+      "credit": "research",
+      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with those who carry out the result (docs/normalization.md 2.24). For a branch of the charity's own services, grants or purchases, drop mobiliser_share from the formula and set \"credit\": \"delivery\"."
+    },
+    {
+      "id": "pol_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Policy win: this charity's share among those who worked for it",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the model counts no specific policy win (pol_wins 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "pol_attribution_share",
+      "section": "adjustments",
+      "label": "Policy win: share of credit used",
+      "format": "percent",
+      "formula": "pol_attribution_share_shared * mobiliser_share",
+      "credit": "win",
+      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with those who carry out the result (docs/normalization.md 2.24). For a branch of the charity's own services, grants or purchases, drop mobiliser_share from the formula and set \"credit\": \"delivery\"."
+    },
+    {
+      "id": "fb_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Field-building: this charity's share among those who worked for it",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Unused: the charity trains or places no one as a programme (fb_people 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+    },
+    {
+      "id": "fb_attribution_share",
+      "section": "adjustments",
+      "label": "Field-building: share of credit used",
+      "format": "percent",
+      "formula": "fb_attribution_share_shared * mobiliser_share",
+      "credit": "research",
+      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with those who carry out the result (docs/normalization.md 2.24). For a branch of the charity's own services, grants or purchases, drop mobiliser_share from the formula and set \"credit\": \"delivery\"."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "How far the typical project's effect applies to this charity's work",
+      "format": "multiple",
+      "formula": "(w_ai * ai_evidence_adj + w_bio * bio_evidence_adj + w_nuclear * nuclear_evidence_adj + w_climate * climate_evidence_adj + w_pol * pol_evidence_adj + w_fb * fb_evidence_adj) / (w_total)",
+      "explainer": "Applied: each branch's own multiplier (<branch>_evidence_adj), weighted by the branches' healthy years (w_<branch>), so that evidence_adj × counterfactual_adj × attribution_share is each branch's own product weighted by its value, never by its spending. Fixed."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share of the work no one else would have done now",
+      "format": "percent",
+      "formula": "(w_ai * ai_evidence_adj * ai_counterfactual_adj + w_bio * bio_evidence_adj * bio_counterfactual_adj + w_nuclear * nuclear_evidence_adj * nuclear_counterfactual_adj + w_climate * climate_evidence_adj * climate_counterfactual_adj + w_pol * pol_evidence_adj * pol_counterfactual_adj + w_fb * fb_evidence_adj * fb_counterfactual_adj) / (w_total * evidence_adj)",
+      "explainer": "Applied: each branch's own share (<branch>_counterfactual_adj), weighted by the branches' healthy years (w_<branch>) after evidence_adj, so that evidence_adj × counterfactual_adj × attribution_share is each branch's own product weighted by its value, never by its spending. Fixed."
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "This charity's share of the resources behind the outcome",
+      "format": "percent",
+      "formula": "(w_ai * ai_evidence_adj * ai_counterfactual_adj * ai_attribution_share + w_bio * bio_evidence_adj * bio_counterfactual_adj * bio_attribution_share + w_nuclear * nuclear_evidence_adj * nuclear_counterfactual_adj * nuclear_attribution_share + w_climate * climate_evidence_adj * climate_counterfactual_adj * climate_attribution_share + w_pol * pol_evidence_adj * pol_counterfactual_adj * pol_attribution_share + w_fb * fb_evidence_adj * fb_counterfactual_adj * fb_attribution_share) / (w_total * evidence_adj * counterfactual_adj)",
+      "explainer": "Applied: each branch's own share (<branch>_attribution_share), weighted by the branches' healthy years (w_<branch>) after the earlier factors, so that evidence_adj × counterfactual_adj × attribution_share is each branch's own product weighted by its value, never by its spending. Fixed."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used",
+      "format": "percent",
+      "formula": "attribution_share_shared",
+      "explainer": "The charity's share of the resources behind the outcome; it applies whichever way credit is shared."
+    },
+    {
+      "id": "leverage_funging_adj",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Leverage and funging",
+      "format": "multiple",
+      "value": {
+        "low": 0.85,
+        "best": 1,
+        "high": 1.05
+      },
+      "kind": "judgment",
+      "explainer": "1: an idea model counts a dollar of the new charity's budget, and a new charity's first funders would not give less because another donor gave (the seed funder is the donor whose dollar is modelled, build-idea-cea I5); it takes no money from AI companies, so no company's spending is displaced. 0.85 to 1.05, the family's range."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured for this charity",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): no charity runs this yet, so no outcome of the work is measured; the branch rests on the research literature and judgment."
+    },
+    {
+      "id": "organisation_success",
+      "section": "adjustments",
+      "label": "Chance the new charity keeps going past its first two years",
+      "format": "percent",
+      "single_event": true,
+      "formula": "@new_charity.survival_chance",
+      "explainer": "The shared chance that a newly founded charity keeps running rather than closing within two years having done little (facts: new_charity.survival_chance), drawn as one event. A team that closes publishes no more measurements, so its whole output stops (build-idea-cea I4, direct form). A running charity that stays small is scale_share_if_running."
+    },
+    {
+      "id": "failure_money_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "What a charity that closes still achieves, as a share of success",
+      "format": "percent",
+      "value": 0,
+      "kind": "observed",
+      "source": {
+        "title": "Ambitious Impact's track record of its incubated charities, as used in its Better Futures Guide CEA (2025), 'Probability of Success' tab",
+        "url": "https://docs.google.com/spreadsheets/d/1YGItQcdngy4HXZw-oUjlOWTVgO06UseqXQ9TkO3XSJo/edit",
+        "cell": "Probability of Success!B28",
+        "quote": "About ⅕ shut down in their first 24 months without having a significant impact.",
+        "retrieved": "2026-11-29"
+      },
+      "explainer": "The failure branch of the shared success step. The charities that close do so 'without having a significant impact', so none of the modelled good; the meta models' 20% (facts: meta.failure_money_share) is the good of an organisation that is unsuccessful but runs on, which here is the smaller reach of scale_share_if_running."
+    },
+    {
+      "id": "failure_cost_share",
+      "section": "adjustments",
+      "label": "Share of the budget a failing charity spends",
+      "format": "percent",
+      "formula": "(budget_year_1 + (@new_charity.closing_years - 1) * later_year_budget) / total_expenses",
+      "explainer": "A charity that closes spends its first years' budget before it does: the shared years a closing new charity runs (facts: new_charity.closing_years, about two) out of the five counted."
+    },
+    {
+      "id": "success_adj",
+      "section": "adjustments",
+      "label": "Success step",
+      "format": "percent",
+      "formula": "(organisation_success + (1 - organisation_success) * failure_money_share) / (organisation_success + (1 - organisation_success) * failure_cost_share)",
+      "explainer": "The site's one success step for a not-yet-proven organisation (src/engine/moved-money.ts), word for word: the expected good over the expected spending, success and failure alike."
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined",
+      "format": "multiple",
+      "formula": "evidence_adj * counterfactual_adj * attribution_share * leverage_funging_adj * missing_data_adj * success_adj",
+      "explainer": "All adjustments combined, with the success step for a new charity."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Benefits not modelled, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": -0.06,
+        "best": 0.05,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "explainer": "Good and harm beyond the catastrophes counted, as a share of the modelled value: (+) everyday regressions caught (sycophancy, memory leaking between users, a system getting worse at its tasks), customers of fine-tuning services warned, re-evaluation written into procurement, about +8%, 0 to +20%; (-) false assurance: 'no drift found' over a short window may be leaned on for a longer one, about -3%, down to -8%. Net +5%, our judgment, -6% to +20%.",
+      "side_effect": "added"
+    },
+    {
+      "id": "speedup_harm_share",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Harm: speeding up dangerous capabilities, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": -0.12,
+        "best": -0.04,
+        "high": 0
+      },
+      "kind": "judgment",
+      "explainer": "Beyond a typical project's backfire (in the shared cut): tools and evidence that systems learning after release can be kept safe may make companies more willing to ship that learning sooner, a capability gain; and a cheaper way to check drift lowers the cost of shipping it. Not dangerous-capability work (the template's -10% to -30%), but more than a pure measurement. -4%, our judgment, down to -12%.",
+      "side_effect": "added"
+    },
+    {
+      "id": "hazard_harm_share",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Harm: information hazards and attention, as a share of modelled value",
+      "format": "percent",
+      "value": {
+        "low": -0.08,
+        "best": -0.025,
+        "high": 0
+      },
+      "kind": "judgment",
+      "explainer": "Beyond a typical project's backfire: published findings on which learning data wears safeguards away fastest are a recipe for an attacker who feeds a learning system (memory poisoning, poisoned fine-tuning data), so the charity publishes measures and triggers, not attack data. -2.5%, our judgment, down to -8%.",
+      "side_effect": "added",
+      "source": {
+        "title": "Qi et al. (2023), Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!, arXiv:2310.03693",
+        "url": "https://arxiv.org/abs/2310.03693",
+        "retrieved": "2026-12-08"
+      }
+    },
+    {
+      "id": "uov_bridged",
+      "section": "bridges",
+      "label": "Deaths averted (and losses beyond them, 0 by default) and the climate work, in GiveWell units of value (before adjustments)",
+      "format": "number",
+      "formula": "((deaths_averted - covid_scale_deaths_averted) * value_per_death + covid_scale_deaths_averted * covid_value_per_death) * (1 + @catastrophe.nondeath_losses_vs_deaths) + climate_uov",
+      "unit": "UoV",
+      "explainer": ""
+    },
+    {
+      "id": "dalys_from_uov",
+      "section": "bridges",
+      "label": "Deaths averted (and losses beyond them, 0 by default) and the climate work, in healthy years",
+      "format": "number",
+      "formula": "uov_bridged / ($uov_per_daly)",
+      "unit": "DALYs",
+      "explainer": "The bridge from UoV into healthy years (docs/normalization.md 2.6): fixed, don't edit."
+    },
+    {
+      "id": "dalys_direct",
+      "section": "outcome",
+      "label": "Healthy years counted directly (before adjustments)",
+      "format": "number",
+      "formula": "(future_dalys_averted + future_animal_harm)",
+      "unit": "DALYs",
+      "explainer": ""
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Years of healthy life",
+      "format": "number",
+      "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + speedup_harm_share + hazard_harm_share)",
+      "unit": "DALYs",
+      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments."
+    },
+    {
+      "id": "dalys_per_dollar",
+      "section": "outcome",
+      "label": "Years of healthy life per dollar",
+      "format": "small",
+      "formula": "outcome_total / cost_total",
+      "unit": "DALYs / $",
+      "explainer": ""
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of program cost",
+      "format": "percent",
+      "formula": "@staff_pay.share_research_policy",
+      "explainer": "The shared share of research and policy organisations' spending that is staff pay (facts: staff_pay.share_research_policy). This charity's own make-up gives about the same: at full size the founders' and research staff's cost is most of a budget of about {{row:later_year_budget}}, and compute is not pay, so the shared figure stands. It matters only with credit by share of resources on."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_research_policy",
+      "explainer": "The shared pay gap for research and policy work (facts: staff_pay.gap_research_policy): researchers able to fine-tune and evaluate large models could earn far more at AI companies; counted only where credit by share of resources is on."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)",
+      "explainer": ""
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))",
+      "explainer": ""
+    },
+    {
+      "id": "dalys_per_donor_dollar",
+      "section": "donor",
+      "label": "Years of healthy life per dollar you give",
+      "format": "small",
+      "formula": "dalys_per_dollar * donor_cost_share",
+      "unit": "Years of healthy life / $",
+      "explainer": ""
+    }
+  ],
+  "output": {
+    "row": "dalys_per_donor_dollar",
+    "unit": "daly",
+    "label": "Years of healthy life per dollar you give",
+    "native": {
+      "row": "dalys_per_dollar",
+      "unit": "daly"
+    }
+  }
+}
