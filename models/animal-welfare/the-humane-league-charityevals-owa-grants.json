@@ -3,7 +3,16 @@
   "name": "The Humane League: grants to Open Wing Alliance groups, THL UK and US policy groups (charityevals)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"GBR":0.865,"USA":0.014,"GHA":0.036,"BRA":0.032,"POL":0.03,"IDN":0.011,"EGY":0.007,"IND":0.005},
+  "beneficiaries": {
+    "GBR": 0.865,
+    "USA": 0.014,
+    "GHA": 0.036,
+    "BRA": 0.032,
+    "POL": 0.03,
+    "IDN": 0.011,
+    "EGY": 0.007,
+    "IND": 0.005
+  },
   "beneficiaries_note": "Our build: by share of the result (chicken pain days) at the defaults: the grant to THL UK (UK commitments, switches, the cage ban and the breed case, 86%), the US policy grants (1%), and the Open Wing Alliance grants abroad (12%) split by Schedule F's grant regions (Sub-Saharan Africa 30%, South America 26%, Europe outside the UK 25%, East Asia 9%, Middle East and North Africa 6%, South Asia 4%), each region at a stand-in country (Ghana, Brazil, Poland, Indonesia, Egypt, India; the review names wins in Ghana and Indonesia, the 990 in Poland).",
   "template": "corporate-campaign",
   "estimate_basis": "past_average",
@@ -88,7 +97,51 @@
       "explainer": "charityevals' standard step for every animal model. The shared SAD figures are Ambitious Impact's, which count each species' pain as a share of a person's with its own species weights. Here those weights come out and Rethink Priorities' go in, so every species is counted in days of a chicken's disabling pain. How a chicken compares with a person is the one animal slider."
     }
   ],
-  "story": {"sentence":"$1,000 funds other groups' campaigns for cage-free eggs and better broiler lives, sparing animals **{1000 * sads_per_donor_dollar} days of suffering**.","questions":{"ukbcc_coalition_share":"What share of the campaigners' resources behind the UK space commitments came from THL UK?","ukban_coalition_share":"What share of the resources behind a UK cage ban came from THL UK?"},"steps":[{"total":"1000|$","text":"given to The Humane League's grants to other groups"},{"op":"× {sads_per_donor_dollar}","text":"days of animals' suffering spared per dollar, for the next dollar"},{"total":"1000 * sads_per_donor_dollar","text":"days of suffering spared"},{"op":"× {(ced_per_donor_dollar - ced_from_uov) / sads_per_donor_dollar}","text":"in days of a hen's suffering, other animals weighed against hens"},{"total":"1000 * (ced_per_donor_dollar - ced_from_uov)","text":"days of a hen's suffering spared"},{"op":"+ {1000 * ced_from_uov}","text":"from the costs and gains its policy work brings people"},{"total":"1000 * ced_per_donor_dollar","text":"days of a hen's suffering spared, net"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"days of a hen's suffering equal a year of healthy life"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {
+    "sentence": "$1,000 funds other groups' campaigns for cage-free eggs and better broiler lives, sparing animals **{1000 * sads_per_donor_dollar} days of suffering**.",
+    "questions": {
+      "ukbcc_coalition_share": "What share of the campaigners' resources behind the UK space commitments came from THL UK?",
+      "ukban_coalition_share": "What share of the resources behind a UK cage ban came from THL UK?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to The Humane League's grants to other groups"
+      },
+      {
+        "op": "× {sads_per_donor_dollar}",
+        "text": "days of animals' suffering spared per dollar, for the next dollar"
+      },
+      {
+        "total": "1000 * sads_per_donor_dollar",
+        "text": "days of suffering spared"
+      },
+      {
+        "op": "× {(ced_per_donor_dollar - ced_from_uov) / sads_per_donor_dollar}",
+        "text": "in days of a hen's suffering, other animals weighed against hens"
+      },
+      {
+        "total": "1000 * (ced_per_donor_dollar - ced_from_uov)",
+        "text": "days of a hen's suffering spared"
+      },
+      {
+        "op": "+ {1000 * ced_from_uov}",
+        "text": "from the costs and gains its policy work brings people"
+      },
+      {
+        "total": "1000 * ced_per_donor_dollar",
+        "text": "days of a hen's suffering spared, net"
+      },
+      {
+        "op": "÷ {1000 * ced_per_donor_dollar / result}",
+        "text": "days of a hen's suffering equal a year of healthy life"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
   "rows": [
     {
       "id": "grants_foreign",
@@ -606,53 +659,28 @@
     },
     {
       "id": "uk_hens",
-      "domain": "positive",
       "section": "reach",
       "label": "Laying hens in the UK, 2025",
       "format": "integer",
-      "value": 45000000,
-      "kind": "observed",
       "unit": "hens",
-      "source": {
-        "title": "British Egg Information Service, industry data",
-        "url": "https://www.egginfo.co.uk/egg-facts-and-figures/industry-information/data",
-        "retrieved": "2026-11-13",
-        "quote": "UK laying flock - industry estimate 45m"
-      },
-      "explainer": "The egg industry's estimate of the UK flock."
+      "explainer": "The egg industry's estimate of the UK flock. The shared figure (united_kingdom.laying_hens_2025), one number in every model that reads it.",
+      "formula": "@united_kingdom.laying_hens_2025"
     },
     {
       "id": "uk_cage_free_2024",
-      "domain": "share",
       "section": "reach",
       "label": "Share of UK hens cage-free, 2024",
       "format": "percent",
-      "value": 0.7859777,
-      "kind": "observed",
-      "source": {
-        "title": "Our World in Data, Share of egg-laying hens in cage-free systems (United Kingdom)",
-        "url": "https://ourworldindata.org/grapher/eggs-cage-free?country=GBR",
-        "retrieved": "2026-11-13",
-        "quote": "United Kingdom,GBR,2024,78.59777"
-      },
-      "explainer": "From DEFRA's packing-station throughput by system (eggs, not hens), as compiled by Our World in Data."
+      "explainer": "From DEFRA's packing-station throughput by system (eggs, not hens), as compiled by Our World in Data. The shared figure (united_kingdom.hens_cage_free_share_2024), one number in every model that reads it.",
+      "formula": "@united_kingdom.hens_cage_free_share_2024"
     },
     {
       "id": "uk_cage_free_2025",
-      "domain": "share",
       "section": "reach",
       "label": "Share of UK hens cage-free, 2025",
       "format": "percent",
-      "value": 0.8270915,
-      "kind": "observed",
-      "source": {
-        "title": "Our World in Data, Share of egg-laying hens in cage-free systems (United Kingdom)",
-        "url": "https://ourworldindata.org/grapher/eggs-cage-free?country=GBR",
-        "retrieved": "2026-11-13",
-        "quote": "United Kingdom,GBR,2025,82.70915"
-      },
-      "explainer": "As above; DEFRA's last quarter of 2025 has enriched colony cages at 15.9% of throughput.",
-      "drawn_with": "uk_cage_free_2024"
+      "explainer": "As above; DEFRA's last quarter of 2025 has enriched colony cages at 15.9% of throughput. The shared figure (united_kingdom.hens_cage_free_share_2025), one number in every model that reads it.",
+      "formula": "@united_kingdom.hens_cage_free_share_2025"
     },
     {
       "id": "ukacc_hens_switched",
@@ -673,31 +701,19 @@
     },
     {
       "id": "ukban_share_still_caged",
-      "domain": "share",
       "section": "reach",
       "label": "Share of today's caged hens still caged when a ban would bite, without it",
       "format": "percent",
-      "value": {
-        "low": 0.4,
-        "best": 0.6,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: the UK's caged share fell from 35% to 17% in 2021-25 as supermarket pledges came due; with those deadlines passed, the rest (processed eggs, food service, cheaper lines) moves more slowly, so about 60% of today's caged hens would still be caged about seven years on."
+      "explainer": "Our judgment: the UK's caged share fell from 35% to 17% in 2021-25 as supermarket pledges came due; with those deadlines passed, the rest (processed eggs, food service, cheaper lines) moves more slowly, so about 60% of today's caged hens would still be caged about seven years on. The shared figure (farm_animal_laws.england_cage_ban_share_still_caged), one number in every model that reads it.",
+      "formula": "@farm_animal_laws.england_cage_ban_share_still_caged"
     },
     {
       "id": "ukban_share_covered",
-      "domain": "share",
       "section": "reach",
       "label": "Share of the UK's caged hens a ban would cover",
       "format": "percent",
-      "value": {
-        "low": 0.6,
-        "best": 0.85,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: England's consultation (January 2026) covers most of the UK's hens; Scotland consulted on ending cages in 2024 and Wales usually follows England."
+      "explainer": "Our judgment: England's consultation (January 2026) covers most of the UK's hens; Scotland consulted on ending cages in 2024 and Wales usually follows England. The shared figure (farm_animal_laws.england_cage_ban_share_covered), one number in every model that reads it.",
+      "formula": "@farm_animal_laws.england_cage_ban_share_covered"
     },
     {
       "id": "uk_broilers",
@@ -1050,18 +1066,12 @@
     },
     {
       "id": "ukban_years_until_effect",
-      "domain": "positive",
       "section": "effect",
       "label": "UK cage ban: years until the change takes effect",
       "format": "number",
-      "value": {
-        "low": 5,
-        "best": 7,
-        "high": 10
-      },
-      "kind": "judgment",
       "unit": "years",
-      "explainer": "Our judgment: consultation January 2026, a law about 2027, then the proposed six-year phase-out; the hens move over the phase-out, so about 7 years to the middle of it."
+      "explainer": "Our judgment: consultation January 2026, a law about 2027, then the proposed six-year phase-out; the hens move over the phase-out, so about 7 years to the middle of it. The shared figure (farm_animal_laws.england_cage_ban_years_until_effect), one number in every model that reads it.",
+      "formula": "@farm_animal_laws.england_cage_ban_years_until_effect"
     },
     {
       "id": "ukban_wait_discount",
@@ -1178,24 +1188,12 @@
     },
     {
       "id": "ukban_p_law",
-      "domain": "share",
       "section": "effect",
       "label": "Chance a cage ban becomes law (England, then the devolved nations)",
       "format": "percent",
-      "value": {
-        "low": 0.3,
-        "best": 0.6,
-        "high": 0.85
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "The Humane League UK, An historic moment for farmed animals (22 December 2025)",
-        "url": "https://thehumaneleague.org.uk/article/an-historic-moment-for-farmed-animals-but-we-cant-slow-down-now",
-        "retrieved": "2026-11-13",
-        "quote": "A consultation is not a ban, but it is a critical step forward."
-      },
-      "explainer": "Our judgment. The government's Animal Welfare Strategy (22 December 2025) committed to consult on ending cages, and the consultation opened in January 2026 with a six-year phase-out; consultations usually lead to rules, but the egg industry opposes the timeline and parliamentary time is short. One event, drawn as happening or not.",
-      "single_event": true
+      "explainer": "Our judgment. The government's Animal Welfare Strategy (22 December 2025) committed to consult on ending cages, and the consultation opened in January 2026 with a six-year phase-out; consultations usually lead to rules, but the egg industry opposes the timeline and parliamentary time is short. One event, drawn as happening or not. The shared figure (farm_animal_laws.england_cage_ban_p_law), one number in every model that reads it.",
+      "single_event": true,
+      "formula": "@farm_animal_laws.england_cage_ban_p_law"
     },
     {
       "id": "ukjr_p_win",
@@ -1748,17 +1746,11 @@
     },
     {
       "id": "ukban_evidence_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "UK cage ban: evidence adjustment",
       "format": "multiple",
-      "value": {
-        "low": 0.7,
-        "best": 0.9,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: the caged share is from egg sales data, not hen counts, and some cages may be replaced by barns with poor welfare; the gain per hen is the shared enriched-cage-to-aviary figure (@sad_factors.sads_per_hen_year_enriched_to_aviary), which assumes a good aviary. 0.9, from 0.7 to 1."
+      "explainer": "Our judgment: the caged share is from egg sales data, not hen counts, and some cages may be replaced by barns with poor welfare; the gain per hen is the shared enriched-cage-to-aviary figure (@sad_factors.sads_per_hen_year_enriched_to_aviary), which assumes a good aviary. 0.9, from 0.7 to 1. The shared figure (farm_animal_laws.england_cage_ban_evidence_adj), one number in every model that reads it.",
+      "formula": "@farm_animal_laws.england_cage_ban_evidence_adj"
     },
     {
       "id": "ukban_counterfactual_adj",
@@ -1786,17 +1778,11 @@
     },
     {
       "id": "ukban_implementation_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "UK cage ban: share carried out as decided",
       "format": "percent",
-      "value": {
-        "low": 0.8,
-        "best": 0.95,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: a law is enforced, though phase-outs can slip. The precedent is the EU's ban on battery cages (Directive 1999/74/EC): it took effect in January 2012 with a dozen member states late, brought into line within a few years, and the UK met it on time. 0.95, from 0.8 to 1."
+      "explainer": "Our judgment: a law is enforced, though phase-outs can slip. The precedent is the EU's ban on battery cages (Directive 1999/74/EC): it took effect in January 2012 with a dozen member states late, brought into line within a few years, and the UK met it on time. 0.95, from 0.8 to 1. The shared figure (farm_animal_laws.england_cage_ban_implementation_adj), one number in every model that reads it.",
+      "formula": "@farm_animal_laws.england_cage_ban_implementation_adj"
     },
     {
       "id": "ukban_missing_data_adj",
