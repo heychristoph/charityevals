@@ -22,9 +22,10 @@ The pitch is one line, with no write-up behind it. The research it points to is 
 1. **Anthropic** audits its own models for alignment before release. In its hidden-objectives study ([March 2025](https://www.anthropic.com/research/auditing-hidden-objectives)), three of four blinded teams found a planted aim; "one of our teams was not allowed data access, and this was the team that failed". Its researchers' AuditBench ([Sheshadri et al., 2026](https://arxiv.org/abs/2602.22755)) has 56 models with 14 hidden behaviours, "secret geopolitical loyalties" among them. So one company's models are partly covered from inside.
 2. **Formation Research** researches secret loyalties and has said it may audit on behalf of labs and governments.
 3. **The UK AI Security Institute** and **Apollo Research** audit alignment more broadly, not loyalties to named parties.
-4. **Apart Research's** secret-loyalties hackathon (July 2026) and academic groups build one-off tests.
+4. **The US Center for AI Standards and Innovation** (CAISI, at NIST) [evaluated three DeepSeek models](https://www.nist.gov/document/caisi-evaluation-deepseek-ai-models-report) in 2025 and reported that they repeat the Chinese Communist Party's narratives more often than US models. That is a government audit of widely used open-weight models for overt state-aligned behaviour, not for a hidden loyalty under narrow triggers, but it is the ground of this charity's open-weight audits.
+5. **Apart Research's** secret-loyalties hackathon (July 2026) and academic groups build one-off tests.
 
-So the claim holds for outside audits of deployed models, not for audits as such. The model counts {{row:ai_counterfactual_adj}} of the work as the charity's own. It shares the credit with the outside groups by what each spends on the question (our estimates, about $1.3 million a year against the charity's {{row:later_year_budget}}), a share of {{row:ai_attribution_share_shared}}.
+So the claim holds for outside audits of deployed models, not for audits as such. The model counts {{row:ai_counterfactual_adj}} of the work as the charity's own. It shares the credit with the outside groups by what each spends on the question (our estimates, about $1.8 million a year against the charity's {{row:later_year_budget}}), a share of {{row:ai_attribution_share_shared}}.
 
 **Neighbouring work and ideas.** A separate idea on this site, investigations of secret loyalties, would audit AI companies' defences against insiders planting a loyalty in training: their pipelines and controls, not the models. This charity audits the models. Neither runs yet, so nothing is taken out for the other, and this model does not use that one's result. Formation Research's, Anthropic's and Forethought's work is counted as nearby work above.
 
@@ -82,7 +83,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 - **Whether detection works.** Black-box audits failed against narrow loyalties in the only study that built them. Probes inside the model look stronger in hackathon work, but one hackathon team ([Loyal Lies](https://github.com/PotatoChoudhary/loyal-lies)) found that its probes separate two clean training runs just as well, so a probe's success can be an artefact. If no method finds a narrow loyalty reliably, the audits mostly publish miss rates, which is useful, but not protection.
 - **Access.** A careful insider would plant a loyalty in a closed frontier model, which the charity can audit only with the company's consent, and a company whose leaders planted it would refuse. The open-weight audits need no consent but cover models with less power behind them.
-- **How much others cover.** Anthropic's own audits already look for hidden aims, loyalties included, in its own models. If Formation Research or a security institute starts standing audits, little of this charity's work is its own.
+- **How much others cover.** Anthropic's own audits already look for hidden aims, loyalties included, in its own models. If Formation Research, CAISI or another security institute starts standing loyalty audits, little of this charity's work is its own.
 - **The threat's size.** No planted loyalty in a frontier model has been found. The case rests on proofs of concept and on threat models of power grabs.
 - **The shared forecasts.** The chance of an AI catastrophe and a typical project's cut per dollar together span about a hundredfold, and move every catastrophic-risk model alike.
 
@@ -99,7 +100,9 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 ### How this model was checked
 
-Built with the build-idea-cea skill on the catastrophic-risk template plus the idea rows, with the same structure as the site's other evaluation ideas. The builder did the research, without a separate research subagent, as this run could not start one. Preflight passes. Audit rounds are recorded below as they are run.
+Built with the build-idea-cea skill on the catastrophic-risk template plus the idea rows, with the same structure as the site's other evaluation ideas. The builder did the research, without a separate research subagent, as this run could not start one. Preflight passes.
+
+A self-review by the builder (audit-cea's checklist for idea models, sources fetched again) found two medium problems, now fixed: the US Center for AI Standards and Innovation's evaluation of DeepSeek's open-weight models for state-aligned narratives was missing from the existing work, so the share of the work no one else would do is now {{row:ai_counterfactual_adj}} ({{low:ai_counterfactual_adj}} to {{high:ai_counterfactual_adj}}); and the charity's share of the credit disagreed with its own arithmetic and now includes CAISI, {{row:ai_attribution_share_shared}} ({{low:ai_attribution_share_shared}} to {{high:ai_attribution_share_shared}}). Together they lower the result by about a sixth. The independent audit by a separate reviewer has not been run yet.
 
 ### Sources
 
