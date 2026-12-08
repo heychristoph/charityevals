@@ -41,7 +41,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Audits written into procurement or law | left out | under 1% | no measure proposed; about +5% by a quick estimate |
 | Everyday favouritism found; trust in models governments buy; others reuse the test set | in a catch-all | under 1% | about +10%, in the benefits share |
 | False assurance from a clean audit that missed a narrow loyalty | in a catch-all | under 1% | about −4%, netted in the benefits share |
-| What published methods teach an attacker | in a catch-all | under 1% | −5%, in the hazard share |
+| What published methods teach an attacker | in a catch-all | under 1% | −6%, in the hazard share |
 | Speed-up from model access | in a catch-all | 0 | 0, down to −2% |
 | Acting before AI automates training (timing) | ruled out | — | the same change as the company routes |
 | Version: audit companies' pipelines instead | ruled out | — | the separate investigations idea, not the owner's pitch |
