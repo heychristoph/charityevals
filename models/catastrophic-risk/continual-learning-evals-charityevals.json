@@ -166,7 +166,7 @@
       "note": "The owner's own reason. Quick estimate: the AI branch, its misalignment part (dispositions drifting) at the misalignment cut: about an eighth of the modelled value."
     },
     {
-      "route": "Safeguards against misuse re-checked on hosted systems: refusals worn away or dangerous capability gained through customer fine-tuning, memory, updates or learning are caught",
+      "route": "Safeguards against misuse re-checked on hosted systems: refusals worn away or dangerous capability gained through customer fine-tuning, updates or learning are caught",
       "actor": "companies, fine-tuning service providers",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
@@ -178,7 +178,7 @@
         "ai_misuse_counterfactual_adj"
       ],
       "overlap": "A share of the same spending at the misuse cut; not added on top of the company route.",
-      "note": "10% of the work (closed-system tracking and the open-weight runs that set its triggers, two thirds of those tests misuse) at the misuse cut, which per dollar is far larger for survivable catastrophes, with its own deployment share (hosted systems change now) and its own, lower counterfactual (providers already check every fine-tune): about seven eighths of the modelled value. Open-weight refusal drift is counted at the misalignment cut: attackers remove those safeguards on purpose for cents (Qi et al. 2023)."
+      "note": "8% of the work (closed-system tracking and the open-weight runs that set its triggers, two thirds of those tests misuse, three quarters of those on surfaces shared across users rather than per-user memory) at the misuse cut, which per dollar is far larger for survivable catastrophes, with its own deployment share (hosted systems change now) and its own, lower counterfactual (providers already check every fine-tune): about five sixths of the modelled value. Open-weight refusal drift and per-user memory drift are counted at the misalignment cut: attackers can cause them on purpose (Qi et al. 2023)."
     },
     {
       "route": "AI security institutes add post-release re-testing",
@@ -310,7 +310,7 @@
       "outcome": "version",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "version: a quick estimate puts it well above the modelled version: all the work at the misuse cut, with the misuse part's own deployment share (0.8) and a counterfactual of about 0.2, gives about 0.36 years per $1,000, roughly seven times the modelled result, almost all of it from the shared misuse cut per dollar being hundreds of times the misalignment one. Ruled out because it is not the owner's idea and its premise fails: the pitch is that evaluations stop holding 'as labs ship models that keep learning' and that 'nobody measures that drift'; for misuse safeguards on hosted fine-tunes, the drift is measured already, at every fine-tune, by the providers themselves (OpenAI's refusal evaluation, Azure's safety evaluation, with thresholds customers can't change), so a misuse-only monitor would mostly re-run their checks from outside, through the interface, with less access; the part they don't check (memory, updates, learning on the job) is already in the modelled version's misuse share. The quick estimate also assumes the same uptake as the modelled version, which a duplicate of the providers' own gate would not get."
+      "note": "version: a quick estimate puts it well above the modelled version: all the work at the misuse cut, with the misuse part's own deployment share (0.8) and a counterfactual of about 0.2 (the providers already check every fine-tune, so much of that drift is measured), gives roughly seven times the modelled result, and still about twice at the model's low-end uptake (0.25), almost all of it from the shared misuse cut per dollar being hundreds of times the misalignment one. Not modelled because it is not the owner's idea: his pitch is measuring drift in every kind of safety evaluation as systems keep learning, and the source's own example is the version modelled; the misuse-only version would need its own model."
     },
     {
       "route": "Version: screening fine-tuned open-weight derivatives on model hubs",
@@ -694,12 +694,12 @@
       "label": "AI: share of the AI spending on work against misuse (dangerous-capability evaluations, defences against misuse)",
       "format": "percent",
       "value": {
-        "low": 0.05,
-        "best": 0.1,
-        "high": 0.25
+        "low": 0.04,
+        "best": 0.08,
+        "high": 0.2
       },
       "kind": "judgment",
-      "explainer": "Of the AI work, the share aimed at misuse in the family's sense (weapons, cyber and bio uplift to people), which takes Rethink Priorities' misuse cuts; the rest, including work that serves both, takes the misalignment ones, as the family's rule says. Counted from the programme's own work plan (research_staff): misuse value lies only in hosted systems, where a would-be attacker cannot remove safeguards himself (customer fine-tuning, memory and updates of closed models, capabilities that grow as they learn). Refusal drift on open-weight models adds nothing an attacker cannot already do on purpose, for under $0.20 with ten examples (Qi et al. 2023), so the open-weight simulations count at the misalignment cut. Work on hosted systems: the half role on closed systems (0.5 of 3.5 research staff, about 14%) plus the open-weight runs used to set closed-system triggers, about 15% to 20% of the work; about two thirds of those tests are refusal and dangerous-capability tests (two of the programme's three kinds of test), the rest dispositions. 15% to 20% × two thirds ≈ 10% to 13%; drift measures and re-evaluation triggers serve both kinds of risk and count at the misalignment cut. Cross-check: the field's mix, @catastrophe.ai_safety_grants_misuse_share, is 10%. 10%, our judgment, from 5% (closed-system work stays at half a role) to 25% (the charity moves towards hosted systems as they start learning in their weights).",
+      "explainer": "Of the AI work, the share aimed at misuse in the family's sense (weapons, cyber and bio uplift to people), which takes Rethink Priorities' misuse cuts; the rest, including work that serves both, takes the misalignment ones, as the family's rule says. Counted from the programme's own work plan (research_staff): misuse value lies only where drift reaches users who did not cause it and a would-be attacker cannot remove safeguards himself: customer fine-tunes served to others, provider updates of closed models, and capabilities that grow as hosted systems learn in their weights. Drift an attacker could cause on purpose adds nothing to misuse, so two surfaces count at the misalignment cut: refusal drift on open-weight models (removable for under $0.20 with ten examples, Qi et al. 2023), and per-user memory on hosted systems (it changes only that user's own system, and an attacker can shape his own memory or context on purpose, by many-shot prompting or memory injection). Work on hosted systems: the half role on closed systems (0.5 of 3.5 research staff, about 14%) plus the open-weight runs used to set closed-system triggers, about 15% to 20% of the work; about two thirds of those tests are refusal and dangerous-capability tests (two of the programme's three kinds of test), the rest dispositions; about three quarters of them on surfaces shared across users rather than on memory. 15% to 20% × two thirds × three quarters ≈ 7.5% to 10%; drift measures and re-evaluation triggers serve both kinds of risk and count at the misalignment cut. 8%, our judgment, from 4% (closed-system work stays at half a role, mostly on memory) to 20% (the charity moves towards hosted systems as they start learning in their weights). Cross-check: the field's mix, @catastrophe.ai_safety_grants_misuse_share, is also about 8%, by a separate count.",
       "source": {
         "title": "Qi et al. (2023), Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!, arXiv:2310.03693",
         "url": "https://arxiv.org/abs/2310.03693",
@@ -1635,7 +1635,7 @@
         "retrieved": "2026-12-08",
         "quote": "we have implemented extra evaluation steps to help detect and prevent harmful content in the training and outputs of fine-tuned models"
       },
-      "explainer": "The misuse part re-checks safeguards and dangerous capability on hosted systems, which already change after release: customers fine-tune closed models through the companies' services (Microsoft and OpenAI run safety evaluations on every fine-tune for that reason), systems keep memory and learned skills, and companies update the model behind a name every few months. So most of this part's value does not wait for learning in the weights. 80%, our judgment, from 60% (hosted fine-tuning and memory change refusals little, so the part matters only once weight-level learning ships) to 95%."
+      "explainer": "The misuse part re-checks safeguards and dangerous capability on hosted systems, which already change after release: customers fine-tune closed models through the companies' services (Microsoft and OpenAI run safety evaluations on every fine-tune for that reason), and companies update the model behind a name every few months. So most of this part's value does not wait for learning in the weights. 80%, our judgment, from 60% (hosted fine-tuning and updates change refusals little, so the part matters only once weight-level learning ships) to 95%."
     },
     {
       "id": "learning_deployed_weighted",
@@ -1762,7 +1762,7 @@
         "retrieved": "2026-12-08",
         "quote": "Error while running moderation eval refusals_v3"
       },
-      "explainer": "The share of the misuse part (re-checking refusals and dangerous capability on hosted systems after they change) that no one else would do in the years counted. It is the crowded part: (1) OpenAI runs a refusal evaluation on every customer fine-tune before it can be deployed (its developer forum shows jobs failing on 'moderation eval refusals_v3'); (2) Microsoft's Azure OpenAI runs automatic safety evaluations of fine-tuned models, with thresholds customers can't change (Microsoft Learn, 'Safety evaluation for fine-tuning'); (3) commercial red-teaming firms sell continuous safety testing of customers' models (Circuit Breaker Labs, mostly behavioural health; its fine-tune evaluation page is gone, to check against the page); (4) a large research literature measures how fine-tuning lowers safety (Qi et al. 2023; Fraser et al. 2025, 'Fine-Tuning Lowers Safety and Disrupts Evaluation Consistency'). What is left is memory and learned skills, model updates, and capabilities that grow as hosted systems learn, which those per-fine-tune checks don't cover. 25%, our judgment, from 15% (the providers extend their checks to memory and updates) to 45%. The crowding sits in this row only, not again in the credit share."
+      "explainer": "The share of the misuse part (re-checking refusals and dangerous capability on hosted systems after they change) that no one else would do in the years counted. It is the crowded part: (1) OpenAI runs a refusal evaluation on every customer fine-tune before it can be deployed (its developer forum shows jobs failing on 'moderation eval refusals_v3'); (2) Microsoft's Azure OpenAI runs automatic safety evaluations of fine-tuned models, with thresholds customers can't change (Microsoft Learn, 'Safety evaluation for fine-tuning'); (3) a large research literature measures how fine-tuning lowers safety (Qi et al. 2023; Fraser et al. 2025, 'Fine-Tuning Lowers Safety and Disrupts Evaluation Consistency'). What is left is model updates and capabilities that grow as hosted systems learn, which those per-fine-tune checks don't cover (memory drift is counted at the misalignment cut, ai_misuse_cost_share). 25%, our judgment, from 15% (the providers extend their checks to updates) to 45%. The crowding sits in this row only, not again in the credit share."
     },
     {
       "id": "ai_misalignment_counterfactual_adj",
