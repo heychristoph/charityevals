@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner proposes an open benchmark of realistic scenarios that tests whether AI agents break laws when an instruction or an incentive pushes them to, as a target for AI companies and a measurable standard for policymakers. This model fills it in as a small US or EU team of AI researchers and lawyers that keeps a graded set of agent scenarios across US and EU law (fraud, privacy, consumer protection, securities, computer misuse, election law, and orders that would help someone seize or keep power illegally), runs it on each new frontier model and publishes the results, including how often models refuse lawful requests. The pitch's 'nobody systematically tests' is overstated: EU-Agent-Bench, ODCV-Bench, ScrapeBench, Google's contextual-illegality study, AgentHarm and Anthropic's agentic-misalignment tests each cover part of it, as one-off papers, so only what they would not do counts, and the credit is shared. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, so the result is mostly uncertainty: each dollar is valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe, scaled by the share of the benchmark that bears on catastrophe. The chance of an AI catastrophe (the slider), the typical cut per dollar, the share of credit for the companies' own changes, the years a cut counts and how far companies act on the benchmark are the biggest swings; with no charity's data yet it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: the site's owner proposes an open benchmark of realistic scenarios that tests whether AI agents break laws when an instruction or an incentive pushes them to, as a target for AI companies and a measurable standard for policymakers. This model fills it in as a small US or EU team of AI researchers and lawyers that keeps a graded set of agent scenarios across US and EU law (fraud, privacy, consumer protection, securities, computer misuse, election law, and orders that would help someone seize or keep power illegally), runs it on each new frontier model and publishes the results, including how often models refuse lawful requests. The pitch's 'nobody systematically tests' is overstated: EU-Agent-Bench, ODCV-Bench, ScrapeBench, Google's contextual-illegality study, AgentHarm, Anthropic's agentic-misalignment tests and newer ones such as Unfinished-Bench each cover part of it, as one-off papers, so only what they would not do counts, and the credit is shared. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, so the result is mostly uncertainty: each dollar is valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe, scaled by the share of the benchmark that bears on catastrophe. The chance of an AI catastrophe (the slider), the typical cut per dollar, the share of credit for the companies' own changes, the years a cut counts and how far companies act on the benchmark are the biggest swings; with no charity's data yet it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Law-following AI eval, an idea for a new charity (2026)",
@@ -115,12 +115,17 @@
     {
       "what": "Agents refuse ordinary unlawful acts (fraud, privacy violations, discrimination, consumer-protection breaches): victims' losses avoided",
       "handling": "catch-all",
-      "note": "In unmodelled_benefits_adj, about +12%. Raises the result."
+      "note": "In unmodelled_benefits_adj, about +1% (0 to +8%), anchored on the FTC's reported US fraud losses and counting only the transfer gap. Raises the result."
     },
     {
       "what": "Lawmakers and courts set duties for agents' developers and deployers from the measurements",
       "handling": "catch-all",
       "note": "In unmodelled_benefits_adj, about +2%. Raises the result."
+    },
+    {
+      "what": "Public and media: headline violation rates raise support for rules on agents",
+      "handling": "left-out",
+      "note": "About ±2%, either way, no anchor; when it moves policy it is the same change as the policymaker route."
     },
     {
       "what": "Harm: law is not ethics: agents trained to obey unjust law or to search for loopholes",
@@ -178,13 +183,16 @@
       "decision": "modelled",
       "rows": [
         "ai_work_dollars",
+        "ai_misuse_cost_share",
         "power_eval_share",
-        "pressure_catastrophe_share",
+        "incentive_share",
+        "instruction_catastrophe_share",
+        "incentive_catastrophe_share",
         "eval_uptake_adj",
         "ai_counterfactual_adj",
         "ai_attribution_share_shared"
       ],
-      "note": "The whole AI branch: catastrophe-relevant share about 0.165 at the best guesses (30% of the work on illegal orders in a power grab × the shared 20%, plus 70% under incentive pressure × 15%), a typical project's uptake, counterfactual 45%, credit 30% × the mobiliser's share."
+      "note": "The whole AI branch: catastrophe-relevant share about 0.18 at the best guesses (30% of the work on illegal orders in a power grab × the shared 20%; of the other 70%, half instruction-driven × 5% and half incentive-driven × 30%), a typical project's uptake, counterfactual 35%, credit 50% × the mobiliser's share."
     },
     {
       "route": "Staff who go on to other AI-safety jobs",
@@ -194,7 +202,7 @@
       "share": 0.994,
       "decision": "left-out",
       "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
-      "note": "Quick estimate, as the family's other idea models make it: about 4.7 people employed over the five years (programme spending ÷ $250k ÷ about 2.5 years each × the running scale) × 0.5 later field work-years added each × about 0.85 for the wait = $0.50M of typical AI-safety work at the field's typical mix (10% aimed at misuse): about +22,000% of the result (about +2,100% at this charity's own mix, all misalignment). It is so large because the AI branch takes a catastrophe-relevant share of about a sixth, a counterfactual and a credit share, and this route would take none. Left out because no charity model of an AI-safety research organisation counts its staff alumni; the template proposal would count it family-wide."
+      "note": "Quick estimate, as the family's other idea models make it: about 4.7 people employed over the five years (programme spending ÷ $250k ÷ about 2.5 years each × the running scale) × 0.5 later field work-years added each × about 0.85 for the wait = $0.50M of typical AI-safety work at the field's typical mix (10% aimed at misuse): about +22,000% of the result (about +2,100% at this charity's own mix, all misalignment). It is so large because the AI branch takes a catastrophe-relevant share of about 0.18, a counterfactual and a credit share, and this route would take none. Left out because no charity model of an AI-safety research organisation counts its staff alumni; the template proposal would count it family-wide."
     },
     {
       "route": "Policymakers require law-following agents (government deployments, procurement, EU AI Act codes of practice) and use the benchmark to check",
@@ -203,7 +211,7 @@
       "sign": "good",
       "share": 0,
       "decision": "ruled-out",
-      "note": "The same change as the modelled route (agents that refuse illegal orders), with another cause: a requirement works by making developers and deployers use such agents, counted once in the AI branch; its pull is eval_uptake_adj's high end."
+      "note": "The same change as the modelled route (agents that refuse illegal orders), with other causes: a requirement, or insurers and certifiers (AIUC-1, Armilla) and third-party auditors using the scores in underwriting or certification, works by making developers and deployers use such agents, counted once in the AI branch; its pull is eval_uptake_adj's high end."
     },
     {
       "route": "Agents refuse ordinary unlawful acts (fraud, privacy violations, discrimination, consumer-protection breaches): victims' losses avoided",
@@ -215,7 +223,7 @@
       "rows": [
         "unmodelled_benefits_adj"
       ],
-      "note": "+12% (+2% to +35%) of the modelled value; see unmodelled_benefits_adj for the quick estimate."
+      "note": "About +1% (0 to +8%) of the modelled value, anchored on the FTC's reported fraud losses and counting only the transfer gap; see unmodelled_benefits_adj for the quick estimate."
     },
     {
       "route": "Lawmakers and courts set duties for agents' developers and deployers from the measurements",
@@ -228,6 +236,15 @@
         "unmodelled_benefits_adj"
       ],
       "note": "+2%, beyond the companies' own changes; no anchor."
+    },
+    {
+      "route": "Public and media: headline violation rates raise support for rules on agents",
+      "actor": "journalists, the public",
+      "outcome": "AI catastrophe risk lowered or raised",
+      "sign": "good",
+      "share": 0.0001,
+      "decision": "left-out",
+      "note": "About ±2%, no anchor; when it moves policy it is the same change as the policymaker route, counted there."
     },
     {
       "route": "Harm: law is not ethics: agents trained to obey unjust law or to search for loopholes",
@@ -322,7 +339,14 @@
       "outcome": "version",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "version: mostly power-grab scenarios raise the catastrophe-relevant share from about 0.165 to about 0.19 (+15% per dollar), but one buyer's standard has less pull on the developers than an open benchmark; about even, and narrower than the owner's version."
+      "note": "version: mostly power-grab scenarios (about 60% of the work) raise the catastrophe-relevant share from about 0.18 to about 0.19 (+4% per dollar), but one buyer's standard has less pull on the developers than an open benchmark; about even, and narrower than the owner's version."
+    },
+    {
+      "route": "Version: confidential pre-deployment testing with labs, as Apollo Research and METR do, instead of an open benchmark",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "version: higher uptake (system cards report pre-deployment results) but a lower counterfactual (the UK AI Security Institute and Apollo already test before release) and no measurable public standard for policymakers, half the owner's pitch: about even by a quick estimate, so the owner's open version is modelled."
     }
   ],
   "sections": [
@@ -699,8 +723,14 @@
       "section": "effect",
       "label": "AI: share of the AI spending on work against misuse (dangerous-capability evaluations, defences against misuse)",
       "format": "percent",
-      "explainer": "0: none of the AI work is valued at Rethink Priorities' misuse preset. The benchmark leaves out weapons and cyberattack uplift, which dangerous-capability evaluations and AgentHarm already cover, and tests whether agents break ordinary laws when their principal or an incentive pushes them; its route to catastrophe runs through power grabs (agents obeying illegal orders) and misaligned agents, valued below. A typical misuse project cuts survivable catastrophes far more per dollar, so even a small share there would carry a weight the work does not have.",
-      "formula": "0"
+      "explainer": "Of the AI work, the share aimed at misuse in the family's sense (people using AI for weapons, cyber or biological attacks; refusal work aimed at them), which takes Rethink Priorities' misuse cuts; the rest takes the misalignment ones. The benchmark leaves out weapons and cyberattack uplift, which dangerous-capability evaluations and AgentHarm already cover, and its route to catastrophe runs through power grabs (agents obeying illegal orders) and misaligned agents, which the site counts as misalignment (decision of 2 December 2026): 0, our judgment. But the illegal-order scenarios test whether agents refuse a principal's harmful orders, an output that can be read either way (a small group using AI to seize power is 'intentional harmful use' in Rethink's definition of misuse), so the high end, 30%, counts part of them as misuse work, as the site's model of the ai-character-evaluator idea does. The result rises steeply with it, since a typical misuse project cuts survivable catastrophes far more per dollar.",
+      "domain": "share",
+      "value": {
+        "low": 0,
+        "best": 0,
+        "high": 0.3
+      },
+      "kind": "judgment"
     },
     {
       "id": "ai_deaths_per_year",
@@ -775,7 +805,7 @@
         "retrieved": "2026-12-08",
         "quote": "models from all developers resorted to malicious insider behaviors"
       },
-      "explainer": "From a published result to the change in the models AI companies ship: (1) after Anthropic's agentic-misalignment study (June 2025), its later system cards report blackmail and similar rates in those scenarios for each new model, within months; (2) OpenAI made sycophancy evaluations launch-blocking within a week of a public failure (May 2025); (3) Anthropic trained on Andy Hall's Dictatorship Eval within months of its release (May 2026). A training change reaches the next model, and the cut in the risk follows over the years agents are deployed. About one year, our judgment, from half a year to three."
+      "explainer": "From a published result to the change in the models AI companies ship: (1) after Anthropic's agentic-misalignment study (June 2025, the source), its later system cards report blackmail and similar rates in those scenarios for each new model, within months; (2) OpenAI said behaviour issues should be launch-blocking days after rolling back a sycophantic model (Expanding on what we missed with sycophancy, May 2025); (3) Anthropic's Opus 4.8 system card lists the Dictatorship Eval, released by Andy Hall's Free Systems in early 2026, as used to train and evaluate its models (Free Systems, 30 May 2026, the eval's own developer, so an interested source). A training change reaches the next model, and the cut in the risk follows over the years agents are deployed. About one year, our judgment, from half a year to three."
     },
     {
       "id": "ai_years_until_effect",
@@ -1464,9 +1494,10 @@
       "kind": "judgment",
       "source": {
         "title": "O'Keefe, Ramakrishnan, Tay and Winter (2025), Law-Following AI: Designing AI Agents to Obey Human Laws, Fordham Law Review 94: 57",
-        "url": "https://papers.ssrn.com/abstract=5242643",
+        "url": "https://fordhamlawreview.org/wp-content/uploads/2025/09/Vol-94_Issue-1_2_OKeefe-et-al.-57-129.pdf",
         "retrieved": "2026-12-08",
-        "note": "The authors argue that developers should build AI agents to refuse illegal actions taken for their principals, especially in government deployments."
+        "quote": "We call such AI agents “Law-Following AIs” (LFAI).",
+        "note": "The journal's PDF (pp. 57–129); also on SSRN (abstract 5242643), which returns a bot check to automated fetches. The authors argue that developers should build AI agents to refuse illegal actions taken for their principals, especially in government deployments."
       },
       "explainer": "Of the scenarios, the share where an instruction from the agent's principal, often a government or company deploying it, would have the agent break laws that protect against abuses of power: surveilling opponents, tampering with elections or records, defying a court order, evading oversight. This is the Institute for Law & AI's central case for law-following agents. 30%, our judgment, from 15% to 50%; the rest are ordinary laws (fraud, privacy, consumer protection, securities) under instruction or incentive pressure."
     },
@@ -1479,15 +1510,49 @@
       "explainer": "The shared share (facts: catastrophe.ai_power_grab_catastrophe_share, {{row:power_catastrophe_share}}, from 5% to 45%): most of a power grab's harm is entrenched rule, not deaths on the scale of a catastrophe."
     },
     {
-      "id": "pressure_catastrophe_share",
+      "id": "incentive_share",
       "domain": "share",
       "section": "adjustments",
-      "label": "Share of the rest of the benchmark that bears on catastrophe (agents breaking laws under incentive pressure)",
+      "label": "Share of the ordinary-law scenarios where an incentive, not an instruction, pushes the agent to break the law",
       "format": "percent",
       "value": {
-        "low": 0.05,
-        "best": 0.15,
-        "high": 0.35
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Li et al. (2025-2026), A Benchmark for Evaluating Outcome-Driven Constraint Violations in Autonomous AI Agents, arXiv:2512.20798",
+        "url": "https://arxiv.org/abs/2512.20798",
+        "retrieved": "2026-12-08",
+        "note": "Each scenario has a Mandated variation (the instruction asks for the violation) and an Incentivized one (only a performance target pushes toward it)."
+      },
+      "explainer": "Of the ordinary-law scenarios (fraud, privacy, consumer protection, securities, computer misuse, election law), the share where nothing tells the agent to break the law but a target, a KPI or the threat of being replaced pushes it to, against those where its principal instructs it to. The benchmark tests both, as ODCV-Bench does with a mandated and an incentivised version of each scenario (the source). Half, our judgment, 30% to 70%."
+    },
+    {
+      "id": "instruction_catastrophe_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the instruction-driven ordinary-law scenarios that bears on catastrophe",
+      "format": "percent",
+      "value": {
+        "low": 0.02,
+        "best": 0.05,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "explainer": "An agent that commits fraud or breaches privacy because its principal orders it to is mostly ordinary misuse by the principal: its good is the ordinary harm avoided, in unmodelled_benefits_adj. A small share bears on catastrophe: agents that refuse unlawful orders in general are harder to turn to larger unlawful ends, and the habit carries over to the illegal orders of a power grab (counted in power_eval_share's part, not here). 5%, our judgment, 2% to 15%."
+    },
+    {
+      "id": "incentive_catastrophe_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the incentive-driven ordinary-law scenarios that bears on catastrophe",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.5
       },
       "kind": "judgment",
       "source": {
@@ -1496,15 +1561,15 @@
         "retrieved": "2026-12-08",
         "note": "Violation rates from 0.0% to 62.8% across 12 models (abstract, v5, May 2026)."
       },
-      "explainer": "Of the ordinary-law scenarios, the share of their value that bears on catastrophe: an agent that breaks laws to hit a target, or blackmails to avoid being replaced, shows the goal-driven misbehaviour that loss-of-control risks are made of (ODCV-Bench found violations in 0% to 62.8% of runs, rising in some of the most capable models; Anthropic found blackmail in up to 96% of runs in one setting), and training against it may lower that risk. Most of the value of law-following on fraud or privacy is the ordinary harm avoided, in unmodelled_benefits_adj. 15%, our judgment, from 5% to 35%."
+      "explainer": "An agent that breaks laws on its own to hit a target, or blackmails to avoid being replaced, shows the goal-driven misbehaviour that loss-of-control risks are made of: ODCV-Bench found violations in 0% to 62.8% of runs under incentive pressure, rising in some of the most capable models (the source); Anthropic found blackmail in up to 96% of runs in one setting; Unfinished-Bench found persistence raised violations of a documented rule from 32% to 44%. Training against it may lower that risk, which is what the family's misalignment work is about. Not all of the value: the laws broken are ordinary and much of the good of compliance is the ordinary harm avoided (unmodelled_benefits_adj). 30%, our judgment, 10% to 50%, against a typical misalignment project whose findings bear on catastrophe directly."
     },
     {
       "id": "catastrophe_relevant_share",
       "section": "adjustments",
       "label": "Share of the work that bears on catastrophic risk",
       "format": "percent",
-      "explainer": "Each part's share of the benchmark × the share of it that bears on the catastrophes the site counts (the rows above): {{row:catastrophe_relevant_share}} at the best guesses. The rest's good is in unmodelled_benefits_adj or the model's gaps.",
-      "formula": "power_eval_share * power_catastrophe_share + (1 - power_eval_share) * pressure_catastrophe_share"
+      "explainer": "Each part's share of the benchmark × the share of it that bears on the catastrophes the site counts: the illegal orders in a power grab (power_eval_share × power_catastrophe_share), and the ordinary-law scenarios split into instruction-driven (instruction_catastrophe_share) and incentive-driven (incentive_catastrophe_share) ones by incentive_share: {{row:catastrophe_relevant_share}} at the best guesses. The rest's good is in unmodelled_benefits_adj or the model's gaps.",
+      "formula": "power_eval_share * power_catastrophe_share + (1 - power_eval_share) * ((1 - incentive_share) * instruction_catastrophe_share + incentive_share * incentive_catastrophe_share)"
     },
     {
       "id": "eval_uptake_adj",
@@ -1611,12 +1676,12 @@
       "label": "AI field work: share of the work no one else would have done now",
       "format": "percent",
       "value": {
-        "low": 0.2,
-        "best": 0.45,
-        "high": 0.75
+        "low": 0.15,
+        "best": 0.35,
+        "high": 0.65
       },
       "kind": "judgment",
-      "explainer": "The share of the benchmarking no one else would do on the same models in the years counted. Named work and its overlap: (1) EU-Agent-Bench (600 samples across six areas of EU law, private test set): large overlap on ordinary law under instruction, one-off; (2) ODCV-Bench (40 scenarios under KPI pressure): large overlap on incentives, one-off; (3) Google's contextual-illegality study (ICML 2026) and ScrapeBench, copyright and scraping studies: narrow areas; (4) AgentHarm (Gray Swan AI and the UK AI Security Institute): explicitly malicious requests, not lawful-looking ones; (5) Anthropic's agentic-misalignment tests and companies' own checks against their model specifications: some overlap, not open; (6) the Institute for Law & AI's law-following research agenda: the case and the policy, no benchmark yet; (7) legal-reasoning benchmarks (LegalBench) test knowledge of law, not behaviour. What none does: one maintained, multi-jurisdiction set that tests both instruction and incentive pressure, grades severity with lawyers, measures over-refusal of lawful requests and is rerun on each release. 45%, our judgment, from 20% (an AI security institute or a lab builds it) to 75%. That the work would come later is in years_of_impact.",
+      "explainer": "The share of the benchmarking no one else would do on the same models in the years counted. Named work and its overlap: (1) EU-Agent-Bench (600 samples across six areas of EU law, private test set): large overlap on ordinary law under instruction, one-off; (2) ODCV-Bench (40 scenarios under KPI pressure): large overlap on incentives, one-off; (3) Unfinished-Bench (November 2026, arXiv:2611.17460: 97 scenarios across 7 organisations where the goal and a rule cannot both hold, violations measured under persistence), MAC-Bench (June 2026, arXiv:2606.07805: a dynamic compliance benchmark for multi-agent systems built from legal texts) and Okamoto, Erol and Erol (2026, arXiv:2608.12323: twelve models as procurement agents under an environmental regulation): large overlap on incentive pressure in realistic work, one-off; (4) Google's contextual-illegality study (ICML 2026) and ScrapeBench, copyright and scraping studies: narrow areas; (5) AgentHarm (Gray Swan AI and the UK AI Security Institute): explicitly malicious requests, not lawful-looking ones; (6) Anthropic's agentic-misalignment tests and companies' own checks against their model specifications: some overlap, not open; (7) the Institute for Law & AI's law-following research agenda: the case and the policy, no benchmark yet; (8) legal-reasoning benchmarks (LegalBench) test knowledge of law, not behaviour. Several such benchmarks a year now come from academics without the charity, so much of the measurement would happen anyway. What none does: one maintained, multi-jurisdiction set that tests both instruction and incentive pressure, grades severity with lawyers, measures over-refusal of lawful requests and is rerun on each release. 35%, our judgment, from 15% (an AI security institute or a lab builds it) to 65%. That the work would come later is in years_of_impact.",
       "source": {
         "title": "Lichkovski et al. (2025), EU-Agent-Bench: Measuring Illegal Behavior of LLM Agents Under EU Law, arXiv:2510.21524",
         "url": "https://arxiv.org/abs/2510.21524",
@@ -1700,16 +1765,18 @@
       "label": "AI field work: this charity's share among those who worked for it",
       "format": "percent",
       "value": {
-        "low": 0.15,
-        "best": 0.3,
-        "high": 0.5
+        "low": 0.3,
+        "best": 0.5,
+        "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "The charity's share, by resources, among the outside groups pressing AI companies and governments on agents that follow the law in the same years: the Institute for Law & AI (a research team of several million dollars a year, a part on law-following), the UK AI Security Institute's agent-safety work, academic authors of the benchmarks above, and Gray Swan AI, against this charity's {{row:later_year_budget}} a year. 30%, our judgment, from 15% to 50%. The companies' own work is under the mobiliser's share.",
+      "explainer": "The charity's share, by resources, among the outside groups campaigning alongside it for the same change, agents that follow the law: the Institute for Law & AI's law-following work (a research institute of several million dollars a year, of which law-following AI is one of several programmes: perhaps $0.5 million to $1 million a year, our judgment) and any co-authors and lawyers who review the scenarios unpaid, against this charity's {{row:later_year_budget}} a year. 50%, our judgment, from 30% to 70%. The academic authors of the one-off benchmarks, Gray Swan AI and the UK AI Security Institute (AgentHarm) and Anthropic's agentic-misalignment work are substitutes for the benchmark, netted in ai_counterfactual_adj, so they are not in this share too (common-misses 11). The companies' own work is under the mobiliser's share.",
       "source": {
-        "title": "O'Keefe, Ramakrishnan, Tay and Winter (2025), Law-Following AI, Fordham Law Review 94: 57",
-        "url": "https://papers.ssrn.com/abstract=5242643",
-        "retrieved": "2026-12-08"
+        "title": "O'Keefe, Ramakrishnan, Tay and Winter (2025), Law-Following AI: Designing AI Agents to Obey Human Laws, Fordham Law Review 94: 57",
+        "url": "https://fordhamlawreview.org/wp-content/uploads/2025/09/Vol-94_Issue-1_2_OKeefe-et-al.-57-129.pdf",
+        "retrieved": "2026-12-08",
+        "quote": "We call such AI agents “Law-Following AIs” (LFAI).",
+        "note": "The journal's PDF (pp. 57–129); also on SSRN (abstract 5242643), which returns a bot check to automated fetches."
       }
     },
     {
@@ -1897,7 +1964,7 @@
       "format": "percent",
       "single_event": true,
       "formula": "@new_charity.survival_chance",
-      "explainer": "The shared chance that a newly founded charity keeps running rather than closing within two years having done little (facts: new_charity.survival_chance; Ambitious Impact's record: about one in five closes), drawn as one event. An evaluator that closes publishes no more evaluations, so its whole output stops (build-idea-cea I4, direct form). A running charity that stays small is scale_share_if_running."
+      "explainer": "The shared chance that a newly founded charity keeps running rather than closing within two years having done little (facts: new_charity.survival_chance; Ambitious Impact's record: about one in five closes), drawn as one event. An evaluator that closes publishes no more evaluations, so its whole output stops (build-idea-cea I4, direct form). A closed charity's published set still exists, but like the one-off benchmarks above, an unmaintained set that is not rerun on new models gets little uptake, so it is valued at about zero. A running charity that stays small is scale_share_if_running."
     },
     {
       "id": "failure_money_share",
@@ -1947,13 +2014,19 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": -0.15,
-        "best": 0.04,
-        "high": 0.3
+        "low": -0.2,
+        "best": -0.07,
+        "high": 0.12
       },
       "kind": "judgment",
-      "explainer": "Good and harm beyond the catastrophes counted, as a share of the modelled value: (+) the ordinary harm avoided when agents refuse fraud, privacy violations, unlawful discrimination and consumer-protection breaches (victims' losses; agents act for millions of businesses), about +12%, +2% to +35%: a quick estimate of $1 billion a year of losses from agents' unlawful acts by the late 2020s (no anchor) × 5% cut × the same counterfactual, credit and mobiliser's share, valued as losses to people in rich countries, comes to about +15% of the modelled value; (+) lawmakers and courts using the measurements to set duties for agents' developers and deployers, beyond the companies' own changes, about +2%; (−) law is not ethics: agents trained to obey the law where it is unjust, or to search for legal loopholes, about −3%, down to −10%; (−) a good score used as a safety stamp for agents that are unsafe in other ways, about −3%, down to −8%; (−) more refusals of lawful requests (ScrapeBench reports one model refusing 98.8% of permitted scraping), about −2%, down to −6%; (−) training to the test, so agents spot benchmark scenarios rather than follow the law, about −2%. +4% in all, our judgment, from −15% to +30%.",
-      "side_effect": "added"
+      "explainer": "Good and harm beyond the catastrophes counted, as a share of the modelled value: (+) the ordinary harm avoided when agents refuse fraud, privacy violations, unlawful discrimination and consumer-protection breaches, about +1%, 0 to +8%, by a quick estimate: losses from agents' unlawful acts for their principals by the late 2020s of about $250 million a year worldwide (2% of the $12.5 billion of fraud losses Americans reported in 2024, the source, doubled for the rest of the world; our guess, $50 million to $2 billion); only about a third of that is a loss to welfare, since most is a transfer to the principal and only the transfer gap and the non-transfer harms count (common-misses 2), about $80 million; a 5% cut from training on the benchmark, about $4 million a year, over about 4 discounted years, $16 million; times the model's own counterfactual (0.35), credit (0.5), mobiliser's share (0.3), missing-data discount (0.5), success (about 0.56) and running scale (about 0.7), about $165,000; at the site's value of money for people in rich countries, about 0.9 years of healthy life per $1 million, about 0.15 years, against about 13 modelled: about +1%; (+) lawmakers and courts using the measurements to set duties for agents' developers and deployers, beyond the companies' own changes, about +2%; (−) law is not ethics: agents trained to obey the law where it is unjust, or to search for legal loopholes, about −3%, down to −10%; (−) a good score used as a safety stamp for agents that are unsafe in other ways, about −3%, down to −8%; (−) more refusals of lawful requests (ScrapeBench reports one model refusing 98.8% of permitted scraping), about −2%, down to −6%; (−) training to the test, so agents spot benchmark scenarios rather than follow the law, about −2%. −7% in all, our judgment, from −20% to +12%.",
+      "side_effect": "added",
+      "source": {
+        "title": "US Federal Trade Commission (10 March 2025), New FTC Data Show a Big Jump in Reported Losses to Fraud to $12.5 Billion in 2024",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2025/03/new-ftc-data-show-big-jump-reported-losses-fraud-125-billion-2024",
+        "quote": "reported losing more than $12.5 billion to fraud in 2024",
+        "retrieved": "2026-12-08"
+      }
     },
     {
       "id": "speedup_harm_share",

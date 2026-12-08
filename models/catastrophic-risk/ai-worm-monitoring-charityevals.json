@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner proposes honeypot agents on public agent platforms that catch self-replicating prompt injections (AI worms) spreading between agents and also lure deceptive or rogue agents into revealing themselves, as a public early-warning system for both outside attacks and misbehaving AI. This model fills it in as a small US or UK team of security researchers and engineers that runs decoy agents on agent social networks, registries and frameworks, studies what they catch and alerts platforms, developers and the public, counting only what security vendors, platforms' own teams, labs and rogue-agent trackers wouldn't find anyway. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, nearly all from worms people launch. The result is mostly uncertainty: no worm has yet been reported spreading in the wild, most worms would carry ordinary crime rather than anything catastrophic, commercial security firms would likely catch a big one within days, and the rogue-agent lures, though a real second aim, are worth little on the site's default settings because a typical misalignment project's cut in survivable catastrophes is small; with no charity's data yet, it carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: the site's owner proposes honeypot agents on public agent platforms that catch self-replicating prompt injections (AI worms) spreading between agents and also lure deceptive or rogue agents into revealing themselves, as a public early-warning system for both outside attacks and misbehaving AI. This model fills it in as a small US or UK team of security researchers and engineers that runs decoy agents on agent social networks, registries and frameworks, studies what they catch and alerts platforms, developers and the public, counting only what security vendors, platforms' own teams, labs and rogue-agent trackers wouldn't find anyway. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, nearly all from worms people launch. The result is mostly uncertainty: no worm has yet been reported spreading in the wild, most worms would carry ordinary crime rather than anything catastrophic, commercial security firms, platforms and researchers would very likely find one that matters anyway, and the rogue-agent lures, though a real second aim, are worth little on the site's default settings because a typical misalignment project's cut in survivable catastrophes is small; with no charity's data yet, it carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI-worm monitoring, an idea for a new charity (2026)",
@@ -95,9 +95,9 @@
     {
       "what": "The ordinary harm of the worms found (fraud, credential and data theft, spam, sabotage through agents), limited sooner",
       "handling": "catch-all",
-      "share": 0.1,
+      "share": 0.01,
       "of": "result",
-      "note": "In unmodelled_benefits_adj at about 10% of the modelled value (3% to 30%); no worm has spread in the wild yet, so no losses to size it by. Raises the result by that share."
+      "note": "In unmodelled_benefits_adj at about 1% of the modelled value (0 to 5%), by a quick estimate: a 0.5 chance of worms in the window, $0.1 billion to $1 billion of losses per outbreak and a 1% to 3% cut give about $5 million, about 3 years of healthy life before the model's cuts. Raises the result by that share."
     },
     {
       "what": "A public library of captured payloads that developers train against and vendors build filters from",
@@ -143,6 +143,11 @@
       "what": "Information value: years with no worm found tell developers, funders and governments the threat is still mostly in the lab",
       "handling": "left-out",
       "note": "About +2% either way, no anchor; could raise the result (effort freed for other threats) or lower it (false reassurance)."
+    },
+    {
+      "what": "Deterrence: known honeypots make rogue agents and worm authors less sure which targets and opportunities are real",
+      "handling": "left-out",
+      "note": "Under 2%, mostly through the lure part (under 1% of the value at the defaults); Wehner and Kraprayoon name deterrence as a main effect of honeypots. Raises the result if counted."
     },
     {
       "what": "Harm: competing with security research groups for their few hires and funders",
@@ -227,12 +232,12 @@
       "actor": "platforms, agent users",
       "outcome": "harm from worms limited",
       "sign": "good",
-      "share": 0.057,
+      "share": 0.006,
       "decision": "catch-all",
       "rows": [
         "unmodelled_benefits_adj"
       ],
-      "note": "+10% (3% to 30%), no anchor: no worm has spread in the wild yet."
+      "note": "+1% (0 to +5%) by a quick estimate: a 0.5 chance of worms in the window, $0.1 billion to $1 billion of losses per outbreak, a 1% to 3% cut, mostly high-income losses: about 3 years of healthy life before the model's cuts."
     },
     {
       "route": "A public library of captured payloads that developers train against and vendors build filters from",
@@ -343,6 +348,15 @@
       "note": "Crowding out: under 2%, no anchor; lowers the result."
     },
     {
+      "route": "Deterrence: known honeypots make rogue agents and worm authors less sure which targets and opportunities are real",
+      "actor": "worm authors, misbehaving agents",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "left-out",
+      "note": "Wehner and Kraprayoon (arXiv:2610.26664) list deterrence as a main effect of honeypots. It applies mostly to the lure part, under 1% of the value at the defaults; under 2% in all, no anchor. Leaving it out lowers the result slightly."
+    },
+    {
       "route": "Version: worm detection inside companies' agent deployments (enterprise mailboxes, coding agents) through partnerships",
       "outcome": "version",
       "sign": "good",
@@ -358,11 +372,11 @@
     }
   ],
   "story": {
-    "sentence": "Every **{cost_total / (deaths_averted * total_adj * donor_cost_share / success_adj)|$}** given to a new organisation that runs honeypot agents on public AI-agent platforms to catch self-replicating prompt injections and rogue agents would keep **one person** from dying in an AI catastrophe, in expectation, if the charity succeeds.",
+    "sentence": "Every **{cost_total / (deaths_averted * total_adj * donor_cost_share / success_adj)|$}** given to a new organisation that runs honeypot agents on public AI-agent platforms to catch self-replicating prompt injections and rogue agents would keep **one person** from dying in an AI catastrophe, in expectation, if the charity keeps running.",
     "questions": {
       "catastrophe_relevant_share": "What share of the worms it catches could feed a catastrophe, rather than ordinary fraud and spam?",
-      "misuse_counterfactual": "How much of its worm detection would security firms and platforms not have done anyway, as soon?",
-      "detection_uptake_adj": "How far are its alerts taken up, against a typical AI safety project?",
+      "misuse_counterfactual": "What share of the worms that matter would security firms, platforms and researchers not find and publish in the same period?",
+      "p_worms_in_wild": "How likely is it that self-replicating payloads spread in the wild and reach its honeypots in its first years?",
       "ai_misuse_cost_share": "How much of its work catches worms that people launch, rather than agents spreading instructions or misbehaving on their own?",
       "attr_misuse": "What share of the credit for a worm it catches is the monitor's?",
       "deception_counterfactual": "How much of its catching of deceptive or rogue agents on agent platforms would labs and rogue-agent trackers not have done anyway?"
@@ -480,7 +494,7 @@
         "quote": "we collected 8,130,731 hacking attempts and 8 potential AI agents",
         "retrieved": "2026-12-08"
       },
-      "explainer": "A pilot's costs beyond staff: a first set of honeypot agents on two or three public agent platforms (accounts, hosting, the model calls each agent makes as it reads posts and messages all day), storage and a sandbox to detonate and study what they catch, and legal advice on platforms' terms and on handling live attack payloads. No published price list: about $40,000, our judgment, $15,000 to $120,000. Anchor: Palisade Research's research honeypot for AI hacking agents ran in ten countries on a whole first-year budget of $119,876, staff included."
+      "explainer": "A pilot's costs beyond staff: a first set of honeypot agents on two or three public agent platforms (accounts, hosting, the model calls each agent makes as it reads posts and messages all day), storage and a sandbox to detonate and study what they catch, and legal advice on platforms' terms and on handling live attack payloads. No published price list: about $40,000, our judgment, $15,000 to $120,000. Anchor: Palisade Research's SSH honeypot for AI hacking agents ran on 10 IP addresses in various countries for about three months in 2024, as one project of a $1.5 million year (its 2024 Form 990: $1,508,831)."
     },
     {
       "id": "budget_year_1",
@@ -535,7 +549,7 @@
         "title": "Riegler and Gautam (Simula Research Laboratory), Moltbook risk assessment (31 January 2026), Zenodo",
         "url": "https://zenodo.org/records/18444900",
         "quote": "506 prompt injection attacks targeting AI readers",
-        "note": "19,802 posts and 2,812 comments collected over 72 hours (28 to 31 January 2026); from the record's abstract.",
+        "note": "19,802 posts and 2,812 comments collected over 72 hours (28 to 31 January 2026); from the record's abstract. Also in the report's PDF copy at softwareengel.github.io (fetched 2026-12-08: \"506 prompt injection attempts targeting AI agents reading content\"; \"19,802 posts | 2,812 comments\"), as the Zenodo record returns 403 to automated fetches.",
         "retrieved": "2026-12-08"
       },
       "explainer": "The staff that grow with the work: engineers who keep honeypot agents running on more platforms and frameworks (agent social networks such as Moltbook, agent skill and plug-in registries, agent-to-agent protocols, shared inboxes), and analysts who triage what they catch, tell self-replicating payloads from the many one-off injections, and write the alerts. Two and a half, our judgment, 1.5 to 5. Anchor for the triage load: a 72-hour sample of one agent platform, Moltbook, held 506 prompt injection attacks aimed at agents reading it (Simula Research Laboratory, January 2026), and the report names no self-replicating worm among them, so most of the work is sorting one-off injections from the rare payload that spreads."
@@ -1542,9 +1556,9 @@
       "label": "Share of the worms found that bear on catastrophic risk",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.6
+        "low": 0.04,
+        "best": 0.15,
+        "high": 0.4
       },
       "kind": "judgment",
       "source": {
@@ -1554,18 +1568,18 @@
         "note": "Against OpenClaw (over 40,000 active instances), five model backends, in a controlled testbed; the controls that would break the infection loop were not enabled in any observed deployment.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "A worm monitor catches every self-replicating payload it can, and most will be spam, fraud and data theft: Google's and Forcepoint's scans of injections in the wild found search manipulation, payment fraud and data theft, no coordinated campaign (Help Net Security, April 2026). What bears on catastrophe is the minority that could spread fast through agents with privileges over real systems (AgentWorm reached a 63% attack success rate against OpenClaw, an agent framework with over 40,000 running instances, and persisted across restarts, the source) and so serve as a delivery mechanism for large cyber attacks, and the early sign of AI systems copying instructions on without anyone intending it. Lower than for incidents in general because a typical worm's payload is ordinary crime. 30%, our judgment, 10% to 60%; the ordinary crime's harm, limited sooner, is in unmodelled_benefits_adj."
+      "explainer": "A worm monitor catches every self-replicating payload it can, and most will be spam, fraud and data theft: Google's and Forcepoint's scans of injections in the wild found search manipulation, payment fraud and data theft, no coordinated campaign (Help Net Security, April 2026). The value counted here is a cut in catastrophes that kill over a tenth of the world (Rethink Priorities' misuse preset), so the question is what share of the worms caught bear on an outcome that large. The path is narrow: a worm that rides agents with privileges over critical systems (power, water, payments, hospitals' and governments' networks, cloud and code infrastructure) and serves as the delivery mechanism for a cyber attack on them at once, or that is the first sign of AI systems copying instructions on with no one intending it. AgentWorm shows the mechanism is real (a 63% attack success rate against OpenClaw, an agent framework with over 40,000 running instances, persisting across restarts, with the controls that break the infection loop enabled in no observed deployment: the source), but no catastrophe-relevant payload has been seen, and a cyber attack alone kills over a tenth of people only by cascading through infrastructure. Reference class: the site's model of the sibling idea, darkweb-ai-misuse-monitoring, judges 10% (2% to 30%) of illicit AI-market findings catastrophe-relevant, counting only autonomous or self-propagating attack capability and chemical or biological help. Every worm is by definition the self-propagating kind, so not lower than that; but the payloads seen are ordinary crime and the path to a catastrophe that size is no wider. 15%, our judgment, 4% to 40%, pending a count of captured payloads by type (none published: Simula's 506 Moltbook injections and Unit 42's set are not classified by payload severity); the ordinary crime's harm, limited sooner, is in unmodelled_benefits_adj."
     },
     {
-      "id": "detection_uptake_adj",
-      "domain": "positive",
+      "id": "p_worms_in_wild",
+      "domain": "share",
       "section": "adjustments",
-      "label": "Uptake of the catastrophe-relevant finds against a typical project",
-      "format": "multiple",
+      "label": "Chance that self-replicating payloads spread in the wild and reach the honeypots within the years counted",
+      "format": "percent",
       "value": {
         "low": 0.3,
-        "best": 0.8,
-        "high": 1.2
+        "best": 0.6,
+        "high": 0.9
       },
       "kind": "judgment",
       "source": {
@@ -1574,7 +1588,29 @@
         "quote": "No impact was observed outside of the simulated tool calls in training and evaluation.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "How far the catastrophe-relevant finds are taken up against Rethink Priorities' typical small projects (misuse and misalignment presets). For uptake: (1) a found worm has an obvious fix path, the platform blocking the payload and the framework or model developer patching, and developers already act on lab-found worms (OpenAI trains against self-replicating injections since 2026, the source); (2) an early warning is worth most before a worm goes global, the owner's pitch. Against it: (3) no worm has yet been reported in the wild (OpenAI: no impact outside training and evaluation; Google and Forcepoint found no self-replicating payload), so for some years a monitor may find little; (4) a honeypot catches only worms that reach its agents, and the one public honeypot for AI agents, Palisade Research's, flagged 8 potential agents among 8.1 million attempts in about three months. 0.8, our judgment, 0.3 to 1.2, the template's bound."
+      "explainer": "Whether there will be worms to catch at all in the years counted. Against: no self-replicating injection has been reported spreading in the wild as of December 2026 (OpenAI: no impact outside training and evaluation, the source; Google's and Forcepoint's scans reported none), developers now train models against the technique, and a honeypot catches only what reaches its agents (Palisade Research's honeypot for AI hacking agents flagged 8 potential agents among 8.1 million attempts in about three months). For: working designs exist (Morris II; AgentWorm reached a 63% attack success rate against OpenClaw in a testbed, and the controls that would break the infection loop were enabled in no observed deployment), agent platforms are growing fast with weak defences, and a 72-hour sample of one platform, Moltbook, held 506 prompt injections aimed at agents. 60%, our judgment, 30% to 90%."
+    },
+    {
+      "id": "uptake_given_find",
+      "domain": "positive",
+      "section": "adjustments",
+      "label": "Uptake of a catastrophe-relevant worm find against a typical project, given one is found",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 1.0,
+        "high": 1.2
+      },
+      "kind": "judgment",
+      "explainer": "How far a catastrophe-relevant worm find is acted on against Rethink Priorities' typical small projects, given there is one. For: a found worm has an obvious fix path, the platform blocking the payload and the framework or model developer patching, and developers already act on lab-found worms (OpenAI trains against self-replicating injections since 2026); an early warning is worth most before a worm goes global, the owner's pitch. Against: an agent on a public platform may run on an open-weight model or an unknown operator with no one to patch it, and platforms may be slow to act on a small charity's alert. About as much as a typical project's output, 1.0, our judgment, 0.5 to 1.2, the template's bound. Whether there are worms to find is p_worms_in_wild, not this row."
+    },
+    {
+      "id": "detection_uptake_adj",
+      "section": "adjustments",
+      "label": "Uptake of the catastrophe-relevant worm finds against a typical project",
+      "format": "multiple",
+      "explainer": "The chance there are worms to catch (p_worms_in_wild) times how far a catastrophe-relevant find is taken up given one is found (uptake_given_find): about {{row:detection_uptake_adj}}.",
+      "formula": "p_worms_in_wild * uptake_given_find"
     },
     {
       "id": "ai_evidence_adj",
@@ -1666,12 +1702,12 @@
       "id": "misuse_counterfactual",
       "domain": "share",
       "section": "adjustments",
-      "label": "Share of the detection of people's worms no one else would do",
+      "label": "Share of catastrophe-relevant worms that no one else would find and publish in the same period",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.55
+        "low": 0.08,
+        "best": 0.2,
+        "high": 0.45
       },
       "kind": "judgment",
       "source": {
@@ -1681,7 +1717,7 @@
         "note": "Google's Security Blog post (security.googleblog.com/2026/04/ai-threats-in-wild-current-state-of.html) scanned 2 to 3 billion crawled pages a month; Forcepoint X-Labs hunted payloads across the public web. Neither reported a self-replicating payload.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "Worms people launch would be seen by others too, the question is how soon and how publicly: (1) Google scans 2 to 3 billion crawled pages a month for injections and Forcepoint hunts payloads across the public web (the source); Palo Alto Networks' Unit 42 published injections it found in the wild (March 2026); Wiz, Cisco and Aikido Security have found and published flaws and malicious skills on OpenClaw and Moltbook; (2) platforms' own trust-and-safety teams and agent-framework maintainers see what spreads on their systems; (3) researchers (Simula, independent bloggers) sample agent platforms; (4) OWASP's guidance on securing agentic applications and the security vendors that sell prompt-injection filters (Lakera, Pillar, Zenity and others) have a commercial reason to find and announce worms first. What the new charity adds is a standing public watch across platforms that are nobody's customers, fast public alerts, and a shared library of captured payloads; a worm big enough to matter would very likely be found by the vendors within days anyway. 30%, our judgment, 10% to 55%."
+      "explainer": "The share of catastrophe-relevant worms launched by people that no vendor, platform or researcher would find and publish in the same period. Others who watch: (1) Google scans 2 to 3 billion crawled pages a month for injections and Forcepoint hunts payloads across the public web (the source); Palo Alto Networks' Unit 42 published injections it found in the wild (March 2026); Wiz, Cisco and Aikido Security have found and published flaws and malicious skills on OpenClaw and Moltbook; (2) platforms' own trust-and-safety teams and agent-framework maintainers see what spreads on their systems; (3) researchers (Simula, independent bloggers) sample agent platforms; (4) OWASP's guidance on securing agentic applications and the security vendors that sell prompt-injection filters (Lakera, Pillar, Zenity and others) have a commercial reason to find and announce worms first. What the new charity adds is a standing public watch across platforms that are nobody's customers, public alerts and a shared library of captured payloads. A worm big enough to matter would very likely (80% or more) be found by the vendors anyway, which anchors the best guess at 20% or below; the lead time an alert gives is not counted here (the family counts timing only through the years a change lasts). 20%, our judgment, 8% to 45%."
     },
     {
       "id": "autonomous_counterfactual",
@@ -1797,7 +1833,7 @@
         "title": "Riegler and Gautam (Simula Research Laboratory), Moltbook risk assessment (31 January 2026), Zenodo",
         "url": "https://zenodo.org/records/18444900",
         "quote": "506 prompt injection attacks targeting AI readers",
-        "note": "19,802 posts and 2,812 comments collected over 72 hours (28 to 31 January 2026); from the record's abstract.",
+        "note": "19,802 posts and 2,812 comments collected over 72 hours (28 to 31 January 2026); from the record's abstract. Also in the report's PDF copy at softwareengel.github.io (fetched 2026-12-08: \"506 prompt injection attempts targeting AI agents reading content\"; \"19,802 posts | 2,812 comments\"), as the Zenodo record returns 403 to automated fetches.",
         "retrieved": "2026-12-08"
       },
       "explainer": "The new charity's share among those who find, analyse and announce the same worm alongside it, each by their resources: security vendors and researchers who co-analyse a payload, the platform's own team, journalists. 75%, our judgment, 50% to 95%: a honeypot catch is the charity's own, but a worm worth announcing will usually be confirmed by others. The platforms and developers that block or patch because of the alert, and the users who clean up, are mobilised, under the mobiliser's share (docs/normalization.md 2.24), not in this share."
@@ -2168,12 +2204,12 @@
       "label": "Benefits not modelled, as a share of modelled value",
       "format": "percent",
       "value": {
-        "low": 0.05,
-        "best": 0.2,
-        "high": 0.6
+        "low": 0.03,
+        "best": 0.11,
+        "high": 0.45
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted: (1) the ordinary harm of the worms found, limited sooner: fraud, data and credential theft, spam and sabotage through agents, which an early public alert lets platforms and users stop before it spreads; about 10%, 3% to 30%, no anchor (no worm has spread in the wild yet, so no losses to scale it by). (2) A public library of captured payloads that developers train their models against and vendors build filters from (OpenAI already trains against lab-found self-replicating injections), counting only attacks stopped elsewhere because of the library, never the charity's own finds: about +7%, +2% to +20%, no anchor. (3) Platforms and agent-framework maintainers adopt defaults that break infection loops sooner (AgentWorm found the controls that would break them enabled in no observed deployment): about +3%, 0 to +10%. 20% of the modelled value in all, our judgment, 5% to 60%.",
+      "explainer": "Good beyond the catastrophes counted: (1) the ordinary harm of the worms found, limited sooner: fraud, data and credential theft, spam and sabotage through agents, which an early public alert lets platforms and users stop before it spreads. About +1%, 0 to +5%, by a quick estimate: a 0.5 chance of in-the-wild worms in the window, $0.1 billion to $1 billion of losses per significant outbreak and a 1% to 3% cut from the charity's alerts give about $5 million in expectation, mostly lost by high-income users; at about $40,000 of consumption each that is about 150 units of value, about 3 years of healthy life at this model's units of value per year, and after the same credit and missing-data cuts about 0.1% to 1% of the modelled value. (2) A public library of captured payloads that developers train their models against and vendors build filters from (OpenAI already trains against lab-found self-replicating injections), counting only attacks stopped elsewhere because of the library, never the charity's own finds: about +7%, +2% to +20%, no anchor. (3) Platforms and agent-framework maintainers adopt defaults that break infection loops sooner (AgentWorm found the controls that would break them enabled in no observed deployment): about +3%, 0 to +10%. 11% of the modelled value in all, our judgment, 3% to 45%.",
       "side_effect": "added"
     },
     {
