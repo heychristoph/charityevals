@@ -26,22 +26,24 @@ First, what a typical dollar of the field's work is worth. We judge a 30% chance
 
 The heat deaths of that cooling equal those of about 240 billion tonnes of CO₂. The figure is the cooling divided by how much a tonne warms (the IPCC's 0.45°C per trillion tonnes) and by the years the site counts a tonne's heat deaths. The site's shared conversion values those tonnes as it values every climate charity's. These deaths come about 21 years sooner than a tonne's, which the model corrects at the shared discount rate. We judge that the field's work adds a tenth of the benefit by improving the use. Spread over all the field's funding until a decision (about $44 million a year now, doubling, for 20 years), a field dollar is worth about 4 tonnes, or 9 after the timing correction.
 
-SilverLining's dollars enter at that value. Each branch takes the share that wouldn't have happened anyway and SilverLining's share of the work. The federal line counts for the site's shared years for a won reform. Then come the shared evidence (70%) and missing-data steps and three side effects: science useful beyond cooling (+10%), weaker effort to cut emissions (−3%), and a hasty or ungoverned use made likelier (−8%). The total is divided by a typical year's spending in 2019-2024. The next dollar is valued at 50% of that average. SilverLining has almost no reserves, but its biggest win came first.
+Three smaller channels count deaths that a tonne's heat deaths leave out, each from the site's shared facts and credited like the heat deaths. Cooling makes a collapse of the Atlantic overturning circulation (AMOC) less likely and holds back some of the century's sea-level rise for the years it is used; together these are about 2% of the result. At your chance that climate breakdown ends humanity's future (a slider), cooling cuts that chance by the share of the century's warming it takes away, from the year it could first be used (about 2040); at the default this is about an eighth of the result. The tonnes' own share for such tipping deaths is taken out of the heat channel, so those deaths count once.
+
+SilverLining's dollars enter at that value. Each branch takes the share that wouldn't have happened anyway and SilverLining's share of the work. The federal line counts for the site's shared years for a won reform. Then come the shared evidence (70%) and missing-data steps and four side effects: science useful beyond cooling (+10%), weaker effort to cut emissions (−3%), a hasty or ungoverned use made likelier (−8%), and the warming's sudden return if a long use is stopped at once (−5%). The total is divided by a typical year's spending in 2019-2024. The next dollar is valued at 50% of that average. SilverLining has almost no reserves, but its biggest win came first.
 
 ### What drives the result
 
-Cooling would offset the warming of hundreds of billions of tonnes at once, and the field whose work shapes that use is small. After all its steps the model comes to about $1 a tonne. The biggest swings are the share of the benefit the field's work adds, the shared discount rate, the chance cooling is used, and its size and length.
+Cooling would offset the warming of hundreds of billions of tonnes at once, and the field whose work shapes that use is small. After all its steps the model comes to about $3 a tonne. The biggest swings are the share of the benefit the field's work adds, the shared discount rate, the chance cooling is used, and its size and length.
 
 ### Biggest uncertainties
 
 - **Whether cooling is ever used.** If it isn't, this model gives the work no value. The survey shows what researchers expect, not how likely a sustained use is.
 - **How much the field's work improves a use.** No study measures this; our 10% runs from 2% to 30%.
 - **SilverLining's part in the federal line.** Congress decided, with NOAA's scientists and the National Academies behind it.
-- **The sign.** Research could make an early, ungoverned use likelier. We count that harm at 8%, but some critics think it outweighs the benefit.
+- **The sign.** Research could make an early, ungoverned use likelier, and a use that is later stopped at once brings the masked warming back within years. We count the first harm at −8% and a sudden halt at −5%, but some critics think the harms outweigh the benefit.
 
 ### What isn't modelled
 
-Cooling's own effects on crops and on tipping points such as melting ice sheets, where its supporters see most of its value, are not counted. Value in worlds where cooling is never used (a harmful use talked out of) is not counted. If cooling were used, its own harms (air pollution from the particles, rainfall shifts) count inside the share the field's work adds, not separately. Federal funding after fiscal 2024 counts only through the shared years for a won reform.
+Cooling's own effects on crops, and on ice-sheet tipping beyond the century's sea-level rise, are not counted. Value in worlds where cooling is never used (a harmful use talked out of) is not counted. If cooling were used, its own harms (air pollution from the particles, rainfall shifts) count inside the share the field's work adds, not separately. Federal funding after fiscal 2024 counts only through the shared years for a won reform.
 
 ### How this model was checked
 

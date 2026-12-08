@@ -423,7 +423,9 @@ describe("climate conversion", () => {
   it("the climate unit values each death by age (GiveWell's moral weights by age over the ages of heat and air-pollution deaths), times the value-of-life slider", () => {
     expect(assumptions.units.tco2e_no_smoke).toBeUndefined();
     const to = assumptions.units.tco2e.to_common;
-    expect(to).toMatch(/\* \$life_value_multiplier$/);
+    // Deaths times the value-of-life slider, plus the species a tonne's warming costs at the reader's value of a
+    // species (docs/normalization.md 2.28): the species term is outside the life multiplier.
+    expect(to).toMatch(/\* \$life_value_multiplier \+ @climate\.tcre_c_per_tco2 \* @nature\.extinction_share_per_c \* @nature\.species_total \* .* \* \$species_existence_value \* \$uov_per_daly$/);
     expect(to).not.toMatch(/uov_per_death_over5/);
     for (const band of ["under5", "5_14", "15_49", "50plus"]) {
       expect(to).toContain(`@death_ages.heat_share_${band}`);
@@ -442,23 +444,28 @@ describe("climate conversion", () => {
 
   it("heat deaths are discounted over the delay; air-pollution deaths scale with the model's air_pollution_weight row", () => {
     const l = { ...buildLibrary([], assumptions), facts: lib.facts };
-    const av = assumptionValues(assumptions);
+    // The deaths' part alone: the species a tonne costs are set to 0 here and checked in the next test.
+    const av: Record<string, number> = { ...assumptionValues(assumptions), species_existence_value: 0 };
     const H = heatDeathValue(), AP = airPollutionDeathValue();
     // The value of a life: the life slider in healthy years, over GiveWell's value of a death under five, in units of value.
     const life = (a: Record<string, number>) => (a.daly_per_child_death * a.uov_per_daly) / (fact("moral_weights.uov_per_death_under5") as number);
     const one = (w: number, a = av, extra = 0, methane = 0) => toCommon(l, "tco2e", a, { air_pollution_weight: w, extra_deaths_per_tco2e: extra, methane_share: methane }) / (a.deaths_per_tco2e * life(a));
-    const share = av.climate_heat_share, df = (1 + av.discount_rate) ** -av.climate_heat_death_delay;
-    // Methane's tonnes: their own, earlier and shorter warming, and the ozone they make, discounted over methane's lifetime.
     const best = (k: string) => (fact(`climate.${k}`) as { best: number }).best;
+    // Heat deaths carry the tipping-point feedbacks they leave out (docs/normalization.md 2.5, 2.28): share is the
+    // heat share times that factor; air-pollution deaths keep the plain remainder (heatShare).
+    const heatShare = av.climate_heat_share, share = heatShare * (1 + best("tipping_feedback_vs_heat_deaths")), df = (1 + av.discount_rate) ** -av.climate_heat_death_delay;
+    expect(assumptions.units.tco2e.to_common).toContain("$climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths)");
+    expect(best("tipping_tail_deaths_vs_heat_deaths")).toBeLessThan(best("tipping_feedback_vs_heat_deaths"));
+    // Methane's tonnes: their own, earlier and shorter warming, and the ozone they make, discounted over methane's lifetime.
     const dfm = (a: Record<string, number>) => best("methane_heat_deaths_vs_co2") * (1 + a.discount_rate) ** -best("methane_heat_death_delay");
     const ozone = (a: Record<string, number>) => best("ozone_deaths_per_tco2e_methane") / (1 + Math.log(1 + a.discount_rate) * best("methane_lifetime_years"));
     expect(one(0, av, 0, 1)).toBeCloseTo(share * dfm(av) * H + (ozone(av) * AP) / av.deaths_per_tco2e, 9);
     expect(one(0, av, 0, 0.5)).toBeCloseTo((one(0) + one(0, av, 0, 1)) / 2, 9);
     expect(one(0, { ...av, discount_rate: 0 }, 0, 1)).toBeCloseTo(share * best("methane_heat_deaths_vs_co2") * H + (best("ozone_deaths_per_tco2e_methane") * AP) / av.deaths_per_tco2e, 9);
-    expect(one(1)).toBeCloseTo((1 - share) * AP + share * df * H, 9);
+    expect(one(1)).toBeCloseTo((1 - heatShare) * AP + share * df * H, 9);
     expect(one(0)).toBeCloseTo(share * df * H, 9);
     expect(one(0, { ...av, discount_rate: 0 })).toBeCloseTo(share * H, 9);
-    expect(one(0.25)).toBeCloseTo(share * df * H + 0.25 * (1 - share) * AP, 9);
+    expect(one(0.25)).toBeCloseTo(share * df * H + 0.25 * (1 - heatShare) * AP, 9);
     // Deaths an evaluator counts itself are added per tonne at the air-pollution value, not scaled by the climate rate.
     expect(one(0, av, 1e-4) - one(0)).toBeCloseTo((1e-4 * AP) / av.deaths_per_tco2e, 9);
     expect(toCommon(l, "tco2e", av)).toBeNaN();
@@ -466,6 +473,73 @@ describe("climate conversion", () => {
     const years = (a: Record<string, number>) => toCommon(l, "tco2e", a, { air_pollution_weight: 1, extra_deaths_per_tco2e: 0, methane_share: 0.3 }) / a.uov_per_daly;
     expect(years({ ...av, uov_per_daly: 3 })).toBeCloseTo(years(av), 12);
     expect(years({ ...av, daly_per_child_death: av.daly_per_child_death * 1.5 })).toBeCloseTo(1.5 * years(av), 12);
+  });
+
+  it("a tonne's climate-driven species: warming per tonne x share of species per degree x all species, at the reader's value, discounted like the heat deaths", () => {
+    const l = { ...buildLibrary([], assumptions), facts: lib.facts };
+    const av = assumptionValues(assumptions);
+    const best = (k: string) => { const v = fact(k) as number | { best: number }; return typeof v === "number" ? v : v.best; };
+    const rows = (methane: number) => ({ air_pollution_weight: 0, extra_deaths_per_tco2e: 0, methane_share: methane });
+    const species = (a: Record<string, number>, methane = 0) => (toCommon(l, "tco2e", a, rows(methane)) - toCommon(l, "tco2e", { ...a, species_existence_value: 0 }, rows(methane))) / a.uov_per_daly;
+    const perTonne = best("climate.tcre_c_per_tco2") * best("nature.extinction_share_per_c") * best("nature.species_total");
+    expect(perTonne).toBeGreaterThan(1e-7); expect(perTonne).toBeLessThan(1.3e-7);
+    expect(species(av)).toBeCloseTo(perTonne * (1 + av.discount_rate) ** -av.climate_heat_death_delay * av.species_existence_value, 12);
+    expect(species({ ...av, discount_rate: 0 })).toBeCloseTo(perTonne * av.species_existence_value, 12);
+    expect(species(av, 1)).toBeCloseTo(perTonne * best("climate.methane_heat_deaths_vs_co2") * (1 + av.discount_rate) ** -best("climate.methane_heat_death_delay") * av.species_existence_value, 12);
+    // It moves with the species slider only: not with the value of a life, and not at all at 0.
+    expect(species({ ...av, daly_per_child_death: av.daly_per_child_death * 2 })).toBeCloseTo(species(av), 12);
+    expect(species({ ...av, species_existence_value: 0 })).toBe(0);
+  });
+
+  it("the value of a species has two anchors, what keeping one costs and what people say they would pay, and the default lies within them (docs/normalization.md 2.28)", () => {
+    const av = assumptionValues(assumptions);
+    const n = (k: string) => { const v = fact(`nature.${k}`) as number | { best: number }; return typeof v === "number" ? v : v.best; };
+    const perIncomeYear = av.uov_per_ln_consumption / av.uov_per_daly;
+    const income = n("wtp_gdp_per_person_usd_2016");
+    const stated = (wtp: number) => (wtp * n("wtp_households")) / income * perIncomeYear / n("wtp_adding_up_divisor");
+    // Cost: moving every threatened species one category down, per species, paid every year for good.
+    const cost = n("downlisting_cost_usd_per_year") / n("threatened_species_2012") / income * perIncomeYear * (1 + av.discount_rate) / av.discount_rate;
+    const high = stated(n("wtp_usd_per_household_non_charismatic"));
+    expect(Number(cost.toPrecision(1))).toBe(4);
+    expect(Number(high.toPrecision(1))).toBe(4000);
+    // The default is the owner's choice between the anchors (4, 400 or 4,000): changing it is one edit, the
+    // constant SPECIES_DEFAULT of scripts/_species-intrinsic-value.py. The range reaches down to the cost anchor.
+    const r = row("species_existence_value").value as unknown as { low: number; best: number; high: number };
+    expect(av.species_existence_value).toBe(r.best);
+    expect(r.best).toBeGreaterThanOrEqual(Number(cost.toPrecision(1))); expect(r.best).toBeLessThanOrEqual(Number(high.toPrecision(1)));
+    expect(r.low).toBe(Number(cost.toPrecision(1)));
+    expect(stated(n("wtp_usd_per_household_mean"))).toBeGreaterThan(r.best); expect(stated(n("wtp_usd_per_household_mean"))).toBeLessThan(r.high);
+    // Adding up: at the stated anchor the species listed as threatened are worth more than a year of the payers'
+    // whole income (it fails the test the note states).
+    expect(n("threatened_species_2012") * high).toBeGreaterThan(n("wtp_households") * 2.7 * perIncomeYear);
+    // The removed slider stays removed: nature counts for its own sake, not as an existential risk.
+    expect(assumptions.rows.some((x: { id: string }) => x.id === "eco_catastrophe_chance")).toBe(false);
+  });
+
+  it("land a diet change frees is one stock: the species term takes the share that returns to nature, a later food-price effect its own share, at most 1 together", () => {
+    const n = (k: string) => { const v = fact(`nature.${k}`) as number | { low: number; best: number; high: number }; return typeof v === "number" ? { low: v, best: v, high: v } : v; };
+    // Half of the freed land returns to nature (audit of 8 December 2026: LIFE's figures assume it all does, at once).
+    expect(n("freed_land_to_nature_share").best).toBeLessThanOrEqual(1);
+    expect(n("freed_land_to_nature_share").high).toBeLessThanOrEqual(1);
+    expect(n("freed_land_to_cheaper_food_share").best).toBe(0);
+    for (const end of ["low", "best", "high"] as const) expect(n("freed_land_to_nature_share")[end] + n("freed_land_to_cheaper_food_share")[end]).toBeLessThanOrEqual(1);
+    expect(n("restoration_lag_years").best).toBeGreaterThan(0);
+    // Every model with the habitat term writes it the same way, from the shared facts, so the slot is shared too.
+    const diet = [...lib.models.values()].filter((m) => m.rows.some((r) => r.id === "existence_dalys_total"));
+    expect(diet.length).toBeGreaterThanOrEqual(12);
+    for (const m of diet) {
+      const f = (id: string) => m.rows.find((r) => r.id === id)?.formula;
+      expect(f("existence_dalys_total"), m.id).toBe("freed_land_to_nature_share * freed_land_ha * habitat_species_per_freed_ha * restoration_discount * $species_existence_value");
+      expect(f("restoration_discount"), m.id).toBe("(1 + $discount_rate) ^ -@nature.restoration_lag_years");
+      // The model's own meat mix, from the shared country (or world) fact its emissions per kilogram cite.
+      expect(f("ruminant_share"), m.id).toMatch(/^@(diet_effects\.[a-z_]+_ruminant_share_of_meat|nature\.ruminant_share_of_meat)$/);
+      // A year's kilogram as a share of land spared for good: ÷ the perpetuity (1 + r) / r, as a kept hectare counts.
+      expect(f("habitat_species_per_kg_meat"), m.id).toBe("@nature.life_extinctions_per_kg_grain * (ruminant_share * @nature.life_ruminant_meat_vs_grain + (1 - ruminant_share) * @nature.life_other_meat_vs_grain - @nature.life_plant_protein_vs_grain) / @nature.life_species_covered * @nature.species_total * $discount_rate / (1 + $discount_rate)");
+      expect(f("freed_land_to_nature_share"), m.id).toBe("min(@nature.freed_land_to_nature_share, 1 - @nature.freed_land_to_cheaper_food_share)");
+      expect(f("habitat_species_per_freed_ha"), m.id).toBe("habitat_species_per_kg_meat / freed_land_ha_per_kg_meat");
+      expect(f("freed_land_ha"), m.id).toMatch(/ \* freed_land_ha_per_kg_meat$/);
+      expect(f("freed_land_ha_per_kg_meat"), m.id).toBe("ruminant_share * @nature.land_ha_per_kg_ruminant_meat + (1 - ruminant_share) * @nature.land_ha_per_kg_other_meat - @nature.land_ha_per_kg_legumes");
+    }
   });
 
   it("a tco2e model must define air_pollution_weight in an ours section, reading no shared assumption", () => {
@@ -484,9 +558,9 @@ describe("climate conversion", () => {
     const l = buildLibrary([base, missing, outside, reads], { ...assumptions, common: { ...assumptions.common, benchmark: "base" } }, walk(join(root, "facts")).map(read));
     expect(l.errors).toEqual(["missing: unit tco2e reads row air_pollution_weight, which the model doesn't define (docs/normalization.md 2.5)"]);
     expect(inv2b(l).violations.map(keyOf).sort()).toEqual(["outside air_pollution_weight section", "reads air_pollution_weight $discount_rate"]);
-    const av: Record<string, number> = { ...assumptionValues(assumptions), lives_added: 0 };
-    const df = (1 + av.discount_rate) ** -av.climate_heat_death_delay, h = av.climate_heat_share;
-    expect(headline(l, l.models.get("base")!, av)).toBeCloseTo(2 * av.deaths_per_tco2e * (h * df * heatDeathValue() + (1 - h) * 0.5 * airPollutionDeathValue()) * av.daly_per_child_death / (fact("moral_weights.uov_per_death_under5") as number) * 1000, 9);
+    const av: Record<string, number> = { ...assumptionValues(assumptions), lives_added: 0, species_existence_value: 0 };
+    const df = (1 + av.discount_rate) ** -av.climate_heat_death_delay, h = av.climate_heat_share, tip = 1 + (fact("climate.tipping_feedback_vs_heat_deaths") as { best: number }).best;
+    expect(headline(l, l.models.get("base")!, av)).toBeCloseTo(2 * av.deaths_per_tco2e * (h * tip * df * heatDeathValue() + (1 - h) * 0.5 * airPollutionDeathValue()) * av.daly_per_child_death / (fact("moral_weights.uov_per_death_under5") as number) * 1000, 9);
   });
 
   it("INV-10 flags a non-climate model that moves with the climate rate, and passes a climate model", () => {

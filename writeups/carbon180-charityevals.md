@@ -1,6 +1,6 @@
 ### Summary
 
-Carbon180 is a US non-profit that writes and campaigns for federal policy to scale up carbon removal: pulling CO₂ out of the air and storing it. Our model counts the federal programmes it worked on that were won or defended between 2020 and 2025, against what it spent over those years. It comes to **{{result}} years of healthy life per $1,000**, a net harm: the tonnes come with public money (tax credits of $85 and $180 a tonne, grants, farm and forest money) that costs US taxpayers more than the tonnes are worth on the site's scale. Direct air capture is still small and costly, each win is shared with many groups, companies and what Congress would have done anyway, and the next dollar mostly defends wins already made.
+Carbon180 is a US non-profit that writes and campaigns for federal policy to scale up carbon removal: pulling CO₂ out of the air and storing it. Our model counts the federal programmes it worked on that were won or defended between 2020 and 2025, against what it spent over those years. It comes to **{{result}} years of healthy life per $1,000**, a small net benefit: the tonnes come with public money (tax credits of $85 and $180 a tonne, grants, farm and forest money) that costs US taxpayers about three fifths of what the tonnes are worth on the site's scale, and the rest is the result. Direct air capture is still small and costly, each win is shared with many groups, companies and what Congress would have done anyway, and the next dollar mostly defends wins already made.
 
 ### What the charity does
 
@@ -35,7 +35,7 @@ Removed or stored CO₂ counts for the heat deaths it prevents. It cuts no smoke
 
 ### What drives the result
 
-The public money's cost to taxpayers outweighs the tonnes, so the sign rests on the credits per tonne and the value of a tonne. 
+The public money's cost to taxpayers takes about three fifths of the tonnes' worth, so the small remainder, and its sign, rest on the credits per tonne and the value of a tonne: at a discount rate of 8%, heat deaths 100 years away or Rethink's low deaths per tonne the result turns negative, and about an eighth of the simulation's draws are at or below zero.
 The 45Q credit at other plants gives about half the modelled tonnes, despite Carbon180's small share, because that credit is much bigger than the direct air capture programmes. The technology gives about a fifth, the first plants a sixth, the reforestation money a tenth and the farm money a few per cent. The shared value judgments move the result most: the discount rate, when heat deaths come, and the years a won reform counts.
 
 ### Biggest uncertainties

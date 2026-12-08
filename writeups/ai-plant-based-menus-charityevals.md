@@ -19,6 +19,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Municipal networks serve a plant-based day: fewer animals farmed | modelled | 3% | the owner's idea; about 3% of the result |
 | The meat not bought: farm and land-use emissions and farm air pollution avoided | modelled | 69% | about 88% of the result, mostly Brazilian beef's land-use carbon |
 | Pupils eat less red and processed meat: later health | modelled | 7% | about 9% of the result |
+| The same meals: species that can live on the land the meat would have used | modelled | 11% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
 | Municipal food budgets save money on plant-based days | left out | 0 | nothing anchors a saving: programmes report no added cost, and a costed comparison found no change in public spending |
 | State school networks, hospitals, universities and community kitchens | in a catch-all | 8% | about +10% with no anchor for a state network's adoption |
 | Other programmes use the charity's tools to serve more networks | in a catch-all | 6% | about +8%, others' networks only |
@@ -47,7 +48,7 @@ Other AI work in the space: Open Paws builds AI tools for animal advocates' rese
 - **Years**: each adopted menu counts the site's standard years for a won change, from about {{row:years_until_effect}} years after the money is given, discounted.
 - **Adjustments**: the share of the meat meal not made up at home or outside school ({{row:not_compensated_share}}); the share no other programme would have brought ({{row:counterfactual_adj}}); the charity's share among those who worked for the change and the mobiliser's share for the municipalities; the follow-through, {{row:staff_implementation_share}} of adopted meals served with staff-led support times the **AI quality row**, {{row:ai_delivery_vs_staff}}: the share of that follow-through reached with AI-designed menus and video training instead of a chef in the kitchen; the success step; and the missing-data discount.
 - **Success**: the new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
-- **Animals**: the suffering is counted in each species' days of pain and converted with the site's welfare ranges; the climate and health effects enter through the site's bridges. At the defaults the climate effect is most of the result, and the animals and the pupils' health are a few percent each.
+- **Animals**: the suffering is counted in each species' days of pain and converted with the site's welfare ranges; the climate and health effects enter through the site's bridges. At the defaults the climate effect is about 48% of the result, the animals about 37%, the species on the freed land about 11% and the pupils' health about 5%.
 
 ### What drives the result
 

@@ -4,7 +4,7 @@ The Coalition for Rainforest Nations (CfRN) works with rainforest countries in t
 
 - Nearly all of it is CfRN's small share of the climate-finance goal agreed at COP29. Some climate finance is aid moved from health, education and other development work into cutting emissions, which is worth far less in healthy years. At our best guesses the aid lost slightly outweighs the new aid for adaptation and the emissions cut, with the cleaner air that comes with them.
 - Whether the goal's money is new aid decides the sign. If about half of it were new, the result would be zero; more, and it would be positive.
-- The forest CfRN's work helps keep standing adds a little: a small cut in pandemic risk, and carbon, which is worth little in healthy years, as everywhere on the site.
+- The forest CfRN's work helps keep standing adds a little: a small cut in pandemic risk, carbon, which is worth little in healthy years, as everywhere on the site, and the species the forest holds, counted for their own sake at a value the reader sets (at the default they take about a third off the harm).
 - Selling forest credits can do harm too. A country that counts a credit against its own target can emit a tonne more. At our best guesses the credit sales are a small net harm.
 
 Every branch takes the site's missing-data discount: no one measures what CfRN's work changes.
