@@ -233,7 +233,7 @@
         "note": "109 willingness-to-pay estimates from 47 stated-preference studies in 19 countries; present value per household. Read in the abstract and the authors' summary (Pannell Discussions 317).",
         "retrieved": "2026-12-08"
       },
-      "explainer": "The figure behind the default of 'Value of one species kept from extinction': nearly all of the world's species are not charismatic, so this, not the higher mean, is taken for a species at random."
+      "explainer": "The figure behind the high anchor of 'Value of one species kept from extinction': nearly all of the world's species are not charismatic, so this, not the higher mean, is taken for a species at random."
     },
     {
       "id": "wtp_usd_per_household_mean",
@@ -250,7 +250,7 @@
         "note": "US$572 for charismatic species, US$106 for others; the studies range from US$1 to US$4,400.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "The mean over the species researchers chose to ask about, mostly well-known animals. At this figure the default would be about four times higher."
+      "explainer": "The mean over the species researchers chose to ask about, mostly well-known animals. At this figure the high anchor would be about four times higher."
     },
     {
       "id": "wtp_households",
@@ -271,7 +271,7 @@
         "note": "At about 2.7 people a household: 0.5 billion. Only high-income households are counted: the studies are mostly theirs, and the paper found little difference by country income.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "How many households the payment is summed over. Leaving out everyone else makes the default lower."
+      "explainer": "How many households the payment is summed over. Leaving out everyone else makes the high anchor lower."
     },
     {
       "id": "wtp_gdp_per_person_usd_2016",
@@ -303,15 +303,15 @@
       "kind": "judgment",
       "source": {
         "title": "charityevals' judgment (docs/normalization.md 2.28)",
-        "note": "People asked about one species state a sum they would not pay again for each of thousands (the embedding or adding-up problem of stated-preference studies); 10 is a round judgment with no source. Check on the total: at the default, all 8.7 million species together come to far more than the same households' whole income, so over the whole pool the divisor would have to be in the thousands; the default is for a species at the margin.",
+        "note": "People asked about one species state a sum they would not pay again for each of thousands (the embedding or adding-up problem of stated-preference studies); 10 is a round judgment with no source. Check on the total: with this divisor the 20,219 species listed as threatened come to about two years of the same households' whole income, and all 8.7 million species to more than they will ever earn, so over many species the divisor would have to be in the hundreds or thousands.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "A known weakness of asking people what they would pay: the answers don't add up across species. The default divides by 10."
+      "explainer": "A known weakness of asking people what they would pay: the answers don't add up across species. The high anchor of the slider divides by 10 and still fails that test, which is why the default is below it."
     },
     {
       "id": "downlisting_cost_usd_per_year",
       "domain": "positive",
-      "label": "Cost a year of moving every threatened species one category down the Red List",
+      "label": "Cost a year of moving every threatened species one category down the Red List (2012 dollars)",
       "unit": "$ / year",
       "format": "integer",
       "value": {
@@ -323,10 +323,117 @@
       "source": {
         "title": "McCarthy et al., Financial costs of meeting global biodiversity conservation targets: current spending and unmet needs (Science 338:946, 2012)",
         "url": "https://doi.org/10.1126/science.1229803",
-        "note": "US$0.875-1.23 billion a year for threatened birds; with other threatened species US$3.41-4.76 billion a year. Read in the abstract.",
+        "note": "US$0.875-1.23 billion a year for threatened birds; with other threatened species US$3.41-4.76 billion a year. Read in the abstract; 4.0 is the middle of its range.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "A cross-check from the cost side, not used in any result: a few billion dollars a year for some 20,000 threatened species is about $0.2 million a species a year, or a few healthy years per species at the site's income rate. What keeping a species costs is far below the default of what it is worth, which is what one would expect if too little is spent; it is no evidence for the default itself."
+      "explainer": "The low anchor of 'Value of one species kept from extinction': what it costs to keep species, not what they are worth. Over the species listed as threatened it is about $200,000 a species a year; paid every year for good, discounted at the site's rate and turned into healthy years at the site's value of income, about 4 healthy years a species. A cost is a floor on worth only if the money would be well spent, and people may value a species far above what keeping it costs."
+    },
+    {
+      "id": "threatened_species_2012",
+      "domain": "positive",
+      "label": "Species listed as threatened on the Red List when the cost was estimated (2012)",
+      "unit": "species",
+      "format": "integer",
+      "value": 20219,
+      "kind": "observed",
+      "source": {
+        "title": "IUCN Red List of Threatened Species, update of October 2012, as reported at its release",
+        "url": "https://phys.org/news/2013-07-species-extinction.pdf",
+        "quote": "20,219",
+        "note": "Critically endangered, endangered and vulnerable, of 65,518 species assessed; read in press reports of the October 2012 and July 2013 updates (20,934 by then), not on IUCN's own tables.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The cost of moving every threatened species one category down is divided by these species. Most species have never been assessed, so the cost per species at risk is, if anything, lower."
+    },
+    {
+      "id": "freed_land_to_nature_share",
+      "domain": "share",
+      "label": "Share of the farmland a diet change frees that returns to nature",
+      "unit": "share",
+      "format": "percent",
+      "value": 1,
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment (docs/normalization.md 2.28)",
+        "note": "1 is what the LIFE metric measures: the extinctions averted if the land a food uses were restored. Lower it only together with a use for the rest (freed_land_to_cheaper_food_share): the two may sum to at most 1, which every model's row enforces (min(this, 1 - the other)) and src/engine/normalization.test.ts checks.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Land no longer needed for meat can go back to nature, or stay in farming and make food cheaper. All of it is taken to return to nature, so the species it would hold count in full. One figure for every diet model (docs/normalization.md 2.28)."
+    },
+    {
+      "id": "freed_land_to_cheaper_food_share",
+      "domain": "share",
+      "label": "Share of the farmland a diet change frees that stays in farming and makes food cheaper",
+      "unit": "share",
+      "format": "percent",
+      "value": 0,
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment (docs/normalization.md 2.28)",
+        "note": "A slot, at 0: no model counts cheaper food from lower demand for meat. A later world-food-price effect reads this share of the same freed land (the diet models' row freed_land_ha) and the species term gives it up, so the land is never counted twice. The two shares may sum to at most 1; the rest is land left idle, counted for nothing.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Kept at 0 until the site models what less demand for meat does to food prices. It is here so that such an effect and the species the land would hold draw on one stock of freed land."
+    },
+    {
+      "id": "land_ha_per_kg_ruminant_meat",
+      "domain": "positive",
+      "label": "Farmland a kilogram of beef or lamb uses for a year",
+      "unit": "ha year / kg",
+      "format": "small",
+      "value": {
+        "low": 0.0043,
+        "best": 0.0326,
+        "high": 0.037
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Poore & Nemecek, Reducing food's environmental impacts through producers and consumers (Science 360:987, 2018), as tabulated by Our World in Data (land use per kilogram)",
+        "url": "https://ourworldindata.org/grapher/land-use-per-kg-poore",
+        "note": "Beef from beef herds 326.21 m² a kilogram (best), beef from dairy herds 43.24 (low), lamb and mutton 369.81 (high); 10,000 m² to a hectare. Read from Our World in Data's table, not the paper's supplement.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Most of it pasture. With the figures below it gives the land a kilogram of the world's meat frees, which the species term and any later use of that land share. While all freed land returns to nature the result does not depend on it: the species per hectare are LIFE's per kilogram divided by this same land."
+    },
+    {
+      "id": "land_ha_per_kg_other_meat",
+      "domain": "positive",
+      "label": "Farmland a kilogram of poultry or pork uses for a year",
+      "unit": "ha year / kg",
+      "format": "small",
+      "value": {
+        "low": 0.0012,
+        "best": 0.0015,
+        "high": 0.0017
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Poore & Nemecek 2018, as tabulated by Our World in Data (land use per kilogram)",
+        "url": "https://ourworldindata.org/grapher/land-use-per-kg-poore",
+        "note": "Poultry 12.22 m² a kilogram, pig meat 17.36; 15 is between the two.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Feed crops, for the most part."
+    },
+    {
+      "id": "land_ha_per_kg_legumes",
+      "domain": "positive",
+      "label": "Farmland a kilogram of legumes uses for a year",
+      "unit": "ha year / kg",
+      "format": "small",
+      "value": {
+        "low": 0.00035,
+        "best": 0.0012,
+        "high": 0.0016
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Poore & Nemecek 2018, as tabulated by Our World in Data (land use per kilogram)",
+        "url": "https://ourworldindata.org/grapher/land-use-per-kg-poore",
+        "note": "Peas 7.46 m² a kilogram, other pulses 15.57, tofu 3.52; 12 is between peas and other pulses.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The plant food eaten instead of the meat needs land too; it is taken off the land freed, kilogram for kilogram."
     }
   ]
 }

@@ -491,18 +491,47 @@ describe("climate conversion", () => {
     expect(species({ ...av, species_existence_value: 0 })).toBe(0);
   });
 
-  it("the default value of a species is what people say they would pay, at the site's income rate (docs/normalization.md 2.28)", () => {
+  it("the value of a species has two anchors, what keeping one costs and what people say they would pay, and the default lies within them (docs/normalization.md 2.28)", () => {
     const av = assumptionValues(assumptions);
     const n = (k: string) => { const v = fact(`nature.${k}`) as number | { best: number }; return typeof v === "number" ? v : v.best; };
     const perIncomeYear = av.uov_per_ln_consumption / av.uov_per_daly;
-    const value = (wtp: number) => (wtp * n("wtp_households")) / n("wtp_gdp_per_person_usd_2016") * perIncomeYear / n("wtp_adding_up_divisor");
-    // The default is the arithmetic rounded to one significant figure; the mean of the studies sits inside the range.
-    const exact = value(n("wtp_usd_per_household_non_charismatic"));
-    expect(Number(exact.toPrecision(1))).toBe(av.species_existence_value);
+    const income = n("wtp_gdp_per_person_usd_2016");
+    const stated = (wtp: number) => (wtp * n("wtp_households")) / income * perIncomeYear / n("wtp_adding_up_divisor");
+    // Cost: moving every threatened species one category down, per species, paid every year for good.
+    const cost = n("downlisting_cost_usd_per_year") / n("threatened_species_2012") / income * perIncomeYear * (1 + av.discount_rate) / av.discount_rate;
+    const high = stated(n("wtp_usd_per_household_non_charismatic"));
+    expect(Number(cost.toPrecision(1))).toBe(4);
+    expect(Number(high.toPrecision(1))).toBe(4000);
+    // The default is the owner's choice between the anchors (4, 400 or 4,000): changing it is one edit, the
+    // constant SPECIES_DEFAULT of scripts/_species-intrinsic-value.py. The range reaches down to the cost anchor.
     const r = row("species_existence_value").value as unknown as { low: number; best: number; high: number };
-    expect(value(n("wtp_usd_per_household_mean"))).toBeGreaterThan(r.best); expect(value(n("wtp_usd_per_household_mean"))).toBeLessThan(r.high);
+    expect(av.species_existence_value).toBe(r.best);
+    expect(r.best).toBeGreaterThanOrEqual(Number(cost.toPrecision(1))); expect(r.best).toBeLessThanOrEqual(Number(high.toPrecision(1)));
+    expect(r.low).toBe(Number(cost.toPrecision(1)));
+    expect(stated(n("wtp_usd_per_household_mean"))).toBeGreaterThan(r.best); expect(stated(n("wtp_usd_per_household_mean"))).toBeLessThan(r.high);
+    // Adding up: at the stated anchor the species listed as threatened are worth more than a year of the payers'
+    // whole income (it fails the test the note states).
+    expect(n("threatened_species_2012") * high).toBeGreaterThan(n("wtp_households") * 2.7 * perIncomeYear);
     // The removed slider stays removed: nature counts for its own sake, not as an existential risk.
     expect(assumptions.rows.some((x: { id: string }) => x.id === "eco_catastrophe_chance")).toBe(false);
+  });
+
+  it("land a diet change frees is one stock: the species term takes the share that returns to nature, a later food-price effect its own share, at most 1 together", () => {
+    const n = (k: string) => fact(`nature.${k}`) as number;
+    expect(n("freed_land_to_nature_share")).toBe(1);
+    expect(n("freed_land_to_cheaper_food_share")).toBe(0);
+    expect(n("freed_land_to_nature_share") + n("freed_land_to_cheaper_food_share")).toBeLessThanOrEqual(1);
+    // Every model with the habitat term writes it the same way, from the shared facts, so the slot is shared too.
+    const diet = [...lib.models.values()].filter((m) => m.rows.some((r) => r.id === "existence_dalys_total"));
+    expect(diet.length).toBeGreaterThanOrEqual(12);
+    for (const m of diet) {
+      const f = (id: string) => m.rows.find((r) => r.id === id)?.formula;
+      expect(f("existence_dalys_total"), m.id).toBe("freed_land_to_nature_share * freed_land_ha * habitat_species_per_freed_ha * $species_existence_value");
+      expect(f("freed_land_to_nature_share"), m.id).toBe("min(@nature.freed_land_to_nature_share, 1 - @nature.freed_land_to_cheaper_food_share)");
+      expect(f("habitat_species_per_freed_ha"), m.id).toBe("habitat_species_per_kg_meat / freed_land_ha_per_kg_meat");
+      expect(f("freed_land_ha"), m.id).toMatch(/ \* freed_land_ha_per_kg_meat$/);
+      expect(f("freed_land_ha_per_kg_meat"), m.id).toBe("@nature.ruminant_share_of_meat * @nature.land_ha_per_kg_ruminant_meat + (1 - @nature.ruminant_share_of_meat) * @nature.land_ha_per_kg_other_meat - @nature.land_ha_per_kg_legumes");
+    }
   });
 
   it("a tco2e model must define air_pollution_weight in an ours section, reading no shared assumption", () => {

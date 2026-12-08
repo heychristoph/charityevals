@@ -7,7 +7,7 @@ Two things shape this figure:
 - Most of WWF-US's work keeps carbon in forests and grassland. On the site's scale, a tonne of CO₂ kept out of the air is worth little in healthy years.
 - WWF-US is one of many parties behind the deals, policies and company programmes. Governments, donors, companies and communities carry out the work and pay for most of it.
 
-The incomes of the 300,000 people WWF's mangrove project supports give about a third of the result. Grassland kept on Great Plains ranches gives about a fifth, and so do the permanence deals (Project Finance for Permanence), most of theirs through their least grounded step: a small cut in pandemic risk from the forest kept. Protection policy, companies' forests, the deals' and conservancies' local incomes, mangrove carbon and clean energy give the rest.
+The permanence deals (Project Finance for Permanence) give nearly three tenths of the result, companies' forests nearly a quarter, grassland kept on Great Plains ranches about a fifth and protection policy about a seventh. In the forest branches much of that is the species the forest holds, counted for their own sake at a value the reader sets, and the least grounded step, a small cut in pandemic risk from the forest kept. Mangroves, clean energy and the incomes of the people the mangrove project and the deals support give the rest.
 
 Every programme is modelled from the research on that kind of work, using WWF-US's own spending and the reach it reports. None is measured against a comparison group, so every branch takes the site's missing-data discount, and the result is mostly uncertainty.
 
@@ -50,7 +50,7 @@ The cost is all of WWF-US's programme spending with its overhead, {{row:cost_tot
 
 ### What drives the result
 
-At the defaults the mangrove project's livelihoods give about a third of the result, the Great Plains grasslands about a fifth and the permanence deals about a fifth (most of it pandemic risk). Protection policy and companies' forests give under a tenth each; mangrove carbon, the deals' and conservancies' incomes and clean energy a few percent each; the schools almost nothing.
+At the defaults the permanence deals give nearly three tenths of the result, companies' forests nearly a quarter, the Great Plains grasslands about a fifth, protection policy about a seventh and the mangroves under a tenth; clean energy and the mangrove project's livelihoods a few percent together; the deals' and conservancies' incomes and the schools almost nothing.
 
 The biggest swings:
 
@@ -72,7 +72,7 @@ There is no evaluator model of WWF-US to differ from. WWF's own reports count ac
 
 ### What isn't modelled
 
-- **Biodiversity for its own sake.** Species and habitats have no value on the site's scale, except through what they do for people and animals.
+- **Freshwater and marine species.** The species the forest branches' land holds are counted since 8 December 2026, for their own sake, at a value the reader sets; no shared measure exists yet for species in rivers and the sea.
 - **Wild animals' welfare.** WWF-US's species work (tigers, rhinos, snow leopards, sea turtles, jaguars) aims at more wild animals, and the welfare sign of that is unknown.
 - **Effects counted only as shares of each branch.** On the plus side: Colombia's new marine areas, Namibia's savanna and rhino range, rivers and water, grassland birds, the companies' other commodity work, the rest of WWF-US's climate work and its public education. On the minus side: leakage of clearing onto unprotected land.
 - **Governments' protected-area budgets** under the deals are mobilised resources, counted only through the mobiliser's share. Their cost to taxpayers is not netted: the site nets public money for money moved, aid and climate credits, not yet for other wins (normalization.md 2.24).

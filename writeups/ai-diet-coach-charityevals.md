@@ -31,6 +31,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Participants recruited by ads cut animal products: animals spared | modelled | 3% | the owner's idea; the own branch's animal side |
 | The same meals: emissions avoided | modelled | 55% | the largest part of each branch's value: Brazil's meat mix, its beef's farm emissions and land clearing |
 | The same meals: participants' health | modelled | 20% | about a quarter of each branch's value |
+| The same meals: species that can live on the land the meat would have used | modelled | 26% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
 | Veganuary Brasil offers the AI coach to people who already sign up | modelled | 1% | the owner's 'near-zero cost per person' version: no ads, the coach's added persistence only; Brazil's Portuguese-language challenge is small, about 1% of the result |
 | Household members eat the participant's plant-based cooking | left out | 12% | about +15% with no anchor for how far a change reaches the household |
 | Exports take up part of the fall in Brazilian demand (production abroad at other intensities) | left out | 6% | about −8% by a quick estimate: Brazil exports about a quarter of its beef, and the shared production response does not see exports; no Brazilian anchor |

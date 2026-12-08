@@ -1,8 +1,9 @@
 # conservation (tco2e, uov, WELLBYs, DALYs, ced → daly; unit_cost, past_average for campaigns)
 
 Land and water protection, restoration, species and habitat work, ocean and fisheries campaigns. A
-species saved or a hectare protected isn't on the site's scale; what it does for people and animals
-is. Each branch the evidence supports is counted in its own unit and bridged into healthy years
+hectare protected counts for what it does for people and animals and for the species it holds, for their
+own sake, at the reader's value of a species (the Nature slider; normalization.md 2.28); a single species'
+win has no shared measure and adds none. Each branch the evidence supports is counted in its own unit and bridged into healthy years
 (normalization.md 2.6); a branch without evidence stays at 0 with the reason.
 
 ## The chain
@@ -67,6 +68,10 @@ Every conservation model carries the ecosystem rows; all but four are fixed and 
   hectares differ. Never a figure of the model's own, and never a charity's species count: `species_kept` is
   fixed (intact hectares kept × the shared species per hectare), in species-extinction-equivalents. Wins for
   single species (a listing, a population kept) add none.
+- A model with several branches weighs its averaged adjustments by `<branch>_dalys_raw`: each forest branch's
+  weight counts everything the result counts per intact hectare, the species included
+  (`<branch>_intact_ha * (eco_species_per_intact_ha * $species_existence_value + eco_service_dalys_per_intact_ha + …)`),
+  so the weights times the credits add up to the result.
 
 At the default of the Nature slider the species are most of a forest model's result; say so in the summary and
 name the parts of the rest. The species count for their own sake, a value judgment the reader sets

@@ -4,11 +4,12 @@ Rainforest Foundation US (RFUS) backs Indigenous peoples in Peru, Brazil, Guyana
 
 Most of that is not the forest's carbon:
 
-- Nearly three fifths is a small cut in the chance of a new pandemic from tropical forest kept standing. That is the least grounded step in the model.
-- About three tenths is the pay RFUS's community patrollers bring home, in some of the poorest households of the Amazon.
-- The forest's carbon is the rest. Land carbon is worth little in healthy years, as everywhere on the site.
+- Nearly two fifths is the species the forest kept holds, counted for their own sake at a value the reader sets.
+- Nearly two fifths is a small cut in the chance of a new pandemic from tropical forest kept standing. That is the least grounded step in the model.
+- About a sixth is the forest's carbon. Land carbon is worth little in healthy years, as everywhere on the site.
+- The rest is what intact forest does for people beyond these (its pollination, and its share of the risk that ecosystems break down) and the pay RFUS's community patrollers bring home, in some of the poorest households of the Amazon.
 
-The forest effect rests on a randomised trial of RFUS's own monitoring programme in Peru. Peru's monitoring today is that programme, delivered the same way, so it counts as measured; Peru's territories are about half the result. The other branches take the site's missing-data discount.
+The forest effect rests on a randomised trial of RFUS's own monitoring programme in Peru. Peru's monitoring today is that programme, delivered the same way, so it counts as measured; Peru's territories are about seven tenths of the result. The other branches take the site's missing-data discount.
 
 ### What the charity does
 
@@ -85,7 +86,7 @@ The biggest swings are:
 ### Biggest uncertainties
 
 - **What the patrols do.** The trial's estimate is imprecise: its first-year interval runs from a 19-hectare cut to a 3-hectare rise per community. Outside Peru the cover is much thinner, and nothing measures it.
-- **Pandemic risk from forest loss.** This is a shared judgment, and here it is over half of the result.
+- **Pandemic risk from forest loss.** This is a shared judgment, and here it is nearly two fifths of the result.
 - **The patrollers' pay.** RFUS doesn't publish how many days it pays for or at what rate today.
 - **Titles' lasting effect.** The Peruvian evidence covers two years after a title. Brazil's evidence is mixed.
 
@@ -93,7 +94,7 @@ The biggest swings are:
 
 These are shares in each branch, not separate rows:
 
-- **Less mercury** from illegal mining, fire brigades, biodiversity and water.
+- **Less mercury** from illegal mining, fire brigades and water. The species the forest holds are counted since 8 December 2026, for their own sake, at a value the reader sets.
 - **The communities' own gains from secure land,** a positive share in the titles branch.
 - **Patrollers' skills and standing,** and the dangers they face, in the pay branch.
 - **Leakage,** clearing pushed elsewhere, a negative share.

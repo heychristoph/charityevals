@@ -1885,19 +1885,33 @@ of them (languages, heritage, wilderness); species are the only one so far. It i
 effective altruists would set it near 0, since a species is not a being that can suffer. The owner values
 biodiversity mainly for itself (round 2, 8 December 2026), so the default is not 0.
 
-- **Default 4,000 healthy years** (range 100 to 50,000; slider 0 to 1 million, log). What a household says it
-  would pay, once, to keep a species that is not charismatic, $106 (Subroy et al. 2019, 47 stated-preference
-  studies; the mean over all species asked about is $414, charismatic ones $572), × 0.5 billion high-income
-  households ÷ their income per person ($37,232 in 2016) = 1.42 million years of income, × the site's rate for
-  income spread thinly (2.26: `$uov_per_ln_consumption ÷ $uov_per_daly` = 0.0283 healthy years a year of
-  income) ÷ 10 for adding up = 4,022. The figures are facts (`@nature.wtp_*`); a test keeps the default in step.
-  The proposal's rough 2,000 used the same steps; the site's actual rate and 2016 incomes give 4,000, and the
-  mean WTP would give 15,700. The non-charismatic figure is used because nearly all species are that.
-- **Known weakness, said on the fact:** stated payments don't add up across species. Dividing by 10 is a round
-  judgment; at the default all 8.7 million species together are worth more than the same households' whole
-  income, so the default holds for a species at the margin, not for the pool. Cross-check from the cost side
-  (not used): moving every threatened species one Red List category down costs $3.4-4.8 billion a year (McCarthy
-  et al. 2012), a few healthy years per species at the site's income rate.
+- **Default 400 healthy years** (range 4 to 50,000; slider 0 to 1 million, log), between two anchors a thousand
+  times apart. Both use the site's rate for income spread thinly (2.26: `$uov_per_ln_consumption ÷ $uov_per_daly`
+  = 0.0283 healthy years a year of income) and high-income countries' income per person ($37,232 in 2016); the
+  figures are facts (`@nature.downlisting_cost_usd_per_year`, `@nature.threatened_species_2012`, `@nature.wtp_*`)
+  and a test keeps both in step.
+  - **What keeping a species costs, about 4.** Moving every threatened species one Red List category down costs
+    $3.4-4.8 billion a year (McCarthy et al. 2012, Science), over the 20,219 species listed as threatened in 2012
+    about $200,000 a species a year, or 5.3 years of income; paid every year for good and discounted at the
+    site's rate (× 26 at 4%) and at the income rate, 3.9 healthy years. A cost, not a worth: it is what a
+    species can be kept for, and a floor on its worth only if the money would be well spent.
+  - **What people say they would pay, about 4,000.** A household says it would pay $106, once, to keep a species
+    that is not charismatic (Subroy et al. 2019, 47 stated-preference studies; the mean over all species asked
+    about is $414, charismatic ones $572), × 0.5 billion high-income households ÷ income per person = 1.42
+    million years of income, at the income rate and ÷ 10 for adding up = 4,022. The mean would give 15,700; the
+    non-charismatic figure is used because nearly all species are that.
+- **The adding-up problem.** People asked about one species state a sum they would not pay again for each of
+  thousands, so stated payments can't be summed. Dividing by 10 is a round judgment and not enough: at 4,000 a
+  species the 20,219 listed species come to about two years of the same households' whole income, and all 8.7
+  million species to more than they will ever earn. So the stated anchor is too high for more than a few
+  species, and the cost anchor is a floor.
+- **Why 400.** It lies between the anchors, nearer the stated one: a hundred times the cost and a tenth of the
+  stated figure, as if answers had to be divided by 100 before they add up; at 400 the listed species come to
+  about a fifth of one year of those households' income. It is the round-3 default, pending the owner's choice
+  among 4, 400 and 4,000.
+  It is not the exact middle on a ratio scale: the geometric mean of 3.9 and 4,022 is about 125. The default is
+  set in one place, the constant `SPECIES_DEFAULT` of scripts/_species-intrinsic-value.py, which writes the
+  slider's value, note and explainer; the method page reads the value.
 - **One unit everywhere: species-extinction-equivalents.** A share of all species at risk × the pool,
   `@nature.species_total` = 8.7 million (Mora et al. 2011). Where a study covers land vertebrates only, its share
   is taken to hold for all species.
@@ -1905,27 +1919,39 @@ biodiversity mainly for itself (round 2, 8 December 2026), so the default is not
   `@nature.extinction_share_per_c` (0.03, 0.015-0.06: Urban 2015 and 2024, Science) × the pool = 1.2e-7 species
   committed to extinction a tonne (from 5e-10, vertebrates and the low slope, to 2.3e-7). It is a term of the
   `tco2e` conversion (2.5), × the slider, discounted like the heat deaths and with methane's own timing, so every
-  tonne on the site carries it: +0.000045 healthy years a tonne at the defaults, +24% on a tonne without smoke
-  and +1.4% on an average fossil tonne. A model of cooling (SilverLining) gets the same per degree through its
+  tonne on the site carries it: +0.0000045 healthy years a tonne at the defaults, +2.4% on a tonne without smoke
+  and +0.14% on an average fossil tonne. A model of cooling (SilverLining) gets the same per degree through its
   equivalent tonnes. INV-10 checks a tonne's proportionality to deaths with the slider at 0.
 - **Habitat-driven loss, per hectare (conservation family).** `species_kept` = `eco_intact_ha_kept` ×
   `eco_species_per_intact_ha`, the latter `@nature.species_share_lost_per_ha` (3.2e-11 of all species per intact
   hectare converted: the species-area relationship, z = 0.25 over the 7.8 billion hectares of natural land left;
   a judgment) × the pool × `eco_species_richness_weight` (`@nature.richness_tropical_forest_vs_average` 3.5 or
   `@nature.richness_temperate_vs_average` 0.6, judgments). About 0.0007 species per hectare of tropical forest
-  converted, 3.9 healthy years per intact tropical hectare at the default against 0.05 for its services below.
+  converted, 0.39 healthy years per intact tropical hectare at the default against 0.05 for its services below.
   The LIFE metric (Eyres et al. 2025) was meant to give this by biome; its map layers could not be read at
   build, and its per-kilogram figures imply a third of the species-area figure for farmland (the range's low end).
-- **Habitat-driven loss, per kilogram of meat (diet models).** `habitat_species_per_kg_meat` × the kilograms of
-  land meat no longer produced (the kilograms the model's health row counts) × the slider, in
-  `existence_dalys_total`, bridged like the model's other healthy years. Per kilogram: LIFE's extinctions per
-  kilogram of yearly production (Ball et al. 2025: grain 3e-11 of 30,000 land vertebrates; ruminant meat 340 ×
-  grain; poultry and pork about 14 ×, built from its ratios) for the world's meat mix (a quarter ruminant, one
-  figure for every model), less a kilogram of legumes, as a share of species × the pool, ÷ the discounted years a
-  hectare's loss is counted over (`@ecosystem.harm_years_counted`), so land spared for one year counts as that
-  share of a hectare kept for good: 4.5e-8 species, 0.00018 healthy years a kilogram at the default. A side
-  effect (2.16). Dairy, eggs and fish: none counted. Evaluators' imports (Ambitious Impact's diet ideas) take
-  the tonne's term only.
+- **Habitat-driven loss, on the land a diet change frees (diet models).** `existence_dalys_total` =
+  `freed_land_to_nature_share` × `freed_land_ha` × `habitat_species_per_freed_ha` × the slider, bridged like the
+  model's other healthy years. The land freed is the kilograms of land meat no longer produced (the kilograms
+  the model's health row counts) × `freed_land_ha_per_kg_meat`: the world's meat mix (a quarter ruminant, one
+  figure for every model) at 0.0326 hectares a kilogram for beef and lamb and 0.0015 for poultry and pork, less
+  0.0012 for a kilogram of legumes (Poore & Nemecek 2018; `@nature.land_ha_per_kg_*`), 0.0081 hectares for a
+  year. The species a hectare of it holds are LIFE's extinctions per kilogram of yearly production
+  (`habitat_species_per_kg_meat`; Ball et al. 2025: grain 3e-11 of 30,000 land vertebrates; ruminant meat 340 ×
+  grain; poultry and pork about 14 ×, built from its ratios; less a kilogram of legumes; as a share of species ×
+  the pool; ÷ the discounted years a hectare's loss is counted over, `@ecosystem.harm_years_counted`, so land
+  spared for one year counts as that share of a hectare kept for good) ÷ the same land per kilogram: 4.5e-8
+  species and 0.000018 healthy years a kilogram at the default. A side effect (2.16). Dairy, eggs and fish:
+  none counted. Evaluators' imports (Ambitious Impact's diet ideas) take the tonne's term only.
+- **One stock of freed land, shared out.** `freed_land_to_nature_share` =
+  min(`@nature.freed_land_to_nature_share`, 1 − `@nature.freed_land_to_cheaper_food_share`): the share of the
+  freed land that returns to nature, 1, and never more than what a second use leaves. The second use is a slot,
+  at 0: land that stays in farming and makes food cheaper worldwide. No such price effect is modelled; when one
+  is, it reads `freed_land_ha` × `@nature.freed_land_to_cheaper_food_share` and the species term gives that
+  share up, in every diet model at once, because both shares are shared facts (the two may sum to at most 1; a
+  test checks it and that every model's rows are the standard ones). While the nature share is 1 the land per
+  kilogram cancels and the result is LIFE's per kilogram. The reducer's own health is not part of this: it is
+  the health row (`@diet_effects.health_dalys_per_kg_meat`); the money a household saves on meat is not counted.
 - **Counted once:** climate-driven loss per tonne, habitat-driven loss per hectare or per kilogram. A model's
   land-use tonnes carry the tonne's term like any tonne and never the habitat term; the habitat term is never
   put into tonnes; neither is inside S, P or R below, which are what nature does for people.
@@ -1957,7 +1983,7 @@ value = S + κ × (P + R),  κ = @ecosystem.fragility_marginal_vs_average = 1.4 
   dropped it in round 2: the fragility part that is judged is no longer a reader's slider, and nature's weight on
   the site is the species slider.
 - At the defaults a remote Amazon hectare's services are worth about 0.05 healthy years on top of its carbon and
-  disease risk (S 0.020, κP 0.009, κR 0.017); the species it holds, 3.9.
+  disease risk (S 0.020, κP 0.009, κR 0.017); the species it holds, 0.39.
 
 **Tipping events (work that changes their chance directly).** A tonne carries its share through the 0.10 factor
 (2.5). A model of research on cooling the planet (SilverLining) counts the deaths in channels of its own, from
@@ -1986,7 +2012,8 @@ not. Its "albedo" and "warming-induced emissions" pathways are warming, already 
 | A collapse of some services worldwide (income) | ecosystem P | climate |
 | Disease from habitat loss | the pandemic step (`risk_per_ha_year`) | ecosystem rows |
 | **Species lost to warming, for their own sake** | the tonne: the species term of the `tco2e` conversion, × `$species_existence_value` | per hectare, per kilogram; S, P, R |
-| **Species lost to habitat conversion, for their own sake** | per intact hectare kept (`species_kept`, conservation) and per kilogram of land meat (`habitat_species_per_kg_meat`, diet models), × `$species_existence_value` | the tonne (a model's land-use tonnes carry the climate term only); S, P, R |
+| **Species lost to habitat conversion, for their own sake** | per intact hectare kept (`species_kept`, conservation) and on the freed farmland that returns to nature (`freed_land_to_nature_share` × `freed_land_ha` × `habitat_species_per_freed_ha`, diet models), × `$species_existence_value` | the tonne (a model's land-use tonnes carry the climate term only); S, P, R |
+| **Farmland a diet change frees** (`freed_land_ha`, diet models) | one stock, shared out by shared facts: the share that returns to nature (`@nature.freed_land_to_nature_share`, 1) carries the species term above; the share that stays in farming and makes food cheaper (`@nature.freed_land_to_cheaper_food_share`, 0) is the slot for a later world-food-price effect, not built; the two sum to at most 1 | the same hectare in both; the eaters' own health (the health row, `@diet_effects.health_dalys_per_kg_meat`) |
 | What people would pay to keep species (their own welfare from knowing species exist) | not counted separately: it is the source of the slider's default, so counting it again as wellbeing would double count | wellbeing branches |
 | Ecological breakdown that ends the future | not counted (dropped by the owner, round 2) | |
 | Climate breakdown that ends the future | `$climate_catastrophe_chance` (Ord's 1 in 1,000) × the share of warming the work removes; no ratio of survivable catastrophes, which are the tail channels | |
@@ -1997,13 +2024,14 @@ not. Its "albedo" and "warming-induced emissions" pathways are warming, already 
 
 Least grounded, said on the rows: the species slider's default (stated payments, the adding-up divisor), the
 species per hectare (a rule of thumb, with two judged richness weights) and per kilogram (one world meat mix; a
-year of land as a share of a hectare kept for good), the vertebrate-to-all-species step, the chance per hectare
+year of land as a share of a hectare kept for good; all freed land taken to return to nature), the vertebrate-to-all-species step, the chance per hectare
 (P and R spread a judged chance evenly; if collapse depends on a few places the value is concentrated there),
 deaths in a regional collapse (none sourced, none counted), and the share of the AMOC's chance cooling would
 remove. Facts, sliders and the conversion: scripts/_ecosystem-earth-systems.py, then
 scripts/_species-intrinsic-value.py. Not built yet: a stabilisation-fund idea model, an ice-sheet organisation,
 marine intactness and marine species (no unit sourced), species per kilogram by country and for dairy, eggs and
-fish, the feed and pasture of welfare reforms (cage-free hens eat more), and other intrinsic values.
+fish, the feed and pasture of welfare reforms (cage-free hens eat more), what less demand for meat does to the
+world's food prices (the slot above), and other intrinsic values.
 
 ## 3. Invariants
 

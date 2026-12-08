@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: the AI-first version of vegan challenges such as Veganuary and Challenge 22, placed in Brazil, in Portuguese: a small team whose AI coach, in WhatsApp and a web app, takes each person who signs up through a 30-day plant-based challenge and checks in for months after, with meal plans, shopping lists, recipes and nutrition answers, while people run the paid recruitment, a nutritionist reviews flagged and sampled conversations, and the charity evaluates itself; it also offers the coach, free, to people who already sign up for Veganuary Brasil, crediting only the persistence the coaching adds. Brazil and Argentina come out level in a quick comparison of seven countries in the model's own chain (Argentina about a tenth higher on weaker figures); Brazil is modelled for its anchored figures and a population four times larger for the ads to reach. There ads cost about a third of the US's per sign-up, and Brazilian beef makes a skipped meat meal avoid about twice the US's greenhouse gases (the US, the UK, Germany and Mexico score about half; India much less). Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, most of it from the greenhouse gases and farm air pollution of the meals people skip, and their health, the animals spared a smaller part at the site's shared figures. The effect comes from a randomised trial of an app-based 30-day challenge in the Netherlands and Flanders, which cut animal products by about a sixth with a lasting effect when friends were involved, trusted less for Brazil; the biggest uncertainties are whether an AI coach does as much as that app, how long the change lasts, what a sign-up costs and how far the trial carries to Brazil, and with every input a judgment or a single trial the model's own ranges span several orders of magnitude, so the result is mostly uncertainty. Since December 2026 the result also counts the species kept by the land the meat would have used, for their own sake, at the Nature setting 'Value of one species kept from extinction'; at its default that is most of the result, and the parts named above are parts of the rest.",
+  "summary": "An idea, not a charity: the AI-first version of vegan challenges such as Veganuary and Challenge 22, placed in Brazil, in Portuguese: a small team whose AI coach, in WhatsApp and a web app, takes each person who signs up through a 30-day plant-based challenge and checks in for months after, with meal plans, shopping lists, recipes and nutrition answers, while people run the paid recruitment, a nutritionist reviews flagged and sampled conversations, and the charity evaluates itself; it also offers the coach, free, to people who already sign up for Veganuary Brasil, crediting only the persistence the coaching adds. Brazil and Argentina come out level in a quick comparison of seven countries in the model's own chain (Argentina about a tenth higher on weaker figures); Brazil is modelled for its anchored figures and a population four times larger for the ads to reach. There ads cost about a third of the US's per sign-up, and Brazilian beef makes a skipped meat meal avoid about twice the US's greenhouse gases (the US, the UK, Germany and Mexico score about half; India much less). Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, about two fifths of it from the greenhouse gases and farm air pollution of the meals people skip and from their health, about a third from the animals spared at the site's shared figures, and a quarter from the species that can live on the land the meat would have used, counted for their own sake at a value the reader sets. The effect comes from a randomised trial of an app-based 30-day challenge in the Netherlands and Flanders, which cut animal products by about a sixth with a lasting effect when friends were involved, trusted less for Brazil; the biggest uncertainties are whether an AI coach does as much as that app, how long the change lasts, what a sign-up costs and how far the trial carries to Brazil, and with every input a judgment or a single trial the model's own ranges span several orders of magnitude, so the result is mostly uncertainty.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI-first diet-change coach, an idea for a new charity (2026; placed in Brazil 2026-12-03)",
@@ -117,7 +117,7 @@
       },
       {
         "op": "× {result / (1000 * (meals_replaced_per_year + partner_meals_replaced_per_year) * years_of_impact / cost_total)}",
-        "text": "years of healthy life for each, through the animals, the climate and health, after every adjustment and the chance the charity closes"
+        "text": "years of healthy life for each, through the animals, the climate, health and the species on the land freed, after every adjustment and the chance the charity closes"
       },
       {
         "total": "result|y",
@@ -1374,13 +1374,48 @@
       "explainer": "The LIFE metric's extinctions per kg of yearly production (Ball et al. 2025; facts: nature.life_*): the world's meat mix, a quarter beef and lamb at about 340 times grain's cost and the rest poultry and pork at about 14 times, less a kg of legumes eaten instead; as a share of the land vertebrates LIFE covers × all species; and for one year's kilogram, 1 ÷ the discounted years a hectare's loss is counted over (ecosystem.harm_years_counted), so that land spared for a year counts as that share of a hectare kept for good. Habitat-driven loss only; what the meat's emissions do to species is in the tonnes. One world mix for every diet model (docs/normalization.md 2.28). Dairy, eggs and fish: none counted. A side effect, weighed by the shared slider."
     },
     {
+      "id": "freed_land_ha_per_kg_meat",
+      "section": "outcome",
+      "label": "Land: farmland a kg of meat frees for a year, net of the plant food",
+      "format": "small",
+      "formula": "@nature.ruminant_share_of_meat * @nature.land_ha_per_kg_ruminant_meat + (1 - @nature.ruminant_share_of_meat) * @nature.land_ha_per_kg_other_meat - @nature.land_ha_per_kg_legumes",
+      "unit": "ha year / kg",
+      "explainer": "The land the world's meat mix uses, a quarter beef and lamb (about 0.033 hectares a kilogram, most of it pasture) and the rest poultry and pork (0.0015), less the land of a kilogram of legumes eaten instead (Poore & Nemecek 2018; facts: nature.land_ha_per_kg_*). One world mix for every diet model, as for the species."
+    },
+    {
+      "id": "freed_land_ha",
+      "section": "outcome",
+      "label": "Land: farmland freed (hectares, for a year)",
+      "format": "number",
+      "formula": "credited_meals * land_meat_meal_share * meat_per_meal_kg * freed_land_ha_per_kg_meat",
+      "unit": "ha year",
+      "explainer": "The kilograms of meat no longer produced (the same kilograms the health row counts, after the production response where the model has one) × the land a kilogram frees. One stock of land: the species term takes the share that returns to nature, and a later effect of cheaper food would take its own share of the same hectares (facts: nature.freed_land_to_cheaper_food_share, 0 for now), never both."
+    },
+    {
+      "id": "freed_land_to_nature_share",
+      "section": "outcome",
+      "label": "Land: share of the freed land that returns to nature",
+      "format": "percent",
+      "formula": "min(@nature.freed_land_to_nature_share, 1 - @nature.freed_land_to_cheaper_food_share)",
+      "explainer": "All of it (facts: nature.freed_land_to_nature_share), and never more than what cheaper food leaves (1 − nature.freed_land_to_cheaper_food_share, a slot at 0: no food-price effect is modelled). Shared facts, the same in every diet model (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "habitat_species_per_freed_ha",
+      "section": "outcome",
+      "label": "Species: species-equivalents a hectare of freed farmland holds for a year, if it returns to nature",
+      "format": "small",
+      "formula": "habitat_species_per_kg_meat / freed_land_ha_per_kg_meat",
+      "unit": "species / (ha year)",
+      "explainer": "The species a kilogram's land costs (the LIFE metric, measured per kilogram) ÷ the land a kilogram frees: the same figure per hectare, so that the land can be shared out. While all freed land returns to nature the land cancels and the result is LIFE's per kilogram."
+    },
+    {
       "id": "existence_dalys_total",
       "section": "outcome",
-      "label": "Species: species kept by the land spared, at your value of a species (healthy years)",
+      "label": "Species: species kept on the freed land that returns to nature, at your value of a species (healthy years)",
       "format": "number",
-      "formula": "credited_meals * land_meat_meal_share * meat_per_meal_kg * habitat_species_per_kg_meat * $species_existence_value",
+      "formula": "freed_land_to_nature_share * freed_land_ha * habitat_species_per_freed_ha * $species_existence_value",
       "unit": "DALYs",
-      "explainer": "The kilograms of meat no longer produced (the same kilograms the health row counts, after the production response where the model has one) × the species-equivalents a kilogram's land costs × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. 0 if you set it to 0."
+      "explainer": "The share of the freed land that returns to nature × the land freed × the species a hectare of it holds × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. 0 if you set it to 0. The eaters' own health is not here: it is in the health row (facts: diet_effects.health_dalys_per_kg_meat)."
     },
     {
       "id": "staff_cost_share",
@@ -1683,7 +1718,7 @@
         "tco2e_total",
         "ced_from_tco2e"
       ],
-      "overlap": "One count of meals (credited_meals) feeds three outcomes in their own units, so no meal is counted twice in any one outcome.",
+      "overlap": "One count of meals (credited_meals) feeds four outcomes in their own units, so no meal is counted twice in any one outcome.",
       "note": "About 70% of each branch's value, Brazilian beef's farm emissions and land-use carbon included; the share here is the own branch's part."
     },
     {
@@ -1698,6 +1733,21 @@
         "ced_from_daly"
       ],
       "note": "About 26% of each branch's value; the share here is the own branch's part."
+    },
+    {
+      "route": "The same meals: species that can live on the land the meat would have used",
+      "actor": "the same eaters; the farmland no longer needed",
+      "outcome": "species kept from extinction, for their own sake",
+      "sign": "good",
+      "share": 0.26,
+      "decision": "modelled",
+      "rows": [
+        "freed_land_ha",
+        "existence_dalys_total",
+        "ced_from_existence"
+      ],
+      "overlap": "The same credited meals as the other outcomes, a different final outcome: the habitat-driven loss of species only (what the meat's emissions do to species is in the tonnes), on the share of the freed land that returns to nature (docs/normalization.md 2.28).",
+      "note": "Added on 8 December 2026 with the site's rule that counts species for their own sake: about 26% of the result at the default of 'Value of one species kept from extinction', nothing if the reader sets it to 0. The other routes' shares are the earlier quick estimates, made before this route was counted."
     },
     {
       "route": "Veganuary Brasil offers the AI coach to people who already sign up",

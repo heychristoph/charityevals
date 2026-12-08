@@ -19,6 +19,9 @@ const amfParts = (() => {
 })();
 const amfTotal = formatYears(amf?.central ?? NaN);
 
+// The default value of a species, read from the setting so this page follows it (docs/normalization.md 2.28).
+const speciesDefault = av.species_existence_value.toLocaleString("en-US");
+
 // The file-format example at the end: a valid model (about 5.8 healthy years per $1,000 at the defaults).
 const example = `{
   "id": "example-nets",
@@ -228,7 +231,10 @@ const toc = [
 
   <h2 id="nature">Nature</h2>
   <p>
-    Biodiversity counts here mainly for its own sake: a species kept from extinction is worth what you set, apart from anything it does for people. That is a value judgment. Most effective altruists would set it near 0, because a species is not a being that can suffer; only its members are. The default, 4,000 years of healthy life, comes from what people say they would pay to keep a species they will never see. It is counted for forest kept standing, for every tonne of CO₂ (warming sets species on a path to extinction) and for the land that meat not eaten would have used.
+    Biodiversity counts here mainly for its own sake: a species kept from extinction is worth what you set, apart from anything it does for people. That is a value judgment. Most effective altruists would set it near 0, because a species is not a being that can suffer; only its members are. It is counted for forest kept standing, for every tonne of CO₂ (warming sets species on a path to extinction) and for the land that meat not eaten would have used.
+  </p>
+  <p>
+    Two ways of putting a number on it lie a thousand times apart. What keeping species costs, about $200,000 a species a year to move every threatened species a step back from extinction, comes to about 4 years of healthy life. What people say they would pay to keep a species they will never see, summed over the rich world's households and divided by 10, comes to about 4,000. The second fails a simple test: such answers don't add up, and at 4,000 each the 20,000 species listed as threatened would be worth two years of those households' whole income. The first is a cost, not a worth. The default, {speciesDefault} years of healthy life, is a judgment within that span.
   </p>
   <p>
     What nature does for people is counted separately and does not move with this setting: land kept intact also counts for its carbon, for the diseases its clearing would let loose, for the pollination it gives and for its share of the risk that ecosystems' services fail.

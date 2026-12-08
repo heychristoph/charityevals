@@ -34,7 +34,7 @@ A chain with a protein target changes what it sells: more and better-placed plan
 - the eaters' health per kg of meat and the deaths a tonne of greenhouse gases causes (shared);
 - the share of a chain's fall that is less eaten rather than bought elsewhere.
 
-At the site's defaults the greenhouse gases avoided carry about two thirds of the result and the eaters' health most of the rest; the animals are a small part, because the shared figure for a meal's suffering is small next to what the site counts for a tonne of greenhouse gases and a year of an eater's health. About one draw in five of the simulation is zero: the new charity closes.
+At the site's defaults the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets) and the animals spared carry about a third of the result each, the greenhouse gases avoided a quarter and the eaters' health the rest. About one draw in five of the simulation is zero: the new charity closes.
 
 ### Biggest uncertainties
 

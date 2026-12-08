@@ -238,11 +238,15 @@ split by `@sad_factors.meal_sads_share_<s>`.
 - Self-reported change: social desirability and attrition in `evidence_adj`. Institutional changes:
   `implementation_adj` is the share of pledged meals served.
 - **Land spared (normalization.md 2.28)**: a model that counts the meat's climate and health side effects also
-  counts the species its land would cost, with four fixed rows copied from an existing diet model:
-  `habitat_species_per_kg_meat` (the shared LIFE figures, `@nature.*`, one world meat mix; a side effect) ×
-  the kilograms of land meat no longer produced × `$species_existence_value` in `existence_dalys_total`, then
-  `existence_dalys_bridged` (per dollar as the tonnes are) and the DALY bridge into the model's unit. Never a
-  per-kilogram figure or a meat mix of the model's own; dairy, eggs and fish add none. The meat's emissions
+  counts the species its land would cost, with eight fixed rows copied from an existing diet model:
+  `habitat_species_per_kg_meat` (the shared LIFE figures, `@nature.*`, one world meat mix; a side effect),
+  `freed_land_ha_per_kg_meat` (the shared land figures), `freed_land_ha` (the kilograms of land meat no longer
+  produced × the land a kilogram frees), `freed_land_to_nature_share` (the shared share, less the slot
+  `@nature.freed_land_to_cheaper_food_share` kept for a later food-price effect), `habitat_species_per_freed_ha`,
+  and `existence_dalys_total` = `freed_land_to_nature_share * freed_land_ha * habitat_species_per_freed_ha *
+  $species_existence_value`, then `existence_dalys_bridged` (per dollar as the tonnes are) and the DALY bridge
+  into the model's unit. Never a per-kilogram figure, a land figure, a share or a meat mix of the model's own (a
+  test holds the formulas); dairy, eggs and fish add none. An idea model lists it as a route. The meat's emissions
   carry the tonne's own species term; that is climate-driven loss and is not this.
 
 ## policy-research-meta (uov, wellby, SADs → ced or tco2e; past_average)
