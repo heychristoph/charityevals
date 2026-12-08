@@ -39,7 +39,7 @@ The benchmark's companies carry about half the result at the defaults, mostly th
 
 ### What isn't modelled
 
-The live-export campaign, investigations, the Czech carp campaign's effect on home slaughter, the standards banks adopt and the nitrogen gains of raising fewer animals are a share of effects not modelled, with the smaller gain of meals replacing dairy or beef. The money people save by choosing plant-based meals is not counted, as in every diet model: a free choice is taken to be worth what it saves. Lower prices for other shoppers are in the shared production response for the animals, and their gain from those prices is left out in every diet model alike.
+The live-export campaign, investigations, the Czech carp campaign's effect on home slaughter, the standards banks adopt and the nitrogen gains of raising fewer animals are a share of effects not modelled, with the smaller gain of meals replacing dairy or beef. The farmland the meat no longer needs is counted for the species it keeps when half of it returns to nature, about 3% of the result at the site's value of a species. The money people save by choosing plant-based meals is not counted, as in every diet model: a free choice is taken to be worth what it saves. Lower prices for other shoppers are in the shared production response for the animals, and their gain from those prices is left out in every diet model alike.
 
 ### How this model was checked
 
