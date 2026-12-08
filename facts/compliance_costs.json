@@ -247,7 +247,7 @@
         "high": 5000000
       },
       "kind": "judgment",
-      "explainer": "Our judgment, anchored on Defra's consultation-stage de minimis assessment of the laying hen cage reform (12 January 2026, consult.defra.gov.uk, laying-hen-cage-reform supporting documents; the page no longer loads, retrieved 2026-11-15): a de minimis assessment is the UK's form for measures whose equivalent annual net direct cost to business is under £5 million, which bounds the cost, and most colony cages would be near the end of their life by the proposed 2032 deadline. Best guess £3 million a year, range £1-5 million."
+      "explainer": "Our judgment, anchored on Defra's consultation-stage de minimis assessment of the laying hen cage reform (12 January 2026, consult.defra.gov.uk, laying-hen-cage-reform supporting documents; the page no longer loads, retrieved 2026-11-15): a de minimis assessment is the UK's form for measures whose equivalent annual net direct cost to business is under £5 million, which bounds the cost, and most colony cages would be near the end of their life by the proposed 2032 deadline. Best guess £3 million a year, range £1-5 million. Since December 2026 models cost each hen the ban moves at the shared per-hen figure (cage_free_cost_per_hen_year_eur), which counts shoppers' share too; this bound on egg businesses' direct cost, about £0.8 a hen moved, stays as a lower bound on one part of it."
     },
     {
       "id": "scaqmd_rule_1146_2_one_time_cost_4pct",
@@ -504,6 +504,92 @@
         "retrieved": "2026-12-04"
       },
       "explainer": "What the UK's proposed ban on stunning pigs with carbon dioxide costs the slaughter industry a year, from Defra's own impact assessment (equivalent annual net direct cost to business, preferred option of a three-year transition): £8 million, from £6 million to £16 million. About 9.7 million pigs a year are stunned with CO2 in the UK, so roughly 80p to £1.65 a pig. Models that credit a part in winning the ban count it as a won rule's compliance cost (docs/normalization.md 2.21)."
+    },
+    {
+      "id": "free_farrowing_cost_per_sow_year_eur",
+      "domain": "positive",
+      "label": "Extra cost of free farrowing instead of farrowing crates, per sow a year (euros)",
+      "unit": "eur / sow-year",
+      "format": "number",
+      "value": {
+        "low": 60,
+        "best": 95,
+        "high": 180
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Malak-Rawlikowska, Majewski, Potori, Hamulczuk, Szili and Egri (2024), Unlocking Sows' Welfare: The Farm-Level Economic Impact of Phasing out Farrowing Crates for Sows in the European Union's Pig Breeding Industry, Agriculture 14(2):187",
+        "url": "https://www.mdpi.com/2077-0472/14/2/187",
+        "page": "Section 4.3 and Figure 9",
+        "quote": "from 354 EUR/sow in the base year scenario of 2021 to 449 EUR/sow in Scenario S4modified",
+        "note": "The breeding unit's cost per sow (selected variable costs plus depreciation of new investments and existing buildings, Figure 9), farm data from EU pig farms: +€95 a sow a year in the scenario closest to a crate phase-out with a short confinement period (S4modified, +27%); the authors put the rise at 6-10% of the total production cost per piglet (InterPIG basis), and per piglet weaned the farrowing costs rise 31% (S3exit) to 50% (S2no-conf, pens with no confinement at all, about +€180 a sow). Low end €60: piglet survival in good pens closing part of the gap. A cross-check: Guy et al. (2012, Animal Welfare 21(S1):19-24) put non-crate systems' production cost 1.6-3.5% above crates 'on a per-sow basis'; their full text (and so their cost base) could not be reached. 2021 prices; the year's inflation is within the range.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "What moving a sow from farrowing crates to free-farrowing pens costs her farm a year, in euros: about €95 (the breeding unit's cost per sow rising from €354 to €449 in an EU farm-level study of a crate phase-out), from €60 to €180 (pens with no confinement at all). Models that credit a ban on farrowing crates count it as a cost to the farmers and shoppers who bear it."
+    },
+    {
+      "id": "cage_free_cost_per_hen_year_eur",
+      "domain": "positive",
+      "label": "Extra cost of keeping a laying hen cage-free instead of in an enriched cage, per hen a year (euros, 2025)",
+      "unit": "eur / hen-year",
+      "format": "number",
+      "value": {
+        "low": 5.31,
+        "best": 7.96,
+        "high": 13.27
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Animal Policy International, The Cost of Cage-Free Egg Imports (November 2026), with Eurostat, Economic accounts for agriculture (aact_eaa01), and the European Commission's laying hens by way of keeping, 2025",
+        "url": "https://www.animalpolicyinternational.org/_files/ugd/71ce25_663c9ebe1509429e8cfc42b91d2a5b24.pdf",
+        "page": "p. 4 (API's cost gaps; the scenario table's 10% low case); Eurostat aact_eaa01; DG AGRI eggs dashboard p. 9",
+        "quote": "Van Horne and Bondt (2023) estimate that production costs in barn or aviary systems are 15% higher than in enriched cages … Our higher-cost scenario tests a 25% increase",
+        "note": "Production value per hen times the cost gap. Eurostat aact_eaa01, eggs (AM122000), EU27, production value at basic price, 2025: €20,788.14 million (https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/aact_eaa01?geo=EU27_2020&time=2025&format=JSON&am_item=AM122000&indic_agr=PRD_BP&unit=MIO_EUR); the Commission's 2025 count, 'Total Laying Hens 391.6 million laying hens' (https://agriculture.ec.europa.eu/document/download/9bdf9842-1eb6-41a2-8845-49738b812b2b_en, retrieved 2026-12-08): €53.09 a hen. API's cost gaps of cage-free over enriched-cage production, 10% (low), 15% (central), 25% (stress test): €5.31, €7.96, €13.27. The same physical change everywhere, so every model costing a hen out of an enriched cage reads it, in England too (× the euro rate). England's de minimis assessment of its hen cage ban (under £5 million a year, uk_laying_hen_cage_ban_cost_per_year_gbp) is about £0.8 a hen moved, a tenth of this: it counts only the direct cost to egg businesses after a long phase-out lets cages reach the end of their lives and the higher cost is passed on in egg prices; shoppers bear that part, and the site counts everyone who bears a won rule's cost (docs/normalization.md 2.21), so the production-cost gap is the measure and Defra's figure a lower bound on one part of it.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "What moving a laying hen out of an enriched cage into a cage-free system costs a year, in euros: about €8 (the EU's egg production value per hen, €53, times the 15% higher cost of cage-free production that Animal Policy International uses), from €5.3 to €13.3. Models that credit a cage ban, in the EU or England, count it as a cost to the farmers and shoppers who bear it."
+    },
+    {
+      "id": "fish_stunning_cost_per_fish_usd",
+      "domain": "positive",
+      "label": "Cost of stunning a farmed fish before slaughter instead of killing it by asphyxia or in ice slurry, per fish (2025 dollars)",
+      "unit": "usd / fish",
+      "format": "small",
+      "value": {
+        "low": 0.01,
+        "best": 0.04,
+        "high": 0.2
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Schuck-Paim et al. (2025), Quantifying the welfare impact of air asphyxia in rainbow trout slaughter for policy and practice, Scientific Reports (via EurekAlert, 5 June 2025)",
+        "url": "https://www.eurekalert.org/news-releases/1086561",
+        "quote": "could avert 60 to 1,200 minutes of moderate to extreme pain for every U.S. dollar of capital cost",
+        "note": "Our judgment. At the study's 10 minutes of pain per trout, 60-1,200 minutes per dollar of capital is about 6-120 fish stunned per dollar of equipment, $0.008-0.17 a fish; we take about the geometric middle, $0.04, and add nothing for running costs (electricity, a little labour), which are small next to the equipment, within the range. Larger fish (salmon) cost more per fish and less per kilo. $0.01 to $0.20.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "What it costs a fish farm to stun a fish before killing it, a year's equipment spread over the fish it handles: about 4 cents a fish, from 1 to 20 cents. Models that credit a law requiring fish to be stunned count it as a cost to the farmers and shoppers who bear it."
+    },
+    {
+      "id": "octopus_farm_ban_cost_per_year_eur",
+      "domain": "positive",
+      "label": "What a ban on octopus farming costs a year: the forgone surplus of the first commercial farm (euros)",
+      "unit": "eur / year",
+      "format": "number",
+      "value": {
+        "low": 1000000,
+        "best": 4000000,
+        "high": 10000000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "IFLScience, Plan for world's first octopus farm continues to cook up controversy (12 February 2024)",
+        "url": "https://www.iflscience.com/plan-for-worlds-first-octopus-farm-continues-to-cook-up-controversy-72896",
+        "quote": "The farm has the potential hopes to produce around 3,000 tons of octopus each year.",
+        "note": "Our judgment: 3,000 tonnes a year at roughly €10-15 a kilo at first sale is €30-45 million of sales; what a ban loses is not the sales but the producer's margin over its costs and the shoppers' gain from a little more octopus, about a tenth: €4 million, from €1 million (thin margins, wild octopus a close substitute) to €10 million.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "What stopping the first commercial octopus farm (Nueva Pescanova's in Gran Canaria) costs a year: not its sales but the profit and the shoppers' gain forgone, about €4 million, from €1 million to €10 million. Models that credit a ban count it as a cost to those who bear it."
     }
   ]
 }
