@@ -7,7 +7,7 @@ import { abs, charityDefaultYears } from "../lib/seo";
 import { formatYears, plainModelName, possessive } from "../lib/format";
 import { repo } from "../lib/site";
 
-const CAUSES = [["global-health", "Global health"], ["animal-welfare", "Animal welfare"], ["catastrophic-risk", "Catastrophic risk"], ["climate", "Climate"]] as const;
+const CAUSES = [["global-health", "Global health"], ["animal-welfare", "Animal welfare"], ["catastrophic-risk", "Catastrophic risk"], ["climate", "Climate"], ["meta", "Meta"]] as const;
 
 export const GET: APIRoute = () => {
   const charities = [...lib.charities.values()].filter((c) => primaryOf(lib, c.id) && !isIdeaCharity(lib, c.id));

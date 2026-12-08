@@ -95,7 +95,7 @@ export function seoName(m: ResolvedModel): string {
   return names.get(m.id) ?? unbracketed(plainModelName(m.name));
 }
 
-const CAUSE = { "global-health": "Global health", "animal-welfare": "Animal welfare", "catastrophic-risk": "Catastrophic risk", climate: "Climate" } as const;
+const CAUSE = { "global-health": "Global health", "animal-welfare": "Animal welfare", "catastrophic-risk": "Catastrophic risk", climate: "Climate", meta: "Meta" } as const;
 
 /** A story page's own words at default values: its sentence and its likely range (src/lib/whole.ts). */
 function storyLead(m: ResolvedModel, primary: boolean): string | undefined {
