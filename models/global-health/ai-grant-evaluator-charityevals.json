@@ -4,17 +4,17 @@
   "kind": "charity",
   "cause": "global-health",
   "beneficiaries": "destinations",
-  "beneficiaries_note": "Our idea model: grantmakers' money put to better use, valued at the charities the site ranks in each cause, each bringing its own countries.",
+  "beneficiaries_note": "Our idea model: grantmakers' money put to better use, valued at the scorer's market's own split by cause (mostly catastrophic-risk rounds), each cause at the charities the site ranks in it.",
   "template": "policy-research-meta",
   "estimate_basis": "marginal",
   "charity": "ai-grant-evaluator",
   "owner": "charityevals",
   "theoretical": {
-    "reason": "An idea for a new charity that no one runs yet: proposed by charityevals' owner (Christoph) as an open, non-profit version of his own grant scorer (Autograntor), run on charityevals, the owner's site: a conflict of interest the write-up names.",
+    "reason": "An idea for a new charity that no one runs yet: proposed by charityevals' owner (Christoph) as an open, non-profit version of his own grant scorer (Autograntor), run on charityevals, the owner's site: a conflict of interest the write-up names, with the conditions (no licence fees or purchases from the owner's company, the owner off the board) under which the model holds.",
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: an open, stress-tested AI scorer that reads grant applications for high-impact grantmakers' open rounds (calls like Coefficient Giving's requests for proposals, the Long-Term Future Fund, the Survival and Flourishing Fund, Animal Charity Evaluators' Movement Grants), gives reviewers a ranked first read, and publishes how it fails: tested against reviewers' own scores, seeded with planted and adversarial applications, its code and error reports open. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, it would do good by three routes: grantmakers fund a somewhat better set of applications, their reviewers' time freed goes into grants, and applicants waste less time on applications that would fail; each counted only where commercial tools and grantmakers' own AI would not have done the same, valued at the charities the site ranks in each cause, net of the grant it displaced, with the shared chance a new organisation succeeds. That comes to about {{result}} years of healthy life per 1,000 dollars, {{row:decisions_route_share}} of it from better decisions. The result is mostly uncertainty: today's AI scores agree only weakly with expert reviewers, who agree little with each other, so how much a changed decision gains is a judgment with no study behind it. A conflict of interest: the idea is the owner's, the scorer it would build on is his own project (Autograntor) and it would run on his site; the model is built to be read critically, and says plainly that grant-software companies and grantmakers' own AI would do much of this anyway.",
+  "summary": "An idea, not a charity: an open, stress-tested AI scorer that reads grant applications for high-impact grantmakers' open rounds (calls like Coefficient Giving's requests for proposals, the Long-Term Future Fund, the Survival and Flourishing Fund, the EA Animal Welfare Fund), gives reviewers a ranked first read, and publishes how it fails: tested against reviewers' own scores, seeded with planted and adversarial applications, its code and error reports open. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, it would do good by three routes: grantmakers fund a slightly better set of applications, their reviewers' time freed goes into grants, and applicants waste less time on applications that would fail; each counted only where commercial tools and grantmakers' own AI (the Survival and Flourishing Fund builds its own) would not have done the same, valued at the market's own split by cause (about five sixths catastrophic-risk rounds, valued at the charities the site ranks in that cause), net of the grant it displaced, with the shared chance a new organisation succeeds. That comes to about {{result}} years of healthy life per 1,000 dollars, {{row:decisions_route_share}} of it from better decisions. The result is mostly uncertainty: today's AI scores agree with individual reviewers less than reviewers agree with each other, so a changed decision gains little and may gain nothing. A conflict of interest: the idea is the owner's, the scorer it would build on is his own project (Autograntor) and it would run on his site. The model holds only for a version that pays the owner's company no licence fees, buys nothing from it and has the owner off its board; the write-up says what changes if those don't hold.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: an open AI grant evaluator, an idea for a new charity (2026)",
@@ -121,14 +121,14 @@
     }
   },
   "story": {
-    "sentence": "$1,000 to an open AI grant evaluator as a new organisation would put about **{1000 * informed_money / cost_total|$}** of grantmakers' money to better use because of it (better grants chosen, reviewers' time freed, applicants' time saved), counted after the share commercial tools would have done anyway, the wait and the discount for an outcome no one has measured yet, if it succeeds.",
+    "sentence": "$1,000 to an open AI grant evaluator as a new organisation would put about **{1000 * informed_money / cost_total|$}** of grantmakers' and applicants' money and time to better use because of it (better grants chosen, reviewers' time freed, applicants' time saved), counted after the share commercial tools and funders' own AI would have done anyway and the wait, if it succeeds.",
     "questions": {
       "adoption_share": "How much of high-impact grantmakers' open-round money would pass through the scorer?",
       "decision_changed_share": "How often would its first read change which applications get funded?",
       "decision_gain_share": "How much better is the grant it favours than the one it displaces?",
       "applicant_time_saved_share": "How much of applicants' time would it save?",
-      "scorer_counterfactual_adj": "How much of this would commercial tools and grantmakers' own AI not have done?",
-      "organisation_success": "How likely is the new organisation to succeed?"
+      "organisation_success": "How likely is the new organisation to succeed?",
+      "small_fund_counterfactual_adj": "How much of this would commercial tools and grantmakers' own AI not have done at the smaller funds?"
     },
     "steps": [
       {
@@ -137,7 +137,7 @@
       },
       {
         "op": "× {informed_money / cost_total}",
-        "text": "dollars of grantmakers' money put to better use per dollar of its budget, after the share commercial tools would have done anyway, the wait and the missing-data step"
+        "text": "dollars of grantmakers' and applicants' money and time put to better use per dollar of its budget, after the share commercial tools would have done anyway and the wait"
       },
       {
         "total": "1000 * informed_money / cost_total|$",
@@ -145,7 +145,7 @@
       },
       {
         "op": "× {result / (1000 * informed_money / cost_total)}",
-        "text": "years of healthy life for each dollar, at the gain over the grant or spending it displaced, at what the charities the site ranks do with it, after the side effects and the chance it fails"
+        "text": "years of healthy life for each dollar, at the gain over the grant or spending it displaced, at what the charities the site ranks in the scorer's market's causes do with it, after the missing-data step, the side effects and the chance it fails"
       },
       {
         "total": "result|y",
@@ -158,6 +158,11 @@
       "what": "Faster decisions: grantees get their money sooner",
       "handling": "left-out",
       "note": "The pitch's 'speeds up grantmakers' as calendar time. A few weeks sooner on the scored money is worth about the discount rate for those weeks, plus whatever an organisation waiting on a grant loses (hires delayed, projects paused), which no source sizes: about +5% (0 to +20%) by a quick estimate. Leaving it out moves the result down."
+    },
+    {
+      "what": "Applicants improve their projects from the open scorer's feedback",
+      "handling": "left-out",
+      "note": "Applicants who check drafts against the open scorer may sharpen the project, not only save time; no source sizes it. Quick estimate about +3% (0 to +10%), partly offsetting gaming. Leaving it out moves the result down."
     },
     {
       "what": "Other funders (research councils, foundations, governments) use its code and published tests",
@@ -185,9 +190,9 @@
       "note": "In the side-effect row confidentiality_harm_side_effect."
     },
     {
-      "what": "Where grantmakers' money goes: no split of its own",
+      "what": "Where grantmakers' money goes: the market's split by cause",
       "handling": "stand-in",
-      "note": "Valued at Giving What We Can's donors' high-impact split by cause (two thirds global health, a sixth each animal welfare and catastrophic risks). The open rounds it would most likely serve first lean to catastrophic risks; valuing them at that cause's median on this site would change the result by that median's ratio to the mix."
+      "note": "Valued at the scorer's market's own split (facts: meta.grant_evaluator_market_*: about five sixths catastrophic-risk rounds, a twentieth animal welfare, the rest meta and mixed rounds valued at GiveWell's Top Charities as a stand-in). The split is a judgment from the funds' own giving; the funds that adopt it first may not match the market (smaller funds are likelier, and the Long-Term Future Fund is catastrophic-risk money, the EA Infrastructure Fund meta)."
     },
     {
       "what": "Grants and time changed after the five years counted: the scorer and its tests outlast the budget",
@@ -197,7 +202,7 @@
     {
       "what": "The owner's scorer already built (Autograntor) and the site it would run on",
       "handling": "left-out",
-      "note": "Spent before the gift, so not part of what a dollar now pays for; a donor's dollar builds on it. Building the same scorer from nothing would cost more in year one."
+      "note": "Spent before the gift, so not part of what a dollar now pays for; a donor's dollar builds on it, which is only right on the modelled version's conditions. Conditions of the modelled non-profit version: the charity owns its scorer, code and test data and releases them under an open licence; it pays no licence fees and buys no data or services from the owner's company (or the owner), and its donor-funded tests and planted applications go to the commercial product only as far as they are published to everyone; the owner is not on its board. If these don't hold, the model overstates it: licence fees or purchases from the owner's company are a cost that buys nothing a free licence wouldn't (the result falls by their share of the budget), donor-funded tests that improve a commercial product are a private benefit to the owner that the model counts as no good, and with the owner on the board the published failure modes, the part that justifies a non-profit, lose the independence that makes funders trust them."
     }
   ],
   "rows": [
@@ -207,7 +212,7 @@
       "label": "Years of the new organisation's work counted",
       "format": "number",
       "formula": "@new_charity.years_counted",
-      "explainer": "The shared span every idea model counts (facts: new_charity.years_counted): the dollar donated is a dollar of charityevals' budget over its first five years as an organisation, the years seed money and early grants pay for. The minimum viable site that exists today (a few hundred models, built with AI help, no staff, users or income) is the starting point, not part of the years counted."
+      "explainer": "The shared span every idea model counts (facts: new_charity.years_counted): the dollar donated is a dollar of the grant evaluator's budget over its first five years as an organisation, the years seed money and early grants pay for. The owner's existing scorer (Autograntor) is the starting point it would build on, not part of the years counted (see the gap on it and the conditions in the write-up)."
     },
     {
       "id": "budget_year_1",
@@ -215,7 +220,7 @@
       "label": "Budget in the first year (US dollars)",
       "format": "usd",
       "formula": "@new_charity.budget_year_1",
-      "explainer": "The shared first-year budget of a newly founded charity (facts: new_charity.budget_year_1, Ambitious Impact's suggested $130,000): one or two founders running the site, building and auditing models with AI help, and the first conversations with donors, founders and charities. The site exists as a minimum viable product already, built at little cost; year one is the first year with paid people."
+      "explainer": "The shared first-year budget of a newly founded charity (facts: new_charity.budget_year_1, Ambitious Impact's suggested $130,000): two founders building the open scorer and its first stress tests, and the first data-sharing talks with grantmakers. The first year scores no rounds (grants_scored counts years two to five)."
     },
     {
       "id": "fixed_costs_at_scale",
@@ -223,7 +228,7 @@
       "label": "Yearly fixed costs once running (US dollars)",
       "format": "usd",
       "formula": "@new_charity.fixed_costs_at_scale",
-      "explainer": "The shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale, from incubated charities' accounts in their second to fifth years): a team of three to five (a director, two analysts who build, check and update models, someone for donors and partners, operations), hosting, travel and administration."
+      "explainer": "The shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale, from incubated charities' accounts in their second to fifth years): a team of three to five (a director, engineers who run and test the scorer, someone for grantmakers and data agreements, operations), hosting, travel and administration."
     },
     {
       "id": "compute_per_year",
@@ -288,7 +293,7 @@
       "label": "Average size of years 2 to 5 against the full-size budget",
       "format": "percent",
       "formula": "@new_charity.later_years_scale_share",
-      "explainer": "The shared growth of a new charity into its full budget (facts: new_charity.later_years_scale_share): years two to five average {{row:later_years_scale_share}} of the full size. The donors reached, founders informed and charities helped grow with it."
+      "explainer": "The shared growth of a new charity into its full budget (facts: new_charity.later_years_scale_share): years two to five average {{row:later_years_scale_share}} of the full size. The money scored grows with it (grants_scored)."
     },
     {
       "id": "later_year_budget",
@@ -332,7 +337,7 @@
       "label": "Programme spending over the years counted (US dollars)",
       "format": "usd",
       "formula": "total_expenses * programme_share",
-      "explainer": "The budget's programme share: building, checking and publishing models, reaching donors and founders, and helping charities model their work."
+      "explainer": "The budget's programme share: running and testing the scorer, publishing its failure modes and code, and fitting it into grantmakers' systems."
     },
     {
       "id": "program_spend",
@@ -340,7 +345,7 @@
       "label": "Spending on the modelled programme (US dollars)",
       "format": "usd",
       "formula": "program_expenses",
-      "explainer": "The whole programme is the modelled one: the site, its models and the work with donors, founders and charities."
+      "explainer": "The whole programme is the modelled one: the open scorer, its tests and the work with grantmakers."
     },
     {
       "id": "overhead_ratio",
@@ -356,7 +361,7 @@
       "label": "Cost of the modelled work (US dollars)",
       "format": "usd",
       "formula": "program_spend * overhead_ratio",
-      "explainer": "The whole budget of charityevals' first five years as an organisation: what a donor's dollar is a part of. The money donors give on its advice, the founded charities' budgets and the helped charities' budgets are not in it: they are what it moves."
+      "explainer": "The whole budget of the grant evaluator's first five years as an organisation: what a donor's dollar is a part of. The grants it scores and the reviewers' and applicants' time are not in it: they are what it changes. Under the conditions in the write-up (open licence, nothing bought from the owner's company), no licence fee or payment to the owner's company is in it; if one were paid, it would be an extra cost here that buys nothing a free licence wouldn't."
     },
     {
       "id": "open_round_grants_per_year",
@@ -364,19 +369,8 @@
       "section": "reach",
       "label": "High-impact grantmakers' money given through open application rounds a year (US dollars)",
       "format": "usd",
-      "value": {
-        "low": 50000000,
-        "best": 200000000,
-        "high": 600000000
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Survival and Flourishing Fund, home page",
-        "url": "https://survivalandflourishing.fund/",
-        "quote": "The total funding expected to be distributed in association with this round is $63.64MM, exceeding our $14MM-$28MM estimate.",
-        "retrieved": "2026-12-08"
-      },
-      "explainer": "Our judgment of the money a year that high-impact grantmakers give through rounds anyone can apply to, the scorer's market: the Survival and Flourishing Fund's 2026 main round (about $64M, $35M in 2025), Coefficient Giving's requests for proposals (its 2025 technical AI-safety call alone planned about $40M), the Long-Term Future Fund (about $13M recommended from January 2022 to April 2023), the EA Infrastructure Fund, Animal Charity Evaluators' Movement Grants, Manifund and others. Most of Coefficient Giving's giving, and GiveWell's, is not through open rounds and is left out. {{row:open_round_grants_per_year}}, from {{low:open_round_grants_per_year}} to {{high:open_round_grants_per_year}}."
+      "explainer": "The sum of the named funds' yearly open-round giving, the scorer's market (facts: meta.grant_evaluator_market_*, each a judgment with its sources): catastrophic-risk rounds about $100M (the Survival and Flourishing Fund about $50M, the average of its 2025 and 2026 rounds; Coefficient Giving's 2025 technical AI-safety call about $40M; the Long-Term Future Fund about $10M), animal-welfare rounds about $6.5M (the EA Animal Welfare Fund, ACE's Movement Grants) and meta and mixed rounds about $12M (the EA Infrastructure Fund, Manifund and others). {{row:open_round_grants_per_year}}. Most of Coefficient Giving's giving, and GiveWell's, is not through open rounds and is left out.",
+      "formula": "@meta.grant_evaluator_market_gcr + @meta.grant_evaluator_market_animals + @meta.grant_evaluator_market_other"
     },
     {
       "id": "adoption_share",
@@ -390,7 +384,7 @@
         "high": 0.3
       },
       "kind": "judgment",
-      "explainer": "Our judgment, with no anchor of uptake: grantmakers guard confidential applications and their own judgment, and each would need to trust the scorer's published tests before letting it give a first read; one or two mid-sized funds adopting it is the likely case, a large funder's open calls the high end. Reference class: the \"la Caixa\" Foundation, a large research funder, moved from a pilot to using AI pre-screening across its biomedical calls within about three years. {{row:adoption_share}}, from {{low:adoption_share}} to {{high:adoption_share}}."
+      "explainer": "Our judgment, with no anchor of uptake: grantmakers guard confidential applications and their own judgment, and each would need to trust the scorer's published tests before letting it give a first read; one or two mid-sized funds adopting it is the likely case (the Long-Term Future Fund, about $10M a year, and the EA Infrastructure Fund, a few million, together about a tenth of the market), a large funder's open calls the high end. Reference class: the \"la Caixa\" Foundation, a large research funder, used AI pre-screening in one call of its biomedical programme about three years after a pilot, and calls extending it to other programmes \"an ongoing effort\". {{row:adoption_share}}, from {{low:adoption_share}} to {{high:adoption_share}}."
     },
     {
       "id": "grants_scored",
@@ -427,18 +421,19 @@
       "label": "Gain of a changed grant decision, as a share of the gap between a top charity's dollar and an ordinary donor's",
       "format": "percent",
       "value": {
-        "low": 0.02,
-        "best": 0.1,
-        "high": 0.3
+        "low": 0,
+        "best": 0.05,
+        "high": 0.15
       },
       "kind": "judgment",
       "source": {
-        "title": "Pier et al., Low agreement among reviewers evaluating the same NIH grant applications (PNAS, 2018)",
-        "url": "https://www.pnas.org/doi/10.1073/pnas.1714379115",
+        "title": "Thelwall et al., Scoring Grant Applications with Large Language Models (arXiv 2609.25327, 2026)",
+        "url": "https://arxiv.org/abs/2609.25327",
         "page": "abstract",
+        "quote": "Gemma 3 27B's average correlation with individual reviewers was 0.19",
         "retrieved": "2026-12-08"
       },
-      "explainer": "Our judgment, with no study behind it, and net of the changes that go the wrong way. A changed decision swaps one applicant to a high-impact fund for another near the same bar, not an ordinary charity for a top one, so it closes only a small part of the gap the shared rows value (shifted_dollar_value). Reasoning: applications near the bar may differ by about half a top dollar's value either way; if the scorer's pick is the better one about six times in ten (it agrees only weakly with reviewers, and reviewers agree little with each other, as 43 reviewers scoring the same 25 NIH applications did not), the net gain is about a tenth of the gap. A scorer no better than chance gains nothing; one tested against outcomes could gain more. {{row:decision_gain_share}}, from {{low:decision_gain_share}} to {{high:decision_gain_share}}."
+      "explainer": "Our judgment, derived and net of the changes that go the wrong way. A changed decision swaps one applicant to a high-impact fund for another near the same bar, not an ordinary charity for a top one, so it closes only a small part of the gap the shared rows value (shifted_dollar_value): applications near the bar may differ by about half that gap either way. The net gain is (2p − 1) × 0.5, where p is how often the scorer's pick is the better one. In the largest test, the best model's scores correlated 0.19 with individual reviewers, below the 0.24 between reviewers themselves (Thelwall et al. 2026: \"slightly weaker than individual reviewer scores\"), and reviewers agree little with each other (43 reviewers scoring the same 25 NIH applications did not: Pier et al. 2018). A first read weaker than one reviewer, added as one more rater to a panel of three to five near the bar, is right about 55% of the time (50% to 65%), which gives {{row:decision_gain_share}}, from {{low:decision_gain_share}} (no better than chance: no gain) to {{high:decision_gain_share}} (a scorer that proves better than a reviewer in its tests)."
     },
     {
       "id": "application_cost_share",
@@ -525,14 +520,54 @@
       "explainer": "Our judgment. An open scorer lets applicants see before applying how their proposal reads against the funder's criteria, and a quick first read lets funders turn applications down at the short stage; both save applicants' time on applications that would fail. Against it: tools that make applying cheaper draw more applications, which takes back part of the saving. Reference class: two-stage calls with a short expression of interest first (Coefficient Giving's 300-word first stage) save applicants most of a full proposal's work when they are turned down early; the scorer adds only a little to what such calls already save. {{row:applicant_time_saved_share}}, from {{low:applicant_time_saved_share}} to {{high:applicant_time_saved_share}}."
     },
     {
-      "id": "scorer_counterfactual_adj",
+      "id": "own_tooling_scored_share",
       "domain": "share",
       "section": "reach",
-      "label": "Share of these changes that wouldn't have happened without it (commercial tools and grantmakers' own AI)",
+      "label": "Share of the scored money at funds that build or can build their own AI tooling",
       "format": "percent",
       "value": {
         "low": 0.1,
         "best": 0.3,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Survival and Flourishing Fund, home page",
+        "url": "https://survivalandflourishing.fund/",
+        "quote": "is growing their team to support the continued development and scaling of the grant evaluation software",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Our judgment. The two largest slices of the market can build their own: the Survival and Flourishing Fund's organiser is already \"growing their team to support the continued development and scaling of the grant evaluation software\" (full-stack engineers), and Coefficient Giving has the staff to. They are about three quarters of the market's money, but the likely adopters at the default uptake (adoption_share: one or two mid-sized funds) are the smaller funds, so they are a smaller share of the money scored: {{row:own_tooling_scored_share}}, from {{low:own_tooling_scored_share}} to {{high:own_tooling_scored_share}} (a large funder's calls on the open scorer, the high end of adoption)."
+    },
+    {
+      "id": "own_tooling_counterfactual_adj",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of the changes at funds with their own tooling that wouldn't have happened without it",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Survival and Flourishing Fund, home page",
+        "url": "https://survivalandflourishing.fund/",
+        "quote": "is growing their team to support the continued development and scaling of the grant evaluation software",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Our judgment: a fund building its own grant-evaluation software is the case where an outside scorer adds least, only what its published tests and planted applications teach the fund's own tool. {{row:own_tooling_counterfactual_adj}}, from {{low:own_tooling_counterfactual_adj}} to {{high:own_tooling_counterfactual_adj}}."
+    },
+    {
+      "id": "small_fund_counterfactual_adj",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of the changes at smaller funds that wouldn't have happened without it",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.35,
         "high": 0.6
       },
       "kind": "judgment",
@@ -542,7 +577,16 @@
         "quote": "Paste your evaluation criteria, upload a CSV of applications, and get scored results back in minutes instead of weeks.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "Our judgment, and the steepest discount in the model. Grant-management companies already sell AI scoring of applications (Karma's, for example, scores applications against a funder's criteria), grantmakers can prompt a frontier model themselves in an afternoon, and the owner's own scorer would exist as a product with or without a charity. What only an open, non-profit scorer adds is the testing and the published failure modes that make a careful funder trust it, and use by funds too small to buy or build one. {{row:scorer_counterfactual_adj}}, from {{low:scorer_counterfactual_adj}} to {{high:scorer_counterfactual_adj}}."
+      "explainer": "Our judgment, with no reference class found (no study measures how often funders adopt an open, tested tool where commercial ones exist). Smaller funds can't build their own, but grant-management companies already sell AI scoring of applications against a funder's criteria (Karma's, for one), any grantmaker can prompt a frontier model with its criteria in an afternoon, and the owner's own scorer would exist as a product with or without a charity. What only an open, non-profit scorer adds is the public testing and published failure modes that would let a careful fund trust a first read. {{row:small_fund_counterfactual_adj}}, from {{low:small_fund_counterfactual_adj}} to {{high:small_fund_counterfactual_adj}}."
+    },
+    {
+      "id": "scorer_counterfactual_adj",
+      "section": "reach",
+      "label": "Share of these changes that wouldn't have happened without it (commercial tools and grantmakers' own AI)",
+      "format": "percent",
+      "explainer": "The steepest discount in the model: the counterfactual at funds that build or can build their own tooling (own_tooling_counterfactual_adj) and at smaller funds (small_fund_counterfactual_adj), weighted by their shares of the money scored: {{row:scorer_counterfactual_adj}}. The audit suggested weighting by the market's money (about 0.2); we weight by the money scored, since the likely adopters are the smaller funds.",
+      "domain": "share",
+      "formula": "own_tooling_scored_share * own_tooling_counterfactual_adj + (1 - own_tooling_scored_share) * small_fund_counterfactual_adj"
     },
     {
       "id": "grant_wait_years",
@@ -704,15 +748,15 @@
       "label": "Value of a dollar moved, units of value",
       "format": "small",
       "formula": "value_destinations",
-      "explainer": "Valued by where this organisation's money went: its own published split, each recipient at its live result on this site (value_destinations)."
+      "explainer": "Valued by where the scored money goes: the scorer's market's own split by cause, each cause at its live result on this site (value_destinations)."
     },
     {
       "id": "prior_dollar_value",
       "section": "moved_money",
-      "label": "Value of a dollar where shifted money would otherwise have gone (our judgment: an ordinary charity of each cause its money goes to, in its own mix), units of value",
+      "label": "Value of a dollar where shifted money would otherwise have gone (our judgment: an ordinary charity of each cause its money goes to, in the market's own mix), units of value",
       "format": "small",
-      "formula": "@meta.prior_vs_cash * #givedirectly / #cause:global-health * (@meta.gwwc_high_impact_2023_24_ghw * #cause:global-health + @meta.gwwc_high_impact_2023_24_animals * #cause:animal-welfare + @meta.gwwc_high_impact_2023_24_gcr * #cause:catastrophic-risk) / (@meta.gwwc_high_impact_2023_24_ghw + @meta.gwwc_high_impact_2023_24_animals + @meta.gwwc_high_impact_2023_24_gcr)",
-      "explainer": "Our judgment, the shared rule for an organisation whose money goes to several causes. Shifted money would have gone to an ordinary charity of the same cause: each cause's at the rule for a mover in that cause (GiveDirectly's live result, times a shared multiple, 1×, from 0 to 3×, over the global-health charities' on the rankings, times that cause's charities'), weighted by the organisation's own split, all live under your values."
+      "formula": "@meta.prior_vs_cash * #givedirectly / #cause:global-health * (@meta.grant_evaluator_market_other * #cause:global-health + @meta.grant_evaluator_market_animals * #cause:animal-welfare + @meta.grant_evaluator_market_gcr * #cause:catastrophic-risk) / (@meta.grant_evaluator_market_other + @meta.grant_evaluator_market_animals + @meta.grant_evaluator_market_gcr)",
+      "explainer": "Our judgment, the shared rule for an organisation whose money goes to several causes. Shifted money would have gone to an ordinary charity of the same cause: each cause's at the rule for a mover in that cause (GiveDirectly's live result, times a shared multiple, 1×, from 0 to 3×, over the global-health charities' on the rankings, times that cause's charities'), weighted by the scorer's market's split (facts: meta.grant_evaluator_market_*), all live under your values."
     },
     {
       "id": "mobiliser_share",
@@ -889,7 +933,7 @@
       "label": "Share of the outcome that wouldn't have happened anyway",
       "format": "percent",
       "formula": "1",
-      "explainer": "1: what would have happened anyway (GiveWell, Giving What We Can, Animal Charity Evaluators, Charity Navigator's Impact & Results ratings, which took over ImpactMatters' cost-effectiveness ratings of about 1,000 charities in 2020, Ambitious Impact's idea research, and SoGive's and Rethink Priorities' analysis for charities) is in the share of donations caused (donor_own_effect), the share of the founded charities' money moved to a better idea (idea_changed_share) and charityevals' share of the credit for helped charities' changes (org_credit_share), and in the shared new-money share."
+      "explainer": "1: what would have happened anyway (commercial AI scoring, grantmakers' own AI and in-house tooling such as the Survival and Flourishing Fund's, the owner's scorer as a product) is counted inside each route, in scorer_counterfactual_adj, so it is not taken again here."
     },
     {
       "id": "attribution_share_shared",
@@ -898,7 +942,7 @@
       "label": "This charity's share among those who worked for the result",
       "format": "percent",
       "formula": "1",
-      "explainer": "1: the donors' and the helped charities' part is in the mobiliser's share; other advisers' part in org_credit_share."
+      "explainer": "1: the grantmakers', reviewers' and applicants' own part is in the mobiliser's share, taken in the shared rows for money put to better use (shifted_dollar_value); no other organisation co-runs the scorer."
     },
     {
       "id": "attribution_share",
@@ -924,7 +968,7 @@
       "label": "What a new organisation that fails still achieves, as a share of success",
       "format": "percent",
       "formula": "@meta.failure_money_share",
-      "explainer": "The shared failure branch of the meta success step (facts: meta.failure_money_share, Ambitious Impact's 20%): a charityevals that doesn't succeed as an organisation still moves some donations and informs some choices while it runs, a fifth of what it would if it succeeded."
+      "explainer": "The shared failure branch of the meta success step (facts: meta.failure_money_share, Ambitious Impact's 20%): a grant evaluator that doesn't succeed as an organisation still scores some rounds while it runs and leaves its published tests behind, a fifth of what it would do if it succeeded."
     },
     {
       "id": "failure_cost_share",
@@ -973,7 +1017,7 @@
       "label": "Value per dollar",
       "format": "small",
       "formula": "outcome_total / cost_total",
-      "explainer": "Units of value per dollar of charityevals' first five years' budget."
+      "explainer": "Units of value per dollar of the grant evaluator's first five years' budget."
     },
     {
       "id": "staff_cost_share",
@@ -981,7 +1025,7 @@
       "label": "Staff pay as a share of program cost",
       "format": "percent",
       "formula": "@staff_pay.share_research_policy",
-      "explainer": "The shared default for research and policy work (facts: staff_pay.share_research_policy): building and checking models and advising donors, founders and charities are staff's work; compute, hosting and outreach are the rest."
+      "explainer": "The shared default for research and policy work (facts: staff_pay.share_research_policy): building, testing and running the scorer and working with grantmakers are staff's work; compute, stress-test graders and travel are the rest."
     },
     {
       "id": "salary_gap",
@@ -997,7 +1041,7 @@
       "label": "Staff's forgone pay (US dollars)",
       "format": "usd",
       "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)",
-      "explainer": "What charityevals' own staff give up by working for less than market pay, credited as part of the cost when credit by share of resources is on. The founders and charities it informs give up nothing for it: their resources are mobilised, under the mobiliser's share."
+      "explainer": "What the grant evaluator's own staff give up by working for less than market pay, credited as part of the cost when credit by share of resources is on. The grantmakers, reviewers and applicants give up nothing for it: their resources are mobilised, under the mobiliser's share."
     },
     {
       "id": "donor_cost_share",
@@ -1005,7 +1049,7 @@
       "label": "Share of the full cost paid by cash donations",
       "format": "percent",
       "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))",
-      "explainer": "With credit by share of resources on, donors share the result with the staff's forgone pay. The donors who give on its advice and the charities that change their spending are mobilised (the mobiliser's share), not co-funders."
+      "explainer": "With credit by share of resources on, donors share the result with the staff's forgone pay. The grantmakers, reviewers and applicants whose money and time it changes are mobilised (the mobiliser's share), not co-funders."
     },
     {
       "id": "uov_per_donor_dollar",
@@ -1019,10 +1063,10 @@
     {
       "id": "value_destinations",
       "section": "moved_money",
-      "label": "Value of a dollar high-impact grantmakers give (live), units of value",
+      "label": "Value of a dollar in the scorer's market (live), units of value",
       "format": "small",
-      "formula": "(@meta.gwwc_high_impact_2023_24_ghw * value_global_health + @meta.gwwc_high_impact_2023_24_animals * #cause:animal-welfare + @meta.gwwc_high_impact_2023_24_gcr * #cause:catastrophic-risk) / (@meta.gwwc_high_impact_2023_24_ghw + @meta.gwwc_high_impact_2023_24_animals + @meta.gwwc_high_impact_2023_24_gcr)",
-      "explainer": "The scorer would serve grantmakers across causes, so a dollar is valued at Giving What We Can's donors' high-impact giving in 2023–2024 by cause (facts: meta.gwwc_high_impact_2023_24_*, about two thirds global health and wellbeing, a sixth animal welfare, a sixth catastrophic risks): global health at GiveWell's Top Charities, animal welfare and catastrophic risks at the median of the charities the site ranks in each, live. The open rounds it would most likely serve first lean to catastrophic risks (the Survival and Flourishing Fund, the Long-Term Future Fund), whose median on this site differs from the mix; a stand-in, in gaps."
+      "formula": "(@meta.grant_evaluator_market_other * value_global_health + @meta.grant_evaluator_market_animals * #cause:animal-welfare + @meta.grant_evaluator_market_gcr * #cause:catastrophic-risk) / (@meta.grant_evaluator_market_other + @meta.grant_evaluator_market_animals + @meta.grant_evaluator_market_gcr)",
+      "explainer": "A dollar of the money the scorer would read is valued at its market's own split by cause (facts: meta.grant_evaluator_market_*, from the funds named in open_round_grants_per_year): about five sixths catastrophic-risk rounds (the Survival and Flourishing Fund, Coefficient Giving's AI-safety call, the Long-Term Future Fund) at the median of the charities the site ranks in that cause, about a twentieth animal-welfare rounds (the EA Animal Welfare Fund, ACE's Movement Grants) at that cause's median, and the rest (meta and mixed rounds) at GiveWell's Top Charities as a stand-in, all live under your values."
     }
   ],
   "routes": [
@@ -1031,7 +1075,7 @@
       "actor": "high-impact grantmakers and their reviewers",
       "outcome": "grant money moved to better applications",
       "sign": "good",
-      "share": 0.62,
+      "share": 0.39,
       "decision": "modelled",
       "rows": [
         "decision_changed_share",
@@ -1061,7 +1105,7 @@
       "actor": "applicants (charity staff, researchers)",
       "outcome": "applicants' time saved for their work",
       "sign": "good",
-      "share": 0.22,
+      "share": 0.28,
       "decision": "modelled",
       "rows": [
         "applicant_time_saved_share",
@@ -1074,16 +1118,25 @@
       "actor": "grantees",
       "outcome": "grant money spent earlier",
       "sign": "good",
-      "share": 0.04,
+      "share": 0.035,
       "decision": "left-out",
       "note": "The pitch's 'speeds up grantmakers', as calendar time. Quick estimate: a few weeks sooner on the scored money is worth about the discount rate for those weeks, plus whatever a waiting organisation loses; about +5% (0 to +20%). In gaps."
+    },
+    {
+      "route": "Applicants improve their projects from the open scorer's feedback",
+      "actor": "applicants (charity staff, researchers)",
+      "outcome": "better-designed projects funded",
+      "sign": "good",
+      "share": 0.02,
+      "decision": "left-out",
+      "note": "Applicants who check a draft against the open scorer may sharpen the project itself, not just save time; it partly offsets gaming. Quick estimate: about +3% (0 to +10%). In gaps."
     },
     {
       "route": "Other funders (research councils, foundations, governments) use its code and published tests",
       "actor": "funders outside the high-impact funds",
       "outcome": "other grants chosen more carefully",
       "sign": "good",
-      "share": 0.04,
+      "share": 0.085,
       "decision": "catch-all",
       "rows": [
         "failure_modes_side_effect"
@@ -1095,7 +1148,7 @@
       "actor": "applicants",
       "outcome": "scorer's signal eroded, applicants' time spent on form",
       "sign": "harm",
-      "share": 0.02,
+      "share": 0.05,
       "decision": "catch-all",
       "rows": [
         "gaming_harm_side_effect"
@@ -1107,7 +1160,7 @@
       "actor": "grantmakers using the same scorer",
       "outcome": "a narrower, less valuable portfolio",
       "sign": "harm",
-      "share": 0.01,
+      "share": 0.064,
       "decision": "catch-all",
       "rows": [
         "homogenisation_harm_side_effect"
@@ -1119,7 +1172,7 @@
       "actor": "reviewers",
       "outcome": "errors passed into decisions",
       "sign": "harm",
-      "share": 0.01,
+      "share": 0.028,
       "decision": "catch-all",
       "rows": [
         "reliance_harm_side_effect"
@@ -1131,7 +1184,7 @@
       "actor": "applicants and grantmakers",
       "outcome": "unpublished plans, personal data or hazardous ideas exposed",
       "sign": "harm",
-      "share": 0.01,
+      "share": 0.011,
       "decision": "catch-all",
       "rows": [
         "confidentiality_harm_side_effect"
@@ -1154,7 +1207,7 @@
       "sign": "good",
       "share": 0,
       "decision": "ruled-out",
-      "note": "A company's business that would happen anyway (and does: grant platforms sell AI scoring); a donor's dollar would pay for what is bought anyway, and tie the charity to the owner's product."
+      "note": "A company's business that would happen anyway (and does: grant platforms sell AI scoring); a donor's dollar would pay for what is bought anyway, and tie the charity to the owner's product. The modelled version pays the owner's company nothing (see the gap on the owner's scorer)."
     },
     {
       "route": "Version: a scorer for all philanthropy and public research funding",
@@ -1173,6 +1226,15 @@
       "share": 0,
       "decision": "ruled-out",
       "note": "With agreement this weak, decisions without people would gain nothing over the bar and do the harms above in full; no careful funder would adopt it."
+    },
+    {
+      "route": "Version: an applicant-facing open feedback tool only",
+      "actor": "applicants",
+      "outcome": "applicants' time saved, projects sharpened",
+      "sign": "good",
+      "share": 0,
+      "decision": "ruled-out",
+      "note": "Changes no funder's decisions, so it keeps only the applicants' route (about a quarter of the modelled value) at perhaps half the cost: about half the modelled result per dollar by a quick estimate, and not the pitch's aim of speeding up grantmakers."
     }
   ]
 }
