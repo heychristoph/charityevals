@@ -2,7 +2,7 @@
 
 Result: 0.004682 t CO₂e/$ = 0.001970 years of healthy life per $1,000 (range 4.988e-4 – 0.007590, 0% of draws at or below zero, as audit-model prints them); cause median 7.074e-4 (x2.784). Main was 0.001855 (+6.2%). Composition at the defaults: tonnes only: coal closings about four fifths; heat about 51% / air and ozone 49% of a tonne.
 Verdict: pass
-Model-sha: d51d5bfee1a7ba298cf2500d16e30081be98d2376fd5562f870722715905b20c
+Model-sha: e2f31f7778dddd2a3618dd592bf594075ffc584807dd0b4d89cc655f7c55fa1c
 Rules: 0.10.0
 Scope: only what rule ecosystem-earth-systems changed in this model (`git diff 844622f8..HEAD`, one row: the `tco2e_from_*` bridge formula, plus the rows that read it): the tipping factor (1 + @climate.tipping_feedback_vs_heat_deaths) on the heat part and the species term (tcre_c_per_tco2 x extinction_share_per_c x species_total x the tonne's discounting x $species_existence_value x $uov_per_daly) in this model's copy of the tonne conversion; the summary, write-up and routes text that quote the result or its composition. Programmes, reach, cost and effect are as in the previous round and not re-audited.
 Preflight: no new blocking line (high gaps gaps: no gaps list: name every programme, outcome or cost the model leaves out, ; the diff touches neither routes nor gaps, so any listed line is pre-existing on main). audit-model: no high finding, all normalization invariants hold.
@@ -30,3 +30,5 @@ No open high or medium from this rule. Findings marked pre-existing are on main 
 
 ## Drivers
 The rule adds two shared judgments to this model's tonne: the tipping factor (0.10, range 0 to 0.25) and `$species_existence_value` (400, range 4 to 50,000; at 0 the result falls by the species part above, +1.3% per tonne). The result's own top drivers are unchanged from the previous round (see the tornado in audit-model).
+
+Re-stamped (8 Dec 2026): per-model verification's text fixes (shares, sign sentences, explainers) and, for Sierra Club, the unread bridge added to the outcome. Mechanical: headline 0.00197 → 0.001972 (+0.10%), 3 rows changed, against b36c2df4.

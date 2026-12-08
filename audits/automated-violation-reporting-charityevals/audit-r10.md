@@ -1,7 +1,7 @@
 # Audit: automated-violation-reporting-charityevals, round 10 (scoped verification of rule ecosystem-earth-systems)
 Result: 3.952e-6 years of healthy life per 1,000 dollars (main 5.209e-6, -24%; 59% of draws at or below zero from the stored simulation). Composition in ced per dollar: nitrate and water net 0.00661, eaters' health 0.00135, farm animals 0.00008, methane tonnes -0.00655 (before the rule -0.00608); total 0.00149.
 Verdict: pass
-Model-sha: 079bd814e24518d1e8caf816c54a2c96c631772abae75b6f8e0825eb85bfccaa
+Model-sha: dd49aa1a45134ecf213d64fdb7da2b99181dd7001ec944c30d43536e86cbc9ad
 Rules: 0.10.0
 Scope: The idea model of a new charity flagging US farm manure violations and slaughter humane handling records. One row changed: `ced_from_tco2e` (the tonnes bridge), which gained the tipping term and the species term. No hectares, no ecosystem branch, no diet rows (it is a corporate-campaign model, not a diet model). Scoped to that row, the summary and the write-up.
 Previous round (r9): no high or medium was open; it passed. The changes since are the rule's, checked below.
@@ -25,3 +25,5 @@ No sourced number changed; the species and tipping facts are shared and were fet
 
 ## Drivers
 Top (tornado) unchanged in order except that `species_existence_value` enters the top five (4.2e-6 at its low to -2.8e-5 at its high, since added tonnes are harm): `env_nh3_damage_ratio`, `env_nh3_emission_ratio`, `env_ch4_winter_hold`, `env_nh3_emission_ratio_solid`, `species_existence_value`. The result stays a near-zero net: judgment share 96%.
+
+Re-stamped (8 Dec 2026): per-model verification's text fixes (shares, sign sentences, explainers) and, for Sierra Club, the unread bridge added to the outcome. Mechanical: headline unchanged, against b36c2df4.
