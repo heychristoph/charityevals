@@ -185,7 +185,7 @@ export default function Rankings({ cause, owner, ideas = false, metric }: { caus
                 <div>
                   <a href={idea ? modelUrl(lib, idea.model) : `/${c.id}`} className="r-link">{name}</a>
                   <div className="r-meta small">
-                    <a className="r-cause" href={`/causes/${c.cause}`}>{CAUSE_LABEL[c.cause]}</a>
+                    <a className="r-cause" href={idea ? `/ideas/${c.cause}` : `/causes/${c.cause}`}>{CAUSE_LABEL[c.cause]}</a>
                     <span className="muted"> · {owners.map((o, k) => <span key={o.id}>{k > 0 && ", "}<a className="r-owner" href={`/evaluators/${o.id}`}>{o.short}</a></span>)}{idea?.model.theoretical?.runs && <> · run by <RunBy charity={c.id} name={c.name} /></>}</span>
                     {warns.length > 0 && (
                       <InfoTip
