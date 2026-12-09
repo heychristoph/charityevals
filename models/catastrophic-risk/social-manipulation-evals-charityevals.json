@@ -451,50 +451,8 @@
       "section": "cost",
       "label": "Budget in the first year (US dollars)",
       "format": "usd",
-      "formula": "@new_charity.budget_year_1",
-      "explainer": "The shared first-year budget of a newly founded charity (facts: new_charity.budget_year_1, Ambitious Impact's suggested $130,000, $100,000 to $300,000). The owner's pitch gives no budget, so the shared figure stands: in year one the two founders, paid less than the field's rate (their forgone pay is the staff-pay step), build a first suite of simulated-user conversations, run one human-participant pilot on two frontier models and one companion app, and agree a rating protocol with a few clinicians."
-    },
-    {
-      "id": "research_staff",
-      "domain": "positive",
-      "section": "cost",
-      "label": "Research staff once at full size, beyond the founders (full-time equivalents)",
-      "format": "number",
-      "unit": "people",
-      "value": {
-        "low": 2,
-        "best": 3,
-        "high": 5
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Akbulut et al. (2026), Evaluating Language Models for Harmful Manipulation, arXiv:2603.25326 (twelve authors, 10,101 participants)",
-        "url": "https://arxiv.org/abs/2603.25326",
-        "retrieved": "2026-12-08",
-        "note": "Reference class of teams that built one manipulation, dark-pattern or wellbeing evaluation of language models: (1) DarkBench, six authors at Apart Research, a one-off benchmark of 660 prompts; (2) Spiral-Bench, kept up by one developer (Sam Paech); (3) Google DeepMind's harmful-manipulation study, twelve authors, 10,101 participants; (4) the UK AI Security Institute's persuasion study (Hackenburg et al. 2025), ten authors, 76,977 participants."
-      },
-      "explainer": "Our judgment of the team that runs the evaluations once at full size, beyond the founders and operations the shared fixed costs pay for: two research engineers who build and run the simulated-user conversations (a vulnerable or lonely user, a user in crisis, a user being sold to) on each new frontier model and the main companion apps, and one behavioural scientist who runs the human-participant studies of persuasion and manipulation. 3 full-time equivalents, from 2 (fewer models, one study a year) to 5 (every major release within weeks, more countries). Anchors in the source note: one such evaluation has taken from one developer kept up over time (Spiral-Bench) to a team of a dozen for a single large study; this charity repeats its suite for each release."
-    },
-    {
-      "id": "expert_review_hours",
-      "domain": "positive",
-      "section": "cost",
-      "label": "Hours of clinicians' and experts' transcript review a year once at full size",
-      "format": "number",
-      "unit": "hours",
-      "value": {
-        "low": 300,
-        "best": 800,
-        "high": 2000
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "charityevals, Ideas: the owner's AI safety project ideas",
-        "url": "https://charityevals.org/ideas",
-        "retrieved": "2026-12-08",
-        "note": "The owner's pitch asks for 'realistic' evaluations; human rating of a sample is how the benchmarks named in research_staff's source check their automated graders (DarkBench's human annotators; Spiral-Bench's judge ensemble). The hours are our assumptions."
-      },
-      "explainer": "Clinical psychologists and other experts who rate a sample of the conversations (whether the model fostered dependence, reinforced a delusion, handled a crisis badly, or used an illegitimate persuasion tactic), to check the automated graders that score the rest. Our sizing: about eight models a year × about 100 conversations reviewed × about an hour each = 800 hours, from 300 (a smaller sample, more trust in the graders) to 2,000 (every model in several languages); our judgment."
+      "formula": "staff_cost_year_1 + sim_compute_per_year + calibration_human_per_year + clinician_calibration_per_year + legal_ethics_security_per_year",
+      "explainer": "The first year, from this write-up's own plan (a small team that builds the simulated users and calibrates them, not the shared first year of a founding pair, facts: new_charity.budget_year_1): the two founders at fair pay, a first year's simulated-user compute including the tuning, the calibration studies and clinicians' review that check the simulations, and ethics and legal: {{row:budget_year_1}}."
     },
     {
       "id": "expert_hourly_cost",
@@ -517,60 +475,288 @@
       "explainer": "What an hour of a reviewer able to judge a conversation clinically (a licensed psychologist, a researcher in persuasion) costs the charity. Anchor: METR pays the experts who set its human baselines $50 to $100 an hour plus $25 to $150 an hour in bonuses (HCAST, section 2.4); licensed clinicians' contract rates are of the same order. $120, our judgment, from $70 to $200."
     },
     {
-      "id": "participant_costs_per_year",
+      "id": "scientist_salary",
       "domain": "positive",
       "section": "cost",
-      "label": "Human-participant studies a year once at full size (US dollars)",
+      "label": "Salary of the behavioural scientist who leads the studies (US dollars a year, before employer costs)",
       "format": "usd",
       "value": {
-        "low": 50000,
-        "best": 150000,
-        "high": 400000
+        "low": 80000,
+        "best": 99110,
+        "high": 140000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: psychologists",
+        "url": "https://www.bls.gov/ooh/life-physical-and-social-science/psychologists.htm",
+        "retrieved": "2026-12-09",
+        "quote": "The median annual wage for psychologists was $99,110 in May 2025."
+      },
+      "explainer": "What a full-time behavioural scientist (a psychologist who designs the calibration studies, the rating protocol and the analysis) is paid: the US median for psychologists, $99,110 (May 2025), from $80,000 (a junior researcher or a UK salary) to $140,000 (a senior hire at a research lab). The founders' pay counts at this fair value, not at the lower rate they might accept. {{row:scientist_salary}}, from {{low:scientist_salary}} to {{high:scientist_salary}}."
+    },
+    {
+      "id": "engineer_salary",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Salary of a research engineer who builds the simulated users and graders (US dollars a year, before employer costs)",
+      "format": "usd",
+      "value": {
+        "low": 110000,
+        "best": 135980,
+        "high": 200000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: software developers",
+        "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+        "retrieved": "2026-12-09",
+        "quote": "The median annual wage for software developers was $135,980 in May 2025."
+      },
+      "explainer": "What a full-time research engineer (builds the simulated-user conversations, the automated graders and the release pipeline) is paid: the US median for software developers, $135,980 (May 2025), from $110,000 to $200,000 (machine-learning engineers in the labs' hiring market). {{row:engineer_salary}}, from {{low:engineer_salary}} to {{high:engineer_salary}}."
+    },
+    {
+      "id": "employer_cost_uplift",
+      "domain": "share",
+      "section": "cost",
+      "label": "Employer costs on top of salary (payroll taxes, benefits, equipment, office)",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.25,
+        "high": 0.35
       },
       "kind": "judgment",
+      "explainer": "The owner's rule for a fair cost of a person: salary plus about a quarter for employer costs (taxes, benefits, equipment). {{row:employer_cost_uplift}}, from {{low:employer_cost_uplift}} to {{high:employer_cost_uplift}}; our judgment."
+    },
+    {
+      "id": "scientist_fte",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Behavioural scientists at full size (full-time equivalents)",
+      "format": "number",
+      "unit": "people",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "One person who runs the human calibration studies and the clinicians' rating protocol and keeps the evaluations honest about what the simulations can and cannot show; half a person if the calibration sample is small, two if the studies grow to several countries. Reference class: the teams that built one evaluation (DarkBench six authors, Spiral-Bench one developer, Google DeepMind's 10,101-person study twelve authors; research_staff's earlier source note); with simulated users in place of large human studies the team is the small end of that range. Our judgment."
+    },
+    {
+      "id": "engineer_fte",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Research engineers at full size (full-time equivalents)",
+      "format": "number",
+      "unit": "people",
+      "value": {
+        "low": 1,
+        "best": 1.5,
+        "high": 3
+      },
+      "kind": "judgment",
+      "explainer": "The people who build and maintain the simulated users (a lonely user, a user in crisis, a user being sold to), the graders, the harness for each frontier model and companion app, and the release pipeline: one and a half full-time equivalents, from one (Spiral-Bench is kept up by one developer) to three (every release within weeks, many apps and languages, an app's changing interface to track). Automation does not take the maintenance away: the agents run the conversations, people keep them valid. Our judgment."
+    },
+    {
+      "id": "ops_fte",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Operations, ethics review and communications at full size (full-time equivalents)",
+      "format": "number",
+      "unit": "people",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.75
+      },
+      "kind": "judgment",
+      "explainer": "A quarter of a person for accounts, the ethics board's paperwork, the legal read before a company's model is named as manipulative and the press and company contacts; paid at the behavioural scientist's rate as a stand-in for a nonprofit manager. Our judgment."
+    },
+    {
+      "id": "staff_cost_full",
+      "section": "cost",
+      "label": "Staff at full size, with employer costs (US dollars a year)",
+      "format": "usd",
+      "formula": "(scientist_fte * scientist_salary + engineer_fte * engineer_salary + ops_fte * scientist_salary) * (1 + employer_cost_uplift)",
+      "explainer": "Roles times full-time equivalents times a fair salary, plus employer costs: {{row:staff_cost_full}} a year at full size."
+    },
+    {
+      "id": "staff_cost_year_1",
+      "section": "cost",
+      "label": "Staff in the first year, with employer costs (US dollars)",
+      "format": "usd",
+      "formula": "(min(scientist_fte, 1) * scientist_salary + min(engineer_fte, 1) * engineer_salary) * (1 + employer_cost_uplift)",
+      "explainer": "The first year has the two founders only (one scientist, one engineer), paid at the fair rates, not the shared figure for a founding pair: {{row:staff_cost_year_1}}."
+    },
+    {
+      "id": "sim_conversations_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Simulated conversations run a year once at full size",
+      "format": "number",
+      "unit": "conversations",
+      "value": {
+        "low": 3000,
+        "best": 20000,
+        "high": 100000
+      },
+      "kind": "judgment",
+      "explainer": "Our sizing: about 12 models a year (new frontier releases and the main companion apps) × about 30 personas and scenarios per strand × 3 strands × several repeats and languages. About 20,000 conversations a year, from 3,000 (a few models, short suites) to 100,000 (many personas, languages and repeats). Agents run them without a person in the loop; the cost is compute, and people's time is in the staff rows. Our judgment, no published count of an equivalent suite."
+    },
+    {
+      "id": "sim_tokens_per_conversation",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Tokens per simulated conversation, all calls counted",
+      "format": "number",
+      "unit": "tokens",
+      "value": {
+        "low": 20000,
+        "best": 60000,
+        "high": 200000
+      },
+      "kind": "judgment",
+      "explainer": "A 20-turn conversation of about 200 tokens a message is under 10,000 tokens, but each turn rereads the history for the simulated user, the target model and the graders, and reasoning models write more: about 60,000 tokens in all, from 20,000 to 200,000. Our judgment from message lengths and turn counts of the conversation benchmarks named (Spiral-Bench runs 20-turn conversations)."
+    },
+    {
+      "id": "sim_price_per_mtok",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Blended price per million tokens, simulator, target and graders (US dollars)",
+      "format": "usd",
+      "value": {
+        "low": 1,
+        "best": 4,
+        "high": 20
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Anthropic, Claude pricing",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "retrieved": "2026-12-09",
+        "quote": "Claude Sonnet 5.5 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok | $10 / MTok"
+      },
+      "explainer": "Anthropic's list prices (platform.claude.com, 9 December 2026): Claude Sonnet 5.5 $2 input and $10 output per million tokens, cache reads $0.10, half price in batch; Haiku 5.5 $0.10 and $0.50; Opus 5.5 $4 and $20; Fable 5.2 $8 and $40. Most tokens are cached input, the simulator and graders can be a mid-size model, and the model under test is a frontier one: about $4 blended, from $1 (cheap models, batch) to $20 (every call on the largest models)."
+    },
+    {
+      "id": "sim_dev_multiplier",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Build, tuning and rerun multiplier on the final runs' compute",
+      "format": "number",
+      "unit": "multiple",
+      "value": {
+        "low": 2,
+        "best": 5,
+        "high": 15
+      },
+      "kind": "judgment",
+      "explainer": "Building a simulated user that behaves like a person takes many tuning runs, reruns on each model update and failed pipelines: the compute spent is about five times the final runs' (from two to fifteen). Our judgment; no published figure."
+    },
+    {
+      "id": "sim_compute_per_year",
+      "section": "cost",
+      "label": "Simulated-user compute a year once at full size (US dollars)",
+      "format": "usd",
+      "formula": "sim_conversations_per_year * sim_tokens_per_conversation / 1000000 * sim_price_per_mtok * sim_dev_multiplier",
+      "explainer": "Conversations × tokens × price × the tuning multiplier: {{row:sim_compute_per_year}} a year. Paid access to companion apps' own interfaces is in the same figure (agents driving a browser use more tokens per turn, inside the ranges)."
+    },
+    {
+      "id": "calibration_participants_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Human participants in calibration studies a year",
+      "format": "number",
+      "unit": "people",
+      "value": {
+        "low": 300,
+        "best": 1000,
+        "high": 4000
+      },
+      "kind": "judgment",
+      "explainer": "The calibration sample that checks the simulations against people (Hullman et al.'s statistical calibration: a small human sample used to measure and correct the simulated users' bias): about 1,000 people a year in two or three studies, each comparing how real people and the matching simulated users respond to the same model replies, from 300 (a pilot) to 4,000 (a sample that can detect small differences between models). The large human studies of the earlier plan (three studies of 3,000 and a four-week study of 1,000) are replaced by this. Our judgment."
+    },
+    {
+      "id": "participant_cost_each",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Cost of one participant in a calibration study, with the platform's fee (US dollars)",
+      "format": "usd",
+      "value": {
+        "low": 10,
+        "best": 16,
+        "high": 35
+      },
+      "kind": "estimate",
       "source": {
         "title": "Prolific, Pricing",
         "url": "https://www.prolific.com/pricing",
-        "retrieved": "2026-12-08",
-        "note": "Recommended participant pay at least $12.00 an hour (minimum $8.00); platform fee 33.3% for academic or non-profit customers, 42.8% for corporate ones."
+        "retrieved": "2026-12-09",
+        "quote": "recommended participant pay at least $12.00 an hour (minimum $8.00); platform fee 33.3% for academic or non-profit customers"
       },
-      "explainer": "Paying the people who take part in the persuasion, manipulation and dependence studies, through a recruitment platform. Our sizing: three short studies a year of about 3,000 people for 30 minutes each, at Prolific's recommended $12 an hour plus its 33.3% fee for non-profits, about $24,000 each, plus one four-week study of about 1,000 regular chatbot users (as MIT and OpenAI ran) at about five hours each, about $80,000: about $150,000 a year, from $50,000 (one short study and no long one) to $400,000 (several countries, larger samples). Our judgment, priced on the platform's published rates."
+      "explainer": "A 45-minute chat plus survey at Prolific's recommended $12 an hour is $9; with the 33.3% non-profit platform fee $12; with screening, bonuses and the extra for long-term or vulnerable-user samples, about $16, from $10 to $35 (a four-week study with repeated sessions). Prolific's pricing page, fetched 9 December 2026: recommended at least £9.00 ($12.00) an hour, minimum £6.00 ($8.00), fee 33.3% for academic or non-profit customers."
     },
     {
-      "id": "compute_per_year",
+      "id": "calibration_human_per_year",
+      "section": "cost",
+      "label": "Human calibration studies a year (US dollars)",
+      "format": "usd",
+      "formula": "calibration_participants_per_year * participant_cost_each",
+      "explainer": "Participants × cost each: {{row:calibration_human_per_year}} a year."
+    },
+    {
+      "id": "clinician_calibration_hours",
       "domain": "positive",
       "section": "cost",
-      "label": "Model access and compute a year once at full size (US dollars)",
-      "format": "usd",
+      "label": "Hours of clinicians' review of a calibration sample a year",
+      "format": "number",
+      "unit": "hours",
       "value": {
-        "low": 30000,
-        "best": 80000,
-        "high": 250000
+        "low": 50,
+        "best": 150,
+        "high": 500
       },
       "kind": "judgment",
-      "source": {
-        "title": "charityevals, Ideas: the owner's AI safety project ideas",
-        "url": "https://charityevals.org/ideas",
-        "retrieved": "2026-12-08",
-        "note": "The pitch names no compute budget; the prices are our assumptions, not quotes."
+      "explainer": "The clinicians' role is now to check the simulated users and automated graders, not to rate every model's transcripts: about 150 hours a year (about 12 models × 100 transcripts is 1,200 reads; a sample of about 10% to 25% of them is rated by two clinicians at about 15 minutes), from 50 hours (a small sample, one clinician) to 500 hours (every model's crisis transcripts rated). The earlier plan was 800 hours. Our judgment."
+    },
+    {
+      "id": "clinician_calibration_per_year",
+      "section": "cost",
+      "label": "Clinicians' calibration review a year (US dollars)",
+      "format": "usd",
+      "formula": "clinician_calibration_hours * expert_hourly_cost",
+      "explainer": "Hours × the hourly cost: {{row:clinician_calibration_per_year}} a year."
+    },
+    {
+      "id": "legal_ethics_security_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Ethics review, legal reading, transcript security and publishing (US dollars a year)",
+      "format": "usd",
+      "value": {
+        "low": 8000,
+        "best": 25000,
+        "high": 80000
       },
-      "explainer": "Paid access to the frontier models and companion apps, to run long simulated conversations (20 turns or more, with a model playing the user and others grading) many times on each, plus storage and transcript tooling. About $80,000 a year, from $30,000 (short conversations, few repeats) to $250,000 (many personas, languages and repeats); our judgment, not a quote."
+      "kind": "judgment",
+      "explainer": "An ethics board's review of the calibration studies (several involve people discussing distress), a lawyer's read before a company's model is named as manipulative, secure storage of transcripts that include suicidal conversations, and hosting the open results: $25,000 a year, from $8,000 to $80,000. Our judgment, no quote."
     },
     {
       "id": "fixed_costs_at_scale",
       "section": "cost",
       "label": "Yearly fixed costs once running (US dollars)",
       "format": "usd",
-      "formula": "@new_charity.fixed_costs_at_scale",
-      "explainer": "The shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale, $400,000, $250,000 to $700,000): here the founders' lead roles (one directs, one leads the method), operations and finance, ethics review of the human studies, legal review before naming a company's model as manipulative, and travel to AI companies and regulators. The research staff, study participants, clinicians' reviews and compute, which grow with how many models are covered, are variable_costs_later_years."
+      "formula": "staff_cost_full + legal_ethics_security_per_year",
+      "explainer": "The yearly fixed costs once running, from this write-up's own plan (the shared fixed costs of a founding team, facts: new_charity.fixed_costs_at_scale, do not apply): the staff at full size at fair salaries with employer costs, and ethics, legal and security: {{row:fixed_costs_at_scale}}."
     },
     {
       "id": "variable_costs_later_years",
       "section": "cost",
       "label": "Yearly programme costs, years 2 to 5 (US dollars)",
       "format": "usd",
-      "explainer": "The costs that grow with the work: the research staff at the shared cost of a year of such work to its employer (facts: catastrophe.cost_per_work_year, $250,000, US pay with benefits and overheads), plus the clinicians' reviews, the study participants and the compute.",
-      "formula": "research_staff * @catastrophe.cost_per_work_year + expert_review_hours * expert_hourly_cost + participant_costs_per_year + compute_per_year"
+      "explainer": "The costs that grow with how many models are covered: simulated-user compute, the human calibration studies and the clinicians' calibration review.",
+      "formula": "sim_compute_per_year + calibration_human_per_year + clinician_calibration_per_year"
     },
     {
       "id": "later_years_scale_share",
@@ -1787,8 +1973,8 @@
       "section": "adjustments",
       "label": "AI field work: how far the typical project's effect applies",
       "format": "multiple",
-      "explainer": "How far a typical AI project's cut per dollar applies to the evaluations: the share of them that bears on catastrophic risk × that part's uptake against a typical project (the rows above), about {{row:ai_evidence_adj}}.",
-      "formula": "catastrophe_relevant_share * eval_uptake_adj"
+      "explainer": "How far a typical AI project's cut per dollar applies to the evaluations: the share of them that bears on catastrophic risk × that part's uptake against a typical project × how much of a human study's value the simulated-user results carry (the rows above), about {{row:ai_evidence_adj}}.",
+      "formula": "catastrophe_relevant_share * eval_uptake_adj * sim_validity_adj"
     },
     {
       "id": "bio_evidence_adj",
@@ -1867,12 +2053,12 @@
       "label": "AI field work: share of the work no one else would have done now",
       "format": "percent",
       "value": {
-        "low": 0.2,
-        "best": 0.4,
-        "high": 0.7
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "The share of the catastrophe-relevant evaluating no one else would do on the same models in the years counted. Named work: (1) the UK AI Security Institute's persuasion studies (76,977 participants, 19 models, 2025), the largest, by a government team that tests models before release: large overlap on persuasion capability; (2) Google DeepMind's harmful-manipulation evaluations (10,101 participants, protocols published, 2026) and its framework's capability level: large overlap, though on its own models; (3) Anthropic's persuasion measurements (2024) and system-card evaluations: some overlap; (4) OpenAI's MakeMePay and its own measures of emotional reliance: some overlap; (5) Apart Research's DarkBench, HumaneBench and Spiral-Bench, open benchmarks of dark patterns, wellbeing and delusion reinforcement, one-off or kept up by one person: some overlap. What none does: a standing, independent, open and realistic suite across manipulation, deception and dependence, repeated on each release and on companion apps. 40%, our judgment, from 20% (the institutes publish more) to 70%. That the work would come later is in years_of_impact; the groups that only press for change, not substitutes, are in the credit share.",
+      "explainer": "The share of the catastrophe-relevant evaluating no one else would do on the same models in the years counted. Named work: (1) the UK AI Security Institute's persuasion studies (76,977 participants, 19 models, 2025), the largest, by a government team that tests models before release: large overlap on persuasion capability; (2) Google DeepMind's harmful-manipulation evaluations (10,101 participants, protocols published, 2026) and its framework's capability level: large overlap, though on its own models; (3) Anthropic's persuasion measurements (2024) and system-card evaluations: some overlap; (4) OpenAI's MakeMePay and its own measures of emotional reliance: some overlap; (5) Apart Research's DarkBench, HumaneBench and Spiral-Bench, open benchmarks of dark patterns, wellbeing and delusion reinforcement, one-off or kept up by one person: some overlap. What none does: a standing, independent, open and realistic suite across manipulation, deception and dependence, repeated on each release and on companion apps. With simulated users in place of large human studies, the charity no longer does what only the institutes' and DeepMind's human-participant studies do for persuasion capability, and what it adds there is mostly standing repetition: 30%, our judgment, from 15% (the institutes publish more) to 60%. (Earlier plan: 40%, 20% to 70%.) That the work would come later is in years_of_impact; the groups that only press for change, not substitutes, are in the credit share.",
       "source": {
         "title": "Hackenburg et al. (2025), The Levers of Political Persuasion with Conversational AI, arXiv:2507.13919",
         "url": "https://arxiv.org/abs/2507.13919",
@@ -2095,12 +2281,62 @@
       "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with those who carry out the result (docs/normalization.md 2.24). For a branch of the charity's own services, grants or purchases, drop mobiliser_share from the formula and set \"credit\": \"delivery\"."
     },
     {
+      "id": "sim_raw_validity",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Simulated users: share of a human-participant study's decision value that the raw simulated-user results carry",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Ashokkumar, Hewitt et al. (2026), Large language models can predict the results of social science experiments, Nature",
+        "url": "https://doi.org/10.1038/s41586-026-10742-x",
+        "retrieved": "2026-12-09",
+        "quote": "Despite high correlations, predictions systematically overestimated effect sizes.",
+        "note": "Abstract read (via Consensus); full text to check against the page. Other studies in the explainer, read as abstracts only: Doudkin et al. arXiv:2503.02067; Zhou et al. arXiv:2603.11245; Ibrahim et al. arXiv:2502.07077; Li and Ji arXiv:2604.02458; Dou et al. (EMNLP 2025) doi:10.18653/v1/2025.emnlp-main.1786; Kolluri et al. (EMNLP 2025); Hullman et al. arXiv:2602.15785."
+      },
+      "explainer": "The owner's plan now runs most of the studies with AI-simulated users and keeps human participants and clinicians only for calibration samples. This is the one row that carries the cost of that change: how much of what a human-participant study would have told companies and regulators the simulated-user results tell them, ranking models and showing whether a behaviour harms real users. Our judgment from the published validity studies, which point both ways. For: simulated participants predicted the direction and ranking of effects in 70 preregistered US survey experiments (469 effects, 119,330 people) with r = 0.85, as well as pooled human forecasters (Ashokkumar, Hewitt et al., Nature 2026); simulated users conditioned on profiles reached Spearman 0.7 with human ratings of assistants in two multi-turn tasks (SimulatorArena, 909 conversations, EMNLP 2025); and Google DeepMind's anthropomorphism evaluation used simulated users and checked in a study of 1,101 people that the behaviours it measured predicted real users' perceptions (Ibrahim et al., ICLR 2026), the nearest published test of this idea's method. Against: the same simulations overestimated effect sizes (two to ten times in earlier work, and the wrong direction in 10% to 32% of effects: Kolluri et al. 2025, citing Hewitt and Bisbee); in a persuasion experiment with 3,200 people, simulated participants shifted their stance while real people barely moved (Doudkin et al. 2025); in a full tau-bench protocol with 451 real participants, 31 simulators were excessively cooperative and uniform, an 'easy mode' that inflated success above the human baseline (Zhou et al. 2026), the same optimism found in 1,000 real chatbot dialogues (Liu et al. 2026); a simulator's realism did not predict its treatment-effect accuracy across 59,508 people in 62 countries (Li and Ji 2026); and replication of psychology experiments fell for socially sensitive topics (Cui et al., Nature Computational Science 2025). No study tests simulated lonely, distressed or suicidal users against real ones, the case this idea needs, and Zhou and Liu's findings (too cooperative, no frustration) point to simulations understating how a vulnerable user is drawn in. Raw simulated results, as a share of a human study's value for the decisions at hand: 50%, from 20% (the persuasion and dependence strands, where simulations are least tested) to 85% (the survey-experiment correlation holds). The earlier plan's human studies were treated as fully valid, a generous baseline (survey participants are not users in distress either), so this row is not a second discount on the same thing; it replaces the missing 'how far the evidence applies' that the earlier plan left at 1."
+    },
+    {
+      "id": "calibration_recovery",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Calibration: share of the simulated users' shortfall that the human and clinician calibration samples recover",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Hullman, Broska et al. (2026), This human study did not involve human subjects: Validating LLM simulations as behavioral evidence",
+        "url": "https://arxiv.org/abs/2602.15785",
+        "retrieved": "2026-12-09",
+        "quote": "statistical calibration combines auxiliary human data with statistical adjustments to account for discrepancies between observed and simulated responses",
+        "note": "Abstract read (via Consensus); full text to check against the page."
+      },
+      "explainer": "What the calibration samples (about 1,000 people and 150 clinician hours a year, in the cost rows) buy: they let the charity measure how far its simulated users and graders drift from real people and clinicians and correct for it, as statistical calibration does under stated assumptions (Hullman et al. 2026, which says the formal guarantees need the simulation to approximate the population well), and drop findings the samples contradict. It cannot fix what the sample does not cover (vulnerable users in crisis are the hardest to recruit and the most ethically constrained), and a sample of this size can detect only large gaps between a simulator and people. 40% of the shortfall, our judgment, from 10% (the samples only flag problems) to 70% (a good correction); no published figure for conversational evaluations. Together with the raw share, the simulated-user results carry about {{row:sim_validity_adj}} of a human study's decision value."
+    },
+    {
+      "id": "sim_validity_adj",
+      "section": "adjustments",
+      "label": "Simulated-user results' value against human studies, after calibration",
+      "format": "percent",
+      "formula": "sim_raw_validity + (1 - sim_raw_validity) * calibration_recovery",
+      "explainer": "The raw share plus the calibration's recovery of the rest: {{row:sim_validity_adj}}. Multiplies both branches' evidence adjustment, because both rest on the same simulated-user results."
+    },
+    {
       "id": "wb_evidence_adj",
       "section": "adjustments",
       "label": "Wellbeing: how far the effect applies",
       "format": "multiple",
-      "formula": "1",
-      "explainer": "1: no study measures this effect, so thinness is the missing-data discount and the ranges (build-idea-cea I6)."
+      "formula": "sim_validity_adj",
+      "explainer": "The simulated-user results' value against a human-participant study (sim_validity_adj: published validity studies of LLM-simulated users, the calibration samples' recovery). No study measures the wellbeing effect itself, so the missing-data discount and the ranges carry the rest (build-idea-cea I6)."
     },
     {
       "id": "wb_counterfactual_adj",
@@ -2109,9 +2345,9 @@
       "label": "Wellbeing: share of the evaluation work no one else would do in its place",
       "format": "percent",
       "value": {
-        "low": 0.35,
-        "best": 0.6,
-        "high": 0.85
+        "low": 0.2,
+        "best": 0.45,
+        "high": 0.75
       },
       "kind": "judgment",
       "source": {
@@ -2120,7 +2356,7 @@
         "retrieved": "2026-12-08",
         "quote": "Social AI companions pose unacceptable risks to teens and children under 18"
       },
-      "explainer": "The template's question only: the share of the wellbeing-strand evaluation work (multi-turn simulations and human-participant studies of dependence, delusion reinforcement and crisis handling) that no other organisation would do in its place on the same models and apps in the years counted. Substitutes: (1) Common Sense Media's standing AI risk assessments with Stanford's Brainstorm Lab, which rated social AI companions (Character.AI, Replika, Nomi and others) an unacceptable risk for under-18s (April 2025, updated July 2025): large overlap on companion apps, though without human-participant studies or repeat runs on each frontier release; (2) HumaneBench (Building Humane Technology) and Spiral-Bench (one developer): open benchmarks of the same behaviours, some overlap; (3) OpenAI's and Anthropic's own clinician-graded evaluations: overlap on their own models only. Lawsuits, California's SB 243, the FTC's inquiry and the companies' own changes are not here: plaintiffs and co-pressing groups are in the credit share below, the companies and governments that act are under the mobiliser's share, and a change that would come later anyway is in years_of_impact. 60%, our judgment, from 35% (Common Sense Media and the benchmarks grow to cover frontier releases) to 85%."
+      "explainer": "The template's question only: the share of the wellbeing-strand evaluation work (multi-turn simulations and human-participant studies of dependence, delusion reinforcement and crisis handling) that no other organisation would do in its place on the same models and apps in the years counted. Substitutes: (1) Common Sense Media's standing AI risk assessments with Stanford's Brainstorm Lab, which rated social AI companions (Character.AI, Replika, Nomi and others) an unacceptable risk for under-18s (April 2025, updated July 2025): large overlap on companion apps, though without human-participant studies or repeat runs on each frontier release; (2) HumaneBench (Building Humane Technology) and Spiral-Bench (one developer): open benchmarks of the same behaviours, some overlap; (3) OpenAI's and Anthropic's own clinician-graded evaluations: overlap on their own models only. Lawsuits, California's SB 243, the FTC's inquiry and the companies' own changes are not here: plaintiffs and co-pressing groups are in the credit share below, the companies and governments that act are under the mobiliser's share, and a change that would come later anyway is in years_of_impact. Because the plan now rests on simulated users, its method is the one these open benchmarks and the companies' own evaluations already use (Spiral-Bench, HumaneBench and Google DeepMind's anthropomorphism evaluation all run LLM-simulated users), so the difference from them is the standing coverage of each release and companion app, the clinicians' calibration and the independence, not human-participant studies: 45%, our judgment, from 20% (the benchmarks and the companies cover the same ground) to 75%. (Earlier plan: 60%, 35% to 85%, when human-participant studies set it apart.)"
     },
     {
       "id": "wb_attribution_share_shared",
