@@ -592,16 +592,45 @@
         "quote": "Through corporate welfare policies we've helped secure, over 125 million hens around the world were spared cage confinement in 2024.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "MFA's own count of hens living cage-free in 2024 under policies it helped secure: a stock delivered over the years of campaigning, not the year's switches. Its 2025 report gives 190 million, as more pledges fell due in 2025. The report says the hens were spared cage confinement in 2024, so they are counted as delivered; that a hen at a supplier and at its buyer may be counted twice is the evidence adjustment, and that nobody checked the count is the missing-data step."
+      "explainer": "MFA's own count of hens living cage-free in 2024 under policies it helped secure: a stock delivered over the years of campaigning, not the year's switches, and a stock of hens under every policy MFA touched in any role (about the size of the whole US cage-free flock), not hens it moved. Its 2025 report gives 190 million, as more pledges fell due in 2025. The report says the hens were spared cage confinement in 2024, so they are counted as delivered; that a hen at a supplier and at its buyer may be counted twice is the evidence adjustment, and that nobody checked the count is the missing-data step."
     },
     {
       "id": "hen_switches_per_year",
       "section": "reach",
       "label": "Hens a year brought out of cages, at 2024's level of spending",
       "format": "integer",
-      "formula": "hen_spared_2024 * expenses_2024 / hen_real_spend_2015_2021",
+      "formula": "min(hen_spared_2024 * expenses_2024 / hen_real_spend_2015_2021, hen_switches_cap * hen_touch_share)",
       "unit": "hens / year",
-      "explainer": "The stock over the spending that delivered it (2015-2021, three years before the count), scaled to 2024's spending (Convention 11; templates.md, a stock of running wins): about {{row:hen_switches_per_year}} hens a year."
+      "explainer": "The stock over the spending that delivered it (2015-2021, three years before the count), scaled to 2024's spending (Convention 11; templates.md, a stock of running wins), but never more than the share of all pledge-driven switches a year that MFA touched (the cap times the touch share below): about {{row:hen_switches_per_year}} hens a year. The 125 million is a stock of hens under every policy MFA touched in any role, nearly the size of the whole US cage-free flock, so the stock formula alone gives a flow several times the whole US net switching."
+    },
+    {
+      "id": "hen_switches_cap",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Hens a year switched out of cages by corporate pledges in the countries MFA works in, all groups together",
+      "format": "integer",
+      "value": {
+        "low": 8000000,
+        "best": 15000000,
+        "high": 25000000
+      },
+      "kind": "judgment",
+      "unit": "hens / year",
+      "explainer": "Our judgment, a ceiling on the flow the stock formula implies. United States: the whole cage-free flock grew from about 18 million hens (6% of about 300 million) in 2015 to about 126 million in December 2024, about 12 million a year, 11 million in 2025; of that, pledge-driven switching is about 7 million a year (the Humane World for Animals farm-animal model's accountability rows: 11 million x 0.65), and The Humane League counts 7.5 million hens switched worldwide in 2025 under pressed commitments. Canada, sourced: Egg Farmers of Canada's 2025 annual report (March 2026) has 39.5% of the national flock still in conventional housing, down from 42% in 2024 (52.9% in 2021), about 2.5 points of a flock of roughly 30 million: under a million hens a year, and the industry's own 2036 plan, not corporate pledges, drives most of it. Brazil: only an estimated 1.5% to 5% of eggs come from cage-free hens in 2025, with about 95% still caged despite some 180 company pledges (Reuters, May 2025; Forbes Brasil), so a million or two a year at most (a rough reading, no hen count found). Mexico and India: no source found, not sourced. The best guess is the US 7 million plus Canada, Brazil, Mexico and India at about 8 million together, rounded to 15 million with the unsourced countries making up the wide range. 15 million, from 8 million to 25 million."
+    },
+    {
+      "id": "hen_touch_share",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of the pledge-driven switches a year that are under policies MFA touched",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: MFA says it helped secure policies covering about as many hens as the whole US cage-free flock, and its affiliates led in Brazil and Mexico, so most pledge-driven switches in its countries sit under a policy it touched in some role. Who gets the credit is the attribution share, not this row. 70%, from 50% to 90%."
     },
     {
       "id": "br_chickens_2024",
@@ -1013,12 +1042,12 @@
       "label": "Validity of MFA's count of hens spared (hens)",
       "format": "multiple",
       "value": {
-        "low": 0.75,
-        "best": 0.9,
+        "low": 0.8,
+        "best": 1,
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Our judgment, only about doubts no other row holds: a hen at a supplier with a cage-free policy (Cal-Maine, Burnbrae) may also be counted at its buyer's policy, so overlapping buyer and supplier policies can count one hen twice, and 'over 125 million' is a rounded figure. Other groups' share of the same policies is the attribution share, hens that would have been cage-free anyway (premium brands, state laws) the counterfactual, pledges not kept the delivered share, and that the count is MFA's own and unmeasured the missing-data step. 0.9, from 0.75 to 1 (changed from 0.7 after audit round 1, which found the old figure cut again for those)."
+      "explainer": "Our judgment, only about doubts no other row holds: a hen at a supplier with a cage-free policy (Cal-Maine, Burnbrae) may also be counted at its buyer's policy, so overlapping buyer and supplier policies can count one hen twice, and 'over 125 million' is a rounded figure; the flow cap (hen_switches_cap x hen_touch_share) now takes out the same doubt, as the 125 million is a stock of touched policies, so the best guess is 1. Other groups' share of the same policies is the attribution share, hens that would have been cage-free anyway (premium brands, state laws) the counterfactual, pledges not kept the delivered share, and that the count is MFA's own and unmeasured the missing-data step. 1, from 0.8 to 1 (0.9 before the cap; 0.7 before audit round 1, which found the old figure cut again for those)."
     },
     {
       "id": "br_evidence_adj",
