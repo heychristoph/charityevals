@@ -52,7 +52,7 @@ Credit and the counterfactual are 1: the cash is Cool Earth's own, and no one el
 
 ### What drives the result
 
-At the defaults, the cash is about two thirds of the result. The species the forest holds and the pandemic risk are about an eighth each, the forest's carbon about a twentieth and what intact forest does for people about a hundredth. The biggest swings are:
+At the defaults, the cash is about two thirds of the result. The species the forest holds and the pandemic risk are about an eighth each, the forest's carbon about a tenth and what intact forest does for people about a hundredth. The biggest swings are:
 
 - the value of a species kept from extinction, the reader's setting: at 4 healthy years a species the result is about an eighth lower, at 50,000 about 16 times the default's;
 - the missing-data discount;

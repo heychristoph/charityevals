@@ -1,10 +1,10 @@
 ### Summary
 
-The Coalition for Rainforest Nations (CfRN) works with rainforest countries in the UN climate talks and helps them get paid for cutting deforestation. Our model of its 2024 spending comes to **{{result}} years of healthy life per $1,000**: a small net harm, close to zero. The result is mostly uncertainty: in our simulation it is harmful in about three draws of five.
+The Coalition for Rainforest Nations (CfRN) works with rainforest countries in the UN climate talks and helps them get paid for cutting deforestation. Our model of its 2024 spending comes to **{{result}} years of healthy life per $1,000**: close to zero, slightly positive. The result is mostly uncertainty: in our simulation it is harmful in about half the draws.
 
-- Nearly all of it is CfRN's small share of the climate-finance goal agreed at COP29. Some climate finance is aid moved from health, education and other development work into cutting emissions, which is worth far less in healthy years. At our best guesses the aid lost slightly outweighs the new aid for adaptation and the emissions cut, with the cleaner air that comes with them.
-- Whether the goal's money is new aid decides the sign. If about half of it were new, the result would be zero; more, and it would be positive.
-- The forest CfRN's work helps keep standing adds a little: a small cut in pandemic risk, carbon, which is worth little in healthy years, as everywhere on the site, and the species the forest holds, counted for their own sake at a value the reader sets (at the default they take about a third off the harm).
+- The largest part is CfRN's small share of the climate-finance goal agreed at COP29, a small net harm. Some climate finance is aid moved from health, education and other development work into cutting emissions, which is worth far less in healthy years. At our best guesses the aid lost slightly outweighs the new aid for adaptation and the emissions cut, with the cleaner air that comes with them. Since 9 December 2026, when the site began counting a tonne's growth damages, the forest branches slightly outweigh it.
+- Whether the goal's money is new aid decides the sign. At about 40% new, our best guess, the result is zero; less, and it is negative, more, and it is positive.
+- The forest CfRN's work helps keep standing adds a little: a small cut in pandemic risk, carbon, which is worth little in healthy years, as everywhere on the site, and the species the forest holds, counted for their own sake at a value the reader sets (at the default they are what makes the result positive).
 - Selling forest credits can do harm too. A country that counts a credit against its own target can emit a tonne more. At our best guesses the credit sales are a small net harm.
 
 Every branch takes the site's missing-data discount: no one measures what CfRN's work changes.
