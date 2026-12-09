@@ -1,0 +1,22 @@
+# Audit: ai-pledge-accountability-charityevals, round 8 (verification of rules coalition-credit and pledge-cost)
+
+Result: 0.0003519 years of healthy life per $1,000 (0.0595 ced/$; check.ts prints 0.00035), headline 0.0009313 -> 0.0003519 (-62%), matching the inventory. Composition at the defaults: hens 0.152 ced (battery 0.1419, enriched 0.0100), compliance costs -0.0924 (-61% of the hens' gain; LMIC payers at 88% of the hens). Coalition-credit does not apply (an idea; its counterfactual is its own). Verdict: **fail** (0 high, 2 medium, 2 low).
+Verdict: fail
+Model-sha: 6d95140b3c847fdca995f9009eef4625654d7e4096ff8677200f11e37853f7ba
+Rules: 0.13.0
+Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/ai-pledge-accountability-charityevals.json writeups/ai-pledge-accountability-charityevals.md` (write-up unchanged): se_leakage_share, se_substitution_share, unmodelled_benefits_adj; payer rows, hic_hen_share, hen_compliance_uov, compliance_uov, ced_from_uov.
+Previous round: round 7 passed (no open high or medium).
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | medium | text | payer_consumption_hic explainer | Peer mention (preflight): "as in Animal Policy International's model". | preflight line | Replace with "standing in for the rich countries' shoppers (docs/normalization.md 2.21)". | none |
+| 2 | medium | text | routes/gaps list and write-up route table | Stale and incomplete. (a) The leakage route says "the shared figure, about -10% of the result" / "(about -10%, -25% to 0)", share 0.056 / "6%", and the table says "{{row:se_leakage_share}}" for "caged eggs sold to other buyers, some buyers move to chicken": the figure is now two rows, -9% and -5% (-14%, share about 8%), with the substitution row unmentioned. (b) There is no route or gap for the compliance cost the pledges now carry (cut the result by 62%; -0.092 ced against the hens' +0.152): the route list must name every route by which the idea does harm, and the write-up's route table has none. | Model routes/gaps; write-up lines 22 and 18-35. | Update the leakage route (egg leakage -9% and substitution -5%, "in se_leakage_share and se_substitution_share", share about 8%); add a route "Cost of keeping hens cage-free falls on egg buyers (compliance cost, docs/normalization.md 2.21) | modelled | about -61% of the hens' gain | hen_compliance_uov: cage-free hen-year EUR 7.96 x 1.4 for battery hens, payers in low- and middle-income countries at 2,114 a person (12% of the hens in Japan and Korea at rich-country payers)", with its share in the model's routes list and in the write-up table; set the existing routes' shares consistently. | none |
+| 3 | low | model | hic_hen_share | 12% (5-25%) = Japan 8% + South Korea 4% of the beneficiary split: matches; China is treated as low or middle income (correct at the site's 2024 classes). | Beneficiaries field. | none | none |
+| 4 | low | model | hen_compliance_uov | Applies (1 + unmodelled_benefits_adj), which includes the data-for-others (+5%), pressed-pledges (+12%) and reputation (-3%) shares, so the cost grows with side effects that are not hens switching. Consistent with "same side effects as the gain" but the three are not about hens' housing. | Rows. | Apply only spillover, leakage and substitution to the cost, or note it in the explainer. | about -1% of the cost |
+
+## Checks
+- **Pledge cost as the rule says.** hen_compliance_uov = animals_affected x discounted_years x total_adj / evidence_adj (1; the cost carries counterfactual 0.088, credit 0.225, pledges kept 0.77, success and missing-data steps) x (0.9 x 1.4 + 0.1) x EUR 7.96 x fx/cpi x (0.12 / 27,291 + 0.88 x 0.5 / 2,114) x uov_per_ln / 1.2 x 1.10 = -48.0 uov; the cost is 61% of the hens' gain, the high end of the proposal's LMIC range (low and middle income payers at 88%).
+- **Leakage and substitution** read the two shared facts; unmodelled_benefits_adj is 0.10 now (spillover +0.10, leakage -0.09, substitution -0.05, data for others +0.05, pressed pledges +0.12, reputation -0.03); on main it was 0.14 with the one -0.10 leakage row.
+- **No double counting** with the climate bridge or the pressed-pledges row.
+- **Headline** 0.0003519 = inventory; the model is an idea (never ranked).
+- **Preflight.** Passes (no blocking line); medium peer-mention (finding 1); lows: three sensitivities, a route with no share, distributions.json out of date (pre-existing except the new sensitivities).
