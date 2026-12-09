@@ -1,3 +1,18 @@
+Status: adopted 2026-12-09 with own-mix valuation and cap (owner decision: "count them only at a small cap").
+Changes from the text below, which is kept for its reasoning: (1) alumni are valued at the charity's OWN mix
+of areas and misuse split, not the field's (`field_ai_misuse_share` is not added; the field mix produced the
++1,000% to +3,700% outliers); (2) the route is capped: `alumni_value = min(uncapped, alumni_cap_share ×
+the model's value before the route)`, `alumni_cap_share` 0.3 (0.1 to 0.5, judgment), expected size +10% to
++50%; (3) the uplift share `fb_staff_share_working` stays 0.10 (0.03 to 0.25) and is the counterfactual
+uplift only; the later work itself is credited to the next employer's model; (4) only the missing-data
+step and `mobiliser_share` (the later employers pay for the work, as for fellows; INV-22) are applied to the
+alumni's value, the charity's evidence, counterfactual and attribution steps describe its own work
+(counterfactual is already the uplift); (5) the row ids are in
+templates/catastrophic-risk.json (`fb_staff_*`, `fb_years_until_effect`, `fb_wait_discount`,
+`alumni_value_uncapped`, `alumni_cap_share`, `alumni_value`, `alumni_share`, `outcome_before_alumni`;
+`outcome_total` now adds the capped value). Applied on 9 December 2026 to the running research and
+policy organisations; the idea models follow in their own reworks.
+
 # Catastrophic risk: count staff who go on to other AI-safety jobs, in every research organisation's model
 
 **What.** The family's field-building branch (`fb_people × fb_share_working × field_work_years ×

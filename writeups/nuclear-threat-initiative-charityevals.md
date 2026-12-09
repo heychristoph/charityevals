@@ -46,9 +46,13 @@ Side effects: other benefits +10% (mainly lower terrorism risk from materials se
 
 NTI holds about three years of spending in reserve and has run deficits, so the next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
+**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for NTI over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at NTI's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+
 ### What drives the result
 
 Nuclear work is most of the result: it is two thirds of the spending, and Rethink's typical nuclear project cuts its risk more per dollar than a biosecurity one. Catastrophes the world survives account for more than extinction does, because by default the future does not count (lives that never start: 0%). With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 33.
+
+Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -66,6 +70,8 @@ Nuclear work is most of the result: it is two thirds of the spending, and Rethin
 ### How this model was checked
 
 The model was built from the new catastrophic-risk template. Round 1 of the independent audit found two high issues. The first was one death share for every kind of catastrophe; it is now split by area. The second was the experts' forecasts as best guesses; they are kept, following the site's rule for AI, with the superforecasters as the low end. Rethink's backfire step is now in the cut per dollar. Round 2 passed; its fixes (the nuclear death share's range, the summary's figures) were checked in a verification round. The funging adjustment was set to 1 in November 2026 because the next-dollar figure already asks whether money is the constraint. The rounds are in audits/nuclear-threat-initiative-charityevals/.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

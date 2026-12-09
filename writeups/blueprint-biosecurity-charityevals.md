@@ -42,9 +42,13 @@ Side effects: other benefits add 15%. These tools also fight ordinary infections
 
 At the end of 2024 Blueprint had under three months of spending in hand. Since then, by its grant records, Coefficient Giving has given it $7.1 million to pass on as research grants, $3.2 million for policy advocacy (shared with its advocacy arm) and $6.4 million of general support over two years, and Blueprint says it raised over $17.5 million in 2025. Money is less of a constraint now. Founders Pledge, which recommends it, rates its team highly. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
+**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for Blueprint over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at Blueprint's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+
 ### What drives the result
 
 The result rests on Rethink's typical pandemic project, which averts many more deaths per dollar than a typical AI project. Blueprint's research comes a step before use, and its next dollar counts for less than the past average. Deaths of people alive now are all of the value at the defaults: the future lost counts only where you count lives that never start (0% by default).
+
+Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -64,6 +68,8 @@ The result rests on Rethink's typical pandemic project, which averts many more d
 ### How this model was checked
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit passed, with two medium findings and three low ones, all fixed. A policy memo citing the respirator work turned out to be written by Blueprint's own staff, so that work's uptake fell from 1 to 0.8. The next-dollar figure now cites the right grant records and Founders Pledge's assessment, and rose from 35% to 37%. Two verification rounds checked the changes and passed. Independent audits are in audits/blueprint-biosecurity-charityevals/.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

@@ -33,9 +33,13 @@ Side effects add 8%. Most of that is work against a single detonation or a limit
 
 FAS holds about two months of spending in unrestricted reserves and ran a small deficit, but most of its programmes run on grants restricted to them. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
+**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for FAS over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at FAS's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+
 ### What drives the result
 
-The nuclear work brings 91% of the result, the AI work 7%, the pandemic work 2% and the science-policy work under 1%. The science-policy work counts for so little because it helps Americans, who are far richer than the people a dollar helps most. Only about 5% of FAS's spending is on catastrophic risks.
+The nuclear work brings 91% of the result, the AI work 7%, the pandemic work 2% and the science-policy work under 1%. The science-policy work counts for so little because it helps Americans, who are far richer than the people a dollar helps most. Only about 5% of FAS's spending is on catastrophic risks. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
+
+Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -52,6 +56,8 @@ The nuclear work brings 91% of the result, the AI work 7%, the pandemic work 2% 
 ### How this model was checked
 
 The model was built from the catastrophic-risk template, with a branch added for the science-policy work. Round 1 of the independent audit found that the split of the research line missed the Global Risk Program FAS ran in the year, which today's staff list no longer shows. It is now in, split between nuclear, pandemic and AI work. The climate side effect was put on the site's scale for emissions. Round 2 passed. Its smaller findings were fixed: the program's size from the grant's real dates and the director's pay, and today's AI team left out of a year before it joined. A verification round checked those fixes. The rounds are in audits/federation-of-american-scientists-charityevals/.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

@@ -39,11 +39,15 @@ Side effects add 10%: coverage of a single detonation or a limited war, which ha
 
 The Bulletin had about six months of reserves at June 2025, after deficits of $0.6 million and $0.75 million in the last two years. The next dollar counts at 60% of the past average.
 
+**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for the Bulletin over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at the Bulletin's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+
 ### What drives the result
 
-The nuclear coverage brings 95% of the result, the pandemic coverage 3% and the AI coverage about 1%. The climate coverage adds almost nothing: a typical climate dollar averts far fewer deaths than a typical nuclear dollar. By default the future does not count (lives that never start: 0%). With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 19.
+The nuclear coverage brings 95% of the result, the pandemic coverage 3% and the AI coverage about 1%. The climate coverage adds almost nothing: a typical climate dollar averts far fewer deaths than a typical nuclear dollar. By default the future does not count (lives that never start: 0%). With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 19. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
 
 Under half the Bulletin's spending is on nuclear risk, and journalism is further from decisions.
+
+Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -60,6 +64,8 @@ Under half the Bulletin's spending is on nuclear risk, and journalism is further
 ### How this model was checked
 
 The model was built from the catastrophic-risk template, with a climate branch added that reads the site's climate average. Round 1 of the independent audit passed with four medium and three small findings, all fixed. The split between areas now follows the year's 316 articles instead of the next year's projects. The nuclear work gets the site's figure for public-facing work. The climate branch first started from a shared, published cost per tonne; it now reads the site's own climate average (the result moved from 16.1485 to 16.1487 years per $1,000). Three sources and two small figures were corrected. Round 2 passed with five small findings, all fixed, and a final round checked those fixes. The rounds are in audits/bulletin-of-the-atomic-scientists-charityevals/.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

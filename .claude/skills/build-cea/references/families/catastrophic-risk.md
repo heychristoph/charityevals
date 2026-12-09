@@ -15,6 +15,9 @@ field work     cost_total × <a>_cost_share / 1e6 × <a>_deaths_per_million (and
 policy win     pol_wins × pol_p_success (single_event) × pol_relative_cut × the area's yearly deaths
 field-building fb_people × fb_share_working × @catastrophe.field_work_years × @catastrophe.cost_per_work_year
                → dollars of typical work × fb_credit_share
+staff alumni   fb_staff_people × fb_staff_share_working × pv_annuity_due(fb_work_years) × cost_per_work_year
+               × fb_wait_discount → dollars of typical work, at the charity's OWN mix of areas
+               → alumni_value_uncapped; alumni_value = min(that, alumni_cap_share × outcome_before_alumni)
 climate        cost_total × climate_cost_share × #cause:climate (option, share 0 unless used)
 deaths         deaths_averted × value_per_death (world age split, × $life_value_multiplier);
                the COVID-scale part (covid_scale_deaths_averted) × covid_value_per_death (COVID's age mix)
@@ -46,6 +49,17 @@ Why this shape:
   (both sizes), then a named multiple. People trained go in field-building. Credit (Convention 2):
   field work and field-building `research`, the policy branch `win`; adopters (labs, governments,
   employers) are in no denominator.
+- **Staff alumni** (owner decision 9 December 2026, adopted proposal 2026-12-03-catastrophic-risk-staff-alumni):
+  every research or policy organisation (0 only for a funder or regrantor, whose staff do no field work)
+  counts the staff who later do field work elsewhere, but only the counterfactual career uplift the job
+  causes (`fb_staff_share_working` 0.10, 0.03 to 0.25; the rest of their later work is their next
+  employer's, credited there), at the charity's OWN mix of areas and misuse split (not the field's
+  typical mix: that gave results several times the charity's own), after a wait, and capped:
+  `alumni_value = min(uncapped, alumni_cap_share × outcome_before_alumni)`, cap 0.3 (0.1 to 0.5). People
+  are the spending over the full cost of a work-year (`@catastrophe.cost_per_work_year`, or the model's
+  own team pay if it types one) over the years each stays. Only the missing-data step and `mobiliser_share` are applied to it
+  (the others describe the charity's own work, or are the uplift already). `outcome_total =
+  outcome_before_alumni + alumni_value`. Fellows (`fb_people`) are a separate stream.
 - **Years.** Every cut counts `$win_years_counted` years (normalization.md 2.9), the wait discounted;
   someone else doing the work now is `counterfactual_adj`.
 
@@ -60,7 +74,7 @@ Why this shape:
 | `pandemic_probability_covid_scale`, `covid_excess_deaths` | 2% a year; 14.9M | Marani 2021; WHO |
 | `world_population_now`, `life_expectancy_now`, `world_population_long_run` | 8.14bn; 73.5; 10.2bn | World Bank 2024; UN WPP 2024 |
 | `@death_ages.population_world_*` | the world's age split | World Bank 5-year bands |
-| `cost_per_work_year`, `field_work_years` | $250k; 5 years (2–10) | judgments (McAleese 2025; 990s) |
+| `cost_per_work_year`, `field_work_years` | $250k; 5 years (2–10) | judgments (McAleese 2025; 990s); both also read by the staff-alumni rows |
 | `nondeath_losses_vs_deaths` | 0 (0–30%) | judgment, stated so it shows |
 
 A smaller AI or nuclear size needs a sourced forecast in facts/, else a named share in `unmodelled_benefits_adj`.
