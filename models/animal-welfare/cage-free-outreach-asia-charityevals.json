@@ -14,7 +14,7 @@
   "url": "https://9475dbf4-555e-4808-9886-5f8ee815cc82.usrfiles.com/ugd/9475db_99a0019c8ec74ef0bc0b9e99b40a9d0f.pdf",
   "checked": "2026-12-01"
  },
- "summary": "An idea, not a charity: Charity Entrepreneurship (now Ambitious Impact) considered a new group in South Korea that runs public pressure campaigns (the \"bad cop\" beside groups that negotiate) asking food companies to buy only cage-free eggs, for its 2022 incubation round; no group yet runs sustained pressure campaigns inside Korea, though The Humane League's Open Wing Alliance began an international campaign against CJ Group in 2026 and funds Korea Animal Rights Advocates to begin corporate campaigns. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, and the extra greenhouse gases of cage-free eggs counted as a harm, it comes to about {{result}} years of healthy life per $1,000: at the site's default weight of a hen's suffering against a person's, the extra greenhouse gases and air pollution of cage-free eggs slightly outweigh the hens' gain, so the result is a small net harm, which turns to a gain with hens weighed more or less harm counted per tonne. Beyond those shared values, the biggest uncertainties are how many companies' eggs a small campaigning group wins in five years and how much of a hen's suffering South Korea's roomier cages, required from 2027, already take away; with no charity's data yet, the result carries the site's missing-data discount.",
+ "summary": "An idea, not a charity: Charity Entrepreneurship (now Ambitious Impact) considered a new group in South Korea that runs public pressure campaigns (the \"bad cop\" beside groups that negotiate) asking food companies to buy only cage-free eggs, for its 2022 incubation round; no group yet runs sustained pressure campaigns inside Korea, though The Humane League's Open Wing Alliance began an international campaign against CJ Group in 2026 and funds Korea Animal Rights Advocates to begin corporate campaigns. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, and the extra greenhouse gases of cage-free eggs and the shoppers' cost of dearer eggs counted as harms, it comes to about {{result}} years of healthy life per $1,000: at the site's default weight of a hen's suffering against a person's, the hens' gain exceeds the extra greenhouse gases, air pollution and shoppers' cost, so the result is positive but small; it falls below zero with hens weighed less or more harm counted per tonne. Beyond those shared values, the biggest uncertainties are how many companies' eggs a small campaigning group wins in five years and how much of a hen's suffering South Korea's roomier cages, required from 2027, already take away; with no charity's data yet, the result carries the site's missing-data discount.",
  "source": {
   "publisher": "charityevals",
   "title": "charityevals' estimate: \"Bad-cop\" cage-free corporate outreach in Asia, an idea for a new charity (2026)",
@@ -104,7 +104,6 @@
   "questions": {
    "share_reached": "What share of South Korea's eggs are bought by companies the charity's campaigns win over in five years?",
    "battery_share": "How much worse is a Korean cage, with the space required from 2027, than an enriched cage?",
-   "counterfactual_adj": "Would the Open Wing Alliance or Korean groups have won the same pledges anyway?",
    "attribution_share_shared": "How much of each win is this charity's, beside the groups that negotiate?",
    "implementation_adj": "What share of the pledges do companies keep?",
    "years_until_effect": "How many years after the gift do the hens leave cages?"
@@ -170,6 +169,100 @@
    "what": "Companies' cost of switching and the price of eggs to consumers",
    "handling": "left-out",
    "note": "The extra cost of keeping hens cage-free, which falls on consumers in egg prices, is counted since December 2026 (hen_compliance_uov: docs/normalization.md 2.21); the companies' own cost of switching beyond it is outside the credit (the mobiliser's share)."
+  }
+ ],
+ "routes": [
+  {
+   "route": "Korean companies pledge cage-free after the campaigns",
+   "actor": "retailers, food manufacturers, bakery and cafe chains and food-service companies in South Korea",
+   "outcome": "hens out of cages",
+   "sign": "good",
+   "share": 0.72,
+   "decision": "modelled",
+   "rows": [
+    "share_reached",
+    "animals_per_year",
+    "hen_years_credited",
+    "sads_2024",
+    "sads_2025"
+   ],
+   "note": "The whole chain: the share of South Korea's laying hens at companies won over in five years, the share not yet cage-free, the years a pledge counts after the wait, the pledges kept, credit among the groups, the chance the charity succeeds, at the shared SADs for a hen-year out of a cage (Korea's bare 0.075 m² cages from 2027 are a mix of the battery-cage and enriched-cage figures, battery_share)."
+  },
+  {
+   "route": "Extra greenhouse gases and air pollution of cage-free hens",
+   "actor": "egg producers",
+   "outcome": "climate and air-pollution harm of extra feed",
+   "sign": "harm",
+   "share": 0.04,
+   "decision": "modelled",
+   "rows": [
+    "tco2e_total",
+    "tco2e_bridged",
+    "ced_from_tco2e"
+   ],
+   "note": "The credited hen-years at the shared extra emissions per cage-free hen-year, through the site's climate figures; the air-pollution part reads the US figure for farm air pollution as a stand-in for Korea's (Korea's denser population near farms would make it larger)."
+  },
+  {
+   "route": "Shoppers pay more for cage-free eggs",
+   "actor": "egg buyers",
+   "outcome": "money lost by egg buyers",
+   "sign": "harm",
+   "share": 0.07,
+   "decision": "modelled",
+   "rows": [
+    "hen_compliance_uov",
+    "compliance_uov",
+    "ced_from_uov"
+   ],
+   "note": "The credited hen-years at the shared cost of a cage-free hen-year, valued as money lost by the shoppers who pay (docs/normalization.md 2.21); South Korea is rich, so the UK stand-in's spending and no low- and middle-income price level."
+  },
+  {
+   "route": "Leakage of caged eggs and spread to other buyers",
+   "actor": "egg producers, other buyers, dearer eggs' shoppers",
+   "outcome": "hens out of cages",
+   "sign": "harm",
+   "share": 0.17,
+   "decision": "catch-all",
+   "rows": [
+    "se_leakage_share",
+    "se_substitution_share",
+    "se_spillover_share"
+   ],
+   "overlap": "The same final change (hens out of cages) as the first route but other hens: caged eggs still sold to other buyers, buyers moved to chicken and the pledges' spread to other buyers; shares of its gain, never a second branch.",
+   "note": "Net of the three about -4% of the hens' gain: spillover +10%, caged eggs sold elsewhere -9%, dearer eggs moving buyers to chicken -5%."
+  },
+  {
+   "route": "Effects on a cage-free law",
+   "actor": "the Korean government",
+   "outcome": "hens out of cages",
+   "sign": "good",
+   "share": 0.02,
+   "decision": "left-out",
+   "note": "Visible pledges may make a cage-free rule easier for a government that has promised more support for cage-free farms; no anchor for the chance of a law or the idea's part in it, a small part of it is in the spillover share. Would raise the result if it happened."
+  },
+  {
+   "route": "Pledges won after the charity's fifth year",
+   "actor": "Korean food companies",
+   "outcome": "hens out of cages",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "Not this model's question: an idea's dollar is a dollar of the first five years' budget (the site's rule for ideas), so later wins belong to later money; Ambitious Impact's ten-year plan counts them, which is a reason its figure differs (see the write-up)."
+  },
+  {
+   "route": "The same campaigns in other Asian countries",
+   "actor": "food companies elsewhere in Asia",
+   "outcome": "hens out of cages",
+   "sign": "good",
+   "decision": "ruled-out",
+   "note": "The source's version is South Korea; a version in another country needs its own model (the title says Asia, the source's example is Korea)."
+  },
+  {
+   "route": "The new charity duplicates the Open Wing Alliance's and KARA's campaigns",
+   "actor": "existing groups in Korea",
+   "outcome": "hens out of cages",
+   "sign": "harm",
+   "decision": "ruled-out",
+   "note": "Counted in the charity's credit among the groups pressing the same companies (attribution_share_shared), not a second cut; the pledge stage cuts only for a state law, which South Korea has none of."
   }
  ],
  "rows": [
@@ -465,12 +558,6 @@
    "label": "Counterfactual adjustment",
    "format": "percent",
    "formula": "1",
-   "source": {
-    "title": "Open Wing Alliance Grants: 2026 Recommendations, EA Forum (read through the forum's bot mirror)",
-    "url": "https://forum.effectivealtruism.org/posts/LxWmmvij4dcDe5ins/open-wing-alliance-grants-2026-recommendations",
-    "quote": "Korea Animal Rights Advocates - $50,000 (cage-free)",
-    "retrieved": "2026-12-01"
-   },
    "explainer": "Rule coalition-credit (9 Dec 2026): 1. The pledge stage's question is whether a law rather than the pledge would have brought the switch; no cage-free sales law is counted in South Korea (@cage_free_counterfactual covers the US only; abroad 1). That other groups already press the same companies is the attribution share below (Convention 2), and that a pledge would have come later anyway is the years counted (Convention 5), so cutting for them here counted them twice. Before: a typed 60% (30% to 85%) for the work 'already under way' of the Open Wing Alliance, KARA, Lever and the Korean Animal Welfare Association."
   },
   {
@@ -660,7 +747,7 @@
    "label": "Spending per person of the people who pay in rich countries (survey scale)",
    "format": "usd",
    "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
-   "explainer": "The site's European figure (UK household consumption per person on the survey scale), standing in for the rich countries' shoppers, as in Animal Policy International's model."
+   "explainer": "The site's European figure (UK household consumption per person on the survey scale), standing in for the rich countries' shoppers (docs/normalization.md 2.21)."
   },
   {
    "id": "hen_compliance_uov",

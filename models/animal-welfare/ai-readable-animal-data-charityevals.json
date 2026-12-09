@@ -113,11 +113,6 @@
       "what": "Extra housing and energy for chickens given more space alone",
       "handling": "left-out",
       "note": "No shared figure; lower stocking density needs more barn per bird. Would lower the result a little."
-    },
-    {
-      "what": "Shoppers' higher prices for higher-welfare products",
-      "handling": "stand-in",
-      "note": "Counted since December 2026 as the resource cost of the change (hen_compliance_uov, chk_compliance_uov: docs/normalization.md 2.21), whoever forces it: a purchasing choice costs the same as a pledge or a law, and the shoppers who pay it bear it. Their preference for the product is not netted against it."
     }
   ],
   "routes": [
@@ -258,10 +253,17 @@
     {
       "route": "Shoppers' higher prices for higher-welfare products",
       "actor": "shoppers",
-      "outcome": "consumption",
+      "outcome": "money lost by the shoppers who pay",
       "sign": "harm",
-      "decision": "ruled-out",
-      "note": "Shoppers choose and pay the premium for a product they prefer, so it is not a loss to them, as in the site's other models of welfare-certified buying."
+      "share": 0.05,
+      "decision": "modelled",
+      "rows": [
+        "hen_compliance_uov",
+        "chk_compliance_uov",
+        "compliance_uov",
+        "ced_from_uov"
+      ],
+      "note": "The resource cost of the change, counted as for a pledge or a law (docs/normalization.md 2.21) and valued as money lost by those who pay; about 5% of the gain (hens 8.8% of theirs, chickens 3.5%). Their preference for the product is not netted against it."
     },
     {
       "route": "version: open welfare datasets for training and testing AI welfare-assessment tools (the source's first reason)",
