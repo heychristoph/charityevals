@@ -25,7 +25,7 @@ The host decides the question set, the distribution and whether the work continu
 | Harms: misleading numbers, crowding out human panels, the race, pointing attackers to gaps | in catch-alls | | small |
 | Version: found the merged organisation's open-source branch | ruled out here | | the alternative, not additive |
 | Version: a grant for the host to run briefings and audits too | ruled out here | | that is the merged organisation's other two products |
-| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 1.6 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +101% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about {{row:fb_staff_people}} people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be several times that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
 
 The funders' grants a forecast improves are counted once, with the same combination rule as the merged model; briefings and audits are not part of this idea, so their branches have zero weight.
 
@@ -45,7 +45,7 @@ The funders' grants a forecast improves are counted once, with the same combinat
 
 The funders' route (act rate, share bearing, the shared choice gain), the shared cut per dollar and the AI catastrophe slider, the open forecaster's uptake and share that is new, and the host's willingness to keep it.
 
-- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +101% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be several times the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 
 ### Biggest uncertainties
 
