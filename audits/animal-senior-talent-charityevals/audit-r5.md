@@ -1,17 +1,18 @@
 # Audit: animal-senior-talent-charityevals, round 5
-Result: 9.822e-4 years of healthy life per 1,000 dollars (unchanged). Verdict: pass.
-Verdict: pass
-Model-sha: 42599fe1143aa4b894a5220a5f04180a159ba629bc79159ee40e9d51f832e8d9
+(Made on main's version of the model, before the explore-then-pick rebuild merged into it; round 4 on main, renumbered.)
+Result: 9.822e-4 years of healthy life per 1,000 dollars (5.015e-5 uov/$) (range 1.219e-4 to 0.005757, 0% of draws at or below zero, as audit-model prints them: the page's). Verdict: fix needed.
+Verdict: fix needed
+Model-sha: 66bc37ca1d53a1aa7c3e393ad435ac679832e8a6617cd6a91e6a379b4332936c
 Rules: 0.10.1
-Scope: unchanged. Scoped verification of the story-figure follow-up (/tmp/fixnotes/story-fix.md, "Follow-up"): the story figure is now multiplied by `success_adj`. No row, input or result changed.
-Preflight: two blocking lines, no gaps list and no routes list: pre-existing, not introduced by this change (out of scope; lows for this round). Low: generated/distributions.json out of date (pre-existing).
-Previous round: round 4 failed on one medium (story figure conditional on success).
+Scope: unchanged. Idea model (theoretical). Scoped check of one change: the story wording "if the charity succeeds" became "counting the chance the new charity fails" (/tmp/fixnotes/story-fix.md). No row, input or result changed.
+Preflight: two blocking lines, both pre-existing and not from this change (no `gaps` list, no `routes` list: highs for the builder, out of scope for this round); distributions.json out of date (low)
+Previous round: round 3 passed with no open high or medium.
 
 | # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
 |---|---|---|---|---|---|---|---|
-| 1 | resolved (was medium) | story | story.sentence, story.steps | Sentence and steps use 1000 * careers_changed * success_adj / cost_total; careers_changed has no success term (success_adj enters outcome_total only), so the figure is the unconditional expectation. | `npx tsx scripts/story.ts animal-senior-talent-charityevals --check`: story holds. | none | none |
+| 1 | medium | story | `story.sentence` and the step text that carries the same figure | The sentence now says the figure counts the chance the new charity fails, but the managers brought into senior roles (`1000 * careers_changed / cost_total`) comes from `careers_changed = fellows_placed * share_hired_senior`, which does not include `success_adj` (the shared success step is applied only further down, in the value rows). The figure is what the charity changes if it runs, so the new words are false. | `story.sentence`, `story.steps`; rows `careers_changed = fellows_placed * share_hired_senior`, `success_adj` | Multiply the sentence's figure and the matching total step by `success_adj` (the live expression `1000 * X * success_adj`; the ratio step `result / (...)` then follows), or word it 'if the charity keeps running' again; the owner asked for the first wording, so include the success step. | none (words and story arithmetic only) |
 
-Checked: success_adj is the shared step ((organisation_success + (1 - organisation_success) * failure_money_share) / (organisation_success + (1 - organisation_success) * failure_cost_share)); the figure rows carry no success factor of their own, so multiplying by it counts it once (no double count); the ratio step divides by the same product and the chain ends at `result`; the words "counting the chance the new charity fails" are now true.
+Checked: `careers_changed` has no organisation_success term; `success_adj` is applied only in `outcome_total`.
 
 ## Sources checked
 None needed: no number or source changed.

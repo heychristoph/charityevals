@@ -98,6 +98,25 @@ describe("lint", () => {
     const typedSads = withRow(judged, "sads_per_animal_year", typed("sads_per_animal_year", { low: 10, best: 17, high: 29 }));
     expect(codes(typedSads)).toContain("shared:implementation_adj");
   });
+  it("checks a branch-summary implementation_adj on its branches (explore-then-pick ideas, I11)", () => {
+    const summary = withRow(base(), "implementation_adj", { formula: "b_implementation_adj", value: undefined, kind: undefined, label: "Share carried out as intended, the outcome-weighted average of the branches, for reading only", explainer: "The outcome-weighted average of the branches, for reading only." });
+    const branch = (sads: string) => {
+      const rows = [...(summary.rows as Row[])];
+      const at = rows.findIndex((r) => r.id === "implementation_adj");
+      rows.splice(at, 0,
+        { id: "b_sads_per_animal_year", section: "effect", label: "Branch B: SADs per animal", formula: sads, explainer: "Branch B's shared figure." },
+        { id: "b_implementation_adj", section: "adjustments", label: "Branch B: share carried out", value: { low: 0.5, best: 0.7, high: 0.9 }, kind: "judgment", explainer: "Branch B's own delivery share, with a rationale long enough to pass the lint check." });
+      return { ...summary, rows };
+    };
+    expect(codes(branch("@sad_factors.sads_per_shrimp_stunned"))).not.toContain("shared:implementation_adj");
+    expect(codes(branch("@sad_factors.sads_per_hen_year_cage_to_aviary"))).toContain("shared:implementation_adj");
+  });
+  it("keeps the shared-figure checks on other canonical rows of a branch model", () => {
+    const summary = withRow(base(), "years_of_impact", { formula: "b_years_of_impact", label: "Years counted, the outcome-weighted average of the branches, for reading only", explainer: "The outcome-weighted average of the branches, for reading only." });
+    const rows = [...(summary.rows as Row[])];
+    rows.splice(rows.findIndex((r) => r.id === "years_of_impact"), 0, { id: "b_years_of_impact", section: "effect", label: "Branch B: years counted", value: { low: 4, best: 15, high: 36 }, kind: "judgment", explainer: "Typed in by the builder, with a rationale long enough to pass the rationale check." });
+    expect(codes({ ...summary, rows })).toContain("shared:years_of_impact");
+  });
   it("accepts implementation_adj = 1 for observed switches only, not a typed rate", () => {
     expect(codes(withRow(base(), "implementation_adj", { formula: "1" }))).not.toContain("shared:implementation_adj");
     expect(codes(withRow(base(), "implementation_adj", { formula: "0.9" }))).toContain("shared:implementation_adj");

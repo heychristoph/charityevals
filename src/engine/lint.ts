@@ -67,7 +67,7 @@ export function literals(n: Node | undefined, out: number[] = []): number[] {
  * handling failures its records show; not a company's promise): no shared
  * record of pledges kept applies, so implementation_adj may be a ranged judgment. Each is named here on purpose. */
 const NO_PLEDGE_RATE = ["sad_factors.sads_per_male_chick_cull_averted", "sad_factors.sads_per_layer_cockerel_reared", "sad_factors.sads_per_silkworm_disease_death",
-  "sad_factors.sads_per_livestock_slaughter_gap_closed", "sad_factors.sads_per_poultry_slaughter_gap_closed"];
+  "sad_factors.sads_per_livestock_slaughter_gap_closed", "sad_factors.sads_per_poultry_slaughter_gap_closed", "sad_factors.sads_per_pangasius_stunned"];
 /** SAD facts whose changes the shared fulfilment rates track (cage-free and broiler pledges). */
 const PLEDGE_TRACKED = ["sad_factors.sads_per_hen_year_", "sad_factors.sads_per_broiler_"];
 
@@ -409,8 +409,25 @@ export function lintModel(lib: Library, m: ResolvedModel, today = new Date(), op
     return family === "corporate-campaign" && row === "implementation_adj" && r?.kind === "judgment" && hasRange(r.value)
       && ((species.length > 0 && species.every((s) => ["fish", "pig", "shrimp"].includes(s))) || noPledge());
   };
+  // A multi-branch model's canonical implementation_adj that only averages its branches for reading
+  // (convention 4; an explore-then-pick idea, idea-rows.md I11) is checked on its branches instead: each
+  // reads the shared pledges-kept rate, or is a ranged judgment for a change no shared rate tracks (its
+  // branch's SADs figure a no-pledge one, or a fish, pig or shrimp change).
+  const branchSummary = (row: string) => {
+    if (row !== "implementation_adj" || family !== "corporate-campaign") return false;
+    const r = m.byId.get(row);
+    const ref = spec.reads.find((x) => x.row === row)!.ref;
+    const branches = m.rows.filter((x) => x.id.endsWith(`_${row}`) && x.id !== row);
+    const branchNoPledge = (b: string) => {
+      const facts = [...upstream(m, `${b}_sads_per_animal_year`)].flatMap((id) => m.byId.get(id)?.factDeps ?? []);
+      return facts.length > 0 && !facts.some((f) => PLEDGE_TRACKED.some((p) => f.startsWith(p)))
+        && facts.some((f) => NO_PLEDGE_RATE.includes(f) || /^sad_factors\.sads_per_(shrimp|pangasius|carp|fish|juvenile_fish|sow|pig)/.test(f));
+    };
+    return !!r?.formula && branches.length > 0 && /\b(average|summary|weighted)\b[^.]*\bbranch/i.test(`${r.label}. ${r.explainer ?? ""}`)
+      && branches.every((b) => readsRef(m, b.id, ref) || (b.kind === "judgment" && hasRange(b.value) && branchNoPledge(b.id.slice(0, -row.length - 1))));
+  };
   for (const rd of spec.reads)
-    if (m.byId.has(rd.row) && !observedOnly(rd.row) && !noSharedRate(rd.row) && !readsRef(m, rd.row, rd.ref))
+    if (m.byId.has(rd.row) && !observedOnly(rd.row) && !noSharedRate(rd.row) && !branchSummary(rd.row) && !readsRef(m, rd.row, rd.ref))
       add(rd.severity ?? "high", "shared", `${rd.row} doesn't read ${rd.ref}`, `Read ${rd.ref}…: ${rd.why}.`, rd.row);
   if (unit === "tco2e")
     for (const r of CLIMATE_REQUIRED) if (!m.byId.has(r) || (r === "years_until_avoided" && !path.has(r)))

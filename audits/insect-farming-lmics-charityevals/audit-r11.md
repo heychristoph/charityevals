@@ -1,24 +1,40 @@
-# Audit: insect-farming-lmics-charityevals, round 11 (re-verification of rules sads-v2 and broiler-breeders)
+# Audit: insect-farming-lmics-charityevals, round 11
+Result: 4.864 ced/$ = 0.01290 years of healthy life per 1,000 dollars (range 0.000–0.1812, 21% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001145 (×11.3). Verdict: pass.
+Model-sha: d49248c49e30f380e6e33057e6e24b52f53c1bdc7ae7e83c9482ea360cfc4249
+Rules: 0.8.0
+Scope: a scoped verification round (audit-cea "Round 2 and later") of an idea model: one new advocacy group that explores Kenya, China and Vietnam and works in the one it picks (pick weights China 0.7, Vietnam 0.3, Kenya 0 at the best guesses). Checked: round 10's one medium and the builder's change for it (commit af24c701: `beneficiaries` and `beneficiaries_note` in the model and the OURS entry of scripts/beneficiary-countries.ts). The model's computed rows, write-up, facts and waivers are unchanged since round 10 (same Model-sha; af24c701 touched no insect write-up, fact or waiver line). headlines.ts prints 0.0129016, the same as round 10.
+Preflight: pass (no blocking line). Lows only: the welfare-range swing, stale generated/distributions.json and usage.json (`summaries.ts` not run by auditors, per the brief).
+Previous round: 1 (medium, beneficiaries split evenly over three candidates against the share-of-result rule): resolved. Earlier highs and mediums were resolved in round 10 and are not re-opened.
 
-Result: 3.943 ced/$ = 0.02333 years of healthy life per 1,000 dollars (range 0.000 - 0.3872, 22% of draws at zero or below). Unchanged by the fix (text only): larvae 3.953, wild fish -0.0226, people net +0.0133 ced/$.
-Verdict: fail
-Model-sha: 60c132ffcfa310a1f21b3b2d4308f447892f8ddc62932ce0ea7c904504df0ee2
-Rules: 0.11.1
-Scope: the fix of df130819 (summary, the result's text, write-up lines 3, 17-35, 46, money-effects bullet and results paragraph); each typed number checked against the engine rows.
-Preflight: one blocking line, `routes`, identical on main (the routes list is untouched by the fix); no new blocking line.
-Previous round: round 10. Finding 1 (medium, text said net harm / two draws in three): mostly resolved. Checked: larvae/subsidy 3.953/0.0271 = 146 ("well over a hundred"), larvae/farmers' loss 3.953/0.0138 = 286 ("nearly three hundred"), wild fish 0.57% ("about half a per cent"), 22% of draws ("one in five", the charity closing), sign threshold: larvae at 3.953 x w/0.039 must exceed the money terms' 0.0093 net, so w about 0.009% of a chicken ("about 0.01%"). The summary, write-up and result text now agree. One stale text remains (finding 1). Finding 2 (medium, far-above explanation): resolved; the summary says why (about 100 SADs a dollar, a black soldier fly's welfare range).
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | low | presentation | write-up "Biggest uncertainties", "The pick", "What drives the result" | Round 10's lows 2–4 (the 3% crossover wording, "China is picked … of the time" read as a pick frequency, Vietnam's share slowed missing from the drivers) are still in the write-up. Lows never re-open a round. | writeups/insect-farming-lmics-charityevals.md l. 39, 68 | As in round 10's findings 2–4. | none |
+| 2 | low | plausibility | audit-model "far-above" (11.3× the cause median) | Row found in rounds 9 and 10: the count of larvae under the shared BSF SADs and welfare range. Not a model error; never in site text. | audit-model | none | — |
+| 3 | low | generated | generated/distributions.json, usage.json | Stale (preflight). | preflight | Run `npx tsx scripts/summaries.ts` once fixes land (not by auditors). | none |
 
-| # | Severity | Category | Row | Finding | Fix | Effect on result |
-|---|---|---|---|---|---|---|
-| 1 | medium | text | the people-effect row's explainer (`ced_from_uov`'s group, "The people side of slowing insect farming...", model line 859) | Still says "At the default weight of a chicken against a person it decides the sign of the result: positive in expectation, through the small chance of a subsidy avoided, and negative in the draws where none was coming." False now (and was at main): the people terms are under 1% of the larvae's term (0.013 against 3.953), the result is positive in every draw where the charity runs, and the draws at or below zero are the charity's closing. It contradicts the corrected summary on the same page. | Replace the last sentence with "At the default weight of a chicken against a person it is under 1% of the larvae's term: positive in expectation, through the small chance of a subsidy avoided; the sign of the result holds unless a black soldier fly weighs under about 0.01% of a chicken." | Text only |
-| 2 | low | text | summary and write-up | "that welfare range spans a hundredfold" / "which spans a hundredfold": the shared range runs 0.0015 to 0.59, about 400-fold. | "spans several hundredfold (0.15% to 59% of a chicken's)". | Text only |
-| 3 | low | text | write-up line 59 (build history) | "found the effect on people ... though it decides the result at the default weights": history, now read as a present claim. | Add "(at the weights of that round)". | Text only |
-| 4 | low | mechanical | routes | `routes` blocking line, identical on main. | Routes list as in round 10's note. | none |
+## Round 10 findings, checked
+
+- **1 (medium), resolved.** The OURS entry is now `{ CHN: 0.75, VNM: 0.25 }`, note "Our idea model, by share of the result at the defaults: the countries picked at the best guesses, China (a research partner on safety standards for larvae reared on kitchen waste) and Vietnam; Kenya is ranked last and never picked at the best guesses." The model file carries the same two fields (`{"CHN":0.75,"VNM":0.25}`), so the script was run for it; `beneficiary-countries.ts --check` does not list this model among the files that would change. The shares match the result at the defaults: China 0.7 × 5.189 = 3.633 (74.7%), Vietnam 0.3 × 4.102 = 1.231 (25.3%) of 4.864 ced/$, rounded as the sibling models round. Same rule as welfare-technology (the I11 reference model) and juvenile-fish-welfare. The note's wording (Kenya ranked last, pick weight 0) matches `ken_pick_weight` 0 and the write-up.
+
+## New problems from the fix
+
+None. The change touches only the reader's distance weight (`$home_country` on); the result at the defaults is unchanged (0.0129016). No unit, sign, double counting, side-effect or pick-mechanics row changed.
 
 ## Sources checked
 | Row | URL | Status | Note |
 |---|---|---|---|
-| (none) | - | - | Scoped round: no source or number changed. |
+| (none new) | — | — | The fix rests on the model's own branch results, no new source. Round 10's sources unchanged. |
 
 ## Drivers
-Unchanged: `@welfare_ranges.black_soldier_fly_vs_chicken`, `sads_per_farmed_bsf_larva`, `mobiliser_share`, `win_years_counted`, `share_production_slowed`.
+
+1. `@welfare_ranges.black_soldier_fly_vs_chicken` (shared estimate; ×0.03–×15).
+2. `@sad_factors.sads_per_farmed_bsf_larva` (shared judgment).
+3. `mobiliser_share`, `win_years_counted`, `daly_per_sad`, `missing_data_discount` (shared sliders).
+4. `chn_p_success` (judgment anchored on the overseas NGO law, MARA's target and a reference class) and `vnm_share_production_slowed` (judgment; its high end puts Vietnam first).
+5. `chn_growth_by_effect_years`, `chn_share_production_slowed` (judgments).
+
+What would most improve the model: as in round 10, a sourced count of Vietnam's larvae output and of how near capacity Entobel runs.
+
+Re-stamped (4 Dec 2026): Pick weights of three candidates from a unique rank, ties to the first listed (Codex review of PR 106); values at the defaults unchanged. Mechanical: headline unchanged, against HEAD.
+
+Re-stamped (4 Dec 2026): Name-only change: the short name the Ideas page lists the idea by (at most 45 characters, main's rule), chosen to cover every version the model explores; no formula, value or other text changed. Mechanical: headline unchanged, against HEAD.

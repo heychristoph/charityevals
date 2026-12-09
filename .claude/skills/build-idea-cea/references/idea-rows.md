@@ -101,3 +101,36 @@ when the rows change.
   counted for the share of the period they live), and a young animal's
   capacity to suffer reads the shared stage weight (`@sad_factors.young_fish_capacity_vs_adult` for fish
   larvae and fry; normalization.md 2.4), never a typed one.
+- **I11. Explore, then pick (a category or a frontier problem).** Where the source names an area to explore
+  rather than one programme (Ambitious Impact's 2027 categories and titles: "frontier problems rather than
+  fully-scoped solutions"), the idea is the founders' exploration and their pick, not one version. Model
+  two to four candidate versions, each the strongest credible programme of its kind (the source's example
+  among them where it gives one), as branches of one model (Convention 4, prefixed `<b>_…`), and value the
+  idea as the expected value of picking among them:
+  - One budget: the shared rows plus `exploration_extra_cost` (scoping the candidates before committing:
+    `@new_charity.exploration_extra_cost_field` where the candidates are field programmes in countries,
+    industries or species, `@new_charity.exploration_extra_cost_desk` for research, grant or talent
+    programmes) in `total_expenses` and in `failure_cost_share` (a charity that closes has spent it too);
+    one success step for all branches. Each branch's wait adds `exploration_delay`
+    (`@new_charity.exploration_delay`, about AIM's three months).
+  - Each branch's result on its own chain, in the model's output unit if picked (`ced_<species>_if_picked`
+    for animals, the shared species step; `<b>_<unit>_if_picked` otherwise).
+  - `pick_accuracy` = `@new_charity.pick_accuracy` (shared, 0.7, 0.5 to 0.9): the chance the founders pick the branch that is truly
+    best in the draw; otherwise the runner-up; the weakest of three or more never.
+    `<b>_pick_weight`, ties to the branch listed first: two branches: `if(<a> >= <b>, pick_accuracy, 1 - pick_accuracy)` and `if(<b> > <a>, …)`; three or more: the rank as a sum of
+    `if(<other> > <b>, 1, 0)` terms, `>=` for branches listed earlier so ties go to the first, then
+    `if(rank > 1, 0, if(rank > 0, 1 - pick_accuracy, pick_accuracy))`, as welfare-technology does). The simulation ranks the candidates in each draw (and draws every candidate's inputs, also one ranked
+    last at the best guesses), so its mean counts what the exploration can learn, never the oracle's
+    maximum (pick_accuracy 1) nor a bet on one version. The figure shown weights the candidates as the best
+    guesses rank them (best `pick_accuracy`, runner-up the rest); the write-up says so and never calls it
+    the expected value of the per-draw pick.
+  - The output sums each branch's share weighted by its pick weight (`sads_<s> = if(outcome_total <> 0,
+    sads_per_donor_dollar × <b>_pick_weight × <b>_outcome / outcome_total, 0)`, so a zero total gives zero and a net harm keeps its sign); the canonical rows
+    are the branches' outcome-weighted averages, for reading only. Branches are alternatives: never added.
+  - The exploration learns what it can: reach, cost and producers' willingness, not shared value judgments
+    (a species' weight, SADs per change). The per-draw ranking also ranks on those; that small upward lean
+    (a few per cent) is accepted and said in the write-up.
+  - Candidates are chosen by step 2b's versions (the most good, sized roughly first), each placed where it
+    does the most and no charity runs it yet (I8); a candidate a charity already runs is never one. Adding a
+    weak candidate does not lower the result (it is never picked), so list the candidates considered and
+    not modelled in `gaps`.
