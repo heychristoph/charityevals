@@ -49,7 +49,7 @@ Tipping channels: normalization.md 2.28.
   year before waits); the conversion gives it methane's own warming (`methane_heat_*`) and ozone
   (`ozone_deaths_per_tco2e_methane`, discounted over `methane_lifetime_years`). Never in
   `extra_deaths_per_tco2e`.
-- `nondeath_damages_vs_deaths` (0.6): damage beyond deaths, a side effect in the unit's conversion;
+- `nondeath_damages_vs_deaths` (2.05, growth and other deaths in): a side effect in the conversion;
   never in a model.
 
 ## Public money (normalization.md 2.23)
