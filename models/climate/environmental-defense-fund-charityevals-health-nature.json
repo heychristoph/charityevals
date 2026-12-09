@@ -669,7 +669,26 @@
       "label": "Years a won rule counts before it would have come anyway",
       "format": "number",
       "formula": "@reform_speedup.health_laws",
-      "unit": "years"
+      "unit": "years",
+      "explainer": "The site's number of years a won health rule (EPA's soot and lead-pipe rules) comes earlier than it would have (docs/normalization.md 2.9)."
+    },
+    {
+      "id": "years_climate_policy",
+      "section": "effect",
+      "label": "Farm emissions: years a won rule counts before it would have come anyway",
+      "format": "number",
+      "formula": "@reform_speedup.climate_policy",
+      "unit": "years",
+      "explainer": "A farm-emissions rule is climate policy, so it reads that kind's figure (docs/normalization.md 2.9)."
+    },
+    {
+      "id": "years_fisheries",
+      "section": "effect",
+      "label": "Fisheries: years a won reform counts before it would have come anyway",
+      "format": "number",
+      "formula": "@reform_speedup.other",
+      "unit": "years",
+      "explainer": "Fisheries reforms fit none of the listed kinds, so they read the fallback figure `other` (docs/normalization.md 2.9)."
     },
     {
       "id": "years_until_avoided",
@@ -685,7 +704,7 @@
       "section": "effect",
       "label": "Farm emissions: discounted years of impact",
       "format": "number",
-      "formula": "pv_annuity_due(1, $discount_rate, years_protected) * (1 + $discount_rate) ^ -years_until_avoided",
+      "formula": "pv_annuity_due(1, $discount_rate, years_climate_policy) * (1 + $discount_rate) ^ -years_until_avoided",
       "unit": "years"
     },
     {
@@ -911,7 +930,7 @@
       "section": "effect",
       "label": "Fisheries: discounted years of impact",
       "format": "number",
-      "formula": "pv_annuity_due(1, $discount_rate, years_protected) * (1 + $discount_rate) ^ -fish_wait",
+      "formula": "pv_annuity_due(1, $discount_rate, years_fisheries) * (1 + $discount_rate) ^ -fish_wait",
       "unit": "years"
     },
     {

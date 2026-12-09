@@ -1558,11 +1558,9 @@
       "section": "species",
       "label": "Years of the meal branches, for the land-use share only",
       "format": "number",
-      "kind": "judgment",
-      "value": {"low": 1, "best": 5, "high": 20},
-      "domain": "positive",
+      "formula": "@reform_speedup.institutional_food",
       "unit": "years",
-      "explainer": "The site's default years a won change counts (@reform_speedup.institutional_food), as a fixed figure: the land-use share feeds the tonnes' conversion, which may read no slider, so the meal branches' years are weighed against the coffee shops' milk_years at the default. Moving the slider changes the meals' tonnes but not this weight; at the ends the share of land-use carbon, and with it the methane and air-pollution weights, is off by under one per cent of the climate part."
+      "explainer": "The years a won menu, sales-mix or procurement change counts (@reform_speedup.institutional_food, docs/normalization.md 2.9), the same figure the meal branches read: the land-use share weighs the meal branches' years against the coffee shops' milk_years."
     },
     {
       "id": "luc_share_of_tonnes",
@@ -1570,7 +1568,7 @@
       "label": "Land-use change's share of the tonnes",
       "format": "percent",
       "formula": "sch_new_meals * sch_attribution_share_shared * sch_implementation_adj * production_response * evidence_adj * mix_meal_years * luc_kg_co2_per_kg_meat / ((gov_meals * gov_attribution_share_shared * gov_implementation_adj + gs_meals * gs_attribution_share_shared * gs_implementation_adj) * production_response * evidence_adj * mix_meal_years * us_kg_co2e_per_kg_meat + sch_new_meals * sch_attribution_share_shared * sch_implementation_adj * production_response * evidence_adj * mix_meal_years * (bra_kg_co2e_per_kg_meat + luc_kg_co2_per_kg_meat) + milk_servings * milk_attribution_share_shared * milk_implementation_adj * milk_production_response * milk_evidence_adj * milk_years * dairy_kg_co2e_per_serving / meat_per_meal_kg)",
-      "explainer": "The land-use carbon dioxide over the branches' tonnes: these tonnes carry no methane and no farm ammonia, so the two weights below apply to the farm tonnes only (as the AI plant-based menus model does). Each branch is weighted by everything that sizes its tonnes and reads no slider (the tonnes' conversion may read none): its meals or servings, credit share, delivered share, evidence step, production response (meat's for the meals, milk's for the coffee shops) and years (the coffee shops' own milk_years; the meals' years are the site's years-a-win-counts slider, so mix_meal_years stands in for it here), undiscounted. Left out because all branches share them: the mobiliser share and the missing-data step."
+      "explainer": "The land-use carbon dioxide over the branches' tonnes: these tonnes carry no methane and no farm ammonia, so the two weights below apply to the farm tonnes only (as the AI plant-based menus model does). Each branch is weighted by everything that sizes its tonnes and reads no slider (the tonnes' conversion may read none): its meals or servings, credit share, delivered share, evidence step, production response (meat's for the meals, milk's for the coffee shops) and years (the coffee shops' own milk_years; the meals' years are the per-kind figure @reform_speedup.institutional_food, read here by mix_meal_years), undiscounted. Left out because all branches share them: the mobiliser share and the missing-data step."
     },
     {
       "id": "methane_share",
