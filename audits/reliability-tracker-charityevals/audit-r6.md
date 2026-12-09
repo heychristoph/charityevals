@@ -1,7 +1,7 @@
 # Audit: reliability-tracker-charityevals, round 6 (scoped verification: staff-alumni family rule)
 
 Result: 0.06617 (was 0.0509, +30.0%); alumni 23%; uncapped +275% of the rest, cap binds; zero draws 20% (as before) years of healthy life per $1,000. Verdict: pass (no high or medium from this change; two lows).
-Model-sha: 344d72e590c5f5b26f2e5c26d7761e0f8cb54662e08405bc740d90575f441c5b
+Model-sha: b2c83a297c108ca7281edade544c9e95517040b01fa1cd08e8f24ba799f5cacf
 Rules: 0.10.1
 Scope: only the change since the last passing audit: the staff-alumni rule of 9 December 2026 (docs/normalization.md; facts/catastrophe.json staff_* and alumni_cap_share; templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md, adopted). `git diff origin/main` on the model and its write-up. No source or scope re-audit.
 Preflight: run on the model as it is now (one model at a time). 2 blocking, pre-existing and not in the diff: INV-4 programme_share and hazard_harm_share (copies of @forecasting_org figures). Low: distributions.json out of date. None of these lines is in the diff; they are pre-existing and out of scope for this round (they do mean the model fails a full preflight until fixed).
@@ -18,3 +18,5 @@ Previous round: round 5.
 | 2 | low | shared fact | staff_share_working (facts/catastrophe.json) | The fact's note says GovAI's alumni 'credit its fellowship with about a third of their later impact' and cites GovAI Annual Report 2025 pp. 11-12. Fetched: the report has the 60% (p. 11) but no 'a third'; that figure is in GovAI's 2024 Form 990 Part III, as govai-charityevals' fb_share_working explainer says. The input itself is a judgment (0.10), so no effect on the result. | verified in this tree | Cite the 990 Part III for the third and the Annual Report only for the 60%; add the quote. | none |
 
 Re-stamped (9 Dec 2026), rule ai-harms-healthy-years: AI models count their own harms in healthy years: no backfire step in the AI cuts; speedup from the capabilities investment a dollar of the work is worth, safety-washing and regulation-grounding rows; results can go below zero. Mechanical: headline 0.06633 → 0.06633 (+0.013%), 45 rows changed, against the tree before the rule.
+
+Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.

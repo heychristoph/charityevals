@@ -1,8 +1,8 @@
 # Audit: ai-risk-insurance-data-charityevals, round 8 (re-verification of rule ai-harms-healthy-years)
 Result: -9.052e-5 ced/$ = -0.09052 years of healthy life per 1,000 dollars (range -0.2338 - 0.000 years per $1,000, 96% of draws at or below zero); moved by the rule from the value in inventory/rule-changes/ai-harms-healthy-years.md (before, after as in its table).
 Verdict: pass
-Model-sha: c16af372543e82dee73139ac4c20df2a7e20e333163119fca659ed20a9627a5a
-Rules: 0.15.1
+Model-sha: 988bbdd3f7d809665b7ddac950f9217b481929fd4d9c5a7c767b6c3f8e78dee5
+Rules: 0.15.2
 Scope: the rule's move on this model (`git diff 61efceb0 HEAD -- models/catastrophic-risk/ai-risk-insurance-data-charityevals.json writeups/ai-risk-insurance-data-charityevals.md`): the speedup block, outcome_total, safety-washing where present, removal of speedup_harm_share, the capabilities_dollars_per_dollar figure, and whether the write-up still reads true.
 Previous round: round 7 (not re-opened).
 
@@ -19,3 +19,5 @@ Previous round: round 7 (not re-opened).
 
 ## Drivers
 The capabilities investment a dollar of the work is worth (capabilities_dollars_per_dollar), ai_safety_effort_per_year over ai_capabilities_investment_per_year, speedup_preparation_multiplier, and the shared AI cut per million.
+
+Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.

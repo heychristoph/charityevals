@@ -1,8 +1,8 @@
 # Audit: agent-reputation-layer-charityevals, round 9 (re-verification of rule ai-harms-healthy-years)
 Result: -1.676e-5 ced/$ = -0.01676 years of healthy life per 1,000 dollars (range -0.03654 - 0.004781 years per $1,000, 74% of draws at or below zero); moved by the rule from the value in inventory/rule-changes/ai-harms-healthy-years.md (before, after as in its table).
 Verdict: pass
-Model-sha: a5136eaa788518598ee666e3ba81bbb293bad0f2ecbdf25c633f3ad0f9079276
-Rules: 0.15.1
+Model-sha: 0cb8d534f491637f64135776ec5621dc7a75f7cb91ceebcb925a64cbeef41745
+Rules: 0.15.2
 Scope: the rule's move on this model (`git diff 61efceb0 HEAD -- models/catastrophic-risk/agent-reputation-layer-charityevals.json writeups/agent-reputation-layer-charityevals.md`): the speedup block, outcome_total, safety-washing where present, removal of speedup_harm_share, the capabilities_dollars_per_dollar figure, and whether the write-up still reads true.
 Previous round: round 8 (not re-opened).
 
@@ -19,3 +19,5 @@ Previous round: round 8 (not re-opened).
 
 ## Drivers
 The capabilities investment a dollar of the work is worth (capabilities_dollars_per_dollar), ai_safety_effort_per_year over ai_capabilities_investment_per_year, speedup_preparation_multiplier, and the shared AI cut per million.
+
+Re-stamped (9 Dec 2026), rule ai-cut-wording: AI cut explainers: Rethink's cut without its backfire step (wording of rule ai-harms-healthy-years). Mechanical: headline unchanged, against the tree before the rule.
