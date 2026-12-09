@@ -161,11 +161,6 @@
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
     },
     {
-      "what": "Staff who go on to other AI-safety jobs: researchers and engineers the new charity employs who later do AI-safety work elsewhere",
-      "handling": "left-out",
-      "note": "About +18% of the result by a quick estimate (+2% to +110%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work (at this charity's own mix about +58%). Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
-    },
-    {
       "what": "Regulators enforce against unsupported claims (California SB 53 through the Attorney General; the EU AI Office)",
       "handling": "left-out",
       "note": "About +1% beyond what the evidence step already holds. Raises the result slightly."
@@ -217,10 +212,17 @@
       "actor": "the new charity's researchers and engineers, then their later employers (labs' safety teams, AI security institutes, other evaluators)",
       "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
       "sign": "good",
-      "share": 0.141,
-      "decision": "left-out",
-      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
-      "note": "Quick estimate (route audit 2026-12-03, corrected after audit round 3): about 4.3 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25; below GovAI's 17% for its fellows, GovAI Annual Report 2025, since most hires come from the field already) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%, a shared figure the template proposal would add; alumni go to other employers, so not at this charity's own mix): about +18% of the result (+2% to +110%, the work-years added and the misuse share both at their low or both at their high ends). At this charity's own mix it would be about +58%. It is large because the field-work branch takes evidence × counterfactual × attribution and this one would not, and because Rethink Priorities' typical misuse project cuts survivable catastrophes about 450 times more per dollar than its misalignment one. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni (METR, Redwood Research, Epoch AI, MIRI all set fb_people 0): counting it in the ideas alone would rank them above running charities for a counting rule. The template proposal counts it family-wide."
+      "share": 0.23,
+      "decision": "modelled",
+      "note": "Counted by the site's family rule for staff alumni (owner's decision of 9 December 2026: count them only at a small cap). About 4.3 people employed over the five years (programme spending over the full cost of a year of the team's work; at the shared years a person stays in the job; times the running scale) x 10% of their later five field work-years added by the job (3% to 25%; GovAI Annual Report 2025 gives about 60% of a fellowship's alumni in a longer-term AI governance role and about a third of their impact credited to the fellowship, and staff hired from the field are a weaker case) x about 0.85 for a four-year wait, valued at this model's own mix of misuse and misalignment work (staff keep their specialisation; the field's mix would multiply misalignment alumni's value about tenfold and was what gave +1,000% to +3,700% in the first sizing), then capped: after the same kinds of adjustment as every route the alumni's value would be 0.58 times the other routes' value, and the cap is 30% of it (10% to 50%). The cap binds at the defaults, so the route adds about 30% to the result: 0.737 to 0.958 years of healthy life per $1,000, the alumni 23% of the new result. Not counted: their later work beyond the uplift (their next employers' models count it).",
+      "rows": [
+        "fb_staff_people",
+        "fb_staff_share_working",
+        "fb_staff_work_dollars",
+        "alumni_cap_share",
+        "alumni_cap_k"
+      ],
+      "overlap": "Only the extra field work the job causes beyond what the staff would do anyway (fb_staff_share_working) is counted here; the rest of their later work is their next employer's, credited to that employer's model (no double count). The route is capped at alumni_cap_share of the value of this model's other routes, and its value is not added to them: the same later work is not also counted in the routes above."
     },
     {
       "route": "Regulators enforce against unsupported claims (California SB 53 through the Attorney General; the EU AI Office)",
@@ -1383,11 +1385,103 @@
       "explainer": "Not used (fb_people is 0); pointed at AI, the charity's only area."
     },
     {
+      "id": "fb_staff_work_years_span",
+      "section": "reach",
+      "label": "Staff alumni: work-years of staff the new charity employs over the years counted",
+      "format": "number",
+      "unit": "work-years",
+      "formula": "program_expenses / @catastrophe.cost_per_work_year",
+      "explainer": "The programme's spending over the whole span ({{row:program_expenses}}) over what a year of the team's work costs with overheads (the shared @catastrophe.cost_per_work_year, which this model's own budget also uses for its staff, not a separate pay figure): the work-years the team is employed. The model's outside costs (about a sixth of the budget) are left in, so the count is a little high; the cap below bounds it."
+    },
+    {
+      "id": "fb_staff_years_per_person",
+      "section": "reach",
+      "label": "Staff alumni: years a person spends in the job",
+      "format": "number",
+      "unit": "years",
+      "explainer": "Years a person stays in the job: the shared figure (facts: catastrophe.staff_years_per_person, 2.5, 1.5 to 4), turning work-years into people.",
+      "formula": "@catastrophe.staff_years_per_person",
+      "range": {
+        "low": 1.5,
+        "high": 4,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "fb_staff_people",
+      "section": "reach",
+      "label": "Staff alumni: people employed over the years counted, counting the chance the new charity fails",
+      "format": "number",
+      "formula": "fb_staff_work_years_span / fb_staff_years_per_person * scale_share_if_running",
+      "explainer": "Work-years over years in the job, times the share of the hoped-for reach a running new charity gets (as ai_work_dollars): {{row:fb_staff_people}} people. The failure case is the success step's one event (success_adj), not counted here."
+    },
+    {
+      "id": "fb_staff_share_working",
+      "section": "effect",
+      "label": "Staff alumni: share of their later field work-years the job adds",
+      "format": "percent",
+      "explainer": "The shared share of their later field work-years the job adds (facts: catastrophe.staff_share_working, 10%, 3% to 25%): only the extra work the job causes beyond what they would do anyway; the rest is their next employer's and is credited to that employer's model.",
+      "formula": "@catastrophe.staff_share_working",
+      "range": {
+        "low": 0.03,
+        "high": 0.25,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "fb_years_until_effect",
+      "section": "effect",
+      "label": "Staff alumni: years from the gift until the alumni's later work starts",
+      "format": "number",
+      "unit": "years",
+      "explainer": "Years from the gift until the alumni's later work starts (facts: catastrophe.staff_years_until_effect, 4, 2 to 7), discounted at the shared rate.",
+      "formula": "@catastrophe.staff_years_until_effect",
+      "range": {
+        "low": 2,
+        "high": 7,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "fb_wait_discount",
+      "section": "effect",
+      "label": "Staff alumni: discount for the wait",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -fb_years_until_effect",
+      "explainer": "The shared discount rate over fb_years_until_effect."
+    },
+    {
+      "id": "fb_staff_work_dollars",
+      "section": "effect",
+      "label": "Staff alumni: the added later work, in dollars of typical work",
+      "format": "usd",
+      "formula": "fb_staff_people * fb_staff_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year * fb_wait_discount",
+      "explainer": "People employed × the share of later work the job adds × the later work-years (discounted) × what a work-year in the field costs (@catastrophe.cost_per_work_year), after the wait: the work valued in dollars of typical work, as fb_work_dollars does for fellows."
+    },
+    {
+      "id": "fb_staff_deaths_per_million",
+      "section": "effect",
+      "label": "Staff alumni: deaths averted a year by a typical $1 million of the alumni's work",
+      "format": "small",
+      "formula": "ai_deaths_per_million",
+      "unit": "deaths / year / $1M",
+      "explainer": "Valued at this model's OWN mix of misuse and misalignment work (ai_misuse_cost_share), the same cuts per $1 million as its own work: staff keep their specialisation when they move on. The field's typical mix would give about 450 times more per dollar of misuse work than of misalignment work and made alumni dwarf the modelled result in an earlier sizing (up to +3,700%), so it is not used."
+    },
+    {
+      "id": "fb_staff_future_per_million",
+      "section": "effect",
+      "label": "Staff alumni: future healthy years kept a year by a typical $1 million of the alumni's work",
+      "format": "small",
+      "formula": "ai_future_per_million",
+      "unit": "DALYs / year / $1M",
+      "explainer": "As fb_staff_deaths_per_million, for the future lost in an extinction-level catastrophe: this model's own mix."
+    },
+    {
       "id": "fb_deaths_averted",
       "section": "effect",
       "label": "Field-building: deaths averted (expected, before adjustments)",
       "format": "small",
-      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact) + fb_staff_work_dollars / 1e6 * fb_staff_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
       "unit": "deaths"
     },
     {
@@ -1395,7 +1489,7 @@
       "section": "effect",
       "label": "Field-building: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact) + fb_staff_work_dollars / 1e6 * fb_staff_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
       "unit": "DALYs",
       "never_started": true
     },
@@ -1447,7 +1541,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)) + (fb_staff_work_dollars / 1e6 * fb_staff_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1663,7 +1757,7 @@
         "high": 1.2
       },
       "kind": "judgment",
-      "explainer": "Not used: no training work (the branch's cost share is 0), so its weight is 0. 1, a typical project's, the default for a branch without evidence either way, 0.5 to 1.2."
+      "explainer": "How far the typical project's effect applies to the staff alumni's later work: 1 is typical, as fb_staff_work_dollars values it (a year of field work at its typical dollar). The template's range, 0.5 to 1.2 or 0.7 to 1.2, kept: alumni's roles and their employers' uptake differ from the typical project's. Reference class: the range the family's field-building rows take."
     },
     {
       "id": "ai_cf_misuse",
@@ -1779,7 +1873,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Not used: no training work (the branch's cost share is 0), so its weight is 0. 1, down to 0.5."
+      "explainer": "Share of the alumni's added work the field would not have got from someone else: the template's range kept. It describes whether a replacement would have taken the later role, a different question from the uplift share (the extra work the job causes beyond what the person would do anyway), so the two are not a double cut. Reference class: the family's field-building rows (the range the template gives staff and fellows alike); no study measures how often a replacement would have taken an alumnus's later role."
     },
     {
       "id": "ai_attribution_share_shared",
@@ -1903,26 +1997,59 @@
     },
     {
       "id": "fb_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "Field-building: this charity's share among those who worked for it",
       "format": "percent",
-      "value": {
-        "low": 0.5,
-        "best": 1,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Not used: no training work (the branch's cost share is 0), so its weight is 0. 1, down to 0.5."
+      "explainer": "1: the staff alumni's later work is valued after the uplift share (fb_staff_share_working), which is already the job's own part of it; no further split of credit with co-workers. (A formula, not an estimate.) The mobiliser's share still applies below.",
+      "formula": "1"
+    },
+    {
+      "id": "alumni_cap_share",
+      "section": "adjustments",
+      "label": "Staff alumni: cap, as a share of the result without them",
+      "format": "percent",
+      "explainer": "The shared cap on staff alumni (facts: catastrophe.alumni_cap_share, 30%, 10% to 50%; the owner's decision of 9 December 2026 to count them only at a small cap): the alumni's value cannot exceed this share of the value of this model's other routes.",
+      "formula": "@catastrophe.alumni_cap_share",
+      "range": {
+        "low": 0.1,
+        "high": 0.5,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "alumni_other_value",
+      "section": "adjustments",
+      "label": "Value of the model's other routes after every adjustment (healthy years, before the shared final factors)",
+      "format": "number",
+      "unit": "DALYs",
+      "formula": "w_ai * ai_evidence_adj * ai_counterfactual_adj * ai_attribution_share + w_bio * bio_evidence_adj * bio_counterfactual_adj * bio_attribution_share + w_nuclear * nuclear_evidence_adj * nuclear_counterfactual_adj * nuclear_attribution_share + w_climate * climate_evidence_adj * climate_counterfactual_adj * climate_attribution_share + w_pol * pol_evidence_adj * pol_counterfactual_adj * pol_attribution_share",
+      "explainer": "Each other route's value (w_*) times its own evidence, counterfactual and credit factors, summed: what the cap is a share of. Staff alumni are left out."
+    },
+    {
+      "id": "alumni_uncapped_value",
+      "section": "adjustments",
+      "label": "Value of the staff alumni route after the same adjustments, before the cap",
+      "format": "number",
+      "unit": "DALYs",
+      "formula": "w_fb * fb_evidence_adj * fb_counterfactual_adj * fb_attribution_share_shared * mobiliser_share",
+      "explainer": "The alumni's value (w_fb or w_al) times the factors they take, before the cap."
+    },
+    {
+      "id": "alumni_cap_k",
+      "section": "adjustments",
+      "label": "Staff alumni: share of their value kept after the cap",
+      "format": "percent",
+      "formula": "min(1, alumni_cap_share * alumni_other_value / alumni_uncapped_value)",
+      "explainer": "1 when the alumni's value is under alumni_cap_share of the other routes' value; below 1 when the cap binds. It scales the alumni's credit (not their deaths and years before adjustments), so the cap is taken on the value the result is built from."
     },
     {
       "id": "fb_attribution_share",
       "section": "adjustments",
       "label": "Field-building: share of credit used",
       "format": "percent",
-      "formula": "fb_attribution_share_shared * mobiliser_share",
+      "formula": "fb_attribution_share_shared * mobiliser_share * alumni_cap_k",
       "credit": "research",
-      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with those who carry out the result (docs/normalization.md 2.24). For a branch of the charity's own services, grants or purchases, drop mobiliser_share from the formula and set \"credit\": \"delivery\"."
+      "explainer": "The share among co-advocates times the mobiliser's share (docs/normalization.md 2.24), times alumni_cap_k: the cap on the staff alumni route (this branch counts staff alumni only)."
     },
     {
       "id": "evidence_adj",

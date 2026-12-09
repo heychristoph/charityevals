@@ -1,0 +1,30 @@
+# Audit: bulletin-of-the-atomic-scientists-charityevals, round 8 (scoped verification: staff-alumni family rule, 9 December 2026)
+Result: 5.369 years of healthy life per 1,000 dollars (0.005369 daly/$; range 0.6529-43.53, 0% of draws at or below zero, as audit-model prints them), was 4.130 (+30%). Verdict: fix needed.
+Verdict: fix needed
+Model-sha: 9ce13a50ae895cfbedac63a9259fd40f99cac4b346bcc5dd9ed9766fad2d4c0c
+Rules: 0.10.1
+Scope: only the change since the last passing audit: the staff-alumni rule (counterfactual career uplift only, valued at the model's own mix, capped at @catastrophe.alumni_cap_share; facts/catastrophe.json staff_* and alumni_cap_share; proposal 2026-12-03-catastrophic-risk-staff-alumni.md, Status: adopted), read with `git diff origin/main` of the model and write-up. Programmes, spending year and sources are as the last passing audit.
+Preflight: 2 blocking, both pre-existing (INV-4 hazard_harm_share; no gaps list); pre-existing low: prose types nuclear_cost_share as 45%. Preflight was killed for memory twice by other jobs; the third run completed.
+Previous round: no open high or medium from the last round; the only change since is this rule.
+
+Checks: rows and formulas as the rule says (people x share working x discounted later work-years x the shared work-year cost x wait discount; own-mix deaths and future per $1M; covid share where bio; animal harm side effect; bridge rows; mobiliser_share once; missing-data step once; cap once); the result with alumni_cap_share set to 0 equals the previous result; the result change is what the workers' notes say.
+- People: 3.56 people from $3.53M x (ai+bio+nuclear shares; climate 22% and other 15% left out) / $250k / 2.5; a media organisation, so its staff are journalists and editors (a weaker case for the uplift, noted as low in the write-up already: "most staff are hired from the field"); no stipends of note.
+- Cap and size: cap binds: uncapped 10,370 vs 0.3 x 24,320 = 7,296; alumni 23.1% of new; alumni_cap_share 0 gives 4.130 = old; own mix nuclear/bio/AI by cost share, covid share set.
+- Story: the last step is a residual, so the story still totals the result. Route, gap and write-up text name the route as modelled and agree with the rows.
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | medium | presentation | write-up, "What drives the result" / "Biggest uncertainties" | Figures typed in the write-up were not refreshed and now differ from the live model by 10-30% because the alumni route moved the result: "the result rises to about 19" with the Long-run set is now 23.4 (was 18.0 before); "from 1.0 to 42" is now 1.1 to 48 (tornado 1.149-47.57); "from 1.0 to 15" is now 1.2 to 16 (1.160-16.39). | Live values: scripts/audit-model.ts tornado and the Long-run set (discount_rate 0.001, never_started_weight 1) at the default settings; the typed Long-run figure matched the old model (cap 0) and not the new. | Retype the figures as listed, or replace them by live tokens where one exists. | typed Long-run figure 19% below the live one |
+| 2 | low | structure | fb_staff_share_working | The uplift anchor (a fellowship's alumni) fits a journalism organisation's staff less than a research one's; the 10% (3-25%) is the shared figure and the cap bounds it. | write-up Staff alumni paragraph | None needed; note that the cap, not the share, sets the result (uncapped 43% of the rest). | none |
+| 3 | low | presentation | story last step | The last story step is the residual "years of healthy life for each [life]"; it now also carries the staff alumni's years (their deaths are not in the life count above it), so the per-life figure reads high by the alumni's share (about +30% where the cap binds). The total still equals the result. | story steps: `× {result / (1000 * deaths_averted * ...)}`; alumni deaths sit in fb_staff_deaths_averted, outside deaths_averted | Add to that step's text "(the later work of staff who move on included)", as the idea models' story did. | wording only |
+| 4 | low | presentation | generated/distributions.json | The model's stored simulation is out of date (summaries.ts not run, as the workers noted). | preflight low | Run npx tsx scripts/summaries.ts at merge. | none |
+| 5 | low | source | staff_share_working (facts/catastrophe.json) and the route note | The anchor text says GovAI Annual Report 2025 (pp. 11-12) gives "about a third of their impact credited to the fellowship" (and the same words in the route note of the idea models). The report (fetched, PDF p. 12) has the 60% in a longer-term AI governance role a year after the fellowship and 81 fellows from 18,000 applications, but no "third" and no alumni-survey credit. | pdf text of https://cdn.governance.ai/GovAI_Annual_Report_2025.pdf, p. 12: 60% and 18,000 verified; "third" absent. The third is the figure govai-charityevals reads from GovAI's 2024 Form 990 Part III. | In the fact's source note (and the three idea models' route notes, where they repeat it) credit the third to GovAI's 2024 Form 990 Part III as govai-charityevals does, or drop it; keep the report for the 60%. | none (the 0.10 is a judgment; wording) |
+
+## Sources checked
+| Row | URL | Status | Note |
+|---|---|---|---|
+| staff_share_working (anchor) | https://cdn.governance.ai/GovAI_Annual_Report_2025.pdf | verified in part | PDF p. 12: "about 60% of our alumni have settled into a longer-term role in AI governance a year after their fellowship ended"; 81 fellows and 18,000 applications also there. The "about a third" credit is not in this report (finding on the anchor). The 0.10 is a judgment. |
+| staff_years_per_person, staff_years_until_effect | https://www.lesswrong.com/posts/8QjAnWyuE9fktPRgS/ai-safety-field-growth-analysis-2025 | not fetched | judgments anchored on the field's age and turnover; no tenure survey exists |
+
+## Drivers
+nuclear catastrophe cut per $1M, mobiliser_share, win_years_counted, missing_data_discount, nuclear death share; alumni add exactly the cap.

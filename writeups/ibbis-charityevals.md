@@ -36,15 +36,19 @@ Side effects: other benefits +5%. Screening also catches orders for toxins, and 
 
 IBBIS is raising money in small grants for named work, and Founders Pledge's 2023 recommendation was for funding its first three years (2024 to 2026). The next dollar counts at 60% of the past average.
 
+**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for IBBIS over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at IBBIS's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+
 ### What drives the result
 
-Pandemics that end humanity's future bring about half the result, mostly through the deaths of everyone then alive: by default the future of people not yet born does not count (lives that never start: 0%). Catastrophes the world survives bring about 37% and COVID-scale pandemics the rest. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 37. The budget estimate hardly matters: every dollar is valued at the same rate, so a larger or smaller budget changes the cost and the benefit alike.
+Pandemics that end humanity's future bring about half the result, mostly through the deaths of everyone then alive: by default the future of people not yet born does not count (lives that never start: 0%). Catastrophes the world survives bring about 37% and COVID-scale pandemics the rest. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 47. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result. The budget estimate hardly matters: every dollar is valued at the same rate, so a larger or smaller budget changes the cost and the benefit alike.
+
+Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
-- **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years: 0.52 to 7.3.
-- **How much a dollar of this work cuts the risk.** Rethink's figures are placeholders and the range runs ten times either way: about 1.3 to 13 for the pandemic figure.
-- **How much the next dollar does.** 26% to 95% of the past average: 1.0 to 3.8.
+- **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years: 0.59 to 8.3.
+- **How much a dollar of this work cuts the risk.** Rethink's figures are placeholders and the range runs ten times either way: about 1.5 to 15 for the pandemic figure.
+- **How much the next dollar does.** 26% to 95% of the past average: 1.2 to 4.3.
 - **How likely catastrophic pandemics are.** The superforecasters put an extinction-level pandemic at about a hundredth of the experts' chance.
 
 ### What isn't modelled
@@ -56,6 +60,8 @@ Pandemics that end humanity's future bring about half the result, mostly through
 ### How this model was checked
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit checked the figures against IBBIS's annual letter and its Manifund page and found one high issue: ten rows still carried the template's placeholder sources. They now cite the forecasting tournament and IBBIS's own pages. A medium issue was in this write-up: it said most of the result came from catastrophes the world survives, but about half comes from pandemics that end humanity's future. That was corrected. The low issues were fixed too: the evidence wording and fellows paid by their own programmes, now left out of IBBIS's cost. Round 2 passed with two low issues. Fellows may already be in the team of 10, so fewer are added, and Sentinel Bio's 2026 grant is now in the next-dollar note. A verification round checked those changes. The rounds are in audits/ibbis-charityevals/.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done and its findings fixed (the typed ranges recomputed).
 
 ### Sources
 

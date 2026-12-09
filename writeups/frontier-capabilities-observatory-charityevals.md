@@ -33,7 +33,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 |---|---|---|---|
 | Officials who see high-budget cyber-offence results fund and require defences before the capability spreads | modelled | 66% | the source's own aim; most of the value, at the misuse cut |
 | Now-vs-then and agent and AI R&D results inform loss-of-control decisions | modelled | 1% | about 2% of the value, at the misalignment cut |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 15% | +22% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
 | Developers pressed to test and secure before release | ruled out | 0 | the same change as the officials' route |
 | Funders put money into defences (philanthropic and public cyber-defence programmes) | ruled out | 0 | the same change as the officials' route |
 | Rules on access to the most capable models, export controls (a named measure) | left out | 2% | +3% by the family's calibration, no anchored chance |
@@ -59,12 +59,16 @@ Officials who see what a model can do with a large budget today, and how much be
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event, because an observatory that closes stops its demonstrations and briefings; a running one reaches {{row:scale_share_if_running}} of the hoped-for reach on average, since some stay small. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}. About one draw in five of the simulation is zero: the new charity closes.
 - **Harms and other good**: the race and the information the demonstrations give attackers take {{row:speedup_harm_share}} and {{row:hazard_harm_share}} of the value; good below catastrophic scale adds {{row:unmodelled_benefits_adj}}.
 
+**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from programme spending over the full cost of a year of the team's work) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+
 ### What drives the result
 
 - the chance of an AI catastrophe, the typical cut per dollar against misuse, the mobiliser's share and the years a cut counts (shared);
 - the share of the work on cyber misuse: for catastrophes the world survives, Rethink's typical project against misuse cuts deaths far more per dollar than its typical project against misalignment, so the cyber work, a quarter of the spending, gives almost all of the result;
 - how much decision-makers act on what they are shown;
 - how much of the cyber work the US and UK government evaluators and Palisade Research would show decision-makers anyway.
+
+The staff alumni route adds about 30% to the result (0.596 to 0.775 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -76,7 +80,7 @@ Officials who see what a model can do with a large budget today, and how much be
 ### What isn't modelled
 
 - Biological uplift demonstrations: left to their own initiative (no spending here).
-- Staff who go on to other AI-safety jobs (about +22% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
 - Rules on access to the most capable models and export controls informed by the results (about +3%, no anchored chance): left out.
 - The good of the work below catastrophic scale (ordinary cyberattacks, fraud, jobs) and of the work that doesn't bear on catastrophic risk: carried only by a 10% share for benefits not modelled.
 - How a demonstration changes decisions: a stand-in, the typical project's cut per dollar times a judged uptake, for the whole result.
@@ -87,6 +91,8 @@ Officials who see what a model can do with a large budget today, and how much be
 Built with the site's idea recipe on the catastrophic-risk template and checked by the mechanical preflight, then audited independently. A steelman route audit (2026-12-03) listed every route again from the source and the lenses and found nothing else to add; the routes table above records each, with staff who go on to other jobs left out pending a family rule.
 
 - **Round 1** (1 high, 2 medium, 6 low). High: the counterfactual missed the US government's own evaluator, CAISI, which publishes cyber assessments of new models, and applied one share to all the work although the cyber work carries the result; it is now judged for each part and weighted by value, the cyber part lower. Medium: the uptake judgment's best guess had been lowered for thin evidence and its ends restated the chance of staying small, both counted elsewhere, so it is now a typical project's; the observatory's share of the credit had counted Palisade Research and CivAI again after the counterfactual, so they are now only there. Lows: Palisade's cyber share corrected to about half, CivAI's pay total corrected, the harm anchors named, the boundary with the independent AI auditors idea stated, and the unused branches filed as the template says.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

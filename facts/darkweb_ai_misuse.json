@@ -1,0 +1,208 @@
+{
+  "id": "darkweb_ai_misuse",
+  "label": "Dark-web AI-capability monitoring: the figures its two alternative idea models (public series, confidential briefings) share: pay, compute, automation and the findings' relevance to catastrophe",
+  "rows": [
+    {
+      "id": "analyst_median_wage",
+      "domain": "positive",
+      "label": "Median pay of an information security analyst in the US (US dollars a year)",
+      "format": "usd",
+      "value": 129180,
+      "kind": "observed",
+      "source": {
+        "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: information security analysts",
+        "url": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm",
+        "quote": "The median annual wage for information security analysts was $129,180 in May 2025.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "The pay anchor for the analysts who review the pipeline's output and for the owner's and a threat-intelligence lead's time: the median annual wage of information security analysts in the United States, $129,180 (May 2025). Observed; the premium for forum-and-language specialists is analyst_pay_premium."
+    },
+    {
+      "id": "engineer_median_wage",
+      "domain": "positive",
+      "label": "Median pay of a software developer in the US (US dollars a year)",
+      "format": "usd",
+      "value": 135980,
+      "kind": "observed",
+      "source": {
+        "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: software developers",
+        "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+        "quote": "The median annual wage for software developers was $135,980 in May 2025.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "The pay anchor for the engineer who builds and maintains the crawlers, classifiers and test harness: the median annual wage of software developers in the United States, $135,980 (May 2025). Observed."
+    },
+    {
+      "id": "lawyer_median_wage",
+      "domain": "positive",
+      "label": "Median pay of a lawyer in the US (US dollars a year)",
+      "format": "usd",
+      "value": 159670,
+      "kind": "observed",
+      "source": {
+        "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: lawyers",
+        "url": "https://www.bls.gov/ooh/legal/lawyers.htm",
+        "quote": "The median annual wage for lawyers was $159,670 in May 2025.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "The pay anchor for legal review (buying from and publishing about criminal markets, data-sharing agreements): the median annual wage of lawyers in the United States, $159,670 (May 2025). Observed. Counsel is bought as a fraction of a work-year."
+    },
+    {
+      "id": "pay_premium",
+      "domain": "positive",
+      "label": "Specialist pay against the median (multiple)",
+      "format": "number",
+      "value": {
+        "low": 0.9,
+        "best": 1.1,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "explainer": "Analysts who read Russian-, Chinese- and English-language forums with operational-security skill, and engineers who build crawlers for hostile sites, are scarcer than the median information security analyst or developer; a small nonprofit also pays below industry. Our judgment, no published pay survey for this niche: 1.1, from 0.9 (nonprofit pay) to 1.5 (a commercial-firm salary)."
+    },
+    {
+      "id": "engineer_fte_year_1",
+      "domain": "positive",
+      "label": "Engineers hired in the first year (full-time)",
+      "format": "number",
+      "value": {
+        "low": 0.3,
+        "best": 0.7,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "explainer": "The crawling, classification and test-harness build is mostly an engineer's work, with the owner's part (owner_build_share) beside it: 0.7 of a work-year at the best guess, from 0.3 (the owner builds nearly all) to 1.5 (crawling hostile, changing sites takes longer than planned). Our judgment."
+    },
+    {
+      "id": "analyst_fte_year_1",
+      "domain": "positive",
+      "label": "Analysts hired in the first year (full-time)",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 0.75,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "explainer": "A threat-intelligence analyst who knows the forums and markets sets up the collection, labels the validation sample the classifiers are checked against and writes the handling rules; one hire part-way into the year. Our judgment."
+    },
+    {
+      "id": "manual_work_fte",
+      "domain": "positive",
+      "label": "Analysts and evaluators the same output would need if done by hand (full-time)",
+      "format": "number",
+      "value": {
+        "low": 2,
+        "best": 3,
+        "high": 5
+      },
+      "kind": "judgment",
+      "explainer": "The earlier plan's staffing, three analysts and evaluators who read Russian-, Chinese- and English-language forums and Telegram markets, track offerings, prices and buyers' feedback and test the tools against frontier and open-weight baselines. It is the yardstick the automation share is applied to, not a staffing. A plain judgment, 3 (2 to 5), with no public staffing figure for a comparable series; we found no published analyst headcount for Flare's, Halcyon's, KELA's or Flashpoint's research teams. Reference class: the owner's earlier plan, which budgeted 3 analysts plus evaluators inside a $6 million five-year total (about $2.9 million a year by hand), well above what 3 analysts cost at the pay and load used here (roughly half a million to $0.7 million a year), so 3 is not the favourable end; 2 would lower the result by about a fifth and 5 raise it by about a quarter."
+    },
+    {
+      "id": "compute_year_1",
+      "domain": "positive",
+      "label": "AI compute for the build and first runs (US dollars)",
+      "format": "usd",
+      "value": {
+        "low": 5000,
+        "best": 15000,
+        "high": 60000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Anthropic, Claude API pricing (platform.claude.com/docs/en/about-claude/pricing)",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "quote": "Claude Sonnet 5.5 | $2 / MTok | ... | $10 / MTok",
+        "note": "Claude Haiku 5.5 $0.10 / $0.50 per MTok ($0.05 / $0.25 in the Batch API, a 50 percent discount); Claude Opus 5.5 $4 / $20; Claude Sonnet 5.5 $2 / $10.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "Our judgment: building the pipeline and validating it on a labelled sample means re-running classifiers and test suites several times. At published prices a classification run over a million posts of 1,500 tokens on Claude Haiku 5.5 in the Batch API costs about $75 for input (the table's $0.05 per million) and little for output; a tool-test run of 300,000 input and 30,000 output tokens costs about $0.90 on Claude Sonnet 5.5 ($2 and $10 per million) and about $1.80 as a frontier baseline on Claude Opus 5.5 ($4 and $20)."
+    },
+    {
+      "id": "data_licences_per_year",
+      "domain": "positive",
+      "label": "Commercial data access where crawling is not enough (US dollars a year)",
+      "format": "usd",
+      "value": {
+        "low": 0,
+        "best": 40000,
+        "high": 200000
+      },
+      "kind": "judgment",
+      "explainer": "A research licence to a commercial dark-web collection for the closed forums the crawlers cannot enter. No published price list: the best guess is one small licence, from none (the crawlers do it all) to two commercial licences. Our judgment."
+    },
+    {
+      "id": "test_purchases_per_year",
+      "domain": "positive",
+      "label": "Test purchases of the services themselves (US dollars a year)",
+      "format": "usd",
+      "value": {
+        "low": 3000,
+        "best": 10000,
+        "high": 30000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "The Register (25 November 2025), Lifetime access to AI-for-evil WormGPT 4 costs just $220 (on Palo Alto Networks Unit 42's research)",
+        "url": "https://www.theregister.com/2025/11/25/wormgpt_4_evil_ai_lifetime_cost_220_dollars/",
+        "quote": "Lifetime access to AI-for-evil WormGPT 4 costs just $220",
+        "note": "Subscriptions from $50 a month.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "About 30 purchases a year at the best guess: WormGPT 4 sells at $50 a month or $220 for life (the register's report of Unit 42), AI-built ransomware kits at $400 to $1,200 (Anthropic's August 2025 report). Half this in the first year."
+    },
+    {
+      "id": "automated_quality",
+      "domain": "positive",
+      "label": "Quality of automated findings against analysts' own, as a multiple",
+      "format": "number",
+      "value": {
+        "low": 0.6,
+        "best": 0.9,
+        "high": 1.0
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: classification by language models matched analysts closely on one forum sample (accuracy 96.23%, precision 90%, recall 88.2%, arXiv 2408.03354), but missed and mislabelled items, agents' reports on half-working tools and sampling of closed forums are less reliable than a specialist's, and decision makers may trust them less; analysts' review (review_fte) recovers most of it. 0.9 at the best guess, from 0.6 to 1.0 (no loss). No benchmark of agents testing criminal tools."
+    },
+    {
+      "id": "open_weight_effort_share",
+      "domain": "share",
+      "label": "Share of the work on openly distributed uncensored models and Tor-hosted assistants",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Resecurity (18 December 2025), DIG AI: uncensored darknet AI assistant at the service of criminals and terrorists",
+        "url": "https://www.resecurity.com/en/blog/article/dig-ai-uncensored-darknet-ai-assistant-at-the-service-of-criminals-and-terrorists",
+        "quote": "DIG AI doesn't require an account and can be accessed via the Tor browser in just a few clicks.",
+        "note": "Identified on 29 September 2025; use by malicious actors rose in the fourth quarter of 2025.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The version modelled tracks what illicit actors can do with AI in both the places they get it: the paid tools on dark-web and Telegram markets, and the openly distributed uncensored and fine-tuned open-weight models (abliterated models) and free Tor-hosted assistants that they use: DIG AI (the source) is one of the latter, a free assistant on Tor that by its author's account runs on a commercial model, so nearer the market tools than an open-weight model; Resecurity's report also describes open-source models fine-tuned and jailbroken for illegal content, the open-weight case, without naming them. The owner's pitch, \"what illicit actors can actually do with AI\", covers both. The open part needs no test purchases (less legal risk, no payments to criminals) and is where chemical or biological uplift would show first. A third of the work, our judgment, 15% to 50%: the markets stay the core, since that is where offerings, prices and buyers can be tracked over time."
+    },
+    {
+      "id": "open_weight_relevant_share",
+      "domain": "share",
+      "label": "Share of the findings on uncensored open-weight models and Tor-hosted assistants that bear on catastrophic risk",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.15,
+        "high": 0.4
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Wallace et al. (OpenAI, 2025), Estimating Worst-Case Frontier Risks of Open-Weight LLMs, arXiv:2508.03153",
+        "url": "https://arxiv.org/abs/2508.03153",
+        "quote": "MFT gpt-oss underperforms OpenAI o3, a model that is below Preparedness High capability level for biorisk and cybersecurity. Compared to open-weight models, gpt-oss may marginally increase biological capabilities but does not substantially advance the frontier.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The same question as catastrophe_relevant_share for the open part: what share of what is found about the uncensored models and assistants illicit actors use bears on catastrophes that kill over a tenth of people. Anchored on a count: of the documented uncensored assistants and maliciously fine-tuned open models, none shows chemical, biological or autonomous-attack help. DIG AI, the free Tor-hosted assistant Resecurity documents, offers explosives, fraud and abuse-material help, and by its author's account runs on a commercial model (\"ChatGPT Turbo\"); Resecurity's report describes open-source models fine-tuned and jailbroken for illegal content, not for weapons; and OpenAI's worst-case malicious fine-tuning of its open-weight gpt-oss for biology and cyber (the source) found it below its High threshold and not substantially beyond other open-weight models. So parity with the markets' 10%, plus a premium for being nearer the frontier and a fatter upper tail if an uncensored open model does give such help: 15%, our judgment, 3% to 40%."
+    }
+  ]
+}

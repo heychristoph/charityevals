@@ -14,7 +14,7 @@
     "url": "https://coefficientgiving.org/tailwind/initiatives/#threat-modeling-institute",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: Coefficient Giving lists a threat modeling institute among its Tailwind initiatives. This model follows the source's version, placed by us in London: a new research charity of two founders and about {{row:research_staff}} researchers and editors that writes threat models of seven underdeveloped AI threats (long-horizon agents, AI improving itself, AI agents colluding, manipulation, secret loyalties, power concentration, gradual disempowerment) and peer-reviews, synthesises and communicates the field's threat models to AI companies and governments. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its ranges, so the result is mostly uncertainty: it rests on shared forecasts of AI catastrophe and a typical project's cut in that risk, since no one has measured what a threat model does to it. Under the shared figures almost all of the value comes from the clearing house's review of the field's biological and cyber misuse threat models (its policy-facing biological reviews counted as pandemic work), because a typical project against misuse or pandemics cuts far more deaths per dollar than one against misalignment; the seven in-house threat models carry only {{row:inhouse_value_share}} of the AI work's value at the defaults. The biggest swings are the chance of an AI catastrophe, that misuse cut per dollar, the share of the work on misuse threat models, and how much of the clearing house's misuse work others (the UK and US AI security institutes, the Frontier Model Forum, GovAI, the companies themselves) would do anyway and how much credit its syntheses earn; with no charity's data yet, the result carries the site's missing-data discount.",
+  "summary": "An idea, not a charity: Coefficient Giving lists a threat modeling institute among its Tailwind initiatives. This model follows the source's version, placed by us in London and sized by us (the source gives no budget, team or place): a new research charity of a director, about {{row:researchers_fte}} full-time researchers and editors and half an operations post, at UK research-charity pay, delivering threat models partly drafted by AI agents with expert review (agents draft, people check and correct; this delivery is our version, not the source's), of seven underdeveloped AI threats (long-horizon agents, AI improving itself, AI agents colluding, manipulation, secret loyalties, power concentration, gradual disempowerment) and peer-reviews, synthesises and communicates the field's threat models to AI companies and governments. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, counting the chance the new charity fails, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on its ranges, so the result is mostly uncertainty: it rests on shared forecasts of AI catastrophe and a typical project's cut in that risk, since no one has measured what a threat model does to it. Under the shared figures almost all of the value comes from the clearing house's review of the field's biological and cyber misuse threat models (its policy-facing biological reviews counted as pandemic work), because a typical project against misuse or pandemics cuts far more deaths per dollar than one against misalignment; the seven in-house threat models carry only {{row:inhouse_value_share}} of the AI work's value at the defaults. Staff who later work elsewhere in AI safety are counted by the site's family rule, only for the extra field work the job causes and capped at {{row:alumni_cap_share}} of the rest. The biggest swings are the chance of an AI catastrophe, that misuse cut per dollar, the share of the work on misuse threat models, and how much of the clearing house's misuse work others (the UK and US AI security institutes, the Frontier Model Forum, GovAI, the companies themselves) would do anyway and how much credit its syntheses earn; with no charity's data yet, the result carries the site's missing-data discount.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Threat modeling institute, an idea for a new charity (2026)",
@@ -58,6 +58,18 @@
       "url": "https://gradual-disempowerment.ai/",
       "type": "study",
       "note": "The gradual disempowerment threat model the source names."
+    },
+    {
+      "title": "Epoch AI, Epoch Impact Report 2025 (16 January 2026)",
+      "url": "https://epoch.ai/blog/epoch-impact-report-2025",
+      "type": "data",
+      "note": "Comparable research organisation: 21 full-time staff and $5 million spent in 2025 (+70% from 2024), about $240,000 a head with compute (fetched 2026-12-09)."
+    },
+    {
+      "title": "Alpenglow Group Limited (Centre for Long-Term Resilience), accounts to 30 November 2025, Companies House",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/12308171/filing-history",
+      "type": "data",
+      "note": "Comparable London policy charity: 19 staff on average in 2025 (15 in 2024), spending of about £2.2 million built from staff numbers and advertised pay; the accounts PDF itself was not opened (the filing page lists no figures)."
     }
   ],
   "sections": [
@@ -109,26 +121,63 @@
       "explainer": "The shared span every idea model counts (facts: new_charity.years_counted): the dollar donated is a dollar of the new charity's budget over its first five years, the years seed money and early grants pay for."
     },
     {
-      "id": "budget_year_1",
+      "id": "usd_per_gbp",
       "section": "cost",
-      "label": "Budget in the first year (US dollars)",
-      "format": "usd",
-      "formula": "@new_charity.budget_year_1",
-      "explainer": "The shared first-year budget of a newly founded charity (facts: new_charity.budget_year_1), {{row:budget_year_1}}: the founding year, when the two founders incorporate, raise the first grants, recruit the research team and draft the first threat models. At London pay it buys about one founder-year (two founders for part of the year), so the model assumes the in-house threat models come from year two, later than the source's hope of several in the first year; its range runs up to $300,000, a founding year with both founders paid in full. The source gives no budget, so the shared figure stands."
+      "label": "US dollars per pound (2025 average)",
+      "format": "number",
+      "formula": "@fx.usd_per_gbp_2025",
+      "explainer": "The site's shared 2025 exchange rate (facts: fx)."
     },
     {
-      "id": "fixed_costs_at_scale",
+      "id": "employer_oncost",
       "section": "cost",
-      "label": "Yearly fixed costs once running (US dollars)",
-      "format": "usd",
-      "formula": "@new_charity.fixed_costs_at_scale",
-      "explainer": "The shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale, from incubated charities' accounts in years 2 to 5), {{row:fixed_costs_at_scale}}: here the two founders (a director who convenes and briefs, and a research lead who edits the threat models), operations, a small London office and travel. At London research pay the founders take most of it: about $150,000 each with employer costs at a mid-level research salary, up to the $218,000 a research FTE costs Forethought in Oxford (£1.62 million for 9.73 research FTE in its 2026 budget), which puts two founders, operations and an office near the shared figure's high end; the range (to $700,000) covers that."
+      "label": "Employer costs on top of salary (multiple)",
+      "format": "multiple",
+      "explainer": "The shared employer-cost multiple on pay (facts: forecasting_org.oncost_factor, 1.25): UK employer National Insurance, pension and benefits.",
+      "formula": "@forecasting_org.oncost_factor"
     },
     {
-      "id": "research_staff",
+      "id": "director_fte",
       "domain": "positive",
       "section": "cost",
-      "label": "Researchers and editors on the payroll once at full size (full-time equivalents)",
+      "label": "Director (full-time equivalents at full size)",
+      "format": "number",
+      "value": {
+        "low": 0.8,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "unit": "FTE",
+      "explainer": "In London (the source names no place; ours, near the UK AI Security Institute, GovAI and Forethought; pay and prices in pounds at the 2025 rate). One director who runs the charity, raises money and briefs companies and governments: 1.0 FTE. The source's 'two founders' are the director and the research lead (the research lead is in the researcher FTE below). Founders' or owner's unpaid time would count at fair value; none is assumed unpaid. 0.8 to 1: a part-time first hire."
+    },
+    {
+      "id": "director_salary_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Director salary (pounds a year)",
+      "format": "number",
+      "value": {
+        "low": 80000,
+        "best": 95000,
+        "high": 120000
+      },
+      "kind": "estimate",
+      "unit": "gbp",
+      "source": {
+        "title": "Centre for Long-Term Resilience, job adverts : biosecurity policy adviser £63.4k to £80k (2024), AI policy manager or senior manager £65,388 to £93,723, strategic communications lead £80,000 to £90,000, operations associate £55,000",
+        "url": "https://web.archive.org/web/20240623013109/https://www.longtermresilience.org/post/we-are-hiring-for-a-biosecurity-policy-adviser-deadline-8-march-2024",
+        "quote": "£63.4k to £80k, depending on experience.",
+        "retrieved": "2026-11-14",
+        "note": "The live page now returns 404 (9 Dec 2026); the URL is the Wayback Machine snapshot of 23 June 2024, which lists it but which we could not open through our proxy: to check against the archived page. The other adverts are listed with their links in centre-for-long-term-resilience-charityevals (avg_salary_gbp)."
+      },
+      "explainer": "Our estimate: the top of CLTR's senior advertised pay (an AI policy senior manager £65,388 to £93,723; a strategic communications lead £80,000 to £90,000), a little above it for the head of a new organisation, up to £120,000 for a candidate leaving a lab or a government role."
+    },
+    {
+      "id": "researchers_fte_unautomated",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Researchers and editors the work would need with no AI drafting (FTE)",
       "format": "number",
       "value": {
         "low": 3,
@@ -140,18 +189,178 @@
       "source": {
         "title": "Forethought, 2025 fundraiser (2026 budget table)",
         "url": "https://www.forethought.org/2025-fundraiser",
-        "quote": "Budget table showing Forethought's 2026 baseline ($4.1m) and expansion ($5.1m) scenarios ... headcount projections of 12.93 and 16.02 FTE respectively",
+        "quote": "headcount projections of 12.93 and 16.02 FTE respectively",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Beyond the two founders: researchers who write the in-house threat models (the source names seven: long-horizon agentic operation, recursive self-improvement, collusion between AI agents, manipulation, secret loyalties, paths to power concentration, gradual disempowerment), each taking one or two over the years counted, plus an editor who runs the clearing house's peer review and synthesis. Four, our judgment, 3 to 6: Two comparable research charities: Forethought in Oxford budgets $4.1 million for about 13 full-time staff in 2026 on a broader agenda, and Palisade Research, a small AI-risk research and demonstration charity in its second year, spent $1.51 million in 2024 (Form 990), about the full-size budget here ({{row:later_year_budget}} a year with the ramp-up); the source's aim of several mature threat models within a year or two needs at least three full-time researchers."
+      "explainer": "The earlier plan's team: four researchers and editors (3 to 6) writing the in-house threat models of the seven threats and running the clearing house's reviews by hand. Anchor: Forethought budgets about 13 full-time staff on a broader agenda; CLTR averaged 19 staff in the year to November 2025 (Companies House, note 3). Our judgment."
     },
     {
-      "id": "cost_per_researcher_year",
+      "id": "ai_draft_share",
+      "domain": "share",
       "section": "cost",
-      "label": "Cost of a researcher-year (US dollars)",
+      "label": "Share of the researchers' drafting work that AI agents do",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "AI-drafted delivery is our version, not the source's (the source says nothing of how the work is done); the idea's owner builds AI-agent tools, so we hold it to the evidence rather than to his plan. Agents read the literature, draft each threat model's pathways and write first syntheses of others' models; people set the structure, check every claim and write the judgments. 30%, our judgment, 10% to 80%. Reference class: measured effects of AI on experienced experts' own work. METR's randomised trial of 16 experienced open-source developers on their own repositories found them 19% slower with AI tools (Becker et al. 2025, https://arxiv.org/abs/2507.09089), although they believed it had made them 20% faster; METR itself now calls that result historical for today's tools, and its trend of agents completing ever longer software tasks (Kwa et al. 2025, https://arxiv.org/abs/2503.14499) points the other way. Nothing measures agents drafting threat models, which need sourced judgments about novel threats, so we take well under half of the drafting (reading the literature, first drafts of pathways) and a low end near today's measured no-gain."
+    },
+    {
+      "id": "review_time_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the automated drafting work that people still spend reviewing and correcting",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.35,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Automated does not mean free: every draft is read, checked against sources and corrected by a researcher. 35%, our judgment, 20% to 60% (at 60% the agents save little). No published measure for threat models; judgment, no anchor."
+    },
+    {
+      "id": "researchers_fte",
+      "section": "cost",
+      "label": "Researchers and editors on the payroll once at full size (FTE)",
+      "format": "number",
+      "formula": "researchers_fte_unautomated * (1 - ai_draft_share * (1 - review_time_share))",
+      "explainer": "The hand-written team less the work agents do, net of review: {{row:researchers_fte}} FTE at the best guesses, against {{row:researchers_fte_unautomated}} without AI drafting.",
+      "unit": "FTE"
+    },
+    {
+      "id": "researcher_salary_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Researcher or editor salary (pounds a year)",
+      "format": "number",
+      "value": {
+        "low": 63400,
+        "best": 75000,
+        "high": 93700
+      },
+      "kind": "estimate",
+      "unit": "gbp",
+      "source": {
+        "title": "Centre for Long-Term Resilience, job adverts : biosecurity policy adviser £63.4k to £80k (2024), AI policy manager or senior manager £65,388 to £93,723, strategic communications lead £80,000 to £90,000, operations associate £55,000",
+        "url": "https://web.archive.org/web/20240623013109/https://www.longtermresilience.org/post/we-are-hiring-for-a-biosecurity-policy-adviser-deadline-8-march-2024",
+        "quote": "£63.4k to £80k, depending on experience.",
+        "retrieved": "2026-11-14",
+        "note": "The live page now returns 404 (9 Dec 2026); the URL is the Wayback Machine snapshot of 23 June 2024, which lists it but which we could not open through our proxy: to check against the archived page. The other adverts are listed with their links in centre-for-long-term-resilience-charityevals (avg_salary_gbp)."
+      },
+      "explainer": "Our estimate from the advertised pay for policy and research managers at a London AI-policy charity (£63.4k to £93.7k, about £75,000 in the middle). Researchers who review and correct AI drafts are the experienced end, not juniors."
+    },
+    {
+      "id": "ops_fte",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Operations and finance (FTE)",
+      "format": "number",
+      "value": {
+        "low": 0.3,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "unit": "FTE",
+      "explainer": "Half a person for accounts, payroll, grants and events; our judgment, 0.3 to 1."
+    },
+    {
+      "id": "ops_salary_gbp",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Operations salary (pounds a year)",
+      "format": "number",
+      "value": {
+        "low": 45000,
+        "best": 55000,
+        "high": 62000
+      },
+      "kind": "estimate",
+      "unit": "gbp",
+      "source": {
+        "title": "Centre for Long-Term Resilience, job adverts : biosecurity policy adviser £63.4k to £80k (2024), AI policy manager or senior manager £65,388 to £93,723, strategic communications lead £80,000 to £90,000, operations associate £55,000",
+        "url": "https://web.archive.org/web/20240623013109/https://www.longtermresilience.org/post/we-are-hiring-for-a-biosecurity-policy-adviser-deadline-8-march-2024",
+        "quote": "£63.4k to £80k, depending on experience.",
+        "retrieved": "2026-11-14",
+        "note": "The live page now returns 404 (9 Dec 2026); the URL is the Wayback Machine snapshot of 23 June 2024, which lists it but which we could not open through our proxy: to check against the archived page. The other adverts are listed with their links in centre-for-long-term-resilience-charityevals (avg_salary_gbp)."
+      },
+      "explainer": "CLTR advertised an operations associate at £55,000 ; our estimate, £45,000 to £62,000."
+    },
+    {
+      "id": "office_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Office or co-working space in London (US dollars a year)",
       "format": "usd",
-      "formula": "@catastrophe.cost_per_work_year",
-      "explainer": "The shared cost of a year of full-time work on catastrophic risks (facts: catastrophe.cost_per_work_year), {{row:cost_per_researcher_year}}, pay with employer costs and the share of office and travel that grows with staff. Forethought's 2026 budget, $4.1 million for 12.93 full-time equivalents, comes to about $317,000 each, inside its range."
+      "value": {
+        "low": 10000,
+        "best": 30000,
+        "high": 70000
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: a few desks in a shared London office at a few hundred pounds a desk a month (about 6 desks), or remote with a small hub; to check against a price list."
+    },
+    {
+      "id": "admin_legal_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Audit, accounts, insurance, legal and payroll services (US dollars a year)",
+      "format": "usd",
+      "value": {
+        "low": 20000,
+        "best": 35000,
+        "high": 70000
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment for a UK charity of this size: a charity audit or independent examination, accountants, insurance, legal work on grants and data agreements. 35,000, 20,000 to 70,000."
+    },
+    {
+      "id": "fixed_costs_at_scale",
+      "section": "cost",
+      "label": "Yearly fixed costs once running (US dollars)",
+      "format": "usd",
+      "formula": "(director_fte * director_salary_gbp + ops_fte * ops_salary_gbp) * employer_oncost * usd_per_gbp + office_per_year + admin_legal_per_year",
+      "explainer": "Built from typed rows, replacing the shared fixed costs of a new charity (facts: new_charity.fixed_costs_at_scale, $400,000, which assume two founders): the director and operations at UK pay with employer costs, the office and the administrative services: {{row:fixed_costs_at_scale}}."
+    },
+    {
+      "id": "researcher_pay_per_year",
+      "section": "cost",
+      "label": "Researchers and editors, pay with employer costs (US dollars a year)",
+      "format": "usd",
+      "formula": "researchers_fte * researcher_salary_gbp * employer_oncost * usd_per_gbp",
+      "explainer": "Researcher FTE times salary times employer costs: {{row:researcher_pay_per_year}} a year at full size."
+    },
+    {
+      "id": "agent_compute_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "AI compute for drafting, synthesis and checking (US dollars a year)",
+      "format": "usd",
+      "value": {
+        "low": 10000,
+        "best": 40000,
+        "high": 150000
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: agents drafting each in-house threat model through many reading, drafting and checking passes (seven models over the years) and first syntheses of some 20 outside threat models a year, at large models' list prices of a few dollars per million input tokens and about fifteen per million output (to check against the provider's price page; not fetched). Tens of thousands of dollars a year, up to $150,000 if agents run long tool-using loops. Nothing is free because it is automated."
+    },
+    {
+      "id": "data_tools_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Literature access, tools and hosting (US dollars a year)",
+      "format": "usd",
+      "value": {
+        "low": 3000,
+        "best": 8000,
+        "high": 20000
+      },
+      "kind": "judgment",
+      "explainer": "Journal and database access, reference tools and hosting for the clearing house's published syntheses: our judgment."
     },
     {
       "id": "review_convening_per_year",
@@ -172,8 +381,8 @@
       "section": "cost",
       "label": "Yearly programme costs, years 2 to 5 (US dollars)",
       "format": "usd",
-      "formula": "research_staff * cost_per_researcher_year + review_convening_per_year",
-      "explainer": "The costs that grow with the work: the research staff at the shared cost of a researcher-year, plus the clearing house's paid reviews and convenings."
+      "formula": "researcher_pay_per_year + agent_compute_per_year + data_tools_per_year + review_convening_per_year",
+      "explainer": "The costs that grow with the work: the researchers and editors, AI compute, tools, and the outside expert reviewers and convenings that check the AI-drafted threat models."
     },
     {
       "id": "later_years_scale_share",
@@ -184,12 +393,40 @@
       "explainer": "The shared growth of a new charity into its full budget (facts: new_charity.later_years_scale_share): hiring the researchers takes time, so years two to five average less than the full size. The source gives no plan of its own."
     },
     {
+      "id": "year1_scale",
+      "domain": "share",
+      "section": "cost",
+      "label": "Year one against the full-size budget",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.5,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Ambitious Impact, CEA template of its 2026 idea reports: fixed costs in the first year ($130,000) against at scale ($280,000)",
+        "url": "https://docs.google.com/spreadsheets/d/1i3RAtRytLMSrSRFB6mHGxRI6B2XDS2Ok1fiKniOszwk/edit",
+        "cell": "Main CEA!B21:B22",
+        "retrieved": "2026-11-28"
+      },
+      "explainer": "Replaces the shared first-year figure ($130,000): founding, hiring and drafting the first models, at about half the full-size budget (Ambitious Impact's template has $130,000 in year one against $280,000 at scale, 46%); 35% to 70%. Our judgment."
+    },
+    {
+      "id": "budget_year_1",
+      "section": "cost",
+      "label": "Budget in the first year (US dollars)",
+      "format": "usd",
+      "formula": "(fixed_costs_at_scale + variable_costs_later_years) * year1_scale",
+      "explainer": "Built from the typed rows, replacing the shared first-year budget: the full-size budget times {{row:year1_scale}}: {{row:budget_year_1}}. The in-house threat models come from year two."
+    },
+    {
       "id": "later_year_budget",
       "section": "cost",
       "label": "Budget in each of years 2 to 5 (US dollars)",
       "format": "usd",
       "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
-      "explainer": "The full-size budget (the shared fixed costs plus the programme's own costs) times the later years' average size."
+      "explainer": "The full-size budget (fixed costs plus the programme's own costs) times the later years' average size."
     },
     {
       "id": "total_expenses",
@@ -261,19 +498,49 @@
       "explainer": "The shared chance of success for a new organisation (facts: meta.success_chance_new_org) over the shared chance it keeps running (new_charity.survival_chance): of the new charities that keep going, some reach the size and credibility hoped for and some stay small. The closing itself is the success step's single event, so the expected success is the one shared chance."
     },
     {
+      "id": "ai_draft_quality",
+      "domain": "share",
+      "section": "reach",
+      "label": "Quality of AI-drafted threat models against hand-written ones, after review (share)",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.65,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "The reviewed threat models are worth this share of the hand-written ones the same money's work would otherwise be valued as: errors, shallow causal pathways and false confidence that review misses. 65%, our judgment, 40% to 100%; no measure for threat models. Same reference class as ai_draft_share: measured experienced-expert trials show no net gain to slower work, so we do not start near parity."
+    },
+    {
+      "id": "human_equivalent_ratio",
+      "section": "reach",
+      "label": "Cost of the same output written by hand against the cost with AI drafting (multiple)",
+      "format": "multiple",
+      "formula": "((director_fte * director_salary_gbp + ops_fte * ops_salary_gbp + researchers_fte_unautomated * researcher_salary_gbp) * employer_oncost * usd_per_gbp + office_per_year + admin_legal_per_year + data_tools_per_year + review_convening_per_year) / (fixed_costs_at_scale + variable_costs_later_years)",
+      "explainer": "What the output would cost with no AI drafting (the hand-written team, no compute) over the cost here at full size: {{row:human_equivalent_ratio}}."
+    },
+    {
+      "id": "delivery_output_adj",
+      "section": "reach",
+      "label": "Work dollars per dollar spent, from AI-drafted delivery",
+      "format": "multiple",
+      "formula": "1 + (human_equivalent_ratio - 1) * ai_draft_quality",
+      "explainer": "The work is valued as typical field work per dollar at the field's cost of a work-year (about $250,000); a team that gets the same threat models for less money delivers more such work per dollar. {{row:delivery_output_adj}} at the best guesses, 1 if nothing is saved or the drafts are worthless."
+    },
+    {
       "id": "ai_work_dollars",
       "section": "reach",
       "label": "Dollars of AI threat-modelling work, if the charity keeps going (US dollars)",
       "format": "usd",
-      "formula": "cost_total * ai_cost_share * scale_share_if_running",
-      "explainer": "The budget over the five years counted times the share a running new charity achieves of what it hoped: the dollars of work valued at the typical project's cut below."
+      "formula": "cost_total * ai_cost_share * scale_share_if_running * delivery_output_adj",
+      "explainer": "The budget over the five years counted times the share a running new charity achieves of what it hoped, times the work AI-drafted delivery adds per dollar (delivery_output_adj): the dollars of work valued at the typical project's cut below."
     },
     {
       "id": "bio_work_dollars",
       "section": "reach",
       "label": "Dollars of policy-facing biological synthesis, if the charity keeps going (US dollars)",
       "format": "usd",
-      "formula": "cost_total * bio_cost_share * scale_share_if_running",
+      "formula": "cost_total * bio_cost_share * scale_share_if_running * delivery_output_adj",
       "explainer": "As ai_work_dollars, for the pandemic branch: the budget's policy-facing biological share times the share a running new charity achieves of what it hoped."
     },
     {
@@ -1160,6 +1427,109 @@
       "explainer": "Unused (no training programme): points at the AI area."
     },
     {
+      "id": "fb_staff_years_per_person",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Staff alumni: years a person spends on the payroll",
+      "format": "number",
+      "unit": "years",
+      "explainer": "Average years a person works here inside the years counted: staff turnover at small nonprofits (about 2 to 4 years). Our judgment.",
+      "formula": "@catastrophe.staff_years_per_person",
+      "range": {
+        "low": 1.5,
+        "high": 4,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "fb_staff_cost_per_work_year",
+      "section": "effect",
+      "label": "Staff alumni: the charity own full cost of a staff work-year (US dollars)",
+      "format": "usd",
+      "formula": "(fixed_costs_at_scale + variable_costs_later_years) / (director_fte + researchers_fte + ops_fte)",
+      "explainer": "Family rule (9 December 2026): the model's own full budget per FTE, not the shared field cost of a work-year ($250,000), since this model types its own team pay: {{row:fb_staff_cost_per_work_year}}."
+    },
+    {
+      "id": "fb_staff_people",
+      "section": "effect",
+      "label": "Staff alumni: people employed over the years counted",
+      "format": "number",
+      "formula": "program_expenses / fb_staff_cost_per_work_year / fb_staff_years_per_person * scale_share_if_running",
+      "explainer": "Programme spending over the full cost of a work-year is the work-years employed; over the years each stays, times the share a running charity reaches: {{row:fb_staff_people}} people."
+    },
+    {
+      "id": "fb_staff_share_working",
+      "domain": "share",
+      "section": "effect",
+      "label": "Staff alumni: extra field work the job causes, share of their later work-years",
+      "format": "percent",
+      "explainer": "The counterfactual uplift only (the extra field work the job here causes beyond what they would do anyway); the rest of their later work is their next employer's and credited there. 10%, our judgment, 3% to 25%: GovAI credits its fellowship with about a third of its alumni's later impact (GovAI Annual Report 2025, pp. 11-12), but staff are mostly hired from the field already.",
+      "formula": "@catastrophe.staff_share_working",
+      "range": {
+        "low": 0.03,
+        "high": 0.25,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "fb_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Staff alumni: years until they do the added work",
+      "format": "number",
+      "unit": "years",
+      "explainer": "They leave years after the gift: staff turnover at small nonprofits is about two to four years (the reference class: how long a person stays at a small research charity), and a later employer's work takes a year or two more to start. 4 years, our judgment, 2 (leaving early to a government or lab role) to 7 (a slow move into field work).",
+      "formula": "@catastrophe.staff_years_until_effect",
+      "range": {
+        "low": 2,
+        "high": 7,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "fb_wait_discount",
+      "section": "effect",
+      "label": "Staff alumni: discount for the wait",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -fb_years_until_effect",
+      "explainer": "The shared discount rate over the wait."
+    },
+    {
+      "id": "fb_staff_work_dollars",
+      "section": "effect",
+      "label": "Staff alumni: dollars of typical field work they add",
+      "format": "usd",
+      "formula": "fb_staff_people * fb_staff_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year * fb_wait_discount",
+      "explainer": "People times the counterfactual share times their added work-years, discounted, at the field's cost of a work-year: {{row:fb_staff_work_dollars}}."
+    },
+    {
+      "id": "fb_staff_deaths_per_million",
+      "section": "effect",
+      "label": "Staff alumni: deaths averted per $1 million of their work",
+      "format": "number",
+      "formula": "ai_deaths_per_million",
+      "explainer": "Valued at this model's own mix of misuse and misalignment work, not the field's typical mix: staff keep their specialisation, and the field-mix valuation (misuse cut about 450 times the misalignment cut) produced outsized results."
+    },
+    {
+      "id": "fb_staff_future_per_million",
+      "section": "effect",
+      "label": "Staff alumni: future healthy years per $1 million of their work",
+      "format": "number",
+      "formula": "ai_future_per_million",
+      "never_started": true,
+      "explainer": "As the deaths row: the model's own mix. Marked as lives that never start, like the other branches' future terms."
+    },
+    {
+      "id": "alumni_animal_harm",
+      "section": "effect",
+      "label": "Staff alumni: suffering of the farmed animals their kept futures would eat, in healthy years",
+      "format": "number",
+      "formula": "-(fb_staff_work_dollars / 1e6 * fb_credit_share * fb_staff_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)) * $lives_added * $animal_dalys_per_person_year_world",
+      "unit": "DALYs",
+      "explainer": "As future_animal_harm, for the alumni's part (it sits inside the alumni cap, not in the main branches' sum). Suffering always counts, whatever the weight on lives that never start.",
+      "side_effect": "added"
+    },
+    {
       "id": "fb_deaths_averted",
       "section": "effect",
       "label": "Field-building: deaths averted (expected, before adjustments)",
@@ -1532,7 +1902,7 @@
         "quote": "Our first public, evidence-based assessment of how the world's most advanced AI systems are evolving",
         "retrieved": "2026-12-01"
       },
-      "explainer": "Biological and cyber misuse are the field's most developed threat models (the source names them as the benchmark), and several bodies already review and synthesise them for governments and companies, numbered: (1) the UK AI Security Institute, whose Frontier AI Trends Report (December 2025) synthesises its chemical, biological and cyber testing for government, and the US Center for AI Standards and Innovation (CAISI), which evaluates frontier models for the same national-security risks; (2) the Frontier Model Forum, whose biological and cyber issue briefs and technical reports are public (biosafety thresholds, May 2025; managing advanced cyber risks, February 2026; agents and biological tools, July 2026); (3) GovAI's Threat Modelling Team, which writes misuse threat models (bioterrorism, the power grid, cybercrime) and turns evaluations into risk estimates; (4) the companies' own systemic risk modelling for CBRN and cyber offence under the EU Code of Practice (Measure 3.3), informed by literature reviews (Measure 3.1). What is left for a new body is independent peer review across them and a consistent synthesis for decision-makers. 35%, our judgment, 15% to 60%."
+      "explainer": "Biological and cyber misuse are the field's most developed threat models (the source names them as the benchmark), and several bodies already review and synthesise them for governments and companies, numbered: (1) the UK AI Security Institute, whose Frontier AI Trends Report (December 2025) synthesises its chemical, biological and cyber testing for government, and the US Center for AI Standards and Innovation (CAISI), which evaluates frontier models for the same national-security risks; (2) the Frontier Model Forum, whose biological and cyber issue briefs and technical reports are public (biosafety thresholds, May 2025; managing advanced cyber risks, February 2026; agents and biological tools, July 2026); (3) GovAI's Threat Modelling Team, which writes misuse threat models (bioterrorism, the power grid, cybercrime) and turns evaluations into risk estimates; (4) the companies' own systemic risk modelling for CBRN and cyber offence under the EU Code of Practice (Measure 3.3), informed by literature reviews (Measure 3.1); (5) newer entrants from September to December 2026: the Frontier Model Forum's Jailbreak Rating Framework for cyber threats (5 November 2026, comments to 21 December) and its issue brief Agents for Cyber Defense (21 September 2026), METR's stated plan for a second risk report later in 2026, and the UK AI Security Institute's Agentic AI Risk Modelling and Mitigations team (advert, early 2026). We found no new organisation doing both halves of this idea; the 2 September 2026 paper Open Problems in AI Risk Modeling (https://arxiv.org/abs/2609.03178) calls for institutions that maintain and update risk models, which supports the idea rather than competing with it. What is left for a new body is independent peer review across them and a consistent synthesis for decision-makers. 35%, our judgment, 15% to 60%."
     },
     {
       "id": "cf_clearing_other",
@@ -1552,7 +1922,7 @@
         "quote": "We exclude all forms of indirect undermining of human control from the scope of this pilot report",
         "retrieved": "2026-12-01"
       },
-      "explainer": "For the threat models other than biological and cyber attacks (loss of control, manipulation, power concentration, multi-agent risks), no organisation peer-reviews and synthesises them for governments and companies as its job. The nearest work, numbered: (1) the International AI Safety Report surveys the whole risk landscape once a year, broad rather than deep; (2) METR's Frontier Risk Report covers loss of control by internal agents only; (3) SaferAI and the Center for AI Risk Management & Alignment work on risk-modelling methods; (4) the companies' own systemic risk modelling for loss of control and harmful manipulation under the EU Code of Practice, mostly not public. Of the four, (1) and (4) would cover part of the same synthesis for the same readers in the years counted. 60%, our judgment, 35% to 85%."
+      "explainer": "For the threat models other than biological and cyber attacks (loss of control, manipulation, power concentration, multi-agent risks), no organisation peer-reviews and synthesises them for governments and companies as its job. The nearest work, numbered: (1) the International AI Safety Report surveys the whole risk landscape once a year, broad rather than deep; (2) METR's Frontier Risk Report covers loss of control by internal agents only; (3) SaferAI and the Center for AI Risk Management & Alignment work on risk-modelling methods; (4) the companies' own systemic risk modelling for loss of control and harmful manipulation under the EU Code of Practice, mostly not public; (5) METR's planned second risk report (later in 2026), the UK AI Security Institute's Agentic AI Risk Modelling and Mitigations team and the Frontier Model Forum's frameworks (September and November 2026), which would cover parts of the same ground. Of these, (1), (4) and (5) would cover part of the same synthesis for the same readers in the years counted. 60%, our judgment, 35% to 85%."
     },
     {
       "id": "attr_inhouse",
@@ -1898,11 +2268,11 @@
       "format": "percent",
       "value": {
         "low": 0.03,
-        "best": 0.25,
-        "high": 0.75
+        "best": 0.24,
+        "high": 1.0
       },
       "kind": "judgment",
-      "explainer": "Good beyond the catastrophes counted: (1) the tenth of the work left out by catastrophe_relevant_share (manipulation of elections and institutions short of a catastrophe), threat models that also guide defences against smaller attacks and incidents, and better threat-modelling practice in the field from the clearing house's reviews beyond the threat models it touches: +10%, 0 to +30%. (2) Funders and researchers retargeting AI-safety money and agendas toward the threats the canonical models show matter most, counted once as money moved: Coefficient Giving alone gave over $400M to AI safety in 2025 and plans over $1B in 2026 (80,000 Hours, AI safety grantmaking career review), so about $600M a year × 3 usable years × 0.5% of allocations changed (no anchor) × a within-field gain of 20% of an AI-safety dollar (no anchor), valued at the median of the site's ranked AI-safety models per dollar (#cause:ai): $9M × 20% × the median AI-safety dollar on the site (#cause:ai, about 0.0315 units of value per dollar) × the mobiliser's share 0.3 × missing-data 0.5 × success 0.94 ≈ 160 healthy years against the modelled 1,144, about +14% of the modelled value, +3% to +60% (route audit, 2026-12-03). The gain is valued against money already in AI safety, never the site's ordinary-charity prior, which would overstate it about fivefold. +25% in all, our judgment, 3% to 75%.",
+      "explainer": "Good beyond the catastrophes counted: (1) the tenth of the work left out by catastrophe_relevant_share (manipulation of elections and institutions short of a catastrophe), threat models that also guide defences against smaller attacks and incidents, and better threat-modelling practice in the field from the clearing house's reviews beyond the threat models it touches: +10%, 0 to +30%. (2) Funders and researchers retargeting AI-safety money and agendas toward the threats the canonical models show matter most, counted once as money moved: Coefficient Giving alone gave over $400M to AI safety in 2025 and plans over $1B in 2026 (80,000 Hours, AI safety grantmaking career review), so about $600M a year × 3 usable years × 0.5% of allocations changed (judgment, no anchor: 0.1% to 2%) × a within-field gain of 20% of an AI-safety dollar (judgment, no AI-specific anchor: 1% to 40%), valued at the median of the site's ranked AI-safety models per dollar (#cause:ai): $9M × 20% × the median AI-safety dollar on the site (#cause:ai, about 0.0315 units of value per dollar) × the mobiliser's share 0.3 × missing-data 0.5 × success 0.94 ≈ 160 healthy years against the modelled 1,144, about +14% of the modelled value, +0.1% to +110% (best of the high ends: 0.5% of allocations up to 2% and a 20% gain up to 40% give about 8 times the best, +112%; route audit, 2026-12-03). The gain is valued against money already in AI safety, never the site's ordinary-charity prior, which would overstate it about fivefold. +24% in all (10% + 14%, rounded to the nearest point), our judgment, 3% to 100%.",
       "side_effect": "added"
     },
     {
@@ -1961,13 +2331,51 @@
       "unit": "DALYs"
     },
     {
-      "id": "outcome_total",
+      "id": "outcome_before_alumni",
       "section": "outcome",
-      "label": "Years of healthy life",
+      "label": "Outcome before staff alumni, in years of healthy life",
       "format": "number",
       "formula": "(dalys_direct + dalys_from_uov) * total_adj * (1 + unmodelled_benefits_adj + speedup_harm_share + hazard_harm_share)",
       "unit": "DALYs",
-      "explainer": "Every outcome, each in healthy years by its own unit's conversion, times the adjustments."
+      "explainer": "As before: the work's value after the adjustments, with side effects."
+    },
+    {
+      "id": "alumni_dalys_uncapped",
+      "section": "outcome",
+      "label": "Staff alumni: value before the cap, after the field-building adjustments (years of healthy life)",
+      "format": "number",
+      "formula": "(fb_staff_work_dollars / 1e6 * fb_credit_share * pv_annuity_due(1, $discount_rate, years_of_impact) * (fb_staff_deaths_per_million * value_per_death * dalys_per_death_value + fb_staff_future_per_million) + alumni_animal_harm) * fb_evidence_adj * fb_counterfactual_adj * fb_attribution_share * leverage_funging_adj * success_adj * missing_data_adj * (1 + unmodelled_benefits_adj + speedup_harm_share + hazard_harm_share)",
+      "explainer": "The alumni's added work valued at the model's own mix, then the field-building branch's own adjustments (its evidence, counterfactual, credit, mobiliser's share), the success step and the missing-data discount. No second counterfactual cut beyond the uplift share."
+    },
+    {
+      "id": "alumni_cap_share",
+      "domain": "share",
+      "section": "outcome",
+      "label": "Staff alumni: cap on the route as a share of the model value before it",
+      "format": "percent",
+      "explainer": "The owner's decision (9 December 2026): count staff alumni only at a small cap. {{row:alumni_cap_share}}, judgment, {{range:alumni_cap_share}}: most staff are hired from the field.",
+      "formula": "@catastrophe.alumni_cap_share",
+      "range": {
+        "low": 0.1,
+        "high": 0.5,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "alumni_value",
+      "section": "outcome",
+      "label": "Staff alumni: counted value (years of healthy life)",
+      "format": "number",
+      "formula": "min(alumni_dalys_uncapped, alumni_cap_share * outcome_before_alumni)",
+      "explainer": "The smaller of the uncapped value and the cap share of the value before the alumni."
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "Outcome in years of healthy life",
+      "format": "number",
+      "formula": "outcome_before_alumni + alumni_value",
+      "explainer": "Value before the alumni plus the capped alumni route."
     },
     {
       "id": "dalys_per_dollar",
@@ -2050,7 +2458,7 @@
       },
       {
         "op": "× {total_adj|%}",
-        "text": "left after others' work, its share of credit, the chance it closes and caution"
+        "text": "left after others' work, its share of credit, counting the chance the new charity fails, and caution"
       },
       {
         "total": "1000 * deaths_averted * total_adj / cost_total",
@@ -2088,14 +2496,9 @@
       "note": "That sibling, as modelled, runs living reviews of the evidence on AI-enabled cyberattacks and on AI-enabled biological and chemical weapons, briefed to officials: the same subject as this clearing house's misuse work, which carries almost all of this model's value. Ideas are not netted against each other (neither runs), so nothing is taken out; if both were founded, cf_clearing_misuse would fall for each, lowering this result by up to about half."
     },
     {
-      "what": "Staff who go on to other AI-safety jobs: researchers and engineers the new charity employs who later do AI-safety work elsewhere",
-      "handling": "left-out",
-      "note": "About +59% of the result by a quick estimate (+6% to +350%): the work-years the job adds to its staff's later careers in the field, valued at the field's typical mix of misuse and misalignment work (at this charity's own mix about +89%). Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
-    },
-    {
       "what": "Funders and researchers retarget AI-safety money and agendas toward the threats that matter most (informed money)",
       "handling": "catch-all",
-      "note": "In unmodelled_benefits_adj: about +14% (+3% to +60%), with no anchor for the share of allocations changed or the gain per dollar. Raises the result."
+      "note": "In unmodelled_benefits_adj: about +14% (+0.1% to +110%), flagged: the share of allocations changed (0.5%, 0.1% to 2%) and the within-field gain (20%, 1% to 40%) are judgments with no anchor, the gain with no AI-specific anchor. Raises the result."
     },
     {
       "what": "EU AI Office guidance on systemic-risk modelling adopts the canonical threat models (a named measure)",
@@ -2111,9 +2514,28 @@
       "what": "Harm: a canonical synthesis of bio and cyber attack pathways",
       "handling": "catch-all",
       "note": "In hazard_harm_share: −2.5%, down to −8%. Lowers the result."
+    },
+    {
+      "what": "AI-drafted threat models: errors, shallow pathways and false confidence that expert review misses",
+      "handling": "partial",
+      "note": "Review time (review_time_share, 35%), outside expert reviewers (about $100k a year) and a quality factor ({{row:ai_draft_quality}}, {{range:ai_draft_quality}}) are in the model; no study measures agents drafting threat models, so the share the agents do ({{row:ai_draft_share}}, {{range:ai_draft_share}}) is a judgment anchored on measured expert-with-AI trials (METR 2025: experienced developers 19% slower). Direction: lowers the result if errors slip through."
     }
   ],
   "routes": [
+    {
+      "route": "Delivery: AI-drafted threat models with expert review (not a route to impact: a cost and output choice)",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "modelled",
+      "rows": [
+        "ai_draft_share",
+        "review_time_share",
+        "ai_draft_quality",
+        "delivery_output_adj"
+      ],
+      "note": "Agents draft, people review: fewer researchers and editors ({{row:researchers_fte}} FTE against {{row:researchers_fte_unautomated}} by hand) at the cost of compute and review; the saving raises the work delivered per dollar by {{row:delivery_output_adj}} times at the best guesses, not the value of any single threat model.",
+      "share": 0.0
+    },
     {
       "route": "Labs and government evaluators use the clearing house's reviewed cyber and bio misuse threat models to set tests and safeguards",
       "actor": "frontier labs' evaluation teams, AI security institutes",
@@ -2161,23 +2583,30 @@
       "actor": "the new charity's researchers and engineers, then their later employers (labs' safety teams, AI security institutes, other evaluators)",
       "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
       "sign": "good",
-      "share": 0.302,
-      "decision": "left-out",
-      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
-      "note": "Quick estimate (route audit 2026-12-03, corrected after audit round 3): about 4.7 people employed over the five years (programme spending ÷ $250k, the full cost of a work-year, ÷ about 2.5 years each × the running scale) × 10% of their later five field work-years added by the job (0.03 to 0.25; below GovAI's 17% for its fellows, GovAI Annual Report 2025, since most hires come from the field already) × about 0.85 for a four-year wait, valued at the field's typical mix of AI-safety work (10% aimed at misuse, 3% to 25%, a shared figure the template proposal would add; alumni go to other employers, so not at this charity's own mix): about +59% of the result (+6% to +350%, the work-years added and the misuse share both at their low or both at their high ends). At this charity's own mix it would be about +89%. It is large because the field-work branch takes evidence × counterfactual × attribution and this one would not, and because Rethink Priorities' typical misuse project cuts survivable catastrophes about 450 times more per dollar than its misalignment one. Left out, not modelled, because no charity model of an AI-safety research organisation counts its staff alumni (METR, Redwood Research, Epoch AI, MIRI all set fb_people 0): counting it in the ideas alone would rank them above running charities for a counting rule. The template proposal counts it family-wide."
+      "share": 0.23,
+      "decision": "modelled",
+      "note": "Family rule of 9 December 2026: about 3.5 people employed over the five years (programme spending over this charity's own full cost of a staff work-year, about $182k, over 2.5 years each, times the running scale) x 10% of their later field work-years added (3% to 25%) x a four-year wait, valued at this model's own mix, then the field-building branch's adjustments. Uncapped it would be about 106% of the rest; capped at 30% (10% to 50%), it is about +30% of the result before it. Counted once, in the model.",
+      "rows": [
+        "fb_staff_people",
+        "fb_staff_share_working",
+        "fb_staff_work_dollars",
+        "alumni_cap_share",
+        "alumni_value"
+      ],
+      "overlap": "Staff alumni's later work is their next employer's, credited there: only the uplift the job causes counts (fb_staff_share_working); fellows' field-building rows stay at 0 (no programme); not valued at the field mix."
     },
     {
       "route": "Funders and researchers retarget AI-safety money and agendas toward the threats that matter most",
       "actor": "Coefficient Giving and other AI-safety funders; researchers",
       "outcome": "money moved within AI safety",
       "sign": "good",
-      "share": 0.077,
+      "share": 0.12,
       "decision": "catch-all",
       "rows": [
         "unmodelled_benefits_adj"
       ],
       "overlap": "Researchers' agendas and funders' grants end in the same work: the money changed counts once, never also the researchers' time; valued at an AI-safety dollar's value before the improvement.",
-      "note": "Coefficient Giving gave over $400M to AI safety in 2025 and plans over $1B in 2026 (80,000 Hours, https://80000hours.org/career-reviews/ai-safety-grantmaking/). About $600M a year × 3 years × 0.5% of allocations changed (no anchor) = $9M × a within-field gain of 20% (no anchor) × the median AI-safety dollar on the site (#cause:ai, about 0.0315 units of value per dollar) × the mobiliser's share 0.3 × missing-data 0.5 × success 0.94 ≈ 160 healthy years against the modelled 1,144: +14% (+3% to +60%). Under a fifth, so a catch-all rather than an informed-money branch."
+      "note": "Coefficient Giving gave over $400M to AI safety in 2025 and plans over $1B in 2026 (80,000 Hours, https://80000hours.org/career-reviews/ai-safety-grantmaking/). About $600M a year x 3 years x 0.5% of allocations changed (judgment, no anchor; 0.1% to 2%) = $9M x a within-field gain of 20% (judgment, no AI-specific anchor; 1% to 40%) x the median AI-safety dollar on the site (about 0.0315 units of value per dollar) x the mobiliser's share 0.3 x missing-data 0.5 x success 0.92 = about 160 healthy years against the modelled 804 before alumni: +14% (+0.1% to +110%). Flagged as unanchored. Under a fifth of the result before alumni, so a catch-all."
     },
     {
       "route": "EU AI Office guidance on systemic-risk modelling adopts the canonical threat models",
