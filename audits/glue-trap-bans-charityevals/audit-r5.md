@@ -1,0 +1,23 @@
+# Audit: glue-trap-bans-charityevals, round 5 (scoped verification of rules sads-v2 and broiler-breeders)
+Result: 0.02039 ced/$ = 1.207e-4 years of healthy life per 1,000 dollars (range -5.943e-7 – 0.002840, 27% of draws at or below zero, as audit-model prints them: the page's). Composition: rodents moved off glue traps, ban branch 1.276 SADs a rodent, business branch 1.623 (2026 SADs: glue-trap death 2, snap trap 0.03, rodenticide 3.5, no species weight). Headline 5.409e-5 -> 1.207e-4 (+123%).
+Verdict: fail
+Model-sha: 4c02dcade5755ba6beb29ffac6e1b9ef28bdce4f1b97ac174467dc74dc538305
+Rules: 0.11.1
+Scope: The two rules (sads-v2, broiler-breeders; docs/normalization.md 2.4) against this model: the model JSON and its write-up are byte-identical to main 6ca6ece6 (`git diff 6ca6ece6..HEAD` empty), so only shared facts moved. Checked that the headline moved by the rules' factor and direction, that no model-own judgment is anchored on a restated figure, and that no text types a figure or composition the rules changed. Engine run in a clean export of 6ca6ece6 and at HEAD. Headline before -> now: 5.409e-5 -> 1.207e-4 (+123%). The move is the rules' and exactly their factor: the model already reads 2026 SADs (no species weight), so `ced_other` is unchanged at 0.020392 and only the slider moved (0.0023237 -> 0.0051832, x2.2306; 1.2066e-4 / 5.4094e-5 = 2.2306). A 2026-SADs branch rising about 2.2x is what the rules say.
+Preflight: one blocking line, `routes` list missing: pre-existing, identical on a clean export of main 6ca6ece6. No new line.
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | medium | text | summary; gaps[0].note; writeups/glue-trap-bans-charityevals.md lines 3, 5 (summary paragraphs) and 55 | **The break-even of a lost convenience is typed at the old slider and is now about 50 times too low.** The text says a lost convenience 'worth about a cent per rodent would outweigh the gain', computed as '1.3 and 1.6 suffering-adjusted days x 1/10,000 x 0.0011 healthy years, against a dollar's value at Californian spending', and 'at Rethink Priorities' chicken weight the break-even is about thirty dollars per rodent'. The slider was already 0.0023237 on main and is 0.0051832 now (1/193, not 1/10,000): the gain per rodent is 1.276 x 0.0051832 x 0.0011416 = 7.6e-6 healthy years (ban) and 9.6e-6 (business), 52 times the 1.46e-7 the text prices at one cent, so about half a dollar (50 cents) for the ban and about 65 cents for a business switch. The claim 'so this could set the sign' is therefore much weaker than typed. | Engine: ban_sads_per_rodent 1.276, biz_sads_per_rodent 1.623; slider 0.0051832; daly_per_sad 0.0011416 (docs/normalization.md line 166: healthy years = chicken-equivalent days x $chicken_vs_person x $daly_per_sad). The dollar's value is the text's own implied 1.46e-5 healthy years (1.46e-7 / 0.01). | Summary and gaps[0].note: 'a lost convenience worth about a cent per rodent' -> 'a lost convenience worth about 50 cents per rodent moved'. Write-up line 55: '(about 1.3 and 1.6 suffering-adjusted days x 1/10,000 x 0.0011 healthy years, against a dollar's value at Californian spending)' -> '(about 1.3 and 1.6 suffering-adjusted days x 1/193 x 0.0011 healthy years, against a dollar's value at Californian spending)', 'about a cent to a Californian for the ban and a little more for a business's switch' -> 'about 50 cents to a Californian for the ban and about 65 cents for a business's switch', and 'about thirty dollars per rodent' -> recompute with the engine at Rethink Priorities' weights (it scales by the same 1/52 only if the RP view reads the same slider; read it from the model, do not scale). Better: render the cents from a row (rodent days x slider x daly_per_sad / the dollar's value) so it follows the shared slider. | text only; headline unaffected |
+
+
+## Sources checked
+| (all rows) | engine run at 6ca6ece6 and at HEAD | verified | row-by-row compare of the rows named in the scope |
+| facts/sad_factors.json, facts/aim_wp.json, facts/lives.json | (shared) | read | restated values as the rules' diff shows them; their sources are the rules' own |
+
+## Drivers
+- `@sad_factors.sads_per_rodent_glue_trap_death_2026` (judgment, 2026 SADs): #1 (-1.7e-5 to 6.7e-4).
+- `mobiliser_share`, `win_years_counted`, `glue_traps_per_person`: next.
+- `@sad_factors.sads_per_rodent_rodenticide_death_2026`: #5, the sign-setting harm.
+
+Sanity check: 1.2e-4 with 27% of draws at or below zero, 0.061 of the ranked median, an idea model of one state. The move is the slider alone, as the rules say. The text's cent figure is the only thing stale; fix finding 1 and the round passes.
