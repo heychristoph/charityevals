@@ -1,0 +1,17 @@
+# Audit: blueprint-biosecurity-charityevals, round 8 (scoped verification: staff-alumni animal harm from unweighted future years)
+Result: 1.800 years of healthy life per 1,000 dollars (unchanged to four figures from before the fix; range 0.1831-12.23 as audit-model prints it). Verdict: pass.
+Verdict: pass (0 high, 0 medium)
+Model-sha: fd362a4801d2d589a2e1bec297329f9d4c3bd8332588adb5fd5c54e60b807229
+Rules: 0.12.4
+Scope: only the change in commit "Staff-alumni animal harm from unweighted future years" (git log -1 -p -- the model), run one model at a time.
+Preflight: 1 blocking, pre-existing (no gaps list; also in the previous round); no new line; low: stale generated/distributions.json.
+
+Checks:
+- Formula: fb_staff_future_animal_harm = -(work dollars / 1e6 x fb_staff_future_per_million x pv_annuity_due(1, discount, years_of_impact)) x lives_added x animal_dalys_per_person_year_world: the same expression as fb_staff_future_dalys without the never_started weight (which is 0 by default, hence the old zero), so the harm now counts the unweighted future years; sign negative; fb_staff_future_dalys still never_started.
+- Result change: The alumni route is capped and the cap binds (alumni_value = cap_share x outcome_before_alumni), so the harm, which only lowers the uncapped value, moves nothing. Harm 0 -> -2.069; uncapped 3888.53 -> 3888.22, capped 3475.45 both. Result before and after the fix: 1.800 years of healthy life per 1,000 dollars both, no change
+- Prose: the write-up reads the alumni figures through {{row:...}} references; no typed number depends on the changed rows (alumni_share is n/a before and after where typed, e.g. "23%"). The story is unchanged because no total moved.
+- New problems: none.
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | low | presentation | generated | Stale simulation. | preflight | Run npx tsx scripts/summaries.ts. | none |
