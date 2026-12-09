@@ -22,9 +22,11 @@ The owner's pitch is that safety evaluations assume models stay fixed after eval
 1. OpenAI runs a refusal evaluation on every fine-tune ([its developer forum](https://community.openai.com/t/fine-tuning-safety-evaluation-error/1362213) shows jobs failing on "moderation eval refusals_v3"), and Microsoft's Azure OpenAI runs [safety evaluations of fine-tuned models](https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/fine-tuning-safety-evaluation) with thresholds customers can't change;
 2. the companies re-test their own models at each release, and after its 2025 bugs Anthropic said it would "run quality evaluations continuously on production systems";
 3. the UK AI Security Institute and the US CAISI test safeguards with Anthropic and OpenAI, with access an outsider lacks;
-4. a large research literature measures how fine-tuning lowers safety ([Fraser et al., 2025](https://arxiv.org/abs/2506.17209)).
+4. a large research literature measures how fine-tuning lowers safety ([Fraser et al., 2025](https://arxiv.org/abs/2506.17209));
+5. Anthropic's automated red-teaming system Anvil finds stronger jailbreaks than its human red-teamers and is used to vet safeguards before deployment ([Anthropic, 12 November 2026](https://safeguards.anthropic.com/2026/automated-red-teaming/), fetched 9 December 2026); the post says its strongest jailbreaks are not seen in real traffic;
+6. the AI Evaluator Forum's open letter of 18 September 2026 asks for embedded evaluators with access comparable to senior employees ([IBTimes report](https://www.ibtimes.com/more-100-ai-experts-sign-letter-saying-that-openai-anthropic-need-independent-ai-safety-3807628), searched 9 December 2026), which an API-only monitor lacks; the UK AI Security Institute reportedly found universal jailbreaks in GPT-5.6 Sol and OpenAI says it fixed them ([secondary report](https://aiweekly.co/fr/alerts/openai-laisi-dcouvre-des-jailbreaks-universels-dans-gpt-56), searched 9 December 2026, not fetched).
 
-So the share of this work no one else would do is {{row:ai_misuse_counterfactual_adj}} (from {{low:ai_misuse_counterfactual_adj}} to {{high:ai_misuse_counterfactual_adj}}), the same as the sibling idea takes for the same part. The charity shares the credit with outside groups by what each spends on the question, a share of {{row:ai_attribution_share_shared}}.
+So the share of this work no one else would do is {{row:ai_misuse_counterfactual_adj}} (from {{low:ai_misuse_counterfactual_adj}} to {{high:ai_misuse_counterfactual_adj}}), the same as the sibling idea takes for the same part; it is lower than before because of items 5 and 6, which also lower the uptake ({{row:eval_uptake_adj}}, from {{low:eval_uptake_adj}} to {{high:eval_uptake_adj}}). The charity shares the credit with outside groups by what each spends on the question, a share of {{row:ai_attribution_share_shared}}.
 
 ### How the impact would happen
 
@@ -42,6 +44,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Providers train to the published tests (Goodhart) | in a catch-all | 1% | about -2% |
 | Speed-up: a clean record makes shipping updates easier | in a catch-all | under 1% | -0.5% |
 | Attack recipes: which updates and fine-tunes erode which safeguards | in a catch-all | 2% | -4%, reported to providers first |
+| Everyday misuse harms prevented (fraud, scams, abuse material) | left out | about 4% | the half of the tests not bearing on catastrophes; about +5% (1% to 20%) by a quick estimate, no smaller-harm branch in the template |
 | Version: the owner's continual-learning idea | ruled out here, an alternative modelled on its own page | — | about a seventh of this result; not added |
 | Version: screening fine-tuned open-weight derivatives on model hubs | ruled out | — | safeguards of open models can be removed on purpose for cents (Qi et al., 2023) |
 | Version: only testing providers' per-fine-tune gates | ruled out | — | a part of this work; alone a smaller reach |
@@ -91,7 +94,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 **Is "about seven times the continual-learning idea" true?** On the shared figures it is, about 7.3 times at the best guesses; checked for what it rests on:
 - it rests almost entirely on the sibling's plan putting 8% of its work at the misuse cut and this one 90%: the sibling's misuse part is about 89% of its value. At the sibling's misuse share of 4% the ratio is about 13; at 20%, about 3;
-- it does not rest on uptake or the counterfactual: both ideas take the same 0.9 and 25%, so they cancel (an earlier quick estimate that gave "still twice at low uptake" assumed lower uptake for the monitor, for which there is no evidence);
+- it does not rest on uptake or the counterfactual: both ideas take the same uptake and counterfactual ({{row:eval_uptake_adj}} and {{row:ai_misuse_counterfactual_adj}}), so they cancel (an earlier quick estimate that gave "still twice at low uptake" assumed lower uptake for the monitor, for which there is no evidence);
 - the monitor's own judgments pull it down: a catastrophe-relevant share of 0.5 against 0.65, a larger harm from publishing which updates break safeguards (-4% against -2.5%), a larger false-assurance harm, offset by a shorter wait (one year against two);
 - it depends on the shared misuse cut, about 450 times the misalignment cut for survivable catastrophes, a Rethink Priorities placeholder. At the low end of that fact the monitor scores about three and a half times the sibling.
 - the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +352% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
@@ -119,7 +122,7 @@ So "about seven times" stands as a result of the shared figures and the work spl
 
 Built on 9 December 2026 with the build-idea-cea skill from the continual-learning idea's model (the catastrophic-risk template plus the idea rows), with the same structure and the same shared figures; the monitor's own plan, judgments and side effects are typed in rows of their own. The builder did the research without a separate research subagent. Preflight passes; independent audit pending.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); audit round 1 (competitors, everyday misuse harms, hazard-share fact) fixed on 9 December 2026: uptake and counterfactual lowered for Anvil and embedded evaluators; verification of the fixes pending.
 
 ### Sources
 
