@@ -987,8 +987,8 @@
       "section": "reach",
       "label": "Staff alumni: people employed over the span, who later work elsewhere in the field",
       "format": "integer",
-      "formula": "cost_total * (ai_cost_share + bio_cost_share + nuclear_cost_share + pol_cost_share) / @catastrophe.cost_per_work_year / fb_staff_years_per_person",
-      "explainer": "The modelled spending on the risk areas (not the training branch, whose people are counted in fb_people) over what a year of full-time work in the field costs an employer, overheads included (@catastrophe.cost_per_work_year), is the work-years employed; over the years each person stays, it is the people. No staff-pay share on top: that cost already is the cost of a work-year, so taking a share of it as well would cut it twice. Each of them can later work in the field elsewhere (a lab's safety team, an AI security institute, another research organisation)."
+      "formula": "spend_research * overhead_ratio * (ai_cost_share + bio_cost_share + nuclear_cost_share + pol_cost_share) / @catastrophe.cost_per_work_year / fb_staff_years_per_person",
+      "explainer": "Redwood's own research spending (spend_research: the transfers to Constellation, which paid no Redwood staff, are left out), with overhead, on the risk areas (not the training branch, whose people are counted in fb_people) over what a year of full-time work in the field costs an employer, overheads included (@catastrophe.cost_per_work_year), is the work-years employed; over the years each person stays, it is the people. No staff-pay share on top: that cost already is the cost of a work-year, so taking a share of it as well would cut it twice. Each of them can later work in the field elsewhere (a lab's safety team, an AI security institute, another research organisation)."
     },
     {
       "id": "fb_staff_share_working",
