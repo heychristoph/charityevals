@@ -1,7 +1,7 @@
 # Audit: prosocial-movement-charityevals, round 9
 Result: 0.1364 uov/$ = 2.672 years of healthy life per 1,000 dollars (range 0.4109–21.68, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.3366 (×7.94). Verdict: pass.
 Model-sha: f71b1ed286220e3714a296bcaf69afac74b4c20c1d55d52376cc06a4d97ea1a3
-Rules: 0.11.4
+Rules: 0.12.1
 Scope: unchanged from rounds 1 to 8 (an idea model, `theoretical`, five years of budget, $2.37M). This round is a scoped verification of round 8's R8-1 to R8-3 and of what changed for them, on branch claude/prosocial-takeoff-179638970113675 at ea097a55 (clean tree):
 - the engine (src/engine/montecarlo.ts, PR 120, merged into this branch; rules 0.11.4): `RARE_SHARE` 0.5, `RARE_STORED_DRAWS` 100,000 in `simulate()`, the rare event's chance read from the rows `headlineAndRows` returns (`p.rowsRead`), the anchor's middle from the first 10,000 draws; `RARE_DRAWS` 10,000 kept for `simulateInSteps`;
 - the regenerated generated/distributions.json entry;

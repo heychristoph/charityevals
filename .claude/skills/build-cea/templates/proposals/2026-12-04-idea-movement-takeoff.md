@@ -18,7 +18,7 @@ nothing; this proposal makes it the rule for every idea of the kind, for one con
 section 3), with an exception to I1 (idea-rows.md) and docs/normalization.md section 5 to match, which are the
 owner's to add.
 
-**The engine (done).** Rules 0.11.3 and 0.11.4 (rule rare-long-shots, docs/normalization.md 2.18): a single event under
+**The engine (done).** Rules 0.11.3 and 0.12.1 (rule rare-long-shots, docs/normalization.md 2.18): a single event under
 2% is drawn by stratifying (half the draws, at its chance in each draw), with 100,000 draws stored, and the risk factor is
 anchored on the draws with it missed (a likely event sharing its draw, such as the success it needs first, kept), so a purely positive long shot never lowers a headline. Before, at 1,000
 draws, an event of about 1 in 360 came up about 3 times on average (in this model's seeded draws not at
@@ -32,7 +32,7 @@ members' money) stays left out under I1 in this proposal: it is about 15% of the
 prosocial-movement-charityevals and has no long-shot problem, so it can be decided on its own.
 
 **The diff.**
-1. Engine: done (rules 0.11.3 and 0.11.4, above).
+1. Engine: done (rules 0.11.3 and 0.12.1, above).
 2. build-idea-cea references/idea-rows.md, I1: add an exception: "A membership or pledge idea whose
    members fund its later growth counts the chance it takes off, as one event drawn with
    organisation_success (rows below), never ordinary growth."

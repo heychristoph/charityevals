@@ -416,6 +416,14 @@ describe("climate conversion", () => {
     expect(to.split("nondeath_damages_vs_deaths").length).toBe(2);
   });
 
+  it("damage beyond deaths is its parts: level output loss × persistence + the deaths and harm the models leave out (facts/climate.json)", () => {
+    const v = (k: string) => fact(`climate.${k}`) as { low: number; best: number; high: number };
+    const total = v("nondeath_damages_vs_deaths"), market = v("market_damages_vs_deaths"), growth = v("growth_persistence_multiplier"), other = v("other_damages_vs_deaths");
+    expect(total.best).toBeCloseTo(market.best * growth.best + other.best, 6);
+    expect(total.low).toBeCloseTo(market.low * growth.low + other.low, 6);
+    expect(total.high).toBeCloseTo(market.best * growth.high + other.high, 6);
+  });
+
   it("the deaths-per-tonne assumption is Rethink Priorities' figure, range and all", () => {
     expect(row("deaths_per_tco2e").value).toEqual(fact("climate.deaths_per_tco2e"));
   });
