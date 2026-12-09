@@ -57,7 +57,7 @@ Every route by which the charity could do good or harm was listed before the cha
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
 | Labs tighten safeguards and misuse evaluations, and governments set misuse policy, on ground truth | modelled | 47% | the owner's pitch, both actors it names; one change, counted once at the misuse cut |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 39% | about +83% by a quick estimate, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
 | Police and platforms disrupt criminal AI services sooner (fraud, phishing, ransomware) | in a catch-all | 4% | +8%, no anchor |
 | Defenders and vendors use the open data | left out | — | gone: nothing is open (+4% in the public version) |
 | AI security institutes calibrate uplift studies on the briefings | in a catch-all | 1% | about +1.5% |
@@ -98,6 +98,8 @@ The chain runs like this. Governments and labs set their misuse defences on what
   - *The success step.* The charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event. One that closes stops publishing. Kept at the shared figure: a search found no survival rate by an organisation's size or yearly spending (one study of US nonprofits found those with revenue of $50,000 to $99,999 most likely to close, without five-year rates), so nothing moves it; a small, low-spending team may close more often or be cheaper to keep going, and the range doesn't say which.
   - *Side effects.* Other good of {{row:unmodelled_benefits_adj}}: crime disrupted sooner, defenders' and researchers' use of the data. Harm of {{row:hazard_harm_share}}: advertising the tools, false reassurance, test purchases, and working prompts in the open data. These harms run through criminals rather than through labs' uptake and the charity's credit, so they are sized on their own chain.
 
+**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from the engineers, analysts and legal staff, counted directly from the model's team (the owner's own time left out)) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+
 ### What drives the result
 
 - The shared chance of an AI catastrophe, and a typical misuse project's cut in it per dollar (your slider and the site's shared figures).
@@ -106,6 +108,8 @@ The chain runs like this. Governments and labs set their misuse defences on what
 - The harm of a leak or of circulating briefings, {{range:hazard_harm_share}}.
 - How much of the work agents can do, {{row:automation_share}}, and how good their output is, {{row:automated_quality}}.
 - The weight you give to future generations (none by default, the site's setting for lives that never start) and the discount rate.
+
+The staff alumni route adds about 30% to the result (0.0584 to 0.0759 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -117,7 +121,7 @@ The chain runs like this. Governments and labs set their misuse defences on what
 
 ### What isn't modelled
 
-- **Staff who go on to other AI-safety jobs.** About +83% by a quick estimate, at the field's typical mix of AI-safety work. It is left out because no charity model of an AI-safety research organisation counts it yet. A template proposal would count it in every model of the family at once.
+- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
 - **Other good in a catch-all share** of {{row:unmodelled_benefits_adj}} of the modelled value:
   - criminal services disrupted sooner (less than in the public version: briefings go to labs and institutes, not to police and platforms);
   - institutes' calibration of uplift studies.
@@ -133,6 +137,8 @@ The chain runs like this. Governments and labs set their misuse defences on what
 Built on 9 December 2026 with the build-idea-cea skill on the catastrophic-risk template, as a variant of the public idea model, which went through three rounds of independent audit before its rework: the shared rows (catastrophe relevance, the open part, credit share) are those the audit rounds fixed; the rows this variant changes are the counterfactuals, uptake, harm share, benefits, legal and hosting costs and a briefing analyst. It uses the site's shared figures for AI risk, the typical misuse project's cut per dollar and a new charity's success. 
 
 Modelled to the owner's new plan for delivery (automated crawling, classification and tool testing with analysts for review and legal; cost built from roles, pay and prices) and as the confidential-briefings variant that plan asked for, an alternative to the public version. Independent audit pending.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

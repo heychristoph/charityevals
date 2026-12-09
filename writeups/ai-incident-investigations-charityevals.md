@@ -18,7 +18,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 |---|---|---|---|
 | Credible accounts of misuse incidents (AI-run cyber campaigns, weapons attempts) lead developers and governments to close the holes | modelled | 44% | most of the value: a small share of the work at the misuse cut |
 | Credible accounts of rogue-agent incidents lead labs to secure sandboxes and change evaluation practice | modelled | 4% | the source's rogue-agent incidents, at the misalignment cut |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 31% | +61% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
 | A government sets up an official AI incident investigator (the source's NTSB analogy) | in a catch-all | 10% | the source's own analogy; +20% (+5% to +60%) with no anchor for the chance or the body's size, under a fifth |
 | Governments write incident-reporting rules using the team's judgments | left out | 2% | +3%, the same measure as the official investigator |
 | Stopping a minor incident being read as a disaster avoids overreaction | ruled out | 0 | the same change as the main routes |
@@ -44,12 +44,16 @@ An incident is the clearest evidence decision-makers get about what AI systems w
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event. A running charity reaches {{row:scale_share_if_running}} of the hoped-for scale and standing on average. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**: reports of dramatic agent feats can feed the race and labs may disclose less to a public referee ({{row:speedup_harm_share}}), and full accounts of how agents escaped can show attackers a path ({{row:hazard_harm_share}}). Smaller incidents, the other good the work does and the chance of an official AI incident investigator built on the team's work are a positive share ({{row:unmodelled_benefits_adj}}).
 
+**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from programme spending over the full cost of a year of the team's work) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+
 ### What drives the result
 
 - the shared chance of an AI catastrophe by 2100, the AI slider;
 - the share of a typical project's work that cuts the risk of catastrophes from misuse (shared), and the share of the investigations aimed at misuse, which takes that figure;
 - the site's mobiliser's share, the years a cut counts and the missing-data discount (shared);
 - the uptake of the team's judgments against a typical project, and how much METR, Nightingale and others would do anyway.
+
+The staff alumni route adds about 30% to the result (0.249 to 0.323 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -61,7 +65,7 @@ An incident is the clearest evidence decision-makers get about what AI systems w
 
 - Detecting incidents no one has reported, the separate initiative on rogue incident detection, is left out, with its cost and its good.
 - AI incidents smaller than a catastrophe have no shared forecast. These include intrusions, malicious packages and data taken, along with the harm the findings help prevent. With the incidents that don't bear on catastrophe, they are in the unmodelled-benefits share ({{row:unmodelled_benefits_adj}} in all), which also carries the chance that a government sets up an official AI incident investigator on the team's methods and people (about +20%, no anchor for the chance or the body's size).
-- Staff who go on to other AI-safety jobs (about +61% by a quick estimate, at the field's typical mix of misuse and misalignment work) are left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
 - Incident-reporting rules informed by the team's judgments (about +3%, the same measure as an official investigator) and insurers' and courts' use of the findings (about +2%) are left out.
 - Labs sharing less with a public referee is in the harm share ({{row:speedup_harm_share}}).
 - No recipe values a published judgment directly. The work is valued as a typical AI safety project's dollar, weighted for the part bearing on catastrophe and its uptake, as the site's models of research and evaluation groups are.
@@ -71,6 +75,8 @@ An incident is the clearest evidence decision-makers get about what AI systems w
 ### How this model was checked
 
 Built from the catastrophic-risk template with the shared rows for ideas. Preflight passes. Round 1 of the independent audit (audit-cea, idea models) found two high, one medium and five low findings. The share of credit had counted the developers whose disclosures the team uses (they act on the findings, under the mobiliser's share) and METR (already in the counterfactual), and is now judged among journalists, researchers, attacked platforms and detection teams alone (0.6 to 0.8). The counterfactual is now judged separately for misuse and misalignment incidents and weighted by value (0.5 to about 0.4). A shared check's waiver was completed for the other models with the same information-hazard share. The write-up now says the location and team size are ours, that misuse carries about nine tenths of the result, and that METR's Hugging Face investigation is published. Audits are in audits/ai-incident-investigations-charityevals/. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it added an official AI incident investigator to the benefits share (replacing the share for investigators trained for one) and labs disclosing less to the harm share, and listed the rest in the routes table above, with staff who go on to other jobs left out pending a family rule.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

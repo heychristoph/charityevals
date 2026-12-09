@@ -37,7 +37,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Version: a rating weighted to misuse defences (the frameworks' bio, chemical, nuclear and cyber thresholds) | ruled out | — | about +52%, but it is the row's own high end and users need the whole framework graded |
 | Version: paid ratings for investors and insurers | ruled out | — | no change per donor dollar |
 | Companies beyond the ten rated | left out | under 1% | about +2% |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 48% | +110% by a quick estimate, at the field's typical mix of work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
 
 **The version modelled.** A donor-funded agency that grades the ten leading companies across the whole safety framework, as Catalyze Impact describes it. The audit firm, the source's other example, is its own idea on the site; a rating weighted to misuse defences would score about half again higher, but only because of the gap between the misuse and misalignment presets, and a rating's users need the whole framework graded.
 
@@ -57,6 +57,8 @@ The evidence that rating companies changes them is mixed. Firms first rated poor
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for scale. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**: good for everyday harms the rating also covers ({{row:unmodelled_benefits_adj}}), and harms beyond a typical project's backfire: a good grade used as a badge, companies disclosing less, and investors rewarding the leading companies (companies improving the indicators rather than their practice is the low end of uptake) ({{row:speedup_harm_share}}); no information hazard, since the rating publishes grades, not methods ({{row:hazard_harm_share}}).
 
+**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from programme spending over this model's own cost of a year of the team's work) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+
 ### What drives the result
 
 - the chance of an AI catastrophe, the typical cut in the risk per dollar of misuse work, the mobiliser's share and the years a cut counts (shared);
@@ -65,6 +67,8 @@ The evidence that rating companies changes them is mixed. Firms first rated poor
 - the charity's share of the credit with the technical reviewers its grades rest on.
 
 About one draw in five of the simulation is zero: the new charity closes.
+
+The staff alumni route adds about 30% to the result (0.124 to 0.161 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -82,12 +86,14 @@ About one draw in five of the simulation is zero: the new charity closes.
 - **More work per dollar at European pay.** The family values a dollar of work at a typical project's cut per dollar, so Amsterdam's lower pay buys more staff time without raising the result; if what a rating does scales with staff time, the result would be up to about two thirds higher.
 - **Everyday harms and smaller misuse** covered by the same rating: in the side-effect share for benefits.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
-- **Staff who go on to other AI-safety jobs** (about +110% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
 - **Researchers choosing employers by grade, and funders targeting grants with the ratings**: small (about ±5% and +3%), no anchor.
 
 ### How this model was checked
 
 Built with the build-idea-cea skill on the catastrophic-risk template, starting from the conventions of the frontier lab accountability idea model; the research was done by the builder, without a separate research subagent, and the model passes the mechanical preflight. An independent audit (audit-cea, idea models) found in its first round no high and four medium findings. It found that FLI and SaferAI already rate all ten companies and that SaferAI already aims at investors and deployers, so the counterfactual now rests only on currency within weeks and a service to users (lowered for both parts). It found that the credit share was set by how much a grade rests on others' work rather than by money, so it is now the agency's budget against the named technical reviewers' yearly public work. It moved FLI's military-use indicator out of the misuse share, as states' deliberate use rather than misuse of a model, and reworded the story so its cost per death counts the chance the charity closes or stays small. It also had the claim about the neighbouring technical-review idea restated (each idea is modelled as if the other is not founded), the misuse part's uptake argued against the EU's legal floor, gaming of the indicators moved from the harms to the low end of uptake, a budget anchor added and an uncited figure dropped. Together these lowered the result by a little over half. The second round found one medium: the reviewers' spending took METR's first return, which covers eight months, as a year; it is now annualised, which lowers the credit share a little, and the basis of the other reviewers' figures is stated. The third round found no high or medium finding, and the model passes.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

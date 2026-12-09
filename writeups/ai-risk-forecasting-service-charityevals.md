@@ -65,7 +65,7 @@ Every route, listed before the chain was chosen and sized roughly (shares of the
 | Harms: misleading numbers and false confidence; crowding out; the race; pointing attackers to gaps | in catch-alls | 5% | -5%, -2%, -1.5%, -1% |
 | Version: keep nuclear and policy-biosecurity questions | ruled out | +6% | about 0.41 against 0.39 years per $1,000, before the cost of experts |
 | Version: contribute to AIRO or Metaculus instead | ruled out here | | its own idea model, an alternative |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | +34% | by the template proposal's recipe for the new, smaller team |
+| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
 
 **AI-only or with nuclear and biosecurity: decided on the numbers.** Kept, the nuclear questions (5% of the service's questions at the shared nuclear cut, with 15% counted as new because Metaculus, Good Judgment, the Swift Centre and RAND already forecast nuclear risk) and the policy-facing biological questions add about 6% (0.41 against 0.39 years per $1,000), well inside the ranges. What tips it is a cost the model cannot carry and the team lacks: nuclear and biosecurity subject experts to write and check the questions. The typed team is two founders, an ML engineer and a policy analyst. So the version modelled is AI-only; questions about AI models' biological uplift and AI-enabled cyberattacks and weapons stay in (they are AI misuse). The other version is a route, and `nuclear_bio_included` switches it on.
 
@@ -95,6 +95,8 @@ Every route, listed before the chain was chosen and sized roughly (shares of the
 | ML pay $140,300, Brussels policy pay, superforecaster $150 an hour | BLS, job postings | evidenced |
 | Benchmark gap 0.004 and BTF-3 skill 0.54 | FutureSearch's leaderboard (a vendor runs it) | evidenced, with caveats |
 
+**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from the founders, engineer, analysts and audit reviewers, counted directly from the model's team) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+
 ### What drives the result
 
 - the funders' route, about three fifths: the share of grants bearing, how often funders act on a forecast, the shared choice gain (no AI anchor) and the shared grants a year;
@@ -104,6 +106,8 @@ Every route, listed before the chain was chosen and sized roughly (shares of the
 - the audits' and open-source branches' uptake, which no study or committed user supports.
 
 About one draw in five is zero: the new organisation closes.
+
+The staff alumni route adds about 30% to the result (0.387 to 0.503 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -121,13 +125,15 @@ About one draw in five is zero: the new organisation closes.
 - Forecasts and audit data that improve the AI forecasters; value of information inside the AI companies.
 - Overlap with neighbouring ideas, and the alternative idea of a contribution to AIRO or Metaculus.
 - Founders' and funders' alternatives (as for every charity on the site).
-- Staff who go on to other AI-safety jobs: about +34% (+4% to +195%) by the template proposal's recipe for the new team of about three people; left out until the family rule (the earlier models' +32%, +45% and the auditor's +400% against +1,000% are replaced by one figure).
+- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
 
 ### How this model was checked
 
 Reworked on 9 December 2026 to the owner's new plan: the three models (ai-risk-forecasting-service, open-source-ai-forecaster, forecaster-auditor) merged into this one; the team and budget costed role by role at fair pay (founders and the owner's time at fair value); the superforecaster panel replaced by spot-checks; the audits automated; funders an explicit audience in one branch counted once; the open-source branch valued also for what paid services do not give; the nuclear and biosecurity version decided against on evidence; the funders' choice gain re-checked for an AI anchor (none found, range widened); independent audit pending. The results of the three before: 0.45, 0.08 and 0.10 years per $1,000 (each about one draw in five at zero); merged: about {result}.
 
 Earlier checks of the three models (their audit reports stay in audits/): the service passed independent audit round 7 (round 6's high finding: the funders' realised share carried the whole shortfall from knowing to the forecast, now the resolved share times the act rate, kept here); the open-source forecaster passed round 3 and the auditor round 2 (round 1's high findings: the share of audits aimed at AI-risk decisions and the choice gain's anchor, both kept).
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

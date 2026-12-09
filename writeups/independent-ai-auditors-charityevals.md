@@ -19,7 +19,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
 | Developers fix gaps the charity's own audits and pre-release evaluations find | modelled | 70% | the source's service; most of the value, through the misuse share |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 11% | +15% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni); the 3% the benefits share held for it was taken out |
+| Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
 | Other auditors and regulators reuse the methodology and reporting format | in a catch-all | 15% | +21% (+5% to +50%) of the modelled value, under a fifth of the total; no anchor for others' audit spending or the improvement |
 | Capacity removes the EU Code's escape clause, so more external evaluations happen at all | ruled out | 0 | the same change as the main route, already in the counterfactual |
 | Fees from developers fund part of the budget | ruled out | 0 | fee payers are co-funders: cost and credit scale together |
@@ -43,6 +43,8 @@ An audit or evaluation with access to unreleased models and internal practices f
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for scale on average. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**: an audit that passes a developer can lend a risky release legitimacy ({{row:speedup_harm_share}} of the value); the auditor's own security could fail ({{row:hazard_harm_share}}); standards others reuse and smaller harms prevented add {{row:unmodelled_benefits_adj}}.
 
+**Staff who move on.** The people the new charity employs (about {{row:fb_staff_people}} over the five years, from programme spending over the full cost of a year of the team's work) may later do AI-safety work elsewhere. Only the extra field work the job causes beyond what they would do anyway is counted ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%, below the share a fellowship's alumni show, because staff are hired from the field), after a wait of about {{row:fb_years_until_effect}} years, and valued at this model's own mix of misuse and misalignment work, not the field's: staff keep their specialisation, and the field's mix would make misalignment alumni worth many times their own work. The rest of their later work is their next employer's, counted in that employer's model. The route is capped at {{row:alumni_cap_share}} of the value of the model's other routes (10% to 50%): the owner's decision of 9 December 2026 is to count staff alumni only at a small cap.
+
 ### What drives the result
 
 - the chance of an AI catastrophe (the slider), what a typical dollar of AI safety work cuts of it and the share of people a catastrophe the world survives would kill (shared);
@@ -51,6 +53,8 @@ An audit or evaluation with access to unreleased models and internal practices f
 - how much an audit does against a typical project, and how much other auditors would have done anyway.
 
 About one draw in five of the simulation is zero: the new charity closes.
+
+The staff alumni route adds about 30% to the result (0.979 to 1.27 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
@@ -62,13 +66,15 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 - **Measured effect.** Nothing measures how audits change the chance of a catastrophe; the typical project's cut per dollar stands in, scaled by a judgment.
 - **Standards and smaller harms.** A methodology other auditors and regulators reuse (about +21%, no anchor for others' audit spending or how much better their audits get) and harms smaller than a catastrophe (about +3%) are a share of {{row:unmodelled_benefits_adj}}, not branches of their own.
-- **Staff who go on to other AI-safety jobs**, assessors who move to other auditors or government institutes (about +15% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **Staff who go on to other AI-safety jobs** are counted only for the extra field work the job causes; the rest of their later work is credited to their next employers' models, not here.
 - **Fees.** Developers must pay for Illinois' audits. The model counts the whole budget whoever pays; whether seed money grows fee income or fees replace donations later is a range around no effect.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the staff's forgone pay is counted as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
 Preflight passes. An independent audit (audit-cea, idea models) found in its first round the developers counted in the credit share as well as in the mobiliser's share (now only outside evaluators on the same releases), the evidence and counterfactual judgments weighted by spending rather than by where the value is (both now judged for the evaluations, the commercial evaluators named, and Duflo et al. read for who chose and paid the auditors), a misread of the Illinois Act's risk list, and a budget checked against one short-year account (a second organisation's early accounts added); and, as lows, the version not called ours, the auditing-standards and California registration rules missing, and the founders' stipends counted twice. Its second round found no high or medium problem; the boundary with the frontier capabilities observatory and why the same evaluators appear in both the counterfactual and the credit share were then stated. Afterwards, to match the site's rule that misuse means weapons, cyber and bio, harmful manipulation was moved to the loss-of-control side, and the share of the work aimed at misuse went from 30% to 29%. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it raised the share for other auditors' and regulators' reuse of the methodology to about a fifth, took out the share for assessors who move on (staff who go on to other jobs, left out pending a family rule), and listed the rest in the routes table above.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 
