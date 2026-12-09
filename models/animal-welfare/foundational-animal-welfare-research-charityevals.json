@@ -136,7 +136,7 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new charity that picks farmed fish and shrimp or chickens and funds academic studies of their welfare would change how **{1000 * informed_money / cost_total|$}** of campaigners' and funders' money is spent, if the charity succeeds.",
+    "sentence": "$1,000 to a new charity that picks farmed fish and shrimp or chickens and funds academic studies of their welfare would change how **{1000 * informed_money * success_adj / cost_total|$}** of campaigners' and funders' money is spent, counting the chance the new charity fails.",
     "questions": {
       "study_use_share": "What share of the studies change a campaigner's or funder's decision?",
       "aqua_money_informed_per_study_year": "How much yearly spending does one study's question on farmed fish or shrimp bear on?",
@@ -150,16 +150,16 @@
         "text": "given to the new charity in its first five years"
       },
       {
-        "op": "× {informed_money / cost_total}",
+        "op": "× {informed_money * success_adj / cost_total}",
         "text": "dollars of others' spending changed per dollar, over the years each result counts (in today's dollars, the grant's share), the two fields weighted by the chance each is picked"
       },
       {
-        "total": "1000 * informed_money / cost_total",
+        "total": "1000 * informed_money * success_adj / cost_total",
         "text": "dollars of campaigners' and funders' spending put to better use"
       },
       {
-        "op": "× {result / (1000 * informed_money / cost_total)}",
-        "text": "years of healthy life per dollar changed, after the share of the gain that is real, the missing-data discount, the charity's share of the credit and the chance it fails"
+        "op": "× {result / (1000 * informed_money * success_adj / cost_total)}",
+        "text": "years of healthy life per dollar changed, after the share of the gain that is real, the missing-data discount, and the charity's share of the credit"
       },
       {
         "total": "result|y",

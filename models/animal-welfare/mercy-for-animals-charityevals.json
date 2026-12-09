@@ -1,0 +1,1633 @@
+{
+  "id": "mercy-for-animals-charityevals",
+  "name": "Mercy For Animals: corporate campaigns, investigations and Transfarmation (charityevals)",
+  "kind": "charity",
+  "cause": "animal-welfare",
+  "beneficiaries": {"USA":0.7,"BRA":0.09,"MEX":0.09,"CAN":0.05,"IND":0.04,"world":0.03},
+  "beneficiaries_note": "Our build: animals, by share of the result at the defaults. Hens out of cages (about 89%), 125 million worldwide, about the size of the US cage-free flock, so mostly US with the affiliates' wins in Brazil and Mexico and a little in Canada and India (a judgment); broilers under the Better Chicken Commitment in the US and Canada (about 9%); shrimp under two European retailers' policies, farmed in Asia and Latin America, spread by world population (about 2%).",
+  "template": "corporate-campaign",
+  "estimate_basis": "past_average",
+  "charity": "mercy-for-animals",
+  "owner": "charityevals",
+  "summary": "Mercy For Animals campaigns for food companies to take hens out of cages, raise broiler chickens to the Better Chicken Commitment and stun shrimp, in the US, Canada, Brazil, Mexico and India, backed by undercover investigations; it also helps US contract farmers turn their farms to crops (Transfarmation). We model this work at its 2024 cost, against the 125 million hens out of cages in 2024 (set against the 2015-2021 spending that delivered them, three years earlier) and the 650 million broilers a year under commitments MFA says it helped secure over 2015-2024 (spread over those years and their spending) and the year's two shrimp policies, with MFA's share among the many groups behind the same policies. The result is {{result}} years of healthy life per $1,000, mostly from the hens. The biggest uncertainties are MFA's share among the groups and how many of the hens it counts its campaigns, rather than state laws or others, moved; every branch rests on MFA's own counts and is discounted for missing data.",
+  "source": {
+    "publisher": "charityevals",
+    "title": "charityevals' estimate: Mercy For Animals, corporate campaigns, investigations and Transfarmation (2024)",
+    "url": "https://charityevals.org/mercy-for-animals",
+    "published": "2026-12-08",
+    "retrieved": "2026-12-08"
+  },
+  "resources": [
+    {
+      "title": "Mercy For Animals, audited financial statements 2024",
+      "url": "https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/07/Mercy-For-Animals-FY-2024-Financials.pdf",
+      "type": "charity"
+    },
+    {
+      "title": "Mercy For Animals, Form 990 for 2024",
+      "url": "https://projects.propublica.org/nonprofits/organizations/542076145/202502259349301135/full",
+      "type": "charity"
+    },
+    {
+      "title": "Mercy For Animals, 2024 Annual Report",
+      "url": "https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/04/2024-Annual-Report-Digital-1.pdf",
+      "type": "charity"
+    }
+  ],
+  "story": {
+    "sentence": "$1,000 funds campaigns that took **{1000 * hen_switches_per_year / cost_total} hens** out of cages and won better conditions for **{1000 * br_wins_per_year / cost_total} broiler chickens** a year.",
+    "questions": {
+      "hen_attribution_share_shared": "What share of the credit for the cage-free policies is Mercy For Animals', among all the groups that campaigned?",
+      "hen_counterfactual_adj": "What share of the hens' switches wouldn't have come without corporate pledges (rather than state laws or demand)?",
+      "hen_evidence_adj": "How far does Mercy For Animals' count of 125 million hens spared hold up?",
+      "hen_years_until_effect": "How long from the campaign spending to the hens leaving cages?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to Mercy For Animals' corporate campaigns"
+      },
+      {
+        "op": "× {hen_switches_per_year / cost_total}",
+        "text": "hens out of cages per dollar, under policies it helped win"
+      },
+      {
+        "total": "1000 * hen_switches_per_year / cost_total",
+        "text": "hens out of cages"
+      },
+      {
+        "op": "× {ced_per_donor_dollar * cost_total / hen_switches_per_year}",
+        "text": "days of suffering spared per hen, counting its share of the credit, with the broilers, shrimp and farms besides"
+      },
+      {
+        "total": "1000 * ced_per_donor_dollar",
+        "text": "days of a hen's suffering spared"
+      },
+      {
+        "op": "÷ {1000 * ced_per_donor_dollar / result}",
+        "text": "days of a hen's suffering equal a year of healthy life"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "what": "Policy and outreach line (policy-and-outreach): US welfare legislation, Brazil's climate-plan work, media and individual diet outreach",
+      "handling": "left-out",
+      "share": 0.18,
+      "of": "spending",
+      "note": "About a fifth of the public engagement line (charities/mercy-for-animals.json, policy-and-outreach): two US state welfare bills passed and one harmful bill defeated in 2024, federal bills introduced, 13 of 18 proposals partly taken into Brazil's climate plan, 917 media hits and 27.6 million video views. No chain counts this kind of work with MFA's data; leaving it out lowers the charity's result only through its coverage."
+    },
+    {
+      "what": "Investigations' own effects",
+      "handling": "left-out",
+      "note": "The footage's effects beyond the corporate campaigns it feeds (public attitudes, a Brazilian slaughterhouse closed in 2024, prosecutions) aren't counted; their cost is in this model, so leaving them out lowers the result."
+    },
+    {
+      "what": "Transfarmation's policy and narrative work",
+      "handling": "left-out",
+      "note": "The programme's main route may be political (the Industrial Agriculture Conversion Act, over 100 meetings with officials) and cultural, not the nine farms; not sized, so the branch is likely an underestimate."
+    },
+    {
+      "what": "Pigs and calves",
+      "handling": "left-out",
+      "note": "MFA reports pigs and calves out of crates only for 2025; none counted for 2024."
+    },
+    {
+      "what": "Affiliates' own fundraising",
+      "handling": "partial",
+      "note": "The affiliates in Brazil, Mexico, Canada and India are separate organisations; only MFA's grants to them are in the cost, and any money they raise themselves is not (it is inside the share among the groups)."
+    },
+    {
+      "what": "Buyers' higher egg and chicken prices",
+      "handling": "left-out",
+      "note": "Cage-free eggs and Better Chicken Commitment chicken cost more to produce, and buyers pay part of that. Not counted, as for every corporate-pledge model on the site (the compliance-cost rule, docs/normalization.md 2.21, covers won rules, not company pledges); counting it would lower the result a little. Whether pledges should take 2.21's compliance row is a question for the owner."
+    }
+  ],
+  "routes": [
+    {
+      "route": "Cage-free policies",
+      "actor": "Food companies",
+      "outcome": "Hens out of cages",
+      "sign": "good",
+      "share": 0.7,
+      "decision": "modelled",
+      "rows": [
+        "hen_switches_per_year",
+        "hen_sads_2024",
+        "hen_sads_2025"
+      ],
+      "note": "MFA's count of hens spared in 2024, spread over the ten years it built up."
+    },
+    {
+      "route": "Broiler welfare policies",
+      "actor": "Food companies",
+      "outcome": "Broilers raised to higher standards",
+      "sign": "good",
+      "share": 0.2,
+      "decision": "modelled",
+      "rows": [
+        "br_wins_per_year",
+        "br_sads"
+      ],
+      "note": "Birds under commitments, at the shared rate of broiler pledges kept."
+    },
+    {
+      "route": "Shrimp stunning policies",
+      "actor": "Retailers",
+      "outcome": "Shrimp stunned before slaughter",
+      "sign": "good",
+      "share": 0.05,
+      "decision": "modelled",
+      "rows": [
+        "shr_shrimp",
+        "shr_outcome"
+      ],
+      "note": "Albert Heijn's and Tesco's 2024 policies."
+    },
+    {
+      "route": "Transfarmation farm transitions",
+      "actor": "Contract farmers",
+      "outcome": "Fewer chickens raised",
+      "sign": "good",
+      "share": 0.01,
+      "decision": "modelled",
+      "rows": [
+        "tf_animals",
+        "tf_outcome"
+      ],
+      "note": "Small: other growers replace most of the capacity."
+    },
+    {
+      "route": "Market leakage and dearer products",
+      "actor": "Egg and chicken buyers",
+      "outcome": "Caged eggs sold elsewhere, more birds per kilogram",
+      "sign": "harm",
+      "share": 0.05,
+      "decision": "modelled",
+      "rows": [
+        "se_leakage_share",
+        "br_se_more_birds_share"
+      ],
+      "note": "Side effects through the slider."
+    },
+    {
+      "route": "Buyers' higher egg and chicken prices",
+      "actor": "Egg and chicken buyers",
+      "outcome": "Money spent on dearer cage-free eggs and higher-welfare chicken",
+      "sign": "harm",
+      "share": 0.02,
+      "decision": "left-out",
+      "note": "See gaps: as in every corporate-pledge model; added after audit round 1."
+    },
+    {
+      "route": "Investigations' own effects",
+      "actor": "Public, prosecutors, regulators",
+      "outcome": "Attitudes and enforcement",
+      "sign": "good",
+      "share": 0.05,
+      "decision": "left-out",
+      "note": "See gaps."
+    },
+    {
+      "route": "Transfarmation's policy and narrative work",
+      "actor": "Legislators",
+      "outcome": "Farm-transition programmes",
+      "sign": "good",
+      "share": 0.02,
+      "decision": "left-out",
+      "note": "See gaps."
+    },
+    {
+      "route": "Pigs and calves",
+      "actor": "Food companies",
+      "outcome": "Sows and calves out of crates",
+      "sign": "good",
+      "share": 0.03,
+      "decision": "left-out",
+      "note": "Reported for 2025 only."
+    },
+    {
+      "route": "Plant-based menus and defaults",
+      "actor": "Companies and governments",
+      "outcome": "Meals replaced",
+      "sign": "good",
+      "decision": "ruled-out",
+      "note": "Modelled in the plant-based model (another family), not here."
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "title": "Cost",
+      "explainer": "What the modelled program cost in the year the outcomes below are counted for, including its share of overhead. From audited financial statements or the annual report."
+    },
+    {
+      "id": "reach",
+      "title": "Reach",
+      "explainer": "How many people, animals or meals the spending reached in the same year, as the charity reports it."
+    },
+    {
+      "id": "effect",
+      "title": "Effect per unit",
+      "explainer": "What the intervention does for each unit reached, from the best available studies, before any adjustment."
+    },
+    {
+      "id": "adjustments",
+      "title": "Adjustments",
+      "explainer": "Discounts for weaker evidence, what would have happened anyway, credit shared with others, and delivery falling short. All multiply the outcome."
+    },
+    {
+      "id": "outcome",
+      "title": "Outcome",
+      "explainer": "The outcome in the family's shared unit, per dollar."
+    },
+    {
+      "id": "donor",
+      "title": "Your dollar's share",
+      "kind": "ours",
+      "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
+    },
+    {
+      "id": "species",
+      "title": "In chicken pain days",
+      "kind": "ours",
+      "explainer": "charityevals' standard step for every animal model. The shared SAD figures are Ambitious Impact's, which count each species' pain as a share of a person's with its own species weights. Here those weights come out and Rethink Priorities' go in, so every species is counted in days of a chicken's disabling pain. How a chicken compares with a person is the one animal slider."
+    }
+  ],
+  "rows": [
+    {
+      "id": "program_expenses",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Programme expenses, all programmes, 2024",
+      "format": "usd",
+      "value": 18126568,
+      "kind": "observed",
+      "source": {
+        "title": "Mercy For Animals, audited financial statements 2024",
+        "url": "https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/07/Mercy-For-Animals-FY-2024-Financials.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "Program services 18,126,568",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Mercy For Animals' programme service expenses for calendar 2024 (audited; the same figure as the Form 990), grants to its affiliates included."
+    },
+    {
+      "id": "total_expenses",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, 2024",
+      "format": "usd",
+      "value": 25069962,
+      "kind": "observed",
+      "source": {
+        "title": "Mercy For Animals, audited financial statements 2024",
+        "url": "https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/07/Mercy-For-Animals-FY-2024-Financials.pdf",
+        "page": "p. 4, statement of activities",
+        "quote": "Total expenses 25,069,962",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Total expenses for the same year from the audited accounts. The Form 990 reports $23.9 million, $1.2 million less fundraising; the audited figure is used, which spreads more overhead over the programmes."
+    },
+    {
+      "id": "engagement_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Public engagement programme (corporate engagement, policy, campaigns, grants to affiliates), 2024",
+      "format": "usd",
+      "value": 16269999,
+      "kind": "observed",
+      "source": {
+        "title": "Mercy For Animals, Form 990 for 2024",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145/202502259349301135/full",
+        "page": "Part III line 4a",
+        "quote": "16269999 ... 7018515 (expenses, including grants)",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The Form 990's first and largest programme line: public engagement, corporate engagement, policy and campaigns, including $6.79 million of grants to the affiliates in South America ($4.70 million), North America ($1.89 million) and South Asia ($0.20 million, Schedule F) and $0.23 million to US groups."
+    },
+    {
+      "id": "corporate_share",
+      "section": "cost",
+      "label": "Share of that line on corporate animal-welfare campaigns",
+      "format": "percent",
+      "formula": "@mercy_for_animals.corporate_share_of_engagement",
+      "explainer": "The shared split (facts/mercy_for_animals.json), one number in both charityevals models of Mercy For Animals: this model takes this share of the line, the plant-based model its share, and the rest (US welfare legislation, Brazil's climate-plan work, media and individual diet outreach) is listed in the gaps."
+    },
+    {
+      "id": "investigations_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Investigations programme, 2024",
+      "format": "usd",
+      "value": 686727,
+      "kind": "observed",
+      "source": {
+        "title": "Mercy For Animals, Form 990 for 2024",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145/202502259349301135/full",
+        "page": "Part III line 4c",
+        "quote": "686727 ... INVESTIGATIONS SHOW THE HARSH REALITIES OF THE TREATMENT OF FARMED ANIMALS",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Seven undercover and three drone investigations in 2024. The footage is the evidence behind the corporate campaigns (Chipotle Exposed, the Frankenchickens campaign), so its cost is counted here with them."
+    },
+    {
+      "id": "tf_spend",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Transfarmation programme, 2024",
+      "format": "usd",
+      "value": 1169842,
+      "kind": "observed",
+      "source": {
+        "title": "Mercy For Animals, Form 990 for 2024",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145/202502259349301135/full",
+        "page": "Part III line 4b",
+        "quote": "1169842 ... TRANSFARMATION DOES THIS BY HELPING FARMERS TRANSITION FROM INDUSTRIAL ANIMAL AGRICULTURE OPERATIONS TO RAISING CROPS FOR HUMAN CONSUMPTION",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Helping contract farmers move out of raising animals into crops; a small branch of this model."
+    },
+    {
+      "id": "program_spend",
+      "section": "cost",
+      "label": "Spending modelled: corporate campaigns, investigations and Transfarmation, 2024",
+      "format": "usd",
+      "formula": "engagement_spend * corporate_share + investigations_spend + tf_spend",
+      "explainer": "The corporate share of the public engagement line (grants to the affiliates included, for the wins abroad they bring), the investigations that feed the campaigns, and Transfarmation."
+    },
+    {
+      "id": "overhead_ratio",
+      "section": "cost",
+      "label": "Overhead multiplier (total ÷ programme expenses)",
+      "format": "multiple",
+      "formula": "total_expenses / program_expenses",
+      "explainer": "Spreads management and fundraising over programmes in proportion to their cost, as GiveWell and ACE do."
+    },
+    {
+      "id": "cost_total",
+      "section": "cost",
+      "label": "Cost of the modelled work, including overhead",
+      "format": "usd",
+      "formula": "program_spend * overhead_ratio"
+    },
+    {
+      "id": "expenses_2015",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, 2015 (Form 990)",
+      "format": "usd",
+      "value": 4171800,
+      "kind": "observed",
+      "source": {
+        "title": "ProPublica Nonprofit Explorer, Mercy For Animals: Form 990 filings",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145",
+        "page": "tax year 2015, total functional expenses",
+        "quote": "4,171,800",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Total expenses on the Form 990 for 2015, one of the ten years over which the wins counted below were won."
+    },
+    {
+      "id": "expenses_2016",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, 2016 (Form 990)",
+      "format": "usd",
+      "value": 6543401,
+      "kind": "observed",
+      "source": {
+        "title": "ProPublica Nonprofit Explorer, Mercy For Animals: Form 990 filings",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145",
+        "page": "tax year 2016, total functional expenses",
+        "quote": "6,543,401",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Total expenses on the Form 990 for 2016, one of the ten years over which the wins counted below were won."
+    },
+    {
+      "id": "expenses_2017",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, 2017 (Form 990)",
+      "format": "usd",
+      "value": 10350461,
+      "kind": "observed",
+      "source": {
+        "title": "ProPublica Nonprofit Explorer, Mercy For Animals: Form 990 filings",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145",
+        "page": "tax year 2017, total functional expenses",
+        "quote": "10,350,461",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Total expenses on the Form 990 for 2017, one of the ten years over which the wins counted below were won."
+    },
+    {
+      "id": "expenses_2018",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, 2018 (Form 990)",
+      "format": "usd",
+      "value": 11670927,
+      "kind": "observed",
+      "source": {
+        "title": "ProPublica Nonprofit Explorer, Mercy For Animals: Form 990 filings",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145",
+        "page": "tax year 2018, total functional expenses",
+        "quote": "11,670,927",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Total expenses on the Form 990 for 2018, one of the ten years over which the wins counted below were won."
+    },
+    {
+      "id": "expenses_2019",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, 2019 (Form 990)",
+      "format": "usd",
+      "value": 9998214,
+      "kind": "observed",
+      "source": {
+        "title": "ProPublica Nonprofit Explorer, Mercy For Animals: Form 990 filings",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145",
+        "page": "tax year 2019, total functional expenses",
+        "quote": "9,998,214",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Total expenses on the Form 990 for 2019, one of the ten years over which the wins counted below were won."
+    },
+    {
+      "id": "expenses_2020",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, 2020 (Form 990)",
+      "format": "usd",
+      "value": 11297492,
+      "kind": "observed",
+      "source": {
+        "title": "ProPublica Nonprofit Explorer, Mercy For Animals: Form 990 filings",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145",
+        "page": "tax year 2020, total functional expenses",
+        "quote": "11,297,492",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Total expenses on the Form 990 for 2020, one of the ten years over which the wins counted below were won."
+    },
+    {
+      "id": "expenses_2021",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, 2021 (Form 990)",
+      "format": "usd",
+      "value": 13084490,
+      "kind": "observed",
+      "source": {
+        "title": "ProPublica Nonprofit Explorer, Mercy For Animals: Form 990 filings",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145",
+        "page": "tax year 2021, total functional expenses",
+        "quote": "13,084,490",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Total expenses on the Form 990 for 2021, one of the ten years over which the wins counted below were won."
+    },
+    {
+      "id": "expenses_2022",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, 2022 (Form 990)",
+      "format": "usd",
+      "value": 14556914,
+      "kind": "observed",
+      "source": {
+        "title": "ProPublica Nonprofit Explorer, Mercy For Animals: Form 990 filings",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145",
+        "page": "tax year 2022, total functional expenses",
+        "quote": "14,556,914",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Total expenses on the Form 990 for 2022, one of the ten years over which the wins counted below were won."
+    },
+    {
+      "id": "expenses_2023",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, 2023 (Form 990)",
+      "format": "usd",
+      "value": 23890282,
+      "kind": "observed",
+      "source": {
+        "title": "ProPublica Nonprofit Explorer, Mercy For Animals: Form 990 filings",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145",
+        "page": "tax year 2023, total functional expenses",
+        "quote": "23,890,282",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Total expenses on the Form 990 for 2023, one of the ten years over which the wins counted below were won."
+    },
+    {
+      "id": "expenses_2024",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Total expenses, 2024 (Form 990)",
+      "format": "usd",
+      "value": 23908480,
+      "kind": "observed",
+      "source": {
+        "title": "ProPublica Nonprofit Explorer, Mercy For Animals: Form 990 filings",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145",
+        "page": "tax year 2024, total functional expenses",
+        "quote": "23,908,480",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Total expenses on the Form 990 for 2024, one of the ten years over which the wins counted below were won."
+    },
+    {
+      "id": "average_spend_vs_year",
+      "section": "cost",
+      "label": "Average yearly spending 2015-2024 in 2024 prices, over 2024's (broilers)",
+      "format": "percent",
+      "formula": "(expenses_2015 * @cpi.usa_2024 / @cpi.usa_2015 + expenses_2016 * @cpi.usa_2024 / @cpi.usa_2016 + expenses_2017 * @cpi.usa_2024 / @cpi.usa_2017 + expenses_2018 * @cpi.usa_2024 / @cpi.usa_2018 + expenses_2019 * @cpi.usa_2024 / @cpi.usa_2019 + expenses_2020 * @cpi.usa_2024 / @cpi.usa_2020 + expenses_2021 * @cpi.usa_2024 / @cpi.usa_2021 + expenses_2022 * @cpi.usa_2024 / @cpi.usa_2022 + expenses_2023 * @cpi.usa_2024 / @cpi.usa_2023 + expenses_2024 * @cpi.usa_2024 / @cpi.usa_2024) / campaign_years / expenses_2024",
+      "explainer": "Convention 11: the broilers below are under commitments that ten years of campaigns built up, so they are set against the average real spending over those years, about {{row:average_spend_vs_year}} of 2024's (Form 990 totals, US consumer prices). The same share of spending is assumed to have gone on corporate work each year. The hens, a delivered stock, use the window that bought them (hen_average_spend_vs_year)."
+    },
+    {
+      "id": "campaign_years",
+      "section": "cost",
+      "label": "Years of campaigning over which the counted broiler wins built up (2015-2024)",
+      "format": "number",
+      "unit": "Year",
+      "explainer": "Our judgment of the window, 2015 to 2024: corporate cage-free campaigns began in 2015 (Walmart's and McDonald's pledges) and the Better Chicken Commitment in 2016, so nearly all of the 650 million broilers MFA counts in 2024 are under commitments won from 2015 to 2024 (9 if counted from 2016). The broilers are birds under commitments, not delivered, so their window runs to 2024 and their delivery is the shared rate of pledges kept. The count cancels out of the broilers a year (it divides both the stock and the average spending); the hens have their own window (hen_real_spend_2015_2021).",
+      "domain": "positive",
+      "value": {
+        "low": 9,
+        "best": 10,
+        "high": 10
+      },
+      "kind": "judgment"
+    },
+    {
+      "id": "hen_real_spend_2015_2021",
+      "section": "cost",
+      "label": "Total spending 2015-2021 in 2024 prices (the spending that delivered the hens counted in 2024)",
+      "format": "usd",
+      "formula": "expenses_2015 * @cpi.usa_2024 / @cpi.usa_2015 + expenses_2016 * @cpi.usa_2024 / @cpi.usa_2016 + expenses_2017 * @cpi.usa_2024 / @cpi.usa_2017 + expenses_2018 * @cpi.usa_2024 / @cpi.usa_2018 + expenses_2019 * @cpi.usa_2024 / @cpi.usa_2019 + expenses_2020 * @cpi.usa_2024 / @cpi.usa_2020 + expenses_2021 * @cpi.usa_2024 / @cpi.usa_2021",
+      "explainer": "Convention 11, tied to the wait below: the hens MFA counts are a stock already out of cages in 2024, and a switch comes about hen_years_until_effect (3 years) after the spending that won it, so the 2024 stock was bought by spending up to 2024 - 3 = 2021, from the first corporate cage-free campaigns in 2015: {{row:hen_real_spend_2015_2021}} in 2024 prices (Form 990 totals, US consumer prices), about three and a half years of 2024's spending. Spending of 2022-2024, MFA's three largest years, buys hens not yet in the 2024 count. The same share of spending is assumed to have gone on corporate work each year. With a one-year wait (window to 2023) the hens per dollar would be about a third lower."
+    },
+    {
+      "id": "hen_spared_2024",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Hens spared cage confinement in 2024 under corporate policies MFA helped secure, worldwide",
+      "format": "integer",
+      "value": 125000000,
+      "kind": "observed",
+      "unit": "hens",
+      "source": {
+        "title": "Mercy For Animals, 2024 Annual Report",
+        "url": "https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/04/2024-Annual-Report-Digital-1.pdf",
+        "page": "p. 22",
+        "quote": "Through corporate welfare policies we've helped secure, over 125 million hens around the world were spared cage confinement in 2024.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "MFA's own count of hens living cage-free in 2024 under policies it helped secure: a stock delivered over the years of campaigning, not the year's switches. Its 2025 report gives 190 million, as more pledges fell due in 2025. The report says the hens were spared cage confinement in 2024, so they are counted as delivered; that a hen at a supplier and at its buyer may be counted twice is the evidence adjustment, and that nobody checked the count is the missing-data step."
+    },
+    {
+      "id": "hen_switches_per_year",
+      "section": "reach",
+      "label": "Hens a year brought out of cages, at 2024's level of spending",
+      "format": "integer",
+      "formula": "hen_spared_2024 * expenses_2024 / hen_real_spend_2015_2021",
+      "unit": "hens / year",
+      "explainer": "The stock over the spending that delivered it (2015-2021, three years before the count), scaled to 2024's spending (Convention 11; templates.md, a stock of running wins): about {{row:hen_switches_per_year}} hens a year."
+    },
+    {
+      "id": "br_chickens_2024",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Broiler chickens in 2024 under welfare policies MFA helped secure or pressed companies to implement (US and Canada)",
+      "format": "integer",
+      "value": 650000000,
+      "kind": "observed",
+      "unit": "chickens / year",
+      "source": {
+        "title": "Mercy For Animals, 2024 Annual Report",
+        "url": "https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/04/2024-Annual-Report-Digital-1.pdf",
+        "page": "p. 17",
+        "quote": "Through welfare policies we've helped secure or pressure companies to implement, more than 650 million chickens in 2024 were spared some of the worst cruelty",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "MFA's own count, out of more than 10 billion chickens raised each year in the US and Canada: birds a year in the supply chains of the companies whose broiler policies (the Better Chicken Commitment and others) MFA helped win or press. Counted as birds covered by commitments; whether companies keep them is the shared rate of broiler pledges kept below."
+    },
+    {
+      "id": "br_wins_per_year",
+      "section": "reach",
+      "label": "Broilers a year brought under new commitments, at 2024's level of spending",
+      "format": "integer",
+      "formula": "br_chickens_2024 / campaign_years / average_spend_vs_year",
+      "unit": "chickens / year",
+      "explainer": "The stock over the years it built up, scaled to 2024's spending, as for hens."
+    },
+    {
+      "id": "br_share_not_yet_compliant",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of those broilers not already raised to the standard",
+      "format": "percent",
+      "value": {
+        "low": 0.8,
+        "best": 0.92,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: almost no US or Canadian chicken met the Better Chicken Commitment's breed and space criteria when the pledges were made; a few companies already used slower-growing birds for part of their range. 92%, from 80% to 100%."
+    },
+    {
+      "id": "shr_shrimp",
+      "section": "reach",
+      "label": "Shrimp a year under the 2024 Albert Heijn and Tesco shrimp welfare policies",
+      "format": "integer",
+      "formula": "shr_albert_heijn + shr_tesco",
+      "unit": "shrimp / year"
+    },
+    {
+      "id": "shr_albert_heijn",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Shrimp a year under Albert Heijn's policy (January 2024)",
+      "format": "integer",
+      "value": 900000000,
+      "kind": "observed",
+      "unit": "shrimp / year",
+      "source": {
+        "title": "Mercy For Animals, 'Groundbreaking! Major Retailer Publishes One of the World's First Shrimp Welfare Policies' (10 January 2024)",
+        "url": "https://mercyforanimals.org/blog/one-of-worlds-first-shrimp-welfare-policies/",
+        "quote": "Once fully implemented, the policy could impact around 900 million animals per year!",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The Dutch retailer's policy commits to 100% electrical stunning and to ending eyestalk ablation in its supply chain (the latter by the first quarter of 2025)."
+    },
+    {
+      "id": "shr_tesco",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Shrimp a year under Tesco's policy (August 2024)",
+      "format": "integer",
+      "value": 5000000000,
+      "kind": "observed",
+      "unit": "shrimp / year",
+      "source": {
+        "title": "Mercy For Animals, 'Progress! UK's Largest Supermarket Chain Commits to Banning the Cruelest Shrimp Farming Practices' (19 August 2024)",
+        "url": "https://mercyforanimals.org/blog/tesco-shrimp-welfare-progress/",
+        "quote": "Once implemented, the company's policy will reduce suffering for about five billion animals each year.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Tesco pledged to switch from ice slurry to electrical stunning and end eyestalk ablation, after MFA's campaign (the first shrimp welfare protest, outside a London Tesco in May 2024). The annual report rounds the two policies to 'over eight billion shrimp'; the two posts' own figures, 5.9 billion, are used."
+    },
+    {
+      "id": "shr_share_not_yet_compliant",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of those shrimp not already stunned",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: electrical stunning of farmed shrimp was rare in 2024 (the Shrimp Welfare Project's stunners were in a handful of producers); some of the retailers' suppliers may already have had them. 90%, from 70% to 100%."
+    },
+    {
+      "id": "tf_farms_all_time",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Farms transitioned from raising animals to crops through Transfarmation, 2019-2024",
+      "format": "integer",
+      "value": 9,
+      "kind": "observed",
+      "unit": "farms",
+      "source": {
+        "title": "Mercy For Animals, 2024 Annual Report",
+        "url": "https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/04/2024-Annual-Report-Digital-1.pdf",
+        "page": "p. 5",
+        "quote": "farms transitioned from raising animals to growing crops through our Transfarmation program",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The programme began in 2019; in 2024 it had 14 farmers enrolled and 7 former factory farms pursuing specialty crops (p. 27)."
+    },
+    {
+      "id": "tf_years",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Years of the programme (2019-2024)",
+      "format": "number",
+      "value": 6,
+      "kind": "observed",
+      "unit": "Year",
+      "source": {
+        "title": "Mercy For Animals, 2024 Annual Report",
+        "url": "https://file-cdn.mercyforanimals.org/mercy4animals.wpengine.com/sites/450/2025/04/2024-Annual-Report-Digital-1.pdf",
+        "page": "p. 25",
+        "quote": "We launched our first Transfarmation",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Six years from the programme's start in 2019 to 2024."
+    },
+    {
+      "id": "tf_spend_vs_2024",
+      "domain": "share",
+      "section": "reach",
+      "label": "Transfarmation's average yearly spending 2019-2024, over 2024's",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.6,
+        "high": 0.85
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the programme started small in 2019 and grew to $1.17 million in 2024; no earlier year is split out in the returns. 60%, from 40% to 85%."
+    },
+    {
+      "id": "tf_broilers_per_farm",
+      "domain": "positive",
+      "section": "reach",
+      "label": "Animals a year raised on a transitioned farm, as broiler chickens",
+      "format": "integer",
+      "value": {
+        "low": 50000,
+        "best": 200000,
+        "high": 600000
+      },
+      "kind": "judgment",
+      "unit": "chickens / farm-year",
+      "explainer": "Our judgment: most farms named are contract broiler farms in the US South (Wadesboro, North Carolina, and others), typically four to eight houses of 20,000-25,000 birds and five to six flocks a year; a few were pig farms (one now grows mushrooms), counted here at the same scale. 200,000, from 50,000 to 600,000."
+    },
+    {
+      "id": "tf_animals",
+      "section": "reach",
+      "label": "Broilers a year no longer raised on transitioned farms, at 2024's level of spending",
+      "format": "integer",
+      "formula": "tf_farms_all_time / tf_years / tf_spend_vs_2024 * tf_broilers_per_farm",
+      "unit": "chickens / year"
+    },
+    {
+      "id": "tf_not_replaced",
+      "domain": "share",
+      "section": "reach",
+      "label": "Share of a transitioned farm's chickens not replaced by other growers",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: demand for chicken is unchanged, so the integrator that loses a grower mostly contracts the capacity elsewhere; some growers had already lost their contracts (Tom and Sokchea's ended in 2018, p. 25). Only the part not made up elsewhere is credited. 10%, from 0 to 30%."
+    },
+    {
+      "id": "animals_per_year",
+      "section": "reach",
+      "label": "Animals per year under the commitments and changes counted (hens, broilers, shrimp, Transfarmation)",
+      "format": "integer",
+      "formula": "hen_switches_per_year + br_wins_per_year + shr_shrimp + tf_animals",
+      "unit": "animals / year",
+      "explainer": "The branches' animals per year, for reading only; each branch uses its own."
+    },
+    {
+      "id": "share_not_yet_compliant",
+      "section": "reach",
+      "label": "Share not yet compliant, animal-weighted average of the branches (for reading only)",
+      "format": "percent",
+      "formula": "(hen_switches_per_year + br_wins_per_year * br_share_not_yet_compliant + shr_shrimp * shr_share_not_yet_compliant + tf_animals * tf_not_replaced) / animals_per_year",
+      "explainer": "Hens counted are switches already made (1); Transfarmation's share is the part of the farm's output not replaced. For reading only."
+    },
+    {
+      "id": "animals_affected_per_year",
+      "section": "reach",
+      "label": "Animals per year the work can change",
+      "format": "integer",
+      "formula": "animals_per_year * share_not_yet_compliant"
+    },
+    {
+      "id": "hen_battery_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of the hens counted that came out of battery (not enriched) cages",
+      "format": "percent",
+      "value": {
+        "low": 0.85,
+        "best": 0.95,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, anchored on national housing data: US caged hens are in conventional battery cages (USDA's monthly cage-free reports count only cage-free and conventional flocks), as are nearly all caged hens in Mexico, Brazil and India; Canada, about 8% of the US and Canadian flock, has moved part of its caged hens into enriched ('furnished') cages since 2016 (Egg Farmers of Canada's transition plan), so a few switches start there. 95%, from 85% to 100%."
+    },
+    {
+      "id": "hen_sads_per_hen_year",
+      "section": "effect",
+      "label": "SADs averted per hen-year out of a cage",
+      "format": "number",
+      "formula": "hen_battery_share * @sad_factors.sads_per_hen_year_cage_to_aviary + (1 - hen_battery_share) * @sad_factors.sads_per_hen_year_enriched_to_aviary",
+      "unit": "SADs / hen-year",
+      "explainer": "The shared figures for a hen moved from a battery cage (2024 SADs) or an enriched cage (2025 SADs) to an aviary; the species step converts the two versions separately."
+    },
+    {
+      "id": "sads_per_animal_year",
+      "section": "effect",
+      "label": "SADs averted per animal-year, animal-weighted average of the branches (for reading only)",
+      "format": "number",
+      "formula": "(hen_switches_per_year * hen_sads_per_hen_year + br_wins_per_year * br_share_not_yet_compliant * @sad_factors.sads_per_broiler_bcc + shr_shrimp * shr_share_not_yet_compliant * @sad_factors.sads_per_shrimp_stunned + tf_animals * tf_not_replaced * @lives.sads_per_broiler) / animals_affected_per_year",
+      "unit": "SADs / animal-year",
+      "explainer": "Each branch uses its own shared figure: hens per hen-year, broilers per bird raised to the Better Chicken Commitment (2025 SADs), shrimp per shrimp stunned (2025 SADs), and a broiler's whole life for a chicken never raised (ACE's figure, 2024 SADs). For reading only."
+    },
+    {
+      "id": "years_of_impact",
+      "section": "effect",
+      "label": "Years a won reform counts before it would have come anyway",
+      "format": "number",
+      "formula": "$win_years_counted",
+      "unit": "years",
+      "explainer": "The site's one answer to how many years a won pledge, law or rule counts before it would have come anyway (Your values → How impact is counted; docs/normalization.md 2.9). A farm turned to crops counts the same years."
+    },
+    {
+      "id": "hen_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from the work until the change takes effect (hen)",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 3,
+        "high": 6
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment: the lag between a year's campaign spending and the hens switching, from pledge to the deadlines (most cage-free pledges of 2015-2017 were due in 2025) and from pressure to switch for pressed pledges. 3 years, from 1 to 6."
+    },
+    {
+      "id": "hen_wait_discount",
+      "section": "effect",
+      "label": "Discount for that wait (hen)",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -hen_years_until_effect",
+      "explainer": "The wait discounted at the shared rate, like every future benefit."
+    },
+    {
+      "id": "hen_discounted_years",
+      "section": "effect",
+      "label": "Discounted years of impact (hen)",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * hen_wait_discount",
+      "unit": "years",
+      "explainer": "Years counted, discounted at the shared rate from when the change takes effect."
+    },
+    {
+      "id": "br_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from the work until the change takes effect (br)",
+      "format": "number",
+      "value": {
+        "low": 2,
+        "best": 4,
+        "high": 8
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Our judgment from the commitments' deadlines: Better Chicken Commitment pledges of 2016-2019 were mostly due in 2024 (Whole Foods, Chipotle); newer ones by 2026-2030. 4 years, from 2 to 8."
+    },
+    {
+      "id": "br_wait_discount",
+      "section": "effect",
+      "label": "Discount for that wait (br)",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -br_years_until_effect",
+      "explainer": "The wait discounted at the shared rate, like every future benefit."
+    },
+    {
+      "id": "br_discounted_years",
+      "section": "effect",
+      "label": "Discounted years of impact (br)",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * br_wait_discount",
+      "unit": "years",
+      "explainer": "Years counted, discounted at the shared rate from when the change takes effect."
+    },
+    {
+      "id": "shr_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from the work until the change takes effect (shr)",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1.5,
+        "high": 4
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "Albert Heijn's deadline for ending eyestalk ablation was the first quarter of 2025; Tesco gave none publicly; stunners take a year or more to install at suppliers. 1.5 years, from 0.5 to 4."
+    },
+    {
+      "id": "shr_wait_discount",
+      "section": "effect",
+      "label": "Discount for that wait (shr)",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -shr_years_until_effect",
+      "explainer": "The wait discounted at the shared rate, like every future benefit."
+    },
+    {
+      "id": "shr_discounted_years",
+      "section": "effect",
+      "label": "Discounted years of impact (shr)",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * shr_wait_discount",
+      "unit": "years",
+      "explainer": "Years counted, discounted at the shared rate from when the change takes effect."
+    },
+    {
+      "id": "tf_years_until_effect",
+      "domain": "positive",
+      "section": "effect",
+      "label": "Years from the work until the change takes effect (tf)",
+      "format": "number",
+      "value": {
+        "low": 0,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "unit": "years",
+      "explainer": "The farm stops raising animals when it starts its crops, within about a year of enrolling. 1, from 0 to 2."
+    },
+    {
+      "id": "tf_wait_discount",
+      "section": "effect",
+      "label": "Discount for that wait (tf)",
+      "format": "percent",
+      "formula": "(1 + $discount_rate) ^ -tf_years_until_effect",
+      "explainer": "The wait discounted at the shared rate, like every future benefit."
+    },
+    {
+      "id": "tf_discounted_years",
+      "section": "effect",
+      "label": "Discounted years of impact (tf)",
+      "format": "number",
+      "formula": "pv_annuity_due(1, $discount_rate, years_of_impact) * tf_wait_discount",
+      "unit": "years",
+      "explainer": "Years counted, discounted at the shared rate from when the change takes effect."
+    },
+    {
+      "id": "years_until_effect",
+      "section": "effect",
+      "label": "Years until the changes take effect, outcome-weighted average of the branches (for reading only)",
+      "format": "number",
+      "formula": "(hen_outcome * hen_years_until_effect + br_outcome * br_years_until_effect + shr_outcome * shr_years_until_effect + tf_outcome * tf_years_until_effect) / (hen_outcome + br_outcome + shr_outcome + tf_outcome)",
+      "unit": "years",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch uses its own."
+    },
+    {
+      "id": "wait_discount",
+      "section": "effect",
+      "label": "Discount for the wait, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "(hen_outcome * hen_wait_discount + br_outcome * br_wait_discount + shr_outcome * shr_wait_discount + tf_outcome * tf_wait_discount) / (hen_outcome + br_outcome + shr_outcome + tf_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "discounted_years",
+      "section": "effect",
+      "label": "Discounted years of impact, outcome-weighted average (for reading only)",
+      "format": "number",
+      "formula": "(hen_outcome * hen_discounted_years + br_outcome * br_discounted_years + shr_outcome * shr_discounted_years + tf_outcome * tf_discounted_years) / (hen_outcome + br_outcome + shr_outcome + tf_outcome)",
+      "unit": "years",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "hen_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Validity of MFA's count of hens spared (hens)",
+      "format": "multiple",
+      "value": {
+        "low": 0.75,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, only about doubts no other row holds: a hen at a supplier with a cage-free policy (Cal-Maine, Burnbrae) may also be counted at its buyer's policy, so overlapping buyer and supplier policies can count one hen twice, and 'over 125 million' is a rounded figure. Other groups' share of the same policies is the attribution share, hens that would have been cage-free anyway (premium brands, state laws) the counterfactual, pledges not kept the delivered share, and that the count is MFA's own and unmeasured the missing-data step. 0.9, from 0.75 to 1 (changed from 0.7 after audit round 1, which found the old figure cut again for those)."
+    },
+    {
+      "id": "br_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Validity of MFA's count of broilers covered (broilers)",
+      "format": "multiple",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, about the count only: 650 million is MFA's own figure with no list of companies; 'spared some of the worst cruelty' may include policies on slaughter alone (Chipotle's live-shackling pledge), worth less than the full standard counted. 0.8, from 0.5 to 1."
+    },
+    {
+      "id": "shr_evidence_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Validity of the shrimp counts and of stunning as the change (shrimp)",
+      "format": "multiple",
+      "value": {
+        "low": 0.3,
+        "best": 0.6,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment about the counts only (that the outcome isn't followed up is the missing-data step): the two figures are MFA's sizing of the retailers' supply chains, and the annual report rounds them up by a third; a retailer's policy may cover only own-brand warm-water shrimp, and the 2025 report gives 1.9 billion shrimp for its shrimp work. 0.6, from 0.3 to 1."
+    },
+    {
+      "id": "tf_evidence_adj",
+      "section": "adjustments",
+      "label": "Validity of the transition count (Transfarmation)",
+      "format": "multiple",
+      "formula": "1",
+      "explainer": "1: nine farms is a count of named farms; what is uncertain is the chickens a farm raised and whether others replace them, both judgments above."
+    },
+    {
+      "id": "evidence_adj",
+      "section": "adjustments",
+      "label": "Evidence adjustment, outcome-weighted average of the branches (for reading only)",
+      "format": "multiple",
+      "formula": "(hen_outcome * hen_evidence_adj + br_outcome * br_evidence_adj + shr_outcome * shr_evidence_adj + tf_outcome * tf_evidence_adj) / (hen_outcome + br_outcome + shr_outcome + tf_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch uses its own."
+    },
+    {
+      "id": "hen_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the hens' switches not due to state laws or demand that would have come anyway",
+      "format": "percent",
+      "value": {
+        "low": 0.35,
+        "best": 0.55,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: US cage-free hens rose from about 6% of the flock in 2015 to about 40% in 2024; some were cage-free for premium and organic brands before any pledge, and state laws (California, Massachusetts, Washington, Oregon, Colorado, Michigan, Nevada, Arizona, Utah, about a quarter of Americans) require cage-free sales, so part of the switching would have come without corporate pledges. The years a switch brings forward are the years counted (Convention 5). 55%, from 35% to 80%."
+    },
+    {
+      "id": "br_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of broiler commitments that wouldn't have come without the campaigns",
+      "format": "percent",
+      "value": {
+        "low": 0.7,
+        "best": 0.9,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: no law requires slower-growing breeds or more space in the US or Canada, and buyers had no market reason to pledge; a few premium brands would have moved anyway. 90%, from 70% to 100%."
+    },
+    {
+      "id": "shr_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the shrimp policies that wouldn't have come yet without MFA's campaign",
+      "format": "percent",
+      "value": {
+        "low": 0.5,
+        "best": 0.8,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: Tesco moved after MFA's campaign; other UK retailers (Sainsbury's, Ocado) followed within months, so the wave might have reached Tesco later anyway; the years brought forward are the years counted. 80%, from 50% to 100%."
+    },
+    {
+      "id": "tf_counterfactual_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the transitions that wouldn't have happened without Transfarmation",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.4,
+        "high": 0.7
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: many enrolled growers had lost, or were losing, their contracts and would have left chickens anyway (or sold the houses to another grower, which the replacement share above covers); the programme decides that they grow crops. 40%, from 15% to 70%."
+    },
+    {
+      "id": "counterfactual_adj",
+      "section": "adjustments",
+      "label": "Share that wouldn't have happened anyway, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "(hen_outcome * hen_counterfactual_adj + br_outcome * br_counterfactual_adj + shr_outcome * shr_counterfactual_adj + tf_outcome * tf_counterfactual_adj) / (hen_outcome + br_outcome + shr_outcome + tf_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "hen_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "MFA's share among the groups that campaigned for the cage-free policies",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.2,
+        "high": 0.35
+      },
+      "kind": "judgment",
+      "explainer": "Credit by share of resources (Convention 2): MFA's share of the spending of the groups behind the same policies. The US cage-free pledges of 2015-2017 were won by Humane World for Animals (then HSUS), The Humane League, MFA, Compassion in World Farming, Animal Equality and others, and the Open Wing Alliance's members abroad; MFA's corporate spending was perhaps a fifth of theirs (its whole budget was $4-12 million a year in 2015-2018, beside The Humane League's and HSUS's farm-animal teams of similar or larger size). Its affiliates led in Brazil and Mexico. 20%, from 10% to 35%. Each group's credit is its own share, so the groups' models together never count a hen more than once."
+    },
+    {
+      "id": "br_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "MFA's share among the groups that campaigned for the broiler policies",
+      "format": "percent",
+      "value": {
+        "low": 0.12,
+        "best": 0.25,
+        "high": 0.45
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: MFA was one of the leading groups behind the Better Chicken Commitment in the US and Canada (the Frankenchickens campaign, Whole Foods, Chipotle, Compass Group's scorecards) with The Humane League, Humane World for Animals, Compassion in World Farming, World Animal Protection and Animal Equality among some 30 signatories. 25%, from 12% to 45%."
+    },
+    {
+      "id": "shr_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "MFA's share among the groups behind the shrimp policies",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: MFA ran the Tesco campaign and reports working with Albert Heijn; the Shrimp Welfare Project's technical work on stunning, and Dutch and UK groups, also pressed retailers. Half, from 25% to 80%."
+    },
+    {
+      "id": "tf_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "MFA's share among those who helped the farmers transition",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.7,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the farmers' own investment is theirs (mobilised, below); other help came from farm advocacy groups, extension services and grants. 70%, from 40% to 90%."
+    },
+    {
+      "id": "mobiliser_share",
+      "section": "adjustments",
+      "label": "This charity's share of the good done with money, work or budgets it brings in",
+      "format": "percent",
+      "formula": "$mobiliser_share",
+      "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): here the companies that comply and the farmers who change their farms. The charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work. Fixed."
+    },
+    {
+      "id": "hen_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (hens)",
+      "format": "percent",
+      "formula": "hen_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among those who paid for or did the same work, times the mobiliser's share: the rest of the credit stays with those who carry out or adopt the result (docs/normalization.md 2.24).",
+      "credit": "win"
+    },
+    {
+      "id": "br_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (broilers)",
+      "format": "percent",
+      "formula": "br_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among those who paid for or did the same work, times the mobiliser's share: the rest of the credit stays with those who carry out or adopt the result (docs/normalization.md 2.24).",
+      "credit": "win"
+    },
+    {
+      "id": "shr_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (shrimp)",
+      "format": "percent",
+      "formula": "shr_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among those who paid for or did the same work, times the mobiliser's share: the rest of the credit stays with those who carry out or adopt the result (docs/normalization.md 2.24).",
+      "credit": "win"
+    },
+    {
+      "id": "tf_attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used (Transfarmation)",
+      "format": "percent",
+      "formula": "tf_attribution_share_shared * mobiliser_share",
+      "explainer": "The share among those who paid for or did the same work, times the mobiliser's share: the rest of the credit stays with those who carry out or adopt the result (docs/normalization.md 2.24).",
+      "credit": "win"
+    },
+    {
+      "id": "attribution_share_shared",
+      "section": "adjustments",
+      "label": "MFA's share among the groups, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "(hen_outcome * hen_attribution_share_shared + br_outcome * br_attribution_share_shared + shr_outcome * shr_attribution_share_shared + tf_outcome * tf_attribution_share_shared) / (hen_outcome + br_outcome + shr_outcome + tf_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "attribution_share",
+      "section": "adjustments",
+      "label": "Share of credit used, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "attribution_share_shared * mobiliser_share",
+      "explainer": "The outcome-weighted average of the branches, for reading only; each branch uses its own.",
+      "credit": "win"
+    },
+    {
+      "id": "hen_implementation_adj",
+      "section": "adjustments",
+      "label": "Share of commitments kept: none applied (hens already out of cages)",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the hens counted live cage-free already, an observed stock delivered (the report: 'spared cage confinement in 2024'), so the shared rate of pledges kept doesn't apply; their spending window ends three years before the count for the same reason (hen_real_spend_2015_2021)."
+    },
+    {
+      "id": "br_implementation_adj",
+      "section": "adjustments",
+      "label": "Share of broiler commitments companies keep",
+      "format": "percent",
+      "formula": "@sad_factors.commitment_fulfilment_broiler",
+      "explainer": "The site's one rate of Better Chicken Commitment pledges kept."
+    },
+    {
+      "id": "shr_implementation_adj",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Share of the shrimp commitments the retailers keep",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.8
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: no tracker follows shrimp pledges yet. Electrical stunning needs equipment at each supplier's harvest; the record of other species' pledges brackets it, cage-free pledges kept at 77% and broiler pledges at about a fifth (the site's shared rates). Half, from 20% to 80%."
+    },
+    {
+      "id": "tf_implementation_adj",
+      "section": "adjustments",
+      "label": "Share of transitions that last",
+      "format": "percent",
+      "formula": "1",
+      "explainer": "1: the farms counted have transitioned; a farm returning to animals within the years counted would be rare and is in the evidence range."
+    },
+    {
+      "id": "implementation_adj",
+      "section": "adjustments",
+      "label": "Share of commitments kept, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "(hen_outcome * hen_implementation_adj + br_outcome * br_implementation_adj + shr_outcome * shr_implementation_adj + tf_outcome * tf_implementation_adj) / (hen_outcome + br_outcome + shr_outcome + tf_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "hen_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (hens)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): the count is MFA's own and nobody measured what its campaigns, rather than others' or the laws, changed."
+    },
+    {
+      "id": "br_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (broilers)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): the count is MFA's own, with no company list."
+    },
+    {
+      "id": "shr_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (shrimp)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): the shrimp counts are MFA's estimates and no one tracks delivery."
+    },
+    {
+      "id": "tf_missing_data_adj",
+      "section": "adjustments",
+      "label": "Counted less where the outcome isn't measured (Transfarmation)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The shared missing-data step (docs/normalization.md 2.12): the chickens a farm no longer raises, and how many others replace, are judgments."
+    },
+    {
+      "id": "missing_data_adj",
+      "section": "adjustments",
+      "label": "Missing-data step, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "$missing_data_discount",
+      "explainer": "The outcome-weighted average of the branches, for reading only: every branch takes the shared step."
+    },
+    {
+      "id": "hen_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (hen)",
+      "format": "multiple",
+      "formula": "hen_evidence_adj * hen_counterfactual_adj * hen_attribution_share * hen_implementation_adj * hen_missing_data_adj"
+    },
+    {
+      "id": "br_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (br)",
+      "format": "multiple",
+      "formula": "br_evidence_adj * br_counterfactual_adj * br_attribution_share * br_implementation_adj * br_missing_data_adj"
+    },
+    {
+      "id": "shr_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (shr)",
+      "format": "multiple",
+      "formula": "shr_evidence_adj * shr_counterfactual_adj * shr_attribution_share * shr_implementation_adj * shr_missing_data_adj"
+    },
+    {
+      "id": "tf_total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined (tf)",
+      "format": "multiple",
+      "formula": "tf_evidence_adj * tf_counterfactual_adj * tf_attribution_share * tf_implementation_adj * tf_missing_data_adj"
+    },
+    {
+      "id": "total_adj",
+      "section": "adjustments",
+      "label": "All adjustments combined, outcome-weighted average (for reading only)",
+      "format": "multiple",
+      "formula": "(hen_outcome * hen_total_adj + br_outcome * br_total_adj + shr_outcome * shr_total_adj + tf_outcome * tf_total_adj) / (hen_outcome + br_outcome + shr_outcome + tf_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only."
+    },
+    {
+      "id": "se_spillover_share",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Side effect: wider gains from the hens' switches, as a share of their gain",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.1,
+        "high": 0.3
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. Companies' switches push producers to convert barns that also supply buyers without a commitment, and make cage-free laws easier to pass. Range 0-30%.",
+      "side_effect": "added"
+    },
+    {
+      "id": "se_leakage_share",
+      "section": "adjustments",
+      "label": "Side effect: caged eggs sold elsewhere and dearer eggs, as a share of the hens' gain",
+      "format": "percent",
+      "formula": "@sad_factors.cage_crate_market_leakage_share",
+      "explainer": "The shared figure: when a buyer stops taking caged eggs, some are sold to other buyers for a while, and dearer cage-free eggs move a few buyers to chicken meat. A harm, so negative.",
+      "side_effect": "added"
+    },
+    {
+      "id": "br_se_more_birds_share",
+      "domain": "signed",
+      "section": "adjustments",
+      "label": "Side effect: more, longer-lived birds per kilogram of slower-growing chicken, net of dearer chicken, as a share of the broilers' gain",
+      "format": "percent",
+      "value": {
+        "low": -0.25,
+        "best": -0.08,
+        "high": 0.05
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment. Slower-growing breeds reach a lower weight in more days, so a kilogram of chicken takes a few more bird-days; dearer chicken also moves some buyers away from chicken (fewer birds) and some to other meat. The per-bird figure counts the better life, not the extra birds. −8%, from −25% to +5%.",
+      "side_effect": "added"
+    },
+    {
+      "id": "hen_unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Side effects on the hens' branch, net",
+      "format": "percent",
+      "formula": "se_spillover_share + se_leakage_share",
+      "explainer": "The two side effects above, each read through the side-effects slider."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Side effects, outcome-weighted average (for reading only)",
+      "format": "percent",
+      "formula": "(hen_outcome * hen_unmodelled_benefits_adj + br_outcome * br_se_more_birds_share) / (hen_outcome + br_outcome + shr_outcome + tf_outcome)",
+      "explainer": "The outcome-weighted average of the branches, for reading only. Corporate pledges are companies' own choices, not rules: no regulator has estimated their costs, which buyers of the eggs and chicken pay, so none is counted (Convention 3)."
+    },
+    {
+      "id": "hen_outcome",
+      "section": "outcome",
+      "label": "SADs averted before side effects, hens",
+      "format": "number",
+      "formula": "hen_switches_per_year * hen_sads_per_hen_year * hen_discounted_years * hen_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "br_outcome",
+      "section": "outcome",
+      "label": "SADs averted before side effects, broilers",
+      "format": "number",
+      "formula": "br_wins_per_year * br_share_not_yet_compliant * @sad_factors.sads_per_broiler_bcc * br_discounted_years * br_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "shr_outcome",
+      "section": "outcome",
+      "label": "SADs averted, shrimp",
+      "format": "number",
+      "formula": "shr_shrimp * shr_share_not_yet_compliant * @sad_factors.sads_per_shrimp_stunned * shr_discounted_years * shr_total_adj",
+      "unit": "SADs"
+    },
+    {
+      "id": "tf_outcome",
+      "section": "outcome",
+      "label": "SADs averted, chickens not raised on transitioned farms",
+      "format": "number",
+      "formula": "tf_animals * tf_not_replaced * @lives.sads_per_broiler * tf_discounted_years * tf_total_adj",
+      "unit": "SADs",
+      "explainer": "A whole broiler life's suffering for each chicken not raised (ACE's figure, 2024 SADs). The good of lives that never start counts at the site's weight for them (0% by default) and has no sourced size for a broiler, so none is added."
+    },
+    {
+      "id": "hen_sads_2024",
+      "section": "outcome",
+      "label": "SADs averted, hens out of battery cages",
+      "format": "number",
+      "formula": "hen_switches_per_year * hen_battery_share * @sad_factors.sads_per_hen_year_cage_to_aviary * hen_discounted_years * hen_total_adj * (1 + hen_unmodelled_benefits_adj)",
+      "unit": "SADs"
+    },
+    {
+      "id": "hen_sads_2025",
+      "section": "outcome",
+      "label": "SADs averted, hens out of enriched cages",
+      "format": "number",
+      "formula": "hen_switches_per_year * (1 - hen_battery_share) * @sad_factors.sads_per_hen_year_enriched_to_aviary * hen_discounted_years * hen_total_adj * (1 + hen_unmodelled_benefits_adj)",
+      "unit": "SADs"
+    },
+    {
+      "id": "br_sads",
+      "section": "outcome",
+      "label": "SADs averted, broilers, with side effects",
+      "format": "number",
+      "formula": "br_outcome * (1 + br_se_more_birds_share)",
+      "unit": "SADs"
+    },
+    {
+      "id": "outcome_total",
+      "section": "outcome",
+      "label": "SADs averted",
+      "format": "number",
+      "formula": "hen_sads_2024 + hen_sads_2025 + br_sads + shr_outcome + tf_outcome",
+      "unit": "SADs"
+    },
+    {
+      "id": "sads_per_dollar",
+      "section": "outcome",
+      "label": "SADs averted per dollar",
+      "format": "number",
+      "formula": "outcome_total / cost_total",
+      "unit": "SADs / $"
+    },
+    {
+      "id": "program_staff_pay",
+      "domain": "positive",
+      "section": "donor",
+      "label": "Staff pay and benefits in programme expenses, 2024",
+      "format": "usd",
+      "value": 8319118,
+      "kind": "observed",
+      "source": {
+        "title": "Mercy For Animals, Form 990 for 2024",
+        "url": "https://projects.propublica.org/nonprofits/organizations/542076145/202502259349301135/full",
+        "page": "Part IX lines 5, 7-10, column (B)",
+        "quote": "276,336 + 6,529,190 + 163,210 + 800,797 + 549,585",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Officers' and other salaries, pension contributions, benefits and payroll taxes in programme expenses (the audited accounts give the same $8,319,118)."
+    },
+    {
+      "id": "staff_cost_share",
+      "section": "donor",
+      "label": "Staff pay as a share of the modelled cost",
+      "format": "percent",
+      "formula": "program_staff_pay / program_expenses",
+      "explainer": "MFA's own staff pay over all programme spending, grants included, since the modelled cost includes the grants to the affiliates, whose staff are paid from them (about {{row:staff_cost_share}}; Convention 1). The affiliates' staff likely give up pay too; not counted."
+    },
+    {
+      "id": "salary_gap",
+      "section": "donor",
+      "label": "Pay gap versus comparable jobs elsewhere",
+      "format": "percent",
+      "formula": "@staff_pay.gap_advocacy",
+      "explainer": "The shared pay gap for campaigners and negotiators."
+    },
+    {
+      "id": "salary_sacrifice",
+      "section": "donor",
+      "label": "Salary forgone by staff (in-kind donation)",
+      "format": "usd",
+      "formula": "cost_total * staff_cost_share * salary_gap / (1 - salary_gap)"
+    },
+    {
+      "id": "marginal_vs_past_average",
+      "section": "donor",
+      "label": "How much Mercy For Animals' next dollar does compared with its average so far",
+      "format": "percent",
+      "formula": "@next_dollar.mercy_for_animals",
+      "explainer": "This model's cost per outcome is MFA's spending over what years of campaigns won (estimate_basis past_average), so the next dollar is valued at MFA's own next-dollar figure (room for more money × what the next dollar buys × how well it is run; docs/normalization.md 2.10). In 2025 grants to the affiliates fell from $6.79 million to $2.73 million, none to South America (Form 990 for 2025, Schedule F), so a dollar now may not reach the Brazilian affiliate; Brazil is about a tenth of this model's result but, if its grant split like the line, about a quarter of its spending, so a dollar that skips Brazil does no worse here and the figure is not cut for it (the plant-based model, where Brazil carries most of the result, has its own figure). 1 in `published`: what the past average itself says.",
+      "published": 1
+    },
+    {
+      "id": "donor_cost_share",
+      "section": "donor",
+      "label": "Share of the full cost paid by cash donations",
+      "format": "percent",
+      "formula": "cost_total / (cost_total + if($resource_shares, salary_sacrifice, 0))"
+    },
+    {
+      "id": "sads_per_donor_dollar",
+      "section": "donor",
+      "label": "SADs averted per dollar you give",
+      "format": "small",
+      "formula": "sads_per_dollar * donor_cost_share * marginal_vs_past_average",
+      "unit": "SADs averted / $"
+    },
+    {
+      "id": "sads_chicken",
+      "section": "species",
+      "label": "SADs averted per dollar you give: chickens (2024 SADs: battery hens, Transfarmation)",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * (hen_sads_2024 + tf_outcome) / outcome_total",
+      "explainer": "The share of the SADs in the 2024 version: hens out of battery cages and broilers never raised."
+    },
+    {
+      "id": "ced_chicken",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: chickens (2024 SADs)",
+      "format": "number",
+      "formula": "sads_chicken / @aim_sads.chicken_2024 * if($rp_species_weights, @welfare_ranges.chicken_vs_chicken, @aim_sads.chicken_2024 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's 2024 hen weight taken out and Rethink Priorities' put in (the standard step)."
+    },
+    {
+      "id": "sads_chicken_2025",
+      "section": "species",
+      "label": "SADs averted per dollar you give: chickens (2025 SADs: enriched-cage hens, broilers)",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * (hen_sads_2025 + br_sads) / outcome_total",
+      "explainer": "The share in the 2025 version: hens out of enriched cages and broilers under the Better Chicken Commitment."
+    },
+    {
+      "id": "ced_chicken_2025",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: chickens (2025 SADs)",
+      "format": "number",
+      "formula": "sads_chicken_2025 / @aim_sads.chicken_2025 * if($rp_species_weights, @welfare_ranges.chicken_vs_chicken, @aim_sads.chicken_2025 / @aim_sads.chicken_2024)",
+      "explainer": "The same step for the 2025 figures, with Ambitious Impact's 2025 hen weight."
+    },
+    {
+      "id": "sads_shrimp",
+      "section": "species",
+      "label": "SADs averted per dollar you give: shrimp",
+      "format": "number",
+      "formula": "sads_per_donor_dollar * shr_outcome / outcome_total",
+      "explainer": "The shrimp branch's share (2025 SADs)."
+    },
+    {
+      "id": "ced_shrimp",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give: shrimp",
+      "format": "number",
+      "formula": "sads_shrimp / @aim_sads.shrimp_2025 * if($rp_species_weights, @welfare_ranges.shrimp_vs_chicken, @aim_sads.shrimp_2025 / @aim_sads.chicken_2024)",
+      "explainer": "Ambitious Impact's 2025 shrimp weight taken out and Rethink Priorities' shrimp-to-chicken ratio put in (the standard step)."
+    },
+    {
+      "id": "ced_per_donor_dollar",
+      "section": "species",
+      "label": "Chicken-equivalent pain days averted per dollar you give",
+      "format": "small",
+      "formula": "ced_chicken + ced_chicken_2025 + ced_shrimp",
+      "unit": "chicken pain days / $",
+      "explainer": "Every species, already in chicken pain days."
+    }
+  ],
+  "output": {
+    "row": "ced_per_donor_dollar",
+    "unit": "ced",
+    "label": "Chicken-equivalent pain days averted per dollar you give",
+    "native": {
+      "row": "sads_per_dollar",
+      "unit": "sad"
+    },
+    "species": [
+      "chicken",
+      "shrimp"
+    ]
+  }
+}

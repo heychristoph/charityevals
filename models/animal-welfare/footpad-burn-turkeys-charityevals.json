@@ -567,7 +567,7 @@
    "label": "Share of the turkey pledges carried out",
    "format": "percent",
    "formula": "@sad_factors.commitment_fulfilment_broiler",
-   "explainer": "The shared rate at which broiler welfare pledges are kept (facts: sad_factors.commitment_fulfilment_broiler, our judgment at ACE's 30%, from 15% to 50%), the one rate for poultry-meat welfare pledges. A footpad standard is cheaper than a breed change and is checked at the plant, which argues for more; it still costs growers space and litter, and no tracker follows turkey pledges, which argue for less."
+   "explainer": "The shared rate at which broiler welfare pledges are kept (facts: sad_factors.commitment_fulfilment_broiler, our judgment, at {{row:implementation_adj}} at the defaults, below ACE's figure after the 2026 withdrawals from the Better Chicken Commitment), the one rate for poultry-meat welfare pledges. A footpad standard is cheaper than a breed change and is checked at the plant, which argues for more; it still costs growers space and litter, and no tracker follows turkey pledges, which argue for less."
   },
   {
    "id": "commitment_chance",
@@ -782,6 +782,79 @@
    "explainer": "The turkeys' gain less the broilers' loss, both in chicken pain days."
   }
  ],
+ "routes": [
+  {
+   "route": "Turkey companies pledge an audited footpad standard → fewer turkeys with footpad burn",
+   "actor": "US turkey producers, retailers and food-service companies pressed by the new charity",
+   "outcome": "turkeys raised under a kept footpad standard, less footpad burn",
+   "sign": "good",
+   "share": 0.73,
+   "decision": "modelled",
+   "rows": [
+    "us_turkeys_per_year",
+    "share_without_footpad_standard",
+    "engaged_share",
+    "animals_affected_per_year",
+    "sads_per_animal_year",
+    "turkey_gain_sads",
+    "turkey_outcome"
+   ],
+   "note": "Quick estimate: about 220 million US turkeys a year × the quarter under pledges won × the running charity's reach × the suffering a footpad standard spares a turkey × years counted, discounted × the chance of a win, pledges kept and the success step: the bulk of the total."
+  },
+  {
+   "route": "Other gains of drier litter (hock burns, breast blisters, ammonia, walking)",
+   "actor": "the same turkey companies, through drier litter",
+   "outcome": "further welfare gains in the same turkeys",
+   "sign": "good",
+   "share": 0.15,
+   "decision": "catch-all",
+   "note": "Quick estimate: a fifth of the footpad gain (other_litter_gains_share, from none to half), unsized by any study; carried in the gain as a share and named in gaps."
+  },
+  {
+   "route": "Broiler pledges slowed as companies spend welfare attention on a turkey ask",
+   "actor": "companies carrying out both a turkey pledge and a Better Chicken Commitment pledge",
+   "outcome": "broilers raised under Better Chicken Commitment standards later, more broiler suffering",
+   "sign": "harm",
+   "share": 0.09,
+   "decision": "modelled",
+   "rows": [
+    "us_broilers_per_year",
+    "bcc_overlap_share",
+    "bcc_years_slowed",
+    "bcc_loss_sads",
+    "bcc_outcome"
+   ],
+   "note": "Quick estimate: US broilers × the share under the overlapping pledges × the rate pledges are kept × suffering per broiler × the years slowed: about a tenth of the turkey gain, so under a fifth of the total, modelled from Ambitious Impact's anchors because it is the harm that source weighs most."
+  },
+  {
+   "route": "Fewer turkeys and more chickens eaten as turkey costs more",
+   "actor": "consumers and buyers facing a dearer turkey",
+   "outcome": "turkeys and chickens eaten, in either direction",
+   "sign": "harm",
+   "share": 0.03,
+   "decision": "modelled",
+   "rows": [
+    "demand_side_effect"
+   ],
+   "note": "Quick estimate: a signed share of the turkey gain, best no net effect, from a 10% loss to a 10% gain, because the cost per bird and turkey's demand elasticity have no source we could read; kept as a stand-in row, small against the total."
+  },
+  {
+   "route": "Growers' space and litter costs make pledges costlier to keep",
+   "actor": "turkey growers",
+   "outcome": "fewer pledges kept",
+   "sign": "harm",
+   "decision": "ruled-out",
+   "note": "The same change as the pledges-kept rate in implementation_adj, which already reads the shared rate for broiler pledges, and as the price rise in the demand route; counted there, not again."
+  },
+  {
+   "route": "No company pledges, or the new charity closes",
+   "actor": "the new charity and the companies it asks",
+   "outcome": "no pledge won, so none of the above",
+   "sign": "harm",
+   "decision": "ruled-out",
+   "note": "Not a route of its own but the chance every route above shares: commitment_chance and the success step (organisation_success, failure_cost_share) cut all of them once, as the template's one success step."
+  }
+ ],
  "gaps": [
   {
    "what": "Other gains of drier litter (hock burns, breast blisters, ammonia, walking)",
@@ -798,7 +871,7 @@
   {
    "what": "Turkey pledges kept, at the shared broiler rate",
    "handling": "stand-in",
-   "note": "No tracker follows turkey pledges, so implementation_adj reads the shared rate for broiler pledges (30%, from 15% to 50%). An outcome audited at the plant argues for more, the growers' space and litter costs for less."
+   "note": "No tracker follows turkey pledges, so implementation_adj reads the shared rate for broiler pledges (now 20%, from 8% to 40%, after the 2026 Better Chicken Commitment withdrawals). An outcome audited at the plant argues for more, the growers' space and litter costs for less."
   },
   {
    "what": "Spread beyond the companies that pledge",

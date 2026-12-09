@@ -115,7 +115,7 @@ recipe in idea-rows.md). Everything in build-cea step 3 applies, except:
   idea is, How the impact would happen, How the model works, What drives the result, Biggest
   uncertainties, What isn't modelled, How this model was checked, Sources. The summary's first sentence
   says it is an idea no one runs yet; the result is a live figure, never compared with a charity.
-- **Story** (docs/story.md): "$1,000 to a new charity …, if the charity succeeds".
+- **Story** (docs/story.md): "$1,000 to a new charity …, counting the chance the new charity fails" (the figure is an expectation that already carries the shared success step; never "if the charity succeeds", which reads as conditional; owner decision 2026-12-09).
 - `gaps` (build-cea Convention 14): every part of the idea, outcome or cost the model leaves out,
   carries in a catch-all share or models with a stand-in, matching the write-up's "What isn't modelled"
   and every route of step 2b left out or in a catch-all.

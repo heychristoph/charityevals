@@ -63,7 +63,7 @@ const routeDecision = { modelled: "modelled", "catch-all": "in a catch-all adjus
 const routes = [...(model.routes ?? [])].sort((a, b) => Number(a.decision === "ruled-out") - Number(b.decision === "ruled-out") || (b.share ?? 0) - (a.share ?? 0));
 const gapHandling = { "left-out": "not modelled", "catch-all": "in a catch-all adjustment", "stand-in": "modelled with a stand-in", partial: "partly modelled" } as const;
 const resources = RES_GROUPS.map(([type, title]) => ({ type, title, items: allResources.filter((r) => r.type === type) })).filter((g) => g.items.length);
-const CAUSE = { "global-health": "Global health", "animal-welfare": "Animal welfare", "catastrophic-risk": "Catastrophic risk", climate: "Climate" } as const;
+const CAUSE = { "global-health": "Global health", "animal-welfare": "Animal welfare", "catastrophic-risk": "Catastrophic risk", climate: "Climate", meta: "Meta" } as const;
 const meta = modelMeta(model);
 // The charity's main page headlines the evaluator's figure as the rankings combine it (Headline).
 const main = primaryOf(lib, charity.id)?.id === model.id;

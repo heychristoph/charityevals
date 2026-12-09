@@ -1,0 +1,24 @@
+# Audit: animal-clauses-ai-policy-charityevals, round 12 (scoped verification of rules sads-v2 and broiler-breeders)
+Result: 0.008443 ced/$ = 4.996e-5 years of healthy life per 1,000 dollars (main 7.817e-5, -36%; range 0 – 0.002107 as the page shows it, 91% of draws at or below zero; the median of the ranked animal-welfare models 0.001988, this model x0.025). Composition at the defaults, recomputed from the rows: animals 30.5% (fish 9.4%, chickens 15.8%, pigs 5.3%), tonnes 43.0%, eaters' health 20.2%, species on freed land 11.3%, compliance (ced_from_uov) -4.9%.
+Verdict: fail
+Model-sha: 8d2c15576c4e2b96eedb721423af4490cdf89b7cf0bd8b7b2355cee11fdcdb08
+Rules: 0.11.1
+Scope: Idea model (a new policy group adding to the AI Governance for Animals Hub). Rules sads-v2 (0.11.0) and broiler-breeders (0.11.1; no broiler row here). The model file and write-up are unchanged since round 11 (git diff 6ca6ece6..HEAD is empty): the shared meal figure, its species split and `$chicken_vs_person` moved. Scoped to the move, to text and judgments anchored on the old meal, and to the preflight.
+Previous round (r11): pass.
+
+| # | Severity | Category | Row | Finding | Fix | Effect on result |
+|---|---|---|---|---|---|---|
+| 1 | medium | text | write-up (`writeups/animal-clauses-ai-policy-charityevals.md`, line 72) | Types the composition from the old meal: "the animals are over half of the result, the greenhouse gases over a quarter, the eaters' health about an eighth and the species ... about a fourteenth, so the weight of an animal against a person matters most here". Now the animals are 30.5%, the tonnes 43.0%, the eaters' health 20.2%, the species 11.3%, less 4.9% for compliance; `chicken_vs_person` is no longer among the top twelve swings (the clause's effect on answers, answer strength, mobiliser share and the species value are). | Replace the sentence with "At the defaults the animals are about three tenths of the result, the greenhouse gases over two fifths, the eaters' health about a fifth and the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets) about an eighth, less about a twentieth for the signatories' cost of complying, so how far the clause changes answers and the value of a species matter most here." | none |
+| 2 | low | text | sads_per_meal explainer | "The site's one figure for a replaced meal (a Latin American canteen meal, 2024 SADs) times the meal-mix ratio below." The shared meal is now the world's average-diet meal rebuilt on Ambitious Impact's 2026 days and stored on the 2024 basis. | Replace "(a Latin American canteen meal, 2024 SADs)" with "(the world's average-diet meal on Ambitious Impact's 2026 days, stored on the 2024 basis)". | none |
+| 3 | low | text | meal_mix_vs_reference explainer | "the shared per-meal figure is ACE's Latin American reference meal, and no published estimate compares ... with it." | Replace "ACE's Latin American reference meal" with "the world's average-diet meal (sads_per_meal_replaced, 0.0898 on Ambitious Impact's 2026 days)". The judgment 1 (0.5 to 2) is, if anything, better anchored now: the users' meals worldwide are what the reference is. | none |
+
+## Checks
+- **The move is the rules', and goes the way they say.** A meal-based branch falls: `sads_per_meal` 0.902 → 0.0898 (the mix ratio is 1). Working back: the animals' part was 55.6% of 7.817e-5 = 4.35e-5 and is now 1.52e-5; the other parts are in healthy years and unchanged (7.817e-5 - 4.35e-5 = 3.47e-5 = 4.996e-5 - 1.52e-5). The species split reads the shared fish 0.555, chickens 0.344, mammals 0.101. broiler-breeders: no effect.
+- **Judgments anchored on the old meal.** `meal_mix_vs_reference` (1, 0.5-2) is a judgment on the users' meals against the reference and does not carry the old meal's figure; no model-own SADs constant; compliance cost and the displaced safety value are in healthy-year units (unchanged).
+- **Preflight:** passes (no blocking line); lows: two simulation lines, `generated/distributions.json` out of date. `audit-model` prints one medium `far-below` (x0.025 the cause median, 91% of draws at or below zero): pre-existing, round 10 recorded it at x0.059, and out of scope. The rules widened it (the replaced meal fell 10x while the cause median rose); the cause is the idea's low chance of success, the clause's effect on answers and the missing-data step, all judgments with wide ranges (no scope, reach or shared-figure error found).
+
+## Sources checked
+No source changed in the model; the shared meal figure's source was checked by the rules' own round.
+
+## Drivers
+Tornado (years of healthy life per $1,000, low – high): clause_effect_vs_training 1.0e-6 – 1.5e-4; @ai_food_answers.answer_vs_intervention 4.5e-6 – 2.1e-4; mobiliser_share 8.6e-6 – 1.5e-4; species_existence_value 4.4e-5 – 7.7e-4; p_success 1.0e-5 – 1.5e-4; win_years_counted 1.1e-5 – 1.4e-4.

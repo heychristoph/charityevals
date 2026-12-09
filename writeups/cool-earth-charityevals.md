@@ -2,10 +2,10 @@
 
 Cool Earth backs Indigenous and local communities in Peru, Papua New Guinea and Cameroon to keep their rainforest standing, mostly with cash given directly to households and community committees. Our model of its year to 31 January 2026 comes to **{{result}} years of healthy life per $1,000**.
 
-Almost all of it is the cash, not the forest:
+About two thirds of it is the cash, not the forest:
 
 - About £1.2 million of the year's £3.3 million of programme spending reached communities as cash. They are among the poorest people in Peru and Papua New Guinea, so the money raises their consumption by a lot. The model values that the way it values any cash transfer.
-- The forest kept is worth little in healthy years, as land carbon is everywhere on the site. And how much clearing Cool Earth's support actually prevents is a judgment.
+- The forest kept is worth little in healthy years for its carbon, as land carbon is everywhere on the site. Most of the forest's third is the species it holds, counted for their own sake at a value the reader sets, and a small cut in pandemic risk. And how much clearing Cool Earth's support actually prevents is a judgment.
 
 Neither branch is measured against a comparison group, so both take the site's missing-data discount.
 
@@ -52,14 +52,15 @@ Credit and the counterfactual are 1: the cash is Cool Earth's own, and no one el
 
 ### What drives the result
 
-At the defaults, the cash is about 97% of the result. The pandemic risk is about 2% and the forest's carbon about 0.5%. The biggest swings are:
+At the defaults, the cash is about two thirds of the result. The species the forest holds and the pandemic risk are about an eighth each, the forest's carbon about a twentieth and what intact forest does for people about a hundredth. The biggest swings are:
 
+- the value of a species kept from extinction, the reader's setting: at 4 healthy years a species the result is about an eighth lower, at 50,000 about 16 times the default's;
 - the missing-data discount;
 - how many units of value make a healthy year;
 - how poor the communities are (the consumption share);
 - how much of the money is cash.
 
-The forest's judgments (the loss rate, what the support changes, permanence) barely move the total.
+The forest's judgments move it less but no longer barely: the loss rate without the partnerships moves it from −16% to +80%, what the support changes by about a quarter either way.
 
 ### Biggest uncertainties
 
@@ -70,7 +71,7 @@ The forest's judgments (the loss rate, what the support changes, permanence) bar
 
 ### What isn't modelled
 
-- Biodiversity and water.
+- Water the forest keeps for the villages, a small positive share in the forest branch. The species the forest holds are counted since 8 December 2026, for their own sake, at a value the reader sets.
 - Cool Earth's policy work for climate finance paid directly to forest communities, which is a small positive share in the forest branch.
 - Returns on cash invested in crops, and health from health posts beyond their cost, which are a small positive share in the cash branch.
 - Leakage (clearing pushed elsewhere) and income forgone from loggers, which are negative shares.

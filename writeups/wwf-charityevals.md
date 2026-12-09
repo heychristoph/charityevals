@@ -7,7 +7,7 @@ Two things shape this figure:
 - Most of WWF-US's work keeps carbon in forests and grassland. On the site's scale, a tonne of CO₂ kept out of the air is worth little in healthy years.
 - WWF-US is one of many parties behind the deals, policies and company programmes. Governments, donors, companies and communities carry out the work and pay for most of it.
 
-The incomes of the 300,000 people WWF's mangrove project supports give about a third of the result. Grassland kept on Great Plains ranches gives about a fifth, and so do the permanence deals (Project Finance for Permanence), most of theirs through their least grounded step: a small cut in pandemic risk from the forest kept. Protection policy, companies' forests, the deals' and conservancies' local incomes, mangrove carbon and clean energy give the rest.
+The permanence deals (Project Finance for Permanence) give about three tenths of the result, grassland kept on Great Plains ranches nearly a quarter, protection policy about a sixth and companies' forests about a seventh. In the forest branches much of that is the species the forest holds, counted for their own sake at a value the reader sets, and the least grounded step, a small cut in pandemic risk from the forest kept. Mangroves, clean energy and the incomes of the people the mangrove project and the deals support give the rest.
 
 Every programme is modelled from the research on that kind of work, using WWF-US's own spending and the reach it reports. None is measured against a comparison group, so every branch takes the site's missing-data discount, and the result is mostly uncertainty.
 
@@ -44,19 +44,21 @@ The cost is all of WWF-US's programme spending with its overhead, {{row:cost_tot
 - **Share prevented:** the shared protected-area effect, deforestation 41% lower than on matched unprotected land (Wolf et al. 2021).
 - **Years counted:** the shared years a won deal or policy counts, after a wait, discounted.
 - **Pandemic risk:** the shared chain the family's forest models use. The yearly chance of a COVID-scale pandemic × the share of new diseases from land-use change × the share of that which scales with tropical clearing, per hectare of the tropics' yearly loss.
-- **Grasslands:** the Northern Great Plains' yearly loss of grass to cropland (0.55%, WWF's Plowprint), a judged lower rate on enrolled ranches, and the soil carbon a ploughed hectare releases (55 tonnes of carbon, Spawn et al. 2019). The ten-year commitments are counted for the year's new enrolment.
+- **Grasslands:** the Northern Great Plains' yearly loss of grass to cropland (0.55%, WWF's Plowprint), a judged lower rate on enrolled ranches, and the soil carbon a ploughed hectare releases (55 tonnes of carbon, Spawn et al. 2019). The ten-year commitments are counted for the year's new enrolment. Ploughing grazed rangeland into cropland also takes about 0.06 of a hectare's wildlife intactness (the site's shared GLOBIO classes), so the grassland kept counts its species and its share of the risk that ecosystems break down too.
+- **Land kept, beyond carbon:** each branch's hectares kept become intact hectares, × the intactness their loss destroys. The companies' forests are 70% temperate working forest already cut and regrown, which loses less on conversion and holds fewer species a hectare than tropical forest, so they count at that mix.
 - **Credit:** each branch's credit is WWF-US's share among those who paid for or did the same work, times the shared mobiliser's share for wins that governments or companies carry out. The won branches also read WWF-US's next-dollar figure, {{row:marginal_vs_past_average}}: the deals and policies are a past average. The grassland and schools branches are WWF-US's own delivery, a unit cost.
 - **Staff pay:** WWF-US's staff pay is {{row:staff_cost_share}} of its spending (Form 990). Their forgone pay counts only with credit by share of resources.
 
 ### What drives the result
 
-At the defaults the mangrove project's livelihoods give about a third of the result, the Great Plains grasslands about a fifth and the permanence deals about a fifth (most of it pandemic risk). Protection policy and companies' forests give under a tenth each; mangrove carbon, the deals' and conservancies' incomes and clean energy a few percent each; the schools almost nothing.
+At the defaults the permanence deals give about three tenths of the result, the Great Plains grasslands nearly a quarter, protection policy about a sixth, companies' forests about a seventh and the mangroves about a tenth; clean energy and the mangrove project's livelihoods a few percent together; the deals' and conservancies' incomes and the schools almost nothing.
 
 The biggest swings:
 
-- **Local incomes:** the gain is a judgment whose range runs from a loss to a gain. At its ends the result runs from below zero to about three and a half times the best guess. This is why about one in eight of the simulation's draws falls at or below zero.
+- **The value of a species kept from extinction:** the reader's setting, now the widest driver. At 4 healthy years a species the result is about two thirds of the default's; at 50,000, about 40 times it.
 - **Shared settings:** the missing-data discount, the mobiliser's share, the discount rate, the years a win counts and the next-dollar figure.
 - **The deals' inputs:** the forest loss rate without protection, WWF-US's share of the credit, and the share of land-use disease risk that scales with tropical clearing.
+- **Local incomes:** the gain is a judgment whose range runs from a loss to a gain; at its ends the result moves by about −7% and +13%. None of the simulation's draws falls at or below zero.
 
 ### Where we differ
 
@@ -72,7 +74,7 @@ There is no evaluator model of WWF-US to differ from. WWF's own reports count ac
 
 ### What isn't modelled
 
-- **Biodiversity for its own sake.** Species and habitats have no value on the site's scale, except through what they do for people and animals.
+- **Freshwater and marine species.** The species the forest branches' and the ranches' land holds are counted since 8 December 2026, for their own sake, at a value the reader sets; no shared measure exists yet for species in rivers and the sea.
 - **Wild animals' welfare.** WWF-US's species work (tigers, rhinos, snow leopards, sea turtles, jaguars) aims at more wild animals, and the welfare sign of that is unknown.
 - **Effects counted only as shares of each branch.** On the plus side: Colombia's new marine areas, Namibia's savanna and rhino range, rivers and water, grassland birds, the companies' other commodity work, the rest of WWF-US's climate work and its public education. On the minus side: leakage of clearing onto unprotected land.
 - **Governments' protected-area budgets** under the deals are mobilised resources, counted only through the mobiliser's share. Their cost to taxpayers is not netted: the site nets public money for money moved, aid and climate credits, not yet for other wins (normalization.md 2.24).

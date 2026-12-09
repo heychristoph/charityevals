@@ -1352,7 +1352,7 @@
     }
   ],
   "story": {
-    "sentence": "$1,000 to a new AI-first charity readying five African countries' regulators, health technology assessment bodies and buyers for new treatments would bring about **{1000 * pair_years_brought_forward / cost_total} years of a new treatment's use in a country** forward, if the charity succeeds.",
+    "sentence": "$1,000 to a new AI-first charity readying five African countries' regulators, health technology assessment bodies and buyers for new treatments would bring about **{1000 * pair_years_brought_forward * success_adj / cost_total} years of a new treatment's use in a country** forward, counting the chance the new charity fails.",
     "questions": {
       "years_brought_forward": "How much earlier does a product reach patients where the support works?",
       "products_per_year": "How many new priority products a year must these countries decide on?",
@@ -1367,15 +1367,15 @@
         "text": "given to the new charity in its first five years"
       },
       {
-        "op": "× {pair_years_brought_forward / cost_total}",
+        "op": "× {pair_years_brought_forward * success_adj / cost_total}",
         "text": "years of a new product's use in a country brought forward, per dollar"
       },
       {
-        "total": "1000 * pair_years_brought_forward / cost_total",
-        "text": "years of new products' use brought forward in a country, if the charity succeeds"
+        "total": "1000 * pair_years_brought_forward * success_adj / cost_total",
+        "text": "years of new products' use brought forward in a country, counting the chance the new charity fails"
       },
       {
-        "op": "× {result / (1000 * pair_years_brought_forward / cost_total)}",
+        "op": "× {result / (1000 * pair_years_brought_forward * success_adj / cost_total)}",
         "text": "years of healthy life for each, net of what the money would otherwise buy, after the work of others and the chance the charity doesn't succeed"
       },
       {

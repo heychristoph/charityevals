@@ -166,7 +166,7 @@
     }
   ],
   "story": {
-    "sentence": "A new charity that explores where to place people who care about farm animals, then places them in government, food companies, research and finance in the UK and EU or the US, would place one person in such a role for about **{cost_total / careers_changed|$}** donated, if it succeeds.",
+    "sentence": "A new charity that explores where to place people who care about farm animals, then places them in government, food companies, research and finance in the UK and EU or the US, would place one person in such a role for about **{cost_total / (careers_changed * success_adj)|$}** donated, counting the chance the new charity fails.",
     "questions": {
       "career_forgone_pay": "How much pay does a placed person give up for the cause?",
       "career_counterfactual_share": "How many of the UK and EU placements would have happened anyway?",
@@ -183,16 +183,16 @@
         "text": "given to the new charity in its first five years"
       },
       {
-        "op": "÷ {cost_total / careers_changed|$}",
+        "op": "÷ {cost_total / (careers_changed * success_adj)|$}",
         "text": "per person placed"
       },
       {
-        "total": "1000 * careers_changed / cost_total",
+        "total": "1000 * careers_changed * success_adj / cost_total",
         "text": "people placed in roles with levers on farm animal welfare"
       },
       {
-        "op": "× {result / (1000 * careers_changed / cost_total)}",
-        "text": "years of healthy life for each, from the pay they give up for the cause over the years they stay, after the share the charity caused, its share of the credit and the chance it succeeds, the two settings weighted by the chance each is picked"
+        "op": "× {result / (1000 * careers_changed * success_adj / cost_total)}",
+        "text": "years of healthy life for each, from the pay they give up for the cause over the years they stay, after the share the charity caused, its share of the credit, the two settings weighted by the chance each is picked"
       },
       {
         "total": "result|y",

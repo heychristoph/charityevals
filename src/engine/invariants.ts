@@ -746,6 +746,7 @@ export function inv5b(lib: Library): InvariantReport {
 type Shape = "linear" | "independent";
 /** The tco2e conversion's row for the methane in a model's tonnes (docs/normalization.md 2.5). */
 const METHANE_SHARE = "methane_share";
+const SPECIES_VALUE = "species_existence_value";
 function expectations(unit: string, animal: boolean): [string, Shape][] {
   if (animal)
     return [["chicken_vs_person", "linear"], ["daly_per_sad", "linear"], ["uov_per_daly", "independent"], ["daly_per_wellby", "independent"], ["uov_per_ln_consumption", "independent"], ["deaths_per_tco2e", "independent"]];
@@ -784,12 +785,16 @@ export function inv10(lib: Library, av = asWritten(lib)): InvariantReport {
         // chemistry that rightly doesn't scale with $deaths_per_tco2e (docs/normalization.md 2.5): that
         // proportionality is checked on the other tonnes, with the methane share held at 0.
         const extra: Record<string, number> = unit === "tco2e" && a === "deaths_per_tco2e" ? { [METHANE_SHARE]: 0 } : {};
-        const h0 = part(av, extra);
+        // A tonne also carries the species its warming costs, at $species_existence_value (2.28), which rightly
+        // moves with neither the deaths per tonne nor the value of a life: the tonne's proportionality is
+        // checked on its deaths, with that value held at 0.
+        const av0 = unit === "tco2e" && shape === "linear" ? { ...av, [SPECIES_VALUE]: 0 } : av;
+        const h0 = part(av0, extra);
         if (!Number.isFinite(h0) || h0 === 0) continue;
         // A bridged part is a difference of two headlines: its rounding is the whole headline's, so a
         // part far smaller than the rest gets the tolerance of the whole.
         const tol = whole === undefined ? 1e-9 : Math.max(1e-9, 1e-9 * Math.abs(whole / h0));
-        const at = (k: number) => part({ ...av, [a]: av[a] * k }, extra);
+        const at = (k: number) => part({ ...av0, [a]: av0[a] * k }, extra);
         const h2 = at(1.5);
         const ok = shape === "linear" ? close(h2, 1.5 * h0, tol) && close(at(0.5), 0.5 * h0, tol) : close(h2, h0, tol);
         if (!ok)
