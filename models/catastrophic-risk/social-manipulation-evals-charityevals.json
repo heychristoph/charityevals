@@ -118,6 +118,24 @@
       "url": "https://www.bls.gov/ooh/life-physical-and-social-science/psychologists.htm",
       "type": "other",
       "note": "Median pay of psychologists ($99,110) and, on the software developers page, of software developers ($135,980), May 2025: the staff rows' salaries."
+    },
+    {
+      "title": "ImpactBench: Open Benchmark of AI Impact on Humans (arXiv 2610.20690, 14 October 2026)",
+      "url": "https://arxiv.org/abs/2610.20690",
+      "type": "study",
+      "note": "Competitor: open, standing, simulated multi-turn wellbeing evaluation on ten frontier models. Fetched 9 December 2026."
+    },
+    {
+      "title": "CompanionSafe and CompanionEval (arXiv 2610.18095, 13 October 2026)",
+      "url": "https://arxiv.org/abs/2610.18095",
+      "type": "study",
+      "note": "Competitor: multi-turn relational-harm evaluation of AI companions, code and data public. Fetched 9 December 2026."
+    },
+    {
+      "title": "CoMPASS: a multi-turn benchmark of LLM reinforcement of parasocial behaviour (arXiv 2611.25109, 18 November 2026)",
+      "url": "https://arxiv.org/abs/2611.25109",
+      "type": "study",
+      "note": "Competitor: multi-turn parasocial-reinforcement benchmark on eight frontier models. Fetched 9 December 2026."
     }
   ],
   "story": {
@@ -308,7 +326,7 @@
         "alumni_value"
       ],
       "overlap": "Ends in the same change as the charity's own AI work (a lower AI catastrophe risk) but by different work-years: the alumni's added later work at other employers, only the uplift the job causes; the charity's own work-years are the other route's, and the alumni's later work beyond the uplift is their next employer's model's.",
-      "note": "Counted by the site's staff-alumni rule (owner decision 9 December 2026): only the counterfactual career uplift the job causes, never the alumni's later work in full (their next employer's model credits that), and capped. About 2.6 people employed over the five years (programme spending ÷ $179k, this model's own typed full cost of a staff work-year (its whole full-size budget over the staff it pays), ÷ 2.5 years each × the running scale of 70%) × 10% of their later five field work-years added by the job (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already) × 0.85 for a four-year wait, valued at this model's own mix of misuse and misalignment work (its misuse share 0%), not the field's typical mix, since staff keep their specialisation; cut by the evidence, mobiliser-credit, leverage, missing-data and success adjustments that describe their work (x0.14 together), not the counterfactual row, which the uplift share already holds. Uncapped that is +146% of the result without it; the cap (30% of the result without the route, 10% to 50%) binds, so the route adds 30% of the result without it, 23% of the new result. Raises the result."
+      "note": "Counted by the site's staff-alumni rule (owner decision 9 December 2026): only the counterfactual career uplift the job causes, never the alumni's later work in full (their next employer's model credits that), and capped. About 2.6 people employed over the five years (programme spending ÷ $179k, this model's own typed full cost of a staff work-year (its whole full-size budget over the staff it pays), ÷ 2.5 years each × the running scale of 70%) × 10% of their later five field work-years added by the job (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already) × 0.85 for a four-year wait, valued at this model's own mix of misuse and misalignment work (its misuse share 0%), not the field's typical mix, since staff keep their specialisation; cut by the mobiliser-credit, leverage (1 at the best guess), missing-data and success adjustments that describe their work (x0.14 together; the evidence row is 1 and not used), not the counterfactual row, which the uplift share already holds. Uncapped that is +146% of the result without it; the cap (30% of the result without the route, 10% to 50%) binds, so the route adds 30% of the result without it, 23% of the new result. Raises the result."
     },
     {
       "route": "Regulators adopt the evaluations as a standard (EU AI Act's ban on manipulative AI, California's companion-chatbot law, the US Federal Trade Commission's inquiry)",
@@ -522,8 +540,8 @@
       "section": "cost",
       "label": "Budget in the first year (US dollars)",
       "format": "usd",
-      "formula": "staff_cost_year_1 + sim_compute_per_year + calibration_human_per_year + clinician_calibration_per_year + legal_ethics_security_per_year",
-      "explainer": "The first year, from this write-up's own plan (a small team that builds the simulated users and calibrates them, not the shared first year of a founding pair, facts: new_charity.budget_year_1): the two founders at fair pay, a first year's simulated-user compute including the tuning, the calibration studies and clinicians' review that check the simulations, and ethics and legal: {{row:budget_year_1}}."
+      "formula": "(staff_cost_year_1 + sim_compute_per_year + calibration_human_per_year + clinician_calibration_per_year + legal_ethics_security_per_year) * (1 + fundraising_insurance_share)",
+      "explainer": "The first year, from this write-up's own plan (a small team that builds the simulated users and calibrates them, not the shared first year of a founding pair, facts: new_charity.budget_year_1): the two founders at fair pay, a first year's simulated-user compute including the tuning, the calibration studies and clinicians' review that check the simulations, ethics and legal, and fundraising and insurance on top ({{row:fundraising_insurance_share}}): {{row:budget_year_1}}."
     },
     {
       "id": "expert_hourly_cost",
@@ -623,11 +641,11 @@
       "unit": "people",
       "value": {
         "low": 1,
-        "best": 1.5,
+        "best": 2,
         "high": 3
       },
       "kind": "judgment",
-      "explainer": "The people who build and maintain the simulated users (a lonely user, a user in crisis, a user being sold to), the graders, the harness for each frontier model and companion app, and the release pipeline: one and a half full-time equivalents, from one (Spiral-Bench is kept up by one developer) to three (every release within weeks, many apps and languages, an app's changing interface to track). Automation does not take the maintenance away: the agents run the conversations, people keep them valid. Reference class: Spiral-Bench (one developer keeps it up), DarkBench (six authors, one-off) and the evaluation teams of the AI security institutes; this charity repeats its suite per release, so above the one-developer end. Our judgment."
+      "explainer": "The people who build and maintain the simulated users (a lonely user, a user in crisis, a user being sold to), the graders, the harness for each frontier model and companion app, and the release pipeline. From this plan's own load: three strands (manipulation, deception, dependence), each with its own simulated users and graders; per-release runs on about twelve models and the main companion apps; and the upkeep of apps' changing interfaces. That is two full-time equivalents, from one to three. Reference class: Spiral-Bench is kept up by one developer (one strand, one-off scoring), DarkBench had six authors (one-off), and the open platform ImpactBench (arXiv 2610.20690) is run by a multi-author team; this charity covers three strands and repeats per release, so it sits above the one-developer end and below a six-person team that stops after one release. Automation does not take the maintenance away: the agents run the conversations, people keep them valid. Our judgment, from 1 to 3."
     },
     {
       "id": "ops_fte",
@@ -637,12 +655,12 @@
       "format": "number",
       "unit": "people",
       "value": {
-        "low": 0.1,
-        "best": 0.25,
-        "high": 0.75
+        "low": 0.25,
+        "best": 0.5,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "A quarter of a person for accounts, the ethics board's paperwork, the legal read before a company's model is named as manipulative and the press and company contacts; paid at the behavioural scientist's rate as a stand-in for a nonprofit manager. Reference class: small research nonprofits' administration, about a tenth to a fifth of staff time (METR's programme share of 84% leaves about 16% for management, Form 990 Part IX, in programme_share). Our judgment."
+      "explainer": "Half a person for management (the head of a team of three or four is also its manager and public face), accounts, the ethics board's paperwork, the legal read before a company's model is named as manipulative and the press and company contacts; paid at the behavioural scientist's rate as a stand-in for a nonprofit manager. Reference class: small research nonprofits' management and administration, about a tenth to a fifth of staff time (METR's programme share of 84% leaves about 16% for management and fundraising, Form 990 Part IX, in programme_share). 0.5, from 0.25 to 1. Our judgment."
     },
     {
       "id": "staff_cost_full",
@@ -814,6 +832,20 @@
       "explainer": "An ethics board's review of the calibration studies (several involve people discussing distress), a lawyer's read before a company's model is named as manipulative, secure storage of transcripts that include suicidal conversations, and hosting the open results: $25,000 a year, from $8,000 to $80,000. Our judgment, no quote."
     },
     {
+      "id": "fundraising_insurance_share",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Fundraising and insurance, as a share of the yearly budget",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.08,
+        "high": 0.15
+      },
+      "kind": "judgment",
+      "explainer": "The cost of raising the money (grant applications, donor reports, a share of a fundraiser's time) and of organisational insurance (liability, and cover for the data held on people in crisis), on top of staff, compute, calibration and ethics and legal: 8% of the yearly budget, from 3% (one or two large funders) to 15% (many small grants). Reference class: charities' fundraising costs of about 5% to 15% of spending (METR's programme share of 84% leaves 16% for management and fundraising together, Form 990 Part IX). Our judgment, no quote."
+    },
+    {
       "id": "fixed_costs_at_scale",
       "section": "cost",
       "label": "Yearly fixed costs once running (US dollars)",
@@ -842,8 +874,8 @@
       "section": "cost",
       "label": "Budget in each of years 2 to 5 (US dollars)",
       "format": "usd",
-      "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
-      "explainer": "The full-size budget (the shared fixed costs plus the programme's own costs) times the later years' average size: about {{row:later_year_budget}} a year. Checked against two comparable young AI-evaluation nonprofits' accounts: (1) Palisade Research, founded in 2023, which demonstrates reward hacking and other dangerous behaviour of frontier models, spent $1,508,831 in 2024 (its Form 990, ProPublica, EIN 93-1591014); (2) METR, in its first return as a charity of its own (May to December 2024), spent $8,234,524 in eight months, a much larger and longer-established team. A small evaluator in its second to fifth years sits near the first."
+      "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share * (1 + fundraising_insurance_share)",
+      "explainer": "The full-size budget (the shared fixed costs plus the programme's own costs, and fundraising and insurance of {{row:fundraising_insurance_share}} on top) times the later years' average size: about {{row:later_year_budget}} a year. Checked against two comparable young AI-evaluation nonprofits' accounts: (1) Palisade Research, founded in 2023, which demonstrates reward hacking and other dangerous behaviour of frontier models, spent $1,508,831 in 2024 (its Form 990, ProPublica, EIN 93-1591014); (2) METR, in its first return as a charity of its own (May to December 2024), spent $8,234,524 in eight months, a much larger and longer-established team. This plan's later-year budget is about a third of Palisade's (and a small part of METR's): it is a lean plan, with a team of about four people against Palisade's larger one, no human-participant studies at scale, compute at list price and calibration samples in place of large trials. It is leaner than the one comparator we have, so the costs are the plan's weakest side: the owner wrote the plan, and the best guesses for people (2 engineers, 0.5 operations) and for fundraising and insurance were set against reference classes, not to the minimum."
     },
     {
       "id": "total_expenses",
@@ -2252,7 +2284,7 @@
         "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "The share of the catastrophe-relevant evaluating no one else would do on the same models in the years counted. Named work: (1) the UK AI Security Institute's persuasion studies (76,977 participants, 19 models, 2025), the largest, by a government team that tests models before release: large overlap on persuasion capability; (2) Google DeepMind's harmful-manipulation evaluations (10,101 participants, protocols published, 2026) and its framework's capability level: large overlap, though on its own models; (3) Anthropic's persuasion measurements (2024) and system-card evaluations: some overlap; (4) OpenAI's MakeMePay and its own measures of emotional reliance: some overlap; (5) Apart Research's DarkBench, HumaneBench and Spiral-Bench, open benchmarks of dark patterns, wellbeing and delusion reinforcement, one-off or kept up by one person: some overlap. What none does: a standing, independent, open and realistic suite across manipulation, deception and dependence, repeated on each release and on companion apps. With simulated users in place of large human studies, the charity no longer does what only the institutes' and DeepMind's human-participant studies do for persuasion capability, and what it adds there is mostly standing repetition: 30%, our judgment, from 15% (the institutes publish more) to 60%. (Earlier plan: 40%, 20% to 70%.) That the work would come later is in years_of_impact; the groups that only press for change, not substitutes, are in the credit share.",
+      "explainer": "The share of the catastrophe-relevant evaluating no one else would do on the same models in the years counted. Named work: (1) the UK AI Security Institute's persuasion studies (76,977 participants, 19 models, 2025), the largest, by a government team that tests models before release: large overlap on persuasion capability; (2) Google DeepMind's harmful-manipulation evaluations (10,101 participants, protocols published, 2026) and its framework's capability level: large overlap, though on its own models; (3) Anthropic's persuasion measurements (2024) and system-card evaluations: some overlap; (4) OpenAI's MakeMePay and its own measures of emotional reliance: some overlap; (5) Apart Research's DarkBench, HumaneBench and Spiral-Bench, open benchmarks of dark patterns, wellbeing and delusion reinforcement, one-off or kept up by one person, and since October 2026 ImpactBench (arXiv 2610.20690), CompanionEval (arXiv 2610.18095) and CoMPASS (arXiv 2611.25109), open multi-turn benchmarks of wellbeing and relational manipulation: some overlap. What none does: a standing, independent, open and realistic suite across manipulation, deception and dependence, repeated on each release and on companion apps. With simulated users in place of large human studies, the charity no longer does what only the institutes' and DeepMind's human-participant studies do for persuasion capability, and what it adds there is mostly standing repetition: 30%, our judgment, from 15% (the institutes publish more) to 60%. (Earlier plan: 40%, 20% to 70%.) That the work would come later is in years_of_impact; the groups that only press for change, not substitutes, are in the credit share.",
       "source": {
         "title": "Hackenburg et al. (2025), The Levers of Political Persuasion with Conversational AI, arXiv:2507.13919",
         "url": "https://arxiv.org/abs/2507.13919",
@@ -2331,24 +2363,34 @@
       "explainer": "Unused: the charity trains or places no one as a programme (fb_people 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
     },
     {
-      "id": "ai_attribution_share_shared",
-      "domain": "share",
+      "id": "ai_others_yearly_spend",
+      "domain": "positive",
       "section": "adjustments",
-      "label": "AI field work: this charity's share among those who worked for it",
-      "format": "percent",
+      "label": "AI field work: others' yearly spending pressing companies on catastrophe-relevant persuasion and manipulation (US dollars)",
+      "format": "usd",
+      "unit": "US dollars",
       "value": {
-        "low": 0.15,
-        "best": 0.35,
-        "high": 0.55
+        "low": 1500000,
+        "best": 3000000,
+        "high": 8000000
       },
       "kind": "judgment",
-      "explainer": "The charity's share, by resources, among the outside groups that press AI companies on the same catastrophe-relevant behaviour in the same years and are not substitutes doing the same evaluations (those, the UK AI Security Institute, Google DeepMind's and the companies' own teams, Apart Research's DarkBench, HumaneBench and Spiral-Bench, are in ai_counterfactual_adj): the Center for Humane Technology's advocacy, academic groups writing on AI persuasion and manipulation (MIT Media Lab, Stanford, Oxford), and journalists, a few million dollars a year in all on this, against this charity's {{row:later_year_budget}} a year. 35%, our judgment, from 15% to 55%. The companies' own work is under the mobiliser's share, not here.",
       "source": {
         "title": "ProPublica Nonprofit Explorer: Center for Humane Technology (EIN 82-3492182)",
         "url": "https://projects.propublica.org/nonprofits/organizations/823492182",
         "retrieved": "2026-12-08",
         "note": "Total functional expenses $6,329,475 (2024 filing), of which a part on AI persuasion and manipulation."
-      }
+      },
+      "explainer": "The Center for Humane Technology's part on AI persuasion and manipulation, academic groups (MIT Media Lab, Stanford, Oxford) and journalists: a few million dollars a year in all, $3M, from $1.5M to $8M. Our judgment, from the groups' Form 990 totals (the Center for Humane Technology spent $6.3M in 2024, of which only a part is on this)."
+    },
+    {
+      "id": "ai_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "AI field work: this charity's share among those who worked for it",
+      "format": "percent",
+      "explainer": "The charity's share, by resources, among the outside groups that press AI companies on the same catastrophe-relevant behaviour in the same years and are not substitutes doing the same evaluations (those, the UK AI Security Institute, Google DeepMind's and the companies' own teams, Apart Research's DarkBench, HumaneBench and Spiral-Bench, ImpactBench and the other open benchmarks, are in ai_counterfactual_adj): the Center for Humane Technology's advocacy, academic groups writing on AI persuasion and manipulation (MIT Media Lab, Stanford, Oxford), and journalists, {{row:ai_others_yearly_spend}} a year in all on this, against this charity's {{row:later_year_budget}} a year: {{row:ai_attribution_share_shared}}. It follows the budget. The companies' own work is under the mobiliser's share, not here.",
+      "formula": "later_year_budget / (later_year_budget + ai_others_yearly_spend)"
     },
     {
       "id": "ai_attribution_share",
@@ -2539,29 +2581,31 @@
       "label": "Wellbeing: share of the evaluation work no one else would do in its place",
       "format": "percent",
       "value": {
-        "low": 0.2,
-        "best": 0.45,
-        "high": 0.75
+        "low": 0.12,
+        "best": 0.3,
+        "high": 0.6
       },
       "kind": "judgment",
       "source": {
-        "title": "Common Sense Media, AI Risk Assessment: Social AI Companions (updated 16 July 2025)",
-        "url": "https://institute.commonsensemedia.org/risk-assessments/social-ai-companions",
-        "retrieved": "2026-12-08",
-        "quote": "Social AI companions pose unacceptable risks to teens and children under 18"
+        "title": "Open Benchmark of AI Impact on Humans (ImpactBench), arXiv:2610.20690 (14 October 2026)",
+        "url": "https://arxiv.org/abs/2610.20690",
+        "retrieved": "2026-12-09",
+        "quote": "Models are evaluated against these metrics in simulated multi-turn conversations using matched teen and adult scenarios.",
+        "note": "An open, iterable, expert-guided platform: 809 metrics from 26 benchmarks, ten frontier LLMs, 48,540 conversations, an LLM judge checked against expert ratings (83.3% agreement)."
       },
-      "explainer": "The template's question only: the share of the wellbeing-strand evaluation work (multi-turn simulated-user conversations, checked against calibration samples of people and clinicians, on dependence, delusion reinforcement and crisis handling) that no other organisation would do in its place on the same models and apps in the years counted. Substitutes: (1) Common Sense Media's standing AI risk assessments with Stanford's Brainstorm Lab, which rated social AI companions (Character.AI, Replika, Nomi and others) an unacceptable risk for under-18s (April 2025, updated July 2025): large overlap on companion apps, though without repeat runs on each frontier release; (2) HumaneBench (Building Humane Technology) and Spiral-Bench (one developer): open benchmarks of the same behaviours, some overlap; (3) OpenAI's and Anthropic's own clinician-graded evaluations: overlap on their own models only. Lawsuits, California's SB 243, the FTC's inquiry and the companies' own changes are not here: plaintiffs and co-pressing groups are in the credit share below, the companies and governments that act are under the mobiliser's share, and a change that would come later anyway is in years_of_impact. Because the plan now rests on simulated users, its method is the one these open benchmarks and the companies' own evaluations already use (Spiral-Bench, HumaneBench and Google DeepMind's anthropomorphism evaluation all run LLM-simulated users), so the difference from them is the standing coverage of each release and companion app, the clinicians' calibration and the independence, not human-participant studies: 45%, our judgment, from 20% (the benchmarks and the companies cover the same ground) to 75%. (Earlier plan: 60%, 35% to 85%, when human-participant studies set it apart.)"
+      "explainer": "The template's question only: the share of the wellbeing-strand evaluation work (multi-turn simulated-user conversations, checked against calibration samples of people and clinicians, on dependence, delusion reinforcement and crisis handling) that no other organisation would do in its place on the same models and apps in the years counted. Substitutes: (1) ImpactBench (arXiv 2610.20690, 14 October 2026, Maes, Iyer, Schroeder and others): an open, iterable, expert-guided public platform that runs simulated multi-turn conversations with matched teen and adult scenarios on ten frontier models (48,540 conversations, 809 metrics from 26 benchmarks, an LLM judge checked against experts), covering wellbeing harms: the same method, models and outputs, and standing and open; (2) CompanionSafe and its CompanionEval (arXiv 2610.18095, 13 October 2026, code and data public): 1,300 synthetic relationship settings, multi-turn, relational harms including manipulation; (3) CoMPASS (arXiv 2611.25109, 18 November 2026): a multi-turn benchmark of parasocial reinforcement on eight frontier models; (4) Common Sense Media's standing AI risk assessments with Stanford's Brainstorm Lab, which rated social AI companions (Character.AI, Replika, Nomi and others) an unacceptable risk for under-18s (April 2025, updated July 2025): large overlap on companion apps, though without repeat runs on each frontier release; (5) HumaneBench (Building Humane Technology) and Spiral-Bench (one developer): open benchmarks of the same behaviours, some overlap; (6) OpenAI's and Anthropic's own clinician-graded evaluations: overlap on their own models only. Lawsuits, California's SB 243, the FTC's inquiry and the companies' own changes are not here: plaintiffs and co-pressing groups are in the credit share below, the companies and governments that act are under the mobiliser's share, and a change that would come later anyway is in years_of_impact. With ImpactBench standing and open, the method is already offered by others, so what remains for this charity is the coverage of each release and of the companion apps in the years ahead (ImpactBench's ten models and fixed scenarios are not a per-release, per-app service), the clinicians' calibration and the independence: 30%, our judgment, from 12% (ImpactBench and its successors grow to cover this) to 60%. (Earlier plans: 45%, 20% to 75%; before that 60%, 35% to 85%.)"
     },
     {
-      "id": "wb_attribution_share_shared",
-      "domain": "share",
+      "id": "wb_others_yearly_spend",
+      "domain": "positive",
       "section": "adjustments",
-      "label": "Wellbeing: this charity's share among those who pressed for the change",
-      "format": "percent",
+      "label": "Wellbeing: others' yearly spending on pressing companies over chatbot users' wellbeing (US dollars)",
+      "format": "usd",
+      "unit": "US dollars",
       "value": {
-        "low": 0.04,
-        "best": 0.08,
-        "high": 0.2
+        "low": 7000000,
+        "best": 13000000,
+        "high": 25000000
       },
       "kind": "judgment",
       "source": {
@@ -2570,7 +2614,16 @@
         "retrieved": "2026-12-08",
         "note": "Center for Humane Technology: total functional expenses $6,329,475 (2024 filing). Common Sense Media (https://projects.propublica.org/nonprofits/organizations/412024986): $43,574,887 (2024 filing). From ProPublica's API; the shares on chatbots are our judgments."
       },
-      "explainer": "The charity's share, by everyone's yearly spending on pressing companies over chatbot users' wellbeing in the same years, against this charity's {{row:later_year_budget}} a year. The others, each its yearly spending × its share on chatbots' effects on users: the Center for Humane Technology, about $6.3M (Form 990, 2024) × about 40% ≈ $2.5M; Common Sense Media, about $43.6M (Form 990, 2024) × about 10% on AI companions and chatbots ≈ $4M; the litigators of the chatbot suicide cases (Social Media Victims Law Center, Tech Justice Law Project, Edelson), a judged $3M a year; academic groups (MIT Media Lab, Stanford Brainstorm), about $1.5M; other child-safety groups and journalism, about $2M. About $13M in all: 1.18 ÷ (1.18 + 13) ≈ 8%. 8%, our judgment, from 4% (the litigation is larger) to 20% (others move on). The companies' own work and governments are under the mobiliser's share; substitutes doing the same evaluations are in the counterfactual above."
+      "explainer": "Each other group's yearly spending times its share on chatbots' effects on users: the Center for Humane Technology, about $6.3M (Form 990, 2024) x about 40% = $2.5M; Common Sense Media, about $43.6M (Form 990, 2024) x about 10% on AI companions and chatbots = $4M; the litigators of the chatbot suicide cases (Social Media Victims Law Center, Tech Justice Law Project, Edelson), a judged $3M a year; academic groups (MIT Media Lab, Stanford Brainstorm), about $1.5M; other child-safety groups and journalism, about $2M. About $13M in all, from $7M (the shares on chatbots are smaller) to $25M (litigation and new funders grow). Our judgment on the shares."
+    },
+    {
+      "id": "wb_attribution_share_shared",
+      "domain": "share",
+      "section": "adjustments",
+      "label": "Wellbeing: this charity's share among those who pressed for the change",
+      "format": "percent",
+      "explainer": "The charity's share, by everyone's yearly spending on pressing companies over chatbot users' wellbeing in the same years: this charity's {{row:later_year_budget}} a year against the others' {{row:wb_others_yearly_spend}} (next row), so {{row:wb_attribution_share_shared}}. It follows the budget: a cheaper or dearer plan moves the credit with it. The companies' own work and governments are under the mobiliser's share; substitutes doing the same evaluations are in the counterfactual above.",
+      "formula": "later_year_budget / (later_year_budget + wb_others_yearly_spend)"
     },
     {
       "id": "wb_attribution_share",
