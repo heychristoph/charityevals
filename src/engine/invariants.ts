@@ -776,11 +776,15 @@ export function inv10(lib: Library, av = asWritten(lib)): InvariantReport {
     // on its own: no proportionality either (an animal mover's ordinary charity includes companion-
     // animal charities valued on human outcomes).
     const inherited = new Set(referencedModels(lib, m).flatMap((t) => usedAssumptions(lib, t)));
+    // A mix of others' results is proportional to a slider only if each is; a model that carries a cost bridged from
+    // units of value (a pledge's or a law's compliance cost, 2.21) is a difference of two parts that move apart.
+    const inheritsBridge = referencedModels(lib, m).some((t) => bridgesOf(lib, t).length > 0);
     const mover = m.beneficiaries === "destinations";
     const check = (part: (a: Record<string, number>, extra?: Record<string, number>) => number, unit: string, animal: boolean, where: string, whole?: number) => {
       if (!Number.isFinite(part(av)) || part(av) === 0) return;
       for (const [a, shape] of expectations(unit, animal)) {
         if ((shape === "independent" || mover) && inherited.has(a)) continue;
+        if (shape === "linear" && inheritsBridge && inherited.has(a)) continue;
         // Methane's tonnes (row methane_share) also carry its ozone deaths, a rate from methane's own
         // chemistry that rightly doesn't scale with $deaths_per_tco2e (docs/normalization.md 2.5): that
         // proportionality is checked on the other tonnes, with the methane share held at 0.
