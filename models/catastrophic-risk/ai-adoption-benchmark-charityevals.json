@@ -413,13 +413,13 @@
       "label": "Employer costs on top of pay (benefits, taxes, equipment)",
       "format": "percent",
       "domain": "share",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.employer_cost_uplift, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:employer_cost_uplift}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.employer_cost_uplift",
+      "range": {
         "low": 0.15,
-        "best": 0.25,
-        "high": 0.35
-      },
-      "kind": "judgment",
-      "explainer": "Our estimate: about a quarter on top of pay for benefits, employer taxes and equipment (the same figure the other reworked idea models use). 25%, from 15% to 35%."
+        "high": 0.35,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "sal_engineer",
@@ -435,19 +435,13 @@
       "label": "Fair pay of the economist who designs the tasks and writes the index (US dollars a year)",
       "format": "usd",
       "domain": "positive",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.sal_economist, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:sal_economist}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.sal_economist",
+      "range": {
         "low": 110000,
-        "best": 124720,
-        "high": 140000
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: economists",
-        "url": "https://www.bls.gov/ooh/life-physical-and-social-science/economists.htm",
-        "quote": "The median annual wage for economists was $124,720 in May 2025.",
-        "retrieved": "2026-12-09"
-      },
-      "explainer": "The economist (a founder) designs the occupation sample, the task format and the index, runs the grader panel, and writes the briefings. Priced at fair value: the median pay of economists in the United States, $124,720 (May 2025), before employer costs; Europe's lower pay is in place_pay_factor. The range is the spread among senior and junior economists."
+        "high": 140000,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "sal_ops",
@@ -455,19 +449,13 @@
       "label": "Fair pay of the panel and operations manager (US dollars a year)",
       "format": "usd",
       "domain": "positive",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.sal_ops, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:sal_ops}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.sal_ops",
+      "range": {
         "low": 90000,
-        "best": 102320,
-        "high": 115000
-      },
-      "kind": "estimate",
-      "source": {
-        "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: project management specialists",
-        "url": "https://www.bls.gov/ooh/business-and-financial/project-management-specialists.htm",
-        "quote": "The median annual wage for project management specialists was $102,320 in May 2025.",
-        "retrieved": "2026-12-09"
-      },
-      "explainer": "Recruits and pays the panel, signs employer agreements, handles consent and withdrawals and runs the schedule. Priced at fair value: the median pay of project management specialists in the United States, $102,320 (May 2025), before employer costs; Europe's lower pay is in place_pay_factor. "
+        "high": 115000,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "place_pay_factor",
@@ -475,13 +463,13 @@
       "label": "Pay in Europe against US median pay",
       "format": "multiple",
       "domain": "positive",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.place_pay_factor, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:place_pay_factor}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.place_pay_factor",
+      "range": {
         "low": 0.55,
-        "best": 0.85,
-        "high": 1.2
-      },
-      "kind": "judgment",
-      "explainer": "The charity works remotely from Europe, where pay for these roles is generally below the US medians the pay rows use; some roles (a senior machine-learning engineer) are paid at or above them. Our judgment, with no sourced European figure (to check against Eurostat's earnings data): 0.85, from 0.55 to 1.2."
+        "high": 1.2,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "fte_engineer",
@@ -519,14 +507,14 @@
       "label": "Panel and operations manager (full-time equivalents)",
       "format": "number",
       "domain": "positive",
-      "value": {
-        "low": 0.3,
-        "best": 0.6,
-        "high": 1.2
-      },
-      "kind": "judgment",
       "unit": "FTE",
-      "explainer": "About 0.6 of a person for recruiting and paying a few hundred participants a year and managing employer agreements, with the checks that cannot be automated (consent, withdrawals). Our judgment, 0.3 to 1.2."
+      "explainer": "Read from the shared fact ai_work_benchmark.fte_ops, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:fte_ops}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.fte_ops",
+      "range": {
+        "low": 0.3,
+        "high": 1.2,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "staff_fte",
@@ -566,14 +554,14 @@
       "label": "Paid hours per participant (recording, reviewing every capture)",
       "format": "number",
       "domain": "positive",
-      "value": {
-        "low": 15,
-        "best": 30,
-        "high": 60
-      },
-      "kind": "judgment",
       "unit": "hours",
-      "explainer": "A few weeks of recorded work cost the participant little extra time, but each participant reviews every capture before it is shared and answers questions about the records. Our judgment, 30 paid hours (15 to 60)."
+      "explainer": "Read from the shared fact ai_work_benchmark.paid_hours_per_participant, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:paid_hours_per_participant}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.paid_hours_per_participant",
+      "range": {
+        "low": 15,
+        "high": 60,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "participant_hourly_pay",
@@ -582,9 +570,9 @@
       "format": "usd",
       "domain": "positive",
       "value": {
-        "low": 20,
-        "best": 30,
-        "high": 60
+        "low": 25,
+        "best": 50,
+        "high": 100
       },
       "kind": "judgment",
       "unit": "USD / hour",
@@ -594,7 +582,7 @@
         "quote": "We've already sold 15,000+ hours of data to frontier AI labs.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "Market pay for a skilled worker's time, because the records are only worth having if people with real jobs agree to share them (data vendors sell recorded professional work to labs at market prices: Markov says it has sold 15,000+ hours). $30 an hour, our judgment, $20 to $60. About $900 a participant, as in the earlier version."
+      "explainer": "Market pay for a skilled worker's time, because the records are only worth having if people with real jobs agree to share them (data vendors sell recorded professional work to labs: Markov says it has sold 15,000+ hours, but publishes no price). The panel spans a few dozen occupations, among them lawyers, consultants and bankers, so median-worker pay would be too low. Anchor: the Bureau of Labor Statistics' median pay of economists, $59.96 an hour (May 2025, https://www.bls.gov/ooh/life-physical-and-social-science/economists.htm), a skilled professional occupation; the panel mixes higher-paid and lower-paid occupations, so $50 an hour, our judgment, $25 to $100 (raised from $30). About 30 paid hours a participant (paid_hours_per_participant)."
     },
     {
       "id": "panel_cost_full",
@@ -640,19 +628,13 @@
       "label": "Share of task building and grading that AI agents do",
       "format": "percent",
       "domain": "share",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.automation_share, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:automation_share}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.automation_share",
+      "range": {
         "low": 0.3,
-        "best": 0.6,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Patwardhan et al. (OpenAI), GDPval (arXiv 2510.04374, 2025)",
-        "url": "https://arxiv.org/abs/2510.04374",
-        "quote": "when paired with human oversight, to perform GDPval tasks cheaper and faster than unaided experts",
-        "retrieved": "2026-12-09"
-      },
-      "explainer": "Delivery is AI-automated with human review: agents draft the tasks from the redacted records, write reference solutions, run the models' attempts and grade them first. The share of the by-hand hours they replace is a judgment with a range that includes a much less automated outcome. Evidence both ways: OpenAI reports a public automated grading service for GDPval and that frontier models approach expert quality on many of its tasks when paired with human oversight (arXiv 2510.04374); but the Remote Labor Index's best agent completed only 2.5% of real freelance projects end to end, and TheAgentCompany's best agent 30% of its tasks, so whole realistic tasks still need people to check and correct them. 60% best guess, 30% to 90%. The owner's planning assumption is at the high end."
+        "high": 0.9,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "review_hours_per_task",
@@ -698,13 +680,13 @@
       "label": "AI compute for the pipelines a year at full size (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.pipeline_compute_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:pipeline_compute_per_year}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.pipeline_compute_per_year",
+      "range": {
         "low": 15000,
-        "best": 40000,
-        "high": 150000
-      },
-      "kind": "judgment",
-      "explainer": "The agents' work that replaces by-hand hours: reading and redacting the recordings (screenshots and step logs of about 30 hours a participant), drafting tasks and reference outputs, grading. Rough count: tens of millions of tokens per participant at published API prices of about $1 to $5 per million input tokens (to check against the vendors' pricing pages), a few dollars to tens of dollars a participant, plus reruns for errors: about $40,000 for 800 participants, $15,000 to $150,000. Our judgment; counted whatever the automation share, since automating is not free."
+        "high": 150000,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "pilot_participants",
@@ -735,13 +717,13 @@
       "label": "Legal advice and data-protection officer a year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.legal_dp_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:legal_dp_per_year}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.legal_dp_per_year",
+      "range": {
         "low": 30000,
-        "best": 60000,
-        "high": 150000
-      },
-      "kind": "judgment",
-      "explainer": "Consent across countries, employer agreements, data-protection impact assessments and a data-protection officer's time. Our judgment, $60,000 ($30,000 to $150,000); the earlier version put these in the shared fixed costs."
+        "high": 150000,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "security_audit_per_year",
@@ -749,13 +731,13 @@
       "label": "Security audits and testing a year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.security_audit_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:security_audit_per_year}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.security_audit_per_year",
+      "range": {
         "low": 10000,
-        "best": 25000,
-        "high": 60000
-      },
-      "kind": "judgment",
-      "explainer": "Penetration tests and a review of the storage and de-identification pipeline, because a breach of recordings of people's work is the main harm. Our judgment, $25,000 ($10,000 to $60,000)."
+        "high": 60000,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "hosting_per_year",
@@ -763,13 +745,13 @@
       "label": "Hosting and secure storage a year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.hosting_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:hosting_per_year}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.hosting_per_year",
+      "range": {
         "low": 5000,
-        "best": 20000,
-        "high": 60000
-      },
-      "kind": "judgment",
-      "explainer": "Encrypted storage of recordings and tasks, and running the harness. Our judgment, $20,000 ($5,000 to $60,000)."
+        "high": 60000,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "admin_per_year",
@@ -777,13 +759,13 @@
       "label": "Administration, accounting and insurance a year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.admin_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:admin_per_year}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.admin_per_year",
+      "range": {
         "low": 10000,
-        "best": 20000,
-        "high": 50000
-      },
-      "kind": "judgment",
-      "explainer": "Bookkeeping, the audit of the accounts, liability and cyber insurance. Our judgment, $20,000 ($10,000 to $50,000)."
+        "high": 50000,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "third_party_review_per_year",
@@ -791,13 +773,13 @@
       "label": "Independent review a year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.third_party_review_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:third_party_review_per_year}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.third_party_review_per_year",
+      "range": {
         "low": 15000,
-        "best": 30000,
-        "high": 70000
-      },
-      "kind": "judgment",
-      "explainer": "A conflict-of-interest safeguard: an outside reviewer checks every year that the charity bought nothing from the owner's company and that its method and index are independent of it, and reviews the privacy practice. A cost in the model, not only a promise. Our judgment, $30,000 ($15,000 to $70,000): wider than a method review alone because it covers independence from the owner's company and the privacy practice."
+        "high": 70000,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "setup_year_1",
@@ -805,13 +787,13 @@
       "label": "One-off set-up in the first year (US dollars)",
       "format": "usd",
       "domain": "positive",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.setup_year_1, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:setup_year_1}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.setup_year_1",
+      "range": {
         "low": 20000,
-        "best": 40000,
-        "high": 100000
-      },
-      "kind": "judgment",
-      "explainer": "Ethics and data-protection review of the first panel, forking and hardening the open recorder, and incorporation. Our judgment, $40,000 ($20,000 to $100,000)."
+        "high": 100000,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "fixed_costs_at_scale",
@@ -843,18 +825,12 @@
       "section": "cost",
       "label": "AI runs and model access a year, years 2 to 5 (US dollars)",
       "format": "usd",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.compute_per_year, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:compute_per_year}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.compute_per_year",
+      "range": {
         "low": 40000,
-        "best": 120000,
-        "high": 400000
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: the benchmark runs: about six frontier models or agent systems, twice a year, on about a thousand tasks, three runs each, at roughly $5 to $10 a run for long agentic tasks (the UK AI Security Institute's average at a large budget was about $10 a run): about $100,000 to $150,000 a year. $120,000, from $40,000 (fewer models, shorter tasks) to $400,000 (long multi-hour tasks at large budgets). The pipelines' compute is pipeline_compute_per_year.",
-      "source": {
-        "title": "UK AI Security Institute, Evidence for inference scaling in AI cyber tasks (5 March 2026)",
-        "url": "https://www.aisi.gov.uk/blog/evidence-for-inference-scaling-in-ai-cyber-tasks-increased-evaluation-budgets-reveal-higher-success-rates",
-        "quote": "at AISI's 50M token limit, the average cost per run was around $10, with maximum cost per run below $60",
-        "retrieved": "2026-12-08"
+        "high": 400000,
+        "note": "the shared fact's range"
       }
     },
     {
@@ -1172,14 +1148,14 @@
       "section": "effect",
       "label": "AI: years from a demonstration to its effect on the risk",
       "format": "number",
-      "value": {
+      "unit": "years",
+      "explainer": "Read from the shared fact ai_work_benchmark.ai_effect_lag, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:ai_effect_lag}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.ai_effect_lag",
+      "range": {
         "low": 0.5,
-        "best": 1.5,
-        "high": 3
-      },
-      "kind": "judgment",
-      "explainer": "From a published index to the decisions it informs: an index comes out twice a year, and the decisions it can inform about AI risk (how fast to prepare rules on autonomous agents, how AI security institutes plan their evaluations, how funders time their work) take a year or two more. 1.5 years, our judgment, half a year to three.",
-      "unit": "years"
+        "high": 3,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "ai_years_until_effect",
@@ -1565,13 +1541,13 @@
       "section": "effect",
       "label": "Labour: yearly public spending on workers' adjustment to AI the work bears on, per dollar of it",
       "format": "number",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.lab_policy_dollars_per_dollar, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:lab_policy_dollars_per_dollar}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.lab_policy_dollars_per_dollar",
+      "range": {
         "low": 30,
-        "best": 200,
-        "high": 1000
-      },
-      "kind": "judgment",
-      "explainer": "The public money whose use the labour index can bear on, per dollar spent on it: retraining, job-search help, income support and the timing of new programmes for workers whose work AI takes over, in the rich countries that read such an index. Rich countries spend many billions a year on labour-market programmes in all; only the part being redesigned for AI in the years counted, and only where an index of real work is one of the inputs, is touched. About $200 a year for each dollar (about $100 million a year for the roughly $500,000 a year of this work), our judgment with no reference class, from $30 to $1,000. It doesn't move the result: the labour branch is {{row:lab_value_share}} of it, so no plausible value matters. Basis: judgment, no anchor (no committed ministry user; no comparable index whose effect on spending is measured)."
+        "high": 1000,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "lab_efficiency_gap",
@@ -1587,13 +1563,13 @@
       "section": "effect",
       "label": "Labour: share of that gap the index closes",
       "format": "percent",
-      "value": {
+      "explainer": "Read from the shared fact ai_work_benchmark.lab_gap_closed, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:lab_gap_closed}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.lab_gap_closed",
+      "range": {
         "low": 0.0002,
-        "best": 0.002,
-        "high": 0.01
-      },
-      "kind": "judgment",
-      "explainer": "How much of the room for better spending an index of what AI can do on real work closes: programmes timed better (earlier help where automation is coming, less money on retraining into work AI is about to take) and fewer false alarms. Labour statistics, exposure indices (the OECD's, the ILO's), Anthropic's Economic Index and GDPval inform the same decisions, and capability on a benchmark has so far predicted actual displacement poorly. 0.2%, our judgment with no reference class, 0.02% to 1%. Like lab_policy_dollars_per_dollar, it doesn't move the result (the labour branch is {{row:lab_value_share}} of it). Basis: judgment, no anchor (no committed ministry user; no comparable index whose effect on spending is measured)."
+        "high": 0.01,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "lab_effect_lag",
@@ -1601,14 +1577,14 @@
       "section": "effect",
       "label": "Labour: years from an index to the programmes it informs",
       "format": "number",
-      "value": {
-        "low": 1,
-        "best": 2,
-        "high": 4
-      },
-      "kind": "judgment",
       "unit": "years",
-      "explainer": "A labour programme redesigned because of an early warning takes a budget cycle or two. Reference class: governments' active labour-market programmes are set in yearly budgets and multi-year plans, and the European Globalisation Adjustment Fund's support for displaced workers runs about two years from a layoff to the measures. Two years, our judgment, one to four."
+      "explainer": "Read from the shared fact ai_work_benchmark.lab_effect_lag, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:lab_effect_lag}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.lab_effect_lag",
+      "range": {
+        "low": 1,
+        "high": 4,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "lab_years_until_effect",
@@ -2328,12 +2304,12 @@
       "label": "AI work: share of the autonomy and progress demonstrations no one else would do now",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.5
+        "low": 0.08,
+        "best": 0.2,
+        "high": 0.45
       },
       "kind": "judgment",
-      "explainer": "The share of what the benchmark would tell AI-risk decision-makers that the named work published now does not already tell them. Published work reaching the same decision-makers: (1) OpenAI's GDPval, 1,320 expert-written tasks from 44 occupations, model by model; (2) the Remote Labor Index (Scale AI and the Center for AI Safety), real freelance projects end to end, the best agent at 2.5% when published; (3) Mercor's APEX-Agents (2026), \"long-horizon, cross-application tasks\" written by bankers, consultants and lawyers; (4) CMU's TheAgentCompany, consequential tasks in a simulated software company (the best agent completing 30% autonomously); (5) METR's task-completion time horizons, the measure AI-risk work cites most; (6) Epoch AI's benchmarks and work on AI and the economy; (7) Anthropic's Economic Index, from real use of Claude by task; and, as data rather than a benchmark, OpenCUA's AgentNet, an open, consented record of human computer use across 200+ applications and websites (its annotators all signed consent forms: paper, section 3 and appendix C.3.2). Together they already cover long, cross-tool, real-work tasks. What is left: tasks drawn from consented recordings of people's own paid work across their whole toolset, rather than tasks experts write or projects bought for the purpose, and a public series owned by no AI seller. Whether work appears later is not this row's question (the shared years a result counts answer it). 30%, our judgment, from 10% (provenance and independence add little for decision-makers who already read these) to 50% (they turn out to matter).",
+      "explainer": "The share of what the benchmark would tell AI-risk decision-makers that the named work published now does not already tell them. Published work reaching the same decision-makers: (1) OpenAI's GDPval, 1,320 expert-written tasks from 44 occupations, model by model; (2) the Remote Labor Index (Scale AI and the Center for AI Safety), real freelance projects end to end, the best agent at 2.5% when published; (3) Mercor's APEX-Agents (2026), \"long-horizon, cross-application tasks\" written by bankers, consultants and lawyers; (4) CMU's TheAgentCompany, consequential tasks in a simulated software company (the best agent completing 30% autonomously); (5) METR's task-completion time horizons, the measure AI-risk work cites most; (6) Epoch AI's benchmarks and work on AI and the economy; (7) Anthropic's Economic Index, from real use of Claude by task; work published since the first version of this model: JobBench (arXiv 2605.26329, May 2026: 130 agentic tasks in 35 occupations, best score 45.9%); Agents' Last Exam (arXiv 2606.05405, June 2026: long-horizon, economically valuable tasks written by 250+ experts); Zapier's AutomationBench (April 2026: business-workflow tasks); UpBench (arXiv 2511.12306: continuously refreshed labour-market tasks); arXiv 2603.01203 (43 benchmarks and 72,342 tasks mapped to 1,016 occupations: an index of how far benchmarks cover real labour); Anthropic's occupational observed-exposure index (5 March 2026) and its Economic Index reports of 2026 (https://www.anthropic.com/economic-index); and California's AI-unemployment tracker (June 2026, https://www.gov.ca.gov/2026/06/25/california-becomes-the-first-state-to-launch-a-tool-to-monitor-and-track-artificial-intelligences-impacts-on-the-workforce/). Found by web search on 9 December 2026; nothing launched between September and December 2026 that we could confirm. Also, as data rather than a benchmark, OpenCUA's AgentNet, an open, consented record of human computer use across 200+ applications and websites (its annotators all signed consent forms: paper, section 3 and appendix C.3.2). Together they already cover long, cross-tool, real-work tasks and, since 2026, an occupation-wide labour-alignment index and monitoring. What is left: tasks drawn from consented recordings of people's own paid work across their whole toolset, rather than tasks experts write or projects bought for the purpose, and a public series owned by no AI seller. Whether work appears later is not this row's question (the shared years a result counts answer it). 20%, our judgment, from 8% (provenance and independence add little for decision-makers who already read these) to 45% (they turn out to matter); lowered from 30% when the 2026 work above was added.",
       "source": {
         "title": "Vidgen et al. (Mercor), APEX-Agents (arXiv 2601.14242, 2026)",
         "url": "https://arxiv.org/abs/2601.14242",
@@ -2427,11 +2403,11 @@
       "format": "percent",
       "value": {
         "low": 0.1,
-        "best": 0.3,
+        "best": 0.2,
         "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "The share of what the labour index would tell labour ministries that published work does not. Already published: national labour statistics; the OECD's and ILO's exposure indices; Anthropic's Economic Index (real use by task and occupation); GDPval and the Remote Labor Index; and an early-warning signal from payroll data already used in policy debate, Brynjolfsson, Chandar and Chen's \"Canaries in the Coal Mine\" (ADP records: young workers' employment in AI-exposed jobs about 19% below its expected path). What is left: a measure of what AI can do on recorded real work across tools, owned by no AI seller, ahead of the employment data. 30%, our judgment, 10% to 60%.",
+      "explainer": "The share of what the labour index would tell labour ministries that published work does not. Already published: national labour statistics; Anthropic's occupational observed-exposure index (5 March 2026) and Economic Index reports of 2026; arXiv 2603.01203 (72,342 benchmark tasks mapped to 1,016 occupations); California's AI-unemployment tracker (June 2026, linking unemployment claims to occupations' AI exposure); JobBench (arXiv 2605.26329) and Agents' Last Exam (arXiv 2606.05405); Anthropic's occupational observed-exposure index (5 March 2026) and Economic Index reports of 2026; arXiv 2603.01203 (72,342 benchmark tasks mapped to 1,016 occupations); California's AI-unemployment tracker (June 2026, linking unemployment claims to occupations' AI exposure); JobBench (arXiv 2605.26329) and Agents' Last Exam (arXiv 2606.05405); the OECD's and ILO's exposure indices; Anthropic's Economic Index (real use by task and occupation); GDPval and the Remote Labor Index; and an early-warning signal from payroll data already used in policy debate, Brynjolfsson, Chandar and Chen's \"Canaries in the Coal Mine\" (ADP records: young workers' employment in AI-exposed jobs about 19% below its expected path). What is left: a measure of what AI can do on recorded real work across tools, owned by no AI seller, ahead of the employment data. 20%, our judgment, 10% to 60%; lowered from 30% when the 2026 work above was added.",
       "source": {
         "title": "Brynjolfsson, Chandar and Chen, Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence (Stanford Digital Economy Lab, revised August 2026)",
         "url": "https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/",
@@ -2710,14 +2686,14 @@
       "section": "adjustments",
       "label": "Other uses of the index, as a share of modelled value",
       "format": "percent",
-      "value": {
-        "low": 0,
-        "best": 0.08,
-        "high": 0.25
-      },
-      "kind": "judgment",
       "side_effect": "added",
-      "explainer": "Good beyond the two branches: workers, firms and training providers choosing skills by the index; journalists' and the public's sense of what AI can do (a check on both hype and complacency); the AI-risk half's everyday occupations (1 − catastrophe_relevant_share) informing AI's ordinary harms; and a precedent for consented, privacy-preserving research data on work that others can reuse. 8% of the modelled value, our judgment, 0 to 25%."
+      "explainer": "Read from the shared fact ai_work_benchmark.other_uses_side_effect, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:other_uses_side_effect}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.other_uses_side_effect",
+      "range": {
+        "low": 0,
+        "high": 0.25,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "privacy_harm_side_effect",
@@ -2725,14 +2701,14 @@
       "section": "adjustments",
       "label": "Harm: privacy of the panel's records, as a share of modelled value",
       "format": "percent",
-      "value": {
-        "low": -0.05,
-        "best": -0.01,
-        "high": 0
-      },
-      "kind": "judgment",
       "side_effect": "added",
-      "explainer": "Recordings of people's real work hold their employers' and colleagues' information. Consent, review of each capture and de-identification lower the risk, but a breach or re-identification would harm the participants and third parties and set back consented research data. −1%, our judgment, down to −5%."
+      "explainer": "Read from the shared fact ai_work_benchmark.privacy_harm_side_effect, so the all-occupations benchmark and its research-engineering alternative use one figure: {{row:privacy_harm_side_effect}}. Basis and range are in the fact.",
+      "formula": "@ai_work_benchmark.privacy_harm_side_effect",
+      "range": {
+        "low": -0.05,
+        "high": 0,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "unmodelled_benefits_adj",
@@ -2818,8 +2794,8 @@
       "section": "outcome",
       "label": "Adjustments on the alumni route",
       "format": "percent",
-      "formula": "success_adj * missing_data_adj * leverage_funging_adj",
-      "explainer": "Only the steps that describe the alumni's work too: the chance the charity runs at all (success_adj), the family's funging range and the missing-data discount (the typical project's cut per dollar is as uncertain for their later work). No evidence, counterfactual or attribution cut: the uplift share (fb_staff_share_working) is already the counterfactual, and the credit is the charity's whole uplift, so no second cut. The speed-up and hazard harms are of this benchmark's map, not of the alumni's later work."
+      "formula": "success_adj * missing_data_adj * leverage_funging_adj * mobiliser_share",
+      "explainer": "Only the steps that describe the alumni's work too: the chance the charity runs at all (success_adj), the family's funging range, the missing-data discount and the mobiliser's share (the alumni's later employers pay for the work they do, as the adopted staff-alumni rule has it) (the typical project's cut per dollar is as uncertain for their later work). No evidence, counterfactual or attribution cut: the uplift share (fb_staff_share_working) is already the counterfactual, and the credit is the charity's whole uplift, so no second cut. The speed-up and hazard harms are of this benchmark's map, not of the alumni's later work."
     },
     {
       "id": "alumni_uncapped",
