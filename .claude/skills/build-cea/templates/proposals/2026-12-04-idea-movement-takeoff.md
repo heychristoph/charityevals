@@ -5,25 +5,25 @@ five years buy: "Never reach or flows bought after the budget ends." For an idea
 later growth themselves (a membership movement, a pledge community), most of the expected value can sit
 after year five, in a small chance that it spreads far. No idea model counts it today.
 
-**Why.** prosocial-movement-charityevals (December 2026) sized the route at the owner's request: a chance
-of about 1 in 360 (the shared 55.7% that a new organisation succeeds × 0.5% that it then reaches a million
-members or more within about 40 years, from base rates for new religions and secular congregations), about
-3 million members joining, each valued as a base-case member net of the movement's own cost of reaching
-them, after the longer wait, at half the value of money at that scale and 30% of the credit to the founding
-years: about 1.3 times the model's result at its expected value. Adding it to one idea alone would rank it
-for a counting rule, not for its work (impact-routes.md section 3, "one consistent way"), so the model keeps
-the route left out, with its size, and `pending` this file.
+**Why.** prosocial-movement-charityevals (December 2026) counts the route, by the owner's decision: a
+chance of about 1 in 360 (the shared 55.7% that a new organisation succeeds × 0.5% that it then reaches a
+million members or more within about 40 years, from base rates for new religions and secular
+congregations), about 3 million members joining, each valued as a base-case member (the mobiliser's share already in
+it, so it enters once) at half the value of money at that scale, less the movement's own running cost per
+member (a judgment of its own, so a takeoff isn't paired with the founding years' worst recruitment), after
+the longer wait, for the 80% that wouldn't have happened anyway, against the expected budget: about four
+times the base case on top of it at its expected value. At the site's default setting for long shots the
+page figure stays about where it is without it, and the cautious settings lower it, since in about one
+takeoff in twelve the running costs exceed the good done. Counted in one idea alone it ranks that idea for a counting rule, not for its work
+(impact-routes.md section 3, "one consistent way"); this proposal makes it the rule for every idea of the
+kind, with an exception to I1 (idea-rows.md) and docs/normalization.md section 5 to match, which are the
+owner's to add.
 
-**Two problems to solve first.**
-- The simulation (src/engine/montecarlo.ts) runs 1,000 draws, so an event of about 1 in 360 comes up
-  about 3 times on average, and in this model's seeded draws not at all; the stored risk-weighted values
-  then miss it.
-- The risk factor (src/engine/model.ts `riskNode`) divides the risk-weighted value by the middle of the
-  smooth draws, which a long shot at its chance raises. Counted as built, this long shot lowered the
-  page's figure by about a fifth at 1,000 draws (about an eighth at 20,000; the model's audit-r5)
-  instead of raising it slightly.
-  A fix would draw rare single events by stratifying on them (each branch's draws weighted by its chance)
-  and anchor the factor so that a positive long shot never lowers the headline.
+**The engine (done).** Rules 0.8.5 (rule rare-long-shots, docs/normalization.md 2.18): a single event under
+2% is drawn by stratifying, with 10,000 draws and its chance read from each draw, and the risk factor is
+anchored on the draws with it missed (a likely event sharing its draw, such as the success it needs first, kept), so a purely positive long shot never lowers a headline. Before, at 1,000
+draws, an event of about 1 in 360 came up about 3 times on average (in this model's seeded draws not at
+all), and counted as built this long shot lowered the page's figure by about a fifth.
 
 **Scope.** Every idea model whose members or supporters fund its later growth (pledge and membership
 ideas, chapter-based movements), with the same base rates and the same treatment of the risk setting.
@@ -33,11 +33,7 @@ members' money) stays left out under I1 in this proposal: it is about 15% of the
 prosocial-movement-charityevals and has no long-shot problem, so it can be decided on its own.
 
 **The diff.**
-1. Engine first: in src/engine/montecarlo.ts, draw each single event with a chance under 1% by
-   stratifying (a share of the draws with it happening, weighted back to its chance), so the stored
-   quantiles and risk-weighted values include it; in src/engine/model.ts `riskNode`, anchor the factor so
-   that adding a positive event never lowers the headline. A rule change (scripts/rule-change.ts), since
-   it moves every model with a rare single event.
+1. Engine: done (rules 0.8.5, above).
 2. build-idea-cea references/idea-rows.md, I1: add an exception: "A membership or pledge idea whose
    members fund its later growth counts the chance it takes off, as one event drawn with
    organisation_success (rows below), never ordinary growth."
@@ -47,9 +43,11 @@ prosocial-movement-charityevals and has no long-shot problem, so it can be decid
    (single_event, with organisation_success), `takeoff_members` (1 million to 20 million, best 3 million),
    `takeoff_join_years` (10 to 35, best 20), `takeoff_wait_discount = (1 + $discount_rate) ^
    -(takeoff_join_years - join_wait_years)`, `value_per_member = (moved_value + careers_value) /
-   (new_members * success_adj)`, `later_cost_per_member = cost_per_chapter_year /
-   new_regulars_per_chapter_year * prior_dollar_value * mobiliser_share`, `takeoff_scale_value` (0.3 to
-   0.8, best 0.5), `takeoff_credit_share` (0.1 to 0.6, best 0.3), and `takeoff_value = takeoff_chance *
-   takeoff_members * (value_per_member - later_cost_per_member) * takeoff_wait_discount *
-   takeoff_scale_value * takeoff_credit_share`, added to outcome_total.
+   (new_members * success_adj)`, `takeoff_cost_per_member` (judgment, $300 to $6,000, best $2,000:
+   volunteer-run groups to the median US congregation's spending per participant), `later_cost_per_member =
+   takeoff_cost_per_member * prior_dollar_value * mobiliser_share`, `takeoff_scale_value` (0.3 to
+   0.8, best 0.5), `takeoff_counterfactual_adj` (0.5 to 0.95, best 0.8), `takeoff_cost_adj = 1 / (organisation_success +
+   (1 - organisation_success) * failure_cost_share)`, and `takeoff_value = takeoff_chance * takeoff_members *
+   (value_per_member * takeoff_scale_value - later_cost_per_member) *
+   takeoff_wait_discount * takeoff_counterfactual_adj * takeoff_cost_adj`, added to outcome_total.
 4. Apply to every membership or pledge idea, and set the route `modelled` in each.
