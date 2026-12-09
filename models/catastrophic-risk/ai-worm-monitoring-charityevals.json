@@ -1691,12 +1691,32 @@
       "explainer": "Unused: this branch's cost share is 0, so its weight is 0; the template's range kept for the switched-on check."
     },
     {
+      "id": "misuse_future_value_per_million",
+      "section": "adjustments",
+      "label": "AI misuse part: future healthy years kept a year by a typical $1 million",
+      "format": "small",
+      "formula": "ai_misuse_cost_share * @catastrophe.ai_misuse_extinction_cut_per_million * ai_future_per_year",
+      "unit": "DALYs / year / $1M",
+      "never_started": true,
+      "explainer": "The future generations' healthy years a typical $1 million of the work keeps each year, marked as lives that never start, so they count times your weight on those lives (0% by default), like the model's other future terms."
+    },
+    {
+      "id": "ai_future_value_per_million",
+      "section": "adjustments",
+      "label": "AI: future healthy years kept a year by a typical $1 million",
+      "format": "small",
+      "formula": "ai_future_per_million",
+      "unit": "DALYs / year / $1M",
+      "never_started": true,
+      "explainer": "The future generations' healthy years a typical $1 million of the work keeps each year, marked as lives that never start, so they count times your weight on those lives (0% by default), like the model's other future terms."
+    },
+    {
       "id": "ai_misuse_value_share",
       "section": "adjustments",
-      "label": "Share of the deaths averted that come from the misuse part",
+      "label": "Share of the value averted that comes from the misuse part",
       "format": "percent",
-      "formula": "ai_misuse_cost_share * (@catastrophe.ai_misuse_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_misuse_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) / ai_deaths_per_million",
-      "explainer": "The misuse part's deaths over all the deaths a typical $1 million of the work averts: about {{row:ai_misuse_value_share}}. Nearly all of the value is in the misuse part, because Rethink Priorities' typical misuse project cuts deaths in catastrophes the world survives far more per dollar than its misalignment project; so that part takes its own counterfactual and credit."
+      "formula": "(ai_misuse_cost_share * (@catastrophe.ai_misuse_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_misuse_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) * value_per_death * dalys_per_death_value + misuse_future_value_per_million) / (ai_deaths_per_million * value_per_death * dalys_per_death_value + ai_future_value_per_million)",
+      "explainer": "The misuse part's value over all the value a typical $1 million of the work keeps (deaths in healthy years, plus future generations' years times your weight on lives that never start): about {{row:ai_misuse_value_share}}. Nearly all of the value is in the misuse part, because Rethink Priorities' typical misuse project cuts deaths in catastrophes the world survives far more per dollar than its misalignment project; so that part takes its own counterfactual and credit."
     },
     {
       "id": "misuse_counterfactual",
