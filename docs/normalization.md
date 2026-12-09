@@ -280,6 +280,8 @@ mammals 0.61 (pigs with their sows' share, dairy cows 852.9 days a life, beef ca
 days a person-year, 0.09 SADs (2024 units) a meal, 56% fish, 34% chickens, 10% mammals (`sad_factors.sads_per_meal_replaced`
 and `meal_sads_share_*`; `lives.sads_per_person_year` 98.4). Farmed shrimp are not in the mix yet (about +10% on the fish part).
 
+*Broiler breeders (rule broiler-breeders, 2026-12-09).* `sads_per_broiler_bcc` adds the parent stock's chronic hunger, which slower-growing breeds' parents are largely spared (Welfare Footprint, broilers ch. 6: at least about 1,800 h disabling and 2,700 h hurtful a breeder female, 130 broilers each, 0.79 days a broiler on v2 weights), to the broiler's own 1.4 days. The space-only, alarm and selection facts stay on the broiler's own part.
+
 *Not restated:* the 2025-basis shrimp stunning figure (v2 has no shrimp slaughter row; 2025 SADs sit close to v2 for the
 species v2 covers), AIM's 2025-basis per-animal figures inside AIM imports (alt-protein, supermarket ratio, keel bones:
 within ±30% of v2 except cattle), and ACE's own pig constants in its 2025 Sinergia sheet (reproduced as published).
