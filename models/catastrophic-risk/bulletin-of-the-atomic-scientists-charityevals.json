@@ -93,7 +93,48 @@
       "explainer": "Staff who earn less than they could elsewhere pay part of the cost in kind. With credit by share of resources, your dollar is credited with its share of the full cost only."
     }
   ],
-  "story": {"sentence":"$1,000 funds expert journalism and the Doomsday Clock on nuclear weapons, climate, biological threats and AI. Every **{1000 / (1000 * deaths_averted * total_adj * marginal_vs_past_average / cost_total)|$}** saves **a life** on average.","questions":{"nuclear_evidence_adj":"How far does the typical nuclear-risk project's effect apply to this charity's work?","counterfactual_adj":"How much of its work would no one else have done?","attribution_share_shared":"How much of the credit for the outcome belongs to this charity?"},"steps":[{"total":"1000|$","text":"given to the Bulletin of the Atomic Scientists"},{"op":"÷ {cost_total / deaths_averted|$}","text":"per life saved, if every estimate held"},{"total":"1000 * deaths_averted / cost_total","text":"lives saved in expectation, before adjusting for doubt"},{"op":"× {total_adj|%}","text":"kept after allowing for weak evidence and shared credit"},{"op":"× {marginal_vs_past_average|%}","text":"for the next dollar, compared with its past average"},{"total":"1000 * deaths_averted * total_adj * marginal_vs_past_average / cost_total","text":"lives saved in expectation"},{"op":"× {result / (1000 * deaths_averted * total_adj * marginal_vs_past_average / cost_total)}","text":"years of healthy life for each, with your values"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {
+    "sentence": "$1,000 funds expert journalism and the Doomsday Clock on nuclear weapons, climate, biological threats and AI. Every **{1000 / (1000 * deaths_averted * total_adj * marginal_vs_past_average / cost_total)|$}** saves **a life** on average.",
+    "questions": {
+      "nuclear_evidence_adj": "How far does the typical nuclear-risk project's effect apply to this charity's work?",
+      "counterfactual_adj": "How much of its work would no one else have done?",
+      "attribution_share_shared": "How much of the credit for the outcome belongs to this charity?"
+    },
+    "steps": [
+      {
+        "total": "1000|$",
+        "text": "given to the Bulletin of the Atomic Scientists"
+      },
+      {
+        "op": "÷ {cost_total / deaths_averted|$}",
+        "text": "per life saved, if every estimate held"
+      },
+      {
+        "total": "1000 * deaths_averted / cost_total",
+        "text": "lives saved in expectation, before adjusting for doubt"
+      },
+      {
+        "op": "× {total_adj|%}",
+        "text": "kept after allowing for weak evidence and shared credit"
+      },
+      {
+        "op": "× {marginal_vs_past_average|%}",
+        "text": "for the next dollar, compared with its past average"
+      },
+      {
+        "total": "1000 * deaths_averted * total_adj * marginal_vs_past_average / cost_total",
+        "text": "lives saved in expectation"
+      },
+      {
+        "op": "× {result / (1000 * deaths_averted * total_adj * marginal_vs_past_average / cost_total)}",
+        "text": "years of healthy life for each, with your values"
+      },
+      {
+        "total": "result|y",
+        "text": "years of healthy life per $1,000"
+      }
+    ]
+  },
   "rows": [
     {
       "id": "total_expenses",
@@ -959,7 +1000,12 @@
       "format": "number",
       "formula": "@catastrophe.staff_years_per_person",
       "unit": "years",
-      "explainer": "The family's shared figure (@catastrophe.staff_years_per_person), one for every model, with its range and source there. Fixed."
+      "explainer": "The family's shared figure (@catastrophe.staff_years_per_person), one for every model, with its range and source there. Fixed.",
+      "range": {
+        "low": 1.5,
+        "high": 4,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "fb_staff_people",
@@ -976,7 +1022,12 @@
       "label": "Staff alumni: share of their later field work-years that the job adds",
       "format": "percent",
       "formula": "@catastrophe.staff_share_working",
-      "explainer": "The family's shared figure (@catastrophe.staff_share_working), one for every model, with its range and source there. Fixed."
+      "explainer": "The family's shared figure (@catastrophe.staff_share_working), one for every model, with its range and source there. Fixed.",
+      "range": {
+        "low": 0.03,
+        "high": 0.25,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "fb_years_until_effect",
@@ -985,7 +1036,12 @@
       "format": "number",
       "formula": "@catastrophe.staff_years_until_effect",
       "unit": "years",
-      "explainer": "The family's shared figure (@catastrophe.staff_years_until_effect), one for every model, with its range and source there. Fixed."
+      "explainer": "The family's shared figure (@catastrophe.staff_years_until_effect), one for every model, with its range and source there. Fixed.",
+      "range": {
+        "low": 2,
+        "high": 7,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "fb_staff_wait_discount",
@@ -1101,14 +1157,14 @@
       "unit": "DALYs"
     },
     {
-        "id": "future_animal_harm",
-        "section": "effect",
-        "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
-        "format": "number",
-        "formula": "-((cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
-        "unit": "DALYs",
-        "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
-        "side_effect": "added"
+      "id": "future_animal_harm",
+      "section": "effect",
+      "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
+      "format": "number",
+      "formula": "-((cost_total * ai_cost_share / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "unit": "DALYs",
+      "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
+      "side_effect": "added"
     },
     {
       "id": "dalys_per_death_value",
@@ -1668,7 +1724,12 @@
       "label": "Staff alumni: the most they can add, as a share of the model's value without them",
       "format": "percent",
       "formula": "@catastrophe.alumni_cap_share",
-      "explainer": "The family's shared figure (@catastrophe.alumni_cap_share), one for every model, with its range and source there. Fixed."
+      "explainer": "The family's shared figure (@catastrophe.alumni_cap_share), one for every model, with its range and source there. Fixed.",
+      "range": {
+        "low": 0.1,
+        "high": 0.5,
+        "note": "the shared fact's range"
+      }
     },
     {
       "id": "alumni_value",
