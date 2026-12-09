@@ -18,13 +18,13 @@ Every route by which the charity could do good or harm, listed before the chain 
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Developers fix gaps the charity's own audits and pre-release evaluations find | modelled | 70% | the source's service; most of the value, through the misuse share |
+| Developers fix gaps the charity's own audits and pre-release evaluations find | modelled | 59% | the source's service; most of the value, through the misuse share |
 | Staff who go on to other AI-safety jobs | modelled | 23% | counted by the site's rule for staff alumni: only the extra field work the job causes ({{row:fb_staff_share_working}} of their later work-years, 3% to 25%), at this model's own mix of work and capped at {{row:alumni_cap_share}} of the result without it; adds about 30% |
-| Other auditors and regulators reuse the methodology and reporting format | in a catch-all | 15% | +21% (+5% to +50%) of the modelled value, under a fifth of the total; no anchor for others' audit spending or the improvement |
+| Other auditors and regulators reuse the methodology and reporting format | in a catch-all | 13% | +21% (+5% to +50%) of the modelled value, under a fifth of the total; no anchor for others' audit spending or the improvement |
 | Capacity removes the EU Code's escape clause, so more external evaluations happen at all | ruled out | 0 | the same change as the main route, already in the counterfactual |
 | Fees from developers fund part of the budget | ruled out | 0 | fee payers are co-funders: cost and credit scale together |
 | Harms smaller than a catastrophe the audits also guard against | in a catch-all | 2% | +3%, in the benefits share |
-| False assurance | in a catch-all | 3% | -4%, in the harm share |
+| False assurance | in a catch-all | 2% | -4%, in the harm share |
 | Harm: a breach of unreleased models and weapons-uplift results | in a catch-all | under 1% | -1%, in the hazard share |
 | Version: an accounting-firm-partnered compliance auditor focused on Illinois | ruled out | — | about 30% lower per dollar |
 
@@ -74,7 +74,7 @@ The staff alumni route adds about 30% to the result (0.979 to 1.27 years of heal
 
 Preflight passes. An independent audit (audit-cea, idea models) found in its first round the developers counted in the credit share as well as in the mobiliser's share (now only outside evaluators on the same releases), the evidence and counterfactual judgments weighted by spending rather than by where the value is (both now judged for the evaluations, the commercial evaluators named, and Duflo et al. read for who chose and paid the auditors), a misread of the Illinois Act's risk list, and a budget checked against one short-year account (a second organisation's early accounts added); and, as lows, the version not called ours, the auditing-standards and California registration rules missing, and the founders' stipends counted twice. Its second round found no high or medium problem; the boundary with the frontier capabilities observatory and why the same evaluators appear in both the counterfactual and the credit share were then stated. Afterwards, to match the site's rule that misuse means weapons, cyber and bio, harmful manipulation was moved to the loss-of-control side, and the share of the work aimed at misuse went from 30% to 29%. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it raised the share for other auditors' and regulators' reuse of the methodology to about a fifth, took out the share for assessors who move on (staff who go on to other jobs, left out pending a family rule), and listed the rest in the routes table above.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done (audit round 5).
 
 ### Sources
 

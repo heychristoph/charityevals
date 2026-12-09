@@ -22,9 +22,9 @@ PauseAI's work could change that risk in several ways. We listed each one before
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Protests and the media they earn make AI extinction risk more prominent | modelled | about a quarter | the shared multiplier for grassroots protest |
-| Outreach to lawmakers moves them toward binding limits | modelled | about a fifth | its own multiplier, anchored on the parliamentarians it reached |
-| Chapter-building trains organisers who go on to new paid or full-time advocacy | modelled | about two fifths | their later work-years, at an organiser's cost |
+| Protests and the media they earn make AI extinction risk more prominent | modelled | about a fifth | the shared multiplier for grassroots protest |
+| Outreach to lawmakers moves them toward binding limits | modelled | about a sixth | its own multiplier, anchored on the parliamentarians it reached |
+| Chapter-building trains organisers who go on to new paid or full-time advocacy | modelled | about a third | their later work-years, at an organiser's cost |
 | Backlash, polarisation and harm to the cause's reputation | modelled (harm) | under a tenth | a shared share of the value |
 | Staff who go on to other jobs in the field | modelled | about a fifth | only the career uplift the job causes, capped (the site's rule of 9 December 2026) |
 | Trained organisers go on organising unpaid and train others | left out | a few percent | only paid or full-time work is counted |
@@ -73,7 +73,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 - **How many organisers take up new work because of PauseAI.** No follow-up of organisers is published. The anchor is a course built to move people into AI safety careers.
 - **Whether protests of a few dozen to a few hundred people move anything.** The evidence that protests work comes from movements a thousand times larger.
 - **Backlash.** There is no measurement for AI; the range runs from none to a third of the value.
-- **Spending.** There are no accounts. Spending moves the result only a little: about 6% up at the low end of our estimate, about 7% down at the high end. The organisers counted are fixed, but so is the volunteers' time that shares the credit for training them.
+- **Spending.** There are no accounts. Spending moves the result only a little: about 5% up at the low end of our estimate, about 5% down at the high end. The organisers counted are fixed, but so is the volunteers' time that shares the credit for training them.
 
 ### What isn't modelled
 
@@ -86,7 +86,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template from PauseAI Global's ANBI publication, its funding page and roadmap, and its leaders' own accounts of the year. Round 1 of the independent audit found two high issues and five medium. The volunteers who trained the organisers had been left out of the chapter-building's co-funders, and the organisers who went on to the work had been counted from staff posts moved between payrolls; both were fixed, with BlueDot Impact's course alumni as the anchor for how many trained people go on to the work. The cost estimate had assumed paid staff from September 2025, before they were hired; the federation's layers each took most of the credit for the same organisers, which are now split; the organisers' later work now waits for its start, as the field work does; and dates and the effect of spending were corrected. Together these lowered the result about four-fold. Round 2 passed; its four lows were fixed or noted without changing the result, and the organisers' later work now has its own share of work against misuse, at none (0 to 3%). Independent audits are in audits/pauseai-global-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done (audit round 3).
 
 ### Sources
 

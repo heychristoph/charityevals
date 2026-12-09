@@ -132,6 +132,11 @@
       "note": "In hazard_harm_share (−5%); the watchdog publishes governance facts, not vulnerabilities."
     },
     {
+      "what": "Staff alumni's value above the cap, and their later work beyond the job's uplift",
+      "handling": "left-out",
+      "note": "The cap holds the alumni to 30% of the other routes' value, although their value before the cap is about 2.4 times those routes' (valued at this model's own mix, the NC3 slice included), and only the extra work the job causes (10% of their later work-years) is counted, the rest being their next employers'. Both raise the result if lifted; the cap is the owner's decision of 9 December 2026."
+    },
+    {
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
@@ -335,7 +340,7 @@
       "sign": "good",
       "share": 0.23,
       "decision": "modelled",
-      "note": "Counted by the site's family rule for staff alumni (owner's decision of 9 December 2026: count them only at a small cap). About 4.5 people employed over the five years (programme spending over the full cost of a year of the team's work; at the shared years a person stays in the job; times the running scale) x 10% of their later five field work-years added by the job (3% to 25%; GovAI Annual Report 2025 gives about 60% of a fellowship's alumni in a longer-term AI governance role and about a third of their impact credited to the fellowship, and staff hired from the field are a weaker case) x about 0.85 for a four-year wait, valued at this model's own mix of misuse and misalignment work (staff keep their specialisation; the field's mix would multiply misalignment alumni's value about tenfold and was what gave +1,000% to +3,700% in the first sizing), then capped: after the same kinds of adjustment as every route the alumni's value would be 0.37 times the other routes' value, and the cap is 30% of it (10% to 50%). The cap binds at the defaults, so the route adds about 30% to the result: 0.0349 to 0.0454 years of healthy life per $1,000, the alumni 23% of the new result. Not counted: their later work beyond the uplift (their next employers' models count it).",
+      "note": "Counted by the site's family rule for staff alumni (owner's decision of 9 December 2026: count them only at a small cap). About 4.5 people employed over the five years (programme spending over the full cost of a year of the team's work; at the shared years a person stays in the job; times the running scale) x 10% of their later five field work-years added by the job (3% to 25%; GovAI Annual Report 2025 gives about 60% of a fellowship's alumni in a longer-term AI governance role, and GovAI's 2024 Form 990 Part III alumni survey about a third of their impact credited to the fellowship, and staff hired from the field are a weaker case) x about 0.85 for a four-year wait, valued at this model's own mix of misuse and misalignment work (staff keep their specialisation; the field's mix would multiply misalignment alumni's value about tenfold and was what gave +1,000% to +3,700% in the first sizing), then capped: after the same kinds of adjustment as every route the alumni's value would be about 2.4 times the other routes' value, and the cap is 30% of it (10% to 50%). The cap binds at the defaults, so the route adds about 30% to the result: 0.0349 to 0.0454 years of healthy life per $1,000, the alumni 23% of the new result. Not counted: their later work beyond the uplift (their next employers' models count it).",
       "rows": [
         "fb_staff_people",
         "fb_staff_share_working",
@@ -1410,7 +1415,7 @@
       "label": "Staff alumni: years a person spends in the job",
       "format": "number",
       "unit": "years",
-      "explainer": "Years a person stays in the job: the shared figure (facts: catastrophe.staff_years_per_person, 2.5, 1.5 to 4), turning work-years into people.",
+      "explainer": "Years a person stays in the job: the shared figure (facts: catastrophe.staff_years_per_person, {{row:fb_staff_years_per_person}}, 1.5 to 4), turning work-years into people.",
       "formula": "@catastrophe.staff_years_per_person",
       "range": {
         "low": 1.5,
@@ -1474,18 +1479,18 @@
       "section": "effect",
       "label": "Staff alumni: deaths averted a year by a typical $1 million of the alumni's work",
       "format": "small",
-      "formula": "ai_deaths_per_million",
+      "formula": "(ai_cost_share * ai_deaths_per_million + nuclear_cost_share * nuclear_deaths_per_million) / (ai_cost_share + nuclear_cost_share)",
       "unit": "deaths / year / $1M",
-      "explainer": "Valued at this model's OWN mix of misuse and misalignment work (ai_misuse_cost_share), the same cuts per $1 million as its own work: staff keep their specialisation when they move on. The field's typical mix would give about 450 times more per dollar of misuse work than of misalignment work and made alumni dwarf the modelled result in an earlier sizing (up to +3,700%), so it is not used."
+      "explainer": "At this model's OWN work mix: its two areas, AI work and the NC3 slice, weighted by their cost shares, each at its own misuse and misalignment split (ai_misuse_cost_share) and Rethink Priorities' cut per $1 million, as the running models do. The NC3 slice is small (nuclear_cost_share) but carries most of the model's own value per dollar, so leaving it out undervalued the alumni. Staff keep their specialisation when they move; the field's typical mix would give about 450 times more per dollar of misuse work than of misalignment work and made alumni dwarf the modelled result in an earlier sizing (up to +3,700%), so it is not used."
     },
     {
       "id": "fb_staff_future_per_million",
       "section": "effect",
       "label": "Staff alumni: future healthy years kept a year by a typical $1 million of the alumni's work",
       "format": "small",
-      "formula": "ai_future_per_million",
+      "formula": "(ai_cost_share * ai_future_per_million + nuclear_cost_share * nuclear_future_per_million) / (ai_cost_share + nuclear_cost_share)",
       "unit": "DALYs / year / $1M",
-      "explainer": "As fb_staff_deaths_per_million, for the future lost in an extinction-level catastrophe: this model's own mix."
+      "explainer": "As fb_staff_deaths_per_million, for the future lost in an extinction-level catastrophe: this model's own mix of AI work and the NC3 slice."
     },
     {
       "id": "fb_deaths_averted",
