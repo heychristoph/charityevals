@@ -884,6 +884,24 @@
       "side_effect": "added"
     },
     {
+      "id": "se_leakage_share",
+      "section": "adjustments",
+      "label": "Side effect: caged eggs sold elsewhere, as a share of the hens' gain (China hens)",
+      "format": "percent",
+      "side_effect": "added",
+      "formula": "@sad_factors.egg_market_leakage_share",
+      "explainer": "The shared figure (@sad_factors.egg_market_leakage_share): −9%, from −20% to −3%. Added in December 2026: the model had the hens' branch without it. Applied to the China hens only; the broiler branches have the more-birds row above."
+    },
+    {
+      "id": "se_substitution_share",
+      "section": "adjustments",
+      "label": "Side effect: dearer cage-free eggs moving buyers to chicken, as a share of the hens' gain (China hens)",
+      "format": "percent",
+      "side_effect": "added",
+      "formula": "@sad_factors.egg_to_chicken_substitution_share",
+      "explainer": "The shared figure (@sad_factors.egg_to_chicken_substitution_share): −5%, from −12% to 0. Egg branches only."
+    },
+    {
       "id": "unmodelled_benefits_adj",
       "domain": "signed",
       "section": "adjustments",
@@ -897,8 +915,78 @@
       "section": "outcome",
       "label": "SADs averted, all branches, with side effects",
       "format": "number",
-      "formula": "(bcc_outcome + acc_outcome + cnhen_outcome + cnbro_outcome) * (1 + unmodelled_benefits_adj)",
+      "formula": "(bcc_outcome + acc_outcome + cnhen_outcome + cnbro_outcome) * (1 + unmodelled_benefits_adj) + cnhen_outcome * (se_leakage_share + se_substitution_share)",
       "unit": "SADs"
+    },
+    {
+      "id": "payer_consumption_hic",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in rich countries (survey scale)",
+      "format": "usd",
+      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
+      "explainer": "The site's European figure (UK household consumption per person on the survey scale), standing in for the rich countries' shoppers, as in Animal Policy International's model."
+    },
+    {
+      "id": "payer_consumption_lmic",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in low- and middle-income countries (survey scale)",
+      "format": "usd",
+      "formula": "@survey_consumption.lmy_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_world_median",
+      "explainer": "National-accounts household consumption per person of the low- and middle-income countries together, times the survey-to-accounts ratio (median of the site's countries): the scale the payers' loss is valued on (docs/normalization.md 2.21)."
+    },
+    {
+      "id": "bro_hic_share",
+      "domain": "share",
+      "section": "outcome",
+      "label": "Share of the broilers under the new commitments and the tracker that are in rich countries (Europe, the US), where the payers are",
+      "format": "percent",
+      "value": {
+        "low": 0.6,
+        "best": 0.85,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the European and Better Chicken Commitments the tracker follows are mostly European and American companies' (a few in Brazil, India and elsewhere); 85%, from 60% to 100%. Rich-country payers are valued at the site's European stand-in."
+    },
+    {
+      "id": "bcc_compliance_uov",
+      "section": "outcome",
+      "label": "New commitments: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-bcc_chickens * bcc_share_not_yet_compliant * bcc_discounted_years * bcc_total_adj / bcc_evidence_adj * (1) * @compliance_costs.broiler_ecc_cost_per_bird_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * (bro_hic_share / payer_consumption_hic + (1 - bro_hic_share) * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic) * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + se_spillover_share)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21): the broilers credited before the evidence adjustment, times the shared extra cost of a bird raised to the Better Chicken Commitment (@compliance_costs.broiler_ecc_cost_per_bird_eur; a bird under the space-only standard costs the share @compliance_costs.broiler_space_only_cost_share of it), valued as money lost by those who bear it (shared payer multiple times spending per person, log scale)."
+    },
+    {
+      "id": "acc_compliance_uov",
+      "section": "outcome",
+      "label": "Accountability: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-acc_switched_per_year * acc_discounted_years * acc_total_adj / acc_evidence_adj * (@compliance_costs.broiler_space_only_cost_share) * @compliance_costs.broiler_ecc_cost_per_bird_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * (bro_hic_share / payer_consumption_hic + (1 - bro_hic_share) * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic) * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + se_spillover_share)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21): the broilers credited before the evidence adjustment, times the shared extra cost of a bird raised to the Better Chicken Commitment (@compliance_costs.broiler_ecc_cost_per_bird_eur; a bird under the space-only standard costs the share @compliance_costs.broiler_space_only_cost_share of it), valued as money lost by those who bear it (shared payer multiple times spending per person, log scale). The accountability branch's birds are credited at the space-only SADs."
+    },
+    {
+      "id": "cnhen_compliance_uov",
+      "section": "outcome",
+      "label": "China hens: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-cn_birds * cn_hen_share * cn_share_not_yet_compliant * cn_discounted_years * cnhen_total_adj / cn_evidence_adj * @compliance_costs.cage_free_battery_cost_ratio * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + se_spillover_share + se_leakage_share + se_substitution_share)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain. China is a middle-income country."
+    },
+    {
+      "id": "cnbro_compliance_uov",
+      "section": "outcome",
+      "label": "China broilers: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-cn_birds * (1 - cn_hen_share) * cn_share_not_yet_compliant * cn_discounted_years * cnbro_total_adj / cn_evidence_adj * (@compliance_costs.broiler_space_only_cost_share) * @compliance_costs.broiler_ecc_cost_per_bird_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + se_spillover_share)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21): the broilers credited before the evidence adjustment, times the shared extra cost of a bird raised to the Better Chicken Commitment (@compliance_costs.broiler_ecc_cost_per_bird_eur; a bird under the space-only standard costs the share @compliance_costs.broiler_space_only_cost_share of it), valued as money lost by those who bear it (shared payer multiple times spending per person, log scale). China is a middle-income country; the award's standard is the space-only part."
+    },
+    {
+      "id": "compliance_uov",
+      "section": "outcome",
+      "label": "Pledges' compliance costs, units of value (negative)",
+      "format": "number",
+      "unit": "uov",
+      "formula": "bcc_compliance_uov + acc_compliance_uov + cnhen_compliance_uov + cnbro_compliance_uov"
     },
     {
       "id": "sads_per_dollar",
@@ -998,7 +1086,7 @@
       "section": "species",
       "label": "SADs averted per dollar you give: hens out of battery cages (2024 SADs)",
       "format": "small",
-      "formula": "sads_per_donor_dollar * cnhen_outcome / (bcc_outcome + acc_outcome + cnhen_outcome + cnbro_outcome)",
+      "formula": "sads_per_donor_dollar * cnhen_outcome * (1 + unmodelled_benefits_adj + se_leakage_share + se_substitution_share) / outcome_total",
       "explainer": "The China hens' share of the SADs, on the shared 2024 figure."
     },
     {
@@ -1066,11 +1154,27 @@
       "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the heat and air-pollution deaths a tonne causes, valued at the shared moral weights by age, then turned into chicken pain days at the shared animal settings, so the people's harm reaches healthy years through the shared climate conversion."
     },
     {
+      "id": "compliance_uov_per_donor_dollar",
+      "section": "species",
+      "label": "Pledges' compliance costs per dollar you give, units of value (negative)",
+      "format": "small",
+      "unit": "uov / $",
+      "formula": "compliance_uov / cost_total * donor_cost_share * marginal_vs_past_average"
+    },
+    {
+      "id": "ced_from_uov",
+      "section": "species",
+      "label": "Compliance costs, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "number",
+      "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the people's cost reaches healthy years through the shared money conversion, not the animal one."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_chicken + ced_chicken_2025 + ced_from_tco2e",
+      "formula": "ced_chicken + ced_chicken_2025 + ced_from_tco2e + ced_from_uov",
       "explainer": "Every species, already in chicken pain days, less the extra emissions.",
       "unit": "chicken pain days / $"
     }

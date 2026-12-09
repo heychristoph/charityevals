@@ -846,11 +846,68 @@
   {
    "id": "se_leakage_share",
    "section": "hen_bridge",
-   "label": "Side effect: caged eggs sold elsewhere and dearer eggs, as a share of the hens' gain",
+   "label": "Side effect: caged eggs sold elsewhere, as a share of the hens' gain",
    "format": "percent",
    "side_effect": "added",
-   "formula": "@sad_factors.cage_crate_market_leakage_share",
-   "explainer": "The shared figure: when a buyer stops taking caged eggs, some are sold to other buyers for a while (Norwood and Lusk's 0.91 eggs per egg not bought leaves about 9%), and dearer cage-free eggs move a few buyers to chicken meat. A harm, so negative: −10%, from −25% to 0. Fewer hens leave cages, so it scales the climate harm below by the same share."
+   "formula": "@sad_factors.egg_market_leakage_share",
+   "explainer": "The shared figure (@sad_factors.egg_market_leakage_share): −9%, from −20% to −3%. Dearer eggs moving buyers to chicken are the next row. The published view keeps the −10% this row read before the figure was split.",
+   "published": -0.1
+  },
+  {
+   "id": "se_substitution_share",
+   "section": "hen_bridge",
+   "label": "Side effect: dearer cage-free eggs moving buyers to chicken, as a share of the hens' gain",
+   "format": "percent",
+   "side_effect": "added",
+   "formula": "@sad_factors.egg_to_chicken_substitution_share",
+   "explainer": "The shared figure (@sad_factors.egg_to_chicken_substitution_share): −5%, from −12% to 0. Our view only: the published view has no such row (the earlier −10% above already covered it).",
+   "published": 0
+  },
+  {
+   "id": "payer_consumption_hic",
+   "section": "hen_bridge",
+   "label": "Spending per person of the people who pay in rich countries (survey scale)",
+   "format": "usd",
+   "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
+   "explainer": "The site's European figure (UK household consumption per person on the survey scale), standing in for the rich countries' shoppers, as in Animal Policy International's model."
+  },
+  {
+   "id": "hen_compliance_uov",
+   "section": "hen_bridge",
+   "label": "Korean cage-free pledges: compliance costs per dollar you give, units of value (negative)",
+   "format": "number",
+   "formula": "-hen_years_per_donor_dollar * @compliance_costs.cage_free_battery_cost_ratio * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption_hic * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple",
+   "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain. These hens are in South Korea, a rich country: the payers are valued at the site's European stand-in. Scaled by the market side effects with the hens' gain (in ced_per_donor_dollar). Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+   "published": 0
+  },
+  {
+   "id": "compliance_uov",
+   "section": "hen_bridge",
+   "label": "Pledges' compliance costs, units of value (negative)",
+   "format": "number",
+   "unit": "uov",
+   "formula": "hen_compliance_uov",
+   "explainer": "Ours, not the source's. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+   "published": 0
+  },
+  {
+   "id": "compliance_uov_per_donor_dollar",
+   "section": "hen_bridge",
+   "label": "Pledges' compliance costs per dollar you give, units of value (negative)",
+   "format": "small",
+   "unit": "uov / $",
+   "formula": "compliance_uov",
+   "explainer": "Ours, not the source's. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+   "published": 0
+  },
+  {
+   "id": "ced_from_uov",
+   "section": "hen_bridge",
+   "label": "Compliance costs, in chicken-equivalent pain days per dollar you give (negative)",
+   "format": "number",
+   "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+   "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6). Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+   "published": 0
   },
   {
    "id": "ced_chicken",
@@ -915,7 +972,7 @@
    "section": "species",
    "label": "Chicken-equivalent pain days averted per dollar you give",
    "format": "number",
-   "formula": "(ced_chicken + ced_from_tco2e) * (1 + se_leakage_share) * mobiliser_share",
+   "formula": "(ced_chicken + ced_from_tco2e + ced_from_uov) * (1 + se_leakage_share + se_substitution_share) * mobiliser_share",
    "explainer": "The hens' gain plus the climate harm (negative), both cut by the caged eggs sold elsewhere, times the charity's share of the good that the companies carry out (mobiliser_share).\n\nDays of disabling pain spared, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
   }
  ],

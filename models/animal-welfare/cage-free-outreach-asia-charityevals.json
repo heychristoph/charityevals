@@ -169,7 +169,7 @@
   {
    "what": "Companies' cost of switching and the price of eggs to consumers",
    "handling": "left-out",
-   "note": "The companies' cost is outside the credit (the mobiliser's share); a higher egg price for consumers, a transfer to farms that pay more for housing and feed, is not counted. Would lower the result slightly."
+   "note": "The extra cost of keeping hens cage-free, which falls on consumers in egg prices, is counted since December 2026 (hen_compliance_uov: docs/normalization.md 2.21); the companies' own cost of switching beyond it is outside the credit (the mobiliser's share)."
   }
  ],
  "rows": [
@@ -600,18 +600,27 @@
   {
    "id": "se_leakage_share",
    "section": "adjustments",
-   "label": "Side effect: caged eggs sold to other buyers, as a share of the hens' gain",
+   "label": "Side effect: caged eggs sold elsewhere, as a share of the hens' gain",
    "format": "percent",
-   "formula": "@sad_factors.cage_crate_market_leakage_share",
+   "formula": "@sad_factors.egg_market_leakage_share",
    "side_effect": "added",
-   "explainer": "The shared figure: when a buyer stops taking caged eggs, some are sold to other buyers for a while, and dearer cage-free eggs move a few buyers to chicken meat. A harm, so negative. It is applied to the hens' gain only: the site marks each side effect once, so the climate harm (itself a side effect) is counted on the credited hen-years before the leakage and the spillover, which at their best values cancel."
+   "explainer": "The shared figure (@sad_factors.egg_market_leakage_share): when a buyer stops taking caged eggs, some are still produced and sold to other buyers for a while (Norwood and Lusk's 0.91 eggs per egg not bought leaves about 9%). A harm, so negative: −9%, from −20% to −3%. Dearer eggs moving buyers to chicken are the next row."
+  },
+  {
+   "id": "se_substitution_share",
+   "section": "adjustments",
+   "label": "Side effect: dearer cage-free eggs moving buyers to chicken, as a share of the hens' gain",
+   "format": "percent",
+   "side_effect": "added",
+   "formula": "@sad_factors.egg_to_chicken_substitution_share",
+   "explainer": "The shared figure (@sad_factors.egg_to_chicken_substitution_share): cage-free eggs cost 10-13% more, buyers switch a little to chicken meat (more animals per calorie): −5%, from −12% to 0. Egg branches only; a broiler branch keeps its own more-birds row (docs/normalization.md 2.21)."
   },
   {
    "id": "unmodelled_benefits_adj",
    "section": "adjustments",
    "label": "Side effects, net",
    "format": "percent",
-   "formula": "se_spillover_share + se_leakage_share",
+   "formula": "se_spillover_share + se_leakage_share + se_substitution_share",
    "explainer": "The two side effects above, as a share of the hens' gain."
   },
   {
@@ -644,6 +653,30 @@
    "unit": "SADs",
    "formula": "(sads_2024 + sads_2025) * (1 + unmodelled_benefits_adj)",
    "explainer": "The credited hen-years times the suffering spared in each (the two shared figures, mixed by battery_share), with the side effects on the hens' gain."
+  },
+  {
+   "id": "payer_consumption_hic",
+   "section": "outcome",
+   "label": "Spending per person of the people who pay in rich countries (survey scale)",
+   "format": "usd",
+   "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
+   "explainer": "The site's European figure (UK household consumption per person on the survey scale), standing in for the rich countries' shoppers, as in Animal Policy International's model."
+  },
+  {
+   "id": "hen_compliance_uov",
+   "section": "outcome",
+   "label": "Korean cage-free pledges: compliance costs, units of value (negative)",
+   "format": "number",
+   "formula": "-hen_years_credited / evidence_adj * (battery_share * @compliance_costs.cage_free_battery_cost_ratio + 1 - battery_share) * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption_hic * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + unmodelled_benefits_adj)",
+   "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain. South Korea is a rich country: the payers are valued at the site's European stand-in for rich-country shoppers."
+  },
+  {
+   "id": "compliance_uov",
+   "section": "outcome",
+   "label": "Pledges' compliance costs, units of value (negative)",
+   "format": "number",
+   "unit": "uov",
+   "formula": "hen_compliance_uov"
   },
   {
    "id": "sads_per_dollar",
@@ -776,11 +809,27 @@
    "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one."
   },
   {
+   "id": "compliance_uov_per_donor_dollar",
+   "section": "species",
+   "label": "Pledges' compliance costs per dollar you give, units of value (negative)",
+   "format": "small",
+   "unit": "uov / $",
+   "formula": "compliance_uov / cost_total * donor_cost_share"
+  },
+  {
+   "id": "ced_from_uov",
+   "section": "species",
+   "label": "Compliance costs, in chicken-equivalent pain days per dollar you give (negative)",
+   "format": "number",
+   "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+   "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the people's cost reaches healthy years through the shared money conversion, not the animal one."
+  },
+  {
    "id": "ced_per_donor_dollar",
    "section": "species",
    "label": "Chicken pain days averted per dollar you give",
    "format": "small",
-   "formula": "ced_chicken + ced_chicken_2025 + ced_from_tco2e",
+   "formula": "ced_chicken + ced_chicken_2025 + ced_from_tco2e + ced_from_uov",
    "explainer": "The hens' gain in chicken pain days plus the climate harm (negative)."
   }
  ],

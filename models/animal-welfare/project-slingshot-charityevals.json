@@ -1648,6 +1648,14 @@
       "explainer": "Broilers a year under the extra pledges × a running organisation's scale × discounted years × SADs per bird × the adjustments."
     },
     {
+      "id": "brl_compliance_uov",
+      "section": "outcome",
+      "label": "Broilers: the pledges' compliance cost (units of value, negative)",
+      "format": "number",
+      "formula": "-brl_broilers_per_year * scale_share_if_running * brl_discounted_years * brl_total_adj / brl_evidence_adj * (1) * @compliance_costs.broiler_ecc_cost_per_bird_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21): the broilers credited before the evidence adjustment, times the shared extra cost of a bird raised to the Better Chicken Commitment (@compliance_costs.broiler_ecc_cost_per_bird_eur; a bird under the space-only standard costs the share @compliance_costs.broiler_space_only_cost_share of it), valued as money lost by those who bear it (shared payer multiple times spending per person, log scale). The pledged birds are in the UK and the US: the payers are valued at the UK stand-in."
+    },
+    {
       "id": "pig_outcome",
       "section": "outcome",
       "label": "Pigs: SADs averted (2026 SADs)",
@@ -1717,9 +1725,9 @@
     {
       "id": "compliance_uov",
       "section": "outcome",
-      "label": "Pigs: the ban's compliance cost (units of value, negative)",
+      "label": "The ban's and the pledges' compliance costs (units of value, negative)",
       "format": "number",
-      "formula": "-pig_cost_usd_per_year * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * payer_consumption) * scale_share_if_running * pig_discounted_years * pig_p_ban * pig_counterfactual_adj * pig_attribution_share * pig_implementation_adj * success_adj * pig_missing_data_adj",
+      "formula": "(-pig_cost_usd_per_year * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * payer_consumption) * scale_share_if_running * pig_discounted_years * pig_p_ban * pig_counterfactual_adj * pig_attribution_share * pig_implementation_adj * success_adj * pig_missing_data_adj) + brl_compliance_uov",
       "unit": "uov",
       "explainer": "A won rule's compliance costs (docs/normalization.md 2.21): Defra's yearly cost, valued as money lost by those who bear it (the shared payer multiple times UK consumption per person) on the log scale, over the same scale, years, wait, chance, counterfactual, credit, share applied, success and missing-data step as the pigs' gain, not its evidence step."
     },

@@ -1279,7 +1279,7 @@
       "section": "donor",
       "label": "SADs averted per dollar you give",
       "format": "number",
-      "formula": "sads_per_dollar * donor_cost_share * marginal_vs_past_average * (1 + side_effects_share)",
+      "formula": "sads_per_dollar * donor_cost_share * marginal_vs_past_average * (1 + side_effects_share + se_market_adj)",
       "explainer": "A marginal dollar is counted at the share of the past average you set (row above), with the campaigns' side effects (row below)."
     },
     {
@@ -1335,11 +1335,143 @@
       "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): the charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work."
     },
     {
+      "id": "payer_consumption_hic",
+      "section": "species",
+      "label": "Spending per person of the people who pay in rich countries (survey scale)",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024",
+      "explainer": "The site's figure for the payers of a won rule's compliance cost (docs/normalization.md 2.21): US household spending per person (Consumer Expenditure Survey)."
+    },
+    {
+      "id": "payer_consumption_eur",
+      "section": "species",
+      "label": "Spending per person of the people who pay in the UK and other rich countries abroad (survey scale)",
+      "format": "usd",
+      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
+      "explainer": "The site's European figure (UK household consumption per person on the survey scale), as in Animal Policy International's model."
+    },
+    {
+      "id": "payer_consumption_lmic",
+      "section": "species",
+      "label": "Spending per person of the people who pay in low- and middle-income countries (survey scale)",
+      "format": "usd",
+      "formula": "@survey_consumption.lmy_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_world_median",
+      "explainer": "National-accounts household consumption per person of the low- and middle-income countries together, times the survey-to-accounts ratio (median of the site's countries): the scale the payers' loss is valued on (docs/normalization.md 2.21)."
+    },
+    {
+      "id": "global_hic_share",
+      "domain": "share",
+      "section": "species",
+      "label": "Share of the global accountability hens that are in rich countries, where the payers are",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment, as for the Open Wing Alliance's pledges abroad: 30%, from 15% to 50%; the rest are in Latin America, Asia and Africa. Rich-country payers are valued at the site's European stand-in."
+    },
+    {
+      "id": "se_leakage_share",
+      "section": "species",
+      "label": "Side effect: caged eggs sold elsewhere, as a share of the hens' gain",
+      "format": "percent",
+      "side_effect": "added",
+      "formula": "@sad_factors.egg_market_leakage_share",
+      "explainer": "The shared figure (@sad_factors.egg_market_leakage_share): −9%, from −20% to −3%. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "se_substitution_share",
+      "section": "species",
+      "label": "Side effect: dearer cage-free eggs moving buyers to chicken, as a share of the hens' gain",
+      "format": "percent",
+      "side_effect": "added",
+      "formula": "@sad_factors.egg_to_chicken_substitution_share",
+      "explainer": "The shared figure (@sad_factors.egg_to_chicken_substitution_share): −5%, from −12% to 0. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "se_market_adj",
+      "section": "species",
+      "label": "Egg market side effects, as a share of the whole gain",
+      "format": "percent",
+      "formula": "(se_leakage_share + se_substitution_share) * (p1_sum_sads_averted + p1_sum_sads_averted_2 + p1_sum_sads_averted_3) / sads_total",
+      "explainer": "The two shared egg figures, added (weighted by the hens' share of the gain where the model has other branches).",
+      "published": 0
+    },
+    {
+      "id": "us_compliance_uov",
+      "section": "species",
+      "label": "US cage-free accountability: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-p1_sum_sads_averted / @sad_factors.sads_per_hen_year_cage_to_aviary * @compliance_costs.cage_free_battery_cost_ratio * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption_hic * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + side_effects_share + se_leakage_share + se_substitution_share)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain. These hens are in the US. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "global_compliance_uov",
+      "section": "species",
+      "label": "Global cage-free accountability: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-p1_sum_sads_averted_2 / @sad_factors.sads_per_hen_year_cage_to_aviary * @compliance_costs.cage_free_battery_cost_ratio * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * (global_hic_share / payer_consumption_eur + (1 - global_hic_share) * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic) * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + side_effects_share + se_leakage_share + se_substitution_share)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "uk_compliance_uov",
+      "section": "species",
+      "label": "UK cage-free accountability: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-p1_sum_sads_averted_3 / @sad_factors.sads_per_hen_year_enriched_to_aviary * 1 * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption_eur * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + side_effects_share + se_leakage_share + se_substitution_share)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain. These hens are in the UK, out of enriched cages. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "bcc_compliance_uov",
+      "section": "species",
+      "label": "UK Better Chicken Commitment accountability: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-p2_sum_animals_helped * (1) * @compliance_costs.broiler_ecc_cost_per_bird_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption_eur * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + side_effects_share)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21): the broilers credited before the evidence adjustment, times the shared extra cost of a bird raised to the Better Chicken Commitment (@compliance_costs.broiler_ecc_cost_per_bird_eur; a bird under the space-only standard costs the share @compliance_costs.broiler_space_only_cost_share of it), valued as money lost by those who bear it (shared payer multiple times spending per person, log scale). These birds are in the UK. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "compliance_uov",
+      "section": "species",
+      "label": "Pledges' compliance costs, units of value (negative)",
+      "format": "number",
+      "unit": "uov",
+      "formula": "us_compliance_uov + global_compliance_uov + uk_compliance_uov + bcc_compliance_uov",
+      "explainer": "Ours, not the source's. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "compliance_uov_per_donor_dollar",
+      "section": "species",
+      "label": "Pledges' compliance costs per dollar you give, units of value (negative)",
+      "format": "small",
+      "unit": "uov / $",
+      "formula": "compliance_uov / cost_total * donor_cost_share * marginal_vs_past_average ",
+      "explainer": "Ours, not the source's. Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
+      "id": "ced_from_uov",
+      "section": "species",
+      "label": "Compliance costs, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "number",
+      "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6). Our view only (ACE's and Ambitious Impact's published views carry no compliance cost or market side effect): the same pledge cost and the same egg market figures as our own models.",
+      "published": 0
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "number",
-      "formula": "(ced_chicken + ced_chicken_2025) * mobiliser_share",
+      "formula": "(ced_chicken + ced_chicken_2025 + ced_from_uov) * mobiliser_share",
       "explainer": "Times the charity's share of the good that others carry out (mobiliser_share).\n\nDays of disabling pain spared, all species, counted as a chicken's. The headline converts this into years of healthy life with the chicken slider and the healthy hours lost per day of disabling pain."
     }
   ],

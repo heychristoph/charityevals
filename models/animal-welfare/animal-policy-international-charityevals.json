@@ -911,17 +911,26 @@
       "section": "adjustments",
       "label": "Side effect: caged eggs and crated pork still sold elsewhere, as a share of the animals' gain",
       "format": "percent",
-      "formula": "@sad_factors.cage_crate_market_leakage_share",
+      "formula": "egg_gain_share * @sad_factors.egg_market_leakage_share + (1 - egg_gain_share) * @sad_factors.pork_market_leakage_share",
       "side_effect": "added",
-      "explainer": "The shared figure: when a market stops taking caged eggs or crated pork, some is still produced and sold elsewhere through the price response (about 9% for eggs). A harm, so negative."
+      "explainer": "The shared figures by species: when a market stops taking caged eggs or crated pork, some is still produced and sold elsewhere through the price response: −9% for eggs (@sad_factors.egg_market_leakage_share), −26% for pork (@sad_factors.pork_market_leakage_share), weighted by the hens' and sows' shares of the gain. A harm, so negative."
+    },
+    {
+      "id": "se_substitution_share",
+      "section": "adjustments",
+      "label": "Side effect: dearer cage-free eggs moving buyers to chicken, as a share of the animals' gain",
+      "format": "percent",
+      "side_effect": "added",
+      "formula": "egg_gain_share * @sad_factors.egg_to_chicken_substitution_share",
+      "explainer": "The shared figure for eggs (@sad_factors.egg_to_chicken_substitution_share, −5%) on the hens' part of the gain."
     },
     {
       "id": "unmodelled_benefits_adj",
       "section": "adjustments",
       "label": "Effects not modelled, as a share of the result",
       "format": "percent",
-      "formula": "se_leakage_share",
-      "explainer": "The leakage above. Not counted: precedent for other countries and products (fish, broilers), which API argues for but no evidence sizes; any trade retaliation."
+      "formula": "se_leakage_share + se_substitution_share",
+      "explainer": "The leakage and the substitution above. Not counted: precedent for other countries and products (fish, broilers), which API argues for but no evidence sizes; any trade retaliation."
     },
     {
       "id": "eu_outcome",
@@ -977,20 +986,19 @@
     },
     {
       "id": "eu_battery_cost_ratio",
-      "domain": "positive",
       "section": "outcome",
       "label": "EU: cost of moving a battery-caged hen over an enriched-caged one",
       "format": "multiple",
-      "value": 1.4,
-      "kind": "estimate",
-      "source": {
-        "title": "Animal Policy International, The Cost of Cage-Free Egg Imports (November 2026)",
-        "url": "https://www.animalpolicyinternational.org/_files/ugd/71ce25_663c9ebe1509429e8cfc42b91d2a5b24.pdf",
-        "page": "p. 4",
-        "quote": "Van Horne and Bondt (2023) estimate that production costs in barn or aviary systems are 15% higher than in enriched cages and 21% higher than in barren battery cages.",
-        "retrieved": "2026-11-18"
-      },
-      "explainer": "21% over 15%: API's central estimate uses the enriched-cage gap. The two gaps are on different bases (a battery-caged hen costs less to keep); as shares of a barn hen's cost the ratio is about 1.3."
+      "explainer": "The shared figure (@compliance_costs.cage_free_battery_cost_ratio, moved there in December 2026 so every model costing a hen out of a battery cage reads one value): 21% over 15%, 1.4, from 1.3 to 1.5.",
+      "formula": "@compliance_costs.cage_free_battery_cost_ratio"
+    },
+    {
+      "id": "egg_gain_share",
+      "section": "outcome",
+      "label": "Hens' share of the SADs before side effects",
+      "format": "percent",
+      "formula": "(eu_outcome + nz_outcome * nz_hens * nz_battery_share * nz_colony_gain_share * sads_per_hen_year / (nz_sows * nz_stall_gap_share * sads_per_sow_year + nz_hens * nz_battery_share * nz_colony_gain_share * sads_per_hen_year)) / (eu_outcome + uk_outcome + nz_outcome)",
+      "explainer": "The EU's hens and New Zealand's hens over all branches (the UK's and New Zealand's sows are the rest): the egg leakage and the substitution apply to the hens' part, the pork leakage to the sows'."
     },
     {
       "id": "eu_shift_cost_share",
