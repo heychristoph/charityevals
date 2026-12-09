@@ -1,6 +1,6 @@
 ### Summary
 
-Evergreen Collaborative researches and drafts US federal and state clean-energy policy and makes the public case for it ($8.6M of expenses in 2024). Counting the wins of 2021-2024 that have published tonnes against the same years' spending, a dollar given today does about **{{result}} years of healthy life per 1,000 dollars**. Most of its tonnes come from the Inflation Reduction Act, whose public money costs taxpayers about a tenth of what the greenhouse gas and air pollution it averts are worth on the site's scale, so the result stays clearly positive.
+Evergreen Collaborative researches and drafts US federal and state clean-energy policy and makes the public case for it ($8.6M of expenses in 2024). Counting the wins of 2021-2024 that have published tonnes against the same years' spending, a dollar given today does about **{{result}} years of healthy life per 1,000 dollars**. Most of its tonnes come from the Inflation Reduction Act, whose public money costs taxpayers about a fourteenth of what the greenhouse gas and air pollution it averts are worth on the site's scale, so the result stays clearly positive.
 
 ### What the charity does
 
@@ -16,7 +16,7 @@ Each win with published tonnes is a branch: its tonnes a year once in effect (RE
 
 ### What drives the result
 
-The federal law gives about four fifths of the value, Michigan's laws under a tenth, the household money a little under a tenth, the two EPA rules about 2%. The law's credits were cut back by the 2025 budget law (35% of its projected tonnes counted as delivered), the power-plant and vehicle standards have since been repealed (5% delivered), and Michigan's House voted in 2026 to repeal the state laws, a repeal expected to die in the Senate (55% delivered).
+The federal law gives about four fifths of the value, Michigan's laws under a tenth, the household money about a twentieth, the two EPA rules about 2%. The law's credits were cut back by the 2025 budget law (35% of its projected tonnes counted as delivered), the power-plant and vehicle standards have since been repealed (5% delivered), and Michigan's House voted in 2026 to repeal the state laws, a repeal expected to die in the Senate (55% delivered).
 
 ### Biggest uncertainties
 

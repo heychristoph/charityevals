@@ -1,6 +1,6 @@
 ### Summary
 
-Industrious Labs campaigns to cut emissions from US heavy industry: steel, aluminium, cement, industrial heat and landfills. Our model counts the rules it helped win in 2023 and 2024, against what it spent in those years. It comes to **{{result}} years of healthy life per 1,000 dollars**. The deaths and illness the rules' cleaner air avoids outweigh their compliance costs many times over, and their tonnes add about a fifth of the result.
+Industrious Labs campaigns to cut emissions from US heavy industry: steel, aluminium, cement, industrial heat and landfills. Our model counts the rules it helped win in 2023 and 2024, against what it spent in those years. It comes to **{{result}} years of healthy life per 1,000 dollars**. The deaths and illness the rules' cleaner air avoids outweigh their compliance costs many times over, and their tonnes add about three tenths of the result.
 
 ### What the charity does
 
@@ -42,14 +42,14 @@ Each rule's compliance costs are the regulator's own figures (docs/normalization
 
 ### What drives the result
 
-- **Rule 1146.2** is about nine tenths of the result. The deaths and illness its NOx cut avoids are worth about 16 times its compliance costs on the site's scale, and its tonnes add about a quarter as much again.
+- **Rule 1146.2** is about nine tenths of the result. The deaths and illness its NOx cut avoids are worth about 16 times its compliance costs on the site's scale, and its tonnes add about two fifths as much again.
 - **EPA's steel-mill rule** is about 6%.
 - **Rule 1153.1** is about 2%: electric ovens cost more to run than gas ones, but the value of their NOx cut is about three times the higher bills. The coke-oven rules add a small cost.
 
 The health benefits are far larger than the costs, so the sign holds:
 
 - **The discount rate.** From 0.1% to 8% the result runs from about four times to about half the default's.
-- **The heat pumps' real cost.** It would take about 12 times the quotes to turn the result negative.
+- **The heat pumps' real cost.** It would take about 13 times the quotes to turn the result negative.
 - **The district's per-unit energy use** (the evidence adjustment). The result stays positive across its range (0.5 to 1.1).
 
 Deaths per ton of NOx in the basin (12 to 30) move the size, not the sign.

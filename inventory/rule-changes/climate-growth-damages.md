@@ -4,6 +4,10 @@ Climate damage beyond a tonne's heat deaths counts growth persistence and deaths
 
 Rules 0.11.3 → 0.12.0 (major); 0 receipts moved to 0.12.0, the 42 to verify stay on theirs until verified.
 
+## Audit round 1 (9 December 2026, independent fresh agent)
+
+No high finding. Fixed: the deaths slider's high end (5.1) is now justified as deaths only (Rethink's whole-damages figure no longer read as a stand-in for all damage, which would count crops and coasts twice); Bilal and Känzig's figure is about 14 times the level loss (10 to 22), not nine, and is from output alone (about $1,600 with their mortality); the cross-check compares 2030 tonnes with EPA's $230 for 2030; a limitation note (the parts are ratios of EPA's dollars); the range's construction stated; the Newell quote exact; Rethink's 5 is "mid-upper range"; "×1.15–1.75" with smoke; undernutrition excepted from "what it leaves out"; the 0.4% overlap of the tipping factor's tail deaths with the other routes noted in the ownership table. Prose recomputed at the new value: sign and thresholds in Coalition for Rainforest Nations (zero at about 40% new aid), automated violation reporting (zero at 0.66, 1.13, 1.14) and Carbon180 (a third of the tonnes' worth; negative above about 6% discount); shares in Rewiring America (32% / 67%), Industrious Labs (seven tenths; 13 times the quotes), SilverLining (a twelfth), Rainforest Foundation US, Evergreen (a fourteenth), TerraPraxis (95% / 5%; $47), Cool Earth, The Nature Conservancy, WWF and UCS climate (4%). Opportunity Green's summary now reads its result ({{result}}) instead of a stale −0.13. Not recomputed: the branch shares in WWF's write-up and other models' sensitivity figures below a tenth of their result.
+
 ## Verification list
 
 - [ ] **carbon180-charityevals**: rule climate-growth-damages moved the headline 0.00001931 → 0.00006878 (+2.6e+2%); rows changed: tco2e_from_uov, outcome_total, tco2e_per_dollar, tco2e_per_donor_dollar. Scoped verification (sonnet): the move is the rule's, applied as it says, and nothing else in the model changed; then a passing round on the current Model-sha.
