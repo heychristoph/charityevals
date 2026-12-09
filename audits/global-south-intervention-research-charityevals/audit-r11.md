@@ -2,7 +2,7 @@
 Result: 0.001609 years of healthy life per 1,000 dollars at the defaults.
 Verdict: pass
 Model-sha: 23db8fb955e7d171c46aa29db9d2f209f7742ab86feb21d2d4649e1fa17bf29a
-Rules: 0.11.3
+Rules: 0.11.4
 Scope: the merge of main into the explore-then-pick branch (commit 911ea5f8 and the fixes after it): rules sads-v2 and broiler-breeders as they reach this model, the idea-story wording (owner decision 2026-12-09: 'counting the chance the new charity fails', figures with the success step), the short idea name, the 0/0 guard on pick-weighted averages, and any text that types a moved figure. Independent scoped verification (fresh subagent, Sonnet), checked against the pre-merge tree (911ea5f8^1) with the same tools.
 
 Findings: none high or medium.
