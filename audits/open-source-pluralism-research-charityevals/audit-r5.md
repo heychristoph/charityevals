@@ -1,0 +1,35 @@
+# Audit: open-source-pluralism-research-charityevals, round 5
+Result: 5.672e-5 daly/$ = 0.0567 years of healthy life per 1,000 dollars (range -0.0008 to 0.71, 24% of draws at or below zero, as audit-model prints them: the page's); cause median 0.4038 (x0.14). Verdict: fix needed.
+Model-sha: c395b2b825b50d309b5ad3cafb5f04cfc89800faa96e2d267d6dea77308bed45
+Rules: 0.10.1
+Scope: full round on the reworked idea model (neutral oversight study, 9 Dec 2026): the programme is the source's own idea in its tested form; no charity runs it. Budget typed by role (5.4 FTE, cost_total 4.49M over five years).
+Preflight: pass for this model (the 2 blocking lines printed belong to darkweb-ai-misuse-briefings-charityevals, employer_cost_load). Lows: research_uptake_adj range note, generated/distributions.json out of date (it still holds the pre-rework 0.0271-era simulation), prose types fb_staff_years_per_person as "2.5".
+Previous round: round 4 had no open high or medium; the rework changed most rows, so this round re-checks all.
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | medium | sensitivity | `proliferation_push_share` | Best guess cut from 1.5% to 0.5% with "no anchor beyond the framing". The only anchor is NTIA's monoculture citation share (about 1.4% of footnotes). Whether findings get cited for releasing open weights depends on what they say, not on the authors' stance (the explainer itself says any favourable finding can be quoted). A threefold cut in the owner's favour, unanchored. | Scratch run: 1.5% gives 0.0375, 1.0% gives 0.0471, 0.5% gives 0.0567. | Set best to 1.0% (anchor 1.4% times about 0.7, the share of findings that would favour diversity or the debate cites; range -1% to 3% kept), saying so in the explainer and gaps. | -17% (0.0567 to 0.0471) |
+| 2 | medium | sensitivity | `research_uptake_adj` | Best raised from 0.5 to 0.6; the notes say "no anchor for the number". The explainer's own "against" list (no source shows a company changing monitors because of an outside study; the lab exercise was a one-off) is longer than the "for" list. A rise on an unanchored judgment, on the owner's own idea (conflict of interest). It also lowers the proliferation harm (divided by ai_evidence_adj), so it counts twice. | Scratch run: 0.5 gives 0.0457. | Restore best 0.5 (range 0.1 to 2 kept), or name a reference class for 0.6 (organisations whose studies changed a company's monitor choice). | -19% (0.0567 to 0.0457) |
+| 3 | low | comparability | competitor scan (Sep-Dec 2026) | Two papers not named in the credit rows: Gorbett, Shaham, Jana, "Decomposing and Detecting Shared Error Across Models" (arXiv 2611.38906, 28 Nov 2026: 15 open-weight models, shared errors when one model audits another) and "Decorrelation Is Not Complementarity" (arXiv 2608.16190, Aug 2026, monitor ensembles). Both are academic, no lab programme or product found. The paper-rate row (4 a year, 2 to 10) already covers them: seven papers in about 1.6 years is 4.4 a year. | Searches 9 Dec 2026; no Autocast-style product, lab grant or institute launch on cross-developer monitors found. | Name both in the counterfactual explainer and in academic_papers_per_year (7 papers, 18 authors); keep best 4. | under +1% |
+| 4 | low | double-counting | `alumni_adj` | The family rule applies only missing-data and mobiliser_share to the alumni; here fb_evidence_adj, leverage_funging_adj, success_adj and the ranged fb_attribution_share_shared also apply. Inert at the defaults because the cap binds (uncapped 674 vs 196 without; alumni value 58.7 = 30% of 195.8), but they add noise to the draws. | Cap binds at best guess; +344% uncapped as gaps states. | Set alumni_adj = missing_data_adj * mobiliser_share, as the adopted proposal says. | none at best guess |
+| 5 | low | presentation | `source.title`, `source.url`, notes | Source title still reads "The safety case for open-source diversity" and the url the old slug; rework notes quote 0.0436, the model gives 0.0567 after the alumni step. | model file | Retitle to the neutral study; run `npx tsx scripts/summaries.ts`. | none |
+| 6 | low | sensitivity | `speedup_harm_share`, `hazard_harm_share` | Halved with "no anchor". | Reverting both: 0.0550. | Keep, name the advocacy-version anchor; the sum moves under 4%. | -3% if reverted |
+
+## Routes
+My list, from the source's one-line pitch and the lenses: companies cross-check models with other developers' models (modelled); jailbreak-transfer safeguards (modelled, misuse side); open-weights push (harm, modelled; finding 1); jailbreak recipe (harm, modelled); racing, multi-agent risk played down, false comfort (catch-all, small); everyday shared failures (catch-all, +8%); power concentration (left out, about 1%); funders' money moved (left out, under 5%); staff alumni (modelled, capped); advocacy version (ruled out with reason, pitch-as-framed 0.020 by the same model; the neutral version is the owner's requested main one). A hidden route: policy citation of the findings for pluralism regulation (good) is not separated, under 5%. No missed route of a tenth or more. No route counted twice: the two misuse harms are different changes, each in its own row.
+
+## Never-started rows
+`misalign_future_value_per_million` = @catastrophe.ai_extinction_cut_per_million * ai_future_per_year and `misuse_future_value_per_million` = the misuse cut times the same: both marked never_started, read once by the two value rows (misalign 208.5, misuse 20,106.5 at weight 0; death parts untouched), unchanged from round 4. Correct.
+
+## Conflict of interest and in-kind costs
+Founders at BLS fair pay (175k loaded) in cost_total, compute and agent compute counted, review counted; salary_sacrifice row reads the shared gap. No donated licences assumed. Favourable moves of the rework are findings 1, 2 and 6 (together x2.2 against the old values by scratch run). The 35% agent share of engineering lowers cost about 12%, with a range to 10%: fine.
+
+## Sources checked
+| Row | URL | Status | Note |
+|---|---|---|---|
+| competitor scan | arxiv.org/abs/2611.38906 | verified | submitted 28 Nov 2026, v2 4 Dec |
+| Koran et al., Zanolini, Tieman and Markou | arXiv 2605.15377, 2610.29178, 2609.03422 | verified by search listing | titles as the model states |
+| BLS pay, METR 990, CAIF, ProPublica, NTIA, OpenAI post | as in source fields | not re-fetched this round | no change since round 4 except values noted in the rework; numbers in the explainers match what I remember of the sources; ask the builder for archived copies if the fetch tool is unavailable |
+
+## Drivers
+research_uptake_adj (judgment), ai_catastrophe_chance (shared judgment), shared misuse catastrophe cut (estimate), mobiliser_share (shared), win_years_counted; then proliferation_push_share and ai_misuse_cost_share (10% of spending drives about 90% of the value; a work-plan count, fine). The model most needs anchors for research_uptake_adj and the push share.
