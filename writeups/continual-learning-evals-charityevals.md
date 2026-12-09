@@ -103,7 +103,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 
 About one draw in five of the simulation is zero: the new charity closes.
 
-The staff alumni route adds about 30% to the result (0.0411 to 0.0534 years of healthy life per $1,000); the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
+The staff alumni route adds about 30% to the result; the cap binds at the defaults, so its size is set by the cap ({{row:alumni_cap_share}}, 10% to 50%) more than by the uplift share.
 
 ### Biggest uncertainties
 
