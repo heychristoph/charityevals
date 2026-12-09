@@ -36,6 +36,12 @@
       "note": "Public AI claims data is nonexistent; recommends a common taxonomy for AI incidents, claims and controls; extinction-level AI risk is beyond US insurability."
     },
     {
+      "title": "Underwriting the Agent Economy: an industry blueprint (AIUC with QBE, Generali, RAND and others), July 2026",
+      "url": "https://www.underwriting-agents.com/report.pdf",
+      "type": "study",
+      "note": "The closest competitor: recommends an industry shared AI incident database on the CyberAcuView model and a voluntary anonymised NIST reporting database, built with LLM extraction."
+    },
+    {
       "title": "Woods and Moore, Does insurance have a future in governing cybersecurity?, IEEE Security & Privacy 18(1): 21-27 (2020), accepted manuscript",
       "url": "https://tylermoore.utulsa.edu/govins20.pdf",
       "type": "study",
@@ -232,7 +238,7 @@
     {
       "what": "Alternative version: advocacy for mandatory AI liability insurance",
       "handling": "left-out",
-      "note": "Modelled separately as ai-liability-insurance-mandate-charityevals, an ALTERNATIVE to this idea, not an addition: one or the other would be founded. Not counted here. This version's regulators route (risk models used to set liability or insurance requirements) stays inside uptake_adj and is not the campaign."
+      "note": "Modelled separately as ai-liability-insurance-mandate-charityevals, an ALTERNATIVE to this idea, never an addition: one or the other would be founded. Not counted here. This version's regulators route (risk models used to set liability or insurance requirements) stays inside uptake_adj, counts only the requirement a regulator would set on the data's own account, and is zero if the mandate version is also funded."
     }
   ],
   "routes": [
@@ -246,7 +252,7 @@
       "rows": [
         "ai_work_dollars",
         "ai_misuse_cost_share",
-        "catastrophe_relevant_share",
+        "loss_data_catastrophe_share",
         "uptake_adj",
         "misuse_counterfactual",
         "attr_misuse"
@@ -264,7 +270,7 @@
       "rows": [
         "uptake_adj"
       ],
-      "overlap": "Counted once inside uptake_adj (see the insurers route).",
+      "overlap": "Counted once inside uptake_adj (see the insurers route). This share counts only the requirement a regulator would set on the data's own account; it is zero if the mandate version (ai-liability-insurance-mandate-charityevals) is also funded.",
       "note": "Gabriel Weil's insurance requirements scaled to dangerous capabilities need risk models; our split. A separate policy branch would count the same change twice."
     },
     {
@@ -420,6 +426,18 @@
       "note": "Under 1%: contributed claims are anonymised and only aggregates published."
     },
     {
+      "route": "An industry or NIST shared incident database (the July 2026 blueprint) makes the charity redundant",
+      "actor": "carriers, brokers, reinsurers, NIST",
+      "outcome": "version",
+      "sign": "good",
+      "decision": "modelled",
+      "rows": [
+        "misuse_counterfactual",
+        "autonomous_counterfactual"
+      ],
+      "note": "\"Underwriting the Agent Economy\" (AIUC with QBE, Generali, RAND) recommends a CyberAcuView-style shared database and a voluntary NIST reporting database. Priced in the counterfactual shares (misuse best 25%, 10% to 60%), not as an extra route."
+    },
+    {
       "route": "Version: a nonprofit or mutual insurer that underwrites AI risk itself",
       "outcome": "version",
       "sign": "good",
@@ -438,13 +456,13 @@
       "outcome": "alternative",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "Modelled as its own idea, ai-liability-insurance-mandate-charityevals, an ALTERNATIVE to this one: one or the other would be founded, never both; the results are not additive. At the best guesses the advocacy version comes to about 0.30 years per $1,000 against this version's 0.0034, but with a chance of no mandate and a mandate_field_years range of 0.01 to 1.5, so the two ranges overlap widely."
+      "note": "Modelled as its own idea, ai-liability-insurance-mandate-charityevals, an ALTERNATIVE to this one: one or the other would be founded, never both; the results are never added."
     }
   ],
   "story": {
     "sentence": "Every **{cost_total / (deaths_averted * total_adj * donor_cost_share)|$}** given to a new organisation that publishes open AI loss data and risk models for insurers and regulators would keep **one person** from dying in an AI catastrophe, in expectation, counting the chance the new charity fails.",
     "questions": {
-      "catastrophe_relevant_share": "What share of the losses insurers price bears on catastrophe, rather than everyday errors and lawsuits?",
+      "loss_data_catastrophe_share": "What share of the losses insurers price bears on catastrophe, rather than everyday errors and lawsuits?",
       "uptake_adj": "How far do insurers' prices and regulators' rules change what AI companies do, against a typical AI safety project?",
       "misuse_counterfactual": "How much of the data and models would insurers and others not have produced and published anyway?",
       "speedup_harm_share": "How much does insurance make risky AI deployment easier and cheaper, and let insured companies relax (moral hazard)?",
@@ -530,14 +548,9 @@
       "section": "cost",
       "label": "Employer costs on top of pay (multiple)",
       "format": "number",
-      "explainer": "Read from the shared figure the other reworked AI-safety idea models use (facts: darkweb_ai_misuse.employer_cost_load, 1.25, 1.2 to 1.4): about a quarter on top of pay for benefits and employer taxes, our estimate: {{row:employer_load}}.",
-      "value": {
-        "low": 1.2,
-        "best": 1.25,
-        "high": 1.4
-      },
-      "kind": "judgment",
-      "domain": "positive"
+      "explainer": "Read from the site's shared figure for employer costs on top of pay (facts: forecasting_org.oncost_factor, 1.25, 1.15 to 1.4): about a quarter on top of wages for benefits and employer taxes, our estimate: {{row:employer_load}}.",
+      "domain": "positive",
+      "formula": "@forecasting_org.oncost_factor"
     },
     {
       "id": "analyst_pay_multiple",
@@ -1179,7 +1192,7 @@
       "section": "effect",
       "label": "AI: share of the catastrophe-relevant data and models that bears on catastrophic misuse",
       "format": "percent",
-      "explainer": "Of the catastrophe-relevant part of the data and models (catastrophe_relevant_share), the share that bears on catastrophic misuse (AI-enabled attacks on critical infrastructure, weapons uplift), valued at Rethink Priorities' misuse presets; the rest (frontier developers' controls, monitoring, human oversight of powerful agents, correlated failures) at the misalignment presets. The misuse losses insurers price are deepfake fraud, misinformation and ordinary cyber losses, which are not catastrophic misuse, and RAND puts the catastrophic channels (AI-discovered pandemics, extinction-level events) beyond what US insurance can cover (p. 27, footnote 5), so loss data bears on catastrophic misuse no more than the AI safety field's typical work does. The shared share of AI safety funders' marginal dollars spent against misuse (facts: catastrophe.ai_safety_grants_misuse_share, {{row:ai_misuse_cost_share}}), whose rule is that work not aimed at misuse is valued at the field's mix, never at the gap between the two presets.",
+      "explainer": "Of the catastrophe-relevant part of the data and models (loss_data_catastrophe_share), the share that bears on catastrophic misuse (AI-enabled attacks on critical infrastructure, weapons uplift), valued at Rethink Priorities' misuse presets; the rest (frontier developers' controls, monitoring, human oversight of powerful agents, correlated failures) at the misalignment presets. The misuse losses insurers price are deepfake fraud, misinformation and ordinary cyber losses, which are not catastrophic misuse, and RAND puts the catastrophic channels (AI-discovered pandemics, extinction-level events) beyond what US insurance can cover (p. 27, footnote 5), so loss data bears on catastrophic misuse no more than the AI safety field's typical work does. The shared share of AI safety funders' marginal dollars spent against misuse (facts: catastrophe.ai_safety_grants_misuse_share, {{row:ai_misuse_cost_share}}), whose rule is that work not aimed at misuse is valued at the field's mix, never at the gap between the two presets.",
       "formula": "@catastrophe.ai_safety_grants_misuse_share"
     },
     {
@@ -2064,7 +2077,7 @@
       "label": "Staff alumni: share of the uncapped route that counts",
       "format": "percent",
       "formula": "min(1, alumni_cap_share * value_before_alumni / alumni_uncapped_value)",
-      "explainer": "min(1, cap × the value without the route ÷ the route's uncapped value) (the engine's min): {{row:alumni_cap_factor}}."
+      "explainer": "min(1, cap × the value without the route ÷ the route's uncapped value) (the engine's min): {{row:alumni_cap_factor}}. The cap binds in nearly all draws, so the staff-count ranges (stay, share working) barely move the result: this route's value is the cap share times the model's own value."
     },
     {
       "id": "mobiliser_share",
@@ -2075,7 +2088,7 @@
       "explainer": "The site's one setting for resources another party commits only because of the organisation (docs/normalization.md 2.24): governments' budgets and enforcement, companies' compliance, the use others make of research. The charity is credited this share of the good done with them, net of their cost; the rest stays with those who paid or did the work. Fixed."
     },
     {
-      "id": "catastrophe_relevant_share",
+      "id": "loss_data_catastrophe_share",
       "domain": "share",
       "section": "adjustments",
       "label": "Share of the data and models that bears on catastrophic risk",
@@ -2107,7 +2120,7 @@
         "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "How far the catastrophe-relevant part of the data and models changes what insurers price, what companies do to get a lower premium and what regulators require, against Rethink Priorities' typical small projects. Reference class: the cyber insurance market, which after about twenty years shows no measured effect of premiums on security: 'a weak form of governance', with 45% of filed pricing algorithms ignoring security and no evidence that premium discounts improved it (the source); RAND calls carriers' ability to tell which controls reduce risk 'a chronic problem for cyber insurance' too. That record is the low end. For more: demand for AI cover is high (over 90% of 600 businesses surveyed by the Geneva Association), insurers lack the data, and liability or insurance requirements scaled to dangerous capabilities (Gabriel Weil) would need risk models: the high end is where regulators' requirements bite. Against: carriers guard claims data as proprietary, and commercial players (AIUC, Armilla, Munich Re) already price controls for their own books. 0.3, our judgment, 0.05 to 0.8.",
+      "explainer": "How far the catastrophe-relevant part of the data and models changes what insurers price, what companies do to get a lower premium and what regulators require, against Rethink Priorities' typical small projects. Reference class: the cyber insurance market, which after about twenty years shows no measured effect of premiums on security: 'a weak form of governance', with 45% of filed pricing algorithms ignoring security and no evidence that premium discounts improved it (the source); RAND calls carriers' ability to tell which controls reduce risk 'a chronic problem for cyber insurance' too. That record is the low end. For more: demand for AI cover is high (over 90% of 600 businesses surveyed by the Geneva Association), insurers lack the data, and liability or insurance requirements scaled to dangerous capabilities (Gabriel Weil) would need risk models: the high end is where regulators' requirements bite. Against: carriers guard claims data as proprietary, and commercial players (AIUC, Armilla, Munich Re) already price controls for their own books. 0.3, our judgment, 0.05 to 0.8. The regulators' part of this judgment counts only the requirement a regulator would set on the data's own account; it is zero if the alternative mandate version of this idea is also funded, because the same requirement would then be credited there, and the two are alternatives, never added.",
       "source": {
         "title": "Woods and Moore, Does insurance have a future in governing cybersecurity?, IEEE Security & Privacy 18(1): 21-27 (2020), accepted manuscript",
         "url": "https://tylermoore.utulsa.edu/govins20.pdf",
@@ -2122,7 +2135,7 @@
       "label": "AI field work: how far the typical project's effect applies",
       "format": "multiple",
       "explainer": "The share of the data and models that bears on catastrophe × how far that part's uptake beats or trails Rethink Priorities' typical small project (uptake_adj) × what automation does to output per dollar (automation_efficiency: that project is staffed by people; this team produces the data for the cost in the cost rows) × the automated records' quality (record_quality): about {{row:ai_evidence_adj}}.",
-      "formula": "catastrophe_relevant_share * uptake_adj * automation_efficiency * record_quality"
+      "formula": "loss_data_catastrophe_share * uptake_adj * automation_efficiency * record_quality"
     },
     {
       "id": "bio_evidence_adj",
@@ -2220,7 +2233,7 @@
       "label": "Share of the value averted that comes from the misuse part",
       "format": "percent",
       "formula": "(ai_misuse_cost_share * (@catastrophe.ai_misuse_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_misuse_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) * value_per_death * dalys_per_death_value + misuse_future_value_per_million) / (ai_deaths_per_million * value_per_death * dalys_per_death_value + ai_future_value_per_million)",
-      "explainer": "The misuse part's value over all the value a typical $1 million of the work keeps (deaths in healthy years, plus future generations' years times your weight on lives that never start): about {{row:ai_misuse_value_share}}. Much of the value is in the misuse part even at the field's 10% mix, because Rethink Priorities' typical misuse project cuts deaths in catastrophes the world survives far more per dollar than its misalignment project; so that part takes its own counterfactual and credit."
+      "explainer": "The misuse part's value over all the value a typical $1 million of the work keeps (deaths in healthy years, plus future generations' years times your weight on lives that never start): about {{row:ai_misuse_value_share}}. Much of the value is in the misuse part even at the field's {{row:ai_misuse_cost_share}} mix, because Rethink Priorities' typical misuse project cuts deaths in catastrophes the world survives far more per dollar than its misalignment project; so that part takes its own counterfactual and credit."
     },
     {
       "id": "misuse_counterfactual",
@@ -2229,18 +2242,18 @@
       "label": "Share of the misuse loss data and models no one else would publish",
       "format": "percent",
       "value": {
-        "low": 0.15,
-        "best": 0.35,
-        "high": 0.65
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.6
       },
       "kind": "judgment",
-      "explainer": "Others work on AI loss data, mostly privately: AIUC (AIUC-1, audits and insurance, $55 million raised, moving to frontier models, the source), Armilla and Chaucer, Munich Re, Testudo and the carriers each build models for their own books and don't publish them; RAND proposes a common taxonomy but each carrier's data stays confidential; the AI Incident Database and the OECD's monitor are open but carry no costs; Verisk, as the industry's data service, could build a pooled AI loss dataset for its members. What the new charity adds is open data and models anyone can check and use, regulators included. 35%, our judgment, 15% to 65%.",
+      "explainer": "Others work on AI loss data, mostly privately: AIUC (AIUC-1, audits and insurance, $55 million raised, moving to frontier models, the source), Armilla and Chaucer, Munich Re, Testudo and the carriers each build models for their own books and don't publish them; RAND proposes a common taxonomy but each carrier's data stays confidential; the AI Incident Database and the OECD's monitor are open but carry no costs; Verisk, as the industry's data service, could build a pooled AI loss dataset for its members. The closest competitor is the July 2026 industry blueprint \"Underwriting the Agent Economy\" (AIUC with QBE, Generali and RAND, with Stanford, AVERI, Anthropic and OpenAI authors), which recommends exactly this product: a shared AI incident database run as an industry resource on the CyberAcuView model (cyber carriers formed it in 2021), combining public and private policyholder data with estimated losses, root causes and a common taxonomy, built with LLM extraction from unstructured records; a voluntary anonymised reporting database at NIST, like NASA's aviation ASRS; and carrier-led accumulation modelling. It says some major brokers are already doing so. If carriers or NIST build it, the charity's data would be partly redundant. What is left for an independent open version: data and models anyone can check and regulators can use, where a CyberAcuView-style pool keeps its data to members. That risk of redundancy is why the best guess is cut from 35% to 25%, our judgment, 10% to 60% (the blueprint is a recommendation, not a launched product).",
       "source": {
-        "title": "FinTech Global (17 September 2026), AIUC raises $40m to police risk in frontier AI agents",
-        "url": "https://fintech.global/2026/09/17/aiuc-raises-40m-to-police-risk-in-frontier-ai-agents/",
-        "quote": "extend its audits, standards and insurance offering beyond AI agents to cover frontier models",
-        "note": "A $40 million Series A led by Ribbit Capital, $55 million raised in all; AIUC-1, its standard for AI agents, launched in July 2025.",
-        "retrieved": "2026-12-08"
+        "title": "Underwriting the Agent Economy: an industry blueprint (AIUC with QBE, Generali, RAND and others), July 2026",
+        "url": "https://www.underwriting-agents.com/report.pdf",
+        "quote": "Build a shared incident database as an industry resource (similar to CyberAcuView), combining public and private policyholder data",
+        "note": "Also: a voluntary anonymized reporting database at NIST (similar to NASA's ASRS). AIUC's $40 million Series A of 17 September 2026 (fintech.global) is the other competitor datum. Read from the PDF, 9 December 2026.",
+        "retrieved": "2026-12-09"
       }
     },
     {
@@ -2255,7 +2268,7 @@
         "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "Losses from AI systems failing or acting beyond their deployers' intent: the commercial insurers price these most (Armilla's and Munich Re's products cover underperformance), but no one publishes the losses or the models (the source). 40%, our judgment, 15% to 70%.",
+      "explainer": "Losses from AI systems failing or acting beyond their deployers' intent: the commercial insurers price these most (Armilla's and Munich Re's products cover underperformance), but no one publishes the losses or the models (the source). The same blueprint's shared incident database (\"Underwriting the Agent Economy\", July 2026, AIUC with QBE, Generali and RAND) and NIST reporting database would cover failure losses too, so this share is shaded as well. 40%, our judgment, 15% to 70%.",
       "source": {
         "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
         "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5100/RRA5130-1/RAND_RRA5130-1.pdf",

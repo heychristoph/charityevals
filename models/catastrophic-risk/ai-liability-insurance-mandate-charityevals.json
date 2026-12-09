@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-09"
   },
-  "summary": "An idea, not a charity: the advocacy version of the site's owner's AI risk insurance pitch, which the page on the data version names as possibly the stronger one. A new US nonprofit, about {{row:fte_later}} staff at full size (a policy lead and a drafter who are lawyers, an actuary, government-affairs campaigners), that campaigns for a binding requirement that developers of frontier AI models carry liability insurance or equivalent financial security scaled to the dangerous capabilities of their models (the proposals of Trout, Stetler and Weil), first in the US states where the developers are and in Washington, then in Brussels and London. It builds no data of its own: the open loss database and models are the other version, a separate idea and an alternative to this one, not an addition. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds and the shared missing-data discount (counting only {{row:missing_data_adj}} of the result, 10% to 100%, because nothing here is measured), it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges. The figure is the chance a mandate is enacted ({{row:pol_p_success}} within the five years, 2% to 25%) times its cut in the yearly risk of an AI catastrophe ({{row:mandate_field_years}} of a year of the whole AI-safety field's typical work, 0.01 to 1.5, no anchor), times the share of the credit that is this charity's, less harms (a mandate that comes with a liability cap, moral hazard). Staff who go on to other AI-safety jobs are counted by the site's family rule, as the career uplift only, capped. The biggest uncertainty is whether any such mandate passes and bites on catastrophe: insurers cannot cover the tail (RAND) and cyber insurance has been a weak lever.",
+  "summary": "An idea, not a charity: the advocacy version of the site's owner's AI risk insurance pitch, which the page on the data version names as possibly the stronger one. A new US nonprofit, about {{row:fte_later}} staff at full size (a policy lead and a drafter who are lawyers, an actuary, government-affairs campaigners), that campaigns for a binding requirement that developers of frontier AI models carry liability insurance or equivalent financial security scaled to the dangerous capabilities of their models (the proposals of Trout, Stetler and Weil), first in the US states where the developers are and in Washington, then in Brussels and London. It builds no data of its own: the open loss database and models are the other version, a separate idea and an alternative to this one, not an addition. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds and the shared missing-data discount (counting only {{row:missing_data_adj}} of the result, 10% to 100%, because nothing here is measured), it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges. The figure is the chance a mandate is enacted ({{row:pol_p_success}} within the five years, 2% to 25%, a state alone the likelier and a frontier-wide regime the rarer) times its cut in the yearly risk of an AI catastrophe ({{row:pol_relative_cut}}: everyone's resources behind it times a typical project's cut times a named multiple, {{row:mandate_multiple}}, anchored on the family's policy models), times the share of the credit that is this charity's, less harms (a mandate that comes with a liability cap, moral hazard). Staff who go on to other AI-safety jobs are counted by the site's family rule, as the career uplift only, capped. The biggest uncertainty is whether any such mandate passes and bites on catastrophe: insurers cannot cover the tail (RAND) and cyber insurance has been a weak lever.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI liability insurance mandate, an idea for a new charity (2026)",
@@ -192,12 +192,12 @@
     {
       "what": "Alternative version: the open AI loss data and risk models for insurers and regulators",
       "handling": "left-out",
-      "note": "Modelled separately as ai-risk-insurance-data-charityevals, an ALTERNATIVE to this idea, not an addition: one or the other would be founded. Not counted here; this campaign builds no data and its credit does not include the data's use by regulators."
+      "note": "Modelled separately as ai-risk-insurance-data-charityevals, an ALTERNATIVE to this idea, never added to it: one or the other would be founded. Not counted here; this campaign builds no data and its credit does not include the data's use by regulators."
     },
     {
       "what": "How a mandate reduces catastrophic risk",
       "handling": "stand-in",
-      "note": "No study measures it: the cut is a judgment of how many years of the whole field's typical work the mandate equals (mandate_field_years, 0.01 to 1.5, no anchor), read at the typical project's cut per dollar at the field's mix; the chain could go either way by a factor of several."
+      "note": "No study measures it: the cut is everyone's resources behind the mandate times a typical project's cut per dollar at the field's mix, times a named multiple by tier (mandate_state_multiple, mandate_frontier_multiple), anchored on the family's policy models; the chain could go either way by a factor of several."
     }
   ],
   "routes": [
@@ -211,13 +211,14 @@
       "rows": [
         "pol_wins",
         "pol_p_success",
-        "mandate_field_years",
+        "mandate_multiple",
+        "pol_frontier_share",
         "pol_relative_cut",
         "pol_years_until_effect",
         "pol_counterfactual_adj",
         "pol_attribution_share_shared"
       ],
-      "overlap": "Insurers pricing the cover and underwriters' audits, the developers' safety spending and the liability exposure that no longer sits with the public all follow from the one requirement and are counted once, in mandate_field_years.",
+      "overlap": "Insurers pricing the cover and underwriters' audits, the developers' safety spending and the liability exposure that no longer sits with the public all follow from the one requirement and are counted once, in the mandate's multiple (mandate_multiple).",
       "note": "The policy branch: chance enacted × its cut in the yearly risk while in force × this charity's credit. The single change; the routes below that end in the same requirement are inside it."
     },
     {
@@ -292,6 +293,20 @@
       "note": "About ±3%, no anchor."
     },
     {
+      "route": "A federal or state vehicle already carries an insurance requirement (Khanna's announced bill, New Mexico's study, a SAFE AI Act draft)",
+      "actor": "Congress, the New Mexico legislature and DOJ",
+      "outcome": "AI catastrophe risk lowered",
+      "sign": "good",
+      "decision": "modelled",
+      "rows": [
+        "pol_p_success",
+        "pol_counterfactual_adj"
+      ],
+      "note": "Raises the chance of a mandate and lowers the share of it that is this charity's; same branch, never added. Rep. Ro Khanna's Human Control Over AI Act was announced on 28 September 2026 (not yet introduced); New Mexico's act directs a DOJ study (October 2026); the SAFE AI Act draft is unconfirmed.",
+      "overlap": "Counted once: it moves the chance of the mandate (pol_p_success) and the share of it that is this charity's (pol_counterfactual_adj) inside the one policy branch, never as a second route.",
+      "share": 0
+    },
+    {
       "route": "Version: tort-law strict liability for frontier developers, without an insurance requirement",
       "actor": "legislators, courts",
       "outcome": "AI catastrophe risk lowered",
@@ -313,15 +328,15 @@
       "outcome": "alternative",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "Modelled as its own idea, ai-risk-insurance-data-charityevals, an ALTERNATIVE to this one: one or the other would be founded, never both; the results are not additive. At the best guesses the data version comes to about 0.0034 years per $1,000 against this version's 0.30."
+      "note": "Modelled as its own idea, ai-risk-insurance-data-charityevals, an ALTERNATIVE to this one: one or the other would be founded, never both; the results are never added."
     }
   ],
   "story": {
     "sentence": "Every **{cost_total / (deaths_averted * total_adj * donor_cost_share)|$}** given to a new organisation that campaigns for mandatory liability insurance for frontier AI developers would keep **one person** from dying in an AI catastrophe, in expectation, counting the chance the new charity fails and the chance no mandate passes.",
     "questions": {
       "pol_p_success": "How likely is a mandate to be enacted within five years, given the campaign?",
-      "mandate_field_years": "How much of the yearly AI catastrophe risk would a mandate remove, against the whole field's work?",
-      "pol_counterfactual_adj": "How much of the win would not have come anyway, from the academics and legislators already pushing it?",
+      "mandate_frontier_multiple": "How much of the yearly AI catastrophe risk would a frontier-wide mandate remove, against what everyone behind it spends at a typical project's rate?",
+      "pol_counterfactual_adj": "How much of the win would not have come anyway, from the academics, the federal and state sponsors and AIUC already pushing it?",
       "pol_attribution_share_shared": "What share of the credit is the charity's, against everyone else campaigning for it?",
       "hazard_harm_share": "How likely is it that the mandate comes with a liability cap that leaves developers less exposed than today?"
     },
@@ -405,14 +420,9 @@
       "section": "cost",
       "label": "Employer costs on top of pay (multiple)",
       "format": "number",
-      "explainer": "Read from the shared figure the other reworked AI-safety idea models use (facts: darkweb_ai_misuse.employer_cost_load, 1.25, 1.2 to 1.4): about a quarter on top of pay for benefits and employer taxes, our estimate: {{row:employer_load}}.",
-      "value": {
-        "low": 1.2,
-        "best": 1.25,
-        "high": 1.4
-      },
-      "kind": "judgment",
-      "domain": "positive"
+      "explainer": "Read from the site's shared figure for employer costs on top of pay (facts: forecasting_org.oncost_factor, 1.25, 1.15 to 1.4): about a quarter on top of wages for benefits and employer taxes, our estimate: {{row:employer_load}}.",
+      "domain": "positive",
+      "formula": "@forecasting_org.oncost_factor"
     },
     {
       "id": "actuary_cost",
@@ -570,7 +580,7 @@
         "high": 2
       },
       "kind": "judgment",
-      "explainer": "1, from 0.5 to 2 (a second campaigner in a second jurisdiction). Judgment."
+      "explainer": "1, from 0.5 to 2 (a second campaigner in a second jurisdiction). Judgment. Comparable early budgets (Form 990s, ProPublica Nonprofit Explorer): the Center for AI Policy, a Washington AI-policy advocacy nonprofit founded in 2023, spent $301,463 in its first year (2023); the Center for AI Safety Action Fund spent $139,139 in 2023 and $2,394,762 in 2024, its second year, on federal advocacy. This model's year one is {{row:budget_year_1}} and a later year {{row:later_year_budget}}, between the two."
     },
     {
       "id": "operations_fte_later",
@@ -598,7 +608,7 @@
         "high": 200000
       },
       "kind": "judgment",
-      "explainer": "Trips to state capitals, Washington and Brussels, hearings and briefings for legislators' staff: $80,000 a year, from $30,000 to $200,000. Judgment, no published budget for a comparable campaign of this size."
+      "explainer": "Trips to state capitals, Washington and Brussels, hearings and briefings for legislators' staff: $80,000 a year, from $30,000 to $200,000. Judgment. Comparable early budgets (Form 990s, ProPublica Nonprofit Explorer): the Center for AI Policy, a Washington AI-policy advocacy nonprofit founded in 2023, spent $301,463 in its first year (2023); the Center for AI Safety Action Fund spent $139,139 in 2023 and $2,394,762 in 2024, its second year, on federal advocacy. This model's year one is {{row:budget_year_1}} and a later year {{row:later_year_budget}}, between the two."
     },
     {
       "id": "coalition_per_year",
@@ -1332,11 +1342,11 @@
       "format": "percent",
       "value": {
         "low": 0.02,
-        "best": 0.06,
+        "best": 0.08,
         "high": 0.25
       },
       "kind": "judgment",
-      "explainer": "The chance that a mandate is enacted in at least one major jurisdiction (a US state with frontier developers, the federal government, the EU or the UK) within the five years counted, given that this campaign runs. Reference class: states enact about a quarter of all the bills they introduce (the source), but a contested, novel liability bill is far rarer: Rhode Island's strict-liability bill for AI developers was held for further study in 2025 and its 2024 predecessor died (to check against the page), California's SB 1047 was vetoed in 2024, and Illinois's catastrophe-liability bills of 2026 are a shield for developers, not a requirement (Fortune). No state or federal bill that requires frontier developers to carry liability insurance was found. 6%, our judgment, 2% to 25%; the chance is for the mandate whoever wins it, the charity's share of it is pol_counterfactual_adj and pol_attribution_share_shared.",
+      "explainer": "The chance that a mandate is enacted in at least one major jurisdiction within the five years counted, given that this campaign runs, whoever wins it; the charity's share is pol_counterfactual_adj and pol_attribution_share_shared. Tiers: a state alone (a US state with frontier developers, such as California or New York) is the likelier, a frontier-wide regime (the federal government, the EU or the UK) the rarer, about {{row:pol_frontier_share}} of the enactments; the two tiers' cuts are mandate_state_multiple and mandate_frontier_multiple, so the likelier wins are the smaller ones. Reference class: states enact about a quarter of all the bills they introduce (the source), but a contested, novel liability bill is far rarer: Rhode Island's strict-liability bill for AI developers was held for further study in 2025 and its 2024 predecessor died (to check against the page), California's SB 1047 was vetoed in 2024, and Illinois's catastrophe-liability bills of 2026 are a shield for developers, not a requirement (Fortune). No enacted law or introduced bill requiring frontier developers to carry liability insurance was found, but two vehicles now exist: Rep. Ro Khanna's announced Human Control Over AI Act, which 'would require frontier AI companies to carry extensive liability insurance before releasing models' (aiweekly.co, 29 September 2026, from CNBC of 28 September; not yet introduced), and New Mexico's Frontier AI Safety and Accountability Act, which directs the state DOJ to study a financial-responsibility or insurance requirement before the next session (October 2026); a SAFE AI Act discussion draft (2 December 2026) pairing testing with developer liability was reported to the auditor but could not be confirmed. They make a win likelier, so 8% rather than the earlier 6%, our judgment, 2% to 25%, and they are why the counterfactual is lower.",
       "single_event": true,
       "source": {
         "title": "Quorum, State Legislatures Are More Productive Than Congress",
@@ -1347,25 +1357,69 @@
       }
     },
     {
-      "id": "mandate_field_years",
+      "id": "mandate_state_multiple",
       "domain": "positive",
       "section": "effect",
-      "label": "The mandate's cut in AI catastrophe risk, in years of the whole field's typical work",
-      "format": "number",
+      "label": "A state-only mandate: its cut as a multiple of everyone's resources at a typical project's rate",
+      "format": "multiple",
       "value": {
-        "low": 0.01,
-        "best": 0.1,
-        "high": 1.5
+        "low": 0.03,
+        "best": 0.3,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "How much of the yearly risk of an AI catastrophe the mandate removes while it is in force, written as the number of years of the whole AI-safety field's work (facts: catastrophe.ai_safety_grants_per_year, about $1.2 billion a year, at a typical dollar's cut) it equals. The measure acts directly on the economics of frontier development (a developer that is judgment-proof for catastrophic harm would face premiums, audits as an underwriting condition, and liability that scales with dangerous capabilities: Trout, Weil), but insurers cannot cover the tail (RAND), cyber insurance has been a weak lever (Woods and Moore), a broad mandate with small limits does little (Trout), and a mandate in one jurisdiction covers some of the frontier developers. 0.1 of a field-year, our judgment, no anchor, from 0.01 (a small mandate, caps and exemptions) to 1.5 (a federal, capability-scaled regime that reaches every frontier developer). Cross-check (the template's): the cut it implies, {{row:pol_relative_cut}} of the yearly catastrophe risk, sits inside the template's 0.1% to 5%.",
+      "explainer": "A requirement in one US state (say California or New York, where most frontier developers are based or sell) binds the developers that operate there and sets a precedent, but a developer can leave, litigate or serve other states, and cyber insurance, the nearest case, has been a weak lever (Woods and Moore). Anchors in the family's policy models (a multiple of what everyone's resources would do at a typical project's rate): a won, realised defence of an existing market (multiple 1, range 0.4 to 5, as the site values the 2024 far-UVC ban defence); a treaty norm that binds none of the actors (0.1, range 0.01 to 1, as the site values the nuclear ban treaty); and the EU's Code of Practice for frontier models, cut at 0.1% of the yearly AI risk, the nearest reference class for a rule that binds the frontier developers. Between 0.1 (a norm that binds none of the actors) and 1 (a won defence of a market), nearer 0.1 because the rule covers one state's market: 0.3, our judgment, 0.03 to 1. Insurers cannot cover the tail (RAND), so most of the effect is through audits and liability exposure.",
       "source": {
         "title": "Trout, When Does Regulation by Insurance Work? The Case of Frontier AI, arXiv:2512.06597",
         "url": "https://arxiv.org/abs/2512.06597",
-        "quote": "a mandate encouraging a specialized insurer or mutual that focuses on catastrophic risks and bars pure captives",
-        "note": "Paraphrase of the abstract as returned by the fetch; the paper argues for a narrow mandate on the very frontier developers and that a broad mandate with small limits would do little; to check against the page.",
+        "quote": "regulation by insurance can be particularly effective for catastrophic non-product accidents.",
+        "note": "Exact excerpt from the abstract page (fetched 9 December 2026); the abstract also proposes a targeted mandate for a specialised insurer or mutual covering catastrophic risks and rejects pure captives. The paper body was not read.",
         "retrieved": "2026-12-09"
       }
+    },
+    {
+      "id": "mandate_frontier_multiple",
+      "domain": "positive",
+      "section": "effect",
+      "label": "A frontier-wide mandate (federal, EU or UK): its cut as a multiple of everyone's resources at a typical project's rate",
+      "format": "multiple",
+      "value": {
+        "low": 0.1,
+        "best": 1,
+        "high": 5
+      },
+      "kind": "judgment",
+      "explainer": "A federal, EU or UK requirement that reaches every frontier developer and acts on the economics of frontier development (a developer that is judgment-proof for catastrophic harm would face premiums, audits as an underwriting condition and liability that scales with dangerous capabilities: Trout, Weil). Anchors in the family's policy models (a multiple of what everyone's resources would do at a typical project's rate): a won, realised defence of an existing market (multiple 1, range 0.4 to 5, as the site values the 2024 far-UVC ban defence); a treaty norm that binds none of the actors (0.1, range 0.01 to 1, as the site values the nuclear ban treaty); and the EU's Code of Practice for frontier models, cut at 0.1% of the yearly AI risk, the nearest reference class for a rule that binds the frontier developers. 1, the won defence of a market, is the base, since a binding rule on all developers is at least as direct as a won defence of a market; the high end of 5 is a capability-scaled regime that bites on the tail; the low end of 0.1 is a mandate with caps and exemptions (Price-Anderson, Illinois SB 3444's shield) or a weak insurer market. 1 (0.1 to 5), our judgment.",
+      "source": {
+        "title": "Trout, When Does Regulation by Insurance Work? The Case of Frontier AI, arXiv:2512.06597",
+        "url": "https://arxiv.org/abs/2512.06597",
+        "quote": "regulation by insurance can be particularly effective for catastrophic non-product accidents.",
+        "note": "Exact excerpt from the abstract page (fetched 9 December 2026); the abstract also proposes a targeted mandate for a specialised insurer or mutual covering catastrophic risks and rejects pure captives. The paper body was not read.",
+        "retrieved": "2026-12-09"
+      }
+    },
+    {
+      "id": "pol_frontier_share",
+      "domain": "share",
+      "section": "effect",
+      "label": "Share of enactments that are frontier-wide (federal, EU or UK) rather than one state",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Of the ways the mandate could be enacted within five years, the share that is a federal, EU or UK regime rather than a single state: 30%, our judgment, 10% to 60%. States move faster (a quarter of bills pass, Quorum) and New Mexico's study could lead to a state bill first, while Rep. Khanna's announced bill gives a federal route. The chance of each tier is pol_p_success times this share (frontier-wide) or its complement (state only)."
+    },
+    {
+      "id": "mandate_multiple",
+      "domain": "positive",
+      "section": "effect",
+      "label": "The mandate's cut as a multiple of everyone's resources at a typical project's rate (weighted by tier)",
+      "format": "multiple",
+      "formula": "(1 - pol_frontier_share) * mandate_state_multiple + pol_frontier_share * mandate_frontier_multiple",
+      "explainer": "The tiers' multiples weighted by the share of enactments in each: {{row:mandate_multiple}}."
     },
     {
       "id": "ai_cut_mix",
@@ -1381,8 +1435,8 @@
       "section": "effect",
       "label": "Policy win: share of the area's yearly risk it removes while in force",
       "format": "percent",
-      "explainer": "The mandate's cut in the yearly risk of an AI catastrophe while it is in force: the years of the whole field's typical work it equals (mandate_field_years) × the field's yearly spending ($ million) × a typical $1 million's cut at the field's mix (ai_cut_mix): {{row:pol_relative_cut}}. The template's check, both sizes: ÷ the cut per $1 million is the millions of dollars of typical work it equals, to set against the field's yearly spending.",
-      "formula": "mandate_field_years * @catastrophe.ai_safety_grants_per_year / 1e6 * ai_cut_mix"
+      "explainer": "The family recipe: everyone's resources behind the mandate (this charity's spending plus others_resources_musd, $ million) × a typical $1 million's cut in the yearly AI catastrophe risk at the field's mix (ai_cut_mix) × the mandate's named multiple of a typical project (mandate_multiple, weighted over a state-only and a frontier-wide mandate): {{row:pol_relative_cut}} of the yearly risk while in force. Cross-check: the EU Code of Practice for frontier models is cut at 0.1% of the yearly risk, the nearest reference class.",
+      "formula": "(cost_total * pol_cost_share / 1e6 + others_resources_musd) * ai_cut_mix * mandate_multiple"
     },
     {
       "id": "years_gift_to_win",
@@ -1877,7 +1931,7 @@
         "high": 1.2
       },
       "kind": "judgment",
-      "explainer": "1: the mandate's cut is judged directly (mandate_field_years), so the doubt about whether it works is there, not here; 0.7 to 1.2 for whether it is enforced and kept up (a requirement without audits of what insurers check)."
+      "explainer": "1: the mandate's cut is judged directly (mandate_multiple), so the doubt about whether it works is there, not here; 0.7 to 1.2 for whether it is enforced and kept up (a requirement without audits of what insurers check)."
     },
     {
       "id": "fb_evidence_adj",
@@ -1885,13 +1939,8 @@
       "section": "adjustments",
       "label": "Field-building: how far the typical project's effect applies",
       "format": "multiple",
-      "value": {
-        "low": 0.7,
-        "best": 1,
-        "high": 1.2
-      },
-      "kind": "judgment",
-      "explainer": "Unused: this branch's cost share is 0, so its weight is 0; the template's range kept for the switched-on check."
+      "explainer": "1: the alumni's later work is valued at a typical project's cut per dollar (fb_staff_work_dollars) and the family rule applies no further evidence step. (A formula, not an estimate.)",
+      "formula": "1"
     },
     {
       "id": "ai_counterfactual_adj",
@@ -1950,12 +1999,12 @@
       "label": "Policy win: share of the work no one else would have done now",
       "format": "percent",
       "value": {
-        "low": 0.3,
-        "best": 0.6,
-        "high": 0.9
+        "low": 0.2,
+        "best": 0.45,
+        "high": 0.8
       },
       "kind": "judgment",
-      "explainer": "The share of the mandate that no one else would have brought about now. Substitutes: the academics who propose it (Weil, Trout, Stetler), legislators who already file strict-liability bills (Rhode Island, New York), and the frontier developers' own lobbying for a liability shield instead, which pulls the other way. Others' lobbying is credited in the share of resources (pol_attribution_share_shared), not here. 0.6, our judgment, 0.3 to 0.9; no study measures how much a new advocacy group changes whether such a bill passes."
+      "explainer": "The share of the mandate that no one else would have brought about now. Substitutes: the academics who propose it (Weil, Trout, Stetler); Rep. Ro Khanna's announced Human Control Over AI Act, which would require frontier AI companies to carry extensive liability insurance before release (aiweekly.co, 29 September 2026, from CNBC; not yet introduced); New Mexico's Frontier AI Safety and Accountability Act, which directs the state DOJ to study a financial-responsibility or insurance requirement (October 2026); Yoshua Bengio's call to mandate liability insurance (reported from a CSIS event, to verify); AIUC's $40 million raise of 17 September 2026 to insure frontier AI agents, whose voluntary cover narrows what a mandate adds; a SAFE AI Act discussion draft pairing testing with developer liability (reported 2 December 2026, not confirmed); legislators who already file strict-liability bills (Rhode Island, New York); and the frontier developers' own lobbying for a liability shield, which pulls the other way. A federal sponsor and a state study already exist, so less of the win is attributable to a new group than the earlier 60%: 45%, our judgment, 20% to 80%. Others' lobbying is credited in the share of resources (pol_attribution_share_shared), not here."
     },
     {
       "id": "fb_counterfactual_adj",
@@ -1963,13 +2012,8 @@
       "section": "adjustments",
       "label": "Field-building: share of the work no one else would have done now",
       "format": "percent",
-      "value": {
-        "low": 0.8,
-        "best": 1,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Unused: this branch's cost share is 0, so its weight is 0; the template's range kept for the switched-on check."
+      "explainer": "1: the uplift share (fb_staff_share_working) is already the counterfactual, so no second cut. (A formula, not an estimate.)",
+      "formula": "1"
     },
     {
       "id": "ai_attribution_share_shared",
@@ -2073,12 +2117,12 @@
       "label": "Others' resources behind liability or insurance requirements for frontier AI over the years to enactment (US dollars, millions)",
       "format": "number",
       "value": {
-        "low": 2,
-        "best": 8,
-        "high": 30
+        "low": 1.5,
+        "best": 3.5,
+        "high": 12
       },
       "kind": "judgment",
-      "explainer": "The academics' and think tanks' time (the papers cited), legislators' and their staff's time on the bills filed in Rhode Island and New York, and groups campaigning on AI liability: valued at fair pay, about $8 million over the years, from $2 million to $30 million. Our rough count; no published tally. Opponents' spending (developers' lobbying for a liability shield) is not credited to anyone."
+      "explainer": "Non-adopter co-advocates only, listed and priced at about $180,000 a researcher-year (BLS political scientists' median $142,080 times the employer load); legislators, their staff and officials are not here, because they are the adopters, already cut by mobiliser_share. (1) Academics' proposal papers and talks (Weil, Trout, Stetler, Lior; Weil's 2026 Berkman Klein talk): about 8 researcher-years to date, about $1.4 million. (2) Think tanks and advocacy groups that have called for AI liability or insurance, such as the call by Yoshua Bengio reported from a CSIS event (search summary; the page returned 403, to check): about 6 staff-years, about $1.1 million. (3) AIUC's policy and standards work for insurance as governance, a small slice of its $40 million raise of 17 September 2026: about $0.8 million. Together about $3.3 million, rounded to $3.5 million, from $1.5 million to $12 million, our rough count; no published tally. The alternative loss-data version of this idea is an alternative, so its own five-year budget is not in the best guess; if both were funded, it would count here, which is the high end. Rep. Ro Khanna's staff and New Mexico's DOJ are officials, left out. Opponents' spending (developers' lobbying for a liability shield) is not credited to anyone."
     },
     {
       "id": "pol_attribution_share",
@@ -2095,13 +2139,8 @@
       "section": "adjustments",
       "label": "Field-building: this charity's share among those who worked for it",
       "format": "percent",
-      "value": {
-        "low": 0.7,
-        "best": 0.95,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Unused: this branch's cost share is 0, so its weight is 0; the template's range kept for the switched-on check."
+      "explainer": "1: the staff alumni's later work is valued after the uplift share (fb_staff_share_working), which is already the job's own part of it; the family rule applies only the missing-data step and the mobiliser's share to the stream. (A formula, not an estimate.)",
+      "formula": "1"
     },
     {
       "id": "fb_attribution_share",
