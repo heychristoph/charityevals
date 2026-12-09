@@ -1,6 +1,6 @@
 {
   "id": "ai-plant-based-menus-charityevals",
-  "name": "AI-first plant-based institutional menus: AI-designed plant-based days for Brazil's municipal school meals (charityevals idea model, 2026)",
+  "name": "AI-designed plant-based school meals (charityevals idea model, 2026)",
   "kind": "charity",
   "cause": "animal-welfare",
   "beneficiaries": {"BRA":1},
@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-01"
   },
-  "summary": "An idea, not a charity: the AI-first version of the institutional menu work that Sociedade Vegetariana Brasileira and Humane World for Animals do in Brazil with chefs and nutritionists. A small team whose AI writes a costed proposal for every municipality, redesigns each interested network's school menus with a plant-based day under the national school-meal rules, and writes the procurement and training material, while people hold the meetings, check every menu and train cooks by video. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, most of it the climate and air-pollution effect of the emissions from the beef the schools no longer buy, over half of it through the site's shared estimate of the farms' air pollution; the animals spared and the pupils' health, decades away, are small parts at the site's shared figures. The biggest uncertainties are how many municipalities adopt and whether they serve AI-designed menus as faithfully without a chef in their kitchen; with no charity's data yet, the result carries the site's missing-data discount, and its range spans several orders of magnitude.",
+  "summary": "An idea, not a charity: the AI-first version of the institutional menu work that Sociedade Vegetariana Brasileira and Humane World for Animals do in Brazil with chefs and nutritionists. A small team whose AI writes a costed proposal for every municipality, redesigns each interested network's school menus with a plant-based day under the national school-meal rules, and writes the procurement and training material, while people hold the meetings, check every menu and train cooks by video. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, nearly three quarters of it the climate and air-pollution effect of the emissions from the beef the schools no longer buy, over half of that through the site's shared estimate of the farms' air pollution; the animals spared, at the site's shared figures, about a twentieth, the species that can live on the land the beef would have used, counted for their own sake at a value the reader sets, about a sixth, and the pupils' health, decades away, a small part. The biggest uncertainties are how many municipalities adopt and whether they serve AI-designed menus as faithfully without a chef in their kitchen; with no charity's data yet, the result carries the site's missing-data discount, and its range spans several orders of magnitude.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI-first plant-based institutional menus, an idea for a new charity (2026)",
@@ -96,7 +96,7 @@
       },
       {
         "op": "× {result / (1000 * meals_replaced_per_year / cost_total)}",
-        "text": "years of healthy life for each, over the years the menus count, through the animals, the climate and health, after the chance the charity closes"
+        "text": "years of healthy life for each, over the years the menus count, through the animals, the climate, health and the species on the land freed, after the chance the charity closes"
       },
       {
         "total": "result|y",
@@ -529,7 +529,7 @@
       "format": "number",
       "formula": "@sad_factors.sads_per_meal_replaced * meal_mix_vs_reference",
       "unit": "SADs / meal",
-      "explainer": "The site's one figure for a replaced meal (a Latin American canteen meal, 2024 SADs) times the meal-mix ratio below."
+      "explainer": "The site's one figure for a replaced meal (a meal of the average diet, 2026 SADs) times the meal-mix ratio below."
     },
     {
       "id": "meal_mix_vs_reference",
@@ -538,12 +538,12 @@
       "label": "Suffering in a replaced school meal here, relative to the reference meal",
       "format": "multiple",
       "value": {
-        "low": 0.5,
-        "best": 1,
-        "high": 2
+        "low": 0.25,
+        "best": 0.45,
+        "high": 1
       },
       "kind": "judgment",
-      "explainer": "1: the shared figure is itself a Latin American canteen meal (Sinergia Animal's, ACE's estimate), so a Brazilian meal takes it as it is (docs/normalization.md, standard steps for diet change). Children's portions are smaller than a canteen meal's, and the shared figure's own low end is ACE's estimate for Sociedade Vegetariana Brasileira's institutional meals; the range 0.5 to 2 covers that, no study comparing the two meals the same way. Brazilian school menus serve almost no fish, which the shared total and species split do not reflect: an open question for the shared meal figure (gaps)."
+      "explainer": "0.45: the shared figure is a meal of the average diet on Ambitious Impact's 2026 SADs, 56% fish by suffering; Brazilian school menus serve almost no fish (Lacouth 2024: none bought for the menus studied), so the meal is the chickens' and mammals' 44% of it. Children's portions are smaller than an adult's; the range 0.25 to 1 covers a school meal that is half the shared one and the unchanged figure."
     },
     {
       "id": "egg_dish_share",
@@ -972,6 +972,76 @@
       "unit": "DALYs"
     },
     {
+      "id": "ruminant_share",
+      "section": "outcome",
+      "label": "Meat: beef and lamb's share of the meat not eaten, by weight",
+      "format": "percent",
+      "formula": "@diet_effects.bra_school_ruminant_share_of_meat",
+      "explainer": "The share of the meat Brazilian school meals serve, about half beef (the mix of diet_effects.bra_school_meat_kg_co2e_per_kg) that is beef, buffalo, sheep or goat (facts: diet_effects.bra_school_ruminant_share_of_meat): the same mix the model's emissions per kilogram rest on. Beef and lamb carry nearly all of meat's cost in land and species, so the species term follows it."
+    },
+    {
+      "id": "habitat_species_per_kg_meat",
+      "section": "outcome",
+      "label": "Species: species-equivalents the land behind a kg of meat costs, net of the plant food",
+      "format": "small",
+      "formula": "@nature.life_extinctions_per_kg_grain * (ruminant_share * @nature.life_ruminant_meat_vs_grain + (1 - ruminant_share) * @nature.life_other_meat_vs_grain - @nature.life_plant_protein_vs_grain) / @nature.life_species_covered * @nature.species_total * $discount_rate / (1 + $discount_rate)",
+      "unit": "species / kg",
+      "side_effect": "added",
+      "explainer": "The LIFE metric's extinctions per kg of yearly production (Ball et al. 2025; facts: nature.life_*): beef and lamb at about 340 times grain's cost and poultry and pork at about 14 times, in this model's meat mix (ruminant_share), less a kg of legumes eaten instead; as a share of the land vertebrates LIFE covers × all species. LIFE counts the extinctions averted while the land stays out of use, so one year's kilogram is that share of land spared for good: × r ÷ (1 + r) at the shared discount rate, about 1/26 at 4%, as a hectare kept in the conservation models counts for good. Habitat-driven loss only; what the meat's emissions do to species is in the tonnes. Dairy, eggs and fish: none counted. A side effect, weighed by the shared slider."
+    },
+    {
+      "id": "freed_land_ha_per_kg_meat",
+      "section": "outcome",
+      "label": "Land: farmland a kg of meat frees for a year, net of the plant food",
+      "format": "small",
+      "formula": "ruminant_share * @nature.land_ha_per_kg_ruminant_meat + (1 - ruminant_share) * @nature.land_ha_per_kg_other_meat - @nature.land_ha_per_kg_legumes",
+      "unit": "ha year / kg",
+      "explainer": "The land this model's meat mix uses (ruminant_share): beef and lamb about 0.033 hectares a kilogram, most of it pasture, poultry and pork 0.0015, less the land of a kilogram of legumes eaten instead (Poore & Nemecek 2018; facts: nature.land_ha_per_kg_*)."
+    },
+    {
+      "id": "freed_land_ha",
+      "section": "outcome",
+      "label": "Land: farmland freed (hectares, for a year)",
+      "format": "number",
+      "formula": "credited_meals * school_meat_per_meal_kg * freed_land_ha_per_kg_meat",
+      "unit": "ha year",
+      "explainer": "The kilograms of meat no longer produced (the same kilograms the health row counts, after the production response where the model has one) × the land a kilogram frees. One stock of land: the species term takes the share that returns to nature, and a later effect of cheaper food would take its own share of the same hectares (facts: nature.freed_land_to_cheaper_food_share, 0 for now), never both."
+    },
+    {
+      "id": "freed_land_to_nature_share",
+      "section": "outcome",
+      "label": "Land: share of the freed land that returns to nature",
+      "format": "percent",
+      "formula": "min(@nature.freed_land_to_nature_share, 1 - @nature.freed_land_to_cheaper_food_share)",
+      "explainer": "Half of it (facts: nature.freed_land_to_nature_share, our judgment: the rest stays in other use), and never more than what cheaper food leaves (1 − nature.freed_land_to_cheaper_food_share, a slot at 0: no food-price effect is modelled). Shared facts, the same in every diet model (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "habitat_species_per_freed_ha",
+      "section": "outcome",
+      "label": "Species: species-equivalents a hectare of freed farmland holds for a year, if it returns to nature",
+      "format": "small",
+      "formula": "habitat_species_per_kg_meat / freed_land_ha_per_kg_meat",
+      "unit": "species / (ha year)",
+      "explainer": "The species a kilogram's land costs (the LIFE metric, measured per kilogram) ÷ the land a kilogram frees: the same figure per hectare, so that the land can be shared out between uses."
+    },
+    {
+      "id": "restoration_discount",
+      "section": "outcome",
+      "label": "Species: the wait before freed land holds its species, discounted",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -@nature.restoration_lag_years",
+      "explainer": "Land that returns to nature takes years to hold its species again (facts: nature.restoration_lag_years, 20 years, a judgment): the species are counted after that wait, discounted at the shared rate. Shared facts, the same in every diet model (docs/normalization.md 2.28); don't edit."
+    },
+    {
+      "id": "existence_dalys_total",
+      "section": "outcome",
+      "label": "Species: species kept on the freed land that returns to nature, at your value of a species (healthy years)",
+      "format": "number",
+      "formula": "freed_land_to_nature_share * freed_land_ha * habitat_species_per_freed_ha * restoration_discount * $species_existence_value",
+      "unit": "DALYs",
+      "explainer": "The share of the freed land that returns to nature × the land freed × the species a hectare of it holds × the wait before it holds them × the Nature setting 'Value of one species kept from extinction, for its own sake, in healthy years'. 0 if you set it to 0. The eaters' own health is not here: it is in the health row (facts: diet_effects.health_dalys_per_kg_meat)."
+    },
+    {
       "id": "staff_cost_share",
       "section": "donor",
       "label": "Staff pay as a share of program cost",
@@ -1110,7 +1180,7 @@
       "section": "species",
       "label": "Climate: the tonnes, in this model's unit",
       "format": "number",
-      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "formula": "tco2e_bridged * (($deaths_per_tco2e * $climate_heat_share * (1 + @climate.tipping_feedback_vs_heat_deaths) * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * (1 + $side_effect_weight * @climate.nondeath_damages_vs_deaths) * (@death_ages.heat_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.heat_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.heat_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.heat_share_50plus * @moral_weights.uov_per_death_age_50_74) + ($deaths_per_tco2e * (1 - $climate_heat_share) * air_pollution_weight + extra_deaths_per_tco2e + methane_share * @climate.ozone_deaths_per_tco2e_methane / (1 + ln(1 + $discount_rate) * @climate.methane_lifetime_years)) * (@death_ages.air_pollution_share_under5 * @moral_weights.uov_per_death_under5 + @death_ages.air_pollution_share_5_14 * @moral_weights.uov_per_death_age_5_14 + @death_ages.air_pollution_share_15_49 * @moral_weights.uov_per_death_age_15_49 + @death_ages.air_pollution_share_50plus * @moral_weights.uov_per_death_age_50_74)) * $life_value_multiplier + @climate.tcre_c_per_tco2 * @nature.extinction_share_per_c * @nature.species_total * ((1 - methane_share) * (1 + $discount_rate) ^ -$climate_heat_death_delay + methane_share * @climate.methane_heat_deaths_vs_co2 * (1 + $discount_rate) ^ -@climate.methane_heat_death_delay) * $species_existence_value * $uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
       "explainer": "The bridge from tonnes into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the tonnes reach healthy years through the climate unit's own conversion and move with the climate sliders, not the animal one."
     },
     {
@@ -1130,11 +1200,26 @@
       "explainer": "The bridge from healthy years into this model's unit (docs/normalization.md 2.6)."
     },
     {
+      "id": "existence_dalys_bridged",
+      "section": "species",
+      "label": "Species: healthy years per dollar you give",
+      "format": "number",
+      "formula": "existence_dalys_total / cost_total * donor_cost_share"
+    },
+    {
+      "id": "ced_from_existence",
+      "section": "species",
+      "label": "Species: the land spared, in this model's unit",
+      "format": "number",
+      "formula": "existence_dalys_bridged * ($uov_per_daly) / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from healthy years into this model's unit (docs/normalization.md 2.6)."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly",
+      "formula": "ced_fish + ced_chicken + ced_pig + ced_from_tco2e + ced_from_daly + ced_from_existence",
       "unit": "chicken pain days / $",
       "explainer": "Every species, already in chicken pain days, plus the tonnes and the eaters' health through their bridges."
     }
@@ -1197,7 +1282,7 @@
     {
       "what": "Suffering and species in a Brazilian school meal (a question for the shared meal figure)",
       "handling": "stand-in",
-      "note": "The animals' side uses the site's shared per-meal figure (a Latin American canteen meal, 0.902 SADs) and its shared species split (ACE's global diet, 92% fish), as the template requires. Brazilian school menus serve almost no fish (Lacouth 2024: no fish bought for the menus studied). The shared chicken part (0.065 × 0.902 = 0.059 SADs a meal) already matches ACE's own Brazil poultry figure on the same basis; the fish part is what differs: ACE's Brazil meal without fish or shrimp is about 0.07 of the shared total. Whether a Brazilian (school) meal should become its own shared fact, total and split from one source on one SAD basis, is a question for the owner (docs/normalization.md 2.9 and section 5, decision 3; proposal 2026-12-01-land-use-change.md). The animals are a few percent of the result either way."
+      "note": "The animals' side uses the site's shared per-meal figure (a meal of the average diet on Ambitious Impact's 2026 SADs, 0.0898 SADs) and its shared species split (fish 56%, chickens 34%, mammals 10%), as the template requires. Brazilian school menus serve almost no fish (Lacouth 2024: no fish bought for the menus studied), so `meal_mix_vs_reference` takes the chickens' and mammals' 44% of the meal. The shared chicken part (0.344 × 0.0898 = 0.031 SADs a meal) is on the 2026 basis, not ACE's 2025 Brazil sheet's, so it is no longer compared with it. Whether a Brazilian (school) meal should become its own shared fact, total and split from one source on one SAD basis, is a question for the owner (docs/normalization.md 2.9 and section 5, decision 3; proposal 2026-12-01-land-use-change.md). The animals are a small part of the result (about 4%) as the mix stands."
     },
     {
       "what": "A site-wide rule for land-use change",
@@ -1236,7 +1321,7 @@
       "actor": "Brazilian municipal school networks",
       "outcome": "animal suffering averted",
       "sign": "good",
-      "share": 0.026,
+      "share": 0.041,
       "decision": "modelled",
       "rows": [
         "meals_replaced_per_year",
@@ -1246,34 +1331,49 @@
         "ced_chicken",
         "ced_pig"
       ],
-      "note": "About 3% of the result, net of the egg dishes served instead."
+      "note": "About 4% of the result, net of the egg dishes served instead."
     },
     {
       "route": "The meat not bought: farm and land-use emissions and farm air pollution avoided",
       "actor": "the same networks",
       "outcome": "emissions avoided",
       "sign": "good",
-      "share": 0.69,
+      "share": 0.73,
       "decision": "modelled",
       "rows": [
         "tco2e_total",
         "ced_from_tco2e"
       ],
-      "overlap": "One count of meals (credited_meals) feeds three outcomes, each in its own unit, so no meal counts twice in any one outcome.",
-      "note": "About 88% of the result, mostly the land-use carbon of Brazilian beef."
+      "overlap": "One count of meals (credited_meals) feeds four outcomes, each in its own unit, so no meal counts twice in any one outcome.",
+      "note": "About 73% of the result, mostly the land-use carbon of Brazilian beef."
     },
     {
       "route": "Pupils eat less red and processed meat: later health",
       "actor": "pupils",
       "outcome": "pupils' health",
       "sign": "good",
-      "share": 0.069,
+      "share": 0.07,
       "decision": "modelled",
       "rows": [
         "dalys_total",
         "ced_from_daly"
       ],
-      "note": "About 9% of the result, discounted for the child-eater lag."
+      "note": "About 7% of the result, discounted for the child-eater lag."
+    },
+    {
+      "route": "The same meals: species that can live on the land the meat would have used",
+      "actor": "the same eaters; the farmland no longer needed",
+      "outcome": "species kept from extinction, for their own sake",
+      "sign": "good",
+      "share": 0.16,
+      "decision": "modelled",
+      "rows": [
+        "freed_land_ha",
+        "existence_dalys_total",
+        "ced_from_existence"
+      ],
+      "overlap": "The same credited meals as the other outcomes, a different final outcome: the habitat-driven loss of species only (what the meat's emissions do to species is in the tonnes), on the share of the freed land that returns to nature (docs/normalization.md 2.28).",
+      "note": "Added on 8 December 2026 with the site's rule that counts species for their own sake: about 16% of the result at the default of 'Value of one species kept from extinction', nothing if the reader sets it to 0. The other routes' shares are the earlier quick estimates, made before this route was counted."
     },
     {
       "route": "Municipal food budgets save money on plant-based days",
@@ -1339,7 +1439,7 @@
       "outcome": "version",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "version: fewer, larger institutions already served by staffed programmes, and no land-use carbon in the meat avoided, so the climate value per meal (88% of this result) is lower; the long tail of Brazilian municipalities is the stronger version."
+      "note": "version: fewer, larger institutions already served by staffed programmes, and no land-use carbon in the meat avoided, so the climate value per meal (73% of this result) is lower; the long tail of Brazilian municipalities is the stronger version."
     }
   ]
 }

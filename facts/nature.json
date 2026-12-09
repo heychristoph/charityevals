@@ -1,0 +1,469 @@
+{
+  "id": "nature",
+  "label": "Nature for its own sake: species kept from extinction",
+  "rows": [
+    {
+      "id": "species_total",
+      "domain": "positive",
+      "label": "Species on Earth (the pool every species count on the site is a share of)",
+      "unit": "species",
+      "format": "integer",
+      "value": {
+        "low": 7400000.0,
+        "best": 8700000.0,
+        "high": 10000000.0
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Mora, Tittensor, Adl, Simpson & Worm, How many species are there on Earth and in the ocean? (PLoS Biology 9:e1001127, 2011)",
+        "url": "https://doi.org/10.1371/journal.pbio.1001127",
+        "quote": "~8.7 million (±1.3 million SE) eukaryotic species globally",
+        "note": "The abstract's figure; the range is its standard error.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Every species figure on the site is a share of all species at risk, times this pool, so a tonne of CO₂, a hectare cleared and a kilogram of meat count in the same unit: species-extinction-equivalents. Most of the 8.7 million are insects and other small animals nobody has named. Where a study covers one group only (land vertebrates), its share of that group is taken to hold for the rest: an assumption, said on the rows that make it."
+    },
+    {
+      "id": "extinction_share_per_c",
+      "domain": "share",
+      "label": "Share of species committed to extinction per degree of warming",
+      "unit": "share / °C",
+      "format": "percent",
+      "value": {
+        "low": 0.015,
+        "best": 0.03,
+        "high": 0.06
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Urban, Climate change extinctions (Science 386:1123, 2024), with Urban, Accelerating extinction risk from climate change (Science 348:571, 2015)",
+        "url": "https://doi.org/10.1126/science.adp4461",
+        "page": "Results (Fig. 1A), author's accepted manuscript: https://par.nsf.gov/servlets/purl/10570308",
+        "quote": "Beyond this threshold, extinction risks increase to 2.7% (CI95: 2.2, 3.3%) at 2.0°C (SSP 1-2.6). Current international emission abatement commitments (14) would elevate global temperatures to 2.7°C, threatening 1 in 20 species. Beyond this temperature, extinction risks quickly accelerate to 14.9% (CI95: 11.6, 18.8%) at 4.3°C (SSP 3-7.0) and 29.7% (CI95: 23.0, 37.1%) at 5.4°C (SSP 5-8.5).",
+        "note": "Urban 2024 (485 studies), read in the accepted manuscript on the NSF Public Access Repository, fetched 8 December 2026: 1.6% of species at today's ~1.3°C, 1.8% at 1.5°C, 2.7% at 2.0°C, 1 in 20 at 2.7°C, 14.9% at 4.3°C and 29.7% at 5.4°C; so 1.8 points per degree from 1.5 to 2.0°C, 3.3 from 2.0 to 2.7°C and 5.3 from 2.0 to 4.3°C. Urban 2015 (131 studies; abstract only): 2.8% today, 5.2% at 2°C, 8.5% at 3°C, 16% at 4.3°C. 3 points per degree is the slope around the 2.7°C the world is heading for; the range is the slopes below and above it.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "How many more species are set on a path to extinction by 2100 for each degree the world warms: about 3 in 100, fewer at low warming and more at high. These are species 'committed to' extinction, predicted from where their climate goes, not extinctions counted. Times the warming a tonne of CO₂ causes (climate.tcre_c_per_tco2) and the species pool, it gives the species a tonne costs: about 1.2 in 10 million."
+    },
+    {
+      "id": "species_share_lost_per_ha",
+      "domain": "positive",
+      "label": "Share of the world's species lost per intact hectare converted (average land)",
+      "unit": "share / ha",
+      "format": "small",
+      "value": {
+        "low": 1e-11,
+        "best": 3.2e-11,
+        "high": 1e-10
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment (docs/normalization.md 2.28): the species-area relationship, checked against the LIFE metric (Ball et al. 2025)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12454142/",
+        "note": "Species-area: species ∝ area^z with z = 0.25, so the share of species lost per hectare of natural habitat lost is z ÷ the natural habitat left: 0.25 ÷ (13.0 billion ha of ice-free land × 60% not yet converted) = 3.2e-11. Check: LIFE gives about 1e-8 extinctions of 30,000 land vertebrates per kg of ruminant meat a year (340 × grains' 3e-11), on about 0.033 ha (Poore & Nemecek 2018's mean land use of beef, not re-opened), so 3e-7 vertebrate species or 1e-11 of them per hectare of farmland restored: the low end here. LIFE's own per-hectare layers (Zenodo 14188450, 14945383) are map files that could not be read at build.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Smaller areas of habitat hold fewer species: lose a share of the habitat left and about a quarter of that share of species goes with it, sooner or later. Per hectare of average natural land converted that is 3 in 100 billion of all species, or about 0.0003 species. A rule of thumb, not a measurement: our judgment, with the published map-based metric (LIFE) a third as high for farmland. Counted in intact hectares, so land only part-degraded counts in part."
+    },
+    {
+      "id": "richness_tropical_forest_vs_average",
+      "domain": "positive",
+      "label": "Species a hectare of tropical forest holds, relative to average land",
+      "unit": "ratio",
+      "format": "number",
+      "value": {
+        "low": 2,
+        "best": 3.5,
+        "high": 10
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment (docs/normalization.md 2.28)",
+        "note": "Tropical forests are commonly said to hold at least half of land species on about 1.8 billion of 13 billion hectares (14%): 0.5 ÷ 0.14 = 3.6. No per-hectare figure by biome could be read from the LIFE layers; the top of the range is for the richest forests with many species found nowhere else.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Tropical forest is far richer in species than average land, so a hectare lost there costs more species: about 3.5 times as many. Our judgment from the usual figure that half of land species live in tropical forests."
+    },
+    {
+      "id": "richness_temperate_vs_average",
+      "domain": "positive",
+      "label": "Species a hectare of temperate or boreal land holds, relative to average land",
+      "unit": "ratio",
+      "format": "number",
+      "value": {
+        "low": 0.2,
+        "best": 0.6,
+        "high": 1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment (docs/normalization.md 2.28)",
+        "note": "The other half of land species on the other 86% of land: 0.5 ÷ 0.86 = 0.6.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Land outside the tropical forests holds fewer species per hectare than the average: about 0.6 times as many. Our judgment, the mirror of the tropical figure."
+    },
+    {
+      "id": "life_species_covered",
+      "domain": "positive",
+      "label": "Species the LIFE extinction metric covers (land vertebrates)",
+      "unit": "species",
+      "format": "integer",
+      "value": 30000,
+      "kind": "estimate",
+      "source": {
+        "title": "Ball, Eyres et al., Food impacts on species extinction risks can vary by three orders of magnitude (Nature Food, 2025), on the LIFE metric (Eyres et al., Philosophical Transactions of the Royal Society B 380:20230327, 2025)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12454142/",
+        "note": "LIFE covers about 30,000 terrestrial vertebrates (birds, mammals, amphibians, reptiles); plants, invertebrates and aquatic species are left out.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "LIFE's extinctions are counted among these species. Dividing by them gives a share of species, which the site applies to its whole pool."
+    },
+    {
+      "id": "life_extinctions_per_kg_grain",
+      "domain": "positive",
+      "label": "Extinctions (land vertebrates) per kg of grain produced a year (LIFE)",
+      "unit": "species / (kg / year)",
+      "format": "small",
+      "value": {
+        "low": 1e-11,
+        "best": 3e-11,
+        "high": 1e-10
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Ball, Eyres et al., Food impacts on species extinction risks can vary by three orders of magnitude (Nature Food, 2025), on the LIFE metric (Eyres et al., Philosophical Transactions of the Royal Society B 380:20230327, 2025)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12454142/",
+        "note": "Staple crops (grains other than rice, vegetables, roots, oil crops, fruit) fall between 1e-11 and 1e-10 extinctions per kg of yearly production; 3e-11 is the middle of that range on a log scale. LIFE counts the extinctions that restoring the land used would avert, for as long as the land stays in use.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The anchor for food's land: how many land-vertebrate extinctions the land behind one kilogram of grain a year costs, from maps of where each crop grows and which species live there."
+    },
+    {
+      "id": "life_ruminant_meat_vs_grain",
+      "domain": "positive",
+      "label": "Extinction cost of a kg of beef or lamb, relative to a kg of grain (LIFE)",
+      "unit": "ratio",
+      "format": "number",
+      "value": {
+        "low": 100,
+        "best": 340,
+        "high": 1000
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Ball, Eyres et al., Food impacts on species extinction risks can vary by three orders of magnitude (Nature Food, 2025), on the LIFE metric (Eyres et al., Philosophical Transactions of the Royal Society B 380:20230327, 2025)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12454142/",
+        "quote": "~340 times greater than that of grains, by mass",
+        "note": "The weighted global median. The range is ours: the paper finds close to tenfold variation within a commodity.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Cattle and sheep need far more land than crops, much of it where many species live."
+    },
+    {
+      "id": "life_other_meat_vs_grain",
+      "domain": "positive",
+      "label": "Extinction cost of a kg of poultry or pork, relative to a kg of grain",
+      "unit": "ratio",
+      "format": "number",
+      "value": {
+        "low": 5,
+        "best": 14,
+        "high": 40
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment (docs/normalization.md 2.28), from Ball et al. 2025",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12454142/",
+        "note": "The paper: poultry about 5 times legumes and pulses per unit of protein, and legumes about a hundredth of ruminant meat by mass (3.4 × grains). With about four fifths of legumes' protein per kg: 5 × 3.4 × 0.8 ≈ 14. Pork is taken as poultry (no figure read).",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Chicken and pork need feed crops, several kilograms per kilogram of meat. Built from the paper's ratios; pork taken as chicken."
+    },
+    {
+      "id": "life_plant_protein_vs_grain",
+      "domain": "positive",
+      "label": "Extinction cost of a kg of legumes, relative to a kg of grain",
+      "unit": "ratio",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 3.4,
+        "high": 10
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Ball, Eyres et al., Food impacts on species extinction risks can vary by three orders of magnitude (Nature Food, 2025), on the LIFE metric (Eyres et al., Philosophical Transactions of the Royal Society B 380:20230327, 2025)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12454142/",
+        "note": "Ruminant meat is about 340 times grains and about 100 times plant proteins such as soybeans and legumes by mass: 340 ÷ 100 = 3.4.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The plant food eaten instead of the meat uses land too; it is taken off, kilogram for kilogram."
+    },
+    {
+      "id": "ruminant_share_of_meat",
+      "domain": "share",
+      "label": "Beef, buffalo, sheep and goat meat's share of the world's meat, by weight",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.25,
+        "best": 0.26,
+        "high": 0.27
+      },
+      "kind": "observed",
+      "source": {
+        "title": "FAOSTAT (Production: crops and livestock products), as tabulated by Our World in Data: global meat production by livestock type, World, 2024",
+        "url": "https://ourworldindata.org/grapher/global-meat-production-by-livestock-type?country=~OWID_WRL",
+        "quote": "World,OWID_WRL,2024,2052976.2,747206.3,661191.8,19281996,77047340,125357200,146150990",
+        "note": "Fetched 8 December 2026 (the grapher's CSV). Tonnes in 2024: game 2.05 million, horse 0.75, camel 0.66, sheep and goat 19.28, beef and buffalo 77.05, pig 125.36, poultry 146.15: (19.28 + 77.05) ÷ 371.3 = 25.9%. The world's food supply per person (FAOSTAT food balances, same source) gives 26.1% in 2024 and 25.9-27.0% over 2015-2024: the range.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The world's meat mix: about a quarter is beef, buffalo, sheep or goat, which carries nearly all of meat's cost in species and land. The default for a diet model whose meat is the world's (alternative proteins); a model of one country reads that country's mix (facts: diet_effects.*_ruminant_share_of_meat), the same mix its emissions per kilogram cite."
+    },
+    {
+      "id": "wtp_usd_per_household_non_charismatic",
+      "domain": "positive",
+      "label": "What a household says it would pay, once, to keep a species that is not charismatic (2016 dollars)",
+      "unit": "$ / household",
+      "format": "number",
+      "value": 106,
+      "kind": "estimate",
+      "source": {
+        "title": "Subroy, Gunawardena, Polyakov, Pandit & Pannell, The worth of wildlife: a meta-analysis of global non-market values of threatened species (Ecological Economics 164:106374, 2019)",
+        "url": "https://ideas.repec.org/a/eee/ecolec/v164y2019ic42.html",
+        "note": "109 willingness-to-pay estimates from 47 stated-preference studies in 19 countries; present value per household. Read in the abstract and the authors' summary (Pannell Discussions 317).",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The figure behind the high anchor of 'Value of one species kept from extinction': nearly all of the world's species are not charismatic, so this, not the higher mean, is taken for a species at random."
+    },
+    {
+      "id": "wtp_usd_per_household_mean",
+      "domain": "positive",
+      "label": "What a household says it would pay, once, to keep a threatened species: mean of the studies (2016 dollars)",
+      "unit": "$ / household",
+      "format": "number",
+      "value": 414,
+      "kind": "estimate",
+      "source": {
+        "title": "Subroy, Gunawardena, Polyakov, Pandit & Pannell, The worth of wildlife: a meta-analysis of global non-market values of threatened species (Ecological Economics 164:106374, 2019)",
+        "url": "https://ideas.repec.org/a/eee/ecolec/v164y2019ic42.html",
+        "quote": "the average willingness to pay to protect a species was US$414 per household (once off, not per year)",
+        "note": "US$572 for charismatic species, US$106 for others; the studies range from US$1 to US$4,400.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The mean over the species researchers chose to ask about, mostly well-known animals. At this figure the high anchor would be about four times higher."
+    },
+    {
+      "id": "wtp_households",
+      "domain": "positive",
+      "label": "Households in high-income countries",
+      "unit": "households",
+      "format": "integer",
+      "value": {
+        "low": 350000000.0,
+        "best": 500000000.0,
+        "high": 550000000.0
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "World Bank, World Development Indicators: population, high-income countries (SP.POP.TOTL, HIC), 2016",
+        "url": "https://api.worldbank.org/v2/country/HIC/indicator/SP.POP.TOTL?format=json&date=2016",
+        "page": "High income, 2016: 1,374 million",
+        "note": "At about 2.7 people a household: 0.5 billion. Only high-income households are counted: the studies are mostly theirs, and the paper found little difference by country income.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "How many households the payment is summed over. Leaving out everyone else makes the high anchor lower."
+    },
+    {
+      "id": "wtp_gdp_per_person_usd_2016",
+      "domain": "positive",
+      "label": "High-income countries: income per person in 2016 (current dollars)",
+      "unit": "$",
+      "format": "number",
+      "value": 37232.2,
+      "kind": "observed",
+      "source": {
+        "title": "World Bank, World Development Indicators: GDP per capita, current US$ (NY.GDP.PCAP.CD), high-income countries, 2016",
+        "url": "https://api.worldbank.org/v2/country/HIC/indicator/NY.GDP.PCAP.CD?format=json&date=2016",
+        "page": "High income, 2016: 37,232.2",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Turns the dollars (2016 dollars) into years of income: a sum spread thinly over many people counts as that many years of one person's income (docs/normalization.md 2.26), each worth 'Value of doubling an income for a year' ÷ ln 2 ÷ 'One healthy year is worth … years of double income' healthy years."
+    },
+    {
+      "id": "wtp_adding_up_divisor",
+      "domain": "positive",
+      "label": "What people would pay for one species, divided by this when summed over many",
+      "unit": "ratio",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 10,
+        "high": 1000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment (docs/normalization.md 2.28)",
+        "note": "People asked about one species state a sum they would not pay again for each of thousands (the embedding or adding-up problem of stated-preference studies); 10 is a round judgment with no source. Check on the total: with this divisor the 20,219 species listed as threatened come to about two years of the same households' whole income, and all 8.7 million species to more than they will ever earn, so over many species the divisor would have to be in the hundreds or thousands. Over the 8.7 million species the slider is applied to, only a value of about 4 a species keeps the total under one year of those households' income (assumptions: species_existence_value, note).",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "A known weakness of asking people what they would pay: the answers don't add up across species. The high anchor of the slider divides by 10 and still fails that test, which is why the default is below it."
+    },
+    {
+      "id": "downlisting_cost_usd_per_year",
+      "domain": "positive",
+      "label": "Cost a year of moving every threatened species one category down the Red List (2012 dollars)",
+      "unit": "$ / year",
+      "format": "integer",
+      "value": {
+        "low": 3410000000.0,
+        "best": 4000000000.0,
+        "high": 4760000000.0
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "McCarthy et al., Financial costs of meeting global biodiversity conservation targets: current spending and unmet needs (Science 338:946, 2012)",
+        "url": "https://doi.org/10.1126/science.1229803",
+        "note": "US$0.875-1.23 billion a year for threatened birds; with other threatened species US$3.41-4.76 billion a year. Read in the abstract; 4.0 is the middle of its range.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The low anchor of 'Value of one species kept from extinction': what it costs to keep species, not what they are worth. Over the species listed as threatened it is about $200,000 a species a year; paid every year for good, discounted at the site's rate and turned into healthy years at the site's value of income, about 4 healthy years a species. A cost is a floor on worth only if the money would be well spent, and people may value a species far above what keeping it costs."
+    },
+    {
+      "id": "threatened_species_2012",
+      "domain": "positive",
+      "label": "Species listed as threatened on the Red List when the cost was estimated (2012)",
+      "unit": "species",
+      "format": "integer",
+      "value": 20219,
+      "kind": "observed",
+      "source": {
+        "title": "IUCN Red List version 2016-3, Table 1: Numbers of threatened species by major groups of organisms (1996-2016)",
+        "url": "https://cmsdocs.s3.amazonaws.com/summarystats/2016-3_Summary_Stats_Page_Documents/2016_3_RL_Stats_Table_1.pdf",
+        "page": "row TOTAL, column 'Number of threatened species in 2012 (IUCN Red List version 2012.2)'",
+        "quote": "20,219",
+        "note": "IUCN's own summary table, fetched 8 December 2026: critically endangered, endangered and vulnerable species together, in the Red List version of 2012 (2011: 19,570; 2013: 21,311). IUCN warns that the numbers grow mostly because more species are assessed.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The cost of moving every threatened species one category down is divided by these species. Most species have never been assessed, so the cost per species at risk is, if anything, lower."
+    },
+    {
+      "id": "freed_land_to_nature_share",
+      "domain": "share",
+      "label": "Share of the farmland a diet change frees that returns to nature",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment (docs/normalization.md 2.28), on Ball et al. 2025",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12454142/",
+        "quote": "can take many years and varying degrees of human intervention to restore anthropogenic land cover to natural habitat",
+        "note": "The LIFE metric measures the extinctions averted if the land a food uses were restored to its natural habitat; the paper warns that its values are not an instant fall in extinction risk, that restoration takes years and may not take place. Land a smaller meat market no longer needs can be abandoned and regrow, be planted, be farmed for something else or be built on. No study gives the shares; half is our judgment (from a fifth, if most of it stays in some use, to nine tenths). The years before restored land holds its species are a separate fact (restoration_lag_years). Lower than 1 since the audit of 8 December 2026 (round 3 had 1). With a use for the rest (freed_land_to_cheaper_food_share) the two may sum to at most 1, which every model's row enforces (min(this, 1 - the other)) and src/engine/normalization.test.ts checks.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Land no longer needed for meat can go back to nature, be farmed for something else or stay in other use. Half of it is taken to return to nature, so the species it would hold count for half. One figure for every diet model (docs/normalization.md 2.28). Our judgment: nobody has measured what happens to land a smaller meat market frees."
+    },
+    {
+      "id": "restoration_lag_years",
+      "domain": "positive",
+      "label": "Years before farmland that returns to nature holds the species it would keep",
+      "unit": "years",
+      "format": "number",
+      "value": {
+        "low": 5,
+        "best": 20,
+        "high": 50
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment (docs/normalization.md 2.28), on Ball et al. 2025",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12454142/",
+        "quote": "can take many years and varying degrees of human intervention to restore anthropogenic land cover to natural habitat",
+        "note": "LIFE's figures assume the land is restored at once; regrowing forest and recovering grassland take decades to hold their species. 20 years (5 for grassland or land that regrows fast, 50 for forest that must regrow from pasture) is our judgment; the diet models discount the species term over it at the shared rate (about 0.46 at 4%). Added at the audit of 8 December 2026.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Land that returns to nature does not hold its species at once: grass and forest take years to come back. The species the freed land keeps are counted after this wait, discounted like everything later on the site. Our judgment."
+    },
+    {
+      "id": "freed_land_to_cheaper_food_share",
+      "domain": "share",
+      "label": "Share of the farmland a diet change frees that stays in farming and makes food cheaper",
+      "unit": "share",
+      "format": "percent",
+      "value": 0,
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment (docs/normalization.md 2.28)",
+        "note": "A slot, at 0: no model counts cheaper food from lower demand for meat. A later world-food-price effect reads this share of the same freed land (the diet models' row freed_land_ha) and the species term gives it up, so the land is never counted twice. The two shares may sum to at most 1; the rest (half, while the nature share is 0.5) is land that stays in other use or is left degraded, counted for nothing. A food-price effect would draw on that rest first: the nature share falls only if the two together pass 1.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Kept at 0 until the site models what less demand for meat does to food prices. It is here so that such an effect and the species the land would hold draw on one stock of freed land."
+    },
+    {
+      "id": "land_ha_per_kg_ruminant_meat",
+      "domain": "positive",
+      "label": "Farmland a kilogram of beef or lamb uses for a year",
+      "unit": "ha year / kg",
+      "format": "small",
+      "value": {
+        "low": 0.0043,
+        "best": 0.0326,
+        "high": 0.037
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Poore & Nemecek, Reducing food's environmental impacts through producers and consumers (Science 360:987, 2018), as tabulated by Our World in Data (land use per kilogram)",
+        "url": "https://ourworldindata.org/grapher/land-use-per-kg-poore",
+        "note": "Beef from beef herds 326.21 m² a kilogram (best), beef from dairy herds 43.24 (low), lamb and mutton 369.81 (high); 10,000 m² to a hectare. Read from Our World in Data's table, not the paper's supplement.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Most of it pasture. With the figures below it gives the land a kilogram of the world's meat frees, which the species term and any later use of that land share. The result does not depend on it: the species per hectare are LIFE's per kilogram divided by this same land."
+    },
+    {
+      "id": "land_ha_per_kg_other_meat",
+      "domain": "positive",
+      "label": "Farmland a kilogram of poultry or pork uses for a year",
+      "unit": "ha year / kg",
+      "format": "small",
+      "value": {
+        "low": 0.0012,
+        "best": 0.0015,
+        "high": 0.0017
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Poore & Nemecek 2018, as tabulated by Our World in Data (land use per kilogram)",
+        "url": "https://ourworldindata.org/grapher/land-use-per-kg-poore",
+        "note": "Poultry 12.22 m² a kilogram, pig meat 17.36; 15 is between the two.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Feed crops, for the most part."
+    },
+    {
+      "id": "land_ha_per_kg_legumes",
+      "domain": "positive",
+      "label": "Farmland a kilogram of legumes uses for a year",
+      "unit": "ha year / kg",
+      "format": "small",
+      "value": {
+        "low": 0.00035,
+        "best": 0.0012,
+        "high": 0.0016
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Poore & Nemecek 2018, as tabulated by Our World in Data (land use per kilogram)",
+        "url": "https://ourworldindata.org/grapher/land-use-per-kg-poore",
+        "note": "Peas 7.46 m² a kilogram, other pulses 15.57, tofu 3.52; 12 is between peas and other pulses.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The plant food eaten instead of the meat needs land too; it is taken off the land freed, kilogram for kilogram."
+    }
+  ]
+}

@@ -12,14 +12,14 @@ congregations), about 3 million members joining, each valued as a base-case memb
 it, so it enters once) at half the value of money at that scale, less the movement's own running cost per
 member (a judgment of its own, so a takeoff isn't paired with the founding years' worst recruitment), after
 the longer wait, for the 80% that wouldn't have happened anyway, against the expected budget: about four
-times the base case on top of it at its expected value. At the site's default setting for long shots the
-page figure stays about where it is without it, and the cautious settings lower it, since in about one
-takeoff in twelve the running costs exceed the good done. Counted in one idea alone it ranks that idea for a counting rule, not for its work
-(impact-routes.md section 3, "one consistent way"); this proposal makes it the rule for every idea of the
-kind, with an exception to I1 (idea-rows.md) and docs/normalization.md section 5 to match, which are the
+times the base case on top of it at its expected value. At the site's default setting for long shots it
+lowers the page figure slightly (by up to about a tenth), and the most cautious setting takes most of the
+figure away, since in about one takeoff in twelve the running costs exceed the good done. Ideas are shown on the Ideas page and never ranked, so counting it in one idea first ranks
+nothing; this proposal makes it the rule for every idea of the kind, for one consistent way (impact-routes.md
+section 3), with an exception to I1 (idea-rows.md) and docs/normalization.md section 5 to match, which are the
 owner's to add.
 
-**The engine (done).** Rules 0.8.5 (rule rare-long-shots, docs/normalization.md 2.18): a single event under
+**The engine (done).** Rules 0.11.3 (rule rare-long-shots, docs/normalization.md 2.18): a single event under
 2% is drawn by stratifying, with 10,000 draws and its chance read from each draw, and the risk factor is
 anchored on the draws with it missed (a likely event sharing its draw, such as the success it needs first, kept), so a purely positive long shot never lowers a headline. Before, at 1,000
 draws, an event of about 1 in 360 came up about 3 times on average (in this model's seeded draws not at
@@ -33,7 +33,7 @@ members' money) stays left out under I1 in this proposal: it is about 15% of the
 prosocial-movement-charityevals and has no long-shot problem, so it can be decided on its own.
 
 **The diff.**
-1. Engine: done (rules 0.8.5, above).
+1. Engine: done (rules 0.11.3, above).
 2. build-idea-cea references/idea-rows.md, I1: add an exception: "A membership or pledge idea whose
    members fund its later growth counts the chance it takes off, as one event drawn with
    organisation_success (rows below), never ordinary growth."

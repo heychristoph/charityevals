@@ -50,6 +50,7 @@ export const SAD_FACT_VERSION: Record<string, string> = {
   "sad_factors.sads_per_broiler_space_only": "2025",
   "sad_factors.sads_per_shrimp_stunned": "2025",
   "sad_factors.sads_per_sow_year_group_housing": "2024",
+  "sad_factors.sads_per_sow_year_free_farrowing": "2024",
   "sad_factors.sads_per_egg_meal_replaced": "2024",
   "sad_factors.sads_per_dairy_meal_replaced": "2024",
   "sad_factors.sads_per_juvenile_fish_nursery_reform": "2026",
@@ -68,6 +69,8 @@ export const SAD_FACT_VERSION: Record<string, string> = {
   "sad_factors.sads_slaughter_violations_poultry": "2026",
   "sad_factors.sads_per_livestock_slaughter_gap_closed": "2026",
   "sad_factors.sads_per_poultry_slaughter_gap_closed": "2026",
+  "sad_factors.sads_per_fish_stunned_2026": "2026",
+  "sad_factors.sads_per_farmed_octopus_2026": "2026",
 };
 
 /** Shared by every family. */
@@ -294,12 +297,24 @@ export const TEMPLATES: Record<Family, TemplateSpec> = {
     "Conservation of land, water and species",
     "daly",
     "dalys",
-    ["hectares_protected", "tco2e_per_hectare_year", "years_protected", "years_until_avoided", "air_pollution_weight", "extra_deaths_per_tco2e", "methane_share", "tco2e_bridged", "dalys_from_tco2e", "health_people", "dalys_per_person_year", "livelihood_people", "ln_gain_per_person_year", "nature_people", "ls_gain_per_person_year", "ced_bridged", "dalys_from_ced", "catastrophe_deaths", "annual_risk_reduction", "catastrophe_value_per_death", "implementation_adj", "leverage_funging_adj", "unmodelled_benefits_adj", ...BRIDGED],
-    { annual_risk_reduction: [0, 0.01], years_protected: [0, 100], tco2e_per_hectare_year: [0, 50] },
+    ["hectares_protected", "tco2e_per_hectare_year", "years_protected", "years_until_avoided", "air_pollution_weight", "extra_deaths_per_tco2e", "methane_share", "tco2e_bridged", "dalys_from_tco2e", "health_people", "dalys_per_person_year", "livelihood_people", "ln_gain_per_person_year", "nature_people", "ls_gain_per_person_year", "ced_bridged", "dalys_from_ced", "catastrophe_deaths", "annual_risk_reduction", "catastrophe_value_per_death",
+      "eco_intactness_lost", "eco_intact_ha_kept", "eco_service_dalys_per_intact_ha", "eco_partial_uov_per_intact_ha", "eco_amazon_uov_per_intact_ha", "eco_other_biome_uov_per_intact_ha", "eco_fragility", "eco_uov_per_intact_ha", "ecosystem_uov", "ecosystem_dalys", "eco_species_richness_weight", "eco_species_per_intact_ha", "species_kept", "existence_dalys",
+      "implementation_adj", "leverage_funging_adj", "unmodelled_benefits_adj", ...BRIDGED],
+    { annual_risk_reduction: [0, 0.01], years_protected: [0, 100], tco2e_per_hectare_year: [0, 50], eco_intactness_lost: [0, 1], eco_service_weight: [0, 3] },
     "unit_cost",
     [
       { row: "protection_years", ref: "$discount_rate", why: "every year of protection, and the wait before it, is discounted at the shared rate" },
       ...DEATHS_INCOME("catastrophe_value_per_death", "uov_bridged"),
+      // Ecosystem breakdown (docs/normalization.md 2.28): an intact hectare's value is the site's one, from shared facts.
+      { row: "eco_intactness_lost", ref: "@ecosystem.intactness_lost_", why: "the intactness a conversion destroys is the site's one figure per land use (@ecosystem, GLOBIO)" },
+      { row: "eco_service_dalys_per_intact_ha", ref: "@ecosystem.pollination_dalys_per_year_if_lost", why: "the pollination an intact hectare gives is the site's one figure" },
+      { row: "eco_partial_uov_per_intact_ha", ref: "@ecosystem.partial_collapse_chance_by_2050", why: "the chance and harm of a collapse of ecosystem services are shared facts" },
+      { row: "eco_amazon_uov_per_intact_ha", ref: "@ecosystem.amazon_threshold_width_ha", why: "the Amazon's threshold and dieback damage are shared facts" },
+      { row: "eco_fragility", ref: "@ecosystem.fragility_marginal_vs_average", why: "the fragility multiplier is the site's one figure" },
+      // A species for its own sake: habitat-driven loss per intact hectare, from shared facts, at the reader's value.
+      { row: "eco_species_richness_weight", ref: "@nature.richness_", why: "how rich in species the land is, is one of the site's two figures (tropical forest, temperate land)" },
+      { row: "eco_species_per_intact_ha", ref: "@nature.species_share_lost_per_ha", why: "the species an intact hectare converted costs is the site's one figure" },
+      { row: "existence_dalys", ref: "$species_existence_value", why: "a species' existence counts at the reader's setting, the Nature slider" },
     ],
   ) },
   "rights-advocacy": spec(

@@ -2727,6 +2727,69 @@
         "note": "AR6's 100-year global warming potential for methane from biogenic sources (livestock, landfills, wetlands); fossil methane is 29.8, as it also oxidises to fossil CO2. The page returns 403 to automated reads; the value is the published one. Second source, the same value: GHG Protocol, Global Warming Potential Values (August 2024), https://ghgprotocol.org/sites/default/files/2024-08/Global-Warming-Potential-Values%20%28August%202024%29.pdf: 'Methane – non-fossil CH4 25 28 27.0' (AR4, AR5, AR6 columns)."
       },
       "explainer": "Turns tonnes of methane from animals, landfills and other biogenic sources into CO₂-equivalent tonnes for the site's climate conversion, which then values methane by its own timing (methane_share). Fossil methane takes 29.8."
+    },
+    {
+      "id": "bcc_extra_tco2e_per_broiler",
+      "domain": "positive",
+      "label": "Extra greenhouse gases from raising a broiler chicken to Better Chicken Commitment standards rather than conventionally, per bird (tonnes CO2e)",
+      "unit": "tCO2e / chicken",
+      "format": "small",
+      "value": {
+        "low": 0.0002,
+        "best": 0.0008,
+        "high": 0.002
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Mostert et al. (2022), The impact of changing toward higher welfare broiler production systems on greenhouse gas emissions: a Dutch case study using life cycle assessment, Poultry Science 101(12):102151",
+        "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9593752/",
+        "quote": "3.65 kg CO2-eq/kg live weight for conventional birds, 3.98 for the Dutch Retail Broiler system",
+        "note": "Cradle to farm gate. The Dutch Retail Broiler (slower-growing breed, lower density) emits 0.33 kg CO2e more per kg live weight than conventional; at about 2.4 kg live weight per bird, 0.8 kg (0.0008 t) a bird. Low end: the study's Better Life one-star system emitted less than conventional (3.55); with feed efficiency improving in slower breeds, 0.0002 t. High end: the industry-commissioned ADAS report for AVEC (2022) puts the BCC's emissions 23% above standard per kg live weight, and Karlsson, Keeling and Röös (2024, Swedish LCA) 15% (Ranger Classic) to 30% (Hubbard JA757): 0.3 x 3.65 x 2.4 = 2.6 kg; 0.002 t, since most BCC breeds sit between the two.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "Slower-growing chickens eat more feed over their longer lives, so a bird raised to Better Chicken Commitment standards emits more greenhouse gases: about 0.8 kg CO2e more per bird (from a Dutch life-cycle study), from 0.2 to 2 kg. Models that credit broiler welfare reforms count it as a harm, as the cage-free models count hens' extra feed."
+    },
+    {
+      "id": "tipping_feedback_vs_heat_deaths",
+      "domain": "share",
+      "label": "Deaths from tipping-point feedbacks the heat deaths leave out, as a share of a tonne's heat deaths",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "Dietz, Rising, Stoerk & Wagner, Economic impacts of tipping points in the climate system (PNAS 118:e2103081118, 2021)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8403967",
+        "page": "Results: change in the social cost of carbon by tipping point",
+        "note": "All eight tipping points raise the social cost of carbon by 24.5% (median 18.8%): methane hydrates +13.1%, permafrost carbon +8.4%, West Antarctica +2.9%, Greenland +1.8%, monsoon +1.3%, Amazon +0.1%, AMOC −1.4%, surface albedo −1.7%. Counted: permafrost (8.4%), which the climate model behind the heat deaths (FaIR) captures only in part, plus about 1.6% for AMOC and sea-level deaths per tonne (climate.tipping_tail_deaths_vs_heat_deaths): 8.4% + 1.6% = 10%. Hydrates are contested (the US EPA's 2023 report leaves them out) and enter only at the top of the range. Albedo, sea ice and the AMOC's effect on temperature are already in the models FaIR is fitted to.",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "A warmer world sets off feedbacks the heat-death count behind 'Deaths caused by one more tonne of CO₂' leaves out: thawing permafrost releases more carbon, and tipping events (a failed monsoon, flooded coasts) kill in ways heat does not. Every tonne's heat deaths are raised by this share, 10%. An empirical question, so a fact with a range, not a slider."
+    },
+    {
+      "id": "tipping_tail_deaths_vs_heat_deaths",
+      "domain": "share",
+      "label": "Of that, AMOC and sea-level deaths per tonne, as a share of a tonne's heat deaths",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.005,
+        "best": 0.016,
+        "high": 0.05
+      },
+      "kind": "estimate",
+      "source": {
+        "title": "charityevals' arithmetic on Rethink Priorities, Earth systems risks and the case for funding stabilization research (2026), with its BOTEC spreadsheet, with facts/earth_systems.json",
+        "url": "https://rethinkpriorities.org/wp-content/uploads/2026/10/Publication-Version-Earth-Systems-Stabilization.pdf",
+        "page": "AMOC and sea-level BOTECs",
+        "note": "From the site's own facts: an AMOC collapse chance of 10% by 2100 (earth_systems.amoc_collapse_by_2100), of which 0.6°C of cooling removes 40% (earth_systems.srm_amoc_collapse_cut), is 0.10 × 0.40 ÷ 0.6 = 6.7 points of chance per °C; × 17.1 million deaths (amoc_deaths_if_collapse) × 4.5e-13 °C per tonne (climate.tcre_c_per_tco2) = 5.1e-7 deaths a tonne. Sea level: 0.13 m per °C × 2.9 million deaths per metre × 4.5e-13 = 1.7e-7. Together 6.8e-7, 1.6% of the 4.33e-5 heat deaths a tonne ($deaths_per_tco2e 1.9e-4 × $climate_heat_share 0.228). Round 1 typed about 8 points per °C, with no source, and 2% (audit of 8 December 2026).",
+        "retrieved": "2026-12-08"
+      },
+      "explainer": "The part of tipping_feedback_vs_heat_deaths that is tipping-event deaths. A model that counts those deaths in channels of its own (work that changes their chance directly, like research on cooling the planet) takes this share back out of its tonnes, so they are counted once."
     }
   ]
 }

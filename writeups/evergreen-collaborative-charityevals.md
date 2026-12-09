@@ -1,6 +1,6 @@
 ### Summary
 
-Evergreen Collaborative researches and drafts US federal and state clean-energy policy and makes the public case for it ($8.6M of expenses in 2024). Counting the wins of 2021-2024 that have published tonnes against the same years' spending, a dollar given today does about **{{result}} years of healthy life per 1,000 dollars**, a net harm: most of its tonnes come from the Inflation Reduction Act, whose public money costs taxpayers more than the greenhouse gas and air pollution it averts are worth on the site's scale.
+Evergreen Collaborative researches and drafts US federal and state clean-energy policy and makes the public case for it ($8.6M of expenses in 2024). Counting the wins of 2021-2024 that have published tonnes against the same years' spending, a dollar given today does about **{{result}} years of healthy life per 1,000 dollars**. Most of its tonnes come from the Inflation Reduction Act, whose public money costs taxpayers about a tenth of what the greenhouse gas and air pollution it averts are worth on the site's scale, so the result stays clearly positive.
 
 ### What the charity does
 

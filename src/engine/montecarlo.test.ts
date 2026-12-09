@@ -81,6 +81,14 @@ describe("monte carlo", () => {
     // At the default (a ≈ 1.5) a 1-in-400 chance counts at a small part of its odds: well under the best guess.
     expect(head("b", 350, 5)).toBeLessThan(200);
   });
+  it("a long shot whose chance has a range settles: every draw where it happens is in the stratum", () => {
+    // The chance is a formula over a wide input; stratified at its best guess, the draws with a higher chance
+    // happened outside the stratum at about 40 times the weight, and the average swung from seed to seed.
+    const rows = [input("v", { low: 80, best: 100, high: 125 }), input("r", { low: 0.0005, best: 0.0025, high: 0.0125 }, { format: "percent" }), { id: "p", label: "p", formula: "r", single_event: true }, { id: "out", label: "out", formula: "v + p * 100000 * v" }];
+    const lib = buildLibrary(["s1", "s2", "s3", "s4"].map((id) => model(id, rows)), assumptions);
+    const means = ["s1", "s2", "s3", "s4"].map((id) => simulate(lib, lib.models.get(id)!, 10000)!.mean);
+    expect(Math.max(...means) / Math.min(...means)).toBeLessThan(1.15);
+  });
   it("a long shot that needs a likely success first (one key) is anchored with the success kept", () => {
     // The success (70%) and the long shot (0.35%, only if it succeeds) share a draw. The part that needs the
     // success is skewed (its middle below its best guess), the part that doesn't isn't: missing the success

@@ -18,6 +18,7 @@ export const CAUSE_LABEL: Record<string, string> = {
   "animal-welfare": "Animal welfare",
   "catastrophic-risk": "Catastrophic risk",
   climate: "Climate",
+  meta: "Meta",
 };
 
 const pct = (v: number) => pctStr(xFor(v, 100));
@@ -184,7 +185,7 @@ export default function Rankings({ cause, owner, ideas = false, metric }: { caus
                 <div>
                   <a href={idea ? modelUrl(lib, idea.model) : `/${c.id}`} className="r-link">{name}</a>
                   <div className="r-meta small">
-                    <a className="r-cause" href={`/causes/${c.cause}`}>{CAUSE_LABEL[c.cause]}</a>
+                    <a className="r-cause" href={idea ? `/ideas/${c.cause}` : `/causes/${c.cause}`}>{CAUSE_LABEL[c.cause]}</a>
                     <span className="muted"> · {owners.map((o, k) => <span key={o.id}>{k > 0 && ", "}<a className="r-owner" href={`/evaluators/${o.id}`}>{o.short}</a></span>)}{idea?.model.theoretical?.runs && <> · run by <RunBy charity={c.id} name={c.name} /></>}</span>
                     {warns.length > 0 && (
                       <InfoTip
@@ -224,7 +225,7 @@ export default function Rankings({ cause, owner, ideas = false, metric }: { caus
                 {r.evaluators.map((x, k) => (
                   <span key={x.owner} className="r-dot-layer" style={{ transform: `translateX(${pct(x.central)})`, ["--lane" as string]: multi ? `${k % 2 ? LANE : -LANE}px` : undefined }}>
                     <span className={`r-dot ${multi ? "r-dot-owner" : ""} ${multi && x.owner !== r.primary ? "r-dot-other" : ""}`} title={`${owners[k].name}: ${fig.format(x.central)}${BASIS[x.basis](x.programs.length)}`}>
-                      {multi && <span className="r-dot-label">{owners[k].short}</span>}
+                      {multi && <span className="r-dot-label">{owners[k].mark ?? owners[k].short}</span>}
                     </span>
                   </span>
                 ))}

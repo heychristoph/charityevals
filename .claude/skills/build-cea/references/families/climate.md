@@ -30,6 +30,8 @@ conversion (ours): fuel_share × fuel_smoke_factor = air_pollution_weight; extra
 - **Direct emissions cuts** (`unit_cost`): units installed × tonnes per unit-year, measured where it can
   be, × years of use, discounted; no win years.
 
+Tipping channels: normalization.md 2.28.
+
 ## Shared figures (facts/climate.json)
 
 - `advocacy_share_of_policy_win` (30%, 10-60%): the part of a won policy due to all advocates

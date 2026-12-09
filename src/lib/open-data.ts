@@ -189,7 +189,7 @@ function modelText(m: ResolvedModel, seen: Set<string>): string {
   return out.join("\n");
 }
 
-const CAUSES = [["global-health", "Global health"], ["animal-welfare", "Animal welfare"], ["catastrophic-risk", "Catastrophic risk"], ["climate", "Climate"]] as const;
+const CAUSES = [["global-health", "Global health"], ["animal-welfare", "Animal welfare"], ["catastrophic-risk", "Catastrophic risk"], ["climate", "Climate"], ["meta", "Meta"]] as const;
 
 export function llmsFull(): string {
   const parts = [

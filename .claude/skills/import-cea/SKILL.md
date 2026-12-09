@@ -203,7 +203,7 @@ Impact) SADs models `chicken_vs_person: 0.463966` (`@aim_sads.chicken_2024`) wit
 - Outcomes not on the scale (papers, people reached, policy wins) need a bridge: our judgments, with
   ranges and reasons, in an `ours` section; a model without one isn't finished.
 
-## 6. Ranking, the charity record, giving routes (giving-routes skill)
+## 6. Ranking, the charity record, logo (docs/logos.md), giving-routes skill
 
 - Rules in src/engine/ranking.ts: per evaluator and program, the newest model by `source.published`
   (the sheet's own date, not the first grant page that links it) counts, hand-built or bulk alike

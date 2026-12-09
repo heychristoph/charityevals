@@ -300,7 +300,7 @@ export const TOOLS: Tool[] = [
     name: "search_charities",
     title: "Search charities",
     description: `Find charities by name, programme or evaluator, optionally within a cause. Gives each charity's id, its figure at the default values (${YEARS}, with the plausible range), its models' ids and its page.`,
-    inputSchema: { type: "object", properties: { query: { type: "string", description: "Words to look for, e.g. 'malaria' or 'cage-free'. Empty lists every charity (in the cause, if given)." }, cause: { type: "string", description: "global-health, animal-welfare, climate or catastrophic-risk (or an area: ai, biosecurity, nuclear, democracy, livelihoods)." }, limit: { type: "integer", minimum: 1, maximum: MAX_SEARCH, default: 10 } } },
+    inputSchema: { type: "object", properties: { query: { type: "string", description: "Words to look for, e.g. 'malaria' or 'cage-free'. Empty lists every charity (in the cause, if given)." }, cause: { type: "string", description: "global-health, animal-welfare, climate, catastrophic-risk or meta (or an area: ai, biosecurity, nuclear, democracy, livelihoods)." }, limit: { type: "integer", minimum: 1, maximum: MAX_SEARCH, default: 10 } } },
     run: searchCharities,
   },
   {
@@ -328,7 +328,7 @@ export const TOOLS: Tool[] = [
     name: "rank",
     title: "Rank charities",
     description: `The rankings, best first, as the site shows them: each charity's figure in ${YEARS} with its plausible range, at the defaults or your values, optionally within one cause.`,
-    inputSchema: { type: "object", properties: { cause: { type: "string", description: "global-health, animal-welfare, climate or catastrophic-risk (or an area: ai, biosecurity, nuclear, democracy, livelihoods)." }, values: VALUES_SCHEMA, limit: { type: "integer", minimum: 1, maximum: MAX_RANK, default: 20 } } },
+    inputSchema: { type: "object", properties: { cause: { type: "string", description: "global-health, animal-welfare, climate, catastrophic-risk or meta (or an area: ai, biosecurity, nuclear, democracy, livelihoods)." }, values: VALUES_SCHEMA, limit: { type: "integer", minimum: 1, maximum: MAX_RANK, default: 20 } } },
     run: rank,
   },
   {

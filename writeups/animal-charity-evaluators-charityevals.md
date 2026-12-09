@@ -16,7 +16,7 @@ ACE does no animal work itself. It finds charities it thinks do the most good, a
 
 The model starts from the $13.5 million of giving ACE traced in the year, plus a tenth of the direct gifts for those it has no record of. It takes ACE's own estimate of the share donors gave because of it, from its surveys of donors, grantmakers and charities. Then it applies the site's rule for an organisation's own survey: people who didn't answer are counted at half the influence of those who did. ACE publishes no response rates, so we judge that about 40% of the giving was covered. That leaves about $4.6 million from donors. The $1.1 million from grantmakers is added as they reported it.
 
-Each dollar moved is valued at ACE's Recommended Charities, read live from their figures on this site. They are weighted by what its Recommended Charity Fund paid each in the year. Eight have a figure on the rankings. The others, and the Movement Grants' small groups, take their average. Those figures are ACE's own evaluations, because that is what the rankings show, so this model is not an independent check of ACE's choices.
+Each dollar moved is valued at ACE's Recommended Charities, read live from their figures on this site. They are weighted by what its Recommended Charity Fund paid each in the year. Eight have a figure on the rankings. The others, and the Movement Grants' small groups, take their average. Those figures are ACE's own evaluations, except The Humane League's, which is read at our own models of it (owner decision, December 2026); so this model is not an independent check of ACE's choices.
 
 Half of donors' money counts as new giving. The rest, and all of the grantmakers' money, counts only for what it gains over an ordinary animal charity. By the site's rule for an organisation outside global health, an ordinary animal charity is to the animal portfolio (the charities ACE's Recommended Charity Fund paid in 2026, weighted by its grants) as GiveDirectly is to the global-health one.
 
@@ -27,7 +27,7 @@ A further dollar is assumed to do 30% as much as ACE's average dollar so far.
 - **The animal weights.** Everything ACE moves goes to animals, so the result scales with how much the site counts animal suffering against human health.
 - **Its next-dollar figure (30%, 10–72%).** ACE holds about 1.3 years of its own costs. Extra money would go to advertising and events, and to the restructuring of its recommendations and grantmaking it announced in October 2026.
 - **The non-response step.** Counting every donor at full influence would raise donors' money moved by about two fifths.
-- **The split between charities.** The Humane League's figure is about 5 times the next charity's.
+- **Which figure stands for The Humane League.** It is read at our own models of it (owner decision, December 2026). ACE's own evaluation of it is many times higher, because it credits The Humane League with most of every pledge it works on while other charities' models claim shares of the same hens.
 
 ### Biggest uncertainties
 
