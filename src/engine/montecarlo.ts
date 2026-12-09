@@ -74,7 +74,7 @@ function spec(d: Driver, best: number, interval: number | undefined, shape: stri
 }
 
 /** What a simulation needs: the inputs to draw and the result to compare with. */
-type Plan = { lib: Library; m: ResolvedModel; av: Record<string, number>; edits: Record<string, number>; central: number; specs: Spec[]; bounds: string[]; events: { id: string; p: number; key: string; one_of: boolean }[]; groups: Set<string>; gauss: () => number; random: () => number };
+type Plan = { lib: Library; m: ResolvedModel; av: Record<string, number>; edits: Record<string, number>; central: number; specs: Spec[]; bounds: string[]; events: { id: string; p: number; key: string; one_of: boolean }[]; rare: Record<string, number>; rareRandom: () => number; centralOff: number; groups: Set<string>; gauss: () => number; random: () => number };
 
 const sig = (x: number) => Number(x.toPrecision(9));
 const keyOf = (d: Driver) => (d.scope === "fact" ? `@${d.id}` : d.id);
@@ -182,6 +182,17 @@ function plan(lib: Library, m: ResolvedModel, avIn?: Record<string, number>, edi
     return [{ id: r.id, p, key: s === true ? `.${r.id}` : "with" in s ? s.with : s.one_of, one_of: s !== true && "one_of" in s }];
   });
   if (!specs.length && !events.length) return undefined;
+  // Rare events (docs/normalization.md 2.18): a key whose least likely event has a chance below RARE is
+  // drawn by stratifying (RARE_SHARE of the draws in the part of its uniform draw where that event
+  // happens, each draw weighted back to its chance), so a 1-in-300 long shot is seen in about 100 draws,
+  // not three. Scenario keys (one_of) split a draw and are left as they are.
+  const rare: Record<string, number> = {};
+  for (const e of events) if (!e.one_of && e.p > 0 && e.p < RARE) rare[e.key] = Math.min(rare[e.key] ?? 1, e.p);
+  for (const e of events) if (e.one_of) delete rare[e.key];
+  // The best guess with the rare events missed: what the risk factor is anchored on (summarise). Only the
+  // rare events themselves: a likely event sharing their key (the success a long shot needs first) stays.
+  const rareIds = events.filter((e) => e.key in rare && e.p < RARE).map((e) => e.id);
+  const centralOff = rareIds.length ? headline(lib, m, av, { ...edits, ...Object.fromEntries(rareIds.map((id) => [id, MISS])) }) : central;
   const random = rng(hash(m.id));
   const gauss = () => {
     let a = 0, b = 0;
@@ -190,7 +201,9 @@ function plan(lib: Library, m: ResolvedModel, avIn?: Record<string, number>, edi
     return Math.sqrt(-2 * Math.log(a)) * Math.cos(2 * Math.PI * b);
   };
   const groups = new Set(specs.flatMap((s) => (s.group ? [s.group] : [])));
-  return { lib, m, av, edits, central, specs, bounds, events, groups, gauss, random };
+  // Its own stream, so stratifying a rare event leaves every other draw as it would be without it.
+  const rareRandom = rng(hash(m.id) ^ 0x9e3779b9);
+  return { lib, m, av, edits, central, specs, bounds, events, rare, rareRandom, centralOff, groups, gauss, random };
 }
 
 /** A miss is drawn as a vanishing chance rather than 0, a hit as all but certain: a model that divides by
@@ -231,7 +244,7 @@ export function sampleDraws(lib: Library, m: ResolvedModel, n = 1000): { inputs:
 const convOf = (p: Plan) => p.central / compute(p.lib, p.m, p.av, p.edits)[p.m.output!.row];
 
 /** `n` draws into `xs` (and `smooth`); returns how many draws had to be drawn again. */
-function drawInto(p: Plan, n: number, xs: number[], smooth: number[]): number {
+function drawInto(p: Plan, n: number, xs: number[], smooth: number[], ws: number[] = [], off: number[] = []): number {
   let redrawn = 0;
   for (let i = 0; i < n; i++) {
     let inputs: Record<string, number> = {};
@@ -256,8 +269,24 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[]): number {
       // One uniform draw per key: events sharing it happen together as far as their chances allow; a key's
       // scenarios (one_of) split it, so exactly one happens.
       const u: Record<string, number> = {}, below: Record<string, number> = {};
+      // The smooth draw with the rare events missed, for the anchor (summarise).
+      const rareIds = p.events.filter((e) => e.key in p.rare && e.p < RARE).map((e) => e.id);
+      // A rare event's chance as this draw's rows give it (a formula over drawn inputs, or a drawn input),
+      // so its own range enters the simulation.
+      const drawnChance: Record<string, number> = rareIds.length ? compute(p.lib, p.m, p.av, inputs) : {};
+      const chance = (e: { id: string; p: number }) => { const d = inputs[e.id] ?? drawnChance[e.id]; return d >= 0 && d <= 1 ? d : e.p; };
+      // A rare key's uniform draw is stratified: below its least chance p0 in this draw (so every draw where
+      // the long shot happens falls in the stratum) in RARE_SHARE of the draws, each weighted back.
+      let w = 1;
+      for (const key of Object.keys(p.rare)) {
+        const p0 = Math.min(...p.events.filter((e) => e.key === key && e.p < RARE).map(chance));
+        const hit = p.rareRandom() < RARE_SHARE;
+        u[key] = hit ? p.rareRandom() * p0 : p0 + p.rareRandom() * (1 - p0);
+        w *= hit ? p0 / RARE_SHARE : (1 - p0) / (1 - RARE_SHARE);
+      }
+      const yOff = rareIds.length ? headline(p.lib, p.m, p.av, { ...inputs, ...Object.fromEntries(rareIds.map((id) => [id, MISS])) }) / p.central : NaN;
       for (const e of p.events) {
-        const x = (u[e.key] ??= p.random()), q = inputs[e.id] ?? e.p;
+        const x = (u[e.key] ??= p.random()), q = e.key in p.rare ? chance(e) : inputs[e.id] ?? e.p;
         if (e.one_of) {
           const from = below[e.key] ?? 0;
           below[e.key] = from + q;
@@ -265,7 +294,10 @@ function drawInto(p: Plan, n: number, xs: number[], smooth: number[]): number {
         } else inputs[e.id] = x < q ? 1 - MISS : MISS;
       }
       const x = headline(p.lib, p.m, p.av, inputs) / p.central;
-      if (Number.isFinite(x) && Number.isFinite(y)) (xs.push(x), smooth.push(y));
+      if (Number.isFinite(x) && Number.isFinite(y)) {
+        xs.push(x), smooth.push(y);
+        if (rareIds.length) ws.push(w), off.push(yOff);
+      }
     } else xs.push(y);
   }
   return redrawn;
@@ -279,6 +311,46 @@ const MAX_IMPOSSIBLE = 0.75;
 // `scale`: what 1 is in (the best guess, for steps stored in the result's own units), so the cutoff is a
 // miss, never a small result.
 const round = (x: number, scale = 1) => (Math.abs(x) < 1e-6 * Math.abs(scale) ? 0 : Number(x.toPrecision(4)));
+/** Rare events: a key whose least likely event is below this chance is drawn by stratifying. */
+export const RARE = 0.02;
+/** The share of draws a rare key spends where its least likely event happens. */
+const RARE_SHARE = 0.1;
+/** Draws for a model with a rare event (its long shot's payoff, in a tenth of them, needs more to settle). */
+const RARE_DRAWS = 10000;
+
+/** Weighted quantiles (draws of a stratified simulation): the value at which the weight below reaches each
+ * of QUANTILES, each draw's weight centred on its place. */
+function weightedQuantiles(xs: number[], ws: number[], scale = 1) {
+  const o = xs.map((x, i) => [x, ws[i]] as const).sort((a, b) => a[0] - b[0]);
+  const total = o.reduce((s, d) => s + d[1], 0);
+  const pos: number[] = [];
+  let acc = 0;
+  for (const [, w] of o) (pos.push((acc + w / 2) / total), (acc += w));
+  const at = (p: number) => {
+    if (p <= pos[0]) return o[0][0];
+    for (let i = 1; i < o.length; i++) if (p <= pos[i]) {
+      const f = (p - pos[i - 1]) / (pos[i] - pos[i - 1]);
+      return o[i - 1][0] * (1 - f) + o[i][0] * f;
+    }
+    return o[o.length - 1][0];
+  };
+  return QUANTILES.map((p) => round(at(p), scale));
+}
+
+/** riskWeighted with each draw's weight: a step up counts by the weight above it, as a share. */
+function weightedRiskWeighted(xs: number[], ws: number[], negative: boolean): number[] {
+  const o = xs.map((x, i) => [negative ? -x : x, ws[i]] as const).sort((a, b) => a[0] - b[0]);
+  const total = o.reduce((s, d) => s + d[1], 0);
+  const above: number[] = new Array(o.length);
+  let acc = 0;
+  for (let i = o.length - 1; i >= 0; i--) (acc += o[i][1], (above[i] = acc / total));
+  return RISK_POWERS.map((a) => {
+    let v = o[0][0];
+    for (let i = 1; i < o.length; i++) v += (o[i][0] - o[i - 1][0]) * above[i] ** a;
+    return round(negative ? -v : v);
+  });
+}
+
 function quantiles(xs: number[], scale = 1) {
   xs.sort((a, b) => a - b);
   const at = (p: number) => {
@@ -303,13 +375,19 @@ function riskWeighted(xs: number[], negative: boolean): number[] {
   });
 }
 
-function summarise(xs: number[], smooth: number[], draws: number, central: number, redrawn = 0, conv?: number): Distribution | undefined {
+/** `ws`, `off`, `offScale`: a stratified simulation's weights, its smooth draws with the rare events missed,
+ * and the best guess with them missed (as a multiple of the best guess). */
+function summarise(xs: number[], smooth: number[], draws: number, central: number, redrawn = 0, conv?: number, ws: number[] = [], off: number[] = [], offScale = 1): Distribution | undefined {
   const negative = central < 0;
   if (xs.length < draws / 2) return undefined;
+  const weighted = ws.length === xs.length && ws.length > 0;
+  const W = weighted ? ws.reduce((a, b) => a + b, 0) : xs.length;
+  const share = (keep: (x: number) => boolean) => (weighted ? xs.reduce((a, x, i) => a + (keep(x) ? ws[i] : 0), 0) : xs.filter(keep).length) / W;
+  const average = weighted ? xs.reduce((a, x, i) => a + x * ws[i], 0) / W : xs.reduce((s, x) => s + x, 0) / xs.length;
   // Multiples of the best guess, in ascending order: the result's order unless the best guess is below
   // zero (net harm, docs/normalization.md 2.21), where the largest multiple is the most harm. Stored in the
   // result's order either way, so q[0] is always the lowest result.
-  const up = quantiles(xs);
+  const up = weighted ? weightedQuantiles(xs, ws) : quantiles(xs);
   const q = negative ? [...up].reverse() : up;
   // Reliability is judged on the smooth draws: a long shot's yes/no is meant to swing.
   const s = smooth.length ? quantiles(smooth) : up;
@@ -321,19 +399,25 @@ function summarise(xs: number[], smooth: number[], draws: number, central: numbe
   const impossible = redrawn / (redrawn + draws) > MAX_IMPOSSIBLE;
   void lo; void hi;
   if (!(mid > 1 / 3 && mid < 3)) {
-    const abs = quantiles(xs.map((x) => x * central), central);
+    const abs = weighted ? weightedQuantiles(xs.map((x) => x * central), ws, central) : quantiles(xs.map((x) => x * central), central);
     return {
       q: abs,
-      mean: round(xs.reduce((s, x) => s + x, 0) / xs.length),
-      zero: round(xs.filter((x) => (negative ? x >= -1e-6 : x <= 1e-6)).length / xs.length),
+      mean: round(average),
+      zero: round(share((x) => (negative ? x >= -1e-6 : x <= 1e-6))),
       additive: true,
       at: Number(central.toPrecision(6)),
       ...(conv !== undefined && Number.isFinite(conv) ? { conv: Number(conv.toPrecision(6)) } : {}),
       ...(impossible ? { unstable: true } : {}),
     };
   }
-  const mean = round(xs.reduce((s, x) => s + x, 0) / xs.length);
-  const rw = riskWeighted(xs, negative);
+  const mean = round(average);
+  const rw = weighted ? weightedRiskWeighted(xs, ws, negative) : riskWeighted(xs, negative);
+  // The anchor. With rare events, the middle of the smooth draws with them missed, over the best guess with
+  // them missed: a long shot then adds its weighted value to the headline and never lowers it, since the
+  // best guess (which carries it at its chance) and the anchor no longer both carry it (docs/normalization.md
+  // 2.18). Where the rest is next to nothing (the long shot is all of it), the middle as before.
+  const offMid = off.length && !negative && offScale > 1e-6 ? quantiles([...off])[9] / offScale : NaN;
+  const anchor = Number.isFinite(offMid) && offMid > 0 ? offMid : mid;
   // Every risk setting reads one of these: none may be absurd (or not a number).
   const absurd = ![mean, ...rw].every((x) => Math.abs(x) <= MAX_MEAN_MULTIPLE);
   const unstable = impossible || absurd;
@@ -342,9 +426,9 @@ function summarise(xs: number[], smooth: number[], draws: number, central: numbe
     mean,
     rw,
     // Draws whose result is at zero or below: multiples at or below zero, or for a negative best guess at or above.
-    zero: round(xs.filter((x) => (negative ? x >= -1e-6 : x <= 1e-6)).length / xs.length),
+    zero: round(share((x) => (negative ? x >= -1e-6 : x <= 1e-6))),
     ...(unstable ? { unstable: true } : {}),
-    ...(smooth.length ? { middle: mid } : {}),
+    ...(smooth.length ? { middle: round(anchor) } : {}),
   };
 }
 
@@ -354,9 +438,11 @@ function summarise(xs: number[], smooth: number[], draws: number, central: numbe
 export function simulate(lib: Library, m: ResolvedModel, draws = 1000, av?: Record<string, number>, edits: Record<string, number> = {}): Distribution | undefined {
   const p = plan(lib, m, av, edits);
   if (!p) return undefined;
-  const xs: number[] = [], smooth: number[] = [];
-  const redrawn = drawInto(p, draws, xs, smooth);
-  return summarise(xs, smooth, draws, p.central, redrawn, convOf(p));
+  // A rare long shot's payoff is drawn in only a tenth of the draws: more draws, so its average settles.
+  if (Object.keys(p.rare).length) draws = Math.max(draws, RARE_DRAWS);
+  const xs: number[] = [], smooth: number[] = [], ws: number[] = [], off: number[] = [];
+  const redrawn = drawInto(p, draws, xs, smooth, ws, off);
+  return summarise(xs, smooth, draws, p.central, redrawn, convOf(p), ws, off, p.centralOff / p.central);
 }
 
 /** The same, in batches that give the page back between them (a model page re-simulating after the
@@ -364,13 +450,14 @@ export function simulate(lib: Library, m: ResolvedModel, draws = 1000, av?: Reco
 export async function simulateInSteps(lib: Library, m: ResolvedModel, av: Record<string, number>, edits: Record<string, number>, cancelled: () => boolean, draws = 1000): Promise<Distribution | undefined> {
   const p = plan(lib, m, av, edits);
   if (!p) return undefined;
-  const xs: number[] = [], smooth: number[] = [];
+  if (Object.keys(p.rare).length) draws = Math.max(draws, RARE_DRAWS);
+  const xs: number[] = [], smooth: number[] = [], ws: number[] = [], off: number[] = [];
   let redrawn = 0;
   const batch = 50;
   for (let done = 0; done < draws; done += batch) {
     if (cancelled()) return undefined;
-    redrawn += drawInto(p, Math.min(batch, draws - done), xs, smooth);
+    redrawn += drawInto(p, Math.min(batch, draws - done), xs, smooth, ws, off);
     await new Promise((r) => setTimeout(r, 0));
   }
-  return cancelled() ? undefined : summarise(xs, smooth, draws, p.central, redrawn, convOf(p));
+  return cancelled() ? undefined : summarise(xs, smooth, draws, p.central, redrawn, convOf(p), ws, off, p.centralOff / p.central);
 }

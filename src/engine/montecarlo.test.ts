@@ -58,6 +58,50 @@ describe("monte carlo", () => {
     expect(d.mean).toBeCloseTo(1.08, 0);
     expect(d.zero).toBeCloseTo(0.75, 1);
   });
+  it("sees a rare long shot (1 in 400) in its draws, weighted back to its chance", () => {
+    const lib = buildLibrary([model("m", [input("v", { low: 80, best: 100, high: 125 }), input("p", 0.0025, { format: "percent", single_event: true }), { id: "out", label: "out", formula: "v + p * 1000 * v" }])], assumptions);
+    const d = simulate(lib, lib.models.get("m")!, 2000)!;
+    // The average counts the long shot at its chance: about the best guess (100 + 250 at its chance).
+    expect(d.mean).toBeGreaterThan(0.85);
+    expect(d.mean).toBeLessThan(1.15);
+    expect(d.rw![0]).toBeCloseTo(d.mean, 3);
+    // The range is the rest's: the long shot sits above the 95th percentile.
+    expect(d.q[18]).toBeLessThan(0.5);
+    expect(d.zero).toBe(0);
+  });
+  it("a positive long shot never lowers the risk-weighted headline (the anchor leaves it out)", () => {
+    // A skewed rest (its middle well below its best guess) and a long shot whose payoff varies on its own:
+    // anchored on the middle with the long shot at its chance, this lowered the headline (by a sixth here).
+    const skew = { low: 50, best: 100, high: 110 };
+    const rows = (extra: string) => [input("x1", skew), input("x2", skew), input("x3", skew), input("x4", skew), input("w", { low: 80, best: 100, high: 125 }), input("p", 0.0025, { format: "percent", single_event: true }), { id: "v", label: "v", formula: "x1 * x2 * x3 * x4 / 1000000" }, { id: "out", label: "out", formula: `v${extra}` }];
+    const lib = buildLibrary([model("a", rows("")), model("b", rows(" + p * 1000 * w"))], assumptions);
+    // The headline at a setting is the best guess × rw / middle (model.ts riskNode); best guesses 100 and 350.
+    const head = (id: string, best: number, i: number) => { const d = simulate(lib, lib.models.get(id)!, 4000)!; return (best * d.rw![i]) / (d.middle ?? d.q[9]); };
+    for (const i of [0, 5, 10]) expect(head("b", 350, i)).toBeGreaterThan(head("a", 100, i) * 0.99);
+    // At the default (a ≈ 1.5) a 1-in-400 chance counts at a small part of its odds: well under the best guess.
+    expect(head("b", 350, 5)).toBeLessThan(200);
+  });
+  it("a long shot whose chance has a range settles: every draw where it happens is in the stratum", () => {
+    // The chance is a formula over a wide input; stratified at its best guess, the draws with a higher chance
+    // happened outside the stratum at about 40 times the weight, and the average swung from seed to seed.
+    const rows = [input("v", { low: 80, best: 100, high: 125 }), input("r", { low: 0.0005, best: 0.0025, high: 0.0125 }, { format: "percent" }), { id: "p", label: "p", formula: "r", single_event: true }, { id: "out", label: "out", formula: "v + p * 100000 * v" }];
+    const lib = buildLibrary(["s1", "s2", "s3", "s4"].map((id) => model(id, rows)), assumptions);
+    const means = ["s1", "s2", "s3", "s4"].map((id) => simulate(lib, lib.models.get(id)!, 10000)!.mean);
+    expect(Math.max(...means) / Math.min(...means)).toBeLessThan(1.15);
+  });
+  it("a long shot that needs a likely success first (one key) is anchored with the success kept", () => {
+    // The success (70%) and the long shot (0.35%, only if it succeeds) share a draw. The part that needs the
+    // success is skewed (its middle below its best guess), the part that doesn't isn't: missing the success
+    // too in the anchor would set the middle on the failures alone, not where the model without it sets it.
+    const ev = { format: "percent", single_event: { with: "org" } };
+    const rest = [input("x", { low: 90, best: 100, high: 110 }), input("y", { low: 10, best: 100, high: 110 }), input("w", { low: 80, best: 100, high: 125 }), input("s", 0.7, ev)];
+    const shot = { id: "p", label: "p", formula: "s * 0.005", single_event: { with: "org" } };
+    const lib = buildLibrary([model("a", [...rest, { id: "out", label: "out", formula: "x / 4 + 0.75 * s * y" }]), model("b", [...rest, shot, { id: "out", label: "out", formula: "x / 4 + 0.75 * s * y + p * 10000 * w" }])], assumptions);
+    const a = simulate(lib, lib.models.get("a")!, 4000)!.middle!, b = simulate(lib, lib.models.get("b")!, 4000)!.middle!;
+    expect(a).toBeLessThan(0.95);
+    expect(b / a).toBeGreaterThan(0.97);
+    expect(b / a).toBeLessThan(1.03);
+  });
   it("events sharing a key happen together: with the charity at least whenever without it", () => {
     const ev = { format: "percent", single_event: { with: "law" } };
     const lib = buildLibrary([model("m", [input("with", 0.3, ev), input("without", 0.1, ev), { id: "out", label: "out", formula: "with - without" }])], assumptions);
