@@ -203,7 +203,8 @@ function plan(lib: Library, m: ResolvedModel, avIn?: Record<string, number>, edi
   const groups = new Set(specs.flatMap((s) => (s.group ? [s.group] : [])));
   // Its own stream, so stratifying a rare event leaves every other draw as it would be without it.
   const rareRandom = rng(hash(m.id) ^ 0x9e3779b9);
-  const rowsRead = [...bounds, ...rareIds];
+  // Every event sharing a rare key reads its chance from the draw (the success a long shot needs first too).
+  const rowsRead = [...bounds, ...events.filter((e) => e.key in rare).map((e) => e.id)];
   return { lib, m, av, edits, central, specs, bounds, events, rare, rareRandom, centralOff, rowsRead, groups, gauss, random };
 }
 
