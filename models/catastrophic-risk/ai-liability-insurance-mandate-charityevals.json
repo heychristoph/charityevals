@@ -405,8 +405,14 @@
       "section": "cost",
       "label": "Employer costs on top of pay (multiple)",
       "format": "number",
-      "formula": "@darkweb_ai_misuse.employer_cost_load",
-      "explainer": "Read from the shared figure the other reworked AI-safety idea models use (facts: darkweb_ai_misuse.employer_cost_load, 1.25, 1.2 to 1.4): about a quarter on top of pay for benefits and employer taxes, our estimate: {{row:employer_load}}."
+      "explainer": "Read from the shared figure the other reworked AI-safety idea models use (facts: darkweb_ai_misuse.employer_cost_load, 1.25, 1.2 to 1.4): about a quarter on top of pay for benefits and employer taxes, our estimate: {{row:employer_load}}.",
+      "value": {
+        "low": 1.2,
+        "best": 1.25,
+        "high": 1.4
+      },
+      "kind": "judgment",
+      "domain": "positive"
     },
     {
       "id": "actuary_cost",
@@ -1543,8 +1549,9 @@
       "section": "effect",
       "label": "Staff alumni: years each person works here inside the span",
       "format": "number",
-      "formula": "@ai_insurance_pay.fb_staff_years_per_person",
-      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.fb_staff_years_per_person), with its reasoning there: {{row:fb_staff_years_per_person}}."
+      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.fb_staff_years_per_person), with its reasoning there: {{row:fb_staff_years_per_person}}.",
+      "domain": "positive",
+      "formula": "@catastrophe.staff_years_per_person"
     },
     {
       "id": "fb_staff_people",
@@ -1559,16 +1566,18 @@
       "section": "effect",
       "label": "Staff alumni: share of their later field work-years the job adds",
       "format": "percent",
-      "formula": "@ai_insurance_pay.fb_staff_share_working",
-      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.fb_staff_share_working), with its reasoning there: the counterfactual career uplift only, {{row:fb_staff_share_working}}."
+      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.fb_staff_share_working), with its reasoning there: the counterfactual career uplift only, {{row:fb_staff_share_working}}.",
+      "domain": "share",
+      "formula": "@catastrophe.staff_share_working"
     },
     {
       "id": "fb_years_until_effect",
       "section": "effect",
       "label": "Staff alumni: years from the gift until their later work",
       "format": "number",
-      "formula": "@ai_insurance_pay.fb_years_until_effect",
-      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.fb_years_until_effect): {{row:fb_years_until_effect}}."
+      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.fb_years_until_effect): {{row:fb_years_until_effect}}.",
+      "domain": "positive",
+      "formula": "@catastrophe.staff_years_until_effect"
     },
     {
       "id": "fb_wait_discount",
@@ -1766,8 +1775,9 @@
       "section": "adjustments",
       "label": "Cap on the staff-alumni route, as a share of the value without it",
       "format": "percent",
-      "formula": "@ai_insurance_pay.alumni_cap_share",
-      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.alumni_cap_share), with its reasoning there: the owner's family rule, 9 December 2026, counts staff alumni only at a small cap, {{row:alumni_cap_share}}."
+      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.alumni_cap_share), with its reasoning there: the owner's family rule, 9 December 2026, counts staff alumni only at a small cap, {{row:alumni_cap_share}}.",
+      "domain": "share",
+      "formula": "@catastrophe.alumni_cap_share"
     },
     {
       "id": "alumni_cap_factor",

@@ -48,19 +48,6 @@
       "explainer": "The pay anchor for legal review (buying from and publishing about criminal markets, data-sharing agreements): the median annual wage of lawyers in the United States, $159,670 (May 2025). Observed. Counsel is bought as a fraction of a work-year."
     },
     {
-      "id": "employer_cost_load",
-      "domain": "positive",
-      "label": "Employer costs on top of pay (benefits, payroll taxes), as a multiple",
-      "format": "number",
-      "value": {
-        "low": 1.2,
-        "best": 1.25,
-        "high": 1.4
-      },
-      "kind": "judgment",
-      "explainer": "About a quarter on top of pay for benefits and employer taxes (our estimate, the same figure the reworked grant-evaluator and uplift models use): 1.25, from 1.2 to 1.4 for a small employer with health cover."
-    },
-    {
       "id": "pay_premium",
       "domain": "positive",
       "label": "Specialist pay against the median (multiple)",
@@ -72,32 +59,6 @@
       },
       "kind": "judgment",
       "explainer": "Analysts who read Russian-, Chinese- and English-language forums with operational-security skill, and engineers who build crawlers for hostile sites, are scarcer than the median information security analyst or developer; a small nonprofit also pays below industry. Our judgment, no published pay survey for this niche: 1.1, from 0.9 (nonprofit pay) to 1.5 (a commercial-firm salary)."
-    },
-    {
-      "id": "owner_build_share",
-      "domain": "positive",
-      "label": "The owner's time in the first year (build, pilot), in full-time years",
-      "format": "number",
-      "value": {
-        "low": 0.15,
-        "best": 0.3,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "explainer": "The owner designs and builds the first pipeline with agents himself (his planning assumption, no anchor beyond the grant-evaluator and uplift plans); his time is not paid but is counted in kind at an engineer's fair value (engineer_cost): about a third of a year at the best guess, from 0.15 to 0.6."
-    },
-    {
-      "id": "owner_run_share",
-      "domain": "positive",
-      "label": "The owner's time in each later year (direction, review of the series), in full-time years",
-      "format": "number",
-      "value": {
-        "low": 0.05,
-        "best": 0.1,
-        "high": 0.25
-      },
-      "kind": "judgment",
-      "explainer": "Reference class: the running time of the owner in the reworked grant-evaluator plan (a day a week, 0.15) and a part-time maintainer of an open-source tool; this series is reviewed monthly, not built, so less. About half a day a week at the best guess, from a day a month to a day and a quarter a week; counted in kind at an engineer's fair value."
     },
     {
       "id": "engineer_fte_year_1",
@@ -145,26 +106,6 @@
       "explainer": "The earlier plan's staffing, three analysts and evaluators who read Russian-, Chinese- and English-language forums and Telegram markets, track offerings, prices and buyers' feedback and test the tools against frontier and open-weight baselines (2 to 5; the commercial firms that cover these markets track a fast-growing volume: KELA counted a 200% rise in mentions of malicious AI tools on cybercrime forums in 2024). It is the yardstick the automation share is applied to, not a staffing."
     },
     {
-      "id": "automation_share",
-      "domain": "share",
-      "label": "Share of the collection, classification and tool testing that agents and pipelines do",
-      "format": "percent",
-      "value": {
-        "low": 0.4,
-        "best": 0.7,
-        "high": 0.9
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "The Use of Large Language Models (LLM) for Cyber Threat Intelligence (CTI) in Cybercrime Forums, arXiv:2408.03354",
-        "url": "https://arxiv.org/abs/2408.03354",
-        "quote": "The LLM system performed well, with an average accuracy score of 96.23%",
-        "note": "Quote as returned by the fetch of the abstract; precision 90%, recall 88.2%. Authors to check against the page.",
-        "retrieved": "2026-12-09"
-      },
-      "explainer": "The owner's plan is automated crawling, classification and tool testing, with analysts for review and legal only. Evidence for the classification part: an LLM system extracting information from conversations on XSS, Exploit.in and RAMP reached an average accuracy of 96.23% (average precision 90%, recall 88.2%) on a sample of daily conversations, the paper asking whether first-level analysts' extraction work can be done by the model (arXiv 2408.03354, abstract fetched); small open models also classify hacker-forum posts after fine-tuning (Future Internet 2025, search summary, to check against the page). For the testing part there is no benchmark of agents running and scoring criminal tools against baselines: agents can run a fixed task suite (compute below), but choosing what to test, interpreting a tool that half-works and finding new offerings on closed forums with sign-up barriers stay human work. Collection is also harder than classification: sites need accounts, defeat crawlers and change, and some model providers' safeguards refuse hacking content (a relevance filter built on LlamaGuard blocked far more hacking documents than a purpose-built one in one study, arXiv search summary, to check against the page), which is why fine-tuned or self-hosted models may be needed. So 70% of the work, from 40% (a half-automated series) to 90% (the owner's \"mostly automated\"). The rest is the human work in analyst_fte_later. Judgment; the owner's figure is the high end of the range."
-    },
-    {
       "id": "compute_year_1",
       "domain": "positive",
       "label": "AI compute for the build and first runs (US dollars)",
@@ -183,26 +124,6 @@
         "retrieved": "2026-12-09"
       },
       "explainer": "Our judgment: building the pipeline and validating it on a labelled sample means re-running classifiers and test suites several times. At published prices a classification run over a million posts of 1,500 tokens on Claude Haiku 5.5 in the Batch API costs about $75 for input (the table's $0.05 per million) and little for output; a tool-test run of 300,000 input and 30,000 output tokens costs about $0.90 on Claude Sonnet 5.5 ($2 and $10 per million) and about $1.80 as a frontier baseline on Claude Opus 5.5 ($4 and $20)."
-    },
-    {
-      "id": "compute_per_year",
-      "domain": "positive",
-      "label": "AI compute once running (US dollars a year)",
-      "format": "usd",
-      "value": {
-        "low": 8000,
-        "best": 30000,
-        "high": 150000
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "Anthropic, Claude API pricing (platform.claude.com/docs/en/about-claude/pricing)",
-        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-        "quote": "Claude Sonnet 5.5 | $2 / MTok | ... | $10 / MTok",
-        "note": "Claude Haiku 5.5 $0.10 / $0.50 per MTok ($0.05 / $0.25 in the Batch API, a 50 percent discount); Claude Opus 5.5 $4 / $20; Claude Sonnet 5.5 $2 / $10.",
-        "retrieved": "2026-12-09"
-      },
-      "explainer": "Our judgment, from published prices (the source): about 200 tool versions tested a year on 40 tasks each against a frontier baseline, at $0.90 for the tool-side run and $1.80 for the baseline, comes to about $22,000; classification of a few million posts adds under $1,000; re-runs, agent review passes and prompt iteration roughly add a half again, about $30,000. The low end is classification only on small models; the high end self-hosts fine-tuned models on rented GPUs because lab models refuse hacking content, and tests many more tools."
     },
     {
       "id": "data_licences_per_year",
@@ -238,19 +159,6 @@
       "explainer": "About 30 purchases a year at the best guess: WormGPT 4 sells at $50 a month or $220 for life (the register's report of Unit 42), AI-built ransomware kits at $400 to $1,200 (Anthropic's August 2025 report). Half this in the first year."
     },
     {
-      "id": "independent_evaluation_per_year",
-      "domain": "positive",
-      "label": "Third-party review of the series' methods and its release rules (US dollars a year)",
-      "format": "usd",
-      "value": {
-        "low": 10000,
-        "best": 25000,
-        "high": 60000
-      },
-      "kind": "judgment",
-      "explainer": "A safeguard against the owner's conflict of interest and against the hazard of publishing: an outside group, not the owner, checks a sample of the pipeline's labels and test results and the rules on what is held back, and publishes its findings. Anchor: a university group's part-time work on one validation study a year, as in the grant-evaluator plan. Our judgment."
-    },
-    {
       "id": "automated_quality",
       "domain": "positive",
       "label": "Quality of automated findings against analysts' own, as a multiple",
@@ -262,26 +170,6 @@
       },
       "kind": "judgment",
       "explainer": "Our judgment: classification by language models matched analysts closely on one forum sample (accuracy 96.23%, precision 90%, recall 88.2%, arXiv 2408.03354), but missed and mislabelled items, agents' reports on half-working tools and sampling of closed forums are less reliable than a specialist's, and decision makers may trust them less; analysts' review (review_fte) recovers most of it. 0.9 at the best guess, from 0.6 to 1.0 (no loss). No benchmark of agents testing criminal tools."
-    },
-    {
-      "id": "catastrophe_relevant_share",
-      "domain": "share",
-      "label": "Share of the market findings that bear on catastrophic risk",
-      "format": "percent",
-      "value": {
-        "low": 0.02,
-        "best": 0.1,
-        "high": 0.3
-      },
-      "kind": "judgment",
-      "source": {
-        "title": "CXOToday (7 October 2026), Hackers on the Dark Web are Shopping for AI Tools: Halcyon Report (on Halcyon's Ransomware Research Center, as shared by Axios)",
-        "url": "https://cxotoday.com/cybersecurity/hackers-on-the-dark-web-are-shopping-for-ai-tools-halcyon-report/",
-        "retrieved": "2026-12-08",
-        "quote": "their researchers did not find any evidence of criminals selling AI systems capable of running fully autonomous attacks",
-        "note": "Close to 4,000 posts across 77 Telegram channels, 20 dark-web forums and five underground markets, October 2025 to May 2026; ads for AI tools rose from under 50 a month to about 1,400 by February 2026."
-      },
-      "explainer": "The value counted is a cut in catastrophes that kill over a tenth of the world (Rethink Priorities' misuse preset), so the question is what share of what the market monitoring finds bears on an outcome that large. Only evidence that low-skill actors gain autonomous or self-propagating attack capability, or chemical or biological help, does; ransomware against hospitals and infrastructure, fraud, phishing and commodity malware are serious crime, not steps toward catastrophe, and their harm is in unmodelled_benefits_adj. Count of cases: none of the published market studies shows either. Halcyon's study of about 4,000 posts on 102 venues found no AI system sold that could run fully autonomous attacks (the source); Trend Micro found criminals reselling jailbreaks of mainstream models rather than training their own; Unit 42 found WormGPT 4 short of an automated attack pipeline; of the cases in Anthropic's August 2025 threat report (data extortion of 17 organisations run largely by Claude Code, North Korean employment fraud, ransomware sold for $400 to $1,200, fraud agents, an attempt on Vietnamese telecoms), one or two show attacks automated by an agent and none chemical or biological help. So the share is the chance the series catches the first such offering in its years, plus what its null findings tell misuse evaluators. 10%, our judgment, 2% to 30%, against a typical misuse project whose findings bear on catastrophe directly."
     },
     {
       "id": "open_weight_effort_share",
