@@ -50,11 +50,11 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 ### Biggest uncertainties
 
-- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%; the result moves from 0.0025 to 0.33.
-- **How much a typical dollar cuts the risk.** Rethink's figures run ten times either way; the misuse figure alone moves the result from 0.012 to 0.25.
-- **How much of the work counts as misuse work.** At none the result is 0.0090; at 8% of spending it is 0.12.
+- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%; the result moves from 0.0029 to 0.38.
+- **How much a typical dollar cuts the risk.** Rethink's figures run ten times either way; the misuse figure alone moves the result from 0.013 to 0.29.
+- **How much of the work counts as misuse work.** At none the result is 0.010; at 8% of spending it is 0.14.
 - **Whether Epoch's information makes AI safer or faster.** The speed-up harm runs from −1.5% to −18%, and the uptake from 0.3 to 1.2 of a typical project.
-- **The discount rate and the years a cut counts.** With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.24.
+- **The discount rate and the years a cut counts.** With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.31.
 
 ### What isn't modelled
 
@@ -66,7 +66,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit found one high finding and three medium ones, all fixed: clients' fees for commissioned work are now credited to the clients, the misuse share is taken over the work counted, the speed-up harm applies only to the part of the value it concerns, and a source link was corrected. Round 2 passed. Its medium finding, that fees paid across 2024 and 2025 were undercounted, was fixed, lowering the result by about a tenth, and a verification round checked the changes. Independent audits are in audits/epoch-ai-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done (audit round 6).
 
 ### Sources
 
