@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "the-humane-league",
   "owner": "charityevals",
-  "summary": "The Humane League's grants of 2025 ($4.26 million), each counted as what the recipients did with the money: $1.76 million to Open Wing Alliance groups abroad for corporate cage-free and broiler campaigns (credited with the grants' share of the alliance's 2025 wins outside the US: 216 new cage-free policies, restored pledges such as REWE's, 18 broiler policies implemented), $2.15 million to The Humane League UK (Tesco's and Aldi's space commitments for 240 million broilers a year, won in its year and delivered since, UK hens moved out of cages, and its part in a UK cage ban and in the legal case against fast-growing breeds, both counted at their chance), and $0.35 million to US policy groups (defending state cage-free sales laws against federal preemption, and local food-policy wins). Each grant buys a small share of wins that many groups share, and every branch rests on counts or chances we judged, so all are discounted for missing data. The US sales laws and the UK cage ban count their compliance costs from the regulators' own analyses, which are small next to the hens' and sows' gain in those two branches (about an eighth of the UK ban's and a twenty-fifth of the US laws', 0.3% of the result in all). The biggest uncertainties are how much more space does for a broiler of a fast-growing breed (the UK space commitments are the largest branch), THL UK's share of the supermarket campaigns, the long shot of the breed case, and the hens behind an average new pledge abroad.",
+  "summary": "The Humane League's grants of 2025 ($4.26 million), each counted as what the recipients did with the money: $1.76 million to Open Wing Alliance groups abroad for corporate cage-free and broiler campaigns (credited with the grants' share of the alliance's 2025 wins outside the US: 216 new cage-free policies, restored pledges such as REWE's, 18 broiler policies implemented), $2.15 million to The Humane League UK (Tesco's and Aldi's space commitments for 240 million broilers a year, won in its year and delivered since, UK hens moved out of cages, and its part in a UK cage ban and in the legal case against fast-growing breeds, both counted at their chance), and $0.35 million to US policy groups (defending state cage-free sales laws against federal preemption, and local food-policy wins). Each grant buys a small share of wins that many groups share, and every branch rests on counts or chances we judged, so all are discounted for missing data. Every pledge and law branch counts its compliance cost, from the regulators' own analyses for the laws and the shared cost of a cage-free hen-year or a Better Chicken Commitment bird for the pledges, valued as money lost by those who pay (docs/normalization.md 2.21); together about a fifth of the gain. The biggest uncertainties are how much more space does for a broiler of a fast-growing breed (the UK space commitments are the largest branch), THL UK's share of the supermarket campaigns, the long shot of the breed case, and the hens behind an average new pledge abroad.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: The Humane League's grants (Open Wing Alliance, THL UK, Animal Policy Alliance), 2025",
@@ -1548,17 +1548,11 @@
     },
     {
       "id": "owaacc_counterfactual_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "Pledges restored abroad: share that wouldn't have come yet without the work",
       "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.6
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment, one question per switch: would it have come this year anyway? The anchor, pressed pledges kept at 92% (the Open Wing Alliance's tracker, 2025 Fair and Fowl report) against 77% for all due cage-free pledges (the site's shared rate), gives (0.92 - 0.77) / 0.92, about 0.16, for an average pressed pledge. The switches credited here come from companies that had stalled or gone silent (REWE dropped its deadline; Best Western had gone quiet at about 70% cage-free), where pressure matters more than for a pledge already on track (THL UK's switches under passed UK deadlines take 0.2), so 0.3 (0.1-0.6). Each switch credited counts the shared years."
+      "formula": "@cage_free_counterfactual.cage_free_accountability_counterfactual",
+      "explainer": "Rule coalition-credit (9 Dec 2026): the one value for every cage-free accountability branch (@cage_free_counterfactual: 0.2, from 0.05 to 0.45): one question per switch, would it have come this year anyway. Pressed pledges are kept at 92% against 77% for all due cage-free pledges (the Open Wing Alliance's tracker, 2025 Fair and Fowl report), (0.92 - 0.77) / 0.92 = 0.16; the switches credited here come from companies that had stalled or gone silent (REWE dropped its deadline; Best Western had gone quiet at about 70% cage-free). Before: 0.3 (0.1 to 0.6)."
     },
     {
       "id": "owaacc_attribution_share_shared",
@@ -1741,17 +1735,11 @@
     },
     {
       "id": "ukacc_counterfactual_adj",
-      "domain": "share",
       "section": "adjustments",
       "label": "UK cage-free switches: share that wouldn't have come yet without the work",
       "format": "percent",
-      "value": {
-        "low": 0.05,
-        "best": 0.2,
-        "high": 0.5
-      },
-      "kind": "judgment",
-      "explainer": "Our judgment: most switches follow the 2025 pledge deadlines and would have come anyway, a little later; pressure moves the laggards (Iceland, at 29% cage-free in 2024, restored its pledge after THL UK's campaign). Anchor: pressed pledges kept at 92% against 77% for hens in general, (0.92 - 0.77) / 0.92 = 0.16."
+      "formula": "@cage_free_counterfactual.cage_free_accountability_counterfactual",
+      "explainer": "Rule coalition-credit (9 Dec 2026): the one value for every cage-free accountability branch (@cage_free_counterfactual: 0.2, from 0.05 to 0.45). Most UK switches follow the 2025 pledge deadlines and would have come a little later; pressure moves the laggards (Iceland, at 29% cage-free in 2024, restored its pledge after THL UK's campaign). Pressed pledges are kept at 92% against 77% for hens in general, (0.92 - 0.77) / 0.92 = 0.16. Unchanged in value."
     },
     {
       "id": "ukacc_attribution_share_shared",
@@ -2058,11 +2046,11 @@
       "format": "percent",
       "value": {
         "low": -0.3,
-        "best": -0.1,
+        "best": -0.08,
         "high": 0.05
       },
       "kind": "judgment",
-      "explainer": "Our judgment, as a share of the modelled result, anchored on the shared figure for eggs (@sad_factors.cage_crate_market_leakage_share: −10%, from Norwood and Lusk's 0.91 eggs per egg not bought): cage eggs a pledged buyer stops taking can be sold to others, and dearer cage-free eggs move a few buyers to chicken meat, more animals per calorie. For the broilers given more space (the largest branch), dearer chicken moves some buyers to other chicken or to pork, and fewer birds are raised for the same meat; the two roughly offset, so the range is widened both ways: −10%, from −30% to +5%.",
+      "explainer": "Our judgment, as a share of the modelled result, one figure for all branches (the largest, the UK's broilers, is not eggs): for the hens' branches it is the two shared egg figures, caged eggs still sold elsewhere (@sad_factors.egg_market_leakage_share, −9%) and dearer cage-free eggs moving buyers to chicken (@sad_factors.egg_to_chicken_substitution_share, −5%), −14% together; for the broilers given more space, dearer chicken moves some buyers to other chicken or to pork and fewer birds are raised for the same meat (the other broiler models' more-birds rows are −5% and −8%). Weighted by the branches' gains (the hens' branches at −14%, the broilers, about seven tenths of the gain, at about −5% to −8%) that is about −8%, from −30% to +5%, kept as one typed row because the hens are a minor part of the result.",
       "side_effect": "added"
     },
     {
@@ -2235,7 +2223,7 @@
       "section": "outcome",
       "label": "The rules' compliance costs, units of value (negative)",
       "format": "number",
-      "formula": "apadef_compliance_uov + ukban_compliance_uov",
+      "formula": "apadef_compliance_uov + ukban_compliance_uov + owanew_compliance_uov + owaacc_compliance_uov + ukacc_compliance_uov + owabcc_compliance_uov + ukbcc_compliance_uov + ukjr_compliance_uov",
       "unit": "uov"
     },
     {
@@ -2254,6 +2242,84 @@
       "formula": "branch_sads * (1 + unmodelled_benefits_adj)",
       "unit": "SADs",
       "explainer": "Other funders' money is in the resources behind each win (the attribution rows), so no funging step is taken off again."
+    },
+    {
+      "id": "payer_consumption_hic",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in rich countries (survey scale)",
+      "format": "usd",
+      "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
+      "explainer": "The site's European figure (UK household consumption per person on the survey scale), standing in for the rich countries' shoppers."
+    },
+    {
+      "id": "payer_consumption_lmic",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in low- and middle-income countries (survey scale)",
+      "format": "usd",
+      "formula": "@survey_consumption.lmy_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_world_median",
+      "explainer": "National-accounts household consumption per person of the low- and middle-income countries together, times the survey-to-accounts ratio (median of the site's countries): the scale the payers' loss is valued on (docs/normalization.md 2.21)."
+    },
+    {
+      "id": "owa_hic_share",
+      "domain": "share",
+      "section": "outcome",
+      "label": "Share of the Alliance's pledges abroad that are in rich countries (Europe, Japan, Australia), where the payers are",
+      "format": "percent",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment: the Alliance's members work in more than 80 countries, most of its wins in Latin America, Asia and Africa and a part in Europe and other rich countries; 30%, from 15% to 50%. Rich-country payers are valued at the site's European stand-in (UK household consumption on the survey scale)."
+    },
+    {
+      "id": "owanew_compliance_uov",
+      "section": "outcome",
+      "label": "New pledges abroad: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-(owanew_sads_2024 / @sad_factors.sads_per_hen_year_cage_to_aviary * @compliance_costs.cage_free_battery_cost_ratio + owanew_sads_2025 / @sad_factors.sads_per_hen_year_enriched_to_aviary) / owanew_evidence_adj * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * (owa_hic_share / payer_consumption_hic + (1 - owa_hic_share) * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic) * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + se_spillover + se_market)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain."
+    },
+    {
+      "id": "owaacc_compliance_uov",
+      "section": "outcome",
+      "label": "Pledges restored abroad: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-(owaacc_sads_2024 / @sad_factors.sads_per_hen_year_cage_to_aviary * @compliance_costs.cage_free_battery_cost_ratio + owaacc_sads_2025 / @sad_factors.sads_per_hen_year_enriched_to_aviary) / owaacc_evidence_adj * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * (owa_hic_share / payer_consumption_hic + (1 - owa_hic_share) * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic) * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + se_spillover + se_market)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain."
+    },
+    {
+      "id": "ukacc_compliance_uov",
+      "section": "outcome",
+      "label": "UK cage-free switches: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-ukacc_hens_switched * ukacc_discounted_years * ukacc_total_adj / ukacc_evidence_adj * 1 * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption_hic * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + se_spillover + se_market)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain. UK hens are out of enriched cages."
+    },
+    {
+      "id": "owabcc_compliance_uov",
+      "section": "outcome",
+      "label": "Broiler policies abroad: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-owabcc_broilers * owabcc_discounted_years * owabcc_total_adj / owabcc_evidence_adj * (owabcc_full_standard_share + (1 - owabcc_full_standard_share) * @compliance_costs.broiler_space_only_cost_share) * @compliance_costs.broiler_ecc_cost_per_bird_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * (owa_hic_share / payer_consumption_hic + (1 - owa_hic_share) * @compliance_costs.cost_price_level_lmic / payer_consumption_lmic) * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + se_spillover)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21): the broilers credited before the evidence adjustment, times the shared extra cost of a bird raised to the Better Chicken Commitment (@compliance_costs.broiler_ecc_cost_per_bird_eur; a bird under the space-only standard costs the share @compliance_costs.broiler_space_only_cost_share of it), valued as money lost by those who bear it (shared payer multiple times spending per person, log scale)."
+    },
+    {
+      "id": "ukbcc_compliance_uov",
+      "section": "outcome",
+      "label": "UK space commitments: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-ukbcc_chickens * ukbcc_share_not_yet_compliant * ukbcc_discounted_years * ukbcc_total_adj / ukbcc_evidence_adj * (@compliance_costs.broiler_space_only_cost_share) * @compliance_costs.broiler_ecc_cost_per_bird_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption_hic * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + se_spillover)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21): the broilers credited before the evidence adjustment, times the shared extra cost of a bird raised to the Better Chicken Commitment (@compliance_costs.broiler_ecc_cost_per_bird_eur; a bird under the space-only standard costs the share @compliance_costs.broiler_space_only_cost_share of it), valued as money lost by those who bear it (shared payer multiple times spending per person, log scale). The UK commitments are the space-only part."
+    },
+    {
+      "id": "ukjr_compliance_uov",
+      "section": "outcome",
+      "label": "UK breed case: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-uk_broilers * ukjr_p_win * ukjr_discounted_years * ukjr_total_adj / ukjr_evidence_adj * (1) * @compliance_costs.broiler_ecc_cost_per_bird_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption_hic * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + se_spillover)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21): the broilers credited before the evidence adjustment, times the shared extra cost of a bird raised to the Better Chicken Commitment (@compliance_costs.broiler_ecc_cost_per_bird_eur; a bird under the space-only standard costs the share @compliance_costs.broiler_space_only_cost_share of it), valued as money lost by those who bear it (shared payer multiple times spending per person, log scale). The case would end fast-growing breeds: the full standard."
     },
     {
       "id": "sads_per_dollar",

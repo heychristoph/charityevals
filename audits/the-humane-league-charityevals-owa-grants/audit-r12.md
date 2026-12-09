@@ -1,0 +1,24 @@
+# Audit: the-humane-league-charityevals-owa-grants, round 12 (verification of rules coalition-credit and pledge-cost)
+Result: 0.6837 ced/$ = 0.004046 years of healthy life per 1,000 dollars (range 7.733e-4 – 0.01690, 2% of draws at or below zero, as audit-model prints them: the page's); ranked animal-welfare median about 0.0015 (x2.7). Headline on main 9fde95c3 0.005017 (round 11) -> 0.004046 (-19%, pledge-cost; coalition-credit moved only the `owaacc_` and `ukacc_` counterfactuals from 0.3 and 0.2 to the shared 0.2, a net change under 1%). Compliance costs now -0.162 of 0.855 ced/$ gross (-19%): UK space commitments 62% of them, new pledges abroad 25%, restored pledges 5%, UK breed case 2%, the two laws 1.7%.
+Verdict: fail
+Model-sha: a463853b0fd50b15a00f821e0f95d2fed95e20be2a1b99e7fc82706e453a2db4
+Rules: 0.14.0
+Scope: `git diff 9fde95c3..HEAD` on the model (the write-up is unchanged). `owaacc_counterfactual_adj` and `ukacc_counterfactual_adj` read `@cage_free_counterfactual.cage_free_accountability_counterfactual` (0.2); `owanew_` and `owabcc_counterfactual_adj` chain to it (abroad: the pledge-stage law cut is 1, as the rule says). Six new cost rows plus `ukacc_`, `ukbcc_`, `ukjr_` checked branch by branch against their SAD rows: same counts, discounted years and total_adj, divided by the evidence step, UK branches at UK spending (`payer_consumption_hic`), abroad split by `owa_hic_share` (0.3) between the UK stand-in and LMIC spending, broilers at the full or space-only share of `broiler_ecc_cost_per_bird_eur`, hens at the battery ratio (UK hens out of enriched cages at 1). Cost rows take (1 + `se_spillover` + `se_market`) for hens and (1 + `se_spillover`) for broilers; `compliance_uov` sums all eight rows; `ced_from_uov` was already read by `ced_per_donor_dollar`. No overlap with `ukban_` and `apadef_compliance_uov` (laws, unchanged). Invariants pass.
+Preflight: passes (no blocking line, as on main). New medium (absent on main): `peer-mention` on `payer_consumption_hic`.
+Previous round: round 11 passed (no open high or medium).
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | medium | presentation | `payer_consumption_hic` explainer | Compares with Animal Policy International's model ("as in Animal Policy International's model"); preflight `peer-mention`, absent on main. | preflight | Drop the clause: "The site's European figure (UK household consumption per person on the survey scale), standing in for the rich countries' shoppers." | none |
+| 2 | medium | presentation | model `summary`, write-up "How the model works" and "What drives the result" | Text no longer matches the rows. (a) "The US sales laws and the UK cage ban count their compliance costs ... (0.3% of the result in all)" and "the compliance costs of the UK cage ban and the US preemption work are small": every pledge branch now carries a cost too, and costs are 19% of the gain (the laws 1.7% of that). (b) "Pledges restored abroad: ... of which 30% wouldn't have switched yet": now 20% (`owaacc_counterfactual_adj`); "a fifth of them sooner" for the UK switches is right. (c) Nothing names the new cost rows or the payers (UK stand-in and LMIC consumption). | model summary, write-up, `ced_from_uov` -0.162 | Summary: "Every pledge and law branch counts its compliance cost, from the regulators' analyses for the laws and the shared cost of a cage-free hen-year or a Better Chicken Commitment bird for the pledges, about a fifth of the gain." Write-up: restored-pledges bullet `{{row:owaacc_counterfactual_adj}}`; a "Compliance costs" bullet naming the payers; "What drives the result": add the shared cost per hen-year and bird and the LMIC payer figures. | none |
+| 3 | low | missing-adjustment | `se_market` | The egg figures (-9% leakage, -5% substitution) apply only to hens' branches by the rule; this one typed -10% row is applied to every branch, including the UK broilers (69% of the gain), which the explainer says offset at -5% to -8% on their own. The weighted figure is near -8%, not -10%. Kept bundled by decision, so the range is the fix. | `se_market` explainer | Either keep and say "about -8%" in the explainer or split into `se_leakage_share`, `se_substitution_share` (hens' branches) and a broiler more-birds row (-8%), as the other models do. | about +2% |
+
+## Sources checked
+| Row | URL | Status | Note |
+|---|---|---|---|
+| shared cost facts | facts/compliance_costs.json | read | decisions not reopened; no value clearly wrong |
+
+## Drivers
+`daly_per_sad`, `mobiliser_share`, `win_years_counted`, `missing_data_discount`, `chicken_vs_person`; `sads_per_broiler_space_only` (the UK space commitments); the cost inputs `cage_free_cost_per_hen_year_eur`, `broiler_ecc_cost_per_bird_eur`.
+
+Sanity check: 0.0040, 2.7x the ranked animal-welfare median, 2% of draws at or below zero; plausible.

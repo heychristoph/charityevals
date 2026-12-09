@@ -22,7 +22,8 @@ One model on the site's corporate-campaign template, with two branches. Cost is 
 - **Producer switches**: about {{row:prod_hens_cumulative}} hens in the shifts that producers Lever helped had decided on by the end of 2024, spread over about {{row:prod_years}} years of the work. Lever's own sources disagree. Its post counts 3 to 4 million hens to late 2025, plans included, while its producer page gives 15 thousand hens moved in 2025. The first phases of its named shifts (Huat Lai, Sundaily, WMU, Kasemchai) come to about a million hens. We judge that {{row:prod_counterfactual_adj}} of these switches come from Lever's help rather than from buyers' pledges alone. A switch to a cage-free barn usually supplies buyers that have pledged, so the policies branch gives up the share of its hens that a later switch is credited with.
 - **Pledges kept**: the site's one shared rate of cage-free pledges kept, {{row:egg_implementation_adj}}, as in every corporate-campaign model. Trackers that count by commitment give Asia 58% of pledges due by 2025 kept, against 64% worldwide (February 2026), and a 2025 tracker of 95 companies in five Asian countries found few fully on track. That evidence is in the shared rate's note, for a regional rate if the site adopts one.
 - **Credit**: Lever's share among the groups working on the same companies, {{row:egg_attribution_share_shared}} for the policies (Sinergia Animal, Act For Farmed Animals, Humane Society International and Global Food Partners work on some of them in South-East Asia), and the site's mobiliser's share, since companies and farms pay for the change. What would have come anyway is the years a won reform counts, so it isn't cut a second time.
-- **Side effects**: wider gains from new barns (+10% of the hens' gain), caged eggs sold to other buyers (the shared −10%), and the extra greenhouse gases of cage-free hens, which eat more feed per egg, as a harm.
+- **Side effects**: wider gains from new barns (+10% of the hens' gain), caged eggs sold to other buyers ({{row:se_leakage_share}}) and dearer eggs moving buyers to chicken ({{row:se_substitution_share}}), and the extra greenhouse gases of cage-free hens, which eat more feed per egg, as a harm.
+- **Compliance cost**: the hen-years credited, at the shared cost of a cage-free hen-year (more for hens in battery cages), valued as money lost by the shoppers who pay (docs/normalization.md 2.21). Most of the hens are in low- and middle-income countries, so the payers' spending per person is those countries' average and the cost is scaled by the shared price level there; only the share in Hong Kong and the rest of the world ({{row:hic_hen_share}}) is paid at the UK stand-in's spending. It takes most of the hens' gain, so the sign of the result is uncertain.
 
 The year's spending is set against the year's wins, so the next dollar counts at Lever's own next-dollar figure, {{row:marginal_vs_past_average}}. Lever says its cage-free work is short of money and could use $0.5 to 0.8 million more a year. But it is well funded for its size. It held about three years of its own programme spending in net assets at the end of 2024 ($3.0 million). Its supporting charity granted it $1.71 million in 2025 and held $4.5 million more. And part of the next dollar goes to cage-free broiler work in China, which is new.
 
@@ -31,6 +32,7 @@ The year's spending is set against the year's wins, so the next dollar counts at
 - The site-wide sliders: the mobiliser's share, the years a won reform counts, how bad a day of a hen's suffering is, and how much an unmeasured result counts.
 - How many hens the year's new policies cover.
 - How many of the policies companies keep, and how much of Lever's company line is cage-free work.
+- The cage-free cost of a hen-year, the price level and spending of the low- and middle-income countries where the shoppers who pay live, and the payer multiple: they now swing the sign of the result.
 
 ### Biggest uncertainties
 
@@ -44,7 +46,7 @@ The year's spending is set against the year's wins, so the next dollar counts at
 - The $1,133,000 restricted grant to a charity in Ireland (53% of 2024 programme spending).
 - Aquaculture, seafood standards and food waste work: Lever claims 650 million fish in improved systems in 2025, mostly from work after 2024, and no shared figure prices those changes.
 - Cage-free broiler policies in China, begun in 2025: seven policies covering about 15 million birds a year, by Lever's count.
-- Public health effects of cage-free systems, and higher egg prices for consumers.
+- Public health effects of cage-free systems.
 
 ### How this model was checked
 

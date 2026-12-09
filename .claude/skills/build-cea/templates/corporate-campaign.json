@@ -178,6 +178,23 @@
       "explainer": "TEMPLATE: the shared figure for the change (facts/sad_factors.json: battery cage to aviary 2024 SADs; enriched cage to aviary, broiler BCC, shrimp stunned 2025 SADs). A new change gets a new fact with sources and a `change` note; never put a SAD figure inline or adapt the shared one. Set the species section to match, with the ced row's version the figure's."
     },
     {
+      "id": "payer_consumption",
+      "section": "effect",
+      "label": "Spending per person of the people who pay",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024",
+      "explainer": "TEMPLATE: spending per person of the shoppers who pay the dearer eggs, valued on their scale (docs/normalization.md 2.21): the US figure here; Europe @united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr; low- and middle-income @survey_consumption.lmy_na_consumption_per_person_2024 * @survey_consumption.survey_to_na_world_median (with the cost scaled by @compliance_costs.cost_price_level_lmic)."
+    },
+    {
+      "id": "compliance_uov_per_hen_year",
+      "section": "effect",
+      "label": "A pledge's compliance cost per hen-year, in units of value (negative)",
+      "format": "number",
+      "unit": "uov / hen-year",
+      "formula": "-@compliance_costs.cage_free_battery_cost_ratio * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 / payer_consumption * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple",
+      "explainer": "TEMPLATE: a pledge's compliance cost (docs/normalization.md 2.21, as for a won law: customers pay): the shared cost of a cage-free hen-year (battery-cage hens at @compliance_costs.cage_free_battery_cost_ratio times the enriched-cage gap; enriched-cage hens at 1), on the payers' scale. A broiler campaign uses @compliance_costs.broiler_ecc_cost_per_bird_eur per bird instead; a shrimp or other change gets its own sourced fact."
+    },
+    {
       "id": "years_of_impact",
       "section": "effect",
       "label": "Years a won reform counts before it would have come anyway",
@@ -294,6 +311,32 @@
       "explainer": "TEMPLATE: the shared missing-data step (docs/normalization.md 2.12). Keep $missing_data_discount when this branch's outcome rests on the research literature or on judgment rather than on this charity's own data: reach that is a judgment (spending over an assumed cost per person, no count of its own), an effect that is a judgment, or a programme with no outcome data built from the literature on its kind of work. Set the formula to 1 only when the charity's own count of who got the intervention meets an effect measured with a credible counterfactual (its own controlled evaluation, or trials of the same intervention delivered the same way, dose and population), and say which here."
     },
     {
+      "id": "se_leakage_share",
+      "section": "adjustments",
+      "label": "Side effect: caged eggs sold elsewhere, as a share of the hens' gain",
+      "format": "percent",
+      "formula": "@sad_factors.egg_market_leakage_share",
+      "side_effect": "added",
+      "explainer": "TEMPLATE: the shared figure for an egg campaign (@sad_factors.egg_market_leakage_share, negative: caged eggs still sold to other buyers). For a pork campaign use @sad_factors.pork_market_leakage_share; for broilers neither (the broiler branch has its own more-birds row, docs/normalization.md 2.21)."
+    },
+    {
+      "id": "se_substitution_share",
+      "section": "adjustments",
+      "label": "Side effect: dearer cage-free eggs moving buyers to chicken, as a share of the hens' gain",
+      "format": "percent",
+      "formula": "@sad_factors.egg_to_chicken_substitution_share",
+      "side_effect": "added",
+      "explainer": "TEMPLATE: the shared figure for an egg campaign (@sad_factors.egg_to_chicken_substitution_share, negative); egg branches only."
+    },
+    {
+      "id": "unmodelled_benefits_adj",
+      "section": "adjustments",
+      "label": "Side effects on the hens' gain",
+      "format": "percent",
+      "formula": "se_leakage_share + se_substitution_share",
+      "explainer": "The two side effects above, each read through the side-effects slider."
+    },
+    {
       "id": "total_adj",
       "section": "adjustments",
       "label": "All adjustments combined",
@@ -302,11 +345,28 @@
       "explainer": "The product of the adjustments above."
     },
     {
+      "id": "compliance_uov",
+      "section": "outcome",
+      "label": "Pledges' compliance costs, units of value (negative)",
+      "format": "small",
+      "formula": "animals_affected_per_year * discounted_years * compliance_uov_per_hen_year * cost_adj * (1 + unmodelled_benefits_adj)",
+      "unit": "uov",
+      "explainer": "The hen-years credited, carrying every step their benefit carries but the evidence adjustment (cost_adj), times the cost of each; leakage and substitution scale the cost as they scale the hens' gain."
+    },
+    {
+      "id": "cost_adj",
+      "section": "adjustments",
+      "label": "Adjustments the cost carries (all but the evidence adjustment)",
+      "format": "percent",
+      "formula": "counterfactual_adj * attribution_share * implementation_adj * missing_data_adj",
+      "explainer": "The cost of the hen-years credited follows the same credit, counterfactual, delivery and missing-data steps as their benefit, but not the evidence adjustment, which is about how far the benefit per hen holds up (docs/normalization.md 2.21)."
+    },
+    {
       "id": "outcome_total",
       "section": "outcome",
       "label": "SADs averted",
       "format": "number",
-      "formula": "animals_affected_per_year * discounted_years * sads_per_animal_year * total_adj",
+      "formula": "animals_affected_per_year * discounted_years * sads_per_animal_year * total_adj * (1 + unmodelled_benefits_adj)",
       "unit": "SADs"
     },
     {
@@ -381,11 +441,28 @@
       "explainer": "Ambitious Impact's species weight (2024 SADs, the version of the shared figure above) taken out and Rethink Priorities' (relative to a chicken) put in. The formula is the standard one; don't edit it except the version, which must match the SAD figure's."
     },
     {
+      "id": "compliance_uov_per_donor_dollar",
+      "section": "species",
+      "label": "Pledges' compliance costs per dollar you give, units of value (negative)",
+      "format": "small",
+      "unit": "uov / $",
+      "formula": "compliance_uov / cost_total * donor_cost_share * marginal_vs_past_average",
+      "explainer": "The cost per programme dollar carried to the dollar you give by the same donor steps as the animals' days (the donor's share of the cost and the next dollar)."
+    },
+    {
+      "id": "ced_from_uov",
+      "section": "species",
+      "label": "Compliance costs, in chicken-equivalent pain days per dollar you give (negative)",
+      "format": "number",
+      "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
+      "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6): the headline multiplies the unit's conversion back, so the people's cost reaches healthy years through the shared money conversion, not the animal one."
+    },
+    {
       "id": "ced_per_donor_dollar",
       "section": "species",
       "label": "Chicken-equivalent pain days averted per dollar you give",
       "format": "small",
-      "formula": "ced_chicken",
+      "formula": "ced_chicken + ced_from_uov",
       "unit": "chicken pain days / $",
       "explainer": "Every species, already in chicken pain days."
     }

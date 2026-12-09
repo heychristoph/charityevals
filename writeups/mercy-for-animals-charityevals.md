@@ -22,17 +22,20 @@ Companies that pledged to go cage-free, or to adopt the Better Chicken Commitmen
 
 The model uses the site's corporate-campaign template, with four branches.
 
-- **Hens.** MFA counts 125 million hens out of cages in 2024. These hens are already delivered, and a switch comes about three years after the spending that won it. So we set them against the spending of 2015–2021, about three and a half years of 2024's spending in real terms. MFA's three largest years, 2022–2024, buy hens that aren't in the 2024 count yet. That gives {{row:hen_switches_per_year}} hens a year at 2024's level of spending.
-  - We judge that {{row:hen_counterfactual_adj}} of the switches weren't caused by state laws or by demand that would have come anyway.
+- **Hens.** MFA counts 125 million hens out of cages in 2024. These hens are already delivered, and a switch comes about three years after the spending that won it. So we set them against the spending of 2015–2021, about three and a half years of 2024's spending in real terms. MFA's three largest years, 2022–2024, buy hens that aren't in the 2024 count yet. The 125 million is a stock of hens under every policy MFA touched in any role, about the size of the whole US cage-free flock, so the flow is capped at the share of all pledge-driven switches a year (about 15 million across the US, Canada, Brazil, Mexico and India, partly unsourced) that MFA touched. That gives {{row:hen_switches_per_year}} hens a year at 2024's level of spending.
+  - We judge that {{row:hen_counterfactual_adj}} of the switches weren't brought by a state law instead of the pledge.
   - We credit MFA with {{row:hen_attribution_share_shared}} among the groups behind the policies.
   - We count the hens at {{row:hen_evidence_adj}} because a hen at a cage-free supplier may also be counted at its buyer, and the figure is rounded. Other groups' share, hens that would have left cages anyway and the missing measurement each have their own step, so this one cuts for nothing else.
 - **Broilers.** MFA counts 650 million chickens a year in the US and Canada under policies it helped win. These are birds under commitments, not yet delivered, so we spread them over the ten years of campaigns (2015–2024). Average real spending over those years was {{row:average_spend_vs_year}} of 2024's. Each bird counts at the shared figure for the Better Chicken Commitment, times the site's shared rate of broiler pledges kept. MFA's share among the groups is {{row:br_attribution_share_shared}}.
 - **Shrimp.** The two retailers' policies cover 5.9 billion shrimp a year, by MFA's own posts. We count electrical stunning at the shared figure per shrimp, with our judgment of the share of pledges kept.
 - **Transfarmation.** Nine farms changed over in six years, each raising about {{row:tf_broilers_per_farm}} broilers a year. Only {{row:tf_not_replaced}} of those birds are counted, because the integrators contract the rest elsewhere.
 
+- **Compliance cost.** The hen-years and broilers credited, at the shared cost of a cage-free hen-year or a Better Chicken Commitment bird, valued as money lost by the shoppers who pay (docs/normalization.md 2.21).
+
 Each won change counts the site's years a won reform counts, discounted for the wait. Side effects go through the side-effects slider:
 
-- some caged eggs are sold elsewhere;
+- some caged eggs are sold elsewhere ({{row:se_leakage_share}});
+- dearer cage-free eggs move a few buyers to chicken ({{row:se_substitution_share}});
 - the switches spread to other buyers;
 - slower-growing chickens need more birds per kilogram.
 
@@ -47,6 +50,7 @@ The cage-free and broiler policies were won by coalitions. MFA's credit is its o
 - The site-wide sliders: a chicken against a person, the years a won reform counts, how much an unmeasured result counts, and the mobiliser's share.
 - MFA's share among the groups behind the cage-free policies, and how many of the switches the laws or demand would have brought anyway.
 - The shared figure per hen, and the three-year wait that sets which years' spending the hens are counted against.
+- The compliance cost of the pledges: the shared cost of a cage-free hen-year and of a broiler, and who pays it.
 
 ### Biggest uncertainties
 
@@ -60,7 +64,6 @@ The cage-free and broiler policies were won by coalitions. MFA's credit is its o
 - The investigations' own effects beyond the campaigns, such as public attitudes and a Brazilian slaughterhouse that closed.
 - Transfarmation's policy and narrative work.
 - Pigs and calves out of crates. These are reported only for 2025.
-- Buyers' higher egg and chicken prices. No corporate-pledge model on the site counts these, so this result is a little high.
 
 ### How this model was checked
 

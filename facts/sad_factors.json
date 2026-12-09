@@ -480,25 +480,60 @@
       "explainer": "Of the companies that pledge to meet the Better Chicken Commitment or European Chicken Commitment (slower-growing breeds, more space, better slaughter), the share expected to deliver it. The suffering it averts (sads_per_broiler_bcc) is mostly the slower-growing breed, so a company that meets every criterion but the breed counts for little here. Few pledges have been met: by 2025 only three of more than 410 European companies had met every criterion including the breed, in 2026 eighteen UK restaurant chains left the commitment for an industry scheme with no breed requirement, and US signers describe their status as 'all but breed'. Some breed changes are happening anyway, mostly where a whole national industry or its retailers move together (Norway, Dutch supermarkets, two French brands), and most deadlines (2026) have only just passed. So our judgment is 20%, from 8% to 40%, below the 30% ACE uses (The Humane League, Animal Welfare Observatory), which predates the 2026 withdrawals. Every model that credits a broiler pledge reads it in our view; each evaluator's own figure stays in the evaluator view."
     },
     {
-      "id": "cage_crate_market_leakage_share",
+      "id": "egg_market_leakage_share",
       "domain": "signed",
-      "label": "Caged eggs and crated pork sold to other buyers after a cage-free or crate-free win, as a share of the animals' gain",
+      "label": "Caged eggs still sold to other buyers after a cage-free win, as a share of the hens' gain",
       "unit": "share",
       "format": "percent",
       "value": {
-        "low": -0.25,
-        "best": -0.1,
-        "high": 0
+        "low": -0.2,
+        "best": -0.09,
+        "high": -0.03
       },
       "kind": "judgment",
       "source": {
-        "title": "charityevals' judgment, anchored on Norwood and Lusk (2011), Compassion, by the Pound, figure 8.2 (production_response)",
+        "title": "charityevals' judgment, anchored on Norwood and Lusk (2011), Compassion, by the Pound, figure 8.2 (production_response_eggs)",
         "url": "https://reducing-suffering.org/comments-on-compassion-by-the-pound",
         "page": "Figure 8.2",
-        "note": "Norwood and Lusk put the fall in egg production at 0.91 eggs per egg not bought: about 9% of the cage eggs a buyer stops taking are still produced and sold to others at a lower price. Pork's 0.74 and the short run (cage barns already built) widen the low end to −25%.",
-        "retrieved": "2026-11-16"
+        "note": "One minus @sad_factors.production_response_eggs (0.91, from 0.97 to 0.8): -(1 - 0.91) = -9%, from -3% to -20%. Stored, as facts hold no formulas.",
+        "retrieved": "2026-12-09"
       },
-      "explainer": "When a buyer or a state stops taking caged eggs or crated pork, some of it is still produced and sold to other buyers for a while, so fewer animals leave cages and crates than the win covers; dearer cage-free eggs move a few buyers to chicken meat (more animals per calorie), while fewer eggs bought offsets part. Norwood and Lusk's elasticities (0.91 eggs per egg, 0.74 for pork; @sad_factors.production_response) put the eggs still sold elsewhere at about 9%. A harm, so negative: −10%, from −25% to 0."
+      "explainer": "When a buyer stops taking caged eggs, some are still produced and sold to other buyers for a while (Norwood and Lusk: a fall of 0.91 eggs per egg not bought), so fewer hens leave cages than the win covers: -(1 - production_response_eggs) = -9%, from -20% (the short run, barns already built) to -3%. A harm, so negative. The dearer eggs' move to chicken is egg_to_chicken_substitution_share. Replaces the bundled cage_crate_market_leakage_share (-10%, -25% to 0) on every egg branch."
+    },
+    {
+      "id": "pork_market_leakage_share",
+      "domain": "signed",
+      "label": "Crated pork still sold to other buyers after a crate-free win, as a share of the sows' gain",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": -0.4,
+        "best": -0.26,
+        "high": -0.1
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment, anchored on Norwood and Lusk (2011), Compassion, by the Pound, figure 8.2 (production_response_pork)",
+        "url": "https://reducing-suffering.org/comments-on-compassion-by-the-pound",
+        "page": "Figure 8.2",
+        "note": "One minus @sad_factors.production_response_pork (0.74, from 0.85 to 0.6): -26%, from -10% to -40%. Stored, as facts hold no formulas.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "As egg_market_leakage_share, for pork: Norwood and Lusk's 0.74 pounds of pork production per pound not bought leaves 26% sold elsewhere: -(1 - production_response_pork) = -26%, from -40% to -10%. The old shared -10% was the egg figure applied to pork."
+    },
+    {
+      "id": "egg_to_chicken_substitution_share",
+      "domain": "signed",
+      "label": "Dearer cage-free eggs moving buyers to chicken meat, as a share of the hens' gain",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": -0.12,
+        "best": -0.05,
+        "high": 0
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment (no study of egg-to-chicken switching found; USDA ERS's old cross-price elasticity of egg quantity with chicken price, 0.62, is unverified): cage-free costs raise the price of eggs by 10 to 13% (the cost of a hen-year over the retail value of 300 eggs); at a demand elasticity of -0.2 that is about 2% fewer egg meals, of which about a third become chicken meals. A chicken meal costs about 0.10 SADs (sads_per_meal_replaced 0.0898, in the same units) against 0.04 for a cage-free hen's egg meal: about 6 meals per hen-year at a net 0.06 each, 0.36 of the 7.84 SADs a hen-year gains: -5%, from -12% to 0. A harm, so negative. Read on egg (hen) branches only; broiler branches keep their own more-birds rows."
     },
     {
       "id": "meal_sads_share_fish",

@@ -9,7 +9,7 @@
   "estimate_basis": "past_average",
   "charity": "aspca",
   "owner": "charityevals",
-  "summary": "The ASPCA's farm animal welfare team, a small part of its $422m spending in 2025 (about $8m with its share of public education, our judgment), lobbied against federal and state rollbacks of the laws that keep hens out of cages and sows out of crates, and pushed shoppers, farmers and producers toward higher-welfare products and in-ovo sexed eggs. Defending the laws also keeps their compliance costs (the regulator's figure for California's Proposition 12, about $300 million a year net of retailers' margin), which at the site's values outweigh the animals' gain, so the result is below zero in expectation, about −0.0004 years of healthy life per $1,000. Both are small per dollar: the defence is shared with a coalition in which the ASPCA's own spending (about $1.5m of lobbying and outreach) is a small part, its 2025 work removed only a share of the override risk, and its large reserves make the next dollar worth less than the average. The biggest uncertainties are that cost, the share of the risk the opposition removed, how many hens and sows would go back into cages if the laws fell, the coalition's total spending and the share of the ASPCA's policy spending that goes on farm animals, which the accounts don't give; the result is mostly uncertainty, spanning several orders of magnitude, and both branches are discounted for missing outcome data.",
+  "summary": "The ASPCA's farm animal welfare team, a small part of its $422m spending in 2025 (about $8m with its share of public education, our judgment), lobbied against federal and state rollbacks of the laws that keep hens out of cages and sows out of crates, and pushed shoppers, farmers and producers toward higher-welfare products and in-ovo sexed eggs. Defending the laws and moving shoppers to cage-free eggs also have compliance costs (the regulator's figure for California's Proposition 12, about $300 million a year net of retailers' margin, and the shared extra cost of a cage-free hen-year), valued as money lost by the people who pay; at the site's values they are a small part of the animals' gain, so the result is a small gain, about {{result}} years of healthy life per $1,000. Both are small per dollar: the defence is shared with a coalition in which the ASPCA's own spending (about $1.5m of lobbying and outreach) is a small part, its 2025 work removed only a share of the override risk, and its large reserves make the next dollar worth less than the average. The biggest uncertainties are those costs, the share of the risk the opposition removed, how many hens and sows would go back into cages if the laws fell, the coalition's total spending and the share of the ASPCA's policy spending that goes on farm animals, which the accounts don't give; the plausible range is {{range}}, and both branches are discounted for missing outcome data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: ASPCA farm animal welfare (defending state cage and crate laws, higher-welfare market work, 2025)",
@@ -73,7 +73,7 @@
       "explainer": "charityevals' standard step for every animal model. The shared SAD figures are Ambitious Impact's, which count each species' pain as a share of a person's with its own species weights. Here those weights come out and Rethink Priorities' go in, so every species is counted in days of a chicken's disabling pain. How a chicken compares with a person is the one animal slider."
     }
   ],
-  "story": {"sentence":"$1,000 defends laws that keep hens out of cages and sows out of crates, sparing animals **{1000 * (ced_chicken + ced_pig)} days of suffering**, but making food cost more.","steps":[{"total":"1000|$","text":"given to the ASPCA for farm animal work"},{"op":"× {ced_chicken + ced_pig}","text":"days of animals' suffering spared per dollar, counted in hens' days"},{"total":"1000 * (ced_chicken + ced_pig)","text":"days of suffering spared"},{"op":"− {-1000 * (ced_from_uov + ced_from_tco2e)}","text":"less what paying for the laws costs people and the cage-free hens' extra emissions, in the same days"},{"total":"1000 * ced_per_donor_dollar","text":"days of suffering spared, net"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"days of a hen's suffering equal a year of healthy life"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
+  "story": {"sentence":"$1,000 defends laws that keep hens out of cages and sows out of crates, sparing animals **{1000 * (ced_chicken + ced_pig)} days of suffering**, but making food cost more.","steps":[{"total":"1000|$","text":"given to the ASPCA for farm animal work"},{"op":"× {ced_chicken + ced_pig}","text":"days of animals' suffering spared per dollar, counted in hens' days"},{"total":"1000 * (ced_chicken + ced_pig)","text":"days of suffering spared"},{"op":"− {-1000 * (ced_from_uov + ced_from_tco2e)}","text":"less what paying for the laws and for cage-free eggs costs people and the cage-free hens' extra emissions, in the same days"},{"total":"1000 * ced_per_donor_dollar","text":"days of suffering spared, net"},{"op":"÷ {1000 * ced_per_donor_dollar / result}","text":"days of a hen's suffering equal a year of healthy life"},{"total":"result|y","text":"years of healthy life per $1,000"}]},
   "rows": [
     {
       "id": "pec_spend",
@@ -758,16 +758,33 @@
       "section": "adjustments",
       "label": "Side effect: caged eggs and crated pork sold elsewhere, as a share of the animals' gain",
       "format": "percent",
-      "explainer": "The shared figure: when buyers or states stop taking caged eggs or crated pork, some of it is sold elsewhere for a while (Norwood and Lusk's 0.91 eggs per egg not bought leaves about 9%), and dearer cage-free eggs move a few buyers to chicken meat. A harm, so negative: −10%, from −25% to 0.",
+      "explainer": "The shared figures by species: when buyers or states stop taking caged eggs or crated pork, some is still produced and sold elsewhere for a while: −9% for eggs (@sad_factors.egg_market_leakage_share), −26% for pork (@sad_factors.pork_market_leakage_share), weighted by the hens' and sows' shares of the gain. A harm, so negative.",
       "side_effect": "added",
-      "formula": "@sad_factors.cage_crate_market_leakage_share"
+      "formula": "egg_gain_share * @sad_factors.egg_market_leakage_share + (1 - egg_gain_share) * @sad_factors.pork_market_leakage_share"
+    },
+    {
+      "id": "egg_gain_share",
+      "section": "adjustments",
+      "label": "Hens' share of the SADs before side effects",
+      "format": "percent",
+      "formula": "(def_outcome * def_hens * def_sads_per_hen_year / (def_hens * def_sads_per_hen_year + def_sows * def_sads_per_sow_year) + mkt_outcome) / (def_outcome + mkt_outcome)",
+      "explainer": "The defended laws' hens and the market branch's hens over both branches: the egg leakage and the substitution apply to these, the pork leakage to the sows."
+    },
+    {
+      "id": "se_substitution_share",
+      "section": "adjustments",
+      "label": "Side effect: dearer cage-free eggs moving buyers to chicken, as a share of the animals' gain",
+      "format": "percent",
+      "side_effect": "added",
+      "formula": "egg_gain_share * @sad_factors.egg_to_chicken_substitution_share",
+      "explainer": "The shared figure for eggs (@sad_factors.egg_to_chicken_substitution_share, −5%) on the hens' part of the gain."
     },
     {
       "id": "unmodelled_benefits_adj",
       "section": "adjustments",
       "label": "Effects not modelled, as a share of the result",
       "format": "percent",
-      "formula": "se_leakage_share"
+      "formula": "se_leakage_share + se_substitution_share"
     },
     {
       "id": "outcome_total",
@@ -776,6 +793,30 @@
       "format": "number",
       "formula": "(def_outcome + mkt_outcome) * (1 + unmodelled_benefits_adj)",
       "unit": "SADs"
+    },
+    {
+      "id": "payer_consumption_hic",
+      "section": "outcome",
+      "label": "Spending per person of the people who pay in rich countries (survey scale)",
+      "format": "usd",
+      "formula": "@united_states.ce_expenditure_per_person_2024",
+      "explainer": "The site's figure for the payers of a won rule's compliance cost (docs/normalization.md 2.21): US household spending per person (Consumer Expenditure Survey)."
+    },
+    {
+      "id": "mkt_compliance_uov",
+      "section": "outcome",
+      "label": "Market branch: compliance costs, units of value (negative)",
+      "format": "number",
+      "formula": "-mkt_hen_years * mkt_total_adj / mkt_evidence_adj * @compliance_costs.cage_free_battery_cost_ratio * @compliance_costs.cage_free_cost_per_hen_year_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption_hic * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple * (1 + unmodelled_benefits_adj)",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21, as for a won law: the resource cost is the same whoever forces the change, and customers pay): the hen-years credited before the evidence adjustment (which is about the benefit), times the shared cost of a cage-free hen-year (@compliance_costs.cage_free_cost_per_hen_year_eur at the enriched-cage gap, scaled by @compliance_costs.cage_free_battery_cost_ratio for battery hens), valued as money lost by those who bear it: the shared payer multiple times spending per person in the country, on the log scale; in low- and middle-income countries the cost is @compliance_costs.cost_price_level_lmic of the euro figure and the payers' spending is the national-accounts average of those countries on the survey scale. Over the same side effects as the hens' gain. These hens are in the US."
+    },
+    {
+      "id": "compliance_uov",
+      "section": "outcome",
+      "label": "Pledges' compliance costs, units of value (negative)",
+      "format": "number",
+      "unit": "uov",
+      "formula": "def_compliance_uov + mkt_compliance_uov"
     },
     {
       "id": "sads_per_dollar",
@@ -882,10 +923,10 @@
     {
       "id": "compliance_uov_per_donor_dollar",
       "section": "species",
-      "label": "Compliance costs of the defended laws per dollar you give, units of value (negative)",
+      "label": "Compliance costs of the defended laws and of cage-free purchases per dollar you give, units of value (negative)",
       "format": "small",
       "unit": "uov / $",
-      "formula": "def_compliance_uov / cost_total * donor_cost_share * marginal_vs_past_average"
+      "formula": "compliance_uov / cost_total * donor_cost_share * marginal_vs_past_average"
     },
     {
       "id": "ced_from_uov",

@@ -18,19 +18,20 @@ Every route by which the charity could do good or harm, listed before the chain 
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Companies with unpressed cage-free pledges switch sooner after AI follow-up and escalation | modelled | 62% | the owner's idea; the whole chain |
-| Leakage: caged eggs sold to other buyers, some buyers move to chicken | in a catch-all | 6% | the shared leakage figure, about {{row:se_leakage_share}} |
-| Supply-side spillover and national standards made easier | in a catch-all | 6% | {{row:se_spillover_share}}, the family's figure; a law built partly on the tracker is about +15% of the main route by a quick estimate, inside it |
+| Companies with unpressed cage-free pledges switch sooner after AI follow-up and escalation | modelled | 44% | the owner's idea; the whole chain |
+| Leakage: caged eggs sold to other buyers, some buyers move to chicken | in a catch-all | 6% | the shared leakage figure, {{row:se_leakage_share}}, and dearer eggs moving buyers to chicken, {{row:se_substitution_share}} |
+| Cost of keeping hens cage-free falls on egg buyers | modelled | 27% | the compliance cost of the pledges kept (docs/normalization.md 2.21): the hen-years credited at the shared cost of a cage-free hen-year (more for battery hens), valued as money lost by those who pay, mostly in low- and middle-income countries at their average spending (12% of the hens in Japan and Korea at rich-country payers); about 61% of the hens' gain |
+| Supply-side spillover and national standards made easier | in a catch-all | 4% | {{row:se_spillover_share}}, the family's figure; a law built partly on the tracker is about +15% of the main route by a quick estimate, inside it |
 | Governments and courts use the tracker as evidence for cage-free laws or enforcement | ruled out | 0 | the same change as the spillover share: about +15% at a 0.5% chance and about 1% credit, counted there |
-| Open Wing Alliance groups use the open pledge database to target their own accountability work | in a catch-all | 3% | 5%, the increase in others' work only |
-| Letters and scorecards add pressure to pledges other groups already press | in a catch-all | 7% | about +12% (0 to 60%) in hens: larger companies, the automated part only, half the credit; a second sender's added share has no anchor |
-| New pledges won by the follow-up or the scorecards | left out | 9% | +10% to +20% net by a quick estimate; left out for want of an anchor for the pledges won |
-| Reputational harm: wrong AI scores or mass letters harden companies | in a catch-all | 2% | -3%, in the side-effect shares |
+| Open Wing Alliance groups use the open pledge database to target their own accountability work | in a catch-all | 2% | 5%, the increase in others' work only |
+| Letters and scorecards add pressure to pledges other groups already press | in a catch-all | 5% | about +12% (0 to 60%) in hens: larger companies, the automated part only, half the credit; a second sender's added share has no anchor |
+| New pledges won by the follow-up or the scorecards | left out | 7% | +10% to +20% net by a quick estimate; left out for want of an anchor for the pledges won |
+| Reputational harm: wrong AI scores or mass letters harden companies | in a catch-all | 1% | -3%, in the side-effect shares |
 | Investors and lenders use the fulfilment data in ESG screens | left out | 1% | a few percent at most |
 | Movement funders use the regional status data to allocate grants | left out | under 1% | about +1% |
 | Information value: whether automated accountability works | left out | unsized | unsized, no anchor |
-| Broiler (Better Chicken Commitment) pledges | ruled out | 2% | a few percent: few such pledges here, low fulfilment |
-| Version: follow every pledge worldwide (North America, Europe, Africa) | ruled out | 2% | mostly pressed already; less per dollar |
+| Broiler (Better Chicken Commitment) pledges | ruled out | 1% | a few percent: few such pledges here, low fulfilment |
+| Version: follow every pledge worldwide (North America, Europe, Africa) | ruled out | 1% | mostly pressed already; less per dollar |
 
 **The version modelled.** Cage-free pledges in Asia-Pacific and Latin America, where most unkept pledges are and the least follow-up happens, and the long tail no one presses: the strongest version the idea allows. New pledges the follow-up might win would add about +10% to +20%, left out for want of an anchor for the pledges won.
 

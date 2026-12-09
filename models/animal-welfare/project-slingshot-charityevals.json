@@ -277,6 +277,7 @@
       "sign": "harm",
       "share": 0.017,
       "decision": "modelled",
+      "overlap": "The same final change (money lost by those who pay) as the pledges' cost route but for other payers, the pork buyers and slaughterhouses; compliance_uov is their sum, counted once.",
       "rows": [
         "pig_cost_usd_per_year",
         "compliance_uov",
@@ -379,11 +380,17 @@
     {
       "route": "Companies' and buyers' cost of the chicken pledges",
       "actor": "the companies that pledge and their customers",
-      "outcome": "money spent on slower-growing breeds",
+      "outcome": "money lost by those who pay",
       "sign": "harm",
-      "share": 0.05,
-      "decision": "left-out",
-      "note": "The site counts compliance costs for won rules only (docs/normalization.md 2.21); no model of a corporate campaign counts a pledge's cost, so it isn't added to this one alone."
+      "share": 0.016,
+      "decision": "modelled",
+      "rows": [
+        "brl_compliance_uov",
+        "compliance_uov",
+        "ced_from_uov"
+      ],
+      "overlap": "The same final change (money lost by those who pay) as the ban's cost route but for other payers, the chicken buyers and not the pork buyers and slaughterhouses; compliance_uov is their sum, counted once.",
+      "note": "A pledge's compliance cost counted as for a won rule (docs/normalization.md 2.21, as extended on 9 December 2026): the broilers credited at the shared extra cost of a bird raised to the Better Chicken Commitment, valued as money lost by those who pay; about 3% of the broilers' gain."
     },
     {
       "route": "Grants to AI projects against factory farming",
@@ -472,13 +479,6 @@
       "share": 0.005,
       "of": "result",
       "note": "Nothing to size yet. Would raise the result a little."
-    },
-    {
-      "what": "Companies' and buyers' cost of the chicken pledges",
-      "handling": "left-out",
-      "share": 0.05,
-      "of": "result",
-      "note": "The site counts compliance costs for won rules only, in every model; a pledge's cost would lower the result."
     },
     {
       "what": "UK meat's climate footprint",
@@ -1648,6 +1648,14 @@
       "explainer": "Broilers a year under the extra pledges × a running organisation's scale × discounted years × SADs per bird × the adjustments."
     },
     {
+      "id": "brl_compliance_uov",
+      "section": "outcome",
+      "label": "Broilers: the pledges' compliance cost (units of value, negative)",
+      "format": "number",
+      "formula": "-brl_broilers_per_year * scale_share_if_running * brl_discounted_years * brl_total_adj / brl_evidence_adj * @compliance_costs.broiler_ecc_cost_per_bird_eur * @fx.usd_per_eur_2025 * @cpi.usa_2024 / @cpi.usa_2025 * 1 / payer_consumption * $uov_per_ln_consumption / @public_funds.compliance_cost_payer_multiple",
+      "explainer": "A pledge's compliance cost (docs/normalization.md 2.21): the broilers credited before the evidence adjustment, times the shared extra cost of a bird raised to the Better Chicken Commitment (@compliance_costs.broiler_ecc_cost_per_bird_eur; a bird under the space-only standard costs the share @compliance_costs.broiler_space_only_cost_share of it), valued as money lost by those who bear it (shared payer multiple times spending per person, log scale). The pledged birds are in the UK and the US: the payers are valued at the UK stand-in."
+    },
+    {
       "id": "pig_outcome",
       "section": "outcome",
       "label": "Pigs: SADs averted (2026 SADs)",
@@ -1709,17 +1717,17 @@
     {
       "id": "payer_consumption",
       "section": "outcome",
-      "label": "Pigs: consumption per person of those who pay (US dollars, survey scale)",
+      "label": "Consumption per person of those who pay (US dollars, survey scale; the UK stand-in for the pig ban's and the broiler pledges' payers)",
       "format": "usd",
       "formula": "@united_kingdom.consumption_per_person_2024 * @survey_consumption.survey_to_na_gbr",
-      "explainer": "UK household consumption per person on the survey scale (docs/normalization.md 2.14): slaughterhouse owners and pork buyers."
+      "explainer": "UK household consumption per person on the survey scale (docs/normalization.md 2.14): slaughterhouse owners, pork buyers and chicken buyers (the broiler pledges' payers too, in the UK and the US)."
     },
     {
       "id": "compliance_uov",
       "section": "outcome",
-      "label": "Pigs: the ban's compliance cost (units of value, negative)",
+      "label": "The ban's and the pledges' compliance costs (units of value, negative)",
       "format": "number",
-      "formula": "-pig_cost_usd_per_year * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * payer_consumption) * scale_share_if_running * pig_discounted_years * pig_p_ban * pig_counterfactual_adj * pig_attribution_share * pig_implementation_adj * success_adj * pig_missing_data_adj",
+      "formula": "(-pig_cost_usd_per_year * $uov_per_ln_consumption / (@public_funds.compliance_cost_payer_multiple * payer_consumption) * scale_share_if_running * pig_discounted_years * pig_p_ban * pig_counterfactual_adj * pig_attribution_share * pig_implementation_adj * success_adj * pig_missing_data_adj) + brl_compliance_uov",
       "unit": "uov",
       "explainer": "A won rule's compliance costs (docs/normalization.md 2.21): Defra's yearly cost, valued as money lost by those who bear it (the shared payer multiple times UK consumption per person) on the log scale, over the same scale, years, wait, chance, counterfactual, credit, share applied, success and missing-data step as the pigs' gain, not its evidence step."
     },
@@ -1922,14 +1930,14 @@
     {
       "id": "compliance_uov_per_donor_dollar",
       "section": "species",
-      "label": "Pigs: the ban's compliance cost per dollar you give (units of value)",
+      "label": "The ban's and the pledges' compliance cost per dollar you give (units of value)",
       "format": "number",
       "formula": "compliance_uov / cost_total * donor_cost_share"
     },
     {
       "id": "ced_from_uov",
       "section": "species",
-      "label": "Pigs: the ban's compliance cost, in this model's unit",
+      "label": "The ban's and the pledges' compliance cost, in this model's unit",
       "format": "number",
       "formula": "compliance_uov_per_donor_dollar / ($chicken_vs_person * $daly_per_sad * $uov_per_daly)",
       "explainer": "The bridge from units of value into this model's unit (docs/normalization.md 2.6)."

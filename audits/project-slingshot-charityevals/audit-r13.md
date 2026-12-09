@@ -1,0 +1,26 @@
+# Audit: project-slingshot-charityevals, round 13 (verification of rules coalition-credit and pledge-cost)
+
+Result: 0.09127 ced/$ = 5.401e-4 years of healthy life per $1,000 (range 0.000 to 0.003736 as the page shows it, 19% of draws at or below zero); pledge-cost moved it 5.486e-4 -> 5.401e-4 (-1.6%). The broiler pledges now cost -10.52 units of value (`brl_compliance_uov`) beside the pig ban's -12.01; `ced_from_uov` -0.003081 (the broilers' part -0.001439, 3.1% of the broilers' gain 0.04708).
+Verdict: fail
+Model-sha: 6ae494f5c44997db0353f9635448a33c9ce41cccbbfb959d93be98b9d8cb3f48
+Rules: 0.14.0
+Scope: `git diff 9fde95c3..HEAD -- models/animal-welfare/project-slingshot-charityevals.json writeups/project-slingshot-charityevals.md` (the model: new `brl_compliance_uov`, `compliance_uov` now the pig ban's plus it; the write-up is unchanged); facts/compliance_costs.json `broiler_ecc_cost_per_bird_eur`, `broiler_space_only_cost_share`; docs/normalization.md 2.21; the model's `gaps` list.
+Previous round: round 12, no open high or medium.
+
+| # | Severity | Category | Row | Finding | Fix | Effect on result |
+|---|---|---|---|---|---|---|
+| 1 | medium | stale text | model `gaps` entry "Companies' and buyers' cost of the chicken pledges"; write-up routes table row and "What isn't modelled" bullet (lines 43 and 94) | All three say the cost of the chicken pledges is left out ("left out", -5%, "the site counts compliance costs for won rules only, in every model, so a pledge's cost isn't added to this one alone; it would lower the result"). The model now counts it (`brl_compliance_uov`, 2.21 as extended on 9 December 2026), 1.6% of the result's absolute size (brl cost ced 0.001439 of 0.09127), so the page says the opposite of the rows. | Delete the gap entry from `gaps` in the model; in writeups/project-slingshot-charityevals.md change the table row to "Companies' and buyers' cost of the chicken pledges | modelled | -2% | a pledge's compliance cost, counted as for a won rule (docs/normalization.md 2.21): the shared extra cost of a bird raised to the Better Chicken Commitment, valued as money lost by those who pay" and delete the bullet on line 94 (or turn it into one sentence that the UK stand-in prices the US birds' payers too). | none |
+| 2 | low | stale labels, leftover | `payer_consumption`, `compliance_uov_per_donor_dollar`, `ced_from_uov`, `brl_compliance_uov` | `payer_consumption` is labelled "Pigs: ..." and explained as slaughterhouse owners and pork buyers, but the broiler cost reads it too (the explainer of `brl_compliance_uov` says the UK stand-in is used for the UK and US birds); the two per-dollar rows are labelled "Pigs: the ban's compliance cost" though they now carry the pledges' too; the formula has a leftover `* (1) *`. | Relabel `payer_consumption` "Consumption per person of those who pay (US dollars, survey scale; the UK stand-in for the pig ban's and the broiler pledges' payers)" and add "and chicken buyers" to its explainer; relabel the two rows "The ban's and the pledges' compliance cost ..."; delete the `* (1) *` in `brl_compliance_uov`. | none |
+
+## Checks
+- The new row is the rule's: birds credited (`brl_broilers_per_year x scale_share_if_running x brl_discounted_years x brl_total_adj`) over the evidence step (`/ brl_evidence_adj`, 1 here), so the cost carries years, wait, chance of the organisation running, credit (`brl_attribution_share` with the mobiliser share), delivered share (`brl_implementation_adj`, the shared pledge fulfilment), success and missing data, as the branch's gain does; x EUR 0.50 (`broiler_ecc_cost_per_bird_eur`, full BCC at 100%, right since the gain reads `sads_per_broiler_bcc`, not the space-only figure) x fx x `cpi.usa_2024 / cpi.usa_2025` / payer spending x `$uov_per_ln_consumption / payer multiple`. Units and sign right. Cost about 3.1% of the broilers' gain, against 5-6% in the proposal for a UK or EU bird; the US birds' payers are valued at the UK stand-in, a little low-spending for the US, which if anything raises the cost slightly; within the judgment's range, no change.
+- No leakage or substitution added to the broiler branch (the brief: a broiler branch keeps its more-birds row; this model has none and adds none); `unmodelled_benefits_adj` unchanged (catch-all shares). `compliance_uov` = the pig ban's row (unchanged formula) + the broiler row: no double counting, the pig and broiler cost rows read different birds; `compliance_uov_per_donor_dollar` and `ced_from_uov` read the sum once.
+- Headline: -1.6% is the broiler cost (0.001439 ced) against 0.0913: 1.6%, as the rule's table says.
+- Preflight: passes (no blocking line); low: simulation out of date. audit-model: 0 findings.
+- Other text still true: "the ban's cost ... outweighs the pigs' gain" (the pig row is unchanged), the −2% table row for the ban, the summary's composition ("Most of that is chickens ... and meals cut").
+
+## Sources checked
+`broiler_ecc_cost_per_bird_eur` 0.50 (0.35-1.0) read against its stated source (Wageningen 2025-138: +EUR 0.31 per kg carcass, a trade summary quoted in the fact); decision made, nothing clearly wrong.
+
+## Drivers
+mobiliser_share, brl_extra_pledged_share, brl_attribution_share_shared, daly_per_sad, diet_changer_share (unchanged).

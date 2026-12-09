@@ -95,7 +95,7 @@
       "id": "p1_total_number_of_shrimps_stunned_thanks_to_swp_s",
       "section": "p1_program_1_hsi_cea",
       "label": "Total number of shrimps stunned thanks to SWP's work",
-      "formula": "p1_total_number_of_shrimps_produced_annually_covere * p1_likelihood_of_stunners_being_deployed * p1_duration_of_impact * p1_years_discount * p1_wait_discount",
+      "formula": "p1_total_number_of_shrimps_produced_annually_covere * p1_likelihood_of_stunners_being_deployed * p1_duration_of_impact * p1_years_discount * p1_wait_discount * p1_coalition_share",
       "expected": 15660000000
     },
     {
@@ -201,6 +201,16 @@
         "cell": "Program 1 HSI CEA!B24"
       },
       "explainer": "ACE's input, source type: Charity's data."
+    },
+    {
+      "id": "p1_coalition_share",
+      "domain": "share",
+      "section": "p1_program_1_hsi_cea",
+      "label": "Share of the credit for the stunner commitments that is this charity's, among the groups behind them (Tesco's shrimp at the shared split, the rest in full)",
+      "format": "percent",
+      "formula": "1 - p1_number_of_shrimps_covered_annually / p1_total_number_of_shrimps_produced_annually_covere * (1 - @coalition_credit.tesco_shrimp_stunning_shrimp_welfare_project)",
+      "published": 1,
+      "explainer": "Rule coalition-credit (9 Dec 2026): the 520 million shrimp a year that Tesco's policy covers are also claimed by Mercy For Animals and Aquatic Life Institute, so in our view this charity takes its share of that credit (@coalition_credit: 40%) on those shrimp and all of the other commitments' (nobody else claims them). ACE's view credits it in full (1)."
     },
     {
       "id": "p1_of_swp_s_contribution",
