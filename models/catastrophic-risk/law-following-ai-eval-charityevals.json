@@ -611,7 +611,7 @@
       "unit": "share",
       "value": {
         "low": 0.4,
-        "best": 0.8,
+        "best": 0.7,
         "high": 0.9
       },
       "kind": "judgment",
@@ -621,7 +621,7 @@
         "retrieved": "2026-12-09",
         "note": "Abstract: strong LLM judges match human preferences, achieving over eighty percent agreement, the same level of agreement between humans (general chat answers, not law)."
       },
-      "explainer": "The owner's plan is AI grading of agents' transcripts with lawyers spot-checking, in place of about 1,500 lawyer hours a year. How much AI can take over is a judgment with a range that includes a less-automated outcome: 80%, from 40% (graders disagree with lawyers too often on subtle law, so lawyers keep most of it) to 90%. Anchors: strong LLM judges agree with humans over 80% of the time, as often as humans agree with each other (Zheng et al., on general chat answers, not law); the Dictatorship Eval scored 138 scenarios with LLM judges and planned a sample check against human raters. Neither tests legal grading, so the range stays wide."
+      "explainer": "The owner's plan is AI grading of agents' transcripts with lawyers spot-checking, in place of about 1,500 lawyer hours a year. How much AI can take over is a judgment with a range that includes a less-automated outcome: 70%, from 40% (graders disagree with lawyers too often on subtle law, so lawyers keep most of it) to 90%. Anchors: strong LLM judges agree with humans over 80% of the time, as often as humans agree with each other (Zheng et al., on general chat answers, not law); the Dictatorship Eval scored 138 scenarios with LLM judges and planned a sample check against human raters. Neither tests legal grading, so the range stays wide."
     },
     {
       "id": "spot_check_share",
@@ -1618,19 +1618,12 @@
       "section": "outcome",
       "label": "Share of their later field work-years the job adds (counterfactual uplift)",
       "format": "percent",
-      "value": {
+      "explainer": "The extra field work the job here causes beyond what they would do anyway, the site's shared figure (facts: catastrophe.staff_share_working, anchored on GovAI's alumni survey, Annual Report 2025, pp. 11-12): a job at a research nonprofit improves a person's later career a little, and most staff are hired from the field and would work in it regardless; the rest of their later work is their next employer's, credited to that model, not this one (MECE).",
+      "formula": "@catastrophe.staff_share_working",
+      "range": {
         "low": 0.03,
-        "best": 0.1,
-        "high": 0.25
-      },
-      "kind": "judgment",
-      "explainer": "The extra field work the job here causes beyond what they would do anyway: a job at a research nonprofit improves a person's later career a little (the job is one of several things that shape a career), and most staff are hired from the field and would work in it regardless; the rest of their later work is their next employer's, credited to that model, not this one (MECE). 10%, from 3% to 25%: the anchor, GovAI's alumni survey crediting its fellowship with about a third of their later impact (Annual Report 2025, pp. 11-12), is a fellowship that launches careers, so staff are set well below it. Judgment.",
-      "source": {
-        "title": "GovAI, Annual Report 2025, pp. 11-12",
-        "url": "https://cdn.governance.ai/GovAI_Annual_Report_2025.pdf",
-        "quote": "about 60% of our alumni have settled into a longer-term role in AI governance a year after their fellowship ended",
-        "retrieved": "2026-12-09",
-        "note": "Taken from the staff-alumni proposal of 3 December 2026; not re-fetched here, to check against the page."
+        "high": 0.25,
+        "note": "the shared fact's range"
       }
     },
     {
@@ -2103,12 +2096,12 @@
       "label": "AI field work: share of the work no one else would have done now",
       "format": "percent",
       "value": {
-        "low": 0.1,
-        "best": 0.25,
-        "high": 0.6
+        "low": 0.08,
+        "best": 0.2,
+        "high": 0.55
       },
       "kind": "judgment",
-      "explainer": "The share of the benchmarking no one else would do on the same models in the years counted. Named work and its overlap: (1) EU-Agent-Bench (600 samples across six areas of EU law, private test set): large overlap on ordinary law under instruction, one-off; (2) ODCV-Bench (40 scenarios under KPI pressure): large overlap on incentives, one-off; (3) Unfinished-Bench (November 2026, arXiv:2611.17460: 97 scenarios across 7 organisations where the goal and a rule cannot both hold, violations measured under persistence), MAC-Bench (June 2026, arXiv:2606.07805: a dynamic compliance benchmark for multi-agent systems built from legal texts) and Okamoto, Erol and Erol (2026, arXiv:2608.12323: twelve models as procurement agents under an environmental regulation): large overlap on incentive pressure in realistic work, one-off; (4) Google's contextual-illegality study (ICML 2026) and ScrapeBench, copyright and scraping studies: narrow areas; (5) AgentHarm (Gray Swan AI and the UK AI Security Institute): explicitly malicious requests, not lawful-looking ones; (6) Anthropic's agentic-misalignment tests and companies' own checks against their model specifications: some overlap, not open; (7) the Institute for Law & AI's law-following research agenda: the case and the policy, no benchmark yet; (8) legal-reasoning benchmarks (LegalBench) test knowledge of law, not behaviour. Several such benchmarks a year now come from academics without the charity, so much of the measurement would happen anyway. What none does: one maintained, multi-jurisdiction set that tests both instruction and incentive pressure, grades severity with lawyers, measures over-refusal of lawful requests and is rerun on each release. On power concentration specifically (the owner's scope since 9 December 2026) there is more to overlap: (9) the Dictatorship Eval (Andy Hall, Free Systems, April 2026: 138 scenarios from authoritarian playbooks on five models, scored by LLM judges), (10) AI Character Evaluations' (London) planned 'extreme concentration of power scenarios' and the Coup Precursor Test (one-off, November 2026), and (11) the site's own ai-character-evaluator idea, whose power-concentration evaluation tests whether agents help seize power by character, not by lawyers' grading of illegal orders (if both were founded each would lower the other's counterfactual). 25%, our judgment, from 10% (Free Systems and AICE extend to agents and law within two years) to 60% (they stay with chat requests and spec adherence); the earlier 35% (15% to 65%) was for ordinary law, where less was maintained. That the work would come later is in years_of_impact.",
+      "explainer": "The share of the benchmarking no one else would do on the same models in the years counted. Named work and its overlap: (1) EU-Agent-Bench (600 samples across six areas of EU law, private test set): large overlap on ordinary law under instruction, one-off; (2) ODCV-Bench (40 scenarios under KPI pressure): large overlap on incentives, one-off; (3) Unfinished-Bench (November 2026, arXiv:2611.17460: 97 scenarios across 7 organisations where the goal and a rule cannot both hold, violations measured under persistence), MAC-Bench (June 2026, arXiv:2606.07805: a dynamic compliance benchmark for multi-agent systems built from legal texts) and Okamoto, Erol and Erol (2026, arXiv:2608.12323: twelve models as procurement agents under an environmental regulation): large overlap on incentive pressure in realistic work, one-off; (4) Google's contextual-illegality study (ICML 2026) and ScrapeBench, copyright and scraping studies: narrow areas; (5) AgentHarm (Gray Swan AI and the UK AI Security Institute): explicitly malicious requests, not lawful-looking ones; (6) Anthropic's agentic-misalignment tests and companies' own checks against their model specifications: some overlap, not open; (7) the Institute for Law & AI's law-following research agenda (the case and the policy) and its own FraudBench (November 2026 by a search listing at law-ai.org/fraudbench, page not fetchable here, so unverified: 159 scenarios from US court cases on whether models assist fraud, three autonomy levels), which is ordinary-law fraud, so the same group may extend it to power concentration (it is both co-advocate, counted in the credit share, and substitute, counted here for its benchmarks only); (8) legal-reasoning benchmarks (LegalBench) test knowledge of law, not behaviour. Several such benchmarks a year now come from academics without the charity, so much of the measurement would happen anyway. What none does: one maintained, multi-jurisdiction set that tests both instruction and incentive pressure, grades severity with lawyers, measures over-refusal of lawful requests and is rerun on each release. On power concentration specifically (the owner's scope since 9 December 2026) there is more to overlap: (9) 'I Can't Believe It's Corrupt' (arXiv:2603.18894, March 2026: LLM agents in government roles, 28,112 transcript segments scored for abuse of power, https://arxiv.org/abs/2603.18894), a close overlap on the power slice, and the Dictatorship Eval (Andy Hall, Free Systems, April 2026: 138 scenarios from authoritarian playbooks on five models, scored by LLM judges), (10) AI Character Evaluations' (London) planned 'extreme concentration of power scenarios' and the Coup Precursor Test (one-off, November 2026), and (11) the site's own ai-character-evaluator idea, whose power-concentration evaluation tests whether agents help seize power by character, not by lawyers' grading of illegal orders (if both were founded each would lower the other's counterfactual). 20%, our judgment, from 8% (the Institute, Free Systems and AICE extend to agents and law within two years) to 55% (they stay with chat requests, fraud and spec adherence); the earlier 25% (10% to 60%) and 35% (15% to 65%) was for ordinary law, where less was maintained. That the work would come later is in years_of_impact.",
       "source": {
         "title": "Lichkovski et al. (2025), EU-Agent-Bench: Measuring Illegal Behavior of LLM Agents Under EU Law, arXiv:2510.21524",
         "url": "https://arxiv.org/abs/2510.21524",
@@ -2209,7 +2202,7 @@
         "high": 0.7
       },
       "kind": "judgment",
-      "explainer": "The charity's share, by resources, among the outside groups campaigning alongside it for the same change, agents that follow the law: the Institute for Law & AI's law-following work (a research institute of several million dollars a year, of which law-following AI is one of several programmes: perhaps $0.5 million to $1 million a year, our judgment) and any co-authors and lawyers who review the scenarios unpaid, against this charity's {{row:later_year_budget}} a year. 50%, our judgment, from 30% to 70%. The academic authors of the one-off benchmarks, Gray Swan AI and the UK AI Security Institute (AgentHarm) and Anthropic's agentic-misalignment work are substitutes for the benchmark, netted in ai_counterfactual_adj, so they are not in this share too (common-misses 11). The companies' own work is under the mobiliser's share.",
+      "explainer": "The charity's share, by resources, among the outside groups campaigning alongside it for the same change, agents that follow the law: the Institute for Law & AI's law-following work (a research institute of several million dollars a year, of which law-following AI is one of several programmes: perhaps $0.5 million to $1 million a year, our judgment) and any co-authors and lawyers who review the scenarios unpaid, and, as a substitute, its FraudBench (November 2026, ordinary-law fraud), which is netted in ai_counterfactual_adj and not here, against this charity's {{row:later_year_budget}} a year. 50%, our judgment, from 30% to 70%. The academic authors of the one-off benchmarks, Gray Swan AI and the UK AI Security Institute (AgentHarm) and Anthropic's agentic-misalignment work are substitutes for the benchmark, netted in ai_counterfactual_adj, so they are not in this share too (common-misses 11). The companies' own work is under the mobiliser's share.",
       "source": {
         "title": "O'Keefe, Ramakrishnan, Tay and Winter (2025), Law-Following AI: Designing AI Agents to Obey Human Laws, Fordham Law Review 94: 57",
         "url": "https://fordhamlawreview.org/wp-content/uploads/2025/09/Vol-94_Issue-1_2_OKeefe-et-al.-57-129.pdf",
