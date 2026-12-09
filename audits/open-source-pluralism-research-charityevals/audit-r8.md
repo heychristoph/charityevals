@@ -1,0 +1,30 @@
+# Audit: open-source-pluralism-research-charityevals, round 8 (re-verification of rule ai-harms-healthy-years)
+Result: 0.03045 years of healthy life per $1,000 (range -1.274 to 2.127, 53% of draws at or below zero, as audit-model prints them); was 0.03616 before the rule (the inventory's before and after table).
+Verdict: fail
+Model-sha: 33e67072d520909f0e3511e3f7f138b9d428695c65fe06a58b6141d1370f2345
+Rules: 0.15.1
+Scope: scoped verification of rule `ai-harms-healthy-years` on this model only (`git diff 61efceb0 HEAD -- models/catastrophic-risk/open-source-pluralism-research-charityevals.json writeups/open-source-pluralism-research-charityevals.md`; docs/normalization.md 2.19 "AI harms in healthy years"; facts/catastrophe.json rows `ai_capabilities_investment_per_year`, `ai_safety_effort_per_year`, `speedup_preparation_multiplier`, `capabilities_per_dollar_*`, `safety_washing_share_*` and the four AI `*_cut_per_million` rows). No source or scope re-audit.
+Previous round: round 7's accepted findings are unchanged by this rule; the plausibility mediums audit-model prints (far-below the cause median) are the earlier rounds' accepted ones.
+
+## Findings
+| # | Severity | Category | Row | Finding | Fix | Effect on result |
+|---|---|---|---|---|---|---|
+| 1 | medium | write-up | writeups/open-source-pluralism-research-charityevals.md line 40 | The table row "Racing between more frontier developers | in a catch-all | under 1% | in the speed-up share" describes the old capped share, which no longer exists; racing is now the `capabilities_dollars_per_dollar` row counted in healthy years (`speedup_dalys`, -78.7 DALYs against a good of +165.6 before the harm). | Reword the row to "Racing: capabilities investment per dollar of the work | its own row, in healthy years | not a share of value | {{row:capabilities_dollars_per_dollar}} $ per $ ({{range:capabilities_dollars_per_dollar}}), the harm `speedup_dalys`, outside the catch-all". Line 41 (false comfort) stays. | none (text) |
+| 2 | low | write-up | line 48 (the ruled-out pitch version) | The comparison "(push 1.5% ..., racing and multi-agent harms at -3% and -2.5% ...) it scores lower than the neutral study's {{result}}" prices racing as an old share of value (-3%, double the study's -1.5%); the study's racing is now a dollars-based row, so "the racing and multi-agent harms double" no longer describes how the model prices it. The conclusion (the pitch scores lower) still holds, since a case for many frontier developers would carry a larger push. | Replace "racing ... at -3%" by "a capabilities push at about twice the study's ({{row:capabilities_dollars_per_dollar}})" or drop the racing figure and keep the multi-agent -2.5%. | none (text) |
+| 3 | low | row text | `capabilities_dollars_per_dollar` explainer | The explainer is the shared monitoring text ("Monitoring and investigation of incidents adds little to what developers build; trust and security tooling can make deploying agents easier"), which is not about this study. | Replace the first sentence by the racing worry: "A tested case for many developers can read as a case for more frontier efforts, and the study's findings on which monitors to combine make deployment of weaker monitored models easier; the study argues no case, so the push is small." | none (text) |
+| 4 | low | write-up | lines 46 and 72, row `fb_staff_value_uncapped` explainers | Typed "uncapped it would be +344% of the result without the route"; the model gives 957.7 / 165.6 = +578% (alumni value 49.7 is 30% of 165.6, the cap binding). Not caused by the rule (the ratio is unchanged by it); stale from earlier rounds. | Type +578% or use a `{{row:...}}` reference. | none (text) |
+
+## Checks
+- The move is the rule's: Speedup block (`capabilities_dollars_per_dollar`, `speedup_base_dollars`, `speedup_safety_dollars_lost`, `speedup_deaths_per_million`, `speedup_future_per_million`, `speedup_deaths_added`, `speedup_future_lost` (never_started), `speedup_future_animal` (side_effect added), `speedup_uov`, `speedup_dalys_from_uov`, `speedup_dalys`): every formula equals the rule's template row for row (diffed against the Redwood model and the rule script's template); `speedup_base_dollars` = `cost_total * scale_share_if_running` (an idea), `speedup_dalys` carries `* success_adj`; `+ speedup_dalys` is in `outcome_total`; no `safety_washing_share` or `regulation_grounding_share` (a study, not an audit lab cites: fine); `speedup_harm_share` removed (no reference left in the model). The AI `*_cut_per_million` facts are Rethink's presets without x0.772 (shared, read by the model); nothing else in the model changed (the diff holds only the speedup rows, the `outcome_total` term, the harm-share formula edits and the write-up lines named below).
+- Plausibility of `capabilities_dollars_per_dollar`: `capabilities_dollars_per_dollar` 0.5 (0.05-5), typed, copied from the "monitoring" preset text (the rule script maps this idea to `monitor` with its own range). For a study that measures how far models from different developers fail together and tests cross-checking, a push of 0.5 $/$ (the shared safety-evaluation figure, above the monitoring one) is plausible: it only reports, and the racing worry is what the old -1.5% share held. No change needed to the value.
+- Write-up: no claim that the result cannot be negative and no citation of 0.772 was found; the headline is typed only through `{{result}}`; the findings above list the stale statements.
+- audit-model (`npx tsx scripts/audit-model.ts open-source-pluralism-research-charityevals`): 0 high; mediums: far-below:. audit-receipt: Model-sha above.
+- Value changes: none made by this audit.
+
+## Sources checked
+| Row | URL | Status | Note |
+|---|---|---|---|
+| (none) | - | - | Scoped round: the shared facts' sources were read as given (Tom's Hardware, Manifund, NickLaing EA Forum post); no number of the model's own changed. |
+
+## Drivers
+`capabilities_dollars_per_dollar`, `@catastrophe.ai_capabilities_investment_per_year`, `@catastrophe.speedup_preparation_multiplier`, the AI cuts per $1 million, `ai_catastrophe_chance`.
