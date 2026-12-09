@@ -18,14 +18,14 @@ Every route by which the charity could do good or harm, listed before the chain 
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Officials choose evaluations, safeguards and cyber defences sooner and better from the living reviews of AI cyber and bio misuse | modelled | 62% | the source's own aim; most of the value, at the misuse cut |
-| Biological-tool screening and pandemic policy informed by the bio review | modelled | 15% | the bio review's policy half, about 19% of the value |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 6% | +7% by a quick estimate, at the field's typical mix of misuse and misalignment work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
-| Funders retarget biosecurity and AI-security grants | left out | 4% | +5%, no anchor |
-| Everyday harms the reviews help against (AI in fraud, phishing, ordinary ransomware) and better public understanding | in a catch-all | 8% | +10%, already in the benefits share |
+| Officials choose evaluations, safeguards and cyber defences sooner and better from the living reviews of AI cyber and bio misuse | modelled | 51% | the source's own aim; most of the value, at the misuse cut |
+| Biological-tool screening and pandemic policy informed by the bio review | modelled | 12% | the bio review's policy half, about 19% of the value |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 3.9 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +52% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
+| Funders retarget biosecurity and AI-security grants | left out | 3% | +5%, no anchor |
+| Everyday harms the reviews help against (AI in fraud, phishing, ordinary ransomware) and better public understanding | in a catch-all | 7% | +10%, already in the benefits share |
 | A named measure built on the reviews (a DNA-synthesis screening rule, a CAISI testing mandate) | left out | 0 | about nothing by the family's calibration; no measure named |
 | Harm: reviews read as an advertisement for capabilities | in a catch-all | 2% | -2%, in the harm share |
-| Harm: an up-to-date synthesis of uplift evidence | in a catch-all | 3% | -4%, in the hazard share |
+| Harm: an up-to-date synthesis of uplift evidence | in a catch-all | 2% | -4%, in the hazard share |
 | Version: add loss of control, power concentration and disempowerment reviews | ruled out | — | about 30% lower per dollar |
 
 **The version modelled.** Living reviews of AI-enabled cyber and biological misuse for officials, where no even-handed synthesis exists; adding the loss-of-control and power reviews would do less per dollar and overlap others' work.
@@ -43,6 +43,7 @@ Officials deciding which evaluations to require, which safeguards to ask of AI c
 - **Adjustments**: the share no one else would provide, judged for each review and weighted by value ({{row:cyber_counterfactual_adj}} for cyber; {{row:bio_review_counterfactual_adj}} for the more crowded biological side, where NTI, RAND Europe, the Frontier Model Forum and others already work; in the US, CAISI, the labs' system cards and threat reports, CSET and RAND cover parts of both); the charity's share of the resources behind the reviews, its own budget against outside reviewers' unpaid time ({{row:ai_attribution_share_shared}}), times the mobiliser's share for those who act on them; and the site's missing-data discount.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a running charity reaches {{row:scale_share_if_running}} of the hoped-for reach on average, since some stay small. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**: everyday harms the reviews help against add {{row:unmodelled_benefits_adj}}; reviews that show how capable models are could feed the race ({{row:speedup_harm_share}}) or point an attacker to useful findings ({{row:hazard_harm_share}}).
+- **Staff alumni** (the site's staff-alumni rule, decided 9 December 2026): the people the new charity employs ({{row:fb_staff_people}}, from the programme's spending over {{row:staff_work_year_cost}} a staff work-year and about 2.5 years each, times the running scale) who later do AI-safety work elsewhere. Only what the job adds counts: {{row:fb_staff_share_working}} of their later field work-years (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already), after about {{row:fb_years_until_effect}} years, valued at this charity's own mix of misuse and misalignment work, not the field's typical mix (staff keep their specialisation; the field's mix gave outliers of +1,000% to +3,700%). Their later work beyond that is their next employer's model's. The route is capped at {{row:alumni_cap_share}} of the result without it (10% to 50%): the capped value is {{row:alumni_value}} years of healthy life against {{row:fb_staff_value_uncapped}} uncapped, so at the best guess the cap binds. The cuts that describe the alumni's work apply (evidence, mobiliser's credit, leverage, missing data, success); the counterfactual row does not, since the uplift share already holds it.
 
 ### What drives the result
 
@@ -51,6 +52,7 @@ Officials deciding which evaluations to require, which safeguards to ask of AI c
 - how far officials act on the reviews compared with a typical project;
 - the share of each review's value no one else would provide;
 - the share of the AI work aimed at misuse rather than loss of control, which sets the result's order of magnitude.
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +52% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 
 About one draw in five of the simulation is zero: the new charity closes.
 
@@ -64,14 +66,16 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 - **The other threat models the idea names.** Concentration of power, gradual disempowerment and loss of control are left out of this version (see above).
 - **How decisions change.** No chain from a review to a decision changed is modelled; the reviews are valued as a share of a typical project's effect per dollar.
-- **Staff who go on to other AI-safety jobs** (about +7% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+52% of the result without the route at the best guess) is left out, which lowers the result.
 - **Funders retargeting grants** with the reviews (about +5%) and **a named measure** built on them (about nothing by the family's calibration): left out.
 - **Smaller disasters.** AI-enabled attacks that kill fewer than a tenth of people have no shared forecast and are not counted, beyond the share for everyday harms.
 - **Founders' and funders' alternatives.** What the founders and the money would otherwise have done is not subtracted, as for every charity on the site; the founders' forgone pay is counted as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Preflight passes. An independent audit (audit-cea, idea models) found in its first round the reviews' uptake set below the site's typical project for research acting through others' decisions (now a typical project), the biological review counted wholly as AI work against the site's line for AI-bio work (now split, its policy half as pandemic work), one counterfactual for two differently crowded reviews with no US substitutes named (now judged per review), and credit shared with the authors of the evidence reviewed (now split by resources with the outside reviewers only), plus wording, sourcing and boundary points, all fixed. Its second round passed with three low points (the counterfactual weighted by spending rather than value, an unlisted source, a stale gaps wording), also fixed. A steelman route audit (2026-12-03) listed every route again from the source and the lenses and found nothing else to add; the routes table above records each, with staff who go on to other jobs left out pending a family rule.
+Preflight passes. An independent audit (audit-cea, idea models) found in its first round the reviews' uptake set below the site's typical project for research acting through others' decisions (now a typical project), the biological review counted wholly as AI work against the site's line for AI-bio work (now split, its policy half as pandemic work), one counterfactual for two differently crowded reviews with no US substitutes named (now judged per review), and credit shared with the authors of the evidence reviewed (now split by resources with the outside reviewers only), plus wording, sourcing and boundary points, all fixed. Its second round passed with three low points (the counterfactual weighted by spending rather than value, an unlisted source, a stale gaps wording), also fixed. A steelman route audit (2026-12-03) listed every route again from the source and the lenses and found nothing else to add; the routes table above records each, with staff who go on to other jobs counted by the site's staff-alumni rule from 9 December 2026 (counterfactual uplift, capped).
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

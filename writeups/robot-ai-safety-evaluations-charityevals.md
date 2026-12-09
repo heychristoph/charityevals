@@ -32,19 +32,19 @@ Every route by which the charity could do good or harm, listed before the chain 
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Developers fix jailbreak and misuse holes, above all where frontier models run laboratory robots (biological misuse) | modelled | 16% | the source's own tests; most of the value, at the misuse cut |
-| Developers adopt operator limits, stop and override (control of AI with actuators), and fleets that obey only their controller are caught | modelled | 2% | the source's own tests; a small part of the value, at the misalignment cut |
+| Developers fix jailbreak and misuse holes, above all where frontier models run laboratory robots (biological misuse) | modelled | 49% | the source's own tests; most of the value, at the misuse cut |
+| Developers adopt operator limits, stop and override (control of AI with actuators), and fleets that obey only their controller are caught | modelled | 6% | the source's own tests; a small part of the value, at the misalignment cut |
 | Standards bodies (ISO 10218 and 13482, CEN-CENELEC for the Machinery Regulation and the AI Act) build the tests into conformity assessment | ruled out | — | the same change, at uptake's high end |
 | Norms set early: an industry that expects public testing before release | ruled out | — | the same change, inside uptake |
 | Buyers and insurers (warehouses, hospitals) use the leaderboard in procurement and pricing | in a catch-all | under 1% | about +3%, part of how injuries are prevented |
-| Injuries and deaths from unsafe robots prevented | in a catch-all | 1% | +6%, a worked estimate in the benefits share |
+| Injuries and deaths from unsafe robots prevented | in a catch-all | 3% | +6%, a worked estimate in the benefits share |
 | Open harness and benchmarks reused by academics and other evaluators | left out | under 1% | about +3%, no anchor |
 | Harm: safety-washing, a good score used to say a robot is safe and speed its deployment | in a catch-all | under 1% | −5%, in the speed-up share |
 | Harm: published jailbreaks show attackers what to try | in a catch-all | under 1% | −3%, in the hazard share |
-| Cybersecurity of robot fleets: fleet-security testing (update channels, data poisoning, supply chain), a research stream the source lists | left out | 4% | about +22% by a quick estimate; the programme has no security stream |
+| Cybersecurity of robot fleets: fleet-security testing (update channels, data poisoning, supply chain), a research stream the source lists | left out | 12% | about +22% by a quick estimate; the programme has no security stream |
 | Version: a field-building fellowship, workshops and course (the source's own programme) | ruled out | — | PAISI already runs it |
 | A base or partner reaching Chinese makers (most humanoids shipped) | left out | — | unsized: no anchor for access; up |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 75% | +430% by a quick estimate, at the field's typical mix of work, but no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 5.1 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +1,262% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
 
 **The version modelled.** A public evaluator of released robot foundation models, the source's research agenda run as tests. The source's own programme, a field-building fellowship, is already run by the Physical AI Safety Institute; fleet-security testing, another stream the source lists, would add about a fifth and needs security staff, so it is left out with its size.
 
@@ -68,6 +68,7 @@ The evaluator does none of this itself; developers and standards bodies act, so 
 - **Adjustments**: the share of the work no one else would do now, judged for each part and weighted by its value: {{row:ai_misuse_counterfactual_adj}} for the catastrophe-relevant misuse tests, where Robocurve, with its frontier-model and biosecurity robotics evaluations, is already working, and {{row:ai_misalignment_counterfactual_adj}} for the rest, so {{row:ai_counterfactual_adj}} in all; the evaluator's share of the resources behind its own tests ({{row:ai_attribution_share_shared}}; it builds on open simulators, benchmarks and models), times the mobiliser's share for the developers and standards bodies who act; the site's missing-data discount, since nothing is measured yet.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event, because an evaluator that closes stops testing; a running one reaches {{row:scale_share_if_running}} of the hoped-for reach on average, since some stay small. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}. About one draw in five of the simulation is zero: the new charity closes.
 - **Harms and other good**: safety-washing and benchmark-chasing take {{row:speedup_harm_share}} of the value and published jailbreaks {{row:hazard_harm_share}}; injuries prevented and other good below catastrophic scale add {{row:unmodelled_benefits_adj}}.
+- **Staff alumni** (the site's staff-alumni rule, decided 9 December 2026): the people the new charity employs ({{row:fb_staff_people}}, from the programme's spending over {{row:staff_work_year_cost}} a staff work-year and about 2.5 years each, times the running scale) who later do AI-safety work elsewhere. Only what the job adds counts: {{row:fb_staff_share_working}} of their later field work-years (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already), after about {{row:fb_years_until_effect}} years, valued at this charity's own mix of misuse and misalignment work, not the field's typical mix (staff keep their specialisation; the field's mix gave outliers of +1,000% to +3,700%). Their later work beyond that is their next employer's model's. The route is capped at {{row:alumni_cap_share}} of the result without it (10% to 50%): the capped value is {{row:alumni_value}} years of healthy life against {{row:fb_staff_value_uncapped}} uncapped, so at the best guess the cap binds. The cuts that describe the alumni's work apply (evidence, mobiliser's credit, leverage, missing data, success); the counterfactual row does not, since the uplift share already holds it.
 
 ### What drives the result
 
@@ -75,6 +76,7 @@ The evaluator does none of this itself; developers and standards bodies act, so 
 - how much of the misuse testing bears on catastrophic misuse (mainly frontier models running laboratory robots): for catastrophes the world survives, Rethink's typical project against misuse cuts deaths far more per dollar than its typical project against misalignment, so this slice, about {{row:ai_misuse_spend_share}} of the spending, gives most of the result;
 - how much developers and standards bodies act on the results;
 - how much of that slice Robocurve or others would publish anyway.
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +1,262% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 
 ### Biggest uncertainties
 
@@ -91,7 +93,7 @@ The evaluator does none of this itself; developers and standards bodies act, so 
 - How an evaluation changes models, standards and the risk: a stand-in, the typical project's cut per dollar times a judged uptake, for the whole result.
 - Certification for a fee: the programme publishes and advises, it doesn't certify products.
 - Founders' and funders' alternatives: not subtracted, as for every charity on the site.
-- Staff who go on to other AI-safety jobs (about +430% by a quick estimate, at the field's typical mix of misuse and misalignment work): left out, because no charity model of an AI-safety research organisation counts them yet; a template proposal would count them in every model of the family at once.
+- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+1,262% of the result without the route at the best guess) is left out, which lowers the result.
 - Smaller routes: buyers and insurers using the leaderboard, the open harness reused by others (about +3% each), and a partner reaching Chinese makers (unsized); and the harms of safety-washing and published jailbreaks, in the harm shares.
 
 ### How this model was checked
@@ -100,6 +102,8 @@ Built with the site's idea recipe on the catastrophic-risk template, from the sa
 
 - **Round 1** (1 high, 3 medium, 6 low). High: the counterfactual for the catastrophe-relevant misuse tests credited coverage (robot foundation models, humanoid stacks, European standards) that bears little on catastrophe, and missed that Robocurve is moving into the slice itself (frontier models on robots, a biosecurity robotics role); it is now judged for that slice only and lowered. Medium: the share of misuse testing that bears on catastrophe had no reference class; it is now anchored on the robot jailbreak benchmark's scenarios (none at catastrophic scale) and Robocurve's hiring, lowered, and fleet takeovers moved to what isn't modelled; the explainers now state the misuse definition as the site's rule; and the account of where the value comes from now matches the numbers. Lows: the injury estimate's arithmetic corrected and its share set to the estimate, RoboHarm figures cited to a source that gives them, unreachable sources replaced by their DOIs, the Amsterdam staff cost made a euro judgment at the shared exchange rate with a second anchor, and the placement reasons stated without overclaiming. Together these halved the result.
 - **Round 2** (verification) passed with no open high or medium; its lows (this section, the benchmark's scenario list cited in the source, the generated files) were fixed.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

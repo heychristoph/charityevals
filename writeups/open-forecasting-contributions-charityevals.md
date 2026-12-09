@@ -23,7 +23,7 @@ The host decides the question set, the distribution and whether the work continu
 | Harms: misleading numbers, crowding out human panels, the race, pointing attackers to gaps | in catch-alls | | small |
 | Version: found the merged organisation's open-source branch | ruled out here | | the alternative, not additive |
 | Version: a grant for the host to run briefings and audits too | ruled out here | | that is the merged organisation's other two products |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | about +20% | the host's staff, not a new charity's |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 1.6 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +101% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
 
 The funders' grants a forecast improves are counted once, with the same combination rule as the merged model; briefings and audits are not part of this idea, so their branches have zero weight.
 
@@ -35,12 +35,15 @@ The funders' grants a forecast improves are counted once, with the same combinat
 - **Funders**: {{row:funder_share_bearing}} of AI safety grants (about {{row:funder_grants_per_year}} a year) turn on a question the forecaster covers; the choice gain is {{row:funder_choice_gain}} (shared, no AI-specific anchor); the forecasts realise {{row:funder_gain_realised}} of it: a forecast resolves {{row:funder_resolution}} of a years-ahead question times funders act on it {{row:funder_act_rate}} of the time (**flagged: unsourced; no funder has committed**; Coefficient Giving, the largest funder, funds AIRO and a 2026 request for AI-for-forecasting proposals, a commitment to fund forecasting, not to use it).
 - **Success**: the shared chance that a new project succeeds ({{row:success_adj}} after the failure branch); the host's risk of dropping the work is not separately modelled.
 - **Side effects**: benefits beyond catastrophe {{row:unmodelled_benefits_adj}}; misleading numbers {{row:misleading_forecast_harm_share}}; crowding out {{row:crowding_out_harm_share}}; the race {{row:speedup_harm_share}}; attackers {{row:hazard_harm_share}}.
+- **Staff alumni** (the site's staff-alumni rule, decided 9 December 2026): the people the new charity employs ({{row:fb_staff_people}}, from the programme's spending over {{row:staff_work_year_cost}} a staff work-year and about 2.5 years each, times the running scale) who later do AI-safety work elsewhere. Only what the job adds counts: {{row:fb_staff_share_working}} of their later field work-years (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already), after about {{row:fb_years_until_effect}} years, valued at this charity's own mix of misuse and misalignment work, not the field's typical mix (staff keep their specialisation; the field's mix gave outliers of +1,000% to +3,700%). Their later work beyond that is their next employer's model's. The route is capped at {{row:alumni_cap_share}} of the result without it (10% to 50%): the capped value is {{row:alumni_value}} years of healthy life against {{row:fb_staff_value_uncapped}} uncapped, so at the best guess the cap binds. The cuts that describe the alumni's work apply (evidence, mobiliser's credit, leverage, missing data, success); the counterfactual row does not, since the uplift share already holds it.
 
 **Owner's planning assumptions against evidenced figures.** Owner's: that the work is an engineering grant of this size, that the owner's code is the starting point, uptake 0.6 and catastrophe share 70% (no source, stated as judgment). Evidenced: ML pay (BLS), the benchmark gap and skill (FutureSearch's leaderboard, a vendor runs it), funders' commitments to forecasting (Coefficient Giving; page 403, to check). Everything else is judgment with a range.
 
 ### What drives the result
 
 The funders' route (act rate, share bearing, the shared choice gain), the shared cut per dollar and the AI catastrophe slider, the open forecaster's uptake and share that is new, and the host's willingness to keep it.
+
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +101% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 
 ### Biggest uncertainties
 
@@ -51,14 +54,15 @@ The funders' route (act rate, share bearing, the shared choice gain), the shared
 
 ### What isn't modelled
 
-Smaller disasters and benefits beyond the benefits share; the host's own choices; overlap with the merged organisation (an alternative, never netted); forecasts that improve AI forecasters; staff alumni (about +20% by the template proposal's recipe, left out until the family rule).
+Smaller disasters and benefits beyond the benefits share; the host's own choices; overlap with the merged organisation (an alternative, never netted); forecasts that improve AI forecasters; staff alumni's later work beyond the job's uplift (their next employer's model's).
 
 ### How this model was checked
 
 Built on 9 December 2026 as the alternative to the open-source branch of the merged AI risk forecasting organisation (the owner's list: "contribute to AIRO/Metaculus" ruled out as "not a new charity" though "about the same per dollar" -> model it), from that model's rows with the founders, briefings, panel and audits at zero and the cost typed as a grant; preflight passes; independent audit pending.
 
-### Sources
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
+### Sources
 
 - Forethought (William MacAskill and Fin Moorhouse), [Concrete Projects in AGI Preparedness](https://www.forethought.org/research/concrete-projects-in-agi-preparedness) (26 March 2026); [LessWrong linkpost](https://www.lesswrong.com/posts/8qJP3inekNPQWifiP/concrete-projects-to-prepare-for-superintelligence) (27 March 2026): the idea.
 - Abaluck, Karger, Merrill, Tetlock, Vivalt and Williams, [Automated Forecasts of Catastrophic Risks](https://forecastingresearch.org/pdf/airo-working-paper.pdf) (Forecasting Research Institute, September 2026); Nick Merrill, [AIRO: Automated forecasts of catastrophic risks](https://www.lesswrong.com/posts/sxsFWAbWHWt9bxbo2/airo-automated-forecasts-of-catastrophic-risks) (11 September 2026).

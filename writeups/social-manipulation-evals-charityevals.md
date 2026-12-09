@@ -50,10 +50,10 @@ Every route by which the charity could do good or harm was listed before the cha
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Companies and companion apps change their models so fewer users are drawn into dependence, reinforced delusions or crises handled badly | modelled | 2% | about half of the modelled value; anchored on OpenAI's prevalence figures |
-| The same changes to crisis handling avert suicides among users who show suicidal planning | modelled | 1% | about a third of the modelled value; a death is not a change in a living person's life satisfaction, so it gets its own rows |
+| Companies and companion apps change their models so fewer users are drawn into dependence, reinforced delusions or crises handled badly | modelled | 15% | about half of the modelled value; anchored on OpenAI's prevalence figures |
+| The same changes to crisis handling avert suicides among users who show suicidal planning | modelled | 8% | about a third of the modelled value; a death is not a change in a living person's life satisfaction, so it gets its own rows |
 | Companies change models and frameworks so models manipulate and deceive less, and track persuasion capability (catastrophe risk) | modelled | under 1% | about a fifth of the modelled value |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 90% | about +930% for the new, smaller team by a quick estimate at the field's mix of work (+89% at this charity's own mix; +2,500% for the earlier, larger team), but no charity model of an AI-safety research organisation counts staff alumni (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 2.6 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +146% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
 | Regulators adopt the evaluations as a standard (the EU AI Act's ban on manipulative AI, California's companion-chatbot law, the US Federal Trade Commission's inquiry) | ruled out as a separate route | — | the same change: a rule works by making companies change their models, counted once in the branches |
 | Courts and plaintiffs use the results as evidence | ruled out as a separate route | — | the same change; plaintiffs' lawyers share the credit |
 | Parents, schools and users choose safer apps | in a catch-all | under 1% | +5%, no anchor |
@@ -83,6 +83,7 @@ Every route by which the charity could do good or harm was listed before the cha
 - **Timing.** The money is spent on average about {{row:spend_mean_wait}} years after the gift. Companies change their models, on our best guess, {{row:eval_effect_lag}} year(s) after a result (half a year to three).
 - **Adjustments.** Both branches first take the simulated-user validity ({{row:sim_validity_adj}}). Each branch has its own counterfactual and credit share (AI {{row:ai_counterfactual_adj}} and {{row:ai_attribution_share_shared}}; wellbeing {{row:wb_counterfactual_adj}} and {{row:wb_attribution_share_shared}}), times the site's mobiliser share for the companies' own changes. Then come the site's missing-data discount and the success step. The charity keeps going with the shared chance {{row:organisation_success}}, drawn as one event. A running charity reaches {{row:scale_share_if_running}} of the hoped-for reach.
 - **Side effects.** Other good and harm of {{row:unmodelled_benefits_adj}}, harm from making models more persuasive of {{row:speedup_harm_share}}, and from published transcripts of {{row:hazard_harm_share}}.
+- **Staff alumni** (the site's staff-alumni rule, decided 9 December 2026): the people the new charity employs ({{row:fb_staff_people}}, from the programme's spending over {{row:staff_work_year_cost}} a staff work-year and about 2.5 years each, times the running scale) who later do AI-safety work elsewhere. Only what the job adds counts: {{row:fb_staff_share_working}} of their later field work-years (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already), after about {{row:fb_years_until_effect}} years, valued at this charity's own mix of misuse and misalignment work, not the field's typical mix (staff keep their specialisation; the field's mix gave outliers of +1,000% to +3,700%). Their later work beyond that is their next employer's model's. The route is capped at {{row:alumni_cap_share}} of the result without it (10% to 50%): the capped value is {{row:alumni_value}} years of healthy life against {{row:fb_staff_value_uncapped}} uncapped, so at the best guess the cap binds. The cuts that describe the alumni's work apply (evidence, mobiliser's credit, leverage, missing data, success); the counterfactual row does not, since the uplift share already holds it.
 
 ### What drives the result
 
@@ -91,6 +92,7 @@ Every route by which the charity could do good or harm was listed before the cha
 - How much of that harm a further round of changes removes, {{range:wb_share_harm_cut}}, and the charity's share of the pressure, {{range:wb_attribution_share_shared}}.
 - How much good crisis handling lowers suicide risk, {{range:wb_suicide_rel_cut}}.
 - The site's rate for a point of life satisfaction in healthy years.
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +146% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 
 ### Biggest uncertainties
 
@@ -103,7 +105,7 @@ Every route by which the charity could do good or harm was listed before the cha
 
 ### What isn't modelled
 
-- Staff who go on to other AI-safety jobs (left out, as in every model of the family until a family rule counts it; about +930% for this team at the field's mix, +89% at its own).
+- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+146% of the result without the route at the best guess) is left out, which lowers the result.
 - Human-participant studies of real use, and the wider coverage that cheap simulation allows (both left out, one lowers and one raises the result; see the model's gaps).
 - Political persuasion's harm to democracies short of catastrophe (left out, no anchor in healthy years).
 - Small wellbeing harms to ordinary users outside those at heightened risk (left out; the trial found none on average).
@@ -123,6 +125,8 @@ Built with the build-idea-cea skill on the catastrophic-risk template, with the 
 Together these lowered the result by about a third. Round 2, a check of these fixes, passed.
 
 Reworked on 9 December 2026 to the owner's new plan: delivery by AI-simulated users with human participants and clinicians only for calibration samples (the 800 clinician hours and the large human studies removed); the budget rebuilt from typed rows at fair salaries; a simulated-user validity adjustment from the published validity studies, with the counterfactuals lowered because the method now matches the open benchmarks; the staff-alumni size recomputed for the smaller team (+930%, not +2,500%) and its inconsistent "250 times" figure removed; and a typo fixed ("about 1 years"). The independent audit is pending.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 
