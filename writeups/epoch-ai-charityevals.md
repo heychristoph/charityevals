@@ -40,17 +40,21 @@ Side effects: other benefits add 10% (its economics and energy work informs cent
 
 Epoch raised $10.3 million in 2025 and spent $5 million. Since then Coefficient Giving has given it $22.7 million of general support and more for a data-centre tracker and compute. Money is not its main constraint, so the next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
+**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for Epoch AI over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at Epoch AI's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+
 ### What drives the result
 
-Only part of Epoch's work bears on catastrophic risk, it aims to inform rather than to reduce the risk, and its speed-up harm is among the family's largest. The small misuse share still gives about 73% of the result: for catastrophes the world survives, Rethink's typical misuse project cuts deaths far more per dollar than its misalignment one. Deaths of people alive now are all of the value at the defaults: the future lost counts only where you count lives that never start (0% by default).
+Only part of Epoch's work bears on catastrophic risk, it aims to inform rather than to reduce the risk, and its speed-up harm is among the family's largest. The small misuse share still gives about 73% of the result: for catastrophes the world survives, Rethink's typical misuse project cuts deaths far more per dollar than its misalignment one. Deaths of people alive now are all of the value at the defaults: the future lost counts only where you count lives that never start (0% by default). These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
+
+Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
-- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%; the result moves from 0.0025 to 0.33.
-- **How much a typical dollar cuts the risk.** Rethink's figures run ten times either way; the misuse figure alone moves the result from 0.012 to 0.25.
-- **How much of the work counts as misuse work.** At none the result is 0.0090; at 8% of spending it is 0.12.
+- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%; the result moves from 0.0029 to 0.38.
+- **How much a typical dollar cuts the risk.** Rethink's figures run ten times either way; the misuse figure alone moves the result from 0.013 to 0.29.
+- **How much of the work counts as misuse work.** At none the result is 0.010; at 8% of spending it is 0.14.
 - **Whether Epoch's information makes AI safer or faster.** The speed-up harm runs from −1.5% to −18%, and the uptake from 0.3 to 1.2 of a typical project.
-- **The discount rate and the years a cut counts.** With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.24.
+- **The discount rate and the years a cut counts.** With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.31.
 
 ### What isn't modelled
 
@@ -61,6 +65,8 @@ Only part of Epoch's work bears on catastrophic risk, it aims to inform rather t
 ### How this model was checked
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit found one high finding and three medium ones, all fixed: clients' fees for commissioned work are now credited to the clients, the misuse share is taken over the work counted, the speed-up harm applies only to the part of the value it concerns, and a source link was corrected. Round 2 passed. Its medium finding, that fees paid across 2024 and 2025 were undercounted, was fixed, lowering the result by about a tenth, and a verification round checked the changes. Independent audits are in audits/epoch-ai-charityevals/.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done (audit round 6).
 
 ### Sources
 

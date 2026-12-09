@@ -2521,3 +2521,18 @@ the years of healthy life a catastrophe would take from every later year (`@cata
 the UN's 2100 projection, × the share of the future lost) are discounted at `$discount_rate`, so the
 discount rate is how much they count; its floor is 0.1% (was 0), so an endless future stays finite
 (since 2.19 the discounted years of people not yet born: about 960 years' worth at 0.1%, 8 at the default 4%).
+
+### Decided 2026-12-09 (owner): staff of catastrophic-risk organisations who work elsewhere count at a small cap
+
+Staff of AI-safety, biosecurity and nuclear-risk research and policy organisations who later do field work
+elsewhere (a lab's safety team, an AI security institute, another evaluator) are counted, but only the
+counterfactual career uplift the job causes (vs where they would otherwise have worked; the same logic as
+the career-employer-value precedent), never their later work in full (credited to their next employer's
+model: MECE), and capped. Rows `fb_staff_*` and `alumni_*` of the catastrophic-risk template
+(templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md, adopted): people = spending over the
+full cost of a work-year over the years each stays; `fb_staff_share_working` 0.10 (0.03 to 0.25) of their
+later work-years; a wait; valued at the charity's own mix of areas, not the field's (the field's mix gave
++1,000% to +3,700% in idea models); `alumni_value = min(uncapped, alumni_cap_share × the model's value
+before the route)`, cap 0.3 (0.1 to 0.5, judgment); only the missing-data step and the mobiliser share apply (the later employers pay for the work). Expected size +10%
+to +50% of a model's result. Applied to the running research and policy organisations (verification audit
+pending); idea models follow in their own reworks.

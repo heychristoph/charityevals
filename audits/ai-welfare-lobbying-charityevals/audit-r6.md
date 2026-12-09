@@ -1,8 +1,8 @@
 # Audit: ai-welfare-lobbying-charityevals, round 6 (verification of rule reform-speedup)
 Result: -0.001508 years of healthy life per 1,000 dollars (range -77.4 – 0.000034, as the page shows it). Verdict: pass.
 Model-sha: f3cb66a083e4a744ede8803a599d060de1ea8fb176f023103a7ca29c519f66ef
-Rules: 0.14.3
-Scope: scoped verification of rule reform-speedup (rules 0.14.2/0.14.3, docs/normalization.md 2.9): rows that read the removed $win_years_counted now read @reform_speedup.<kind>. `git diff 95314ddc..HEAD` on the model and write-up: only the rule's changes (formula to @reform_speedup.catastrophic_policy, reworded explainers/notes naming the slider); no other row changed. Kind used: catastrophic_policy.
+Rules: 0.15.1
+Scope: scoped verification of rule reform-speedup (rules 0.15.0/0.15.1, docs/normalization.md 2.9): rows that read the removed $win_years_counted now read @reform_speedup.<kind>. `git diff 95314ddc..HEAD` on the model and write-up: only the rule's changes (formula to @reform_speedup.catastrophic_policy, reworded explainers/notes naming the slider); no other row changed. Kind used: catastrophic_policy.
 Previous round (r5): pass.
 
 Checks:

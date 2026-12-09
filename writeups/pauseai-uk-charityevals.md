@@ -26,6 +26,7 @@ PauseAI UK's work could change that risk in several ways. We listed each one bef
 | Outreach to parliamentarians moves them toward binding limits | modelled | about a third | its own multiplier, anchored on field experiments in constituent lobbying |
 | Local groups train organisers who go on to new paid or full-time advocacy | modelled | about a fifth | their later work-years, at an organiser's cost |
 | Backlash, polarisation and harm to the cause's reputation | modelled (harm) | under a tenth | a shared share of the value |
+| Staff who go on to other jobs in the field | modelled | about a fifth | only the career uplift the job causes, capped (the site's rule of 9 December 2026) |
 | Trained organisers go on organising unpaid and train others | left out | under 2% | only paid or full-time work is counted |
 | Media appearances; local groups that raise their own money | counted in the routes above | | the same changes |
 | A law or treaty won in the year | none | | nothing is in sight |
@@ -58,11 +59,15 @@ Side effects: other benefits add {{row:unmodelled_benefits_adj}}. These include 
 
 It has about nine months of runway and is raising £1 million to hire the roles it names. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
+**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for PauseAI UK over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at PauseAI UK's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+
 ### What drives the result
 
-About a quarter of the result comes from the organisers its local groups bring into new paid or full-time advocacy, valued by their later work. The rest comes from its marches and parliamentary outreach. About {{row:ai_misuse_cost_share}} of its campaigning, the amendments on AI-enabled cyberattacks, carries about a third of the result, because a typical dollar cuts the risk of misuse far more than the risk of AI no one can control.
+About a quarter of the result comes from the organisers its local groups bring into new paid or full-time advocacy, valued by their later work. The rest comes from its marches and parliamentary outreach. About {{row:ai_misuse_cost_share}} of its campaigning, the amendments on AI-enabled cyberattacks, carries about a third of the result, because a typical dollar cuts the risk of misuse far more than the risk of AI no one can control. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
 
 The shared forecasts dominate. These are the chance AI ends humanity's future and the typical project's cut per dollar, whose range runs ten times either way. The other large swings are the share of credit for results that others carry out (a slider), and how much of its lobbying counts as work against misuse.
+
+Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -82,6 +87,8 @@ The shared forecasts dominate. These are the chance AI ends humanity's future an
 ### How this model was checked
 
 The model was built from the catastrophic-risk template from PauseAI UK's donor prospectus and track record, its Manifund page, its Companies House record and the UK Parliament's bill record. Round 1 of the independent audit found no high issue and four medium. The organisers it supports are also trained by PauseAI Global, and each layer had taken most of the credit for their later work; the credit is now split between the layers. The share of work against AI-enabled cyberattacks was set from when the amendment work began, though it went on into the year; how many trained organisers go on to the work had rested on another model's judgment, and is now anchored on BlueDot Impact's course alumni; and the lawmaker-outreach multiplier quoted the wrong event. Round 2 found one new medium: the organisers' later work had inherited the year's misuse share, which made that small share carry half the result; it now has its own row. Round 3 passed, and its three lows were fixed without changing the result. Independent audits are in audits/pauseai-uk-charityevals/.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

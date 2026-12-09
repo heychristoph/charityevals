@@ -1,7 +1,7 @@
 # Audit: compassion-in-world-farming-charityevals-other, round 11 (re-verification of rule reform-speedup)
 Result: 0.0000964 years of healthy life per $1,000 (r10: 0.0000964; unchanged, the fix touched only beneficiaries, their note and the write-up). Verdict: fail.
 Model-sha: 790c93c9f46229b4962c454ad99c1c8a307acd76d88e88910a6ddb4be79d80d4
-Rules: 0.14.3
+Rules: 0.15.1
 Scope: re-verification of `git show 11af80ae` (beneficiaries and note in the model and scripts/beneficiary-countries.ts, write-up lines 11 and 29). Shares recomputed from the rows by zeroing each branch's credited share one at a time (attribution_share_shared to 0, which also removes its compliance cost and its meals from the climate, health and species rows) and re-running the headline at the defaults; the shares sum to 100%.
 Previous round: r10 (fail): its low (line 11 wording) is resolved ('for the years that kind of change counts'). Its medium is only half fixed: the order of the branches changed but the shares it quoted were the auditor's estimate (gross octopus and fish rows, benchmark as a residual), not the share of the result, and the fix copied them.
 

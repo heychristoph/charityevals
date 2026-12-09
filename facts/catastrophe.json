@@ -667,19 +667,19 @@
       "label": "Gain in a grant's value when the forecast question its choice turns on is known",
       "format": "percent",
       "value": {
-        "low": 0.02,
+        "low": 0.01,
         "best": 0.1,
-        "high": 0.3
+        "high": 0.4
       },
       "kind": "judgment",
       "source": {
         "title": "charityevals' judgment, anchored on the site's value-of-information runs on animal-welfare funding (docs/animal-assumptions-voi.md)",
         "url": "https://github.com/heychristoph/charityevals/blob/main/docs/animal-assumptions-voi.md",
         "quote": "A funder spreading money over many grantees gains less than these top-five figures: a funder's best ten ranked charities would gain 1.6%, and the top pick alone 19% to 72%.",
-        "note": "Section 2 of the page (the note under its table): perfect knowledge of the shared figures makes a funder's whole animal portfolio 1.6% (best ten) to 20% (top five) better, and a single pick 19% to 72% better. This fact is conditional on a grant whose choice turns on the question (each model keeps only those grants, its funder_share_bearing), so it sits between the portfolio average (the low, 1.6%) and the single pick's figure, shaded below it (the high, 30%) because one question bears on only part of a grant's value. It is the full value of knowing the answer: how much of that a real forecast or audit gives is each model's own realised share (funder_gain_realised), not cut here. No AI-specific estimate exists.",
+        "note": "Section 2 of the page (the note under its table): perfect knowledge of the shared figures makes a funder's whole animal portfolio 1.6% (best ten) to 20% (top five) better, and a single pick 19% to 72% better. This fact is conditional on a grant whose choice turns on the question (each model keeps only those grants, its funder_share_bearing), so it sits between the portfolio average (the low, 1.6%) and the single pick's figure, shaded below it (the high, 30%) because one question bears on only part of a grant's value. It is the full value of knowing the answer: how much of that a real forecast or audit gives is each model's own realised share (funder_gain_realised), not cut here. No AI-specific estimate exists. AI-specific anchor searched for again on 2026-12-09 and not found: no source gives the spread of cost-effectiveness among AI-safety grants or how much a forecast changes a funder's allocation. What was found: Coefficient Giving's own page (403 to us; secondary summaries) says its Forecasting Fund closed and it still makes key forecasting grants through other funds, and Open Philanthropy's 2017 retrospective on an AI safety RFP said the grant was hard to assess; the only allocation-spread figures are an anecdote that the Survival and Flourishing Fund's recommenders directed funding differing by about 2x to 3x (an EA Forum recommender's account) and a 2018 forum comment that top-ups to AI grants were within a factor of 2 to 4 of the average grant's cost-effectiveness. Neither measures the gain from a forecast. The range is therefore widened to 1% (a diversified portfolio gains almost nothing) to 40% (a single pick, 19% to 72% in the animal runs) and the gap is stated: no AI-specific anchor.",
         "retrieved": "2026-12-08"
       },
-      "explainer": "How much better a grant whose choice turns on a forecast question (which risks, measures or company decisions matter most) becomes when the funder knows the answer: 10%, from 2% (a funder's best-ten portfolio gain from perfect knowledge) to 30% (below the 19% to 72% a single pick gains, because one question bears on only part of a grant's value), our judgment with no AI-specific anchor. This is the full value of knowing: read by every idea model whose route runs through funders' better-informed choices (forecasts, audits of forecasts), each then keeping only the grants whose choice turns on such a question and taking only the part of the gain its own work realises (a forecast resolves only part of the question; funders act on it only sometimes)."
+      "explainer": "How much better a grant whose choice turns on a forecast question (which risks, measures or company decisions matter most) becomes when the funder knows the answer: 10%, from 1% (a diversified portfolio gains almost nothing, below the 1.6% best-ten figure) to 40% (about half the 19% to 72% a single pick gains, because one question bears on only part of a grant's value), our judgment; no AI-specific anchor exists (searched 9 December 2026). This is the full value of knowing: read by every idea model whose route runs through funders' better-informed choices (forecasts, audits of forecasts), each then keeping only the grants whose choice turns on such a question and taking only the part of the gain its own work realises (a forecast resolves only part of the question; funders act on it only sometimes)."
     },
     {
       "id": "ai_safety_grants_misuse_share",
@@ -700,6 +700,86 @@
         "retrieved": "2026-12-08"
       },
       "explainer": "Better-chosen AI safety grants, or more productive AI safety work in general, are valued as typical AI safety dollars at the field's mix of work against misuse and against misalignment, never at the gap between Rethink Priorities' two presets (a choice moving money from one to the other valued at that gap would count it about a hundred times). 8%, from our coding of Coefficient Giving's and the Survival and Flourishing Fund's 2025 AI grants by whether they work against misuse, 4% to 15%. It describes funders' dollars; a model whose work goes to another population (security institutes, a charity's own research) types its own mix."
+    },
+    {
+      "id": "staff_years_per_person",
+      "domain": "positive",
+      "label": "Years a person works for a catastrophic-risk research or policy organisation, on average",
+      "unit": "years",
+      "format": "number",
+      "value": {
+        "low": 1.5,
+        "best": 2.5,
+        "high": 4
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment, anchored on the AI safety field's growth and age (McAleese 2025)",
+        "url": "https://www.lesswrong.com/posts/8QjAnWyuE9fktPRgS/ai-safety-field-growth-analysis-2025",
+        "note": "About 1,100 full-time AI safety staff in 2025, grown from a few hundred in under a decade; most of the field's organisations are under ten years old and staff move between them, to labs and to government. No published staff-tenure survey for the field.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "How long a person stays in the charity's work in the span modelled, so the work-years its spending buys become people (fb_staff_people): about 2.5 years, 1.5 to 4, our judgment from the field's turnover. A longer stay means fewer people for the same work-years, so fewer staff alumni. Read by every staff-alumni route (docs/normalization.md, decision of 9 December 2026)."
+    },
+    {
+      "id": "staff_share_working",
+      "domain": "share",
+      "label": "Share of staff alumni's later field work-years that the job adds",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.03,
+        "best": 0.1,
+        "high": 0.25
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment, anchored on GovAI's alumni survey, set well below it",
+        "url": "https://cdn.governance.ai/GovAI_Annual_Report_2025.pdf",
+        "page": "pp. 11-12",
+        "note": "GovAI's annual report (pp. 11-12) gives its fellowship's alumni outcomes (60% in AI governance; 81 places from 18,000 applicants); the 'about a third of their later impact' that alumni credit to the fellowship is from GovAI's 2024 Form 990 Part III alumni survey, as govai-charityevals cites (self-reported, selected to launch careers; the fellows rows use 0.17). Staff of a research nonprofit are mostly hired from the field already, so the share is lower; no source measures what such a job adds against the staff's other options.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "The counterfactual career uplift only: the extra work on these risks that a person's job at the charity causes beyond what they would have done anyway. The rest of their later work is credited to their next employer's model, so nothing counts twice. 10%, 3% to 25%, our judgment (owner decision of 9 December 2026: count staff alumni 'only at a small cap'). Read by every staff-alumni route."
+    },
+    {
+      "id": "staff_years_until_effect",
+      "domain": "positive",
+      "label": "Years from the spending until staff alumni do their later work",
+      "unit": "years",
+      "format": "number",
+      "value": {
+        "low": 2,
+        "best": 4,
+        "high": 7
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment, anchored on the AI safety field's staff turnover (McAleese 2025)",
+        "url": "https://www.lesswrong.com/posts/8QjAnWyuE9fktPRgS/ai-safety-field-growth-analysis-2025",
+        "note": "Staff leave after about 2 to 4 years (see staff_years_per_person) and the move to the next employer takes up to a year.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "The wait before the added later work starts, discounted at the shared rate: about 4 years, 2 to 7, our judgment. Read by every staff-alumni route."
+    },
+    {
+      "id": "alumni_cap_share",
+      "domain": "share",
+      "label": "The most staff alumni can add, as a share of a model's value without them",
+      "unit": "share",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "charityevals' judgment (owner decision of 9 December 2026: count staff alumni only at a small cap; docs/normalization.md)",
+        "note": "Most staff are hired from the field and the uplift is a guess, so the route is capped at a small share of what the rest of the model gives; the expected size of the route is +10% to +50% of a result.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "alumni_value = min(the uncapped value, this share × the model's value before the route): 30%, 10% to 50%. Where the cap binds, the staff alumni add exactly this share of the rest of the result. Read by every staff-alumni route."
     }
   ]
 }

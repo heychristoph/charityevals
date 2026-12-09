@@ -2,7 +2,7 @@
 Result: 1.371e-4 years of healthy life per 1,000 dollars (range 3.356e-5 - 5.777e-4, 0% at or below zero).
 Verdict: pass
 Model-sha: 593c0cd76d400e050fa903850772b533dcfba0a7ba09dbf95410070bdfd82f25
-Rules: 0.14.3
+Rules: 0.15.1
 Scope: `git diff 8014f440..HEAD` on the model, the write-up and scripts/beneficiary-countries.ts (reform-speedup fixes). Text only: both passages in the write-up now give deals "about a quarter", grasslands "about a third", protection policy "about an eighth", companies' forests "about a seventh", mangroves "about a tenth". Rows (credit zeroed in turn): 24.5%, 33.6%, 12.7%, 14.4%, 10.7% (r7's 26% for grasslands was approximate). Preflight at HEAD against main (95314ddc): identical, no blocking line main does not show.
 Previous round (r7): medium 1 (stale): resolved. No new finding.
 

@@ -3,7 +3,7 @@
 Result: 0.00034 years of healthy life per $1,000 (check.ts 3.359e-4; main 3.5e-4, the fur share 0.45 -> 0.36).
 Verdict: pass
 Model-sha: ae310dd6e165e9a3a3da5eb9186e891a9eaf1aaa71dc70616e42190a080717fa
-Rules: 0.14.3
+Rules: 0.15.1
 Scope: Re-verification of r8: `git diff 8014f440..HEAD` on the model (fur share and declawing explainer) and beneficiary-countries.ts (not this model's entry). Fur share best 0.36 recomputed: mean of 0.86^(4+t), t=0..6, = 0.364, so it matches the 7 years of animal_laws (range 0.25 to 0.7 kept); declawing text says 7 years and the 75% is stated as re-judged, unchanged. Composition quoted in the write-up still matches the rows (owners' life satisfaction 51%, animals' pain 31%, rabies and other deaths 18%; fur still the largest animal branch). Audit-model 0 findings; preflight: gaps and two shared-fact lines, all on main.
 Previous round: r8 (fail: medium stale text); resolved.
 

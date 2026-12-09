@@ -2,7 +2,7 @@
 Result: 0.001765 years of healthy life per 1,000 dollars (0.002130 tonnes of CO2e per dollar; range 8.553e-5 - 0.01626, 0% at or below zero).
 Verdict: pass
 Model-sha: 3573af1df474d5169c0c51be27d920141591fc725b6ea8afc14783fd8483f3df
-Rules: 0.14.3
+Rules: 0.15.1
 Scope: `git diff 8014f440..HEAD` on the model, the write-up and scripts/beneficiary-countries.ts (reform-speedup fixes). Only `years_of_impact` changed: `climate_policy` -> `other` (5), explainer reworded as r10 asked; the result returns to main's 0.001765 (+26% on r10's 0.001404). `pathway_middle_year` reads 2040.5, so the text's "about 2040" holds. Preflight at HEAD against main (95314ddc): identical, no blocking line main does not show.
 Previous round (r10): medium 1 (wrong kind): resolved. No new finding.
 

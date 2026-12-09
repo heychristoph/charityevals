@@ -2,8 +2,8 @@
 
 Result: 0.001026 years of healthy life per $1,000 (main 0.001258, -18%: the move is the rule's, climate_policy (5 -> 4 years)). Verdict: fail
 Model-sha: 94a5ff8e60c384778e31ada37051ac15764b8c176bd493323ec2daaf1c546770
-Rules: 0.14.3
-Scope: Scoped verification of rule reform-speedup (rules 0.14.2/0.14.3, docs/normalization.md 2.9). `git diff 95314ddc..HEAD` on the model and write-up: `years_of_impact` reads `@reform_speedup.climate_policy` (one line); write-up not changed. The kind fits: EPA methane and power-plant rules and coal closings are climate policy. Not an import, so the evaluator-view check does not apply; `scripts/check.ts` passes (model valid). Preflight: the only blocking line is the `gaps` one (no gaps list), which main (95314ddc) shows too (the model has no `gaps` key there either); nothing new.
+Rules: 0.15.1
+Scope: Scoped verification of rule reform-speedup (rules 0.15.0/0.15.1, docs/normalization.md 2.9). `git diff 95314ddc..HEAD` on the model and write-up: `years_of_impact` reads `@reform_speedup.climate_policy` (one line); write-up not changed. The kind fits: EPA methane and power-plant rules and coal closings are climate policy. Not an import, so the evaluator-view check does not apply; `scripts/check.ts` passes (model valid). Preflight: the only blocking line is the `gaps` one (no gaps list), which main (95314ddc) shows too (the model has no `gaps` key there either); nothing new.
 Previous round: r8 (pass); no open high or medium to re-check, so this round checks the rule's change only.
 
 | # | Severity | Category | Row | Finding | Fix |

@@ -22,10 +22,11 @@ PauseAI's work could change that risk in several ways. We listed each one before
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Protests and the media they earn make AI extinction risk more prominent | modelled | about a quarter | the shared multiplier for grassroots protest |
-| Outreach to lawmakers moves them toward binding limits | modelled | about a fifth | its own multiplier, anchored on the parliamentarians it reached |
-| Chapter-building trains organisers who go on to new paid or full-time advocacy | modelled | about two fifths | their later work-years, at an organiser's cost |
+| Protests and the media they earn make AI extinction risk more prominent | modelled | about a fifth | the shared multiplier for grassroots protest |
+| Outreach to lawmakers moves them toward binding limits | modelled | about a sixth | its own multiplier, anchored on the parliamentarians it reached |
+| Chapter-building trains organisers who go on to new paid or full-time advocacy | modelled | about a third | their later work-years, at an organiser's cost |
 | Backlash, polarisation and harm to the cause's reputation | modelled (harm) | under a tenth | a shared share of the value |
+| Staff who go on to other jobs in the field | modelled | about a fifth | only the career uplift the job causes, capped (the site's rule of 9 December 2026) |
 | Trained organisers go on organising unpaid and train others | left out | a few percent | only paid or full-time work is counted |
 | Media appearances; grants to chapters; chapters that raise their own money | counted in the routes above | | the same changes |
 | A law or treaty won in 2025 | none | | nothing was won |
@@ -56,11 +57,15 @@ Side effects: other benefits add {{row:unmodelled_benefits_adj}}. These include 
 
 Its runway ran to October 2026 and its own minimum budget is €300,000 a year, so money is a real constraint. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
+**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for PauseAI Global over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at PauseAI Global's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+
 ### What drives the result
 
-About two fifths of the result comes from chapter-building, and the rest from its protests and lawmaker outreach. Few of the organisers trained in 2025 took up new paid roles: the chapters' first paid organisers were mostly PauseAI Global's own posts moved to their payrolls, which don't count. Unpaid volunteers did much of the training, and they keep a share of the credit for it.
+About two fifths of the result comes from chapter-building, and the rest from its protests and lawmaker outreach. Few of the organisers trained in 2025 took up new paid roles: the chapters' first paid organisers were mostly PauseAI Global's own posts moved to their payrolls, which don't count. Unpaid volunteers did much of the training, and they keep a share of the credit for it. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
 
 The shared forecasts dominate. These are the chance AI ends humanity's future and the typical project's cut per dollar, whose range runs ten times either way. The other large swings are the share of credit for results that others carry out (a slider), and whether any of its work counts as work against misuse. Rethink's typical project cuts misuse risk far more per dollar.
+
+Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -68,7 +73,7 @@ The shared forecasts dominate. These are the chance AI ends humanity's future an
 - **How many organisers take up new work because of PauseAI.** No follow-up of organisers is published. The anchor is a course built to move people into AI safety careers.
 - **Whether protests of a few dozen to a few hundred people move anything.** The evidence that protests work comes from movements a thousand times larger.
 - **Backlash.** There is no measurement for AI; the range runs from none to a third of the value.
-- **Spending.** There are no accounts. Spending moves the result only a little: about 6% up at the low end of our estimate, about 7% down at the high end. The organisers counted are fixed, but so is the volunteers' time that shares the credit for training them.
+- **Spending.** There are no accounts. Spending moves the result only a little: about 5% up at the low end of our estimate, about 5% down at the high end. The organisers counted are fixed, but so is the volunteers' time that shares the credit for training them.
 
 ### What isn't modelled
 
@@ -80,6 +85,8 @@ The shared forecasts dominate. These are the chance AI ends humanity's future an
 ### How this model was checked
 
 The model was built from the catastrophic-risk template from PauseAI Global's ANBI publication, its funding page and roadmap, and its leaders' own accounts of the year. Round 1 of the independent audit found two high issues and five medium. The volunteers who trained the organisers had been left out of the chapter-building's co-funders, and the organisers who went on to the work had been counted from staff posts moved between payrolls; both were fixed, with BlueDot Impact's course alumni as the anchor for how many trained people go on to the work. The cost estimate had assumed paid staff from September 2025, before they were hired; the federation's layers each took most of the credit for the same organisers, which are now split; the organisers' later work now waits for its start, as the field work does; and dates and the effect of spending were corrected. Together these lowered the result about four-fold. Round 2 passed; its four lows were fixed or noted without changing the result, and the organisers' later work now has its own share of work against misuse, at none (0 to 3%). Independent audits are in audits/pauseai-global-charityevals/.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done (audit round 3).
 
 ### Sources
 

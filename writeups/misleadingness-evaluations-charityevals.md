@@ -31,9 +31,9 @@ Every route by which the charity could do good or harm, listed before the chain 
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| AI companies change training (drop gameable RL environments) so models mislead less on hard-to-check AI-safety work | modelled | 5% | the source's own aim; the whole branch |
-| Staff who go on to other AI-safety jobs | left out (pending a family rule) | 92% | the largest route left out pending a family rule (by a quick estimate +120% at this charity's own mix, up to +1,300% at the field's typical mix of misuse and misalignment work, which has no source yet); no charity model of an AI-safety research organisation counts staff alumni, so it waits for a family rule (template proposal 2026-12-03-catastrophic-risk-staff-alumni) |
-| Safety researchers outside the companies calibrate how far to trust AI-produced safety work | in a catch-all | 2% | +33% (+10% to +90%) on the field's about 600 technical researchers, a multiplier on others' work counted as the increase only; no anchor for its shares |
+| AI companies change training (drop gameable RL environments) so models mislead less on hard-to-check AI-safety work | modelled | 48% | the source's own aim; the whole branch |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 4.9 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +87% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
+| Safety researchers outside the companies calibrate how far to trust AI-produced safety work | in a catch-all | 19% | +33% (+10% to +90%) on the field's about 600 technical researchers, a multiplier on others' work counted as the increase only; no anchor for its shares |
 | Governments use the method and ratings (AI security institutes' tests, federal 'truth-seeking' procurement) | in a catch-all | under 1% | +5%, mostly everyday honesty |
 | Journalists and the public use the case collection, pressing companies | ruled out | 0 | a cause of the company route, not a change of its own |
 | Funders move money between safety agendas by how trustworthy AI-assisted research proves | left out | under 1% | +2%, no anchor |
@@ -67,6 +67,7 @@ What gets measured is the easy part. A cheap check catches a model that edits th
   - the site's missing-data discount.
 - **Success**: the shared chance that a new organisation succeeds, in two parts. The new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event. A running charity reaches {{row:scale_share_if_running}} of the hoped-for scale. A charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
 - **Side effects**:
+- **Staff alumni** (the site's staff-alumni rule, decided 9 December 2026): the people the new charity employs ({{row:fb_staff_people}}, from the programme's spending over {{row:staff_work_year_cost}} a staff work-year and about 2.5 years each, times the running scale) who later do AI-safety work elsewhere. Only what the job adds counts: {{row:fb_staff_share_working}} of their later field work-years (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already), after about {{row:fb_years_until_effect}} years, valued at this charity's own mix of misuse and misalignment work, not the field's typical mix (staff keep their specialisation; the field's mix gave outliers of +1,000% to +3,700%). Their later work beyond that is their next employer's model's. The route is capped at {{row:alumni_cap_share}} of the result without it (10% to 50%): the capped value is {{row:alumni_value}} years of healthy life against {{row:fb_staff_value_uncapped}} uncapped, so at the best guess the cap binds. The cuts that describe the alumni's work apply (evidence, mobiliser's credit, leverage, missing data, success); the counterfactual row does not, since the uplift share already holds it.
   - a net {{row:unmodelled_benefits_adj}} for good not in the branch: more honest models for everyday users, outside researchers checking AI-produced safety work where the ratings show it misleads, and governments' use of the method, less a company training against the evaluation until its models mislead in subtler ways;
   - {{row:speedup_harm_share}} because more reliable models on hard-to-check work also speed AI research a little, and a good score may be used to hand safety research to AIs sooner;
   - {{row:hazard_harm_share}} for what the published cases show.
@@ -78,6 +79,7 @@ What gets measured is the easy part. A cheap check catches a model that edits th
 - how far the companies change their training after the evaluations ({{row:eval_uptake_adj}}, from 0.3 to 2.5);
 - the share of the work no one else would do, and the charity's share of the credit;
 - the share of the work aimed at AI-safety tasks rather than everyday use.
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +87% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 
 About one draw in five of the simulation is zero: the new charity closes.
 
@@ -92,14 +94,14 @@ About one draw in five of the simulation is zero: the new charity closes.
 
 - **Other forms of the idea**: an evaluation of everyday tasks only, or a collection of cases without the expert reviews. Each would need its own model.
 - **Everyday harms**: models misleading users about medicine, law, coding or research outside AI safety. These are in the side-effect share for benefits, with **safety researchers outside the companies** calibrating how far to trust AI-produced work (about +33%) and **governments** using the method and ratings (about +5%).
-- **Staff who go on to other AI-safety jobs**: the largest route by a quick estimate (+120% at this charity's own mix, up to +1,300% at the field's typical mix of misuse and misalignment work), left out pending a family rule because no charity model of an AI-safety research organisation counts it yet; a template proposal would count it in every model of the family at once.
+- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+87% of the result without the route at the best guess) is left out, which lowers the result.
 - **Funders** moving money between safety agendas: about +2%, left out.
 - **Harms**: a company training against the evaluation, AI research sped up a little, a good score used to hand safety research to AIs sooner, and what the cases show. These are in the side-effect and harm shares.
 - **Founders' and funders' alternatives**: what the founders and the money would otherwise have done is not subtracted, as for every charity on the site. The founders' forgone pay counts as part of the cost when credit by share of resources is on.
 
 ### How this model was checked
 
-Built with the build-idea-cea skill on the catastrophic-risk template. The builder did the research, without a separate research subagent. Preflight passes. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it added outside researchers' calibration and governments' use to the benefits share and an early hand-off of safety research to the harm share, and listed the rest in the routes table above, with staff who go on to other jobs left out pending a family rule.
+Built with the build-idea-cea skill on the catastrophic-risk template. The builder did the research, without a separate research subagent. Preflight passes. A steelman route audit (2026-12-03) listed every route again from the source and the lenses; it added outside researchers' calibration and governments' use to the benefits share and an early hand-off of safety research to the harm share, and listed the rest in the routes table above, with staff who go on to other jobs counted by the site's staff-alumni rule from 9 December 2026 (counterfactual uplift, capped).
 
 An independent audit (audit-cea, idea models) found in round 1:
 
@@ -108,6 +110,8 @@ An independent audit (audit-cea, idea models) found in round 1:
 - eight lows: zero rows without a range, a source note left to check, the budget's anchors, the counterfactual's low end, the wording on GPT-5, this section, the staff-pay share and the simulation. All are fixed, or explained in the rows.
 
 Together the fixes lowered the result by about half. Round 2 found no high or medium finding. Its lows asked for sources for Transluce's and Apollo's spending, a link for the UK AI Security Institute's testing, and more exact wording on the outside work behind Kinniment's example; all are fixed, and none moves the result. Round 3 found two mediums: the outside researchers' route had been sized against the wrong base (re-sized, the benefits share rose and the result with it by about a tenth, 0.01306 to 0.01466), and the write-up named other ideas' models (the boundary paragraph now describes the work without naming them); both are resolved. Round 4 passed; its small wording fixes are made.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
 
 ### Sources
 

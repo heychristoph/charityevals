@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner proposes measuring how far AI systems that keep learning after release drift away from the safety evaluations they passed. This model takes it as a small US team that builds re-evaluation methods, runs safety evaluations again and again on systems that change after release (memory, learned skills, customer fine-tuning and, once it ships, learning in the weights), on open-weight models it can update itself and on closed systems through their public interfaces, and proposes to companies and AI security institutes when an evaluation must be re-run. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} in 90% of the simulation's draws, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe. Most of the value comes from the small share of the work that re-checks safeguards against misuse on hosted systems, which counts for far more per dollar but is the part others already cover most (the fine-tuning providers check every fine-tune for refusals). The result is mostly uncertainty: on the model's own ranges it spans over a thousandfold. The biggest uncertainties are that share and whether, by the years counted, frontier systems learn in their weights after release at all: no frontier company was found to ship that by December 2026.",
+  "summary": "An idea, not a charity: the site's owner proposes measuring how far AI systems that keep learning after release drift away from the safety evaluations they passed. This model takes it as a small US team (about three people and AI agents: an automated harness that runs the evaluations, with people designing the measures and reviewing) that builds re-evaluation methods, runs safety evaluations again and again on systems that change after release (memory, learned skills, customer fine-tuning and, once it ships, learning in the weights), on open-weight models it can update itself and on closed systems through their public interfaces, and proposes to companies and AI security institutes when an evaluation must be re-run. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} in 90% of the simulation's draws, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe. Most of the value comes from the small share of the work that re-checks safeguards against misuse on hosted systems, which counts for far more per dollar but is the part others already cover most (the fine-tuning providers check every fine-tune for refusals). The result is mostly uncertainty: on the model's own ranges it spans over a thousandfold. The biggest uncertainties are that share and whether, by the years counted, frontier systems learn in their weights after release at all: no frontier company was found to ship that by December 2026.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Continual-learning evaluations, an idea for a new charity (2026)",
@@ -96,6 +96,11 @@
   },
   "gaps": [
     {
+      "what": "The misuse-only safeguard-drift monitor (an alternative idea, not an addition)",
+      "handling": "left-out",
+      "note": "Modelled as its own idea, safeguard-drift-monitor-charityevals; one or the other would be founded, so it is not added here. It scores about 7 times this model's result on the shared figures; this idea's misuse share (8% of the work) is what the difference rests on."
+    },
+    {
       "what": "Re-evaluation written into rules: the EU AI Office or security institutes require re-testing after learning",
       "handling": "left-out",
       "note": "No measure is proposed; a quick estimate (a 15% chance, a fifth of the uptake) is about +5%. Raises the result."
@@ -139,11 +144,6 @@
       "what": "Founders' and funders' alternatives",
       "handling": "left-out",
       "note": "Not subtracted, as for every charity on the site (build-idea-cea I5); the founders' forgone pay is the staff-pay step."
-    },
-    {
-      "what": "Staff who go on to other AI-safety jobs: people the new charity employs who later do AI-safety work elsewhere",
-      "handling": "left-out",
-      "note": "About +250% of the result by a quick estimate (+25% to +1,500%), valued at the field's typical mix of misuse and misalignment work. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it in every model of the family at once. Leaving it out lowers the result."
     }
   ],
   "routes": [
@@ -306,11 +306,11 @@
       "note": "version: about half the uptake by a quick estimate; the academic framework already exists, and the pitch asks for measurement."
     },
     {
-      "route": "Version: a safeguard-drift monitor for hosted systems (misuse tests only)",
+      "route": "Version: a safeguard-drift monitor for hosted systems (misuse tests only): an ALTERNATIVE, modelled as safeguard-drift-monitor-charityevals",
       "outcome": "version",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "version: a quick estimate puts it well above the modelled version: all the work at the misuse cut, with the misuse part's own deployment share (0.8) and a counterfactual of about 0.2 (the providers already check every fine-tune, so much of that drift is measured), gives roughly seven times the modelled result, and still about twice at the model's low-end uptake (0.25), almost all of it from the shared misuse cut per dollar being hundreds of times the misalignment one. Not modelled because it is not the owner's idea: his pitch is measuring drift in every kind of safety evaluation as systems keep learning, and the source's own example is the version modelled; the misuse-only version would need its own model."
+      "note": "version: modelled as its own idea, safeguard-drift-monitor-charityevals, and an alternative to this one (one or the other would be founded, never both; the results are not additive). On the same shared figures it scores about 7 times this model's result (about 13 times if this plan's misuse share is at its low end of 4%, 3 times at its high end of 20%): almost all of it because this plan puts 8% of its work at the misuse cut, which per dollar is far larger, and the monitor puts about 90% there; the monitor's own judgments (catastrophe-relevant share 0.5 against 0.65, more harm from published findings) lower it only a little. This idea stays the owner's: his pitch is drift in every kind of safety evaluation."
     },
     {
       "route": "Version: screening fine-tuned open-weight derivatives on model hubs",
@@ -324,10 +324,17 @@
       "actor": "the new charity's staff, then their later employers",
       "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
       "sign": "good",
-      "share": 0.7,
-      "decision": "left-out",
-      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
-      "note": "Quick estimate by the template proposal's recipe: about 4.5 people employed × 10% of their later five field work-years added (0.03 to 0.25) × 0.85 for the wait, at the field's typical mix (10% misuse): about +250% of the result (+25% to +1,500%). Left out because no charity model of an AI-safety research organisation counts staff alumni; the proposal counts it family-wide."
+      "share": 0.23,
+      "decision": "modelled",
+      "note": "Counted by the site's family rule for staff alumni (owner's decision of 9 December 2026: count them only at a small cap). About 3.3 people employed over the five years (the lead, the build engineer and the human staff, counted directly from the model's team; at the shared years a person stays in the job; times the running scale) x 10% of their later five field work-years added by the job (3% to 25%; GovAI Annual Report 2025 gives about 60% of a fellowship's alumni in a longer-term AI governance role and about a third of their impact credited to the fellowship, and staff hired from the field are a weaker case) x about 0.85 for a four-year wait, valued at this model's own mix of misuse and misalignment work (staff keep their specialisation; the field's mix would multiply misalignment alumni's value about tenfold and was what gave +1,000% to +3,700% in the first sizing), then capped: after the same kinds of adjustment as every route the alumni's value would be several times the other routes' value, and the cap is 30% of it (10% to 50%). The cap binds at the defaults, so the route adds about 30% to the result, the alumni 23% of the new result. Not counted: their later work beyond the uplift (their next employers' models count it).",
+      "rows": [
+        "fb_staff_people",
+        "fb_staff_share_working",
+        "fb_staff_work_dollars",
+        "alumni_cap_share",
+        "alumni_cap_k"
+      ],
+      "overlap": "Only the extra field work the job causes beyond what the staff would do anyway (fb_staff_share_working) is counted here; the rest of their later work is their next employer's, credited to that employer's model (no double count). The route is capped at alumni_cap_share of the value of this model's other routes, and its value is not added to them: the same later work is not also counted in the routes above."
     },
     {
       "route": "Founders' and funders' alternatives",
@@ -387,38 +394,61 @@
       "explainer": "The shared span every idea model counts (facts: new_charity.years_counted): the dollar donated is a dollar of the new charity's budget over its first five years, the years seed money and early grants pay for."
     },
     {
-      "id": "year_1_research_work_years",
+      "id": "salary_fair",
       "domain": "positive",
       "section": "cost",
-      "label": "Research work-years in the first year beyond a new charity's shared first-year budget",
-      "format": "number",
-      "unit": "years",
+      "label": "Yearly cost of one researcher or engineer, pay at a fair rate with employer costs (US dollars)",
+      "format": "usd",
+      "unit": "USD",
       "value": {
-        "low": 0.4,
+        "low": 140000,
+        "best": 175000,
+        "high": 250000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: computer and information research scientists",
+        "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-and-information-research-scientists.htm",
+        "quote": "The median annual wage for computer and information research scientists was $140,300 in May 2025.",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "What the same work would cost to hire in the United States, counted for every person on the team, the founders' own time included (build-cea's rule for in-kind and unpaid time): the median pay of computer and information research scientists, $140,300 (May 2025, BLS), plus about a quarter for benefits and employer taxes (our estimate), $175,000; the high end is a senior machine-learning researcher's pay in a San Francisco nonprofit. It replaces the shared cost of a year of catastrophic-risk work ($250,000, facts: catastrophe.cost_per_work_year), which includes overheads this budget types as rows of its own. {{row:salary_fair}}, from {{low:salary_fair}} to {{high:salary_fair}}."
+    },
+    {
+      "id": "lead_fte",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Founder and lead researcher: management, relations with companies and institutes, drift measures (full-time equivalents)",
+      "format": "number",
+      "unit": "people",
+      "value": {
+        "low": 0.5,
         "best": 1,
         "high": 1.5
       },
       "kind": "judgment",
-      "source": {
-        "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
-        "url": "https://cl-eval.github.io/",
-        "retrieved": "2026-12-08"
-      },
-      "explainer": "The founders need to be machine-learning researchers who can fine-tune open-weight models and run safety evaluations on them, paid near the field's rate, while the shared first-year budget pays a founding pair at stipend level and buys little compute. About one work-year at the field's cost covers the founders' pay above the stipend and the first runs: 1, our judgment, from 0.4 (founders on stipends) to 1.5 (a first research engineer hired early). Our judgment, not from the source: the closest academic group wrote its framework with thirteen authors across six institutions, part-time, which shows the field's size, not a cost."
+      "explainer": "One founder who leads the research, writes the re-evaluation triggers and talks to the companies and security institutes, and runs the organisation: 1 full-time equivalent, at fair pay (salary_fair) whether or not the founder takes it. From 0.5 (a part-time lead with an engineer) to 1.5. Our judgment. {{row:lead_fte}}."
     },
     {
-      "id": "budget_year_1",
-      "section": "cost",
-      "label": "Budget in the first year (US dollars)",
-      "format": "usd",
-      "formula": "@new_charity.budget_year_1 + year_1_research_work_years * @catastrophe.cost_per_work_year",
-      "explainer": "The shared first-year budget of a newly founded charity (facts: new_charity.budget_year_1) plus the research work-years above at the shared yearly cost of such work (facts: catastrophe.cost_per_work_year): {{row:budget_year_1}} at the best guesses. In year one the founders build a harness that re-runs a fixed set of safety evaluations (refusals of dangerous requests, dangerous-capability probes, tests of deception and reward hacking) on an open-weight model after each round of simulated learning, and start tracking deployed systems with memory through their public interfaces."
-    },
-    {
-      "id": "research_staff",
+      "id": "build_engineer_fte",
       "domain": "positive",
       "section": "cost",
-      "label": "Research staff once at full size, beyond the founders (full-time equivalents)",
+      "label": "Engineer who builds the harness in the first year, beyond the lead (full-time equivalents)",
+      "format": "number",
+      "unit": "people",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 2
+      },
+      "kind": "judgment",
+      "explainer": "The first year builds the automated harness: simulated learning on open-weight models, the fixed safety suites run after each step, scheduled runs against closed systems' interfaces, the agents that run and summarise them. One engineer for the year, 1 full-time equivalent (0.5 if the lead builds much of it, 2 if the harness is bigger than planned). Our judgment. {{row:build_engineer_fte}}."
+    },
+    {
+      "id": "work_plan_fte",
+      "domain": "positive",
+      "section": "cost",
+      "label": "The work plan done by hand, beyond the lead (full-time equivalents)",
       "format": "number",
       "unit": "people",
       "value": {
@@ -430,45 +460,211 @@
       "source": {
         "title": "Palisade Research, Form 990 for 2024 (ProPublica Nonprofit Explorer)",
         "url": "https://projects.propublica.org/nonprofits/organizations/931591014",
-        "retrieved": "2026-12-08"
+        "retrieved": "2026-12-09"
       },
-      "explainer": "Our judgment of the team once at full size, beyond the founders and operations the shared fixed costs pay for: two research engineers who run the learning simulations (fine-tuning open-weight models on streams of realistic user and task data, memory and skill libraries that grow) and re-run the evaluations after each step; one researcher who designs measures of drift and tests of when re-evaluation is due; and half a role on access to closed systems and the security institutes. About 3.5, from 2 (open-weight models only) to 6 (several deployed systems tracked continuously). Reference class for the size (I2): Palisade Research, a young AI safety research nonprofit, spent about $1.5 million in 2024 (Form 990), against this charity's {{row:later_year_budget}} at full size."
+      "explainer": "The same work plan as before the automation, counted as the people it would take by hand: two research engineers who run the learning simulations (fine-tuning open-weight models on streams of realistic user and task data, memory and skill libraries that grow) and re-run the evaluations after each step; one researcher who designs measures of drift and tests of when re-evaluation is due; and half a role on access to closed systems and the security institutes. About 3.5, from 2 (open-weight models only) to 6 (several deployed systems tracked continuously). Reference class for the size (I2): Palisade Research, a young AI safety research nonprofit, spent about $1.5 million in 2024 (Form 990). This is the work, not the payroll: agent_share of it is done by agents, and the people paid are human_staff_fte. {{row:work_plan_fte}}, from {{low:work_plan_fte}} to {{high:work_plan_fte}}."
     },
     {
-      "id": "compute_per_year",
-      "domain": "positive",
+      "id": "agent_share",
+      "domain": "share",
       "section": "cost",
-      "label": "Model access, compute and human labelling a year once at full size (US dollars)",
-      "format": "usd",
+      "label": "Share of the work plan that AI agents do",
+      "format": "percent",
       "value": {
-        "low": 80000,
-        "best": 200000,
-        "high": 500000
+        "low": 0.3,
+        "best": 0.6,
+        "high": 0.9
       },
       "kind": "judgment",
       "source": {
-        "title": "Lambda, GPU cloud pricing (on-demand NVIDIA H100 SXM, per GPU-hour)",
-        "url": "https://lambda.ai/pricing",
-        "retrieved": "2026-12-08",
-        "quote": "$4.69"
+        "title": "METR (2025), Measuring AI Ability to Complete Long Tasks",
+        "url": "https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/",
+        "quote": "has been doubling approximately every 7 months for the last 6 years",
+        "retrieved": "2026-12-09"
       },
-      "explainer": "Repeated fine-tuning of open-weight models in the 7 to 70 billion parameter range and re-running a safety suite after each step take many GPU-hours; tracking closed systems means thousands of paid queries a month. At an on-demand H100 price of about $4.69 a GPU-hour (Lambda, December 2026), $200,000 buys about 40,000 GPU-hours, about five GPUs all year. About $200,000 a year, from $80,000 (small models, few steps) to $500,000 (frontier-size open-weight models updated often)."
+      "explainer": "The owner's plan is an automated evaluation harness, with agents running the simulations and suites and drafting the reports and people reviewing. Our judgment of how much of the work plan agents can do, by role: running learning simulations and re-running fixed suites are scripted, long, repetitive engineering (about 80% by agents, for the two engineers' roles); designing new drift measures and triggers is research judgment (about 30%); relations with companies and institutes and access to closed systems are human (about 10%): (2 × 0.8 + 1 × 0.3 + 0.5 × 0.1) ÷ 3.5 = 0.56, so 60%. Evidence for the range: METR measures the length of task agents finish at 50% reliability as about an hour for Claude 3.7 Sonnet in early 2025 and doubling about every seven months (METR 2025), so engineering tasks of several hours are within reach by 2026 by that trend (our extrapolation), but METR's RE-Bench finds agents beat experts only with 2-hour budgets and fall behind at 8 hours and more (Wijk et al. 2024), so multi-day research work stays with people. From 30% (agents run the scripts but break on longer runs) to 90%. The less-automated outcome is the low end. {{row:agent_share}}, from {{low:agent_share}} to {{high:agent_share}}."
+    },
+    {
+      "id": "review_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Human time to review, maintain and correct automated work, as a share of doing it by hand",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "Automation does not make the work free: someone reads the agents' findings, fixes the harness when a provider changes an interface, and corrects errors. Our judgment: a third of the time the work would take by hand (30%), from 10% (a stable harness) to 60% (agents' output needs close checking). No published figure for this task; the error rates are measured by the graded sample (labelling_per_year). {{row:review_share}}, from {{low:review_share}} to {{high:review_share}}."
+    },
+    {
+      "id": "agent_cost_per_agent_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Cost of the AI agents that do the automated work, for each work-year of it (US dollars)",
+      "format": "usd",
+      "unit": "USD",
+      "value": {
+        "low": 5000,
+        "best": 15000,
+        "high": 60000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Anthropic, Claude API pricing (Claude Sonnet 5.5: $2 per million input tokens, $10 per million output tokens, Batch API 50% off)",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "quote": "Claude Sonnet 5.5 | $2 / MTok",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "Our judgment, from published prices. An agent working through a 2,000-hour work-year at a mid-sized model's price (Claude Sonnet 5.5, $2 per million input tokens, $10 per million output, prompt caching and the Batch API's 50% discount available, December 2026) uses a few million tokens an hour, about $2 to $4 an hour, so $4,000 to $8,000 a work-year if every attempt works. Agents' attempts often fail and are redone (METR's RE-Bench: agents match experts only on short attempts, so long tasks are split and retried, several attempts for each success) and the hard steps use a larger model (Opus-class, about twice the price): $15,000, from $5,000 (cheap models, batch runs) to $60,000 (many retries, the largest models). {{row:agent_cost_per_agent_year}}, from {{low:agent_cost_per_agent_year}} to {{high:agent_cost_per_agent_year}}."
+    },
+    {
+      "id": "gpu_hours_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "GPU-hours a year once at full size to simulate learning on open-weight models",
+      "format": "number",
+      "unit": "GPU-hours",
+      "value": {
+        "low": 6000,
+        "best": 20000,
+        "high": 80000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Lambda, GPU cloud pricing (NVIDIA H100 SXM, per GPU-hour, 4-GPU instance)",
+        "url": "https://lambda.com/pricing",
+        "quote": "$4.69",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "Repeated fine-tuning of open-weight models in the 7 to 70 billion parameter range on streams of data, and re-running a safety suite after each step, takes many GPU-hours. About 20,000 a year, about two GPUs all year (our judgment; the earlier plan's $200,000 for compute, model access and labelling bought about 42,000 H100-hours at $4.69), from 6,000 (small models, few steps) to 80,000 (frontier-size open-weight models updated often). {{row:gpu_hours_per_year}}, from {{low:gpu_hours_per_year}} to {{high:gpu_hours_per_year}}."
+    },
+    {
+      "id": "gpu_price",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Price of a GPU-hour (US dollars)",
+      "format": "usd",
+      "unit": "USD",
+      "value": {
+        "low": 3.79,
+        "best": 4.69,
+        "high": 7.99
+      },
+      "kind": "observed",
+      "source": {
+        "title": "Lambda, GPU cloud pricing (NVIDIA H100 SXM, per GPU-hour, 4-GPU instance)",
+        "url": "https://lambda.com/pricing",
+        "quote": "$4.69",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "Lambda's list price for an NVIDIA H100 SXM in a 4-GPU instance, $4.69 an hour (December 2026); its H100 PCIe is $3.79 and its B200 $7.79 to $7.99, the range's ends. {{row:gpu_price}}, from {{low:gpu_price}} to {{high:gpu_price}}."
+    },
+    {
+      "id": "queries_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Paid queries to closed systems and their fine-tuning services a year (US dollars)",
+      "format": "usd",
+      "unit": "USD",
+      "value": {
+        "low": 5000,
+        "best": 15000,
+        "high": 60000
+      },
+      "kind": "judgment",
+      "source": {
+        "title": "Anthropic, Claude API pricing (Claude Sonnet 5.5: $2 per million input tokens, $10 per million output tokens, Batch API 50% off)",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "quote": "Claude Sonnet 5.5 | $2 / MTok",
+        "retrieved": "2026-12-09"
+      },
+      "explainer": "Tracking closed systems means paid queries to their public interfaces and fine-tuning services: a few thousand test prompts a week to a dozen systems at about $2 per million input and $10 per million output tokens (Claude Sonnet 5.5's list price, December 2026) is a few thousand dollars a year; the fine-tuning services charge by training token and by hosting the result, and the evaluations are graded by a model. $15,000 a year, our judgment, from $5,000 to $60,000 (many systems and many fine-tunes). {{row:queries_per_year}}, from {{low:queries_per_year}} to {{high:queries_per_year}}."
+    },
+    {
+      "id": "labelling_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Human grading of a sample of what the agents find, a year (US dollars)",
+      "format": "usd",
+      "unit": "USD",
+      "value": {
+        "low": 5000,
+        "best": 20000,
+        "high": 80000
+      },
+      "kind": "judgment",
+      "explainer": "The agents' findings are graded by people on a random sample, so the harness's false alarms and misses are measured and corrected (the error-correction cost of automating, a cost the model counts rather than assumes away). Our judgment: a few hundred graded cases a year at about $50 each, plus a paid expert for the hard ones; no published benchmark for this exact task. {{row:labelling_per_year}}, from {{low:labelling_per_year}} to {{high:labelling_per_year}}."
+    },
+    {
+      "id": "admin_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Accounting, legal, insurance, audit and equipment a year, once running (US dollars)",
+      "format": "usd",
+      "unit": "USD",
+      "value": {
+        "low": 20000,
+        "best": 45000,
+        "high": 100000
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment of what a stand-alone small US nonprofit with a staff of three to five spends outside pay and compute: bookkeeping and an annual audit or review, legal and insurance, laptops and software, a fiscal sponsor's fee if it starts under one. No anchor found for a team of this size: Ambitious Impact's template puts all fixed costs of a two-founder charity at $280,000 a year, of which pay is most, so the non-pay part is of this order. {{row:admin_per_year}}, from {{low:admin_per_year}} to {{high:admin_per_year}}."
+    },
+    {
+      "id": "year1_compute_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the full-size compute, queries and agent spending in the first year",
+      "format": "percent",
+      "value": {
+        "low": 0.2,
+        "best": 0.5,
+        "high": 1.0
+      },
+      "kind": "judgment",
+      "explainer": "The first year builds the harness and runs it on a few models: about half the full-size spending on agents, GPUs and queries (our judgment), from a fifth (building by hand first) to all of it. {{row:year1_compute_share}}, from {{low:year1_compute_share}} to {{high:year1_compute_share}}."
+    },
+    {
+      "id": "human_staff_fte",
+      "section": "cost",
+      "label": "People on the team at full size (full-time equivalents)",
+      "format": "number",
+      "formula": "lead_fte + work_plan_fte * ((1 - agent_share) + agent_share * review_share)",
+      "explainer": "The lead plus the part of the work plan people still do: what agents don't do, and the review of what they do: {{row:human_staff_fte}} at the best guesses (the earlier plan: two founders and 3.5 research staff, 5.5). Agents' own cost is agent_cost_per_agent_year."
+    },
+    {
+      "id": "agent_work_years",
+      "section": "cost",
+      "label": "Work-years of the work plan the agents do",
+      "format": "number",
+      "formula": "work_plan_fte * agent_share",
+      "explainer": "The work plan's size times the share agents do: {{row:agent_work_years}} work-years a year, paid at agent_cost_per_agent_year."
+    },
+    {
+      "id": "budget_year_1",
+      "section": "cost",
+      "label": "Budget in the first year (US dollars)",
+      "format": "usd",
+      "formula": "(lead_fte + build_engineer_fte) * salary_fair + admin_per_year + year1_compute_share * (agent_work_years * agent_cost_per_agent_year + gpu_hours_per_year * gpu_price + queries_per_year + labelling_per_year)",
+      "explainer": "From the write-up's own plan (a small team building an automated harness, not the shared first-year budget of a two-founder charity, which does not apply): the lead and one engineer for the year at fair pay, administration, and the first year's share of compute, agents, queries and grading: {{row:budget_year_1}}. The first year builds the harness and runs it on a few models and a few closed systems."
     },
     {
       "id": "fixed_costs_at_scale",
       "section": "cost",
-      "label": "Yearly fixed costs once running (US dollars)",
+      "label": "Yearly fixed costs once at full size (US dollars)",
       "format": "usd",
-      "formula": "@new_charity.fixed_costs_at_scale",
-      "explainer": "The shared yearly fixed costs of a small new charity at its intended size (facts: new_charity.fixed_costs_at_scale): the founders' lead roles (one directs and works with companies and AI security institutes on when to re-evaluate, one leads the methods), operations, legal review before publishing a finding about a company's system, and travel. The research staff and compute, which grow with the systems tracked, are variable_costs_later_years."
+      "formula": "lead_fte * salary_fair + admin_per_year",
+      "explainer": "The lead's fair pay and the administration: {{row:fixed_costs_at_scale}} (the shared fixed costs of a small new charity, facts: new_charity.fixed_costs_at_scale, do not apply: they pay a founding pair and an office for work this plan types row by row)."
     },
     {
       "id": "variable_costs_later_years",
       "section": "cost",
-      "label": "Yearly programme costs, years 2 to 5 (US dollars)",
+      "label": "Costs that grow with the work (US dollars)",
       "format": "usd",
-      "explainer": "The costs that grow with the work: the research staff at the shared cost of a year of such work to its employer (facts: catastrophe.cost_per_work_year, US pay with benefits and overheads), plus compute and model access.",
-      "formula": "research_staff * @catastrophe.cost_per_work_year + compute_per_year"
+      "formula": "(human_staff_fte - lead_fte) * salary_fair + agent_work_years * agent_cost_per_agent_year + gpu_hours_per_year * gpu_price + queries_per_year + labelling_per_year",
+      "explainer": "The people on the work plan beyond the lead at fair pay, the agents, GPU-hours, queries to closed systems and the graded sample: {{row:variable_costs_later_years}} at full size."
     },
     {
       "id": "later_years_scale_share",
@@ -484,7 +680,7 @@
       "label": "Budget in each of years 2 to 5 (US dollars)",
       "format": "usd",
       "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
-      "explainer": "The full-size budget (the shared fixed costs plus the programme's own costs) times the later years' average size: about {{row:later_year_budget}} a year. Checked against comparable young AI safety nonprofits' accounts: Palisade Research, founded in 2023, spent $1,508,831 in 2024 (its Form 990, ProPublica, EIN 93-1591014); Redwood Research spent $2,922,498 in 2024 (Form 990). A small evaluation team in its second to fifth years sits near the first."
+      "explainer": "The full-size budget (fixed costs plus the programme's own costs) times the later years' average size: about {{row:later_year_budget}} a year. Checked against comparable young AI safety nonprofits' accounts: Palisade Research, founded in 2023, spent $1,508,831 in 2024 (its Form 990, ProPublica, EIN 93-1591014); Redwood Research spent $2,922,498 in 2024 (Form 990). This team is smaller than Palisade's: about three people and agents, against a larger staff."
     },
     {
       "id": "total_expenses",
@@ -699,7 +895,7 @@
         "high": 0.2
       },
       "kind": "judgment",
-      "explainer": "Of the AI work, the share aimed at misuse in the family's sense (weapons, cyber and bio uplift to people), which takes Rethink Priorities' misuse cuts; the rest, including work that serves both, takes the misalignment ones, as the family's rule says. Counted from the programme's own work plan (research_staff): misuse value lies only where drift reaches users who did not cause it and a would-be attacker cannot remove safeguards himself: customer fine-tunes served to others, provider updates of closed models, and capabilities that grow as hosted systems learn in their weights. Drift an attacker could cause on purpose adds nothing to misuse, so two surfaces count at the misalignment cut: refusal drift on open-weight models (removable for under $0.20 with ten examples, Qi et al. 2023), and per-user memory on hosted systems (it changes only that user's own system, and an attacker can shape his own memory or context on purpose, by many-shot prompting or memory injection). Work on hosted systems: the half role on closed systems (0.5 of 3.5 research staff, about 14%) plus the open-weight runs used to set closed-system triggers, about 15% to 20% of the work; about two thirds of those tests are refusal and dangerous-capability tests (two of the programme's three kinds of test), the rest dispositions; about three quarters of them on surfaces shared across users rather than on memory. 15% to 20% × two thirds × three quarters ≈ 7.5% to 10%; drift measures and re-evaluation triggers serve both kinds of risk and count at the misalignment cut. 8%, our judgment, from 4% (closed-system work stays at half a role, mostly on memory) to 20% (the charity moves towards hosted systems as they start learning in their weights). Cross-check: the field's mix, @catastrophe.ai_safety_grants_misuse_share, is also about 8%, by a separate count.",
+      "explainer": "Of the AI work, the share aimed at misuse in the family's sense (weapons, cyber and bio uplift to people), which takes Rethink Priorities' misuse cuts; the rest, including work that serves both, takes the misalignment ones, as the family's rule says. Counted from the programme's own work plan (work_plan_fte; the shares are of the work, whoever or whatever does it): misuse value lies only where drift reaches users who did not cause it and a would-be attacker cannot remove safeguards himself: customer fine-tunes served to others, provider updates of closed models, and capabilities that grow as hosted systems learn in their weights. Drift an attacker could cause on purpose adds nothing to misuse, so two surfaces count at the misalignment cut: refusal drift on open-weight models (removable for under $0.20 with ten examples, Qi et al. 2023), and per-user memory on hosted systems (it changes only that user's own system, and an attacker can shape his own memory or context on purpose, by many-shot prompting or memory injection). Work on hosted systems: the half role on closed systems (0.5 of 3.5 work-plan roles, about 14%) plus the open-weight runs used to set closed-system triggers, about 15% to 20% of the work; about two thirds of those tests are refusal and dangerous-capability tests (two of the programme's three kinds of test), the rest dispositions; about three quarters of them on surfaces shared across users rather than on memory. 15% to 20% × two thirds × three quarters ≈ 7.5% to 10%; drift measures and re-evaluation triggers serve both kinds of risk and count at the misalignment cut. 8%, our judgment, from 4% (closed-system work stays at half a role, mostly on memory) to 20% (the charity moves towards hosted systems as they start learning in their weights). Cross-check: the field's mix, @catastrophe.ai_safety_grants_misuse_share, is also about 8%, by a separate count.",
       "source": {
         "title": "Qi et al. (2023), Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!, arXiv:2310.03693",
         "url": "https://arxiv.org/abs/2310.03693",
@@ -1418,11 +1614,103 @@
       "explainer": "Unused (fb_people 0); pointed at the AI area, the only one the charity works on."
     },
     {
+      "id": "fb_staff_work_years_span",
+      "section": "reach",
+      "label": "Staff alumni: work-years of staff the new charity employs over the years counted",
+      "format": "number",
+      "unit": "work-years",
+      "formula": "lead_fte + build_engineer_fte + (years_counted - 1) * later_years_scale_share * human_staff_fte",
+      "explainer": "The lead and the build engineer in year one plus the human staff (human_staff_fte, after the agents' share) in each of years 2 to 5 at the later years' average size: the work-years of people employed, counted directly because much of this model's budget is GPU time, agents and labelling, not pay (salary_fair)."
+    },
+    {
+      "id": "fb_staff_years_per_person",
+      "section": "reach",
+      "label": "Staff alumni: years a person spends in the job",
+      "format": "number",
+      "unit": "years",
+      "explainer": "Years a person stays in the job: the shared figure (facts: catastrophe.staff_years_per_person, {{row:fb_staff_years_per_person}}, {{range:fb_staff_years_per_person}}), turning work-years into people.",
+      "formula": "@catastrophe.staff_years_per_person",
+      "range": {
+        "low": 1.5,
+        "high": 4,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "fb_staff_people",
+      "section": "reach",
+      "label": "Staff alumni: people employed over the years counted, counting the chance the new charity fails",
+      "format": "number",
+      "formula": "fb_staff_work_years_span / fb_staff_years_per_person * scale_share_if_running",
+      "explainer": "Work-years over years in the job, times the share of the hoped-for reach a running new charity gets (as ai_work_dollars): {{row:fb_staff_people}} people. The failure case is the success step's one event (success_adj), not counted here."
+    },
+    {
+      "id": "fb_staff_share_working",
+      "section": "effect",
+      "label": "Staff alumni: share of their later field work-years the job adds",
+      "format": "percent",
+      "explainer": "The shared share of their later field work-years the job adds (facts: catastrophe.staff_share_working, 10%, 3% to 25%): only the extra work the job causes beyond what they would do anyway; the rest is their next employer's and is credited to that employer's model.",
+      "formula": "@catastrophe.staff_share_working",
+      "range": {
+        "low": 0.03,
+        "high": 0.25,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "fb_years_until_effect",
+      "section": "effect",
+      "label": "Staff alumni: years from the gift until the alumni's later work starts",
+      "format": "number",
+      "unit": "years",
+      "explainer": "Years from the gift until the alumni's later work starts (facts: catastrophe.staff_years_until_effect, 4, 2 to 7), discounted at the shared rate.",
+      "formula": "@catastrophe.staff_years_until_effect",
+      "range": {
+        "low": 2,
+        "high": 7,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "fb_wait_discount",
+      "section": "effect",
+      "label": "Staff alumni: discount for the wait",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -fb_years_until_effect",
+      "explainer": "The shared discount rate over fb_years_until_effect."
+    },
+    {
+      "id": "fb_staff_work_dollars",
+      "section": "effect",
+      "label": "Staff alumni: the added later work, in dollars of typical work",
+      "format": "usd",
+      "formula": "fb_staff_people * fb_staff_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year * fb_wait_discount",
+      "explainer": "People employed × the share of later work the job adds × the later work-years (discounted) × what a work-year in the field costs (@catastrophe.cost_per_work_year), after the wait: the work valued in dollars of typical work, as fb_work_dollars does for fellows."
+    },
+    {
+      "id": "fb_staff_deaths_per_million",
+      "section": "effect",
+      "label": "Staff alumni: deaths averted a year by a typical $1 million of the alumni's work",
+      "format": "small",
+      "formula": "ai_deaths_per_million",
+      "unit": "deaths / year / $1M",
+      "explainer": "Valued at this model's OWN mix of misuse and misalignment work (ai_misuse_cost_share), the same cuts per $1 million as its own work: staff keep their specialisation when they move on. The field's typical mix would give about 450 times more per dollar of misuse work than of misalignment work and made alumni dwarf the modelled result in an earlier sizing (up to +3,700%), so it is not used."
+    },
+    {
+      "id": "fb_staff_future_per_million",
+      "section": "effect",
+      "label": "Staff alumni: future healthy years kept a year by a typical $1 million of the alumni's work",
+      "format": "small",
+      "formula": "ai_future_per_million",
+      "unit": "DALYs / year / $1M",
+      "explainer": "As fb_staff_deaths_per_million, for the future lost in an extinction-level catastrophe: this model's own mix."
+    },
+    {
       "id": "fb_deaths_averted",
       "section": "effect",
       "label": "Field-building: deaths averted (expected, before adjustments)",
       "format": "small",
-      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact) + fb_staff_work_dollars / 1e6 * fb_staff_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
       "unit": "deaths",
       "explainer": ""
     },
@@ -1431,7 +1719,7 @@
       "section": "effect",
       "label": "Field-building: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact) + fb_staff_work_dollars / 1e6 * fb_staff_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
       "unit": "DALYs",
       "never_started": true,
       "explainer": ""
@@ -1486,7 +1774,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)) + (fb_staff_work_dollars / 1e6 * fb_staff_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1652,18 +1940,18 @@
       "label": "Uptake of the evaluations against a typical small AI safety project",
       "format": "multiple",
       "value": {
-        "low": 0.25,
-        "best": 0.9,
+        "low": 0.15,
+        "best": 0.6,
         "high": 2.5
       },
       "kind": "judgment",
       "source": {
-        "title": "Pacchiardi, Paskov, Ó hÉigeartaigh, Martínez-Plumed, Collins, Barez, Prunty, Mecattaf, Fountas, Uuk, Koyejo, Ududec and Hernández-Orallo (2026), Continual Learning Requires Evaluating Trajectories",
-        "url": "https://cl-eval.github.io/",
-        "retrieved": "2026-12-08",
-        "quote": "deployment-time monitors"
+        "title": "Anthropic (2025), A postmortem of three recent issues",
+        "url": "https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues",
+        "retrieved": "2026-12-09",
+        "quote": "Early reports were hard to tell apart from normal variation"
       },
-      "explainer": "How far a typical small AI safety project's cut in the risk per dollar applies to a dollar of this work that bears on catastrophes, for a charity that gets going. For: (1) the gap is real: release evaluations measure a fixed checkpoint and deployment monitors are calibrated on it (Pacchiardi et al. 2026), while a few fine-tuning examples remove safeguards (Qi et al. 2023) and narrow learning can produce broad misalignment (Betley et al. 2025); (2) companies' safety frameworks already ask for re-evaluation after significant changes, so a measured trigger fits a slot they have. Against: (1) companies control their own updates and may re-run their suites anyway once they ship learning in the weights; (2) an outsider sees closed systems only through their interfaces, not their weights or learning data. 0.9, our judgment, from 0.25 (companies re-run their own suites and ignore outside measures) to 2.5 (re-evaluation triggers from this work enter the companies' frameworks and the security institutes' tests)."
+      "explainer": "How far a typical small AI safety project's cut in the risk per dollar applies to a dollar of this work that bears on catastrophes, for a charity that gets going. Basis: judgment, no anchor for the value, and no committed user: no company or institute has said it would use drift measures. What bounds it: (1) a named comparable that works: the UK AI Security Institute and the US CAISI test frontier systems' safeguards with Anthropic and OpenAI, who give them in-depth model access, and their posts describe finding and fixing vulnerabilities together (AISI, 'How we're working with frontier AI developers', https://www.aisi.gov.uk/blog/how-were-working-with-frontier-ai-developers-to-improve-model-security) — outside safeguard testing does enter companies' fixes, but with an access this charity would not have; (2) a named comparable that fails: Anthropic's September 2025 postmortem of three bugs that degraded Claude's answers says users reported the problem first, that reports were hard to tell from normal variation, that fixes took until mid-September, and that it would now run quality evaluations continuously on production systems itself (Anthropic, 'A postmortem of three recent issues'): the company answered, and then took the measurement in-house; (3) the gap is real (Pacchiardi et al. 2026; Qi et al. 2023; Betley et al. 2025) and companies' safety frameworks already ask for re-evaluation after significant changes (Anthropic's policy: 'a general commitment to reevaluate our Capability Thresholds whenever we upgrade to a new set of Required Safeguards'). Against: companies control their own updates and may re-run their suites anyway once they ship learning in the weights; an outsider sees closed systems only through their interfaces. Newer work in September to December 2026 also bears on both judgments: (a) Anthropic's automated red-teaming system Anvil finds stronger jailbreaks than its human red-teamers and is used to vet safeguards before deployment (Anthropic, 'Strengthening our safeguards with frontier automated red-teaming', 12 November 2026, https://safeguards.anthropic.com/2026/automated-red-teaming/, fetched 9 December 2026; it says its strongest jailbreaks are not seen in real traffic, so an outside monitor sees weaker attacks than the in-house system); (b) the AI Evaluator Forum's open letter of 18 September 2026 on minimum conditions for evaluators embedded at AI companies asks for access comparable to senior employees, which an API-only monitor lacks (reported by IBTimes, https://www.ibtimes.com/more-100-ai-experts-sign-letter-saying-that-openai-anthropic-need-independent-ai-safety-3807628, searched 9 December 2026, not fetched); (c) the UK AI Security Institute reportedly found universal jailbreaks in OpenAI's GPT-5.6 Sol with privileged access, and OpenAI says it reproduced and fixed them (secondary report, https://aiweekly.co/fr/alerts/openai-laisi-dcouvre-des-jailbreaks-universels-dans-gpt-56, searched 9 December 2026, not fetched). Together they point to providers' in-house automation and embedded evaluators with better access doing much of this work, so an API-only monitor's reports are less likely to be the first sign and less likely to be acted on. 0.6 (down from 0.9 before these), from 0.15 (companies re-run their own suites and ignore outside measures) to 2.5 (re-evaluation triggers from this work enter the companies' frameworks and the security institutes' tests). The range is wide because the value rests on judgment alone."
     },
     {
       "id": "ai_evidence_adj",
@@ -1742,7 +2030,7 @@
         "high": 1.2
       },
       "kind": "judgment",
-      "explainer": "Unused: the charity trains or places no one as a programme (fb_people 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+      "explainer": "How far the typical project's effect applies to the staff alumni's later work: 1 is typical, as fb_staff_work_dollars values it (a year of field work at its typical dollar). The template's range, 0.5 to 1.2 or 0.7 to 1.2, kept: alumni's roles and their employers' uptake differ from the typical project's. Reference class: the range the family's field-building rows take."
     },
     {
       "id": "ai_misuse_counterfactual_adj",
@@ -1751,9 +2039,9 @@
       "label": "AI work: share of the misuse part (safeguards and dangerous capability on hosted systems) no one else would do now",
       "format": "percent",
       "value": {
-        "low": 0.15,
-        "best": 0.25,
-        "high": 0.45
+        "low": 0.1,
+        "best": 0.2,
+        "high": 0.4
       },
       "kind": "judgment",
       "source": {
@@ -1762,7 +2050,7 @@
         "retrieved": "2026-12-08",
         "quote": "Error while running moderation eval refusals_v3"
       },
-      "explainer": "The share of the misuse part (re-checking refusals and dangerous capability on hosted systems after they change) that no one else would do in the years counted. It is the crowded part: (1) OpenAI runs a refusal evaluation on every customer fine-tune before it can be deployed (its developer forum shows jobs failing on 'moderation eval refusals_v3'); (2) Microsoft's Azure OpenAI runs automatic safety evaluations of fine-tuned models, with thresholds customers can't change (Microsoft Learn, 'Safety evaluation for fine-tuning'); (3) a large research literature measures how fine-tuning lowers safety (Qi et al. 2023; Fraser et al. 2025, 'Fine-Tuning Lowers Safety and Disrupts Evaluation Consistency'). What is left is model updates and capabilities that grow as hosted systems learn, which those per-fine-tune checks don't cover (memory drift is counted at the misalignment cut, ai_misuse_cost_share). 25%, our judgment, from 15% (the providers extend their checks to updates) to 45%. The crowding sits in this row only, not again in the credit share."
+      "explainer": "The share of the misuse part (re-checking refusals and dangerous capability on hosted systems after they change) that no one else would do in the years counted. It is the crowded part: (1) OpenAI runs a refusal evaluation on every customer fine-tune before it can be deployed (its developer forum shows jobs failing on 'moderation eval refusals_v3'); (2) Microsoft's Azure OpenAI runs automatic safety evaluations of fine-tuned models, with thresholds customers can't change (Microsoft Learn, 'Safety evaluation for fine-tuning'); (3) a large research literature measures how fine-tuning lowers safety (Qi et al. 2023; Fraser et al. 2025, 'Fine-Tuning Lowers Safety and Disrupts Evaluation Consistency'). What is left is model updates and capabilities that grow as hosted systems learn, which those per-fine-tune checks don't cover (memory drift is counted at the misalignment cut, ai_misuse_cost_share). 20%, our judgment, from 10% (the providers extend their checks to updates and Anvil-class in-house automation covers the rest) to 40%. Anthropic's Anvil (12 November 2026, https://safeguards.anthropic.com/2026/automated-red-teaming/, fetched 9 December 2026) finds stronger jailbreaks than human red-teamers and vets safeguards before deployment, which is why the best guess is lowered from 25%; the sibling idea takes the same 20%.  The crowding sits in this row only, not again in the credit share."
     },
     {
       "id": "ai_misalignment_counterfactual_adj",
@@ -1859,7 +2147,7 @@
         "high": 1
       },
       "kind": "judgment",
-      "explainer": "Unused: the charity trains or places no one as a programme (fb_people 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+      "explainer": "Share of the alumni's added work the field would not have got from someone else: the template's range kept. It describes whether a replacement would have taken the later role, a different question from the uplift share (the extra work the job causes beyond what the person would do anyway), so the two are not a double cut. Reference class: the family's field-building rows (the range the template gives staff and fellows alike); no study measures how often a replacement would have taken an alumnus's later role."
     },
     {
       "id": "ai_attribution_share_shared",
@@ -1983,26 +2271,59 @@
     },
     {
       "id": "fb_attribution_share_shared",
-      "domain": "share",
       "section": "adjustments",
       "label": "Field-building: this charity's share among those who worked for it",
       "format": "percent",
-      "value": {
-        "low": 0.5,
-        "best": 1,
-        "high": 1
-      },
-      "kind": "judgment",
-      "explainer": "Unused: the charity trains or places no one as a programme (fb_people 0), so this branch's weight is 0 and the value does not move the result; the family's neutral range is kept."
+      "explainer": "1: the staff alumni's later work is valued after the uplift share (fb_staff_share_working), which is already the job's own part of it; no further split of credit with co-workers. (A formula, not an estimate.) The mobiliser's share still applies below.",
+      "formula": "1"
+    },
+    {
+      "id": "alumni_cap_share",
+      "section": "adjustments",
+      "label": "Staff alumni: cap, as a share of the result without them",
+      "format": "percent",
+      "explainer": "The shared cap on staff alumni (facts: catastrophe.alumni_cap_share, 30%, 10% to 50%; the owner's decision of 9 December 2026 to count them only at a small cap): the alumni's value cannot exceed this share of the value of this model's other routes.",
+      "formula": "@catastrophe.alumni_cap_share",
+      "range": {
+        "low": 0.1,
+        "high": 0.5,
+        "note": "the shared fact's range"
+      }
+    },
+    {
+      "id": "alumni_other_value",
+      "section": "adjustments",
+      "label": "Value of the model's other routes after every adjustment (healthy years, before the shared final factors)",
+      "format": "number",
+      "unit": "DALYs",
+      "formula": "w_ai * ai_evidence_adj * ai_counterfactual_adj * ai_attribution_share + w_bio * bio_evidence_adj * bio_counterfactual_adj * bio_attribution_share + w_nuclear * nuclear_evidence_adj * nuclear_counterfactual_adj * nuclear_attribution_share + w_climate * climate_evidence_adj * climate_counterfactual_adj * climate_attribution_share + w_pol * pol_evidence_adj * pol_counterfactual_adj * pol_attribution_share",
+      "explainer": "Each other route's value (w_*) times its own evidence, counterfactual and credit factors, summed: what the cap is a share of. Staff alumni are left out."
+    },
+    {
+      "id": "alumni_uncapped_value",
+      "section": "adjustments",
+      "label": "Value of the staff alumni route after the same adjustments, before the cap",
+      "format": "number",
+      "unit": "DALYs",
+      "formula": "w_fb * fb_evidence_adj * fb_counterfactual_adj * fb_attribution_share_shared * mobiliser_share",
+      "explainer": "The alumni's value (w_fb or w_al) times the factors they take, before the cap."
+    },
+    {
+      "id": "alumni_cap_k",
+      "section": "adjustments",
+      "label": "Staff alumni: share of their value kept after the cap",
+      "format": "percent",
+      "formula": "min(1, alumni_cap_share * alumni_other_value / alumni_uncapped_value)",
+      "explainer": "1 when the alumni's value is under alumni_cap_share of the other routes' value; below 1 when the cap binds. It scales the alumni's credit (not their deaths and years before adjustments), so the cap is taken on the value the result is built from."
     },
     {
       "id": "fb_attribution_share",
       "section": "adjustments",
       "label": "Field-building: share of credit used",
       "format": "percent",
-      "formula": "fb_attribution_share_shared * mobiliser_share",
+      "formula": "fb_attribution_share_shared * mobiliser_share * alumni_cap_k",
       "credit": "research",
-      "explainer": "The share among co-advocates times the mobiliser's share: the rest of the credit stays with those who carry out the result (docs/normalization.md 2.24). For a branch of the charity's own services, grants or purchases, drop mobiliser_share from the formula and set \"credit\": \"delivery\"."
+      "explainer": "The share among co-advocates times the mobiliser's share (docs/normalization.md 2.24), times alumni_cap_k: the cap on the staff alumni route (this branch counts staff alumni only)."
     },
     {
       "id": "evidence_adj",
@@ -2065,7 +2386,7 @@
       "format": "percent",
       "single_event": true,
       "formula": "@new_charity.survival_chance",
-      "explainer": "The shared chance that a newly founded charity keeps running rather than closing within two years having done little (facts: new_charity.survival_chance), drawn as one event. A team that closes publishes no more measurements, so its whole output stops (build-idea-cea I4, direct form). A running charity that stays small is scale_share_if_running."
+      "explainer": "The shared chance that a newly founded charity keeps running rather than closing within two years having done little (facts: new_charity.survival_chance), drawn as one event. A team that closes publishes no more measurements, so its whole output stops (build-idea-cea I4, direct form). A running charity that stays small is scale_share_if_running. No evidence was found that moves it for this team: searches for nonprofit closure rates by size or budget found studies of financial health and of donors lost, not closure rates by burn, so a small low-burn team keeps the shared figure (judgment, no anchor)."
     },
     {
       "id": "failure_money_share",
@@ -2209,7 +2530,7 @@
       "label": "Staff pay as a share of program cost",
       "format": "percent",
       "formula": "@staff_pay.share_research_policy",
-      "explainer": "The shared share of research and policy organisations' spending that is staff pay (facts: staff_pay.share_research_policy). This charity's own make-up gives about the same: at full size the founders' and research staff's cost is most of a budget of about {{row:later_year_budget}}, and compute is not pay, so the shared figure stands. It matters only with credit by share of resources on."
+      "explainer": "The shared share of research and policy organisations' spending that is staff pay (facts: staff_pay.share_research_policy). This charity's own make-up gives about {{row:human_staff_fte}} people at {{row:salary_fair}} each against a full-size budget of about {{row:later_year_budget}}, with the rest agents, compute and administration: about the same share, so the shared figure stands. It matters only with credit by share of resources on."
     },
     {
       "id": "salary_gap",

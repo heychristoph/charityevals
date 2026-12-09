@@ -2,8 +2,8 @@
 
 Result: 0.0008858 years of healthy life per $1,000 (main 0.0007424, +19%: the move is the rule's, health_laws (5 -> 7 years), advocacy branch only). Verdict: fail
 Model-sha: 089d6db03fa7dc1e1cd9767ef7955729259969d05e253dc5092c983a7b4f3f77
-Rules: 0.14.3
-Scope: Scoped verification of rule reform-speedup (rules 0.14.2/0.14.3, docs/normalization.md 2.9). `git diff 95314ddc..HEAD` on the model and write-up: `adv_years_of_impact` and two text mentions now read `@reform_speedup.health_laws`, explainer says "for this kind of reform"; nothing else; write-up not changed. The kind fits: the advocacy branch credits the smokefree-generation law (a health law); research and information read no reform years. Not an import, so the evaluator-view check does not apply; `scripts/check.ts` passes (model valid). Preflight: blocking lines `gaps` and `shared-fact share_burden_averted_per_research_year`, both also on main (neither row is in the diff).
+Rules: 0.15.1
+Scope: Scoped verification of rule reform-speedup (rules 0.15.0/0.15.1, docs/normalization.md 2.9). `git diff 95314ddc..HEAD` on the model and write-up: `adv_years_of_impact` and two text mentions now read `@reform_speedup.health_laws`, explainer says "for this kind of reform"; nothing else; write-up not changed. The kind fits: the advocacy branch credits the smokefree-generation law (a health law); research and information read no reform years. Not an import, so the evaluator-view check does not apply; `scripts/check.ts` passes (model valid). Preflight: blocking lines `gaps` and `shared-fact share_burden_averted_per_research_year`, both also on main (neither row is in the diff).
 Previous round: r8 (pass); no open high or medium to re-check, so this round checks the rule's change only.
 
 | # | Severity | Category | Row | Finding | Fix |

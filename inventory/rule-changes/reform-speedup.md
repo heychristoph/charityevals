@@ -2,7 +2,7 @@
 
 A won reform counts the years it came earlier per kind of reform (facts/reform_speedup.json) in place of the one slider. Applied by `scripts/_reform-speedup.py`; files changed: 287. 285 models moved; 175 receipts re-stamped (headline within 1%), 54 to verify, 0 other models moved more than 2×.
 
-Rules 0.14.1 → 0.14.2 (minor); 0 receipts moved to 0.14.2, the 54 to verify stay on theirs until verified.
+Rules 0.14.1 → 0.15.0 (minor); 0 receipts moved to 0.15.0, the 54 to verify stay on theirs until verified.
 
 ## Verification list
 

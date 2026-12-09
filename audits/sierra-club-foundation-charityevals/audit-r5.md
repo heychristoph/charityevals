@@ -2,8 +2,8 @@
 Result: 0.002354 years of healthy life per 1,000 dollars (main 0.002887, -18%; 0.00382 tonnes of CO2e per donor dollar; range 3.256e-4 - 0.01272).
 Verdict: fail
 Model-sha: b868926c0f2f6178decc7399c38ac1699d22877ee7721aace27e9de556f77894
-Rules: 0.14.3
-Scope: `git diff 95314ddc..HEAD` on the model and write-up (rule reform-speedup, rules 0.14.2 and 0.14.3): `years_of_impact` -> `@reform_speedup.climate_policy`; no text changed. The kind each row reads against what it credits, text quoting the years or the result composition, the result against the rule-change list; no import, so no evaluator view.
+Rules: 0.15.1
+Scope: `git diff 95314ddc..HEAD` on the model and write-up (rule reform-speedup, rules 0.15.0 and 0.15.1): `years_of_impact` -> `@reform_speedup.climate_policy`; no text changed. The kind each row reads against what it credits, text quoting the years or the result composition, the result against the rule-change list; no import, so no evaluator view.
 Previous round (r4): pass; no open high or medium.
 
 Checks:

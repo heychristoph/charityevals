@@ -37,16 +37,20 @@ The other 5% is the justice work, which cuts no risk of a future war and counts 
 
 ICAN's income fell from CHF 3.6 million in 2023 to 2.0 million in 2024, and it ran deficits in 2024 and 2025, drawn from funds set aside in 2023. The states left to join are harder to win than those already in. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
+**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for ICAN over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at ICAN's own mix of work, not the field's, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+
 ### What drives the result
 
-Deaths in a war the world survives bring almost all of the result. By default the future does not count (lives that never start: 0%). With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 9. The campaign brings about two-thirds of the result and the new states parties a third. The treaty that is ICAN's main achievement doesn't constrain the states whose weapons make up the risk.
+Deaths in a war the world survives bring almost all of the result. By default the future does not count (lives that never start: 0%). With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 11. The campaign brings about two-thirds of the result and the new states parties a third. The treaty that is ICAN's main achievement doesn't constrain the states whose weapons make up the risk. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result.
+
+Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
-- **How much a dollar of nuclear work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way. This is the largest swing, from about 0.45 to 24.
-- **How much the treaty does.** From all but nothing to as much as typical work, the result moves from about 1.7 to 11.
-- **How far the campaign beats or trails a typical project.** From 0.05 to 1, the result moves from about 1.2 to 6.3.
-- **How many years a cut counts before it would have come anyway.** The shared figure for a catastrophic-risk policy is {{row:years_of_impact}} years, 1 to 10 (@reform_speedup.catastrophic_policy).
+- **How much a dollar of nuclear work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way. This is the largest swing, from about 0.51 to 27.
+- **How much the treaty does.** From all but nothing to as much as typical work, the result moves from about 1.9 to 12.
+- **How far the campaign beats or trails a typical project.** From 0.05 to 1, the result moves from about 1.3 to 7.1.
+- **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years.
 - **How likely and how deadly a nuclear war is.** The superforecasters put the chance at half the experts' figure. The share who die in a war the world survives runs from 15% to 85%.
 
 ### What isn't modelled
@@ -58,6 +62,8 @@ Deaths in a war the world survives bring almost all of the result. By default th
 ### How this model was checked
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit passed with three medium and four low findings, all fixed. The treaty's paths to the risk and the campaign's now each have one home: the treaty's implementation is valued at the treaty's own figure, and the cities and parliamentary work moved into the new-parties branch. The treaty's resources count only what was spent on the treaty itself, with ICAN's part summed from its annual reports. A new state party now weighs less than the average one. The next-dollar figure is weighted by both branches, and template placeholders were removed. Round 1 lowered the result by about a quarter. Round 2, a check of those fixes, passed with four small findings, also fixed: a smaller implementation share, ICAN's share of the campaign's resources, the next-dollar note's weights and sources for the treaty precedents. A final check covered those changes. The rounds are in audits/ican-charityevals/.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done and its findings fixed (the typed ranges recomputed).
 
 ### Sources
 

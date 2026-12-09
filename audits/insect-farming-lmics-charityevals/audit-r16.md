@@ -3,7 +3,7 @@
 Result: 0.039 years of healthy life per $1,000 (check.ts, our view); the evaluator view is not touched (own model, no imports). Verdict: pass.
 Verdict: pass
 Model-sha: e146467edf5a16ac69695651a1b9702772b137a35b053201a0168b8ae7445684
-Rules: 0.14.3
+Rules: 0.15.1
 Scope: `git diff 95314ddc..HEAD` on the model and write-up (only years_of_impact now read @reform_speedup.animal_laws; explainers reworded), kind fit, text quoting the years or the slider, preflight.
 Previous round: round 15; its open findings are not re-opened (scoped).
 

@@ -2,7 +2,7 @@
 Result: 6.439e-4 years of healthy life per 1,000 dollars (0.001314 tonnes of CO2e per donor dollar; range 8.17e-5 - 0.004032, 0% at or below zero).
 Verdict: pass
 Model-sha: 35252cfe846649c3f07e1953ba9426b75e333c7896257179c32cdad60f7aa68f
-Rules: 0.14.3
+Rules: 0.15.1
 Scope: `git diff 8014f440..HEAD` on the model, the write-up and scripts/beneficiary-countries.ts (reform-speedup fixes). Text only: the summary reads "about 0.0042 tonnes of CO2e (about $240 a tonne)", as r11 asked: gross tonnes per dollar of cost (130,634 + 6,517) / 32.8M = 0.00418. The act is 58.5% of the gross tonnes ("about three fifths"). Preflight at HEAD against main (95314ddc): identical, no blocking line main does not show.
 Previous round (r11): medium 1 (stale): resolved. No new finding.
 

@@ -1,0 +1,25 @@
+# Audit: ai-uplift-for-safety-orgs-charityevals, round 8 (scoped verification of round 7's fixes)
+Result: 2.041e-4 daly/$ = 0.2041 years of healthy life per 1,000 dollars (range 0.000-4.254, 56% of draws at or below zero, as audit-model prints them); cause median 0.3097 (x0.659). Verdict: fix needed.
+Model-sha: 1f0bdf208a4c19cbb134ceae07cc8dca3ee145b07b9f9fef187f7244000d64c4
+Rules: 0.10.1
+Scope: as round 7 (idea model, automated coach, five years); only round 7's highs and mediums and what the fixes touched.
+Preflight: 1 blocking line (INV-4, hazard_harm_share = @forecasting_org.forecast_hazard_share, below); lows (fb_share_working swing past zero, stored simulation out of date, both expected).
+Previous round: H1 not resolved (typed 3 kept, and a shared figure exists: see N1); H2 resolved; H3 resolved; M1 resolved; M2 resolved. L1-L3 not re-opened.
+
+Checks. H2: licence_cost_year, support_cost_year and cost_per_added_org now run on field_people x uptake_share, explainers say the dropouts are charged: correct, no x sustained_share left. H3: founder_run_share 0.5 (0.2-0.8), legal_security_per_year 50,000 (20k-120k), new maintenance_engineering_per_year 40,000 (15k-120k, anchored on the grant-evaluator validation upkeep) is in variable_costs_later_years, so it feeds later_year_budget, total_expenses and cost_total. M1: talent_constraint_multiplier best 1 (range 1-2.5); explainer, route note, gap, summary and write-up agree. M2: harm route note says -1% after the gate (-2% before); gate route share 0.45. Result 0.437 to 0.204 (scratch-consistent with my r7 estimate 0.23). Staff-alumni rule: cap, mobiliser_share, missing-data step intact; alumni_value is min(uncapped, cap x outcome_before_alumni).
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| N1 | high | normalization | fb_staff_career_years | The fixer's note says no matching shared fact exists. It does: catastrophe.field_work_years (5, 2-10), "how long the added work of someone a fellowship, course or placement brings into work on catastrophic risks lasts": the quantity this row is, years of a person's later field work. The adopted staff-alumni proposal (templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md, line 72) discounts them over `fb_work_years`, which is that fact, and the siblings read it (ai-grant-evaluator-charityevals fb_work_years = @catastrophe.field_work_years, arms-control-association, epoch-ai). A typed 3 (2-8) is a shared figure replaced by an own judgment, and the explainer's own reference class says careers of 4-10 years are counted. In this model fb_work_years is already the coached people's lead (1.25), so the shared figure needs its own row. staff_years_until_effect (the wait) is the wrong fact, as the fixer says, but field_work_years is the right one. | facts/catastrophe.json id field_work_years; proposal line 72; sibling models | Delete fb_staff_career_years; add `fb_staff_work_years` (formula `@catastrophe.field_work_years`) and put it in fb_staff_work_dollars in place of fb_staff_career_years; update the explainer text and the route note. | +3% (0.204 to 0.211 by scratch run at 5, 2-10) |
+| N2 | high | normalization | hazard_harm_share | Preflight INV-4 blocks: best -0.05 equals the low end of @forecasting_org.forecast_hazard_share (-0.05; best -0.01). Checked: a different programme's judgment (security exposure of a tool inside sensitive organisations, anchored on METR and FAR.AI, range -15% to 0), not a copy of the forecasting organisation's information-hazard figure; the match is the fact's low end. A false positive, but it blocks until waived. | preflight line; facts/forecasting_org.json forecast_hazard_share | Add the waiver `ai-uplift-for-safety-orgs-charityevals hazard_harm_share = @forecasting_org.forecast_hazard_share` under INV-4 in src/engine/normalization-waivers.json with that reason (an own judgment for a tool inside safety organisations, anchors METR -2% and FAR.AI -5%; equals the forecasting fact's low end by coincidence). | none |
+| L1 | low | presentation | write-up | The write-up has no note of round 7's changes (cost rows, run share, maintenance row, premium 1.25 to 1). | writeups file line 115 still says 0.127 to result | Add a line to the audit history paragraph. | none |
+| L2 | low | presentation | generated/distributions.json | Stored simulation out of date. | preflight | Run summaries.ts. | range only |
+
+## Sources checked
+| Row | URL | Status | Note |
+|---|---|---|---|
+| field_work_years | facts/catastrophe.json | verified | the shared row N1 should read (5, 2-10) |
+| rows added in round 7 (maintenance_engineering_per_year, founder_run_share, legal_security_per_year) | none | judgment | explainers name their anchor (grant-evaluator validation upkeep) and say no reference class for the rest; acceptable as ranged judgments |
+
+## Drivers
+Unchanged from round 7: fb_share_working, ai_catastrophe_chance, the shared misuse cut, mobiliser_share, win_years_counted. Cost now $0.6M-class with upkeep and dropouts counted; no open cost finding.

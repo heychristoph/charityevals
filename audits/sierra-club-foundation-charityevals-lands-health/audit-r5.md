@@ -2,8 +2,8 @@
 Result: 3.853e-4 years of healthy life per 1,000 dollars (main 2.865e-4, +34%; range 5.207e-5 - 0.002393, 0% at or below zero).
 Verdict: pass
 Model-sha: e86c94f4eb1858ff9db7df1c319ce11f2e01e8ae442be713e110c8b6f8ccc8ea
-Rules: 0.14.3
-Scope: `git diff 95314ddc..HEAD` on the model and write-up (rule reform-speedup, rules 0.14.2 and 0.14.3): `years_protected` -> `@reform_speedup.health_laws`; nothing else. The kind each row reads against what it credits, text quoting the years or the result composition, the result against the rule-change list; no import, so no evaluator view.
+Rules: 0.15.1
+Scope: `git diff 95314ddc..HEAD` on the model and write-up (rule reform-speedup, rules 0.15.0 and 0.15.1): `years_protected` -> `@reform_speedup.health_laws`; nothing else. The kind each row reads against what it credits, text quoting the years or the result composition, the result against the rule-change list; no import, so no evaluator view.
 Previous round (r4): pass; no open high or medium.
 
 Checks:

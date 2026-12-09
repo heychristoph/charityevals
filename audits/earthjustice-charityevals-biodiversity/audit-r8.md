@@ -2,8 +2,8 @@
 
 Result: 6.266e-7 years of healthy life per $1,000 (main 7.685e-7, -18%: the move is the rule's, climate_policy (5 -> 4 years)). Verdict: pass
 Model-sha: c2c13218e3be7ebe97e5ad07b50ca356a4d6abdbad5fb1aacf520ae2a1a9e375
-Rules: 0.14.3
-Scope: Scoped verification of rule reform-speedup (rules 0.14.2/0.14.3, docs/normalization.md 2.9). `git diff 95314ddc..HEAD` on the model and write-up: `years_protected` reads `@reform_speedup.climate_policy` (one line); write-up not changed. The kind fits: a restored forest-protection rule counted mostly for its carbon (71% of the result); no kind is closer, see low 1. Not an import, so the evaluator-view check does not apply; `scripts/check.ts` passes (model valid). Preflight: the only blocking line is the `gaps` one (no gaps list), which main (95314ddc) shows too (the model has no `gaps` key there either); nothing new.
+Rules: 0.15.1
+Scope: Scoped verification of rule reform-speedup (rules 0.15.0/0.15.1, docs/normalization.md 2.9). `git diff 95314ddc..HEAD` on the model and write-up: `years_protected` reads `@reform_speedup.climate_policy` (one line); write-up not changed. The kind fits: a restored forest-protection rule counted mostly for its carbon (71% of the result); no kind is closer, see low 1. Not an import, so the evaluator-view check does not apply; `scripts/check.ts` passes (model valid). Preflight: the only blocking line is the `gaps` one (no gaps list), which main (95314ddc) shows too (the model has no `gaps` key there either); nothing new.
 Previous round: r7 (pass); no open high or medium to re-check, so this round checks the rule's change only.
 
 | # | Severity | Category | Row | Finding | Fix |

@@ -1,0 +1,32 @@
+# Audit: horizon-institute-for-public-service-charityevals, round 4 (scoped verification: staff-alumni family rule)
+Result: 1.174 years of healthy life per $1,000 (range 0.0953-8.808, 0% of draws at or below zero); cause median 0.2477 (x4.7). Verdict: fix needed.
+Model-sha: 4e418a1f5de28ed51faaaa18193c9cf2392c5e79f59cd8b46847e6492eca9d55
+Rules: 0.10.1
+Scope: Staff-alumni route only; Horizon's 2024 programmes (fellowship $4.47M, written content $0.36M). Staff = spending less the fellows' stipends and host grants (fb_stipend_spend), over the cost of a work-year.
+Preflight: 1 blocking, pre-existing (INV-4 hazard_harm_share); new low: prose collision (finding 2); generated/distributions.json out of date.
+Previous round: r3 passed; no high or medium carried.
+
+## Checks
+- Diff against the merge base (6ca6ece6): the only model changes are the 19 added rows (fb_staff_years_per_person, fb_staff_people, fb_staff_share_working, fb_years_until_effect, fb_staff_wait_discount, fb_staff_work_dollars, fb_staff_deaths_per_million, fb_staff_future_per_million, fb_staff_covid_share, fb_staff_deaths_averted, fb_staff_future_dalys, fb_staff_future_animal_harm, fb_staff_uov, fb_staff_dalys_from_uov, alumni_value_uncapped, alumni_cap_share, alumni_value, alumni_share) and the rename outcome_total -> outcome_before_alumni; outcome_before_alumni's formula is character-for-character the old outcome_total's; the new outcome_total = outcome_before_alumni + alumni_value. The four judgment figures are read from facts/catastrophe.json (@catastrophe.staff_years_per_person 2.5, staff_share_working 10%, staff_years_until_effect 4, alumni_cap_share 30%) with the shared ranges.
+- Result: 1.128 before the route to 1.174 with the route (scratch run with alumni_cap_share 0 reproduces 1.128 exactly); this is the change the worker notes give. Horizon's staff = (cost_total - fb_stipend_spend x overhead_ratio) / 250,000 / 2.5 = 3.67; the mix is the fellows' own blend (fb_deaths_per_million, covid share fb_bio_death_share x bio_covid_scale_share). The route is not capped here (+4.0%).
+- People: cost_total x (ai + bio + nuclear + policy cost shares) / @catastrophe.cost_per_work_year (250,000) / 2.5 years per person; staff only (the fellowship branch's spending and stipends are outside the shares), no staff-pay share on top (the proposal's no-double-cut note). Valued at the model's own mix (spend-weighted ai/bio/nuclear deaths and future per million, own misuse split), with the COVID-scale share for bio deaths, bridged through the same value_per_death and $uov_per_daly as the rest. Only missing_data_adj and mobiliser_share are applied to the alumni (evidence, counterfactual and attribution describe the charity's own work; the counterfactual is the uplift share); the cap is min(uncapped, alumni_cap_share x outcome_before_alumni), once. never_started future years carry the weight (0 by default) and the animal-harm row is tagged side_effect.
+- npm run check story check (scripts/story.ts --check) passes: the chain's last step is the residual result / (steps above), so the story still totals the result.
+- Routes and gaps: the old left-out staff route and gap are gone and the route is 'modelled' (see finding 1 for its share).
+
+| # | Severity | Category | Row | Finding | Evidence | Fix | Effect on result |
+|---|---|---|---|---|---|---|---|
+| 1 | medium | presentation | routes (staff route share) and write-up routes table | The staff route is marked share 0.12 ('12%' in the write-up table) but alumni_share is 3.9% (alumni_value 975.9 of outcome_total 25,120; the notes say +4%). The other routes were scaled by 0.88 (0.34 -> 0.299) instead of 0.961 (1 - 0.039), so the shares of the modelled routes no longer match the result. | see finding | Set the staff route share to 0.039 and multiply the pre-change shares by 0.961: biosecurity alumni 0.327, biosecurity placements 0.135, AI alumni 0.106, AI placements 0.043, guides 0.058, other benefits 0.029, speed-up harm 0.029, backlash 0.043, privately paid staff 0.0096, other-area fellows 0.0144, host capacity 0.0144; update the write-up table rows to 33%, 13%, 11%, 4.3%, 5.8% and staff 3.9%. | none (text) |
+| 2 | low | presentation | write-up routes table | Preflight low (new): prose types row fb_staff_share_working as '10%': the AI-alumni route's typed 10% in the table collides with the 10% uplift share. Disappears with the rescaled 11%. Also the displacement gap's typed '1.128 to 0.895 in a scratch run' is the pre-route result (now 1.174). | see finding | Rescale as in finding 1; restate the scratch run on the current model or remove the typed pair. | none (text) |
+| 3 | low | source | fb_stipend_spend | Explainer says 'to check against the page'. Checked: the figure is right (below), so the caveat can go. | see finding | Delete 'to check against the page' from fb_stipend_spend's explainer. | none |
+| 4 | low | source | facts/catastrophe.json staff_share_working (read by this model's fb_staff_share_working) | The shared fact's source note says GovAI's alumni credit the fellowship with about a third of their later impact, citing GovAI Annual Report 2025 pp. 11-12. Fetched: pp. 11-12 give only 'about 60% of our alumni have settled into a longer-term role in AI governance a year after their fellowship ended'; no 'third' appears in the report. The third is govai-charityevals' reading of GovAI's Form 990 Part III alumni survey. | see finding | In the shared fact's note, cite both: the annual report for the 60%, the 2024 Form 990 Part III (as govai-charityevals does) for the third. The figure is a judgment (3% to 25%) and does not change. | none (note only) |
+
+## Sources checked
+| Row | URL | Status | Note |
+|---|---|---|---|
+| fb_stipend_spend 2,715,955 | https://apps.irs.gov/pub/epostcard/990/xml/2025/2025_TEOS_XML_11C.zip (object 202523109349304082) | verified | Range-read the filing with scripts/irs-990.py extract: Part III line 4a GrantAmt 2,715,955; Schedule I CashGrantAmt 2,569,189 (individuals) + 115,516 (CDT) + 31,250 (CSIS) = 2,715,955; ExpenseAmt 4,466,368 (4a) and 360,922 (4b). |
+
+## Pre-existing, not introduced by this change (out of scope)
+- Preflight INV-4 hazard_harm_share = @forecasting_org.forecast_hazard_share.
+
+## Drivers
+Top drivers unchanged (mobiliser_share, win_years_counted, missing_data_discount, @next_dollar, bio cut). The route is small and uncapped (uncapped 4.0% of the value, cap 30%).

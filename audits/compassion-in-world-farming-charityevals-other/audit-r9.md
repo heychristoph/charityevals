@@ -2,8 +2,8 @@
 
 Result: 0.000131 years of healthy life per $1,000 (main 0.0000972, +35%: the move is the rule's, animal_laws (5 -> 7 years) for every branch). Verdict: fail
 Model-sha: 2d6f4e9ce603c70885459f4806e0717492211ac198bf976dca46cbdef5c27192
-Rules: 0.14.3
-Scope: Scoped verification of rule reform-speedup (rules 0.14.2/0.14.3, docs/normalization.md 2.9). `git diff 95314ddc..HEAD` on the model and write-up: `years_of_impact` reads `@reform_speedup.animal_laws`, explainer reworded; nothing else; write-up not changed. The kind fits: WRONG for half the branches, see finding 1 (one kind for a pledge, law, diet and finance mix). Not an import, so the evaluator-view check does not apply; `scripts/check.ts` passes (model valid). Preflight: passes, no blocking line.
+Rules: 0.15.1
+Scope: Scoped verification of rule reform-speedup (rules 0.15.0/0.15.1, docs/normalization.md 2.9). `git diff 95314ddc..HEAD` on the model and write-up: `years_of_impact` reads `@reform_speedup.animal_laws`, explainer reworded; nothing else; write-up not changed. The kind fits: WRONG for half the branches, see finding 1 (one kind for a pledge, law, diet and finance mix). Not an import, so the evaluator-view check does not apply; `scripts/check.ts` passes (model valid). Preflight: passes, no blocking line.
 Previous round: r8 (pass); no open high or medium to re-check, so this round checks the rule's change only.
 
 | # | Severity | Category | Row | Finding | Fix |

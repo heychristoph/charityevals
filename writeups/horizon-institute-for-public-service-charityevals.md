@@ -19,18 +19,18 @@ Every way Horizon's work could do good or harm, and what the model does with eac
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Biosecurity alumni go on to pandemic policy careers they would not otherwise have had | modelled | 34% | the largest: a typical dollar of pandemic work cuts more of the expected deaths than one of AI work |
-| Biosecurity fellows' work inside host offices during placements | modelled | 14% | the fellows' own work, net of what the office would have done |
+| Biosecurity alumni go on to pandemic policy careers they would not otherwise have had | modelled | 33% | the largest: a typical dollar of pandemic work cuts more of the expected deaths than one of AI work |
+| Biosecurity fellows' work inside host offices during placements | modelled | 13% | the fellows' own work, net of what the office would have done |
 | AI alumni go on to AI policy careers | modelled | 11% | most of it through work against misuse |
-| AI fellows' work inside host offices during placements | modelled | 4.5% | as above |
-| Career guides, advising and workshops move other people into the field | in other benefits | 6% | +10% of the modelled value |
-| Better government handling of AI below catastrophe, ordinary outbreaks | in other benefits | 3% | +5% |
-| Harm: backlash against a funder-created fellowship placing paid staff in Congress | own row | 4.5% | −7% |
-| Harm: fellows push AI acceleration and race framing | own row | 3% | −4% |
-| Staff who go on to other jobs in the field | left out | 2.5% | as in every model of the family, until a proposal is applied |
-| Fellows in other areas (space, nuclear), host capacity and copies | left out | 1.5% each | small in 2024 |
-| Privately paid staff shaping policy in their funders' interest | left out | 1% | no unit prices it |
-| Displacing whoever else would have filled the alumni's later roles | left out | 14% | about −21% of the result; not counted in any field-building model of the family until a proposal (2026-12-03, field-building displacement) adds it family-wide |
+| AI fellows' work inside host offices during placements | modelled | 4.3% | as above |
+| Career guides, advising and workshops move other people into the field | in other benefits | 5.8% | +10% of the modelled value |
+| Better government handling of AI below catastrophe, ordinary outbreaks | in other benefits | 2.9% | +5% |
+| Harm: backlash against a funder-created fellowship placing paid staff in Congress | own row | 4.3% | −7% |
+| Harm: fellows push AI acceleration and race framing | own row | 2.9% | −4% |
+| Staff who go on to other jobs in the field | modelled | 3.9% | only the career uplift the job causes, capped (the site's rule of 9 December 2026) |
+| Fellows in other areas (space, nuclear), host capacity and copies | left out | 1.4% each | small in 2024 |
+| Privately paid staff shaping policy in their funders' interest | left out | 0.96% | no unit prices it |
+| Displacing whoever else would have filled the alumni's later roles | left out | 13% | about −21% of the result; not counted in any field-building model of the family until a proposal (2026-12-03, field-building displacement) adds it family-wide |
 | Programmes begun in 2025 and 2026 | ruled out | | not in the year modelled |
 
 The routes that end in the same change are counted once: a fellow's placement years and the years after it are different years of work, and AI and biosecurity fellows are different people. The model's version is the programme as run, with government and think-tank placements together.
@@ -59,9 +59,13 @@ Funging by large funders is 1, counted once in the next-dollar figure. Side effe
 
 Horizon ended 2024 with net assets of $19.9 million, about 3.8 years of that year's spending, after a $7.8 million surplus. It grew fast in 2025, so the reserve is perhaps two years of its new spending, but money is not its main constraint. The next dollar counts at {{row:marginal_vs_past_average}} of the past average.
 
+**Staff alumni.** Staff who later do field work elsewhere count, by the site's rule of 9 December 2026, as a counterfactual career uplift only, at a small cap. About {{row:fb_staff_people}} people work for Horizon over the span; the job adds {{row:fb_staff_share_working}} of their later work-years (the rest is their next employer's and is counted there), after a wait of {{row:fb_years_until_effect}} years, valued at the same mix of AI and pandemic work as its fellows, and credited at the charity's share of work others pay for ({{row:mobiliser_share}}), since their later employers pay for it. The route can add at most {{row:alumni_cap_share}} of the result without it; at the default settings it adds {{row:alumni_share}} of the result.
+
 ### What drives the result
 
 The biosecurity fellows give most of the result, both their placements and their later careers. The AI fellows' part rests mostly on how much of their work is against misuse, which Rethink Priorities' figures value far above other AI work.
+
+Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
@@ -80,13 +84,14 @@ Founders Pledge (2024) and Coefficient Giving's AI policy team (2026), which fun
 
 - Programmes begun in 2025 and 2026 (the career accelerator, the leadership network, rapid-response and AI-for-science fellowships): a model of a later year would add them.
 - The three fellows in other areas (space, general emerging technology, nuclear) count nothing.
-- Horizon's own staff who go on to other jobs in the field, as in every model of the family.
 - Whether whoever else would have filled the alumni's later roles would have done as much (about −21% of the result if they would have done 70% of the work). No field-building model of the family counts it yet; a template proposal (2026-12-03, field-building displacement) would add it to all of them at once.
 - Smaller AI disasters have no shared forecast; losses beyond deaths are a shared figure set to 0.
 
 ### How this model was checked
 
 The model was built from the catastrophic-risk template from Horizon's Form 990 for 2024, its fellows roster and its own outcome counts. Round 1 of the independent audit found two high issues. The counterfactual step had been used for a second question, whether someone else would have filled the fellows' roles, which no other model of the family asks and which the placement value already nets out; it was set back to the template's meaning, and displacement is now listed as left out, pending a proposal to add it to every field-building model at once. The fellows' later careers had been counted from the year of the spending; they are now discounted for the placement they follow. The round also narrowed how far the fellows' work may beat or trail a typical project to 1 (0.6 to 1.6), since it had no reference class, and corrected the story sentence, which had shown deaths before any adjustment. Together these raised the result by about a sixth. Round 2 found that the proposal the displacement route pointed to didn't cover this family; a new one now does, and some stale text was corrected. Round 3 passed, with three low findings fixed without changing the result. Independent audits are in audits/horizon-institute-for-public-service-charityevals/.
+
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done.
 
 ### Sources
 

@@ -3,7 +3,7 @@
 Result: 0.00021 years of healthy life per $1,000 (check.ts, our view); the evaluator view is not touched (own model, no imports). Verdict: fail.
 Verdict: fail
 Model-sha: 5d36009c4bac705e83872adfa8b9ba10beed795c7a97c9cb39c49d214c7011ad
-Rules: 0.14.3
+Rules: 0.15.1
 Scope: `git diff 95314ddc..HEAD` on the model and write-up (only years_of_impact now read @reform_speedup.climate_policy; explainers reworded), kind fit, text quoting the years or the slider, preflight.
 Previous round: round 8; its open findings are not re-opened (scoped).
 
