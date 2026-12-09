@@ -1,6 +1,6 @@
 # Audit: mercy-for-animals-charityevals-plant-based, round 9
 Result: 0.09257 ced/$ = 0.0002456 years of healthy life per 1,000 dollars (range 0.0000606–0.001010, 0% of draws at or below zero, as audit-model prints them: the page's); cause median not re-read (result unchanged from round 8: ×0.11). Verdict: pass.
-Model-sha: 8a3731d138b3685dc875f718fc0c906555d9e6bbb656f681c9058b3b8a089238
+Model-sha: d9cc29c6fd165a7b8f1e5a2cac704ac192952057a5d5d12b910b3a3f30eeea5b
 Rules: 0.10.1
 Scope: unchanged from rounds 1-8 (2024; a fifth of the public-engagement line, four wins). Scoped round: the species-on-freed-land term split into a US stream and a Brazilian school stream (HEAD, f1603681), and that nothing else changed.
 Preflight: pass (one low: stored simulation out of date, `generated/distributions.json`, expected).
@@ -41,3 +41,5 @@ None new: no source or fact changed this round.
 5. `sch_attribution_share_shared` (judgment); Brazilian school meals are about 73% of the result.
 
 Verdict: pass (no open high or medium; four lows are the builder's).
+
+Re-stamped (9 Dec 2026): r8/r9 lows: route rows and overlap, US-mix wording in two explainers (text only). Mechanical: headline unchanged, against f1603681.
