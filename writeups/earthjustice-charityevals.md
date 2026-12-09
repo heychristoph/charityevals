@@ -2,7 +2,7 @@
 
 Earthjustice is the largest US non-profit environmental law firm. It represents community, health and environmental groups and tribes for free, in court, before federal agencies and before state utility commissions. We model its three focus areas separately, each against what it spent on that area over its fiscal years 2022 to 2025:
 
-- **Climate and clean energy:** **{{result}} years of healthy life per $1,000**, about $180 a tonne of CO₂e averted.
+- **Climate and clean energy:** **{{result}} years of healthy life per $1,000**, about {{row:tco2e_per_dollar}} tonnes of CO₂e averted per dollar.
 - **Healthy communities:** **{{result:earthjustice-charityevals-health}} years of healthy life per $1,000**, from cleaner air and drinking water.
 - **Biodiversity:** **{{result:earthjustice-charityevals-biodiversity}} years of healthy life per $1,000**, from the Tongass forest's carbon (about 70% of it), the species its old growth holds (about a fifth, at a value the reader sets) and what the intact forest does for people, such as pollination (the rest).
 
@@ -30,7 +30,7 @@ Earthjustice sues agencies to make them act, defends their rules against industr
 
 ### How the model works
 
-For each win: the tonnes or deaths a year once it takes effect, × the share of a won policy due to advocacy (the site's shared {{row:p_success}}) × the shared 5 years a won reform counts, discounted after the wait until it takes effect. That is then multiplied by the share that wouldn't have happened anyway, Earthjustice's share of all the groups' work, and the share actually delivered.
+For each win: the tonnes or deaths a year once it takes effect, × the share of a won policy due to advocacy (the site's shared {{row:p_success}}) × the years a won reform of its kind comes earlier (@reform_speedup: 4 for climate policy, 7 for health rules), discounted after the wait until it takes effect. That is then multiplied by the share that wouldn't have happened anyway, Earthjustice's share of all the groups' work, and the share actually delivered.
 
 The wins are added up and spread over the four years. Then come the shared evidence and missing-data steps, and a share for other wins of the period too small to model one by one (+50% for climate and health, +20% for biodiversity). The total is divided by a typical year's spending on that area.
 

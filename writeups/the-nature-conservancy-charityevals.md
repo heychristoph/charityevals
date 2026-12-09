@@ -7,7 +7,7 @@ That is low, for two reasons:
 - Most of TNC's work keeps carbon in land. On the site's scale, a tonne of CO₂ kept out of the air is worth little in healthy years.
 - TNC is one of several groups behind its big deals, rules and policies.
 
-The largest part of the result, nearly two fifths, comes from Pará's deforestation-free cattle rule, through the species the forest kept holds (counted for their own sake at a value the reader sets) and its least grounded step: a small cut in pandemic risk from the forest kept. The rule's roll-out has barely begun: under 0.2% of the state's herd had been tagged by July 2025. PRANA comes second: it helps farmers in Punjab and Haryana stop burning crop residue, whose smoke kills tens of thousands of people a year in northern India. Burning has fallen across both states, so most of the fall among PRANA's farmers would have come anyway.
+The largest part of the result, over a third, comes from Pará's deforestation-free cattle rule, through the species the forest kept holds (counted for their own sake at a value the reader sets) and its least grounded step: a small cut in pandemic risk from the forest kept. The rule's roll-out has barely begun: under 0.2% of the state's herd had been tagged by July 2025. PRANA comes second: it helps farmers in Punjab and Haryana stop burning crop residue, whose smoke kills tens of thousands of people a year in northern India. Burning has fallen across both states, so most of the fall among PRANA's farmers would have come anyway.
 
 Every programme is modelled from the research on that kind of work, using TNC's own spending and the reach it reports. None of them is measured against a comparison group, so every one takes the site's missing-data discount, and the result is mostly uncertainty.
 
@@ -82,7 +82,7 @@ The [model](/the-nature-conservancy) follows the site's conservation template. E
 
 ### What drives the result
 
-At the defaults the Pará cattle rule gives nearly two fifths of the result (the species its forest holds and the pandemic-risk step), PRANA about three tenths, Chaco soy about a seventh and the Ecuador deal about a fifteenth. Protection policy, restoration and land bought give a little each; adaptation, local incomes, the fisheries rules, siting maps, foodscapes and mine-land solar almost nothing.
+At the defaults the Pará cattle rule gives over a third of the result (the species its forest holds and the pandemic-risk step), PRANA about a third, Chaco soy about an eighth and the Ecuador deal about a sixteenth. Protection policy, restoration and land bought give a little each; adaptation, local incomes, the fisheries rules, siting maps, foodscapes and mine-land solar almost nothing.
 
 The biggest swings:
 

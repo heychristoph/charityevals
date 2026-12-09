@@ -25,7 +25,7 @@ Carbon180 helps draft bills, briefs members of Congress and agencies, and builds
 
 ### How the model works
 
-For each branch: tonnes a year × the share of a won policy that is advocacy's doing (a shared figure, 30%) × the years a won reform counts (the shared 5 years, discounted, after the wait until the tonnes come) × the share that wouldn't have happened anyway × Carbon180's share of all the groups' work behind it × the share actually delivered. Direct air capture uses some energy, so we count 85% of the CO₂ it captures as removed. For the technology we also count how much of the IEA pathway gets built (15%) and how much of that the US programmes cause (8%).
+For each branch: tonnes a year × the share of a won policy that is advocacy's doing (a shared figure, 30%) × the years a won climate policy comes earlier ({{row:years_of_impact}}, 1 to 10, @reform_speedup.climate_policy), discounted, after the wait until the tonnes come × the share that wouldn't have happened anyway × Carbon180's share of all the groups' work behind it × the share actually delivered. Direct air capture uses some energy, so we count 85% of the CO₂ it captures as removed. For the technology we also count how much of the IEA pathway gets built (15%) and how much of that the US programmes cause (8%).
 
 Carbon180 is credited with 10% of the advocacy behind the plants, 8% behind the technology, 2% behind the farm and forest money and 0.3% behind the credit at other plants, from the budgets of the other groups behind each win. The hub awards nearly ended on DOE's 2025 termination list and survive with less money, so we count 45% of the plants' design tonnes and half the programmes as delivered. The 2025 budget law took the climate focus off the farm money, so half of it counts.
 
