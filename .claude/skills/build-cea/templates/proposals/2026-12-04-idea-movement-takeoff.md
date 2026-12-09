@@ -13,7 +13,7 @@ it, so it enters once) at half the value of money at that scale, less the moveme
 member (a judgment of its own, so a takeoff isn't paired with the founding years' worst recruitment), after
 the longer wait, for the 80% that wouldn't have happened anyway, against the expected budget: about four
 times the base case on top of it at its expected value. At the site's default setting for long shots it
-lowers the page figure slightly (by a tenth or less), and the most cautious setting takes most of it away, since in about one takeoff in twelve the running costs exceed the good done. Ideas are shown on the Ideas page and never ranked, so counting it in one idea first ranks
+lowers the page figure slightly (by about a tenth), and the most cautious setting takes most of it away, since in about one takeoff in twelve the running costs exceed the good done. Ideas are shown on the Ideas page and never ranked, so counting it in one idea first ranks
 nothing; this proposal makes it the rule for every idea of the kind, for one consistent way (impact-routes.md
 section 3), with an exception to I1 (idea-rows.md) and docs/normalization.md section 5 to match, which are the
 owner's to add.
@@ -45,7 +45,7 @@ prosocial-movement-charityevals and has no long-shot problem, so it can be decid
    (new_members * success_adj)`, `takeoff_cost_per_member` (judgment, $300 to $6,000, best $2,000:
    volunteer-run groups to about half the average US congregation attendee's cost for a three-year member,
    NORC's National Congregations Study), `later_cost_per_member =
-   takeoff_cost_per_member * prior_dollar_value * mobiliser_share`, `takeoff_scale_value` (0.3 to
+   takeoff_cost_per_member * prior_dollar_value * mobiliser_share * join_wait_discount`, `takeoff_scale_value` (0.3 to
    0.8, best 0.5), `takeoff_counterfactual_adj` (0.5 to 0.95, best 0.8), `takeoff_cost_adj = 1 / (organisation_success +
    (1 - organisation_success) * failure_cost_share)`, and `takeoff_value = takeoff_chance * takeoff_members *
    (value_per_member * takeoff_scale_value - later_cost_per_member) *
