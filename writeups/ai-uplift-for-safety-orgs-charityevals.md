@@ -53,13 +53,13 @@ Every route by which the charity could do good or harm, listed before the chain 
 | AI-safety staff do more safety work in the same time after automated AI coaching | modelled | 72% | the plan's main aim |
 | Staff of the site's other causes' recommended charities (global health, animal welfare and others) take up the free coach | left out | 7% (1% to above half) | the owner's "all mission-driven nonprofits" reconsidered: see below |
 | Staff who go on to other AI-safety jobs | modelled | {{row:alumni_share_of_result}} | the site's staff-alumni family rule: counterfactual career uplift only, capped; the plan hires little staff |
-| Field test fails the validation gate and the programme stops | modelled | | chance {{row:validation_pass_chance}} it passes; a pilot's cost if not |
+| Field test fails the validation gate and the programme stops | modelled | 45% of draws end here | chance {{row:validation_pass_chance}} it passes; a pilot's cost if not |
 | Managers freed from routine work manage better | in a catch-all | 3% | beyond their own added output |
 | Information value: the field test shows whether automated coaching works | in a catch-all | 1% | either way |
 | Methods spread to other nonprofits | in a catch-all | 1% | small on the site's scale |
 | Published uplift evidence from time-use records and a staggered trial | left out | 1% | removed on the owner's instruction (29% of the earlier budget for about 2% of the value) |
 | Funders' money goes further in a faster field | ruled out | 0 | the same change as the first route |
-| Harm: coaching lowers output | modelled | 3% | the range of what coaching adds goes below zero (METR's trial; the Kenyan entrepreneurs' low performers) |
+| Harm: coaching lowers output | modelled | 3% | the range of what coaching adds goes below zero, to -1% after the gate (METR's trial; the Kenyan entrepreneurs' low performers) |
 | Harm: money, data and dependence flow to frontier AI companies | in a catch-all | 2% | -2% |
 | Harm: tracking and AI tools inside sensitive safety organisations leak what they know | in a catch-all | 5% | -5% |
 | Harm: staff time and trust lost | in a catch-all | 2% | -2% |
