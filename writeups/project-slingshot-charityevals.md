@@ -24,18 +24,18 @@ Every route by which Slingshot could do good or harm, listed before the chain wa
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Companies pledge better chicken welfare because public pressure rattles them before corporate campaigners ask | modelled | 17% | its theory of change for companies; the pressure lands through others' corporate asks |
-| People who see the campaigns cut meat, fish, eggs or dairy: animals spared | modelled | 34% | Slingshot asks no one to change their diet, but tracks sales as a sign the pressure lands |
-| The same meals: greenhouse gases avoided | modelled | 18% | counted as in every diet-change model on the site |
-| The same meals: eaters' health | modelled | 11% | the shared per-kg health figures |
+| Companies pledge better chicken welfare because public pressure rattles them before corporate campaigners ask | modelled | 20% | its theory of change for companies; the pressure lands through others' corporate asks |
+| People who see the campaigns cut meat, fish, eggs or dairy: animals spared | modelled | 44% | Slingshot asks no one to change their diet, but tracks sales as a sign the pressure lands |
+| The same meals: greenhouse gases avoided | modelled | 20% | counted as in every diet-change model on the site |
+| The same meals: eaters' health | modelled | 12% | the shared per-kg health figures |
 | The same meals: species that can live on the land the meat would have used | modelled | 6% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
 | The UK bans CO2 stunning of pigs sooner | modelled | under 1% | its headline claim; anchored on Defra's figures |
 | The ban's cost to slaughterhouses and pork buyers | modelled | −2% | a won rule's compliance cost, counted for every rule |
 | Pork from CO2-stunned pigs imported in place of UK pork | modelled | about 0% | a side effect: the ban raises costs by well under 0.5% of a pig's price |
-| Other campaigns use the pressure to win other changes (hen cages, a factory-farm moratorium, farrowing crates) | catch-all | 5% | in the side-benefits share |
+| Other campaigns use the pressure to win other changes (hen cages, a factory-farm moratorium, farrowing crates) | catch-all | 4% | in the side-benefits share |
 | Retailers drop or change farmed salmon | catch-all | 2% | in the side-benefits share; shoppers mostly switch store |
-| Factory farming loses its social licence, and laws, investment and demand follow | catch-all | 5% | its main bet, in the side-benefits share, the most uncertain part |
-| Shoppers switch to higher-welfare chicken or pork rather than cutting meals | catch-all | 3% | in the side-benefits share; supporters ask "so what do I buy?" and a buying guide is planned |
+| Factory farming loses its social licence, and laws, investment and demand follow | catch-all | 4% | its main bet, in the side-benefits share, the most uncertain part |
+| Shoppers switch to higher-welfare chicken or pork rather than cutting meals | catch-all | 2% | in the side-benefits share; supporters ask "so what do I buy?" and a buying guide is planned |
 | Backlash and polarisation | catch-all | −3% | in the side-harms share |
 | New money for the movement from donors the posters reach | left out | 1% | no figure for money brought to others |
 | Investigations change policy (bird flu compensation, biosecurity) | left out | 1% | nothing to size yet |
