@@ -3,13 +3,13 @@
   "name": "Mercy For Animals: corporate campaigns, investigations and Transfarmation (charityevals)",
   "kind": "charity",
   "cause": "animal-welfare",
-  "beneficiaries": {"USA":0.7,"BRA":0.09,"MEX":0.09,"CAN":0.05,"IND":0.04,"world":0.03},
-  "beneficiaries_note": "Our build: animals, by share of the result at the defaults. Hens out of cages (about 89%), 125 million worldwide, about the size of the US cage-free flock, so mostly US with the affiliates' wins in Brazil and Mexico and a little in Canada and India (a judgment); broilers under the Better Chicken Commitment in the US and Canada (about 9%); shrimp under two European retailers' policies, farmed in Asia and Latin America, spread by world population (about 2%).",
+  "beneficiaries": {"USA":0.62,"BRA":0.07,"MEX":0.07,"CAN":0.07,"IND":0.03,"world":0.14},
+  "beneficiaries_note": "Our build: animals, by share of the result at the defaults. Hens out of cages (about 73%), 125 million worldwide, about the size of the US cage-free flock, so mostly US with the affiliates' wins in Brazil and Mexico and a little in Canada and India (a judgment); broilers under the Better Chicken Commitment in the US and Canada (about 13%); shrimp under two European retailers' policies, farmed in Asia and Latin America, spread by world population (about 14%).",
   "template": "corporate-campaign",
   "estimate_basis": "past_average",
   "charity": "mercy-for-animals",
   "owner": "charityevals",
-  "summary": "Mercy For Animals campaigns for food companies to take hens out of cages, raise broiler chickens to the Better Chicken Commitment and stun shrimp, in the US, Canada, Brazil, Mexico and India, backed by undercover investigations; it also helps US contract farmers turn their farms to crops (Transfarmation). We model this work at its 2024 cost, against the 125 million hens out of cages in 2024 (set against the 2015-2021 spending that delivered them, three years earlier) and the 650 million broilers a year under commitments MFA says it helped secure over 2015-2024 (spread over those years and their spending) and the year's two shrimp policies, with MFA's share among the many groups behind the same policies. The result is {{result}} years of healthy life per $1,000, mostly from the hens. The biggest uncertainties are MFA's share among the groups and how many of the hens it counts its campaigns, rather than state laws or others, moved; every branch rests on MFA's own counts and is discounted for missing data.",
+  "summary": "Mercy For Animals campaigns for food companies to take hens out of cages, raise broiler chickens to the Better Chicken Commitment and stun shrimp, in the US, Canada, Brazil, Mexico and India, backed by undercover investigations; it also helps US contract farmers turn their farms to crops (Transfarmation). We model this work at its 2024 cost, against the 125 million hens out of cages in 2024 (set against the 2015-2021 spending that delivered them, three years earlier) and the 650 million broilers a year under commitments MFA says it helped secure over 2015-2024 (spread over those years and their spending) and the year's two shrimp policies, with MFA's share among the many groups behind the same policies. The result is {{result}} years of healthy life per $1,000, mostly from the hens, after taking off the pledges' compliance cost, valued as money lost by the shoppers who pay (docs/normalization.md 2.21). The biggest uncertainties are MFA's share among the groups and how many of the hens it counts its campaigns, rather than state laws or others, moved; every branch rests on MFA's own counts and is discounted for missing data.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: Mercy For Animals, corporate campaigns, investigations and Transfarmation (2024)",
@@ -100,11 +100,6 @@
       "what": "Affiliates' own fundraising",
       "handling": "partial",
       "note": "The affiliates in Brazil, Mexico, Canada and India are separate organisations; only MFA's grants to them are in the cost, and any money they raise themselves is not (it is inside the share among the groups)."
-    },
-    {
-      "what": "Buyers' higher egg and chicken prices",
-      "handling": "left-out",
-      "note": "Cage-free eggs and Better Chicken Commitment chicken cost more to produce, and buyers pay part of that. Not counted, as for every corporate-pledge model on the site (the compliance-cost rule, docs/normalization.md 2.21, covers won rules, not company pledges); counting it would lower the result a little. Whether pledges should take 2.21's compliance row is a question for the owner."
     }
   ],
   "routes": [
@@ -170,6 +165,7 @@
       "decision": "modelled",
       "rows": [
         "se_leakage_share",
+        "se_substitution_share",
         "br_se_more_birds_share"
       ],
       "note": "Side effects through the slider."
@@ -179,9 +175,13 @@
       "actor": "Egg and chicken buyers",
       "outcome": "Money spent on dearer cage-free eggs and higher-welfare chicken",
       "sign": "harm",
-      "share": 0.02,
-      "decision": "left-out",
-      "note": "See gaps: as in every corporate-pledge model; added after audit round 1."
+      "share": 0.22,
+      "decision": "modelled",
+      "rows": [
+        "hen_compliance_uov",
+        "br_compliance_uov"
+      ],
+      "note": "The pledges' compliance cost, valued as money lost by the shoppers who pay (docs/normalization.md 2.21)."
     },
     {
       "route": "Investigations' own effects",
@@ -616,7 +616,7 @@
       },
       "kind": "judgment",
       "unit": "hens / year",
-      "explainer": "Our judgment, a ceiling on the flow the stock formula implies. United States: the whole cage-free flock grew from about 18 million hens (6% of about 300 million) in 2015 to about 126 million in December 2024, about 12 million a year, 11 million in 2025; of that, pledge-driven switching is about 7 million a year (the Humane World for Animals farm-animal model's accountability rows: 11 million x 0.65), and The Humane League counts 7.5 million hens switched worldwide in 2025 under pressed commitments. Canada, sourced: Egg Farmers of Canada's 2025 annual report (March 2026) has 39.5% of the national flock still in conventional housing, down from 42% in 2024 (52.9% in 2021), about 2.5 points of a flock of roughly 30 million: under a million hens a year, and the industry's own 2036 plan, not corporate pledges, drives most of it. Brazil: only an estimated 1.5% to 5% of eggs come from cage-free hens in 2025, with about 95% still caged despite some 180 company pledges (Reuters, May 2025; Forbes Brasil), so a million or two a year at most (a rough reading, no hen count found). Mexico and India: no source found, not sourced. The best guess is the US 7 million plus Canada, Brazil, Mexico and India at about 8 million together, rounded to 15 million with the unsourced countries making up the wide range. 15 million, from 8 million to 25 million."
+      "explainer": "Our judgment, a ceiling on the flow the stock formula implies. United States: the whole cage-free flock grew from about 18 million hens (6% of about 300 million) in 2015 to about 126 million in December 2024, about 12 million a year, 11 million in 2025; of that, pledge-driven switching is about 7 million a year (11 million cage-free switches a year, about 0.65 of them driven by pressed pledges, our judgment), and The Humane League counts 7.5 million hens switched worldwide in 2025 under pressed commitments. Canada, sourced: Egg Farmers of Canada's 2025 annual report (March 2026) has 39.5% of the national flock still in conventional housing, down from 42% in 2024 (52.9% in 2021), about 2.5 points of a flock of roughly 30 million: under a million hens a year, and the industry's own 2036 plan, not corporate pledges, drives most of it. Brazil: only an estimated 1.5% to 5% of eggs come from cage-free hens in 2025, with about 95% still caged despite some 180 company pledges (Reuters, May 2025; Forbes Brasil), so a million or two a year at most (a rough reading, no hen count found). Mexico and India: no source found, not sourced. The best guess is the US 7 million plus Canada, Brazil, Mexico and India at about 8 million together, rounded to 15 million with the unsourced countries making up the wide range. 15 million, from 8 million to 25 million."
     },
     {
       "id": "hen_us_share",
@@ -1171,7 +1171,7 @@
       "label": "MFA's share among the groups that campaigned for the cage-free policies",
       "format": "percent",
       "formula": "@coalition_credit.us_cage_free_pledges_mercy_for_animals",
-      "explainer": "Rule coalition-credit (9 Dec 2026): reads its share of the one credit for the US cage-free pledges that Humane World for Animals, The Humane League, Compassion in World Farming, Animal Equality and others also claim (@coalition_credit: 20%, from 10% to 30%, the groups' shares adding to 100%), applied to the hens in Brazil and Mexico too. Before: a typed 20% (10% to 35%) from the same budgets. Each group's credit is its own share, so the groups' models together never count a hen more than once."
+      "explainer": "Rule coalition-credit (9 Dec 2026): reads its share of the one credit for the US cage-free pledges that Humane World for Animals, The Humane League, Compassion in World Farming, Animal Equality and others also claim (@coalition_credit: {{row:hen_attribution_share_shared}}, from 10% to 30%, the groups' shares adding to 100%), applied to the hens in Brazil and Mexico too. Before: a typed share of the same size (10% to 35%) from the same budgets. Each group's credit is its own share, so the groups' models together never count a hen more than once."
     },
     {
       "id": "br_attribution_share_shared",

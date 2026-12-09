@@ -18,9 +18,10 @@ THL's other lines are its grants (to Open Wing Alliance groups, to THL UK and to
 One model on the site's corporate-campaign template, with the site's shared figures per hen-year and the site's years a won reform counts.
 
 - **Hens**: THL's 7.5 million hens out of cages in 2025, less two groups credited in the grants line. One is the switches at THL UK's companies (about 0.4 million). The other is those at companies Alliance members pressed (1.6 million). That leaves 5.5 million, nine in ten from battery cages.
-- **Brought forward**: we judge 30% wouldn't have switched yet without the pressure. Pressed pledges are kept more often than others (92% against 77%), and these companies had stalled.
-- **Credit**: THL's 87% share among the groups (ACE's figures), times this line's share of THL's own resources on the campaigns. Those resources are this line, the grassroots mobilisation in THL's other programmes, and the volunteers' unpaid time. The other-programmes model takes the mobilisation's share of the same pool over the same total, and the volunteers' share goes to no dollar.
-- **Side effects**, through the side-effects slider: wider gains from switches (+10% of the hens' gain) and caged eggs sold elsewhere (−10%).
+- **Brought forward**: we judge {{row:acc_counterfactual_share}} wouldn't have switched yet without the pressure. Pressed pledges are kept more often than others (92% against 77%), and these companies had stalled.
+- **Credit**: THL's share among the groups, {{row:thl_acc_share}}: the US part at its share of the one credit for the US cage-free pledges the other groups also claim, the global part at ACE's. That is times this line's share of THL's own resources on the campaigns. Those resources are this line, the grassroots mobilisation in THL's other programmes, and the volunteers' unpaid time. The other-programmes model takes the mobilisation's share of the same pool over the same total, and the volunteers' share goes to no dollar.
+- **Side effects**, through the side-effects slider: wider gains from switches (+10% of the hens' gain) and caged eggs sold elsewhere ({{row:se_leakage_share}}) and dearer eggs moving buyers to chicken ({{row:se_substitution_share}}).
+- **Compliance cost**: the hen-years credited, at the shared cost of a cage-free hen-year, valued as money lost by the shoppers who pay (docs/normalization.md 2.21), net about a quarter of the hens' gain.
 
 The year's spending is set against the year's switches, so the next dollar counts at THL's own next-dollar figure.
 
@@ -37,6 +38,7 @@ THL has three models of its own on the site, and each hen is credited only once:
 
 - The site-wide sliders: a chicken against a person, the years a won reform counts and how much an unmeasured result counts. THL's next-dollar figure.
 - The share of switches that wouldn't have come yet without pressure, and the shared hen figure.
+- The cost of a cage-free hen-year and who pays it, which take about a quarter off the hens' gain.
 - How many of THL's switches were at companies THL UK or Alliance members pressed.
 
 ### Biggest uncertainties
