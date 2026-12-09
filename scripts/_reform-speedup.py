@@ -351,6 +351,9 @@ for rel, fact in KIND.items():
         pass
     for a, b in PROSE:
         out = out.replace(a, b)
+    out = out.replace("(5, from 1 to 20: assumptions/default.json, win_years_counted)", "(@reform_speedup." + fact + ")")
+    out = out.replace("(assumption: win_years_counted, ", "(@reform_speedup." + fact + ", ")
+    out = re.sub(r"(?<![\w@.])win_years_counted(?![\w])", "@reform_speedup." + fact, out)
     assert "win_years_counted" not in out.replace("win_years_share", ""), rel
     json.loads(out)
     if out != text:
