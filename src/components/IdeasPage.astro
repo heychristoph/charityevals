@@ -2,20 +2,17 @@
 // Ideas: every purely theoretical model (schema `theoretical`), an estimate of a charity idea from before
 // any charity ran it. They never rank (docs/normalization.md), so the rankings leave them out; here they
 // sit on the same scale, at the reader's values, laid out like the rankings. With `cause`, one cause's
-// ideas (/ideas/<cause>); a row of links switches between causes without leaving the ideas.
+// ideas (/ideas/<cause>), where an idea row's cause label leads. No cause filter row: the rankings have
+// none either.
 import Base from "../layouts/Base.astro";
 import Rankings, { CAUSE_LABEL } from "./Rankings.tsx";
 import AssumptionsPanel from "./AssumptionsPanel.tsx";
-import { lib } from "../lib/data";
-import { ideaCauses } from "../engine/site-links";
 
 interface Props {
   cause?: string;
 }
 const { cause } = Astro.props;
 const label = cause ? (CAUSE_LABEL[cause] ?? cause) : undefined;
-const present = new Set(ideaCauses(lib));
-const causes = Object.keys(CAUSE_LABEL).filter((c) => present.has(c));
 ---
 
 <Base
@@ -32,12 +29,6 @@ const causes = Object.keys(CAUSE_LABEL).filter((c) => present.has(c));
           rankings but aren't ranked against charities: an estimate of an idea says little about the charity that
           takes it up. <a href="/method#theoretical">More</a>
         </p>
-        <nav class="causes" aria-label="Ideas by cause">
-          <a href="/ideas" aria-current={cause ? undefined : "page"}>All causes</a>
-          {causes.map((c) => (
-            <a href={`/ideas/${c}`} aria-current={c === cause ? "page" : undefined} style={`--cause: var(--cause-${c})`}>{CAUSE_LABEL[c]}</a>
-          ))}
-        </nav>
       </header>
       <Rankings client:results ideas cause={cause} />
     </div>
@@ -59,30 +50,6 @@ const causes = Object.keys(CAUSE_LABEL).filter((c) => present.has(c));
     display: grid;
     gap: var(--s3);
     margin-bottom: var(--s6);
-  }
-  .causes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s2);
-  }
-  .causes a {
-    padding: 2px var(--s3);
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: var(--paper-2);
-    font-size: 14px;
-    color: var(--cause, var(--ink-2));
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .causes a:hover {
-    border-color: currentColor;
-  }
-  .causes a[aria-current="page"] {
-    background: var(--cause, var(--ink-2));
-    border-color: var(--cause, var(--ink-2));
-    color: var(--paper);
   }
   .dek {
     font-size: 19px;
