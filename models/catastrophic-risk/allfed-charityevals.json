@@ -947,18 +947,12 @@
     },
     {
       "id": "fb_staff_years_per_person",
-      "domain": "positive",
       "section": "effect",
       "label": "Staff alumni: years a person works for the charity, on average",
       "format": "number",
-      "value": {
-        "low": 1.5,
-        "best": 2.5,
-        "high": 4
-      },
-      "kind": "judgment",
+      "formula": "@catastrophe.staff_years_per_person",
       "unit": "years",
-      "explainer": "How long a person stays in the charity's work in the span modelled, so the work-years the spending buys become people (fb_staff_people). Reference class: staff turnover at the field's research and policy nonprofits, about 2 to 4 years (McAleese 2025, https://www.lesswrong.com/posts/8QjAnWyuE9fktPRgS/ai-safety-field-growth-analysis-2025: most of the field's organisations are under ten years old and staff move between them, to labs and to government); our judgment (docs/normalization.md, the staff-alumni decision of 9 December 2026). A longer stay means fewer people for the same work-years, so fewer alumni."
+      "explainer": "The family's shared figure (@catastrophe.staff_years_per_person), one for every model, with its range and source there. Fixed."
     },
     {
       "id": "fb_staff_people",
@@ -971,32 +965,20 @@
     },
     {
       "id": "fb_staff_share_working",
-      "domain": "share",
       "section": "effect",
       "label": "Staff alumni: share of their later field work-years that the job adds",
       "format": "percent",
-      "value": {
-        "low": 0.03,
-        "best": 0.1,
-        "high": 0.25
-      },
-      "kind": "judgment",
-      "explainer": "The counterfactual career uplift only: the extra work on these risks that a person's job here causes beyond what they would have done anyway (the skills, the track record and the network, against where they would otherwise have worked). The rest of their later work is credited to their next employer's model, never here, so nothing counts twice. A judgment. The nearest anchor is a fellowship's: the GovAI Annual Report 2025 (pp. 11-12, https://cdn.governance.ai/GovAI_Annual_Report_2025.pdf) has its alumni credit the fellowship with about a third of their later impact (self-reported; the fellows rows use 0.17). Staff are set well below that, because most are hired from the field already and would work in it anyway; the owner's decision of 9 December 2026 is to count staff alumni 'only at a small cap'. No source measures what a job at a small research nonprofit adds."
+      "formula": "@catastrophe.staff_share_working",
+      "explainer": "The family's shared figure (@catastrophe.staff_share_working), one for every model, with its range and source there. Fixed."
     },
     {
       "id": "fb_years_until_effect",
-      "domain": "positive",
       "section": "effect",
       "label": "Staff alumni: years from the spending until they do that later work",
       "format": "number",
-      "value": {
-        "low": 2,
-        "best": 4,
-        "high": 7
-      },
-      "kind": "judgment",
+      "formula": "@catastrophe.staff_years_until_effect",
       "unit": "years",
-      "explainer": "Staff leave after their stay here (fb_staff_years_per_person) and the later work starts after that; discounted at the shared rate (fb_staff_wait_discount). Reference class: the field's staff turnover (McAleese 2025, https://www.lesswrong.com/posts/8QjAnWyuE9fktPRgS/ai-safety-field-growth-analysis-2025: about 1,100 full-time staff in 2025, grown from a few hundred in under a decade, most organisations under ten years old), so people leave after about 2 to 4 years, and the move itself takes up to a year. Our judgment."
+      "explainer": "The family's shared figure (@catastrophe.staff_years_until_effect), one for every model, with its range and source there. Fixed."
     },
     {
       "id": "fb_staff_wait_discount",
@@ -1561,17 +1543,11 @@
     },
     {
       "id": "alumni_cap_share",
-      "domain": "share",
       "section": "adjustments",
       "label": "Staff alumni: the most they can add, as a share of the model's value without them",
       "format": "percent",
-      "value": {
-        "low": 0.1,
-        "best": 0.3,
-        "high": 0.5
-      },
-      "kind": "judgment",
-      "explainer": "The owner's decision of 9 December 2026: staff alumni count only at a small cap. A judgment: most staff are hired from the field and the uplift is a guess, so the route can add at most this share of what the rest of the model gives (the expected size of the route is +10% to +50%). Read with the engine's min() in alumni_value."
+      "formula": "@catastrophe.alumni_cap_share",
+      "explainer": "The family's shared figure (@catastrophe.alumni_cap_share), one for every model, with its range and source there. Fixed."
     },
     {
       "id": "alumni_value",
