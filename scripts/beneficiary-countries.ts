@@ -59,6 +59,7 @@ const OURS: Record<string, { b: Beneficiaries; note: string }> = {
   "law-following-ai-eval-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "agent-reputation-layer-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "ai-risk-insurance-data-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
+  "ai-liability-insurance-mandate-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "darkweb-ai-misuse-monitoring-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "darkweb-ai-misuse-briefings-charityevals": { b: "world", note: "Our idea model: an AI catastrophe kills people everywhere and the future lost is everyone's, so the result is spread by world population." },
   "foundational-animal-welfare-research-charityevals": { b: "destinations", note: "Our idea model: changes others' spending on farmed fish and shrimp welfare; the animal welfare charities it is valued at, read live, bring their own countries." },
