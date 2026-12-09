@@ -2054,12 +2054,32 @@
       }
     },
     {
+      "id": "misalign_future_value_per_million",
+      "section": "adjustments",
+      "label": "AI misalignment work: future healthy years kept a year by a typical $1 million",
+      "format": "small",
+      "formula": "@catastrophe.ai_extinction_cut_per_million * ai_future_per_year",
+      "unit": "DALYs / year / $1M",
+      "never_started": true,
+      "explainer": "The future generations' healthy years a typical $1 million of the work keeps each year, marked as lives that never start, so they count times your weight on those lives (0% by default), like the model's other future terms."
+    },
+    {
+      "id": "misuse_future_value_per_million",
+      "section": "adjustments",
+      "label": "AI misuse work: future healthy years kept a year by a typical $1 million",
+      "format": "small",
+      "formula": "@catastrophe.ai_misuse_extinction_cut_per_million * ai_future_per_year",
+      "unit": "DALYs / year / $1M",
+      "never_started": true,
+      "explainer": "The future generations' healthy years a typical $1 million of the work keeps each year, marked as lives that never start, so they count times your weight on those lives (0% by default), like the model's other future terms."
+    },
+    {
       "id": "misalign_value_per_million",
       "section": "adjustments",
       "label": "Value of a typical $1 million of AI misalignment work (healthy years, before adjustments)",
       "format": "small",
       "unit": "DALYs / year / $1M",
-      "formula": "(@catastrophe.ai_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) * value_per_death * dalys_per_death_value + @catastrophe.ai_extinction_cut_per_million * ai_future_per_year",
+      "formula": "(@catastrophe.ai_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) * value_per_death * dalys_per_death_value + misalign_future_value_per_million",
       "explainer": "A typical $1 million of misalignment work's yearly value in healthy years (deaths and the future kept), by the shared cuts: the yardstick for the harm row below. Fixed."
     },
     {
@@ -2068,7 +2088,7 @@
       "label": "Value of a typical $1 million of AI misuse work (healthy years, before adjustments)",
       "format": "small",
       "unit": "DALYs / year / $1M",
-      "formula": "(@catastrophe.ai_misuse_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_misuse_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) * value_per_death * dalys_per_death_value + @catastrophe.ai_misuse_extinction_cut_per_million * ai_future_per_year",
+      "formula": "(@catastrophe.ai_misuse_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_misuse_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) * value_per_death * dalys_per_death_value + misuse_future_value_per_million",
       "explainer": "As the row above, at Rethink Priorities' misuse preset: far larger per dollar for catastrophes the world survives. Fixed."
     },
     {
