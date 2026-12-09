@@ -939,8 +939,9 @@ benefit of a win = per year once in effect × fulfilment × credit
   field's spending until help arrives.
 - **Diet change**: every meals-replaced or animals-spared path multiplies by `@sad_factors.production_response`
   (0.76, `published` 1), as charityevals' own diet template does, and, outside Latin America, by
-  `meal_mix_vs_reference` (judgment; `published` 1): the shared per-meal figure is Sinergia's Latin American
-  canteen meal. ACE's 2025 meal estimates have only Brazil, US and global tabs, in a later SAD version 9× lower, so
+  `meal_mix_vs_reference` (judgment; `published` 1): the shared per-meal figure was Sinergia's Latin American
+  canteen meal until rule sads-v2 (December 2026) made it the world's average-diet meal on the 2026 SADs (2.4); the
+  ratios below were judged against the old one and are within the new one's range. ACE's 2025 meal estimates have only Brazil, US and global tabs, in a later SAD version 9× lower, so
   only their ratio is used: US meals 1.5 (0.75–3); Denmark, Germany and China 1 (0.5–2), a labelled judgment.
 - **ACE 2016 hens and broilers** read the shared SADs figures (decision 3): a cage-free hen-year 17.49 SADs (ACE 2016:
   its proportional improvement 0.105 × 28.9 = 3.03), a broiler under better standards 0.64 in 2025 SADs (ACE 2016:
