@@ -50,6 +50,7 @@ export const SAD_FACT_VERSION: Record<string, string> = {
   "sad_factors.sads_per_broiler_space_only": "2025",
   "sad_factors.sads_per_shrimp_stunned": "2025",
   "sad_factors.sads_per_sow_year_group_housing": "2024",
+  "sad_factors.sads_per_sow_year_free_farrowing": "2024",
   "sad_factors.sads_per_egg_meal_replaced": "2024",
   "sad_factors.sads_per_dairy_meal_replaced": "2024",
   "sad_factors.sads_per_juvenile_fish_nursery_reform": "2026",
@@ -68,6 +69,8 @@ export const SAD_FACT_VERSION: Record<string, string> = {
   "sad_factors.sads_slaughter_violations_poultry": "2026",
   "sad_factors.sads_per_livestock_slaughter_gap_closed": "2026",
   "sad_factors.sads_per_poultry_slaughter_gap_closed": "2026",
+  "sad_factors.sads_per_fish_stunned_2026": "2026",
+  "sad_factors.sads_per_farmed_octopus_2026": "2026",
 };
 
 /** Shared by every family. */

@@ -2,7 +2,7 @@
 Result: 2.421e-4 uov/$ = 0.004742 years of healthy life per 1,000 dollars (range 0.001046–0.02164, 0% of draws at or below zero, as audit-model prints them: the page's); cause median 0.001225 (×3.872).
 Verdict: pass
 Model-sha: fd81c290560d07c4443cd9eb0ab1853a9189404ea6326c78d98fa4f92e7c18e9
-Rules: 0.9.0
+Rules: 0.9.1
 Scope: A scoped verification (round 8, text only) of the uncommitted write-up change that answers round 7's finding 1 (two phrases failing the comparison lint). The model file is unchanged since round 7 (sha confirmed with `npx tsx scripts/audit-receipt.ts`), so the result, range and tornado are round 7's. Only the previous round's open high and the change's own effects were checked.
 Preflight: not re-run (model unchanged). `npm run check`: passes (exit 0, "all models valid").
 Previous round: r7 finding 1 resolved (high, `npm run check` failing on two write-up phrases); finding 2 (low) left to the builder.

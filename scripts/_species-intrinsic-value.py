@@ -333,6 +333,8 @@ DIET = {
     "animal-welfare/project-slingshot-charityevals": "diet_credited_meals * diet_land_meat_meal_share * meat_per_meal_kg",
     "animal-welfare/supermarket-plant-protein-ratio-charityevals": "credited_meals * (1 - seafood_meal_share) * meat_per_meal_kg * production_response",
     "global-health/prosocial-movement-charityevals": "convert_years_credited * 365 * meat_fish_meals_per_day * land_meat_share * @diet_effects.meat_per_meal_kg * production_response",
+    "animal-welfare/lever-foundation-charityevals-plant-based": "credited_meals * meat_per_meal_kg",
+    "animal-welfare/compassion-in-world-farming-charityevals-other": "meals_credited * land_meat_meal_share * meat_per_meal_kg",
 }
 # Audit of 8 December 2026: the model's own meat mix (ruminant_share, from the country facts its emissions cite)
 # and a year's kilogram as a share of land spared for good: LIFE's per-kg figures are the extinctions averted while
@@ -354,6 +356,8 @@ RUMINANT = {
     "animal-welfare/project-slingshot-charityevals": ("@diet_effects.us_ruminant_share_of_meat", "US meat (the mix of diet_effects.us_kg_co2e_per_kg_meat)"),
     "animal-welfare/supermarket-plant-protein-ratio-charityevals": ("@diet_effects.au_ruminant_share_of_meat", "Australia's meat (the mix of diet_effects.au_kg_co2e_per_kg_meat)"),
     "global-health/prosocial-movement-charityevals": ("@diet_effects.us_ruminant_share_of_meat", "US meat (the mix of diet_effects.us_kg_co2e_per_kg_meat)"),
+    "animal-welfare/lever-foundation-charityevals-plant-based": ("@diet_effects.cn_ruminant_share_of_meat", "China's meat, mostly pork and poultry (the mix of diet_effects.cn_kg_co2e_per_kg_meat)"),
+    "animal-welfare/compassion-in-world-farming-charityevals-other": ("@diet_effects.us_ruminant_share_of_meat", "the meat in UK meals, at the US mix the model's emissions per kilogram use (no UK fact; the UK eats a similar share of beef and lamb)"),
 }
 OWID_MEAT = "https://ourworldindata.org/grapher/per-capita-meat-type"
 def country_fact(id, place, best, low, high, quote, note, explainer):
