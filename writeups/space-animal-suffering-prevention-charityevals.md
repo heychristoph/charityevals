@@ -75,7 +75,7 @@ Public research pulls private R&D into an industry: across OECD industries, 10% 
 
 ### What isn't modelled
 
-- **The long run**, the idea's main case: if early choices fix what settlements raise for food, a won ask could matter for decades or centuries and for far more animals than research colonies. The site counts every won change for the same standard years from when it takes effect ($win_years_counted, docs/normalization.md 2.9), so that persistence is not counted; it would raise the result by an amount no source sizes.
+- **The long run**, the idea's main case: if early choices fix what settlements raise for food, a won ask could matter for decades or centuries and for far more animals than research colonies. The site counts a won change for the standard years of its kind of reform from when it takes effect (@reform_speedup, docs/normalization.md 2.9), so that persistence is not counted; it would raise the result by an amount no source sizes.
 - **Wild animals**: seeding ecosystems or terraforming (the gallery's other concern) is not this programme's work and introduces nothing within the years counted.
 - **Fish and crickets**: Lunar Hatch's few hundred fish embryos a test are left out; crickets are read at the mealworm's figure.
 - **Alternative proteins on Earth**: research the programmes move to microbial or cultivated foods may pull in a little private R&D there; it is a far smaller share of public alternative-protein research, about 1% by quick estimate, and it would raise the result (the insect side of the same chain is modelled).

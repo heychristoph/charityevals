@@ -408,8 +408,8 @@ organisation's past budget over its past wins is an average; a model built that 
 by the one shared next-dollar figure (2.10: since November 2026 each charity's own, in facts/next_dollar.json)
 (`published` 1). Woodland Trust (cost per tree delivered) doesn't take it.
 Since late October 2026 the same factor applies in every cause (2.9, "Past average, every cause").
-Evaluators' subjective best guesses are filed as `judgment`. Won policies count `$win_years_counted` years,
-discounted (2.9).
+Evaluators' subjective best guesses are filed as `judgment`. Won policies count the years they came earlier for their kind of reform (`@reform_speedup.<kind>`, 2.9),
+discounted.
 
 Before → after (healthy years per $1,000, our view at the defaults): Woodland Trust 0.0029 → 0.0024. Neev 2.0 → 1.9,
 Concentric Policies 17.4 → 14.7, ARMoR 9.1 → 8.1 (evaluator views unchanged).
@@ -555,7 +555,7 @@ The shared versions every model's view reads (section 1, "One consistent way"):
 | Household spillover of psychotherapy | `@wellby_factors.household_spillover_ratio_psychotherapy`, times the household of the place (next row) | 16.24% each | HLI (StrongMinds, Friendship Bench); read by HLI's and SoGive's StrongMinds and HLI's World Spine Care |
 | Household size | `@household_size.<place>`: one fact per place, the latest DHS Program survey (mean usual members per household; rural areas where the sheet counts rural households, a Nigerian state for New Incentives' state models); Botswana from its 2022 census; IRD's Sindh districts GiveWell's own | Uganda 4.7, Zimbabwe 4.1, rural Kenya 4.2, Northwest Nigeria 5.9, India 4.4 … | facts/household_size.json (2026-11-02); every model's household size reads its place's (INV-13 `household-size`), the evaluator's figure in `published`. Measured households of a programme's own participants (Bandhan, Village Enterprise's trial, GiveDirectly's Khongoni and Nampula surveys, PxD's farmers) and single Indian states' figures are other places or populations, waived with that reason |
 | Earnings from learning (low- and middle-income countries) | `@education.earnings_gain_per_sd_adult_skills_lmic` × `@education.test_gain_persistence_to_adulthood` | 20% (10–30%) × 40% (20–70%) | estimate × judgment; every LMIC education branch (rich-country youth programmes read `@youth_programmes.earnings_gain_per_sd_childhood`) |
-| Years a won reform counts | `$win_years_counted` (2.9) | 5 (1–20) | judgment, the middle of the evaluators' figures |
+| Years a won reform comes earlier | `@reform_speedup.<kind>` (2.9), one row per kind of reform | pledges 5 (2–12); animal laws 7 (2–15); health laws 7 (3–12); other health and social policy 5 (1–15); climate policy 4 (1–10); AI and biosecurity policy 3 (1–10); institutional food 4 (2–8); other 5 (1–12, a temporary fallback) | estimate for health laws, judgment otherwise; the evidence is in the fact (facts/reform_speedup.json) |
 | Help in kind against cash | `@aid_value.inkind_food_vs_cash`, `_goods_vs_cash`, `_housing_vs_cash`, `_services_vs_cash` (by kind of help; a mix weights them by value) | 0.8 (0.6–0.95); 0.7 (0.45–0.9); 0.8 (0.6–0.95); 0.8 (0.5–1) | Whitmore 2002 and Cunha 2014 (food), Wydick et al. 2018 (goods), Olsen 2003 (housing), judgment (services); read by every model of ours valuing help in kind (2026-11-15). Kept apart: goods abroad against US value (Samaritan's Purse, World Vision, USA for UNHCR), Save the Children's UK pound, United Way's health care (Medicaid, net of care given anyway), All Hands and Hearts' schools (a public building) |
 | Water-fetching time saved | `@water.time_saved_consumption_share` | 0.75% of consumption (0–3%) | UNICEF/JMP trip times, 15 hours a person a year over a 2,000-hour year; every water model of ours |
 | A night's shelter, US | `@united_states.shelter_night_value_2024` | $20.74 ($10–40) | BLS Consumer Expenditure Survey 2024, poorest fifth's shelter and utilities per person-night (Red Cross, Salvation Army); the Refugee Council's UK £18 stays its own |
@@ -926,23 +926,44 @@ in coalitions by rules that ignore the "Credit by share of resources" toggle. No
 ```
 benefit of a win = per year once in effect × fulfilment × credit
                    × (1 + $discount_rate) ^ -years_until_effect
-                   × pv_annuity_due(1, $discount_rate, $win_years_counted)
+                   × pv_annuity_due(1, $discount_rate, @reform_speedup.<kind>)
 ```
 
-- **`$win_years_counted`** ("Years a won reform counts before it would have come anyway", Your values → How impact
-  is counted): judgment, 5 (1–20), about the middle of the evaluators' own figures (ACE 3.9,
-  5.5, 10, 15, 20.5, Ambitious Impact 35 and 55). Every model that credits a won commitment or policy reads it in our
-  view; the evaluator's years are in `published` (or, where the sheet works with dates, the "date without the
-  campaign" row becomes `expected date + $win_years_counted`, ACE's date in `published`: The Humane League, Animal
-  Welfare Observatory). Ambitious Impact's year-by-year sheets weight each year by
-  `max(0, min(1, years_counted - k))`, k counting from the year the sheet's benefit (or the government's
+- **`@reform_speedup.<kind>`** (facts/reform_speedup.json: "Years a won reform comes earlier than it would have"):
+  an empirical quantity that depends on the kind of reform, not a value slider and not one number for every
+  reform. Since December 2026 (rule `reform-speedup`) each kind has its own figure with a range and the evidence
+  behind it in the fact (the sources are listed there; where a source could not be re-read it is marked secondary):
+
+  | Kind (fact row) | Best (range) | Anchor |
+  |---|---|---|
+  | Corporate animal-welfare pledge (`pledges`) | 5 (2–12) | Open Philanthropy's "conservative" five years for cage-free pledges (secondary: quoted in an EA Forum critique, not re-read); the EU's 13-year battery-cage phase-out; ACE 3.9, Sinergia 7 |
+  | Animal-welfare law or regulation (`animal_laws`) | 7 (2–15) | the EU cage law's 13 years; England's 7-year cage-ban wait (`@farm_animal_laws`); Ambitious Impact 3–12; judgment |
+  | Health tax or health law (`health_laws`) | 7 (3–12) | WHO: 85 to 116 countries with sugary-drink taxes in two years; trans-fat policies in 53 countries 20 years after the first; UNEP lead-paint limits in 41% to 48% of countries in three years; GiveWell/LEEP 5.4–8. An estimate |
+  | Other health and social policy (`social_policy`) | 5 (1–15) | no diffusion record; evaluators 1–47; judgment |
+  | Climate and energy policy (`climate_policy`) | 4 (1–10) | World Bank: 75 carbon-pricing instruments in 34 years; US renewable standards 1983 to a wave in 1997–2009; judgment |
+  | AI, biosecurity and other catastrophic-risk policy (`catastrophic_policy`) | 3 (1–10) | no record; policy windows in a fast technology are short; judgment |
+  | Institutional food: menus, defaults, procurement (`institutional_food`) | 4 (2–8) | evaluators 5–10; 3–5-year renewal cycles; judgment |
+  | Everything else (`other`) | 5 (1–12) | the old single figure, a temporary fallback flagged for a figure of its own |
+
+  The figure is how much earlier the win came, never the whole wait a laggard faces (a campaign rarely removes all
+  of it) and never how long an effect lasts. A model whose years are the duration of research, an evaluation, a
+  trained person's career or a platform's use (field building, talent, giving) is not a won reform: it reads
+  `other` until it has its own reasoned, ranged figure. A model that credits more than one kind (a pledge
+  branch and a law branch) reads the fact of each branch's kind in that branch's own row. The default per family
+  (templates): corporate campaigns `pledges`, diet change `institutional_food`, policy and research `social_policy`
+  (climate: `climate_policy`), medical research and rights advocacy `social_policy`, catastrophic risk
+  `catastrophic_policy` for a won policy and `other` for research and people. Every model that credits a won
+  commitment or policy reads one in our view; the evaluator's years are in `published` (or, where the sheet works
+  with dates, the "date without the campaign" row becomes `expected date + @reform_speedup.<kind>`, ACE's date in
+  `published`: The Humane League, Animal Welfare Observatory). Ambitious Impact's year-by-year sheets weight each
+  year by `max(0, min(1, years_counted - k))`, k counting from the year the sheet's benefit (or the government's
   payment) starts; a sheet's own yearly chance that the change would have come anyway is 0 in our view (its
   figure in `published`), the same question answered once. Sheets of totals (LEEP's) scale by the years
   brought forward over the evaluator's. Since 17 November 2026 every import that credits a won policy or
-  commitment does (INV-23): ARMoR 3,041 → 462 years per $1,000 at a 100% mobiliser's share, Concentric
-  Policies 7.5 → 4.8, LABRI 22.5 → 8.5, Lead Research for Action 50.8 → 10.9, LEEP Malawi 49.7 → 31.1,
-  LEEP 2024 172 → 159, Pure Earth 35.3 → 26.2 (GiveWell) and 1.06 → 0.57 (HLI), Shrimp Welfare Project
-  0.0014 → 0.0010.
+  commitment does (INV-23). Until December 2026 the figure was one slider for all of them (5, 1–20, the old
+  slider); evaluators' own figures run from 0.5 to 55 years for the same kind of win, which the
+  evidence does not support at the top. The ranges are sampled like every fact's, so the uncertainty stays
+  visible without a slider.
 - **The wait** until the reform takes effect is discounted at `$discount_rate` in every such model: rows
   `*_years_until_effect` (judgment, from the commitments' deadlines, with ranges) and a discount factor with
   `published` 1 where the evaluator doesn't discount it. Already done by the evaluator: The Humane League, Animal
@@ -979,7 +1000,7 @@ benefit of a win = per year once in effect × fulfilment × credit
   our judgment; stand-in species weights and the welfare-point bridge are labelled as judgments on every row that
   uses them.
 
-Climate rows now read it (`pv_annuity_due(1, $discount_rate, $win_years_counted)`, the evaluator's years in
+Climate rows now read it (`pv_annuity_due(1, $discount_rate, @reform_speedup.climate_policy)`, the evaluator's years in
 `published`, the wait being the model's `years_until_avoided`). Global health: GiveWell's Centre for Pesticide
 Suicide Prevention `number_of_years_brought_forward` and Vital Strategies' years-forward rows read it (wave of
 2026-10-31).
@@ -1564,7 +1585,7 @@ survives are `<area>_catastrophe_by_2100` less the slider, at least 0). **Sizes*
 `<area>_catastrophe_death_share`, nuclear 45% after Xia et al.'s famine estimates, pandemics 15%, AI 25%); smaller
 ones where a shared forecast exists (a COVID-scale pandemic, 2% a year). **The cut**: Rethink Priorities'
 cross-cause model's typical small project per area, as a relative cut per $1 million (expected value, its
-backfire step × 0.772 included), counted `$win_years_counted` years (2.9) in place of Rethink's 15-25 years of
+backfire step × 0.772 included), counted `@reform_speedup.catastrophic_policy` years (`other` for research and people) (2.9) in place of Rethink's 15-25 years of
 persistence, the wait discounted; the charity's own outputs enter through `evidence_adj`, a specific win through
 the policy branch, people trained through their work-years at `cost_per_work_year`. **Value**: deaths by the
 world's age split (`@death_ages.population_world_*`) at the one value of a death, losses beyond deaths a fact set
@@ -1727,7 +1748,7 @@ denominator or under s, never both. The rule is the same for our builds and for 
 
 **Two cuts, never the same one twice.** (1) "Would it have happened anyway" removes what the organisation
 didn't cause: `own_effect_share`, `new_money_share`, `career_counterfactual_share`, `p_success`,
-`counterfactual_adj`, `$win_years_counted`. (2) s then splits what it did cause. A credit share that already
+`counterfactual_adj`, `@reform_speedup.<kind>`. (2) s then splits what it did cause. A credit share that already
 puts the adopter or implementer in its denominator (the ministry's staff time, the producers' own spending)
 is re-judged to count only those who campaigned or delivered alongside the organisation.
 
@@ -2201,8 +2222,8 @@ shrinks).
 | INV-19 | An estimate counts less by its age, in our view only (2.11). | Every model with a result in common units has `source.published`. With the models it reads live (`#id`) held at their values at 0, its headline at the slider's default, 10% and high end is its headline at 0 times exactly `(1 + d)^−age`, age from `source.published` to `common.estimate_age_as_of`; its evaluator view, destinations included, is the same at every setting. |
 | INV-20 | Lives near and far are weighed by where they are, in our view only (2.13). | Every model with a result in common units has `beneficiaries`: shares by ISO alpha-3 codes in facts/countries.json (and `"world"`) summing to 1, `"world"`, or `"destinations"` when it reads models live. With `$home_country` = 0 at 50% and 90%, and with homes United States, Nigeria, India and the United Kingdom at 0%, every headline is exactly its headline with neither. At 50% a step with each of those homes, live reads held, the headline is the unweighted one times Σ share × (1 − d)^steps worked out country by country (1 for "destinations"); the evaluator view never moves. |
 | INV-21 | Missing outcome data: one rule for every model, in our view only (2.12). | Every model with a result in common units is classified: charityevals' own by their `missing_data_adj` rows (and no `missing_data` field), every import by `missing_data` (own or inherited) with a reason and no row reading `$missing_data_discount`. At 1 nothing moves (an import's factor is exactly 1; an own build's headline equals its headline with every marker at 1). With live reads held, an import's headline at the default and 10% is its headline at 1 × (1 − thin_share × (1 − d)); the evaluator view never moves. |
-| INV-22 | Mobilised resources take the mobiliser's share, once (2.24). | Every model with a result in common units. Only the row `mobiliser_share = $mobiliser_share` reads the setting. (a) Reach: every `*moved_dollar_net_value`, `*shifted_dollar_value` and `career_change_value` row on the path reads it; in a charityevals model with a win (a `*p_success` row, `$win_years_counted`, or a share classed win or research) every used share (`attribution_share`, `<branch>_attribution_share`) reads it or carries `"credit": "delivery"`; every imported model declares `mobilised`, and reads it on the path if true. (b) Once, the models read live held: the headline at the default, half and a quarter of the share lies on a straight line, and the part of the headline behind each mobilised row and each cost of mobilised resources (`*compliance_uov`, `*public_cost_uov`) halves exactly with the share. (c) A model with an evaluator view that reads it pins it to 1, in a row of an ours section, and its evaluator headline doesn't move (the evaluator view reads other models at 100% too). (d) A model that mobilises nothing, and a delivery share, read none. (e) No headline breaks at the slider's low end (5%). Models not yet wired are INV-22's entries in src/engine/normalization-allowlist.json, a list that only shrinks. Tiny-model checks in src/engine/normalization.test.ts; src/engine/mobiliser-share.test.ts holds every headline at 100% and over the slider's range. |
-| INV-23 | An import that credits a won policy or commitment counts the shared years (2.9). | Every imported model (not variants) classed mobilised with a result in common units and a row on the path whose label names a chance of success or of the change coming anyway, a commitment or pledge, years brought forward or sustained, or a duration of impact: a row on the path reads `$win_years_counted`, and the evaluator view is the same at twice the years. Waived with reasons (`WON_REFORM_WAIVERS`, src/engine/invariants.ts): outreach, services, pilots, technical assistance and money moved that credit no reform for a number of years. charityevals' own builds read it through their templates. |
+| INV-22 | Mobilised resources take the mobiliser's share, once (2.24). | Every model with a result in common units. Only the row `mobiliser_share = $mobiliser_share` reads the setting. (a) Reach: every `*moved_dollar_net_value`, `*shifted_dollar_value` and `career_change_value` row on the path reads it; in a charityevals model with a win (a `*p_success` row, a `@reform_speedup.<kind>` fact, or a share classed win or research) every used share (`attribution_share`, `<branch>_attribution_share`) reads it or carries `"credit": "delivery"`; every imported model declares `mobilised`, and reads it on the path if true. (b) Once, the models read live held: the headline at the default, half and a quarter of the share lies on a straight line, and the part of the headline behind each mobilised row and each cost of mobilised resources (`*compliance_uov`, `*public_cost_uov`) halves exactly with the share. (c) A model with an evaluator view that reads it pins it to 1, in a row of an ours section, and its evaluator headline doesn't move (the evaluator view reads other models at 100% too). (d) A model that mobilises nothing, and a delivery share, read none. (e) No headline breaks at the slider's low end (5%). Models not yet wired are INV-22's entries in src/engine/normalization-allowlist.json, a list that only shrinks. Tiny-model checks in src/engine/normalization.test.ts; src/engine/mobiliser-share.test.ts holds every headline at 100% and over the slider's range. |
+| INV-23 | An import that credits a won policy or commitment counts its kind's years (2.9). | Every imported model (not variants) classed mobilised with a result in common units and a row on the path whose label names a chance of success or of the change coming anyway, a commitment or pledge, years brought forward or sustained, or a duration of impact: a row on the path reads a `@reform_speedup.<kind>` fact (the years the kind of reform comes earlier), and the evaluator view is the same with every `@reform_speedup` figure doubled. Waived with reasons (`WON_REFORM_WAIVERS`, src/engine/invariants.ts): outreach, services, pilots, technical assistance and money moved that credit no reform for a number of years. charityevals' own builds read the kind's fact through their templates. |
 | INV-25 | Lives that never start are weighed where they are read, and never in the evaluator view (2.25). | Every row marked `never_started` is read by a row on the path; no row reads `$never_started_weight` itself; a row reading a piece of the lives a result adds (`$descendants_*`, `$newborn_*`, `$animal_dalys_per_person_year_*`) also reads `$lives_added`; the evaluator headline is the same with the weight, the pain-free setting and the switch off and on, unless the model pins the weight. |
 | INV-24 | Side-effect rows are tagged (2.16). | Every row on the path whose label or id names excluded effects, a spillover, additional benefits or GiveWell's supplemental intervention-level adjustments (not leverage, funging, costs, downsides or corrections for inflation and exchange rates; not a total of benefit streams that reads development effects) carries `side_effect`, reads a tagged row or is read by one. November 2026: 25 imports tagged (GiveWell's excluded-effects totals or, where a total holds development effects, its components; HLI's and SoGive's household spillovers, split out where folded into a total). |
 | INV-28 | A cage-free or broiler-commitment branch counts its compliance cost (2.21). | Every model with a result in common units (not templates or variants, ideas included) and a row on the path to its output that reads `sad_factors.sads_per_hen_year_cage_to_aviary` or `_enriched_to_aviary`: a row on the path reads a shared hen cost (`cage_free_cost_per_hen_year_eur`, or a law's or import rule's cost of the same change); one that reads `sads_per_broiler_bcc` or `_space_only`: a row reads `compliance_costs.broiler_ecc_cost_per_bird_eur`. Waived with reasons in `PLEDGE_COST_WAIVERS` (src/engine/invariants.ts). |

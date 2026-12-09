@@ -11,7 +11,7 @@ risk by area   <a>_extinction_per_year   chance by 2100 ÷ forecast_years  (slid
                <a>_catastrophe_per_year  survivable (>10% die), × <a>_deaths_if_catastrophe
                <a>_smaller_per_year      a smaller size (pandemics: COVID-scale, shared; else 0 or sourced)
 field work     cost_total × <a>_cost_share / 1e6 × <a>_deaths_per_million (and _future_per_million)
-               × <a>_discounted_years    ($win_years_counted, after <a>_years_until_effect)
+               × <a>_discounted_years    (@reform_speedup.catastrophic_policy, after <a>_years_until_effect)
 policy win     pol_wins × pol_p_success (single_event) × pol_relative_cut × the area's yearly deaths
 field-building fb_people × fb_share_working × @catastrophe.field_work_years × @catastrophe.cost_per_work_year
                → dollars of typical work × fb_credit_share
@@ -46,7 +46,7 @@ Why this shape:
   (both sizes), then a named multiple. People trained go in field-building. Credit (Convention 2):
   field work and field-building `research`, the policy branch `win`; adopters (labs, governments,
   employers) are in no denominator.
-- **Years.** Every cut counts `$win_years_counted` years (normalization.md 2.9), the wait discounted;
+- **Years.** A cut from a won policy counts `@reform_speedup.catastrophic_policy` years (normalization.md 2.9), the wait discounted; a cut from research, evaluation, field building or trained people counts how long it lasts, `@reform_speedup.other` until it has its own reasoned figure (it is not a won reform);
   someone else doing the work now is `counterfactual_adj`.
 
 ## Shared figures (facts/catastrophe.json)

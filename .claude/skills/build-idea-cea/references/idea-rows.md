@@ -32,7 +32,7 @@ when the rows change.
   (`years_until_effect`: the research or pilot year plus the ramp, discounted). Reach and outcomes are
   what those years buy: a delivery programme's yearly flows summed over the years counted (each year's
   wait discounted, or the average wait), a reform programme's changes adopted within the years counted,
-  each counted `$win_years_counted` from its adoption (Convention 3). Never reach or flows bought after the
+  each counted `@reform_speedup.<kind>` from its adoption (Convention 3). Never reach or flows bought after the
   budget ends.
 - **I2. Budget from the reference class.** Year one is `@new_charity.budget_year_1`; later years
   `(@new_charity.fixed_costs_at_scale + variable_costs_later_years) × later_years_scale_share`, the
@@ -92,7 +92,7 @@ when the rows change.
   the idea counts only what it adds: `counterfactual_adj` and `share_not_yet_compliant` take out what
   that charity covers or will cover in the place modelled, `attribution_share_shared` its part in joint
   work; never its result. `counterfactual_adj` is only such named work reaching the same units in the
-  years counted, never a trend or later adoption, which `$win_years_counted` answers (normalization.md
+  years counted, never a trend or later adoption, which `@reform_speedup.<kind>` answers (normalization.md
   2.9: the same question answered once). The write-up and the idea list name them.
 - **I9. Never ranked, said plainly.** `theoretical` without `runs`; the summary opens "An idea, not a
   charity:", the write-up "This is an idea, not a charity". No comparison with charities or other ideas.

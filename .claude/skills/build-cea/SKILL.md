@@ -113,7 +113,7 @@ Copy `templates/<family>.json` to the output path and fill it in.
   A new assumption only for a cross-model value judgment no fact can settle; never relabel existing ones.
 - **The standard steps** are in the template; keep them intact:
   - every future benefit, and every wait before it, reads `$discount_rate`; never a typed present value;
-  - a won reform counts `$win_years_counted` years, the wait discounted; coalition credit by Convention 2;
+  - a won reform counts the years it came earlier for its kind of reform, `@reform_speedup.<kind>` (pledges, animal_laws, health_laws, social_policy, climate_policy, catastrophic_policy, institutional_food: facts/reform_speedup.json, normalization.md 2.9), the wait discounted; the figure is an empirical one per kind, never a value you pick: a row that counts how long research, an evaluation or a person's career lasts is not a won reform and reads `@reform_speedup.other` until it has its own reasoned, ranged figure; a model with a pledge branch and a law branch reads each branch's kind in its own row; coalition credit by Convention 2;
   - `estimate_basis`: Convention 11;
   - money moved: the shared rows of src/engine/moved-money.ts word for word
     (`python3 scripts/moved-money.py <model> <set> net`), destinations live; career changes through

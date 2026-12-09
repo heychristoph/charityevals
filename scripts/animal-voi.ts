@@ -69,8 +69,8 @@ const classes: [string, (k: string) => boolean][] = [
   ["suffering per welfare change", (k) => k.startsWith("@sad_factors.sads_per_") && !k.includes("meal")],
   ["diet change: meals replaced, production response", (k) => k.includes("meal") || k.includes("production_response")],
   ["pledge fulfilment", (k) => k.includes("commitment_fulfilment")],
-  ["how long a won reform counts", (k) => k === "win_years_counted"],
-  ["all of the above", (k) => k.startsWith("@welfare_ranges.") || k.startsWith("@sad_factors.") || k === "win_years_counted"],
+  ["how long a won reform counts", (k) => k.startsWith("@reform_speedup.")],
+  ["all of the above", (k) => k.startsWith("@welfare_ranges.") || k.startsWith("@sad_factors.") || k.startsWith("@reform_speedup.")],
 ];
 // Drawn facts are set on the library itself for each draw (and restored after), so models that read
 // others live (`#id`, `#cause:x`: the research and meta models) move with the draws too; a fresh
@@ -88,8 +88,6 @@ const withFacts = <T>(drawn: Record<string, number>, run: () => T): T => {
 };
 const choice = (label: string, models: ResolvedModel[]) => {
   const inputs = new Map(animalFacts);
-  const w = lib.assumptions.rows.find((a) => a.id === "win_years_counted")!;
-  inputs.set("win_years_counted", { lo: pickValue(w.value, "low"), b: av.win_years_counted, hi: pickValue(w.value, "high") });
   console.log(`\n2. Choice value, ${label} (${models.length} options): value gained by the best n picks if the class were known, share of picks changed`);
   const rows: unknown[] = [];
   for (const [name, sel] of classes) {
