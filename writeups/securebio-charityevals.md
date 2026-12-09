@@ -46,15 +46,15 @@ SecureBio held about a year of unrestricted reserves at the end of 2024, and its
 
 ### What drives the result
 
-Pandemics that end humanity's future bring about half the pandemic work's share of the result, mostly through the deaths of everyone then alive: by default the future of people not yet born does not count (lives that never start: 0%). Catastrophes the world survives bring a little over a third and COVID-scale pandemics the rest. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 21. The pandemic work gives most of the result; a dollar of the AI evaluations averts about as many deaths as a dollar of pandemic work, but little of the future, because the misuse disasters it guards against are mostly ones the world survives.
+Pandemics that end humanity's future bring about half the pandemic work's share of the result, mostly through the deaths of everyone then alive: by default the future of people not yet born does not count (lives that never start: 0%). Catastrophes the world survives bring a little over a third and COVID-scale pandemics the rest. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result rises to about 26. These shares are of the result before the staff alumni route, which adds {{row:alumni_share}} of the final result. The pandemic work gives most of the result; a dollar of the AI evaluations averts about as many deaths as a dollar of pandemic work, but little of the future, because the misuse disasters it guards against are mostly ones the world survives.
 
 Staff alumni add {{row:alumni_share}} of the result. The uplift share and the cap are judgments, and most staff are hired from the field and would work in it anyway, so this part has the least evidence behind it.
 
 ### Biggest uncertainties
 
-- **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years: 0.47 to 6.7.
-- **How much a dollar of this work cuts the risk.** Rethink's figures are placeholders and the range runs ten times either way: about 1.6 to 7.9 for the pandemic figure.
-- **How much the next dollar does.** 17% to 85% of the past average: 0.76 to 3.8.
+- **How many years a cut counts before it would have come anyway.** The shared slider runs from 1 to 20 years: 0.53 to 7.5.
+- **How much a dollar of this work cuts the risk.** Rethink's figures are placeholders and the range runs ten times either way: about 1.8 to 8.9 for the pandemic catastrophe figure and 1.8 to 8.7 for the extinction figure, each moved alone.
+- **How much the next dollar does.** 17% to 85% of the past average: 0.85 to 4.3.
 - **How likely catastrophic pandemics are.** The superforecasters put an extinction-level pandemic at about a hundredth of the experts' chance.
 
 ### What isn't modelled
@@ -66,7 +66,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit checked every figure against the Form 990 and found no high issues and three medium ones. First, the reserves: much of the net assets was a multi-year grant booked in 2024, so the room factor is now neutral. Second, the use factor was above neutral without support; it is now neutral too, and the next dollar went from 48% to 49%. Third, one multiplier hid a blend, so the AI evaluations and the pandemic work now have their own. The low findings were fixed too: the system-card wording and the other benefits' explanation. A verification round checked those changes and asked for the next-dollar range to be the product of its factors' ranges (now 17% to 85%); a last round checked that. Later the multipliers were applied to each branch's own value instead of blended by spending, checked in a further round. The rounds are in audits/securebio-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done and its findings fixed (the typed ranges above recomputed).
 
 ### Sources
 

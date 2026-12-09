@@ -48,10 +48,10 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 ### Biggest uncertainties
 
-- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from 0.0021 to 0.27.
-- **How much a dollar of misalignment work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from 0.0080 to 0.22.
-- **Whether any of the work counts as misuse work.** If the cybersecurity tasks counted as misuse work (about 10% of the work), the result would be 0.29.
-- **The discount rate and the years a cut counts.** These are shared sliders. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.65.
+- **How likely an AI catastrophe is.** The setting's range runs from 0.38% (the superforecasters) to 50%. Across it the result moves from 0.0023 to 0.30.
+- **How much a dollar of misalignment work cuts the risk.** Rethink's figures are placeholders, and the range runs ten times either way: from 0.0088 to 0.25.
+- **Whether any of the work counts as misuse work.** If the cybersecurity tasks counted as misuse work (about 10% of the work), the result would be 0.32.
+- **The discount rate and the years a cut counts.** These are shared sliders. With the Long-run value set (a 0.1% discount rate, lives that never start in full) the result is about 0.84.
 
 ### What isn't modelled
 
@@ -63,7 +63,7 @@ Staff alumni add {{row:alumni_share}} of the result. The uplift share and the ca
 
 The model was built from the catastrophic-risk template. Round 1 of the independent audit passed with two medium findings, both fixed: the tax return covers only May to December 2024, and the funging adjustment asked again whether money is the constraint, which the next-dollar figure already asks. Funging is now 1 here and in every catastrophic-risk model, raising this result from 0.048 to 0.057. Independent audits are in audits/metr-charityevals/.
 
-9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); verification audit pending.
+9 December 2026: staff alumni counted by the site's new family rule (counterfactual uplift, capped); the 9 December 2026 staff-alumni verification round was done and its findings fixed (the typed ranges recomputed).
 
 ### Sources
 
