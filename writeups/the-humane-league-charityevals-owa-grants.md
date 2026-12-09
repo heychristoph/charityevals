@@ -25,7 +25,7 @@ Credit is shared by resources: the alliance grants get their share of everything
 
 ### What drives the result
 
-The animal slider (how a chicken's suffering compares with a person's), the years a win counts, the missing-data slider and THL's next-dollar figure move it most. So do the regulators' compliance costs and, among the model's own judgments, how much more space alone does for a broiler, THL UK's share of the supermarket campaigns and of the cage ban, and the share of the preemption risk the opposition removed. The UK space commitments are more than the whole net result; the UK cage ban and the US preemption work cost more in compliance than they spare animals at the defaults.
+The animal slider (how a chicken's suffering compares with a person's), the years a win counts, the missing-data slider and THL's next-dollar figure move it most. Among the model's own judgments, how much more space alone does for a broiler, THL UK's share of the supermarket campaigns and of the cage ban, and the share of the preemption risk the opposition removed. The UK space commitments are about three fifths of the result; the compliance costs of the UK cage ban and the US preemption work are small against what they spare animals (an eighth and a twenty-fifth).
 
 ### Biggest uncertainties
 

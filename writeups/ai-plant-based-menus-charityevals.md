@@ -16,10 +16,10 @@ Every route by which the charity could do good or harm, listed before the chain 
 
 | Route | Decision | Rough share | Why |
 |---|---|---|---|
-| Municipal networks serve a plant-based day: fewer animals farmed | modelled | 3% | the owner's idea; about 3% of the result |
-| The meat not bought: farm and land-use emissions and farm air pollution avoided | modelled | 69% | about 88% of the result, mostly Brazilian beef's land-use carbon |
-| Pupils eat less red and processed meat: later health | modelled | 7% | about 9% of the result |
-| The same meals: species that can live on the land the meat would have used | modelled | 11% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
+| Municipal networks serve a plant-based day: fewer animals farmed | modelled | 4% | the owner's idea; about 4% of the result |
+| The meat not bought: farm and land-use emissions and farm air pollution avoided | modelled | 73% | about 73% of the result, mostly Brazilian beef's land-use carbon |
+| Pupils eat less red and processed meat: later health | modelled | 7% | about 7% of the result |
+| The same meals: species that can live on the land the meat would have used | modelled | 16% | added on 8 December 2026: counted for their own sake, at a value the reader sets; nothing at 0 |
 | Municipal food budgets save money on plant-based days | left out | 0 | nothing anchors a saving: programmes report no added cost, and a costed comparison found no change in public spending |
 | State school networks, hospitals, universities and community kitchens | in a catch-all | 8% | about +10% with no anchor for a state network's adoption |
 | Other programmes use the charity's tools to serve more networks | in a catch-all | 6% | about +8%, others' networks only |
@@ -48,7 +48,7 @@ Other AI work in the space: Open Paws builds AI tools for animal advocates' rese
 - **Years**: each adopted menu counts the site's standard years for a won change, from about {{row:years_until_effect}} years after the money is given, discounted.
 - **Adjustments**: the share of the meat meal not made up at home or outside school ({{row:not_compensated_share}}); the share no other programme would have brought ({{row:counterfactual_adj}}); the charity's share among those who worked for the change and the mobiliser's share for the municipalities; the follow-through, {{row:staff_implementation_share}} of adopted meals served with staff-led support times the **AI quality row**, {{row:ai_delivery_vs_staff}}: the share of that follow-through reached with AI-designed menus and video training instead of a chef in the kitchen; the success step; and the missing-data discount.
 - **Success**: the new charity keeps going past its first two years with the shared chance of {{row:organisation_success}}, drawn as one event; a charity that closes spends part of its budget first, so the success step is {{row:success_adj}}.
-- **Animals**: the suffering is counted in each species' days of pain and converted with the site's welfare ranges; the climate and health effects enter through the site's bridges. At the defaults the climate effect is about 48% of the result, the animals about 37%, the species on the freed land about 11% and the pupils' health about 5%.
+- **Animals**: the suffering is counted in each species' days of pain and converted with the site's welfare ranges; the climate and health effects enter through the site's bridges. At the defaults the climate effect is about 73% of the result, the animals about 4%, the species on the freed land about 16% and the pupils' health about 7%.
 
 ### What drives the result
 
@@ -80,7 +80,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 - **Other institutions and other programmes**: state school networks, hospitals, universities and community kitchens served by the same tools ({{row:other_institutions_share}}), and other programmes using the open tools to reach more networks ({{row:tools_for_others_share}}), are catch-all shares of the meals rather than chains of their own.
 - **Egg dishes' emissions** and dairy served instead: small, left out.
 - **Methane's share of the farm tonnes**: the shared 45%, though Brazilian beef's farm emissions are mostly methane, which puts the school-meat mix near 64%, outside the shared range: about 7% more on the result, a question for the shared figure. **Smoke from clearing fires** is not counted with the land-use tonnes; it would raise the result, size unknown.
-- **Stand-ins**: the shared fixed costs of a new charity (international salaries; a Brazilian team costs less: at the shared low end of $250,000 a year the result is about 40% higher), and the shared suffering per meal and its split by species: a Latin American canteen meal in which fish bear most of the suffering, while Brazilian school menus serve almost no fish. The shared chickens' part already matches ACE's own Brazil figure for poultry; ACE's Brazil meal without fish is about 0.07 of the shared total. Whether a Brazilian meal should be its own shared figure is a question for the site's owner; the animals are a few percent of the result either way.
+- **Stand-ins**: the shared fixed costs of a new charity (international salaries; a Brazilian team costs less: at the shared low end of $250,000 a year the result is about 40% higher), and the shared suffering per meal and its split by species: a meal of the average diet on Ambitious Impact's 2026 SADs in which fish bear over half of the suffering, while Brazilian school menus serve almost no fish (the meal-mix row takes that). Whether a Brazilian meal should be its own shared figure is a question for the site's owner; the animals are a small part of the result either way.
 - **Founders' and funders' alternatives** are not subtracted, as for every charity on the site.
 
 ### How this model was checked
@@ -100,7 +100,7 @@ The lows were fixed too (the remote canteen trial's cost comparison as published
 
 **Round 2** confirmed those numbers and found one high and two medium findings, all fixed:
 
-- **Species split**: between rounds the model had replaced the shared species split with its own for a Brazilian school meal while keeping the shared total, which put the suffering the site counts as fish onto chickens. The template's shared split is restored, and the question of a Brazilian meal is left to the site's owner (listed above).
+- **Species split**: between rounds the model had replaced the shared species split with its own for a Brazilian school meal while keeping the shared total, which put the suffering the site counts as fish onto chickens (history). The template's shared split is restored, and the question of a Brazilian meal is left to the site's owner (listed above).
 - **Shared figures**: the extra lag for child eaters and the emissions of Brazilian school meat, with land-use change as its own figure, are now shared figures that this model reads, so other school and Brazilian diet models read the same ones; a proposal for a site rule on land-use change is open.
 - **Land-use tonnes**: the carbon dioxide from cleared land no longer takes the farm methane share and the farm air-pollution weight, which had overstated the result by about a quarter.
 

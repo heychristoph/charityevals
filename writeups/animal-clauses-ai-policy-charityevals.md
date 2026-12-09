@@ -69,7 +69,7 @@ The mechanism, in words: a signatory that must assess risks to animals runs an e
 - the share of open requests a model trained for care answers with a plant-based option, and the years a won change counts (shared);
 - the size and length of a deliberate intervention's effect, the missing-data discount and the health gain per kg of meat (shared).
 
-At the defaults the animals are over half of the result, the greenhouse gases over a quarter, the eaters' health about an eighth and the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets) about a fourteenth, so the weight of an animal against a person matters most here.
+At the defaults the animals are about three tenths of the result, the greenhouse gases over two fifths, the eaters' health about a fifth and the species that can live on the land the meat would have used (counted for their own sake, at a value the reader sets) about an eighth, less about a twentieth for the signatories' cost of complying, so how far the clause changes answers and the value of a species matter most here.
 
 Most draws are zero: the clause is not adopted, or the new charity closes.
 
