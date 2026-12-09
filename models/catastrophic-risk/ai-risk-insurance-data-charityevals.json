@@ -14,7 +14,7 @@
     "url": "https://charityevals.org/ideas",
     "checked": "2026-12-08"
   },
-  "summary": "An idea, not a charity: the site's owner, Christoph, argues that insurers pricing AI deployment risk would make safety a cost companies feel, and that independent risk models and loss data are the public good the existing players (AIUC, Armilla) don't publish. This model is the nonprofit version: a small US organisation that builds an open AI loss database on a common taxonomy (public lawsuits, settlements, fines and incident costs, plus anonymised claims that carriers agree to share) and open risk models, including scenarios of correlated and severe losses, for insurers, reinsurers and insurance regulators. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe and scaled down hard: insurance prices frequent small losses, catastrophic AI risk is beyond what insurers cover (RAND), cyber insurance has so far been a weak lever on companies' security, and cheaper cover can make insured companies less careful and speed deployment. The biggest uncertainty is whether better pricing of small losses moves the practices that matter for catastrophe at all.",
+  "summary": "An idea, not a charity: the site's owner, Christoph, argues that insurers pricing AI deployment risk would make safety a cost companies feel, and that independent risk models and loss data are the public good the existing players (AIUC, Armilla) don't publish. This model is the nonprofit version: a small US organisation, a few actuaries, a data engineer and part-time analysts, that builds an open AI loss database on a common taxonomy (public lawsuits, settlements, fines and incident costs, collected from court records and filings by agents and pipelines with analysts reviewing them, plus anonymised claims that carriers agree to share) and open risk models, including scenarios of correlated and severe losses, for insurers, reinsurers and insurance regulators. Counting a dollar as part of the new charity's first five years' budget, about {{row:cost_total}}, with the shared chance that a new organisation succeeds, and the shared missing-data discount (counting only {{row:missing_data_adj}} of the result, 10% to 100%, because nothing here is measured), it comes to about {{result}} years of healthy life per $1,000, from {{low}} to {{high}} on the model's ranges, valued as a typical small AI safety project's cut in the forecast risk of an AI catastrophe and scaled down hard: insurance prices frequent small losses, catastrophic AI risk is beyond what insurers cover (RAND), cyber insurance has so far been a weak lever on companies' security, and cheaper cover can make insured companies less careful and speed deployment. Staff who go on to other AI-safety jobs are counted by the site's family rule, only the career uplift the job causes, at this organisation's own mix of work and capped at {{row:alumni_cap_share}} of the rest. The advocacy version of the idea, for mandatory AI liability insurance, is a separate idea model, an alternative to this one, not an addition. The biggest uncertainty is whether better pricing of small losses moves the practices that matter for catastrophe at all.",
   "source": {
     "publisher": "charityevals",
     "title": "charityevals' estimate: AI risk insurance data, an idea for a new charity (2026)",
@@ -104,13 +104,60 @@
       "title": "Rethink Priorities, Cross-Cause Cost-Effectiveness Model",
       "url": "https://github.com/rethinkpriorities/cross-cause-cost-effectiveness-model-public/blob/main/ccm/interventions/intervention_definitions/xrisk_interventions.py",
       "type": "study"
+    },
+    {
+      "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: actuaries",
+      "url": "https://www.bls.gov/ooh/math/actuaries.htm",
+      "type": "other",
+      "note": "Median pay $130,000 (May 2025): the actuary and modeller rows."
+    },
+    {
+      "title": "U.S. Bureau of Labor Statistics, Occupational Outlook Handbook: paralegals and legal assistants",
+      "url": "https://www.bls.gov/ooh/legal/paralegals-and-legal-assistants.htm",
+      "type": "other",
+      "note": "Median pay $62,890 (May 2025): the coding-analyst rows."
+    },
+    {
+      "title": "PACER, How fees work",
+      "url": "https://pacer.uscourts.gov/pacer-pricing-how-fees-work",
+      "type": "other",
+      "note": "$0.10 a page, capped at $3 a document: the court-records data row."
+    },
+    {
+      "title": "Anthropic, Claude API pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "type": "other",
+      "note": "Published token prices (Batch API half price): the compute rows."
+    },
+    {
+      "title": "LEGEX: An Eight-Jurisdiction Benchmark for Legal Review-Table Extraction (ICML 2026 abstract)",
+      "url": "https://icml.cc/virtual/2026/80600",
+      "type": "study",
+      "note": "Three systems recover about half of expert-filled values from 1,320 civil judgments: the range of the automation share."
+    },
+    {
+      "title": "Automatic Information Extraction From Employment Tribunal Judgements Using Large Language Models, arXiv:2403.12936",
+      "url": "https://arxiv.org/abs/2403.12936",
+      "type": "study",
+      "note": "GPT-4 extraction with manual verification (abstract; accuracy figures to check against the page)."
+    },
+    {
+      "title": "Trout, Liability and Insurance for Catastrophic Losses: the Nuclear Power Precedent and Lessons for AI, arXiv:2409.06673",
+      "url": "https://arxiv.org/abs/2409.06673",
+      "type": "study",
+      "note": "The case for mandatory liability insurance for frontier developers, the advocacy alternative to this idea."
     }
   ],
   "gaps": [
     {
+      "what": "Cheaper delivery buying more data per dollar",
+      "handling": "stand-in",
+      "note": "Counted only through automation_efficiency (the by-hand cost of the same work over the automated cost) and automated_quality, multiplying a typical project's value per dollar; at the best guess the efficiency is below 1, because analysts' pay is low against an engineer, compute and checking. Whether more coded records per dollar would move insurers further than the typical project's value per dollar is not modelled."
+    },
+    {
       "what": "Staff who go on to other AI-safety jobs",
-      "handling": "left-out",
-      "note": "About +500% of the result by a quick estimate (+50% to +3,000%), valued at the field's typical mix of AI-safety work. Not counted, as in every charity model of an AI-safety research organisation on the site; the template proposal 2026-12-03-catastrophic-risk-staff-alumni would count it family-wide. Leaving it out lowers the result."
+      "handling": "partial",
+      "note": "Counted by the site's staff-alumni family rule (9 December 2026): only the career uplift the job causes (0.03 to 0.25 of their later field work-years, best 0.10), valued at this model's own mix of misuse and misalignment work, and capped at 30% (10% to 50%) of the value without the route. Their later work beyond that is their next employer's model's. Raises the result by up to the cap."
     },
     {
       "what": "Everyday AI losses priced better and victims compensated",
@@ -181,6 +228,11 @@
       "what": "How open AI loss data reduces catastrophic risk",
       "handling": "stand-in",
       "note": "No study measures it: the cut per dollar is Rethink Priorities' typical small AI project (misuse and misalignment presets), scaled by the share of the data that bears on catastrophe and a judged uptake multiplier (ai_evidence_adj). The chain could go either way by a factor of several."
+    },
+    {
+      "what": "Alternative version: advocacy for mandatory AI liability insurance",
+      "handling": "left-out",
+      "note": "Modelled separately as ai-liability-insurance-mandate-charityevals, an ALTERNATIVE to this idea, not an addition: one or the other would be founded. Not counted here. This version's regulators route (risk models used to set liability or insurance requirements) stays inside uptake_adj and is not the campaign."
     }
   ],
   "routes": [
@@ -189,7 +241,7 @@
       "actor": "insurers, companies deploying AI",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.088,
+      "share": 0.275,
       "decision": "modelled",
       "rows": [
         "ai_work_dollars",
@@ -207,7 +259,7 @@
       "actor": "insurance regulators (NAIC, EIOPA), legislators",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.04,
+      "share": 0.125,
       "decision": "modelled",
       "rows": [
         "uptake_adj"
@@ -220,7 +272,7 @@
       "actor": "frontier AI developers",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.032,
+      "share": 0.1,
       "decision": "modelled",
       "rows": [
         "uptake_adj",
@@ -235,7 +287,7 @@
       "actor": "insurers, deployers, victims",
       "outcome": "harms below catastrophe",
       "sign": "good",
-      "share": 0.013,
+      "share": 0.041,
       "decision": "catch-all",
       "rows": [
         "unmodelled_benefits_adj"
@@ -247,7 +299,7 @@
       "actor": "reinsurers, regulators",
       "outcome": "harms below catastrophe",
       "sign": "good",
-      "share": 0.005,
+      "share": 0.016,
       "decision": "catch-all",
       "rows": [
         "unmodelled_benefits_adj"
@@ -259,7 +311,7 @@
       "actor": "funders, researchers",
       "outcome": "money informed",
       "sign": "good",
-      "share": 0.002,
+      "share": 0.006,
       "decision": "catch-all",
       "rows": [
         "unmodelled_benefits_adj"
@@ -271,7 +323,7 @@
       "actor": "public, media",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.002,
+      "share": 0.006,
       "decision": "left-out",
       "note": "About +1%, no anchor."
     },
@@ -280,17 +332,24 @@
       "actor": "the new charity's staff, then their later employers",
       "outcome": "AI catastrophe risk lowered (typical AI-safety work-years added)",
       "sign": "good",
-      "share": 0.799,
-      "decision": "left-out",
-      "pending": ".claude/skills/build-cea/templates/proposals/2026-12-03-catastrophic-risk-staff-alumni.md",
-      "note": "Quick estimate by the recipe of the AI-worm monitoring idea (people employed ∝ programme spending ÷ $250k ÷ about 2.5 years each × the running scale, × 10% of their later five field work-years added, 0.03 to 0.25, × about 0.85 for the wait, valued at the field's typical mix of AI-safety work): about +500% of the result (+50% to +3,000%), large because the data themselves are valued far below a typical project. Left out because no charity model of an AI-safety research organisation counts staff alumni; the template proposal counts it family-wide."
+      "share": 0.23,
+      "decision": "modelled",
+      "note": "Counted by the site's family rule (9 December 2026): fb_staff_people = programme spending ÷ this model's own full cost of a staff work-year ÷ the average stay (2.5 years) × the running scale; × 10% (3% to 25%) of their later field work-years the job adds × the wait discount, valued at this model's own mix, capped at 30% (10% to 50%) of the value without it. Share of the result at the cap about 23%.",
+      "rows": [
+        "fb_staff_people",
+        "fb_staff_share_working",
+        "fb_staff_work_dollars",
+        "alumni_cap_share",
+        "alumni_cap_factor"
+      ],
+      "overlap": "Counted only as the career uplift the job causes (fb_staff_share_working), capped at a share of the model's own value; their later work beyond that is credited to their next employer's model, never here."
     },
     {
       "route": "Harm: moral hazard, and insurance that makes risky AI deployment easier and sooner",
       "actor": "companies deploying AI",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
-      "share": 0.05,
+      "share": 0.157,
       "decision": "catch-all",
       "rows": [
         "speedup_harm_share"
@@ -302,7 +361,7 @@
       "actor": "companies, legislators",
       "outcome": "AI catastrophe risk raised",
       "sign": "harm",
-      "share": 0.005,
+      "share": 0.016,
       "decision": "catch-all",
       "rows": [
         "hazard_harm_share"
@@ -314,7 +373,7 @@
       "actor": "plaintiffs' lawyers, courts",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.003,
+      "share": 0.009,
       "decision": "catch-all",
       "rows": [
         "unmodelled_benefits_adj"
@@ -326,7 +385,7 @@
       "actor": "carriers, deployers",
       "outcome": "AI catastrophe risk, either way",
       "sign": "good",
-      "share": 0.001,
+      "share": 0.003,
       "decision": "catch-all",
       "rows": [
         "unmodelled_benefits_adj"
@@ -338,7 +397,7 @@
       "actor": "insurers, regulators",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.002,
+      "share": 0.006,
       "decision": "left-out",
       "note": "Under 5% either way, no anchor: an early open taxonomy can shape what the market measures, for better or worse."
     },
@@ -347,7 +406,7 @@
       "actor": "the field",
       "outcome": "AI catastrophe risk lowered",
       "sign": "good",
-      "share": 0.002,
+      "share": 0.006,
       "decision": "left-out",
       "note": "About ±1%, either way."
     },
@@ -356,7 +415,7 @@
       "actor": "carriers, insureds",
       "outcome": "harms below catastrophe",
       "sign": "harm",
-      "share": 0.001,
+      "share": 0.003,
       "decision": "left-out",
       "note": "Under 1%: contributed claims are anonymised and only aggregates published."
     },
@@ -375,11 +434,11 @@
       "note": "version: AIUC-1 exists and is updated quarterly; an open rival would mostly duplicate it. The idea's own example is data and models."
     },
     {
-      "route": "Version: advocacy for mandatory AI liability insurance",
-      "outcome": "version",
+      "route": "Alternative version: advocacy for mandatory AI liability insurance",
+      "outcome": "alternative",
       "sign": "good",
       "decision": "ruled-out",
-      "note": "version: a policy charity, another chain; the data's use by regulators is the regulators route here. It may be the stronger version, because liability requirements for frontier developers bear on catastrophe more than pricing deployers' everyday losses does, but there is no anchor for it, and the owner's pitch is the data public good."
+      "note": "Modelled as its own idea, ai-liability-insurance-mandate-charityevals, an ALTERNATIVE to this one: one or the other would be founded, never both; the results are not additive. At the best guesses the advocacy version comes to about 0.30 years per $1,000 against this version's 0.0034, but with a chance of no mandate and a mandate_field_years range of 0.01 to 1.5, so the two ranges overlap widely."
     }
   ],
   "story": {
@@ -467,117 +526,446 @@
       "explainer": "The shared span every idea model counts (facts: new_charity.years_counted): the dollar donated is a dollar of the new charity's budget over its first five years, the years seed money and early grants pay for."
     },
     {
-      "id": "founding_team_fte",
+      "id": "employer_load",
+      "section": "cost",
+      "label": "Employer costs on top of pay (multiple)",
+      "format": "number",
+      "formula": "@darkweb_ai_misuse.employer_cost_load",
+      "explainer": "Read from the shared figure the other reworked AI-safety idea models use (facts: darkweb_ai_misuse.employer_cost_load, 1.25, 1.2 to 1.4): about a quarter on top of pay for benefits and employer taxes, our estimate: {{row:employer_load}}."
+    },
+    {
+      "id": "analyst_pay_multiple",
       "domain": "positive",
       "section": "cost",
-      "label": "Full-time staff in the first year",
+      "label": "Coding analysts' pay against a paralegal's (multiple)",
       "format": "number",
       "value": {
-        "low": 1.25,
-        "best": 1.75,
-        "high": 2.5
+        "low": 1,
+        "best": 1.4,
+        "high": 2.2
       },
       "kind": "judgment",
-      "explainer": "Two founders: an actuary or catastrophe modeller from insurance or reinsurance, full time, and a data engineer or researcher who knows AI incidents and evaluations, joining after about a quarter (an actuary's or engineer's notice period in industry); 1.25 if the second joins half-way through, 2.5 if both start at once and a part-time lawyer-researcher joins to code lawsuits. Our judgment; the owner's pitch names no team.",
+      "explainer": "The analysts read lawsuits, settlements, fines and filings and code the costs into an insurance taxonomy: paralegal work lifted for insurance and AI knowledge. Our judgment, no published pay survey for this role: 1.4, from 1 (paralegal pay) to 2.2 (a claims specialist's)."
+    },
+    {
+      "id": "actuary_cost",
+      "section": "cost",
+      "label": "Cost of a year of an actuary or catastrophe modeller (US dollars, with employer costs)",
+      "format": "usd",
+      "formula": "@ai_insurance_pay.actuary_median_wage * employer_load",
+      "explainer": "The median actuary's pay in the United States, $130,000 (BLS, May 2025; facts: ai_insurance_pay.actuary_median_wage) × employer costs: {{row:actuary_cost}}. Fair pay at the national median, not the founders' own: a catastrophe modeller from a reinsurer would cost more, a nonprofit pays less; the range of employer_load carries it."
+    },
+    {
+      "id": "engineer_cost",
+      "section": "cost",
+      "label": "Cost of a year of a data engineer (US dollars, with employer costs)",
+      "format": "usd",
+      "formula": "@darkweb_ai_misuse.engineer_median_wage * employer_load",
+      "explainer": "The median software developer's pay, $135,980 (BLS, May 2025; facts: darkweb_ai_misuse.engineer_median_wage) × employer costs: {{row:engineer_cost}}."
+    },
+    {
+      "id": "analyst_cost",
+      "section": "cost",
+      "label": "Cost of a year of a coding analyst (US dollars, with employer costs)",
+      "format": "usd",
+      "formula": "@ai_insurance_pay.paralegal_median_wage * analyst_pay_multiple * employer_load",
+      "explainer": "The median paralegal's pay, $62,890 (BLS, May 2025; facts: ai_insurance_pay.paralegal_median_wage) × the analyst pay multiple × employer costs: {{row:analyst_cost}}."
+    },
+    {
+      "id": "lawyer_cost",
+      "section": "cost",
+      "label": "Cost of a year of a lawyer (US dollars, with employer costs)",
+      "format": "usd",
+      "formula": "@darkweb_ai_misuse.lawyer_median_wage * employer_load",
+      "explainer": "The median lawyer's pay, $159,670 (BLS, May 2025; facts: darkweb_ai_misuse.lawyer_median_wage) × employer costs: {{row:lawyer_cost}}. Bought as a fraction of a work-year, for the data-sharing agreements."
+    },
+    {
+      "id": "operations_cost",
+      "section": "cost",
+      "label": "Cost of a year of an operations manager (US dollars, with employer costs)",
+      "format": "usd",
+      "formula": "@ai_insurance_pay.admin_manager_median_wage * employer_load",
+      "explainer": "The median administrative services manager's pay, $114,130 (BLS, May 2025; facts: ai_insurance_pay.admin_manager_median_wage) × employer costs: {{row:operations_cost}}."
+    },
+    {
+      "id": "actuary_fte_year_1",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Actuary or catastrophe modeller in the first year (full-time)",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "The first founder, full time: builds the taxonomy and the first frequency and severity models. 1, from 0.5 (starts half-way) to 1. Our judgment; the owner's pitch names no team.",
       "source": {
         "title": "charityevals, Ideas: the owner's AI safety project ideas, December 2026",
         "url": "https://charityevals.org/ideas",
-        "retrieved": "2026-12-08",
-        "quote": "Independent risk models and loss data are the missing public good that existing players (AIUC, Armilla) don't publish."
+        "quote": "Independent risk models and loss data are the missing public good that existing players (AIUC, Armilla) don't publish.",
+        "retrieved": "2026-12-09"
       }
     },
     {
-      "id": "infrastructure_year_1",
+      "id": "pipeline_engineer_fte_year_1",
       "domain": "positive",
       "section": "cost",
-      "label": "Data licences, hosting and legal costs in the first year (US dollars)",
-      "format": "usd",
+      "label": "Data engineer in the first year (full-time)",
+      "format": "number",
       "value": {
-        "low": 15000,
-        "best": 40000,
-        "high": 100000
+        "low": 0.4,
+        "best": 0.8,
+        "high": 1.2
       },
       "kind": "judgment",
-      "explainer": "A pilot's costs beyond staff: licences for court-records and insurance-filings databases (RAND's report used a commercial filings platform for exclusion forms, the source), hosting, and legal work on data-sharing agreements that let carriers contribute anonymised claims. No published price list: about $40,000, our judgment, $15,000 to $100,000. No source: a judgment, anchored on the cost of commercial court-records and filings databases and of a small organisation's legal and hosting bills."
+      "explainer": "The second founder builds the extraction pipeline (court-records and filings collection, agents that read them, the taxonomy store), joining after about a quarter (a notice period in industry): 0.8, from 0.4 to 1.2. Our judgment."
+    },
+    {
+      "id": "coding_analyst_fte_year_1",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Coding analysts in the first year (full-time)",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.6,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "explainer": "While the pipeline is built the first records are coded largely by hand, to make the labelled set the pipeline is tested against: 0.6, from 0.25 to 1.5. Our judgment."
+    },
+    {
+      "id": "legal_fte_year_1",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Lawyer in the first year (full-time)",
+      "format": "number",
+      "value": {
+        "low": 0.1,
+        "best": 0.2,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Data-sharing agreements with carriers, terms of use of court-records sources and the rules on scraping: 0.2, from 0.1 to 0.5. Our judgment."
+    },
+    {
+      "id": "operations_fte_year_1",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Operations in the first year (full-time)",
+      "format": "number",
+      "value": {
+        "low": 0.1,
+        "best": 0.2,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Contracts, finance and compliance of a new nonprofit run part-time by a manager: 0.2 of a work-year, from 0.1 (a contractor) to 0.5 (a staff member from the start). Our judgment."
+    },
+    {
+      "id": "actuary_fte_later",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Actuaries and modellers once running (full-time)",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 1.5,
+        "high": 2.5
+      },
+      "kind": "judgment",
+      "explainer": "The lead actuary and a second modeller who builds and maintains the open frequency, severity and accumulation models: 1.5, from 1 to 2.5. Our judgment (the earlier plan counted a modeller inside 'analysts and modellers')."
+    },
+    {
+      "id": "engineer_fte_later",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Data engineers once running (full-time)",
+      "format": "number",
+      "value": {
+        "low": 0.5,
+        "best": 1,
+        "high": 1.5
+      },
+      "kind": "judgment",
+      "explainer": "Keeps the pipeline running, fixes the breakages when sites and filing formats change, and corrects the errors review finds: 1, from 0.5 to 1.5. Automated is not free: maintenance and error correction are this row, with compute and review."
+    },
+    {
+      "id": "legal_fte_later",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Lawyer once running (full-time)",
+      "format": "number",
+      "value": {
+        "low": 0.15,
+        "best": 0.3,
+        "high": 0.6
+      },
+      "kind": "judgment",
+      "explainer": "As in year one, for the carriers' agreements and the anonymisation rules: 0.3, from 0.15 to 0.6. Our judgment."
+    },
+    {
+      "id": "operations_fte_later",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Operations once running (full-time)",
+      "format": "number",
+      "value": {
+        "low": 0.25,
+        "best": 0.5,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Once there are contracts with several carriers, filings and a payroll: half a work-year, from 0.25 (a part-time contractor) to 1 (a full-time operations manager). Our judgment."
+    },
+    {
+      "id": "manual_analyst_fte",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Coding analysts the same work would need by hand at full size (full-time)",
+      "format": "number",
+      "value": {
+        "low": 1,
+        "best": 2,
+        "high": 3.5
+      },
+      "kind": "judgment",
+      "explainer": "The earlier plan's analysts, without the modeller: analysts who read lawsuits, settlements, fines and incidents and code them with their costs into the taxonomy, one by one. RAND found no data that could estimate AI losses (the source), so the first years are mostly collection. 2, from 1 to 3.5. Our judgment; it sets what automation replaces.",
+      "source": {
+        "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
+        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5100/RRA5130-1/RAND_RRA5130-1.pdf",
+        "quote": "these are beyond the scope of U.S. insurability and, therefore, of this research",
+        "note": "Footnote 5, on AI-caused pandemics and other human-extinction-level events; the report's accumulation scenarios stop at losses across many firms and carriers. Read from the PDF.",
+        "retrieved": "2026-12-08"
+      }
+    },
+    {
+      "id": "court_records_automation_share",
+      "domain": "share",
+      "section": "cost",
+      "label": "Share of the collection and coding that agents and pipelines do",
+      "format": "percent",
+      "value": {
+        "low": 0.4,
+        "best": 0.65,
+        "high": 0.9
+      },
+      "kind": "judgment",
+      "explainer": "The owner's change: automated collection from court records and filings (CourtListener and PACER dockets, SEC filings, state insurance filings) instead of analysts and modellers by hand; the owner's figure is the high end. Evidence for extraction: a 2026 benchmark of 1,320 expert-coded civil judgments found three systems recovering only about half of the expert-filled values (the source), while GPT-4 on UK employment tribunal judgments reached high accuracy with manual verification (arXiv 2403.12936, abstract; figures to check against the page), so extraction from structured filings works and from judgments with costs buried in text is half. 65%, from 40% (half the work stays by hand) to 90% (the owner's 'automated'). Judgment.",
+      "source": {
+        "title": "LEGEX: An Eight-Jurisdiction Benchmark for Legal Review-Table Extraction (ICML 2026 abstract)",
+        "url": "https://icml.cc/virtual/2026/80600",
+        "quote": "All three systems recover only around half of the expert-filled values.",
+        "note": "1,320 expert-coded civil judgments, first release; false-fill rates differ by nearly a factor of two across systems.",
+        "retrieved": "2026-12-09"
+      }
+    },
+    {
+      "id": "review_effort",
+      "domain": "share",
+      "section": "cost",
+      "label": "Human review and error correction, as a share of the hand effort on the automated part",
+      "format": "percent",
+      "value": {
+        "low": 0.1,
+        "best": 0.25,
+        "high": 0.5
+      },
+      "kind": "judgment",
+      "explainer": "Automated records are sampled, checked and corrected by analysts, and disputed or high-value cases are coded by hand. 25% of what coding that part by hand would take, from 10% to 50% (the benchmark's false-fill rates differ by nearly a factor of two across systems, so checking is not optional). Judgment."
+    },
+    {
+      "id": "coding_analyst_fte_later",
+      "section": "cost",
+      "label": "Coding analysts once running (full-time)",
+      "format": "number",
+      "formula": "manual_analyst_fte * ((1 - court_records_automation_share) + court_records_automation_share * review_effort)",
+      "explainer": "What stays human: the hand-coded share plus review of the automated share, manual_analyst_fte × ((1 − court_records_automation_share) + court_records_automation_share × review_effort): {{row:coding_analyst_fte_later}}."
+    },
+    {
+      "id": "record_quality",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Quality of automated records against analysts' own, as a multiple",
+      "format": "number",
+      "value": {
+        "low": 0.7,
+        "best": 0.85,
+        "high": 1
+      },
+      "kind": "judgment",
+      "explainer": "Records the pipeline codes after review are a little less complete and less well costed than an analyst's own (the benchmark: about half the expert values recovered before review; high accuracy on narrow fields with verification). 0.85, from 0.7 to 1. Judgment.",
+      "source": {
+        "title": "LEGEX: An Eight-Jurisdiction Benchmark for Legal Review-Table Extraction (ICML 2026 abstract)",
+        "url": "https://icml.cc/virtual/2026/80600",
+        "quote": "All three systems recover only around half of the expert-filled values.",
+        "note": "1,320 expert-coded civil judgments, first release; false-fill rates differ by nearly a factor of two across systems.",
+        "retrieved": "2026-12-09"
+      }
+    },
+    {
+      "id": "pipeline_compute_year_1",
+      "domain": "positive",
+      "section": "cost",
+      "label": "AI compute for the build and first runs (US dollars)",
+      "format": "usd",
+      "value": {
+        "low": 8000,
+        "best": 20000,
+        "high": 70000
+      },
+      "kind": "judgment",
+      "explainer": "Our judgment from published prices (the source): the build re-runs screening, extraction and agent passes over a labelled set several times. A year's collection of about 20,000 filings of 40,000 tokens (0.8 billion tokens) screened on Claude Haiku 5.5 in the Batch API costs about $40 for input; the relevant tenth read by Claude Sonnet 5.5 in the batch ($1 and $5 per million) a few hundred dollars; agent passes that follow dockets, look up settlements and resolve disputes use ten times the tokens, and iteration on the pipeline five times that. About $20,000 for the first year, from $8,000 to $70,000 (the high end uses frontier models throughout). {{row:pipeline_compute_year_1}}.",
+      "source": {
+        "title": "Anthropic, Claude API pricing",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "quote": "Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.05 / MTok | $0.25 / MTok",
+        "note": "Batch API rates; Claude Sonnet 5.5 batch $1 / MTok input and $5 / MTok output; Sonnet 5.5 standard $2 / $10; web search $10 per 1,000 searches. Claude 4.7 and later tokenizers give about 30% more tokens for the same text.",
+        "retrieved": "2026-12-09"
+      }
+    },
+    {
+      "id": "pipeline_compute_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "AI compute once running (US dollars a year)",
+      "format": "usd",
+      "value": {
+        "low": 10000,
+        "best": 25000,
+        "high": 120000
+      },
+      "kind": "judgment",
+      "explainer": "As the first year's, at the full year's volume and with re-runs after each change to the taxonomy: about $25,000 a year, from $10,000 to $120,000. Judgment; compute is a small part of the cost, the people are the rest.",
+      "source": {
+        "title": "Anthropic, Claude API pricing",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "quote": "Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.05 / MTok | $0.25 / MTok",
+        "note": "Batch API rates; Claude Sonnet 5.5 batch $1 / MTok input and $5 / MTok output; Sonnet 5.5 standard $2 / $10; web search $10 per 1,000 searches. Claude 4.7 and later tokenizers give about 30% more tokens for the same text.",
+        "retrieved": "2026-12-09"
+      }
+    },
+    {
+      "id": "pacer_data_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Court-records and filings data bought once running (US dollars a year)",
+      "format": "usd",
+      "value": {
+        "low": 5000,
+        "best": 25000,
+        "high": 80000
+      },
+      "kind": "judgment",
+      "explainer": "Federal court documents cost $0.10 a page up to $3 a document on PACER (the source); many are already free in the RECAP archive, and EDGAR and state insurance filings are free to download. About 10,000 documents a year that must be bought, at about $2.50, plus commercial databases for what free sources lack: $25,000 a year, from $5,000 to $80,000. Judgment.",
+      "source": {
+        "title": "PACER, How fees work",
+        "url": "https://pacer.uscourts.gov/pacer-pricing-how-fees-work",
+        "quote": "You won't be charged more than $3 per document.",
+        "note": "$0.10 per page; the RECAP archive of free copies (CourtListener, Free Law Project) holds dockets, entries and documents already fetched by others.",
+        "retrieved": "2026-12-09"
+      }
+    },
+    {
+      "id": "hosting_security_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Hosting and secure handling of contributed claims (US dollars a year)",
+      "format": "usd",
+      "value": {
+        "low": 5000,
+        "best": 15000,
+        "high": 40000
+      },
+      "kind": "judgment",
+      "explainer": "Storage and compute servers, access control and anonymisation tooling for the carriers' claims: $15,000 a year, from $5,000 to $40,000. Judgment, no published price for this workload."
+    },
+    {
+      "id": "error_audit_per_year",
+      "domain": "positive",
+      "section": "cost",
+      "label": "Outside check of the records' accuracy (US dollars a year)",
+      "format": "usd",
+      "value": {
+        "low": 5000,
+        "best": 20000,
+        "high": 60000
+      },
+      "kind": "judgment",
+      "explainer": "A paid sample audit by independent reviewers of the records the pipeline produced, published with the data, so that errors that review misses are found and corrected. $20,000 a year, from $5,000 to $60,000. Judgment."
     },
     {
       "id": "budget_year_1",
       "section": "cost",
       "label": "Budget in the first year (US dollars)",
       "format": "usd",
-      "formula": "founding_team_fte * @catastrophe.cost_per_work_year + infrastructure_year_1",
-      "explainer": "The first year: the founding team at the shared cost of a year of full-time work on catastrophic risks, overheads included (facts: catastrophe.cost_per_work_year, $250,000, $150,000 to $400,000), plus the pilot's data and legal costs. The new-charity figures the site shares (facts: new_charity.budget_year_1, $130,000) come from charities incubated to deliver programmes in low-income countries on stipend-level founder pay; they can't pay an actuary and a data engineer in the United States, so this idea prices its team at the cost of a work-year in its own field instead (build-idea-cea I2: the idea's own plan as an input). No nonprofit runs this work yet to check against; the commercial players (AIUC, $55 million raised; Armilla; Munich Re) are not comparable budgets."
-    },
-    {
-      "id": "core_team_fte",
-      "domain": "positive",
-      "section": "cost",
-      "label": "Core staff once running: founders, operations, legal and data-sharing agreements (full-time)",
-      "format": "number",
-      "value": {
-        "low": 2.5,
-        "best": 3,
-        "high": 4
-      },
-      "kind": "judgment",
-      "explainer": "The staff the organisation needs whatever its reach: the two founders and about one person for operations and the legal and trust work of a data trust (agreements with carriers, brokers and reinsurers, anonymisation, governance). Our judgment, 2.5 to 4. The closest precedent, the US government's planned cyber incident repository for insurers (CIDAR, the source), shows how much of such a project is getting contributors to share.",
-      "source": {
-        "title": "Route Fifty (April 2017), DHS preps Cyber Incident Data Repository",
-        "url": "https://www.route-fifty.com/cybersecurity/2017/04/dhs-preps-cyber-incident-data-repository/291403/",
-        "note": "The US Department of Homeland Security's planned anonymised repository of cyber incidents and their costs for insurers and risk managers (CIDAR), proposed from 2015 to give insurers the actuarial data they lacked; no public dataset from it was found. Cited for the precedent of a data trust for insurers, not for the staff count, which is our judgment.",
-        "retrieved": "2026-12-08"
-      }
+      "formula": "actuary_fte_year_1 * actuary_cost + pipeline_engineer_fte_year_1 * engineer_cost + coding_analyst_fte_year_1 * analyst_cost + legal_fte_year_1 * lawyer_cost + operations_fte_year_1 * operations_cost + pipeline_compute_year_1 + (pacer_data_per_year + hosting_security_per_year) * 0.5",
+      "explainer": "The first year, from the write-up's own plan (a small team of an actuary, a data engineer and part-time coding, legal and operations staff at fair national pay with employer costs; not the shared new-charity budget of facts: new_charity.budget_year_1, from charities in low-income countries on stipend pay, nor a work-year of the field at $250,000 each): {{row:budget_year_1}}. Compute for the build and half a year of data and hosting."
     },
     {
       "id": "fixed_costs_at_scale",
       "section": "cost",
       "label": "Yearly fixed costs once running (US dollars)",
       "format": "usd",
-      "formula": "core_team_fte * @catastrophe.cost_per_work_year",
-      "explainer": "The core staff at the shared cost of a year of full-time work on catastrophic risks, overheads (office, travel, administration) included (facts: catastrophe.cost_per_work_year). The site's shared fixed costs of a new charity (facts: new_charity.fixed_costs_at_scale, $400,000) come from incubated charities in low-income countries and would pay about one and a half of these staff, so the idea's own team is used instead (build-idea-cea I2)."
-    },
-    {
-      "id": "added_staff_fte",
-      "domain": "positive",
-      "section": "cost",
-      "label": "Analysts and modellers added once running (full-time)",
-      "format": "number",
-      "value": {
-        "low": 1.5,
-        "best": 2.5,
-        "high": 4
-      },
-      "kind": "judgment",
-      "explainer": "The staff that grow with the work: analysts who code lawsuits, settlements, fines and incidents into the taxonomy with their costs, and a modeller who builds and maintains the open frequency, severity and accumulation models. Two and a half, our judgment, 1.5 to 4. RAND found no data that could estimate AI losses (the source), so the first years are mostly collection.",
-      "source": {
-        "title": "Romanosky and Robinson, The Insurability of Artificial Intelligence, RAND Corporation research report RR-A5130-1 (2026)",
-        "url": "https://www.rand.org/content/dam/rand/pubs/research_reports/RRA5100/RRA5130-1/RAND_RRA5130-1.pdf",
-        "quote": "public information on AI claims data is nonexistent, and insurers’ AI assessment approaches are heterogeneous at best",
-        "note": "Supports that the first years are mostly collection, not the staff count, which is our judgment. Comparable data organisations: the AI Incident Database is kept mostly by volunteers (the Responsible AI Collaborative reports no expenses on its Form 990-N filings, https://projects.propublica.org/nonprofits/organizations/881046583), the low end.",
-        "retrieved": "2026-12-08"
-      }
-    },
-    {
-      "id": "infrastructure_per_year",
-      "domain": "positive",
-      "section": "cost",
-      "label": "Data licences, hosting and legal costs per year once running (US dollars)",
-      "format": "usd",
-      "value": {
-        "low": 40000,
-        "best": 90000,
-        "high": 250000
-      },
-      "kind": "judgment",
-      "explainer": "Court-records and filings databases, hosting, secure handling of contributed claims, legal review, and travel to insurance and regulator meetings (NAIC, Lloyd's, EIOPA). No published price list: about $90,000 a year, our judgment, $40,000 to $250,000. No source: a judgment, anchored on the cost of commercial court-records and filings databases and of a small organisation's legal and hosting bills."
+      "formula": "actuary_fte_later * actuary_cost + legal_fte_later * lawyer_cost + operations_fte_later * operations_cost + hosting_security_per_year",
+      "explainer": "What the organisation needs whatever its reach, from the plan (not the shared fixed costs of facts: new_charity.fixed_costs_at_scale): the actuaries and modellers, the lawyer, operations and hosting: {{row:fixed_costs_at_scale}}."
     },
     {
       "id": "variable_costs_later_years",
       "section": "cost",
       "label": "Yearly costs that grow with the work, years 2 to 5 (US dollars)",
       "format": "usd",
-      "explainer": "The analysts and modellers added once running, at the shared cost of a work-year on catastrophic risks, plus the data, hosting and legal costs.",
-      "formula": "added_staff_fte * @catastrophe.cost_per_work_year + infrastructure_per_year"
+      "formula": "coding_analyst_fte_later * analyst_cost + engineer_fte_later * engineer_cost + pipeline_compute_per_year + pacer_data_per_year + error_audit_per_year",
+      "explainer": "The review analysts, the engineer who keeps the pipeline running, compute, court-records data and the outside accuracy check."
+    },
+    {
+      "id": "manual_equivalent_budget",
+      "section": "cost",
+      "label": "The same work done by hand at full size (US dollars a year)",
+      "format": "usd",
+      "formula": "fixed_costs_at_scale + manual_analyst_fte * analyst_cost + pacer_data_per_year",
+      "explainer": "The same fixed costs and purchased data, with manual_analyst_fte analysts coding everything and no pipeline engineer, compute or accuracy check: {{row:manual_equivalent_budget}}."
+    },
+    {
+      "id": "automation_efficiency",
+      "section": "cost",
+      "label": "What automation changes for a donor's dollar (multiple)",
+      "format": "number",
+      "formula": "manual_equivalent_budget / (fixed_costs_at_scale + variable_costs_later_years)",
+      "explainer": "The same data for less (or, at a low automation share, for more, since the engineer and compute are added to the analysts still needed): the hand-done cost over the automated cost at full size, {{row:automation_efficiency}}. It follows from the automation share and the cost rows, so its range is theirs. It multiplies the typical project's value per dollar, which is staffed by people, as in the dark-web monitoring models."
+    },
+    {
+      "id": "fte_year_1",
+      "section": "cost",
+      "label": "Staff in the first year (full-time, all roles)",
+      "format": "number",
+      "formula": "actuary_fte_year_1 + pipeline_engineer_fte_year_1 + coding_analyst_fte_year_1 + legal_fte_year_1 + operations_fte_year_1",
+      "explainer": "The sum of the year-one roles above: {{row:fte_year_1}}. Used only to size the staff-alumni route."
+    },
+    {
+      "id": "fte_later",
+      "section": "cost",
+      "label": "Staff in each later year at full size (full-time, all roles)",
+      "format": "number",
+      "formula": "actuary_fte_later + engineer_fte_later + coding_analyst_fte_later + legal_fte_later + operations_fte_later",
+      "explainer": "The sum of the later-year roles above: {{row:fte_later}}. Used only to size the staff-alumni route."
+    },
+    {
+      "id": "staff_work_years",
+      "section": "cost",
+      "label": "Staff work-years over the years counted",
+      "format": "number",
+      "formula": "fte_year_1 + (years_counted - 1) * fte_later * later_years_scale_share",
+      "explainer": "Year one plus the later years at the shared growth into full size: {{row:staff_work_years}}."
+    },
+    {
+      "id": "own_work_year_cost",
+      "section": "cost",
+      "label": "This organisation's full cost of a staff work-year (US dollars)",
+      "format": "usd",
+      "formula": "total_expenses / staff_work_years",
+      "explainer": "Total budget over staff work-years, non-pay costs included, the way the shared cost of a work-year in the field is the field's spending over its full-time researchers (facts: catastrophe.cost_per_work_year): {{row:own_work_year_cost}}. Used instead of the shared $250,000 because this model prices its own team."
     },
     {
       "id": "later_years_scale_share",
@@ -1311,7 +1699,7 @@
       "section": "effect",
       "label": "Field-building: share of the cost spent training or placing people",
       "format": "percent",
-      "explainer": "No training or placement programme: 0.",
+      "explainer": "0: no training or placement programme. The route that counts is the staff's own later work (fb_staff_*), a by-product of the job, so no spending is split off.",
       "formula": "0"
     },
     {
@@ -1319,7 +1707,7 @@
       "section": "reach",
       "label": "Field-building: people trained or placed in the year",
       "format": "integer",
-      "explainer": "0, as fb_cost_share.",
+      "explainer": "0: no one is trained or placed in a programme of this charity; its own staff are fb_staff_people.",
       "formula": "0"
     },
     {
@@ -1334,7 +1722,7 @@
         "high": 0.4
       },
       "kind": "judgment",
-      "explainer": "Not used: the field-building branch counts nothing (fb_people is 0); the template's range kept for the switched-on check."
+      "explainer": "Not used for programme participants (fb_people is 0); the staff route has its own share, fb_staff_share_working."
     },
     {
       "id": "fb_work_years",
@@ -1374,7 +1762,7 @@
       "format": "small",
       "formula": "ai_deaths_per_million",
       "unit": "deaths / year / $1M",
-      "explainer": "Not used: the field-building branch counts nothing (fb_people is 0); pointed at the AI area as the template has it."
+      "explainer": "Deaths averted a year by a typical $1 million of work in this model's own mix of misuse and misalignment (the AI area's rows), used for the staff alumni's later work: they keep their specialisation, so the field's typical mix is not used."
     },
     {
       "id": "fb_future_per_million",
@@ -1386,21 +1774,88 @@
       "explainer": "Not used: the field-building branch counts nothing (fb_people is 0); pointed at the AI area as the template has it."
     },
     {
+      "id": "fb_staff_years_per_person",
+      "section": "effect",
+      "label": "Staff alumni: years each person works here inside the span",
+      "format": "number",
+      "formula": "@ai_insurance_pay.fb_staff_years_per_person",
+      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.fb_staff_years_per_person), with its reasoning there: {{row:fb_staff_years_per_person}}."
+    },
+    {
+      "id": "fb_staff_people",
+      "section": "reach",
+      "label": "Staff alumni: people employed over the span (reach)",
+      "format": "number",
+      "formula": "program_expenses / own_work_year_cost / fb_staff_years_per_person * scale_share_if_running",
+      "explainer": "The programme's spending over this organisation's full cost of a staff work-year, over the average stay, times the share of the hoped-for reach a running charity gets: {{row:fb_staff_people}}. No separate staff-pay share: the cost of a work-year is already the full cost."
+    },
+    {
+      "id": "fb_staff_share_working",
+      "section": "effect",
+      "label": "Staff alumni: share of their later field work-years the job adds",
+      "format": "percent",
+      "formula": "@ai_insurance_pay.fb_staff_share_working",
+      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.fb_staff_share_working), with its reasoning there: the counterfactual career uplift only, {{row:fb_staff_share_working}}."
+    },
+    {
+      "id": "fb_years_until_effect",
+      "section": "effect",
+      "label": "Staff alumni: years from the gift until their later work",
+      "format": "number",
+      "formula": "@ai_insurance_pay.fb_years_until_effect",
+      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.fb_years_until_effect): {{row:fb_years_until_effect}}."
+    },
+    {
+      "id": "fb_wait_discount",
+      "section": "effect",
+      "label": "Staff alumni: discount for that wait",
+      "format": "number",
+      "formula": "(1 + $discount_rate) ^ -fb_years_until_effect",
+      "explainer": "(1 + discount rate) to the minus years of wait: {{row:fb_wait_discount}}."
+    },
+    {
+      "id": "fb_staff_work_dollars",
+      "section": "effect",
+      "label": "Staff alumni: their added field work, in dollars of typical work",
+      "format": "usd",
+      "formula": "fb_staff_people * fb_staff_share_working * pv_annuity_due(1, $discount_rate, fb_work_years) * @catastrophe.cost_per_work_year * fb_wait_discount",
+      "explainer": "People × the share the job adds × the discounted years of later work (the shared field work-years, facts: catastrophe.field_work_years) × the shared cost of a work-year of typical work (the unit the cut per $1 million is measured in) × the wait discount: {{row:fb_staff_work_dollars}}."
+    },
+    {
+      "id": "fb_deaths_raw",
+      "section": "effect",
+      "label": "Staff alumni: deaths averted before the cap (expected, before adjustments)",
+      "format": "number",
+      "formula": "(fb_work_dollars * fb_deaths_per_million + fb_staff_work_dollars * fb_deaths_per_million) / 1e6 * fb_credit_share * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "explainer": "The alumni's added work at this model's own mix of misuse and misalignment work (fb_deaths_per_million, the AI area's rows as this model has them), not the field's typical mix: staff keep their specialisation, and the field-mix valuation is what produced outliers of +1,000% to +3,700% in the quick estimates (a misuse project cuts survivable catastrophes about 450 times more per dollar than a misalignment one)."
+    },
+    {
+      "id": "fb_future_raw",
+      "section": "effect",
+      "label": "Staff alumni: future healthy years kept before the cap (expected, before adjustments, before the weight on lives that never start)",
+      "format": "number",
+      "formula": "(fb_work_dollars * fb_future_per_million + fb_staff_work_dollars * fb_future_per_million) / 1e6 * fb_credit_share * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "explainer": "As fb_deaths_raw, for the future healthy years.",
+      "unit": "DALYs"
+    },
+    {
       "id": "fb_deaths_averted",
       "section": "effect",
       "label": "Field-building: deaths averted (expected, before adjustments)",
       "format": "small",
-      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_deaths_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
-      "unit": "deaths"
+      "formula": "fb_deaths_raw * alumni_cap_factor",
+      "unit": "deaths",
+      "explainer": "The staff-alumni route, capped (alumni_cap_factor): the family rule counts only a small share of the model's value."
     },
     {
       "id": "fb_future_dalys",
       "section": "effect",
       "label": "Field-building: future healthy years kept (expected, before adjustments)",
       "format": "number",
-      "formula": "fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
+      "formula": "fb_future_raw * alumni_cap_factor",
       "unit": "DALYs",
-      "never_started": true
+      "never_started": true,
+      "explainer": "As fb_deaths_averted, for the future healthy years."
     },
     {
       "id": "cost_shares_total",
@@ -1450,7 +1905,7 @@
       "section": "effect",
       "label": "Suffering of the farmed animals the people of that future would eat, in healthy years",
       "format": "number",
-      "formula": "-((ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + (fb_work_dollars / 1e6 * fb_credit_share * fb_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact))) * $lives_added * $animal_dalys_per_person_year_world",
+      "formula": "-((ai_work_dollars / 1e6 * ai_future_per_million * ai_discounted_years) + (cost_total * bio_cost_share / 1e6 * bio_future_per_million * bio_discounted_years) + (cost_total * nuclear_cost_share / 1e6 * nuclear_future_per_million * nuclear_discounted_years) + (pol_wins * pol_p_success * pol_relative_cut * pol_future_per_year * pol_discounted_years) + fb_future_raw * alumni_cap_factor) * $lives_added * $animal_dalys_per_person_year_world",
       "unit": "DALYs",
       "explainer": "A future kept is also every animal raised to feed it: each future person-year at the suffering of the animals an average person eats in a year today (docs/normalization.md 2.25). Suffering always counts, whatever lives that never start count; the farmed animals' own good days count where you set them to. Held at today's diet: no forecast of what people will eat is used.",
       "side_effect": "added"
@@ -1526,6 +1981,62 @@
       "unit": "DALYs"
     },
     {
+      "id": "ai_misuse_death_share",
+      "section": "adjustments",
+      "label": "Share of the AI deaths averted that come from the misuse part (deaths only), for the cap",
+      "format": "percent",
+      "formula": "ai_misuse_cost_share * (@catastrophe.ai_misuse_extinction_cut_per_million * ai_extinction_per_year * deaths_if_extinct + @catastrophe.ai_misuse_catastrophe_cut_per_million * (ai_catastrophe_per_year * ai_deaths_if_catastrophe + ai_smaller_per_year * ai_smaller_deaths)) / ai_deaths_per_million",
+      "explainer": "ai_misuse_value_share without the future terms, so the cap reads no row that depends on the route it caps. The route's future years and the AI work's have the same mix as their deaths (the same per-million rows), so the cap's ratio is exact whatever the weight on lives that never start."
+    },
+    {
+      "id": "ai_cf_cap",
+      "section": "adjustments",
+      "label": "Share no one else would have done, AI work, for the cap",
+      "format": "percent",
+      "formula": "(1 - ai_misuse_death_share) * autonomous_counterfactual + ai_misuse_death_share * misuse_counterfactual",
+      "explainer": "ai_counterfactual_adj on ai_misuse_death_share."
+    },
+    {
+      "id": "ai_attr_cap",
+      "section": "adjustments",
+      "label": "Credit share, AI work, for the cap",
+      "format": "percent",
+      "formula": "((1 - ai_misuse_death_share) * autonomous_counterfactual * attr_autonomous + ai_misuse_death_share * misuse_counterfactual * attr_misuse) / ai_cf_cap * mobiliser_share",
+      "explainer": "ai_attribution_share on ai_misuse_death_share."
+    },
+    {
+      "id": "value_before_alumni",
+      "section": "adjustments",
+      "label": "Value of the AI work after its adjustments (units of value)",
+      "format": "number",
+      "formula": "ai_deaths_averted * value_per_death * ai_evidence_adj * ai_cf_cap * ai_attr_cap",
+      "explainer": "The AI work's deaths averted in units of value times its own evidence, counterfactual and credit: the model's value before the staff-alumni route, the base of the cap (deaths only; the future years follow the deaths in the same proportion)."
+    },
+    {
+      "id": "alumni_uncapped_value",
+      "section": "adjustments",
+      "label": "Staff alumni: value before the cap, after their adjustments (units of value)",
+      "format": "number",
+      "formula": "fb_deaths_raw * value_per_death * fb_evidence_adj * fb_counterfactual_adj * fb_attribution_share",
+      "explainer": "The route's deaths averted in units of value times its own evidence, counterfactual and credit: {{row:alumni_uncapped_value}}. The uplift share is the counterfactual here (fb_staff_share_working), so fb_counterfactual_adj is 1 and the route is not cut twice."
+    },
+    {
+      "id": "alumni_cap_share",
+      "section": "adjustments",
+      "label": "Cap on the staff-alumni route, as a share of the value without it",
+      "format": "percent",
+      "formula": "@ai_insurance_pay.alumni_cap_share",
+      "explainer": "Read from the figure the two AI-insurance ideas share (facts: ai_insurance_pay.alumni_cap_share), with its reasoning there: the owner's family rule, 9 December 2026, counts staff alumni only at a small cap, {{row:alumni_cap_share}}."
+    },
+    {
+      "id": "alumni_cap_factor",
+      "section": "adjustments",
+      "label": "Staff alumni: share of the uncapped route that counts",
+      "format": "percent",
+      "formula": "min(1, alumni_cap_share * value_before_alumni / alumni_uncapped_value)",
+      "explainer": "min(1, cap × the value without the route ÷ the route's uncapped value) (the engine's min): {{row:alumni_cap_factor}}."
+    },
+    {
       "id": "mobiliser_share",
       "section": "adjustments",
       "label": "This charity's share of the good done with money, work or budgets it brings in",
@@ -1580,8 +2091,8 @@
       "section": "adjustments",
       "label": "AI field work: how far the typical project's effect applies",
       "format": "multiple",
-      "explainer": "The share of the data and models that bears on catastrophe × how far that part's uptake beats or trails Rethink Priorities' typical small project: about {{row:ai_evidence_adj}}.",
-      "formula": "catastrophe_relevant_share * uptake_adj"
+      "explainer": "The share of the data and models that bears on catastrophe × how far that part's uptake beats or trails Rethink Priorities' typical small project (uptake_adj) × what automation does to output per dollar (automation_efficiency: that project is staffed by people; this team produces the data for the cost in the cost rows) × the automated records' quality (record_quality): about {{row:ai_evidence_adj}}.",
+      "formula": "catastrophe_relevant_share * uptake_adj * automation_efficiency * record_quality"
     },
     {
       "id": "bio_evidence_adj",
@@ -2027,7 +2538,7 @@
       "label": "Counted less where the outcome isn't measured for this charity",
       "format": "percent",
       "formula": "$missing_data_discount",
-      "explainer": "Thin: no one runs this yet, so nothing is measured; the cut per dollar is a typical project's from Rethink Priorities' model and the chances are forecasts, so the shared missing-data step applies (docs/normalization.md 2.12; build-idea-cea I6)."
+      "explainer": "Thin: no one runs this yet, so nothing is measured; the cut per dollar is a typical project's from Rethink Priorities' model and the chances are forecasts, so the shared missing-data step applies (docs/normalization.md 2.12; build-idea-cea I6). The discount multiplies the whole result by {{row:missing_data_adj}} (the shared setting, 10% to 100%, a judgment of how little to count where nothing is measured): the result is that fraction of what the same chain would give if measured."
     },
     {
       "id": "organisation_success",
