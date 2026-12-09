@@ -919,7 +919,7 @@
       "explainer": "Every report's automated pass: {{row:verification_compute_per_year}} a year. Small next to the people; it grows with reports."
     },
     {
-      "id": "hosting_per_year",
+      "id": "hosting_data_per_year",
       "domain": "positive",
       "section": "cost",
       "label": "Added hosting and data per year once running (US dollars)",
@@ -995,7 +995,7 @@
       "section": "cost",
       "label": "Yearly costs that grow with the reports, years 2 to 5 (US dollars)",
       "format": "usd",
-      "formula": "engineer_fte * engineer_pay_fair + analyst_fte * analyst_pay_fair + verification_compute_per_year + hosting_per_year",
+      "formula": "engineer_fte * engineer_pay_fair + analyst_fte * analyst_pay_fair + verification_compute_per_year + hosting_data_per_year",
       "explainer": "The engineers, the analysts the review hours need, AI compute for verification and hosting at full size: {{row:variable_costs_later_years}}."
     },
     {
@@ -1011,8 +1011,8 @@
       "section": "cost",
       "label": "Full cost of a staff work-year, all costs included (US dollars)",
       "format": "usd",
-      "formula": "(fixed_costs_at_scale + variable_costs_later_years) / staff_fte_at_scale",
-      "explainer": "Full-size yearly budget over the people on the payroll: {{row:full_cost_per_staff_year}}. This model's own figure (it types its pay, so the shared catastrophe.cost_per_work_year is not used for its staff); it sizes how many people the programme spending employs."
+      "formula": "(fixed_costs_at_scale - host_inkind_per_year + variable_costs_later_years) / staff_fte_at_scale",
+      "explainer": "Full-size yearly budget, without the host's in-kind work (the host's staff are not hired by this grant), over the people on the payroll: {{row:full_cost_per_staff_year}}. This model's own figure (it types its pay, so the shared catastrophe.cost_per_work_year is not used for its staff); it sizes how many people the programme spending employs."
     },
     {
       "id": "later_years_scale_share",
@@ -1029,6 +1029,14 @@
       "format": "usd",
       "formula": "(fixed_costs_at_scale + variable_costs_later_years) * later_years_scale_share",
       "explainer": "The full-size budget (the core staff plus the engineers, analysts and infrastructure) times the later years' average size: about {{row:later_year_budget}} a year."
+    },
+    {
+      "id": "host_inkind_total",
+      "section": "cost",
+      "label": "The host's in-kind work inside the budget over the years counted (US dollars)",
+      "format": "usd",
+      "formula": "host_inkind_per_year * (1 + (years_counted - 1) * later_years_scale_share)",
+      "explainer": "The host's in-kind work is in the first year in full and in each later year at the later years' average size, as in the budget rows: {{row:host_inkind_total}}. Taken out of the spending that employs people."
     },
     {
       "id": "total_expenses",
@@ -1883,8 +1891,8 @@
       "section": "reach",
       "label": "Staff alumni: people employed over the span",
       "format": "number",
-      "formula": "program_expenses / full_cost_per_staff_year / fb_staff_years_per_person * scale_share_if_running",
-      "explainer": "Programme spending over this model's own full cost of a staff work-year (full_cost_per_staff_year, which already holds pay, compute and overheads, so no staff-pay share is taken as well) over the years each stays, times the share of running charities (scale_share_if_running): about {{row:fb_staff_people}} people. Staff who later do field work elsewhere are counted by the site's family rule of 9 December 2026: only the extra work the job causes, capped."
+      "formula": "(program_expenses - host_inkind_total * programme_share) / full_cost_per_staff_year / fb_staff_years_per_person * scale_share_if_running",
+      "explainer": "Programme spending less the host's in-kind work ({{row:host_inkind_total}} of the budget, which employs no one this grant hires), over this model's own full cost of a staff work-year (full_cost_per_staff_year, which already holds pay, compute and overheads, so no staff-pay share is taken as well) over the years each stays, times the share of running charities (scale_share_if_running): about {{row:fb_staff_people}} people. Staff who later do field work elsewhere are counted by the site's family rule of 9 December 2026: only the extra work the job causes, capped."
     },
     {
       "id": "fb_staff_share_working",

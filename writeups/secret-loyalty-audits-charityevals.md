@@ -54,7 +54,7 @@ Every route by which the charity could do good or harm, listed before the chain 
 | Acting before AI automates training (timing) | ruled out | — | the same change as the company routes |
 | Version: audit companies' pipelines instead | ruled out | — | the separate investigations idea, an alternative to this one, not additive, and not the owner's pitch |
 | Version: closed frontier models only | ruled out | — | about a third lower per dollar: a company whose leaders planted a loyalty would refuse access |
-| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about 5.1 people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be +204% of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
+| Staff who go on to other AI-safety jobs | modelled, capped | 23% | the job's counterfactual career uplift only: about {{row:fb_staff_people}} people employed × 10% of their later field work-years (3% to 25%), valued at this charity's own mix of work, capped at 30% of the result without the route (10% to 50%); uncapped it would be {{row:fb_uncapped_over_without}} of that. Their later work beyond the uplift is their next employer's model's (staff alumni rule, 9 December 2026) |
 
 **The version modelled.** Audits of the models, open-weight ones in full and closed ones where access is granted. The open-weight audits need no one's consent, which matters most where the threat is a company's own leaders.
 
@@ -95,7 +95,7 @@ A loyalty planted in a widely used model could let whoever controls it steer dec
 - how well the audits find loyalties and how far companies act on them ({{row:eval_uptake_adj}}, from {{low:eval_uptake_adj}} to {{high:eval_uptake_adj}} times a typical project);
 - whether any of the work counts against misuse ({{row:ai_misuse_cost_share}}, up to {{high:ai_misuse_cost_share}}): a typical dollar against misuse cuts far more of the risk of a survivable catastrophe, so the high end multiplies the result about tenfold;
 - the share of the work no one else would do, and the charity's share of the credit.
-- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be +204% of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
+- the staff-alumni cap ({{row:alumni_cap_share}}, 10% to 50%): uncapped the route would be {{row:fb_uncapped_over_without}} of the result without it, so at the best guess the result moves with the cap, not with the share of their later work the job adds or the years until they start.
 
 About one draw in five of the simulation is zero: the new charity closes.
 
@@ -117,7 +117,7 @@ About one draw in five of the simulation is zero: the new charity closes.
 - **Overlap with the secret-loyalties investigations idea**: an alternative, not additive; neither runs, so nothing is taken out.
 - **Founders' and funders' alternatives**: not subtracted, as for every charity on the site. The founders' forgone pay counts as part of the cost when credit by share of resources is on.
 - **Contract fees from institutes**: they would pay part of the cost; not netted, as public money with other uses, so leaving them in lowers the result.
-- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap (+204% of the result without the route at the best guess) is left out, which lowers the result.
+- **Staff alumni's later work beyond the job's uplift**: counted only for the counterfactual career uplift the job causes, capped (see how the model works); their later work beyond that is their next employer's model's, and the part of the uncapped value above the cap ({{row:fb_uncapped_over_without}} of the result without the route at the best guess) is left out, which lowers the result.
 
 ### How this model was checked
 

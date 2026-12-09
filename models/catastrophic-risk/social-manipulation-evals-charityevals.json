@@ -178,7 +178,7 @@
     {
       "what": "Staff alumni's later work beyond the job's uplift, and the staff route's value above its cap",
       "handling": "left-out",
-      "note": "By the site's staff-alumni rule only the counterfactual career uplift counts, capped at 30% (10% to 50%) of the result without the route. Their later work in full is their next employer's model's (MECE), and the part of the uncapped value above the cap (+146% of the result without the route at the best guess, before the cap) is not counted. Leaving them out lowers the result."
+      "note": "By the site's staff-alumni rule only the counterfactual career uplift counts, capped at 30% (10% to 50%) of the result without the route. Their later work in full is their next employer's model's (MECE), and the part of the uncapped value above the cap ({{row:fb_uncapped_over_without}} of the result without the route at the best guess, before the cap) is not counted. Leaving them out lowers the result."
     },
     {
       "what": "Parents, schools and users choose safer apps from the published results",
@@ -293,7 +293,7 @@
         "wb_attribution_share_shared"
       ],
       "overlap": "The same company changes also make models less deceptive, which the AI branch values; the two count different outcomes (users' wellbeing now, catastrophe risk), and the AI branch counts only the catastrophe-relevant share of the work. The life-satisfaction rows count only the living; deaths are the suicide route.",
-      "note": "About half of the modelled value at the defaults: 3 million users at risk × 0.04 points of life satisfaction (the harm left after OpenAI's October 2025 changes) × 20% removed by a further round × the discounted years, × simulated-user validity about 70% × counterfactual 45% × credit 8% × the mobiliser's share. Modelled as the largest part of the modelled value and has anchors (OpenAI's prevalence figures)."
+      "note": "About half of the modelled value at the defaults: 3 million users at risk × 0.04 points of life satisfaction (the harm left after OpenAI's October 2025 changes) × 20% removed by a further round × the discounted years, × simulated-user validity about 70% × counterfactual {{row:wb_counterfactual_adj}} × credit {{row:wb_attribution_share_shared}} × the mobiliser's share. Modelled as the largest part of the modelled value and has anchors (OpenAI's prevalence figures)."
     },
     {
       "route": "The same changes to crisis handling avert suicides among users who show suicidal planning to a chatbot",
@@ -326,7 +326,7 @@
         "alumni_value"
       ],
       "overlap": "Ends in the same change as the charity's own AI work (a lower AI catastrophe risk) but by different work-years: the alumni's added later work at other employers, only the uplift the job causes; the charity's own work-years are the other route's, and the alumni's later work beyond the uplift is their next employer's model's.",
-      "note": "Counted by the site's staff-alumni rule (owner decision 9 December 2026): only the counterfactual career uplift the job causes, never the alumni's later work in full (their next employer's model credits that), and capped. About 2.6 people employed over the five years (programme spending ÷ $179k, this model's own typed full cost of a staff work-year (its whole full-size budget over the staff it pays), ÷ 2.5 years each × the running scale of 70%) × 10% of their later five field work-years added by the job (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already) × 0.85 for a four-year wait, valued at this model's own mix of misuse and misalignment work (its misuse share 0%), not the field's typical mix, since staff keep their specialisation; cut by the mobiliser-credit, leverage (1 at the best guess), missing-data and success adjustments that describe their work (x0.14 together; the evidence row is 1 and not used), not the counterfactual row, which the uplift share already holds. Uncapped that is +146% of the result without it; the cap (30% of the result without the route, 10% to 50%) binds, so the route adds 30% of the result without it, 23% of the new result. Raises the result."
+      "note": "Counted by the site's staff-alumni rule (owner decision 9 December 2026): only the counterfactual career uplift the job causes, never the alumni's later work in full (their next employer's model credits that), and capped. About {{row:fb_staff_people}} people employed over the five years (programme spending ÷ {{row:staff_work_year_cost}}, this model's own typed full cost of a staff work-year (its whole full-size budget over the staff it pays), ÷ 2.5 years each × the running scale of 70%) × 10% of their later five field work-years added by the job (3% to 25%; the family credits 20% of the people a training programme places, and staff are mostly hired from the field already) × 0.85 for a four-year wait, valued at this model's own mix of misuse and misalignment work (its misuse share 0%), not the field's typical mix, since staff keep their specialisation; cut by the mobiliser-credit, leverage (1 at the best guess), missing-data and success adjustments that describe their work ({{row:alumni_adj}} together; the evidence row is 1 and not used), not the counterfactual row, which the uplift share already holds. Uncapped that is {{row:fb_uncapped_over_without}} of the result without it; the cap (30% of the result without the route, 10% to 50%) binds, so the route adds 30% of the result without it, 23% of the new result. Raises the result."
     },
     {
       "route": "Regulators adopt the evaluations as a standard (EU AI Act's ban on manipulative AI, California's companion-chatbot law, the US Federal Trade Commission's inquiry)",
@@ -604,18 +604,13 @@
       "explainer": "What a full-time research engineer (builds the simulated-user conversations, the automated graders and the release pipeline) is paid: the US median for software developers, $135,980 (May 2025), from $110,000 to $200,000 (machine-learning engineers in the labs' hiring market). {{row:engineer_salary}}, from {{low:engineer_salary}} to {{high:engineer_salary}}."
     },
     {
-      "id": "employer_cost_uplift",
-      "domain": "share",
+      "id": "employer_load",
+      "domain": "positive",
       "section": "cost",
-      "label": "Employer costs on top of salary (payroll taxes, benefits, equipment, office)",
-      "format": "percent",
-      "value": {
-        "low": 0.2,
-        "best": 0.25,
-        "high": 0.35
-      },
-      "kind": "judgment",
-      "explainer": "Reference class: the owner's rule for a fair cost of a person, salary plus about a quarter for employer costs (payroll taxes, benefits, equipment); no survey figure was fetched for it. {{row:employer_cost_uplift}}, from {{low:employer_cost_uplift}} to {{high:employer_cost_uplift}}; our judgment."
+      "label": "Employer costs on top of pay (benefits, payroll tax, equipment), as a multiple",
+      "format": "multiple",
+      "explainer": "The shared employer-cost multiple (facts: forecasting_org.oncost_factor), about a quarter on top of pay for benefits, employer taxes and equipment: {{row:employer_load}}. Reference class: nonprofit and lab employers' benefit loads of 20% to 40%.",
+      "formula": "@forecasting_org.oncost_factor"
     },
     {
       "id": "scientist_fte",
@@ -667,7 +662,7 @@
       "section": "cost",
       "label": "Staff at full size, with employer costs (US dollars a year)",
       "format": "usd",
-      "formula": "(scientist_fte * scientist_salary + engineer_fte * engineer_salary + ops_fte * scientist_salary) * (1 + employer_cost_uplift)",
+      "formula": "(scientist_fte * scientist_salary + engineer_fte * engineer_salary + ops_fte * scientist_salary) * employer_load",
       "explainer": "Roles times full-time equivalents times a fair salary, plus employer costs: {{row:staff_cost_full}} a year at full size."
     },
     {
@@ -675,7 +670,7 @@
       "section": "cost",
       "label": "Staff in the first year, with employer costs (US dollars)",
       "format": "usd",
-      "formula": "(min(scientist_fte, 1) * scientist_salary + min(engineer_fte, 1) * engineer_salary) * (1 + employer_cost_uplift)",
+      "formula": "(min(scientist_fte, 1) * scientist_salary + min(engineer_fte, 1) * engineer_salary) * employer_load",
       "explainer": "The first year has the two founders only (one scientist, one engineer), paid at the fair rates, not the shared figure for a founding pair: {{row:staff_cost_year_1}}."
     },
     {
@@ -2864,6 +2859,14 @@
       "unit": "DALYs",
       "formula": "(dalys_direct + dalys_from_uov + dalys_from_wellby) * total_adj * (1 + unmodelled_benefits_adj + speedup_harm_share + hazard_harm_share)",
       "explainer": "Every outcome of the charity's own work, each in healthy years by its own unit's conversion, times the adjustments: the result before the staff-alumni route."
+    },
+    {
+      "id": "fb_uncapped_over_without",
+      "section": "outcome",
+      "label": "Staff alumni: uncapped value as a share of the result without the route",
+      "format": "percent",
+      "formula": "fb_staff_value_uncapped / max(outcome_without_alumni, 0.000001)",
+      "explainer": "How large the route would be with no cap, against the result without it; shown to say how far above the cap the uncapped value sits."
     },
     {
       "id": "alumni_value",
