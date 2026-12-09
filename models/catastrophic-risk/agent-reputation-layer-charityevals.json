@@ -1902,7 +1902,8 @@
       "label": "Staff alumni: future healthy years kept (expected, before adjustments)",
       "format": "number",
       "formula": "fb_staff_work_dollars / 1e6 * ai_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)",
-      "explainer": "As fb_staff_deaths_averted, for the future lost in an extinction-level catastrophe (counted times your weight on lives that never start)."
+      "explainer": "As fb_staff_deaths_averted, for the future lost in an extinction-level catastrophe (counted times your weight on lives that never start).",
+      "never_started": true
     },
     {
       "id": "cost_shares_total",
@@ -2705,7 +2706,7 @@
       "section": "outcome",
       "label": "Staff alumni: healthy years before adjustments",
       "format": "number",
-      "formula": "fb_staff_deaths_averted * value_per_death * dalys_per_death_value + fb_staff_future_dalys * (1 - $lives_added * $animal_dalys_per_person_year_world)",
+      "formula": "fb_staff_deaths_averted * value_per_death * dalys_per_death_value + fb_staff_future_dalys - (fb_staff_work_dollars / 1e6 * ai_future_per_million * pv_annuity_due(1, $discount_rate, years_of_impact)) * $lives_added * $animal_dalys_per_person_year_world",
       "explainer": "Deaths averted in healthy years plus future years kept net of the farmed animals' suffering of that future, as the other branches (dalys_from_uov, future_animal_harm)."
     },
     {
