@@ -1498,8 +1498,8 @@ unstable test reads those smooth draws too. **Rare events** (December 2026, rule
 (`RARE`, src/engine/montecarlo.ts) is drawn by stratifying: half the draws fall where that event happens (below its chance in that draw, so
 every draw where it happens is in the stratum),
 each draw weighted back to its chance (weighted quantiles, average and risk weighting), on a random stream of
-its own so the other draws stay as they were. Its stored simulation takes 200,000 draws (`RARE_STORED_DRAWS`;
-10,000 when a page re-simulates after the reader's edits), so a 1-in-360 long shot is seen in about 100,000
+its own so the other draws stay as they were. Its stored simulation takes 100,000 draws (`RARE_STORED_DRAWS`;
+10,000 when a page re-simulates after the reader's edits), so a 1-in-360 long shot is seen in about 50,000
 of them, not about 3 of 1,000, and its long-tailed payoff and harm tail settle: at 10,000 draws with a tenth
 in the stratum the page figure moved by a fifth from one seed to another. A rare
 event's chance is read from each draw's own rows, so a range on it (or on the inputs its formula reads) enters
